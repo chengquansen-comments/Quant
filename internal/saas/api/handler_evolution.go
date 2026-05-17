@@ -97,6 +97,23 @@ func (h *EvolutionHandler) ListTasks(c *gin.Context) {
 	})
 }
 
+func (h *EvolutionHandler) ListChallengers(c *gin.Context) {
+	var challengers []store.GeneRecord
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("strategy_id = ? AND role = ?", sigbalance.StrategyID, store.GeneRoleChallenger).
+		Order("score_total DESC, id DESC").
+		Find(&challengers).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load challenger records: %v", err)})
+		return
+	}
+
+	items := make([]challengerView, 0, len(challengers))
+	for _, row := range challengers {
+		items = append(items, challengerToView(row))
+	}
+	c.JSON(http.StatusOK, gin.H{"challengers": items})
+}
+
 func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 	if !epoch.CanMutateEvolution(h.appRole) {
 		c.JSON(http.StatusForbidden, gin.H{"error": "promote is only available in lab/dev mode"})
