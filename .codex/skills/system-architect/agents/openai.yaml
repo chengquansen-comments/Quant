@@ -1,0 +1,4 @@
+version: 1
+display_name: QuantSaaS System Architect
+short_description: Enforces topology, ownership boundaries, and lifecycle rules.
+default_prompt: Review the requested change against the QuantSaaS topology, state ownership rules, and app_role boundaries before implementation.

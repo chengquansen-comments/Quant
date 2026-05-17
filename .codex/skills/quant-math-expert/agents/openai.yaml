@@ -1,0 +1,4 @@
+version: 1
+display_name: QuantSaaS Quant Math Expert
+short_description: Guards strategy math, fitness logic, and dimensionless calculations.
+default_prompt: Check the requested strategy or GA change for mathematical correctness, compounding logic, and consistency with the QuantSaaS design docs.

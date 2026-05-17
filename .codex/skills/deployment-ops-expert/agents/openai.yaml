@@ -1,0 +1,4 @@
+version: 1
+display_name: QuantSaaS Deployment And Ops Expert
+short_description: Guides setup, runtime, and deployment discipline for SaaS, Lab, and Agent.
+default_prompt: Review the requested setup or deployment work for secret handling, role boundaries, reproducibility, and clean lifecycle behavior.

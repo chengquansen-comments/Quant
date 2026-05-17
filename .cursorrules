@@ -1,0 +1,39 @@
+# QuantSaaS Cursor Rules
+
+## Unique Functional Source
+
+Only implement behavior that is explicitly defined by:
+
+- `docs/系统总体拓扑结构.md`
+- `docs/策略数学引擎.md`
+- `docs/进化计算引擎.md`
+
+If the docs do not define it, do not invent it.
+
+## Work Order
+
+1. Read strategy and backtest docs before touching strategy logic.
+2. Use GORM code-first schema management and AutoMigrate only.
+3. Prefer dimensionless price math.
+4. Keep SaaS, Strategy, and Agent responsibilities physically separated.
+
+## Hard Constraints
+
+1. Preserve a compounding path in strategy design.
+2. Live and backtest must share one `Step()`.
+3. `Step()` executes only on SaaS.
+4. Strategy code must stay free of network, DB, and file I/O.
+5. API keys only belong in `config.agent.yaml`.
+
+## Directory Intent
+
+- `cmd/saas/`, `cmd/agent/`: binaries
+- `internal/saas/`, `internal/agent/`: runtime services
+- `internal/strategy/`, `internal/strategies/`: strategy contracts and implementations
+- `internal/quant/`: math primitives and portfolio engines
+- `internal/adapters/backtest/`: strategy simulation adapter
+
+## Verification Commands
+
+- `go list ./...`
+- `go test ./...`

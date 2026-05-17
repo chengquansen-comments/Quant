@@ -1,0 +1,4 @@
+version: 1
+display_name: QuantSaaS Go Backend Expert
+short_description: Guides Go service design, persistence, and transport implementation.
+default_prompt: Implement the requested QuantSaaS backend change using idiomatic Go, Gin, GORM AutoMigrate, and the repo's strategy-boundary constraints.
