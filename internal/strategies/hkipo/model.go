@@ -1,0 +1,1041 @@
+package hkipo
+
+import (
+	"math"
+	"sort"
+
+	"quantsaas/internal/quant"
+)
+
+type scoreBreakdown struct {
+	ApplicationAmountHKD  float64
+	CashRequiredHKD       float64
+	ExecutionMode         string
+	ExpectedAllocationHKD float64
+	ExpectedAllocatedLots float64
+	ExpectedGrossHKD      float64
+	FinancingCostHKD      float64
+	AllocationCostHKD     float64
+	FixedFeeHKD           float64
+	TailRiskCostHKD       float64
+	ExpectedReturnPct     float64
+	AllocationRate        float64
+	BaseAllocationRate    float64
+	OneLotAnchoredRate    float64
+	FinalAllocationRate   float64
+	AllocationSource      string
+	AllocationConfidence  string
+	AllocationReason      string
+	LossProbability       float64
+	ExpectedNetHKD        float64
+	ExpectedNetPct        float64
+	ExpectedCashROI       float64
+	Score                 float64
+	CostPct               float64
+	VariableCostPct       float64
+	ReturnScore           float64
+	DemandScore           float64
+	QualityScore          float64
+	MarketScore           float64
+	Leverage              float64
+}
+
+type optimizerOption struct {
+	Intent     SubscriptionIntent
+	CostUnits  int
+	OptionRank int
+}
+
+type optimizerState struct {
+	ExpectedNetHKD float64
+	CashUsedHKD    float64
+	Choices        []int
+}
+
+func rankCandidates(input Input, config ModelConfig) []SubscriptionIntent {
+	if input.AvailableCashHKD <= 0 || len(input.Candidates) == 0 {
+		return nil
+	}
+
+	cashBudget := input.AvailableCashHKD
+	if input.MaxOpenNotionalHKD > 0 && input.MaxOpenNotionalHKD < cashBudget {
+		cashBudget = input.MaxOpenNotionalHKD
+	}
+
+	eligibleCount := 0
+	for _, candidate := range input.Candidates {
+		if boardLotAmount(candidate) > 0 {
+			eligibleCount++
+		}
+	}
+	if eligibleCount == 0 {
+		return nil
+	}
+	if config.ApplicationPolicy != ApplicationPolicyAll {
+		return rankCandidatesByExpectedReturn(input.Candidates, cashBudget, config)
+	}
+
+	baseCashReserve := cashBudget / float64(eligibleCount)
+	intents := make([]SubscriptionIntent, 0, len(input.Candidates))
+	for _, candidate := range input.Candidates {
+		breakdown := scoreCandidateWithCashReserve(candidate, baseCashReserve, config)
+		intent := intentFromBreakdown(candidate, breakdown, config)
+		attachLadderEvaluations(&intent, candidate, baseCashReserve, config, false)
+		if intent.Metadata != nil {
+			intent.Metadata["base_cash_reserve_hkd"] = roundHKD(baseCashReserve)
+			intent.Metadata["conflict_count"] = eligibleCount
+		}
+		intents = append(intents, intent)
+	}
+	return intents
+}
+
+func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget float64, config ModelConfig) []SubscriptionIntent {
+	optionsByCandidate := make([][]optimizerOption, len(candidates))
+	intents := make([]SubscriptionIntent, len(candidates))
+	for i, candidate := range candidates {
+		options, fallback := optimizerOptionsForCandidate(i, candidate, cashBudget, config)
+		optionsByCandidate[i] = options
+		intents[i] = fallback
+	}
+
+	state := optimizeCandidateOptions(optionsByCandidate, cashBudget)
+	for i, options := range optionsByCandidate {
+		choice := -1
+		if i < len(state.Choices) {
+			choice = state.Choices[i]
+		}
+		if choice < 0 || choice >= len(options) {
+			markOptimizerSkip(&intents[i], state, cashBudget, len(options))
+			attachLadderEvaluations(&intents[i], candidates[i], cashBudget, config, false)
+			continue
+		}
+		intent := options[choice].Intent
+		if intent.Metadata != nil {
+			intent.Metadata["allocation_mode"] = "knapsack_optimizer"
+			intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
+			intent.Metadata["optimizer_selected"] = true
+			intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+			intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
+			intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
+			intent.Metadata["optimizer_option_count"] = len(options)
+			intent.Metadata["optimizer_option_rank"] = options[choice].OptionRank
+		}
+		attachLadderEvaluations(&intent, candidates[i], cashBudget, config, true)
+		intents[i] = intent
+	}
+	return intents
+}
+
+func optimizerOptionsForCandidate(index int, candidate CandidateSnapshot, cashBudget float64, config ModelConfig) ([]optimizerOption, SubscriptionIntent) {
+	lots := optimizerLotOptions(candidate, cashBudget, config)
+	options := make([]optimizerOption, 0, len(lots))
+	var fallback SubscriptionIntent
+	fallbackSet := false
+	for optionRank, lotCount := range lots {
+		applicationAmount := boardLotAmount(candidate) * float64(lotCount)
+		breakdown := scoreCandidateAtApplicationAmount(candidate, applicationAmount, config)
+		intent := intentFromBreakdown(candidate, breakdown, config)
+		if intent.Metadata != nil {
+			intent.Metadata["allocation_mode"] = "knapsack_optimizer"
+			intent.Metadata["optimizer_candidate_index"] = index
+			intent.Metadata["optimizer_option_rank"] = optionRank + 1
+			intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+		}
+		if !fallbackSet || betterOptimizerFallback(intent, fallback) {
+			fallback = intent
+			fallbackSet = true
+		}
+		if intent.Action != ActionSubscribe || intent.ExpectedNetHKD <= 0 {
+			continue
+		}
+		if intent.CashRequiredHKD > cashBudget+0.01 {
+			continue
+		}
+		options = append(options, optimizerOption{
+			Intent:     intent,
+			CostUnits:  optimizerCostUnits(intent.CashRequiredHKD),
+			OptionRank: optionRank + 1,
+		})
+	}
+	if !fallbackSet {
+		breakdown := scoreCandidateWithCashReserve(candidate, cashBudget, config)
+		fallback = intentFromBreakdown(candidate, breakdown, config)
+		if fallback.Metadata != nil {
+			fallback.Metadata["allocation_mode"] = "knapsack_optimizer"
+			fallback.Metadata["optimizer_candidate_index"] = index
+			fallback.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+		}
+	}
+	fallback.Action = ActionSkip
+	if fallback.ExpectedNetHKD <= 0 {
+		fallback.Reason = "negative_ev"
+	} else if fallback.Reason == "" || fallback.Reason == "positive_expected_value" {
+		fallback.Reason = "optimizer_not_selected"
+	}
+	return options, fallback
+}
+
+func optimizeCandidateOptions(optionsByCandidate [][]optimizerOption, cashBudget float64) optimizerState {
+	budgetUnits := int(math.Floor(cashBudget))
+	if budgetUnits <= 0 {
+		return optimizerState{Choices: makeSkipChoices(len(optionsByCandidate))}
+	}
+	states := map[int]optimizerState{
+		0: {Choices: makeSkipChoices(len(optionsByCandidate))},
+	}
+	for candidateIndex, options := range optionsByCandidate {
+		next := make(map[int]optimizerState, len(states)*(len(options)+1))
+		for units, state := range states {
+			skip := cloneOptimizerState(state)
+			skip.Choices[candidateIndex] = -1
+			keepBestOptimizerState(next, units, skip)
+			for optionIndex, option := range options {
+				newUnits := units + option.CostUnits
+				if newUnits > budgetUnits {
+					continue
+				}
+				candidate := cloneOptimizerState(state)
+				candidate.Choices[candidateIndex] = optionIndex
+				candidate.ExpectedNetHKD += option.Intent.ExpectedNetHKD
+				candidate.CashUsedHKD += option.Intent.CashRequiredHKD
+				keepBestOptimizerState(next, newUnits, candidate)
+			}
+		}
+		states = pruneOptimizerStates(next)
+	}
+	best := optimizerState{Choices: makeSkipChoices(len(optionsByCandidate))}
+	bestSet := false
+	for _, state := range states {
+		if !bestSet || betterOptimizerState(state, best) {
+			best = state
+			bestSet = true
+		}
+	}
+	return best
+}
+
+func pruneOptimizerStates(states map[int]optimizerState) map[int]optimizerState {
+	keys := make([]int, 0, len(states))
+	for units := range states {
+		keys = append(keys, units)
+	}
+	sort.Ints(keys)
+	pruned := make(map[int]optimizerState, len(states))
+	bestNet := math.Inf(-1)
+	for _, units := range keys {
+		state := states[units]
+		if state.ExpectedNetHKD <= bestNet+1e-9 {
+			continue
+		}
+		pruned[units] = state
+		bestNet = state.ExpectedNetHKD
+	}
+	return pruned
+}
+
+func optimizerLotOptions(candidate CandidateSnapshot, cashBudget float64, config ModelConfig) []int {
+	maxLots := maxApplicationLotsForCash(candidate, cashBudget, config)
+	if maxLots < config.MinApplicationLots {
+		return nil
+	}
+	if len(candidate.ApplicationLotTiers) > 0 {
+		return eligiblePublishedLotTiers(candidate.ApplicationLotTiers, maxLots, config)
+	}
+	return generatedLotTiers(maxLots, config.MinApplicationLots)
+}
+
+func maxApplicationLotsForCash(candidate CandidateSnapshot, cashBudget float64, config ModelConfig) int {
+	lotAmount := boardLotAmount(candidate)
+	if lotAmount <= 0 || cashBudget <= fixedApplicationFeeHKD(config) {
+		return 0
+	}
+	capAmount := (cashBudget - fixedApplicationFeeHKD(config)) * financingLeverage(config)
+	if config.MaxApplicationHKD > 0 {
+		capAmount = math.Min(capAmount, config.MaxApplicationHKD)
+	}
+	maxLots := int(capAmount / lotAmount)
+	if config.MaxApplicationLots > 0 && config.MaxApplicationLots < maxLots {
+		maxLots = config.MaxApplicationLots
+	}
+	return maxLots
+}
+
+func eligiblePublishedLotTiers(tiers []int, maxLots int, config ModelConfig) []int {
+	seen := map[int]bool{}
+	out := make([]int, 0, len(tiers))
+	for _, lots := range tiers {
+		if lots < config.MinApplicationLots || lots > maxLots {
+			continue
+		}
+		if config.MaxApplicationLots > 0 && lots > config.MaxApplicationLots {
+			continue
+		}
+		if seen[lots] {
+			continue
+		}
+		seen[lots] = true
+		out = append(out, lots)
+	}
+	sort.Ints(out)
+	return out
+}
+
+func generatedLotTiers(maxLots, minLots int) []int {
+	if maxLots < minLots {
+		return nil
+	}
+	seen := map[int]bool{}
+	add := func(lots int) {
+		if lots < minLots {
+			lots = minLots
+		}
+		if lots > maxLots {
+			lots = maxLots
+		}
+		seen[lots] = true
+	}
+	add(minLots)
+	add(maxLots)
+	for _, ratio := range []float64{0.05, 0.10, 0.20, 0.33, 0.50, 0.67, 0.80} {
+		add(int(math.Floor(float64(maxLots) * ratio)))
+	}
+	for base := 1; base <= maxLots; base *= 10 {
+		add(base)
+		add(2 * base)
+		add(5 * base)
+		if base > maxLots/10 {
+			break
+		}
+	}
+	out := make([]int, 0, len(seen))
+	for lots := range seen {
+		out = append(out, lots)
+	}
+	sort.Ints(out)
+	return out
+}
+
+func optimizerCostUnits(cashRequiredHKD float64) int {
+	if cashRequiredHKD <= 0 {
+		return 0
+	}
+	return int(math.Ceil(cashRequiredHKD - 1e-9))
+}
+
+func makeSkipChoices(count int) []int {
+	choices := make([]int, count)
+	for i := range choices {
+		choices[i] = -1
+	}
+	return choices
+}
+
+func cloneOptimizerState(state optimizerState) optimizerState {
+	choices := make([]int, len(state.Choices))
+	copy(choices, state.Choices)
+	state.Choices = choices
+	return state
+}
+
+func keepBestOptimizerState(states map[int]optimizerState, units int, candidate optimizerState) {
+	incumbent, ok := states[units]
+	if !ok || betterOptimizerState(candidate, incumbent) {
+		states[units] = candidate
+	}
+}
+
+func betterOptimizerState(candidate, incumbent optimizerState) bool {
+	if candidate.ExpectedNetHKD != incumbent.ExpectedNetHKD {
+		return candidate.ExpectedNetHKD > incumbent.ExpectedNetHKD
+	}
+	return candidate.CashUsedHKD < incumbent.CashUsedHKD
+}
+
+func betterOptimizerFallback(candidate, incumbent SubscriptionIntent) bool {
+	if candidate.ExpectedNetHKD != incumbent.ExpectedNetHKD {
+		return candidate.ExpectedNetHKD > incumbent.ExpectedNetHKD
+	}
+	if candidate.ExpectedCashROI != incumbent.ExpectedCashROI {
+		return candidate.ExpectedCashROI > incumbent.ExpectedCashROI
+	}
+	if candidate.ExpectedReturnPct != incumbent.ExpectedReturnPct {
+		return candidate.ExpectedReturnPct > incumbent.ExpectedReturnPct
+	}
+	return candidate.ApplicationAmountHKD > incumbent.ApplicationAmountHKD
+}
+
+func markOptimizerSkip(intent *SubscriptionIntent, state optimizerState, cashBudget float64, optionCount int) {
+	intent.Action = ActionSkip
+	if intent.ExpectedNetHKD <= 0 {
+		intent.Reason = "negative_ev"
+	} else if intent.Reason == "" || intent.Reason == "positive_expected_value" {
+		intent.Reason = "optimizer_not_selected"
+	}
+	if intent.Metadata == nil {
+		intent.Metadata = map[string]any{}
+	}
+	intent.Metadata["allocation_mode"] = "knapsack_optimizer"
+	intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
+	intent.Metadata["optimizer_selected"] = false
+	intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+	intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
+	intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
+	intent.Metadata["optimizer_option_count"] = optionCount
+}
+
+func BuildLadderEvaluations(candidate CandidateSnapshot, params Params, cashBudgetHKD float64, selectedLots int, selectedByOptimizer bool) []LadderEvaluation {
+	return buildLadderEvaluations(candidate, cashBudgetHKD, clampConfig(params.Config), selectedLots, selectedLots > 0, selectedByOptimizer)
+}
+
+func attachLadderEvaluations(intent *SubscriptionIntent, candidate CandidateSnapshot, cashBudgetHKD float64, config ModelConfig, selectedByOptimizer bool) {
+	selectedLots := applicationLots(candidate, intent.ApplicationAmountHKD)
+	intent.LadderEvaluations = buildLadderEvaluations(candidate, cashBudgetHKD, config, selectedLots, intent.Action == ActionSubscribe, selectedByOptimizer)
+}
+
+func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, config ModelConfig, selectedLots int, selectedByPlan, selectedByOptimizer bool) []LadderEvaluation {
+	lots := optimizerLotOptions(candidate, cashBudgetHKD, config)
+	if len(lots) == 0 {
+		return nil
+	}
+	evaluations := make([]LadderEvaluation, 0, len(lots))
+	previousNet := 0.0
+	for _, lotCount := range lots {
+		applicationAmount := boardLotAmount(candidate) * float64(lotCount)
+		breakdown := scoreCandidateAtApplicationAmount(candidate, applicationAmount, config)
+		selected := selectedByPlan && selectedLots == lotCount
+		skipReason := ""
+		if !selected {
+			if breakdown.ExpectedNetHKD > 0 {
+				skipReason = "optimizer_not_selected"
+			} else {
+				skipReason = "negative_ev"
+			}
+		}
+		evaluation := LadderEvaluation{
+			Lots:                       lotCount,
+			ApplicationAmountHKD:       roundHKD(applicationAmount),
+			CashRequiredHKD:            roundHKD(breakdown.CashRequiredHKD),
+			ExpectedAllocationRate:     breakdown.AllocationRate,
+			ExpectedAllocatedAmountHKD: roundHKD(breakdown.ExpectedAllocationHKD),
+			PredictedFirstDayReturn:    breakdown.ExpectedReturnPct,
+			LossProbability:            breakdown.LossProbability,
+			GrossProfitHKD:             breakdown.ExpectedGrossHKD,
+			FixedFeeHKD:                breakdown.FixedFeeHKD,
+			TradingFeeHKD:              breakdown.AllocationCostHKD,
+			TailRiskCostHKD:            breakdown.TailRiskCostHKD,
+			FinancingCostHKD:           0,
+			ExpectedNetProfitHKD:       breakdown.ExpectedNetHKD,
+			MarginalNetProfitHKD:       roundHKD(breakdown.ExpectedNetHKD - previousNet),
+			SelectedByOptimizer:        selected && selectedByOptimizer,
+			SkipReason:                 skipReason,
+			AllocationSource:           breakdown.AllocationSource,
+			AllocationReason:           breakdown.AllocationReason,
+		}
+		evaluations = append(evaluations, evaluation)
+		previousNet = breakdown.ExpectedNetHKD
+	}
+	return evaluations
+}
+
+func scoreCandidate(candidate CandidateSnapshot, availableCashHKD float64, config ModelConfig) scoreBreakdown {
+	return scoreCandidateWithCashReserve(candidate, availableCashHKD*config.MaxCashPctPerIPO, config)
+}
+
+func scoreCandidateWithCashReserve(candidate CandidateSnapshot, cashReserveHKD float64, config ModelConfig) scoreBreakdown {
+	modelCandidate := applyModelFeatureDefaults(candidate, config)
+	executionCandidate := applyAllocationFeatureDefaults(candidate, config)
+	demand := demandScore(modelCandidate)
+	quality := qualityScore(modelCandidate)
+	market := marketScore(modelCandidate)
+	valuation := valuationScore(modelCandidate)
+
+	returnScore, expectedReturnPct := expectedReturn(modelCandidate, config, demand, quality, market, valuation)
+	lossProbability := lossProbability(modelCandidate, config, returnScore, expectedReturnPct)
+
+	if financingLeverage(config) <= 1 {
+		return scoreCandidateExecution(executionCandidate, cashReserveHKD, cashExecutionConfig(config), ExecutionModeCash, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+	}
+	financing := scoreCandidateExecution(executionCandidate, cashReserveHKD, config, ExecutionModeFinancing, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+	if config.ExecutionMode == ExecutionModeFinancing {
+		return financing
+	}
+	cashConfig := cashExecutionConfig(config)
+	cash := scoreCandidateExecution(executionCandidate, cashReserveHKD, cashConfig, ExecutionModeCash, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+	if config.ExecutionMode == ExecutionModeCash {
+		return cash
+	}
+	if betterExecution(cash, financing) {
+		return cash
+	}
+	return financing
+}
+
+func scoreCandidateAtApplicationAmount(candidate CandidateSnapshot, applicationAmountHKD float64, config ModelConfig) scoreBreakdown {
+	modelCandidate := applyModelFeatureDefaults(candidate, config)
+	executionCandidate := applyAllocationFeatureDefaults(candidate, config)
+	demand := demandScore(modelCandidate)
+	quality := qualityScore(modelCandidate)
+	market := marketScore(modelCandidate)
+	valuation := valuationScore(modelCandidate)
+
+	returnScore, expectedReturnPct := expectedReturn(modelCandidate, config, demand, quality, market, valuation)
+	lossProbability := lossProbability(modelCandidate, config, returnScore, expectedReturnPct)
+
+	if financingLeverage(config) <= 1 {
+		return scoreCandidateExecutionAmount(executionCandidate, applicationAmountHKD, cashExecutionConfig(config), ExecutionModeCash, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+	}
+	financing := scoreCandidateExecutionAmount(executionCandidate, applicationAmountHKD, config, ExecutionModeFinancing, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+	if config.ExecutionMode == ExecutionModeFinancing {
+		return financing
+	}
+	cashConfig := cashExecutionConfig(config)
+	cash := scoreCandidateExecutionAmount(executionCandidate, applicationAmountHKD, cashConfig, ExecutionModeCash, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+	if config.ExecutionMode == ExecutionModeCash {
+		return cash
+	}
+	if betterExecution(cash, financing) {
+		return cash
+	}
+	return financing
+}
+
+func ForecastCandidateFeatures(candidate CandidateSnapshot, params Params) CandidateSnapshot {
+	return applyModelFeatureDefaults(candidate, clampConfig(params.Config))
+}
+
+func applyModelFeatureDefaults(candidate CandidateSnapshot, config ModelConfig) CandidateSnapshot {
+	if config.ModelKind != ModelKindRidgeV1 || candidate.Stage != StagePreSubscription {
+		return candidate
+	}
+	defaults := ridgeV1EffectiveFeatureDefaults(config)
+	if candidate.PublicSubscriptionMultiple <= 0 {
+		candidate.PublicSubscriptionMultiple = defaults[featureDefaultPublicSubscriptionMultiple]
+	}
+	if candidate.MarginSubscriptionMultiple <= 0 {
+		candidate.MarginSubscriptionMultiple = defaults[featureDefaultMarginSubscriptionMultiple]
+	}
+	if candidate.InternationalSubscriptionMultiple <= 0 {
+		candidate.InternationalSubscriptionMultiple = defaults[featureDefaultInternationalSubscriptionMultiple]
+	}
+	if candidate.OneLotSuccessRate <= 0 {
+		candidate.OneLotSuccessRate = defaults[featureDefaultOneLotSuccessRate]
+	}
+	return candidate
+}
+
+func applyAllocationFeatureDefaults(candidate CandidateSnapshot, config ModelConfig) CandidateSnapshot {
+	if config.ModelKind != ModelKindRidgeV1 || candidate.Stage != StagePreSubscription {
+		return candidate
+	}
+	defaults := ridgeV1EffectiveFeatureDefaults(config)
+	if candidate.PublicSubscriptionMultiple <= 0 && candidate.MarginSubscriptionMultiple <= 0 {
+		candidate.PublicSubscriptionMultiple = defaults[featureDefaultPublicSubscriptionMultiple]
+	}
+	if candidate.OneLotSuccessRate <= 0 {
+		candidate.OneLotSuccessRate = defaults[featureDefaultOneLotSuccessRate]
+	}
+	return candidate
+}
+
+func ridgeV1EffectiveFeatureDefaults(config ModelConfig) map[string]float64 {
+	defaults := defaultRidgeV1FeatureDefaults()
+	for key, value := range config.FeatureDefaults {
+		if value > 0 && !math.IsNaN(value) && !math.IsInf(value, 0) {
+			defaults[key] = value
+		}
+	}
+	if defaults[featureDefaultMarginSubscriptionMultiple] <= 0 {
+		defaults[featureDefaultMarginSubscriptionMultiple] = defaults[featureDefaultPublicSubscriptionMultiple]
+	}
+	return defaults
+}
+
+func defaultRidgeV1FeatureDefaults() map[string]float64 {
+	return map[string]float64{
+		featureDefaultMarginSubscriptionMultiple:        750,
+		featureDefaultPublicSubscriptionMultiple:        750,
+		featureDefaultInternationalSubscriptionMultiple: 10,
+		featureDefaultOneLotSuccessRate:                 0.05,
+	}
+}
+
+func scoreCandidateExecution(candidate CandidateSnapshot, cashReserveHKD float64, config ModelConfig, executionMode string, returnScore, expectedReturnPct, lossProbability, demand, quality, market float64) scoreBreakdown {
+	applicationAmount := applicationAmountFromCashReserveHKD(candidate, cashReserveHKD, config)
+	return scoreCandidateExecutionAmount(candidate, applicationAmount, config, executionMode, returnScore, expectedReturnPct, lossProbability, demand, quality, market)
+}
+
+func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmount float64, config ModelConfig, executionMode string, returnScore, expectedReturnPct, lossProbability, demand, quality, market float64) scoreBreakdown {
+	lotAmount := boardLotAmount(candidate)
+	allocation := EstimateAllocation(allocationInputFromCandidate(candidate, applicationAmount))
+	allocationRate := allocation.ExpectedAllocationRate
+	expectedAllocation := allocation.ExpectedAllocatedAmountHKD
+	financingCostPct := estimatedFinancingCostPct(candidate, config)
+	allocationCostPct := estimatedAllocationCostPct(candidate, config)
+	fixedFeeHKD := fixedApplicationFeeHKD(config)
+	cashRequired := cashRequiredForApplicationHKD(applicationAmount, config)
+
+	expectedGrossHKD := expectedAllocation * expectedReturnPct
+	financingCostHKD := applicationAmount * financingCostPct
+	allocationCostHKD := expectedAllocation * allocationCostPct
+	tailRiskCostHKD := applicationAmount * config.TailRiskPenalty * lossProbability * math.Max(0, -expectedReturnPct)
+	expectedNetHKD := expectedGrossHKD - financingCostHKD - allocationCostHKD - fixedFeeHKD - tailRiskCostHKD
+	expectedNetPct := 0.0
+	if applicationAmount > 0 {
+		expectedNetPct = expectedNetHKD / applicationAmount
+	}
+	expectedCashROI := 0.0
+	if cashRequired > 0 {
+		expectedCashROI = expectedNetHKD / cashRequired
+	}
+
+	score := expectedCashROI
+	if candidate.DaysLocked > 0 {
+		score = expectedCashROI * 365 / float64(candidate.DaysLocked)
+	}
+	if applicationAmount < lotAmount {
+		score = -1
+	}
+
+	return scoreBreakdown{
+		ApplicationAmountHKD:  applicationAmount,
+		CashRequiredHKD:       cashRequired,
+		ExecutionMode:         executionMode,
+		ExpectedAllocationHKD: expectedAllocation,
+		ExpectedAllocatedLots: allocation.ExpectedAllocatedLots,
+		ExpectedGrossHKD:      roundHKD(expectedGrossHKD),
+		FinancingCostHKD:      roundHKD(financingCostHKD),
+		AllocationCostHKD:     roundHKD(allocationCostHKD),
+		FixedFeeHKD:           roundHKD(fixedFeeHKD),
+		TailRiskCostHKD:       roundHKD(tailRiskCostHKD),
+		ExpectedReturnPct:     expectedReturnPct,
+		AllocationRate:        allocationRate,
+		BaseAllocationRate:    allocation.BaseAllocationRate,
+		OneLotAnchoredRate:    allocation.OneLotAnchoredRate,
+		FinalAllocationRate:   allocation.FinalAllocationRate,
+		AllocationSource:      allocation.AllocationSource,
+		AllocationConfidence:  allocation.AllocationConfidence,
+		AllocationReason:      allocation.AllocationReason,
+		LossProbability:       lossProbability,
+		ExpectedNetHKD:        roundHKD(expectedNetHKD),
+		ExpectedNetPct:        expectedNetPct,
+		ExpectedCashROI:       expectedCashROI,
+		Score:                 score,
+		CostPct:               equivalentFeePct(financingCostHKD+allocationCostHKD+fixedFeeHKD+tailRiskCostHKD, applicationAmount),
+		VariableCostPct:       equivalentFeePct(financingCostHKD+allocationCostHKD, applicationAmount),
+		ReturnScore:           returnScore,
+		DemandScore:           demand,
+		QualityScore:          quality,
+		MarketScore:           market,
+		Leverage:              financingLeverage(config),
+	}
+}
+
+func betterExecution(candidate, incumbent scoreBreakdown) bool {
+	if candidate.ApplicationAmountHKD <= 0 {
+		return false
+	}
+	if incumbent.ApplicationAmountHKD <= 0 {
+		return true
+	}
+	if candidate.ExpectedCashROI != incumbent.ExpectedCashROI {
+		return candidate.ExpectedCashROI > incumbent.ExpectedCashROI
+	}
+	if candidate.ExpectedNetHKD != incumbent.ExpectedNetHKD {
+		return candidate.ExpectedNetHKD > incumbent.ExpectedNetHKD
+	}
+	return candidate.ApplicationAmountHKD > incumbent.ApplicationAmountHKD
+}
+
+func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, config ModelConfig) SubscriptionIntent {
+	action := ActionSkip
+	reason := "invalid_lot_or_cash"
+	if breakdown.ApplicationAmountHKD <= 0 {
+		reason = "invalid_lot_or_cash"
+	} else if config.ApplicationPolicy == ApplicationPolicyAll {
+		action = ActionSubscribe
+		reason = "all_subscription_policy"
+	} else if breakdown.ExpectedCashROI >= config.MinExpectedNetPct && breakdown.LossProbability <= config.MaxLossProbability {
+		action = ActionSubscribe
+		reason = "positive_expected_value"
+	} else if breakdown.LossProbability > config.MaxLossProbability {
+		reason = "tail_risk_above_threshold"
+	} else {
+		reason = "expected_value_below_threshold"
+	}
+
+	return SubscriptionIntent{
+		Action:                action,
+		StockCode:             candidate.StockCode,
+		ApplicationAmountHKD:  roundHKD(breakdown.ApplicationAmountHKD),
+		CashRequiredHKD:       roundHKD(breakdown.CashRequiredHKD),
+		ExecutionMode:         breakdown.ExecutionMode,
+		ExpectedAllocationHKD: roundHKD(breakdown.ExpectedAllocationHKD),
+		ExpectedAllocatedLots: breakdown.ExpectedAllocatedLots,
+		ExpectedGrossHKD:      breakdown.ExpectedGrossHKD,
+		FinancingCostHKD:      breakdown.FinancingCostHKD,
+		AllocationCostHKD:     breakdown.AllocationCostHKD,
+		FixedFeeHKD:           breakdown.FixedFeeHKD,
+		TailRiskCostHKD:       breakdown.TailRiskCostHKD,
+		ExpectedNetHKD:        breakdown.ExpectedNetHKD,
+		ExpectedNetPct:        breakdown.ExpectedNetPct,
+		ExpectedCashROI:       breakdown.ExpectedCashROI,
+		ExpectedReturnPct:     breakdown.ExpectedReturnPct,
+		AllocationRate:        breakdown.AllocationRate,
+		BaseAllocationRate:    breakdown.BaseAllocationRate,
+		OneLotAnchoredRate:    breakdown.OneLotAnchoredRate,
+		FinalAllocationRate:   breakdown.FinalAllocationRate,
+		AllocationSource:      breakdown.AllocationSource,
+		AllocationConfidence:  breakdown.AllocationConfidence,
+		AllocationReason:      breakdown.AllocationReason,
+		LossProbability:       breakdown.LossProbability,
+		Score:                 breakdown.Score,
+		Reason:                reason,
+		Metadata: map[string]any{
+			"stage":                   candidate.Stage,
+			"cost_pct":                breakdown.CostPct,
+			"variable_cost_pct":       breakdown.VariableCostPct,
+			"return_score":            breakdown.ReturnScore,
+			"demand_score":            breakdown.DemandScore,
+			"quality_score":           breakdown.QualityScore,
+			"market_score":            breakdown.MarketScore,
+			"fixed_fee_hkd":           breakdown.FixedFeeHKD,
+			"expected_gross_hkd":      breakdown.ExpectedGrossHKD,
+			"expected_allocated_lots": breakdown.ExpectedAllocatedLots,
+			"financing_cost_hkd":      breakdown.FinancingCostHKD,
+			"allocation_cost_hkd":     breakdown.AllocationCostHKD,
+			"tail_risk_cost_hkd":      breakdown.TailRiskCostHKD,
+			"base_allocation_rate":    breakdown.BaseAllocationRate,
+			"one_lot_anchored_rate":   breakdown.OneLotAnchoredRate,
+			"final_allocation_rate":   breakdown.FinalAllocationRate,
+			"allocation_source":       breakdown.AllocationSource,
+			"allocation_confidence":   breakdown.AllocationConfidence,
+			"allocation_reason":       breakdown.AllocationReason,
+			"leverage":                breakdown.Leverage,
+			"cash_required_hkd":       roundHKD(breakdown.CashRequiredHKD),
+			"execution_mode":          breakdown.ExecutionMode,
+			"expected_cash_roi":       breakdown.ExpectedCashROI,
+			"model_kind":              config.ModelKind,
+			"application_policy":      config.ApplicationPolicy,
+			"offer_price_hkd":         candidate.OfferPriceHKD,
+			"board_lot_size":          candidate.BoardLotSize,
+			"application_lots":        applicationLots(candidate, breakdown.ApplicationAmountHKD),
+			"has_lot_tiers":           len(candidate.ApplicationLotTiers) > 0,
+		},
+	}
+}
+
+func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, quality, market, valuation float64) (float64, float64) {
+	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) == len(ridgeV1ReturnFeatureNames) {
+		prediction := dot(config.ReturnCoefficients, ridgeV1ReturnFeatures(candidate))
+		if candidate.Stage == StageGreyMarket && candidate.GreyMarketReturn != 0 {
+			prediction = 0.45*prediction + 0.55*candidate.GreyMarketReturn
+		}
+		return prediction, quant.ClipFloat64(prediction, -1.5, 2.5)
+	}
+
+	returnScore := config.ReturnIntercept +
+		config.DemandWeight*demand +
+		config.QualityWeight*quality +
+		config.MarketWeight*market +
+		config.ValuationWeight*valuation
+	if candidate.Stage == StageGreyMarket && candidate.GreyMarketReturn != 0 {
+		returnScore = 0.45*returnScore + 0.55*quant.ClipFloat64(candidate.GreyMarketReturn/0.35, -1.5, 1.5)
+	}
+	return returnScore, math.Tanh(returnScore) * config.ReturnScalePct
+}
+
+func lossProbability(candidate CandidateSnapshot, config ModelConfig, returnScore, expectedReturnPct float64) float64 {
+	if config.ModelKind == ModelKindRidgeV1 && len(config.LossCoefficients) == len(ridgeV1LossFeatureNames) {
+		return logistic(dot(config.LossCoefficients, ridgeV1LossFeatures(candidate, expectedReturnPct)))
+	}
+	return logistic(config.LossIntercept + config.LossReturnWeight*returnScore + config.LossBreakRateWeight*quant.ClipFloat64(candidate.RecentIPOBreakRate, 0, 1))
+}
+
+func demandScore(candidate CandidateSnapshot) float64 {
+	margin := scaledMultiple(candidate.MarginSubscriptionMultiple, 150)
+	public := scaledMultiple(candidate.PublicSubscriptionMultiple, 250)
+	international := scaledMultiple(candidate.InternationalSubscriptionMultiple, 30)
+	grey := quant.ClipFloat64(candidate.GreyMarketReturn/0.25, -1.5, 1.5)
+
+	score := 0.45*margin + 0.35*public + 0.20*international
+	if candidate.Stage == StageGreyMarket {
+		score = 0.65*score + 0.35*grey
+	}
+	return quant.ClipFloat64(score, -1.5, 1.5)
+}
+
+func qualityScore(candidate CandidateSnapshot) float64 {
+	growth := quant.ClipFloat64(candidate.RevenueGrowth/0.80, -1, 1.5)
+	grossMargin := quant.ClipFloat64((candidate.GrossMargin-0.30)/0.35, -1, 1)
+	netMargin := quant.ClipFloat64(candidate.NetMargin/0.25, -1, 1)
+	cashFlow := quant.ClipFloat64(candidate.OperatingCashFlowMargin/0.25, -1, 1)
+	sponsor := quant.ClipFloat64(candidate.SponsorScore*2-1, -1, 1)
+	underwriter := quant.ClipFloat64(candidate.UnderwriterScore*2-1, -1, 1)
+	cornerstone := quant.ClipFloat64((candidate.CornerstonePct-0.20)/0.35, -0.5, 1)
+	oldSharePenalty := quant.ClipFloat64(candidate.OldSharePct/0.35, 0, 1)
+
+	return quant.ClipFloat64(
+		0.20*growth+
+			0.15*grossMargin+
+			0.15*netMargin+
+			0.15*cashFlow+
+			0.15*sponsor+
+			0.10*underwriter+
+			0.10*cornerstone-
+			0.15*oldSharePenalty,
+		-1.5,
+		1.5,
+	)
+}
+
+func marketScore(candidate CandidateSnapshot) float64 {
+	momentum := 0.25*candidate.HSI20DLogReturn + 0.35*candidate.HSTECH20DLogReturn + 0.40*candidate.Sector20DLogReturn
+	momentumScore := quant.ClipFloat64(momentum/0.12, -1.5, 1.5)
+	recentReturn := quant.ClipFloat64(candidate.RecentIPOAvgReturn/0.20, -1.5, 1.5)
+	winRate := quant.ClipFloat64(candidate.RecentIPOWinRate*2-1, -1, 1)
+	breakRatePenalty := quant.ClipFloat64(candidate.RecentIPOBreakRate, 0, 1)
+	volPenalty := quant.ClipFloat64(candidate.MarketVolatility21D/0.035, 0, 1.5)
+	recentMomentum := quant.ClipFloat64(candidate.RecentIPOMomentum/0.15, -1.5, 1.5)
+	recentIPOVolPenalty := quant.ClipFloat64(candidate.RecentIPOReturnVolatility/0.30, 0, 1.5)
+	calendarScore := quant.ClipFloat64((candidate.RecentIPOCount30D-2)/8, -0.5, 1)
+
+	return quant.ClipFloat64(
+		0.30*momentumScore+
+			0.25*recentReturn+
+			0.15*winRate+
+			0.10*recentMomentum+
+			0.05*calendarScore-
+			0.25*breakRatePenalty-
+			0.10*volPenalty-
+			0.10*recentIPOVolPenalty,
+		-1.5,
+		1.5,
+	)
+}
+
+func valuationScore(candidate CandidateSnapshot) float64 {
+	psScore := 0.0
+	if candidate.PriceToSales > 0 {
+		psScore = -quant.ClipFloat64(math.Log1p(candidate.PriceToSales)/math.Log1p(30), 0, 1)
+	}
+	peScore := 0.0
+	if candidate.PriceToEarnings > 0 {
+		peScore = -quant.ClipFloat64(math.Log1p(candidate.PriceToEarnings)/math.Log1p(80), 0, 1)
+	}
+	sizeScore := 0.0
+	if candidate.MarketCapHKD > 0 {
+		sizeScore = quant.ClipFloat64(math.Log1p(candidate.MarketCapHKD/1_000_000_000)/math.Log1p(80), 0, 1)
+	}
+	offerRatio := candidate.OfferToMarketCapPct
+	if offerRatio <= 0 && candidate.OfferSizeHKD > 0 && candidate.MarketCapHKD > 0 {
+		offerRatio = candidate.OfferSizeHKD / candidate.MarketCapHKD
+	}
+	offerOverhangPenalty := quant.ClipFloat64((offerRatio-0.10)/0.25, -0.5, 1)
+	return quant.ClipFloat64(0.35*psScore+0.25*peScore+0.25*sizeScore-0.15*offerOverhangPenalty, -1, 1)
+}
+
+func estimateAllocationRate(candidate CandidateSnapshot, applicationAmountHKD float64) float64 {
+	return EstimateAllocation(allocationInputFromCandidate(candidate, applicationAmountHKD)).ExpectedAllocationRate
+}
+
+func applicationAmountHKD(candidate CandidateSnapshot, availableCashHKD float64, config ModelConfig) float64 {
+	return applicationAmountFromCashReserveHKD(candidate, availableCashHKD*config.MaxCashPctPerIPO, config)
+}
+
+func applicationAmountFromCashReserveHKD(candidate CandidateSnapshot, cashReserveHKD float64, config ModelConfig) float64 {
+	lotAmount := boardLotAmount(candidate)
+	if lotAmount <= 0 || cashReserveHKD <= 0 {
+		return 0
+	}
+
+	leverage := financingLeverage(config)
+	fixedFee := fixedApplicationFeeHKD(config)
+	if cashReserveHKD <= fixedFee {
+		return 0
+	}
+
+	capAmount := (cashReserveHKD - fixedFee) * leverage
+	if config.MaxApplicationHKD > 0 {
+		capAmount = math.Min(capAmount, config.MaxApplicationHKD)
+	}
+	maxLotsByCash := int(capAmount / lotAmount)
+	maxLots := maxLotsByCash
+	if config.MaxApplicationLots > 0 {
+		maxLots = minInt(maxLotsByCash, config.MaxApplicationLots)
+	}
+	if maxLots < config.MinApplicationLots {
+		return 0
+	}
+	if len(candidate.ApplicationLotTiers) > 0 {
+		return applicationAmountFromLotTier(candidate, maxLots, config)
+	}
+	return float64(maxLots) * lotAmount
+}
+
+func boardLotAmount(candidate CandidateSnapshot) float64 {
+	if candidate.OfferPriceHKD <= 0 || candidate.BoardLotSize <= 0 {
+		return 0
+	}
+	return candidate.OfferPriceHKD * float64(candidate.BoardLotSize)
+}
+
+func applicationAmountFromLotTier(candidate CandidateSnapshot, maxLots int, config ModelConfig) float64 {
+	lotAmount := boardLotAmount(candidate)
+	if lotAmount <= 0 || maxLots < config.MinApplicationLots {
+		return 0
+	}
+
+	selectedLots := 0
+	for _, lots := range candidate.ApplicationLotTiers {
+		if lots < config.MinApplicationLots || lots > maxLots {
+			continue
+		}
+		if config.MaxApplicationLots > 0 && lots > config.MaxApplicationLots {
+			continue
+		}
+		if lots > selectedLots {
+			selectedLots = lots
+		}
+	}
+	if selectedLots == 0 {
+		return 0
+	}
+	return float64(selectedLots) * lotAmount
+}
+
+func applicationLots(candidate CandidateSnapshot, applicationAmountHKD float64) int {
+	lotAmount := boardLotAmount(candidate)
+	if lotAmount <= 0 || applicationAmountHKD <= 0 {
+		return 0
+	}
+	return int(math.Round(applicationAmountHKD / lotAmount))
+}
+
+func EstimatedCostPct(candidate CandidateSnapshot, params Params) float64 {
+	return estimatedCostPct(candidate, clampConfig(params.Config))
+}
+
+func EstimatedCostPctForExecution(candidate CandidateSnapshot, params Params, executionMode string) float64 {
+	return estimatedCostPct(candidate, executionConfig(clampConfig(params.Config), executionMode))
+}
+
+func estimatedCostPct(candidate CandidateSnapshot, config ModelConfig) float64 {
+	return estimatedFinancingCostPct(candidate, config) + estimatedAllocationCostPct(candidate, config)
+}
+
+func EstimatedCostHKDForExecution(candidate CandidateSnapshot, applicationAmountHKD, allocationRate float64, params Params, executionMode string) float64 {
+	return estimatedCostHKD(candidate, applicationAmountHKD, allocationRate, executionConfig(clampConfig(params.Config), executionMode))
+}
+
+func estimatedCostHKD(candidate CandidateSnapshot, applicationAmountHKD, allocationRate float64, config ModelConfig) float64 {
+	if applicationAmountHKD <= 0 {
+		return 0
+	}
+	allocationRate = quant.ClipFloat64(allocationRate, 0, 1)
+	allocatedHKD := applicationAmountHKD * allocationRate
+	return applicationAmountHKD*estimatedFinancingCostPct(candidate, config) +
+		allocatedHKD*estimatedAllocationCostPct(candidate, config) +
+		fixedApplicationFeeHKD(config)
+}
+
+func estimatedFinancingCostPct(_ CandidateSnapshot, _ ModelConfig) float64 {
+	return 0
+}
+
+func estimatedAllocationCostPct(candidate CandidateSnapshot, config ModelConfig) float64 {
+	return math.Max(0, candidate.FeePct) + math.Max(0, candidate.FXCostPct) + config.LiquidityPenaltyPct
+}
+
+func FixedApplicationFeeHKD(params Params) float64 {
+	return fixedApplicationFeeHKD(clampConfig(params.Config))
+}
+
+func FixedApplicationFeeHKDForExecution(params Params, executionMode string) float64 {
+	return fixedApplicationFeeHKD(executionConfig(clampConfig(params.Config), executionMode))
+}
+
+func CashRequiredForApplicationHKD(applicationAmountHKD float64, params Params) float64 {
+	return cashRequiredForApplicationHKD(applicationAmountHKD, clampConfig(params.Config))
+}
+
+func CashRequiredForIntentHKD(intent SubscriptionIntent, params Params) float64 {
+	return cashRequiredForIntentHKD(intent, clampConfig(params.Config))
+}
+
+func cashRequiredForIntentHKD(intent SubscriptionIntent, config ModelConfig) float64 {
+	if intent.CashRequiredHKD > 0 {
+		return intent.CashRequiredHKD
+	}
+	return cashRequiredForApplicationHKD(intent.ApplicationAmountHKD, executionConfig(config, intent.ExecutionMode))
+}
+
+func executionConfig(config ModelConfig, executionMode string) ModelConfig {
+	if executionMode == ExecutionModeCash || financingLeverage(config) <= 1 {
+		return cashExecutionConfig(config)
+	}
+	return config
+}
+
+func cashExecutionConfig(config ModelConfig) ModelConfig {
+	config.FinancingLeverage = 1
+	config.FixedApplicationFee = 0
+	return config
+}
+
+func financingLeverage(config ModelConfig) float64 {
+	if config.FinancingLeverage <= 0 {
+		return DefaultParams().Config.FinancingLeverage
+	}
+	return math.Max(1, config.FinancingLeverage)
+}
+
+func fixedApplicationFeeHKD(config ModelConfig) float64 {
+	if financingLeverage(config) <= 1 {
+		return 0
+	}
+	return math.Max(0, config.FixedApplicationFee)
+}
+
+func cashRequiredForApplicationHKD(applicationAmountHKD float64, config ModelConfig) float64 {
+	if applicationAmountHKD <= 0 {
+		return 0
+	}
+	return applicationAmountHKD/financingLeverage(config) + fixedApplicationFeeHKD(config)
+}
+
+func equivalentFeePct(fee, applicationAmount float64) float64 {
+	if fee <= 0 || applicationAmount <= 0 {
+		return 0
+	}
+	return fee / applicationAmount
+}
+
+func scaledMultiple(v, reference float64) float64 {
+	if v <= 0 || reference <= 0 {
+		return 0
+	}
+	return quant.ClipFloat64(math.Log1p(v)/math.Log1p(reference), 0, 1.5)
+}
+
+func logistic(v float64) float64 {
+	return 1 / (1 + math.Exp(-v))
+}
+
+func roundHKD(v float64) float64 {
+	return math.Round(v*100) / 100
+}
+
+func maxInt(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
