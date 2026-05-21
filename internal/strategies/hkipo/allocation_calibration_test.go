@@ -25,6 +25,75 @@ func TestAllocationCalibrationDemandBuckets(t *testing.T) {
 	}
 }
 
+func TestAllocationApplicationGroupBoundary(t *testing.T) {
+	if got := allocationApplicationGroup(5_000_000); got != allocationApplicationGroupA {
+		t.Fatalf("expected 5,000,000 to remain group A, got %s", got)
+	}
+	if got := allocationApplicationGroup(5_000_000.01); got != allocationApplicationGroupB {
+		t.Fatalf("expected amount above 5,000,000 to become group B, got %s", got)
+	}
+}
+
+func TestEffectiveBHeadUsesValidLadderOnly(t *testing.T) {
+	tiers := []int{1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000, 2000}
+	got := effectiveBHeadLots(tiers, 50, 100)
+	if got != 2000 {
+		t.Fatalf("expected effective B head from valid ladder to be 2000, got %d", got)
+	}
+	if got == 1001 {
+		t.Fatalf("effective B head must not synthesize a 1001-lot tier")
+	}
+}
+
+func TestAllocationRegimePublicFinalPctFallbacks(t *testing.T) {
+	old := allocationPublicFinalPct(AllocationInput{
+		PublicSubscriptionMultiple: 100,
+		ListingDate:                time.Date(2025, 8, 3, 0, 0, 0, 0, time.UTC),
+	}, allocationRegimeOldPN18)
+	if math.Abs(old-0.50) > 1e-9 {
+		t.Fatalf("expected old PN18 100x final public pct 50%%, got %.6f", old)
+	}
+
+	mechanismA := allocationPublicFinalPct(AllocationInput{
+		PublicSubscriptionMultiple: 100,
+		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
+		Mechanism:                  allocationMechanismA,
+	}, allocationRegimeMechanismA)
+	if math.Abs(mechanismA-0.35) > 1e-9 {
+		t.Fatalf("expected mechanism A 100x final public pct 35%%, got %.6f", mechanismA)
+	}
+
+	mechanismB := allocationPublicFinalPct(AllocationInput{
+		PublicSubscriptionMultiple: 100,
+		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
+		Mechanism:                  allocationMechanismB,
+	}, allocationRegimeMechanismB)
+	if math.Abs(mechanismB-0.10) > 1e-9 {
+		t.Fatalf("expected mechanism B 100x final public pct 10%%, got %.6f", mechanismB)
+	}
+}
+
+func TestBGroupFallbackUsesHotnessMultiplierAndHaircut(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                6000,
+		AppliedAmountHKD:           6_000_000,
+		PublicSubscriptionMultiple: 200,
+		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
+		Mechanism:                  allocationMechanismA,
+	}
+	result := EstimateAllocation(input)
+	want := 0.35 / (200 * 1.3) * 0.9
+	if result.AllocationGroup != allocationApplicationGroupB {
+		t.Fatalf("expected group B, got %+v", result)
+	}
+	if math.Abs(result.ExpectedAllocationRate-want) > 1e-9 {
+		t.Fatalf("expected B fallback %.9f, got %+v", want, result)
+	}
+}
+
 func TestAllocationShrinkageWeights(t *testing.T) {
 	cases := []struct {
 		count int
@@ -96,8 +165,9 @@ func TestEstimateAllocationFallbackMatchesRule(t *testing.T) {
 		AppliedAmountHKD:           1_000_000,
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
+		ListingDate:                time.Date(2025, 8, 3, 0, 0, 0, 0, time.UTC),
 	})
-	want := 0.10 * 3.5 / 200
+	want := 0.50 / 200
 	if math.Abs(result.ExpectedAllocationRate-want) > 1e-9 {
 		t.Fatalf("expected rule fallback %.6f, got %+v", want, result)
 	}
@@ -118,10 +188,51 @@ func TestEstimateAllocationUsesHistoryCalibration(t *testing.T) {
 	if math.Abs(result.ExpectedAllocationRate-want) > 1e-9 {
 		t.Fatalf("expected calibrated final %.6f, got %+v", want, result)
 	}
-	for _, token := range []string{"bucket=", "sample_count=3", "rule_rate=", "empirical_rate=", "final_rate="} {
+	for _, token := range []string{"source=", "confidence=", "bucket=", "sample_count=3", "rule_rate=", "empirical_rate=", "final_rate="} {
 		if !strings.Contains(result.AllocationReason, token) {
 			t.Fatalf("expected reason to contain %q, got %s", token, result.AllocationReason)
 		}
+	}
+}
+
+func TestAllocationReasonContainsStandardFields(t *testing.T) {
+	result := EstimateAllocation(AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              50,
+		LotSize:                    100,
+		AppliedLots:                2000,
+		AppliedAmountHKD:           10_000_000,
+		ApplicationLotTiers:        []int{1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000, 2000},
+		PublicSubscriptionMultiple: 200,
+		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
+		Mechanism:                  allocationMechanismA,
+	})
+	if result.AllocationGroup != allocationApplicationGroupB {
+		t.Fatalf("expected B group, got %+v", result)
+	}
+	wantTokens := []string{
+		"source=rule_fallback",
+		"confidence=low",
+		"group=B",
+		"regime=mechanism_a",
+		"public_final_pct=0.350000",
+		"application_lots=2000",
+		"application_amount_hkd=10000000.00",
+		"effective_b_head_lots=2000",
+		"effective_b_head_amount_hkd=10000000.00",
+		"bucket=extreme_demand:large_application",
+		"sample_count=0",
+		"rule_rate=",
+		"empirical_rate=0.000000",
+		"final_rate=",
+	}
+	for _, token := range wantTokens {
+		if !strings.Contains(result.AllocationReason, token) {
+			t.Fatalf("expected reason to contain %q, got %s", token, result.AllocationReason)
+		}
+	}
+	if strings.Contains(result.AllocationReason, "1001") {
+		t.Fatalf("reason must not synthesize 1001 lots: %s", result.AllocationReason)
 	}
 }
 
@@ -152,6 +263,39 @@ func TestOneLotAnchorSamplesDoNotCalibrateMultiLotApplications(t *testing.T) {
 	}
 	if result.CalibrationSampleCount != 0 {
 		t.Fatalf("expected no calibration samples for multi-lot target, got %+v", result)
+	}
+}
+
+func TestOneLotAnchorDoesNotAffectMediumOrBGroupApplications(t *testing.T) {
+	medium := EstimateAllocation(AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		OneLotSuccessRate:          0.95,
+	})
+	if medium.OneLotAnchoredRate != 0 {
+		t.Fatalf("expected medium application to ignore one-lot anchor, got %+v", medium)
+	}
+
+	large := EstimateAllocation(AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                6000,
+		AppliedAmountHKD:           6_000_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		OneLotSuccessRate:          0.95,
+	})
+	if large.AllocationGroup != allocationApplicationGroupB {
+		t.Fatalf("expected B group, got %+v", large)
+	}
+	if large.OneLotAnchoredRate != 0 {
+		t.Fatalf("expected B group to ignore one-lot anchor, got %+v", large)
 	}
 }
 
