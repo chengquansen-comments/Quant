@@ -123,6 +123,7 @@ type LadderEvaluation struct {
 	CashRequiredHKD            float64 `json:"cash_required_hkd"`
 	ExpectedAllocationRate     float64 `json:"expected_allocation_rate"`
 	ExpectedAllocatedAmountHKD float64 `json:"expected_allocated_amount_hkd"`
+	ExpectedAllocatedLots      float64 `json:"expected_allocated_lots"`
 	PredictedFirstDayReturn    float64 `json:"predicted_first_day_return"`
 	LossProbability            float64 `json:"loss_probability"`
 	GrossProfitHKD             float64 `json:"gross_profit_hkd"`

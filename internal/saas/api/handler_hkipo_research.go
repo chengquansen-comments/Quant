@@ -268,6 +268,7 @@ type hkipoLiveLadderEvaluationView struct {
 	CashRequiredHKD            float64 `json:"cash_required_hkd"`
 	ExpectedAllocationRate     float64 `json:"expected_allocation_rate"`
 	ExpectedAllocatedAmountHKD float64 `json:"expected_allocated_amount_hkd"`
+	ExpectedAllocatedLots      float64 `json:"expected_allocated_lots"`
 	PredictedFirstDayReturn    float64 `json:"predicted_first_day_return"`
 	LossProbability            float64 `json:"loss_probability"`
 	GrossProfitHKD             float64 `json:"gross_profit_hkd"`
@@ -1086,6 +1087,7 @@ func liveLadderEvaluationViews(evaluations []hkipo.LadderEvaluation) []hkipoLive
 			CashRequiredHKD:            evaluation.CashRequiredHKD,
 			ExpectedAllocationRate:     evaluation.ExpectedAllocationRate,
 			ExpectedAllocatedAmountHKD: evaluation.ExpectedAllocatedAmountHKD,
+			ExpectedAllocatedLots:      evaluation.ExpectedAllocatedLots,
 			PredictedFirstDayReturn:    evaluation.PredictedFirstDayReturn,
 			LossProbability:            evaluation.LossProbability,
 			GrossProfitHKD:             evaluation.GrossProfitHKD,
@@ -1259,6 +1261,10 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 	if row.ListingMS > 0 {
 		listingDate = time.UnixMilli(row.ListingMS).UTC()
 	}
+	allocationMechanism := ""
+	if !listingDate.IsZero() && !listingDate.Before(time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC)) {
+		allocationMechanism = "A"
+	}
 	return hkipo.CandidateSnapshot{
 		StockCode: row.StockCode,
 		Name:      row.Name,
@@ -1310,6 +1316,7 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 		FXCostPct:    row.FXCostPct,
 
 		AllocationCalibrationListingDate: listingDate,
+		AllocationMechanism:              allocationMechanism,
 	}
 }
 

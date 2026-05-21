@@ -53,6 +53,14 @@ func TestAllocationRegimePublicFinalPctFallbacks(t *testing.T) {
 	if math.Abs(old-0.50) > 1e-9 {
 		t.Fatalf("expected old PN18 100x final public pct 50%%, got %.6f", old)
 	}
+	oldLow := allocationPublicFinalPct(AllocationInput{
+		PublicSubscriptionMultiple: 10,
+		ListingDate:                time.Date(2025, 8, 3, 0, 0, 0, 0, time.UTC),
+		PublicOfferRatio:           0.20,
+	}, allocationRegimeOldPN18)
+	if math.Abs(oldLow-0.10) > 1e-9 {
+		t.Fatalf("expected old PN18 low demand fallback final public pct 10%%, got %.6f", oldLow)
+	}
 
 	mechanismA := allocationPublicFinalPct(AllocationInput{
 		PublicSubscriptionMultiple: 100,
@@ -62,6 +70,15 @@ func TestAllocationRegimePublicFinalPctFallbacks(t *testing.T) {
 	if math.Abs(mechanismA-0.35) > 1e-9 {
 		t.Fatalf("expected mechanism A 100x final public pct 35%%, got %.6f", mechanismA)
 	}
+	mechanismALow := allocationPublicFinalPct(AllocationInput{
+		PublicSubscriptionMultiple: 10,
+		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
+		Mechanism:                  allocationMechanismA,
+		PublicOfferRatio:           0.10,
+	}, allocationRegimeMechanismA)
+	if math.Abs(mechanismALow-0.05) > 1e-9 {
+		t.Fatalf("expected mechanism A low demand fallback final public pct 5%%, got %.6f", mechanismALow)
+	}
 
 	mechanismB := allocationPublicFinalPct(AllocationInput{
 		PublicSubscriptionMultiple: 100,
@@ -70,6 +87,16 @@ func TestAllocationRegimePublicFinalPctFallbacks(t *testing.T) {
 	}, allocationRegimeMechanismB)
 	if math.Abs(mechanismB-0.10) > 1e-9 {
 		t.Fatalf("expected mechanism B 100x final public pct 10%%, got %.6f", mechanismB)
+	}
+
+	defaultMechanism := allocationRegime(time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC), "", false)
+	if defaultMechanism != allocationRegimeMechanismA {
+		t.Fatalf("expected post-cutover empty mechanism to default to mechanism A, got %s", defaultMechanism)
+	}
+
+	specialist := allocationRegime(time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), allocationMechanismB, true)
+	if specialist != allocationRegimeSpecialist18C {
+		t.Fatalf("expected 18C flag to override mechanism, got %s", specialist)
 	}
 }
 

@@ -45,6 +45,8 @@ export type HKIPOCandidateSnapshot = {
   financing_apr?: number
   fee_pct?: number
   fx_cost_pct?: number
+  allocation_mechanism?: string
+  is_specialist_18c?: boolean
 }
 
 export type HKIPOEventPayload = {
@@ -336,6 +338,7 @@ export type HKIPOLiveLadderEvaluation = {
   cash_required_hkd: number
   expected_allocation_rate: number
   expected_allocated_amount_hkd: number
+  expected_allocated_lots: number
   predicted_first_day_return: number
   loss_probability: number
   gross_profit_hkd: number

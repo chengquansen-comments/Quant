@@ -226,7 +226,7 @@ func allocationPublicFinalPctFallback(regime string, publicSubscriptionMultiple,
 		case publicSubscriptionMultiple >= 15:
 			return 0.15
 		default:
-			return publicOfferRatio
+			return 0.05
 		}
 	case allocationRegimeSpecialist18C:
 		return publicOfferRatio
@@ -239,7 +239,7 @@ func allocationPublicFinalPctFallback(regime string, publicSubscriptionMultiple,
 		case publicSubscriptionMultiple >= 15:
 			return 0.30
 		default:
-			return publicOfferRatio
+			return 0.10
 		}
 	}
 }

@@ -417,6 +417,11 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
       <div className="mt-3 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-slate-500">
         {allocationCalibrationText(leg)}
       </div>
+      {leg.allocation_reason ? (
+        <div className="mt-2 rounded-lg border border-white/8 bg-black/15 px-3 py-2 font-mono text-xs leading-relaxed text-slate-400">
+          {leg.allocation_reason}
+        </div>
+      ) : null}
 
       <details className="mt-4 rounded-lg border border-white/8 bg-black/15">
         <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-200">展开阶梯明细</summary>
@@ -432,7 +437,7 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
   }
   return (
     <div className="overflow-x-auto border-t border-white/6">
-      <table className="min-w-[1880px] table-fixed divide-y divide-white/6">
+      <table className="min-w-[1980px] table-fixed divide-y divide-white/6">
         <thead className="bg-white/[0.02]">
           <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
             <th className="px-4 py-3 font-medium">手数</th>
@@ -440,6 +445,7 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
             <th className="px-4 py-3 text-right font-medium">现金占用</th>
             <th className="px-4 py-3 text-right font-medium">预估中签率</th>
             <th className="px-4 py-3 text-right font-medium">预计中签金额</th>
+            <th className="px-4 py-3 text-right font-medium">预计获配手数</th>
             <th className="px-4 py-3 text-right font-medium">获配来源</th>
             <th className="px-4 py-3 text-right font-medium">样本</th>
             <th className="px-4 py-3 text-right font-medium">规则</th>
@@ -460,6 +466,7 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
               <td className="px-4 py-3 text-right">HK$ {formatMoney(evaluation.cash_required_hkd)}</td>
               <td className="px-4 py-3 text-right">{formatPercent(evaluation.expected_allocation_rate)}</td>
               <td className="px-4 py-3 text-right">HK$ {formatMoney(evaluation.expected_allocated_amount_hkd)}</td>
+              <td className="px-4 py-3 text-right">{formatOptionalNumber(evaluation.expected_allocated_lots)}</td>
               <td className="px-4 py-3 text-right">{allocationSourceLabel(evaluation.allocation_source)}</td>
               <td className="px-4 py-3 text-right">{evaluation.calibration_sample_count ?? 0}</td>
               <td className="px-4 py-3 text-right">{formatOptionalRate(evaluation.rule_allocation_rate)}</td>
@@ -473,7 +480,12 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
                 HK$ {formatMoney(evaluation.marginal_net_profit_hkd)}
               </td>
               <td className="px-4 py-3 text-right">{evaluation.selected_by_optimizer ? '已选' : '未选'}</td>
-              <td className="whitespace-normal px-4 py-3 leading-snug text-slate-400">{explainDecisionReason(evaluation.skip_reason)}</td>
+              <td className="whitespace-normal px-4 py-3 leading-snug text-slate-400">
+                <div>{explainDecisionReason(evaluation.skip_reason)}</div>
+                {evaluation.allocation_reason ? (
+                  <div className="mt-1 font-mono text-[11px] leading-relaxed text-slate-500">{evaluation.allocation_reason}</div>
+                ) : null}
+              </td>
             </tr>
           ))}
         </tbody>
