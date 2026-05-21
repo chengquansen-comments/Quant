@@ -316,6 +316,12 @@ export type HKIPOLivePlanLeg = {
   allocation_source?: string
   allocation_confidence?: string
   allocation_reason?: string
+  calibrated_allocation_rate?: number
+  calibration_bucket?: string
+  calibration_sample_count?: number
+  calibration_shrinkage_weight?: number
+  empirical_allocation_rate?: number
+  rule_allocation_rate?: number
   expected_day1_return_pct: number
   loss_probability: number
   expected_net_hkd: number
@@ -343,6 +349,13 @@ export type HKIPOLiveLadderEvaluation = {
   skip_reason?: string
   allocation_source?: string
   allocation_reason?: string
+  allocation_confidence?: string
+  calibrated_allocation_rate?: number
+  calibration_bucket?: string
+  calibration_sample_count?: number
+  calibration_shrinkage_weight?: number
+  empirical_allocation_rate?: number
+  rule_allocation_rate?: number
 }
 
 export type HKIPOLiveComparisonPlan = {

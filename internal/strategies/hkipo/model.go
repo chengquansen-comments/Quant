@@ -8,36 +8,42 @@ import (
 )
 
 type scoreBreakdown struct {
-	ApplicationAmountHKD  float64
-	CashRequiredHKD       float64
-	ExecutionMode         string
-	ExpectedAllocationHKD float64
-	ExpectedAllocatedLots float64
-	ExpectedGrossHKD      float64
-	FinancingCostHKD      float64
-	AllocationCostHKD     float64
-	FixedFeeHKD           float64
-	TailRiskCostHKD       float64
-	ExpectedReturnPct     float64
-	AllocationRate        float64
-	BaseAllocationRate    float64
-	OneLotAnchoredRate    float64
-	FinalAllocationRate   float64
-	AllocationSource      string
-	AllocationConfidence  string
-	AllocationReason      string
-	LossProbability       float64
-	ExpectedNetHKD        float64
-	ExpectedNetPct        float64
-	ExpectedCashROI       float64
-	Score                 float64
-	CostPct               float64
-	VariableCostPct       float64
-	ReturnScore           float64
-	DemandScore           float64
-	QualityScore          float64
-	MarketScore           float64
-	Leverage              float64
+	ApplicationAmountHKD       float64
+	CashRequiredHKD            float64
+	ExecutionMode              string
+	ExpectedAllocationHKD      float64
+	ExpectedAllocatedLots      float64
+	ExpectedGrossHKD           float64
+	FinancingCostHKD           float64
+	AllocationCostHKD          float64
+	FixedFeeHKD                float64
+	TailRiskCostHKD            float64
+	ExpectedReturnPct          float64
+	AllocationRate             float64
+	BaseAllocationRate         float64
+	OneLotAnchoredRate         float64
+	FinalAllocationRate        float64
+	AllocationSource           string
+	AllocationConfidence       string
+	AllocationReason           string
+	CalibratedAllocationRate   float64
+	CalibrationBucket          string
+	CalibrationSampleCount     int
+	CalibrationShrinkageWeight float64
+	EmpiricalAllocationRate    float64
+	RuleAllocationRate         float64
+	LossProbability            float64
+	ExpectedNetHKD             float64
+	ExpectedNetPct             float64
+	ExpectedCashROI            float64
+	Score                      float64
+	CostPct                    float64
+	VariableCostPct            float64
+	ReturnScore                float64
+	DemandScore                float64
+	QualityScore               float64
+	MarketScore                float64
+	Leverage                   float64
 }
 
 type optimizerOption struct {
@@ -431,6 +437,13 @@ func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, 
 			SkipReason:                 skipReason,
 			AllocationSource:           breakdown.AllocationSource,
 			AllocationReason:           breakdown.AllocationReason,
+			AllocationConfidence:       breakdown.AllocationConfidence,
+			CalibratedAllocationRate:   breakdown.CalibratedAllocationRate,
+			CalibrationBucket:          breakdown.CalibrationBucket,
+			CalibrationSampleCount:     breakdown.CalibrationSampleCount,
+			CalibrationShrinkageWeight: breakdown.CalibrationShrinkageWeight,
+			EmpiricalAllocationRate:    breakdown.EmpiricalAllocationRate,
+			RuleAllocationRate:         breakdown.RuleAllocationRate,
 		}
 		evaluations = append(evaluations, evaluation)
 		previousNet = breakdown.ExpectedNetHKD
@@ -598,36 +611,42 @@ func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmoun
 	}
 
 	return scoreBreakdown{
-		ApplicationAmountHKD:  applicationAmount,
-		CashRequiredHKD:       cashRequired,
-		ExecutionMode:         executionMode,
-		ExpectedAllocationHKD: expectedAllocation,
-		ExpectedAllocatedLots: allocation.ExpectedAllocatedLots,
-		ExpectedGrossHKD:      roundHKD(expectedGrossHKD),
-		FinancingCostHKD:      roundHKD(financingCostHKD),
-		AllocationCostHKD:     roundHKD(allocationCostHKD),
-		FixedFeeHKD:           roundHKD(fixedFeeHKD),
-		TailRiskCostHKD:       roundHKD(tailRiskCostHKD),
-		ExpectedReturnPct:     expectedReturnPct,
-		AllocationRate:        allocationRate,
-		BaseAllocationRate:    allocation.BaseAllocationRate,
-		OneLotAnchoredRate:    allocation.OneLotAnchoredRate,
-		FinalAllocationRate:   allocation.FinalAllocationRate,
-		AllocationSource:      allocation.AllocationSource,
-		AllocationConfidence:  allocation.AllocationConfidence,
-		AllocationReason:      allocation.AllocationReason,
-		LossProbability:       lossProbability,
-		ExpectedNetHKD:        roundHKD(expectedNetHKD),
-		ExpectedNetPct:        expectedNetPct,
-		ExpectedCashROI:       expectedCashROI,
-		Score:                 score,
-		CostPct:               equivalentFeePct(financingCostHKD+allocationCostHKD+fixedFeeHKD+tailRiskCostHKD, applicationAmount),
-		VariableCostPct:       equivalentFeePct(financingCostHKD+allocationCostHKD, applicationAmount),
-		ReturnScore:           returnScore,
-		DemandScore:           demand,
-		QualityScore:          quality,
-		MarketScore:           market,
-		Leverage:              financingLeverage(config),
+		ApplicationAmountHKD:       applicationAmount,
+		CashRequiredHKD:            cashRequired,
+		ExecutionMode:              executionMode,
+		ExpectedAllocationHKD:      expectedAllocation,
+		ExpectedAllocatedLots:      allocation.ExpectedAllocatedLots,
+		ExpectedGrossHKD:           roundHKD(expectedGrossHKD),
+		FinancingCostHKD:           roundHKD(financingCostHKD),
+		AllocationCostHKD:          roundHKD(allocationCostHKD),
+		FixedFeeHKD:                roundHKD(fixedFeeHKD),
+		TailRiskCostHKD:            roundHKD(tailRiskCostHKD),
+		ExpectedReturnPct:          expectedReturnPct,
+		AllocationRate:             allocationRate,
+		BaseAllocationRate:         allocation.BaseAllocationRate,
+		OneLotAnchoredRate:         allocation.OneLotAnchoredRate,
+		FinalAllocationRate:        allocation.FinalAllocationRate,
+		AllocationSource:           allocation.AllocationSource,
+		AllocationConfidence:       allocation.AllocationConfidence,
+		AllocationReason:           allocation.AllocationReason,
+		CalibratedAllocationRate:   allocation.CalibratedAllocationRate,
+		CalibrationBucket:          allocation.CalibrationBucket,
+		CalibrationSampleCount:     allocation.CalibrationSampleCount,
+		CalibrationShrinkageWeight: allocation.CalibrationShrinkageWeight,
+		EmpiricalAllocationRate:    allocation.EmpiricalAllocationRate,
+		RuleAllocationRate:         allocation.RuleAllocationRate,
+		LossProbability:            lossProbability,
+		ExpectedNetHKD:             roundHKD(expectedNetHKD),
+		ExpectedNetPct:             expectedNetPct,
+		ExpectedCashROI:            expectedCashROI,
+		Score:                      score,
+		CostPct:                    equivalentFeePct(financingCostHKD+allocationCostHKD+fixedFeeHKD+tailRiskCostHKD, applicationAmount),
+		VariableCostPct:            equivalentFeePct(financingCostHKD+allocationCostHKD, applicationAmount),
+		ReturnScore:                returnScore,
+		DemandScore:                demand,
+		QualityScore:               quality,
+		MarketScore:                market,
+		Leverage:                   financingLeverage(config),
 	}
 }
 
@@ -665,62 +684,74 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 	}
 
 	return SubscriptionIntent{
-		Action:                action,
-		StockCode:             candidate.StockCode,
-		ApplicationAmountHKD:  roundHKD(breakdown.ApplicationAmountHKD),
-		CashRequiredHKD:       roundHKD(breakdown.CashRequiredHKD),
-		ExecutionMode:         breakdown.ExecutionMode,
-		ExpectedAllocationHKD: roundHKD(breakdown.ExpectedAllocationHKD),
-		ExpectedAllocatedLots: breakdown.ExpectedAllocatedLots,
-		ExpectedGrossHKD:      breakdown.ExpectedGrossHKD,
-		FinancingCostHKD:      breakdown.FinancingCostHKD,
-		AllocationCostHKD:     breakdown.AllocationCostHKD,
-		FixedFeeHKD:           breakdown.FixedFeeHKD,
-		TailRiskCostHKD:       breakdown.TailRiskCostHKD,
-		ExpectedNetHKD:        breakdown.ExpectedNetHKD,
-		ExpectedNetPct:        breakdown.ExpectedNetPct,
-		ExpectedCashROI:       breakdown.ExpectedCashROI,
-		ExpectedReturnPct:     breakdown.ExpectedReturnPct,
-		AllocationRate:        breakdown.AllocationRate,
-		BaseAllocationRate:    breakdown.BaseAllocationRate,
-		OneLotAnchoredRate:    breakdown.OneLotAnchoredRate,
-		FinalAllocationRate:   breakdown.FinalAllocationRate,
-		AllocationSource:      breakdown.AllocationSource,
-		AllocationConfidence:  breakdown.AllocationConfidence,
-		AllocationReason:      breakdown.AllocationReason,
-		LossProbability:       breakdown.LossProbability,
-		Score:                 breakdown.Score,
-		Reason:                reason,
+		Action:                     action,
+		StockCode:                  candidate.StockCode,
+		ApplicationAmountHKD:       roundHKD(breakdown.ApplicationAmountHKD),
+		CashRequiredHKD:            roundHKD(breakdown.CashRequiredHKD),
+		ExecutionMode:              breakdown.ExecutionMode,
+		ExpectedAllocationHKD:      roundHKD(breakdown.ExpectedAllocationHKD),
+		ExpectedAllocatedLots:      breakdown.ExpectedAllocatedLots,
+		ExpectedGrossHKD:           breakdown.ExpectedGrossHKD,
+		FinancingCostHKD:           breakdown.FinancingCostHKD,
+		AllocationCostHKD:          breakdown.AllocationCostHKD,
+		FixedFeeHKD:                breakdown.FixedFeeHKD,
+		TailRiskCostHKD:            breakdown.TailRiskCostHKD,
+		ExpectedNetHKD:             breakdown.ExpectedNetHKD,
+		ExpectedNetPct:             breakdown.ExpectedNetPct,
+		ExpectedCashROI:            breakdown.ExpectedCashROI,
+		ExpectedReturnPct:          breakdown.ExpectedReturnPct,
+		AllocationRate:             breakdown.AllocationRate,
+		BaseAllocationRate:         breakdown.BaseAllocationRate,
+		OneLotAnchoredRate:         breakdown.OneLotAnchoredRate,
+		FinalAllocationRate:        breakdown.FinalAllocationRate,
+		AllocationSource:           breakdown.AllocationSource,
+		AllocationConfidence:       breakdown.AllocationConfidence,
+		AllocationReason:           breakdown.AllocationReason,
+		CalibratedAllocationRate:   breakdown.CalibratedAllocationRate,
+		CalibrationBucket:          breakdown.CalibrationBucket,
+		CalibrationSampleCount:     breakdown.CalibrationSampleCount,
+		CalibrationShrinkageWeight: breakdown.CalibrationShrinkageWeight,
+		EmpiricalAllocationRate:    breakdown.EmpiricalAllocationRate,
+		RuleAllocationRate:         breakdown.RuleAllocationRate,
+		LossProbability:            breakdown.LossProbability,
+		Score:                      breakdown.Score,
+		Reason:                     reason,
 		Metadata: map[string]any{
-			"stage":                   candidate.Stage,
-			"cost_pct":                breakdown.CostPct,
-			"variable_cost_pct":       breakdown.VariableCostPct,
-			"return_score":            breakdown.ReturnScore,
-			"demand_score":            breakdown.DemandScore,
-			"quality_score":           breakdown.QualityScore,
-			"market_score":            breakdown.MarketScore,
-			"fixed_fee_hkd":           breakdown.FixedFeeHKD,
-			"expected_gross_hkd":      breakdown.ExpectedGrossHKD,
-			"expected_allocated_lots": breakdown.ExpectedAllocatedLots,
-			"financing_cost_hkd":      breakdown.FinancingCostHKD,
-			"allocation_cost_hkd":     breakdown.AllocationCostHKD,
-			"tail_risk_cost_hkd":      breakdown.TailRiskCostHKD,
-			"base_allocation_rate":    breakdown.BaseAllocationRate,
-			"one_lot_anchored_rate":   breakdown.OneLotAnchoredRate,
-			"final_allocation_rate":   breakdown.FinalAllocationRate,
-			"allocation_source":       breakdown.AllocationSource,
-			"allocation_confidence":   breakdown.AllocationConfidence,
-			"allocation_reason":       breakdown.AllocationReason,
-			"leverage":                breakdown.Leverage,
-			"cash_required_hkd":       roundHKD(breakdown.CashRequiredHKD),
-			"execution_mode":          breakdown.ExecutionMode,
-			"expected_cash_roi":       breakdown.ExpectedCashROI,
-			"model_kind":              config.ModelKind,
-			"application_policy":      config.ApplicationPolicy,
-			"offer_price_hkd":         candidate.OfferPriceHKD,
-			"board_lot_size":          candidate.BoardLotSize,
-			"application_lots":        applicationLots(candidate, breakdown.ApplicationAmountHKD),
-			"has_lot_tiers":           len(candidate.ApplicationLotTiers) > 0,
+			"stage":                        candidate.Stage,
+			"cost_pct":                     breakdown.CostPct,
+			"variable_cost_pct":            breakdown.VariableCostPct,
+			"return_score":                 breakdown.ReturnScore,
+			"demand_score":                 breakdown.DemandScore,
+			"quality_score":                breakdown.QualityScore,
+			"market_score":                 breakdown.MarketScore,
+			"fixed_fee_hkd":                breakdown.FixedFeeHKD,
+			"expected_gross_hkd":           breakdown.ExpectedGrossHKD,
+			"expected_allocated_lots":      breakdown.ExpectedAllocatedLots,
+			"financing_cost_hkd":           breakdown.FinancingCostHKD,
+			"allocation_cost_hkd":          breakdown.AllocationCostHKD,
+			"tail_risk_cost_hkd":           breakdown.TailRiskCostHKD,
+			"base_allocation_rate":         breakdown.BaseAllocationRate,
+			"one_lot_anchored_rate":        breakdown.OneLotAnchoredRate,
+			"final_allocation_rate":        breakdown.FinalAllocationRate,
+			"allocation_source":            breakdown.AllocationSource,
+			"allocation_confidence":        breakdown.AllocationConfidence,
+			"allocation_reason":            breakdown.AllocationReason,
+			"calibrated_allocation_rate":   breakdown.CalibratedAllocationRate,
+			"calibration_bucket":           breakdown.CalibrationBucket,
+			"calibration_sample_count":     breakdown.CalibrationSampleCount,
+			"calibration_shrinkage_weight": breakdown.CalibrationShrinkageWeight,
+			"empirical_allocation_rate":    breakdown.EmpiricalAllocationRate,
+			"rule_allocation_rate":         breakdown.RuleAllocationRate,
+			"leverage":                     breakdown.Leverage,
+			"cash_required_hkd":            roundHKD(breakdown.CashRequiredHKD),
+			"execution_mode":               breakdown.ExecutionMode,
+			"expected_cash_roi":            breakdown.ExpectedCashROI,
+			"model_kind":                   config.ModelKind,
+			"application_policy":           config.ApplicationPolicy,
+			"offer_price_hkd":              candidate.OfferPriceHKD,
+			"board_lot_size":               candidate.BoardLotSize,
+			"application_lots":             applicationLots(candidate, breakdown.ApplicationAmountHKD),
+			"has_lot_tiers":                len(candidate.ApplicationLotTiers) > 0,
 		},
 	}
 }

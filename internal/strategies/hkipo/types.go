@@ -1,5 +1,7 @@
 package hkipo
 
+import "time"
+
 const (
 	StagePreSubscription = "pre_subscription"
 	StagePostAllocation  = "post_allocation"
@@ -71,37 +73,46 @@ type CandidateSnapshot struct {
 	FinancingAPR float64 `json:"financing_apr,omitempty"`
 	FeePct       float64 `json:"fee_pct,omitempty"`
 	FXCostPct    float64 `json:"fx_cost_pct,omitempty"`
+
+	AllocationCalibrationSamples     []AllocationCalibrationSample `json:"-"`
+	AllocationCalibrationListingDate time.Time                     `json:"-"`
 }
 
 type SubscriptionIntent struct {
-	Action                string             `json:"action"`
-	StockCode             string             `json:"stock_code"`
-	ApplicationAmountHKD  float64            `json:"application_amount_hkd,omitempty"`
-	CashRequiredHKD       float64            `json:"cash_required_hkd,omitempty"`
-	ExecutionMode         string             `json:"execution_mode,omitempty"`
-	ExpectedAllocationHKD float64            `json:"expected_allocation_hkd,omitempty"`
-	ExpectedAllocatedLots float64            `json:"expected_allocated_lots,omitempty"`
-	ExpectedGrossHKD      float64            `json:"expected_gross_hkd,omitempty"`
-	FinancingCostHKD      float64            `json:"financing_cost_hkd,omitempty"`
-	AllocationCostHKD     float64            `json:"allocation_cost_hkd,omitempty"`
-	FixedFeeHKD           float64            `json:"fixed_fee_hkd,omitempty"`
-	TailRiskCostHKD       float64            `json:"tail_risk_cost_hkd,omitempty"`
-	ExpectedNetHKD        float64            `json:"expected_net_hkd"`
-	ExpectedNetPct        float64            `json:"expected_net_pct"`
-	ExpectedCashROI       float64            `json:"expected_cash_roi"`
-	ExpectedReturnPct     float64            `json:"expected_return_pct"`
-	AllocationRate        float64            `json:"allocation_rate"`
-	BaseAllocationRate    float64            `json:"base_allocation_rate,omitempty"`
-	OneLotAnchoredRate    float64            `json:"one_lot_anchored_rate,omitempty"`
-	FinalAllocationRate   float64            `json:"final_allocation_rate,omitempty"`
-	AllocationSource      string             `json:"allocation_source,omitempty"`
-	AllocationConfidence  string             `json:"allocation_confidence,omitempty"`
-	AllocationReason      string             `json:"allocation_reason,omitempty"`
-	LossProbability       float64            `json:"loss_probability"`
-	Score                 float64            `json:"score"`
-	Reason                string             `json:"reason,omitempty"`
-	Metadata              map[string]any     `json:"metadata,omitempty"`
-	LadderEvaluations     []LadderEvaluation `json:"ladder_evaluations,omitempty"`
+	Action                     string             `json:"action"`
+	StockCode                  string             `json:"stock_code"`
+	ApplicationAmountHKD       float64            `json:"application_amount_hkd,omitempty"`
+	CashRequiredHKD            float64            `json:"cash_required_hkd,omitempty"`
+	ExecutionMode              string             `json:"execution_mode,omitempty"`
+	ExpectedAllocationHKD      float64            `json:"expected_allocation_hkd,omitempty"`
+	ExpectedAllocatedLots      float64            `json:"expected_allocated_lots,omitempty"`
+	ExpectedGrossHKD           float64            `json:"expected_gross_hkd,omitempty"`
+	FinancingCostHKD           float64            `json:"financing_cost_hkd,omitempty"`
+	AllocationCostHKD          float64            `json:"allocation_cost_hkd,omitempty"`
+	FixedFeeHKD                float64            `json:"fixed_fee_hkd,omitempty"`
+	TailRiskCostHKD            float64            `json:"tail_risk_cost_hkd,omitempty"`
+	ExpectedNetHKD             float64            `json:"expected_net_hkd"`
+	ExpectedNetPct             float64            `json:"expected_net_pct"`
+	ExpectedCashROI            float64            `json:"expected_cash_roi"`
+	ExpectedReturnPct          float64            `json:"expected_return_pct"`
+	AllocationRate             float64            `json:"allocation_rate"`
+	BaseAllocationRate         float64            `json:"base_allocation_rate,omitempty"`
+	OneLotAnchoredRate         float64            `json:"one_lot_anchored_rate,omitempty"`
+	FinalAllocationRate        float64            `json:"final_allocation_rate,omitempty"`
+	AllocationSource           string             `json:"allocation_source,omitempty"`
+	AllocationConfidence       string             `json:"allocation_confidence,omitempty"`
+	AllocationReason           string             `json:"allocation_reason,omitempty"`
+	CalibratedAllocationRate   float64            `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket          string             `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount     int                `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight float64            `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate    float64            `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate         float64            `json:"rule_allocation_rate,omitempty"`
+	LossProbability            float64            `json:"loss_probability"`
+	Score                      float64            `json:"score"`
+	Reason                     string             `json:"reason,omitempty"`
+	Metadata                   map[string]any     `json:"metadata,omitempty"`
+	LadderEvaluations          []LadderEvaluation `json:"ladder_evaluations,omitempty"`
 }
 
 type LadderEvaluation struct {
@@ -123,6 +134,13 @@ type LadderEvaluation struct {
 	SkipReason                 string  `json:"skip_reason,omitempty"`
 	AllocationSource           string  `json:"allocation_source,omitempty"`
 	AllocationReason           string  `json:"allocation_reason,omitempty"`
+	AllocationConfidence       string  `json:"allocation_confidence,omitempty"`
+	CalibratedAllocationRate   float64 `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket          string  `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount     int     `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight float64 `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate    float64 `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate         float64 `json:"rule_allocation_rate,omitempty"`
 }
 
 type Output struct {

@@ -3,22 +3,29 @@ package hkipo
 import (
 	"fmt"
 	"math"
+	"time"
 
 	"quantsaas/internal/quant"
 )
 
 type AllocationInput struct {
-	StockCode                  string  `json:"stock_code"`
-	OfferPriceHKD              float64 `json:"offer_price_hkd"`
-	LotSize                    int     `json:"lot_size"`
-	AppliedLots                int     `json:"applied_lots"`
-	AppliedAmountHKD           float64 `json:"applied_amount_hkd"`
-	PublicSubscriptionMultiple float64 `json:"public_subscription_multiple"`
-	MarginSubscriptionMultiple float64 `json:"margin_subscription_multiple"`
-	PublicOfferRatio           float64 `json:"public_offer_ratio"`
-	ClawbackRatio              float64 `json:"clawback_ratio"`
-	OneLotSuccessRate          float64 `json:"one_lot_success_rate"`
-	HasRealLadder              bool    `json:"has_real_ladder"`
+	StockCode                  string                        `json:"stock_code"`
+	OfferPriceHKD              float64                       `json:"offer_price_hkd"`
+	LotSize                    int                           `json:"lot_size"`
+	AppliedLots                int                           `json:"applied_lots"`
+	AppliedAmountHKD           float64                       `json:"applied_amount_hkd"`
+	PublicSubscriptionMultiple float64                       `json:"public_subscription_multiple"`
+	MarginSubscriptionMultiple float64                       `json:"margin_subscription_multiple"`
+	PublicOfferRatio           float64                       `json:"public_offer_ratio"`
+	ClawbackRatio              float64                       `json:"clawback_ratio"`
+	OneLotSuccessRate          float64                       `json:"one_lot_success_rate"`
+	HasRealLadder              bool                          `json:"has_real_ladder"`
+	ListingDate                time.Time                     `json:"listing_date,omitempty"`
+	CalibrationSamples         []AllocationCalibrationSample `json:"-"`
+	CalibrationProvider        AllocationCalibrationProvider `json:"-"`
+	ManualAllocationRate       float64                       `json:"manual_allocation_rate,omitempty"`
+	BaseAllocationRate         float64                       `json:"-"`
+	OneLotAnchoredRate         float64                       `json:"-"`
 }
 
 type AllocationResult struct {
@@ -31,6 +38,12 @@ type AllocationResult struct {
 	AllocationSource           string  `json:"allocation_source"`
 	AllocationConfidence       string  `json:"allocation_confidence"`
 	AllocationReason           string  `json:"allocation_reason"`
+	CalibratedAllocationRate   float64 `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket          string  `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount     int     `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight float64 `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate    float64 `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate         float64 `json:"rule_allocation_rate,omitempty"`
 }
 
 func EstimateAllocation(input AllocationInput) AllocationResult {
@@ -66,7 +79,10 @@ func EstimateAllocation(input AllocationInput) AllocationResult {
 
 	finalRate := math.Max(baseRate, oneLotAnchoredRate)
 	finalRate = quant.ClipFloat64(finalRate, 0.001, 1)
-	source := allocationSource(multiple, baseRate, oneLotAnchoredRate)
+	input.BaseAllocationRate = baseRate
+	input.OneLotAnchoredRate = oneLotAnchoredRate
+	calibration := CalibrateAllocationRate(input, finalRate)
+	finalRate = calibration.FinalRate
 	expectedAllocatedAmount := input.AppliedAmountHKD * finalRate
 	return AllocationResult{
 		ExpectedAllocationRate:     finalRate,
@@ -75,9 +91,15 @@ func EstimateAllocation(input AllocationInput) AllocationResult {
 		BaseAllocationRate:         baseRate,
 		OneLotAnchoredRate:         oneLotAnchoredRate,
 		FinalAllocationRate:        finalRate,
-		AllocationSource:           source,
-		AllocationConfidence:       allocationConfidence(input, multiple),
-		AllocationReason:           allocationReason(source, publicOfferRatio, clawbackBoost, multiple, baseRate, oneLotAnchoredRate, finalRate),
+		AllocationSource:           calibration.Source,
+		AllocationConfidence:       calibration.Confidence,
+		AllocationReason:           allocationReason(calibration, multiple, publicOfferRatio, clawbackBoost, baseRate, oneLotAnchoredRate),
+		CalibratedAllocationRate:   calibration.CalibratedAllocationRate,
+		CalibrationBucket:          calibration.BucketKey,
+		CalibrationSampleCount:     calibration.SampleCount,
+		CalibrationShrinkageWeight: calibration.ShrinkageWeight,
+		EmpiricalAllocationRate:    calibration.EmpiricalRate,
+		RuleAllocationRate:         calibration.RuleRate,
 	}
 }
 
@@ -93,6 +115,8 @@ func allocationInputFromCandidate(candidate CandidateSnapshot, applicationAmount
 		PublicOfferRatio:           candidate.PublicOfferPct,
 		OneLotSuccessRate:          candidate.OneLotSuccessRate,
 		HasRealLadder:              len(candidate.ApplicationLotTiers) > 0,
+		ListingDate:                candidate.AllocationCalibrationListingDate,
+		CalibrationSamples:         candidate.AllocationCalibrationSamples,
 	}
 }
 
@@ -109,32 +133,13 @@ func inferredClawbackBoost(multiple float64) float64 {
 	}
 }
 
-func allocationSource(multiple, baseRate, oneLotAnchoredRate float64) string {
+func allocationReason(calibration AllocationCalibrationResult, multiple, publicOfferRatio, clawbackBoost, baseRate, oneLotAnchoredRate float64) string {
+	ruleReason := "rule uses public offer without subscription multiple"
+	if multiple > 0 {
+		ruleReason = fmt.Sprintf("rule uses public offer %.4f * clawback %.2f / subscription multiple %.2f", publicOfferRatio, clawbackBoost, multiple)
+	}
 	if oneLotAnchoredRate > baseRate {
-		return "one_lot_anchor"
+		ruleReason = fmt.Sprintf("%s; one-lot anchor %.6f exceeds base %.6f", ruleReason, oneLotAnchoredRate, baseRate)
 	}
-	if multiple > 0 {
-		return "subscription_multiple"
-	}
-	return "public_offer_ratio"
-}
-
-func allocationConfidence(input AllocationInput, multiple float64) string {
-	if input.HasRealLadder && multiple > 0 && input.OneLotSuccessRate > 0 {
-		return "medium"
-	}
-	if multiple > 0 || input.OneLotSuccessRate > 0 {
-		return "low"
-	}
-	return "low"
-}
-
-func allocationReason(source string, publicOfferRatio, clawbackBoost, multiple, baseRate, oneLotAnchoredRate, finalRate float64) string {
-	if source == "one_lot_anchor" {
-		return fmt.Sprintf("one-lot anchor %.4f exceeds base %.4f; final clipped rate %.4f", oneLotAnchoredRate, baseRate, finalRate)
-	}
-	if multiple > 0 {
-		return fmt.Sprintf("base uses public offer %.4f * clawback %.2f / subscription multiple %.2f; final clipped rate %.4f", publicOfferRatio, clawbackBoost, multiple, finalRate)
-	}
-	return fmt.Sprintf("base uses public offer %.4f without subscription multiple; final clipped rate %.4f", publicOfferRatio, finalRate)
+	return fmt.Sprintf("%s; %s", ruleReason, calibration.Reason)
 }
