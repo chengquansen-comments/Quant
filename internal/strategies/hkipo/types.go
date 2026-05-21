@@ -76,6 +76,8 @@ type CandidateSnapshot struct {
 
 	AllocationCalibrationSamples     []AllocationCalibrationSample `json:"-"`
 	AllocationCalibrationListingDate time.Time                     `json:"-"`
+	AllocationMechanism              string                        `json:"allocation_mechanism,omitempty"`
+	IsSpecialist18C                  bool                          `json:"is_specialist_18c,omitempty"`
 }
 
 type SubscriptionIntent struct {

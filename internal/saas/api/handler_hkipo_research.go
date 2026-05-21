@@ -1255,6 +1255,10 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 }
 
 func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
+	var listingDate time.Time
+	if row.ListingMS > 0 {
+		listingDate = time.UnixMilli(row.ListingMS).UTC()
+	}
 	return hkipo.CandidateSnapshot{
 		StockCode: row.StockCode,
 		Name:      row.Name,
@@ -1304,6 +1308,8 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 		FinancingAPR: row.FinancingAPR,
 		FeePct:       row.FeePct,
 		FXCostPct:    row.FXCostPct,
+
+		AllocationCalibrationListingDate: listingDate,
 	}
 }
 

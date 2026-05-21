@@ -135,6 +135,8 @@ func allocationInputFromCandidate(candidate CandidateSnapshot, applicationAmount
 		OneLotSuccessRate:          candidate.OneLotSuccessRate,
 		HasRealLadder:              len(candidate.ApplicationLotTiers) > 0,
 		ListingDate:                candidate.AllocationCalibrationListingDate,
+		Mechanism:                  candidate.AllocationMechanism,
+		IsSpecialist18C:            candidate.IsSpecialist18C,
 		CalibrationSamples:         candidate.AllocationCalibrationSamples,
 	}
 }
