@@ -379,6 +379,17 @@ export type HKIPOLiveComparisonBatch = {
 export type HKIPOLiveComparisonResponse = {
   as_of_ms: number
   starting_cash_hkd: number
+  calibration_coverage_summary?: {
+    total_ladder_rows: number
+    usable_ladder_samples: number
+    one_lot_anchor_samples: number
+    skipped_rows: number
+    bucket_counts?: Record<string, number>
+    demand_bucket_counts?: Record<string, number>
+    application_bucket_counts?: Record<string, number>
+    latest_sample_listing_date?: string
+    source_counts?: Record<string, number>
+  }
   batches: HKIPOLiveComparisonBatch[]
   candidates: HKIPOLiveCandidate[]
   plans: HKIPOLiveComparisonPlan[]

@@ -19,6 +19,7 @@ const (
 	AllocationAmountLarge  = "large_application"
 
 	AllocationSourceCalibratedHistory      = "calibrated_history"
+	AllocationSourceCalibratedLadder       = "calibrated_ladder_history"
 	AllocationSourceCalibratedOneLotAnchor = "calibrated_one_lot_anchor"
 	AllocationSourceRuleFallback           = "rule_fallback"
 	AllocationSourceManualOverride         = "manual_override"
@@ -129,10 +130,10 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
 	}
 
-	var sum float64
-	var count int
-	var oneLotOnly bool
-	oneLotOnly = true
+	var ladderSum float64
+	var ladderCount int
+	var oneLotSum float64
+	var oneLotCount int
 	for _, sample := range samples {
 		if !sampleMatchesAllocationBucket(sample, bucket) {
 			continue
@@ -141,21 +142,37 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		if !ok {
 			continue
 		}
-		if isOneLotAnchorSample(sample) && input.AppliedLots > 1 {
+		if isLadderHistorySample(sample) {
+			ladderSum += rate
+			ladderCount++
 			continue
 		}
-		sum += rate
-		count++
 		if !isOneLotAnchorSample(sample) {
-			oneLotOnly = false
+			continue
 		}
+		if input.AppliedLots > 1 || bucket.ApplicationBucket != AllocationAmountSmall {
+			continue
+		}
+		oneLotSum += rate
+		oneLotCount++
+	}
+	sum := ladderSum
+	count := ladderCount
+	source := AllocationSourceCalibratedLadder
+	sourceReason := "ladder_history"
+	if count == 0 && oneLotCount > 0 {
+		sum = oneLotSum
+		count = oneLotCount
+		source = AllocationSourceCalibratedOneLotAnchor
+		sourceReason = "one_lot_anchor"
 	}
 	if count == 0 {
-		source := AllocationSourceRuleFallback
 		reason := fmt.Sprintf("bucket=%s sample_count=0 rule_rate=%.6f final_rate=%.6f", bucket.Key, ruleRate, ruleRate)
 		if input.OneLotSuccessRate > 0 && input.OneLotAnchoredRate > input.BaseAllocationRate {
 			source = AllocationSourceCalibratedOneLotAnchor
 			reason = fmt.Sprintf("bucket=%s sample_count=0 one_lot_anchor=%.6f rule_rate=%.6f final_rate=%.6f", bucket.Key, input.OneLotAnchoredRate, ruleRate, ruleRate)
+		} else {
+			source = AllocationSourceRuleFallback
 		}
 		return AllocationCalibrationResult{
 			BucketKey:       bucket.Key,
@@ -172,10 +189,6 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 	empiricalRate := sum / float64(count)
 	weight := allocationShrinkageWeight(count)
 	finalRate := quant.ClipFloat64(empiricalRate*weight+ruleRate*(1-weight), 0.001, 1)
-	source := AllocationSourceCalibratedHistory
-	if oneLotOnly {
-		source = AllocationSourceCalibratedOneLotAnchor
-	}
 	return AllocationCalibrationResult{
 		CalibratedAllocationRate: finalRate,
 		BucketKey:                bucket.Key,
@@ -187,7 +200,8 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		Confidence:               allocationCalibrationConfidence(count),
 		Source:                   source,
 		Reason: fmt.Sprintf(
-			"bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f",
+			"source=%s bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f",
+			sourceReason,
 			bucket.Key,
 			count,
 			ruleRate,
@@ -246,7 +260,19 @@ func sampleAllocationRate(sample AllocationCalibrationSample) (float64, bool) {
 }
 
 func isOneLotAnchorSample(sample AllocationCalibrationSample) bool {
-	return sample.Source == "one_lot_success_rate" || (sample.OneLotSuccessRate > 0 && sample.AppliedLots <= 1)
+	return sample.Source == AllocationLadderSourceOneLotAnchor || sample.Source == "one_lot_success_rate" || (sample.OneLotSuccessRate > 0 && sample.AppliedLots <= 1)
+}
+
+func isLadderHistorySample(sample AllocationCalibrationSample) bool {
+	if isOneLotAnchorSample(sample) {
+		return false
+	}
+	switch sample.Source {
+	case AllocationLadderSourceOfficialAllotmentResult, AllocationLadderSourceManualImport, AllocationLadderSourceTestFixture, "actual_allocation_rate":
+		return sample.ActualAllocationRate > 0 || sample.ActualAllocatedAmountHKD > 0 || sample.ActualAllocatedLots > 0
+	default:
+		return sample.ActualAllocationRate > 0 && sample.AppliedLots > 1
+	}
 }
 
 func calibrationDemandMultiple(publicMultiple, marginMultiple float64) float64 {

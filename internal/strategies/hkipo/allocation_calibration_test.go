@@ -109,7 +109,7 @@ func TestEstimateAllocationFallbackMatchesRule(t *testing.T) {
 func TestEstimateAllocationUsesHistoryCalibration(t *testing.T) {
 	result := EstimateAllocation(allocationCalibrationFixtureInput(3, 0.020))
 	want := 0.020*0.45 + result.RuleAllocationRate*(1-0.45)
-	if result.AllocationSource != AllocationSourceCalibratedHistory {
+	if result.AllocationSource != AllocationSourceCalibratedLadder {
 		t.Fatalf("expected historical calibration source, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 3 {
@@ -152,6 +152,74 @@ func TestOneLotAnchorSamplesDoNotCalibrateMultiLotApplications(t *testing.T) {
 	}
 	if result.CalibrationSampleCount != 0 {
 		t.Fatalf("expected no calibration samples for multi-lot target, got %+v", result)
+	}
+}
+
+func TestAllocationCalibrationPrioritizesLadderHistoryOverOneLotAnchor(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                100,
+		AppliedAmountHKD:           100_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "one-lot",
+				PublicSubscriptionMultiple: 200,
+				OneLotSuccessRate:          0.50,
+				AppliedLots:                1,
+				AppliedAmountHKD:           1_000,
+				ActualAllocationRate:       0.50,
+				Source:                     AllocationLadderSourceOneLotAnchor,
+			},
+			{
+				StockCode:                  "ladder",
+				PublicSubscriptionMultiple: 200,
+				AppliedLots:                100,
+				AppliedAmountHKD:           100_000,
+				ActualAllocationRate:       0.020,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceCalibratedLadder {
+		t.Fatalf("expected ladder history to take priority, got %+v", result)
+	}
+	if result.CalibrationSampleCount != 1 {
+		t.Fatalf("expected only ladder sample to match multi-lot target, got %+v", result)
+	}
+}
+
+func TestAllocationCalibrationUsesOneLotAnchorForSmallOneLotOnly(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                1,
+		AppliedAmountHKD:           1_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "one-lot",
+				PublicSubscriptionMultiple: 200,
+				OneLotSuccessRate:          0.50,
+				AppliedLots:                1,
+				AppliedAmountHKD:           1_000,
+				ActualAllocationRate:       0.50,
+				Source:                     AllocationLadderSourceOneLotAnchor,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceCalibratedOneLotAnchor {
+		t.Fatalf("expected one-lot anchor calibration, got %+v", result)
+	}
+	if result.CalibrationSampleCount != 1 {
+		t.Fatalf("expected one one-lot sample, got %+v", result)
 	}
 }
 

@@ -533,6 +533,7 @@ function explainDecisionReason(reason?: string) {
 function allocationSourceLabel(source?: string) {
   const labelMap: Record<string, string> = {
     calibrated_history: '历史校准',
+    calibrated_ladder_history: '分档历史校准',
     calibrated_one_lot_anchor: '一手中签锚定',
     rule_fallback: '规则估算',
     manual_override: '手工覆盖',
@@ -561,16 +562,21 @@ function allocationCalibrationText(item: {
   const ruleRate = item.rule_allocation_rate ?? 0
   const empiricalRate = item.empirical_allocation_rate ?? 0
   const finalRate = item.final_allocation_rate ?? item.allocation_rate ?? 0
+  if (item.allocation_source === 'calibrated_ladder_history') {
+    return `该获配率来自历史真实分档获配样本校准，命中同热度/同金额区间样本 ${sampleCount} 条，规则估算为 ${formatPercent(ruleRate)}，历史经验为 ${formatPercent(empiricalRate)}，最终采用 ${formatPercent(finalRate)}。`
+  }
   if (item.allocation_source === 'calibrated_history') {
-    return `该获配率由历史同热度/同金额区间样本校准，样本数 ${sampleCount}，规则估算为 ${formatPercent(ruleRate)}，历史经验为 ${formatPercent(empiricalRate)}，最终采用 ${formatPercent(finalRate)}。`
+    return sampleCount > 0
+      ? `该获配率由历史同热度/同金额区间样本校准，样本数 ${sampleCount}，规则估算为 ${formatPercent(ruleRate)}，历史经验为 ${formatPercent(empiricalRate)}，最终采用 ${formatPercent(finalRate)}。`
+      : '暂无足够同档历史获配样本，当前使用规则估算。'
   }
   if (item.allocation_source === 'calibrated_one_lot_anchor') {
-    return '当前主要由一手中签率锚定，小额档参考价值较高，大额档仍需谨慎。'
+    return '该获配率主要由一手中签率锚定，适合参考小额申购档，大额档仍需谨慎。'
   }
   if (item.allocation_source === 'manual_override') {
     return `当前获配率使用手工覆盖，最终采用 ${formatPercent(finalRate)}。`
   }
-  return '暂无足够历史获配样本，当前使用规则估算。'
+  return '暂无足够同档历史获配样本，当前使用规则估算。'
 }
 
 function formatBatchOptionLabel(batch: HKIPOLiveComparisonBatch, index: number) {

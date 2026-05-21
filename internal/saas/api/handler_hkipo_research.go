@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -148,11 +149,12 @@ type hkipoDatasetSummary struct {
 }
 
 type hkipoLiveComparisonResponse struct {
-	AsOfMS          int64                          `json:"as_of_ms"`
-	StartingCashHKD float64                        `json:"starting_cash_hkd"`
-	Batches         []hkipoLiveComparisonBatchView `json:"batches"`
-	Candidates      []hkipoLiveCandidateView       `json:"candidates"`
-	Plans           []hkipoLiveComparisonPlanView  `json:"plans"`
+	AsOfMS                     int64                               `json:"as_of_ms"`
+	StartingCashHKD            float64                             `json:"starting_cash_hkd"`
+	CalibrationCoverageSummary hkipo.AllocationCalibrationCoverage `json:"calibration_coverage_summary"`
+	Batches                    []hkipoLiveComparisonBatchView      `json:"batches"`
+	Candidates                 []hkipoLiveCandidateView            `json:"candidates"`
+	Plans                      []hkipoLiveComparisonPlanView       `json:"plans"`
 }
 
 type hkipoLiveComparisonBatchView struct {
@@ -447,7 +449,7 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	calibrationSamples, err := h.loadAllocationCalibrationSamples(c, asOfDateMS)
+	calibrationSamples, calibrationCoverage, err := h.loadAllocationCalibrationSamples(c, asOfDateMS)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load allocation calibration samples: %v", err)})
 		return
@@ -474,21 +476,23 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 	}
 	if len(batches) == 0 {
 		c.JSON(http.StatusOK, hkipoLiveComparisonResponse{
-			AsOfMS:          asOfMS,
-			StartingCashHKD: startingCashHKD,
-			Batches:         []hkipoLiveComparisonBatchView{},
-			Candidates:      candidateViews,
-			Plans:           []hkipoLiveComparisonPlanView{},
+			AsOfMS:                     asOfMS,
+			StartingCashHKD:            startingCashHKD,
+			CalibrationCoverageSummary: calibrationCoverage,
+			Batches:                    []hkipoLiveComparisonBatchView{},
+			Candidates:                 candidateViews,
+			Plans:                      []hkipoLiveComparisonPlanView{},
 		})
 		return
 	}
 
 	c.JSON(http.StatusOK, hkipoLiveComparisonResponse{
-		AsOfMS:          asOfMS,
-		StartingCashHKD: startingCashHKD,
-		Batches:         batches,
-		Candidates:      candidateViews,
-		Plans:           plans,
+		AsOfMS:                     asOfMS,
+		StartingCashHKD:            startingCashHKD,
+		CalibrationCoverageSummary: calibrationCoverage,
+		Batches:                    batches,
+		Candidates:                 candidateViews,
+		Plans:                      plans,
 	})
 }
 
@@ -815,7 +819,7 @@ func (h *HKIPOResearchHandler) loadPendingRows(c *gin.Context, asOfDateMS int64,
 	return rows, nil
 }
 
-func (h *HKIPOResearchHandler) loadAllocationCalibrationSamples(c *gin.Context, asOfDateMS int64) ([]hkipo.AllocationCalibrationSample, error) {
+func (h *HKIPOResearchHandler) loadAllocationCalibrationSamples(c *gin.Context, asOfDateMS int64) ([]hkipo.AllocationCalibrationSample, hkipo.AllocationCalibrationCoverage, error) {
 	var rows []store.HKIPOEvent
 	if err := h.db.WithContext(c.Request.Context()).
 		Model(&store.HKIPOEvent{}).
@@ -824,7 +828,7 @@ func (h *HKIPOResearchHandler) loadAllocationCalibrationSamples(c *gin.Context, 
 		Order("listing_ms ASC, stock_code ASC").
 		Limit(5000).
 		Find(&rows).Error; err != nil {
-		return nil, fmt.Errorf("load hk ipo allocation calibration rows: %w", err)
+		return nil, hkipo.AllocationCalibrationCoverage{}, fmt.Errorf("load hk ipo allocation calibration rows: %w", err)
 	}
 	samples := make([]hkipo.AllocationCalibrationSample, 0, len(rows))
 	for _, row := range rows {
@@ -841,11 +845,43 @@ func (h *HKIPOResearchHandler) loadAllocationCalibrationSamples(c *gin.Context, 
 				AppliedAmountHKD:           lotAmount,
 				ActualAllocationRate:       row.OneLotSuccessRate,
 				ListingDate:                listingDate,
-				Source:                     "one_lot_success_rate",
+				Source:                     hkipo.AllocationLadderSourceOneLotAnchor,
 			})
 		}
 	}
-	return samples, nil
+	ladderResults, ladderReport, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
+	if err == nil {
+		ladderSamples := hkipo.BuildAllocationCalibrationSamplesFromLadders(ladderResults)
+		filteredLadderSamples := hkipo.StaticAllocationCalibrationProvider{Samples: ladderSamples}.SamplesBefore(time.UnixMilli(asOfDateMS).UTC())
+		samples = append(filteredLadderSamples, samples...)
+	} else {
+		ladderReport.SkippedRows++
+	}
+	coverage := hkipo.BuildAllocationCalibrationCoverage(ladderReport.TotalRows, ladderReport.SkippedRows, samples)
+	return samples, coverage, nil
+}
+
+func allocationLadderResultsPath() string {
+	if path := strings.TrimSpace(os.Getenv("HKIPO_ALLOCATION_LADDER_RESULTS_PATH")); path != "" {
+		return path
+	}
+	return "data/hkipo/allocation_ladder_results.tsv"
+}
+
+func loadAllocationLadderResultsFromFile(path string) ([]hkipo.AllocationLadderResult, hkipo.AllocationLadderLoadReport, error) {
+	file, err := os.Open(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, hkipo.AllocationLadderLoadReport{}, nil
+	}
+	if err != nil {
+		return nil, hkipo.AllocationLadderLoadReport{}, fmt.Errorf("open allocation ladder results: %w", err)
+	}
+	defer file.Close()
+	results, report, err := hkipo.ParseAllocationLadderResultsTSV(file)
+	if err != nil {
+		return results, report, fmt.Errorf("parse allocation ladder results: %w", err)
+	}
+	return results, report, nil
 }
 
 func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample) []hkipoLiveComparisonBatchView {
