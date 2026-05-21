@@ -1,0 +1,24 @@
+{
+  "total_rows": 0,
+  "usable_rows": 0,
+  "skipped_rows": 0,
+  "invalid_rows": 0,
+  "bucket_counts": {},
+  "source_counts": {},
+  "demand_bucket_counts": {},
+  "application_bucket_counts": {},
+  "stock_sample_counts": {},
+  "skip_reason_counts": {},
+  "medium_application_samples": 0,
+  "large_application_samples": 0,
+  "extreme_demand_large_application_samples": 0,
+  "warnings": [],
+  "recommendations": [
+    "Add official allotment result rows with actual_allocation_rate before relying on ladder calibration.",
+    "Prioritize extreme_demand/large_application rows for highly oversubscribed IPOs.",
+    "Prioritize large_application rows at or above HK$2m.",
+    "Prioritize medium_application rows between HK$500k and HK$2m."
+  ],
+  "total_parsed_rows": 0,
+  "rows_without_actual_allocation_rate": 0
+}
