@@ -3,6 +3,7 @@ package hkipo
 import (
 	"encoding/json"
 	"reflect"
+	"strings"
 )
 
 const strategyConfigKey = "hkipo_subscription_config"
@@ -10,6 +11,7 @@ const (
 	ModelKindBaselineAll             = "baseline_all"
 	ModelKindRidgeV1                 = "ridge_v1"
 	ModelKindMarketRegimeAlphaReturn = "market_regime_alpha_production"
+	ReturnModelVersionV1AlphaSeeking = "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING"
 
 	ApplicationPolicyAll      = "all"
 	ApplicationPolicyEVFilter = "ev_filter"
@@ -41,6 +43,10 @@ type ModelConfig struct {
 	ReturnResidualP05          float64            `json:"return_residual_p05,omitempty"`
 	ReturnResidualP50          float64            `json:"return_residual_p50,omitempty"`
 	ReturnResidualP95          float64            `json:"return_residual_p95,omitempty"`
+	ReturnModelVersion         string             `json:"return_model_version,omitempty"`
+	ReturnEnabledModules       []string           `json:"return_enabled_modules,omitempty"`
+	ReturnDisabledModules      []string           `json:"return_disabled_modules,omitempty"`
+	ReturnFallbackChain        []string           `json:"return_fallback_chain,omitempty"`
 	DemandWeight               float64            `json:"demand_weight"`
 	QualityWeight              float64            `json:"quality_weight"`
 	MarketWeight               float64            `json:"market_weight"`
@@ -129,6 +135,31 @@ func clampConfig(config ModelConfig) ModelConfig {
 		} else {
 			config.ApplicationPolicy = defaults.ApplicationPolicy
 		}
+	}
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		if strings.TrimSpace(config.ReturnModelVersion) == "" {
+			config.ReturnModelVersion = ReturnModelVersionV1AlphaSeeking
+		}
+		if len(config.ReturnEnabledModules) == 0 {
+			config.ReturnEnabledModules = []string{"market_regime_prior_v2_production"}
+		} else {
+			config.ReturnEnabledModules = copyStrings(config.ReturnEnabledModules)
+		}
+		if len(config.ReturnDisabledModules) == 0 {
+			config.ReturnDisabledModules = []string{"alpha_overlay", "batch_rank", "break_tail"}
+		} else {
+			config.ReturnDisabledModules = copyStrings(config.ReturnDisabledModules)
+		}
+		if len(config.ReturnFallbackChain) == 0 {
+			config.ReturnFallbackChain = []string{"market_regime_alpha_production", "market_regime_prior_v2", "ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
+		} else {
+			config.ReturnFallbackChain = copyStrings(config.ReturnFallbackChain)
+		}
+	} else {
+		config.ReturnModelVersion = ""
+		config.ReturnEnabledModules = nil
+		config.ReturnDisabledModules = nil
+		config.ReturnFallbackChain = nil
 	}
 	switch config.ApplicationPolicy {
 	case ApplicationPolicyAll, ApplicationPolicyEVFilter:

@@ -1,6 +1,7 @@
 package hkipo
 
 import (
+	"encoding/json"
 	"math"
 	"testing"
 )
@@ -105,6 +106,57 @@ func TestMarketRegimeAlphaProductionFallsBackToHeuristicAndEmitsMetadata(t *test
 	}
 }
 
+func TestChampionParamPackDecodePromotesMarketRegimeAlphaReturn(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindMarketRegimeAlphaReturn
+	params.Config.ReturnFeatureNames = []string{"intercept"}
+	params.Config.ReturnCoefficients = []float64{0.11}
+	raw, err := json.Marshal(CalibrationParamPack{Config: params.Config})
+	if err != nil {
+		t.Fatalf("marshal champion param pack: %v", err)
+	}
+	decoded, err := DecodeParams(raw)
+	if err != nil {
+		t.Fatalf("decode champion param pack: %v", err)
+	}
+	if decoded.Config.ModelKind != ModelKindMarketRegimeAlphaReturn {
+		t.Fatalf("expected champion param model kind %s, got %s", ModelKindMarketRegimeAlphaReturn, decoded.Config.ModelKind)
+	}
+	if decoded.Config.ReturnModelVersion != ReturnModelVersionV1AlphaSeeking {
+		t.Fatalf("expected return model version, got %q", decoded.Config.ReturnModelVersion)
+	}
+	if len(decoded.Config.ReturnEnabledModules) != 1 || decoded.Config.ReturnEnabledModules[0] != "market_regime_prior_v2_production" {
+		t.Fatalf("expected prior module enabled, got %#v", decoded.Config.ReturnEnabledModules)
+	}
+	if len(decoded.Config.ReturnDisabledModules) != 3 {
+		t.Fatalf("expected disabled alpha modules, got %#v", decoded.Config.ReturnDisabledModules)
+	}
+	if len(decoded.Config.ReturnFallbackChain) != 4 || decoded.Config.ReturnFallbackChain[2] != "ridge_v1_affine_calibrated" || decoded.Config.ReturnFallbackChain[3] != "heuristic_rule_baseline" {
+		t.Fatalf("expected ridge and heuristic fallback chain, got %#v", decoded.Config.ReturnFallbackChain)
+	}
+}
+
+func TestLegacyRidgeParamPackStillDecodes(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ReturnFeatureNames = []string{"intercept"}
+	params.Config.ReturnCoefficients = []float64{0.09}
+	raw, err := EncodeParams(params)
+	if err != nil {
+		t.Fatalf("encode ridge param pack: %v", err)
+	}
+	decoded, err := DecodeParams(raw)
+	if err != nil {
+		t.Fatalf("decode ridge param pack: %v", err)
+	}
+	if decoded.Config.ModelKind != ModelKindRidgeV1 {
+		t.Fatalf("expected ridge model kind, got %s", decoded.Config.ModelKind)
+	}
+	if decoded.Config.ReturnModelVersion != "" || len(decoded.Config.ReturnFallbackChain) != 0 {
+		t.Fatalf("expected legacy ridge pack to avoid market-regime metadata, got version=%q chain=%#v", decoded.Config.ReturnModelVersion, decoded.Config.ReturnFallbackChain)
+	}
+}
+
 func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
 	samples := make([]CalibrationSample, 0, 48)
 	for i := 0; i < 48; i++ {
@@ -146,6 +198,12 @@ func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
 	config := result.Params.Config
 	if config.ModelKind != ModelKindMarketRegimeAlphaReturn {
 		t.Fatalf("expected calibrated production return model kind, got %s", config.ModelKind)
+	}
+	if config.ReturnModelVersion != ReturnModelVersionV1AlphaSeeking {
+		t.Fatalf("expected return model version %s, got %s", ReturnModelVersionV1AlphaSeeking, config.ReturnModelVersion)
+	}
+	if len(config.ReturnFallbackChain) != 4 || config.ReturnFallbackChain[2] != "ridge_v1_affine_calibrated" || config.ReturnFallbackChain[3] != "heuristic_rule_baseline" {
+		t.Fatalf("expected champion fallback chain, got %#v", config.ReturnFallbackChain)
 	}
 	if len(config.ReturnFeatureNames) != len(ridgeV1ReturnFeatureNames) {
 		t.Fatalf("expected expanded return features, got %d vs %d", len(config.ReturnFeatureNames), len(ridgeV1ReturnFeatureNames))

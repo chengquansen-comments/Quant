@@ -175,6 +175,10 @@ func Calibrate(samples []CalibrationSample, options CalibrationOptions) (Calibra
 	config := defaultConfig
 	config.ModelKind = ModelKindMarketRegimeAlphaReturn
 	config.ApplicationPolicy = ApplicationPolicyEVFilter
+	config.ReturnModelVersion = ReturnModelVersionV1AlphaSeeking
+	config.ReturnEnabledModules = []string{"market_regime_prior_v2_production"}
+	config.ReturnDisabledModules = []string{"alpha_overlay", "batch_rank", "break_tail"}
+	config.ReturnFallbackChain = []string{"market_regime_alpha_production", "market_regime_prior_v2", "ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
 	config.ReturnScalePct = quant.ClipFloat64(maxAbs(targets)*1.15, 0.08, 1.20)
 	if config.ReturnScalePct <= 0 {
 		config.ReturnScalePct = defaultConfig.ReturnScalePct

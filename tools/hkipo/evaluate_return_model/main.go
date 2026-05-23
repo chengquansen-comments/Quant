@@ -206,68 +206,75 @@ type returnModelMetrics struct {
 }
 
 type returnModelReport struct {
-	Mode                                    string                  `json:"mode"`
-	SampleCount                             int                     `json:"sample_count"`
-	TrainMinSamples                         int                     `json:"train_min_samples"`
-	WalkForwardEnabled                      bool                    `json:"walk_forward_enabled"`
-	LeakageGuardPass                        bool                    `json:"leakage_guard_pass"`
-	ReturnPredictionEntrypoint              string                  `json:"return_prediction_entrypoint"`
-	ReturnPredictionFeatures                []string                `json:"return_prediction_features"`
-	ReturnPredictionSource                  string                  `json:"return_prediction_source"`
-	ReturnPredictionLeakageRisk             string                  `json:"return_prediction_leakage_risk"`
-	ReturnPredictionLiveSafe                bool                    `json:"return_prediction_live_safe"`
-	MarketBucketFeatures                    []string                `json:"market_bucket_features,omitempty"`
-	BucketDefinition                        []string                `json:"bucket_definition,omitempty"`
-	BucketFallbackRule                      []string                `json:"bucket_fallback_rule,omitempty"`
-	MarketBucketLeakageGuard                string                  `json:"leakage_guard,omitempty"`
-	MarketBucketLevelStats                  []marketBucketLevelStat `json:"market_bucket_level_stats,omitempty"`
-	CurrentModelMetrics                     returnModelMetrics      `json:"current_model_metrics"`
-	RuleBaselineMetrics                     returnModelMetrics      `json:"rule_baseline_metrics"`
-	MarketBucketBaselineMetrics             returnModelMetrics      `json:"market_bucket_baseline_metrics"`
-	MarketRegimePriorV2Metrics              returnModelMetrics      `json:"market_regime_prior_v2_metrics"`
-	AlphaOverlayChallengerMetrics           returnModelMetrics      `json:"alpha_overlay_challenger_metrics"`
-	BatchRankChallengerMetrics              returnModelMetrics      `json:"batch_rank_challenger_metrics"`
-	BreakTailGuardChallengerMetrics         returnModelMetrics      `json:"break_tail_guard_challenger_metrics"`
-	ComboChallengerMetrics                  returnModelMetrics      `json:"market_regime_alpha_rank_tail_challenger_metrics"`
-	ReturnResidualChallengerMetrics         returnModelMetrics      `json:"return_residual_challenger_metrics"`
-	MarketBucketChallengerMetrics           returnModelMetrics      `json:"market_bucket_challenger_metrics"`
-	ChallengerVsCurrentImprovementPct       float64                 `json:"challenger_vs_current_improvement_pct"`
-	ChallengerVsRuleImprovementPct          float64                 `json:"challenger_vs_rule_improvement_pct"`
-	MarketBucketVsCurrentImprovementPct     float64                 `json:"market_bucket_vs_current_improvement_pct,omitempty"`
-	MarketBucketVsBaselineImprovementPct    float64                 `json:"market_bucket_vs_baseline_improvement_pct,omitempty"`
-	MarketBucketEVRankLift                  float64                 `json:"market_bucket_ev_rank_lift,omitempty"`
-	MarketBucketTopKLift                    float64                 `json:"market_bucket_top_k_lift,omitempty"`
-	MarketBucketLossAvoidanceLift           float64                 `json:"market_bucket_loss_avoidance_lift,omitempty"`
-	MarketBucketPromotionCandidate          bool                    `json:"market_bucket_promotion_candidate"`
-	MarketBucketPromotionReason             string                  `json:"market_bucket_promotion_reason,omitempty"`
-	MarketBucketFallbackDistribution        map[string]int          `json:"market_bucket_fallback_distribution,omitempty"`
-	MarketRegimePriorV2VsBaselinePass       bool                    `json:"market_regime_prior_v2_vs_baseline_pass"`
-	MarketRegimePriorV2GuardReason          string                  `json:"market_regime_prior_v2_guard_reason,omitempty"`
-	MarketRegimePriorV2FallbackDistribution map[string]int          `json:"market_regime_prior_v2_fallback_distribution,omitempty"`
-	ModuleGuardResults                      map[string]string       `json:"module_guard_results,omitempty"`
-	ComboEnabledModules                     []string                `json:"combo_enabled_modules,omitempty"`
-	ComboDisabledModules                    []string                `json:"combo_disabled_modules,omitempty"`
-	ComboPromotionCandidate                 bool                    `json:"combo_promotion_candidate"`
-	ComboPromotionReason                    string                  `json:"combo_promotion_reason,omitempty"`
-	SelectedProductionReturnModel           string                  `json:"selected_production_return_model,omitempty"`
-	SelectedProductionModelKind             string                  `json:"selected_production_model_kind,omitempty"`
-	SelectedProductionRankModel             string                  `json:"selected_production_rank_model,omitempty"`
-	SelectedProductionGuardModel            string                  `json:"selected_production_guard_model,omitempty"`
-	SelectedProductionEnabledModules        []string                `json:"selected_production_enabled_modules,omitempty"`
-	SelectedProductionDisabledModules       []string                `json:"selected_production_disabled_modules,omitempty"`
-	AlphaSearchSummary                      string                  `json:"alpha_search_summary,omitempty"`
-	AlphaCandidateResults                   map[string]string       `json:"alpha_candidate_results,omitempty"`
-	ProductionGuardPass                     bool                    `json:"production_guard_pass"`
-	ProductionGuardReason                   string                  `json:"production_guard_reason,omitempty"`
-	ReturnProductionActivationReady         bool                    `json:"return_production_activation_ready"`
-	ReturnProductionModelKind               string                  `json:"return_production_model_kind,omitempty"`
-	ReturnProductionActivationReason        string                  `json:"return_production_activation_reason,omitempty"`
-	FallbackDistribution                    map[string]int          `json:"fallback_distribution,omitempty"`
-	ProductionVsCurrentMetrics              map[string]float64      `json:"production_vs_current_metrics,omitempty"`
-	ProductionVsPriorMetrics                map[string]float64      `json:"production_vs_prior_metrics,omitempty"`
-	RecommendedNextAction                   string                  `json:"recommended_next_action,omitempty"`
-	PromotionCandidate                      bool                    `json:"promotion_candidate"`
-	PromotionReason                         string                  `json:"promotion_reason"`
+	Mode                                    string                     `json:"mode"`
+	SampleCount                             int                        `json:"sample_count"`
+	TrainMinSamples                         int                        `json:"train_min_samples"`
+	WalkForwardEnabled                      bool                       `json:"walk_forward_enabled"`
+	LeakageGuardPass                        bool                       `json:"leakage_guard_pass"`
+	ReturnPredictionEntrypoint              string                     `json:"return_prediction_entrypoint"`
+	ReturnPredictionFeatures                []string                   `json:"return_prediction_features"`
+	ReturnPredictionSource                  string                     `json:"return_prediction_source"`
+	ReturnPredictionLeakageRisk             string                     `json:"return_prediction_leakage_risk"`
+	ReturnPredictionLiveSafe                bool                       `json:"return_prediction_live_safe"`
+	MarketBucketFeatures                    []string                   `json:"market_bucket_features,omitempty"`
+	BucketDefinition                        []string                   `json:"bucket_definition,omitempty"`
+	BucketFallbackRule                      []string                   `json:"bucket_fallback_rule,omitempty"`
+	MarketBucketLeakageGuard                string                     `json:"leakage_guard,omitempty"`
+	MarketBucketLevelStats                  []marketBucketLevelStat    `json:"market_bucket_level_stats,omitempty"`
+	CurrentModelMetrics                     returnModelMetrics         `json:"current_model_metrics"`
+	RuleBaselineMetrics                     returnModelMetrics         `json:"rule_baseline_metrics"`
+	MarketBucketBaselineMetrics             returnModelMetrics         `json:"market_bucket_baseline_metrics"`
+	MarketRegimePriorV2Metrics              returnModelMetrics         `json:"market_regime_prior_v2_metrics"`
+	AlphaOverlayChallengerMetrics           returnModelMetrics         `json:"alpha_overlay_challenger_metrics"`
+	BatchRankChallengerMetrics              returnModelMetrics         `json:"batch_rank_challenger_metrics"`
+	BreakTailGuardChallengerMetrics         returnModelMetrics         `json:"break_tail_guard_challenger_metrics"`
+	ComboChallengerMetrics                  returnModelMetrics         `json:"market_regime_alpha_rank_tail_challenger_metrics"`
+	ReturnResidualChallengerMetrics         returnModelMetrics         `json:"return_residual_challenger_metrics"`
+	MarketBucketChallengerMetrics           returnModelMetrics         `json:"market_bucket_challenger_metrics"`
+	ChallengerVsCurrentImprovementPct       float64                    `json:"challenger_vs_current_improvement_pct"`
+	ChallengerVsRuleImprovementPct          float64                    `json:"challenger_vs_rule_improvement_pct"`
+	MarketBucketVsCurrentImprovementPct     float64                    `json:"market_bucket_vs_current_improvement_pct,omitempty"`
+	MarketBucketVsBaselineImprovementPct    float64                    `json:"market_bucket_vs_baseline_improvement_pct,omitempty"`
+	MarketBucketEVRankLift                  float64                    `json:"market_bucket_ev_rank_lift,omitempty"`
+	MarketBucketTopKLift                    float64                    `json:"market_bucket_top_k_lift,omitempty"`
+	MarketBucketLossAvoidanceLift           float64                    `json:"market_bucket_loss_avoidance_lift,omitempty"`
+	MarketBucketPromotionCandidate          bool                       `json:"market_bucket_promotion_candidate"`
+	MarketBucketPromotionReason             string                     `json:"market_bucket_promotion_reason,omitempty"`
+	MarketBucketFallbackDistribution        map[string]int             `json:"market_bucket_fallback_distribution,omitempty"`
+	MarketRegimePriorV2VsBaselinePass       bool                       `json:"market_regime_prior_v2_vs_baseline_pass"`
+	MarketRegimePriorV2GuardReason          string                     `json:"market_regime_prior_v2_guard_reason,omitempty"`
+	MarketRegimePriorV2FallbackDistribution map[string]int             `json:"market_regime_prior_v2_fallback_distribution,omitempty"`
+	ModuleGuardResults                      map[string]string          `json:"module_guard_results,omitempty"`
+	ComboEnabledModules                     []string                   `json:"combo_enabled_modules,omitempty"`
+	ComboDisabledModules                    []string                   `json:"combo_disabled_modules,omitempty"`
+	ComboPromotionCandidate                 bool                       `json:"combo_promotion_candidate"`
+	ComboPromotionReason                    string                     `json:"combo_promotion_reason,omitempty"`
+	SelectedProductionReturnModel           string                     `json:"selected_production_return_model,omitempty"`
+	SelectedProductionModelKind             string                     `json:"selected_production_model_kind,omitempty"`
+	SelectedProductionRankModel             string                     `json:"selected_production_rank_model,omitempty"`
+	SelectedProductionGuardModel            string                     `json:"selected_production_guard_model,omitempty"`
+	SelectedProductionEnabledModules        []string                   `json:"selected_production_enabled_modules,omitempty"`
+	SelectedProductionDisabledModules       []string                   `json:"selected_production_disabled_modules,omitempty"`
+	ChampionParamPack                       hkipo.CalibrationParamPack `json:"-"`
+	ChampionParamModelKind                  string                     `json:"champion_param_model_kind,omitempty"`
+	ChampionParamActivationReady            bool                       `json:"champion_param_activation_ready"`
+	ChampionParamVersion                    string                     `json:"champion_param_version,omitempty"`
+	ChampionParamFallbackChain              []string                   `json:"champion_param_fallback_chain,omitempty"`
+	ChampionParamPromotionGuardPass         bool                       `json:"champion_param_promotion_guard_pass"`
+	ChampionParamOutputPath                 string                     `json:"champion_param_output_path,omitempty"`
+	AlphaSearchSummary                      string                     `json:"alpha_search_summary,omitempty"`
+	AlphaCandidateResults                   map[string]string          `json:"alpha_candidate_results,omitempty"`
+	ProductionGuardPass                     bool                       `json:"production_guard_pass"`
+	ProductionGuardReason                   string                     `json:"production_guard_reason,omitempty"`
+	ReturnProductionActivationReady         bool                       `json:"return_production_activation_ready"`
+	ReturnProductionModelKind               string                     `json:"return_production_model_kind,omitempty"`
+	ReturnProductionActivationReason        string                     `json:"return_production_activation_reason,omitempty"`
+	FallbackDistribution                    map[string]int             `json:"fallback_distribution,omitempty"`
+	ProductionVsCurrentMetrics              map[string]float64         `json:"production_vs_current_metrics,omitempty"`
+	ProductionVsPriorMetrics                map[string]float64         `json:"production_vs_prior_metrics,omitempty"`
+	RecommendedNextAction                   string                     `json:"recommended_next_action,omitempty"`
+	PromotionCandidate                      bool                       `json:"promotion_candidate"`
+	PromotionReason                         string                     `json:"promotion_reason"`
 }
 
 func main() {
@@ -275,6 +282,7 @@ func main() {
 	allocationPath := flag.String("allocation", "data/hkipo/allocation_ladder_results.tsv", "allocation ladder TSV path")
 	mdPath := flag.String("md", "data/hkipo/return_model_evaluation_report.md", "markdown report output path")
 	jsonPath := flag.String("json", "data/hkipo/return_model_evaluation_summary.json", "json summary output path")
+	championPath := flag.String("champion", "data/hkipo/return_model_champion_param_pack.json", "champion param pack output path")
 	mode := flag.String("mode", "ordinary", "evaluation mode: ordinary or walk_forward")
 	flag.Parse()
 
@@ -283,6 +291,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "evaluate return model: %v\n", err)
 		os.Exit(1)
 	}
+	report.ChampionParamOutputPath = *championPath
 	if err := writeFile(*mdPath, []byte(renderMarkdown(report))); err != nil {
 		fmt.Fprintf(os.Stderr, "evaluate return model: %v\n", err)
 		os.Exit(1)
@@ -294,6 +303,10 @@ func main() {
 	}
 	jsonBytes = append(jsonBytes, '\n')
 	if err := writeFile(*jsonPath, jsonBytes); err != nil {
+		fmt.Fprintf(os.Stderr, "evaluate return model: %v\n", err)
+		os.Exit(1)
+	}
+	if err := writeChampionParamPack(*championPath, report.ChampionParamPack); err != nil {
 		fmt.Fprintf(os.Stderr, "evaluate return model: %v\n", err)
 		os.Exit(1)
 	}
@@ -314,6 +327,7 @@ func main() {
 	printMetrics("market_bucket_challenger", report.MarketBucketChallengerMetrics)
 	fmt.Printf("wrote %s\n", *mdPath)
 	fmt.Printf("wrote %s\n", *jsonPath)
+	fmt.Printf("wrote %s\n", *championPath)
 }
 
 func run(inputPath, allocationPath, mode string) (returnModelReport, error) {
@@ -553,6 +567,8 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 	productionGuardPass, productionGuardReason := productionGuard(currentMetrics, marketPriorV2Metrics, selectedMetrics, mode == "walk_forward")
 	activationReady := productionGuardPass && selectedReturnModel != ""
 	activationReason := returnProductionActivationReason(productionGuardPass, selectedReturnModel)
+	championConfig := overallCalibrated.Params.Config
+	championReady := activationReady && championConfig.ModelKind == hkipo.ModelKindMarketRegimeAlphaReturn
 
 	return returnModelReport{
 		Mode:                                    mode,
@@ -604,6 +620,12 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		SelectedProductionGuardModel:            selectedGuardModel,
 		SelectedProductionEnabledModules:        productionEnabledModules(selectedReturnModel, selectedRankModel, selectedGuardModel),
 		SelectedProductionDisabledModules:       productionDisabledModules(selectedReturnModel, selectedRankModel, selectedGuardModel),
+		ChampionParamPack:                       overallCalibrated.Params,
+		ChampionParamModelKind:                  championConfig.ModelKind,
+		ChampionParamActivationReady:            championReady,
+		ChampionParamVersion:                    championConfig.ReturnModelVersion,
+		ChampionParamFallbackChain:              append([]string(nil), championConfig.ReturnFallbackChain...),
+		ChampionParamPromotionGuardPass:         productionGuardPass,
 		AlphaSearchSummary:                      alphaSearchSummary(alphaPass, batchPass, breakTailPass, comboPass),
 		AlphaCandidateResults:                   alphaCandidateResults(moduleGuards),
 		ProductionGuardPass:                     productionGuardPass,
@@ -614,7 +636,7 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		FallbackDistribution:                    aggregate[modelMarketPriorV2].FallbackReasons,
 		ProductionVsCurrentMetrics:              metricDeltaMap(currentMetrics, selectedMetrics),
 		ProductionVsPriorMetrics:                metricDeltaMap(marketPriorV2Metrics, selectedMetrics),
-		RecommendedNextAction:                   recommendedNextActionForProduction(selectedReturnModel, selectedRankModel, selectedGuardModel, productionGuardPass),
+		RecommendedNextAction:                   recommendedNextActionForChampion(recommendedNextActionForProduction(selectedReturnModel, selectedRankModel, selectedGuardModel, productionGuardPass), championReady),
 		PromotionCandidate:                      promotionCandidate,
 		PromotionReason:                         promotionReason,
 	}
@@ -1973,6 +1995,16 @@ func recommendedNextActionForProduction(returnModel, rankModel, guardModel strin
 	}
 }
 
+func recommendedNextActionForChampion(baseAction string, championReady bool) string {
+	if championReady {
+		return "monitor_market_regime_alpha_return_live"
+	}
+	if baseAction == "block_return_production_change" {
+		return baseAction
+	}
+	return "write_or_select_market_regime_alpha_champion_params"
+}
+
 func returnProductionActivationReason(productionGuardPass bool, selectedReturnModel string) string {
 	if !productionGuardPass {
 		return "production_guard_failed"
@@ -2397,6 +2429,7 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- leakage_guard_pass: %t\n", report.LeakageGuardPass))
 	b.WriteString(fmt.Sprintf("- return_production_activation_ready: %t\n", report.ReturnProductionActivationReady))
 	b.WriteString(fmt.Sprintf("- selected_production_model_kind: %s\n", report.SelectedProductionModelKind))
+	b.WriteString(fmt.Sprintf("- champion_param_activation_ready: %t\n", report.ChampionParamActivationReady))
 	b.WriteString(fmt.Sprintf("- promotion_candidate: %t\n", report.MarketBucketPromotionCandidate))
 	b.WriteString(fmt.Sprintf("- promotion_reason: %s\n\n", report.MarketBucketPromotionReason))
 
@@ -2509,6 +2542,12 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- return_production_activation_ready: %t\n", report.ReturnProductionActivationReady))
 	b.WriteString(fmt.Sprintf("- return_production_model_kind: %s\n", report.ReturnProductionModelKind))
 	b.WriteString(fmt.Sprintf("- return_production_activation_reason: %s\n", report.ReturnProductionActivationReason))
+	b.WriteString(fmt.Sprintf("- champion_param_model_kind: %s\n", report.ChampionParamModelKind))
+	b.WriteString(fmt.Sprintf("- champion_param_activation_ready: %t\n", report.ChampionParamActivationReady))
+	b.WriteString(fmt.Sprintf("- champion_param_version: %s\n", report.ChampionParamVersion))
+	b.WriteString(fmt.Sprintf("- champion_param_fallback_chain: %s\n", strings.Join(report.ChampionParamFallbackChain, " -> ")))
+	b.WriteString(fmt.Sprintf("- champion_param_promotion_guard_pass: %t\n", report.ChampionParamPromotionGuardPass))
+	b.WriteString(fmt.Sprintf("- champion_param_output_path: %s\n", report.ChampionParamOutputPath))
 	for _, fallback := range sortedMapKeys(report.FallbackDistribution) {
 		b.WriteString(fmt.Sprintf("- fallback_distribution[%s]: %d\n", fallback, report.FallbackDistribution[fallback]))
 	}
@@ -2616,6 +2655,15 @@ func writeFile(path string, contents []byte) error {
 		return fmt.Errorf("write %q: %w", path, err)
 	}
 	return nil
+}
+
+func writeChampionParamPack(path string, pack hkipo.CalibrationParamPack) error {
+	bytes, err := json.MarshalIndent(pack, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal champion param pack: %w", err)
+	}
+	bytes = append(bytes, '\n')
+	return writeFile(path, bytes)
 }
 
 func sortedMapKeys(values map[string]int) []string {

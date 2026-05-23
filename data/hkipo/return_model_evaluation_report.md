@@ -7,6 +7,7 @@
 - leakage_guard_pass: true
 - return_production_activation_ready: true
 - selected_production_model_kind: market_regime_alpha_production
+- champion_param_activation_ready: true
 - promotion_candidate: false
 - promotion_reason: market_bucket_challenger_not_better_than_baseline
 
@@ -130,7 +131,7 @@
 - disabled_modules: batch_rank, break_tail
 - combo_promotion_candidate: false
 - combo_promotion_reason: combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior
-- recommended_next_action: use_market_regime_prior_v2_production_and_continue_alpha_search
+- recommended_next_action: monitor_market_regime_alpha_return_live
 
 ## Selected Production Return Model
 
@@ -143,6 +144,12 @@
 - return_production_activation_ready: true
 - return_production_model_kind: market_regime_alpha_production
 - return_production_activation_reason: market_regime_alpha_return_kind_enabled_with_prior_v2_and_disabled_alpha_modules
+- champion_param_model_kind: market_regime_alpha_production
+- champion_param_activation_ready: true
+- champion_param_version: HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING
+- champion_param_fallback_chain: market_regime_alpha_production -> market_regime_prior_v2 -> ridge_v1_affine_calibrated -> heuristic_rule_baseline
+- champion_param_promotion_guard_pass: true
+- champion_param_output_path: data/hkipo/return_model_champion_param_pack.json
 - fallback_distribution[heuristic_rule_baseline]: 1
 - production_guard_pass: true
 - production_guard_reason: production_guard_pass

@@ -1266,20 +1266,29 @@ func returnPredictionLiveSafe(config ModelConfig) bool {
 
 func returnModelVersion(config ModelConfig) string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
-		return "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING"
+		if strings.TrimSpace(config.ReturnModelVersion) != "" {
+			return config.ReturnModelVersion
+		}
+		return ReturnModelVersionV1AlphaSeeking
 	}
 	return ""
 }
 
 func returnEnabledModules(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
-		return []string{"market_regime_prior_v2"}
+		if len(config.ReturnEnabledModules) > 0 {
+			return copyStrings(config.ReturnEnabledModules)
+		}
+		return []string{"market_regime_prior_v2_production"}
 	}
 	return nil
 }
 
 func returnDisabledModules(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		if len(config.ReturnDisabledModules) > 0 {
+			return copyStrings(config.ReturnDisabledModules)
+		}
 		return []string{"alpha_overlay", "batch_rank", "break_tail"}
 	}
 	return nil
@@ -1317,6 +1326,9 @@ func returnFinalFallbackModel(config ModelConfig) string {
 
 func returnFallbackChain(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		if len(config.ReturnFallbackChain) > 0 {
+			return copyStrings(config.ReturnFallbackChain)
+		}
 		chain := []string{"market_regime_alpha_production", "market_regime_prior_v2", returnFinalFallbackModel(config)}
 		if chain[len(chain)-1] != "heuristic_rule_baseline" {
 			chain = append(chain, "heuristic_rule_baseline")

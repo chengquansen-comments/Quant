@@ -630,6 +630,17 @@
     "batch_rank",
     "break_tail"
   ],
+  "champion_param_model_kind": "market_regime_alpha_production",
+  "champion_param_activation_ready": true,
+  "champion_param_version": "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING",
+  "champion_param_fallback_chain": [
+    "market_regime_alpha_production",
+    "market_regime_prior_v2",
+    "ridge_v1_affine_calibrated",
+    "heuristic_rule_baseline"
+  ],
+  "champion_param_promotion_guard_pass": true,
+  "champion_param_output_path": "data/hkipo/return_model_champion_param_pack.json",
   "alpha_search_summary": "alpha_overlay_pass=true;batch_rank_pass=false;break_tail_pass=false;combo_pass=false",
   "alpha_candidate_results": {
     "alpha_overlay": "pass:alpha_overlay_guard_pass",
@@ -659,7 +670,7 @@
     "mae_delta": 0,
     "top_k_delta": 0
   },
-  "recommended_next_action": "use_market_regime_prior_v2_production_and_continue_alpha_search",
+  "recommended_next_action": "monitor_market_regime_alpha_return_live",
   "promotion_candidate": false,
   "promotion_reason": "market_bucket_challenger_not_better_than_baseline"
 }
