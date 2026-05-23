@@ -70,6 +70,7 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
 		hkipo.AllocationEvaluationModelRuleOnly,
 		hkipo.AllocationEvaluationModelBucketEmpirical,
 		hkipo.AllocationEvaluationModelWeightedHistory,
+		hkipo.AllocationEvaluationModelSelectorManaged,
 		hkipo.AllocationEvaluationModelWeightedV2,
 		hkipo.AllocationEvaluationModelWeightedV3,
 	} {
@@ -85,6 +86,14 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
 			metrics.RuleFallbackCount,
 		)
 	}
+	fmt.Printf("selector_selected rule_only=%d history=%d empirical=%d v2=%d v3=%d selector_vs_rule=%.2f%%\n",
+		report.SelectorSelectedRuleOnlyCount,
+		report.SelectorSelectedHistoryCount,
+		report.SelectorSelectedEmpiricalCount,
+		report.SelectorSelectedV2Count,
+		report.SelectorSelectedV3Count,
+		report.SelectorVsRuleImprovementPct,
+	)
 	fmt.Printf("bucket_tuning_recommendations=%d promote_candidates=%d\n", len(report.BucketTuningRecommendations), len(report.BucketTuningPromoteCandidates))
 	fmt.Printf("wrote %s\n", mdPath)
 	fmt.Printf("wrote %s\n", jsonPath)

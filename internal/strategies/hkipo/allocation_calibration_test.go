@@ -1,6 +1,7 @@
 package hkipo
 
 import (
+	"fmt"
 	"math"
 	"strings"
 	"testing"
@@ -109,6 +110,15 @@ func TestAllocationRegimePublicFinalPctFallbacks(t *testing.T) {
 	}, allocationRegimeMechanismB)
 	if math.Abs(mechanismB-0.10) > 1e-9 {
 		t.Fatalf("expected mechanism B 100x final public pct 10%%, got %.6f", mechanismB)
+	}
+	mechanismBPublicOffer := allocationPublicFinalPct(AllocationInput{
+		PublicSubscriptionMultiple: 100,
+		PublicOfferRatio:           0.20,
+		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
+		Mechanism:                  allocationMechanismB,
+	}, allocationRegimeMechanismB)
+	if math.Abs(mechanismBPublicOffer-0.20) > 1e-9 {
+		t.Fatalf("expected mechanism B to use explicit public offer ratio, got %.6f", mechanismBPublicOffer)
 	}
 
 	defaultMechanism := allocationRegime(time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC), "", false)
@@ -282,6 +292,76 @@ func TestAllocationCalibrationRuleOnlyBucketOverride(t *testing.T) {
 	withoutOverride := EstimateAllocation(input)
 	if withoutOverride.AllocationSource != AllocationSourceRuleFallback {
 		t.Fatalf("expected selector to keep insufficient-history bucket on rule fallback, got %+v", withoutOverride)
+	}
+}
+
+func TestAllocationSelectorInsufficientBucketSamplesUsesRuleOnly(t *testing.T) {
+	result := EstimateAllocation(AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "hist",
+				PublicSubscriptionMultiple: 200,
+				PublicOfferRatio:           0.10,
+				AppliedLots:                600,
+				AppliedAmountHKD:           600_000,
+				ActualAllocationRate:       0.020,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	})
+	if result.AllocationSource != AllocationSourceRuleFallback {
+		t.Fatalf("expected insufficient bucket samples to use rule fallback, got %+v", result)
+	}
+	if result.BucketSelectedModel != AllocationEvaluationModelRuleOnly || result.BucketSelectorReason != "insufficient_bucket_samples" {
+		t.Fatalf("expected rule selector with insufficient samples, got %+v", result)
+	}
+	if math.Abs(result.ExpectedAllocationRate-result.RuleAllocationRate) > 1e-12 {
+		t.Fatalf("expected final rate to equal rule rate, got %+v", result)
+	}
+}
+
+func TestAllocationSelectorKeepsRuleWhenHistoryWorse(t *testing.T) {
+	samples := make([]AllocationCalibrationSample, 0, 40)
+	for i := 0; i < 40; i++ {
+		multiple := 150.0 + float64(i%30)*18
+		samples = append(samples, AllocationCalibrationSample{
+			StockCode:                  fmt.Sprintf("hist-%02d", i),
+			PublicSubscriptionMultiple: multiple,
+			PublicOfferRatio:           0.10,
+			AppliedLots:                600,
+			AppliedAmountHKD:           600_000,
+			ActualAllocationRate:       0.10 / multiple,
+			Source:                     AllocationLadderSourceOfficialAllotmentResult,
+		})
+	}
+	result := EstimateAllocation(AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		DemandBucketThresholds: AllocationDemandBucketThresholds{
+			P25:    allocationDemandMidThreshold,
+			P60:    allocationDemandHighThreshold,
+			P85:    allocationDemandExtremeThreshold,
+			Source: "fixed_threshold_fallback",
+		},
+		CalibrationSamples: samples,
+	})
+	if result.AllocationSource != AllocationSourceRuleFallback {
+		t.Fatalf("expected selector to keep rule fallback when history is worse, got %+v", result)
+	}
+	if result.BucketSelectedModel != AllocationEvaluationModelRuleOnly || result.BucketSelectorReason != "rule_only_best" {
+		t.Fatalf("expected rule_only_best selector result, got %+v", result)
 	}
 }
 

@@ -12,50 +12,58 @@ const (
 	AllocationEvaluationModelRuleOnly        = "rule_only"
 	AllocationEvaluationModelBucketEmpirical = "bucket_empirical"
 	AllocationEvaluationModelWeightedHistory = "weighted_ladder_history"
+	AllocationEvaluationModelSelectorManaged = "selector_managed_production"
 	AllocationEvaluationModelWeightedV2      = "weighted_ladder_history_v2"
 	AllocationEvaluationModelWeightedV3      = "weighted_ladder_history_v3"
 )
 
 type AllocationCalibrationEvaluationReport struct {
-	TotalRows                      int                                                          `json:"total_rows"`
-	EvaluatedRows                  int                                                          `json:"evaluated_rows"`
-	SkippedRows                    int                                                          `json:"skipped_rows"`
-	Mode                           string                                                       `json:"mode,omitempty"`
-	TrainStockCount                int                                                          `json:"train_stock_count,omitempty"`
-	TestStockCount                 int                                                          `json:"test_stock_count,omitempty"`
-	TrainRowCount                  int                                                          `json:"train_row_count,omitempty"`
-	TestRowCount                   int                                                          `json:"test_row_count,omitempty"`
-	WalkForwardStartDate           string                                                       `json:"walk_forward_start_date,omitempty"`
-	WalkForwardEndDate             string                                                       `json:"walk_forward_end_date,omitempty"`
-	WalkForwardEnabled             bool                                                         `json:"walk_forward_enabled"`
-	LeakageGuardEnabled            bool                                                         `json:"leakage_guard_enabled"`
-	GroupedByStockCode             bool                                                         `json:"grouped_by_stock_code"`
-	BucketSelectorEnabled          bool                                                         `json:"bucket_selector_enabled"`
-	RollingDemandBucketEnabled     bool                                                         `json:"rolling_demand_bucket_enabled"`
-	OneLotSubmodelEnabled          bool                                                         `json:"one_lot_submodel_enabled"`
-	ProfitErrorDay1ReturnRows      int                                                          `json:"profit_error_day1_return_rows"`
-	ProfitErrorFallbackRows        int                                                          `json:"profit_error_fallback_rows"`
-	ProfitErrorUsesDay1Return      bool                                                         `json:"profit_error_uses_day1_return"`
-	BestModel                      string                                                       `json:"best_model"`
-	BestModelByProfitError         string                                                       `json:"best_model_by_profit_error,omitempty"`
-	BestModelByClippedMAPE20       string                                                       `json:"best_model_by_clipped_mape_20,omitempty"`
-	BestClippedMAPE                float64                                                      `json:"best_clipped_mape"`
-	BestProfitErrorHKD             float64                                                      `json:"best_profit_error_hkd"`
-	BestMAE                        float64                                                      `json:"best_mae"`
-	BestVsRuleImprovementPct       float64                                                      `json:"best_vs_rule_improvement_pct"`
-	BestVsProdImprovementPct       float64                                                      `json:"best_vs_prod_improvement_pct"`
-	BestVsRuleMAEImprovementPct    float64                                                      `json:"best_vs_rule_mae_improvement_pct,omitempty"`
-	BestVsProdMAEImprovementPct    float64                                                      `json:"best_vs_prod_mae_improvement_pct,omitempty"`
-	ProductionModel                string                                                       `json:"production_model"`
-	RuleOnlyMetrics                AllocationCalibrationEvaluationMetrics                       `json:"rule_only_metrics"`
-	ProductionModelMetrics         AllocationCalibrationEvaluationMetrics                       `json:"production_model_metrics"`
-	ProductionVsRuleImprovementPct float64                                                      `json:"production_vs_rule_improvement_pct,omitempty"`
-	ProductionModelStillBest       bool                                                         `json:"production_model_still_best"`
-	BucketTuningRecommendations    []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_recommendations,omitempty"`
-	BucketTuningPromoteCandidates  []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_promote_candidates,omitempty"`
-	Models                         map[string]AllocationCalibrationEvaluationMetrics            `json:"models"`
-	Segments                       map[string]map[string]AllocationCalibrationSegmentStats      `json:"segments,omitempty"`
-	PerPeriodMetrics               map[string]map[string]AllocationCalibrationEvaluationMetrics `json:"per_period_metrics,omitempty"`
+	TotalRows                        int                                                          `json:"total_rows"`
+	EvaluatedRows                    int                                                          `json:"evaluated_rows"`
+	SkippedRows                      int                                                          `json:"skipped_rows"`
+	Mode                             string                                                       `json:"mode,omitempty"`
+	TrainStockCount                  int                                                          `json:"train_stock_count,omitempty"`
+	TestStockCount                   int                                                          `json:"test_stock_count,omitempty"`
+	TrainRowCount                    int                                                          `json:"train_row_count,omitempty"`
+	TestRowCount                     int                                                          `json:"test_row_count,omitempty"`
+	WalkForwardStartDate             string                                                       `json:"walk_forward_start_date,omitempty"`
+	WalkForwardEndDate               string                                                       `json:"walk_forward_end_date,omitempty"`
+	WalkForwardEnabled               bool                                                         `json:"walk_forward_enabled"`
+	LeakageGuardEnabled              bool                                                         `json:"leakage_guard_enabled"`
+	GroupedByStockCode               bool                                                         `json:"grouped_by_stock_code"`
+	BucketSelectorEnabled            bool                                                         `json:"bucket_selector_enabled"`
+	RollingDemandBucketEnabled       bool                                                         `json:"rolling_demand_bucket_enabled"`
+	OneLotSubmodelEnabled            bool                                                         `json:"one_lot_submodel_enabled"`
+	ProfitErrorDay1ReturnRows        int                                                          `json:"profit_error_day1_return_rows"`
+	ProfitErrorFallbackRows          int                                                          `json:"profit_error_fallback_rows"`
+	ProfitErrorUsesDay1Return        bool                                                         `json:"profit_error_uses_day1_return"`
+	BestModel                        string                                                       `json:"best_model"`
+	BestModelByProfitError           string                                                       `json:"best_model_by_profit_error,omitempty"`
+	BestModelByClippedMAPE20         string                                                       `json:"best_model_by_clipped_mape_20,omitempty"`
+	BestClippedMAPE                  float64                                                      `json:"best_clipped_mape"`
+	BestProfitErrorHKD               float64                                                      `json:"best_profit_error_hkd"`
+	BestMAE                          float64                                                      `json:"best_mae"`
+	BestVsRuleImprovementPct         float64                                                      `json:"best_vs_rule_improvement_pct"`
+	BestVsProdImprovementPct         float64                                                      `json:"best_vs_prod_improvement_pct"`
+	BestVsRuleMAEImprovementPct      float64                                                      `json:"best_vs_rule_mae_improvement_pct,omitempty"`
+	BestVsProdMAEImprovementPct      float64                                                      `json:"best_vs_prod_mae_improvement_pct,omitempty"`
+	ProductionModel                  string                                                       `json:"production_model"`
+	RuleOnlyMetrics                  AllocationCalibrationEvaluationMetrics                       `json:"rule_only_metrics"`
+	ProductionModelMetrics           AllocationCalibrationEvaluationMetrics                       `json:"production_model_metrics"`
+	ProductionVsRuleImprovementPct   float64                                                      `json:"production_vs_rule_improvement_pct,omitempty"`
+	SelectorManagedProductionMetrics AllocationCalibrationEvaluationMetrics                       `json:"selector_managed_production_metrics"`
+	SelectorVsRuleImprovementPct     float64                                                      `json:"selector_vs_rule_improvement_pct,omitempty"`
+	SelectorSelectedRuleOnlyCount    int                                                          `json:"selector_selected_rule_only_count,omitempty"`
+	SelectorSelectedHistoryCount     int                                                          `json:"selector_selected_history_count,omitempty"`
+	SelectorSelectedEmpiricalCount   int                                                          `json:"selector_selected_empirical_count,omitempty"`
+	SelectorSelectedV2Count          int                                                          `json:"selector_selected_v2_count,omitempty"`
+	SelectorSelectedV3Count          int                                                          `json:"selector_selected_v3_count,omitempty"`
+	ProductionModelStillBest         bool                                                         `json:"production_model_still_best"`
+	BucketTuningRecommendations      []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_recommendations,omitempty"`
+	BucketTuningPromoteCandidates    []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_promote_candidates,omitempty"`
+	Models                           map[string]AllocationCalibrationEvaluationMetrics            `json:"models"`
+	Segments                         map[string]map[string]AllocationCalibrationSegmentStats      `json:"segments,omitempty"`
+	PerPeriodMetrics                 map[string]map[string]AllocationCalibrationEvaluationMetrics `json:"per_period_metrics,omitempty"`
 }
 
 type AllocationCalibrationSegmentStats struct {
@@ -106,10 +114,11 @@ type AllocationCalibrationEvaluationMetrics struct {
 }
 
 type allocationEvaluationPrediction struct {
-	Model       string
-	Rate        float64
-	Source      string
-	SampleCount int
+	Model         string
+	Rate          float64
+	Source        string
+	SampleCount   int
+	SelectedModel string
 }
 
 type allocationEvaluationAccumulator struct {
@@ -210,6 +219,7 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 			allocationEvaluationRuleOnly(input),
 			allocationEvaluationBucketEmpirical(input, historyProvider),
 			allocationEvaluationWeightedHistory(input, historyProvider),
+			allocationEvaluationSelectorManagedProduction(input, historyProvider),
 			allocationEvaluationWeightedHistoryV2(input, historyProvider),
 			allocationEvaluationWeightedHistoryV3(input, historyProvider),
 		}
@@ -225,6 +235,9 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 		}
 		period := allocationEvaluationPeriod(result.ListingDate)
 		for _, prediction := range predictions {
+			if prediction.Model == AllocationEvaluationModelSelectorManaged {
+				report.addSelectorManagedSelection(prediction.SelectedModel)
+			}
 			addAllocationEvaluation(overall, prediction, actual, result, day1Return, hasDay1Return)
 			if _, ok := perPeriod[period]; !ok {
 				perPeriod[period] = map[string]*allocationEvaluationAccumulator{}
@@ -297,6 +310,12 @@ func RenderAllocationCalibrationEvaluationMarkdown(report AllocationCalibrationE
 	b.WriteString(fmt.Sprintf("- best_model_by_profit_error: %s\n", report.BestModelByProfitError))
 	b.WriteString(fmt.Sprintf("- best_model_by_clipped_mape_20: %s\n", report.BestModelByClippedMAPE20))
 	b.WriteString(fmt.Sprintf("- production_model_still_best: %t\n", report.ProductionModelStillBest))
+	b.WriteString(fmt.Sprintf("- selector_vs_rule_improvement_pct: %.2f%%\n", report.SelectorVsRuleImprovementPct))
+	b.WriteString(fmt.Sprintf("- selector_selected_rule_only_count: %d\n", report.SelectorSelectedRuleOnlyCount))
+	b.WriteString(fmt.Sprintf("- selector_selected_history_count: %d\n", report.SelectorSelectedHistoryCount))
+	b.WriteString(fmt.Sprintf("- selector_selected_empirical_count: %d\n", report.SelectorSelectedEmpiricalCount))
+	b.WriteString(fmt.Sprintf("- selector_selected_v2_count: %d\n", report.SelectorSelectedV2Count))
+	b.WriteString(fmt.Sprintf("- selector_selected_v3_count: %d\n", report.SelectorSelectedV3Count))
 	b.WriteString(fmt.Sprintf("- primary_metric: clipped_mape\n"))
 	b.WriteString(fmt.Sprintf("- secondary_metric: profit_error_hkd\n"))
 	b.WriteString(fmt.Sprintf("- profit_error_definition: abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd * abs(actual_day1_return_pct)\n"))
@@ -409,6 +428,21 @@ func (report *AllocationCalibrationEvaluationReport) applyBucketTuningRecommenda
 	report.BucketTuningPromoteCandidates = promoteCandidates
 }
 
+func (report *AllocationCalibrationEvaluationReport) addSelectorManagedSelection(selectedModel string) {
+	switch selectedModel {
+	case AllocationEvaluationModelBucketEmpirical:
+		report.SelectorSelectedEmpiricalCount++
+	case AllocationEvaluationModelWeightedHistory:
+		report.SelectorSelectedHistoryCount++
+	case AllocationEvaluationModelWeightedV2:
+		report.SelectorSelectedV2Count++
+	case AllocationEvaluationModelWeightedV3:
+		report.SelectorSelectedV3Count++
+	default:
+		report.SelectorSelectedRuleOnlyCount++
+	}
+}
+
 func allocationEvaluationRuleOnly(input AllocationInput) allocationEvaluationPrediction {
 	input.CalibrationSamples = nil
 	input.CalibrationProvider = nil
@@ -462,6 +496,23 @@ func allocationEvaluationWeightedHistory(input AllocationInput, provider StaticA
 	return allocationEvaluationWeightedHistoryCustom(input, provider, AllocationEvaluationModelWeightedHistory, allocationShrinkageWeight)
 }
 
+func allocationEvaluationSelectorManagedProduction(input AllocationInput, provider StaticAllocationCalibrationProvider) allocationEvaluationPrediction {
+	input.CalibrationSamples = nil
+	input.CalibrationProvider = provider
+	estimate := estimateAllocationRateComponents(input)
+	selectedModel := estimate.Calibration.SelectedModel
+	if selectedModel == "" {
+		selectedModel = AllocationEvaluationModelRuleOnly
+	}
+	return allocationEvaluationPrediction{
+		Model:         AllocationEvaluationModelSelectorManaged,
+		Rate:          estimate.FinalRate,
+		Source:        estimate.Calibration.Source,
+		SampleCount:   estimate.Calibration.SampleCount,
+		SelectedModel: selectedModel,
+	}
+}
+
 func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 	report.ProductionModel = AllocationEvaluationModelWeightedHistory
 	bestModel := ""
@@ -489,7 +540,12 @@ func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 	report.BestMAE = bestMetrics.MAE
 	report.ProductionModelStillBest = bestModel == report.ProductionModel
 	report.RuleOnlyMetrics = report.Models[AllocationEvaluationModelRuleOnly]
-	report.ProductionModelMetrics = report.Models[report.ProductionModel]
+	report.SelectorManagedProductionMetrics = report.Models[AllocationEvaluationModelSelectorManaged]
+	if report.SelectorManagedProductionMetrics.Count > 0 {
+		report.ProductionModelMetrics = report.SelectorManagedProductionMetrics
+	} else {
+		report.ProductionModelMetrics = report.Models[report.ProductionModel]
+	}
 	if rule := report.Models[AllocationEvaluationModelRuleOnly]; rule.ClippedMAPE > 0 && bestMetrics.ClippedMAPE > 0 {
 		report.BestVsRuleImprovementPct = (rule.ClippedMAPE - bestMetrics.ClippedMAPE) / rule.ClippedMAPE * 100
 	}
@@ -504,6 +560,9 @@ func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 	}
 	if rule := report.Models[AllocationEvaluationModelRuleOnly]; rule.ProfitErrorHKD > 0 && report.ProductionModelMetrics.ProfitErrorHKD > 0 {
 		report.ProductionVsRuleImprovementPct = (rule.ProfitErrorHKD - report.ProductionModelMetrics.ProfitErrorHKD) / rule.ProfitErrorHKD * 100
+	}
+	if rule := report.Models[AllocationEvaluationModelRuleOnly]; rule.ProfitErrorHKD > 0 && report.SelectorManagedProductionMetrics.ProfitErrorHKD > 0 {
+		report.SelectorVsRuleImprovementPct = (rule.ProfitErrorHKD - report.SelectorManagedProductionMetrics.ProfitErrorHKD) / rule.ProfitErrorHKD * 100
 	}
 }
 
@@ -953,6 +1012,7 @@ func sortedEvaluationModels(values map[string]AllocationCalibrationEvaluationMet
 		AllocationEvaluationModelRuleOnly,
 		AllocationEvaluationModelBucketEmpirical,
 		AllocationEvaluationModelWeightedHistory,
+		AllocationEvaluationModelSelectorManaged,
 		AllocationEvaluationModelWeightedV2,
 		AllocationEvaluationModelWeightedV3,
 	}

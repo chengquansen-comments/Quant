@@ -362,7 +362,7 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 			Source:          source,
 			Reason:          reason,
 			SelectedModel:   AllocationEvaluationModelRuleOnly,
-			SelectorReason:  "insufficient_history",
+			SelectorReason:  "insufficient_bucket_samples",
 		}
 	}
 
@@ -455,7 +455,7 @@ func selectAllocationBucketModel(input AllocationInput, bucket AllocationCalibra
 	if len(matching) < 30 {
 		return allocationBucketModelSelection{
 			Model:       AllocationEvaluationModelRuleOnly,
-			Reason:      "insufficient_history",
+			Reason:      "insufficient_bucket_samples",
 			SampleCount: len(matching),
 		}
 	}
@@ -480,10 +480,22 @@ func selectAllocationBucketModel(input AllocationInput, bucket AllocationCalibra
 	if best.Model == "" {
 		return allocationBucketModelSelection{Model: AllocationEvaluationModelRuleOnly, Reason: "selector_no_candidate", SampleCount: len(matching)}
 	}
+	if best.Model == AllocationEvaluationModelRuleOnly {
+		best.Reason = "rule_only_best"
+		return best
+	}
 	if best.Model != AllocationEvaluationModelRuleOnly && rule.ProfitErrorHKD > 0 {
 		improvement := (rule.ProfitErrorHKD - best.ProfitErrorHKD) / rule.ProfitErrorHKD
-		if improvement < 0.05 {
-			rule.Reason = fmt.Sprintf("best_improvement_below_5pct selected_rule_only candidate=%s improvement=%.4f", best.Model, improvement)
+		mapeImprovement := 0.0
+		if rule.ClippedMAPE > 0 {
+			mapeImprovement = (rule.ClippedMAPE - best.ClippedMAPE) / rule.ClippedMAPE
+		}
+		maeImprovement := 0.0
+		if rule.MAE > 0 {
+			maeImprovement = (rule.MAE - best.MAE) / rule.MAE
+		}
+		if improvement < 0.50 || mapeImprovement < 0.20 || maeImprovement < 0.10 {
+			rule.Reason = fmt.Sprintf("insufficient_improvement candidate=%s improvement=%.4f", best.Model, improvement)
 			return rule
 		}
 	}
