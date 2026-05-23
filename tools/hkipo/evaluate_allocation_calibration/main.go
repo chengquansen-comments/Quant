@@ -112,6 +112,18 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string, failOnG
 		report.ResidualSurfacePromotionReason,
 		report.ResidualSurfaceFallbackReason,
 	)
+	fmt.Printf("residual_promotion_guard pass=%t reason=%s segment_win_selector=%.2f%% segment_win_rule=%.2f%% bad_segments=%d high_clip_segments=%d clip_pct=%.2f%% clipped_vs_selector=%.2f%% unclipped_vs_selector=%.2f%% clip_risk=%t\n",
+		report.ResidualSurfacePromotionGuardPass,
+		report.ResidualSurfacePromotionGuardReason,
+		report.ResidualSurfaceSegmentWinRateVsSelector*100,
+		report.ResidualSurfaceSegmentWinRateVsRule*100,
+		report.ResidualSurfaceBadSegmentCount,
+		report.ResidualSurfaceHighClipSegmentCount,
+		report.ResidualSurfaceClipDiagnostics.ResidualClipPct*100,
+		report.ResidualSurfaceClipDiagnostics.ClippedRowsVsSelectorImprovementPct,
+		report.ResidualSurfaceClipDiagnostics.UnclippedRowsVsSelectorImprovementPct,
+		report.ResidualSurfaceClipDiagnostics.ClipDrivenGainRisk,
+	)
 	fmt.Printf("production_guard_pass=%t production_guard_reason=%s external_model_name=%s actual_production_model=%s selector_policy_version=%s\n",
 		report.ProductionGuardPass,
 		report.ProductionGuardReason,

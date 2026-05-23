@@ -49,6 +49,12 @@
 - residual_surface_fallback_reason: residual_surface_insufficient_neighbors
 - residual_surface_promotion_candidate: true
 - residual_surface_promotion_reason: meets_walk_forward_promotion_thresholds
+- residual_surface_promotion_guard_pass: true
+- residual_surface_promotion_guard_reason: residual_surface_stable_across_segments_and_clip_diagnostics
+- residual_surface_segment_win_rate_vs_selector: 72.73%
+- residual_surface_segment_win_rate_vs_rule: 95.45%
+- residual_surface_bad_segment_count: 5
+- residual_surface_high_clip_segment_count: 6
 - primary_metric: clipped_mape
 - secondary_metric: profit_error_hkd
 - profit_error_definition: abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd * abs(actual_day1_return_pct)
@@ -93,6 +99,67 @@
 - residual_vs_selector_improvement_pct: 9.51%
 - promotion_candidate: true
 - promotion_reason: meets_walk_forward_promotion_thresholds
+
+
+## Residual Surface Promotion Guard
+
+- pass: true
+- reason: residual_surface_stable_across_segments_and_clip_diagnostics
+- segment_win_rate_vs_selector: 72.73%
+- segment_win_rate_vs_rule: 95.45%
+- bad_segment_count: 5
+- high_clip_segment_count: 6
+
+
+## Residual Surface Segment Diagnostics
+
+| group_key | rows | residual_profit_error_hkd | selector_profit_error_hkd | rule_only_profit_error_hkd | residual_regret_hkd | vs_selector | vs_rule | clipped_pct | fallback_pct | avg_neighbors | avg_shrink |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| actual_selected_model=empirical | 26 | 127.17 | 112.71 | 143.90 | 14.46 | -12.82% | 11.63% | 23.08% | 0.00% | 733.15 | 0.3964 |
+| actual_selected_model=history | 32 | 911.27 | 560.20 | 1066.22 | 351.07 | -62.67% | 14.53% | 59.38% | 0.00% | 1670.44 | 0.7226 |
+| actual_selected_model=rule_only | 4960 | 15385.51 | 17048.09 | 17048.09 | -1662.58 | 9.75% | 9.75% | 70.12% | 1.49% | 1568.88 | 0.7273 |
+| actual_selected_model=v2 | 21 | 387.45 | 225.33 | 436.82 | 162.12 | -71.95% | 11.30% | 100.00% | 0.00% | 1894.90 | 0.9996 |
+| actual_selected_model=v3 | 110 | 4086.18 | 2626.82 | 4621.24 | 1459.36 | -55.56% | 11.58% | 55.45% | 0.00% | 952.84 | 0.6725 |
+| allocation_group=A | 3848 | 1413.85 | 2102.61 | 2106.10 | -688.76 | 32.76% | 32.87% | 84.75% | 0.94% | 1857.69 | 0.8297 |
+| allocation_group=B | 1301 | 54851.42 | 59017.83 | 59192.63 | -4166.41 | 7.06% | 7.33% | 24.90% | 2.92% | 653.63 | 0.4109 |
+| amount_bucket=large_application | 1788 | 41795.83 | 45522.17 | 45649.36 | -3726.34 | 8.19% | 8.44% | 38.20% | 2.46% | 974.21 | 0.5147 |
+| amount_bucket=medium_application | 751 | 1486.05 | 2672.21 | 2686.94 | -1186.16 | 44.39% | 44.69% | 80.69% | 1.20% | 1796.54 | 0.8252 |
+| amount_bucket=small_application | 2610 | 365.99 | 564.21 | 565.11 | -198.22 | 35.13% | 35.24% | 87.97% | 0.80% | 1880.33 | 0.8389 |
+| demand_bucket=extreme_demand | 1407 | 1094.44 | 1050.18 | 1211.38 | 44.25 | -4.21% | 9.65% | 74.84% | 0.00% | 1627.36 | 0.7727 |
+| demand_bucket=high_demand | 1308 | 1636.51 | 2037.90 | 2048.62 | -401.39 | 19.70% | 20.12% | 77.37% | 0.46% | 1794.29 | 0.7923 |
+| demand_bucket=low_demand | 1235 | 49879.13 | 55061.07 | 55061.07 | -5181.94 | 9.41% | 9.41% | 63.72% | 0.81% | 1430.73 | 0.6585 |
+| demand_bucket=mid_demand | 1199 | 9608.88 | 10616.72 | 10616.72 | -1007.84 | 9.49% | 9.49% | 61.13% | 4.84% | 1330.43 | 0.6630 |
+| pool=A | 3848 | 1413.85 | 2102.61 | 2106.10 | -688.76 | 32.76% | 32.87% | 84.75% | 0.94% | 1857.69 | 0.8297 |
+| pool=B | 1301 | 54851.42 | 59017.83 | 59192.63 | -4166.41 | 7.06% | 7.33% | 24.90% | 2.92% | 653.63 | 0.4109 |
+| regime=mechanism_a | 4372 | 12939.73 | 14747.34 | 14802.42 | -1807.61 | 12.26% | 12.58% | 77.08% | 0.00% | 1787.83 | 0.7879 |
+| regime=old_pn18 | 777 | 26035.66 | 26251.84 | 26251.84 | -216.18 | 0.82% | 0.82% | 27.67% | 9.52% | 234.71 | 0.3375 |
+| residual_active=active | 5075 | 14542.13 | 16132.45 | 16179.90 | -1590.32 | 9.86% | 10.12% | 70.64% | 0.00% | 1575.98 | 0.7255 |
+| residual_active=fallback | 74 | 40552.41 | 40552.41 | 40552.41 | 0.00 | 0.00% | 0.00% | 0.00% | 100.00% | 8.70 | 0.0000 |
+| residual_clipped=clipped | 3585 | 1527.32 | 2283.13 | 2327.34 | -755.82 | 33.10% | 34.38% | 100.00% | 0.00% | 2029.14 | 0.9161 |
+| residual_clipped=not_clipped | 1564 | 45605.35 | 49033.25 | 49085.91 | -3427.90 | 6.99% | 7.09% | 0.00% | 4.73% | 463.09 | 0.2669 |
+
+
+## Residual Surface Clip Diagnostics
+
+- residual_clip_count: 3585
+- residual_clip_pct: 69.63%
+- clipped_rows_profit_error_hkd: 1527.32
+- unclipped_rows_profit_error_hkd: 45605.35
+- clipped_rows_vs_selector_improvement_pct: 33.10%
+- unclipped_rows_vs_selector_improvement_pct: 6.99%
+- clip_driven_gain_risk: false
+- conclusion: both_clipped_and_unclipped_rows_improve
+
+
+## Residual Surface Bad Segments
+
+| group_key | rows | residual_profit_error_hkd | selector_profit_error_hkd | rule_only_profit_error_hkd | residual_regret_hkd | vs_selector | vs_rule | clipped_pct | fallback_pct | avg_neighbors | avg_shrink |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| actual_selected_model=v3 | 110 | 4086.18 | 2626.82 | 4621.24 | 1459.36 | -55.56% | 11.58% | 55.45% | 0.00% | 952.84 | 0.6725 |
+| actual_selected_model=history | 32 | 911.27 | 560.20 | 1066.22 | 351.07 | -62.67% | 14.53% | 59.38% | 0.00% | 1670.44 | 0.7226 |
+| actual_selected_model=v2 | 21 | 387.45 | 225.33 | 436.82 | 162.12 | -71.95% | 11.30% | 100.00% | 0.00% | 1894.90 | 0.9996 |
+| demand_bucket=extreme_demand | 1407 | 1094.44 | 1050.18 | 1211.38 | 44.25 | -4.21% | 9.65% | 74.84% | 0.00% | 1627.36 | 0.7727 |
+| actual_selected_model=empirical | 26 | 127.17 | 112.71 | 143.90 | 14.46 | -12.82% | 11.63% | 23.08% | 0.00% | 733.15 | 0.3964 |
 
 
 ## Bucket Tuning Recommendations
