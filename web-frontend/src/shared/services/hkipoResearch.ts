@@ -5,10 +5,12 @@ export type HKIPOCandidateSnapshot = {
   name?: string
   industry?: string
   stage?: string
+  sponsors?: string
   offer_price_hkd: number
   board_lot_size: number
   days_locked?: number
   application_lot_tiers?: number[]
+  application_lot_tiers_source?: string
   offer_size_hkd?: number
   market_cap_hkd?: number
   offer_to_market_cap_pct?: number
@@ -23,6 +25,17 @@ export type HKIPOCandidateSnapshot = {
   operating_cash_flow_margin?: number
   sponsor_score?: number
   underwriter_score?: number
+  sponsor_history_avg_day1_return?: number
+  sponsor_history_alpha?: number
+  sponsor_history_win_rate?: number
+  sponsor_history_break_rate?: number
+  sponsor_history_sample_count?: number
+  sponsor_history_decayed_count?: number
+  sponsor_history_recent_count?: number
+  sponsor_history_confidence?: number
+  sponsor_syndicate_top_score?: number
+  sponsor_syndicate_avg_score?: number
+  sponsor_syndicate_count?: number
   hsi_20d_log_return?: number
   hstech_20d_log_return?: number
   sector_20d_log_return?: number
@@ -88,6 +101,11 @@ export type HKIPOModelConfig = {
   default_days_locked: number
   return_scale_pct: number
   return_intercept: number
+  return_calibration_intercept?: number
+  return_calibration_slope?: number
+  return_residual_p05?: number
+  return_residual_p50?: number
+  return_residual_p95?: number
   demand_weight: number
   quality_weight: number
   market_weight: number
@@ -109,12 +127,19 @@ export type HKIPOCalibrationReport = {
   feature_count?: number
   train_rmse: number
   test_rmse: number
+  raw_train_rmse?: number
+  raw_test_rmse?: number
   train_direction_rate: number
   test_direction_rate: number
   break_auc: number
   break_brier: number
   baseline_rmse: number
   baseline_direction_rate: number
+  return_calibration_intercept?: number
+  return_calibration_slope?: number
+  return_residual_p05?: number
+  return_residual_p50?: number
+  return_residual_p95?: number
 }
 
 export type HKIPOCalibrationResponse = {
@@ -140,6 +165,10 @@ export type HKIPOTradeOutcome = {
   decision_ms: number
   stock_code: string
   action: string
+  public_subscription_multiple?: number
+  margin_subscription_multiple?: number
+  international_subscription_multiple?: number
+  application_lots?: number
   application_amount_hkd?: number
   cash_required_hkd?: number
   execution_mode?: string
@@ -147,6 +176,8 @@ export type HKIPOTradeOutcome = {
   realized_pnl_hkd: number
   actual_exit_return_pct?: number
   actual_allocation_rate?: number
+  actual_allocation_source?: string
+  settled?: boolean
   expected_net_hkd: number
   expected_net_pct: number
   cash_after_settlement_hkd: number
@@ -161,6 +192,8 @@ export type HKIPOBacktestMetrics = {
   equity_curve: number[]
   decision_count: number
   subscribe_count: number
+  settled_count?: number
+  missing_actual_allocation_count?: number
   skip_count: number
   win_count: number
   loss_count: number
@@ -176,6 +209,7 @@ export type HKIPOPrediction = {
   stock_code: string
   name?: string
   industry?: string
+  sponsors?: string
   offer_price_hkd: number
   board_lot_size: number
   days_locked?: number
@@ -189,6 +223,17 @@ export type HKIPOPrediction = {
   net_margin?: number
   sponsor_score?: number
   underwriter_score?: number
+  sponsor_history_avg_day1_return?: number
+  sponsor_history_alpha?: number
+  sponsor_history_win_rate?: number
+  sponsor_history_break_rate?: number
+  sponsor_history_sample_count?: number
+  sponsor_history_decayed_count?: number
+  sponsor_history_recent_count?: number
+  sponsor_history_confidence?: number
+  sponsor_syndicate_top_score?: number
+  sponsor_syndicate_avg_score?: number
+  sponsor_syndicate_count?: number
   margin_subscription_multiple?: number
   public_subscription_multiple?: number
   international_subscription_multiple?: number
@@ -216,6 +261,12 @@ export type HKIPOPrediction = {
   expected_cash_roi: number
   expected_net_hkd: number
   expected_day1_return_pct: number
+  predicted_return_p05?: number
+  predicted_return_p50?: number
+  predicted_return_p95?: number
+  expected_net_profit_p05?: number
+  expected_net_profit_p50?: number
+  expected_net_profit_p95?: number
   expected_week1_return_pct: number
   loss_probability: number
   score: number
@@ -251,6 +302,7 @@ export type HKIPOLiveCandidate = {
   stock_code: string
   name?: string
   industry?: string
+  sponsors?: string
   offer_price_hkd: number
   board_lot_size: number
   days_locked?: number
@@ -264,6 +316,17 @@ export type HKIPOLiveCandidate = {
   net_margin?: number
   sponsor_score?: number
   underwriter_score?: number
+  sponsor_history_avg_day1_return?: number
+  sponsor_history_alpha?: number
+  sponsor_history_win_rate?: number
+  sponsor_history_break_rate?: number
+  sponsor_history_sample_count?: number
+  sponsor_history_decayed_count?: number
+  sponsor_history_recent_count?: number
+  sponsor_history_confidence?: number
+  sponsor_syndicate_top_score?: number
+  sponsor_syndicate_avg_score?: number
+  sponsor_syndicate_count?: number
   margin_subscription_multiple?: number
   public_subscription_multiple?: number
   international_subscription_multiple?: number
@@ -282,6 +345,22 @@ export type HKIPOLiveCandidate = {
   financing_apr?: number
   fee_pct?: number
   application_tier_count: number
+  application_lot_tiers?: number[]
+  application_lot_tiers_source?: string
+  same_batch_ipo_count?: number
+  same_batch_total_offer_size_hkd?: number
+  same_batch_offer_size_share?: number
+  same_batch_public_subscription_rank_pct?: number
+  same_batch_public_subscription_relative?: number
+  same_batch_hot_ipo_count?: number
+  same_batch_public_demand_hkd?: number
+  same_batch_total_public_demand_hkd?: number
+  initial_public_offer_hkd?: number
+  estimated_final_public_offer_pct?: number
+  estimated_final_public_offer_hkd?: number
+  top_head_application_lots?: number
+  top_head_application_amount_hkd?: number
+  top_head_to_offer_size_pct?: number
 }
 
 export type HKIPOLivePlanSummary = {
@@ -312,6 +391,12 @@ export type HKIPOLivePlanLeg = {
   fixed_fee_hkd?: number
   tail_risk_cost_hkd?: number
   allocation_rate: number
+  one_lot_success_rate?: number
+  guaranteed_one_lot_lots?: number
+  guaranteed_one_lot_amount_hkd?: number
+  guaranteed_one_lot_source?: string
+  guaranteed_one_lot_reason?: string
+  lots_to_guaranteed_one_lot?: number
   base_allocation_rate?: number
   one_lot_anchored_rate?: number
   final_allocation_rate?: number
@@ -325,8 +410,14 @@ export type HKIPOLivePlanLeg = {
   empirical_allocation_rate?: number
   rule_allocation_rate?: number
   expected_day1_return_pct: number
+  predicted_return_p05?: number
+  predicted_return_p50?: number
+  predicted_return_p95?: number
   loss_probability: number
   expected_net_hkd: number
+  expected_net_profit_p05?: number
+  expected_net_profit_p50?: number
+  expected_net_profit_p95?: number
   expected_cash_roi: number
   score: number
   ladder_evaluations?: HKIPOLiveLadderEvaluation[]
@@ -339,7 +430,16 @@ export type HKIPOLiveLadderEvaluation = {
   expected_allocation_rate: number
   expected_allocated_amount_hkd: number
   expected_allocated_lots: number
+  one_lot_success_rate?: number
+  guaranteed_one_lot_lots?: number
+  guaranteed_one_lot_amount_hkd?: number
+  guaranteed_one_lot_source?: string
+  guaranteed_one_lot_reason?: string
+  lots_to_guaranteed_one_lot?: number
   predicted_first_day_return: number
+  predicted_return_p05?: number
+  predicted_return_p50?: number
+  predicted_return_p95?: number
   loss_probability: number
   gross_profit_hkd: number
   fixed_fee_hkd: number
@@ -347,6 +447,9 @@ export type HKIPOLiveLadderEvaluation = {
   tail_risk_cost_hkd: number
   financing_cost_hkd: number
   expected_net_profit_hkd: number
+  expected_net_profit_p05?: number
+  expected_net_profit_p50?: number
+  expected_net_profit_p95?: number
   marginal_net_profit_hkd: number
   selected_by_optimizer: boolean
   skip_reason?: string
@@ -449,15 +552,31 @@ export function getHKIPODatasetSummary(params: { from_ms?: number; to_ms?: numbe
   return apiFetch<HKIPODatasetSummary>(`/api/v1/research/hkipo/summary${suffix}`)
 }
 
-export function getHKIPOLiveComparison(params: { starting_cash_hkd?: number; financing_leverage?: number; limit?: number } = {}) {
+export function getHKIPOLiveComparison(params: { starting_cash_hkd?: number; financing_leverage?: number; limit?: number; public_subscription_multiples?: Record<string, number> } = {}) {
   const query = new URLSearchParams()
-  Object.entries(params).forEach(([key, value]) => {
+  const { public_subscription_multiples, ...scalarParams } = params
+  Object.entries(scalarParams).forEach(([key, value]) => {
     if (value !== undefined) {
       query.set(key, String(value))
     }
   })
+  const multipleOverrides = serializeStockFloatOverrides(public_subscription_multiples)
+  if (multipleOverrides) {
+    query.set('public_subscription_multiples', multipleOverrides)
+  }
   const suffix = query.toString() ? `?${query.toString()}` : ''
   return apiFetch<HKIPOLiveComparisonResponse>(`/api/v1/research/hkipo/live-comparison${suffix}`)
+}
+
+function serializeStockFloatOverrides(overrides?: Record<string, number>) {
+  if (!overrides) {
+    return ''
+  }
+  return Object.entries(overrides)
+    .filter(([code, value]) => code.trim() !== '' && Number.isFinite(value) && value > 0)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([code, value]) => `${code.trim()}:${value}`)
+    .join(',')
 }
 
 export function getHKIPOPredictions(params: { from_ms?: number; to_ms?: number; stock_code?: string; limit?: number; model_id?: string; financing_leverage?: number } = {}) {

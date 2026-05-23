@@ -209,11 +209,19 @@ func defaultConfig() Config {
 }
 
 func (c *Config) applyEnvFallbacks() {
+	if c.AppRole == "" {
+		c.AppRole = AppRole(os.Getenv("APP_ROLE"))
+	}
 	if c.Database.DSN == "" {
 		c.Database.DSN = os.Getenv("DATABASE_DSN")
 	}
 	if c.Database.Password == "" {
 		c.Database.Password = os.Getenv("DATABASE_PASSWORD")
+	}
+	if c.Redis.Address == "" || c.Redis.Address == "127.0.0.1:6379" {
+		if value := os.Getenv("REDIS_ADDRESS"); value != "" {
+			c.Redis.Address = value
+		}
 	}
 	if c.Redis.Password == "" {
 		c.Redis.Password = os.Getenv("REDIS_PASSWORD")

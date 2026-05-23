@@ -3,6 +3,7 @@ package hkipo
 import (
 	"fmt"
 	"math"
+	"strings"
 	"time"
 
 	"quantsaas/internal/quant"
@@ -14,9 +15,19 @@ const (
 	AllocationDemandHigh    = "high_demand"
 	AllocationDemandExtreme = "extreme_demand"
 
+	// Demand bucket thresholds are the rounded Q1/Q2/Q3 public subscription multiples
+	// from the latest one-year HK IPO sample window in data/hkipo_recent_events.json.
+	allocationDemandMidThreshold     = 140.0
+	allocationDemandHighThreshold    = 750.0
+	allocationDemandExtremeThreshold = 2800.0
+
 	AllocationAmountSmall  = "small_application"
 	AllocationAmountMedium = "medium_application"
 	AllocationAmountLarge  = "large_application"
+
+	AllocationBPositionHead = "b_head"
+	AllocationBPositionMid  = "b_mid"
+	AllocationBPositionTop  = "b_top"
 
 	AllocationSourceCalibratedHistory      = "calibrated_history"
 	AllocationSourceCalibratedLadder       = "calibrated_ladder_history"
@@ -32,11 +43,19 @@ type AllocationCalibrationSample struct {
 	OneLotSuccessRate          float64   `json:"one_lot_success_rate,omitempty"`
 	PublicOfferRatio           float64   `json:"public_offer_ratio,omitempty"`
 	ClawbackRatio              float64   `json:"clawback_ratio,omitempty"`
+	InitialPublicOfferShares   float64   `json:"initial_public_offer_shares,omitempty"`
+	FinalPublicOfferShares     float64   `json:"final_public_offer_shares,omitempty"`
+	PoolPublicOfferShares      float64   `json:"pool_public_offer_shares,omitempty"`
+	PublicFinalPct             float64   `json:"public_final_pct,omitempty"`
+	AllocationPool             string    `json:"allocation_pool,omitempty"`
+	BPosition                  string    `json:"b_position,omitempty"`
+	LotSize                    int       `json:"lot_size,omitempty"`
 	AppliedLots                int       `json:"applied_lots,omitempty"`
 	AppliedAmountHKD           float64   `json:"applied_amount_hkd,omitempty"`
 	ActualAllocationRate       float64   `json:"actual_allocation_rate,omitempty"`
 	ActualAllocatedLots        float64   `json:"actual_allocated_lots,omitempty"`
 	ActualAllocatedAmountHKD   float64   `json:"actual_allocated_amount_hkd,omitempty"`
+	BasisOfAllocation          string    `json:"basis_of_allocation,omitempty"`
 	ListingDate                time.Time `json:"listing_date,omitempty"`
 	Source                     string    `json:"source,omitempty"`
 }
@@ -44,6 +63,8 @@ type AllocationCalibrationSample struct {
 type AllocationCalibrationBucket struct {
 	DemandBucket      string `json:"demand_bucket"`
 	ApplicationBucket string `json:"application_bucket"`
+	AllocationPool    string `json:"allocation_pool,omitempty"`
+	BPosition         string `json:"b_position,omitempty"`
 	Key               string `json:"key"`
 }
 
@@ -85,13 +106,21 @@ func (p StaticAllocationCalibrationProvider) SamplesBefore(listingDate time.Time
 }
 
 func AllocationCalibrationBucketFor(publicSubscriptionMultiple, appliedAmountHKD float64) AllocationCalibrationBucket {
+	return AllocationCalibrationBucketForPool(publicSubscriptionMultiple, appliedAmountHKD, "")
+}
+
+func AllocationCalibrationBucketForPool(publicSubscriptionMultiple, appliedAmountHKD float64, allocationPool string) AllocationCalibrationBucket {
+	return AllocationCalibrationBucketForPoolPosition(publicSubscriptionMultiple, appliedAmountHKD, allocationPool, "")
+}
+
+func AllocationCalibrationBucketForPoolPosition(publicSubscriptionMultiple, appliedAmountHKD float64, allocationPool, bPosition string) AllocationCalibrationBucket {
 	demand := AllocationDemandLow
 	switch {
-	case publicSubscriptionMultiple >= 100:
+	case publicSubscriptionMultiple >= allocationDemandExtremeThreshold:
 		demand = AllocationDemandExtreme
-	case publicSubscriptionMultiple >= 50:
+	case publicSubscriptionMultiple >= allocationDemandHighThreshold:
 		demand = AllocationDemandHigh
-	case publicSubscriptionMultiple >= 15:
+	case publicSubscriptionMultiple >= allocationDemandMidThreshold:
 		demand = AllocationDemandMid
 	}
 
@@ -102,20 +131,29 @@ func AllocationCalibrationBucketFor(publicSubscriptionMultiple, appliedAmountHKD
 	case appliedAmountHKD >= 500_000:
 		amount = AllocationAmountMedium
 	}
+	pool := normalizedAllocationPool(allocationPool, appliedAmountHKD)
+	position := ""
+	key := demand + ":" + amount + ":" + pool
+	if pool == allocationApplicationGroupB {
+		position = normalizedBPosition(bPosition)
+		key += ":" + position
+	}
 	return AllocationCalibrationBucket{
 		DemandBucket:      demand,
 		ApplicationBucket: amount,
-		Key:               demand + ":" + amount,
+		AllocationPool:    pool,
+		BPosition:         position,
+		Key:               key,
 	}
 }
 
 func CalibrateAllocationRate(input AllocationInput, ruleRate float64) AllocationCalibrationResult {
-	ruleRate = quant.ClipFloat64(ruleRate, 0.001, 1)
+	ruleRate = quant.ClipFloat64(ruleRate, allocationRateFloor, 1)
 	if input.ManualAllocationRate > 0 {
-		finalRate := quant.ClipFloat64(input.ManualAllocationRate, 0.001, 1)
+		finalRate := quant.ClipFloat64(input.ManualAllocationRate, allocationRateFloor, 1)
 		return AllocationCalibrationResult{
 			CalibratedAllocationRate: finalRate,
-			BucketKey:                AllocationCalibrationBucketFor(calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple), input.AppliedAmountHKD).Key,
+			BucketKey:                AllocationCalibrationBucketForInput(input).Key,
 			RuleRate:                 ruleRate,
 			FinalRate:                finalRate,
 			Confidence:               "high",
@@ -124,13 +162,14 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		}
 	}
 
-	bucket := AllocationCalibrationBucketFor(calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple), input.AppliedAmountHKD)
+	bucket := AllocationCalibrationBucketForInput(input)
 	samples := input.CalibrationSamples
 	if input.CalibrationProvider != nil {
 		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
 	}
 
-	var ladderSum float64
+	var ladderWeightedSum float64
+	var ladderWeightSum float64
 	var ladderCount int
 	var oneLotSum float64
 	var oneLotCount int
@@ -143,7 +182,9 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 			continue
 		}
 		if isLadderHistorySample(sample) {
-			ladderSum += rate
+			weight := allocationCalibrationSampleWeight(input, sample)
+			ladderWeightedSum += rate * weight
+			ladderWeightSum += weight
 			ladderCount++
 			continue
 		}
@@ -156,13 +197,17 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		oneLotSum += rate
 		oneLotCount++
 	}
-	sum := ladderSum
 	count := ladderCount
+	empiricalRate := 0.0
 	source := AllocationSourceCalibratedLadder
 	sourceReason := "ladder_history"
-	if count == 0 && oneLotCount > 0 {
-		sum = oneLotSum
+	weightedReason := ""
+	if count > 0 && ladderWeightSum > 0 {
+		empiricalRate = ladderWeightedSum / ladderWeightSum
+		weightedReason = fmt.Sprintf(" weighted_empirical=true weight_sum=%.4f", ladderWeightSum)
+	} else if count == 0 && oneLotCount > 0 {
 		count = oneLotCount
+		empiricalRate = oneLotSum / float64(oneLotCount)
 		source = AllocationSourceCalibratedOneLotAnchor
 		sourceReason = "one_lot_anchor"
 	}
@@ -186,9 +231,8 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		}
 	}
 
-	empiricalRate := sum / float64(count)
 	weight := allocationShrinkageWeight(count)
-	finalRate := quant.ClipFloat64(empiricalRate*weight+ruleRate*(1-weight), 0.001, 1)
+	finalRate := quant.ClipFloat64(empiricalRate*weight+ruleRate*(1-weight), allocationRateFloor, 1)
 	return AllocationCalibrationResult{
 		CalibratedAllocationRate: finalRate,
 		BucketKey:                bucket.Key,
@@ -200,7 +244,7 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		Confidence:               allocationCalibrationConfidence(count),
 		Source:                   source,
 		Reason: fmt.Sprintf(
-			"source=%s bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f",
+			"source=%s bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f%s",
 			sourceReason,
 			bucket.Key,
 			count,
@@ -208,8 +252,49 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 			empiricalRate,
 			weight,
 			finalRate,
+			weightedReason,
 		),
 	}
+}
+
+func allocationCalibrationSampleWeight(input AllocationInput, sample AllocationCalibrationSample) float64 {
+	weight := 1.0
+	if input.AppliedAmountHKD > 0 && sample.AppliedAmountHKD > 0 {
+		weight /= 1 + math.Abs(math.Log(sample.AppliedAmountHKD/input.AppliedAmountHKD))
+	}
+	inputDemand := calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	sampleDemand := calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple)
+	if inputDemand > 0 && sampleDemand > 0 {
+		weight /= 1 + 0.5*math.Abs(math.Log(sampleDemand/inputDemand))
+	}
+	inputFinalPct := allocationPublicFinalPct(input, allocationRegime(input.ListingDate, input.Mechanism, input.IsSpecialist18C))
+	sampleFinalPct := samplePublicFinalPct(sample)
+	if inputFinalPct > 0 && sampleFinalPct > 0 {
+		weight /= 1 + 0.5*math.Abs(math.Log(sampleFinalPct/inputFinalPct))
+	}
+	if sample.PoolPublicOfferShares > 0 && sample.AppliedLots > 0 && sample.LotSize > 0 {
+		samplePoolShare := float64(sample.AppliedLots*sample.LotSize) / sample.PoolPublicOfferShares
+		if samplePoolShare > 0 {
+			weight /= 1 + 0.25*math.Abs(math.Log(samplePoolShare))
+		}
+	}
+	return quant.ClipFloat64(weight, 0.05, 1)
+}
+
+func samplePublicFinalPct(sample AllocationCalibrationSample) float64 {
+	if sample.PublicFinalPct > 0 {
+		return sample.PublicFinalPct
+	}
+	if sample.PublicOfferRatio > 0 && sample.ClawbackRatio > 0 {
+		return sample.PublicOfferRatio * sample.ClawbackRatio
+	}
+	if sample.PublicOfferRatio > 0 && sample.InitialPublicOfferShares > 0 && sample.FinalPublicOfferShares > 0 {
+		return sample.PublicOfferRatio * sample.FinalPublicOfferShares / sample.InitialPublicOfferShares
+	}
+	if sample.PublicOfferRatio > 0 {
+		return sample.PublicOfferRatio
+	}
+	return 0
 }
 
 func allocationShrinkageWeight(sampleCount int) float64 {
@@ -240,27 +325,85 @@ func allocationCalibrationConfidence(sampleCount int) string {
 
 func sampleMatchesAllocationBucket(sample AllocationCalibrationSample, bucket AllocationCalibrationBucket) bool {
 	publicMultiple := calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple)
-	sampleBucket := AllocationCalibrationBucketFor(publicMultiple, sample.AppliedAmountHKD)
+	sampleBucket := AllocationCalibrationBucketForPoolPosition(publicMultiple, sample.AppliedAmountHKD, sample.AllocationPool, sample.BPosition)
 	return sampleBucket.Key == bucket.Key
+}
+
+func AllocationCalibrationBucketForInput(input AllocationInput) AllocationCalibrationBucket {
+	return AllocationCalibrationBucketForPoolPosition(
+		calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple),
+		input.AppliedAmountHKD,
+		allocationApplicationGroup(input.AppliedAmountHKD),
+		allocationInputBPosition(input),
+	)
+}
+
+func normalizedAllocationPool(allocationPool string, appliedAmountHKD float64) string {
+	switch allocationPool {
+	case allocationApplicationGroupA, allocationApplicationGroupB:
+		return allocationPool
+	case "a":
+		return allocationApplicationGroupA
+	case "b":
+		return allocationApplicationGroupB
+	default:
+		return allocationApplicationGroup(appliedAmountHKD)
+	}
+}
+
+func normalizedBPosition(position string) string {
+	position = strings.ToLower(strings.TrimSpace(position))
+	switch position {
+	case AllocationBPositionHead, AllocationBPositionMid, AllocationBPositionTop:
+		return position
+	case "head", "bhead":
+		return AllocationBPositionHead
+	case "top", "top_head", "btop":
+		return AllocationBPositionTop
+	default:
+		return AllocationBPositionMid
+	}
+}
+
+func allocationInputBPosition(input AllocationInput) string {
+	if allocationApplicationGroup(input.AppliedAmountHKD) != allocationApplicationGroupB {
+		return ""
+	}
+	effectiveBHead := effectiveBHeadLots(input.ApplicationLotTiers, input.ApplicationLotTiersSource, input.OfferPriceHKD, input.LotSize)
+	if effectiveBHead > 0 && input.AppliedLots == effectiveBHead {
+		return AllocationBPositionHead
+	}
+	maxTier := 0
+	for _, lots := range NormalizeApplicationLotTiersWithSource(input.ApplicationLotTiers, input.ApplicationLotTiersSource) {
+		if lots > maxTier {
+			maxTier = lots
+		}
+	}
+	if maxTier > 0 && input.AppliedLots == maxTier {
+		return AllocationBPositionTop
+	}
+	return AllocationBPositionMid
 }
 
 func sampleAllocationRate(sample AllocationCalibrationSample) (float64, bool) {
 	switch {
 	case sample.ActualAllocationRate > 0:
-		return quant.ClipFloat64(sample.ActualAllocationRate, 0.001, 1), true
+		return quant.ClipFloat64(sample.ActualAllocationRate, allocationRateFloor, 1), true
 	case sample.ActualAllocatedAmountHKD > 0 && sample.AppliedAmountHKD > 0:
-		return quant.ClipFloat64(sample.ActualAllocatedAmountHKD/sample.AppliedAmountHKD, 0.001, 1), true
+		return quant.ClipFloat64(sample.ActualAllocatedAmountHKD/sample.AppliedAmountHKD, allocationRateFloor, 1), true
 	case sample.ActualAllocatedLots > 0 && sample.AppliedLots > 0:
-		return quant.ClipFloat64(sample.ActualAllocatedLots/float64(sample.AppliedLots), 0.001, 1), true
+		return quant.ClipFloat64(sample.ActualAllocatedLots/float64(sample.AppliedLots), allocationRateFloor, 1), true
 	case sample.OneLotSuccessRate > 0 && sample.AppliedLots <= 1:
-		return quant.ClipFloat64(sample.OneLotSuccessRate, 0.001, 1), true
+		return quant.ClipFloat64(sample.OneLotSuccessRate, allocationRateFloor, 1), true
 	default:
 		return 0, false
 	}
 }
 
 func isOneLotAnchorSample(sample AllocationCalibrationSample) bool {
-	return sample.Source == AllocationLadderSourceOneLotAnchor || sample.Source == "one_lot_success_rate" || (sample.OneLotSuccessRate > 0 && sample.AppliedLots <= 1)
+	return sample.Source == AllocationLadderSourceOneLotAnchor ||
+		sample.Source == "one_lot_success_rate" ||
+		(sample.AppliedLots <= 1 && (sample.OneLotSuccessRate > 0 || sample.ActualAllocationRate > 0 || sample.ActualAllocatedAmountHKD > 0 || sample.ActualAllocatedLots > 0))
 }
 
 func isLadderHistorySample(sample AllocationCalibrationSample) bool {

@@ -29,6 +29,12 @@ type AllocationLadderResult struct {
 	MarginSubscriptionMultiple float64   `json:"margin_subscription_multiple,omitempty"`
 	PublicOfferRatio           float64   `json:"public_offer_ratio,omitempty"`
 	ClawbackRatio              float64   `json:"clawback_ratio,omitempty"`
+	InitialPublicOfferShares   float64   `json:"initial_public_offer_shares,omitempty"`
+	FinalPublicOfferShares     float64   `json:"final_public_offer_shares,omitempty"`
+	PoolPublicOfferShares      float64   `json:"pool_public_offer_shares,omitempty"`
+	PublicFinalPct             float64   `json:"public_final_pct,omitempty"`
+	AllocationPool             string    `json:"allocation_pool,omitempty"`
+	BPosition                  string    `json:"b_position,omitempty"`
 	ApplicationLots            int       `json:"application_lots,omitempty"`
 	ApplicationAmountHKD       float64   `json:"application_amount_hkd,omitempty"`
 	ValidApplications          int       `json:"valid_applications,omitempty"`
@@ -55,6 +61,8 @@ type AllocationCalibrationCoverage struct {
 	BucketCounts            map[string]int `json:"bucket_counts,omitempty"`
 	DemandBucketCounts      map[string]int `json:"demand_bucket_counts,omitempty"`
 	ApplicationBucketCounts map[string]int `json:"application_bucket_counts,omitempty"`
+	AllocationPoolCounts    map[string]int `json:"allocation_pool_counts,omitempty"`
+	BPositionCounts         map[string]int `json:"b_position_counts,omitempty"`
 	LatestSampleListingDate time.Time      `json:"latest_sample_listing_date,omitempty"`
 	SourceCounts            map[string]int `json:"source_counts,omitempty"`
 }
@@ -127,11 +135,19 @@ func BuildAllocationCalibrationSamplesFromLadders(results []AllocationLadderResu
 			MarginSubscriptionMultiple: result.MarginSubscriptionMultiple,
 			PublicOfferRatio:           result.PublicOfferRatio,
 			ClawbackRatio:              result.ClawbackRatio,
+			InitialPublicOfferShares:   result.InitialPublicOfferShares,
+			FinalPublicOfferShares:     result.FinalPublicOfferShares,
+			PoolPublicOfferShares:      result.PoolPublicOfferShares,
+			PublicFinalPct:             result.PublicFinalPct,
+			AllocationPool:             result.AllocationPool,
+			BPosition:                  result.BPosition,
+			LotSize:                    result.LotSize,
 			AppliedLots:                result.ApplicationLots,
 			AppliedAmountHKD:           result.ApplicationAmountHKD,
-			ActualAllocationRate:       quant.ClipFloat64(result.ActualAllocationRate, 0.001, 1),
+			ActualAllocationRate:       quant.ClipFloat64(result.ActualAllocationRate, allocationRateFloor, 1),
 			ActualAllocatedLots:        result.ActualAllocatedLots,
 			ActualAllocatedAmountHKD:   result.ActualAllocatedAmountHKD,
+			BasisOfAllocation:          result.BasisOfAllocation,
 			ListingDate:                result.ListingDate,
 			Source:                     source,
 		})
@@ -146,6 +162,8 @@ func BuildAllocationCalibrationCoverage(totalLadderRows, skippedRows int, sample
 		BucketCounts:            map[string]int{},
 		DemandBucketCounts:      map[string]int{},
 		ApplicationBucketCounts: map[string]int{},
+		AllocationPoolCounts:    map[string]int{},
+		BPositionCounts:         map[string]int{},
 		SourceCounts:            map[string]int{},
 	}
 	for _, sample := range samples {
@@ -159,10 +177,19 @@ func BuildAllocationCalibrationCoverage(totalLadderRows, skippedRows int, sample
 		} else if isLadderHistorySample(sample) {
 			coverage.UsableLadderSamples++
 		}
-		bucket := AllocationCalibrationBucketFor(calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple), sample.AppliedAmountHKD)
+		bucket := AllocationCalibrationBucketForPoolPosition(
+			calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple),
+			sample.AppliedAmountHKD,
+			sample.AllocationPool,
+			sample.BPosition,
+		)
 		coverage.BucketCounts[bucket.Key]++
 		coverage.DemandBucketCounts[bucket.DemandBucket]++
 		coverage.ApplicationBucketCounts[bucket.ApplicationBucket]++
+		coverage.AllocationPoolCounts[bucket.AllocationPool]++
+		if bucket.BPosition != "" {
+			coverage.BPositionCounts[bucket.BPosition]++
+		}
 		if !sample.ListingDate.IsZero() && (coverage.LatestSampleListingDate.IsZero() || sample.ListingDate.After(coverage.LatestSampleListingDate)) {
 			coverage.LatestSampleListingDate = sample.ListingDate
 		}
@@ -264,6 +291,36 @@ func parseAllocationLadderRecord(index map[string]int, record []string) (Allocat
 	if reason != "" {
 		return AllocationLadderResult{}, reason
 	}
+	initialPublicOfferShares, reason := parseFloat("initial_public_offer_shares")
+	if reason != "" {
+		return AllocationLadderResult{}, reason
+	}
+	finalPublicOfferShares, reason := parseFloat("final_public_offer_shares")
+	if reason != "" {
+		return AllocationLadderResult{}, reason
+	}
+	poolPublicOfferShares, reason := parseFloat("pool_public_offer_shares")
+	if reason != "" {
+		return AllocationLadderResult{}, reason
+	}
+	publicFinalPct, reason := parseFloat("public_final_pct")
+	if reason != "" {
+		return AllocationLadderResult{}, reason
+	}
+	if clawbackRatio <= 0 && initialPublicOfferShares > 0 && finalPublicOfferShares > 0 {
+		clawbackRatio = finalPublicOfferShares / initialPublicOfferShares
+	}
+	if publicFinalPct <= 0 && publicOfferRatio > 0 && clawbackRatio > 0 {
+		publicFinalPct = publicOfferRatio * clawbackRatio
+	}
+	allocationPool := normalizedAllocationPool(value("allocation_pool"), applicationAmount)
+	bPosition := ""
+	if allocationPool == allocationApplicationGroupB {
+		bPosition = normalizedBPosition(value("b_position"))
+	}
+	if poolPublicOfferShares <= 0 && finalPublicOfferShares > 0 && allocationPool != "" {
+		poolPublicOfferShares = finalPublicOfferShares / 2
+	}
 
 	return AllocationLadderResult{
 		StockCode:                  stockCode,
@@ -275,6 +332,12 @@ func parseAllocationLadderRecord(index map[string]int, record []string) (Allocat
 		MarginSubscriptionMultiple: marginMultiple,
 		PublicOfferRatio:           publicOfferRatio,
 		ClawbackRatio:              clawbackRatio,
+		InitialPublicOfferShares:   initialPublicOfferShares,
+		FinalPublicOfferShares:     finalPublicOfferShares,
+		PoolPublicOfferShares:      poolPublicOfferShares,
+		PublicFinalPct:             publicFinalPct,
+		AllocationPool:             allocationPool,
+		BPosition:                  bPosition,
 		ApplicationLots:            applicationLots,
 		ApplicationAmountHKD:       applicationAmount,
 		ValidApplications:          validApplications,

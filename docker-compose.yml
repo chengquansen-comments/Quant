@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: quantsaas-postgres
+    environment:
+      POSTGRES_DB: quantsaas
+      POSTGRES_USER: quantsaas
+      POSTGRES_PASSWORD: quantsaas
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quantsaas -d quantsaas"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: quantsaas-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  saas:
+    build:
+      context: .
+      dockerfile: saas.Dockerfile
+    container_name: quantsaas-saas
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ROLE: ${APP_ROLE:-dev}
+      DATABASE_DSN: postgres://quantsaas:quantsaas@postgres:5432/quantsaas?sslmode=disable
+      REDIS_ADDRESS: redis:6379
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-real-env}
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:

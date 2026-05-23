@@ -68,6 +68,7 @@ type hkipoPredictionView struct {
 	StockCode                                 string  `json:"stock_code"`
 	Name                                      string  `json:"name,omitempty"`
 	Industry                                  string  `json:"industry,omitempty"`
+	Sponsors                                  string  `json:"sponsors,omitempty"`
 	OfferPriceHKD                             float64 `json:"offer_price_hkd"`
 	BoardLotSize                              int     `json:"board_lot_size"`
 	DaysLocked                                int     `json:"days_locked,omitempty"`
@@ -81,6 +82,17 @@ type hkipoPredictionView struct {
 	NetMargin                                 float64 `json:"net_margin,omitempty"`
 	SponsorScore                              float64 `json:"sponsor_score,omitempty"`
 	UnderwriterScore                          float64 `json:"underwriter_score,omitempty"`
+	SponsorHistoryAvgDay1Return               float64 `json:"sponsor_history_avg_day1_return,omitempty"`
+	SponsorHistoryAlpha                       float64 `json:"sponsor_history_alpha,omitempty"`
+	SponsorHistoryWinRate                     float64 `json:"sponsor_history_win_rate,omitempty"`
+	SponsorHistoryBreakRate                   float64 `json:"sponsor_history_break_rate,omitempty"`
+	SponsorHistorySampleCount                 float64 `json:"sponsor_history_sample_count,omitempty"`
+	SponsorHistoryDecayedCount                float64 `json:"sponsor_history_decayed_count,omitempty"`
+	SponsorHistoryRecentCount                 float64 `json:"sponsor_history_recent_count,omitempty"`
+	SponsorHistoryConfidence                  float64 `json:"sponsor_history_confidence,omitempty"`
+	SponsorSyndicateTopScore                  float64 `json:"sponsor_syndicate_top_score,omitempty"`
+	SponsorSyndicateAvgScore                  float64 `json:"sponsor_syndicate_avg_score,omitempty"`
+	SponsorSyndicateCount                     float64 `json:"sponsor_syndicate_count,omitempty"`
 	MarginSubscriptionMultiple                float64 `json:"margin_subscription_multiple,omitempty"`
 	PublicSubscriptionMultiple                float64 `json:"public_subscription_multiple,omitempty"`
 	InternationalSubscriptionMultiple         float64 `json:"international_subscription_multiple,omitempty"`
@@ -108,6 +120,12 @@ type hkipoPredictionView struct {
 	ExpectedCashROI                           float64 `json:"expected_cash_roi"`
 	ExpectedNetHKD                            float64 `json:"expected_net_hkd"`
 	ExpectedDay1ReturnPct                     float64 `json:"expected_day1_return_pct"`
+	PredictedReturnP05                        float64 `json:"predicted_return_p05,omitempty"`
+	PredictedReturnP50                        float64 `json:"predicted_return_p50,omitempty"`
+	PredictedReturnP95                        float64 `json:"predicted_return_p95,omitempty"`
+	ExpectedNetProfitP05                      float64 `json:"expected_net_profit_p05,omitempty"`
+	ExpectedNetProfitP50                      float64 `json:"expected_net_profit_p50,omitempty"`
+	ExpectedNetProfitP95                      float64 `json:"expected_net_profit_p95,omitempty"`
 	ExpectedWeek1ReturnPct                    float64 `json:"expected_week1_return_pct"`
 	LossProbability                           float64 `json:"loss_probability"`
 	Score                                     float64 `json:"score"`
@@ -172,6 +190,7 @@ type hkipoLiveCandidateView struct {
 	StockCode                                 string  `json:"stock_code"`
 	Name                                      string  `json:"name,omitempty"`
 	Industry                                  string  `json:"industry,omitempty"`
+	Sponsors                                  string  `json:"sponsors,omitempty"`
 	OfferPriceHKD                             float64 `json:"offer_price_hkd"`
 	BoardLotSize                              int     `json:"board_lot_size"`
 	DaysLocked                                int     `json:"days_locked,omitempty"`
@@ -185,6 +204,17 @@ type hkipoLiveCandidateView struct {
 	NetMargin                                 float64 `json:"net_margin,omitempty"`
 	SponsorScore                              float64 `json:"sponsor_score,omitempty"`
 	UnderwriterScore                          float64 `json:"underwriter_score,omitempty"`
+	SponsorHistoryAvgDay1Return               float64 `json:"sponsor_history_avg_day1_return,omitempty"`
+	SponsorHistoryAlpha                       float64 `json:"sponsor_history_alpha,omitempty"`
+	SponsorHistoryWinRate                     float64 `json:"sponsor_history_win_rate,omitempty"`
+	SponsorHistoryBreakRate                   float64 `json:"sponsor_history_break_rate,omitempty"`
+	SponsorHistorySampleCount                 float64 `json:"sponsor_history_sample_count,omitempty"`
+	SponsorHistoryDecayedCount                float64 `json:"sponsor_history_decayed_count,omitempty"`
+	SponsorHistoryRecentCount                 float64 `json:"sponsor_history_recent_count,omitempty"`
+	SponsorHistoryConfidence                  float64 `json:"sponsor_history_confidence,omitempty"`
+	SponsorSyndicateTopScore                  float64 `json:"sponsor_syndicate_top_score,omitempty"`
+	SponsorSyndicateAvgScore                  float64 `json:"sponsor_syndicate_avg_score,omitempty"`
+	SponsorSyndicateCount                     float64 `json:"sponsor_syndicate_count,omitempty"`
 	MarginSubscriptionMultiple                float64 `json:"margin_subscription_multiple,omitempty"`
 	PublicSubscriptionMultiple                float64 `json:"public_subscription_multiple,omitempty"`
 	InternationalSubscriptionMultiple         float64 `json:"international_subscription_multiple,omitempty"`
@@ -203,6 +233,22 @@ type hkipoLiveCandidateView struct {
 	FinancingAPR                              float64 `json:"financing_apr,omitempty"`
 	FeePct                                    float64 `json:"fee_pct,omitempty"`
 	ApplicationTierCount                      int     `json:"application_tier_count"`
+	ApplicationLotTiers                       []int   `json:"application_lot_tiers,omitempty"`
+	ApplicationLotTiersSource                 string  `json:"application_lot_tiers_source,omitempty"`
+	SameBatchIPOCount                         float64 `json:"same_batch_ipo_count,omitempty"`
+	SameBatchTotalOfferSizeHKD                float64 `json:"same_batch_total_offer_size_hkd,omitempty"`
+	SameBatchOfferSizeShare                   float64 `json:"same_batch_offer_size_share,omitempty"`
+	SameBatchPublicSubscriptionRankPct        float64 `json:"same_batch_public_subscription_rank_pct,omitempty"`
+	SameBatchPublicSubscriptionRelative       float64 `json:"same_batch_public_subscription_relative,omitempty"`
+	SameBatchHotIPOCount                      float64 `json:"same_batch_hot_ipo_count,omitempty"`
+	SameBatchPublicDemandHKD                  float64 `json:"same_batch_public_demand_hkd,omitempty"`
+	SameBatchTotalPublicDemandHKD             float64 `json:"same_batch_total_public_demand_hkd,omitempty"`
+	InitialPublicOfferHKD                     float64 `json:"initial_public_offer_hkd,omitempty"`
+	EstimatedFinalPublicOfferPct              float64 `json:"estimated_final_public_offer_pct,omitempty"`
+	EstimatedFinalPublicOfferHKD              float64 `json:"estimated_final_public_offer_hkd,omitempty"`
+	TopHeadApplicationLots                    int     `json:"top_head_application_lots,omitempty"`
+	TopHeadApplicationAmountHKD               float64 `json:"top_head_application_amount_hkd,omitempty"`
+	TopHeadToOfferSizePct                     float64 `json:"top_head_to_offer_size_pct,omitempty"`
 }
 
 type hkipoLiveComparisonPlanView struct {
@@ -242,6 +288,12 @@ type hkipoLivePlanLegView struct {
 	FixedFeeHKD                float64                         `json:"fixed_fee_hkd,omitempty"`
 	TailRiskCostHKD            float64                         `json:"tail_risk_cost_hkd,omitempty"`
 	AllocationRate             float64                         `json:"allocation_rate"`
+	OneLotSuccessRate          float64                         `json:"one_lot_success_rate,omitempty"`
+	GuaranteedOneLotLots       int                             `json:"guaranteed_one_lot_lots,omitempty"`
+	GuaranteedOneLotAmountHKD  float64                         `json:"guaranteed_one_lot_amount_hkd,omitempty"`
+	GuaranteedOneLotSource     string                          `json:"guaranteed_one_lot_source,omitempty"`
+	GuaranteedOneLotReason     string                          `json:"guaranteed_one_lot_reason,omitempty"`
+	LotsToGuaranteedOneLot     int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
 	BaseAllocationRate         float64                         `json:"base_allocation_rate,omitempty"`
 	OneLotAnchoredRate         float64                         `json:"one_lot_anchored_rate,omitempty"`
 	FinalAllocationRate        float64                         `json:"final_allocation_rate,omitempty"`
@@ -254,41 +306,75 @@ type hkipoLivePlanLegView struct {
 	CalibrationShrinkageWeight float64                         `json:"calibration_shrinkage_weight,omitempty"`
 	EmpiricalAllocationRate    float64                         `json:"empirical_allocation_rate,omitempty"`
 	RuleAllocationRate         float64                         `json:"rule_allocation_rate,omitempty"`
+	AllocationGroup            string                          `json:"allocation_group,omitempty"`
+	AllocationRegime           string                          `json:"allocation_regime,omitempty"`
+	PublicFinalPct             float64                         `json:"public_final_pct,omitempty"`
+	EffectiveBHeadLots         int                             `json:"effective_b_head_lots,omitempty"`
+	EffectiveBHeadAmountHKD    float64                         `json:"effective_b_head_amount_hkd,omitempty"`
+	TopHeadLotsCap             int                             `json:"top_head_lots_cap,omitempty"`
+	TopHeadAmountHKD           float64                         `json:"top_head_amount_hkd,omitempty"`
+	AllocationLadderStructure  hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
 	ExpectedDay1ReturnPct      float64                         `json:"expected_day1_return_pct"`
+	PredictedReturnP05         float64                         `json:"predicted_return_p05,omitempty"`
+	PredictedReturnP50         float64                         `json:"predicted_return_p50,omitempty"`
+	PredictedReturnP95         float64                         `json:"predicted_return_p95,omitempty"`
 	LossProbability            float64                         `json:"loss_probability"`
 	ExpectedNetHKD             float64                         `json:"expected_net_hkd"`
+	ExpectedNetProfitP05       float64                         `json:"expected_net_profit_p05,omitempty"`
+	ExpectedNetProfitP50       float64                         `json:"expected_net_profit_p50,omitempty"`
+	ExpectedNetProfitP95       float64                         `json:"expected_net_profit_p95,omitempty"`
 	ExpectedCashROI            float64                         `json:"expected_cash_roi"`
 	Score                      float64                         `json:"score"`
 	LadderEvaluations          []hkipoLiveLadderEvaluationView `json:"ladder_evaluations,omitempty"`
 }
 
 type hkipoLiveLadderEvaluationView struct {
-	Lots                       int     `json:"lots"`
-	ApplicationAmountHKD       float64 `json:"application_amount_hkd"`
-	CashRequiredHKD            float64 `json:"cash_required_hkd"`
-	ExpectedAllocationRate     float64 `json:"expected_allocation_rate"`
-	ExpectedAllocatedAmountHKD float64 `json:"expected_allocated_amount_hkd"`
-	ExpectedAllocatedLots      float64 `json:"expected_allocated_lots"`
-	PredictedFirstDayReturn    float64 `json:"predicted_first_day_return"`
-	LossProbability            float64 `json:"loss_probability"`
-	GrossProfitHKD             float64 `json:"gross_profit_hkd"`
-	FixedFeeHKD                float64 `json:"fixed_fee_hkd"`
-	TradingFeeHKD              float64 `json:"trading_fee_hkd"`
-	TailRiskCostHKD            float64 `json:"tail_risk_cost_hkd"`
-	FinancingCostHKD           float64 `json:"financing_cost_hkd"`
-	ExpectedNetProfitHKD       float64 `json:"expected_net_profit_hkd"`
-	MarginalNetProfitHKD       float64 `json:"marginal_net_profit_hkd"`
-	SelectedByOptimizer        bool    `json:"selected_by_optimizer"`
-	SkipReason                 string  `json:"skip_reason,omitempty"`
-	AllocationSource           string  `json:"allocation_source,omitempty"`
-	AllocationReason           string  `json:"allocation_reason,omitempty"`
-	AllocationConfidence       string  `json:"allocation_confidence,omitempty"`
-	CalibratedAllocationRate   float64 `json:"calibrated_allocation_rate,omitempty"`
-	CalibrationBucket          string  `json:"calibration_bucket,omitempty"`
-	CalibrationSampleCount     int     `json:"calibration_sample_count,omitempty"`
-	CalibrationShrinkageWeight float64 `json:"calibration_shrinkage_weight,omitempty"`
-	EmpiricalAllocationRate    float64 `json:"empirical_allocation_rate,omitempty"`
-	RuleAllocationRate         float64 `json:"rule_allocation_rate,omitempty"`
+	Lots                       int                             `json:"lots"`
+	ApplicationAmountHKD       float64                         `json:"application_amount_hkd"`
+	CashRequiredHKD            float64                         `json:"cash_required_hkd"`
+	ExpectedAllocationRate     float64                         `json:"expected_allocation_rate"`
+	ExpectedAllocatedAmountHKD float64                         `json:"expected_allocated_amount_hkd"`
+	ExpectedAllocatedLots      float64                         `json:"expected_allocated_lots"`
+	OneLotSuccessRate          float64                         `json:"one_lot_success_rate,omitempty"`
+	GuaranteedOneLotLots       int                             `json:"guaranteed_one_lot_lots,omitempty"`
+	GuaranteedOneLotAmountHKD  float64                         `json:"guaranteed_one_lot_amount_hkd,omitempty"`
+	GuaranteedOneLotSource     string                          `json:"guaranteed_one_lot_source,omitempty"`
+	GuaranteedOneLotReason     string                          `json:"guaranteed_one_lot_reason,omitempty"`
+	LotsToGuaranteedOneLot     int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
+	PredictedFirstDayReturn    float64                         `json:"predicted_first_day_return"`
+	PredictedReturnP05         float64                         `json:"predicted_return_p05,omitempty"`
+	PredictedReturnP50         float64                         `json:"predicted_return_p50,omitempty"`
+	PredictedReturnP95         float64                         `json:"predicted_return_p95,omitempty"`
+	LossProbability            float64                         `json:"loss_probability"`
+	GrossProfitHKD             float64                         `json:"gross_profit_hkd"`
+	FixedFeeHKD                float64                         `json:"fixed_fee_hkd"`
+	TradingFeeHKD              float64                         `json:"trading_fee_hkd"`
+	TailRiskCostHKD            float64                         `json:"tail_risk_cost_hkd"`
+	FinancingCostHKD           float64                         `json:"financing_cost_hkd"`
+	ExpectedNetProfitHKD       float64                         `json:"expected_net_profit_hkd"`
+	ExpectedNetProfitP05       float64                         `json:"expected_net_profit_p05,omitempty"`
+	ExpectedNetProfitP50       float64                         `json:"expected_net_profit_p50,omitempty"`
+	ExpectedNetProfitP95       float64                         `json:"expected_net_profit_p95,omitempty"`
+	MarginalNetProfitHKD       float64                         `json:"marginal_net_profit_hkd"`
+	SelectedByOptimizer        bool                            `json:"selected_by_optimizer"`
+	SkipReason                 string                          `json:"skip_reason,omitempty"`
+	AllocationSource           string                          `json:"allocation_source,omitempty"`
+	AllocationReason           string                          `json:"allocation_reason,omitempty"`
+	AllocationConfidence       string                          `json:"allocation_confidence,omitempty"`
+	CalibratedAllocationRate   float64                         `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket          string                          `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount     int                             `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight float64                         `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate    float64                         `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate         float64                         `json:"rule_allocation_rate,omitempty"`
+	AllocationGroup            string                          `json:"allocation_group,omitempty"`
+	AllocationRegime           string                          `json:"allocation_regime,omitempty"`
+	PublicFinalPct             float64                         `json:"public_final_pct,omitempty"`
+	EffectiveBHeadLots         int                             `json:"effective_b_head_lots,omitempty"`
+	EffectiveBHeadAmountHKD    float64                         `json:"effective_b_head_amount_hkd,omitempty"`
+	TopHeadLotsCap             int                             `json:"top_head_lots_cap,omitempty"`
+	TopHeadAmountHKD           float64                         `json:"top_head_amount_hkd,omitempty"`
+	AllocationLadderStructure  hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
 }
 
 func NewHKIPOResearchHandler(db *store.DB) *HKIPOResearchHandler {
@@ -406,6 +492,7 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 	}
 	if req.FinancingLeverage > 0 {
 		params.Config.FinancingLeverage = req.FinancingLeverage
+		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	}
 
 	rows, err := h.loadResultRowsWithRange(c, req.FromMS, req.ToMS, 5000)
@@ -417,8 +504,12 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "no hk ipo events available"})
 		return
 	}
-
-	metrics, err := backtest.RunHKIPOBacktest(c.Request.Context(), rowsToBatches(rows), req.StartingCashHKD, params)
+	ladderResults, _, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load allocation ladder results: %v", err)})
+		return
+	}
+	metrics, err := backtest.RunHKIPOBacktest(c.Request.Context(), rowsToBatchesWithActualAllocationRates(rows, buildActualAllocationRatesByStockLots(ladderResults)), req.StartingCashHKD, params)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("run hk ipo backtest: %v", err)})
 		return
@@ -441,6 +532,11 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 	} else if value > 0 {
 		financingLeverage = value
 	}
+	publicMultipleOverrides, err := parseStockFloatOverrides(c.Query("public_subscription_multiples"), "public_subscription_multiples")
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
 
 	now := time.Now().UTC()
 	asOfMS := now.UnixMilli()
@@ -455,6 +551,11 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load allocation calibration samples: %v", err)})
 		return
 	}
+	sponsorSamples, err := h.loadSponsorPerformanceSamples(c, asOfDateMS)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load sponsor performance samples: %v", err)})
+		return
+	}
 
 	var genes []store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
@@ -466,7 +567,7 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 		return
 	}
 
-	batches := h.buildLiveComparisonBatches(rows, genes, startingCashHKD, financingLeverage, calibrationSamples)
+	batches := h.buildLiveComparisonBatches(rows, genes, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, publicMultipleOverrides)
 	candidateViews := make([]hkipoLiveCandidateView, 0, len(rows))
 	for _, batch := range batches {
 		candidateViews = append(candidateViews, batch.Candidates...)
@@ -659,6 +760,7 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 		return
 	} else if leverage > 0 {
 		params.Config.FinancingLeverage = leverage
+		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	}
 
 	rowsByKey := make(map[string]store.HKIPOEvent, len(rows))
@@ -667,8 +769,10 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 	}
 	for _, batch := range rowsToBatches(rows) {
 		candidates := make([]hkipo.CandidateSnapshot, 0, len(batch.Events))
+		candidatesByCode := make(map[string]hkipo.CandidateSnapshot, len(batch.Events))
 		for _, event := range batch.Events {
 			candidates = append(candidates, event.Candidate)
+			candidatesByCode[event.Candidate.StockCode] = event.Candidate
 		}
 		output := hkipo.Step(hkipo.Input{
 			NowMS:            batch.DecisionMS,
@@ -681,12 +785,16 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				continue
 			}
 			candidate := rowToCandidate(row)
+			if enriched, ok := candidatesByCode[row.StockCode]; ok {
+				candidate = enriched
+			}
 			items = append(items, hkipoPredictionView{
 				DecisionMS:                        row.DecisionMS,
 				ListingMS:                         row.ListingMS,
 				StockCode:                         row.StockCode,
 				Name:                              row.Name,
 				Industry:                          row.Industry,
+				Sponsors:                          row.Sponsors,
 				OfferPriceHKD:                     row.OfferPriceHKD,
 				BoardLotSize:                      row.BoardLotSize,
 				DaysLocked:                        row.DaysLocked,
@@ -700,6 +808,17 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				NetMargin:                         row.NetMargin,
 				SponsorScore:                      row.SponsorScore,
 				UnderwriterScore:                  row.UnderwriterScore,
+				SponsorHistoryAvgDay1Return:       candidate.SponsorHistoryAvgDay1Return,
+				SponsorHistoryAlpha:               candidate.SponsorHistoryAlpha,
+				SponsorHistoryWinRate:             candidate.SponsorHistoryWinRate,
+				SponsorHistoryBreakRate:           candidate.SponsorHistoryBreakRate,
+				SponsorHistorySampleCount:         candidate.SponsorHistorySampleCount,
+				SponsorHistoryDecayedCount:        candidate.SponsorHistoryDecayedCount,
+				SponsorHistoryRecentCount:         candidate.SponsorHistoryRecentCount,
+				SponsorHistoryConfidence:          candidate.SponsorHistoryConfidence,
+				SponsorSyndicateTopScore:          candidate.SponsorSyndicateTopScore,
+				SponsorSyndicateAvgScore:          candidate.SponsorSyndicateAvgScore,
+				SponsorSyndicateCount:             candidate.SponsorSyndicateCount,
 				MarginSubscriptionMultiple:        row.MarginSubscriptionMultiple,
 				PublicSubscriptionMultiple:        row.PublicSubscriptionMultiple,
 				InternationalSubscriptionMultiple: row.InternationalSubscriptionMultiple,
@@ -723,6 +842,12 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				ExpectedCashROI:                   intent.ExpectedCashROI,
 				ExpectedNetHKD:                    intent.ExpectedNetHKD,
 				ExpectedDay1ReturnPct:             intent.ExpectedReturnPct,
+				PredictedReturnP05:                intent.PredictedReturnP05,
+				PredictedReturnP50:                intent.PredictedReturnP50,
+				PredictedReturnP95:                intent.PredictedReturnP95,
+				ExpectedNetProfitP05:              intent.ExpectedNetProfitP05,
+				ExpectedNetProfitP50:              intent.ExpectedNetProfitP50,
+				ExpectedNetProfitP95:              intent.ExpectedNetProfitP95,
 				ExpectedWeek1ReturnPct:            intent.ExpectedReturnPct * 0.75,
 				LossProbability:                   intent.LossProbability,
 				Score:                             intent.Score,
@@ -821,45 +946,28 @@ func (h *HKIPOResearchHandler) loadPendingRows(c *gin.Context, asOfDateMS int64,
 }
 
 func (h *HKIPOResearchHandler) loadAllocationCalibrationSamples(c *gin.Context, asOfDateMS int64) ([]hkipo.AllocationCalibrationSample, hkipo.AllocationCalibrationCoverage, error) {
-	var rows []store.HKIPOEvent
-	if err := h.db.WithContext(c.Request.Context()).
-		Model(&store.HKIPOEvent{}).
-		Where("listing_ms > 0 AND listing_ms < ?", asOfDateMS).
-		Where("one_lot_success_rate > 0 OR actual_allocation_rate > 0").
-		Order("listing_ms ASC, stock_code ASC").
-		Limit(5000).
-		Find(&rows).Error; err != nil {
-		return nil, hkipo.AllocationCalibrationCoverage{}, fmt.Errorf("load hk ipo allocation calibration rows: %w", err)
-	}
-	samples := make([]hkipo.AllocationCalibrationSample, 0, len(rows))
-	for _, row := range rows {
-		lotAmount := row.OfferPriceHKD * float64(row.BoardLotSize)
-		listingDate := time.UnixMilli(row.ListingMS).UTC()
-		if row.OneLotSuccessRate > 0 && lotAmount > 0 {
-			samples = append(samples, hkipo.AllocationCalibrationSample{
-				StockCode:                  row.StockCode,
-				PublicSubscriptionMultiple: row.PublicSubscriptionMultiple,
-				MarginSubscriptionMultiple: row.MarginSubscriptionMultiple,
-				OneLotSuccessRate:          row.OneLotSuccessRate,
-				PublicOfferRatio:           row.PublicOfferPct,
-				AppliedLots:                1,
-				AppliedAmountHKD:           lotAmount,
-				ActualAllocationRate:       row.OneLotSuccessRate,
-				ListingDate:                listingDate,
-				Source:                     hkipo.AllocationLadderSourceOneLotAnchor,
-			})
-		}
-	}
-	ladderResults, ladderReport, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
-	if err == nil {
-		ladderSamples := hkipo.BuildAllocationCalibrationSamplesFromLadders(ladderResults)
-		filteredLadderSamples := hkipo.StaticAllocationCalibrationProvider{Samples: ladderSamples}.SamplesBefore(time.UnixMilli(asOfDateMS).UTC())
-		samples = append(filteredLadderSamples, samples...)
-	} else {
+	samples := []hkipo.AllocationCalibrationSample{}
+	_, ladderReport, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
+	if err != nil {
 		ladderReport.SkippedRows++
 	}
 	coverage := hkipo.BuildAllocationCalibrationCoverage(ladderReport.TotalRows, ladderReport.SkippedRows, samples)
 	return samples, coverage, nil
+}
+
+func (h *HKIPOResearchHandler) loadSponsorPerformanceSamples(c *gin.Context, asOfDateMS int64) ([]hkipo.CalibrationSample, error) {
+	var rows []store.HKIPOEvent
+	if err := h.db.WithContext(c.Request.Context()).
+		Model(&store.HKIPOEvent{}).
+		Where("listing_ms > 0 AND listing_ms < ?", asOfDateMS).
+		Where("actual_exit_return_pct <> 0").
+		Where("sponsors <> ''").
+		Order("decision_ms ASC, stock_code ASC").
+		Limit(5000).
+		Find(&rows).Error; err != nil {
+		return nil, fmt.Errorf("load hk ipo sponsor performance rows: %w", err)
+	}
+	return rowsToCalibrationSamples(rows), nil
 }
 
 func allocationLadderResultsPath() string {
@@ -885,7 +993,7 @@ func loadAllocationLadderResultsFromFile(path string) ([]hkipo.AllocationLadderR
 	return results, report, nil
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample) []hkipoLiveComparisonBatchView {
+func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64) []hkipoLiveComparisonBatchView {
 	displayParams := liveComparisonBaselineParams(genes)
 	rowsByDecision := make(map[int64][]store.HKIPOEvent)
 	decisionOrder := make([]int64, 0)
@@ -904,16 +1012,23 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 		var listingFromMS int64
 		var listingToMS int64
 		for _, row := range batchRows {
-			candidate := rowToCandidate(row)
+			candidate := decisionTimeCandidate(row)
+			if value, ok := publicMultipleOverrides[normalizeStockCode(candidate.StockCode)]; ok && value > 0 {
+				candidate.PublicSubscriptionMultiple = value
+			}
 			candidate.AllocationCalibrationSamples = calibrationSamples
 			candidates = append(candidates, candidate)
-			candidateViews = append(candidateViews, rowToLiveCandidateView(row, candidate, displayParams))
 			if row.ListingMS > 0 && (listingFromMS == 0 || row.ListingMS < listingFromMS) {
 				listingFromMS = row.ListingMS
 			}
 			if row.ListingMS > listingToMS {
 				listingToMS = row.ListingMS
 			}
+		}
+		candidates = hkipo.EnrichCandidatesWithSponsorHistory(candidates, sponsorSamples)
+		candidates = hkipo.EnrichBatchCandidateFeatures(candidates)
+		for i, row := range batchRows {
+			candidateViews = append(candidateViews, rowToLiveCandidateView(row, candidates[i], displayParams))
 		}
 		batches = append(batches, hkipoLiveComparisonBatchView{
 			ID:            fmt.Sprintf("%d", decisionMS),
@@ -1014,6 +1129,12 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 			FixedFeeHKD:                intent.FixedFeeHKD,
 			TailRiskCostHKD:            intent.TailRiskCostHKD,
 			AllocationRate:             intent.AllocationRate,
+			OneLotSuccessRate:          intent.OneLotSuccessRate,
+			GuaranteedOneLotLots:       intent.GuaranteedOneLotLots,
+			GuaranteedOneLotAmountHKD:  intent.GuaranteedOneLotAmountHKD,
+			GuaranteedOneLotSource:     intent.GuaranteedOneLotSource,
+			GuaranteedOneLotReason:     intent.GuaranteedOneLotReason,
+			LotsToGuaranteedOneLot:     intent.LotsToGuaranteedOneLot,
 			BaseAllocationRate:         intent.BaseAllocationRate,
 			OneLotAnchoredRate:         intent.OneLotAnchoredRate,
 			FinalAllocationRate:        intent.FinalAllocationRate,
@@ -1026,9 +1147,23 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 			CalibrationShrinkageWeight: intent.CalibrationShrinkageWeight,
 			EmpiricalAllocationRate:    intent.EmpiricalAllocationRate,
 			RuleAllocationRate:         intent.RuleAllocationRate,
+			AllocationGroup:            intent.AllocationGroup,
+			AllocationRegime:           intent.AllocationRegime,
+			PublicFinalPct:             intent.PublicFinalPct,
+			EffectiveBHeadLots:         intent.EffectiveBHeadLots,
+			EffectiveBHeadAmountHKD:    intent.EffectiveBHeadAmountHKD,
+			TopHeadLotsCap:             intent.TopHeadLotsCap,
+			TopHeadAmountHKD:           intent.TopHeadAmountHKD,
+			AllocationLadderStructure:  intent.AllocationLadderStructure,
 			ExpectedDay1ReturnPct:      intent.ExpectedReturnPct,
+			PredictedReturnP05:         intent.PredictedReturnP05,
+			PredictedReturnP50:         intent.PredictedReturnP50,
+			PredictedReturnP95:         intent.PredictedReturnP95,
 			LossProbability:            intent.LossProbability,
 			ExpectedNetHKD:             intent.ExpectedNetHKD,
+			ExpectedNetProfitP05:       intent.ExpectedNetProfitP05,
+			ExpectedNetProfitP50:       intent.ExpectedNetProfitP50,
+			ExpectedNetProfitP95:       intent.ExpectedNetProfitP95,
 			ExpectedCashROI:            intent.ExpectedCashROI,
 			Score:                      intent.Score,
 			LadderEvaluations:          liveLadderEvaluationViews(intent.LadderEvaluations),
@@ -1088,7 +1223,16 @@ func liveLadderEvaluationViews(evaluations []hkipo.LadderEvaluation) []hkipoLive
 			ExpectedAllocationRate:     evaluation.ExpectedAllocationRate,
 			ExpectedAllocatedAmountHKD: evaluation.ExpectedAllocatedAmountHKD,
 			ExpectedAllocatedLots:      evaluation.ExpectedAllocatedLots,
+			OneLotSuccessRate:          evaluation.OneLotSuccessRate,
+			GuaranteedOneLotLots:       evaluation.GuaranteedOneLotLots,
+			GuaranteedOneLotAmountHKD:  evaluation.GuaranteedOneLotAmountHKD,
+			GuaranteedOneLotSource:     evaluation.GuaranteedOneLotSource,
+			GuaranteedOneLotReason:     evaluation.GuaranteedOneLotReason,
+			LotsToGuaranteedOneLot:     evaluation.LotsToGuaranteedOneLot,
 			PredictedFirstDayReturn:    evaluation.PredictedFirstDayReturn,
+			PredictedReturnP05:         evaluation.PredictedReturnP05,
+			PredictedReturnP50:         evaluation.PredictedReturnP50,
+			PredictedReturnP95:         evaluation.PredictedReturnP95,
 			LossProbability:            evaluation.LossProbability,
 			GrossProfitHKD:             evaluation.GrossProfitHKD,
 			FixedFeeHKD:                evaluation.FixedFeeHKD,
@@ -1096,6 +1240,9 @@ func liveLadderEvaluationViews(evaluations []hkipo.LadderEvaluation) []hkipoLive
 			TailRiskCostHKD:            evaluation.TailRiskCostHKD,
 			FinancingCostHKD:           evaluation.FinancingCostHKD,
 			ExpectedNetProfitHKD:       evaluation.ExpectedNetProfitHKD,
+			ExpectedNetProfitP05:       evaluation.ExpectedNetProfitP05,
+			ExpectedNetProfitP50:       evaluation.ExpectedNetProfitP50,
+			ExpectedNetProfitP95:       evaluation.ExpectedNetProfitP95,
 			MarginalNetProfitHKD:       evaluation.MarginalNetProfitHKD,
 			SelectedByOptimizer:        evaluation.SelectedByOptimizer,
 			SkipReason:                 evaluation.SkipReason,
@@ -1108,6 +1255,14 @@ func liveLadderEvaluationViews(evaluations []hkipo.LadderEvaluation) []hkipoLive
 			CalibrationShrinkageWeight: evaluation.CalibrationShrinkageWeight,
 			EmpiricalAllocationRate:    evaluation.EmpiricalAllocationRate,
 			RuleAllocationRate:         evaluation.RuleAllocationRate,
+			AllocationGroup:            evaluation.AllocationGroup,
+			AllocationRegime:           evaluation.AllocationRegime,
+			PublicFinalPct:             evaluation.PublicFinalPct,
+			EffectiveBHeadLots:         evaluation.EffectiveBHeadLots,
+			EffectiveBHeadAmountHKD:    evaluation.EffectiveBHeadAmountHKD,
+			TopHeadLotsCap:             evaluation.TopHeadLotsCap,
+			TopHeadAmountHKD:           evaluation.TopHeadAmountHKD,
+			AllocationLadderStructure:  evaluation.AllocationLadderStructure,
 		})
 	}
 	return out
@@ -1131,7 +1286,10 @@ func payloadToHKIPOEvent(payload hkipoEventPayload) (store.HKIPOEvent, error) {
 	if candidate.Stage == "" {
 		candidate.Stage = hkipo.StagePreSubscription
 	}
-	applicationLotTiersJSON, err := encodeApplicationLotTiers(candidate.ApplicationLotTiers)
+	if candidate.Sponsors == "" {
+		candidate.Sponsors = payload.Sponsors
+	}
+	applicationLotTiersJSON, err := encodeApplicationLotTiers(candidate.ApplicationLotTiers, candidate.ApplicationLotTiersSource)
 	if err != nil {
 		return store.HKIPOEvent{}, err
 	}
@@ -1146,12 +1304,13 @@ func payloadToHKIPOEvent(payload hkipoEventPayload) (store.HKIPOEvent, error) {
 		ListingMS:  payload.ListingMS,
 		DataAsOfMS: payload.DataAsOfMS,
 		Source:     strings.TrimSpace(payload.Source),
-		Sponsors:   strings.TrimSpace(payload.Sponsors),
+		Sponsors:   strings.TrimSpace(candidate.Sponsors),
 
-		OfferPriceHKD:           candidate.OfferPriceHKD,
-		BoardLotSize:            candidate.BoardLotSize,
-		DaysLocked:              candidate.DaysLocked,
-		ApplicationLotTiersJSON: applicationLotTiersJSON,
+		OfferPriceHKD:             candidate.OfferPriceHKD,
+		BoardLotSize:              candidate.BoardLotSize,
+		DaysLocked:                candidate.DaysLocked,
+		ApplicationLotTiersJSON:   applicationLotTiersJSON,
+		ApplicationLotTiersSource: strings.TrimSpace(candidate.ApplicationLotTiersSource),
 
 		OfferSizeHKD:        candidate.OfferSizeHKD,
 		MarketCapHKD:        candidate.MarketCapHKD,
@@ -1222,6 +1381,7 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		StockCode:                          row.StockCode,
 		Name:                               row.Name,
 		Industry:                           row.Industry,
+		Sponsors:                           row.Sponsors,
 		OfferPriceHKD:                      row.OfferPriceHKD,
 		BoardLotSize:                       row.BoardLotSize,
 		DaysLocked:                         row.DaysLocked,
@@ -1235,10 +1395,21 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		NetMargin:                          row.NetMargin,
 		SponsorScore:                       row.SponsorScore,
 		UnderwriterScore:                   row.UnderwriterScore,
-		MarginSubscriptionMultiple:         row.MarginSubscriptionMultiple,
-		PublicSubscriptionMultiple:         row.PublicSubscriptionMultiple,
-		InternationalSubscriptionMultiple:  row.InternationalSubscriptionMultiple,
-		OneLotSuccessRate:                  row.OneLotSuccessRate,
+		SponsorHistoryAvgDay1Return:        candidate.SponsorHistoryAvgDay1Return,
+		SponsorHistoryAlpha:                candidate.SponsorHistoryAlpha,
+		SponsorHistoryWinRate:              candidate.SponsorHistoryWinRate,
+		SponsorHistoryBreakRate:            candidate.SponsorHistoryBreakRate,
+		SponsorHistorySampleCount:          candidate.SponsorHistorySampleCount,
+		SponsorHistoryDecayedCount:         candidate.SponsorHistoryDecayedCount,
+		SponsorHistoryRecentCount:          candidate.SponsorHistoryRecentCount,
+		SponsorHistoryConfidence:           candidate.SponsorHistoryConfidence,
+		SponsorSyndicateTopScore:           candidate.SponsorSyndicateTopScore,
+		SponsorSyndicateAvgScore:           candidate.SponsorSyndicateAvgScore,
+		SponsorSyndicateCount:              candidate.SponsorSyndicateCount,
+		MarginSubscriptionMultiple:         candidate.MarginSubscriptionMultiple,
+		PublicSubscriptionMultiple:         candidate.PublicSubscriptionMultiple,
+		InternationalSubscriptionMultiple:  candidate.InternationalSubscriptionMultiple,
+		OneLotSuccessRate:                  candidate.OneLotSuccessRate,
 		ForecastMarginSubscriptionMultiple: forecast.MarginSubscriptionMultiple,
 		ForecastPublicSubscriptionMultiple: forecast.PublicSubscriptionMultiple,
 		ForecastInternationalSubscriptionMultiple: forecast.InternationalSubscriptionMultiple,
@@ -1253,6 +1424,22 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		FinancingAPR:                              row.FinancingAPR,
 		FeePct:                                    row.FeePct,
 		ApplicationTierCount:                      len(candidate.ApplicationLotTiers),
+		ApplicationLotTiers:                       candidate.ApplicationLotTiers,
+		ApplicationLotTiersSource:                 candidate.ApplicationLotTiersSource,
+		SameBatchIPOCount:                         candidate.SameBatchIPOCount,
+		SameBatchTotalOfferSizeHKD:                candidate.SameBatchTotalOfferSizeHKD,
+		SameBatchOfferSizeShare:                   candidate.SameBatchOfferSizeShare,
+		SameBatchPublicSubscriptionRankPct:        candidate.SameBatchPublicSubscriptionRankPct,
+		SameBatchPublicSubscriptionRelative:       candidate.SameBatchPublicSubscriptionRelative,
+		SameBatchHotIPOCount:                      candidate.SameBatchHotIPOCount,
+		SameBatchPublicDemandHKD:                  candidate.SameBatchPublicDemandHKD,
+		SameBatchTotalPublicDemandHKD:             candidate.SameBatchTotalPublicDemandHKD,
+		InitialPublicOfferHKD:                     candidate.InitialPublicOfferHKD,
+		EstimatedFinalPublicOfferPct:              candidate.EstimatedFinalPublicOfferPct,
+		EstimatedFinalPublicOfferHKD:              candidate.EstimatedFinalPublicOfferHKD,
+		TopHeadApplicationLots:                    candidate.TopHeadApplicationLots,
+		TopHeadApplicationAmountHKD:               candidate.TopHeadApplicationAmountHKD,
+		TopHeadToOfferSizePct:                     candidate.TopHeadToOfferSizePct,
 	}
 }
 
@@ -1270,11 +1457,13 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 		Name:      row.Name,
 		Industry:  row.Industry,
 		Stage:     row.Stage,
+		Sponsors:  row.Sponsors,
 
-		OfferPriceHKD:       row.OfferPriceHKD,
-		BoardLotSize:        row.BoardLotSize,
-		DaysLocked:          row.DaysLocked,
-		ApplicationLotTiers: decodeApplicationLotTiers(row.ApplicationLotTiersJSON),
+		OfferPriceHKD:             row.OfferPriceHKD,
+		BoardLotSize:              row.BoardLotSize,
+		DaysLocked:                row.DaysLocked,
+		ApplicationLotTiers:       decodeApplicationLotTiers(row.ApplicationLotTiersJSON, row.ApplicationLotTiersSource),
+		ApplicationLotTiersSource: row.ApplicationLotTiersSource,
 
 		OfferSizeHKD:        row.OfferSizeHKD,
 		MarketCapHKD:        row.MarketCapHKD,
@@ -1321,8 +1510,16 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 }
 
 func rowsToBatches(rows []store.HKIPOEvent) []backtest.HKIPOBatch {
+	return rowsToBatchesWithActualAllocationRates(rows, nil)
+}
+
+func rowsToBatchesWithActualAllocationRates(rows []store.HKIPOEvent, actualAllocationRatesByStockLots map[string]map[int]float64) []backtest.HKIPOBatch {
 	batches := make([]backtest.HKIPOBatch, 0)
 	batchByDecision := make(map[int64]int)
+	enrichedByKey := make(map[string]hkipo.CandidateSnapshot, len(rows))
+	for _, sample := range hkipo.EnrichCalibrationSamplesByDecision(rowsToCalibrationSamples(rows)) {
+		enrichedByKey[hkipoEventKey(sample.DecisionMS, sample.Candidate.StockCode)] = sample.Candidate
+	}
 	for _, row := range rows {
 		idx, ok := batchByDecision[row.DecisionMS]
 		if !ok {
@@ -1330,21 +1527,71 @@ func rowsToBatches(rows []store.HKIPOEvent) []backtest.HKIPOBatch {
 			batchByDecision[row.DecisionMS] = idx
 			batches = append(batches, backtest.HKIPOBatch{DecisionMS: row.DecisionMS})
 		}
+		candidate := decisionTimeCandidate(row)
+		if enriched, ok := enrichedByKey[hkipoEventKey(row.DecisionMS, row.StockCode)]; ok {
+			candidate = enriched
+			candidate = sanitizeDecisionTimeAllocationFields(candidate)
+		}
+		actualAllocationRatesByLots := actualAllocationRatesByStockLots[normalizeStockCode(row.StockCode)]
+		if len(actualAllocationRatesByLots) > 0 {
+			candidate.ApplicationLotTiers = officialApplicationLotTiersFromRates(actualAllocationRatesByLots)
+			candidate.ApplicationLotTiersSource = hkipo.ApplicationLotTiersSourceHKEXProspectus
+		}
 		batches[idx].Events = append(batches[idx].Events, backtest.HKIPOEvent{
-			Candidate:            rowToCandidate(row),
-			ActualAllocationRate: row.ActualAllocationRate,
-			ActualExitReturnPct:  row.ActualExitReturnPct,
-			ActualCostPct:        row.ActualCostPct,
+			Candidate:                   candidate,
+			ActualAllocationRate:        row.ActualAllocationRate,
+			ActualAllocationRatesByLots: actualAllocationRatesByLots,
+			ActualExitReturnPct:         row.ActualExitReturnPct,
+			ActualCostPct:               row.ActualCostPct,
 		})
 	}
 	return batches
+}
+
+func decisionTimeCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
+	return sanitizeDecisionTimeAllocationFields(rowToCandidate(row))
+}
+
+func sanitizeDecisionTimeAllocationFields(candidate hkipo.CandidateSnapshot) hkipo.CandidateSnapshot {
+	candidate.OneLotSuccessRate = 0
+	candidate.AllocationCalibrationSamples = nil
+	return candidate
+}
+
+func buildActualAllocationRatesByStockLots(results []hkipo.AllocationLadderResult) map[string]map[int]float64 {
+	out := make(map[string]map[int]float64)
+	for _, result := range results {
+		if result.ApplicationLots <= 0 || result.ActualAllocationRate <= 0 {
+			continue
+		}
+		code := normalizeStockCode(result.StockCode)
+		if code == "" {
+			continue
+		}
+		if _, ok := out[code]; !ok {
+			out[code] = make(map[int]float64)
+		}
+		out[code][result.ApplicationLots] = result.ActualAllocationRate
+	}
+	return out
+}
+
+func officialApplicationLotTiersFromRates(ratesByLots map[int]float64) []int {
+	tiers := make([]int, 0, len(ratesByLots))
+	for lots := range ratesByLots {
+		if lots > 0 {
+			tiers = append(tiers, lots)
+		}
+	}
+	return hkipo.NormalizeApplicationLotTiersWithSource(tiers, hkipo.ApplicationLotTiersSourceHKEXProspectus)
 }
 
 func hkipoEventKey(decisionMS int64, stockCode string) string {
 	return fmt.Sprintf("%d:%s", decisionMS, stockCode)
 }
 
-func encodeApplicationLotTiers(tiers []int) (string, error) {
+func encodeApplicationLotTiers(tiers []int, source string) (string, error) {
+	tiers = hkipo.NormalizeApplicationLotTiersWithSource(tiers, source)
 	if len(tiers) == 0 {
 		return "", nil
 	}
@@ -1355,7 +1602,7 @@ func encodeApplicationLotTiers(tiers []int) (string, error) {
 	return string(encoded), nil
 }
 
-func decodeApplicationLotTiers(raw string) []int {
+func decodeApplicationLotTiers(raw string, source string) []int {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil
@@ -1364,7 +1611,7 @@ func decodeApplicationLotTiers(raw string) []int {
 	if err := json.Unmarshal([]byte(raw), &tiers); err != nil {
 		return nil
 	}
-	return tiers
+	return hkipo.NormalizeApplicationLotTiersWithSource(tiers, source)
 }
 
 func metadataInt(metadata map[string]any, key string) int {
@@ -1397,7 +1644,8 @@ func rowsToCalibrationSamples(rows []store.HKIPOEvent) []hkipo.CalibrationSample
 	samples := make([]hkipo.CalibrationSample, 0, len(rows))
 	for _, row := range rows {
 		samples = append(samples, hkipo.CalibrationSample{
-			Candidate:       rowToCandidate(row),
+			DecisionMS:      row.DecisionMS,
+			Candidate:       decisionTimeCandidate(row),
 			Day1ReturnPct:   row.ActualExitReturnPct,
 			Week1ReturnPct:  row.ActualWeek1ReturnPct,
 			AllocationRate:  row.ActualAllocationRate,
@@ -1514,6 +1762,38 @@ func optionalFloat64Query(c *gin.Context, key string) (float64, error) {
 		return 0, fmt.Errorf("%s must be a number", key)
 	}
 	return value, nil
+}
+
+func parseStockFloatOverrides(raw, key string) (map[string]float64, error) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil, nil
+	}
+	overrides := make(map[string]float64)
+	for _, pair := range strings.Split(raw, ",") {
+		pair = strings.TrimSpace(pair)
+		if pair == "" {
+			continue
+		}
+		separator := strings.IndexAny(pair, ":=")
+		if separator <= 0 || separator >= len(pair)-1 {
+			return nil, fmt.Errorf("%s must use code:value pairs", key)
+		}
+		code := normalizeStockCode(pair[:separator])
+		if code == "" {
+			return nil, fmt.Errorf("%s contains empty stock code", key)
+		}
+		value, err := strconv.ParseFloat(strings.TrimSpace(pair[separator+1:]), 64)
+		if err != nil || value <= 0 {
+			return nil, fmt.Errorf("%s for %s must be greater than 0", key, code)
+		}
+		overrides[code] = value
+	}
+	return overrides, nil
+}
+
+func normalizeStockCode(code string) string {
+	return strings.ToUpper(strings.TrimSpace(code))
 }
 
 func intQuery(c *gin.Context, key string, fallback, minValue, maxValue int) int {

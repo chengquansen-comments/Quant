@@ -43,7 +43,7 @@ type User struct {
 	SubscriptionPlan string             `gorm:"size:64;not null;default:'free'"`
 	InstanceQuota    int                `gorm:"not null;default:1"`
 	IsActive         bool               `gorm:"not null;default:true"`
-	Instances        []StrategyInstance `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+	Instances        []StrategyInstance `gorm:"foreignKey:UserID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 }
 
 type StrategyTemplate struct {
@@ -53,15 +53,15 @@ type StrategyTemplate struct {
 	Version    string             `gorm:"size:64;not null;uniqueIndex:ux_strategy_template_strategy_version"`
 	IsSpot     bool               `gorm:"not null;default:true"`
 	Manifest   []byte             `gorm:"type:jsonb;not null;default:'{}'"`
-	Instances  []StrategyInstance `gorm:"constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
+	Instances  []StrategyInstance `gorm:"foreignKey:TemplateID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
 }
 
 type StrategyInstance struct {
 	BaseModel
 	UserID            uint             `gorm:"not null;index"`
-	User              User             `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+	User              User             `gorm:"foreignKey:UserID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 	TemplateID        uint             `gorm:"not null;index"`
-	Template          StrategyTemplate `gorm:"constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
+	Template          StrategyTemplate `gorm:"foreignKey:TemplateID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
 	Name              string           `gorm:"size:255;not null"`
 	Symbol            string           `gorm:"size:64;not null;index"`
 	Status            string           `gorm:"size:16;not null;default:'STOPPED';index"`
@@ -183,6 +183,71 @@ type KLine struct {
 	CloseTime int64   `gorm:"not null;default:0"`
 }
 
+type HKIPOEvent struct {
+	BaseModel
+	StockCode string `gorm:"size:32;not null;uniqueIndex:ux_hk_ipo_stock_decision"`
+	Name      string `gorm:"size:255"`
+	Industry  string `gorm:"size:128;index"`
+	Stage     string `gorm:"size:32;not null;default:'pre_subscription';index"`
+
+	DecisionMS int64  `gorm:"not null;uniqueIndex:ux_hk_ipo_stock_decision;index"`
+	ListingMS  int64  `gorm:"not null;default:0;index"`
+	DataAsOfMS int64  `gorm:"not null;default:0;index"`
+	Source     string `gorm:"size:128"`
+	Sponsors   string `gorm:"type:text"`
+
+	OfferPriceHKD float64 `gorm:"not null;default:0"`
+	BoardLotSize  int     `gorm:"not null;default:0"`
+	DaysLocked    int     `gorm:"not null;default:0"`
+	// ApplicationLotTiersJSON stores the published application ladder in board lots.
+	ApplicationLotTiersJSON   string `gorm:"type:text"`
+	ApplicationLotTiersSource string `gorm:"size:64"`
+
+	OfferSizeHKD        float64 `gorm:"not null;default:0"`
+	MarketCapHKD        float64 `gorm:"not null;default:0"`
+	OfferToMarketCapPct float64 `gorm:"not null;default:0"`
+	PublicOfferPct      float64 `gorm:"not null;default:0"`
+	CornerstonePct      float64 `gorm:"not null;default:0"`
+	OldSharePct         float64 `gorm:"not null;default:0"`
+
+	PriceToSales            float64 `gorm:"not null;default:0"`
+	PriceToEarnings         float64 `gorm:"not null;default:0"`
+	RevenueGrowth           float64 `gorm:"not null;default:0"`
+	GrossMargin             float64 `gorm:"not null;default:0"`
+	NetMargin               float64 `gorm:"not null;default:0"`
+	OperatingCashFlowMargin float64 `gorm:"not null;default:0"`
+
+	SponsorScore     float64 `gorm:"not null;default:0"`
+	UnderwriterScore float64 `gorm:"not null;default:0"`
+
+	HSI20DLogReturn     float64 `gorm:"not null;default:0"`
+	HSTECH20DLogReturn  float64 `gorm:"not null;default:0"`
+	Sector20DLogReturn  float64 `gorm:"not null;default:0"`
+	MarketVolatility21D float64 `gorm:"not null;default:0"`
+
+	RecentIPOAvgReturn        float64 `gorm:"not null;default:0"`
+	RecentIPOWinRate          float64 `gorm:"not null;default:0"`
+	RecentIPOBreakRate        float64 `gorm:"not null;default:0"`
+	RecentIPOMomentum         float64 `gorm:"not null;default:0"`
+	RecentIPOReturnVolatility float64 `gorm:"not null;default:0"`
+	RecentIPOCount30D         float64 `gorm:"not null;default:0"`
+
+	MarginSubscriptionMultiple        float64 `gorm:"not null;default:0"`
+	PublicSubscriptionMultiple        float64 `gorm:"not null;default:0"`
+	InternationalSubscriptionMultiple float64 `gorm:"not null;default:0"`
+	OneLotSuccessRate                 float64 `gorm:"not null;default:0"`
+	GreyMarketReturn                  float64 `gorm:"not null;default:0"`
+
+	FinancingAPR float64 `gorm:"not null;default:0"`
+	FeePct       float64 `gorm:"not null;default:0"`
+	FXCostPct    float64 `gorm:"not null;default:0"`
+
+	ActualAllocationRate float64 `gorm:"not null;default:0"`
+	ActualExitReturnPct  float64 `gorm:"not null;default:0"`
+	ActualWeek1ReturnPct float64 `gorm:"not null;default:0"`
+	ActualCostPct        float64 `gorm:"not null;default:0"`
+}
+
 func allModels() []any {
 	return []any{
 		&User{},
@@ -197,5 +262,6 @@ func allModels() []any {
 		&GeneRecord{},
 		&EvolutionTask{},
 		&KLine{},
+		&HKIPOEvent{},
 	}
 }

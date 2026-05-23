@@ -20,11 +20,19 @@ export function HKIPOLiveComparisonPage() {
   const [cashInput, setCashInput] = useState(String(defaultStartingCashHKD))
   const [startingCashHKD, setStartingCashHKD] = useState(defaultStartingCashHKD)
   const [selectedBatchID, setSelectedBatchID] = useState('')
+  const [publicMultipleInputs, setPublicMultipleInputs] = useState<Record<string, string>>({})
+  const [appliedPublicMultipleOverrides, setAppliedPublicMultipleOverrides] = useState<Record<string, number>>({})
   const parsedCashInput = parseCashInput(cashInput)
   const cashInputValid = parsedCashInput > 0
+  const publicMultipleOverrideKey = useMemo(() => serializePublicMultipleOverrides(appliedPublicMultipleOverrides), [appliedPublicMultipleOverrides])
   const comparisonQuery = useQuery({
-    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage],
-    queryFn: () => getHKIPOLiveComparison({ starting_cash_hkd: startingCashHKD, financing_leverage: financingLeverage, limit: 20 }),
+    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage, publicMultipleOverrideKey],
+    queryFn: () => getHKIPOLiveComparison({
+      starting_cash_hkd: startingCashHKD,
+      financing_leverage: financingLeverage,
+      limit: 20,
+      public_subscription_multiples: appliedPublicMultipleOverrides,
+    }),
   })
 
   const batches = useMemo(() => {
@@ -70,6 +78,14 @@ export function HKIPOLiveComparisonPage() {
       return
     }
     setStartingCashHKD(roundHKD(parsedCashInput))
+  }
+
+  function handlePublicMultipleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!selectedBatch || !publicMultipleInputsValid(selectedBatch.candidates, publicMultipleInputs)) {
+      return
+    }
+    setAppliedPublicMultipleOverrides(collectPublicMultipleOverrides(selectedBatch.candidates, publicMultipleInputs))
   }
 
   return (
@@ -140,6 +156,16 @@ export function HKIPOLiveComparisonPage() {
         selectedBatchID={selectedBatch?.id ?? ''}
         onChange={setSelectedBatchID}
       />
+      {selectedBatch ? (
+        <PublicMultipleOverrideForm
+          appliedOverrides={appliedPublicMultipleOverrides}
+          candidates={selectedBatch.candidates}
+          disabled={loading}
+          inputs={publicMultipleInputs}
+          onChange={(stockCode, value) => setPublicMultipleInputs((previous) => ({ ...previous, [stockCode]: value }))}
+          onSubmit={handlePublicMultipleSubmit}
+        />
+      ) : null}
       {selectedBatch ? <LiveBatchSection batch={selectedBatch} index={selectedBatchIndex} loading={loading} /> : null}
       {!loading && batches.length === 0 ? (
         <Card className="p-8 text-center text-sm text-slate-500">暂无未上市候选</Card>
@@ -180,6 +206,83 @@ function BatchSelector({
   )
 }
 
+function PublicMultipleOverrideForm({
+  appliedOverrides,
+  candidates,
+  disabled,
+  inputs,
+  onChange,
+  onSubmit,
+}: {
+  appliedOverrides: Record<string, number>
+  candidates: HKIPOLiveCandidate[]
+  disabled: boolean
+  inputs: Record<string, string>
+  onChange: (stockCode: string, value: string) => void
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void
+}) {
+  const valid = publicMultipleInputsValid(candidates, inputs)
+  return (
+    <Card className="p-4">
+      <form className="space-y-4" onSubmit={onSubmit}>
+        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-100">申购倍数手动输入</h2>
+            <div className="mt-1 text-sm text-slate-500">留空则使用当前数据或预测值；填写后会覆盖公开申购倍数并重新演算本页方案。</div>
+          </div>
+          <button
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-4 text-sm font-medium text-[#2dd4bf] transition hover:bg-[#2dd4bf]/15 disabled:cursor-not-allowed disabled:border-white/8 disabled:bg-white/[0.03] disabled:text-slate-500"
+            disabled={disabled || !valid || candidates.length === 0}
+            type="submit"
+          >
+            <Calculator className="h-4 w-4" />
+            应用并重算
+          </button>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {candidates.map((candidate) => {
+            const applied = appliedOverrides[candidate.stock_code]
+            const placeholder = candidate.public_subscription_multiple && candidate.public_subscription_multiple > 0
+              ? String(candidate.public_subscription_multiple)
+              : candidate.forecast_public_subscription_multiple && candidate.forecast_public_subscription_multiple > 0
+                ? String(candidate.forecast_public_subscription_multiple)
+                : ''
+            const raw = inputs[candidate.stock_code] ?? ''
+            const invalid = raw.trim() !== '' && parseMultipleInput(raw) <= 0
+            return (
+              <label className="block rounded-lg border border-white/8 bg-white/[0.02] px-3 py-3" key={candidate.stock_code}>
+                <span className="flex items-center justify-between gap-3 text-sm font-medium text-slate-200">
+                  <span>{candidate.stock_code}</span>
+                  <span className="truncate text-xs font-normal text-slate-500">{candidate.name || '—'}</span>
+                </span>
+                <div className={`mt-2 flex items-center gap-2 rounded-lg border bg-black/20 px-3 py-2 ${invalid ? 'border-rose-500/40' : 'border-white/8 focus-within:border-[#2dd4bf]/40'}`}>
+                  <input
+                    className="w-full bg-transparent text-sm font-medium text-slate-100 outline-none placeholder:text-slate-600"
+                    disabled={disabled}
+                    inputMode="decimal"
+                    min="0"
+                    onChange={(event) => onChange(candidate.stock_code, event.target.value)}
+                    placeholder={placeholder || '输入公开倍数'}
+                    step="0.01"
+                    type="number"
+                    value={raw}
+                  />
+                  <span className="text-sm text-slate-500">倍</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>当前 <ForecastMultiple actual={candidate.public_subscription_multiple} forecast={candidate.forecast_public_subscription_multiple} /></span>
+                  {applied ? <span className="text-[#2dd4bf]">已应用 {formatMoney(applied)}x</span> : null}
+                </div>
+                {invalid ? <div className="mt-1 text-xs text-rose-300">请输入大于 0 的倍数。</div> : null}
+              </label>
+            )
+          })}
+        </div>
+      </form>
+    </Card>
+  )
+}
+
 function LiveBatchSection({ batch, index, loading }: { batch: HKIPOLiveComparisonBatch; index: number; loading: boolean }) {
   const bestNetPlan = bestBy(batch.plans, (plan) => plan.summary.expected_net_hkd)
   const bestROIPlan = bestBy(batch.plans.filter((plan) => plan.summary.subscribe_count > 0), (plan) => plan.summary.expected_cash_roi)
@@ -193,7 +296,7 @@ function LiveBatchSection({ batch, index, loading }: { batch: HKIPOLiveCompariso
       </div>
       <CandidateTable candidates={batch.candidates} loading={loading} />
       <PlanSummaryTable plans={batch.plans} bestNetPlanID={bestNetPlan?.id} bestROIPlanID={bestROIPlan?.id} loading={loading} />
-      <PlanLegs plans={batch.plans} />
+      <PlanLegTabs key={batch.id} plans={batch.plans} />
     </section>
   )
 }
@@ -205,7 +308,7 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
         <h2 className="text-lg font-semibold text-slate-100">候选股</h2>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-[3480px] table-fixed divide-y divide-white/6">
+        <table className="min-w-[4080px] table-fixed divide-y divide-white/6">
           <thead className="bg-white/[0.02]">
             <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
               <th className="w-24 px-5 py-3 font-medium">代码</th>
@@ -220,7 +323,7 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
               <th className="px-5 py-3 text-right font-medium">发行/市值</th>
               <th className="px-5 py-3 text-right font-medium">公开发售</th>
               <th className="px-5 py-3 text-right font-medium">基石</th>
-              <th className="px-5 py-3 text-right font-medium">申购阶梯</th>
+              <th className="w-72 px-5 py-3 text-right font-medium">申购阶梯</th>
               <th className="px-5 py-3 text-right font-medium">一手率</th>
               <th className="px-5 py-3 text-right font-medium">公开倍数</th>
               <th className="px-5 py-3 text-right font-medium">孖展倍数</th>
@@ -235,6 +338,11 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
               <th className="px-5 py-3 text-right font-medium">毛利率</th>
               <th className="px-5 py-3 text-right font-medium">净利率</th>
               <th className="px-5 py-3 text-right font-medium">保荐分</th>
+              <th className="w-80 px-5 py-3 font-medium">保荐人</th>
+              <th className="px-5 py-3 text-right font-medium">联席分</th>
+              <th className="px-5 py-3 text-right font-medium">保荐样本</th>
+              <th className="px-5 py-3 text-right font-medium">保荐Alpha</th>
+              <th className="px-5 py-3 text-right font-medium">保荐胜/破</th>
               <th className="px-5 py-3 text-right font-medium">费率</th>
             </tr>
           </thead>
@@ -253,7 +361,11 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
                 <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.offer_to_market_cap_pct)}</td>
                 <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.public_offer_pct)}</td>
                 <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.cornerstone_pct)}</td>
-                <td className="px-5 py-3 text-right">{candidate.application_tier_count || '—'}</td>
+                <td className="whitespace-normal px-5 py-2 text-right leading-tight">
+                  <div>{candidate.application_tier_count || '—'} 档</div>
+                  {candidate.application_lot_tiers_source ? <div className="mt-1 text-[11px] text-slate-500">{candidate.application_lot_tiers_source}</div> : null}
+                  <div className="mt-1 text-xs text-slate-500">{formatLotTierPreview(candidate.application_lot_tiers)}</div>
+                </td>
                 <td className="px-5 py-3 text-right"><ForecastPercent actual={candidate.one_lot_success_rate} forecast={candidate.forecast_one_lot_success_rate} /></td>
                 <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.public_subscription_multiple} forecast={candidate.forecast_public_subscription_multiple} /></td>
                 <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.margin_subscription_multiple} forecast={candidate.forecast_margin_subscription_multiple} /></td>
@@ -268,12 +380,30 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
                 <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.gross_margin)}</td>
                 <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.net_margin)}</td>
                 <td className="px-5 py-3 text-right">{formatOptionalNumber(candidate.sponsor_score)}</td>
+                <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-400">{candidate.sponsors || '—'}</td>
+                <td className="px-5 py-3 text-right">
+                  <div>{formatOptionalNumber(candidate.sponsor_syndicate_top_score)}</div>
+                  <div className="text-[11px] text-slate-500">均 {formatOptionalNumber(candidate.sponsor_syndicate_avg_score)}</div>
+                </td>
+                <td className="px-5 py-3 text-right">
+                  <div>{formatOptionalNumber(candidate.sponsor_history_sample_count)}</div>
+                  <div className="text-[11px] text-slate-500">衰减 {formatOptionalNumber(candidate.sponsor_history_decayed_count)}</div>
+                  <div className="text-[11px] text-slate-500">近端 {formatOptionalNumber(candidate.sponsor_history_recent_count)}</div>
+                </td>
+                <td className="px-5 py-3 text-right">
+                  <div>{formatSignedPercent(candidate.sponsor_history_alpha)}</div>
+                  <div className="text-[11px] text-slate-500">置信 {formatOptionalPercent(candidate.sponsor_history_confidence)}</div>
+                </td>
+                <td className="px-5 py-3 text-right">
+                  <div>{formatOptionalPercent(candidate.sponsor_history_win_rate)}</div>
+                  <div className="text-[11px] text-slate-500">破 {formatOptionalPercent(candidate.sponsor_history_break_rate)}</div>
+                </td>
                 <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.fee_pct)}</td>
               </tr>
             ))}
             {!loading && candidates.length === 0 ? (
               <tr>
-                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={28}>
+                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={33}>
                   暂无未上市候选
                 </td>
               </tr>
@@ -361,28 +491,91 @@ function PlanSummaryTable({
   )
 }
 
-function PlanLegs({ plans }: { plans: HKIPOLiveComparisonPlan[] }) {
+function PlanLegTabs({ plans }: { plans: HKIPOLiveComparisonPlan[] }) {
+  const defaultPlanID = useMemo(() => latestModelPlanID(plans), [plans])
+  const [selectedPlanID, setSelectedPlanID] = useState(defaultPlanID)
+
+  useEffect(() => {
+    if (!plans.some((plan) => plan.id === selectedPlanID)) {
+      setSelectedPlanID(defaultPlanID)
+    }
+  }, [defaultPlanID, plans, selectedPlanID])
+
+  const selectedPlan = plans.find((plan) => plan.id === selectedPlanID)
+    ?? plans.find((plan) => plan.id === defaultPlanID)
+    ?? plans[0]
+
+  if (!selectedPlan) {
+    return <Card className="p-8 text-center text-sm text-slate-500">暂无方案明细</Card>
+  }
+
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
-      {plans.map((plan) => (
-        <Card className="overflow-hidden" key={plan.id}>
-          <div className="flex items-center justify-between gap-3 border-b border-white/6 px-5 py-4">
-            <h2 className="truncate text-lg font-semibold text-slate-100">{plan.name}</h2>
-            <KindBadge kind={plan.kind} />
+    <Card className="overflow-hidden">
+      <div className="border-b border-white/6 px-5 py-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold text-slate-100">方案明细</h2>
+            <div className="mt-1 truncate text-sm text-slate-500">{selectedPlan.name}</div>
           </div>
-          <div className="divide-y divide-white/6">
-            {plan.legs.map((leg) => (
-              <LegDecision key={`${plan.id}-${leg.stock_code}`} leg={leg} />
-            ))}
-          </div>
-        </Card>
-      ))}
-    </div>
+          <KindBadge kind={selectedPlan.kind} />
+        </div>
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="方案明细页签">
+          {plans.map((plan) => {
+            const active = plan.id === selectedPlan.id
+            return (
+              <button
+                aria-selected={active}
+                className={`min-w-[180px] max-w-[260px] rounded-lg border px-3 py-2 text-left transition ${active ? 'border-[#2dd4bf]/40 bg-[#2dd4bf]/10 text-[#2dd4bf]' : 'border-white/8 bg-white/[0.02] text-slate-300 hover:border-white/16 hover:bg-white/[0.04]'}`}
+                key={plan.id}
+                onClick={() => setSelectedPlanID(plan.id)}
+                role="tab"
+                type="button"
+              >
+                <span className="block truncate text-sm font-medium">{plan.name}</span>
+                <span className={`mt-1 block text-xs ${plan.summary.expected_net_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  HK$ {formatMoney(plan.summary.expected_net_hkd)}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <div className="divide-y divide-white/6">
+        {selectedPlan.legs.map((leg) => (
+          <LegDecision key={`${selectedPlan.id}-${leg.stock_code}`} leg={leg} />
+        ))}
+      </div>
+    </Card>
   )
+}
+
+function latestModelPlanID(plans: HKIPOLiveComparisonPlan[]) {
+  const modelPlans = plans.filter((plan) => plan.kind === 'model')
+  if (modelPlans.length === 0) {
+    return plans[0]?.id ?? ''
+  }
+  return modelPlans.reduce((latest, plan) => (modelPlanSortKey(plan) >= modelPlanSortKey(latest) ? plan : latest), modelPlans[0]).id
+}
+
+function modelPlanSortKey(plan: HKIPOLiveComparisonPlan) {
+  const idMatch = plan.id.match(/gene:(\d+)/)
+  if (idMatch) {
+    return Number(idMatch[1])
+  }
+  const nameMatch = plan.name.match(/#(\d+)/)
+  return nameMatch ? Number(nameMatch[1]) : 0
 }
 
 function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
   const subscribed = leg.action === 'SUBSCRIBE'
+  const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
+  const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
+  const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
+  const netP05 = leg.expected_net_profit_p05 ?? leg.expected_net_hkd
+  const netP50 = leg.expected_net_profit_p50 ?? leg.expected_net_hkd
+  const netP95 = leg.expected_net_profit_p95 ?? leg.expected_net_hkd
+  const planNetP50 = subscribed ? netP50 : 0
+  const eligibleLotTiers = (leg.ladder_evaluations ?? []).map((evaluation) => evaluation.lots)
   return (
     <div className="px-5 py-4 text-sm text-slate-300">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
@@ -396,32 +589,45 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
             <ExecutionBadge mode={leg.execution_mode} />
           </div>
           <div className="mt-2 text-xs leading-relaxed text-slate-500">{explainDecisionReason(leg.reason)}</div>
+          <div className="mt-2 inline-flex max-w-full items-center gap-2 rounded-md border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-2.5 py-1 text-xs text-[#7dd3fc]">
+            <span className="text-slate-400">预测必中一手档</span>
+            <span className="font-medium text-slate-100">{formatGuaranteedOneLot(leg)}</span>
+          </div>
         </div>
-        <div className={`text-lg font-semibold ${leg.expected_net_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
-          HK$ {formatMoney(leg.expected_net_hkd)}
+        <div className="text-right">
+          <div className={`text-lg font-semibold ${moneyTone(planNetP50)}`}>
+            HK$ {formatMoney(planNetP50)}
+          </div>
+          {!subscribed ? <div className="mt-1 text-xs text-slate-500">未计入方案</div> : null}
         </div>
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
-        <Metric label="申购手数" value={leg.application_lots?.toLocaleString() ?? '—'} />
+        <Metric label="申购手数" value={subscribed && leg.application_lots ? `${leg.application_lots.toLocaleString()} 手` : '—'} />
+        <Metric label="资金内有效阶梯" value={formatLotTierPreview(eligibleLotTiers)} />
         <Metric label="申购额" value={`HK$ ${formatMoney(leg.application_amount_hkd ?? 0)}`} />
         <Metric label="现金占用" value={`HK$ ${formatMoney(leg.cash_required_hkd ?? 0)}`} />
         <Metric label="中签率" value={formatPercent(leg.allocation_rate)} />
+        <Metric label="一手中签率" value={formatOptionalRate(leg.one_lot_success_rate)} />
+        <Metric label="预测必中一手档" value={formatGuaranteedOneLot(leg)} />
         <Metric label="获配来源" value={allocationSourceLabel(leg.allocation_source)} />
         <Metric label="校准样本" value={String(leg.calibration_sample_count ?? 0)} />
         <Metric label="预计中签金额" value={`HK$ ${formatMoney(leg.expected_allocation_hkd ?? 0)}`} />
         <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
+        <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
+        <Metric label="中性首日" value={formatPercent(returnP50)} tone={returnP50 >= 0 ? 'up' : 'down'} />
+        <Metric label="乐观首日" value={formatPercent(returnP95)} tone={returnP95 >= 0 ? 'up' : 'down'} />
+        <Metric label="悲观净收益" value={`HK$ ${formatMoney(netP05)}`} tone={netP05 >= 0 ? 'up' : 'down'} />
+        <Metric label="中性净收益" value={`HK$ ${formatMoney(netP50)}`} tone={netP50 >= 0 ? 'up' : 'down'} />
+        <Metric label="乐观净收益" value={`HK$ ${formatMoney(netP95)}`} tone={netP95 >= 0 ? 'up' : 'down'} />
+        <Metric label="方案计入净收益" value={`HK$ ${formatMoney(planNetP50)}`} tone={planNetP50 >= 0 ? 'up' : 'down'} />
         <Metric label="亏损概率" value={formatPercent(leg.loss_probability)} />
         <Metric label="预计成本" value={`HK$ ${formatMoney(expectedCostHKD(leg))}`} />
       </div>
       <div className="mt-3 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-slate-500">
         {allocationCalibrationText(leg)}
       </div>
-      {leg.allocation_reason ? (
-        <div className="mt-2 rounded-lg border border-white/8 bg-black/15 px-3 py-2 font-mono text-xs leading-relaxed text-slate-400">
-          {leg.allocation_reason}
-        </div>
-      ) : null}
+      <AllocationReasonSummary reason={leg.allocation_reason} />
 
       <details className="mt-4 rounded-lg border border-white/8 bg-black/15">
         <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-200">展开阶梯明细</summary>
@@ -437,13 +643,15 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
   }
   return (
     <div className="overflow-x-auto border-t border-white/6">
-      <table className="min-w-[1980px] table-fixed divide-y divide-white/6">
+      <table className="min-w-[2580px] table-fixed divide-y divide-white/6">
         <thead className="bg-white/[0.02]">
           <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
             <th className="px-4 py-3 font-medium">手数</th>
             <th className="px-4 py-3 text-right font-medium">申购额</th>
             <th className="px-4 py-3 text-right font-medium">现金占用</th>
             <th className="px-4 py-3 text-right font-medium">预估中签率</th>
+            <th className="px-4 py-3 text-right font-medium">一手中签率</th>
+            <th className="px-4 py-3 text-right font-medium">预测必中一手档</th>
             <th className="px-4 py-3 text-right font-medium">预计中签金额</th>
             <th className="px-4 py-3 text-right font-medium">预计获配手数</th>
             <th className="px-4 py-3 text-right font-medium">获配来源</th>
@@ -453,6 +661,9 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
             <th className="px-4 py-3 text-right font-medium">最终</th>
             <th className="px-4 py-3 text-right font-medium">置信度</th>
             <th className="px-4 py-3 text-right font-medium">预期净收益</th>
+            <th className="px-4 py-3 text-right font-medium">悲观净收益</th>
+            <th className="px-4 py-3 text-right font-medium">中性净收益</th>
+            <th className="px-4 py-3 text-right font-medium">乐观净收益</th>
             <th className="px-4 py-3 text-right font-medium">边际净收益</th>
             <th className="px-4 py-3 text-right font-medium">优化器</th>
             <th className="w-96 px-4 py-3 font-medium">原因</th>
@@ -460,11 +671,16 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
         </thead>
         <tbody className="divide-y divide-white/6">
           {evaluations.map((evaluation) => (
-            <tr className="text-sm text-slate-300" key={`${evaluation.lots}-${evaluation.application_amount_hkd}`}>
-              <td className="px-4 py-3 font-medium text-slate-100">{evaluation.lots.toLocaleString()}</td>
+            <tr
+              className={`text-sm ${evaluation.selected_by_optimizer ? 'bg-[#2dd4bf]/8 text-slate-100' : 'text-slate-300'}`}
+              key={`${evaluation.lots}-${evaluation.application_amount_hkd}`}
+            >
+              <td className="px-4 py-3 font-medium text-slate-100">{evaluation.lots.toLocaleString()} 手</td>
               <td className="px-4 py-3 text-right">HK$ {formatMoney(evaluation.application_amount_hkd)}</td>
               <td className="px-4 py-3 text-right">HK$ {formatMoney(evaluation.cash_required_hkd)}</td>
               <td className="px-4 py-3 text-right">{formatPercent(evaluation.expected_allocation_rate)}</td>
+              <td className="px-4 py-3 text-right">{formatOptionalRate(evaluation.one_lot_success_rate)}</td>
+              <td className="px-4 py-3 text-right">{formatGuaranteedOneLot(evaluation)}</td>
               <td className="px-4 py-3 text-right">HK$ {formatMoney(evaluation.expected_allocated_amount_hkd)}</td>
               <td className="px-4 py-3 text-right">{formatOptionalNumber(evaluation.expected_allocated_lots)}</td>
               <td className="px-4 py-3 text-right">{allocationSourceLabel(evaluation.allocation_source)}</td>
@@ -473,18 +689,25 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
               <td className="px-4 py-3 text-right">{formatOptionalRate(evaluation.empirical_allocation_rate)}</td>
               <td className="px-4 py-3 text-right">{formatOptionalRate(evaluation.expected_allocation_rate)}</td>
               <td className="px-4 py-3 text-right">{confidenceLabel(evaluation.allocation_confidence)}</td>
-              <td className={`px-4 py-3 text-right ${evaluation.expected_net_profit_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+              <td className={`px-4 py-3 text-right ${moneyTone(evaluation.expected_net_profit_hkd)}`}>
                 HK$ {formatMoney(evaluation.expected_net_profit_hkd)}
               </td>
-              <td className={`px-4 py-3 text-right ${evaluation.marginal_net_profit_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+              <td className={`px-4 py-3 text-right ${moneyTone(evaluation.expected_net_profit_p05 ?? evaluation.expected_net_profit_hkd)}`}>
+                HK$ {formatMoney(evaluation.expected_net_profit_p05 ?? evaluation.expected_net_profit_hkd)}
+              </td>
+              <td className={`px-4 py-3 text-right ${moneyTone(evaluation.expected_net_profit_p50 ?? evaluation.expected_net_profit_hkd)}`}>
+                HK$ {formatMoney(evaluation.expected_net_profit_p50 ?? evaluation.expected_net_profit_hkd)}
+              </td>
+              <td className={`px-4 py-3 text-right ${moneyTone(evaluation.expected_net_profit_p95 ?? evaluation.expected_net_profit_hkd)}`}>
+                HK$ {formatMoney(evaluation.expected_net_profit_p95 ?? evaluation.expected_net_profit_hkd)}
+              </td>
+              <td className={`px-4 py-3 text-right ${moneyTone(evaluation.marginal_net_profit_hkd)}`}>
                 HK$ {formatMoney(evaluation.marginal_net_profit_hkd)}
               </td>
               <td className="px-4 py-3 text-right">{evaluation.selected_by_optimizer ? '已选' : '未选'}</td>
-              <td className="whitespace-normal px-4 py-3 leading-snug text-slate-400">
+              <td className="whitespace-normal px-4 py-2 leading-tight text-slate-400">
                 <div>{explainDecisionReason(evaluation.skip_reason)}</div>
-                {evaluation.allocation_reason ? (
-                  <div className="mt-1 font-mono text-[11px] leading-relaxed text-slate-500">{evaluation.allocation_reason}</div>
-                ) : null}
+                <div className="mt-1 text-[11px] text-slate-500">{allocationReasonBrief(evaluation)}</div>
               </td>
             </tr>
           ))}
@@ -499,7 +722,36 @@ function Metric({ label, value, tone = 'neutral' }: { label: string; value: stri
   return (
     <div className="rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
       <div className="text-xs text-slate-500">{label}</div>
-      <div className={`mt-1 font-medium ${toneClass}`}>{value}</div>
+      <div className={`mt-1 whitespace-normal break-words font-medium leading-snug ${toneClass}`}>{value}</div>
+    </div>
+  )
+}
+
+function AllocationReasonSummary({ reason }: { reason?: string }) {
+  const fields = parseAllocationReason(reason)
+  if (!fields) {
+    return null
+  }
+  const group = fields.group ? `${fields.group} 组` : ''
+  const regime = regimeLabel(fields.regime)
+  const publicFinalPct = formatReasonPercent(fields.public_final_pct)
+  const bHead = fields.effective_b_head_lots && fields.effective_b_head_lots !== '0' ? `有效乙头 ${Number(fields.effective_b_head_lots).toLocaleString()} 手` : ''
+  const bucket = bucketLabel(fields.bucket)
+  const items = [
+    group,
+    regime,
+    publicFinalPct ? `最终公开 ${publicFinalPct}` : '',
+    bHead,
+    bucket,
+  ].filter(Boolean)
+  if (items.length === 0) {
+    return null
+  }
+  return (
+    <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-400">
+      {items.map((item) => (
+        <span className="rounded-full border border-white/8 bg-black/15 px-2 py-1" key={item}>{item}</span>
+      ))}
     </div>
   )
 }
@@ -591,6 +843,90 @@ function allocationCalibrationText(item: {
   return '暂无足够同档历史获配样本，当前使用规则估算。'
 }
 
+function allocationReasonBrief(item: {
+  allocation_source?: string
+  allocation_confidence?: string
+  calibration_sample_count?: number
+  allocation_reason?: string
+}) {
+  const fields = parseAllocationReason(item.allocation_reason)
+  const parts = [
+    allocationSourceLabel(item.allocation_source),
+    confidenceLabel(item.allocation_confidence),
+    `${item.calibration_sample_count ?? 0} 样本`,
+  ]
+  if (fields?.group) {
+    parts.push(`${fields.group}组`)
+  }
+  const regime = regimeLabel(fields?.regime)
+  if (regime) {
+    parts.push(regime)
+  }
+  const publicFinalPct = formatReasonPercent(fields?.public_final_pct)
+  if (publicFinalPct) {
+    parts.push(`公开 ${publicFinalPct}`)
+  }
+  if (fields?.effective_b_head_lots && fields.effective_b_head_lots !== '0') {
+    parts.push(`乙头 ${Number(fields.effective_b_head_lots).toLocaleString()}手`)
+  }
+  return parts.filter(Boolean).join(' · ')
+}
+
+function parseAllocationReason(reason?: string) {
+  if (!reason) {
+    return null
+  }
+  const fields: Record<string, string> = {}
+  for (const part of reason.split(';')) {
+    const index = part.indexOf('=')
+    if (index <= 0) {
+      continue
+    }
+    const key = part.slice(0, index).trim()
+    const value = part.slice(index + 1).trim()
+    if (key && value && key !== 'detail') {
+      fields[key] = value
+    }
+  }
+  return Object.keys(fields).length > 0 ? fields : null
+}
+
+function regimeLabel(regime?: string) {
+  const labelMap: Record<string, string> = {
+    old_pn18: '旧 PN18',
+    mechanism_a: '机制 A',
+    mechanism_b: '机制 B',
+    specialist_18c: '18C',
+  }
+  return regime ? labelMap[regime] ?? regime : ''
+}
+
+function bucketLabel(bucket?: string) {
+  const labelMap: Record<string, string> = {
+    'low_demand:small_application': '低热度小额',
+    'low_demand:medium_application': '低热度中额',
+    'low_demand:large_application': '低热度大额',
+    'mid_demand:small_application': '中热度小额',
+    'mid_demand:medium_application': '中热度中额',
+    'mid_demand:large_application': '中热度大额',
+    'high_demand:small_application': '高热度小额',
+    'high_demand:medium_application': '高热度中额',
+    'high_demand:large_application': '高热度大额',
+    'extreme_demand:small_application': '极热小额',
+    'extreme_demand:medium_application': '极热中额',
+    'extreme_demand:large_application': '极热大额',
+  }
+  return bucket ? labelMap[bucket] ?? bucket : ''
+}
+
+function formatReasonPercent(value?: string) {
+  if (!value) {
+    return ''
+  }
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? formatPercent(parsed) : ''
+}
+
 function formatBatchOptionLabel(batch: HKIPOLiveComparisonBatch, index: number) {
   const listing = formatBatchListingRange(batch)
   const codes = batch.candidates.map((candidate) => candidate.stock_code).join(' / ')
@@ -612,6 +948,26 @@ function formatOptionalPercent(value?: number) {
 
 function formatOptionalRate(value?: number) {
   return value === undefined || value === 0 ? '—' : formatPercent(value)
+}
+
+function formatGuaranteedOneLot(item: {
+  guaranteed_one_lot_lots?: number
+  guaranteed_one_lot_amount_hkd?: number
+  guaranteed_one_lot_source?: string
+  lots_to_guaranteed_one_lot?: number
+}) {
+  const lots = item.guaranteed_one_lot_lots ?? 0
+  if (lots <= 0 || item.guaranteed_one_lot_source === 'not_available') {
+    return '暂无预测必中档'
+  }
+  const prefix = item.guaranteed_one_lot_source === 'predicted_allocation_logic' ? '预测 ' : ''
+  const amount = item.guaranteed_one_lot_amount_hkd && item.guaranteed_one_lot_amount_hkd > 0
+    ? ` / HK$ ${formatMoney(item.guaranteed_one_lot_amount_hkd)}`
+    : ''
+  const distance = item.lots_to_guaranteed_one_lot && item.lots_to_guaranteed_one_lot > 0
+    ? `，还差 ${item.lots_to_guaranteed_one_lot.toLocaleString()} 手`
+    : '，已达'
+  return `${prefix}${lots.toLocaleString()} 手${amount}${distance}`
 }
 
 function ForecastPercent({ actual, forecast }: { actual?: number; forecast?: number }) {
@@ -651,9 +1007,56 @@ function formatOptionalNumber(value?: number) {
   return value === undefined || value === 0 ? '—' : formatMoney(value)
 }
 
+function moneyTone(value: number) {
+  return value >= 0 ? 'text-emerald-300' : 'text-rose-300'
+}
+
 function parseCashInput(value: string) {
   const parsed = Number(value.replaceAll(',', '').trim())
   return Number.isFinite(parsed) ? parsed : 0
+}
+
+function parseMultipleInput(value: string) {
+  const parsed = Number(value.replaceAll(',', '').trim())
+  return Number.isFinite(parsed) ? parsed : 0
+}
+
+function publicMultipleInputsValid(candidates: HKIPOLiveCandidate[], inputs: Record<string, string>) {
+  return candidates.every((candidate) => {
+    const raw = inputs[candidate.stock_code]?.trim() ?? ''
+    return raw === '' || parseMultipleInput(raw) > 0
+  })
+}
+
+function collectPublicMultipleOverrides(candidates: HKIPOLiveCandidate[], inputs: Record<string, string>) {
+  const overrides: Record<string, number> = {}
+  for (const candidate of candidates) {
+    const value = parseMultipleInput(inputs[candidate.stock_code] ?? '')
+    if (value > 0) {
+      overrides[candidate.stock_code] = value
+    }
+  }
+  return overrides
+}
+
+function serializePublicMultipleOverrides(overrides: Record<string, number>) {
+  return Object.entries(overrides)
+    .filter(([stockCode, value]) => stockCode.trim() !== '' && Number.isFinite(value) && value > 0)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([stockCode, value]) => `${stockCode}:${value}`)
+    .join(',')
+}
+
+function formatLotTierPreview(tiers?: number[]) {
+  if (!tiers?.length) {
+    return '未录入有效阶梯'
+  }
+  if (tiers.length <= 14) {
+    return tiers.map((tier) => `${tier.toLocaleString()}手`).join('、')
+  }
+  const head = tiers.slice(0, 6).map((tier) => `${tier.toLocaleString()}手`)
+  const tail = tiers.slice(-4).map((tier) => `${tier.toLocaleString()}手`)
+  return `${head.join('、')} … ${tail.join('、')}`
 }
 
 function roundHKD(value: number) {

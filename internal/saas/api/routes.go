@@ -1,6 +1,10 @@
 package api
 
 import (
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
 	"time"
 
 	saasconfig "quantsaas/internal/saas/config"
@@ -23,6 +27,7 @@ type RouterDeps struct {
 	InstanceManager *instance.Manager
 	EpochService    *epoch.Service
 	WebSocketHub    WebSocketHandler
+	FrontendDist    string
 }
 
 func NewRouter(deps RouterDeps) *gin.Engine {
@@ -36,6 +41,8 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 	agentsHandler := NewAgentsHandler(deps.WebSocketHub)
 	evolutionHandler := NewEvolutionHandler(deps.DB, deps.Redis, deps.EpochService, deps.AppRole)
 	backtestHandler := NewBacktestHandler(deps.DB)
+	hkipoResearchHandler := NewHKIPOResearchHandler(deps.DB)
+	systemHandler := NewSystemHandler(deps.DB, deps.WebSocketHub, deps.AppRole)
 
 	apiV1 := router.Group("/api/v1")
 	{
@@ -50,6 +57,7 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 	authed := apiV1.Group("/")
 	authed.Use(AuthRequired())
 	{
+		authed.GET("/auth/me", authHandler.Me)
 		authed.GET("/strategies", strategyHandler.List)
 		authed.GET("/strategies/:id", strategyHandler.Get)
 
@@ -62,7 +70,9 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 		authed.GET("/instances/:id/trades", instanceHandler.GetTrades)
 
 		authed.GET("/dashboard", dashboardHandler.Get)
+		authed.GET("/dashboard/equity-snapshots", dashboardHandler.GetEquitySnapshots)
 		authed.GET("/agents/status", agentsHandler.Status)
+		authed.GET("/system/status", systemHandler.Get)
 	}
 
 	lab := authed.Group("/")
@@ -71,11 +81,23 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 		lab.POST("/evolution/tasks", evolutionHandler.CreateTask)
 		lab.GET("/evolution/tasks", evolutionHandler.ListTasks)
 		lab.POST("/evolution/tasks/:taskID/promote", evolutionHandler.PromoteTask)
+		lab.GET("/evolution/genomes", evolutionHandler.ListGenomes)
 		lab.GET("/genome/champion", evolutionHandler.GetChampion)
 		lab.GET("/genome/challengers", evolutionHandler.ListChallengers)
 		lab.POST("/backtests", backtestHandler.Create)
 		lab.GET("/backtests/:id", backtestHandler.Get)
+		lab.POST("/research/hkipo/events", hkipoResearchHandler.UpsertEvents)
+		lab.GET("/research/hkipo/events", hkipoResearchHandler.ListEvents)
+		lab.GET("/research/hkipo/models", hkipoResearchHandler.ListModels)
+		lab.GET("/research/hkipo/summary", hkipoResearchHandler.Summary)
+		lab.GET("/research/hkipo/calibration", hkipoResearchHandler.Calibration)
+		lab.POST("/research/hkipo/calibrate", hkipoResearchHandler.Calibrate)
+		lab.GET("/research/hkipo/live-comparison", hkipoResearchHandler.LiveComparison)
+		lab.GET("/research/hkipo/predictions", hkipoResearchHandler.Predictions)
+		lab.POST("/research/hkipo/backtests", hkipoResearchHandler.Backtest)
 	}
+
+	registerFrontendFallback(router, deps.FrontendDist)
 
 	return router
 }
@@ -90,4 +112,34 @@ func injectAppRole(role saasconfig.AppRole) gin.HandlerFunc {
 func init() {
 	gin.SetMode(gin.ReleaseMode)
 	time.Local = time.UTC
+}
+
+func registerFrontendFallback(router *gin.Engine, dist string) {
+	dist = strings.TrimSpace(dist)
+	if dist == "" {
+		return
+	}
+
+	indexPath := filepath.Join(dist, "index.html")
+	if _, err := os.Stat(indexPath); err != nil {
+		return
+	}
+
+	router.NoRoute(func(c *gin.Context) {
+		if strings.HasPrefix(c.Request.URL.Path, "/api/") || strings.HasPrefix(c.Request.URL.Path, "/ws/") {
+			c.JSON(http.StatusNotFound, gin.H{"error": "route not found"})
+			return
+		}
+
+		requested := filepath.Clean(strings.TrimPrefix(c.Request.URL.Path, "/"))
+		if requested != "." && requested != "" {
+			candidate := filepath.Join(dist, requested)
+			if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+				c.File(candidate)
+				return
+			}
+		}
+
+		c.File(indexPath)
+	})
 }

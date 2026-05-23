@@ -17,6 +17,8 @@ type AllocationLadderDataQualityReport struct {
 	SourceCounts                    map[string]int `json:"source_counts"`
 	DemandBucketCounts              map[string]int `json:"demand_bucket_counts"`
 	ApplicationBucketCounts         map[string]int `json:"application_bucket_counts"`
+	AllocationPoolCounts            map[string]int `json:"allocation_pool_counts"`
+	BPositionCounts                 map[string]int `json:"b_position_counts"`
 	StockSampleCounts               map[string]int `json:"stock_sample_counts"`
 	SkipReasonCounts                map[string]int `json:"skip_reason_counts"`
 	LatestListingDate               string         `json:"latest_listing_date,omitempty"`
@@ -47,6 +49,8 @@ func BuildAllocationLadderDataQualityReport(results []AllocationLadderResult, lo
 		SourceCounts:            map[string]int{},
 		DemandBucketCounts:      map[string]int{},
 		ApplicationBucketCounts: map[string]int{},
+		AllocationPoolCounts:    map[string]int{},
+		BPositionCounts:         map[string]int{},
 		StockSampleCounts:       map[string]int{},
 		SkipReasonCounts:        map[string]int{},
 		Warnings:                []string{},
@@ -90,10 +94,19 @@ func BuildAllocationLadderDataQualityReport(results []AllocationLadderResult, lo
 			report.Warnings = append(report.Warnings, fmt.Sprintf("%s: actual_allocation_rate missing, row kept for future display but not usable for calibration", result.StockCode))
 			continue
 		}
-		bucket := AllocationCalibrationBucketFor(calibrationDemandMultiple(result.PublicSubscriptionMultiple, result.MarginSubscriptionMultiple), result.ApplicationAmountHKD)
+		bucket := AllocationCalibrationBucketForPoolPosition(
+			calibrationDemandMultiple(result.PublicSubscriptionMultiple, result.MarginSubscriptionMultiple),
+			result.ApplicationAmountHKD,
+			result.AllocationPool,
+			result.BPosition,
+		)
 		report.BucketCounts[bucket.Key]++
 		report.DemandBucketCounts[bucket.DemandBucket]++
 		report.ApplicationBucketCounts[bucket.ApplicationBucket]++
+		report.AllocationPoolCounts[bucket.AllocationPool]++
+		if bucket.BPosition != "" {
+			report.BPositionCounts[bucket.BPosition]++
+		}
 		report.StockSampleCounts[result.StockCode]++
 		report.UsableRows++
 		if bucket.ApplicationBucket == AllocationAmountMedium {
@@ -139,6 +152,10 @@ func RenderAllocationLadderDataQualityMarkdown(report AllocationLadderDataQualit
 	writeMarkdownMap(&b, report.DemandBucketCounts)
 	b.WriteString("\n## Application Bucket Counts\n\n")
 	writeMarkdownMap(&b, report.ApplicationBucketCounts)
+	b.WriteString("\n## Allocation Pool Counts\n\n")
+	writeMarkdownMap(&b, report.AllocationPoolCounts)
+	b.WriteString("\n## B Position Counts\n\n")
+	writeMarkdownMap(&b, report.BPositionCounts)
 	b.WriteString("\n## Stock Sample Counts\n\n")
 	writeMarkdownMap(&b, report.StockSampleCounts)
 	b.WriteString("\n## Skip Reason Counts\n\n")

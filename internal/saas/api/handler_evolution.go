@@ -30,14 +30,15 @@ type EvolutionHandler struct {
 }
 
 type challengerView struct {
-	ID           uint                   `json:"id"`
-	StrategyID   string                 `json:"strategy_id"`
-	Role         string                 `json:"role"`
-	ScoreTotal   float64                `json:"score_total"`
-	MaxDrawdown  float64                `json:"max_drawdown"`
-	WindowScores []quant.CrucibleResult `json:"window_scores"`
-	CreatedAt    time.Time              `json:"created_at"`
-	ActivatedAt  *time.Time             `json:"activated_at,omitempty"`
+	ID            uint                   `json:"id"`
+	StrategyID    string                 `json:"strategy_id"`
+	Role          string                 `json:"role"`
+	ScoreTotal    float64                `json:"score_total"`
+	MaxDrawdown   float64                `json:"max_drawdown"`
+	WindowScores  []quant.CrucibleResult `json:"window_scores"`
+	CreatedAt     time.Time              `json:"created_at"`
+	ActivatedAt   *time.Time             `json:"activated_at,omitempty"`
+	PromoteTaskID *uint                  `json:"promote_task_id,omitempty"`
 }
 
 func NewEvolutionHandler(db *store.DB, redis *store.Redis, service *epoch.Service, appRole saasconfig.AppRole) *EvolutionHandler {
@@ -112,6 +113,43 @@ func (h *EvolutionHandler) ListChallengers(c *gin.Context) {
 		items = append(items, challengerToView(row))
 	}
 	c.JSON(http.StatusOK, gin.H{"challengers": items})
+}
+
+func (h *EvolutionHandler) ListGenomes(c *gin.Context) {
+	var genes []store.GeneRecord
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("strategy_id = ?", sigbalance.StrategyID).
+		Order("created_at DESC, id DESC").
+		Find(&genes).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load genome records: %v", err)})
+		return
+	}
+
+	var tasks []store.EvolutionTask
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("result_gene_id IS NOT NULL").
+		Find(&tasks).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load evolution tasks: %v", err)})
+		return
+	}
+
+	taskByGene := make(map[uint]uint, len(tasks))
+	for _, task := range tasks {
+		if task.ResultGeneID != nil {
+			taskByGene[*task.ResultGeneID] = task.ID
+		}
+	}
+
+	items := make([]challengerView, 0, len(genes))
+	for _, gene := range genes {
+		view := challengerToView(gene)
+		if taskID, ok := taskByGene[gene.ID]; ok {
+			view.PromoteTaskID = &taskID
+		}
+		items = append(items, view)
+	}
+
+	c.JSON(http.StatusOK, gin.H{"genomes": items})
 }
 
 func (h *EvolutionHandler) PromoteTask(c *gin.Context) {

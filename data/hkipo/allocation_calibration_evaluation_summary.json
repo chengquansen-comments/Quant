@@ -1,0 +1,2072 @@
+{
+  "total_rows": 5149,
+  "evaluated_rows": 5149,
+  "skipped_rows": 0,
+  "best_model": "weighted_ladder_history",
+  "best_mae": 0.021662315640764623,
+  "best_vs_rule_mae_improvement_pct": 15.990103935721752,
+  "best_vs_prod_mae_improvement_pct": 0,
+  "production_model": "weighted_ladder_history",
+  "production_model_still_best": true,
+  "bucket_tuning_recommendations": [
+    {
+      "bucket": "mid_demand:large_application:B:b_mid",
+      "count": 265,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.02202995387419036,
+      "production_bias": -0.003306110721882241,
+      "best_model": "rule_only",
+      "best_mae": 0.015094437201603597,
+      "best_bias": -0.015094147164376029,
+      "improvement_pct": 31.482211502549756,
+      "promote_candidate": true,
+      "recommendation": "evaluate_bucket_override",
+      "calibrated_count": 0,
+      "rule_fallback_count": 265
+    },
+    {
+      "bucket": "extreme_demand:small_application:A",
+      "count": 747,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0033892316064758165,
+      "production_bias": -0.002541242870778781,
+      "best_model": "weighted_ladder_history_v2",
+      "best_mae": 0.003377984728308205,
+      "best_bias": -0.002281237148799831,
+      "improvement_pct": 0.3318415344092156,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 727,
+      "rule_fallback_count": 20
+    },
+    {
+      "bucket": "extreme_demand:medium_application:A",
+      "count": 212,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0003326142831801491,
+      "production_bias": -0.00019421927769075532,
+      "best_model": "weighted_ladder_history_v2",
+      "best_mae": 0.0003323000780822196,
+      "best_bias": -0.00014086982156943356,
+      "improvement_pct": 0.09446530525548824,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 203,
+      "rule_fallback_count": 9
+    },
+    {
+      "bucket": "low_demand:small_application:A",
+      "count": 610,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.08885840225325534,
+      "production_bias": -0.05960669015504337,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.08885840225325534,
+      "best_bias": -0.05960669015504337,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 608,
+      "rule_fallback_count": 2
+    },
+    {
+      "bucket": "mid_demand:medium_application:A",
+      "count": 184,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0035190791458784014,
+      "production_bias": -0.0006155886085441642,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0035190791458784014,
+      "best_bias": -0.0006155886085441642,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 175,
+      "rule_fallback_count": 9
+    },
+    {
+      "bucket": "extreme_demand:large_application:B:b_top",
+      "count": 35,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0001250635388726159,
+      "production_bias": -0.00006888573600472987,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0001250635388726159,
+      "best_bias": -0.00006888573600472987,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 34,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "low_demand:large_application:B:b_head",
+      "count": 32,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.07675702645067788,
+      "production_bias": -0.03403330193153095,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.07675702645067788,
+      "best_bias": -0.03403330193153095,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 31,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "high_demand:large_application:B:b_top",
+      "count": 33,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0005467253316539047,
+      "production_bias": -0.0000017997457119592532,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0005467253316539047,
+      "best_bias": -0.0000017997457119592532,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 32,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "mid_demand:large_application:A",
+      "count": 98,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0029083119493030197,
+      "production_bias": -0.0008591569687322405,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0029083119493030197,
+      "best_bias": -0.0008591569687322405,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 94,
+      "rule_fallback_count": 4
+    },
+    {
+      "bucket": "high_demand:small_application:A",
+      "count": 660,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.006722716407275964,
+      "production_bias": -0.00019771815419809444,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.006722716407275964,
+      "best_bias": -0.00019771815419809444,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 638,
+      "rule_fallback_count": 22
+    },
+    {
+      "bucket": "low_demand:medium_application:A",
+      "count": 171,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.05072315722184868,
+      "production_bias": -0.035562669697800024,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.05072315722184868,
+      "best_bias": -0.035562669697800024,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 166,
+      "rule_fallback_count": 5
+    },
+    {
+      "bucket": "low_demand:large_application:B:b_top",
+      "count": 32,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0757695317092631,
+      "production_bias": -0.03263730466288153,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0757695317092631,
+      "best_bias": -0.03263730466288153,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 31,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "mid_demand:large_application:B:b_head",
+      "count": 30,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.005378259849525249,
+      "production_bias": -0.0004984681896444723,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.005378259849525249,
+      "best_bias": -0.0004984681896444723,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 29,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "high_demand:large_application:B:b_mid",
+      "count": 268,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0005820600219713876,
+      "production_bias": 0.00016296929458356582,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0005820600219713876,
+      "best_bias": 0.00016296929458356582,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 264,
+      "rule_fallback_count": 4
+    },
+    {
+      "bucket": "low_demand:large_application:A",
+      "count": 113,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.052789862458348095,
+      "production_bias": -0.03612683477857928,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.052789862458348095,
+      "best_bias": -0.03612683477857928,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 111,
+      "rule_fallback_count": 2
+    },
+    {
+      "bucket": "high_demand:medium_application:A",
+      "count": 184,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0011322524869661142,
+      "production_bias": -0.0000016130428043511825,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0011322524869661142,
+      "best_bias": -0.0000016130428043511825,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 179,
+      "rule_fallback_count": 5
+    },
+    {
+      "bucket": "high_demand:large_application:B:b_head",
+      "count": 34,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0008640515120426644,
+      "production_bias": 0.00009235497119757053,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0008640515120426644,
+      "best_bias": 0.00009235497119757053,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 33,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "high_demand:large_application:A",
+      "count": 129,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.0006265120778822831,
+      "production_bias": -0.00012020338490786089,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.0006265120778822831,
+      "best_bias": -0.00012020338490786089,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 125,
+      "rule_fallback_count": 4
+    },
+    {
+      "bucket": "extreme_demand:large_application:B:b_head",
+      "count": 38,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.00019329815047014403,
+      "production_bias": -0.00010693441832426362,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.00019329815047014403,
+      "best_bias": -0.00010693441832426362,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 37,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "low_demand:large_application:B:b_mid",
+      "count": 277,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.04105946066134026,
+      "production_bias": 0.0005927044541897007,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.04105946066134026,
+      "best_bias": 0.0005927044541897007,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 273,
+      "rule_fallback_count": 4
+    },
+    {
+      "bucket": "mid_demand:small_application:A",
+      "count": 593,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.019806853441343628,
+      "production_bias": -0.007470731228286064,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.019806853441343628,
+      "best_bias": -0.007470731228286064,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 574,
+      "rule_fallback_count": 19
+    },
+    {
+      "bucket": "mid_demand:large_application:B:b_top",
+      "count": 29,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.004919405747301845,
+      "production_bias": -0.0006022479414655918,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.004919405747301845,
+      "best_bias": -0.0006022479414655918,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 28,
+      "rule_fallback_count": 1
+    },
+    {
+      "bucket": "extreme_demand:large_application:A",
+      "count": 147,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.00029457585918936835,
+      "production_bias": -0.00012049521870439069,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.00029457585918936835,
+      "best_bias": -0.00012049521870439069,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 143,
+      "rule_fallback_count": 4
+    },
+    {
+      "bucket": "extreme_demand:large_application:B:b_mid",
+      "count": 228,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.00015618828385981093,
+      "production_bias": -0.00004265516163949843,
+      "best_model": "weighted_ladder_history",
+      "best_mae": 0.00015618828385981093,
+      "best_bias": -0.00004265516163949843,
+      "improvement_pct": 0,
+      "promote_candidate": false,
+      "recommendation": "keep_production_model",
+      "calibrated_count": 224,
+      "rule_fallback_count": 4
+    }
+  ],
+  "bucket_tuning_promote_candidates": [
+    {
+      "bucket": "mid_demand:large_application:B:b_mid",
+      "count": 265,
+      "production_model": "weighted_ladder_history",
+      "production_mae": 0.02202995387419036,
+      "production_bias": -0.003306110721882241,
+      "best_model": "rule_only",
+      "best_mae": 0.015094437201603597,
+      "best_bias": -0.015094147164376029,
+      "improvement_pct": 31.482211502549756,
+      "promote_candidate": true,
+      "recommendation": "evaluate_bucket_override",
+      "calibrated_count": 0,
+      "rule_fallback_count": 265
+    }
+  ],
+  "models": {
+    "bucket_empirical": {
+      "count": 5149,
+      "mae": 0.02570425167353259,
+      "rmse": 0.0831236763585944,
+      "bias": -0.003597628008470962,
+      "mean_actual": 0.02782557068869689,
+      "mean_predicted": 0.024227942680225847,
+      "calibrated_count": 5014,
+      "rule_fallback_count": 135
+    },
+    "rule_only": {
+      "count": 5149,
+      "mae": 0.02578543321157093,
+      "rmse": 0.08491032373117752,
+      "bias": -0.025782919656635934,
+      "mean_actual": 0.02782557068869689,
+      "mean_predicted": 0.0020426510320608574,
+      "calibrated_count": 0,
+      "rule_fallback_count": 5149
+    },
+    "weighted_ladder_history": {
+      "count": 5149,
+      "mae": 0.021662315640764623,
+      "rmse": 0.08129844165358996,
+      "bias": -0.010895706771529158,
+      "mean_actual": 0.02782557068869689,
+      "mean_predicted": 0.016929863917167647,
+      "calibrated_count": 5014,
+      "rule_fallback_count": 135
+    },
+    "weighted_ladder_history_v2": {
+      "count": 5149,
+      "mae": 0.022433452948481616,
+      "rmse": 0.08147131994538631,
+      "bias": -0.00859015428377334,
+      "mean_actual": 0.02782557068869689,
+      "mean_predicted": 0.019235416404923458,
+      "calibrated_count": 5014,
+      "rule_fallback_count": 135
+    }
+  },
+  "segments": {
+    "allocation_pool": {
+      "A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 3848,
+            "mae": 0.027259039451860673,
+            "rmse": 0.08615253233613568,
+            "bias": -0.005935955719548631,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.025105910106256943,
+            "calibrated_count": 3743,
+            "rule_fallback_count": 105
+          },
+          "rule_only": {
+            "count": 3848,
+            "mae": 0.028740814357356353,
+            "rmse": 0.08869461551072594,
+            "bias": -0.028739379063463508,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.0023024867623421064,
+            "calibrated_count": 0,
+            "rule_fallback_count": 3848
+          },
+          "weighted_ladder_history": {
+            "count": 3848,
+            "mae": 0.023100896355412882,
+            "rmse": 0.08450997907907122,
+            "bias": -0.013839587285590618,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.01720227854021496,
+            "calibrated_count": 3743,
+            "rule_fallback_count": 105
+          },
+          "weighted_ladder_history_v2": {
+            "count": 3848,
+            "mae": 0.02373462815563647,
+            "rmse": 0.08457170919744404,
+            "bias": -0.011548820268470783,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.019493045557334845,
+            "calibrated_count": 3743,
+            "rule_fallback_count": 105
+          }
+        }
+      },
+      "B": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1301,
+            "mae": 0.021105617260767904,
+            "rmse": 0.0734375982945944,
+            "bias": 0.0033185019163767273,
+            "mean_actual": 0.01831265471053035,
+            "mean_predicted": 0.02163115662690709,
+            "calibrated_count": 1271,
+            "rule_fallback_count": 30
+          },
+          "rule_only": {
+            "count": 1301,
+            "mae": 0.01704422902326781,
+            "rmse": 0.07257149190187051,
+            "bias": -0.017038526268878456,
+            "mean_actual": 0.01831265471053035,
+            "mean_predicted": 0.0012741284416518883,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1301
+          },
+          "weighted_ladder_history": {
+            "count": 1301,
+            "mae": 0.017407389745325203,
+            "rmse": 0.07095384624384331,
+            "bias": -0.0021885182872028964,
+            "mean_actual": 0.01831265471053035,
+            "mean_predicted": 0.016124136423327457,
+            "calibrated_count": 1271,
+            "rule_fallback_count": 30
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1301,
+            "mae": 0.018584934733929897,
+            "rmse": 0.07151884423208685,
+            "bias": 0.0001607655541326804,
+            "mean_actual": 0.01831265471053035,
+            "mean_predicted": 0.01847342026466304,
+            "calibrated_count": 1271,
+            "rule_fallback_count": 30
+          }
+        }
+      }
+    },
+    "application_amount": {
+      "large_application": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1788,
+            "mae": 0.01953055885716524,
+            "rmse": 0.07239822466471378,
+            "bias": 0.0009758647809358566,
+            "mean_actual": 0.017571847967281843,
+            "mean_predicted": 0.01854771274821775,
+            "calibrated_count": 1744,
+            "rule_fallback_count": 44
+          },
+          "rule_only": {
+            "count": 1788,
+            "mae": 0.016103047119301685,
+            "rmse": 0.06993590264418595,
+            "bias": -0.01609580869963713,
+            "mean_actual": 0.017571847967281843,
+            "mean_predicted": 0.0014760392676447466,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1788
+          },
+          "weighted_ladder_history": {
+            "count": 1788,
+            "mae": 0.01623121129577223,
+            "rmse": 0.06998732487460319,
+            "bias": -0.003941281341369584,
+            "mean_actual": 0.017571847967281843,
+            "mean_predicted": 0.013630566625912279,
+            "calibrated_count": 1744,
+            "rule_fallback_count": 44
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1788,
+            "mae": 0.01720213650849223,
+            "rmse": 0.07064662533415215,
+            "bias": -0.0020198514796297903,
+            "mean_actual": 0.017571847967281843,
+            "mean_predicted": 0.015551996487652103,
+            "calibrated_count": 1744,
+            "rule_fallback_count": 44
+          }
+        }
+      },
+      "medium_application": {
+        "models": {
+          "bucket_empirical": {
+            "count": 751,
+            "mae": 0.015245239775985546,
+            "rmse": 0.07089674184627842,
+            "bias": -0.004380379163896663,
+            "mean_actual": 0.01645528768894809,
+            "mean_predicted": 0.012074908525051406,
+            "calibrated_count": 723,
+            "rule_fallback_count": 28
+          },
+          "rule_only": {
+            "count": 751,
+            "mae": 0.014083613447032869,
+            "rmse": 0.0611512834870158,
+            "bias": -0.014083613447032869,
+            "mean_actual": 0.01645528768894809,
+            "mean_predicted": 0.0023716742419151926,
+            "calibrated_count": 0,
+            "rule_fallback_count": 751
+          },
+          "weighted_ladder_history": {
+            "count": 751,
+            "mae": 0.012782981535837176,
+            "rmse": 0.06809116077661068,
+            "bias": -0.008303536763039108,
+            "mean_actual": 0.01645528768894809,
+            "mean_predicted": 0.008151750925908963,
+            "calibrated_count": 723,
+            "rule_fallback_count": 28
+          },
+          "weighted_ladder_history_v2": {
+            "count": 751,
+            "mae": 0.013214742949701512,
+            "rmse": 0.0693431749598063,
+            "bias": -0.007408896243642643,
+            "mean_actual": 0.01645528768894809,
+            "mean_predicted": 0.009046391445305415,
+            "calibrated_count": 723,
+            "rule_fallback_count": 28
+          }
+        }
+      },
+      "small_application": {
+        "models": {
+          "bucket_empirical": {
+            "count": 2610,
+            "mae": 0.03294305653587832,
+            "rmse": 0.09270448155209282,
+            "bias": -0.0065055050160321305,
+            "mean_actual": 0.03812163917862063,
+            "mean_predicted": 0.03161613416258832,
+            "calibrated_count": 2547,
+            "rule_fallback_count": 63
+          },
+          "rule_only": {
+            "count": 2610,
+            "mae": 0.035785499485956246,
+            "rmse": 0.09897861237997713,
+            "bias": -0.035785499485956246,
+            "mean_actual": 0.03812163917862063,
+            "mean_predicted": 0.0023361396926645127,
+            "calibrated_count": 0,
+            "rule_fallback_count": 2610
+          },
+          "weighted_ladder_history": {
+            "count": 2610,
+            "mae": 0.027937869082008612,
+            "rmse": 0.09137523295192096,
+            "bias": -0.016405757478617822,
+            "mean_actual": 0.03812163917862063,
+            "mean_predicted": 0.021715881700002836,
+            "calibrated_count": 2547,
+            "rule_fallback_count": 63
+          },
+          "weighted_ladder_history_v2": {
+            "count": 2610,
+            "mae": 0.028669792030391546,
+            "rmse": 0.09105996175589909,
+            "bias": -0.013431083863063319,
+            "mean_actual": 0.03812163917862063,
+            "mean_predicted": 0.02469055531555734,
+            "calibrated_count": 2547,
+            "rule_fallback_count": 63
+          }
+        }
+      }
+    },
+    "b_position": {
+      "b_head": {
+        "models": {
+          "bucket_empirical": {
+            "count": 134,
+            "mae": 0.02453543384806321,
+            "rmse": 0.08900427195249193,
+            "bias": 0.0007644602255583294,
+            "mean_actual": 0.024493117376865665,
+            "mean_predicted": 0.025257577602423992,
+            "calibrated_count": 130,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 134,
+            "mae": 0.022542581492237795,
+            "rmse": 0.0858202199090178,
+            "bias": -0.022542581492237795,
+            "mean_actual": 0.024493117376865665,
+            "mean_predicted": 0.0019505358846278833,
+            "calibrated_count": 0,
+            "rule_fallback_count": 134
+          },
+          "weighted_ladder_history": {
+            "count": 134,
+            "mae": 0.019808177037572875,
+            "rmse": 0.08527163735815689,
+            "bias": -0.008245844375924846,
+            "mean_actual": 0.024493117376865665,
+            "mean_predicted": 0.016247273000940827,
+            "calibrated_count": 130,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 134,
+            "mae": 0.02074133545394745,
+            "rmse": 0.08595264214321062,
+            "bias": -0.005570998351241783,
+            "mean_actual": 0.024493117376865665,
+            "mean_predicted": 0.01892211902562388,
+            "calibrated_count": 130,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "b_mid": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1038,
+            "mae": 0.02017555819229087,
+            "rmse": 0.06855261226295459,
+            "bias": 0.003935009537959743,
+            "mean_actual": 0.01693758690308282,
+            "mean_predicted": 0.020872596441042623,
+            "calibrated_count": 1016,
+            "rule_fallback_count": 22
+          },
+          "rule_only": {
+            "count": 1038,
+            "mae": 0.015846500156992363,
+            "rmse": 0.06877233592709618,
+            "bias": -0.01584395804304923,
+            "mean_actual": 0.01693758690308282,
+            "mean_predicted": 0.0010936288600336096,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1038
+          },
+          "weighted_ladder_history": {
+            "count": 1038,
+            "mae": 0.01676590693107905,
+            "rmse": 0.06653948767303196,
+            "bias": -0.0006531693770651818,
+            "mean_actual": 0.01693758690308282,
+            "mean_predicted": 0.016284417526017655,
+            "calibrated_count": 1016,
+            "rule_fallback_count": 22
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1038,
+            "mae": 0.018022389109635408,
+            "rmse": 0.06706115135732642,
+            "bias": 0.0016478640831085753,
+            "mean_actual": 0.01693758690308282,
+            "mean_predicted": 0.01858545098619144,
+            "calibrated_count": 1016,
+            "rule_fallback_count": 22
+          }
+        }
+      },
+      "b_top": {
+        "models": {
+          "bucket_empirical": {
+            "count": 129,
+            "mae": 0.025026593155198687,
+            "rmse": 0.09136527453187852,
+            "bias": 0.0010108017254193073,
+            "mean_actual": 0.022957138329457363,
+            "mean_predicted": 0.023967940054876676,
+            "calibrated_count": 125,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 129,
+            "mae": 0.020970301367081258,
+            "rmse": 0.08606782262769716,
+            "bias": -0.0209332426912086,
+            "mean_actual": 0.022957138329457363,
+            "mean_predicted": 0.002023895638248751,
+            "calibrated_count": 0,
+            "rule_fallback_count": 129
+          },
+          "weighted_ladder_history": {
+            "count": 129,
+            "mae": 0.02007524760599452,
+            "rmse": 0.08714778048165556,
+            "bias": -0.008250614975840091,
+            "mean_actual": 0.022957138329457363,
+            "mean_predicted": 0.014706523353617277,
+            "calibrated_count": 125,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 129,
+            "mae": 0.020871482497769663,
+            "rmse": 0.08788995968056797,
+            "bias": -0.0058512647540595675,
+            "mean_actual": 0.022957138329457363,
+            "mean_predicted": 0.017105873575397803,
+            "calibrated_count": 125,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "none": {
+        "models": {
+          "bucket_empirical": {
+            "count": 3848,
+            "mae": 0.027259039451860673,
+            "rmse": 0.08615253233613568,
+            "bias": -0.005935955719548631,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.025105910106256943,
+            "calibrated_count": 3743,
+            "rule_fallback_count": 105
+          },
+          "rule_only": {
+            "count": 3848,
+            "mae": 0.028740814357356353,
+            "rmse": 0.08869461551072594,
+            "bias": -0.028739379063463508,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.0023024867623421064,
+            "calibrated_count": 0,
+            "rule_fallback_count": 3848
+          },
+          "weighted_ladder_history": {
+            "count": 3848,
+            "mae": 0.023100896355412882,
+            "rmse": 0.08450997907907122,
+            "bias": -0.013839587285590618,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.01720227854021496,
+            "calibrated_count": 3743,
+            "rule_fallback_count": 105
+          },
+          "weighted_ladder_history_v2": {
+            "count": 3848,
+            "mae": 0.02373462815563647,
+            "rmse": 0.08457170919744404,
+            "bias": -0.011548820268470783,
+            "mean_actual": 0.031041865825805585,
+            "mean_predicted": 0.019493045557334845,
+            "calibrated_count": 3743,
+            "rule_fallback_count": 105
+          }
+        }
+      }
+    },
+    "bucket": {
+      "extreme_demand:large_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 147,
+            "mae": 0.0004502081148305391,
+            "rmse": 0.0006573382798919999,
+            "bias": 0.00009622201754063847,
+            "mean_actual": 0.0004130524047619047,
+            "mean_predicted": 0.0005092744223025438,
+            "calibrated_count": 143,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 147,
+            "mae": 0.00038791188020066567,
+            "rmse": 0.0006448587208212385,
+            "bias": -0.00038791188020066567,
+            "mean_actual": 0.0004130524047619047,
+            "mean_predicted": 0.000025140524561239125,
+            "calibrated_count": 0,
+            "rule_fallback_count": 147
+          },
+          "weighted_ladder_history": {
+            "count": 147,
+            "mae": 0.00029457585918936835,
+            "rmse": 0.0005761062776452105,
+            "bias": -0.00012049521870439069,
+            "mean_actual": 0.0004130524047619047,
+            "mean_predicted": 0.00029255718605751405,
+            "calibrated_count": 143,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 147,
+            "mae": 0.00031415866357008233,
+            "rmse": 0.0005772792140433122,
+            "bias": -0.00007939708481743213,
+            "mean_actual": 0.0004130524047619047,
+            "mean_predicted": 0.00033365531994447237,
+            "calibrated_count": 143,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "extreme_demand:large_application:B:b_head": {
+        "models": {
+          "bucket_empirical": {
+            "count": 38,
+            "mae": 0.00024703960364677374,
+            "rmse": 0.00030694396593322095,
+            "bias": 0.000026578010869098816,
+            "mean_actual": 0.000329571997368421,
+            "mean_predicted": 0.0003561500082375197,
+            "calibrated_count": 37,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 38,
+            "mae": 0.0003134301817336407,
+            "rmse": 0.00040788373869328725,
+            "bias": -0.0003134301817336407,
+            "mean_actual": 0.000329571997368421,
+            "mean_predicted": 0.00001614181563478038,
+            "calibrated_count": 0,
+            "rule_fallback_count": 38
+          },
+          "weighted_ladder_history": {
+            "count": 38,
+            "mae": 0.00019329815047014403,
+            "rmse": 0.0002956911489922949,
+            "bias": -0.00010693441832426362,
+            "mean_actual": 0.000329571997368421,
+            "mean_predicted": 0.00022263757904415733,
+            "calibrated_count": 37,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 38,
+            "mae": 0.00019883090997613675,
+            "rmse": 0.0002867730516105055,
+            "bias": -0.00006873490721023868,
+            "mean_actual": 0.000329571997368421,
+            "mean_predicted": 0.00026083709015818244,
+            "calibrated_count": 37,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "extreme_demand:large_application:B:b_mid": {
+        "models": {
+          "bucket_empirical": {
+            "count": 228,
+            "mae": 0.00021098387119479746,
+            "rmse": 0.00026538604841731985,
+            "bias": 0.00006441202060180952,
+            "mean_actual": 0.00024526182456140357,
+            "mean_predicted": 0.00030967384516321253,
+            "calibrated_count": 224,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 228,
+            "mae": 0.00023007835305525917,
+            "rmse": 0.0003147351757291011,
+            "bias": -0.00023007835305525917,
+            "mean_actual": 0.00024526182456140357,
+            "mean_predicted": 0.000015183471506144311,
+            "calibrated_count": 0,
+            "rule_fallback_count": 228
+          },
+          "weighted_ladder_history": {
+            "count": 228,
+            "mae": 0.00015618828385981093,
+            "rmse": 0.00024410830379461548,
+            "bias": -0.00004265516163949843,
+            "mean_actual": 0.00024526182456140357,
+            "mean_predicted": 0.0002026066629219051,
+            "calibrated_count": 224,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 228,
+            "mae": 0.00016712852126977951,
+            "rmse": 0.00024309131046431302,
+            "bias": -0.00001309735114343281,
+            "mean_actual": 0.00024526182456140357,
+            "mean_predicted": 0.00023216447341797074,
+            "calibrated_count": 224,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "extreme_demand:large_application:B:b_top": {
+        "models": {
+          "bucket_empirical": {
+            "count": 35,
+            "mae": 0.00018609779103781823,
+            "rmse": 0.00023393117498838757,
+            "bias": 0.00004470382189629429,
+            "mean_actual": 0.00021375586,
+            "mean_predicted": 0.00025845968189629426,
+            "calibrated_count": 34,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 35,
+            "mae": 0.00019889954826146164,
+            "rmse": 0.0002761080045640069,
+            "bias": -0.00019889954826146164,
+            "mean_actual": 0.00021375586,
+            "mean_predicted": 0.000014856311738538319,
+            "calibrated_count": 0,
+            "rule_fallback_count": 35
+          },
+          "weighted_ladder_history": {
+            "count": 35,
+            "mae": 0.0001250635388726159,
+            "rmse": 0.00021628408314545826,
+            "bias": -0.00006888573600472987,
+            "mean_actual": 0.00021375586,
+            "mean_predicted": 0.0001448701239952701,
+            "calibrated_count": 34,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 35,
+            "mae": 0.00013200861893632022,
+            "rmse": 0.00021181167107431592,
+            "bias": -0.00004405160143042385,
+            "mean_actual": 0.00021375586,
+            "mean_predicted": 0.00016970425856957616,
+            "calibrated_count": 34,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "extreme_demand:medium_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 212,
+            "mae": 0.0003870463845039095,
+            "rmse": 0.0005467758936458962,
+            "bias": -0.00002221866518716058,
+            "mean_actual": 0.0005711647556603777,
+            "mean_predicted": 0.0005489460904732168,
+            "calibrated_count": 203,
+            "rule_fallback_count": 9
+          },
+          "rule_only": {
+            "count": 212,
+            "mae": 0.0005475979714101605,
+            "rmse": 0.0007316520525868836,
+            "bias": -0.0005475979714101605,
+            "mean_actual": 0.0005711647556603777,
+            "mean_predicted": 0.000023566784250216916,
+            "calibrated_count": 0,
+            "rule_fallback_count": 212
+          },
+          "weighted_ladder_history": {
+            "count": 212,
+            "mae": 0.0003326142831801491,
+            "rmse": 0.0005371864330827208,
+            "bias": -0.00019421927769075532,
+            "mean_actual": 0.0005711647556603777,
+            "mean_predicted": 0.0003769454779696223,
+            "calibrated_count": 203,
+            "rule_fallback_count": 9
+          },
+          "weighted_ladder_history_v2": {
+            "count": 212,
+            "mae": 0.0003323000780822196,
+            "rmse": 0.0005226316430961266,
+            "bias": -0.00014086982156943356,
+            "mean_actual": 0.0005711647556603777,
+            "mean_predicted": 0.0004302949340909435,
+            "calibrated_count": 203,
+            "rule_fallback_count": 9
+          }
+        }
+      },
+      "extreme_demand:small_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 747,
+            "mae": 0.0035839958313659973,
+            "rmse": 0.00881320951604449,
+            "bias": -0.001999628734980639,
+            "mean_actual": 0.004300174071753679,
+            "mean_predicted": 0.0023005453367730363,
+            "calibrated_count": 727,
+            "rule_fallback_count": 20
+          },
+          "rule_only": {
+            "count": 747,
+            "mae": 0.0042746143506384475,
+            "rmse": 0.009667421861131157,
+            "bias": -0.0042746143506384475,
+            "mean_actual": 0.004300174071753679,
+            "mean_predicted": 0.0000255597211152285,
+            "calibrated_count": 0,
+            "rule_fallback_count": 747
+          },
+          "weighted_ladder_history": {
+            "count": 747,
+            "mae": 0.0033892316064758165,
+            "rmse": 0.008849890733409402,
+            "bias": -0.002541242870778781,
+            "mean_actual": 0.004300174071753679,
+            "mean_predicted": 0.001758931200974897,
+            "calibrated_count": 727,
+            "rule_fallback_count": 20
+          },
+          "weighted_ladder_history_v2": {
+            "count": 747,
+            "mae": 0.003377984728308205,
+            "rmse": 0.008754771531600036,
+            "bias": -0.002281237148799831,
+            "mean_actual": 0.004300174071753679,
+            "mean_predicted": 0.0020189369229538486,
+            "calibrated_count": 727,
+            "rule_fallback_count": 20
+          }
+        }
+      },
+      "high_demand:large_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 129,
+            "mae": 0.0006897721654136384,
+            "rmse": 0.0009595890997566416,
+            "bias": 0.00012267604692268544,
+            "mean_actual": 0.0010020672325581398,
+            "mean_predicted": 0.0011247432794808236,
+            "calibrated_count": 125,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 129,
+            "mae": 0.0009321931173462901,
+            "rmse": 0.0012844231899804175,
+            "bias": -0.0009321673786288935,
+            "mean_actual": 0.0010020672325581398,
+            "mean_predicted": 0.0000698998539292463,
+            "calibrated_count": 0,
+            "rule_fallback_count": 129
+          },
+          "weighted_ladder_history": {
+            "count": 129,
+            "mae": 0.0006265120778822831,
+            "rmse": 0.0009632590550982074,
+            "bias": -0.00012020338490786089,
+            "mean_actual": 0.0010020672325581398,
+            "mean_predicted": 0.0008818638476502786,
+            "calibrated_count": 125,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 129,
+            "mae": 0.0006627433541447777,
+            "rmse": 0.0009599428189940056,
+            "bias": 0.000010636403877640542,
+            "mean_actual": 0.0010020672325581398,
+            "mean_predicted": 0.00101270363643578,
+            "calibrated_count": 125,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "high_demand:large_application:B:b_head": {
+        "models": {
+          "bucket_empirical": {
+            "count": 34,
+            "mae": 0.0012880960621653214,
+            "rmse": 0.0018018320472686948,
+            "bias": 0.0007722921874214555,
+            "mean_actual": 0.0010620932735294116,
+            "mean_predicted": 0.001834385460950867,
+            "calibrated_count": 33,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 34,
+            "mae": 0.0010217395104884436,
+            "rmse": 0.0016115230770293687,
+            "bias": -0.0010217395104884436,
+            "mean_actual": 0.0010620932735294116,
+            "mean_predicted": 0.00004035376304096776,
+            "calibrated_count": 0,
+            "rule_fallback_count": 34
+          },
+          "weighted_ladder_history": {
+            "count": 34,
+            "mae": 0.0008640515120426644,
+            "rmse": 0.0013745248146538444,
+            "bias": 0.00009235497119757053,
+            "mean_actual": 0.0010620932735294116,
+            "mean_predicted": 0.0011544482447269824,
+            "calibrated_count": 33,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 34,
+            "mae": 0.0010303669212960564,
+            "rmse": 0.0014387887507224218,
+            "bias": 0.00032095486739635166,
+            "mean_actual": 0.0010620932735294116,
+            "mean_predicted": 0.0013830481409257635,
+            "calibrated_count": 33,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "high_demand:large_application:B:b_mid": {
+        "models": {
+          "bucket_empirical": {
+            "count": 268,
+            "mae": 0.0007810466611663375,
+            "rmse": 0.0012450596111706993,
+            "bias": 0.00043597314983345086,
+            "mean_actual": 0.0006240564854477609,
+            "mean_predicted": 0.0010600296352812116,
+            "calibrated_count": 264,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 268,
+            "mae": 0.000583842117073505,
+            "rmse": 0.0010127141107920885,
+            "bias": -0.0005836296073083383,
+            "mean_actual": 0.0006240564854477609,
+            "mean_predicted": 0.000040426878139422705,
+            "calibrated_count": 0,
+            "rule_fallback_count": 268
+          },
+          "weighted_ladder_history": {
+            "count": 268,
+            "mae": 0.0005820600219713876,
+            "rmse": 0.00101068367753024,
+            "bias": 0.00016296929458356582,
+            "mean_actual": 0.0006240564854477609,
+            "mean_predicted": 0.0007870257800313273,
+            "calibrated_count": 264,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 268,
+            "mae": 0.0006701903270687039,
+            "rmse": 0.0010951398924064304,
+            "bias": 0.00028418115175033153,
+            "mean_actual": 0.0006240564854477609,
+            "mean_predicted": 0.0009082376371980927,
+            "calibrated_count": 264,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "high_demand:large_application:B:b_top": {
+        "models": {
+          "bucket_empirical": {
+            "count": 33,
+            "mae": 0.001023677027931681,
+            "rmse": 0.001479942790604907,
+            "bias": 0.0006992193228252067,
+            "mean_actual": 0.0005909086515151514,
+            "mean_predicted": 0.0012901279743403578,
+            "calibrated_count": 32,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 33,
+            "mae": 0.000550281753643228,
+            "rmse": 0.0011931318103488386,
+            "bias": -0.0005500101442937632,
+            "mean_actual": 0.0005909086515151514,
+            "mean_predicted": 0.00004089850722138846,
+            "calibrated_count": 0,
+            "rule_fallback_count": 33
+          },
+          "weighted_ladder_history": {
+            "count": 33,
+            "mae": 0.0005467253316539047,
+            "rmse": 0.0010811996299697525,
+            "bias": -0.0000017997457119592532,
+            "mean_actual": 0.0005909086515151514,
+            "mean_predicted": 0.0005891089058031922,
+            "calibrated_count": 32,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 33,
+            "mae": 0.0006298948366873346,
+            "rmse": 0.0010993593910882497,
+            "bias": 0.00012340866884216165,
+            "mean_actual": 0.0005909086515151514,
+            "mean_predicted": 0.0007143173203573131,
+            "calibrated_count": 32,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "high_demand:medium_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 184,
+            "mae": 0.001289227254490863,
+            "rmse": 0.0018293015722277296,
+            "bias": 0.00034418975584217775,
+            "mean_actual": 0.0016170550396739122,
+            "mean_predicted": 0.0019612447955160883,
+            "calibrated_count": 179,
+            "rule_fallback_count": 5
+          },
+          "rule_only": {
+            "count": 184,
+            "mae": 0.0015496982719977858,
+            "rmse": 0.0022197790885940876,
+            "bias": -0.0015496982719977858,
+            "mean_actual": 0.0016170550396739122,
+            "mean_predicted": 0.00006735676767612719,
+            "calibrated_count": 0,
+            "rule_fallback_count": 184
+          },
+          "weighted_ladder_history": {
+            "count": 184,
+            "mae": 0.0011322524869661142,
+            "rmse": 0.0017353632873893196,
+            "bias": -0.0000016130428043511825,
+            "mean_actual": 0.0016170550396739122,
+            "mean_predicted": 0.0016154419968695626,
+            "calibrated_count": 179,
+            "rule_fallback_count": 5
+          },
+          "weighted_ladder_history_v2": {
+            "count": 184,
+            "mae": 0.0012373883106413242,
+            "rmse": 0.0017770886083835413,
+            "bias": 0.00024700832078352263,
+            "mean_actual": 0.0016170550396739122,
+            "mean_predicted": 0.0018640633604574352,
+            "calibrated_count": 179,
+            "rule_fallback_count": 5
+          }
+        }
+      },
+      "high_demand:small_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 660,
+            "mae": 0.008144596276873334,
+            "rmse": 0.012209145308907054,
+            "bias": 0.0015542475102126065,
+            "mean_actual": 0.008040832551363637,
+            "mean_predicted": 0.009595080061576253,
+            "calibrated_count": 638,
+            "rule_fallback_count": 22
+          },
+          "rule_only": {
+            "count": 660,
+            "mae": 0.00797265718992758,
+            "rmse": 0.014414262415760607,
+            "bias": -0.00797265718992758,
+            "mean_actual": 0.008040832551363637,
+            "mean_predicted": 0.0000681753614360535,
+            "calibrated_count": 0,
+            "rule_fallback_count": 660
+          },
+          "weighted_ladder_history": {
+            "count": 660,
+            "mae": 0.006722716407275964,
+            "rmse": 0.011406013286473976,
+            "bias": -0.00019771815419809444,
+            "mean_actual": 0.008040832551363637,
+            "mean_predicted": 0.007843114397165535,
+            "calibrated_count": 638,
+            "rule_fallback_count": 22
+          },
+          "weighted_ladder_history_v2": {
+            "count": 660,
+            "mae": 0.007262041120080475,
+            "rmse": 0.011438077397454803,
+            "bias": 0.0009685227011613298,
+            "mean_actual": 0.008040832551363637,
+            "mean_predicted": 0.009009355252524968,
+            "calibrated_count": 638,
+            "rule_fallback_count": 22
+          }
+        }
+      },
+      "low_demand:large_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 113,
+            "mae": 0.06170295477266185,
+            "rmse": 0.14428184744476708,
+            "bias": -0.023154080775903158,
+            "mean_actual": 0.06193489001061944,
+            "mean_predicted": 0.03878080923471635,
+            "calibrated_count": 111,
+            "rule_fallback_count": 2
+          },
+          "rule_only": {
+            "count": 113,
+            "mae": 0.053761892633912206,
+            "rmse": 0.12930615245428786,
+            "bias": -0.05371666761012072,
+            "mean_actual": 0.06193489001061944,
+            "mean_predicted": 0.00821822240049879,
+            "calibrated_count": 0,
+            "rule_fallback_count": 113
+          },
+          "weighted_ladder_history": {
+            "count": 113,
+            "mae": 0.052789862458348095,
+            "rmse": 0.13969829431155692,
+            "bias": -0.03612683477857928,
+            "mean_actual": 0.06193489001061944,
+            "mean_predicted": 0.025808055232040182,
+            "calibrated_count": 111,
+            "rule_fallback_count": 2
+          },
+          "weighted_ladder_history_v2": {
+            "count": 113,
+            "mae": 0.054312941047114656,
+            "rmse": 0.14161790588903378,
+            "bias": -0.03337995534232245,
+            "mean_actual": 0.06193489001061944,
+            "mean_predicted": 0.028554934668297016,
+            "calibrated_count": 111,
+            "rule_fallback_count": 2
+          }
+        }
+      },
+      "low_demand:large_application:B:b_head": {
+        "models": {
+          "bucket_empirical": {
+            "count": 32,
+            "mae": 0.09482860144188515,
+            "rmse": 0.18198107208133918,
+            "bias": -0.0003607577271169584,
+            "mean_actual": 0.094713319609375,
+            "mean_predicted": 0.09435256188225802,
+            "calibrated_count": 31,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 32,
+            "mae": 0.0868439882042278,
+            "rmse": 0.1753743268179711,
+            "bias": -0.0868439882042278,
+            "mean_actual": 0.094713319609375,
+            "mean_predicted": 0.007869331405147211,
+            "calibrated_count": 0,
+            "rule_fallback_count": 32
+          },
+          "weighted_ladder_history": {
+            "count": 32,
+            "mae": 0.07675702645067788,
+            "rmse": 0.17434243827673937,
+            "bias": -0.03403330193153095,
+            "mean_actual": 0.094713319609375,
+            "mean_predicted": 0.06068001767784405,
+            "calibrated_count": 31,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 32,
+            "mae": 0.08012269827736082,
+            "rmse": 0.17573664154701418,
+            "bias": -0.024205761694979924,
+            "mean_actual": 0.094713319609375,
+            "mean_predicted": 0.07050755791439506,
+            "calibrated_count": 31,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "low_demand:large_application:B:b_mid": {
+        "models": {
+          "bucket_empirical": {
+            "count": 277,
+            "mae": 0.05121889789438092,
+            "rmse": 0.08181859297891508,
+            "bias": 0.01476738048119972,
+            "mean_actual": 0.048004220008303254,
+            "mean_predicted": 0.06277160048950302,
+            "calibrated_count": 273,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 277,
+            "mae": 0.04418669224787304,
+            "rmse": 0.08280244690994017,
+            "bias": -0.04417764928111996,
+            "mean_actual": 0.048004220008303254,
+            "mean_predicted": 0.0038265707271832603,
+            "calibrated_count": 0,
+            "rule_fallback_count": 277
+          },
+          "weighted_ladder_history": {
+            "count": 277,
+            "mae": 0.04105946066134026,
+            "rmse": 0.07546589824024391,
+            "bias": 0.0005927044541897007,
+            "mean_actual": 0.048004220008303254,
+            "mean_predicted": 0.04859692446249297,
+            "calibrated_count": 273,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 277,
+            "mae": 0.04421314737293317,
+            "rmse": 0.07694874902449828,
+            "bias": 0.0073726938803478,
+            "mean_actual": 0.048004220008303254,
+            "mean_predicted": 0.05537691388865109,
+            "calibrated_count": 273,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "low_demand:large_application:B:b_top": {
+        "models": {
+          "bucket_empirical": {
+            "count": 32,
+            "mae": 0.09373255533038671,
+            "rmse": 0.18330083758270094,
+            "bias": 0.0009427190538295711,
+            "mean_actual": 0.08669958095625002,
+            "mean_predicted": 0.08764230001007955,
+            "calibrated_count": 31,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 32,
+            "mae": 0.07897678971955915,
+            "rmse": 0.1726129987378418,
+            "bias": -0.07883024955110277,
+            "mean_actual": 0.08669958095625002,
+            "mean_predicted": 0.007869331405147211,
+            "calibrated_count": 0,
+            "rule_fallback_count": 32
+          },
+          "weighted_ladder_history": {
+            "count": 32,
+            "mae": 0.0757695317092631,
+            "rmse": 0.1748491642742358,
+            "bias": -0.03263730466288153,
+            "mean_actual": 0.08669958095625002,
+            "mean_predicted": 0.054062276293368454,
+            "calibrated_count": 31,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 32,
+            "mae": 0.07871935317154527,
+            "rmse": 0.17634201337444116,
+            "bias": -0.023948637644093124,
+            "mean_actual": 0.08669958095625002,
+            "mean_predicted": 0.06275094331215687,
+            "calibrated_count": 31,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "low_demand:medium_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 171,
+            "mae": 0.06066792056266809,
+            "rmse": 0.14844027677981364,
+            "bias": -0.02002809655034224,
+            "mean_actual": 0.06377208529590646,
+            "mean_predicted": 0.043743988745564226,
+            "calibrated_count": 166,
+            "rule_fallback_count": 5
+          },
+          "rule_only": {
+            "count": 171,
+            "mae": 0.05385259955234569,
+            "rmse": 0.1278963433058478,
+            "bias": -0.05385259955234569,
+            "mean_actual": 0.06377208529590646,
+            "mean_predicted": 0.00991948574356075,
+            "calibrated_count": 0,
+            "rule_fallback_count": 171
+          },
+          "weighted_ladder_history": {
+            "count": 171,
+            "mae": 0.05072315722184868,
+            "rmse": 0.14255764702135465,
+            "bias": -0.035562669697800024,
+            "mean_actual": 0.06377208529590646,
+            "mean_predicted": 0.0282094155981064,
+            "calibrated_count": 166,
+            "rule_fallback_count": 5
+          },
+          "weighted_ladder_history_v2": {
+            "count": 171,
+            "mae": 0.05205204779225599,
+            "rmse": 0.145180305370344,
+            "bias": -0.03274743404690565,
+            "mean_actual": 0.06377208529590646,
+            "mean_predicted": 0.031024651249000775,
+            "calibrated_count": 166,
+            "rule_fallback_count": 5
+          }
+        }
+      },
+      "low_demand:small_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 610,
+            "mae": 0.10539614403848895,
+            "rmse": 0.1855203926807799,
+            "bias": -0.025575836832108415,
+            "mean_actual": 0.12407020460590161,
+            "mean_predicted": 0.09849436777379322,
+            "calibrated_count": 608,
+            "rule_fallback_count": 2
+          },
+          "rule_only": {
+            "count": 610,
+            "mae": 0.11456594638831691,
+            "rmse": 0.19715605485847273,
+            "bias": -0.11456594638831691,
+            "mean_actual": 0.12407020460590161,
+            "mean_predicted": 0.009504258217584815,
+            "calibrated_count": 0,
+            "rule_fallback_count": 610
+          },
+          "weighted_ladder_history": {
+            "count": 610,
+            "mae": 0.08885840225325534,
+            "rmse": 0.18283493418468716,
+            "bias": -0.05960669015504337,
+            "mean_actual": 0.12407020460590161,
+            "mean_predicted": 0.06446351445085828,
+            "calibrated_count": 608,
+            "rule_fallback_count": 2
+          },
+          "weighted_ladder_history_v2": {
+            "count": 610,
+            "mae": 0.0906892936735183,
+            "rmse": 0.1822670398060546,
+            "bias": -0.051073081817225634,
+            "mean_actual": 0.12407020460590161,
+            "mean_predicted": 0.07299712278867601,
+            "calibrated_count": 608,
+            "rule_fallback_count": 2
+          }
+        }
+      },
+      "mid_demand:large_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 98,
+            "mae": 0.0034146539675838326,
+            "rmse": 0.005418550730954412,
+            "bias": 0.00014200526686485466,
+            "mean_actual": 0.004133392238775512,
+            "mean_predicted": 0.004275397505640367,
+            "calibrated_count": 94,
+            "rule_fallback_count": 4
+          },
+          "rule_only": {
+            "count": 98,
+            "mae": 0.003727923100823805,
+            "rmse": 0.006098595261821407,
+            "bias": -0.0037237469486125735,
+            "mean_actual": 0.004133392238775512,
+            "mean_predicted": 0.000409645290162936,
+            "calibrated_count": 0,
+            "rule_fallback_count": 98
+          },
+          "weighted_ladder_history": {
+            "count": 98,
+            "mae": 0.0029083119493030197,
+            "rmse": 0.0053236224645685035,
+            "bias": -0.0008591569687322405,
+            "mean_actual": 0.004133392238775512,
+            "mean_predicted": 0.0032742352700432693,
+            "calibrated_count": 94,
+            "rule_fallback_count": 4
+          },
+          "weighted_ladder_history_v2": {
+            "count": 98,
+            "mae": 0.0031569636100804194,
+            "rmse": 0.005357730411563526,
+            "bias": -0.0003920020658602308,
+            "mean_actual": 0.004133392238775512,
+            "mean_predicted": 0.0037413901729152783,
+            "calibrated_count": 94,
+            "rule_fallback_count": 4
+          }
+        }
+      },
+      "mid_demand:large_application:B:b_head": {
+        "models": {
+          "bucket_empirical": {
+            "count": 30,
+            "mae": 0.006668337281598282,
+            "rmse": 0.007426065528238119,
+            "bias": 0.0028904672902401304,
+            "mean_actual": 0.0067538864600000005,
+            "mean_predicted": 0.00964435375024013,
+            "calibrated_count": 29,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 30,
+            "mae": 0.006501626905402961,
+            "rmse": 0.009368733441388933,
+            "bias": -0.006501626905402961,
+            "mean_actual": 0.0067538864600000005,
+            "mean_predicted": 0.0002522595545970413,
+            "calibrated_count": 0,
+            "rule_fallback_count": 30
+          },
+          "weighted_ladder_history": {
+            "count": 30,
+            "mae": 0.005378259849525249,
+            "rmse": 0.00737356103209131,
+            "bias": -0.0004984681896444723,
+            "mean_actual": 0.0067538864600000005,
+            "mean_predicted": 0.006255418270355527,
+            "calibrated_count": 29,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 30,
+            "mae": 0.005760818535008452,
+            "rmse": 0.007374591283976863,
+            "bias": 0.0006590018718490549,
+            "mean_actual": 0.0067538864600000005,
+            "mean_predicted": 0.007412888331849055,
+            "calibrated_count": 29,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "mid_demand:large_application:B:b_mid": {
+        "models": {
+          "bucket_empirical": {
+            "count": 265,
+            "mae": 0.024517622109544914,
+            "rmse": 0.10681128642812883,
+            "bias": -0.0005190612745007145,
+            "mean_actual": 0.015324073316981124,
+            "mean_predicted": 0.014805012042480423,
+            "calibrated_count": 255,
+            "rule_fallback_count": 10
+          },
+          "rule_only": {
+            "count": 265,
+            "mae": 0.015094437201603597,
+            "rmse": 0.10657414675222755,
+            "bias": -0.015094147164376029,
+            "mean_actual": 0.015324073316981124,
+            "mean_predicted": 0.0002299261526051064,
+            "calibrated_count": 0,
+            "rule_fallback_count": 265
+          },
+          "weighted_ladder_history": {
+            "count": 265,
+            "mae": 0.02202995387419036,
+            "rmse": 0.10671630542622798,
+            "bias": -0.003306110721882241,
+            "mean_actual": 0.015324073316981124,
+            "mean_predicted": 0.012017962595098885,
+            "calibrated_count": 255,
+            "rule_fallback_count": 10
+          },
+          "weighted_ladder_history_v2": {
+            "count": 265,
+            "mae": 0.023556534954698664,
+            "rmse": 0.10688751252773239,
+            "bias": -0.0015280288271623617,
+            "mean_actual": 0.015324073316981124,
+            "mean_predicted": 0.013796044489818773,
+            "calibrated_count": 255,
+            "rule_fallback_count": 10
+          }
+        }
+      },
+      "mid_demand:large_application:B:b_top": {
+        "models": {
+          "bucket_empirical": {
+            "count": 29,
+            "mae": 0.006506689028971953,
+            "rmse": 0.00741300936959255,
+            "bias": 0.0026064669461014515,
+            "mean_actual": 0.005520786665517243,
+            "mean_predicted": 0.008127253611618694,
+            "calibrated_count": 28,
+            "rule_fallback_count": 1
+          },
+          "rule_only": {
+            "count": 29,
+            "mae": 0.005268649078214202,
+            "rmse": 0.008493164277360354,
+            "bias": -0.005265810433785391,
+            "mean_actual": 0.005520786665517243,
+            "mean_predicted": 0.00025497623173184944,
+            "calibrated_count": 0,
+            "rule_fallback_count": 29
+          },
+          "weighted_ladder_history": {
+            "count": 29,
+            "mae": 0.004919405747301845,
+            "rmse": 0.006871520434407972,
+            "bias": -0.0006022479414655918,
+            "mean_actual": 0.005520786665517243,
+            "mean_predicted": 0.00491853872405165,
+            "calibrated_count": 28,
+            "rule_fallback_count": 1
+          },
+          "weighted_ladder_history_v2": {
+            "count": 29,
+            "mae": 0.005103279636185716,
+            "rmse": 0.006821798452990782,
+            "bias": 0.0003107783212265372,
+            "mean_actual": 0.005520786665517243,
+            "mean_predicted": 0.005831564986743779,
+            "calibrated_count": 28,
+            "rule_fallback_count": 1
+          }
+        }
+      },
+      "mid_demand:medium_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 184,
+            "mae": 0.0041070054739551515,
+            "rmse": 0.005807625649113499,
+            "bias": 0.00041586521721114487,
+            "mean_actual": 0.005621029420108698,
+            "mean_predicted": 0.006036894637319834,
+            "calibrated_count": 175,
+            "rule_fallback_count": 9
+          },
+          "rule_only": {
+            "count": 184,
+            "mae": 0.00525415175697842,
+            "rmse": 0.007445742070637143,
+            "bias": -0.00525415175697842,
+            "mean_actual": 0.005621029420108698,
+            "mean_predicted": 0.0003668776631302718,
+            "calibrated_count": 0,
+            "rule_fallback_count": 184
+          },
+          "weighted_ladder_history": {
+            "count": 184,
+            "mae": 0.0035190791458784014,
+            "rmse": 0.005779932580228926,
+            "bias": -0.0006155886085441642,
+            "mean_actual": 0.005621029420108698,
+            "mean_predicted": 0.005005440811564529,
+            "calibrated_count": 175,
+            "rule_fallback_count": 9
+          },
+          "weighted_ladder_history_v2": {
+            "count": 184,
+            "mae": 0.003941547375209945,
+            "rmse": 0.005853520836990029,
+            "bias": 0.00010948377279234652,
+            "mean_actual": 0.005621029420108698,
+            "mean_predicted": 0.005730513192901042,
+            "calibrated_count": 175,
+            "rule_fallback_count": 9
+          }
+        }
+      },
+      "mid_demand:small_application:A": {
+        "models": {
+          "bucket_empirical": {
+            "count": 593,
+            "mae": 0.022996713771328166,
+            "rmse": 0.04644866098405521,
+            "bias": -0.0015348875480058375,
+            "mean_actual": 0.025793379310455316,
+            "mean_predicted": 0.024258491762449503,
+            "calibrated_count": 574,
+            "rule_fallback_count": 19
+          },
+          "rule_only": {
+            "count": 593,
+            "mae": 0.025396012978403507,
+            "rmse": 0.05277469177192496,
+            "bias": -0.025396012978403507,
+            "mean_actual": 0.025793379310455316,
+            "mean_predicted": 0.0003973663320518176,
+            "calibrated_count": 0,
+            "rule_fallback_count": 593
+          },
+          "weighted_ladder_history": {
+            "count": 593,
+            "mae": 0.019806853441343628,
+            "rmse": 0.046025820215952966,
+            "bias": -0.007470731228286064,
+            "mean_actual": 0.025793379310455316,
+            "mean_predicted": 0.018322648082169237,
+            "calibrated_count": 574,
+            "rule_fallback_count": 19
+          },
+          "weighted_ladder_history_v2": {
+            "count": 593,
+            "mae": 0.020558830231326333,
+            "rmse": 0.04560485894577034,
+            "bias": -0.0047819389657684395,
+            "mean_actual": 0.025793379310455316,
+            "mean_predicted": 0.021011440344686858,
+            "calibrated_count": 574,
+            "rule_fallback_count": 19
+          }
+        }
+      }
+    },
+    "demand": {
+      "extreme_demand": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1407,
+            "mae": 0.0020536492982819,
+            "rmse": 0.0064298704403856774,
+            "bias": -0.0010426637147086955,
+            "mean_actual": 0.002466212189267945,
+            "mean_predicted": 0.0014235484745592486,
+            "calibrated_count": 1368,
+            "rule_fallback_count": 39
+          },
+          "rule_only": {
+            "count": 1407,
+            "mae": 0.002443198601170579,
+            "rmse": 0.007054468665205054,
+            "bias": -0.002443198601170579,
+            "mean_actual": 0.002466212189267945,
+            "mean_predicted": 0.000023013588097367094,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1407
+          },
+          "weighted_ladder_history": {
+            "count": 1407,
+            "mae": 0.0019139348768094579,
+            "rmse": 0.006455466300455228,
+            "bias": -0.0014025555039104676,
+            "mean_actual": 0.002466212189267945,
+            "mean_predicted": 0.0010636566853574757,
+            "calibrated_count": 1368,
+            "rule_fallback_count": 39
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1407,
+            "mae": 0.0019120573640624289,
+            "rmse": 0.00638604351782524,
+            "bias": -0.0012457426100775505,
+            "mean_actual": 0.002466212189267945,
+            "mean_predicted": 0.0012204695791903943,
+            "calibrated_count": 1368,
+            "rule_fallback_count": 39
+          }
+        }
+      },
+      "high_demand": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1308,
+            "mae": 0.004578386146887637,
+            "rmse": 0.008731220638253127,
+            "bias": 0.000971813805848037,
+            "mean_actual": 0.004553985152217119,
+            "mean_predicted": 0.005525798958065179,
+            "calibrated_count": 1271,
+            "rule_fallback_count": 37
+          },
+          "rule_only": {
+            "count": 1308,
+            "mae": 0.004492904639250762,
+            "rmse": 0.010296017390559768,
+            "bias": -0.0044928517065136505,
+            "mean_actual": 0.004553985152217119,
+            "mean_predicted": 0.00006113344570347066,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1308
+          },
+          "weighted_ladder_history": {
+            "count": 1308,
+            "mae": 0.0037687760838632086,
+            "rmse": 0.008151588031954276,
+            "bias": -0.00007610135316455565,
+            "mean_actual": 0.004553985152217119,
+            "mean_predicted": 0.0044778837990525665,
+            "calibrated_count": 1271,
+            "rule_fallback_count": 37
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1308,
+            "mae": 0.004083754200064947,
+            "rmse": 0.008178026148429048,
+            "bias": 0.0005941835704305938,
+            "mean_actual": 0.004553985152217119,
+            "mean_predicted": 0.005148168722647713,
+            "calibrated_count": 1271,
+            "rule_fallback_count": 37
+          }
+        }
+      },
+      "low_demand": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1235,
+            "mae": 0.08247764202628455,
+            "rmse": 0.15870007727304358,
+            "bias": -0.014196995100910603,
+            "mean_actual": 0.09124605322008102,
+            "mean_predicted": 0.0770490581191704,
+            "calibrated_count": 1220,
+            "rule_fallback_count": 15
+          },
+          "rule_only": {
+            "count": 1235,
+            "mae": 0.08317011686978022,
+            "rmse": 0.16155703217118939,
+            "bias": -0.08316015361887362,
+            "mean_actual": 0.09124605322008102,
+            "mean_predicted": 0.008085899601207421,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1235
+          },
+          "weighted_ladder_history": {
+            "count": 1235,
+            "mae": 0.06890434022795522,
+            "rmse": 0.15481581273068432,
+            "bias": -0.039265514267279665,
+            "mean_actual": 0.09124605322008102,
+            "mean_predicted": 0.05198053895280134,
+            "calibrated_count": 1220,
+            "rule_fallback_count": 15
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1235,
+            "mae": 0.07100301143345213,
+            "rmse": 0.15522998126652357,
+            "bias": -0.03240893170704849,
+            "mean_actual": 0.09124605322008102,
+            "mean_predicted": 0.05883712151303242,
+            "calibrated_count": 1220,
+            "rule_fallback_count": 15
+          }
+        }
+      },
+      "mid_demand": {
+        "models": {
+          "bucket_empirical": {
+            "count": 1199,
+            "mae": 0.018026097015634762,
+            "rmse": 0.0599903274454019,
+            "bias": -0.0006630544432413635,
+            "mean_actual": 0.01764671778140117,
+            "mean_predicted": 0.016983663338159784,
+            "calibrated_count": 1155,
+            "rule_fallback_count": 44
+          },
+          "rule_only": {
+            "count": 1199,
+            "mae": 0.017297582629035267,
+            "rmse": 0.062476406659296935,
+            "bias": -0.01729710853106159,
+            "mean_actual": 0.01764671778140117,
+            "mean_predicted": 0.00034960925033957873,
+            "calibrated_count": 0,
+            "rule_fallback_count": 1199
+          },
+          "weighted_ladder_history": {
+            "count": 1199,
+            "mae": 0.015696361604176846,
+            "rmse": 0.05978861753720295,
+            "bias": -0.004617304322412142,
+            "mean_actual": 0.01764671778140117,
+            "mean_predicted": 0.013029413458989012,
+            "calibrated_count": 1155,
+            "rule_fallback_count": 44
+          },
+          "weighted_ladder_history_v2": {
+            "count": 1199,
+            "mae": 0.016504849796912274,
+            "rmse": 0.059697815700277344,
+            "bias": -0.002694000005578127,
+            "mean_actual": 0.01764671778140117,
+            "mean_predicted": 0.01495271777582302,
+            "calibrated_count": 1155,
+            "rule_fallback_count": 44
+          }
+        }
+      }
+    }
+  }
+}

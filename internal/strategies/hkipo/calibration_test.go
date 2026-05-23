@@ -1,0 +1,315 @@
+package hkipo
+
+import (
+	"math"
+	"testing"
+)
+
+func TestRidgePredictionUsesParamPackFeatureNamesForBackwardCompatibility(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	oldFeatureNames := copyStrings(ridgeV1ReturnFeatureNames[:23])
+	params.Config.ReturnFeatureNames = oldFeatureNames
+	params.Config.ReturnCoefficients = make([]float64, len(oldFeatureNames))
+	params.Config.ReturnCoefficients[0] = -0.05
+	params.Config.ReturnCoefficients[1] = 0.20
+
+	candidate := CandidateSnapshot{
+		StockCode:                  "old",
+		Stage:                      StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		PublicSubscriptionMultiple: 250,
+	}
+	returnScore, expectedReturnPct := expectedReturn(candidate, params.Config, 0, 0, 0, 0)
+
+	if returnScore <= 0 {
+		t.Fatalf("expected legacy feature-name param pack to stay active, got return_score %.4f", returnScore)
+	}
+	if expectedReturnPct != returnScore {
+		t.Fatalf("expected ridge prediction to pass through without legacy tanh fallback, got %.4f vs %.4f", expectedReturnPct, returnScore)
+	}
+}
+
+func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
+	samples := make([]CalibrationSample, 0, 48)
+	for i := 0; i < 48; i++ {
+		multiple := 20.0 + float64(i%12)*60
+		recent := -0.10 + float64(i%8)*0.04
+		target := -0.05 + scaledMultiple(multiple, 250)*0.16 + recent*0.35
+		if i%5 == 0 {
+			target -= 0.12
+		}
+		samples = append(samples, CalibrationSample{
+			Candidate: CandidateSnapshot{
+				StockCode:                  "cal",
+				Stage:                      StagePreSubscription,
+				OfferPriceHKD:              10,
+				BoardLotSize:               100,
+				PublicOfferPct:             0.10,
+				PublicSubscriptionMultiple: multiple,
+				MarginSubscriptionMultiple: multiple * 0.8,
+				OneLotSuccessRate:          0.02 + float64(i%4)*0.01,
+				RecentIPOAvgReturn:         recent,
+				RecentIPOWinRate:           0.45 + float64(i%5)*0.08,
+				RecentIPOBreakRate:         0.20 + float64(i%4)*0.10,
+				RecentIPOMomentum:          recent * 0.6,
+				RecentIPOReturnVolatility:  0.20 + float64(i%6)*0.04,
+				SponsorScore:               0.45 + float64(i%6)*0.07,
+				UnderwriterScore:           0.40 + float64(i%5)*0.08,
+				MarketCapHKD:               2_000_000_000 + float64(i)*120_000_000,
+				OfferSizeHKD:               200_000_000,
+				DaysLocked:                 6 + i%3,
+			},
+			Day1ReturnPct: target,
+		})
+	}
+
+	result, err := Calibrate(samples, CalibrationOptions{RidgeLambda: 0.50, TestRatio: 0.25})
+	if err != nil {
+		t.Fatalf("calibrate: %v", err)
+	}
+	config := result.Params.Config
+	if len(config.ReturnFeatureNames) != len(ridgeV1ReturnFeatureNames) {
+		t.Fatalf("expected expanded return features, got %d vs %d", len(config.ReturnFeatureNames), len(ridgeV1ReturnFeatureNames))
+	}
+	if config.ReturnCalibrationSlope <= 0 {
+		t.Fatalf("expected positive affine slope, got %.4f", config.ReturnCalibrationSlope)
+	}
+	if config.ReturnResidualP05 > config.ReturnResidualP50 || config.ReturnResidualP50 > config.ReturnResidualP95 {
+		t.Fatalf("expected ordered residual bands, got %.4f %.4f %.4f", config.ReturnResidualP05, config.ReturnResidualP50, config.ReturnResidualP95)
+	}
+	if result.Report.RawTestRMSE == 0 || result.Report.ReturnCalibrationSlope != config.ReturnCalibrationSlope {
+		t.Fatalf("expected report to expose raw RMSE and calibration parameters, got %+v", result.Report)
+	}
+}
+
+func TestCleanRidgeFeatureSetExcludesPostAllocationSignals(t *testing.T) {
+	if containsString(ridgeV1ReturnFeatureNames, "one_lot_success_rate") {
+		t.Fatalf("return feature set must not use post-allocation one-lot success rate")
+	}
+	if containsString(ridgeV1LossFeatureNames, "one_lot_success_rate") {
+		t.Fatalf("loss feature set must not use post-allocation one-lot success rate")
+	}
+	defaults := defaultRidgeV1FeatureDefaults()
+	if _, ok := defaults[featureDefaultOneLotSuccessRate]; ok {
+		t.Fatalf("clean ridge defaults must not impute a synthetic one-lot success rate")
+	}
+}
+
+func containsString(values []string, target string) bool {
+	for _, value := range values {
+		if value == target {
+			return true
+		}
+	}
+	return false
+}
+
+func TestPredictedReturnBandsUseCalibratedResiduals(t *testing.T) {
+	config := DefaultParams().Config
+	config.ReturnResidualP05 = -0.06
+	config.ReturnResidualP50 = 0.01
+	config.ReturnResidualP95 = 0.14
+
+	p05, p50, p95 := predictedReturnBands(0.20, config)
+	if p05 != 0.14 || p50 != 0.20 || p95 != 0.34 {
+		t.Fatalf("expected calibrated residual bands, got %.4f %.4f %.4f", p05, p50, p95)
+	}
+}
+
+func TestEnrichBatchCandidateFeaturesAddsCompetitionAndIssuanceStructure(t *testing.T) {
+	candidates := EnrichBatchCandidateFeatures([]CandidateSnapshot{
+		{
+			StockCode:                  "A",
+			OfferPriceHKD:              10,
+			BoardLotSize:               100,
+			OfferSizeHKD:               1_000_000_000,
+			PublicOfferPct:             0.10,
+			PublicSubscriptionMultiple: 500,
+			CornerstonePct:             0.30,
+		},
+		{
+			StockCode:                  "B",
+			OfferPriceHKD:              5,
+			BoardLotSize:               200,
+			OfferSizeHKD:               500_000_000,
+			PublicOfferPct:             0.10,
+			PublicSubscriptionMultiple: 50,
+		},
+	})
+
+	if len(candidates) != 2 {
+		t.Fatalf("expected two candidates")
+	}
+	if candidates[0].SameBatchIPOCount != 2 || candidates[1].SameBatchIPOCount != 2 {
+		t.Fatalf("expected batch count propagated, got %+v", candidates)
+	}
+	if candidates[0].SameBatchPublicSubscriptionRankPct != 1 || candidates[1].SameBatchPublicSubscriptionRankPct != 0 {
+		t.Fatalf("expected public multiple rank pct, got %.2f %.2f", candidates[0].SameBatchPublicSubscriptionRankPct, candidates[1].SameBatchPublicSubscriptionRankPct)
+	}
+	if candidates[0].SameBatchTotalOfferSizeHKD != 1_500_000_000 {
+		t.Fatalf("expected total offer size, got %.2f", candidates[0].SameBatchTotalOfferSizeHKD)
+	}
+	if candidates[0].InitialPublicOfferHKD != 100_000_000 {
+		t.Fatalf("expected initial public offer hkd, got %.2f", candidates[0].InitialPublicOfferHKD)
+	}
+	if candidates[0].EstimatedFinalPublicOfferPct <= candidates[0].PublicOfferPct {
+		t.Fatalf("expected hot IPO final public pct to reflect fallback clawback, got %.4f", candidates[0].EstimatedFinalPublicOfferPct)
+	}
+	if candidates[0].TopHeadApplicationAmountHKD <= 0 || candidates[0].TopHeadApplicationLots <= 0 {
+		t.Fatalf("expected top-head features, got %+v", candidates[0])
+	}
+}
+
+func TestCalibrateEnrichesSamplesWithinDecisionBatch(t *testing.T) {
+	samples := []CalibrationSample{
+		{DecisionMS: 1, Candidate: CandidateSnapshot{StockCode: "A", OfferPriceHKD: 10, BoardLotSize: 100, OfferSizeHKD: 1_000_000_000, PublicOfferPct: 0.10, PublicSubscriptionMultiple: 300}},
+		{DecisionMS: 1, Candidate: CandidateSnapshot{StockCode: "B", OfferPriceHKD: 10, BoardLotSize: 100, OfferSizeHKD: 500_000_000, PublicOfferPct: 0.10, PublicSubscriptionMultiple: 30}},
+		{DecisionMS: 2, Candidate: CandidateSnapshot{StockCode: "C", OfferPriceHKD: 10, BoardLotSize: 100, OfferSizeHKD: 300_000_000, PublicOfferPct: 0.10, PublicSubscriptionMultiple: 80}},
+	}
+
+	enriched := EnrichCalibrationSamplesByDecision(samples)
+	if enriched[0].Candidate.SameBatchIPOCount != 2 || enriched[1].Candidate.SameBatchIPOCount != 2 {
+		t.Fatalf("expected first decision batch to be enriched, got %+v", enriched)
+	}
+	if enriched[2].Candidate.SameBatchIPOCount != 1 {
+		t.Fatalf("expected single-name batch count 1, got %.2f", enriched[2].Candidate.SameBatchIPOCount)
+	}
+	if got := ridgeV1ReturnFeatureByName(enriched[0].Candidate, "same_batch_public_subscription_rank_pct"); got <= 0 {
+		t.Fatalf("expected same-batch feature to be usable by ridge, got %.4f", got)
+	}
+}
+
+func TestParseSponsorNamesCanonicalizesSyndicate(t *testing.T) {
+	names := ParseSponsorNames("China International Capital Corporation Hong Kong Securities Limited / J.P. Morgan Securities (Far East) Limited / CMB International Capital Limited")
+	expected := []string{"cicc", "jpmorgan", "cmb"}
+	if len(names) != len(expected) {
+		t.Fatalf("expected %+v, got %+v", expected, names)
+	}
+	for i := range expected {
+		if names[i] != expected[i] {
+			t.Fatalf("expected %+v, got %+v", expected, names)
+		}
+	}
+}
+
+func TestSponsorPerformanceUsesOnlyPriorDecisionSamples(t *testing.T) {
+	samples := []CalibrationSample{
+		{
+			DecisionMS:    1,
+			Candidate:     CandidateSnapshot{StockCode: "old", Sponsors: "China International Capital Corporation Hong Kong Securities Limited", OfferPriceHKD: 10, BoardLotSize: 100},
+			Day1ReturnPct: 0.20,
+		},
+		{
+			DecisionMS:    2,
+			Candidate:     CandidateSnapshot{StockCode: "new", Sponsors: "China International Capital Corporation Hong Kong Securities Limited", OfferPriceHKD: 10, BoardLotSize: 100},
+			Day1ReturnPct: -0.40,
+		},
+		{
+			DecisionMS:    3,
+			Candidate:     CandidateSnapshot{StockCode: "next", Sponsors: "China International Capital Corporation Hong Kong Securities Limited", OfferPriceHKD: 10, BoardLotSize: 100},
+			Day1ReturnPct: 0.10,
+		},
+	}
+
+	enriched := EnrichCalibrationSamplesByDecision(samples)
+	if enriched[0].Candidate.SponsorHistorySampleCount != 0 {
+		t.Fatalf("first sample must not see future sponsor history, got %+v", enriched[0].Candidate)
+	}
+	if enriched[1].Candidate.SponsorHistorySampleCount != 1 {
+		t.Fatalf("second sample should see one prior sponsor sample, got %+v", enriched[1].Candidate)
+	}
+	if enriched[1].Candidate.SponsorHistoryAvgDay1Return <= 0 {
+		t.Fatalf("second sample should be anchored by prior positive return, got %+v", enriched[1].Candidate)
+	}
+	if enriched[2].Candidate.SponsorHistorySampleCount != 2 {
+		t.Fatalf("third sample should see two prior sponsor samples, got %+v", enriched[2].Candidate)
+	}
+	if enriched[2].Candidate.SponsorHistoryAvgDay1Return >= 0 {
+		t.Fatalf("third sample should include prior loss after it exists, got %+v", enriched[2].Candidate)
+	}
+}
+
+func TestEnrichCandidatesWithSponsorHistoryForLiveUsesAllProvidedHistory(t *testing.T) {
+	history := []CalibrationSample{
+		{Candidate: CandidateSnapshot{Sponsors: "CITIC Securities (Hong Kong) Limited"}, Day1ReturnPct: 0.10},
+		{Candidate: CandidateSnapshot{Sponsors: "CITIC Securities (Hong Kong) Limited"}, Day1ReturnPct: 0.30},
+		{Candidate: CandidateSnapshot{Sponsors: "Morgan Stanley Asia Limited"}, Day1ReturnPct: -0.10},
+	}
+	candidates := EnrichCandidatesWithSponsorHistory([]CandidateSnapshot{{
+		StockCode: "live",
+		Sponsors:  "CITIC Securities (Hong Kong) Limited / Morgan Stanley Asia Limited",
+	}}, history)
+
+	if candidates[0].SponsorHistorySampleCount != 3 {
+		t.Fatalf("expected all matching historical sponsor observations, got %+v", candidates[0])
+	}
+	if candidates[0].SponsorSyndicateTopScore != 0.85 || candidates[0].SponsorSyndicateAvgScore != 0.85 {
+		t.Fatalf("expected top-tier syndicate scores, got %+v", candidates[0])
+	}
+	if ridgeV1ReturnFeatureByName(candidates[0], "sponsor_history_confidence") <= 0 {
+		t.Fatalf("expected sponsor history feature to be visible")
+	}
+}
+
+func TestSponsorPerformanceAlphaUsesBenchmarkAndShrinkage(t *testing.T) {
+	history := []CalibrationSample{
+		{
+			DecisionMS:    int64(100 * millisecondsPerDay),
+			Candidate:     CandidateSnapshot{Sponsors: "CITIC Securities (Hong Kong) Limited", RecentIPOAvgReturn: 0.05},
+			Day1ReturnPct: 0.25,
+		},
+		{
+			DecisionMS:    int64(110 * millisecondsPerDay),
+			Candidate:     CandidateSnapshot{Sponsors: "CITIC Securities (Hong Kong) Limited", RecentIPOAvgReturn: 0.02},
+			Day1ReturnPct: 0.12,
+		},
+	}
+	candidates := EnrichCandidatesWithSponsorHistory([]CandidateSnapshot{{
+		StockCode: "live",
+		Sponsors:  "CITIC Securities (Hong Kong) Limited",
+	}}, history)
+	candidate := candidates[0]
+	if candidate.SponsorHistoryAlpha <= 0 {
+		t.Fatalf("expected positive benchmark-adjusted sponsor alpha, got %+v", candidate)
+	}
+	if candidate.SponsorHistoryAlpha >= 0.15 {
+		t.Fatalf("expected sponsor alpha to be shrunk below raw average alpha, got %+v", candidate)
+	}
+	if candidate.SponsorHistoryDecayedCount <= 0 || candidate.SponsorHistoryDecayedCount > candidate.SponsorHistorySampleCount {
+		t.Fatalf("expected bounded decayed count, got %+v", candidate)
+	}
+	if ridgeV1ReturnFeatureByName(candidate, "sponsor_history_alpha") <= 0 {
+		t.Fatalf("expected sponsor alpha feature to be visible")
+	}
+}
+
+func TestSponsorPerformanceTimeDecayDownweightsOldSamples(t *testing.T) {
+	oldMS := int64(1 * millisecondsPerDay)
+	recentMS := int64(730 * millisecondsPerDay)
+	stats := sponsorPerformanceStats{}
+	stats.add(CalibrationSample{
+		DecisionMS:    oldMS,
+		Candidate:     CandidateSnapshot{Sponsors: "Morgan Stanley Asia Limited", RecentIPOAvgReturn: 0},
+		Day1ReturnPct: 1.00,
+	}, 0)
+	stats.add(CalibrationSample{
+		DecisionMS:    recentMS,
+		Candidate:     CandidateSnapshot{Sponsors: "Morgan Stanley Asia Limited", RecentIPOAvgReturn: 0},
+		Day1ReturnPct: 0.00,
+	}, 0)
+	candidate := enrichCandidatesWithSponsorStats([]CandidateSnapshot{{
+		StockCode: "live",
+		Sponsors:  "Morgan Stanley Asia Limited",
+	}}, stats, recentMS)[0]
+	if candidate.SponsorHistoryDecayedCount >= candidate.SponsorHistorySampleCount {
+		t.Fatalf("expected old sample to be time-decayed, got %+v", candidate)
+	}
+	if math.Abs(candidate.SponsorHistoryRecentCount-1) > 1e-9 {
+		t.Fatalf("expected only the recent observation inside recent window, got %+v", candidate)
+	}
+	if candidate.SponsorHistoryAvgDay1Return >= 0.20 {
+		t.Fatalf("expected old positive return to be materially downweighted, got %+v", candidate)
+	}
+}

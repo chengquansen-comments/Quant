@@ -3,6 +3,7 @@ package hkipo
 import (
 	"math"
 	"sort"
+	"strings"
 
 	"quantsaas/internal/quant"
 )
@@ -19,7 +20,16 @@ type scoreBreakdown struct {
 	FixedFeeHKD                float64
 	TailRiskCostHKD            float64
 	ExpectedReturnPct          float64
+	PredictedReturnP05         float64
+	PredictedReturnP50         float64
+	PredictedReturnP95         float64
 	AllocationRate             float64
+	OneLotSuccessRate          float64
+	GuaranteedOneLotLots       int
+	GuaranteedOneLotAmountHKD  float64
+	GuaranteedOneLotSource     string
+	GuaranteedOneLotReason     string
+	LotsToGuaranteedOneLot     int
 	BaseAllocationRate         float64
 	OneLotAnchoredRate         float64
 	FinalAllocationRate        float64
@@ -32,8 +42,19 @@ type scoreBreakdown struct {
 	CalibrationShrinkageWeight float64
 	EmpiricalAllocationRate    float64
 	RuleAllocationRate         float64
+	AllocationGroup            string
+	AllocationRegime           string
+	PublicFinalPct             float64
+	EffectiveBHeadLots         int
+	EffectiveBHeadAmountHKD    float64
+	TopHeadLotsCap             int
+	TopHeadAmountHKD           float64
+	AllocationLadderStructure  AllocationLadderStructure
 	LossProbability            float64
 	ExpectedNetHKD             float64
+	ExpectedNetProfitP05       float64
+	ExpectedNetProfitP50       float64
+	ExpectedNetProfitP95       float64
 	ExpectedNetPct             float64
 	ExpectedCashROI            float64
 	Score                      float64
@@ -246,7 +267,7 @@ func optimizerLotOptions(candidate CandidateSnapshot, cashBudget float64, config
 		return nil
 	}
 	if len(candidate.ApplicationLotTiers) > 0 {
-		return eligiblePublishedLotTiers(candidate.ApplicationLotTiers, maxLots, config)
+		return eligiblePublishedLotTiers(candidate.ApplicationLotTiers, candidate.ApplicationLotTiersSource, maxLots, config)
 	}
 	return generatedLotTiers(maxLots, config.MinApplicationLots)
 }
@@ -264,27 +285,71 @@ func maxApplicationLotsForCash(candidate CandidateSnapshot, cashBudget float64, 
 	if config.MaxApplicationLots > 0 && config.MaxApplicationLots < maxLots {
 		maxLots = config.MaxApplicationLots
 	}
+	if topHeadLots := topHeadLotsCapForCandidate(candidate); topHeadLots > 0 && topHeadLots < maxLots {
+		maxLots = topHeadLots
+	}
 	return maxLots
 }
 
-func eligiblePublishedLotTiers(tiers []int, maxLots int, config ModelConfig) []int {
-	seen := map[int]bool{}
-	out := make([]int, 0, len(tiers))
-	for _, lots := range tiers {
+func eligiblePublishedLotTiers(tiers []int, source string, maxLots int, config ModelConfig) []int {
+	normalized := NormalizeApplicationLotTiersWithSource(tiers, source)
+	out := make([]int, 0, len(normalized))
+	for _, lots := range normalized {
 		if lots < config.MinApplicationLots || lots > maxLots {
 			continue
 		}
 		if config.MaxApplicationLots > 0 && lots > config.MaxApplicationLots {
 			continue
 		}
-		if seen[lots] {
+		out = append(out, lots)
+	}
+	return out
+}
+
+func NormalizeApplicationLotTiers(tiers []int) []int {
+	return NormalizeApplicationLotTiersWithSource(tiers, "")
+}
+
+func NormalizeApplicationLotTiersWithSource(tiers []int, source string) []int {
+	if len(tiers) == 0 {
+		return nil
+	}
+	seen := map[int]bool{}
+	for _, lots := range tiers {
+		if lots <= 0 {
 			continue
 		}
 		seen[lots] = true
+	}
+	out := make([]int, 0, len(seen))
+	preservePublishedHalfThousands := preservesPublishedHalfThousandTiers(source)
+	for lots := range seen {
+		if !preservePublishedHalfThousands && syntheticHalfThousandBGroupTier(lots, seen) {
+			continue
+		}
 		out = append(out, lots)
 	}
 	sort.Ints(out)
 	return out
+}
+
+func preservesPublishedHalfThousandTiers(source string) bool {
+	switch strings.ToLower(strings.TrimSpace(source)) {
+	case ApplicationLotTiersSourceHKEXProspectus,
+		ApplicationLotTiersSourceDuetopia,
+		ApplicationLotTiersSourceOfficialProspectus,
+		ApplicationLotTiersSourceManualImport:
+		return true
+	default:
+		return false
+	}
+}
+
+func syntheticHalfThousandBGroupTier(lots int, seen map[int]bool) bool {
+	if lots < 1500 || lots%1000 != 500 {
+		return false
+	}
+	return seen[lots-500] && seen[lots+500]
 }
 
 func generatedLotTiers(maxLots, minLots int) []int {
@@ -425,7 +490,16 @@ func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, 
 			ExpectedAllocationRate:     breakdown.AllocationRate,
 			ExpectedAllocatedAmountHKD: roundHKD(breakdown.ExpectedAllocationHKD),
 			ExpectedAllocatedLots:      breakdown.ExpectedAllocatedLots,
+			OneLotSuccessRate:          breakdown.OneLotSuccessRate,
+			GuaranteedOneLotLots:       breakdown.GuaranteedOneLotLots,
+			GuaranteedOneLotAmountHKD:  breakdown.GuaranteedOneLotAmountHKD,
+			GuaranteedOneLotSource:     breakdown.GuaranteedOneLotSource,
+			GuaranteedOneLotReason:     breakdown.GuaranteedOneLotReason,
+			LotsToGuaranteedOneLot:     breakdown.LotsToGuaranteedOneLot,
 			PredictedFirstDayReturn:    breakdown.ExpectedReturnPct,
+			PredictedReturnP05:         breakdown.PredictedReturnP05,
+			PredictedReturnP50:         breakdown.PredictedReturnP50,
+			PredictedReturnP95:         breakdown.PredictedReturnP95,
 			LossProbability:            breakdown.LossProbability,
 			GrossProfitHKD:             breakdown.ExpectedGrossHKD,
 			FixedFeeHKD:                breakdown.FixedFeeHKD,
@@ -433,6 +507,9 @@ func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, 
 			TailRiskCostHKD:            breakdown.TailRiskCostHKD,
 			FinancingCostHKD:           0,
 			ExpectedNetProfitHKD:       breakdown.ExpectedNetHKD,
+			ExpectedNetProfitP05:       breakdown.ExpectedNetProfitP05,
+			ExpectedNetProfitP50:       breakdown.ExpectedNetProfitP50,
+			ExpectedNetProfitP95:       breakdown.ExpectedNetProfitP95,
 			MarginalNetProfitHKD:       roundHKD(breakdown.ExpectedNetHKD - previousNet),
 			SelectedByOptimizer:        selected && selectedByOptimizer,
 			SkipReason:                 skipReason,
@@ -445,6 +522,14 @@ func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, 
 			CalibrationShrinkageWeight: breakdown.CalibrationShrinkageWeight,
 			EmpiricalAllocationRate:    breakdown.EmpiricalAllocationRate,
 			RuleAllocationRate:         breakdown.RuleAllocationRate,
+			AllocationGroup:            breakdown.AllocationGroup,
+			AllocationRegime:           breakdown.AllocationRegime,
+			PublicFinalPct:             breakdown.PublicFinalPct,
+			EffectiveBHeadLots:         breakdown.EffectiveBHeadLots,
+			EffectiveBHeadAmountHKD:    breakdown.EffectiveBHeadAmountHKD,
+			TopHeadLotsCap:             breakdown.TopHeadLotsCap,
+			TopHeadAmountHKD:           breakdown.TopHeadAmountHKD,
+			AllocationLadderStructure:  breakdown.AllocationLadderStructure,
 		}
 		evaluations = append(evaluations, evaluation)
 		previousNet = breakdown.ExpectedNetHKD
@@ -514,6 +599,27 @@ func scoreCandidateAtApplicationAmount(candidate CandidateSnapshot, applicationA
 	return financing
 }
 
+func predictedReturnBands(p50 float64, config ModelConfig) (float64, float64, float64) {
+	if config.ReturnResidualP05 != 0 || config.ReturnResidualP95 != 0 {
+		p05 := math.Max(p50+config.ReturnResidualP05, -0.80)
+		p95 := p50 + config.ReturnResidualP95
+		if p05 > p50 {
+			p05 = p50
+		}
+		if p95 < p50 {
+			p95 = p50
+		}
+		return p05, p50, p95
+	}
+	return math.Max(p50-0.18, -0.80), p50, p50 + 0.25
+}
+
+func scenarioNetProfitHKD(applicationAmountHKD, allocationRate, predictedReturn, fixedFeeHKD, tradingFeeHKD, tailRiskCostHKD float64) float64 {
+	allocatedAmountHKD := applicationAmountHKD * allocationRate
+	grossProfitHKD := allocatedAmountHKD * predictedReturn
+	return roundHKD(grossProfitHKD - fixedFeeHKD - tradingFeeHKD - tailRiskCostHKD)
+}
+
 func ForecastCandidateFeatures(candidate CandidateSnapshot, params Params) CandidateSnapshot {
 	return applyModelFeatureDefaults(candidate, clampConfig(params.Config))
 }
@@ -532,9 +638,6 @@ func applyModelFeatureDefaults(candidate CandidateSnapshot, config ModelConfig) 
 	if candidate.InternationalSubscriptionMultiple <= 0 {
 		candidate.InternationalSubscriptionMultiple = defaults[featureDefaultInternationalSubscriptionMultiple]
 	}
-	if candidate.OneLotSuccessRate <= 0 {
-		candidate.OneLotSuccessRate = defaults[featureDefaultOneLotSuccessRate]
-	}
 	return candidate
 }
 
@@ -545,9 +648,6 @@ func applyAllocationFeatureDefaults(candidate CandidateSnapshot, config ModelCon
 	defaults := ridgeV1EffectiveFeatureDefaults(config)
 	if candidate.PublicSubscriptionMultiple <= 0 && candidate.MarginSubscriptionMultiple <= 0 {
 		candidate.PublicSubscriptionMultiple = defaults[featureDefaultPublicSubscriptionMultiple]
-	}
-	if candidate.OneLotSuccessRate <= 0 {
-		candidate.OneLotSuccessRate = defaults[featureDefaultOneLotSuccessRate]
 	}
 	return candidate
 }
@@ -570,7 +670,6 @@ func defaultRidgeV1FeatureDefaults() map[string]float64 {
 		featureDefaultMarginSubscriptionMultiple:        750,
 		featureDefaultPublicSubscriptionMultiple:        750,
 		featureDefaultInternationalSubscriptionMultiple: 10,
-		featureDefaultOneLotSuccessRate:                 0.05,
 	}
 }
 
@@ -594,6 +693,10 @@ func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmoun
 	allocationCostHKD := expectedAllocation * allocationCostPct
 	tailRiskCostHKD := applicationAmount * config.TailRiskPenalty * lossProbability * math.Max(0, -expectedReturnPct)
 	expectedNetHKD := expectedGrossHKD - financingCostHKD - allocationCostHKD - fixedFeeHKD - tailRiskCostHKD
+	predictedReturnP05, predictedReturnP50, predictedReturnP95 := predictedReturnBands(expectedReturnPct, config)
+	expectedNetProfitP05 := scenarioNetProfitHKD(applicationAmount, allocationRate, predictedReturnP05, fixedFeeHKD, allocationCostHKD, tailRiskCostHKD)
+	expectedNetProfitP50 := scenarioNetProfitHKD(applicationAmount, allocationRate, predictedReturnP50, fixedFeeHKD, allocationCostHKD, tailRiskCostHKD)
+	expectedNetProfitP95 := scenarioNetProfitHKD(applicationAmount, allocationRate, predictedReturnP95, fixedFeeHKD, allocationCostHKD, tailRiskCostHKD)
 	expectedNetPct := 0.0
 	if applicationAmount > 0 {
 		expectedNetPct = expectedNetHKD / applicationAmount
@@ -623,7 +726,16 @@ func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmoun
 		FixedFeeHKD:                roundHKD(fixedFeeHKD),
 		TailRiskCostHKD:            roundHKD(tailRiskCostHKD),
 		ExpectedReturnPct:          expectedReturnPct,
+		PredictedReturnP05:         predictedReturnP05,
+		PredictedReturnP50:         predictedReturnP50,
+		PredictedReturnP95:         predictedReturnP95,
 		AllocationRate:             allocationRate,
+		OneLotSuccessRate:          allocation.OneLotSuccessRate,
+		GuaranteedOneLotLots:       allocation.GuaranteedOneLotLots,
+		GuaranteedOneLotAmountHKD:  allocation.GuaranteedOneLotAmountHKD,
+		GuaranteedOneLotSource:     allocation.GuaranteedOneLotSource,
+		GuaranteedOneLotReason:     allocation.GuaranteedOneLotReason,
+		LotsToGuaranteedOneLot:     allocation.LotsToGuaranteedOneLot,
 		BaseAllocationRate:         allocation.BaseAllocationRate,
 		OneLotAnchoredRate:         allocation.OneLotAnchoredRate,
 		FinalAllocationRate:        allocation.FinalAllocationRate,
@@ -636,8 +748,19 @@ func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmoun
 		CalibrationShrinkageWeight: allocation.CalibrationShrinkageWeight,
 		EmpiricalAllocationRate:    allocation.EmpiricalAllocationRate,
 		RuleAllocationRate:         allocation.RuleAllocationRate,
+		AllocationGroup:            allocation.AllocationGroup,
+		AllocationRegime:           allocation.AllocationRegime,
+		PublicFinalPct:             allocation.PublicFinalPct,
+		EffectiveBHeadLots:         allocation.EffectiveBHeadLots,
+		EffectiveBHeadAmountHKD:    allocation.EffectiveBHeadAmountHKD,
+		TopHeadLotsCap:             allocation.TopHeadLotsCap,
+		TopHeadAmountHKD:           allocation.TopHeadAmountHKD,
+		AllocationLadderStructure:  allocation.AllocationLadderStructure,
 		LossProbability:            lossProbability,
 		ExpectedNetHKD:             roundHKD(expectedNetHKD),
+		ExpectedNetProfitP05:       expectedNetProfitP05,
+		ExpectedNetProfitP50:       expectedNetProfitP50,
+		ExpectedNetProfitP95:       expectedNetProfitP95,
 		ExpectedNetPct:             expectedNetPct,
 		ExpectedCashROI:            expectedCashROI,
 		Score:                      score,
@@ -701,7 +824,19 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 		ExpectedNetPct:             breakdown.ExpectedNetPct,
 		ExpectedCashROI:            breakdown.ExpectedCashROI,
 		ExpectedReturnPct:          breakdown.ExpectedReturnPct,
+		PredictedReturnP05:         breakdown.PredictedReturnP05,
+		PredictedReturnP50:         breakdown.PredictedReturnP50,
+		PredictedReturnP95:         breakdown.PredictedReturnP95,
+		ExpectedNetProfitP05:       breakdown.ExpectedNetProfitP05,
+		ExpectedNetProfitP50:       breakdown.ExpectedNetProfitP50,
+		ExpectedNetProfitP95:       breakdown.ExpectedNetProfitP95,
 		AllocationRate:             breakdown.AllocationRate,
+		OneLotSuccessRate:          breakdown.OneLotSuccessRate,
+		GuaranteedOneLotLots:       breakdown.GuaranteedOneLotLots,
+		GuaranteedOneLotAmountHKD:  breakdown.GuaranteedOneLotAmountHKD,
+		GuaranteedOneLotSource:     breakdown.GuaranteedOneLotSource,
+		GuaranteedOneLotReason:     breakdown.GuaranteedOneLotReason,
+		LotsToGuaranteedOneLot:     breakdown.LotsToGuaranteedOneLot,
 		BaseAllocationRate:         breakdown.BaseAllocationRate,
 		OneLotAnchoredRate:         breakdown.OneLotAnchoredRate,
 		FinalAllocationRate:        breakdown.FinalAllocationRate,
@@ -714,52 +849,106 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 		CalibrationShrinkageWeight: breakdown.CalibrationShrinkageWeight,
 		EmpiricalAllocationRate:    breakdown.EmpiricalAllocationRate,
 		RuleAllocationRate:         breakdown.RuleAllocationRate,
+		AllocationGroup:            breakdown.AllocationGroup,
+		AllocationRegime:           breakdown.AllocationRegime,
+		PublicFinalPct:             breakdown.PublicFinalPct,
+		EffectiveBHeadLots:         breakdown.EffectiveBHeadLots,
+		EffectiveBHeadAmountHKD:    breakdown.EffectiveBHeadAmountHKD,
+		TopHeadLotsCap:             breakdown.TopHeadLotsCap,
+		TopHeadAmountHKD:           breakdown.TopHeadAmountHKD,
+		AllocationLadderStructure:  breakdown.AllocationLadderStructure,
 		LossProbability:            breakdown.LossProbability,
 		Score:                      breakdown.Score,
 		Reason:                     reason,
 		Metadata: map[string]any{
-			"stage":                        candidate.Stage,
-			"cost_pct":                     breakdown.CostPct,
-			"variable_cost_pct":            breakdown.VariableCostPct,
-			"return_score":                 breakdown.ReturnScore,
-			"demand_score":                 breakdown.DemandScore,
-			"quality_score":                breakdown.QualityScore,
-			"market_score":                 breakdown.MarketScore,
-			"fixed_fee_hkd":                breakdown.FixedFeeHKD,
-			"expected_gross_hkd":           breakdown.ExpectedGrossHKD,
-			"expected_allocated_lots":      breakdown.ExpectedAllocatedLots,
-			"financing_cost_hkd":           breakdown.FinancingCostHKD,
-			"allocation_cost_hkd":          breakdown.AllocationCostHKD,
-			"tail_risk_cost_hkd":           breakdown.TailRiskCostHKD,
-			"base_allocation_rate":         breakdown.BaseAllocationRate,
-			"one_lot_anchored_rate":        breakdown.OneLotAnchoredRate,
-			"final_allocation_rate":        breakdown.FinalAllocationRate,
-			"allocation_source":            breakdown.AllocationSource,
-			"allocation_confidence":        breakdown.AllocationConfidence,
-			"allocation_reason":            breakdown.AllocationReason,
-			"calibrated_allocation_rate":   breakdown.CalibratedAllocationRate,
-			"calibration_bucket":           breakdown.CalibrationBucket,
-			"calibration_sample_count":     breakdown.CalibrationSampleCount,
-			"calibration_shrinkage_weight": breakdown.CalibrationShrinkageWeight,
-			"empirical_allocation_rate":    breakdown.EmpiricalAllocationRate,
-			"rule_allocation_rate":         breakdown.RuleAllocationRate,
-			"leverage":                     breakdown.Leverage,
-			"cash_required_hkd":            roundHKD(breakdown.CashRequiredHKD),
-			"execution_mode":               breakdown.ExecutionMode,
-			"expected_cash_roi":            breakdown.ExpectedCashROI,
-			"model_kind":                   config.ModelKind,
-			"application_policy":           config.ApplicationPolicy,
-			"offer_price_hkd":              candidate.OfferPriceHKD,
-			"board_lot_size":               candidate.BoardLotSize,
-			"application_lots":             applicationLots(candidate, breakdown.ApplicationAmountHKD),
-			"has_lot_tiers":                len(candidate.ApplicationLotTiers) > 0,
+			"stage":                                   candidate.Stage,
+			"cost_pct":                                breakdown.CostPct,
+			"variable_cost_pct":                       breakdown.VariableCostPct,
+			"return_score":                            breakdown.ReturnScore,
+			"demand_score":                            breakdown.DemandScore,
+			"quality_score":                           breakdown.QualityScore,
+			"market_score":                            breakdown.MarketScore,
+			"fixed_fee_hkd":                           breakdown.FixedFeeHKD,
+			"expected_gross_hkd":                      breakdown.ExpectedGrossHKD,
+			"predicted_return_p05":                    breakdown.PredictedReturnP05,
+			"predicted_return_p50":                    breakdown.PredictedReturnP50,
+			"predicted_return_p95":                    breakdown.PredictedReturnP95,
+			"expected_net_profit_p05":                 breakdown.ExpectedNetProfitP05,
+			"expected_net_profit_p50":                 breakdown.ExpectedNetProfitP50,
+			"expected_net_profit_p95":                 breakdown.ExpectedNetProfitP95,
+			"expected_allocated_lots":                 breakdown.ExpectedAllocatedLots,
+			"one_lot_success_rate":                    breakdown.OneLotSuccessRate,
+			"guaranteed_one_lot_lots":                 breakdown.GuaranteedOneLotLots,
+			"guaranteed_one_lot_amount_hkd":           breakdown.GuaranteedOneLotAmountHKD,
+			"guaranteed_one_lot_source":               breakdown.GuaranteedOneLotSource,
+			"guaranteed_one_lot_reason":               breakdown.GuaranteedOneLotReason,
+			"lots_to_guaranteed_one_lot":              breakdown.LotsToGuaranteedOneLot,
+			"financing_cost_hkd":                      breakdown.FinancingCostHKD,
+			"allocation_cost_hkd":                     breakdown.AllocationCostHKD,
+			"tail_risk_cost_hkd":                      breakdown.TailRiskCostHKD,
+			"base_allocation_rate":                    breakdown.BaseAllocationRate,
+			"one_lot_anchored_rate":                   breakdown.OneLotAnchoredRate,
+			"final_allocation_rate":                   breakdown.FinalAllocationRate,
+			"allocation_source":                       breakdown.AllocationSource,
+			"allocation_confidence":                   breakdown.AllocationConfidence,
+			"allocation_reason":                       breakdown.AllocationReason,
+			"calibrated_allocation_rate":              breakdown.CalibratedAllocationRate,
+			"calibration_bucket":                      breakdown.CalibrationBucket,
+			"calibration_sample_count":                breakdown.CalibrationSampleCount,
+			"calibration_shrinkage_weight":            breakdown.CalibrationShrinkageWeight,
+			"empirical_allocation_rate":               breakdown.EmpiricalAllocationRate,
+			"rule_allocation_rate":                    breakdown.RuleAllocationRate,
+			"allocation_group":                        breakdown.AllocationGroup,
+			"allocation_regime":                       breakdown.AllocationRegime,
+			"public_final_pct":                        breakdown.PublicFinalPct,
+			"effective_b_head_lots":                   breakdown.EffectiveBHeadLots,
+			"effective_b_head_amount_hkd":             breakdown.EffectiveBHeadAmountHKD,
+			"top_head_lots_cap":                       breakdown.TopHeadLotsCap,
+			"top_head_amount_hkd":                     breakdown.TopHeadAmountHKD,
+			"allocation_ladder_structure":             breakdown.AllocationLadderStructure,
+			"leverage":                                breakdown.Leverage,
+			"cash_required_hkd":                       roundHKD(breakdown.CashRequiredHKD),
+			"execution_mode":                          breakdown.ExecutionMode,
+			"expected_cash_roi":                       breakdown.ExpectedCashROI,
+			"model_kind":                              config.ModelKind,
+			"application_policy":                      config.ApplicationPolicy,
+			"offer_price_hkd":                         candidate.OfferPriceHKD,
+			"board_lot_size":                          candidate.BoardLotSize,
+			"application_lots":                        applicationLots(candidate, breakdown.ApplicationAmountHKD),
+			"has_lot_tiers":                           len(candidate.ApplicationLotTiers) > 0,
+			"same_batch_ipo_count":                    candidate.SameBatchIPOCount,
+			"same_batch_total_offer_size_hkd":         roundHKD(candidate.SameBatchTotalOfferSizeHKD),
+			"same_batch_offer_size_share":             candidate.SameBatchOfferSizeShare,
+			"same_batch_public_subscription_rank_pct": candidate.SameBatchPublicSubscriptionRankPct,
+			"same_batch_public_subscription_relative": candidate.SameBatchPublicSubscriptionRelative,
+			"same_batch_hot_ipo_count":                candidate.SameBatchHotIPOCount,
+			"same_batch_public_demand_hkd":            roundHKD(candidate.SameBatchPublicDemandHKD),
+			"same_batch_total_public_demand_hkd":      roundHKD(candidate.SameBatchTotalPublicDemandHKD),
+			"initial_public_offer_hkd":                roundHKD(candidate.InitialPublicOfferHKD),
+			"estimated_final_public_offer_pct":        candidate.EstimatedFinalPublicOfferPct,
+			"estimated_final_public_offer_hkd":        roundHKD(candidate.EstimatedFinalPublicOfferHKD),
+			"top_head_application_lots":               candidate.TopHeadApplicationLots,
+			"top_head_application_amount_hkd":         roundHKD(candidate.TopHeadApplicationAmountHKD),
+			"top_head_to_offer_size_pct":              candidate.TopHeadToOfferSizePct,
+			"sponsor_history_avg_day1_return":         candidate.SponsorHistoryAvgDay1Return,
+			"sponsor_history_alpha":                   candidate.SponsorHistoryAlpha,
+			"sponsor_history_win_rate":                candidate.SponsorHistoryWinRate,
+			"sponsor_history_break_rate":              candidate.SponsorHistoryBreakRate,
+			"sponsor_history_sample_count":            candidate.SponsorHistorySampleCount,
+			"sponsor_history_decayed_count":           candidate.SponsorHistoryDecayedCount,
+			"sponsor_history_recent_count":            candidate.SponsorHistoryRecentCount,
+			"sponsor_history_confidence":              candidate.SponsorHistoryConfidence,
+			"sponsor_syndicate_top_score":             candidate.SponsorSyndicateTopScore,
+			"sponsor_syndicate_avg_score":             candidate.SponsorSyndicateAvgScore,
+			"sponsor_syndicate_count":                 candidate.SponsorSyndicateCount,
 		},
 	}
 }
 
 func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, quality, market, valuation float64) (float64, float64) {
-	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) == len(ridgeV1ReturnFeatureNames) {
-		prediction := dot(config.ReturnCoefficients, ridgeV1ReturnFeatures(candidate))
+	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
+		rawPrediction := dot(config.ReturnCoefficients, ridgeV1ReturnFeaturesForNames(candidate, config.ReturnFeatureNames))
+		prediction := calibratedReturnPrediction(rawPrediction, config)
 		if candidate.Stage == StageGreyMarket && candidate.GreyMarketReturn != 0 {
 			prediction = 0.45*prediction + 0.55*candidate.GreyMarketReturn
 		}
@@ -778,10 +967,20 @@ func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, qua
 }
 
 func lossProbability(candidate CandidateSnapshot, config ModelConfig, returnScore, expectedReturnPct float64) float64 {
-	if config.ModelKind == ModelKindRidgeV1 && len(config.LossCoefficients) == len(ridgeV1LossFeatureNames) {
-		return logistic(dot(config.LossCoefficients, ridgeV1LossFeatures(candidate, expectedReturnPct)))
+	if config.ModelKind == ModelKindRidgeV1 && len(config.LossCoefficients) > 0 && len(config.LossFeatureNames) == len(config.LossCoefficients) {
+		return logistic(dot(config.LossCoefficients, ridgeV1LossFeaturesForNames(candidate, expectedReturnPct, config.LossFeatureNames)))
 	}
 	return logistic(config.LossIntercept + config.LossReturnWeight*returnScore + config.LossBreakRateWeight*quant.ClipFloat64(candidate.RecentIPOBreakRate, 0, 1))
+}
+
+func calibratedReturnPrediction(rawPrediction float64, config ModelConfig) float64 {
+	if config.ReturnCalibrationSlope <= 0 || math.IsNaN(config.ReturnCalibrationSlope) || math.IsInf(config.ReturnCalibrationSlope, 0) {
+		return rawPrediction
+	}
+	if math.IsNaN(config.ReturnCalibrationIntercept) || math.IsInf(config.ReturnCalibrationIntercept, 0) {
+		return rawPrediction
+	}
+	return quant.ClipFloat64(config.ReturnCalibrationIntercept+config.ReturnCalibrationSlope*rawPrediction, -1.5, 2.5)
 }
 
 func demandScore(candidate CandidateSnapshot) float64 {
@@ -896,6 +1095,9 @@ func applicationAmountFromCashReserveHKD(candidate CandidateSnapshot, cashReserv
 	if config.MaxApplicationLots > 0 {
 		maxLots = minInt(maxLotsByCash, config.MaxApplicationLots)
 	}
+	if topHeadLots := topHeadLotsCapForCandidate(candidate); topHeadLots > 0 && topHeadLots < maxLots {
+		maxLots = topHeadLots
+	}
 	if maxLots < config.MinApplicationLots {
 		return 0
 	}
@@ -919,7 +1121,7 @@ func applicationAmountFromLotTier(candidate CandidateSnapshot, maxLots int, conf
 	}
 
 	selectedLots := 0
-	for _, lots := range candidate.ApplicationLotTiers {
+	for _, lots := range NormalizeApplicationLotTiersWithSource(candidate.ApplicationLotTiers, candidate.ApplicationLotTiersSource) {
 		if lots < config.MinApplicationLots || lots > maxLots {
 			continue
 		}
@@ -934,6 +1136,15 @@ func applicationAmountFromLotTier(candidate CandidateSnapshot, maxLots int, conf
 		return 0
 	}
 	return float64(selectedLots) * lotAmount
+}
+
+func topHeadLotsCapForCandidate(candidate CandidateSnapshot) int {
+	return topHeadLimit(AllocationInput{
+		OfferPriceHKD:    candidate.OfferPriceHKD,
+		OfferSizeHKD:     candidate.OfferSizeHKD,
+		LotSize:          candidate.BoardLotSize,
+		PublicOfferRatio: candidate.PublicOfferPct,
+	}).TopHeadLotsCap
 }
 
 func applicationLots(candidate CandidateSnapshot, applicationAmountHKD float64) int {
@@ -1048,6 +1259,13 @@ func scaledMultiple(v, reference float64) float64 {
 		return 0
 	}
 	return quant.ClipFloat64(math.Log1p(v)/math.Log1p(reference), 0, 1.5)
+}
+
+func scaledHKD(v, reference float64) float64 {
+	if v <= 0 || reference <= 0 {
+		return 0
+	}
+	return quant.ClipFloat64(math.Log1p(v/reference)/math.Log1p(10), 0, 2)
 }
 
 func logistic(v float64) float64 {

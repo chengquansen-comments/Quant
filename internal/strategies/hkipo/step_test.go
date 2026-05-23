@@ -2,6 +2,7 @@ package hkipo
 
 import (
 	"math"
+	"reflect"
 	"testing"
 )
 
@@ -149,6 +150,47 @@ func TestStepSplitsBaseCashReserveAcrossConcurrentIPOs(t *testing.T) {
 	}
 	if output.Subscriptions[0].ApplicationAmountHKD != output.Subscriptions[1].ApplicationAmountHKD {
 		t.Fatalf("expected equal base application for concurrent IPOs, decisions=%+v", output.Subscriptions)
+	}
+}
+
+func TestStepAttachesSameBatchAndIssuanceFeatureMetadata(t *testing.T) {
+	params := DefaultParams()
+	params.Config.MaxCashPctPerIPO = 1
+	output := Step(Input{
+		NowMS:            1_700_000_000_000,
+		AvailableCashHKD: 100_000,
+		Candidates: []CandidateSnapshot{
+			{
+				StockCode:                  "A",
+				OfferPriceHKD:              10,
+				BoardLotSize:               100,
+				OfferSizeHKD:               1_000_000_000,
+				PublicOfferPct:             0.10,
+				PublicSubscriptionMultiple: 500,
+				OneLotSuccessRate:          0.01,
+			},
+			{
+				StockCode:                  "B",
+				OfferPriceHKD:              10,
+				BoardLotSize:               100,
+				OfferSizeHKD:               500_000_000,
+				PublicOfferPct:             0.10,
+				PublicSubscriptionMultiple: 50,
+				OneLotSuccessRate:          0.05,
+			},
+		},
+	}, params)
+
+	if len(output.Subscriptions) != 2 {
+		t.Fatalf("expected two decisions, got %d", len(output.Subscriptions))
+	}
+	for _, intent := range output.Subscriptions {
+		if intent.Metadata["same_batch_ipo_count"] != float64(2) {
+			t.Fatalf("expected same-batch count metadata, got %+v", intent.Metadata)
+		}
+		if metadataFloatForTest(intent.Metadata, "estimated_final_public_offer_pct") <= 0 {
+			t.Fatalf("expected issuance final public pct metadata, got %+v", intent.Metadata)
+		}
 	}
 }
 
@@ -313,7 +355,7 @@ func TestRidgeModelAllocatesCashByExpectedReturn(t *testing.T) {
 	params.Config.TailRiskPenalty = 0
 	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
 	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
-	params.Config.ReturnCoefficients[9] = 1
+	params.Config.ReturnCoefficients[mustFeatureIndex(t, ridgeV1ReturnFeatureNames, "sponsor_score")] = 1
 	lowCandidate := rankedAllocationCandidate("low", 50)
 	lowCandidate.SponsorScore = 0.10
 	highCandidate := rankedAllocationCandidate("high", 50)
@@ -356,7 +398,7 @@ func TestRidgeModelOptimizesPublishedLotTiersWithinCashBudget(t *testing.T) {
 	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
 	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
 	params.Config.ReturnCoefficients[0] = 0.12
-	params.Config.ReturnCoefficients[9] = 0.08
+	params.Config.ReturnCoefficients[mustFeatureIndex(t, ridgeV1ReturnFeatureNames, "sponsor_score")] = 0.08
 
 	output := Step(Input{
 		NowMS:            1_700_000_000_000,
@@ -621,7 +663,7 @@ func TestOptimizerLadderSkipReasonsAndBudget(t *testing.T) {
 	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
 	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
 	params.Config.ReturnCoefficients[0] = 0.12
-	params.Config.ReturnCoefficients[9] = 0.08
+	params.Config.ReturnCoefficients[mustFeatureIndex(t, ridgeV1ReturnFeatureNames, "sponsor_score")] = 0.08
 
 	output := Step(Input{
 		NowMS:            1_700_000_000_000,
@@ -726,6 +768,60 @@ func optimizerTierCandidate(code string, sponsorScore float64, tiers []int) Cand
 	}
 }
 
+func TestNormalizeApplicationLotTiersRemovesSyntheticHalfThousandBSteps(t *testing.T) {
+	tiers := NormalizeApplicationLotTiersWithSource([]int{4000, 3500, 3000, 2500, 2000, 1500, 1000, 500, 1000, 0, -1}, ApplicationLotTiersSourceDerivedPublicOfferCap)
+	expected := []int{500, 1000, 2000, 3000, 4000}
+	if !reflect.DeepEqual(tiers, expected) {
+		t.Fatalf("expected normalized tiers %+v, got %+v", expected, tiers)
+	}
+
+	official := NormalizeApplicationLotTiersWithSource([]int{4000, 3500, 3000, 2500, 2000, 1500, 1000}, ApplicationLotTiersSourceHKEXProspectus)
+	officialExpected := []int{1000, 1500, 2000, 2500, 3000, 3500, 4000}
+	if !reflect.DeepEqual(official, officialExpected) {
+		t.Fatalf("expected HKEX prospectus tiers to preserve published half-thousand steps %+v, got %+v", officialExpected, official)
+	}
+
+	params := DefaultParams()
+	params.Config.MinApplicationLots = 1
+	derivedCandidate := optimizerTierCandidate("tier", 0.80, []int{1000, 1500, 2000, 2500, 3000, 3500, 4000})
+	derivedCandidate.ApplicationLotTiersSource = ApplicationLotTiersSourceDerivedPublicOfferCap
+	options := optimizerLotOptions(derivedCandidate, 900_000, params.Config)
+	for _, synthetic := range []int{1500, 2500, 3500} {
+		if containsInt(options, synthetic) {
+			t.Fatalf("optimizer options must skip synthetic half-thousand B tier %d, got %+v", synthetic, options)
+		}
+	}
+
+	officialCandidate := optimizerTierCandidate("tier", 0.80, []int{1000, 1500, 2000, 2500, 3000, 3500, 4000})
+	officialCandidate.ApplicationLotTiersSource = ApplicationLotTiersSourceHKEXProspectus
+	officialOptions := optimizerLotOptions(officialCandidate, 900_000, params.Config)
+	for _, published := range []int{1500, 2500, 3500} {
+		if !containsInt(officialOptions, published) {
+			t.Fatalf("optimizer options must keep published HKEX tier %d, got %+v", published, officialOptions)
+		}
+	}
+}
+
+func TestMaxApplicationLotsRespectsTopHeadCap(t *testing.T) {
+	params := DefaultParams()
+	params.Config.MinApplicationLots = 1
+	candidate := CandidateSnapshot{
+		StockCode:      "top",
+		OfferPriceHKD:  50,
+		BoardLotSize:   100,
+		OfferSizeHKD:   1_000_000_000,
+		PublicOfferPct: 0.10,
+	}
+	maxLots := maxApplicationLotsForCash(candidate, 1_000_000_000, params.Config)
+	if maxLots != 10_000 {
+		t.Fatalf("expected top-head cap to limit max lots to 10,000, got %d", maxLots)
+	}
+	applicationAmount := applicationAmountFromCashReserveHKD(candidate, 1_000_000_000, params.Config)
+	if applicationAmount != 50_000_000 {
+		t.Fatalf("expected top-head amount to limit generated application to 50m, got %.2f", applicationAmount)
+	}
+}
+
 func negativeOptimizerTierCandidate(code string, tiers []int) CandidateSnapshot {
 	candidate := optimizerTierCandidate(code, 0.10, tiers)
 	candidate.RecentIPOAvgReturn = -0.30
@@ -745,4 +841,39 @@ func hasNegativeEVLadderReason(params Params) bool {
 		}
 	}
 	return false
+}
+
+func containsInt(values []int, target int) bool {
+	for _, value := range values {
+		if value == target {
+			return true
+		}
+	}
+	return false
+}
+
+func mustFeatureIndex(t *testing.T, names []string, target string) int {
+	t.Helper()
+	for i, name := range names {
+		if name == target {
+			return i
+		}
+	}
+	t.Fatalf("feature %q not found in %+v", target, names)
+	return 0
+}
+
+func metadataFloatForTest(metadata map[string]any, key string) float64 {
+	value, ok := metadata[key]
+	if !ok {
+		return 0
+	}
+	switch typed := value.(type) {
+	case float64:
+		return typed
+	case int:
+		return float64(typed)
+	default:
+		return 0
+	}
 }

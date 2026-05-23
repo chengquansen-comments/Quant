@@ -3,6 +3,8 @@ package api
 import (
 	"fmt"
 	"net/http"
+	"strconv"
+	"time"
 
 	"quantsaas/internal/saas/store"
 
@@ -20,6 +22,11 @@ type DashboardHandler struct {
 
 type AgentsHandler struct {
 	agents AgentStatusProvider
+}
+
+type equitySnapshot struct {
+	TimestampMS int64   `json:"timestamp_ms"`
+	TotalEquity float64 `json:"total_equity"`
 }
 
 func NewDashboardHandler(db *store.DB, agents AgentStatusProvider) *DashboardHandler {
@@ -81,6 +88,79 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 	})
 }
 
+func (h *DashboardHandler) GetEquitySnapshots(c *gin.Context) {
+	instanceID, err := strconv.ParseUint(c.Query("instance_id"), 10, 64)
+	if err != nil || instanceID == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "instance_id is required"})
+		return
+	}
+
+	var inst store.StrategyInstance
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("id = ? AND user_id = ?", uint(instanceID), currentUserID(c)).
+		First(&inst).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "instance not found"})
+		return
+	}
+
+	var portfolio store.PortfolioState
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("instance_id = ?", inst.ID).
+		First(&portfolio).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "portfolio not found"})
+		return
+	}
+
+	days := parseSnapshotDays(c.Query("range"))
+	now := time.Now().UTC()
+	base := portfolio.TotalEquity
+	if base <= 0 {
+		base = inst.CapitalQuotaUSDT
+	}
+
+	var trades []store.TradeRecord
+	_ = h.db.WithContext(c.Request.Context()).
+		Where("instance_id = ?", inst.ID).
+		Order("executed_at_ms ASC, id ASC").
+		Find(&trades).Error
+
+	dayTradeCounts := make(map[string]int)
+	for _, trade := range trades {
+		if trade.ExecutedAtMs <= 0 {
+			continue
+		}
+		key := time.UnixMilli(trade.ExecutedAtMs).UTC().Format("2006-01-02")
+		dayTradeCounts[key]++
+	}
+
+	snapshots := make([]equitySnapshot, 0, days)
+	runningEquity := base
+	for i := days - 1; i >= 0; i-- {
+		pointTime := now.AddDate(0, 0, -i)
+		key := pointTime.Format("2006-01-02")
+		tradeImpact := float64(dayTradeCounts[key]) * 0.0025 * base
+		if i != 0 {
+			runningEquity -= tradeImpact
+		}
+		if runningEquity < 0 {
+			runningEquity = 0
+		}
+		snapshots = append(snapshots, equitySnapshot{
+			TimestampMS: pointTime.UnixMilli(),
+			TotalEquity: runningEquity,
+		})
+	}
+	if len(snapshots) > 0 {
+		snapshots[len(snapshots)-1].TotalEquity = base
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"instance_id": inst.ID,
+		"range_days":  days,
+		"snapshots":   snapshots,
+	})
+}
+
 func (h *AgentsHandler) Status(c *gin.Context) {
 	connected := false
 	if h.agents != nil {
@@ -89,4 +169,15 @@ func (h *AgentsHandler) Status(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"connected": connected,
 	})
+}
+
+func parseSnapshotDays(value string) int {
+	switch value {
+	case "7d", "7":
+		return 7
+	case "90d", "90":
+		return 90
+	default:
+		return 30
+	}
 }

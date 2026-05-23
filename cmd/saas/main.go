@@ -19,7 +19,9 @@ import (
 	"quantsaas/internal/saas/instance"
 	"quantsaas/internal/saas/store"
 	saasws "quantsaas/internal/saas/ws"
+	"quantsaas/internal/strategies/hkipo"
 	"quantsaas/internal/strategies/sigbalance"
+	"quantsaas/internal/strategy"
 
 	"go.uber.org/zap"
 	"gorm.io/gorm"
@@ -71,6 +73,7 @@ func main() {
 		InstanceManager: manager,
 		EpochService:    epochService,
 		WebSocketHub:    hub,
+		FrontendDist:    "web-frontend/dist",
 	})
 
 	scheduler := cron.NewScheduler(manager, logger)
@@ -119,16 +122,28 @@ func main() {
 }
 
 func ensureStrategyTemplate(db *store.DB) error {
-	manifestBytes, err := json.Marshal(sigbalance.Manifest)
+	for _, manifest := range []strategy.Manifest{
+		sigbalance.Manifest,
+		hkipo.Manifest,
+	} {
+		if err := ensureOneStrategyTemplate(db, manifest); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func ensureOneStrategyTemplate(db *store.DB, manifest strategy.Manifest) error {
+	manifestBytes, err := json.Marshal(manifest)
 	if err != nil {
 		return fmt.Errorf("marshal strategy manifest: %w", err)
 	}
 
 	template := store.StrategyTemplate{
-		StrategyID: sigbalance.Manifest.StrategyID,
-		Name:       sigbalance.Manifest.Name,
-		Version:    sigbalance.Manifest.Version,
-		IsSpot:     sigbalance.Manifest.IsSpot,
+		StrategyID: manifest.StrategyID,
+		Name:       manifest.Name,
+		Version:    manifest.Version,
+		IsSpot:     manifest.IsSpot,
 		Manifest:   manifestBytes,
 	}
 

@@ -23,6 +23,7 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 	router := newHKIPOResearchTestRouter(t)
 	candidate := attractiveResearchCandidate("9999")
 	candidate.ApplicationLotTiers = []int{20, 10, 5, 1}
+	candidate.ApplicationLotTiersSource = hkipo.ApplicationLotTiersSourceHKEXProspectus
 	payload := upsertHKIPOEventsRequest{
 		Events: []hkipoEventPayload{{
 			DecisionMS:           testMS(2024, time.January, 8),
@@ -34,7 +35,7 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 			ActualAllocationRate: 0.40,
 			ActualExitReturnPct:  0.25,
 			ActualWeek1ReturnPct: 0.18,
-			ActualCostPct:        0.002,
+			ActualCostPct:        0,
 		}},
 	}
 
@@ -71,6 +72,9 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 	if len(listPayload.Events[0].Candidate.ApplicationLotTiers) != 4 {
 		t.Fatalf("expected application lot tiers to round trip, got %+v", listPayload.Events[0].Candidate.ApplicationLotTiers)
 	}
+	if listPayload.Events[0].Candidate.ApplicationLotTiersSource != hkipo.ApplicationLotTiersSourceHKEXProspectus {
+		t.Fatalf("expected application lot tiers source to round trip, got %q", listPayload.Events[0].Candidate.ApplicationLotTiersSource)
+	}
 	if listPayload.Events[0].ActualWeek1ReturnPct != 0.18 {
 		t.Fatalf("unexpected week-1 return %.4f", listPayload.Events[0].ActualWeek1ReturnPct)
 	}
@@ -104,6 +108,20 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 		t.Fatalf("expected tier-aware prediction, got %+v", predictionPayload.Predictions[0])
 	}
 
+	financingPredictionResp := performJSON(router, http.MethodGet, "/predictions?financing_leverage=10", nil)
+	if financingPredictionResp.Code != http.StatusOK {
+		t.Fatalf("expected status 200, got %d body=%s", financingPredictionResp.Code, financingPredictionResp.Body.String())
+	}
+	var financingPredictionPayload struct {
+		Predictions []hkipoPredictionView `json:"predictions"`
+	}
+	if err := json.Unmarshal(financingPredictionResp.Body.Bytes(), &financingPredictionPayload); err != nil {
+		t.Fatalf("decode financing prediction response: %v", err)
+	}
+	if len(financingPredictionPayload.Predictions) != 1 || financingPredictionPayload.Predictions[0].ExecutionMode != hkipo.ExecutionModeFinancing {
+		t.Fatalf("expected financing prediction when leverage is supplied, got %+v", financingPredictionPayload.Predictions)
+	}
+
 	backtestResp := performJSON(router, http.MethodPost, "/backtests", hkipoBacktestRequest{
 		StartingCashHKD: 200_000,
 	})
@@ -119,6 +137,21 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 	}
 	if metrics.FinalCashHKD <= metrics.StartingCashHKD {
 		t.Fatalf("expected profitable final cash, got %+v", metrics)
+	}
+
+	financingBacktestResp := performJSON(router, http.MethodPost, "/backtests", hkipoBacktestRequest{
+		StartingCashHKD:   200_000,
+		FinancingLeverage: 10,
+	})
+	if financingBacktestResp.Code != http.StatusOK {
+		t.Fatalf("expected status 200, got %d body=%s", financingBacktestResp.Code, financingBacktestResp.Body.String())
+	}
+	var financingMetrics backtest.HKIPOMetrics
+	if err := json.Unmarshal(financingBacktestResp.Body.Bytes(), &financingMetrics); err != nil {
+		t.Fatalf("decode financing backtest response: %v", err)
+	}
+	if len(financingMetrics.Trades) != 1 || financingMetrics.Trades[0].ExecutionMode != hkipo.ExecutionModeFinancing {
+		t.Fatalf("expected financing backtest when leverage is supplied, got %+v", financingMetrics.Trades)
 	}
 }
 
@@ -161,8 +194,11 @@ func TestHKIPOResearchHandlerCalibratePersistsChampion(t *testing.T) {
 	if payload.ParamPack.Config.ModelKind != hkipo.ModelKindRidgeV1 || len(payload.ParamPack.Config.ReturnCoefficients) == 0 {
 		t.Fatalf("expected ridge-v1 model params, got %+v", payload.ParamPack.Config)
 	}
-	if payload.ParamPack.Config.FeatureDefaults["public_subscription_multiple"] <= 0 || payload.ParamPack.Config.FeatureDefaults["one_lot_success_rate"] <= 0 {
-		t.Fatalf("expected calibration to persist live feature defaults, got %+v", payload.ParamPack.Config.FeatureDefaults)
+	if payload.ParamPack.Config.FeatureDefaults["public_subscription_multiple"] <= 0 {
+		t.Fatalf("expected calibration to persist live demand defaults, got %+v", payload.ParamPack.Config.FeatureDefaults)
+	}
+	if _, ok := payload.ParamPack.Config.FeatureDefaults["one_lot_success_rate"]; ok {
+		t.Fatalf("clean calibration must not persist post-allocation one-lot defaults, got %+v", payload.ParamPack.Config.FeatureDefaults)
 	}
 
 	calibrationResp := performJSON(router, http.MethodGet, "/calibration", nil)
@@ -337,14 +373,44 @@ func TestHKIPOResearchLiveComparisonUsesAllocationLadderFile(t *testing.T) {
 	if comparison.CalibrationCoverageSummary.TotalLadderRows != 2 {
 		t.Fatalf("expected coverage to see two ladder rows, got %+v", comparison.CalibrationCoverageSummary)
 	}
-	if comparison.CalibrationCoverageSummary.UsableLadderSamples != 1 {
-		t.Fatalf("expected future ladder sample to be filtered, got %+v", comparison.CalibrationCoverageSummary)
+	if comparison.CalibrationCoverageSummary.UsableLadderSamples != 0 {
+		t.Fatalf("expected post-decision ladder samples to be excluded from prediction calibration, got %+v", comparison.CalibrationCoverageSummary)
 	}
 	if len(comparison.Plans) == 0 || len(comparison.Plans[0].Legs) == 0 {
 		t.Fatalf("expected live plan leg, got %+v", comparison.Plans)
 	}
-	if comparison.Plans[0].Legs[0].AllocationSource != hkipo.AllocationSourceCalibratedLadder {
-		t.Fatalf("expected ladder calibrated source, got %+v", comparison.Plans[0].Legs[0])
+	if comparison.Plans[0].Legs[0].AllocationSource == hkipo.AllocationSourceCalibratedLadder {
+		t.Fatalf("expected live prediction to avoid post-decision ladder calibration, got %+v", comparison.Plans[0].Legs[0])
+	}
+}
+
+func TestRowsToBatchesInjectsOfficialApplicationTiersForBacktestDecision(t *testing.T) {
+	rows := []store.HKIPOEvent{{
+		DecisionMS:                 testMS(2025, time.June, 1),
+		StockCode:                  "09999",
+		Stage:                      hkipo.StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		PublicSubscriptionMultiple: 100,
+		OneLotSuccessRate:          0.50,
+		ActualExitReturnPct:        0.20,
+	}}
+	batches := rowsToBatchesWithActualAllocationRates(rows, map[string]map[int]float64{
+		"09999": map[int]float64{10: 0.20, 20: 0.15},
+	})
+
+	if len(batches) != 1 || len(batches[0].Events) != 1 {
+		t.Fatalf("expected one backtest event, got %+v", batches)
+	}
+	candidate := batches[0].Events[0].Candidate
+	if candidate.OneLotSuccessRate != 0 {
+		t.Fatalf("decision candidate must not expose post-allocation one-lot rate, got %+v", candidate)
+	}
+	if candidate.ApplicationLotTiersSource != hkipo.ApplicationLotTiersSourceHKEXProspectus {
+		t.Fatalf("expected official public application tier source, got %+v", candidate)
+	}
+	if len(candidate.ApplicationLotTiers) != 2 || candidate.ApplicationLotTiers[0] != 10 || candidate.ApplicationLotTiers[1] != 20 {
+		t.Fatalf("expected official application tiers to drive backtest decisions, got %+v", candidate.ApplicationLotTiers)
 	}
 }
 

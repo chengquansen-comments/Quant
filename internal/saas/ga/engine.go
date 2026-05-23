@@ -131,17 +131,7 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 	}
 
 	for generation := 1; generation < cfg.MaxGenerations; generation++ {
-		nextPopulation := make([]Gene, 0, cfg.PopSize)
-		eliteCount := minInt(e.EliteCount, len(population))
-		nextPopulation = append(nextPopulation, population[:eliteCount]...)
-
-		for len(nextPopulation) < cfg.PopSize {
-			parentA := e.tournamentSelect(population, fitnesses, rng)
-			parentB := e.tournamentSelect(population, fitnesses, rng)
-			child := e.evolvable.Crossover(parentA, parentB, rng)
-			child = e.evolvable.Mutate(child, mutProb, mutScale, rng)
-			nextPopulation = append(nextPopulation, child)
-		}
+		nextPopulation := e.buildNextPopulation(population, fitnesses, cfg.PopSize, mutProb, mutScale, rng)
 
 		fitnesses, err = e.evaluatePopulation(ctx, nextPopulation, plan)
 		if err != nil {
@@ -303,6 +293,22 @@ func (e *EvolutionEngine) tournamentSelect(population []Gene, fitnesses []Fitnes
 		return population[0]
 	}
 	return population[bestIdx]
+}
+
+func (e *EvolutionEngine) buildNextPopulation(population []Gene, fitnesses []FitnessResult, popSize int, mutProb, mutScale float64, rng *rand.Rand) []Gene {
+	nextPopulation := make([]Gene, 0, popSize)
+	eliteCount := minInt(e.EliteCount, len(population))
+	nextPopulation = append(nextPopulation, population[:eliteCount]...)
+
+	for len(nextPopulation) < popSize {
+		parentA := e.tournamentSelect(population, fitnesses, rng)
+		parentB := e.tournamentSelect(population, fitnesses, rng)
+		child := e.evolvable.Crossover(parentA, parentB, rng)
+		child = e.evolvable.Mutate(child, mutProb, mutScale, rng)
+		nextPopulation = append(nextPopulation, child)
+	}
+
+	return nextPopulation
 }
 
 func (e *EvolutionEngine) buildPlan(ctx context.Context, cfg EpochConfig) (EvaluablePlan, error) {

@@ -12,16 +12,38 @@ func TestAllocationCalibrationDemandBuckets(t *testing.T) {
 		multiple float64
 		want     string
 	}{
-		{multiple: 10, want: AllocationDemandLow},
-		{multiple: 30, want: AllocationDemandMid},
-		{multiple: 70, want: AllocationDemandHigh},
-		{multiple: 200, want: AllocationDemandExtreme},
+		{multiple: 139.9, want: AllocationDemandLow},
+		{multiple: 140, want: AllocationDemandMid},
+		{multiple: 749.9, want: AllocationDemandMid},
+		{multiple: 750, want: AllocationDemandHigh},
+		{multiple: 2799.9, want: AllocationDemandHigh},
+		{multiple: 2800, want: AllocationDemandExtreme},
 	}
 	for _, tc := range cases {
 		got := AllocationCalibrationBucketFor(tc.multiple, 100_000)
 		if got.DemandBucket != tc.want {
 			t.Fatalf("multiple %.0f expected %s, got %+v", tc.multiple, tc.want, got)
 		}
+	}
+}
+
+func TestAllocationCalibrationBucketIncludesPool(t *testing.T) {
+	aBucket := AllocationCalibrationBucketForPool(3000, 4_900_000, allocationApplicationGroupA)
+	bBucket := AllocationCalibrationBucketForPool(3000, 5_100_000, allocationApplicationGroupB)
+	if aBucket.Key == bBucket.Key {
+		t.Fatalf("expected Pool A tail and Pool B head to use separate buckets, got %s", aBucket.Key)
+	}
+	if !strings.HasSuffix(aBucket.Key, ":"+allocationApplicationGroupA) || !strings.Contains(bBucket.Key, ":"+allocationApplicationGroupB+":") {
+		t.Fatalf("expected bucket keys to include allocation pool, got %+v %+v", aBucket, bBucket)
+	}
+}
+
+func TestAllocationCalibrationBucketIncludesBPosition(t *testing.T) {
+	head := AllocationCalibrationBucketForPoolPosition(3000, 5_100_000, allocationApplicationGroupB, AllocationBPositionHead)
+	mid := AllocationCalibrationBucketForPoolPosition(3000, 5_100_000, allocationApplicationGroupB, AllocationBPositionMid)
+	top := AllocationCalibrationBucketForPoolPosition(3000, 5_100_000, allocationApplicationGroupB, AllocationBPositionTop)
+	if head.Key == mid.Key || mid.Key == top.Key || head.Key == top.Key {
+		t.Fatalf("expected B head/mid/top to use separate buckets, got %s %s %s", head.Key, mid.Key, top.Key)
 	}
 }
 
@@ -36,7 +58,7 @@ func TestAllocationApplicationGroupBoundary(t *testing.T) {
 
 func TestEffectiveBHeadUsesValidLadderOnly(t *testing.T) {
 	tiers := []int{1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000, 2000}
-	got := effectiveBHeadLots(tiers, 50, 100)
+	got := effectiveBHeadLots(tiers, ApplicationLotTiersSourceHKEXProspectus, 50, 100)
 	if got != 2000 {
 		t.Fatalf("expected effective B head from valid ladder to be 2000, got %d", got)
 	}
@@ -153,10 +175,13 @@ func TestCalibrationFinalRateFormulaAndBounds(t *testing.T) {
 		t.Fatalf("expected clipped high rate, got %+v", highResult)
 	}
 
-	low := allocationCalibrationFixtureInput(12, 0.000001)
-	lowResult := CalibrateAllocationRate(low, 0.001)
-	if lowResult.FinalRate < 0.001 {
+	low := allocationCalibrationFixtureInput(12, allocationRateFloor/10)
+	lowResult := CalibrateAllocationRate(low, allocationRateFloor/10)
+	if lowResult.FinalRate < allocationRateFloor {
 		t.Fatalf("expected clipped low rate, got %+v", lowResult)
+	}
+	if math.Abs(lowResult.FinalRate-allocationRateFloor) > 1e-12 {
+		t.Fatalf("expected low rate floor %.9f, got %+v", allocationRateFloor, lowResult)
 	}
 }
 
@@ -222,6 +247,174 @@ func TestEstimateAllocationUsesHistoryCalibration(t *testing.T) {
 	}
 }
 
+func TestAllocationCalibrationWeightsLadderSamplesBySimilarity(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "near",
+				PublicSubscriptionMultiple: 200,
+				AppliedLots:                600,
+				AppliedAmountHKD:           600_000,
+				ActualAllocationRate:       0.010,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+			{
+				StockCode:                  "far",
+				PublicSubscriptionMultiple: 200,
+				AppliedLots:                1900,
+				AppliedAmountHKD:           1_900_000,
+				ActualAllocationRate:       0.090,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	simpleAverage := 0.050
+	if result.AllocationSource != AllocationSourceCalibratedLadder {
+		t.Fatalf("expected ladder calibration, got %+v", result)
+	}
+	if result.EmpiricalAllocationRate >= simpleAverage {
+		t.Fatalf("expected similar application amount to pull empirical rate below simple average %.6f, got %+v", simpleAverage, result)
+	}
+	if math.Abs(result.EmpiricalAllocationRate-0.010) >= math.Abs(result.EmpiricalAllocationRate-0.090) {
+		t.Fatalf("expected empirical rate %.6f to be closer to near sample than far sample", result.EmpiricalAllocationRate)
+	}
+	if !strings.Contains(result.AllocationReason, "weighted_empirical=true") {
+		t.Fatalf("expected weighted empirical reason, got %s", result.AllocationReason)
+	}
+}
+
+func TestAllocationCalibrationWeightsByFinalPublicPct(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		ClawbackRatio:              3.5,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "same-final-pct",
+				PublicSubscriptionMultiple: 200,
+				PublicOfferRatio:           0.10,
+				ClawbackRatio:              3.5,
+				AppliedLots:                600,
+				AppliedAmountHKD:           600_000,
+				ActualAllocationRate:       0.010,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+			{
+				StockCode:                  "different-final-pct",
+				PublicSubscriptionMultiple: 200,
+				PublicOfferRatio:           0.10,
+				ClawbackRatio:              1.0,
+				AppliedLots:                600,
+				AppliedAmountHKD:           600_000,
+				ActualAllocationRate:       0.090,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceCalibratedLadder {
+		t.Fatalf("expected ladder calibration, got %+v", result)
+	}
+	if result.EmpiricalAllocationRate >= 0.050 {
+		t.Fatalf("expected same final public pct sample to pull empirical rate below simple average, got %+v", result)
+	}
+}
+
+func TestAllocationCalibrationDoesNotMixPoolATailAndPoolBHead(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                5100,
+		AppliedAmountHKD:           5_100_000,
+		ApplicationLotTiers:        []int{1, 1000, 4900, 5100, 8000},
+		ApplicationLotTiersSource:  ApplicationLotTiersSourceHKEXProspectus,
+		PublicSubscriptionMultiple: 3000,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "pool-a-tail",
+				PublicSubscriptionMultiple: 3000,
+				AllocationPool:             allocationApplicationGroupA,
+				AppliedLots:                4900,
+				AppliedAmountHKD:           4_900_000,
+				ActualAllocationRate:       0.090,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+			{
+				StockCode:                  "pool-b-head",
+				PublicSubscriptionMultiple: 3000,
+				AllocationPool:             allocationApplicationGroupB,
+				BPosition:                  AllocationBPositionHead,
+				AppliedLots:                5100,
+				AppliedAmountHKD:           5_100_000,
+				ActualAllocationRate:       0.010,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.CalibrationSampleCount != 1 {
+		t.Fatalf("expected only Pool B sample to match B application, got %+v", result)
+	}
+	if result.EmpiricalAllocationRate != 0.010 {
+		t.Fatalf("expected Pool B empirical rate only, got %+v", result)
+	}
+}
+
+func TestAllocationCalibrationDoesNotMixBHeadAndBTop(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                5100,
+		AppliedAmountHKD:           5_100_000,
+		ApplicationLotTiers:        []int{1, 1000, 5000, 5100, 8000},
+		ApplicationLotTiersSource:  ApplicationLotTiersSourceHKEXProspectus,
+		PublicSubscriptionMultiple: 3000,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "b-head",
+				PublicSubscriptionMultiple: 3000,
+				AllocationPool:             allocationApplicationGroupB,
+				BPosition:                  AllocationBPositionHead,
+				AppliedLots:                5100,
+				AppliedAmountHKD:           5_100_000,
+				ActualAllocationRate:       0.010,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+			{
+				StockCode:                  "b-top",
+				PublicSubscriptionMultiple: 3000,
+				AllocationPool:             allocationApplicationGroupB,
+				BPosition:                  AllocationBPositionTop,
+				AppliedLots:                8000,
+				AppliedAmountHKD:           8_000_000,
+				ActualAllocationRate:       0.090,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.CalibrationSampleCount != 1 || result.EmpiricalAllocationRate != 0.010 {
+		t.Fatalf("expected only B-head sample to match B-head application, got %+v", result)
+	}
+}
+
 func TestAllocationReasonContainsStandardFields(t *testing.T) {
 	result := EstimateAllocation(AllocationInput{
 		StockCode:                  "9999",
@@ -230,7 +423,7 @@ func TestAllocationReasonContainsStandardFields(t *testing.T) {
 		AppliedLots:                2000,
 		AppliedAmountHKD:           10_000_000,
 		ApplicationLotTiers:        []int{1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000, 2000},
-		PublicSubscriptionMultiple: 200,
+		PublicSubscriptionMultiple: 3000,
 		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
 		Mechanism:                  allocationMechanismA,
 	})
@@ -247,11 +440,13 @@ func TestAllocationReasonContainsStandardFields(t *testing.T) {
 		"application_amount_hkd=10000000.00",
 		"effective_b_head_lots=2000",
 		"effective_b_head_amount_hkd=10000000.00",
-		"bucket=extreme_demand:large_application",
+		"bucket=extreme_demand:large_application:B:b_head",
 		"sample_count=0",
 		"rule_rate=",
 		"empirical_rate=0.000000",
 		"final_rate=",
+		"one_lot_success_rate=",
+		"guaranteed_one_lot_lots=",
 	}
 	for _, token := range wantTokens {
 		if !strings.Contains(result.AllocationReason, token) {
@@ -290,6 +485,64 @@ func TestOneLotAnchorSamplesDoNotCalibrateMultiLotApplications(t *testing.T) {
 	}
 	if result.CalibrationSampleCount != 0 {
 		t.Fatalf("expected no calibration samples for multi-lot target, got %+v", result)
+	}
+}
+
+func TestOfficialOneLotLadderSampleDoesNotCalibrateMultiLotSmallApplication(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                100,
+		AppliedAmountHKD:           100_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "official-one-lot",
+				PublicSubscriptionMultiple: 200,
+				AppliedLots:                1,
+				AppliedAmountHKD:           1_000,
+				ActualAllocationRate:       0.08,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceRuleFallback {
+		t.Fatalf("expected official one-lot sample not to calibrate 100-lot small application, got %+v", result)
+	}
+	if result.CalibrationSampleCount != 0 {
+		t.Fatalf("expected no matching calibration samples, got %+v", result)
+	}
+}
+
+func TestOfficialOneLotLadderSampleCanCalibrateOneLotApplication(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                1,
+		AppliedAmountHKD:           1_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "official-one-lot",
+				PublicSubscriptionMultiple: 200,
+				AppliedLots:                1,
+				AppliedAmountHKD:           1_000,
+				ActualAllocationRate:       0.08,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceCalibratedOneLotAnchor {
+		t.Fatalf("expected official one-lot sample to be treated as one-lot anchor, got %+v", result)
+	}
+	if result.CalibrationSampleCount != 1 {
+		t.Fatalf("expected one matching one-lot sample, got %+v", result)
 	}
 }
 

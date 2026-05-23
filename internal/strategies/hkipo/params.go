@@ -1,0 +1,207 @@
+package hkipo
+
+import (
+	"encoding/json"
+	"reflect"
+)
+
+const strategyConfigKey = "hkipo_subscription_config"
+const (
+	ModelKindBaselineAll = "baseline_all"
+	ModelKindRidgeV1     = "ridge_v1"
+
+	ApplicationPolicyAll      = "all"
+	ApplicationPolicyEVFilter = "ev_filter"
+)
+
+type Params struct {
+	Config ModelConfig `json:"config"`
+}
+
+type ModelConfig struct {
+	ModelKind                  string             `json:"model_kind,omitempty"`
+	ApplicationPolicy          string             `json:"application_policy,omitempty"`
+	ExecutionMode              string             `json:"execution_mode,omitempty"`
+	MinExpectedNetPct          float64            `json:"min_expected_net_pct"`
+	MaxLossProbability         float64            `json:"max_loss_probability"`
+	MaxCashPctPerIPO           float64            `json:"max_cash_pct_per_ipo"`
+	MaxApplicationHKD          float64            `json:"max_application_hkd"`
+	MinApplicationLots         int                `json:"min_application_lots"`
+	MaxApplicationLots         int                `json:"max_application_lots"`
+	FinancingLeverage          float64            `json:"financing_leverage"`
+	FixedApplicationFee        float64            `json:"fixed_application_fee_hkd"`
+	TailRiskPenalty            float64            `json:"tail_risk_penalty"`
+	LiquidityPenaltyPct        float64            `json:"liquidity_penalty_pct"`
+	DefaultDaysLocked          int                `json:"default_days_locked"`
+	ReturnScalePct             float64            `json:"return_scale_pct"`
+	ReturnIntercept            float64            `json:"return_intercept"`
+	ReturnCalibrationIntercept float64            `json:"return_calibration_intercept,omitempty"`
+	ReturnCalibrationSlope     float64            `json:"return_calibration_slope,omitempty"`
+	ReturnResidualP05          float64            `json:"return_residual_p05,omitempty"`
+	ReturnResidualP50          float64            `json:"return_residual_p50,omitempty"`
+	ReturnResidualP95          float64            `json:"return_residual_p95,omitempty"`
+	DemandWeight               float64            `json:"demand_weight"`
+	QualityWeight              float64            `json:"quality_weight"`
+	MarketWeight               float64            `json:"market_weight"`
+	ValuationWeight            float64            `json:"valuation_weight"`
+	LossIntercept              float64            `json:"loss_intercept"`
+	LossReturnWeight           float64            `json:"loss_return_weight"`
+	LossBreakRateWeight        float64            `json:"loss_break_rate_weight"`
+	ReturnFeatureNames         []string           `json:"return_feature_names,omitempty"`
+	ReturnCoefficients         []float64          `json:"return_coefficients,omitempty"`
+	LossFeatureNames           []string           `json:"loss_feature_names,omitempty"`
+	LossCoefficients           []float64          `json:"loss_coefficients,omitempty"`
+	FeatureDefaults            map[string]float64 `json:"feature_defaults,omitempty"`
+}
+
+type paramPack struct {
+	Config         ModelConfig `json:"config"`
+	StrategyConfig ModelConfig `json:"hkipo_subscription_config"`
+}
+
+func DefaultParams() Params {
+	return Params{
+		Config: ModelConfig{
+			ModelKind:           ModelKindBaselineAll,
+			ApplicationPolicy:   ApplicationPolicyAll,
+			MinExpectedNetPct:   0.003,
+			MaxLossProbability:  0.42,
+			MaxCashPctPerIPO:    0.25,
+			MaxApplicationHKD:   0,
+			MinApplicationLots:  1,
+			MaxApplicationLots:  0,
+			FinancingLeverage:   10,
+			FixedApplicationFee: 100,
+			TailRiskPenalty:     0.35,
+			LiquidityPenaltyPct: 0,
+			DefaultDaysLocked:   7,
+			ReturnScalePct:      0.30,
+			ReturnIntercept:     0,
+			DemandWeight:        0.32,
+			QualityWeight:       0.28,
+			MarketWeight:        0.28,
+			ValuationWeight:     0.12,
+			LossIntercept:       0,
+			LossReturnWeight:    -1.35,
+			LossBreakRateWeight: 1.10,
+		},
+	}
+}
+
+func DecodeParams(raw []byte) (Params, error) {
+	params := DefaultParams()
+	if len(raw) == 0 {
+		return params, nil
+	}
+
+	var pack paramPack
+	if err := json.Unmarshal(raw, &pack); err != nil {
+		return params, err
+	}
+	if !modelConfigIsZero(pack.StrategyConfig) {
+		params.Config = clampConfig(pack.StrategyConfig)
+	} else if !modelConfigIsZero(pack.Config) {
+		params.Config = clampConfig(pack.Config)
+	}
+	return params, nil
+}
+
+func EncodeParams(params Params) ([]byte, error) {
+	return json.Marshal(paramPack{
+		StrategyConfig: clampConfig(params.Config),
+	})
+}
+
+func clampConfig(config ModelConfig) ModelConfig {
+	defaults := DefaultParams().Config
+	if config.ModelKind == "" {
+		config.ModelKind = defaults.ModelKind
+	}
+	switch config.ModelKind {
+	case ModelKindBaselineAll, ModelKindRidgeV1:
+	default:
+		config.ModelKind = defaults.ModelKind
+	}
+	if config.ApplicationPolicy == "" {
+		if config.ModelKind == ModelKindRidgeV1 {
+			config.ApplicationPolicy = ApplicationPolicyEVFilter
+		} else {
+			config.ApplicationPolicy = defaults.ApplicationPolicy
+		}
+	}
+	switch config.ApplicationPolicy {
+	case ApplicationPolicyAll, ApplicationPolicyEVFilter:
+	default:
+		config.ApplicationPolicy = defaults.ApplicationPolicy
+	}
+	switch config.ExecutionMode {
+	case "", ExecutionModeCash, ExecutionModeFinancing:
+	default:
+		config.ExecutionMode = ""
+	}
+	if config.MinExpectedNetPct == 0 {
+		config.MinExpectedNetPct = defaults.MinExpectedNetPct
+	}
+	if config.MaxLossProbability <= 0 || config.MaxLossProbability > 1 {
+		config.MaxLossProbability = defaults.MaxLossProbability
+	}
+	if config.MaxCashPctPerIPO <= 0 || config.MaxCashPctPerIPO > 1 {
+		config.MaxCashPctPerIPO = defaults.MaxCashPctPerIPO
+	}
+	if config.MaxApplicationHKD < 0 {
+		config.MaxApplicationHKD = defaults.MaxApplicationHKD
+	}
+	if config.MinApplicationLots <= 0 {
+		config.MinApplicationLots = defaults.MinApplicationLots
+	}
+	if config.MaxApplicationLots < 0 {
+		config.MaxApplicationLots = defaults.MaxApplicationLots
+	}
+	if config.MaxApplicationLots > 0 && config.MaxApplicationLots < config.MinApplicationLots {
+		config.MaxApplicationLots = config.MinApplicationLots
+	}
+	if config.FinancingLeverage <= 0 {
+		config.FinancingLeverage = defaults.FinancingLeverage
+	}
+	if config.FixedApplicationFee < 0 {
+		config.FixedApplicationFee = defaults.FixedApplicationFee
+	}
+	if config.TailRiskPenalty < 0 {
+		config.TailRiskPenalty = defaults.TailRiskPenalty
+	}
+	if config.LiquidityPenaltyPct < 0 {
+		config.LiquidityPenaltyPct = defaults.LiquidityPenaltyPct
+	}
+	if config.DefaultDaysLocked <= 0 {
+		config.DefaultDaysLocked = defaults.DefaultDaysLocked
+	}
+	if config.ReturnScalePct <= 0 {
+		config.ReturnScalePct = defaults.ReturnScalePct
+	}
+	if config.DemandWeight == 0 && config.QualityWeight == 0 && config.MarketWeight == 0 && config.ValuationWeight == 0 {
+		config.DemandWeight = defaults.DemandWeight
+		config.QualityWeight = defaults.QualityWeight
+		config.MarketWeight = defaults.MarketWeight
+		config.ValuationWeight = defaults.ValuationWeight
+	}
+	if config.LossReturnWeight == 0 && config.LossBreakRateWeight == 0 {
+		config.LossReturnWeight = defaults.LossReturnWeight
+		config.LossBreakRateWeight = defaults.LossBreakRateWeight
+	}
+	if len(config.ReturnFeatureNames) != len(config.ReturnCoefficients) {
+		config.ReturnFeatureNames = nil
+		config.ReturnCoefficients = nil
+	}
+	if len(config.LossFeatureNames) != len(config.LossCoefficients) {
+		config.LossFeatureNames = nil
+		config.LossCoefficients = nil
+	}
+	if len(config.FeatureDefaults) == 0 {
+		config.FeatureDefaults = nil
+	}
+	return config
+}
+
+func modelConfigIsZero(config ModelConfig) bool {
+	return reflect.DeepEqual(config, ModelConfig{})
+}
