@@ -1043,8 +1043,10 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 			"execution_mode":                          breakdown.ExecutionMode,
 			"expected_cash_roi":                       breakdown.ExpectedCashROI,
 			"model_kind":                              config.ModelKind,
+			"return_model_kind":                       config.ModelKind,
 			"return_actual_model":                     returnPredictionSource(config),
 			"return_model_version":                    returnModelVersion(config),
+			"return_fallback_chain":                   returnFallbackChain(config),
 			"return_enabled_modules":                  returnEnabledModules(config),
 			"return_disabled_modules":                 returnDisabledModules(config),
 			"return_prior_model":                      returnPriorModel(config),
@@ -1311,6 +1313,20 @@ func returnFinalFallbackModel(config ModelConfig) string {
 		return "ridge_v1_affine_calibrated"
 	}
 	return "heuristic_rule_baseline"
+}
+
+func returnFallbackChain(config ModelConfig) []string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		chain := []string{"market_regime_alpha_production", "market_regime_prior_v2", returnFinalFallbackModel(config)}
+		if chain[len(chain)-1] != "heuristic_rule_baseline" {
+			chain = append(chain, "heuristic_rule_baseline")
+		}
+		return chain
+	}
+	if config.ModelKind == ModelKindRidgeV1 {
+		return []string{"ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
+	}
+	return []string{"heuristic_rule_baseline"}
 }
 
 func marketRegimeState(candidate CandidateSnapshot) string {

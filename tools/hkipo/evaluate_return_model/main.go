@@ -250,6 +250,7 @@ type returnModelReport struct {
 	ComboPromotionCandidate                 bool                    `json:"combo_promotion_candidate"`
 	ComboPromotionReason                    string                  `json:"combo_promotion_reason,omitempty"`
 	SelectedProductionReturnModel           string                  `json:"selected_production_return_model,omitempty"`
+	SelectedProductionModelKind             string                  `json:"selected_production_model_kind,omitempty"`
 	SelectedProductionRankModel             string                  `json:"selected_production_rank_model,omitempty"`
 	SelectedProductionGuardModel            string                  `json:"selected_production_guard_model,omitempty"`
 	SelectedProductionEnabledModules        []string                `json:"selected_production_enabled_modules,omitempty"`
@@ -258,6 +259,10 @@ type returnModelReport struct {
 	AlphaCandidateResults                   map[string]string       `json:"alpha_candidate_results,omitempty"`
 	ProductionGuardPass                     bool                    `json:"production_guard_pass"`
 	ProductionGuardReason                   string                  `json:"production_guard_reason,omitempty"`
+	ReturnProductionActivationReady         bool                    `json:"return_production_activation_ready"`
+	ReturnProductionModelKind               string                  `json:"return_production_model_kind,omitempty"`
+	ReturnProductionActivationReason        string                  `json:"return_production_activation_reason,omitempty"`
+	FallbackDistribution                    map[string]int          `json:"fallback_distribution,omitempty"`
 	ProductionVsCurrentMetrics              map[string]float64      `json:"production_vs_current_metrics,omitempty"`
 	ProductionVsPriorMetrics                map[string]float64      `json:"production_vs_prior_metrics,omitempty"`
 	RecommendedNextAction                   string                  `json:"recommended_next_action,omitempty"`
@@ -295,6 +300,8 @@ func main() {
 
 	fmt.Printf("mode=%s sample_count=%d leakage_guard_pass=%t promotion_candidate=%t promotion_reason=%s\n",
 		report.Mode, report.SampleCount, report.LeakageGuardPass, report.PromotionCandidate, report.PromotionReason)
+	fmt.Printf("selected_production_model_kind=%s activation_ready=%t activation_reason=%s\n",
+		report.SelectedProductionModelKind, report.ReturnProductionActivationReady, report.ReturnProductionActivationReason)
 	printMetrics("current", report.CurrentModelMetrics)
 	printMetrics("rule_baseline", report.RuleBaselineMetrics)
 	printMetrics("market_bucket", report.MarketBucketBaselineMetrics)
@@ -544,6 +551,8 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 	enabledModules, disabledModules := comboModules(alphaPass, batchPass, breakTailPass)
 	selectedReturnModel, selectedRankModel, selectedGuardModel, selectedMetrics := selectProductionReturnModel(currentMetrics, marketPriorV2Metrics, alphaMetrics, batchRankMetrics, breakTailMetrics, comboMetrics, comboPass, alphaPass, batchPass, breakTailPass)
 	productionGuardPass, productionGuardReason := productionGuard(currentMetrics, marketPriorV2Metrics, selectedMetrics, mode == "walk_forward")
+	activationReady := productionGuardPass && selectedReturnModel != ""
+	activationReason := returnProductionActivationReason(productionGuardPass, selectedReturnModel)
 
 	return returnModelReport{
 		Mode:                                    mode,
@@ -590,6 +599,7 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		ComboPromotionCandidate:                 comboPass,
 		ComboPromotionReason:                    comboReason,
 		SelectedProductionReturnModel:           selectedReturnModel,
+		SelectedProductionModelKind:             hkipo.ModelKindMarketRegimeAlphaReturn,
 		SelectedProductionRankModel:             selectedRankModel,
 		SelectedProductionGuardModel:            selectedGuardModel,
 		SelectedProductionEnabledModules:        productionEnabledModules(selectedReturnModel, selectedRankModel, selectedGuardModel),
@@ -598,6 +608,10 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		AlphaCandidateResults:                   alphaCandidateResults(moduleGuards),
 		ProductionGuardPass:                     productionGuardPass,
 		ProductionGuardReason:                   productionGuardReason,
+		ReturnProductionActivationReady:         activationReady,
+		ReturnProductionModelKind:               hkipo.ModelKindMarketRegimeAlphaReturn,
+		ReturnProductionActivationReason:        activationReason,
+		FallbackDistribution:                    aggregate[modelMarketPriorV2].FallbackReasons,
 		ProductionVsCurrentMetrics:              metricDeltaMap(currentMetrics, selectedMetrics),
 		ProductionVsPriorMetrics:                metricDeltaMap(marketPriorV2Metrics, selectedMetrics),
 		RecommendedNextAction:                   recommendedNextActionForProduction(selectedReturnModel, selectedRankModel, selectedGuardModel, productionGuardPass),
@@ -614,7 +628,9 @@ func trainCurrentParams(samples []hkipo.CalibrationSample) (hkipo.Params, string
 	if err != nil {
 		return hkipo.DefaultParams(), "calibration_failed"
 	}
-	return hkipo.Params{Config: result.Params.Config}, ""
+	params := hkipo.Params{Config: result.Params.Config}
+	params.Config.ModelKind = hkipo.ModelKindRidgeV1
+	return params, ""
 }
 
 func toCalibrationSamples(events []returnEvent) []hkipo.CalibrationSample {
@@ -1957,6 +1973,22 @@ func recommendedNextActionForProduction(returnModel, rankModel, guardModel strin
 	}
 }
 
+func returnProductionActivationReason(productionGuardPass bool, selectedReturnModel string) string {
+	if !productionGuardPass {
+		return "production_guard_failed"
+	}
+	switch selectedReturnModel {
+	case "market_regime_alpha_rank_tail_production":
+		return "market_regime_alpha_return_kind_enabled_with_combo_modules"
+	case "market_regime_prior_v2_plus_alpha":
+		return "market_regime_alpha_return_kind_enabled_with_alpha_overlay"
+	case "market_regime_prior_v2_production":
+		return "market_regime_alpha_return_kind_enabled_with_prior_v2_and_disabled_alpha_modules"
+	default:
+		return "market_regime_alpha_return_kind_enabled_with_guarded_fallback"
+	}
+}
+
 func averageTopKHitRate(batches []modelBatch) float64 {
 	var sum float64
 	var count int
@@ -2363,6 +2395,8 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- mode: %s\n", report.Mode))
 	b.WriteString(fmt.Sprintf("- sample_count: %d\n", report.SampleCount))
 	b.WriteString(fmt.Sprintf("- leakage_guard_pass: %t\n", report.LeakageGuardPass))
+	b.WriteString(fmt.Sprintf("- return_production_activation_ready: %t\n", report.ReturnProductionActivationReady))
+	b.WriteString(fmt.Sprintf("- selected_production_model_kind: %s\n", report.SelectedProductionModelKind))
 	b.WriteString(fmt.Sprintf("- promotion_candidate: %t\n", report.MarketBucketPromotionCandidate))
 	b.WriteString(fmt.Sprintf("- promotion_reason: %s\n\n", report.MarketBucketPromotionReason))
 
@@ -2467,10 +2501,17 @@ func renderMarkdown(report returnModelReport) string {
 
 	b.WriteString("## Selected Production Return Model\n\n")
 	b.WriteString(fmt.Sprintf("- selected_production_return_model: %s\n", report.SelectedProductionReturnModel))
+	b.WriteString(fmt.Sprintf("- selected_production_model_kind: %s\n", report.SelectedProductionModelKind))
 	b.WriteString(fmt.Sprintf("- selected_production_rank_model: %s\n", report.SelectedProductionRankModel))
 	b.WriteString(fmt.Sprintf("- selected_production_guard_model: %s\n", report.SelectedProductionGuardModel))
 	b.WriteString(fmt.Sprintf("- selected_production_enabled_modules: %s\n", strings.Join(report.SelectedProductionEnabledModules, ", ")))
 	b.WriteString(fmt.Sprintf("- selected_production_disabled_modules: %s\n", strings.Join(report.SelectedProductionDisabledModules, ", ")))
+	b.WriteString(fmt.Sprintf("- return_production_activation_ready: %t\n", report.ReturnProductionActivationReady))
+	b.WriteString(fmt.Sprintf("- return_production_model_kind: %s\n", report.ReturnProductionModelKind))
+	b.WriteString(fmt.Sprintf("- return_production_activation_reason: %s\n", report.ReturnProductionActivationReason))
+	for _, fallback := range sortedMapKeys(report.FallbackDistribution) {
+		b.WriteString(fmt.Sprintf("- fallback_distribution[%s]: %d\n", fallback, report.FallbackDistribution[fallback]))
+	}
 	b.WriteString(fmt.Sprintf("- production_guard_pass: %t\n", report.ProductionGuardPass))
 	b.WriteString(fmt.Sprintf("- production_guard_reason: %s\n\n", report.ProductionGuardReason))
 

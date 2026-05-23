@@ -173,7 +173,7 @@ func Calibrate(samples []CalibrationSample, options CalibrationOptions) (Calibra
 	}
 
 	config := defaultConfig
-	config.ModelKind = ModelKindRidgeV1
+	config.ModelKind = ModelKindMarketRegimeAlphaReturn
 	config.ApplicationPolicy = ApplicationPolicyEVFilter
 	config.ReturnScalePct = quant.ClipFloat64(maxAbs(targets)*1.15, 0.08, 1.20)
 	if config.ReturnScalePct <= 0 {
@@ -215,7 +215,7 @@ func Calibrate(samples []CalibrationSample, options CalibrationOptions) (Calibra
 	}
 
 	report := CalibrationReport{
-		ModelKind:                  ModelKindRidgeV1,
+		ModelKind:                  ModelKindMarketRegimeAlphaReturn,
 		SampleCount:                len(filtered),
 		TrainCount:                 trainCount,
 		TestCount:                  testCount,

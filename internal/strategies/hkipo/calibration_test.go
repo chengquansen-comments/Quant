@@ -66,6 +66,45 @@ func TestMarketRegimeAlphaProductionUsesPriorAndKeepsRidgeFallback(t *testing.T)
 	}
 }
 
+func TestMarketRegimeAlphaProductionFallsBackToHeuristicAndEmitsMetadata(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindMarketRegimeAlphaReturn
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+
+	candidate := CandidateSnapshot{
+		StockCode:                  "heuristic",
+		Stage:                      StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		PublicOfferPct:             0.10,
+		PublicSubscriptionMultiple: 120,
+		MarginSubscriptionMultiple: 90,
+		OfferSizeHKD:               300_000_000,
+	}
+	demand := demandScore(candidate)
+	quality := qualityScore(candidate)
+	market := marketScore(candidate)
+	valuation := valuationScore(candidate)
+	_, expectedHeuristic := heuristicReturnPrediction(candidate, params.Config, demand, quality, market, valuation)
+	returnScore, expectedReturnPct := expectedReturn(candidate, params.Config, demand, quality, market, valuation)
+	if math.Abs(expectedReturnPct-expectedHeuristic) > 1e-9 || math.Abs(returnScore-expectedHeuristic) > 1e-9 {
+		t.Fatalf("expected heuristic fallback when market prior and ridge are unavailable, got score %.4f return %.4f heuristic %.4f", returnScore, expectedReturnPct, expectedHeuristic)
+	}
+
+	breakdown := scoreCandidate(candidate, 1_000_000, params.Config)
+	intent := intentFromBreakdown(candidate, breakdown, params.Config)
+	if got := intent.Metadata["return_actual_model"]; got != "market_regime_alpha_production" {
+		t.Fatalf("expected return_actual_model metadata, got %v", got)
+	}
+	if got := intent.Metadata["return_model_version"]; got != "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING" {
+		t.Fatalf("expected return_model_version metadata, got %v", got)
+	}
+	chain, ok := intent.Metadata["return_fallback_chain"].([]string)
+	if !ok || len(chain) == 0 || chain[len(chain)-1] != "heuristic_rule_baseline" {
+		t.Fatalf("expected fallback chain ending in heuristic_rule_baseline, got %#v", intent.Metadata["return_fallback_chain"])
+	}
+}
+
 func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
 	samples := make([]CalibrationSample, 0, 48)
 	for i := 0; i < 48; i++ {
@@ -105,6 +144,9 @@ func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
 		t.Fatalf("calibrate: %v", err)
 	}
 	config := result.Params.Config
+	if config.ModelKind != ModelKindMarketRegimeAlphaReturn {
+		t.Fatalf("expected calibrated production return model kind, got %s", config.ModelKind)
+	}
 	if len(config.ReturnFeatureNames) != len(ridgeV1ReturnFeatureNames) {
 		t.Fatalf("expected expanded return features, got %d vs %d", len(config.ReturnFeatureNames), len(ridgeV1ReturnFeatureNames))
 	}

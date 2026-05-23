@@ -5,6 +5,8 @@
 - mode: walk_forward
 - sample_count: 144
 - leakage_guard_pass: true
+- return_production_activation_ready: true
+- selected_production_model_kind: market_regime_alpha_production
 - promotion_candidate: false
 - promotion_reason: market_bucket_challenger_not_better_than_baseline
 
@@ -18,9 +20,9 @@
 ## 当前涨幅预测入口
 
 - return_prediction_entrypoint: Step -> scoreCandidate -> expectedReturn
-- return_prediction_source: ridge_v1_affine_calibrated
-- return_prediction_features: intercept, public_subscription_log, recent_ipo_avg_return, recent_ipo_win_rate, recent_ipo_break_rate, recent_ipo_momentum, recent_ipo_return_volatility, recent_ipo_count_30d, sponsor_score, underwriter_score, market_cap_log, offer_to_market_cap, hsi_20d_log_return, hstech_20d_log_return, sector_20d_log_return, market_volatility_21d, days_locked, public_offer_pct, sponsor_history_avg_day1_return, sponsor_history_alpha, sponsor_history_win_rate, sponsor_history_break_rate, sponsor_history_sample_count, sponsor_history_decayed_count, sponsor_history_recent_count, sponsor_history_confidence, sponsor_syndicate_top_score, sponsor_syndicate_avg_score, sponsor_syndicate_count, demand_score, quality_score, market_score, valuation_score, public_subscription_log_sq, margin_subscription_log, hot_demand_x_recent_ipo_return, recent_ipo_risk_adjusted_return, same_batch_ipo_count, same_batch_total_offer_size_log, same_batch_offer_size_share, same_batch_public_subscription_rank_pct, same_batch_public_subscription_relative, same_batch_hot_ipo_count, same_batch_public_demand_log, same_batch_total_public_demand_log, estimated_final_public_offer_pct, estimated_final_public_offer_hkd_log, top_head_application_hkd_log, top_head_to_offer_size_pct, cornerstone_x_public_final_pct, old_share_x_public_final_pct
-- return_prediction_leakage_risk: live_features_only_but_training_must_use_walk_forward_for_sponsor_and_batch_history
+- return_prediction_source: market_regime_alpha_production
+- return_prediction_features: market_regime_prior_v2, recent_ipo_avg_return, recent_ipo_momentum, recent_ipo_break_rate, public_subscription_multiple, margin_subscription_multiple, offer_size_hkd, sponsor_history_alpha
+- return_prediction_leakage_risk: live_features_only_market_regime_prior_v2_with_ridge_or_heuristic_fallback
 - return_prediction_live_safe: true
 
 ## Market Bucket Walk-forward Safety
@@ -133,10 +135,15 @@
 ## Selected Production Return Model
 
 - selected_production_return_model: market_regime_prior_v2_production
+- selected_production_model_kind: market_regime_alpha_production
 - selected_production_rank_model: 
 - selected_production_guard_model: 
 - selected_production_enabled_modules: market_regime_prior_v2_production
 - selected_production_disabled_modules: alpha_overlay, batch_rank, break_tail
+- return_production_activation_ready: true
+- return_production_model_kind: market_regime_alpha_production
+- return_production_activation_reason: market_regime_alpha_return_kind_enabled_with_prior_v2_and_disabled_alpha_modules
+- fallback_distribution[heuristic_rule_baseline]: 1
 - production_guard_pass: true
 - production_guard_reason: production_guard_pass
 
