@@ -1,5 +1,7 @@
 # HKIPO Return Model Evaluation
 
+## Executive Summary
+
 - mode: walk_forward
 - sample_count: 144
 - leakage_guard_pass: true
@@ -39,8 +41,21 @@
 | heuristic_rule_baseline | 0.5146 | 0.8320 | 0.7778 | 0.7832 | 0.0000 | 0.0000 | 0.0355 | 0.4839 | 0.0000 |
 | market_bucket_baseline | 0.4683 | 0.6883 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
 | market_regime_prior_v2 | 0.4682 | 0.6883 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
+| alpha_overlay_challenger | 0.4675 | 0.6853 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
+| batch_rank_challenger | 0.4682 | 0.6883 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
+| break_tail_guard_challenger | 0.4817 | 0.6992 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
+| market_regime_alpha_rank_tail_challenger | 0.4675 | 0.6853 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
 | return_residual_challenger | 0.5002 | 0.8104 | 0.7778 | 0.7832 | 0.0000 | 0.0000 | 0.0401 | 0.4677 | 0.0000 |
 | market_bucket_challenger | 0.4684 | 0.7171 | 0.7986 | 0.8281 | 0.5625 | 0.3333 | 0.2028 | 0.5484 | 0.2903 |
+
+## Walk-forward Metrics
+
+- walk-forward mode is the promotion source of truth; ordinary mode is diagnostic only.
+- prior_top_k_ev_hit_rate: 0.6452
+- combo_top_k_ev_hit_rate: 0.6452
+- prior_ev_rank_correlation: 0.3935
+- combo_ev_rank_correlation: 0.3935
+
 
 ## Market Bucket Challenger
 
@@ -61,6 +76,45 @@
 - fallback_count: 1
 - prior_v2_fallback[heuristic_rule_baseline]: 1
 
+## Alpha Overlay Challenger
+
+- model: market_regime_prior_v2 + clipped weighted peer alpha
+- active_count: 123
+- fallback_count: 21
+- avg_peer_count: 81.22
+- avg_shrink: 0.8169
+- clip_count: 0
+- guard: pass:alpha_overlay_guard_pass
+
+## Batch Rank Challenger
+
+- model: same-batch EV rank adjustment only; return point forecast remains prior based
+- active_count: 90
+- fallback_count: 54
+- pairwise_accuracy: 0.6355
+- same_batch_best_pick_rate: 0.6129
+- same_batch_loss_avoidance: 0.8548
+- guard: fail:same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct
+
+## Break / Tail Guard
+
+- model: historical bucket break risk and top-tail adjustment, clipped to small return moves
+- break_risk_active_count: 99
+- fallback_count: 45
+- break_risk_score_avg: 0.2515
+- tail_upside_score_avg: 0.8954
+- break_recall: 0.4194
+- top_decile_capture: 0.0667
+- guard: fail:loss_avoidance_not_improved;mae_worse_than_prior_by_more_than_2pct
+
+## Combined Challenger
+
+- enabled_modules: market_regime_prior_v2, alpha_overlay
+- disabled_modules: batch_rank, break_tail
+- combo_promotion_candidate: false
+- combo_promotion_reason: combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior
+- recommended_next_action: keep_market_regime_prior_v2_as_candidate
+
 ## EV Ranking Diagnostics
 
 - current_ev_rank_correlation: 0.0281
@@ -71,10 +125,22 @@
 - market_bucket_top_k_lift: 6.25%
 - market_bucket_loss_avoidance_lift: 50.00%
 
+## Segment Stability
+
+- segment diagnostics are represented by bucket-level fallback and guard distributions in this v0.4 framework.
+- no stock_code or IPO-name special cases are used.
+
 ## Promotion Decision
 
 - market_bucket_promotion_candidate: false
 - market_bucket_promotion_reason: market_bucket_challenger_not_better_than_baseline
+- combo_promotion_candidate: false
+- combo_promotion_reason: combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior
+
+## Risks and Disabled Modules
+
+- disabled_modules: batch_rank, break_tail
+- disabled modules remain available for diagnostics but are not counted in guarded combo metrics.
 - top_bucket_samples:
   - hot:extreme:low:medium:unknown:unknown sample_count=25 median=1.0229 trimmed_mean=0.9300
   - hot:high:low:medium:unknown:unknown sample_count=22 median=0.8549 trimmed_mean=0.7455

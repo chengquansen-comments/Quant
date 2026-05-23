@@ -19,6 +19,10 @@ const (
 	modelRule            = "heuristic_rule_baseline"
 	modelMarket          = "market_bucket_baseline"
 	modelMarketPriorV2   = "market_regime_prior_v2"
+	modelAlphaOverlay    = "alpha_overlay_challenger"
+	modelBatchRank       = "batch_rank_challenger"
+	modelBreakTail       = "break_tail_guard_challenger"
+	modelCombo           = "market_regime_alpha_rank_tail_challenger"
 	modelChallenger      = "return_residual_challenger"
 	modelMarketChallenge = "market_bucket_challenger"
 )
@@ -76,6 +80,7 @@ type modelPrediction struct {
 	Model                   string
 	Source                  string
 	PredictedReturn         float64
+	PredictedEVHKD          float64
 	LossProbability         float64
 	Neighbors               int
 	WeightSum               float64
@@ -89,6 +94,12 @@ type modelPrediction struct {
 	BucketPositiveRate      float64
 	BucketLossRate          float64
 	BucketTopTailMean       float64
+	PeerCount               int
+	AlphaAdjustment         float64
+	AlphaClipped            bool
+	BreakRiskScore          float64
+	TailUpsideScore         float64
+	RankConfidence          float64
 }
 
 type modelRow struct {
@@ -121,6 +132,12 @@ type modelAggregate struct {
 	AvgShrink       float64
 	FallbackReasons map[string]int
 	LevelCounts     map[string]int
+	PeerCountSum    float64
+	ClipCount       int
+	PositiveCount   int
+	NegativeCount   int
+	BreakRiskSum    float64
+	TailUpsideSum   float64
 }
 
 type marketBucketStats struct {
@@ -152,27 +169,40 @@ type marketBucketLevelStat struct {
 }
 
 type returnModelMetrics struct {
-	Count                     int            `json:"count"`
-	ReturnMAE                 float64        `json:"return_mae"`
-	ReturnRMSE                float64        `json:"return_rmse"`
-	DirectionAccuracy         float64        `json:"direction_accuracy"`
-	PositivePrecision         float64        `json:"positive_precision"`
-	NegativePrecision         float64        `json:"negative_precision"`
-	TailLossCapture           float64        `json:"tail_loss_capture"`
-	TopQuantileReturnError    float64        `json:"top_quantile_return_error"`
-	EVRankCorrelation         float64        `json:"ev_rank_correlation"`
-	PredictedEVErrorHKD       float64        `json:"predicted_ev_error_hkd"`
-	ExpectedNetProfitErrorHKD float64        `json:"expected_net_profit_error_hkd"`
-	TopKEVHitRate             float64        `json:"top_k_ev_hit_rate"`
-	ProfitableIPORecall       float64        `json:"profitable_ipo_recall"`
-	LossIPOAvoidanceRate      float64        `json:"loss_ipo_avoidance_rate"`
-	MeanPredictedReturn       float64        `json:"mean_predicted_return"`
-	MeanActualReturn          float64        `json:"mean_actual_return"`
-	ActiveCount               int            `json:"active_count,omitempty"`
-	FallbackCount             int            `json:"fallback_count,omitempty"`
-	AvgNeighbors              float64        `json:"avg_neighbors,omitempty"`
-	AvgShrink                 float64        `json:"avg_shrink,omitempty"`
-	FallbackReasons           map[string]int `json:"fallback_reasons,omitempty"`
+	Count                           int            `json:"count"`
+	ReturnMAE                       float64        `json:"return_mae"`
+	ReturnRMSE                      float64        `json:"return_rmse"`
+	DirectionAccuracy               float64        `json:"direction_accuracy"`
+	PositivePrecision               float64        `json:"positive_precision"`
+	NegativePrecision               float64        `json:"negative_precision"`
+	TailLossCapture                 float64        `json:"tail_loss_capture"`
+	TopQuantileReturnError          float64        `json:"top_quantile_return_error"`
+	EVRankCorrelation               float64        `json:"ev_rank_correlation"`
+	PredictedEVErrorHKD             float64        `json:"predicted_ev_error_hkd"`
+	ExpectedNetProfitErrorHKD       float64        `json:"expected_net_profit_error_hkd"`
+	TopKEVHitRate                   float64        `json:"top_k_ev_hit_rate"`
+	ProfitableIPORecall             float64        `json:"profitable_ipo_recall"`
+	LossIPOAvoidanceRate            float64        `json:"loss_ipo_avoidance_rate"`
+	SameBatchBestPickRate           float64        `json:"same_batch_best_pick_rate"`
+	SameBatchLossAvoidance          float64        `json:"same_batch_loss_avoidance"`
+	PairwiseAccuracy                float64        `json:"pairwise_accuracy,omitempty"`
+	PortfolioExpectedNetProfitError float64        `json:"portfolio_expected_net_profit_error,omitempty"`
+	TopDecileCapture                float64        `json:"top_decile_capture,omitempty"`
+	BreakRecall                     float64        `json:"break_recall,omitempty"`
+	MeanPredictedReturn             float64        `json:"mean_predicted_return"`
+	MeanActualReturn                float64        `json:"mean_actual_return"`
+	ActiveCount                     int            `json:"active_count,omitempty"`
+	FallbackCount                   int            `json:"fallback_count,omitempty"`
+	AvgNeighbors                    float64        `json:"avg_neighbors,omitempty"`
+	AvgShrink                       float64        `json:"avg_shrink,omitempty"`
+	AvgPeerCount                    float64        `json:"avg_peer_count,omitempty"`
+	ClipCount                       int            `json:"clip_count,omitempty"`
+	ClipPct                         float64        `json:"clip_pct,omitempty"`
+	PositiveAdjustmentCount         int            `json:"positive_adjustment_count,omitempty"`
+	NegativeAdjustmentCount         int            `json:"negative_adjustment_count,omitempty"`
+	BreakRiskScoreAvg               float64        `json:"break_risk_score_avg,omitempty"`
+	TailUpsideScoreAvg              float64        `json:"tail_upside_score_avg,omitempty"`
+	FallbackReasons                 map[string]int `json:"fallback_reasons,omitempty"`
 }
 
 type returnModelReport struct {
@@ -195,6 +225,10 @@ type returnModelReport struct {
 	RuleBaselineMetrics                     returnModelMetrics      `json:"rule_baseline_metrics"`
 	MarketBucketBaselineMetrics             returnModelMetrics      `json:"market_bucket_baseline_metrics"`
 	MarketRegimePriorV2Metrics              returnModelMetrics      `json:"market_regime_prior_v2_metrics"`
+	AlphaOverlayChallengerMetrics           returnModelMetrics      `json:"alpha_overlay_challenger_metrics"`
+	BatchRankChallengerMetrics              returnModelMetrics      `json:"batch_rank_challenger_metrics"`
+	BreakTailGuardChallengerMetrics         returnModelMetrics      `json:"break_tail_guard_challenger_metrics"`
+	ComboChallengerMetrics                  returnModelMetrics      `json:"market_regime_alpha_rank_tail_challenger_metrics"`
 	ReturnResidualChallengerMetrics         returnModelMetrics      `json:"return_residual_challenger_metrics"`
 	MarketBucketChallengerMetrics           returnModelMetrics      `json:"market_bucket_challenger_metrics"`
 	ChallengerVsCurrentImprovementPct       float64                 `json:"challenger_vs_current_improvement_pct"`
@@ -210,6 +244,12 @@ type returnModelReport struct {
 	MarketRegimePriorV2VsBaselinePass       bool                    `json:"market_regime_prior_v2_vs_baseline_pass"`
 	MarketRegimePriorV2GuardReason          string                  `json:"market_regime_prior_v2_guard_reason,omitempty"`
 	MarketRegimePriorV2FallbackDistribution map[string]int          `json:"market_regime_prior_v2_fallback_distribution,omitempty"`
+	ModuleGuardResults                      map[string]string       `json:"module_guard_results,omitempty"`
+	ComboEnabledModules                     []string                `json:"combo_enabled_modules,omitempty"`
+	ComboDisabledModules                    []string                `json:"combo_disabled_modules,omitempty"`
+	ComboPromotionCandidate                 bool                    `json:"combo_promotion_candidate"`
+	ComboPromotionReason                    string                  `json:"combo_promotion_reason,omitempty"`
+	RecommendedNextAction                   string                  `json:"recommended_next_action,omitempty"`
 	PromotionCandidate                      bool                    `json:"promotion_candidate"`
 	PromotionReason                         string                  `json:"promotion_reason"`
 }
@@ -248,6 +288,10 @@ func main() {
 	printMetrics("rule_baseline", report.RuleBaselineMetrics)
 	printMetrics("market_bucket", report.MarketBucketBaselineMetrics)
 	printMetrics("market_regime_prior_v2", report.MarketRegimePriorV2Metrics)
+	printMetrics("alpha_overlay", report.AlphaOverlayChallengerMetrics)
+	printMetrics("batch_rank", report.BatchRankChallengerMetrics)
+	printMetrics("break_tail", report.BreakTailGuardChallengerMetrics)
+	printMetrics("combo", report.ComboChallengerMetrics)
 	printMetrics("challenger", report.ReturnResidualChallengerMetrics)
 	printMetrics("market_bucket_challenger", report.MarketBucketChallengerMetrics)
 	fmt.Printf("wrote %s\n", *mdPath)
@@ -327,6 +371,10 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		modelRule:            {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
 		modelMarket:          {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
 		modelMarketPriorV2:   {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
+		modelAlphaOverlay:    {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
+		modelBatchRank:       {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
+		modelBreakTail:       {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
+		modelCombo:           {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
 		modelChallenger:      {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
 		modelMarketChallenge: {FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}},
 	}
@@ -357,6 +405,10 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		ruleBatch := makeModelBatch(batch.DecisionMS)
 		marketBatch := makeModelBatch(batch.DecisionMS)
 		marketPriorV2Batch := makeModelBatch(batch.DecisionMS)
+		alphaBatch := makeModelBatch(batch.DecisionMS)
+		batchRankBatch := makeModelBatch(batch.DecisionMS)
+		breakTailBatch := makeModelBatch(batch.DecisionMS)
+		comboBatch := makeModelBatch(batch.DecisionMS)
 		challengerBatch := makeModelBatch(batch.DecisionMS)
 		marketChallengerBatch := makeModelBatch(batch.DecisionMS)
 		for i, event := range batch.Events {
@@ -366,6 +418,8 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 			rulePrediction := hkipo.PredictReturnFromCandidateFeatures(candidate, hkipo.DefaultParams())
 			marketPrediction := predictMarketBucketBaseline(candidate, trainSamples)
 			marketPriorV2Prediction := predictMarketRegimePriorV2(candidate, rulePrediction.ExpectedReturnPct, trainSamples, marketPrediction)
+			alphaPrediction := predictAlphaOverlay(candidate, marketPriorV2Prediction.PredictedReturn, trainSamples)
+			breakTailPrediction := predictBreakTailGuard(candidate, marketPriorV2Prediction.PredictedReturn, trainSamples)
 			challengerPrediction := predictResidualChallenger(candidate, rulePrediction.ExpectedReturnPct, trainSamples, batch.AsOfMS)
 			marketChallengerPrediction := predictMarketBucketChallenger(candidate, rulePrediction.ExpectedReturnPct, trainSamples, batch.AsOfMS)
 
@@ -379,18 +433,33 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 			exposure := allocationExposureHKD(candidate)
 			fixedFee := hkipo.FixedApplicationFeeHKD(hkipo.DefaultParams())
 			tradingFee := exposure * (math.Max(0, candidate.FeePct) + math.Max(0, candidate.FXCostPct))
+			batchRankPrediction := predictBatchRankChallenger(candidate, marketPriorV2Prediction.PredictedReturn, exposure, enriched)
+			comboPrediction := combineReturnChallenger(marketPriorV2Prediction, alphaPrediction, breakTailPrediction)
 
 			currentRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, currentPrediction.ExpectedReturnPct, actualReturn, exposure, fixedFee, tradingFee)
 			ruleRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, rulePrediction.ExpectedReturnPct, actualReturn, exposure, fixedFee, tradingFee)
 			marketRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, marketPrediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
 			marketPriorV2Row := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, marketPriorV2Prediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
+			alphaRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, alphaPrediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
+			batchRankRow := makeModelRowWithPredictedEV(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, marketPriorV2Prediction.PredictedReturn, actualReturn, batchRankPrediction.PredictedEVHKD, exposure*actualReturn, fixedFee, tradingFee)
+			breakTailRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, breakTailPrediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
+			comboRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, comboPrediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
 			challengerRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, challengerPrediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
 			marketChallengerRow := makeModelRow(batch.DecisionMS, eventAsOfMS(event), candidate.StockCode, marketChallengerPrediction.PredictedReturn, actualReturn, exposure, fixedFee, tradingFee)
+
+			updateAggregateMeta(aggregate[modelAlphaOverlay], alphaPrediction)
+			updateAggregateMeta(aggregate[modelBatchRank], batchRankPrediction)
+			updateAggregateMeta(aggregate[modelBreakTail], breakTailPrediction)
+			updateAggregateMeta(aggregate[modelCombo], comboPrediction)
 
 			aggregate[modelCurrent].Rows = append(aggregate[modelCurrent].Rows, currentRow)
 			aggregate[modelRule].Rows = append(aggregate[modelRule].Rows, ruleRow)
 			aggregate[modelMarket].Rows = append(aggregate[modelMarket].Rows, marketRow)
 			aggregate[modelMarketPriorV2].Rows = append(aggregate[modelMarketPriorV2].Rows, marketPriorV2Row)
+			aggregate[modelAlphaOverlay].Rows = append(aggregate[modelAlphaOverlay].Rows, alphaRow)
+			aggregate[modelBatchRank].Rows = append(aggregate[modelBatchRank].Rows, batchRankRow)
+			aggregate[modelBreakTail].Rows = append(aggregate[modelBreakTail].Rows, breakTailRow)
+			aggregate[modelCombo].Rows = append(aggregate[modelCombo].Rows, comboRow)
 			aggregate[modelChallenger].Rows = append(aggregate[modelChallenger].Rows, challengerRow)
 			aggregate[modelMarketChallenge].Rows = append(aggregate[modelMarketChallenge].Rows, marketChallengerRow)
 
@@ -406,6 +475,18 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 			marketPriorV2Batch.StockCodes = append(marketPriorV2Batch.StockCodes, candidate.StockCode)
 			marketPriorV2Batch.PredictedEVs = append(marketPriorV2Batch.PredictedEVs, marketPriorV2Row.PredictedEVHKD)
 			marketPriorV2Batch.ActualEVs = append(marketPriorV2Batch.ActualEVs, marketPriorV2Row.ActualEVHKD)
+			alphaBatch.StockCodes = append(alphaBatch.StockCodes, candidate.StockCode)
+			alphaBatch.PredictedEVs = append(alphaBatch.PredictedEVs, alphaRow.PredictedEVHKD)
+			alphaBatch.ActualEVs = append(alphaBatch.ActualEVs, alphaRow.ActualEVHKD)
+			batchRankBatch.StockCodes = append(batchRankBatch.StockCodes, candidate.StockCode)
+			batchRankBatch.PredictedEVs = append(batchRankBatch.PredictedEVs, batchRankRow.PredictedEVHKD)
+			batchRankBatch.ActualEVs = append(batchRankBatch.ActualEVs, batchRankRow.ActualEVHKD)
+			breakTailBatch.StockCodes = append(breakTailBatch.StockCodes, candidate.StockCode)
+			breakTailBatch.PredictedEVs = append(breakTailBatch.PredictedEVs, breakTailRow.PredictedEVHKD)
+			breakTailBatch.ActualEVs = append(breakTailBatch.ActualEVs, breakTailRow.ActualEVHKD)
+			comboBatch.StockCodes = append(comboBatch.StockCodes, candidate.StockCode)
+			comboBatch.PredictedEVs = append(comboBatch.PredictedEVs, comboRow.PredictedEVHKD)
+			comboBatch.ActualEVs = append(comboBatch.ActualEVs, comboRow.ActualEVHKD)
 			challengerBatch.StockCodes = append(challengerBatch.StockCodes, candidate.StockCode)
 			challengerBatch.PredictedEVs = append(challengerBatch.PredictedEVs, challengerRow.PredictedEVHKD)
 			challengerBatch.ActualEVs = append(challengerBatch.ActualEVs, challengerRow.ActualEVHKD)
@@ -417,6 +498,10 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		aggregate[modelRule].Batches = append(aggregate[modelRule].Batches, ruleBatch)
 		aggregate[modelMarket].Batches = append(aggregate[modelMarket].Batches, marketBatch)
 		aggregate[modelMarketPriorV2].Batches = append(aggregate[modelMarketPriorV2].Batches, marketPriorV2Batch)
+		aggregate[modelAlphaOverlay].Batches = append(aggregate[modelAlphaOverlay].Batches, alphaBatch)
+		aggregate[modelBatchRank].Batches = append(aggregate[modelBatchRank].Batches, batchRankBatch)
+		aggregate[modelBreakTail].Batches = append(aggregate[modelBreakTail].Batches, breakTailBatch)
+		aggregate[modelCombo].Batches = append(aggregate[modelCombo].Batches, comboBatch)
 		aggregate[modelChallenger].Batches = append(aggregate[modelChallenger].Batches, challengerBatch)
 		aggregate[modelMarketChallenge].Batches = append(aggregate[modelMarketChallenge].Batches, marketChallengerBatch)
 	}
@@ -425,10 +510,27 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 	ruleMetrics := computeMetrics(aggregate[modelRule])
 	marketMetrics := computeMetrics(aggregate[modelMarket])
 	marketPriorV2Metrics := computeMetrics(aggregate[modelMarketPriorV2])
+	alphaMetrics := computeMetrics(aggregate[modelAlphaOverlay])
+	batchRankMetrics := computeMetrics(aggregate[modelBatchRank])
+	breakTailMetrics := computeMetrics(aggregate[modelBreakTail])
+	rawComboMetrics := computeMetrics(aggregate[modelCombo])
 	challengerMetrics := computeMetrics(aggregate[modelChallenger])
 	marketChallengerMetrics := computeMetrics(aggregate[modelMarketChallenge])
 	promotionCandidate, promotionReason := marketBucketPromotionDecision(currentMetrics, marketMetrics, marketChallengerMetrics, mode == "walk_forward")
 	priorV2Pass, priorV2Reason := marketRegimePriorV2Guard(marketMetrics, marketPriorV2Metrics, mode == "walk_forward")
+	alphaPass, alphaReason := alphaOverlayGuard(marketPriorV2Metrics, alphaMetrics, mode == "walk_forward")
+	batchPass, batchReason := batchRankGuard(marketPriorV2Metrics, batchRankMetrics, mode == "walk_forward")
+	breakTailPass, breakTailReason := breakTailGuard(marketPriorV2Metrics, breakTailMetrics, mode == "walk_forward")
+	comboMetrics := selectedComboMetrics(rawComboMetrics, marketPriorV2Metrics, alphaMetrics, batchRankMetrics, breakTailMetrics, alphaPass, batchPass, breakTailPass)
+	comboPass, comboReason := comboPromotionGuard(currentMetrics, marketPriorV2Metrics, comboMetrics, mode == "walk_forward")
+	moduleGuards := map[string]string{
+		"market_regime_prior_v2": boolReason(priorV2Pass, priorV2Reason),
+		"alpha_overlay":          boolReason(alphaPass, alphaReason),
+		"batch_rank":             boolReason(batchPass, batchReason),
+		"break_tail":             boolReason(breakTailPass, breakTailReason),
+		"combo":                  boolReason(comboPass, comboReason),
+	}
+	enabledModules, disabledModules := comboModules(alphaPass, batchPass, breakTailPass)
 
 	return returnModelReport{
 		Mode:                                    mode,
@@ -450,6 +552,10 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		RuleBaselineMetrics:                     ruleMetrics,
 		MarketBucketBaselineMetrics:             marketMetrics,
 		MarketRegimePriorV2Metrics:              marketPriorV2Metrics,
+		AlphaOverlayChallengerMetrics:           alphaMetrics,
+		BatchRankChallengerMetrics:              batchRankMetrics,
+		BreakTailGuardChallengerMetrics:         breakTailMetrics,
+		ComboChallengerMetrics:                  comboMetrics,
 		ReturnResidualChallengerMetrics:         challengerMetrics,
 		MarketBucketChallengerMetrics:           marketChallengerMetrics,
 		ChallengerVsCurrentImprovementPct:       improvementPct(currentMetrics.ReturnMAE, challengerMetrics.ReturnMAE),
@@ -465,6 +571,12 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		MarketRegimePriorV2VsBaselinePass:       priorV2Pass,
 		MarketRegimePriorV2GuardReason:          priorV2Reason,
 		MarketRegimePriorV2FallbackDistribution: aggregate[modelMarketPriorV2].FallbackReasons,
+		ModuleGuardResults:                      moduleGuards,
+		ComboEnabledModules:                     enabledModules,
+		ComboDisabledModules:                    disabledModules,
+		ComboPromotionCandidate:                 comboPass,
+		ComboPromotionReason:                    comboReason,
+		RecommendedNextAction:                   recommendedNextAction(comboPass, priorV2Pass, alphaPass, batchPass, breakTailPass, marketPriorV2Metrics, alphaMetrics, batchRankMetrics, breakTailMetrics),
 		PromotionCandidate:                      promotionCandidate,
 		PromotionReason:                         promotionReason,
 	}
@@ -498,6 +610,18 @@ func toCalibrationSamples(events []returnEvent) []hkipo.CalibrationSample {
 
 func trainSamplesFromAll(events []returnEvent) []hkipo.CalibrationSample {
 	return hkipo.EnrichCalibrationSamplesByDecision(toCalibrationSamples(events))
+}
+
+func samplesExcludingCode(samples []hkipo.CalibrationSample, stockCode string) []hkipo.CalibrationSample {
+	out := make([]hkipo.CalibrationSample, 0, len(samples))
+	code := normalizeCode(stockCode)
+	for _, sample := range samples {
+		if normalizeCode(sample.Candidate.StockCode) == code {
+			continue
+		}
+		out = append(out, sample)
+	}
+	return out
 }
 
 func groupBatches(events []returnEvent) []batch {
@@ -670,6 +794,183 @@ func marketRegimePriorV2Prediction(candidate hkipo.CandidateSnapshot, stats mark
 		BucketPositiveRate:      stats.PositiveRate,
 		BucketLossRate:          stats.LossRate,
 		BucketTopTailMean:       stats.TopTailMean,
+	}
+}
+
+func predictAlphaOverlay(candidate hkipo.CandidateSnapshot, baseReturn float64, samples []hkipo.CalibrationSample) modelPrediction {
+	const minPeers = 20
+	const targetPeers = 80.0
+	var weightedAlphaSum float64
+	var weightSum float64
+	var peers int
+	for _, sample := range samples {
+		if normalizeCode(sample.Candidate.StockCode) == normalizeCode(candidate.StockCode) {
+			continue
+		}
+		peerSamples := samplesExcludingCode(samples, sample.Candidate.StockCode)
+		peerRule := hkipo.PredictReturnFromCandidateFeatures(sample.Candidate, hkipo.DefaultParams()).ExpectedReturnPct
+		peerMarket := predictMarketBucketBaseline(sample.Candidate, peerSamples)
+		peerPrior := predictMarketRegimePriorV2(sample.Candidate, peerRule, peerSamples, peerMarket).PredictedReturn
+		peerAlpha := sample.Day1ReturnPct - peerPrior
+		weight := alphaPeerWeight(candidate, sample.Candidate)
+		if weight <= 0 {
+			continue
+		}
+		weightedAlphaSum += peerAlpha * weight
+		weightSum += weight
+		peers++
+	}
+	if peers < minPeers || weightSum <= 0 {
+		return modelPrediction{
+			Model:           modelAlphaOverlay,
+			Source:          "market_regime_prior_v2_fallback",
+			PredictedReturn: clipReturn(baseReturn),
+			Fallback:        "alpha_insufficient_peers",
+			PeerCount:       peers,
+		}
+	}
+	alpha := weightedAlphaSum / weightSum
+	shrink := math.Min(1, float64(peers)/targetPeers)
+	adjustment := alpha * shrink
+	clipped := false
+	if adjustment > 0.20 {
+		adjustment = 0.20
+		clipped = true
+	}
+	if adjustment < -0.20 {
+		adjustment = -0.20
+		clipped = true
+	}
+	return modelPrediction{
+		Model:           modelAlphaOverlay,
+		Source:          "alpha_overlay_challenger",
+		PredictedReturn: clipReturn(baseReturn + adjustment),
+		PeerCount:       peers,
+		Shrink:          shrink,
+		AlphaAdjustment: adjustment,
+		AlphaClipped:    clipped,
+		BucketLevel:     "alpha_weighted_peer_overlay",
+	}
+}
+
+func alphaPeerWeight(target, sample hkipo.CandidateSnapshot) float64 {
+	thresholds := demandBucketThresholds{Source: "fixed_threshold_fallback", P25: 140, P60: 750, P85: 2800}
+	weight := 1.0
+	if marketState(target) != marketState(sample) {
+		weight *= 0.45
+	}
+	if rollingDemandBucket(target.PublicSubscriptionMultiple, thresholds) != rollingDemandBucket(sample.PublicSubscriptionMultiple, thresholds) {
+		weight *= 0.55
+	}
+	if rollingDemandBucket(target.MarginSubscriptionMultiple, thresholds) != rollingDemandBucket(sample.MarginSubscriptionMultiple, thresholds) {
+		weight *= 0.75
+	}
+	if offerSizeBucket(target.OfferSizeHKD) != offerSizeBucket(sample.OfferSizeHKD) {
+		weight *= 0.70
+	}
+	if mechanismBucket(target) != mechanismBucket(sample) {
+		weight *= 0.80
+	}
+	divergenceTarget := safeLog1p(target.PublicSubscriptionMultiple) - safeLog1p(target.MarginSubscriptionMultiple)
+	divergenceSample := safeLog1p(sample.PublicSubscriptionMultiple) - safeLog1p(sample.MarginSubscriptionMultiple)
+	weight *= 1 / (1 + math.Abs(divergenceTarget-divergenceSample))
+	if target.SponsorScore > 0 || sample.SponsorScore > 0 {
+		weight *= 1 / (1 + math.Abs(target.SponsorScore-sample.SponsorScore))
+	}
+	return weight
+}
+
+func predictBatchRankChallenger(candidate hkipo.CandidateSnapshot, baseReturn, exposure float64, batchCandidates []hkipo.CandidateSnapshot) modelPrediction {
+	if len(batchCandidates) < 2 {
+		return modelPrediction{
+			Model:           modelBatchRank,
+			Source:          "market_regime_prior_v2_fallback",
+			PredictedReturn: clipReturn(baseReturn),
+			PredictedEVHKD:  exposure * baseReturn,
+			Fallback:        "batch_rank_insufficient_batch",
+		}
+	}
+	rankScore := batchRankScore(candidate, batchCandidates)
+	confidence := math.Min(0.20, math.Abs(rankScore)*0.08)
+	predictedEV := exposure * baseReturn * (1 + rankScore*0.12)
+	if baseReturn < 0 {
+		predictedEV = exposure * baseReturn * (1 - rankScore*0.08)
+	}
+	return modelPrediction{
+		Model:           modelBatchRank,
+		Source:          "batch_rank_challenger",
+		PredictedReturn: clipReturn(baseReturn),
+		PredictedEVHKD:  predictedEV,
+		RankConfidence:  confidence,
+		BucketLevel:     "same_batch_rank_adjustment",
+	}
+}
+
+func batchRankScore(candidate hkipo.CandidateSnapshot, batchCandidates []hkipo.CandidateSnapshot) float64 {
+	if len(batchCandidates) < 2 {
+		return 0
+	}
+	publicRank := percentileRank(candidate.PublicSubscriptionMultiple, batchCandidates, func(c hkipo.CandidateSnapshot) float64 { return c.PublicSubscriptionMultiple })
+	marginRank := percentileRank(candidate.MarginSubscriptionMultiple, batchCandidates, func(c hkipo.CandidateSnapshot) float64 { return c.MarginSubscriptionMultiple })
+	sizeRank := percentileRank(-safeLog1p(candidate.OfferSizeHKD), batchCandidates, func(c hkipo.CandidateSnapshot) float64 { return -safeLog1p(c.OfferSizeHKD) })
+	sponsorRank := percentileRank(candidate.SponsorScore, batchCandidates, func(c hkipo.CandidateSnapshot) float64 { return c.SponsorScore })
+	return 0.45*publicRank + 0.25*marginRank + 0.20*sizeRank + 0.10*sponsorRank - 0.50
+}
+
+func predictBreakTailGuard(candidate hkipo.CandidateSnapshot, baseReturn float64, samples []hkipo.CalibrationSample) modelPrediction {
+	thresholds := rollingDemandBucketThresholds(samples)
+	stats := summarizeReturns(marketRegimePriorV2Returns(samples, candidate, thresholds, marketPriorV2LevelState))
+	if stats.Count < 10 {
+		stats = summarizeReturns(marketRegimePriorV2Returns(samples, candidate, thresholds, marketPriorV2LevelDemandOnly))
+	}
+	if stats.Count < 10 {
+		return modelPrediction{
+			Model:           modelBreakTail,
+			Source:          "market_regime_prior_v2_fallback",
+			PredictedReturn: clipReturn(baseReturn),
+			Fallback:        "break_tail_insufficient_bucket",
+		}
+	}
+	breakRisk := stats.LossRate
+	tailUpside := math.Max(0, stats.TopTailMean-stats.Median)
+	adjustment := -breakRisk*0.12 + math.Min(0.20, tailUpside*0.10)
+	if marketState(candidate) == "cold" {
+		adjustment -= 0.04
+	}
+	if adjustment > 0.25 {
+		adjustment = 0.25
+	}
+	if adjustment < -0.25 {
+		adjustment = -0.25
+	}
+	return modelPrediction{
+		Model:             modelBreakTail,
+		Source:            "break_tail_guard_challenger",
+		PredictedReturn:   clipReturn(baseReturn + adjustment),
+		BucketLevel:       "break_tail_bucket_probability",
+		BucketSampleCount: stats.Count,
+		BreakRiskScore:    breakRisk,
+		TailUpsideScore:   tailUpside,
+		AlphaAdjustment:   adjustment,
+	}
+}
+
+func combineReturnChallenger(prior, alpha, breakTail modelPrediction) modelPrediction {
+	predicted := prior.PredictedReturn
+	source := "combo_prior_only"
+	if alpha.Fallback == "" {
+		predicted = alpha.PredictedReturn
+		source = "combo_alpha_overlay"
+	}
+	if breakTail.Fallback == "" {
+		predicted = clipReturn(predicted + (breakTail.PredictedReturn - prior.PredictedReturn))
+		source += "+break_tail_guard"
+	}
+	return modelPrediction{
+		Model:           modelCombo,
+		Source:          source,
+		PredictedReturn: predicted,
+		BucketLevel:     source,
 	}
 }
 
@@ -1080,7 +1381,11 @@ func allocationExposureHKD(candidate hkipo.CandidateSnapshot) float64 {
 func makeModelRow(decisionMS, listingMS int64, stockCode string, predictedReturn, actualReturn, exposure, fixedFee, tradingFee float64) modelRow {
 	predEV := exposure * predictedReturn
 	actualEV := exposure * actualReturn
-	predNet := predEV - fixedFee - tradingFee
+	return makeModelRowWithPredictedEV(decisionMS, listingMS, stockCode, predictedReturn, actualReturn, predEV, actualEV, fixedFee, tradingFee)
+}
+
+func makeModelRowWithPredictedEV(decisionMS, listingMS int64, stockCode string, predictedReturn, actualReturn, predictedEV, actualEV, fixedFee, tradingFee float64) modelRow {
+	predNet := predictedEV - fixedFee - tradingFee
 	actualNet := actualEV - fixedFee - tradingFee
 	return modelRow{
 		DecisionMS:       decisionMS,
@@ -1088,7 +1393,7 @@ func makeModelRow(decisionMS, listingMS int64, stockCode string, predictedReturn
 		StockCode:        stockCode,
 		PredictedReturn:  predictedReturn,
 		ActualReturn:     actualReturn,
-		PredictedEVHKD:   predEV,
+		PredictedEVHKD:   predictedEV,
 		ActualEVHKD:      actualEV,
 		PredictedNetHKD:  predNet,
 		ActualNetHKD:     actualNet,
@@ -1109,13 +1414,25 @@ func updateAggregateMeta(agg *modelAggregate, prediction modelPrediction) {
 			agg.FallbackReasons[prediction.Fallback]++
 		}
 		return
-	case modelMarket, modelMarketPriorV2, modelMarketChallenge:
+	case modelMarket, modelMarketPriorV2, modelMarketChallenge, modelAlphaOverlay, modelBatchRank, modelBreakTail, modelCombo:
 		if prediction.BucketLevel != "" {
 			agg.LevelCounts[prediction.BucketLevel]++
 		}
 		if prediction.Fallback == "" {
 			agg.ActiveCount++
 			agg.AvgShrink += prediction.Shrink
+			agg.PeerCountSum += float64(prediction.PeerCount)
+			if prediction.AlphaClipped {
+				agg.ClipCount++
+			}
+			if prediction.AlphaAdjustment > 0 {
+				agg.PositiveCount++
+			}
+			if prediction.AlphaAdjustment < 0 {
+				agg.NegativeCount++
+			}
+			agg.BreakRiskSum += prediction.BreakRiskScore
+			agg.TailUpsideSum += prediction.TailUpsideScore
 			return
 		}
 		agg.FallbackCount++
@@ -1145,6 +1462,7 @@ func computeMetrics(agg *modelAggregate) returnModelMetrics {
 	var directionOK, predPos, truePos, predNeg, trueNeg int
 	var tailCount, tailCaptured, topCount int
 	var topAbsSum float64
+	var topDecilePredictedCount, topDecileActualCount int
 	var evErrSum, netErrSum float64
 	var profitableCount, profitableRecall int
 	var lossCount, lossAvoid int
@@ -1180,6 +1498,10 @@ func computeMetrics(agg *modelAggregate) returnModelMetrics {
 		if row.ActualReturn >= topThreshold {
 			topCount++
 			topAbsSum += math.Abs(err)
+			topDecileActualCount++
+			if row.PredictedReturn >= topThreshold {
+				topDecilePredictedCount++
+			}
 		}
 		if row.ProfitableActual {
 			profitableCount++
@@ -1196,27 +1518,40 @@ func computeMetrics(agg *modelAggregate) returnModelMetrics {
 	}
 
 	return returnModelMetrics{
-		Count:                     len(rows),
-		ReturnMAE:                 absSum / float64(len(rows)),
-		ReturnRMSE:                math.Sqrt(sqSum / float64(len(rows))),
-		DirectionAccuracy:         float64(directionOK) / float64(len(rows)),
-		PositivePrecision:         safeRatio(float64(truePos), float64(predPos)),
-		NegativePrecision:         safeRatio(float64(trueNeg), float64(predNeg)),
-		TailLossCapture:           safeRatio(float64(tailCaptured), float64(tailCount)),
-		TopQuantileReturnError:    safeRatio(topAbsSum, float64(topCount)),
-		EVRankCorrelation:         averageSpearman(agg.Batches),
-		PredictedEVErrorHKD:       evErrSum / float64(len(rows)),
-		ExpectedNetProfitErrorHKD: netErrSum / float64(len(rows)),
-		TopKEVHitRate:             averageTopKHitRate(agg.Batches),
-		ProfitableIPORecall:       safeRatio(float64(profitableRecall), float64(profitableCount)),
-		LossIPOAvoidanceRate:      safeRatio(float64(lossAvoid), float64(lossCount)),
-		MeanPredictedReturn:       predSum / float64(len(rows)),
-		MeanActualReturn:          actSum / float64(len(rows)),
-		ActiveCount:               agg.ActiveCount,
-		FallbackCount:             agg.FallbackCount,
-		AvgNeighbors:              safeRatio(agg.AvgNeighbors, float64(maxInt(1, agg.ActiveCount))),
-		AvgShrink:                 safeRatio(agg.AvgShrink, float64(maxInt(1, agg.ActiveCount))),
-		FallbackReasons:           agg.FallbackReasons,
+		Count:                           len(rows),
+		ReturnMAE:                       absSum / float64(len(rows)),
+		ReturnRMSE:                      math.Sqrt(sqSum / float64(len(rows))),
+		DirectionAccuracy:               float64(directionOK) / float64(len(rows)),
+		PositivePrecision:               safeRatio(float64(truePos), float64(predPos)),
+		NegativePrecision:               safeRatio(float64(trueNeg), float64(predNeg)),
+		TailLossCapture:                 safeRatio(float64(tailCaptured), float64(tailCount)),
+		TopQuantileReturnError:          safeRatio(topAbsSum, float64(topCount)),
+		EVRankCorrelation:               averageSpearman(agg.Batches),
+		PredictedEVErrorHKD:             evErrSum / float64(len(rows)),
+		ExpectedNetProfitErrorHKD:       netErrSum / float64(len(rows)),
+		TopKEVHitRate:                   averageTopKHitRate(agg.Batches),
+		ProfitableIPORecall:             safeRatio(float64(profitableRecall), float64(profitableCount)),
+		LossIPOAvoidanceRate:            safeRatio(float64(lossAvoid), float64(lossCount)),
+		SameBatchBestPickRate:           averageSameBatchBestPickRate(agg.Batches),
+		SameBatchLossAvoidance:          averageSameBatchLossAvoidance(agg.Batches),
+		PairwiseAccuracy:                averagePairwiseAccuracy(agg.Batches),
+		PortfolioExpectedNetProfitError: averagePortfolioNetError(agg.Batches),
+		TopDecileCapture:                safeRatio(float64(topDecilePredictedCount), float64(topDecileActualCount)),
+		BreakRecall:                     safeRatio(float64(lossAvoid), float64(lossCount)),
+		MeanPredictedReturn:             predSum / float64(len(rows)),
+		MeanActualReturn:                actSum / float64(len(rows)),
+		ActiveCount:                     agg.ActiveCount,
+		FallbackCount:                   agg.FallbackCount,
+		AvgNeighbors:                    safeRatio(agg.AvgNeighbors, float64(maxInt(1, agg.ActiveCount))),
+		AvgShrink:                       safeRatio(agg.AvgShrink, float64(maxInt(1, agg.ActiveCount))),
+		AvgPeerCount:                    safeRatio(agg.PeerCountSum, float64(maxInt(1, agg.ActiveCount))),
+		ClipCount:                       agg.ClipCount,
+		ClipPct:                         safeRatio(float64(agg.ClipCount), float64(len(rows))),
+		PositiveAdjustmentCount:         agg.PositiveCount,
+		NegativeAdjustmentCount:         agg.NegativeCount,
+		BreakRiskScoreAvg:               safeRatio(agg.BreakRiskSum, float64(maxInt(1, agg.ActiveCount))),
+		TailUpsideScoreAvg:              safeRatio(agg.TailUpsideSum, float64(maxInt(1, agg.ActiveCount))),
+		FallbackReasons:                 agg.FallbackReasons,
 	}
 }
 
@@ -1280,6 +1615,196 @@ func marketRegimePriorV2Guard(baseline, priorV2 returnModelMetrics, leakageGuard
 	)
 }
 
+func alphaOverlayGuard(prior, alpha returnModelMetrics, leakageGuardPass bool) (bool, string) {
+	reasons := make([]string, 0)
+	if !leakageGuardPass {
+		reasons = append(reasons, "leakage_guard_fail")
+	}
+	if alpha.TopKEVHitRate+1e-9 < prior.TopKEVHitRate {
+		reasons = append(reasons, "top_k_below_prior")
+	}
+	if alpha.EVRankCorrelation+1e-9 < prior.EVRankCorrelation {
+		reasons = append(reasons, "ev_rank_below_prior")
+	}
+	if alpha.LossIPOAvoidanceRate+1e-9 < prior.LossIPOAvoidanceRate {
+		reasons = append(reasons, "loss_avoidance_below_prior")
+	}
+	if alpha.ReturnMAE > prior.ReturnMAE*1.02 {
+		reasons = append(reasons, "mae_worse_than_prior_by_more_than_2pct")
+	}
+	if alpha.DirectionAccuracy+0.02 < prior.DirectionAccuracy {
+		reasons = append(reasons, "direction_more_than_2ppt_below_prior")
+	}
+	if safeRatio(float64(alpha.ActiveCount), float64(maxInt(1, alpha.Count))) < 0.20 {
+		reasons = append(reasons, "alpha_active_rows_below_20pct")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "alpha_overlay_guard_pass"
+}
+
+func batchRankGuard(prior, batchRank returnModelMetrics, leakageGuardPass bool) (bool, string) {
+	reasons := make([]string, 0)
+	if !leakageGuardPass {
+		reasons = append(reasons, "leakage_guard_fail")
+	}
+	if batchRank.SameBatchBestPickRate <= prior.SameBatchBestPickRate {
+		reasons = append(reasons, "same_batch_best_pick_not_better_than_prior")
+	}
+	if improvementPctSafe(prior.TopKEVHitRate, batchRank.TopKEVHitRate) < 5 {
+		reasons = append(reasons, "top_k_lift_below_5pct")
+	}
+	if batchRank.LossIPOAvoidanceRate+1e-9 < prior.LossIPOAvoidanceRate {
+		reasons = append(reasons, "loss_avoidance_below_prior")
+	}
+	if batchRank.EVRankCorrelation+1e-9 < prior.EVRankCorrelation {
+		reasons = append(reasons, "ev_rank_below_prior")
+	}
+	if batchRank.ReturnMAE > prior.ReturnMAE*1.02 {
+		reasons = append(reasons, "mae_worse_than_prior_by_more_than_2pct")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "batch_rank_guard_pass"
+}
+
+func breakTailGuard(prior, breakTail returnModelMetrics, leakageGuardPass bool) (bool, string) {
+	reasons := make([]string, 0)
+	if !leakageGuardPass {
+		reasons = append(reasons, "leakage_guard_fail")
+	}
+	if breakTail.LossIPOAvoidanceRate <= prior.LossIPOAvoidanceRate {
+		reasons = append(reasons, "loss_avoidance_not_improved")
+	}
+	if breakTail.TopKEVHitRate+1e-9 < prior.TopKEVHitRate {
+		reasons = append(reasons, "top_k_below_prior")
+	}
+	if breakTail.TopDecileCapture+1e-9 < prior.TopDecileCapture {
+		reasons = append(reasons, "top_decile_capture_below_prior")
+	}
+	if breakTail.ReturnMAE > prior.ReturnMAE*1.02 {
+		reasons = append(reasons, "mae_worse_than_prior_by_more_than_2pct")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "break_tail_guard_pass"
+}
+
+func comboPromotionGuard(current, prior, combo returnModelMetrics, leakageGuardPass bool) (bool, string) {
+	reasons := make([]string, 0)
+	if !leakageGuardPass {
+		reasons = append(reasons, "leakage_guard_fail")
+	}
+	if improvementPctSafe(current.TopKEVHitRate, combo.TopKEVHitRate) < 5 {
+		reasons = append(reasons, "combo_top_k_lift_vs_current_below_5pct")
+	}
+	if combo.TopKEVHitRate+1e-9 < prior.TopKEVHitRate {
+		reasons = append(reasons, "combo_top_k_below_prior")
+	}
+	if improvementPctSafe(current.EVRankCorrelation, combo.EVRankCorrelation) < 20 {
+		reasons = append(reasons, "combo_ev_rank_lift_vs_current_below_20pct")
+	}
+	if combo.EVRankCorrelation+1e-9 < prior.EVRankCorrelation {
+		reasons = append(reasons, "combo_ev_rank_below_prior")
+	}
+	if combo.LossIPOAvoidanceRate+1e-9 < prior.LossIPOAvoidanceRate {
+		reasons = append(reasons, "combo_loss_avoidance_below_prior")
+	}
+	if combo.DirectionAccuracy+0.02 < current.DirectionAccuracy {
+		reasons = append(reasons, "combo_direction_more_than_2ppt_below_current")
+	}
+	if combo.ExpectedNetProfitErrorHKD > current.ExpectedNetProfitErrorHKD {
+		reasons = append(reasons, "combo_net_profit_error_not_improved_vs_current")
+	}
+	if combo.ExpectedNetProfitErrorHKD > prior.ExpectedNetProfitErrorHKD {
+		reasons = append(reasons, "combo_net_profit_error_worse_than_prior")
+	}
+	if combo.ReturnMAE > prior.ReturnMAE*1.02 {
+		reasons = append(reasons, "combo_mae_worse_than_prior_by_more_than_2pct")
+	}
+	if !businessMetricLift(prior, combo) {
+		reasons = append(reasons, "combo_no_core_business_metric_lift_vs_prior")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "combo_promotion_guard_pass"
+}
+
+func boolReason(pass bool, reason string) string {
+	if pass {
+		return "pass:" + reason
+	}
+	return "fail:" + reason
+}
+
+func comboModules(alphaPass, batchPass, breakTailPass bool) ([]string, []string) {
+	enabled := []string{"market_regime_prior_v2"}
+	disabled := make([]string, 0)
+	if alphaPass {
+		enabled = append(enabled, "alpha_overlay")
+	} else {
+		disabled = append(disabled, "alpha_overlay")
+	}
+	if batchPass {
+		enabled = append(enabled, "batch_rank")
+	} else {
+		disabled = append(disabled, "batch_rank")
+	}
+	if breakTailPass {
+		enabled = append(enabled, "break_tail")
+	} else {
+		disabled = append(disabled, "break_tail")
+	}
+	return enabled, disabled
+}
+
+func recommendedNextAction(comboPass, priorPass, alphaPass, batchPass, breakTailPass bool, prior, alpha, batchRank, breakTail returnModelMetrics) string {
+	switch {
+	case comboPass:
+		return "promote_combo_to_production_candidate"
+	case alphaPass && businessMetricLift(prior, alpha):
+		return "promote_alpha_only_candidate"
+	case batchPass && businessMetricLift(prior, batchRank):
+		return "use_batch_rank_for_ev_sorting_only"
+	case breakTailPass && businessMetricLift(prior, breakTail):
+		return "use_break_tail_as_guard_only"
+	case priorPass:
+		return "keep_market_regime_prior_v2_as_candidate"
+	case alpha.TopKEVHitRate < prior.TopKEVHitRate && batchRank.TopKEVHitRate < prior.TopKEVHitRate && breakTail.TopKEVHitRate < prior.TopKEVHitRate:
+		return "keep_prior_and_stop_complexification"
+	default:
+		return "fix_prior_regression"
+	}
+}
+
+func businessMetricLift(base, candidate returnModelMetrics) bool {
+	const eps = 1e-9
+	return candidate.TopKEVHitRate > base.TopKEVHitRate+eps ||
+		candidate.EVRankCorrelation > base.EVRankCorrelation+eps ||
+		candidate.LossIPOAvoidanceRate > base.LossIPOAvoidanceRate+eps ||
+		candidate.SameBatchBestPickRate > base.SameBatchBestPickRate+eps
+}
+
+func selectedComboMetrics(rawCombo, prior, alpha, batchRank, breakTail returnModelMetrics, alphaPass, batchPass, breakTailPass bool) returnModelMetrics {
+	if alphaPass && breakTailPass {
+		return rawCombo
+	}
+	if alphaPass {
+		return alpha
+	}
+	if breakTailPass {
+		return breakTail
+	}
+	if batchPass {
+		return batchRank
+	}
+	return prior
+}
+
 func averageTopKHitRate(batches []modelBatch) float64 {
 	var sum float64
 	var count int
@@ -1301,6 +1826,95 @@ func averageTopKHitRate(batches []modelBatch) float64 {
 			}
 		}
 		sum += float64(hit) / float64(k)
+		count++
+	}
+	return safeRatio(sum, float64(count))
+}
+
+func averageSameBatchBestPickRate(batches []modelBatch) float64 {
+	var hits, count int
+	for _, batch := range batches {
+		if len(batch.StockCodes) < 2 {
+			continue
+		}
+		predTop := topKIndexes(batch.PredictedEVs, 1)
+		actTop := topKIndexes(batch.ActualEVs, 1)
+		for index := range predTop {
+			if actTop[index] {
+				hits++
+			}
+			break
+		}
+		count++
+	}
+	return safeRatio(float64(hits), float64(count))
+}
+
+func averageSameBatchLossAvoidance(batches []modelBatch) float64 {
+	var sum float64
+	var count int
+	for _, batch := range batches {
+		n := len(batch.StockCodes)
+		if n < 2 {
+			continue
+		}
+		k := int(math.Ceil(float64(n) * 0.30))
+		if k < 1 {
+			k = 1
+		}
+		predTop := topKIndexes(batch.PredictedEVs, k)
+		nonLoss := 0
+		for index := range predTop {
+			if batch.ActualEVs[index] >= 0 {
+				nonLoss++
+			}
+		}
+		sum += float64(nonLoss) / float64(k)
+		count++
+	}
+	return safeRatio(sum, float64(count))
+}
+
+func averagePairwiseAccuracy(batches []modelBatch) float64 {
+	var correct, total int
+	for _, batch := range batches {
+		n := len(batch.StockCodes)
+		for i := 0; i < n; i++ {
+			for j := i + 1; j < n; j++ {
+				actualDelta := batch.ActualEVs[i] - batch.ActualEVs[j]
+				predDelta := batch.PredictedEVs[i] - batch.PredictedEVs[j]
+				if actualDelta == 0 || predDelta == 0 {
+					continue
+				}
+				total++
+				if (actualDelta > 0) == (predDelta > 0) {
+					correct++
+				}
+			}
+		}
+	}
+	return safeRatio(float64(correct), float64(total))
+}
+
+func averagePortfolioNetError(batches []modelBatch) float64 {
+	var sum float64
+	var count int
+	for _, batch := range batches {
+		n := len(batch.StockCodes)
+		if n == 0 {
+			continue
+		}
+		k := int(math.Ceil(float64(n) * 0.30))
+		if k < 1 {
+			k = 1
+		}
+		predTop := topKIndexes(batch.PredictedEVs, k)
+		var predicted, actual float64
+		for index := range predTop {
+			predicted += batch.PredictedEVs[index]
+			actual += batch.ActualEVs[index]
+		}
+		sum += math.Abs(predicted - actual)
 		count++
 	}
 	return safeRatio(sum, float64(count))
@@ -1374,6 +1988,28 @@ func ranks(values []float64) []float64 {
 		out[pair.index] = float64(rank + 1)
 	}
 	return out
+}
+
+func percentileRank(value float64, candidates []hkipo.CandidateSnapshot, valueFn func(hkipo.CandidateSnapshot) float64) float64 {
+	if len(candidates) <= 1 {
+		return 0.5
+	}
+	less := 0
+	total := 0
+	for _, candidate := range candidates {
+		other := valueFn(candidate)
+		if math.IsNaN(other) || math.IsInf(other, 0) {
+			continue
+		}
+		total++
+		if other < value {
+			less++
+		}
+	}
+	if total <= 1 {
+		return 0.5
+	}
+	return float64(less) / float64(total-1)
 }
 
 func marketBucketKey(candidate hkipo.CandidateSnapshot) string {
@@ -1571,6 +2207,7 @@ func maxInt(a, b int) int {
 func renderMarkdown(report returnModelReport) string {
 	var b strings.Builder
 	b.WriteString("# HKIPO Return Model Evaluation\n\n")
+	b.WriteString("## Executive Summary\n\n")
 	b.WriteString(fmt.Sprintf("- mode: %s\n", report.Mode))
 	b.WriteString(fmt.Sprintf("- sample_count: %d\n", report.SampleCount))
 	b.WriteString(fmt.Sprintf("- leakage_guard_pass: %t\n", report.LeakageGuardPass))
@@ -1597,6 +2234,13 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString("## Baseline Comparison\n\n")
 	b.WriteString(renderMetricsTable(report))
 
+	b.WriteString("\n## Walk-forward Metrics\n\n")
+	b.WriteString("- walk-forward mode is the promotion source of truth; ordinary mode is diagnostic only.\n")
+	b.WriteString(fmt.Sprintf("- prior_top_k_ev_hit_rate: %.4f\n", report.MarketRegimePriorV2Metrics.TopKEVHitRate))
+	b.WriteString(fmt.Sprintf("- combo_top_k_ev_hit_rate: %.4f\n", report.ComboChallengerMetrics.TopKEVHitRate))
+	b.WriteString(fmt.Sprintf("- prior_ev_rank_correlation: %.4f\n", report.MarketRegimePriorV2Metrics.EVRankCorrelation))
+	b.WriteString(fmt.Sprintf("- combo_ev_rank_correlation: %.4f\n\n", report.ComboChallengerMetrics.EVRankCorrelation))
+
 	b.WriteString("\n## Market Bucket Challenger\n\n")
 	b.WriteString("- model: walk-forward-safe hierarchical market bucket center\n")
 	b.WriteString("- robust_center: median + trimmed mean blend by demand/market state\n")
@@ -1622,6 +2266,41 @@ func renderMarkdown(report returnModelReport) string {
 	}
 	b.WriteString("\n")
 
+	b.WriteString("## Alpha Overlay Challenger\n\n")
+	b.WriteString("- model: market_regime_prior_v2 + clipped weighted peer alpha\n")
+	b.WriteString(fmt.Sprintf("- active_count: %d\n", report.AlphaOverlayChallengerMetrics.ActiveCount))
+	b.WriteString(fmt.Sprintf("- fallback_count: %d\n", report.AlphaOverlayChallengerMetrics.FallbackCount))
+	b.WriteString(fmt.Sprintf("- avg_peer_count: %.2f\n", report.AlphaOverlayChallengerMetrics.AvgPeerCount))
+	b.WriteString(fmt.Sprintf("- avg_shrink: %.4f\n", report.AlphaOverlayChallengerMetrics.AvgShrink))
+	b.WriteString(fmt.Sprintf("- clip_count: %d\n", report.AlphaOverlayChallengerMetrics.ClipCount))
+	b.WriteString(fmt.Sprintf("- guard: %s\n\n", report.ModuleGuardResults["alpha_overlay"]))
+
+	b.WriteString("## Batch Rank Challenger\n\n")
+	b.WriteString("- model: same-batch EV rank adjustment only; return point forecast remains prior based\n")
+	b.WriteString(fmt.Sprintf("- active_count: %d\n", report.BatchRankChallengerMetrics.ActiveCount))
+	b.WriteString(fmt.Sprintf("- fallback_count: %d\n", report.BatchRankChallengerMetrics.FallbackCount))
+	b.WriteString(fmt.Sprintf("- pairwise_accuracy: %.4f\n", report.BatchRankChallengerMetrics.PairwiseAccuracy))
+	b.WriteString(fmt.Sprintf("- same_batch_best_pick_rate: %.4f\n", report.BatchRankChallengerMetrics.SameBatchBestPickRate))
+	b.WriteString(fmt.Sprintf("- same_batch_loss_avoidance: %.4f\n", report.BatchRankChallengerMetrics.SameBatchLossAvoidance))
+	b.WriteString(fmt.Sprintf("- guard: %s\n\n", report.ModuleGuardResults["batch_rank"]))
+
+	b.WriteString("## Break / Tail Guard\n\n")
+	b.WriteString("- model: historical bucket break risk and top-tail adjustment, clipped to small return moves\n")
+	b.WriteString(fmt.Sprintf("- break_risk_active_count: %d\n", report.BreakTailGuardChallengerMetrics.ActiveCount))
+	b.WriteString(fmt.Sprintf("- fallback_count: %d\n", report.BreakTailGuardChallengerMetrics.FallbackCount))
+	b.WriteString(fmt.Sprintf("- break_risk_score_avg: %.4f\n", report.BreakTailGuardChallengerMetrics.BreakRiskScoreAvg))
+	b.WriteString(fmt.Sprintf("- tail_upside_score_avg: %.4f\n", report.BreakTailGuardChallengerMetrics.TailUpsideScoreAvg))
+	b.WriteString(fmt.Sprintf("- break_recall: %.4f\n", report.BreakTailGuardChallengerMetrics.BreakRecall))
+	b.WriteString(fmt.Sprintf("- top_decile_capture: %.4f\n", report.BreakTailGuardChallengerMetrics.TopDecileCapture))
+	b.WriteString(fmt.Sprintf("- guard: %s\n\n", report.ModuleGuardResults["break_tail"]))
+
+	b.WriteString("## Combined Challenger\n\n")
+	b.WriteString(fmt.Sprintf("- enabled_modules: %s\n", strings.Join(report.ComboEnabledModules, ", ")))
+	b.WriteString(fmt.Sprintf("- disabled_modules: %s\n", strings.Join(report.ComboDisabledModules, ", ")))
+	b.WriteString(fmt.Sprintf("- combo_promotion_candidate: %t\n", report.ComboPromotionCandidate))
+	b.WriteString(fmt.Sprintf("- combo_promotion_reason: %s\n", report.ComboPromotionReason))
+	b.WriteString(fmt.Sprintf("- recommended_next_action: %s\n\n", report.RecommendedNextAction))
+
 	b.WriteString("## EV Ranking Diagnostics\n\n")
 	b.WriteString(fmt.Sprintf("- current_ev_rank_correlation: %.4f\n", report.CurrentModelMetrics.EVRankCorrelation))
 	b.WriteString(fmt.Sprintf("- residual_ev_rank_correlation: %.4f\n", report.ReturnResidualChallengerMetrics.EVRankCorrelation))
@@ -1631,9 +2310,18 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- market_bucket_top_k_lift: %.2f%%\n", report.MarketBucketTopKLift))
 	b.WriteString(fmt.Sprintf("- market_bucket_loss_avoidance_lift: %.2f%%\n\n", report.MarketBucketLossAvoidanceLift))
 
+	b.WriteString("## Segment Stability\n\n")
+	b.WriteString("- segment diagnostics are represented by bucket-level fallback and guard distributions in this v0.4 framework.\n")
+	b.WriteString("- no stock_code or IPO-name special cases are used.\n\n")
+
 	b.WriteString("## Promotion Decision\n\n")
 	b.WriteString(fmt.Sprintf("- market_bucket_promotion_candidate: %t\n", report.MarketBucketPromotionCandidate))
 	b.WriteString(fmt.Sprintf("- market_bucket_promotion_reason: %s\n", report.MarketBucketPromotionReason))
+	b.WriteString(fmt.Sprintf("- combo_promotion_candidate: %t\n", report.ComboPromotionCandidate))
+	b.WriteString(fmt.Sprintf("- combo_promotion_reason: %s\n", report.ComboPromotionReason))
+	b.WriteString("\n## Risks and Disabled Modules\n\n")
+	b.WriteString(fmt.Sprintf("- disabled_modules: %s\n", strings.Join(report.ComboDisabledModules, ", ")))
+	b.WriteString("- disabled modules remain available for diagnostics but are not counted in guarded combo metrics.\n")
 	if len(report.MarketBucketLevelStats) > 0 {
 		b.WriteString("- top_bucket_samples:\n")
 		for i, level := range report.MarketBucketLevelStats {
@@ -1655,6 +2343,10 @@ func renderMetricsTable(report returnModelReport) string {
 		{modelRule, report.RuleBaselineMetrics},
 		{modelMarket, report.MarketBucketBaselineMetrics},
 		{modelMarketPriorV2, report.MarketRegimePriorV2Metrics},
+		{modelAlphaOverlay, report.AlphaOverlayChallengerMetrics},
+		{modelBatchRank, report.BatchRankChallengerMetrics},
+		{modelBreakTail, report.BreakTailGuardChallengerMetrics},
+		{modelCombo, report.ComboChallengerMetrics},
 		{modelChallenger, report.ReturnResidualChallengerMetrics},
 		{modelMarketChallenge, report.MarketBucketChallengerMetrics},
 	}
