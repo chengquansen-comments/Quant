@@ -95,6 +95,25 @@ type optimizerState struct {
 	Choices        []int
 }
 
+type ReturnPrediction struct {
+	ModelKind         string   `json:"model_kind,omitempty"`
+	Source            string   `json:"source,omitempty"`
+	ReturnScore       float64  `json:"return_score"`
+	ExpectedReturnPct float64  `json:"expected_return_pct"`
+	LossProbability   float64  `json:"loss_probability"`
+	FeatureNames      []string `json:"feature_names,omitempty"`
+	Candidate         string   `json:"candidate,omitempty"`
+	GeneratedAt       int64    `json:"generated_at,omitempty"`
+}
+
+type ReturnPredictionEntrypoint struct {
+	EntryPoint   string   `json:"entry_point"`
+	Source       string   `json:"source"`
+	FeatureNames []string `json:"feature_names,omitempty"`
+	LeakageRisk  string   `json:"leakage_risk"`
+	LiveSafe     bool     `json:"live_safe"`
+}
+
 func rankCandidates(input Input, config ModelConfig) []SubscriptionIntent {
 	if input.AvailableCashHKD <= 0 || len(input.Candidates) == 0 {
 		return nil
@@ -131,6 +150,39 @@ func rankCandidates(input Input, config ModelConfig) []SubscriptionIntent {
 		intents = append(intents, intent)
 	}
 	return intents
+}
+
+func PredictReturnFromCandidateFeatures(candidate CandidateSnapshot, params Params) ReturnPrediction {
+	config := clampConfig(params.Config)
+	candidate = applyModelFeatureDefaults(candidate, config)
+	demand := demandScore(candidate)
+	quality := qualityScore(candidate)
+	market := marketScore(candidate)
+	valuation := valuationScore(candidate)
+	returnScore, expectedReturnPct := expectedReturn(candidate, config, demand, quality, market, valuation)
+	return ReturnPrediction{
+		ModelKind:         config.ModelKind,
+		Source:            returnPredictionSource(config),
+		ReturnScore:       returnScore,
+		ExpectedReturnPct: expectedReturnPct,
+		LossProbability:   lossProbability(candidate, config, returnScore, expectedReturnPct),
+		FeatureNames:      returnPredictionFeatureNames(config),
+	}
+}
+
+func InspectReturnPredictionModel(params Params) ReturnPredictionEntrypoint {
+	config := clampConfig(params.Config)
+	return ReturnPredictionEntrypoint{
+		EntryPoint:   "Step -> scoreCandidate -> expectedReturn",
+		Source:       returnPredictionSource(config),
+		FeatureNames: returnPredictionFeatureNames(config),
+		LeakageRisk:  returnPredictionLeakageRisk(config),
+		LiveSafe:     returnPredictionLiveSafe(config),
+	}
+}
+
+func EstimateAllocationForCandidate(candidate CandidateSnapshot, applicationAmountHKD float64) AllocationResult {
+	return EstimateAllocation(allocationInputFromCandidate(candidate, applicationAmountHKD))
 }
 
 func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget float64, config ModelConfig) []SubscriptionIntent {
@@ -1061,6 +1113,38 @@ func calibratedReturnPrediction(rawPrediction float64, config ModelConfig) float
 		return rawPrediction
 	}
 	return quant.ClipFloat64(config.ReturnCalibrationIntercept+config.ReturnCalibrationSlope*rawPrediction, -1.5, 2.5)
+}
+
+func returnPredictionSource(config ModelConfig) string {
+	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
+		return "ridge_v1_affine_calibrated"
+	}
+	return "heuristic_rule_baseline"
+}
+
+func returnPredictionFeatureNames(config ModelConfig) []string {
+	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnFeatureNames) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
+		return copyStrings(config.ReturnFeatureNames)
+	}
+	return []string{"demand_score", "quality_score", "market_score", "valuation_score"}
+}
+
+func returnPredictionLeakageRisk(config ModelConfig) string {
+	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
+		return "live_features_only_but_training_must_use_walk_forward_for_sponsor_and_batch_history"
+	}
+	return "low_rule_baseline"
+}
+
+func returnPredictionLiveSafe(config ModelConfig) bool {
+	features := returnPredictionFeatureNames(config)
+	for _, name := range features {
+		switch name {
+		case "one_lot_success_rate", "actual_allocation_rate", "actual_exit_return_pct", "actual_week1_return_pct":
+			return false
+		}
+	}
+	return true
 }
 
 func demandScore(candidate CandidateSnapshot) float64 {
