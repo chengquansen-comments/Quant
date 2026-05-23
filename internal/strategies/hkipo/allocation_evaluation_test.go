@@ -34,6 +34,7 @@ func TestEvaluateAllocationCalibrationComparesModelFamilies(t *testing.T) {
 		AllocationEvaluationModelBucketEmpirical,
 		AllocationEvaluationModelWeightedHistory,
 		AllocationEvaluationModelWeightedV2,
+		AllocationEvaluationModelWeightedV3,
 	} {
 		if report.Models[model].Count != 2 {
 			t.Fatalf("expected model %s to cover both rows, got %+v", model, report.Models[model])
@@ -42,20 +43,49 @@ func TestEvaluateAllocationCalibrationComparesModelFamilies(t *testing.T) {
 	if report.Models[AllocationEvaluationModelBucketEmpirical].CalibratedCount != 1 {
 		t.Fatalf("expected bucket empirical to calibrate second row only, got %+v", report.Models[AllocationEvaluationModelBucketEmpirical])
 	}
-	if report.Models[AllocationEvaluationModelWeightedHistory].CalibratedCount != 1 {
-		t.Fatalf("expected weighted history to calibrate second row only, got %+v", report.Models[AllocationEvaluationModelWeightedHistory])
+	if report.Models[AllocationEvaluationModelWeightedHistory].CalibratedCount+report.Models[AllocationEvaluationModelWeightedHistory].RuleFallbackCount != 2 {
+		t.Fatalf("expected weighted history production model to account for both rows, got %+v", report.Models[AllocationEvaluationModelWeightedHistory])
 	}
-	if report.BestModel == "" || report.ProductionModel != AllocationEvaluationModelWeightedHistory {
+	if report.BestModel == "" || report.ProductionModel != AllocationEvaluationModelResidualProduction {
 		t.Fatalf("expected best/production model summary, got %+v", report)
+	}
+	if report.BestClippedMAPE <= 0 || report.BestProfitErrorHKD <= 0 {
+		t.Fatalf("expected clipped MAPE and profit error to drive best summary, got %+v", report)
 	}
 	if report.BucketTuningRecommendations == nil {
 		t.Fatalf("expected bucket tuning recommendations to be initialized, got nil")
 	}
 	md := RenderAllocationCalibrationEvaluationMarkdown(report)
-	for _, token := range []string{"best_model", "production_model", "rule_only", "bucket_empirical", "weighted_ladder_history", "weighted_ladder_history_v2", "By demand"} {
+	for _, token := range []string{"best_model", "primary_metric: clipped_mape", "profit_error_hkd", "production_model", "rule_only", "bucket_empirical", "weighted_ladder_history", "residual_surface_production", "weighted_ladder_history_v2", "weighted_ladder_history_v3", "By demand"} {
 		if !strings.Contains(md, token) {
 			t.Fatalf("expected markdown to contain %q:\n%s", token, md)
 		}
+	}
+}
+
+func TestAllocationEvaluationUsesClippedMAPEAndProfitError(t *testing.T) {
+	actual := 0.00000001
+	predicted := 0.02000001
+	mape := clippedAllocationMAPE(predicted, actual)
+	if mape != allocationEvaluationMAPEClip {
+		t.Fatalf("expected clipped MAPE %.2f, got %.8f", allocationEvaluationMAPEClip, mape)
+	}
+	result := allocationEvaluationFixtureRow("profit", time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), actual)
+	result.ApplicationAmountHKD = 1_000_000
+	profitError := allocationProfitErrorHKD(predicted, actual, result, 0, false)
+	if profitError < 19_999.99 || profitError > 20_000.01 {
+		t.Fatalf("expected HKD profit/exposure error 20000, got %.2f", profitError)
+	}
+	pnlError := allocationProfitErrorHKD(predicted, actual, result, 0.25, true)
+	if pnlError < 4_999.99 || pnlError > 5_000.01 {
+		t.Fatalf("expected true PnL error 5000, got %.2f", pnlError)
+	}
+	report := EvaluateAllocationCalibrationWithReturns([]AllocationLadderResult{result}, []AllocationEvaluationReturnSample{{
+		StockCode:     result.StockCode,
+		Day1ReturnPct: 0.25,
+	}})
+	if report.ProfitErrorDay1ReturnRows != 1 || report.ProfitErrorFallbackRows != 0 || !report.ProfitErrorUsesDay1Return {
+		t.Fatalf("expected profit error to use joined day-1 return, got %+v", report)
 	}
 }
 

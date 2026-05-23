@@ -30,11 +30,16 @@ const (
 	AllocationBPositionMid  = "b_mid"
 	AllocationBPositionTop  = "b_top"
 
-	AllocationSourceCalibratedHistory      = "calibrated_history"
-	AllocationSourceCalibratedLadder       = "calibrated_ladder_history"
-	AllocationSourceCalibratedOneLotAnchor = "calibrated_one_lot_anchor"
-	AllocationSourceRuleFallback           = "rule_fallback"
-	AllocationSourceManualOverride         = "manual_override"
+	AllocationSourceCalibratedHistory        = "calibrated_history"
+	AllocationSourceCalibratedLadder         = "calibrated_ladder_history"
+	AllocationSourceCalibratedOneLotAnchor   = "calibrated_one_lot_anchor"
+	AllocationSourceRuleFallback             = "rule_fallback"
+	AllocationSourceManualOverride           = "manual_override"
+	AllocationSourceResidualProduction       = "residual_surface_production"
+	AllocationSourceResidualFallbackSelector = "residual_surface_fallback_selector"
+	AllocationSourceResidualFallbackRule     = "residual_surface_fallback_rule"
+
+	AllocationSelectorPolicyVersion = "HKIPO_ALLOCATION_SELECTOR_V0_3"
 )
 
 type AllocationCalibrationSample struct {
@@ -70,22 +75,34 @@ type AllocationCalibrationBucket struct {
 }
 
 type AllocationCalibrationResult struct {
-	CalibratedAllocationRate    float64 `json:"calibrated_allocation_rate,omitempty"`
-	BucketKey                   string  `json:"bucket_key,omitempty"`
-	SampleCount                 int     `json:"sample_count"`
-	ShrinkageWeight             float64 `json:"shrinkage_weight"`
-	RuleRate                    float64 `json:"rule_rate"`
-	EmpiricalRate               float64 `json:"empirical_rate,omitempty"`
-	FinalRate                   float64 `json:"final_rate"`
-	Confidence                  string  `json:"confidence"`
-	Source                      string  `json:"source"`
-	Reason                      string  `json:"reason"`
-	SelectedModel               string  `json:"selected_model,omitempty"`
-	SelectorReason              string  `json:"selector_reason,omitempty"`
-	SelectorSampleCount         int     `json:"selector_sample_count,omitempty"`
-	SelectorTrainProfitErrorHKD float64 `json:"selector_train_profit_error_hkd,omitempty"`
-	SelectorTrainClippedMAPE    float64 `json:"selector_train_clipped_mape,omitempty"`
-	SelectorTrainMAE            float64 `json:"selector_train_mae,omitempty"`
+	CalibratedAllocationRate      float64 `json:"calibrated_allocation_rate,omitempty"`
+	BucketKey                     string  `json:"bucket_key,omitempty"`
+	SampleCount                   int     `json:"sample_count"`
+	ShrinkageWeight               float64 `json:"shrinkage_weight"`
+	RuleRate                      float64 `json:"rule_rate"`
+	EmpiricalRate                 float64 `json:"empirical_rate,omitempty"`
+	FinalRate                     float64 `json:"final_rate"`
+	Confidence                    string  `json:"confidence"`
+	Source                        string  `json:"source"`
+	Reason                        string  `json:"reason"`
+	SelectedModel                 string  `json:"selected_model,omitempty"`
+	SelectorReason                string  `json:"selector_reason,omitempty"`
+	SelectorSampleCount           int     `json:"selector_sample_count,omitempty"`
+	SelectorTrainProfitErrorHKD   float64 `json:"selector_train_profit_error_hkd,omitempty"`
+	SelectorTrainClippedMAPE      float64 `json:"selector_train_clipped_mape,omitempty"`
+	SelectorTrainMAE              float64 `json:"selector_train_mae,omitempty"`
+	ActualProductionModel         string  `json:"actual_production_model,omitempty"`
+	ResidualSurfaceEnabled        bool    `json:"residual_surface_enabled,omitempty"`
+	ResidualSurfaceFallbackReason string  `json:"residual_surface_fallback_reason,omitempty"`
+	ResidualSurfaceNeighbors      int     `json:"residual_surface_neighbors,omitempty"`
+	ResidualSurfaceShrink         float64 `json:"residual_surface_shrink,omitempty"`
+	ResidualSurfaceClipped        bool    `json:"residual_surface_clipped,omitempty"`
+	ResidualSurfaceRate           float64 `json:"residual_surface_rate,omitempty"`
+	SelectorRate                  float64 `json:"selector_rate,omitempty"`
+	RuleOnlyRate                  float64 `json:"rule_only_rate,omitempty"`
+	ResidualHoldoutReason         string  `json:"residual_holdout_reason,omitempty"`
+	ProductionFallbackSelector    bool    `json:"production_fallback_selector,omitempty"`
+	ProductionFallbackRule        bool    `json:"production_fallback_rule,omitempty"`
 }
 
 type AllocationDemandBucketThresholds struct {
@@ -290,10 +307,34 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 			FinalRate:                finalRate,
 			Confidence:               "high",
 			Source:                   AllocationSourceManualOverride,
-			Reason:                   fmt.Sprintf("manual_override rule_rate=%.6f final_rate=%.6f", ruleRate, finalRate),
+			Reason:                   fmt.Sprintf("manual_override selector_policy_version=%s actual_selected_model=manual_override rule_rate=%.6f final_rate=%.6f", AllocationSelectorPolicyVersion, ruleRate, finalRate),
+			ActualProductionModel:    AllocationSourceManualOverride,
+			RuleOnlyRate:             ruleRate,
 		}
 	}
 
+	selector := calibrateAllocationRateSelectorManaged(input, ruleRate)
+	selector.ActualProductionModel = AllocationEvaluationModelSelectorManaged
+	selector.SelectorRate = selector.FinalRate
+	selector.RuleOnlyRate = ruleRate
+
+	residual := estimateAllocationResidualSurface(input, ruleRate)
+	return chooseResidualSurfaceProduction(input, ruleRate, selector, residual)
+}
+
+type allocationResidualSurfaceEstimate struct {
+	Rate               float64
+	Enabled            bool
+	Neighbors          int
+	EffectiveNeighbors float64
+	Shrink             float64
+	AvgResidual        float64
+	Clipped            bool
+	FallbackReason     string
+	HoldoutReason      string
+}
+
+func calibrateAllocationRateSelectorManaged(input AllocationInput, ruleRate float64) AllocationCalibrationResult {
 	bucket := AllocationCalibrationBucketForInput(input)
 	samples := input.CalibrationSamples
 	if input.CalibrationProvider != nil {
@@ -345,10 +386,10 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		sourceReason = "one_lot_anchor"
 	}
 	if count == 0 {
-		reason := fmt.Sprintf("bucket=%s sample_count=0 rule_rate=%.6f final_rate=%.6f", bucket.Key, ruleRate, ruleRate)
+		reason := fmt.Sprintf("selector_policy_version=%s actual_selected_model=rule_only bucket=%s sample_count=0 rule_rate=%.6f final_rate=%.6f", AllocationSelectorPolicyVersion, bucket.Key, ruleRate, ruleRate)
 		if input.OneLotSuccessRate > 0 && input.OneLotAnchoredRate > input.BaseAllocationRate {
 			source = AllocationSourceCalibratedOneLotAnchor
-			reason = fmt.Sprintf("bucket=%s sample_count=0 one_lot_anchor=%.6f rule_rate=%.6f final_rate=%.6f", bucket.Key, input.OneLotAnchoredRate, ruleRate, ruleRate)
+			reason = fmt.Sprintf("selector_policy_version=%s actual_selected_model=one_lot_anchor bucket=%s sample_count=0 one_lot_anchor=%.6f rule_rate=%.6f final_rate=%.6f", AllocationSelectorPolicyVersion, bucket.Key, input.OneLotAnchoredRate, ruleRate, ruleRate)
 		} else {
 			source = AllocationSourceRuleFallback
 		}
@@ -377,7 +418,7 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 			FinalRate:                   ruleRate,
 			Confidence:                  "medium",
 			Source:                      AllocationSourceRuleFallback,
-			Reason:                      fmt.Sprintf("source=bucket_selector bucket=%s sample_count=%d selected_model=%s rule_rate=%.6f empirical_rate=%.6f final_rate=%.6f selector_reason=%s", bucket.Key, count, selector.Model, ruleRate, empiricalRate, ruleRate, selector.Reason),
+			Reason:                      fmt.Sprintf("source=bucket_selector selector_policy_version=%s actual_selected_model=rule_only bucket=%s sample_count=%d selected_model=%s rule_rate=%.6f empirical_rate=%.6f final_rate=%.6f selector_reason=%s", AllocationSelectorPolicyVersion, bucket.Key, count, selector.Model, ruleRate, empiricalRate, ruleRate, selector.Reason),
 			SelectedModel:               selector.Model,
 			SelectorReason:              selector.Reason,
 			SelectorSampleCount:         selector.SampleCount,
@@ -404,8 +445,10 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		Confidence:               allocationCalibrationConfidence(count),
 		Source:                   source,
 		Reason: fmt.Sprintf(
-			"source=%s bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f%s",
+			"source=%s selector_policy_version=%s actual_selected_model=%s bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f%s",
 			sourceReason,
+			AllocationSelectorPolicyVersion,
+			allocationActualSelectedModelLabel(selector.Model),
 			bucket.Key,
 			count,
 			ruleRate,
@@ -420,6 +463,151 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		SelectorTrainProfitErrorHKD: selector.ProfitErrorHKD,
 		SelectorTrainClippedMAPE:    selector.ClippedMAPE,
 		SelectorTrainMAE:            selector.MAE,
+	}
+}
+
+func estimateAllocationResidualSurface(input AllocationInput, ruleRate float64) allocationResidualSurfaceEstimate {
+	samples := input.CalibrationSamples
+	if input.CalibrationProvider != nil {
+		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
+	}
+	samples = allocationFilterSamplesForInput(input, samples)
+	targetGroup := allocationApplicationGroup(input.AppliedAmountHKD)
+	targetBucket := AllocationCalibrationBucketForInput(input)
+	targetRegime := allocationRegime(input.ListingDate, input.Mechanism, input.IsSpecialist18C)
+	targetEffectiveBHead := effectiveBHeadLots(input.ApplicationLotTiers, input.ApplicationLotTiersSource, input.OfferPriceHKD, input.LotSize)
+	targetBRatio, _, targetBRankPct, _ := allocationBContinuousPosition(input, targetEffectiveBHead, targetGroup)
+
+	var weightedResidualSum float64
+	var weightSum float64
+	var neighbors int
+	for _, sample := range samples {
+		if !residualSurfaceComparableSample(input, targetBucket, targetGroup, sample) {
+			continue
+		}
+		actual, ok := sampleAllocationRate(sample)
+		if !ok {
+			continue
+		}
+		sampleInput := residualSurfaceSampleInput(input, sample)
+		sampleGroup := normalizedAllocationPool(sample.AllocationPool, sample.AppliedAmountHKD)
+		sampleRuleRate := allocationRuleRate(sampleInput, sampleGroup, samplePublicFinalPctWithFallback(sample, input))
+		if sampleRuleRate <= 0 {
+			continue
+		}
+		residual := math.Log(clipAllocationEvaluationRate(actual) / clipAllocationEvaluationRate(sampleRuleRate))
+		weight := residualSurfaceSampleWeight(input, targetRegime, targetGroup, targetBucket, targetEffectiveBHead, targetBRatio, targetBRankPct, sample)
+		if weight <= 0 {
+			continue
+		}
+		weightedResidualSum += residual * weight
+		weightSum += weight
+		neighbors++
+	}
+	if neighbors < allocationResidualSurfaceMinNeighbors || weightSum <= 0 {
+		return allocationResidualSurfaceEstimate{
+			Rate:               ruleRate,
+			Neighbors:          neighbors,
+			EffectiveNeighbors: weightSum,
+			FallbackReason:     "residual_surface_insufficient_neighbors",
+		}
+	}
+	avgResidual := weightedResidualSum / weightSum
+	shrink := math.Min(1, weightSum/allocationResidualSurfaceTargetNeighbors)
+	shrunkResidual := avgResidual * shrink
+	clippedResidual := math.Max(-allocationResidualSurfaceClip, math.Min(allocationResidualSurfaceClip, shrunkResidual))
+	return allocationResidualSurfaceEstimate{
+		Rate:               clipAllocationEvaluationRate(ruleRate * math.Exp(clippedResidual)),
+		Enabled:            true,
+		Neighbors:          neighbors,
+		EffectiveNeighbors: weightSum,
+		Shrink:             shrink,
+		AvgResidual:        avgResidual,
+		Clipped:            clippedResidual != shrunkResidual,
+	}
+}
+
+func chooseResidualSurfaceProduction(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult, residual allocationResidualSurfaceEstimate) AllocationCalibrationResult {
+	result := selector
+	result.ActualProductionModel = "residual_surface_production"
+	result.RuleOnlyRate = ruleRate
+	result.SelectorRate = selector.FinalRate
+	result.ResidualSurfaceRate = residual.Rate
+	result.ResidualSurfaceNeighbors = residual.Neighbors
+	result.ResidualSurfaceShrink = residual.Shrink
+	result.ResidualSurfaceClipped = residual.Clipped
+
+	if !residual.Enabled {
+		result.Source = AllocationSourceResidualFallbackSelector
+		result.ResidualSurfaceFallbackReason = residual.FallbackReason
+		result.ProductionFallbackSelector = true
+		result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=false residual_surface_fallback_reason=%s residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
+			result.Reason, residual.FallbackReason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
+		return result
+	}
+
+	selectedModelLabel := allocationActualSelectedModelLabel(selector.SelectedModel)
+	switch selectedModelLabel {
+	case "history", "empirical", "v2", "v3":
+		result.Source = AllocationSourceResidualFallbackSelector
+		result.ResidualSurfaceFallbackReason = "history_like_selector_holdout"
+		result.ResidualHoldoutReason = "history_like_selector_holdout"
+		result.ProductionFallbackSelector = true
+		result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=false residual_surface_fallback_reason=%s residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=%s",
+			result.Reason, result.ResidualSurfaceFallbackReason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate, result.ResidualHoldoutReason)
+		return result
+	}
+
+	if AllocationCalibrationBucketForInput(input).DemandBucket == AllocationDemandExtreme {
+		if residual.Neighbors < 80 || residual.Shrink < 0.5 || residual.Clipped {
+			result.Source = AllocationSourceResidualFallbackSelector
+			result.ResidualSurfaceFallbackReason = "extreme_demand_safety_holdout"
+			result.ResidualHoldoutReason = "extreme_demand_safety_holdout"
+			result.ProductionFallbackSelector = true
+			result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=false residual_surface_fallback_reason=%s residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=%s",
+				result.Reason, result.ResidualSurfaceFallbackReason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate, result.ResidualHoldoutReason)
+			return result
+		}
+	}
+
+	if residual.Rate <= 0 {
+		result.Source = AllocationSourceResidualFallbackRule
+		result.FinalRate = ruleRate
+		result.CalibratedAllocationRate = ruleRate
+		result.Confidence = "low"
+		result.ResidualSurfaceFallbackReason = "residual_surface_invalid_rate"
+		result.ProductionFallbackRule = true
+		result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=false residual_surface_fallback_reason=%s residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
+			result.Reason, result.ResidualSurfaceFallbackReason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
+		return result
+	}
+
+	result.Source = AllocationSourceResidualProduction
+	result.FinalRate = residual.Rate
+	result.CalibratedAllocationRate = residual.Rate
+	result.ResidualSurfaceEnabled = true
+	result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=true residual_surface_fallback_reason= residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
+		result.Reason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
+	return result
+}
+
+func allocationActualSelectedModelLabel(model string) string {
+	switch model {
+	case AllocationEvaluationModelBucketEmpirical:
+		return "empirical"
+	case AllocationEvaluationModelWeightedHistory:
+		return "history"
+	case AllocationEvaluationModelWeightedV2:
+		return "v2"
+	case AllocationEvaluationModelWeightedV3:
+		return "v3"
+	case AllocationEvaluationModelRuleOnly:
+		return "rule_only"
+	default:
+		if strings.TrimSpace(model) == "" {
+			return "rule_only"
+		}
+		return model
 	}
 }
 

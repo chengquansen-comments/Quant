@@ -233,7 +233,7 @@ func TestEstimateAllocationFallbackMatchesRule(t *testing.T) {
 	if math.Abs(result.ExpectedAllocationRate-want) > 1e-9 {
 		t.Fatalf("expected rule fallback %.6f, got %+v", want, result)
 	}
-	if result.AllocationSource != AllocationSourceRuleFallback {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected rule fallback source, got %+v", result)
 	}
 }
@@ -241,7 +241,7 @@ func TestEstimateAllocationFallbackMatchesRule(t *testing.T) {
 func TestEstimateAllocationUsesHistoryCalibration(t *testing.T) {
 	result := EstimateAllocation(allocationCalibrationFixtureInput(3, 0.020))
 	want := 0.020*allocationShrinkageWeight(3) + result.RuleAllocationRate*(1-allocationShrinkageWeight(3))
-	if result.AllocationSource != AllocationSourceCalibratedLadder {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected historical calibration source, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 3 {
@@ -278,7 +278,7 @@ func TestAllocationCalibrationRuleOnlyBucketOverride(t *testing.T) {
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceRuleFallback {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected rule-only bucket override source, got %+v", result)
 	}
 	if !strings.Contains(result.AllocationReason, "bucket_selector") {
@@ -290,7 +290,7 @@ func TestAllocationCalibrationRuleOnlyBucketOverride(t *testing.T) {
 
 	input.DisableBucketRuleOverrides = true
 	withoutOverride := EstimateAllocation(input)
-	if withoutOverride.AllocationSource != AllocationSourceRuleFallback {
+	if withoutOverride.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected selector to keep insufficient-history bucket on rule fallback, got %+v", withoutOverride)
 	}
 }
@@ -316,7 +316,7 @@ func TestAllocationSelectorInsufficientBucketSamplesUsesRuleOnly(t *testing.T) {
 			},
 		},
 	})
-	if result.AllocationSource != AllocationSourceRuleFallback {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected insufficient bucket samples to use rule fallback, got %+v", result)
 	}
 	if result.BucketSelectedModel != AllocationEvaluationModelRuleOnly || result.BucketSelectorReason != "insufficient_bucket_samples" {
@@ -357,7 +357,7 @@ func TestAllocationSelectorKeepsRuleWhenHistoryWorse(t *testing.T) {
 		},
 		CalibrationSamples: samples,
 	})
-	if result.AllocationSource != AllocationSourceRuleFallback {
+	if result.AllocationSource != AllocationSourceResidualProduction {
 		t.Fatalf("expected selector to keep rule fallback when history is worse, got %+v", result)
 	}
 	if result.BucketSelectedModel != AllocationEvaluationModelRuleOnly || result.BucketSelectorReason != "rule_only_best" {
@@ -405,7 +405,7 @@ func TestAllocationCalibrationWeightsLadderSamplesBySimilarity(t *testing.T) {
 	}
 	result := EstimateAllocation(input)
 	simpleAverage := 0.050
-	if result.AllocationSource != AllocationSourceCalibratedLadder {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected ladder calibration, got %+v", result)
 	}
 	if result.EmpiricalAllocationRate >= simpleAverage {
@@ -454,7 +454,7 @@ func TestAllocationCalibrationWeightsByFinalPublicPct(t *testing.T) {
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceCalibratedLadder {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected ladder calibration, got %+v", result)
 	}
 	if result.EmpiricalAllocationRate >= 0.050 {
@@ -562,7 +562,7 @@ func TestAllocationReasonContainsStandardFields(t *testing.T) {
 		t.Fatalf("expected B group, got %+v", result)
 	}
 	wantTokens := []string{
-		"source=rule_fallback",
+		"source=residual_surface_fallback_selector",
 		"confidence=low",
 		"group=B",
 		"regime=mechanism_a",
@@ -578,6 +578,9 @@ func TestAllocationReasonContainsStandardFields(t *testing.T) {
 		"final_rate=",
 		"one_lot_success_rate=",
 		"guaranteed_one_lot_lots=",
+		"selector_policy_version=HKIPO_ALLOCATION_SELECTOR_V0_3",
+		"actual_selected_model=rule_only",
+		"actual_production_model=residual_surface_production",
 	}
 	for _, token := range wantTokens {
 		if !strings.Contains(result.AllocationReason, token) {
@@ -586,6 +589,51 @@ func TestAllocationReasonContainsStandardFields(t *testing.T) {
 	}
 	if strings.Contains(result.AllocationReason, "1001") {
 		t.Fatalf("reason must not synthesize 1001 lots: %s", result.AllocationReason)
+	}
+}
+
+func TestSelectorProductionFreezeReportMetadata(t *testing.T) {
+	report := EvaluateAllocationCalibration([]AllocationLadderResult{
+		allocationEvaluationFixtureRow("hist", time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), 0.020),
+		allocationEvaluationFixtureRow("target", time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC), 0.018),
+	})
+	if report.ExternalModelName != AllocationEvaluationModelWeightedHistory {
+		t.Fatalf("expected external compatible model name, got %+v", report)
+	}
+	if report.ActualProductionModel != AllocationEvaluationModelResidualProduction {
+		t.Fatalf("expected residual production actual production model, got %+v", report)
+	}
+	if !report.SelectorEnabled || report.SelectorPolicyVersion != AllocationSelectorPolicyVersion {
+		t.Fatalf("expected selector policy metadata, got %+v", report)
+	}
+	if report.Models[AllocationEvaluationModelSelectorManaged].ProfitErrorHKD == report.Models[AllocationEvaluationModelWeightedHistory].ProfitErrorHKD {
+		t.Fatalf("expected selector-managed production to be evaluated separately from old weighted model, got %+v", report.Models)
+	}
+}
+
+func TestProductionGuardPassesWithinCurrentThresholds(t *testing.T) {
+	report := AllocationCalibrationEvaluationReport{Models: map[string]AllocationCalibrationEvaluationMetrics{
+		AllocationEvaluationModelRuleOnly:          {Count: 10, ProfitErrorHKD: 100},
+		AllocationEvaluationModelSelectorManaged:   {Count: 10, ProfitErrorHKD: 100.5},
+		AllocationEvaluationModelResidualProduction: {Count: 10, ProfitErrorHKD: 94},
+		AllocationEvaluationModelWeightedHistory:   {Count: 10, ProfitErrorHKD: 200},
+	}}
+	report.applyProductionGuard()
+	if !report.ProductionGuardPass {
+		t.Fatalf("expected guard pass, got %+v", report)
+	}
+}
+
+func TestProductionGuardFailsWhenSelectorExceedsRuleTolerance(t *testing.T) {
+	report := AllocationCalibrationEvaluationReport{Models: map[string]AllocationCalibrationEvaluationMetrics{
+		AllocationEvaluationModelRuleOnly:          {Count: 10, ProfitErrorHKD: 100},
+		AllocationEvaluationModelSelectorManaged:   {Count: 10, ProfitErrorHKD: 102},
+		AllocationEvaluationModelResidualProduction: {Count: 10, ProfitErrorHKD: 98},
+		AllocationEvaluationModelWeightedHistory:   {Count: 10, ProfitErrorHKD: 200},
+	}}
+	report.applyProductionGuard()
+	if report.ProductionGuardPass || !strings.Contains(report.ProductionGuardReason, "better than rule_only") {
+		t.Fatalf("expected guard fail on rule tolerance, got %+v", report)
 	}
 }
 
@@ -612,7 +660,7 @@ func TestOneLotAnchorSamplesDoNotCalibrateMultiLotApplications(t *testing.T) {
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceRuleFallback {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected multi-lot application to ignore one-lot-only historical anchors, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 0 {
@@ -642,7 +690,7 @@ func TestOfficialOneLotLadderSampleDoesNotCalibrateMultiLotSmallApplication(t *t
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceRuleFallback {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected official one-lot sample not to calibrate 100-lot small application, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 0 {
@@ -671,7 +719,7 @@ func TestOfficialOneLotLadderSampleCanCalibrateOneLotApplication(t *testing.T) {
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceCalibratedOneLotAnchor {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected official one-lot sample to be treated as one-lot anchor, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 1 {
@@ -743,7 +791,7 @@ func TestAllocationCalibrationPrioritizesLadderHistoryOverOneLotAnchor(t *testin
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceCalibratedLadder {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected ladder history to take priority, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 1 {
@@ -773,7 +821,7 @@ func TestAllocationCalibrationUsesOneLotAnchorForSmallOneLotOnly(t *testing.T) {
 		},
 	}
 	result := EstimateAllocation(input)
-	if result.AllocationSource != AllocationSourceCalibratedOneLotAnchor {
+	if result.AllocationSource != AllocationSourceResidualFallbackSelector {
 		t.Fatalf("expected one-lot anchor calibration, got %+v", result)
 	}
 	if result.CalibrationSampleCount != 1 {

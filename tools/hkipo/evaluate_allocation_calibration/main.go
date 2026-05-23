@@ -73,6 +73,7 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string, failOnG
 		hkipo.AllocationEvaluationModelBucketEmpirical,
 		hkipo.AllocationEvaluationModelWeightedHistory,
 		hkipo.AllocationEvaluationModelSelectorManaged,
+		hkipo.AllocationEvaluationModelResidualProduction,
 		hkipo.AllocationEvaluationModelResidualSurface,
 		hkipo.AllocationEvaluationModelWeightedV2,
 		hkipo.AllocationEvaluationModelWeightedV3,
@@ -123,6 +124,14 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string, failOnG
 		report.ResidualSurfaceClipDiagnostics.ClippedRowsVsSelectorImprovementPct,
 		report.ResidualSurfaceClipDiagnostics.UnclippedRowsVsSelectorImprovementPct,
 		report.ResidualSurfaceClipDiagnostics.ClipDrivenGainRisk,
+	)
+	fmt.Printf("residual_production active=%d fallback_selector=%d fallback_rule=%d active_pct=%.2f%% production_vs_selector=%.2f%% production_vs_rule=%.2f%%\n",
+		report.ResidualSurfaceProductionActiveCount,
+		report.ResidualSurfaceProductionFallbackSelectorCount,
+		report.ResidualSurfaceProductionFallbackRuleCount,
+		report.ResidualSurfaceProductionActivePct*100,
+		report.ResidualSurfaceProductionVsSelectorImprovementPct,
+		report.ResidualSurfaceProductionVsRuleImprovementPct,
 	)
 	fmt.Printf("production_guard_pass=%t production_guard_reason=%s external_model_name=%s actual_production_model=%s selector_policy_version=%s\n",
 		report.ProductionGuardPass,
