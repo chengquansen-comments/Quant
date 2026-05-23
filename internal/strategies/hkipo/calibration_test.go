@@ -31,6 +31,41 @@ func TestRidgePredictionUsesParamPackFeatureNamesForBackwardCompatibility(t *tes
 	}
 }
 
+func TestMarketRegimeAlphaProductionUsesPriorAndKeepsRidgeFallback(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindMarketRegimeAlphaReturn
+	params.Config.ReturnFeatureNames = []string{"intercept"}
+	params.Config.ReturnCoefficients = []float64{0.12}
+
+	candidate := CandidateSnapshot{
+		StockCode:                  "prior",
+		Stage:                      StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		PublicSubscriptionMultiple: 1000,
+		MarginSubscriptionMultiple: 800,
+		OfferSizeHKD:               300_000_000,
+		RecentIPOAvgReturn:         0.20,
+		RecentIPOMomentum:          0.08,
+		RecentIPOBreakRate:         0.05,
+		RecentIPOCount30D:          6,
+	}
+	_, expectedReturnPct := expectedReturn(candidate, params.Config, 0, 0, 0, 0)
+	if expectedReturnPct <= 0.20 {
+		t.Fatalf("expected market regime prior to adjust above recent IPO prior, got %.4f", expectedReturnPct)
+	}
+
+	noPrior := candidate
+	noPrior.RecentIPOAvgReturn = 0
+	noPrior.RecentIPOMomentum = 0
+	noPrior.RecentIPOBreakRate = 0
+	noPrior.RecentIPOCount30D = 0
+	returnScore, fallbackReturnPct := expectedReturn(noPrior, params.Config, 0, 0, 0, 0)
+	if math.Abs(fallbackReturnPct-0.12) > 1e-9 || math.Abs(returnScore-0.12) > 1e-9 {
+		t.Fatalf("expected ridge fallback when market prior is unavailable, got score %.4f return %.4f", returnScore, fallbackReturnPct)
+	}
+}
+
 func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
 	samples := make([]CalibrationSample, 0, 48)
 	for i := 0; i < 48; i++ {

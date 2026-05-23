@@ -8,6 +8,13 @@
 - promotion_candidate: false
 - promotion_reason: market_bucket_challenger_not_better_than_baseline
 
+## CodeGraph Impact Check
+
+- production_entry: Step -> scoreCandidate -> expectedReturn
+- return_callers: PredictReturnFromCandidateFeatures, scoreCandidateWithCashReserve, scoreCandidateAtApplicationAmount
+- impact_scope: hkipo model scoring, ladder evaluation, optimizer ranking, API/frontend read returned fields
+- untouched: Allocation Model, residual_surface_production, frontend, trading, optimizer main logic
+
 ## 当前涨幅预测入口
 
 - return_prediction_entrypoint: Step -> scoreCandidate -> expectedReturn
@@ -47,6 +54,14 @@
 | market_regime_alpha_rank_tail_challenger | 0.4675 | 0.6853 | 0.7778 | 0.8462 | 0.4815 | 0.3333 | 0.3935 | 0.6452 | 0.4194 |
 | return_residual_challenger | 0.5002 | 0.8104 | 0.7778 | 0.7832 | 0.0000 | 0.0000 | 0.0401 | 0.4677 | 0.0000 |
 | market_bucket_challenger | 0.4684 | 0.7171 | 0.7986 | 0.8281 | 0.5625 | 0.3333 | 0.2028 | 0.5484 | 0.2903 |
+
+## Alpha Search Summary
+
+- alpha_search_summary: alpha_overlay_pass=true;batch_rank_pass=false;break_tail_pass=false;combo_pass=false
+- alpha_overlay: pass:alpha_overlay_guard_pass
+- batch_rank: fail:same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct
+- break_tail: fail:loss_avoidance_not_improved;mae_worse_than_prior_by_more_than_2pct
+- combo: fail:combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior
 
 ## Walk-forward Metrics
 
@@ -113,7 +128,28 @@
 - disabled_modules: batch_rank, break_tail
 - combo_promotion_candidate: false
 - combo_promotion_reason: combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior
-- recommended_next_action: keep_market_regime_prior_v2_as_candidate
+- recommended_next_action: use_market_regime_prior_v2_production_and_continue_alpha_search
+
+## Selected Production Return Model
+
+- selected_production_return_model: market_regime_prior_v2_production
+- selected_production_rank_model: 
+- selected_production_guard_model: 
+- selected_production_enabled_modules: market_regime_prior_v2_production
+- selected_production_disabled_modules: alpha_overlay, batch_rank, break_tail
+- production_guard_pass: true
+- production_guard_reason: production_guard_pass
+
+## Production Guard
+
+- production_guard_pass: true
+- production_guard_reason: production_guard_pass
+- vs_current_top_k_delta: 0.1290
+- vs_current_ev_rank_delta: 0.3654
+- vs_current_loss_avoidance_delta: 0.2258
+- vs_prior_top_k_delta: 0.0000
+- vs_prior_ev_rank_delta: 0.0000
+- vs_prior_loss_avoidance_delta: 0.0000
 
 ## EV Ranking Diagnostics
 
@@ -136,6 +172,8 @@
 - market_bucket_promotion_reason: market_bucket_challenger_not_better_than_baseline
 - combo_promotion_candidate: false
 - combo_promotion_reason: combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior
+- production_guard_pass: true
+- production_guard_reason: production_guard_pass
 
 ## Risks and Disabled Modules
 

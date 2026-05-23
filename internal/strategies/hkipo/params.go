@@ -7,8 +7,9 @@ import (
 
 const strategyConfigKey = "hkipo_subscription_config"
 const (
-	ModelKindBaselineAll = "baseline_all"
-	ModelKindRidgeV1     = "ridge_v1"
+	ModelKindBaselineAll             = "baseline_all"
+	ModelKindRidgeV1                 = "ridge_v1"
+	ModelKindMarketRegimeAlphaReturn = "market_regime_alpha_production"
 
 	ApplicationPolicyAll      = "all"
 	ApplicationPolicyEVFilter = "ev_filter"
@@ -118,12 +119,12 @@ func clampConfig(config ModelConfig) ModelConfig {
 		config.ModelKind = defaults.ModelKind
 	}
 	switch config.ModelKind {
-	case ModelKindBaselineAll, ModelKindRidgeV1:
+	case ModelKindBaselineAll, ModelKindRidgeV1, ModelKindMarketRegimeAlphaReturn:
 	default:
 		config.ModelKind = defaults.ModelKind
 	}
 	if config.ApplicationPolicy == "" {
-		if config.ModelKind == ModelKindRidgeV1 {
+		if config.ModelKind == ModelKindRidgeV1 || config.ModelKind == ModelKindMarketRegimeAlphaReturn {
 			config.ApplicationPolicy = ApplicationPolicyEVFilter
 		} else {
 			config.ApplicationPolicy = defaults.ApplicationPolicy

@@ -249,6 +249,17 @@ type returnModelReport struct {
 	ComboDisabledModules                    []string                `json:"combo_disabled_modules,omitempty"`
 	ComboPromotionCandidate                 bool                    `json:"combo_promotion_candidate"`
 	ComboPromotionReason                    string                  `json:"combo_promotion_reason,omitempty"`
+	SelectedProductionReturnModel           string                  `json:"selected_production_return_model,omitempty"`
+	SelectedProductionRankModel             string                  `json:"selected_production_rank_model,omitempty"`
+	SelectedProductionGuardModel            string                  `json:"selected_production_guard_model,omitempty"`
+	SelectedProductionEnabledModules        []string                `json:"selected_production_enabled_modules,omitempty"`
+	SelectedProductionDisabledModules       []string                `json:"selected_production_disabled_modules,omitempty"`
+	AlphaSearchSummary                      string                  `json:"alpha_search_summary,omitempty"`
+	AlphaCandidateResults                   map[string]string       `json:"alpha_candidate_results,omitempty"`
+	ProductionGuardPass                     bool                    `json:"production_guard_pass"`
+	ProductionGuardReason                   string                  `json:"production_guard_reason,omitempty"`
+	ProductionVsCurrentMetrics              map[string]float64      `json:"production_vs_current_metrics,omitempty"`
+	ProductionVsPriorMetrics                map[string]float64      `json:"production_vs_prior_metrics,omitempty"`
 	RecommendedNextAction                   string                  `json:"recommended_next_action,omitempty"`
 	PromotionCandidate                      bool                    `json:"promotion_candidate"`
 	PromotionReason                         string                  `json:"promotion_reason"`
@@ -531,6 +542,8 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		"combo":                  boolReason(comboPass, comboReason),
 	}
 	enabledModules, disabledModules := comboModules(alphaPass, batchPass, breakTailPass)
+	selectedReturnModel, selectedRankModel, selectedGuardModel, selectedMetrics := selectProductionReturnModel(currentMetrics, marketPriorV2Metrics, alphaMetrics, batchRankMetrics, breakTailMetrics, comboMetrics, comboPass, alphaPass, batchPass, breakTailPass)
+	productionGuardPass, productionGuardReason := productionGuard(currentMetrics, marketPriorV2Metrics, selectedMetrics, mode == "walk_forward")
 
 	return returnModelReport{
 		Mode:                                    mode,
@@ -576,7 +589,18 @@ func evaluate(events []returnEvent, allocationSamples []hkipo.AllocationCalibrat
 		ComboDisabledModules:                    disabledModules,
 		ComboPromotionCandidate:                 comboPass,
 		ComboPromotionReason:                    comboReason,
-		RecommendedNextAction:                   recommendedNextAction(comboPass, priorV2Pass, alphaPass, batchPass, breakTailPass, marketPriorV2Metrics, alphaMetrics, batchRankMetrics, breakTailMetrics),
+		SelectedProductionReturnModel:           selectedReturnModel,
+		SelectedProductionRankModel:             selectedRankModel,
+		SelectedProductionGuardModel:            selectedGuardModel,
+		SelectedProductionEnabledModules:        productionEnabledModules(selectedReturnModel, selectedRankModel, selectedGuardModel),
+		SelectedProductionDisabledModules:       productionDisabledModules(selectedReturnModel, selectedRankModel, selectedGuardModel),
+		AlphaSearchSummary:                      alphaSearchSummary(alphaPass, batchPass, breakTailPass, comboPass),
+		AlphaCandidateResults:                   alphaCandidateResults(moduleGuards),
+		ProductionGuardPass:                     productionGuardPass,
+		ProductionGuardReason:                   productionGuardReason,
+		ProductionVsCurrentMetrics:              metricDeltaMap(currentMetrics, selectedMetrics),
+		ProductionVsPriorMetrics:                metricDeltaMap(marketPriorV2Metrics, selectedMetrics),
+		RecommendedNextAction:                   recommendedNextActionForProduction(selectedReturnModel, selectedRankModel, selectedGuardModel, productionGuardPass),
 		PromotionCandidate:                      promotionCandidate,
 		PromotionReason:                         promotionReason,
 	}
@@ -1805,6 +1829,134 @@ func selectedComboMetrics(rawCombo, prior, alpha, batchRank, breakTail returnMod
 	return prior
 }
 
+func selectProductionReturnModel(current, prior, alpha, batchRank, breakTail, combo returnModelMetrics, comboPass, alphaPass, batchPass, breakTailPass bool) (string, string, string, returnModelMetrics) {
+	_ = current
+	if comboPass {
+		return "market_regime_alpha_rank_tail_production", "", "", combo
+	}
+	if alphaPass && businessMetricLift(prior, alpha) && alpha.ExpectedNetProfitErrorHKD <= prior.ExpectedNetProfitErrorHKD {
+		return "market_regime_prior_v2_plus_alpha", "", "", alpha
+	}
+	if batchPass && businessMetricLift(prior, batchRank) {
+		return "market_regime_prior_v2_production", "batch_rank_alpha", "", prior
+	}
+	if breakTailPass && businessMetricLift(prior, breakTail) {
+		return "market_regime_prior_v2_production", "", "break_tail_alpha", prior
+	}
+	return "market_regime_prior_v2_production", "", "", prior
+}
+
+func productionGuard(current, prior, selected returnModelMetrics, leakageGuardPass bool) (bool, string) {
+	reasons := make([]string, 0)
+	if !leakageGuardPass {
+		reasons = append(reasons, "leakage_guard_fail")
+	}
+	if selected.TopKEVHitRate+1e-9 < prior.TopKEVHitRate {
+		reasons = append(reasons, "selected_top_k_below_prior")
+	}
+	if selected.EVRankCorrelation+1e-9 < prior.EVRankCorrelation {
+		reasons = append(reasons, "selected_ev_rank_below_prior")
+	}
+	if selected.LossIPOAvoidanceRate+1e-9 < prior.LossIPOAvoidanceRate {
+		reasons = append(reasons, "selected_loss_avoidance_below_prior")
+	}
+	if selected.ExpectedNetProfitErrorHKD > prior.ExpectedNetProfitErrorHKD {
+		reasons = append(reasons, "selected_net_profit_error_worse_than_prior")
+	}
+	if selected.ReturnMAE > prior.ReturnMAE*1.02 {
+		reasons = append(reasons, "selected_mae_worse_than_prior_by_more_than_2pct")
+	}
+	if selected.DirectionAccuracy+0.02 < current.DirectionAccuracy {
+		reasons = append(reasons, "selected_direction_more_than_2ppt_below_current")
+	}
+	if improvementPctSafe(current.TopKEVHitRate, selected.TopKEVHitRate) < 5 {
+		reasons = append(reasons, "selected_top_k_lift_vs_current_below_5pct")
+	}
+	if improvementPctSafe(current.EVRankCorrelation, selected.EVRankCorrelation) < 20 {
+		reasons = append(reasons, "selected_ev_rank_lift_vs_current_below_20pct")
+	}
+	if selected.LossIPOAvoidanceRate <= current.LossIPOAvoidanceRate {
+		reasons = append(reasons, "selected_loss_avoidance_not_better_than_current")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "production_guard_pass"
+}
+
+func metricDeltaMap(base, selected returnModelMetrics) map[string]float64 {
+	return map[string]float64{
+		"mae_delta":                       selected.ReturnMAE - base.ReturnMAE,
+		"ev_rank_delta":                   selected.EVRankCorrelation - base.EVRankCorrelation,
+		"top_k_delta":                     selected.TopKEVHitRate - base.TopKEVHitRate,
+		"loss_avoidance_delta":            selected.LossIPOAvoidanceRate - base.LossIPOAvoidanceRate,
+		"expected_net_profit_error_delta": selected.ExpectedNetProfitErrorHKD - base.ExpectedNetProfitErrorHKD,
+	}
+}
+
+func productionEnabledModules(returnModel, rankModel, guardModel string) []string {
+	enabled := []string{returnModel}
+	if rankModel != "" {
+		enabled = append(enabled, rankModel)
+	}
+	if guardModel != "" {
+		enabled = append(enabled, guardModel)
+	}
+	return enabled
+}
+
+func productionDisabledModules(returnModel, rankModel, guardModel string) []string {
+	_ = returnModel
+	disabled := make([]string, 0)
+	if !strings.Contains(returnModel, "alpha") {
+		disabled = append(disabled, "alpha_overlay")
+	}
+	if rankModel == "" {
+		disabled = append(disabled, "batch_rank")
+	}
+	if guardModel == "" {
+		disabled = append(disabled, "break_tail")
+	}
+	return disabled
+}
+
+func alphaSearchSummary(alphaPass, batchPass, breakTailPass, comboPass bool) string {
+	parts := []string{
+		fmt.Sprintf("alpha_overlay_pass=%t", alphaPass),
+		fmt.Sprintf("batch_rank_pass=%t", batchPass),
+		fmt.Sprintf("break_tail_pass=%t", breakTailPass),
+		fmt.Sprintf("combo_pass=%t", comboPass),
+	}
+	return strings.Join(parts, ";")
+}
+
+func alphaCandidateResults(moduleGuards map[string]string) map[string]string {
+	return map[string]string{
+		"alpha_overlay": moduleGuards["alpha_overlay"],
+		"batch_rank":    moduleGuards["batch_rank"],
+		"break_tail":    moduleGuards["break_tail"],
+		"combo":         moduleGuards["combo"],
+	}
+}
+
+func recommendedNextActionForProduction(returnModel, rankModel, guardModel string, productionGuardPass bool) string {
+	if !productionGuardPass {
+		return "block_return_production_change"
+	}
+	switch {
+	case returnModel == "market_regime_alpha_rank_tail_production":
+		return "use_combo_production"
+	case returnModel == "market_regime_prior_v2_plus_alpha":
+		return "use_prior_plus_alpha_production"
+	case rankModel != "":
+		return "use_prior_return_with_batch_rank_score"
+	case guardModel != "":
+		return "use_prior_return_with_break_tail_guard"
+	default:
+		return "use_market_regime_prior_v2_production_and_continue_alpha_search"
+	}
+}
+
 func averageTopKHitRate(batches []modelBatch) float64 {
 	var sum float64
 	var count int
@@ -2214,6 +2366,12 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- promotion_candidate: %t\n", report.MarketBucketPromotionCandidate))
 	b.WriteString(fmt.Sprintf("- promotion_reason: %s\n\n", report.MarketBucketPromotionReason))
 
+	b.WriteString("## CodeGraph Impact Check\n\n")
+	b.WriteString("- production_entry: Step -> scoreCandidate -> expectedReturn\n")
+	b.WriteString("- return_callers: PredictReturnFromCandidateFeatures, scoreCandidateWithCashReserve, scoreCandidateAtApplicationAmount\n")
+	b.WriteString("- impact_scope: hkipo model scoring, ladder evaluation, optimizer ranking, API/frontend read returned fields\n")
+	b.WriteString("- untouched: Allocation Model, residual_surface_production, frontend, trading, optimizer main logic\n\n")
+
 	b.WriteString("## 当前涨幅预测入口\n\n")
 	b.WriteString(fmt.Sprintf("- return_prediction_entrypoint: %s\n", report.ReturnPredictionEntrypoint))
 	b.WriteString(fmt.Sprintf("- return_prediction_source: %s\n", report.ReturnPredictionSource))
@@ -2233,6 +2391,12 @@ func renderMarkdown(report returnModelReport) string {
 
 	b.WriteString("## Baseline Comparison\n\n")
 	b.WriteString(renderMetricsTable(report))
+
+	b.WriteString("\n## Alpha Search Summary\n\n")
+	b.WriteString(fmt.Sprintf("- alpha_search_summary: %s\n", report.AlphaSearchSummary))
+	for _, key := range sortedMapKeysString(report.AlphaCandidateResults) {
+		b.WriteString(fmt.Sprintf("- %s: %s\n", key, report.AlphaCandidateResults[key]))
+	}
 
 	b.WriteString("\n## Walk-forward Metrics\n\n")
 	b.WriteString("- walk-forward mode is the promotion source of truth; ordinary mode is diagnostic only.\n")
@@ -2301,6 +2465,25 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- combo_promotion_reason: %s\n", report.ComboPromotionReason))
 	b.WriteString(fmt.Sprintf("- recommended_next_action: %s\n\n", report.RecommendedNextAction))
 
+	b.WriteString("## Selected Production Return Model\n\n")
+	b.WriteString(fmt.Sprintf("- selected_production_return_model: %s\n", report.SelectedProductionReturnModel))
+	b.WriteString(fmt.Sprintf("- selected_production_rank_model: %s\n", report.SelectedProductionRankModel))
+	b.WriteString(fmt.Sprintf("- selected_production_guard_model: %s\n", report.SelectedProductionGuardModel))
+	b.WriteString(fmt.Sprintf("- selected_production_enabled_modules: %s\n", strings.Join(report.SelectedProductionEnabledModules, ", ")))
+	b.WriteString(fmt.Sprintf("- selected_production_disabled_modules: %s\n", strings.Join(report.SelectedProductionDisabledModules, ", ")))
+	b.WriteString(fmt.Sprintf("- production_guard_pass: %t\n", report.ProductionGuardPass))
+	b.WriteString(fmt.Sprintf("- production_guard_reason: %s\n\n", report.ProductionGuardReason))
+
+	b.WriteString("## Production Guard\n\n")
+	b.WriteString(fmt.Sprintf("- production_guard_pass: %t\n", report.ProductionGuardPass))
+	b.WriteString(fmt.Sprintf("- production_guard_reason: %s\n", report.ProductionGuardReason))
+	b.WriteString(fmt.Sprintf("- vs_current_top_k_delta: %.4f\n", report.ProductionVsCurrentMetrics["top_k_delta"]))
+	b.WriteString(fmt.Sprintf("- vs_current_ev_rank_delta: %.4f\n", report.ProductionVsCurrentMetrics["ev_rank_delta"]))
+	b.WriteString(fmt.Sprintf("- vs_current_loss_avoidance_delta: %.4f\n", report.ProductionVsCurrentMetrics["loss_avoidance_delta"]))
+	b.WriteString(fmt.Sprintf("- vs_prior_top_k_delta: %.4f\n", report.ProductionVsPriorMetrics["top_k_delta"]))
+	b.WriteString(fmt.Sprintf("- vs_prior_ev_rank_delta: %.4f\n", report.ProductionVsPriorMetrics["ev_rank_delta"]))
+	b.WriteString(fmt.Sprintf("- vs_prior_loss_avoidance_delta: %.4f\n\n", report.ProductionVsPriorMetrics["loss_avoidance_delta"]))
+
 	b.WriteString("## EV Ranking Diagnostics\n\n")
 	b.WriteString(fmt.Sprintf("- current_ev_rank_correlation: %.4f\n", report.CurrentModelMetrics.EVRankCorrelation))
 	b.WriteString(fmt.Sprintf("- residual_ev_rank_correlation: %.4f\n", report.ReturnResidualChallengerMetrics.EVRankCorrelation))
@@ -2319,6 +2502,8 @@ func renderMarkdown(report returnModelReport) string {
 	b.WriteString(fmt.Sprintf("- market_bucket_promotion_reason: %s\n", report.MarketBucketPromotionReason))
 	b.WriteString(fmt.Sprintf("- combo_promotion_candidate: %t\n", report.ComboPromotionCandidate))
 	b.WriteString(fmt.Sprintf("- combo_promotion_reason: %s\n", report.ComboPromotionReason))
+	b.WriteString(fmt.Sprintf("- production_guard_pass: %t\n", report.ProductionGuardPass))
+	b.WriteString(fmt.Sprintf("- production_guard_reason: %s\n", report.ProductionGuardReason))
 	b.WriteString("\n## Risks and Disabled Modules\n\n")
 	b.WriteString(fmt.Sprintf("- disabled_modules: %s\n", strings.Join(report.ComboDisabledModules, ", ")))
 	b.WriteString("- disabled modules remain available for diagnostics but are not counted in guarded combo metrics.\n")
@@ -2393,6 +2578,15 @@ func writeFile(path string, contents []byte) error {
 }
 
 func sortedMapKeys(values map[string]int) []string {
+	keys := make([]string, 0, len(values))
+	for key := range values {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	return keys
+}
+
+func sortedMapKeysString(values map[string]string) []string {
 	keys := make([]string, 0, len(values))
 	for key := range values {
 		keys = append(keys, key)

@@ -1043,6 +1043,23 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 			"execution_mode":                          breakdown.ExecutionMode,
 			"expected_cash_roi":                       breakdown.ExpectedCashROI,
 			"model_kind":                              config.ModelKind,
+			"return_actual_model":                     returnPredictionSource(config),
+			"return_model_version":                    returnModelVersion(config),
+			"return_enabled_modules":                  returnEnabledModules(config),
+			"return_disabled_modules":                 returnDisabledModules(config),
+			"return_prior_model":                      returnPriorModel(config),
+			"return_prior_bucket_key":                 returnPriorBucketKey(candidate),
+			"return_prior_sample_count":               candidate.RecentIPOCount30D,
+			"return_prior_fallback_level":             returnPriorFallbackLevel(candidate),
+			"return_prior_loss_rate":                  candidate.RecentIPOBreakRate,
+			"return_alpha_enabled":                    false,
+			"return_alpha_reason":                     "alpha_disabled_no_business_lift",
+			"return_batch_rank_enabled":               false,
+			"return_batch_rank_reason":                "batch_rank_disabled_no_topk_lift",
+			"return_break_tail_enabled":               false,
+			"return_break_tail_reason":                "break_tail_disabled_no_loss_avoid_lift",
+			"return_final_fallback_model":             returnFinalFallbackModel(config),
+			"return_leakage_guard_pass":               returnPredictionLiveSafe(config),
 			"application_policy":                      config.ApplicationPolicy,
 			"offer_price_hkd":                         candidate.OfferPriceHKD,
 			"board_lot_size":                          candidate.BoardLotSize,
@@ -1078,15 +1095,33 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 }
 
 func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, quality, market, valuation float64) (float64, float64) {
-	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
-		rawPrediction := dot(config.ReturnCoefficients, ridgeV1ReturnFeaturesForNames(candidate, config.ReturnFeatureNames))
-		prediction := calibratedReturnPrediction(rawPrediction, config)
-		if candidate.Stage == StageGreyMarket && candidate.GreyMarketReturn != 0 {
-			prediction = 0.45*prediction + 0.55*candidate.GreyMarketReturn
-		}
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		prediction := marketRegimeAlphaProductionPrediction(candidate, config, demand, quality, market, valuation)
+		return prediction, quant.ClipFloat64(prediction, -1.5, 2.5)
+	}
+	if prediction, ok := ridgeReturnPrediction(candidate, config); ok {
 		return prediction, quant.ClipFloat64(prediction, -1.5, 2.5)
 	}
 
+	return heuristicReturnPrediction(candidate, config, demand, quality, market, valuation)
+}
+
+func ridgeReturnPrediction(candidate CandidateSnapshot, config ModelConfig) (float64, bool) {
+	if config.ModelKind != ModelKindRidgeV1 && config.ModelKind != ModelKindMarketRegimeAlphaReturn {
+		return 0, false
+	}
+	if len(config.ReturnCoefficients) == 0 || len(config.ReturnFeatureNames) != len(config.ReturnCoefficients) {
+		return 0, false
+	}
+	rawPrediction := dot(config.ReturnCoefficients, ridgeV1ReturnFeaturesForNames(candidate, config.ReturnFeatureNames))
+	prediction := calibratedReturnPrediction(rawPrediction, config)
+	if candidate.Stage == StageGreyMarket && candidate.GreyMarketReturn != 0 {
+		prediction = 0.45*prediction + 0.55*candidate.GreyMarketReturn
+	}
+	return prediction, true
+}
+
+func heuristicReturnPrediction(candidate CandidateSnapshot, config ModelConfig, demand, quality, market, valuation float64) (float64, float64) {
 	returnScore := config.ReturnIntercept +
 		config.DemandWeight*demand +
 		config.QualityWeight*quality +
@@ -1096,6 +1131,77 @@ func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, qua
 		returnScore = 0.45*returnScore + 0.55*quant.ClipFloat64(candidate.GreyMarketReturn/0.35, -1.5, 1.5)
 	}
 	return returnScore, math.Tanh(returnScore) * config.ReturnScalePct
+}
+
+func marketRegimeAlphaProductionPrediction(candidate CandidateSnapshot, config ModelConfig, demand, quality, market, valuation float64) float64 {
+	_, heuristicPrediction := heuristicReturnPrediction(candidate, config, demand, quality, market, valuation)
+	ridgePrediction, hasRidge := ridgeReturnPrediction(candidate, ModelConfig{
+		ModelKind:                  ModelKindRidgeV1,
+		ReturnFeatureNames:         config.ReturnFeatureNames,
+		ReturnCoefficients:         config.ReturnCoefficients,
+		ReturnCalibrationIntercept: config.ReturnCalibrationIntercept,
+		ReturnCalibrationSlope:     config.ReturnCalibrationSlope,
+	})
+	fallback := heuristicPrediction
+	if hasRidge {
+		fallback = ridgePrediction
+	}
+	prior, ok := marketRegimePriorV2ProductionPrediction(candidate, fallback)
+	if !ok {
+		return fallback
+	}
+	return prior
+}
+
+func marketRegimePriorV2ProductionPrediction(candidate CandidateSnapshot, fallback float64) (float64, bool) {
+	hasMarketPrior := candidate.RecentIPOCount30D >= 3 || candidate.RecentIPOAvgReturn != 0 || candidate.RecentIPOMomentum != 0 || candidate.RecentIPOBreakRate != 0
+	if !hasMarketPrior {
+		return fallback, false
+	}
+	base := candidate.RecentIPOAvgReturn
+	if base == 0 && fallback != 0 {
+		base = fallback
+	}
+	publicAdj := returnDemandAdjustment(candidate.PublicSubscriptionMultiple)
+	marginAdj := 0.55 * returnDemandAdjustment(candidate.MarginSubscriptionMultiple)
+	sizeAdj := returnOfferSizeAdjustment(candidate.OfferSizeHKD)
+	breakPenalty := quant.ClipFloat64(candidate.RecentIPOBreakRate, 0, 1) * 0.08
+	momentumAdj := quant.ClipFloat64(candidate.RecentIPOMomentum, -0.25, 0.25) * 0.25
+	sponsorAdj := 0.0
+	if candidate.SponsorHistoryConfidence > 0 {
+		sponsorAdj = quant.ClipFloat64(candidate.SponsorHistoryAlpha, -0.20, 0.20) * quant.ClipFloat64(candidate.SponsorHistoryConfidence, 0, 1) * 0.20
+	}
+	prediction := base + publicAdj + marginAdj + sizeAdj + momentumAdj + sponsorAdj - breakPenalty
+	if candidate.Stage == StageGreyMarket && candidate.GreyMarketReturn != 0 {
+		prediction = 0.45*prediction + 0.55*candidate.GreyMarketReturn
+	}
+	return quant.ClipFloat64(prediction, -1.5, 2.5), true
+}
+
+func returnDemandAdjustment(multiple float64) float64 {
+	switch {
+	case multiple >= 2800:
+		return 0.16
+	case multiple >= 750:
+		return 0.10
+	case multiple >= 140:
+		return 0.04
+	case multiple > 0:
+		return -0.04
+	default:
+		return 0
+	}
+}
+
+func returnOfferSizeAdjustment(offerSizeHKD float64) float64 {
+	switch {
+	case offerSizeHKD >= 5_000_000_000:
+		return -0.04
+	case offerSizeHKD > 0 && offerSizeHKD < 500_000_000:
+		return 0.03
+	default:
+		return 0
+	}
 }
 
 func lossProbability(candidate CandidateSnapshot, config ModelConfig, returnScore, expectedReturnPct float64) float64 {
@@ -1116,6 +1222,9 @@ func calibratedReturnPrediction(rawPrediction float64, config ModelConfig) float
 }
 
 func returnPredictionSource(config ModelConfig) string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return "market_regime_alpha_production"
+	}
 	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
 		return "ridge_v1_affine_calibrated"
 	}
@@ -1123,6 +1232,9 @@ func returnPredictionSource(config ModelConfig) string {
 }
 
 func returnPredictionFeatureNames(config ModelConfig) []string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return []string{"market_regime_prior_v2", "recent_ipo_avg_return", "recent_ipo_momentum", "recent_ipo_break_rate", "public_subscription_multiple", "margin_subscription_multiple", "offer_size_hkd", "sponsor_history_alpha"}
+	}
 	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnFeatureNames) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
 		return copyStrings(config.ReturnFeatureNames)
 	}
@@ -1130,6 +1242,9 @@ func returnPredictionFeatureNames(config ModelConfig) []string {
 }
 
 func returnPredictionLeakageRisk(config ModelConfig) string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return "live_features_only_market_regime_prior_v2_with_ridge_or_heuristic_fallback"
+	}
 	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
 		return "live_features_only_but_training_must_use_walk_forward_for_sponsor_and_batch_history"
 	}
@@ -1145,6 +1260,95 @@ func returnPredictionLiveSafe(config ModelConfig) bool {
 		}
 	}
 	return true
+}
+
+func returnModelVersion(config ModelConfig) string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING"
+	}
+	return ""
+}
+
+func returnEnabledModules(config ModelConfig) []string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return []string{"market_regime_prior_v2"}
+	}
+	return nil
+}
+
+func returnDisabledModules(config ModelConfig) []string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return []string{"alpha_overlay", "batch_rank", "break_tail"}
+	}
+	return nil
+}
+
+func returnPriorModel(config ModelConfig) string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		return "market_regime_prior_v2"
+	}
+	return ""
+}
+
+func returnPriorBucketKey(candidate CandidateSnapshot) string {
+	return strings.Join([]string{
+		marketRegimeState(candidate),
+		returnBucket(candidate.PublicSubscriptionMultiple),
+		returnBucket(candidate.MarginSubscriptionMultiple),
+		returnOfferSizeBucket(candidate.OfferSizeHKD),
+	}, ":")
+}
+
+func returnPriorFallbackLevel(candidate CandidateSnapshot) string {
+	if candidate.RecentIPOCount30D >= 3 || candidate.RecentIPOAvgReturn != 0 || candidate.RecentIPOMomentum != 0 || candidate.RecentIPOBreakRate != 0 {
+		return "market_regime_prior_v2_production"
+	}
+	return "current_ridge_or_heuristic"
+}
+
+func returnFinalFallbackModel(config ModelConfig) string {
+	if config.ModelKind == ModelKindMarketRegimeAlphaReturn && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
+		return "ridge_v1_affine_calibrated"
+	}
+	return "heuristic_rule_baseline"
+}
+
+func marketRegimeState(candidate CandidateSnapshot) string {
+	if candidate.RecentIPOAvgReturn >= 0.20 || candidate.RecentIPOMomentum >= 0.10 {
+		return "hot"
+	}
+	if candidate.RecentIPOAvgReturn <= -0.05 || candidate.RecentIPOBreakRate >= 0.45 || candidate.RecentIPOMomentum <= -0.05 {
+		return "cold"
+	}
+	return "neutral"
+}
+
+func returnBucket(multiple float64) string {
+	switch {
+	case multiple >= 2800:
+		return "extreme"
+	case multiple >= 750:
+		return "high"
+	case multiple >= 140:
+		return "mid"
+	case multiple > 0:
+		return "low"
+	default:
+		return "unknown"
+	}
+}
+
+func returnOfferSizeBucket(offerSizeHKD float64) string {
+	switch {
+	case offerSizeHKD >= 5_000_000_000:
+		return "large"
+	case offerSizeHKD > 0 && offerSizeHKD < 500_000_000:
+		return "small"
+	case offerSizeHKD > 0:
+		return "medium"
+	default:
+		return "unknown"
+	}
 }
 
 func demandScore(candidate CandidateSnapshot) float64 {

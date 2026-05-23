@@ -663,7 +663,39 @@
   ],
   "combo_promotion_candidate": false,
   "combo_promotion_reason": "combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior",
-  "recommended_next_action": "keep_market_regime_prior_v2_as_candidate",
+  "selected_production_return_model": "market_regime_prior_v2_production",
+  "selected_production_enabled_modules": [
+    "market_regime_prior_v2_production"
+  ],
+  "selected_production_disabled_modules": [
+    "alpha_overlay",
+    "batch_rank",
+    "break_tail"
+  ],
+  "alpha_search_summary": "alpha_overlay_pass=true;batch_rank_pass=false;break_tail_pass=false;combo_pass=false",
+  "alpha_candidate_results": {
+    "alpha_overlay": "pass:alpha_overlay_guard_pass",
+    "batch_rank": "fail:same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct",
+    "break_tail": "fail:loss_avoidance_not_improved;mae_worse_than_prior_by_more_than_2pct",
+    "combo": "fail:combo_net_profit_error_worse_than_prior;combo_no_core_business_metric_lift_vs_prior"
+  },
+  "production_guard_pass": true,
+  "production_guard_reason": "production_guard_pass",
+  "production_vs_current_metrics": {
+    "ev_rank_delta": 0.36543778801843313,
+    "expected_net_profit_error_delta": -55.40101065385272,
+    "loss_avoidance_delta": 0.22580645161290325,
+    "mae_delta": -0.05987690997993467,
+    "top_k_delta": 0.12903225806451613
+  },
+  "production_vs_prior_metrics": {
+    "ev_rank_delta": 0,
+    "expected_net_profit_error_delta": 0,
+    "loss_avoidance_delta": 0,
+    "mae_delta": 0,
+    "top_k_delta": 0
+  },
+  "recommended_next_action": "use_market_regime_prior_v2_production_and_continue_alpha_search",
   "promotion_candidate": false,
   "promotion_reason": "market_bucket_challenger_not_better_than_baseline"
 }
