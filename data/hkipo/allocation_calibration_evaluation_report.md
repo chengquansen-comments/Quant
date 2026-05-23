@@ -2,165 +2,598 @@
 
 ## Overview
 
+- mode: walk_forward
 - total_rows: 5149
 - evaluated_rows: 5149
 - skipped_rows: 0
+- walk_forward_enabled: true
+- leakage_guard_enabled: true
+- grouped_by_stock_code: true
+- train_stock_count: 135
+- test_stock_count: 135
+- walk_forward_start_date: 2025-05-23
+- walk_forward_end_date: 2026-05-22
 - production_model: weighted_ladder_history
-- best_model: weighted_ladder_history
-- production_model_still_best: true
-- best_vs_rule_mae_improvement_pct: 15.99%
-- best_vs_prod_mae_improvement_pct: 0.00%
+- best_model: rule_only
+- best_model_by_profit_error: rule_only
+- best_model_by_clipped_mape_20: rule_only
+- production_model_still_best: false
+- primary_metric: clipped_mape
+- secondary_metric: profit_error_hkd
+- profit_error_definition: abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd * abs(actual_day1_return_pct)
+- profit_error_hkd_alias: allocation_profit_exposure_error_hkd when day1 return is unavailable
+- profit_error_day1_return_rows: 5140
+- profit_error_fallback_rows: 9
+- clipped_mape_denominator_floor: 0.00000100
+- clipped_mape_row_cap: 20.00
+- best_clipped_mape: 0.927444
+- best_profit_error_hkd: 16530.18
+- best_vs_rule_improvement_pct: 0.00%
+- best_vs_prod_improvement_pct: 44.40%
 
 ## Model Metrics
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 5149 | 0.02578543 | 0.08491032 | -0.02578292 | 0.02782557 | 0.00204265 | 0 | 5149 |
-| bucket_empirical | 5149 | 0.02570425 | 0.08312368 | -0.00359763 | 0.02782557 | 0.02422794 | 5014 | 135 |
-| weighted_ladder_history | 5149 | 0.02166232 | 0.08129844 | -0.01089571 | 0.02782557 | 0.01692986 | 5014 | 135 |
-| weighted_ladder_history_v2 | 5149 | 0.02243345 | 0.08147132 | -0.00859015 | 0.02782557 | 0.01923542 | 5014 | 135 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 5149 | 0.927444 | 0.927444 | 0.927444 | 0.927444 | 16530.18 | 145430.23 | 0.01330414 | 0.02621334 | 1402547.28 | 5140 | 9 | 0.02578543 | 0.08491032 | -0.02578292 | 0.02782557 | 0.00204265 | 0 | 5149 |
+| bucket_empirical | 5149 | 2.475455 | 1.759565 | 2.199321 | 2.695181 | 36018.88 | 273949.75 | 0.02506126 | 0.02591007 | 2646798.62 | 5140 | 9 | 0.02570425 | 0.08312368 | -0.00359763 | 0.02782557 | 0.02422794 | 5014 | 135 |
+| weighted_ladder_history | 5149 | 1.668105 | 1.302325 | 1.528081 | 1.817557 | 26228.00 | 204095.33 | 0.01867089 | 0.02207641 | 1977523.95 | 5140 | 9 | 0.02166232 | 0.08129844 | -0.01089571 | 0.02782557 | 0.01692986 | 5014 | 135 |
+| weighted_ladder_history_v2 | 5149 | 1.925454 | 1.458462 | 1.749329 | 2.112511 | 29294.78 | 224980.27 | 0.02058148 | 0.02277206 | 2179757.09 | 5140 | 9 | 0.02243345 | 0.08147132 | -0.00859015 | 0.02782557 | 0.01923542 | 5014 | 135 |
+| weighted_ladder_history_v3 | 5149 | 1.364650 | 1.107012 | 1.255984 | 1.469197 | 22627.46 | 179891.64 | 0.01645671 | 0.02146375 | 1744687.66 | 5140 | 9 | 0.02097231 | 0.08136077 | -0.01374253 | 0.02782557 | 0.01408304 | 5014 | 135 |
 
 ## Bucket Tuning Recommendations
 
-| bucket | count | production_model | production_mae | best_model | best_mae | improvement | promote | recommendation |
-|---|---:|---|---:|---|---:|---:|---|---|
-| mid_demand:large_application:B:b_mid | 265 | weighted_ladder_history | 0.02202995 | rule_only | 0.01509444 | 31.48% | true | evaluate_bucket_override |
-| extreme_demand:small_application:A | 747 | weighted_ladder_history | 0.00338923 | weighted_ladder_history_v2 | 0.00337798 | 0.33% | false | keep_production_model |
-| extreme_demand:medium_application:A | 212 | weighted_ladder_history | 0.00033261 | weighted_ladder_history_v2 | 0.00033230 | 0.09% | false | keep_production_model |
-| low_demand:small_application:A | 610 | weighted_ladder_history | 0.08885840 | weighted_ladder_history | 0.08885840 | 0.00% | false | keep_production_model |
-| mid_demand:medium_application:A | 184 | weighted_ladder_history | 0.00351908 | weighted_ladder_history | 0.00351908 | 0.00% | false | keep_production_model |
-| extreme_demand:large_application:B:b_top | 35 | weighted_ladder_history | 0.00012506 | weighted_ladder_history | 0.00012506 | 0.00% | false | keep_production_model |
-| low_demand:large_application:B:b_head | 32 | weighted_ladder_history | 0.07675703 | weighted_ladder_history | 0.07675703 | 0.00% | false | keep_production_model |
-| high_demand:large_application:B:b_top | 33 | weighted_ladder_history | 0.00054673 | weighted_ladder_history | 0.00054673 | 0.00% | false | keep_production_model |
-| mid_demand:large_application:A | 98 | weighted_ladder_history | 0.00290831 | weighted_ladder_history | 0.00290831 | 0.00% | false | keep_production_model |
-| high_demand:small_application:A | 660 | weighted_ladder_history | 0.00672272 | weighted_ladder_history | 0.00672272 | 0.00% | false | keep_production_model |
-| low_demand:medium_application:A | 171 | weighted_ladder_history | 0.05072316 | weighted_ladder_history | 0.05072316 | 0.00% | false | keep_production_model |
-| low_demand:large_application:B:b_top | 32 | weighted_ladder_history | 0.07576953 | weighted_ladder_history | 0.07576953 | 0.00% | false | keep_production_model |
-| mid_demand:large_application:B:b_head | 30 | weighted_ladder_history | 0.00537826 | weighted_ladder_history | 0.00537826 | 0.00% | false | keep_production_model |
-| high_demand:large_application:B:b_mid | 268 | weighted_ladder_history | 0.00058206 | weighted_ladder_history | 0.00058206 | 0.00% | false | keep_production_model |
-| low_demand:large_application:A | 113 | weighted_ladder_history | 0.05278986 | weighted_ladder_history | 0.05278986 | 0.00% | false | keep_production_model |
-| high_demand:medium_application:A | 184 | weighted_ladder_history | 0.00113225 | weighted_ladder_history | 0.00113225 | 0.00% | false | keep_production_model |
-| high_demand:large_application:B:b_head | 34 | weighted_ladder_history | 0.00086405 | weighted_ladder_history | 0.00086405 | 0.00% | false | keep_production_model |
-| high_demand:large_application:A | 129 | weighted_ladder_history | 0.00062651 | weighted_ladder_history | 0.00062651 | 0.00% | false | keep_production_model |
-| extreme_demand:large_application:B:b_head | 38 | weighted_ladder_history | 0.00019330 | weighted_ladder_history | 0.00019330 | 0.00% | false | keep_production_model |
-| low_demand:large_application:B:b_mid | 277 | weighted_ladder_history | 0.04105946 | weighted_ladder_history | 0.04105946 | 0.00% | false | keep_production_model |
-| mid_demand:small_application:A | 593 | weighted_ladder_history | 0.01980685 | weighted_ladder_history | 0.01980685 | 0.00% | false | keep_production_model |
-| mid_demand:large_application:B:b_top | 29 | weighted_ladder_history | 0.00491941 | weighted_ladder_history | 0.00491941 | 0.00% | false | keep_production_model |
-| extreme_demand:large_application:A | 147 | weighted_ladder_history | 0.00029458 | weighted_ladder_history | 0.00029458 | 0.00% | false | keep_production_model |
-| extreme_demand:large_application:B:b_mid | 228 | weighted_ladder_history | 0.00015619 | weighted_ladder_history | 0.00015619 | 0.00% | false | keep_production_model |
+| bucket | count | production_model | production_clipped_mape | best_model | best_clipped_mape | best_profit_error_hkd | improvement | promote | recommendation |
+|---|---:|---|---:|---|---:|---:|---:|---|---|
+| mid_demand:large_application:B:b_mid | 265 | weighted_ladder_history | 7.069997 | rule_only | 0.873022 | 33630.14 | 87.65% | true | evaluate_bucket_override |
+| mid_demand:large_application:B:b_top | 29 | weighted_ladder_history | 3.316364 | rule_only | 0.855519 | 83356.25 | 74.20% | true | evaluate_bucket_override |
+| low_demand:large_application:B:b_top | 32 | weighted_ladder_history | 3.055176 | rule_only | 0.908577 | 657147.89 | 70.26% | true | evaluate_bucket_override |
+| low_demand:large_application:A | 113 | weighted_ladder_history | 2.380388 | rule_only | 0.802023 | 32874.59 | 66.31% | true | evaluate_bucket_override |
+| low_demand:large_application:B:b_mid | 277 | weighted_ladder_history | 2.196120 | rule_only | 0.900083 | 134826.58 | 59.01% | true | evaluate_bucket_override |
+| high_demand:large_application:B:b_top | 33 | weighted_ladder_history | 1.928140 | rule_only | 0.823824 | 11652.11 | 57.27% | true | evaluate_bucket_override |
+| high_demand:large_application:B:b_mid | 268 | weighted_ladder_history | 1.843126 | rule_only | 0.883801 | 6260.04 | 52.05% | true | evaluate_bucket_override |
+| high_demand:small_application:A | 660 | weighted_ladder_history | 2.009671 | rule_only | 0.977841 | 224.86 | 51.34% | true | evaluate_bucket_override |
+| low_demand:large_application:B:b_head | 32 | weighted_ladder_history | 1.748737 | rule_only | 0.934272 | 109999.88 | 46.57% | true | evaluate_bucket_override |
+| low_demand:medium_application:A | 171 | weighted_ladder_history | 1.369366 | rule_only | 0.841678 | 8547.31 | 38.54% | true | evaluate_bucket_override |
+| high_demand:large_application:B:b_head | 34 | weighted_ladder_history | 1.214737 | weighted_ladder_history_v3 | 0.827652 | 2437.94 | 31.87% | true | evaluate_bucket_override |
+| mid_demand:large_application:B:b_head | 30 | weighted_ladder_history | 1.310860 | rule_only | 0.944330 | 11709.96 | 27.96% | true | evaluate_bucket_override |
+| mid_demand:small_application:A | 593 | weighted_ladder_history | 1.332896 | rule_only | 0.962627 | 427.45 | 27.78% | true | evaluate_bucket_override |
+| extreme_demand:small_application:A | 747 | weighted_ladder_history | 1.300931 | rule_only | 0.978715 | 193.75 | 24.77% | true | evaluate_bucket_override |
+| high_demand:large_application:A | 129 | weighted_ladder_history | 1.156287 | rule_only | 0.871432 | 1450.07 | 24.64% | true | evaluate_bucket_override |
+| mid_demand:large_application:A | 98 | weighted_ladder_history | 0.978619 | weighted_ladder_history_v3 | 0.755164 | 3425.18 | 22.83% | true | evaluate_bucket_override |
+| mid_demand:medium_application:A | 184 | weighted_ladder_history | 0.808689 | weighted_ladder_history_v3 | 0.624197 | 773.53 | 22.81% | true | evaluate_bucket_override |
+| extreme_demand:large_application:B:b_mid | 228 | weighted_ladder_history | 0.698827 | weighted_ladder_history_v3 | 0.548138 | 2847.38 | 21.56% | true | evaluate_bucket_override |
+| high_demand:medium_application:A | 184 | weighted_ladder_history | 1.146253 | weighted_ladder_history_v3 | 0.899288 | 657.35 | 21.55% | true | evaluate_bucket_override |
+| extreme_demand:large_application:A | 147 | weighted_ladder_history | 0.921494 | weighted_ladder_history_v3 | 0.743733 | 938.25 | 19.29% | true | evaluate_bucket_override |
+| low_demand:small_application:A | 610 | weighted_ladder_history | 0.887232 | weighted_ladder_history_v3 | 0.725396 | 1378.21 | 18.24% | true | evaluate_bucket_override |
+| extreme_demand:large_application:B:b_head | 38 | weighted_ladder_history | 0.609783 | weighted_ladder_history_v3 | 0.502278 | 1280.96 | 17.63% | true | evaluate_bucket_override |
+| extreme_demand:large_application:B:b_top | 35 | weighted_ladder_history | 0.575675 | weighted_ladder_history_v3 | 0.488934 | 3855.80 | 15.07% | true | evaluate_bucket_override |
+| extreme_demand:medium_application:A | 212 | weighted_ladder_history | 0.675725 | weighted_ladder_history_v3 | 0.595685 | 414.76 | 11.85% | true | evaluate_bucket_override |
+
+## Walk-forward Metrics By Month
+
+### 2025-05
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
+| bucket_empirical | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
+| weighted_ladder_history | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
+| weighted_ladder_history_v2 | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
+| weighted_ladder_history_v3 | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
+### 2025-06
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 498 | 0.934354 | 0.934354 | 0.934354 | 0.934354 | 28940.31 | 152165.96 | 0.05555123 | 0.04071256 | 1399407.62 | 498 | 0 | 0.04099787 | 0.07665353 | -0.04099787 | 0.04227466 | 0.00127679 | 0 | 498 |
+| bucket_empirical | 498 | 0.939421 | 0.932219 | 0.939421 | 0.939421 | 16698.97 | 89110.51 | 0.03253157 | 0.02971439 | 803628.06 | 498 | 0 | 0.02995948 | 0.06102961 | -0.00755663 | 0.04227466 | 0.03471803 | 454 | 44 |
+| weighted_ladder_history | 498 | 0.655744 | 0.655744 | 0.655744 | 0.655744 | 19073.19 | 106761.45 | 0.03897540 | 0.02686027 | 989105.49 | 498 | 0 | 0.02717859 | 0.06097579 | -0.02016842 | 0.04227466 | 0.02210624 | 454 | 44 |
+| weighted_ladder_history_v2 | 498 | 0.723048 | 0.723048 | 0.723048 | 0.723048 | 17684.78 | 99495.64 | 0.03632287 | 0.02655314 | 918124.87 | 498 | 0 | 0.02687462 | 0.05937744 | -0.01644956 | 0.04227466 | 0.02582510 | 454 | 44 |
+| weighted_ladder_history_v3 | 498 | 0.595232 | 0.595232 | 0.595232 | 0.595232 | 20709.73 | 115177.07 | 0.04204769 | 0.02746124 | 1078816.47 | 498 | 0 | 0.02777215 | 0.06341106 | -0.02455389 | 0.04227466 | 0.01772077 | 454 | 44 |
+### 2025-07
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 188 | 0.947847 | 0.947847 | 0.947847 | 0.947847 | 18579.33 | 460937.84 | 0.05390175 | 0.04113197 | 4193188.33 | 188 | 0 | 0.03298403 | 0.04887689 | -0.03298403 | 0.03389581 | 0.00091178 | 0 | 188 |
+| bucket_empirical | 188 | 1.886622 | 1.566500 | 1.833849 | 1.886622 | 31884.26 | 369379.79 | 0.04319502 | 0.03897328 | 3026490.14 | 188 | 0 | 0.03866510 | 0.04854775 | 0.02910142 | 0.03389581 | 0.06299724 | 188 | 0 |
+| weighted_ladder_history | 188 | 1.214783 | 1.114392 | 1.213810 | 1.214783 | 18898.33 | 309650.73 | 0.03621034 | 0.02815172 | 2694023.09 | 188 | 0 | 0.02527098 | 0.03251324 | 0.01076446 | 0.03389581 | 0.04466027 | 188 | 0 |
+| weighted_ladder_history_v2 | 188 | 1.426723 | 1.270276 | 1.415033 | 1.426723 | 23723.13 | 328244.42 | 0.03838468 | 0.03085095 | 2787317.14 | 188 | 0 | 0.02929417 | 0.03661729 | 0.01759334 | 0.03389581 | 0.05148915 | 188 | 0 |
+| weighted_ladder_history_v3 | 188 | 0.955113 | 0.916037 | 0.955113 | 0.955113 | 13654.71 | 287333.18 | 0.03360054 | 0.02496466 | 2592154.99 | 188 | 0 | 0.02048391 | 0.02983345 | 0.00239351 | 0.03389581 | 0.03628932 | 188 | 0 |
+### 2025-08
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 151 | 0.953479 | 0.953479 | 0.953479 | 0.953479 | 1197.71 | 846.57 | 0.00020485 | 0.00146370 | 3904.20 | 151 | 0 | 0.00142626 | 0.00234644 | -0.00142626 | 0.00145304 | 0.00002678 | 0 | 151 |
+| bucket_empirical | 151 | 3.172694 | 2.342704 | 2.923867 | 3.183116 | 11105.37 | 6460.57 | 0.00156327 | 0.00343536 | 49191.39 | 151 | 0 | 0.00337721 | 0.00644591 | 0.00303242 | 0.00145304 | 0.00448546 | 151 | 0 |
+| weighted_ladder_history | 151 | 1.767949 | 1.575639 | 1.741647 | 1.767949 | 5438.32 | 3094.19 | 0.00074870 | 0.00230467 | 23965.00 | 151 | 0 | 0.00226016 | 0.00444689 | 0.00183234 | 0.00145304 | 0.00328538 | 151 | 0 |
+| weighted_ladder_history_v2 | 151 | 2.176785 | 1.823779 | 2.099055 | 2.176785 | 6925.98 | 3950.94 | 0.00095601 | 0.00273932 | 30715.03 | 151 | 0 | 0.00269046 | 0.00531730 | 0.00233840 | 0.00145304 | 0.00379144 | 151 | 0 |
+| weighted_ladder_history_v3 | 151 | 1.316988 | 1.240658 | 1.314852 | 1.316988 | 3886.24 | 2219.61 | 0.00053708 | 0.00180263 | 17093.54 | 151 | 0 | 0.00176389 | 0.00339619 | 0.00121043 | 0.00145304 | 0.00266347 | 151 | 0 |
+### 2025-09
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 403 | 0.931895 | 0.931895 | 0.931895 | 0.931895 | 14006.12 | 39420.84 | 0.00166589 | 0.01242976 | 353665.34 | 403 | 0 | 0.01210707 | 0.03946342 | -0.01210707 | 0.01228864 | 0.00018157 | 0 | 403 |
+| bucket_empirical | 403 | 4.357836 | 2.759185 | 3.888005 | 4.359470 | 94054.59 | 183168.66 | 0.00774056 | 0.01318193 | 1716502.33 | 403 | 0 | 0.01329691 | 0.03447880 | 0.00033207 | 0.01228864 | 0.01262071 | 403 | 0 |
+| weighted_ladder_history | 403 | 2.968194 | 2.217742 | 2.810029 | 2.968194 | 50734.29 | 99943.37 | 0.00422353 | 0.01186101 | 930792.39 | 403 | 0 | 0.01177770 | 0.03463347 | -0.00289170 | 0.01228864 | 0.00939694 | 403 | 0 |
+| weighted_ladder_history_v2 | 403 | 3.501570 | 2.426873 | 3.206397 | 3.502533 | 61446.09 | 121669.40 | 0.00514165 | 0.01233199 | 1138229.04 | 403 | 0 | 0.01230669 | 0.03424999 | -0.00149133 | 0.01228864 | 0.01079730 | 403 | 0 |
+| weighted_ladder_history_v3 | 403 | 2.327699 | 1.921601 | 2.264597 | 2.327699 | 38149.01 | 74518.36 | 0.00314909 | 0.01139689 | 691513.61 | 403 | 0 | 0.01124892 | 0.03525052 | -0.00462999 | 0.01228864 | 0.00765864 | 403 | 0 |
+### 2025-10
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 366 | 0.946055 | 0.946055 | 0.946055 | 0.946055 | 2550.03 | 69988.82 | 0.00721458 | 0.00864574 | 683484.67 | 366 | 0 | 0.00967023 | 0.03985724 | -0.00967023 | 0.00992544 | 0.00025520 | 0 | 366 |
+| bucket_empirical | 366 | 2.160420 | 1.872193 | 2.152899 | 2.160420 | 13582.68 | 443855.76 | 0.04575350 | 0.00887540 | 4381934.67 | 366 | 0 | 0.00982392 | 0.03274096 | 0.00095843 | 0.00992544 | 0.01088386 | 366 | 0 |
+| weighted_ladder_history | 366 | 1.438166 | 1.374519 | 1.438166 | 1.438166 | 9961.03 | 335689.52 | 0.03460352 | 0.00824528 | 3315128.57 | 366 | 0 | 0.00916542 | 0.03310282 | -0.00152325 | 0.00992544 | 0.00840218 | 366 | 0 |
+| weighted_ladder_history_v2 | 366 | 1.690921 | 1.562158 | 1.690921 | 1.690921 | 12017.08 | 404464.81 | 0.04169301 | 0.00858126 | 3994952.16 | 366 | 0 | 0.00952500 | 0.03301523 | -0.00027393 | 0.00992544 | 0.00965150 | 366 | 0 |
+| weighted_ladder_history_v3 | 366 | 1.158518 | 1.146635 | 1.158518 | 1.158518 | 7597.84 | 255628.21 | 0.02635064 | 0.00790120 | 2523438.20 | 366 | 0 | 0.00880072 | 0.03361226 | -0.00306542 | 0.00992544 | 0.00686002 | 366 | 0 |
+### 2025-11
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 430 | 0.908352 | 0.908352 | 0.908352 | 0.908352 | 5107.23 | 114901.48 | 0.00764895 | 0.01974664 | 1047863.58 | 430 | 0 | 0.01989033 | 0.04453293 | -0.01986082 | 0.02092668 | 0.00106587 | 0 | 430 |
+| bucket_empirical | 430 | 2.365143 | 1.674357 | 2.162656 | 2.392471 | 18892.28 | 565519.48 | 0.03764644 | 0.01446703 | 5506415.65 | 430 | 0 | 0.01489293 | 0.03447451 | 0.00567526 | 0.02092668 | 0.02660195 | 430 | 0 |
+| weighted_ladder_history | 430 | 1.470521 | 1.220897 | 1.424776 | 1.471698 | 14024.72 | 354915.57 | 0.02362661 | 0.01119778 | 3428617.56 | 430 | 0 | 0.01145964 | 0.03194419 | -0.00041343 | 0.02092668 | 0.02051325 | 430 | 0 |
+| weighted_ladder_history_v2 | 430 | 1.734669 | 1.370468 | 1.671989 | 1.742718 | 16112.87 | 422183.70 | 0.02810462 | 0.01212122 | 4094396.60 | 430 | 0 | 0.01243146 | 0.03197356 | 0.00251983 | 0.02092668 | 0.02344652 | 430 | 0 |
+| weighted_ladder_history_v3 | 430 | 1.172204 | 1.059263 | 1.152216 | 1.172204 | 11653.69 | 278936.72 | 0.01856872 | 0.01110990 | 2690163.50 | 430 | 0 | 0.01132297 | 0.03274966 | -0.00406847 | 0.02092668 | 0.01685821 | 430 | 0 |
+### 2025-12
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 987 | 0.911238 | 0.911238 | 0.911238 | 0.911238 | 28789.88 | 273361.23 | 0.04742800 | 0.04944512 | 2662509.00 | 987 | 0 | 0.04645727 | 0.13808137 | -0.04645727 | 0.05348444 | 0.00702717 | 0 | 987 |
+| bucket_empirical | 987 | 1.668336 | 1.461421 | 1.637811 | 1.669460 | 29816.42 | 283566.93 | 0.04919868 | 0.04584584 | 2770777.03 | 987 | 0 | 0.04235463 | 0.14717189 | -0.03029026 | 0.05348444 | 0.02319417 | 987 | 0 |
+| weighted_ladder_history | 987 | 1.098156 | 1.023117 | 1.095898 | 1.098156 | 27400.48 | 263503.23 | 0.04571764 | 0.04458322 | 2583324.29 | 987 | 0 | 0.04105013 | 0.14440672 | -0.03404107 | 0.05348444 | 0.01944336 | 987 | 0 |
+| weighted_ladder_history_v2 | 987 | 1.296454 | 1.172822 | 1.290068 | 1.296454 | 28414.65 | 270915.05 | 0.04700359 | 0.04513045 | 2649282.78 | 987 | 0 | 0.04157407 | 0.14578605 | -0.03217847 | 0.05348444 | 0.02130597 | 987 | 0 |
+| weighted_ladder_history_v3 | 987 | 0.873145 | 0.848814 | 0.873145 | 0.873145 | 26431.92 | 256872.24 | 0.04456717 | 0.04415952 | 2525046.51 | 987 | 0 | 0.04067115 | 0.14283374 | -0.03636921 | 0.05348444 | 0.01711523 | 987 | 0 |
+### 2026-01
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 457 | 0.907604 | 0.907604 | 0.907604 | 0.907604 | 28784.26 | 154999.81 | 0.00928629 | 0.01720555 | 1461184.76 | 457 | 0 | 0.01838452 | 0.07047636 | -0.01838417 | 0.01961450 | 0.00123032 | 0 | 457 |
+| bucket_empirical | 457 | 3.304482 | 1.972406 | 2.622995 | 4.373299 | 67190.79 | 252202.72 | 0.01510988 | 0.01903904 | 2223816.31 | 457 | 0 | 0.02030867 | 0.06066802 | 0.00325650 | 0.01961450 | 0.02287099 | 457 | 0 |
+| weighted_ladder_history | 457 | 2.498247 | 1.601681 | 2.031768 | 3.419214 | 50736.66 | 214079.22 | 0.01282584 | 0.01555382 | 1930676.13 | 457 | 0 | 0.01663379 | 0.06090958 | -0.00399958 | 0.01961450 | 0.01561492 | 457 | 0 |
+| weighted_ladder_history_v2 | 457 | 2.776490 | 1.765816 | 2.266417 | 3.821747 | 55566.72 | 227313.29 | 0.01361871 | 0.01616355 | 2043531.26 | 457 | 0 | 0.01728015 | 0.06008667 | -0.00184189 | 0.01961450 | 0.01777260 | 457 | 0 |
+| weighted_ladder_history_v3 | 457 | 2.156654 | 1.376699 | 1.724273 | 2.930418 | 44866.89 | 197993.24 | 0.01186210 | 0.01493306 | 1791636.52 | 457 | 0 | 0.01597488 | 0.06218583 | -0.00669669 | 0.01961450 | 0.01291780 | 457 | 0 |
+### 2026-02
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 437 | 0.925558 | 0.925558 | 0.925558 | 0.925558 | 10125.23 | 260967.88 | 0.01355886 | 0.04565736 | 2447533.11 | 437 | 0 | 0.04864557 | 0.14980778 | -0.04864557 | 0.05094422 | 0.00229864 | 0 | 437 |
+| bucket_empirical | 437 | 4.359678 | 2.545236 | 3.483614 | 5.212210 | 55761.13 | 704930.71 | 0.03662541 | 0.05204259 | 5896717.12 | 437 | 0 | 0.05289523 | 0.13062424 | -0.01499528 | 0.05094422 | 0.03594894 | 437 | 0 |
+| weighted_ladder_history | 437 | 3.000744 | 1.916050 | 2.439215 | 3.637468 | 43231.66 | 436182.51 | 0.02266232 | 0.04360210 | 3537524.27 | 437 | 0 | 0.04565494 | 0.13414066 | -0.02850419 | 0.05094422 | 0.02244003 | 437 | 0 |
+| weighted_ladder_history_v2 | 437 | 3.367076 | 2.113083 | 2.723839 | 4.224757 | 48848.59 | 480237.13 | 0.02495122 | 0.04464824 | 3877995.60 | 437 | 0 | 0.04650155 | 0.13218244 | -0.02548298 | 0.05094422 | 0.02546124 | 437 | 0 |
+| weighted_ladder_history_v3 | 437 | 2.544892 | 1.625788 | 2.054132 | 2.891245 | 36220.74 | 381146.57 | 0.01980287 | 0.04256697 | 3123270.88 | 437 | 0 | 0.04487550 | 0.13674463 | -0.03228070 | 0.05094422 | 0.01866352 | 437 | 0 |
+### 2026-03
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 615 | 0.925153 | 0.925153 | 0.925153 | 0.925153 | 11191.58 | 43817.84 | 0.00657929 | 0.01553849 | 401539.29 | 615 | 0 | 0.01559310 | 0.03190683 | -0.01559295 | 0.01637914 | 0.00078619 | 0 | 615 |
+| bucket_empirical | 615 | 2.518004 | 1.719086 | 2.107295 | 2.855693 | 24973.76 | 95716.31 | 0.01437188 | 0.02579721 | 877808.53 | 615 | 0 | 0.02584227 | 0.04454520 | 0.01963093 | 0.01637914 | 0.03601007 | 615 | 0 |
+| weighted_ladder_history | 615 | 1.501213 | 1.163604 | 1.374340 | 1.590297 | 12114.52 | 51193.56 | 0.00768676 | 0.01316790 | 473984.84 | 615 | 0 | 0.01319507 | 0.02447916 | 0.00455866 | 0.01637914 | 0.02093780 | 615 | 0 |
+| weighted_ladder_history_v2 | 615 | 1.740817 | 1.312600 | 1.566635 | 1.850718 | 14883.92 | 61452.70 | 0.00922717 | 0.01505064 | 571319.65 | 615 | 0 | 0.01507341 | 0.02683767 | 0.00758140 | 0.01637914 | 0.02396054 | 615 | 0 |
+| weighted_ladder_history_v3 | 615 | 1.218358 | 0.984991 | 1.137652 | 1.272582 | 8874.34 | 39532.43 | 0.00593583 | 0.01114505 | 367490.28 | 615 | 0 | 0.01118004 | 0.02270213 | 0.00078023 | 0.01637914 | 0.01715937 | 615 | 0 |
+### 2026-04
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 315 | 0.942123 | 0.942123 | 0.942123 | 0.942123 | 8210.94 | 14507.91 | 0.00078491 | 0.00555270 | 109746.96 | 315 | 0 | 0.00566237 | 0.01243478 | -0.00566237 | 0.00576982 | 0.00010745 | 0 | 315 |
+| bucket_empirical | 315 | 2.651877 | 1.654409 | 2.278589 | 2.802971 | 50157.78 | 143160.92 | 0.00774532 | 0.00675403 | 1334579.64 | 315 | 0 | 0.00685811 | 0.01168017 | 0.00259321 | 0.00576982 | 0.00836303 | 315 | 0 |
+| weighted_ladder_history | 315 | 2.075842 | 1.327989 | 1.775544 | 2.123804 | 37354.00 | 108588.85 | 0.00587490 | 0.00544860 | 1020531.93 | 315 | 0 | 0.00554038 | 0.01057108 | 0.00085593 | 0.00576982 | 0.00662575 | 315 | 0 |
+| weighted_ladder_history_v2 | 315 | 2.365885 | 1.466164 | 1.986824 | 2.490411 | 43648.60 | 126730.31 | 0.00685639 | 0.00598973 | 1189912.20 | 315 | 0 | 0.00608547 | 0.01089132 | 0.00183367 | 0.00576982 | 0.00760349 | 315 | 0 |
+| weighted_ladder_history_v3 | 315 | 1.691637 | 1.166210 | 1.490119 | 1.691637 | 29600.70 | 86031.18 | 0.00465448 | 0.00485699 | 808806.60 | 315 | 0 | 0.00494502 | 0.01039409 | -0.00036625 | 0.00576982 | 0.00540356 | 315 | 0 |
+### 2026-05
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 211 | 0.963025 | 0.963025 | 0.963025 | 0.963025 | 1409.68 | 1324.98 | 0.00024657 | 0.00826685 | 8100.39 | 202 | 9 | 0.00265395 | 0.00825117 | -0.00265395 | 0.00267462 | 0.00002067 | 0 | 211 |
+| bucket_empirical | 211 | 1.643340 | 1.459459 | 1.640614 | 1.643340 | 1523.12 | 1479.61 | 0.00027534 | 0.00689792 | 7979.13 | 202 | 9 | 0.00247653 | 0.00709412 | -0.00012109 | 0.00267462 | 0.00255353 | 211 | 0 |
+| weighted_ladder_history | 211 | 0.996685 | 0.989985 | 0.996685 | 0.996685 | 1045.27 | 982.51 | 0.00018284 | 0.00680340 | 5460.54 | 202 | 9 | 0.00206597 | 0.00708409 | -0.00061775 | 0.00267462 | 0.00205687 | 211 | 0 |
+| weighted_ladder_history_v2 | 211 | 1.220714 | 1.190721 | 1.220714 | 1.220714 | 1208.40 | 1162.85 | 0.00021640 | 0.00677040 | 6251.23 | 202 | 9 | 0.00220154 | 0.00700506 | -0.00031232 | 0.00267462 | 0.00236230 | 211 | 0 |
+| weighted_ladder_history_v3 | 211 | 0.739280 | 0.739280 | 0.739280 | 0.739280 | 853.71 | 772.24 | 0.00014371 | 0.00687337 | 4648.69 | 202 | 9 | 0.00194459 | 0.00722167 | -0.00099954 | 0.00267462 | 0.00167508 | 211 | 0 |
+
+## By regime
+
+### mechanism_a
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 4372 | 0.924965 | 0.924965 | 0.924965 | 0.924965 | 14802.42 | 132095.36 | 0.01090690 | 0.02387634 | 1276860.47 | 4363 | 9 | 0.02393257 | 0.08772776 | -0.02392961 | 0.02613758 | 0.00220797 | 0 | 4372 |
+| bucket_empirical | 4372 | 2.707146 | 1.878614 | 2.384207 | 2.965923 | 38576.95 | 294575.12 | 0.02432258 | 0.02486606 | 2850968.24 | 4363 | 9 | 0.02485002 | 0.08711485 | -0.00428042 | 0.02613758 | 0.02185716 | 4372 | 0 |
+| weighted_ladder_history | 4372 | 1.817515 | 1.391045 | 1.652648 | 1.993529 | 27333.97 | 212863.89 | 0.01757582 | 0.02112631 | 2069463.83 | 4363 | 9 | 0.02098246 | 0.08539433 | -0.01065045 | 0.02613758 | 0.01548713 | 4372 | 0 |
+| weighted_ladder_history_v2 | 4372 | 2.103821 | 1.560562 | 1.896897 | 2.324122 | 30896.47 | 237488.62 | 0.01960904 | 0.02186673 | 2307110.59 | 4363 | 9 | 0.02175227 | 0.08564487 | -0.00865241 | 0.02613758 | 0.01748517 | 4372 | 0 |
+| weighted_ladder_history_v3 | 4372 | 1.478188 | 1.176443 | 1.350210 | 1.601316 | 23132.61 | 184359.75 | 0.01522228 | 0.02047204 | 1794346.44 | 4363 | 9 | 0.02030806 | 0.08530423 | -0.01314373 | 0.02613758 | 0.01299385 | 4372 | 0 |
+### old_pn18
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 777 | 0.941388 | 0.941388 | 0.941388 | 0.941388 | 26251.84 | 220462.47 | 0.05136894 | 0.03889988 | 2050714.49 | 777 | 0 | 0.03621105 | 0.06687988 | -0.03621105 | 0.03732350 | 0.00111245 | 0 | 777 |
+| bucket_empirical | 777 | 1.171779 | 1.089707 | 1.159010 | 1.171779 | 21625.25 | 157895.50 | 0.03679050 | 0.03157751 | 1461207.33 | 777 | 0 | 0.03051082 | 0.05555565 | 0.00024430 | 0.03732350 | 0.03756779 | 642 | 135 |
+| weighted_ladder_history | 777 | 0.827406 | 0.803116 | 0.827171 | 0.827406 | 20004.93 | 154756.65 | 0.03605913 | 0.02723412 | 1437562.73 | 777 | 0 | 0.02548768 | 0.05260925 | -0.01227568 | 0.03732350 | 0.02504781 | 642 | 135 |
+| weighted_ladder_history_v2 | 777 | 0.921824 | 0.883971 | 0.918995 | 0.921824 | 20282.45 | 154598.65 | 0.03602231 | 0.02768666 | 1437607.96 | 777 | 0 | 0.02626630 | 0.05208730 | -0.00823987 | 0.03732350 | 0.02908363 | 642 | 135 |
+| weighted_ladder_history_v3 | 777 | 0.725794 | 0.716339 | 0.725794 | 0.725794 | 19785.10 | 154750.57 | 0.03605771 | 0.02684732 | 1443723.67 | 777 | 0 | 0.02470985 | 0.05405048 | -0.01711185 | 0.03732350 | 0.02021165 | 642 | 135 |
 
 ## By demand
 
 ### extreme_demand
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1407 | 0.00244320 | 0.00705447 | -0.00244320 | 0.00246621 | 0.00002301 | 0 | 1407 |
-| bucket_empirical | 1407 | 0.00205365 | 0.00642987 | -0.00104266 | 0.00246621 | 0.00142355 | 1368 | 39 |
-| weighted_ladder_history | 1407 | 0.00191393 | 0.00645547 | -0.00140256 | 0.00246621 | 0.00106366 | 1368 | 39 |
-| weighted_ladder_history_v2 | 1407 | 0.00191206 | 0.00638604 | -0.00124574 | 0.00246621 | 0.00122047 | 1368 | 39 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1407 | 0.951683 | 0.951683 | 0.951683 | 0.951683 | 1211.38 | 1062.77 | 0.00026832 | 0.00341964 | 6601.40 | 1398 | 9 | 0.00244320 | 0.00705447 | -0.00244320 | 0.00246621 | 0.00002301 | 0 | 1407 |
+| bucket_empirical | 1407 | 1.636077 | 1.433634 | 1.620066 | 1.638521 | 1138.19 | 1004.56 | 0.00025362 | 0.00294021 | 5749.72 | 1398 | 9 | 0.00205365 | 0.00642987 | -0.00104266 | 0.00246621 | 0.00142355 | 1368 | 39 |
+| weighted_ladder_history | 1407 | 1.032808 | 0.964222 | 1.028053 | 1.032808 | 858.17 | 738.27 | 0.00018639 | 0.00282452 | 5135.69 | 1398 | 9 | 0.00191393 | 0.00645547 | -0.00140256 | 0.00246621 | 0.00106366 | 1368 | 39 |
+| weighted_ladder_history_v2 | 1407 | 1.195299 | 1.080899 | 1.186343 | 1.195299 | 906.27 | 784.72 | 0.00019812 | 0.00280886 | 5191.04 | 1398 | 9 | 0.00191206 | 0.00638604 | -0.00124574 | 0.00246621 | 0.00122047 | 1368 | 39 |
+| weighted_ladder_history_v3 | 1407 | 0.858015 | 0.834922 | 0.857054 | 0.858015 | 822.27 | 707.11 | 0.00017852 | 0.00286630 | 5129.00 | 1398 | 9 | 0.00194002 | 0.00655024 | -0.00159820 | 0.00246621 | 0.00086802 | 1368 | 39 |
 ### high_demand
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1308 | 0.00449290 | 0.01029602 | -0.00449285 | 0.00455399 | 0.00006113 | 0 | 1308 |
-| bucket_empirical | 1308 | 0.00457839 | 0.00873122 | 0.00097181 | 0.00455399 | 0.00552580 | 1271 | 37 |
-| weighted_ladder_history | 1308 | 0.00376878 | 0.00815159 | -0.00007610 | 0.00455399 | 0.00447788 | 1271 | 37 |
-| weighted_ladder_history_v2 | 1308 | 0.00408375 | 0.00817803 | 0.00059418 | 0.00455399 | 0.00514817 | 1271 | 37 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1308 | 0.936148 | 0.936148 | 0.936148 | 0.936148 | 2048.62 | 4039.35 | 0.00047370 | 0.00456677 | 26574.83 | 1308 | 0 | 0.00449290 | 0.01029602 | -0.00449285 | 0.00455399 | 0.00006113 | 0 | 1308 |
+| bucket_empirical | 1308 | 2.568707 | 1.846049 | 2.331782 | 2.594197 | 4860.62 | 6514.87 | 0.00076400 | 0.00458484 | 46451.11 | 1308 | 0 | 0.00457839 | 0.00873122 | 0.00097181 | 0.00455399 | 0.00552580 | 1271 | 37 |
+| weighted_ladder_history | 1308 | 1.747203 | 1.464647 | 1.680304 | 1.770139 | 2760.12 | 4071.02 | 0.00047741 | 0.00378313 | 28450.31 | 1308 | 0 | 0.00376878 | 0.00815159 | -0.00007610 | 0.00455399 | 0.00447788 | 1271 | 37 |
+| weighted_ladder_history_v2 | 1308 | 2.081938 | 1.667347 | 1.964108 | 2.105171 | 3362.96 | 4779.83 | 0.00056053 | 0.00408876 | 32662.31 | 1308 | 0 | 0.00408375 | 0.00817803 | 0.00059418 | 0.00455399 | 0.00514817 | 1271 | 37 |
+| weighted_ladder_history_v3 | 1308 | 1.357861 | 1.203067 | 1.329489 | 1.374319 | 2144.99 | 3354.57 | 0.00039339 | 0.00348619 | 24259.06 | 1308 | 0 | 0.00345881 | 0.00826179 | -0.00090969 | 0.00455399 | 0.00364430 | 1271 | 37 |
 ### low_demand
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1235 | 0.08317012 | 0.16155703 | -0.08316015 | 0.09124605 | 0.00808590 | 0 | 1235 |
-| bucket_empirical | 1235 | 0.08247764 | 0.15870008 | -0.01419700 | 0.09124605 | 0.07704906 | 1220 | 15 |
-| weighted_ladder_history | 1235 | 0.06890434 | 0.15481581 | -0.03926551 | 0.09124605 | 0.05198054 | 1220 | 15 |
-| weighted_ladder_history_v2 | 1235 | 0.07100301 | 0.15522998 | -0.03240893 | 0.09124605 | 0.05883712 | 1220 | 15 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1235 | 0.901637 | 0.901637 | 0.901637 | 0.901637 | 55061.07 | 461567.87 | 0.03205346 | 0.08497336 | 3750241.48 | 1235 | 0 | 0.08317012 | 0.16155703 | -0.08316015 | 0.09124605 | 0.00808590 | 0 | 1235 |
+| bucket_empirical | 1235 | 2.519479 | 1.791218 | 2.255741 | 2.672980 | 70250.63 | 818672.36 | 0.05685249 | 0.08387691 | 6823473.90 | 1235 | 0 | 0.08247764 | 0.15870008 | -0.01419700 | 0.09124605 | 0.07704906 | 1220 | 15 |
+| weighted_ladder_history | 1235 | 1.462678 | 1.244949 | 1.402537 | 1.483158 | 55289.26 | 586102.75 | 0.04070175 | 0.07082732 | 4832344.58 | 1235 | 0 | 0.06890434 | 0.15481581 | -0.03926551 | 0.09124605 | 0.05198054 | 1220 | 15 |
+| weighted_ladder_history_v2 | 1235 | 1.694925 | 1.382576 | 1.611143 | 1.728165 | 58694.93 | 647248.96 | 0.04494803 | 0.07271417 | 5335803.18 | 1235 | 0 | 0.07100301 | 0.15522998 | -0.03240893 | 0.09124605 | 0.05883712 | 1220 | 15 |
+| weighted_ladder_history_v3 | 1235 | 1.183597 | 1.059129 | 1.147087 | 1.193169 | 51447.38 | 516795.61 | 0.03588874 | 0.06924813 | 4276703.01 | 1235 | 0 | 0.06711426 | 0.15485472 | -0.04770736 | 0.09124605 | 0.04353869 | 1220 | 15 |
 ### mid_demand
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1199 | 0.01729758 | 0.06247641 | -0.01729711 | 0.01764672 | 0.00034961 | 0 | 1199 |
-| bucket_empirical | 1199 | 0.01802610 | 0.05999033 | -0.00066305 | 0.01764672 | 0.01698366 | 1155 | 44 |
-| weighted_ladder_history | 1199 | 0.01569636 | 0.05978862 | -0.00461730 | 0.01764672 | 0.01302941 | 1155 | 44 |
-| weighted_ladder_history_v2 | 1199 | 0.01650485 | 0.05969782 | -0.00269400 | 0.01764672 | 0.01495272 | 1155 | 44 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1199 | 0.916086 | 0.916086 | 0.916086 | 0.916086 | 10616.72 | 143457.18 | 0.00789949 | 0.01723988 | 1355885.32 | 1199 | 0 | 0.01729758 | 0.06247641 | -0.01729711 | 0.01764672 | 0.00034961 | 0 | 1199 |
+| bucket_empirical | 1199 | 3.313370 | 2.015088 | 2.676446 | 4.068180 | 75681.88 | 324914.10 | 0.01789144 | 0.01761888 | 2981066.93 | 1199 | 0 | 0.01802610 | 0.05999033 | -0.00066305 | 0.01764672 | 0.01698366 | 1155 | 44 |
+| weighted_ladder_history | 1199 | 2.538916 | 1.581102 | 2.078103 | 3.134611 | 51666.43 | 267461.49 | 0.01472780 | 0.01541559 | 2481123.00 | 1199 | 0 | 0.01569636 | 0.05978862 | -0.00461730 | 0.01764672 | 0.01302941 | 1155 | 44 |
+| weighted_ladder_history_v2 | 1199 | 2.849016 | 1.751813 | 2.318010 | 3.592731 | 60614.43 | 293340.14 | 0.01615282 | 0.01618128 | 2716817.66 | 1199 | 0 | 0.01650485 | 0.05969782 | -0.00269400 | 0.01764672 | 0.01495272 | 1155 | 44 |
+| weighted_ladder_history_v3 | 1199 | 2.153069 | 1.370837 | 1.756097 | 2.574225 | 40874.64 | 235727.08 | 0.01298034 | 0.01465214 | 2193580.95 | 1199 | 0 | 0.01488456 | 0.06001988 | -0.00700848 | 0.01764672 | 0.01063824 | 1155 | 44 |
 
 ## By application_amount
 
 ### large_application
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1788 | 0.01610305 | 0.06993590 | -0.01609581 | 0.01757185 | 0.00147604 | 0 | 1788 |
-| bucket_empirical | 1788 | 0.01953056 | 0.07239822 | 0.00097586 | 0.01757185 | 0.01854771 | 1744 | 44 |
-| weighted_ladder_history | 1788 | 0.01623121 | 0.06998732 | -0.00394128 | 0.01757185 | 0.01363057 | 1744 | 44 |
-| weighted_ladder_history_v2 | 1788 | 0.01720214 | 0.07064663 | -0.00201985 | 0.01757185 | 0.01555200 | 1744 | 44 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1788 | 0.883537 | 0.883537 | 0.883537 | 0.883537 | 45649.36 | 408758.34 | 0.01324425 | 0.01928785 | 3559894.19 | 1785 | 3 | 0.01610305 | 0.06993590 | -0.01609581 | 0.01757185 | 0.00147604 | 0 | 1788 |
+| bucket_empirical | 1788 | 3.379574 | 2.046492 | 2.781583 | 3.992494 | 101076.42 | 777564.78 | 0.02519401 | 0.02129592 | 6419822.98 | 1785 | 3 | 0.01953056 | 0.07239822 | 0.00097586 | 0.01757185 | 0.01854771 | 1744 | 44 |
+| weighted_ladder_history | 1788 | 2.361381 | 1.564666 | 2.002162 | 2.791768 | 73644.97 | 578811.55 | 0.01875418 | 0.01857498 | 4770454.22 | 1785 | 3 | 0.01623121 | 0.06998732 | -0.00394128 | 0.01757185 | 0.01363057 | 1744 | 44 |
+| weighted_ladder_history_v2 | 1788 | 2.687621 | 1.730949 | 2.264222 | 3.226080 | 82322.24 | 638561.31 | 0.02069014 | 0.01929919 | 5234719.12 | 1785 | 3 | 0.01720214 | 0.07064663 | -0.00201985 | 0.01757185 | 0.01555200 | 1744 | 44 |
+| weighted_ladder_history_v3 | 1788 | 1.967776 | 1.350316 | 1.670012 | 2.268847 | 63453.28 | 509532.89 | 0.01650947 | 0.01781541 | 4246227.32 | 1785 | 3 | 0.01518078 | 0.06941546 | -0.00628902 | 0.01757185 | 0.01128283 | 1744 | 44 |
 ### medium_application
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 751 | 0.01408361 | 0.06115128 | -0.01408361 | 0.01645529 | 0.00237167 | 0 | 751 |
-| bucket_empirical | 751 | 0.01524524 | 0.07089674 | -0.00438038 | 0.01645529 | 0.01207491 | 723 | 28 |
-| weighted_ladder_history | 751 | 0.01278298 | 0.06809116 | -0.00830354 | 0.01645529 | 0.00815175 | 723 | 28 |
-| weighted_ladder_history_v2 | 751 | 0.01321474 | 0.06934317 | -0.00740890 | 0.01645529 | 0.00904639 | 723 | 28 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 751 | 0.902344 | 0.902344 | 0.902344 | 0.902344 | 2686.94 | 14303.34 | 0.01346369 | 0.01427982 | 110569.83 | 748 | 3 | 0.01408361 | 0.06115128 | -0.01408361 | 0.01645529 | 0.00237167 | 0 | 751 |
+| bucket_empirical | 751 | 1.516399 | 1.256496 | 1.403699 | 1.545696 | 2994.11 | 15432.57 | 0.01452663 | 0.01510128 | 121591.29 | 748 | 3 | 0.01524524 | 0.07089674 | -0.00438038 | 0.01645529 | 0.01207491 | 723 | 28 |
+| weighted_ladder_history | 751 | 0.981524 | 0.916313 | 0.973852 | 0.981524 | 2409.51 | 12846.23 | 0.01209212 | 0.01266707 | 103179.67 | 748 | 3 | 0.01278298 | 0.06809116 | -0.00830354 | 0.01645529 | 0.00815175 | 723 | 28 |
+| weighted_ladder_history_v2 | 751 | 1.152418 | 1.051301 | 1.133500 | 1.152418 | 2555.26 | 13271.19 | 0.01249213 | 0.01304134 | 105091.01 | 748 | 3 | 0.01321474 | 0.06934317 | -0.00740890 | 0.01645529 | 0.00904639 | 723 | 28 |
+| weighted_ladder_history_v3 | 751 | 0.794616 | 0.762443 | 0.794177 | 0.794616 | 2247.34 | 12412.44 | 0.01168380 | 0.01229689 | 102119.25 | 748 | 3 | 0.01233632 | 0.06659579 | -0.00940388 | 0.01645529 | 0.00705141 | 723 | 28 |
 ### small_application
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 2610 | 0.03578550 | 0.09897861 | -0.03578550 | 0.03812164 | 0.00233614 | 0 | 2610 |
-| bucket_empirical | 2610 | 0.03294306 | 0.09270448 | -0.00650551 | 0.03812164 | 0.03161613 | 2547 | 63 |
-| weighted_ladder_history | 2610 | 0.02793787 | 0.09137523 | -0.01640576 | 0.03812164 | 0.02171588 | 2547 | 63 |
-| weighted_ladder_history_v2 | 2610 | 0.02866979 | 0.09105996 | -0.01343108 | 0.03812164 | 0.02469056 | 2547 | 63 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 2610 | 0.964745 | 0.964745 | 0.964745 | 0.964745 | 565.11 | 2765.72 | 0.02376514 | 0.03643190 | 20746.50 | 2607 | 3 | 0.03578550 | 0.09897861 | -0.03578550 | 0.03812164 | 0.00233614 | 0 | 2610 |
+| bucket_empirical | 2610 | 2.132039 | 1.707756 | 2.029369 | 2.137199 | 953.26 | 3330.10 | 0.02861470 | 0.03383414 | 24627.15 | 2607 | 3 | 0.03294306 | 0.09270448 | -0.00650551 | 0.03812164 | 0.03161613 | 2547 | 63 |
+| weighted_ladder_history | 2610 | 1.390727 | 1.233677 | 1.362781 | 1.390727 | 598.17 | 2423.10 | 0.02082107 | 0.02855714 | 18602.98 | 2607 | 3 | 0.02793787 | 0.09137523 | -0.01640576 | 0.03812164 | 0.02171588 | 2547 | 63 |
+| weighted_ladder_history_v2 | 2610 | 1.625759 | 1.388949 | 1.573796 | 1.625908 | 661.93 | 2570.54 | 0.02208802 | 0.02927750 | 19431.95 | 2607 | 3 | 0.02866979 | 0.09105996 | -0.01343108 | 0.03812164 | 0.02469056 | 2547 | 63 |
+| weighted_ladder_history_v3 | 2610 | 1.115495 | 1.039481 | 1.105231 | 1.115495 | 523.59 | 2258.81 | 0.01940936 | 0.02804722 | 17949.94 | 2607 | 3 | 0.02742475 | 0.09209776 | -0.02009701 | 0.03812164 | 0.01802462 | 2547 | 63 |
 
 ## By allocation_pool
 
 ### A
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 3848 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
-| bucket_empirical | 3848 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
-| weighted_ladder_history | 3848 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
-| weighted_ladder_history_v2 | 3848 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 3848 | 0.938006 | 0.938006 | 0.938006 | 0.938006 | 2106.10 | 10549.87 | 0.01517509 | 0.02866592 | 92486.78 | 3842 | 6 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
+| bucket_empirical | 3848 | 2.008888 | 1.601716 | 1.888343 | 2.056127 | 2644.37 | 11942.14 | 0.01717774 | 0.02710394 | 103940.30 | 3842 | 6 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
+| weighted_ladder_history | 3848 | 1.303646 | 1.148516 | 1.268187 | 1.310088 | 2028.93 | 9888.34 | 0.01422353 | 0.02297156 | 88444.73 | 3842 | 6 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
+| weighted_ladder_history_v2 | 3848 | 1.523182 | 1.298247 | 1.464641 | 1.533051 | 2153.98 | 10245.09 | 0.01473669 | 0.02356124 | 90657.49 | 3842 | 6 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
+| weighted_ladder_history_v3 | 3848 | 1.050151 | 0.966335 | 1.033244 | 1.053223 | 1888.76 | 9504.55 | 0.01367149 | 0.02252499 | 86308.38 | 3842 | 6 | 0.02260938 | 0.08469957 | -0.01667864 | 0.03104187 | 0.01436323 | 3743 | 105 |
 ### B
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1301 | 0.01704423 | 0.07257149 | -0.01703853 | 0.01831265 | 0.00127413 | 0 | 1301 |
-| bucket_empirical | 1301 | 0.02110562 | 0.07343760 | 0.00331850 | 0.01831265 | 0.02163116 | 1271 | 30 |
-| weighted_ladder_history | 1301 | 0.01740739 | 0.07095385 | -0.00218852 | 0.01831265 | 0.01612414 | 1271 | 30 |
-| weighted_ladder_history_v2 | 1301 | 0.01858493 | 0.07151884 | 0.00016077 | 0.01831265 | 0.01847342 | 1271 | 30 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1301 | 0.896202 | 0.896202 | 0.896202 | 0.896202 | 59192.63 | 544369.21 | 0.01321078 | 0.02269562 | 4554404.79 | 1298 | 3 | 0.01704423 | 0.07257149 | -0.01703853 | 0.01831265 | 0.00127413 | 0 | 1301 |
+| bucket_empirical | 1301 | 3.855430 | 2.226439 | 3.119108 | 4.585326 | 134731.49 | 1048896.16 | 0.02545466 | 0.02392327 | 8062898.55 | 1298 | 3 | 0.02110562 | 0.07343760 | 0.00331850 | 0.01831265 | 0.02163116 | 1271 | 30 |
+| weighted_ladder_history | 1301 | 2.746072 | 1.757250 | 2.296776 | 3.318513 | 97802.19 | 778506.17 | 0.01889282 | 0.02106612 | 5961683.87 | 1298 | 3 | 0.01740739 | 0.07095385 | -0.00218852 | 0.01831265 | 0.01612414 | 1271 | 30 |
+| weighted_ladder_history_v2 | 1301 | 3.115266 | 1.932333 | 2.591357 | 3.826393 | 109569.80 | 860107.84 | 0.02087314 | 0.02177823 | 6531186.80 | 1298 | 3 | 0.01858493 | 0.07151884 | 0.00016077 | 0.01831265 | 0.01847342 | 1271 | 30 |
+| weighted_ladder_history_v3 | 1301 | 2.294850 | 1.523095 | 1.914787 | 2.699534 | 83966.82 | 683849.74 | 0.01659570 | 0.02034593 | 5317569.07 | 1298 | 3 | 0.01613029 | 0.07056688 | -0.00505833 | 0.01831265 | 0.01325432 | 1271 | 30 |
 
 ## By b_position
 
 ### b_head
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 134 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
-| bucket_empirical | 134 | 0.02453543 | 0.08900427 | 0.00076446 | 0.02449312 | 0.02525758 | 130 | 4 |
-| weighted_ladder_history | 134 | 0.01980818 | 0.08527164 | -0.00824584 | 0.02449312 | 0.01624727 | 130 | 4 |
-| weighted_ladder_history_v2 | 134 | 0.02074134 | 0.08595264 | -0.00557100 | 0.02449312 | 0.01892212 | 130 | 4 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 134 | 0.938977 | 0.938977 | 0.938977 | 0.938977 | 30448.72 | 145569.57 | 0.02284982 | 0.02254258 | 1111195.35 | 131 | 3 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
+| bucket_empirical | 134 | 2.131937 | 1.766546 | 2.018015 | 2.131937 | 33737.61 | 157312.63 | 0.02469311 | 0.02453543 | 1066084.41 | 131 | 3 | 0.02453543 | 0.08900427 | 0.00076446 | 0.02449312 | 0.02525758 | 130 | 4 |
+| weighted_ladder_history | 134 | 1.192225 | 1.138292 | 1.192225 | 1.192225 | 26639.78 | 127533.77 | 0.02001877 | 0.01980818 | 923459.33 | 131 | 3 | 0.01980818 | 0.08527164 | -0.00824584 | 0.02449312 | 0.01624727 | 130 | 4 |
+| weighted_ladder_history_v2 | 134 | 1.463090 | 1.372312 | 1.463090 | 1.463090 | 27630.53 | 132613.45 | 0.02081612 | 0.02074134 | 925222.38 | 131 | 3 | 0.02074134 | 0.08595264 | -0.00557100 | 0.02449312 | 0.01892212 | 130 | 4 |
+| weighted_ladder_history_v3 | 134 | 0.907720 | 0.885033 | 0.907720 | 0.907720 | 25810.11 | 122835.42 | 0.01928127 | 0.01894736 | 934763.99 | 131 | 3 | 0.01894736 | 0.08480076 | -0.01129510 | 0.02449312 | 0.01319802 | 130 | 4 |
 ### b_mid
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1038 | 0.01584650 | 0.06877234 | -0.01584396 | 0.01693759 | 0.00109363 | 0 | 1038 |
-| bucket_empirical | 1038 | 0.02017556 | 0.06855261 | 0.00393501 | 0.01693759 | 0.02087260 | 1016 | 22 |
-| weighted_ladder_history | 1038 | 0.01676591 | 0.06653949 | -0.00065317 | 0.01693759 | 0.01628442 | 1016 | 22 |
-| weighted_ladder_history_v2 | 1038 | 0.01802239 | 0.06706115 | 0.00164786 | 0.01693759 | 0.01858545 | 1016 | 22 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 1038 | 0.893410 | 0.893410 | 0.893410 | 0.893410 | 47092.29 | 477998.27 | 0.01250909 | 0.02408213 | 3923406.24 | 1038 | 0 | 0.01584650 | 0.06877234 | -0.01584396 | 0.01693759 | 0.00109363 | 0 | 1038 |
+| bucket_empirical | 1038 | 4.049804 | 2.284986 | 3.266041 | 4.915614 | 121739.96 | 936315.18 | 0.02450312 | 0.02511516 | 6819150.16 | 1038 | 0 | 0.02017556 | 0.06855261 | 0.00393501 | 0.01693759 | 0.02087260 | 1016 | 22 |
+| weighted_ladder_history | 1038 | 3.020390 | 1.867808 | 2.483916 | 3.724078 | 91220.45 | 730763.37 | 0.01912389 | 0.02239068 | 5327379.13 | 1038 | 0 | 0.01676591 | 0.06653949 | -0.00065317 | 0.01693759 | 0.01628442 | 1016 | 22 |
+| weighted_ladder_history_v2 | 1038 | 3.402100 | 2.032882 | 2.782308 | 4.271929 | 103146.93 | 807732.90 | 0.02113816 | 0.02320781 | 5834967.62 | 1038 | 0 | 0.01802239 | 0.06706115 | 0.00164786 | 0.01693759 | 0.01858545 | 1016 | 22 |
+| weighted_ladder_history_v3 | 1038 | 2.544831 | 1.634986 | 2.085084 | 3.044795 | 76902.91 | 639527.86 | 0.01673628 | 0.02158527 | 4741431.96 | 1038 | 0 | 0.01538965 | 0.06620318 | -0.00351821 | 0.01693759 | 0.01341937 | 1016 | 22 |
 ### b_top
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 129 | 0.02097030 | 0.08606782 | -0.02093324 | 0.02295714 | 0.00202390 | 0 | 129 |
-| bucket_empirical | 129 | 0.02502659 | 0.09136527 | 0.00101080 | 0.02295714 | 0.02396794 | 125 | 4 |
-| weighted_ladder_history | 129 | 0.02007525 | 0.08714778 | -0.00825061 | 0.02295714 | 0.01470652 | 125 | 4 |
-| weighted_ladder_history_v2 | 129 | 0.02087148 | 0.08788996 | -0.00585126 | 0.02295714 | 0.01710587 | 125 | 4 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 129 | 0.874240 | 0.874240 | 0.874240 | 0.874240 | 186416.15 | 1492680.75 | 0.01470814 | 0.02097030 | 12206856.88 | 129 | 0 | 0.02097030 | 0.08606782 | -0.02093324 | 0.02295714 | 0.00202390 | 0 | 129 |
+| bucket_empirical | 129 | 4.081691 | 2.233059 | 3.080581 | 4.476143 | 344176.34 | 2880921.33 | 0.02838719 | 0.02502659 | 21962761.43 | 129 | 0 | 0.02502659 | 0.09136527 | 0.00101080 | 0.02295714 | 0.02396794 | 125 | 4 |
+| weighted_ladder_history | 129 | 2.152848 | 1.510597 | 1.938309 | 2.263826 | 224682.84 | 1838873.08 | 0.01811935 | 0.02007525 | 13755010.08 | 129 | 0 | 0.02007525 | 0.08714778 | -0.00825061 | 0.02295714 | 0.01470652 | 125 | 4 |
+| weighted_ladder_history_v2 | 129 | 2.523467 | 1.704989 | 2.226864 | 2.696288 | 246366.75 | 2037235.28 | 0.02007392 | 0.02087148 | 15269602.17 | 129 | 0 | 0.02087148 | 0.08788996 | -0.00585126 | 0.02295714 | 0.01710587 | 125 | 4 |
+| weighted_ladder_history_v3 | 129 | 1.724265 | 1.285554 | 1.590595 | 1.782649 | 201217.50 | 1623245.34 | 0.01599466 | 0.01916358 | 12537617.17 | 129 | 0 | 0.01916358 | 0.08651491 | -0.01097241 | 0.02295714 | 0.01198473 | 125 | 4 |
 ### none
 
-| model | count | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 3848 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
-| bucket_empirical | 3848 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
-| weighted_ladder_history | 3848 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
-| weighted_ladder_history_v2 | 3848 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 3848 | 0.938006 | 0.938006 | 0.938006 | 0.938006 | 2106.10 | 10549.87 | 0.01517509 | 0.02866592 | 92486.78 | 3842 | 6 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
+| bucket_empirical | 3848 | 2.008888 | 1.601716 | 1.888343 | 2.056127 | 2644.37 | 11942.14 | 0.01717774 | 0.02710394 | 103940.30 | 3842 | 6 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
+| weighted_ladder_history | 3848 | 1.303646 | 1.148516 | 1.268187 | 1.310088 | 2028.93 | 9888.34 | 0.01422353 | 0.02297156 | 88444.73 | 3842 | 6 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
+| weighted_ladder_history_v2 | 3848 | 1.523182 | 1.298247 | 1.464641 | 1.533051 | 2153.98 | 10245.09 | 0.01473669 | 0.02356124 | 90657.49 | 3842 | 6 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
+| weighted_ladder_history_v3 | 3848 | 1.050151 | 0.966335 | 1.033244 | 1.053223 | 1888.76 | 9504.55 | 0.01367149 | 0.02252499 | 86308.38 | 3842 | 6 | 0.02260938 | 0.08469957 | -0.01667864 | 0.03104187 | 0.01436323 | 3743 | 105 |
+
+## By b_rank_pct
+
+### b_head
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 134 | 0.938977 | 0.938977 | 0.938977 | 0.938977 | 30448.72 | 145569.57 | 0.02284982 | 0.02254258 | 1111195.35 | 131 | 3 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
+| bucket_empirical | 134 | 2.131937 | 1.766546 | 2.018015 | 2.131937 | 33737.61 | 157312.63 | 0.02469311 | 0.02453543 | 1066084.41 | 131 | 3 | 0.02453543 | 0.08900427 | 0.00076446 | 0.02449312 | 0.02525758 | 130 | 4 |
+| weighted_ladder_history | 134 | 1.192225 | 1.138292 | 1.192225 | 1.192225 | 26639.78 | 127533.77 | 0.02001877 | 0.01980818 | 923459.33 | 131 | 3 | 0.01980818 | 0.08527164 | -0.00824584 | 0.02449312 | 0.01624727 | 130 | 4 |
+| weighted_ladder_history_v2 | 134 | 1.463090 | 1.372312 | 1.463090 | 1.463090 | 27630.53 | 132613.45 | 0.02081612 | 0.02074134 | 925222.38 | 131 | 3 | 0.02074134 | 0.08595264 | -0.00557100 | 0.02449312 | 0.01892212 | 130 | 4 |
+| weighted_ladder_history_v3 | 134 | 0.907720 | 0.885033 | 0.907720 | 0.907720 | 25810.11 | 122835.42 | 0.01928127 | 0.01894736 | 934763.99 | 131 | 3 | 0.01894736 | 0.08480076 | -0.01129510 | 0.02449312 | 0.01319802 | 130 | 4 |
+### b_mid
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 692 | 0.910784 | 0.910784 | 0.910784 | 0.910784 | 34745.08 | 253948.80 | 0.01299227 | 0.02340405 | 1930905.55 | 692 | 0 | 0.01530111 | 0.06088089 | -0.01530103 | 0.01646419 | 0.00116316 | 0 | 692 |
+| bucket_empirical | 692 | 3.656713 | 2.138798 | 3.022922 | 4.143185 | 62500.84 | 404249.75 | 0.02068182 | 0.02406305 | 2504531.47 | 692 | 0 | 0.01908142 | 0.06109873 | 0.00424746 | 0.01646419 | 0.02071165 | 676 | 16 |
+| weighted_ladder_history | 692 | 2.684105 | 1.756067 | 2.288082 | 3.141619 | 49875.99 | 331375.36 | 0.01695350 | 0.02138268 | 2150831.99 | 692 | 0 | 0.01580279 | 0.05865790 | -0.00000129 | 0.01646419 | 0.01646290 | 676 | 16 |
+| weighted_ladder_history_v2 | 692 | 3.057445 | 1.917843 | 2.579990 | 3.627989 | 55541.32 | 364616.80 | 0.01865416 | 0.02221807 | 2307804.70 | 692 | 0 | 0.01705977 | 0.05930981 | 0.00231789 | 0.01646419 | 0.01878207 | 676 | 16 |
+| weighted_ladder_history_v3 | 692 | 2.222726 | 1.531224 | 1.904165 | 2.547907 | 43334.01 | 292644.00 | 0.01497196 | 0.02059281 | 1982966.85 | 692 | 0 | 0.01443732 | 0.05820457 | -0.00288823 | 0.01646419 | 0.01357596 | 676 | 16 |
+### b_top
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 475 | 0.862892 | 0.862892 | 0.862892 | 0.862892 | 102917.66 | 1079969.38 | 0.01307636 | 0.02427614 | 8758629.87 | 475 | 0 | 0.01803256 | 0.08335168 | -0.01801706 | 0.01926204 | 0.00124498 | 0 | 475 |
+| bucket_empirical | 475 | 4.631136 | 2.483856 | 3.569861 | 5.921571 | 268451.05 | 2239564.59 | 0.02711684 | 0.02639158 | 15320048.89 | 475 | 0 | 0.02308699 | 0.08425035 | 0.00268566 | 0.01926204 | 0.02194771 | 465 | 10 |
+| weighted_ladder_history | 475 | 3.274698 | 1.933585 | 2.621040 | 4.176056 | 187698.37 | 1613547.91 | 0.01953697 | 0.02328039 | 10973048.11 | 475 | 0 | 0.01906776 | 0.08200733 | -0.00366617 | 0.01926204 | 0.01559587 | 465 | 10 |
+| weighted_ladder_history_v2 | 475 | 3.665589 | 2.111427 | 2.926207 | 4.782137 | 211396.26 | 1787190.05 | 0.02163945 | 0.02398734 | 12057465.41 | 475 | 0 | 0.02019853 | 0.08246664 | -0.00136486 | 0.01926204 | 0.01789718 | 465 | 10 |
+| weighted_ladder_history_v3 | 475 | 2.791240 | 1.691252 | 2.214362 | 3.425910 | 159568.73 | 1412039.83 | 0.01709710 | 0.02251363 | 9901833.46 | 475 | 0 | 0.01780197 | 0.08170054 | -0.00646041 | 0.01926204 | 0.01280163 | 465 | 10 |
+### none
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 3848 | 0.938006 | 0.938006 | 0.938006 | 0.938006 | 2106.10 | 10549.87 | 0.01517509 | 0.02866592 | 92486.78 | 3842 | 6 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
+| bucket_empirical | 3848 | 2.008888 | 1.601716 | 1.888343 | 2.056127 | 2644.37 | 11942.14 | 0.01717774 | 0.02710394 | 103940.30 | 3842 | 6 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
+| weighted_ladder_history | 3848 | 1.303646 | 1.148516 | 1.268187 | 1.310088 | 2028.93 | 9888.34 | 0.01422353 | 0.02297156 | 88444.73 | 3842 | 6 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
+| weighted_ladder_history_v2 | 3848 | 1.523182 | 1.298247 | 1.464641 | 1.533051 | 2153.98 | 10245.09 | 0.01473669 | 0.02356124 | 90657.49 | 3842 | 6 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
+| weighted_ladder_history_v3 | 3848 | 1.050151 | 0.966335 | 1.033244 | 1.053223 | 1888.76 | 9504.55 | 0.01367149 | 0.02252499 | 86308.38 | 3842 | 6 | 0.02260938 | 0.08469957 | -0.01667864 | 0.03104187 | 0.01436323 | 3743 | 105 |
+
+## By bucket
+
+### extreme_demand:large_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 147 | 0.893175 | 0.893175 | 0.893175 | 0.893175 | 1264.42 | 1184.28 | 0.00036456 | 0.00039572 | 5169.66 | 147 | 0 | 0.00038791 | 0.00064486 | -0.00038791 | 0.00041305 | 0.00002514 | 0 | 147 |
+| bucket_empirical | 147 | 1.994291 | 1.776902 | 1.994291 | 1.994291 | 1434.31 | 1458.54 | 0.00044899 | 0.00047300 | 5054.80 | 147 | 0 | 0.00045021 | 0.00065734 | 0.00009622 | 0.00041305 | 0.00050927 | 143 | 4 |
+| weighted_ladder_history | 147 | 0.921494 | 0.921494 | 0.921494 | 0.921494 | 963.09 | 905.85 | 0.00027885 | 0.00029743 | 4617.00 | 147 | 0 | 0.00029458 | 0.00057611 | -0.00012050 | 0.00041305 | 0.00029256 | 143 | 4 |
+| weighted_ladder_history_v2 | 147 | 1.096260 | 1.089199 | 1.096260 | 1.096260 | 1018.52 | 976.50 | 0.00030060 | 0.00031889 | 4533.44 | 147 | 0 | 0.00031416 | 0.00057728 | -0.00007940 | 0.00041305 | 0.00033366 | 143 | 4 |
+| weighted_ladder_history_v3 | 147 | 0.743733 | 0.743733 | 0.743733 | 0.743733 | 938.25 | 857.43 | 0.00026395 | 0.00028422 | 4726.92 | 147 | 0 | 0.00028233 | 0.00057938 | -0.00017124 | 0.00041305 | 0.00024181 | 143 | 4 |
+### extreme_demand:large_application:B:b_head
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 38 | 0.938588 | 0.938588 | 0.938588 | 0.938588 | 1979.70 | 1809.25 | 0.00030618 | 0.00031343 | 5339.29 | 35 | 3 | 0.00031343 | 0.00040788 | -0.00031343 | 0.00032957 | 0.00001614 | 0 | 38 |
+| bucket_empirical | 38 | 1.152308 | 1.152308 | 1.152308 | 1.152308 | 1626.40 | 1466.04 | 0.00024810 | 0.00024704 | 3799.37 | 35 | 3 | 0.00024704 | 0.00030694 | 0.00002658 | 0.00032957 | 0.00035615 | 37 | 1 |
+| weighted_ladder_history | 38 | 0.609783 | 0.609783 | 0.609783 | 0.609783 | 1277.35 | 1157.83 | 0.00019594 | 0.00019330 | 4255.86 | 35 | 3 | 0.00019330 | 0.00029569 | -0.00010693 | 0.00032957 | 0.00022264 | 37 | 1 |
+| weighted_ladder_history_v2 | 38 | 0.735754 | 0.735754 | 0.735754 | 0.735754 | 1316.50 | 1198.23 | 0.00020278 | 0.00019883 | 4054.15 | 35 | 3 | 0.00019883 | 0.00028677 | -0.00006873 | 0.00032957 | 0.00026084 | 37 | 1 |
+| weighted_ladder_history_v3 | 38 | 0.502278 | 0.502278 | 0.502278 | 0.502278 | 1280.96 | 1152.84 | 0.00019510 | 0.00019451 | 4480.64 | 35 | 3 | 0.00019451 | 0.00031203 | -0.00015099 | 0.00032957 | 0.00017858 | 37 | 1 |
+### extreme_demand:large_application:B:b_mid
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 228 | 0.920293 | 0.920293 | 0.920293 | 0.920293 | 4145.44 | 3566.52 | 0.00022796 | 0.00024773 | 14831.40 | 228 | 0 | 0.00023008 | 0.00031474 | -0.00023008 | 0.00024526 | 0.00001518 | 0 | 228 |
+| bucket_empirical | 228 | 1.296514 | 1.252021 | 1.296514 | 1.296514 | 3892.69 | 3235.59 | 0.00020681 | 0.00021527 | 10731.32 | 228 | 0 | 0.00021098 | 0.00026539 | 0.00006441 | 0.00024526 | 0.00030967 | 224 | 4 |
+| weighted_ladder_history | 228 | 0.698827 | 0.692768 | 0.698827 | 0.698827 | 3041.96 | 2497.03 | 0.00015960 | 0.00016668 | 11792.43 | 228 | 0 | 0.00015619 | 0.00024411 | -0.00004266 | 0.00024526 | 0.00020261 | 224 | 4 |
+| weighted_ladder_history_v2 | 228 | 0.844544 | 0.827220 | 0.844544 | 0.844544 | 3233.94 | 2660.37 | 0.00017004 | 0.00017613 | 11398.79 | 228 | 0 | 0.00016713 | 0.00024309 | -0.00001310 | 0.00024526 | 0.00023216 | 224 | 4 |
+| weighted_ladder_history_v3 | 228 | 0.548138 | 0.548138 | 0.548138 | 0.548138 | 2847.38 | 2354.39 | 0.00015049 | 0.00016006 | 12212.01 | 228 | 0 | 0.00014766 | 0.00024953 | -0.00007895 | 0.00024526 | 0.00016632 | 224 | 4 |
+### extreme_demand:large_application:B:b_top
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 35 | 0.905894 | 0.905894 | 0.905894 | 0.905894 | 6202.86 | 5592.20 | 0.00019669 | 0.00019890 | 22608.94 | 35 | 0 | 0.00019890 | 0.00027611 | -0.00019890 | 0.00021376 | 0.00001486 | 0 | 35 |
+| bucket_empirical | 35 | 1.309556 | 1.268902 | 1.309556 | 1.309556 | 5620.70 | 5163.54 | 0.00018161 | 0.00018610 | 16722.14 | 35 | 0 | 0.00018610 | 0.00023393 | 0.00004470 | 0.00021376 | 0.00025846 | 34 | 1 |
+| weighted_ladder_history | 35 | 0.575675 | 0.575675 | 0.575675 | 0.575675 | 3813.83 | 3557.91 | 0.00012514 | 0.00012506 | 17509.62 | 35 | 0 | 0.00012506 | 0.00021628 | -0.00006889 | 0.00021376 | 0.00014487 | 34 | 1 |
+| weighted_ladder_history_v2 | 35 | 0.711524 | 0.711524 | 0.711524 | 0.711524 | 4018.47 | 3790.27 | 0.00013331 | 0.00013201 | 17299.55 | 35 | 0 | 0.00013201 | 0.00021181 | -0.00004405 | 0.00021376 | 0.00016970 | 34 | 1 |
+| weighted_ladder_history_v3 | 35 | 0.488934 | 0.488934 | 0.488934 | 0.488934 | 3855.80 | 3590.88 | 0.00012630 | 0.00012676 | 18564.64 | 35 | 0 | 0.00012676 | 0.00022500 | -0.00009721 | 0.00021376 | 0.00011655 | 34 | 1 |
+### extreme_demand:medium_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 212 | 0.940669 | 0.940669 | 0.940669 | 0.940669 | 643.04 | 546.76 | 0.00051936 | 0.00057814 | 1883.66 | 209 | 3 | 0.00054760 | 0.00073165 | -0.00054760 | 0.00057116 | 0.00002357 | 0 | 212 |
+| bucket_empirical | 212 | 1.052837 | 1.052600 | 1.052837 | 1.052837 | 496.34 | 407.99 | 0.00038754 | 0.00038527 | 1373.23 | 209 | 3 | 0.00038705 | 0.00054678 | -0.00002222 | 0.00057116 | 0.00054895 | 203 | 9 |
+| weighted_ladder_history | 212 | 0.675725 | 0.675725 | 0.675725 | 0.675725 | 410.06 | 342.31 | 0.00032515 | 0.00034596 | 1476.84 | 209 | 3 | 0.00033261 | 0.00053719 | -0.00019422 | 0.00057116 | 0.00037695 | 203 | 9 |
+| weighted_ladder_history_v2 | 212 | 0.760848 | 0.760848 | 0.760848 | 0.760848 | 416.37 | 345.77 | 0.00032844 | 0.00034277 | 1412.61 | 209 | 3 | 0.00033230 | 0.00052263 | -0.00014087 | 0.00057116 | 0.00043029 | 203 | 9 |
+| weighted_ladder_history_v3 | 212 | 0.595685 | 0.595685 | 0.595685 | 0.595685 | 414.76 | 347.68 | 0.00033026 | 0.00035995 | 1554.27 | 209 | 3 | 0.00034300 | 0.00056147 | -0.00026066 | 0.00057116 | 0.00031050 | 203 | 9 |
+### extreme_demand:small_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 747 | 0.978715 | 0.978715 | 0.978715 | 0.978715 | 193.75 | 170.91 | 0.00149364 | 0.00736310 | 564.92 | 744 | 3 | 0.00427461 | 0.00966742 | -0.00427461 | 0.00430017 | 0.00002556 | 0 | 747 |
+| bucket_empirical | 747 | 1.874659 | 1.551684 | 1.844502 | 1.879263 | 186.48 | 185.24 | 0.00161891 | 0.00641088 | 690.32 | 744 | 3 | 0.00358400 | 0.00881321 | -0.00199963 | 0.00430017 | 0.00230055 | 727 | 20 |
+| weighted_ladder_history | 747 | 1.300931 | 1.173594 | 1.291974 | 1.300931 | 138.35 | 127.41 | 0.00111349 | 0.00627272 | 430.75 | 744 | 3 | 0.00338923 | 0.00884989 | -0.00254124 | 0.00430017 | 0.00175893 | 727 | 20 |
+| weighted_ladder_history_v2 | 747 | 1.491189 | 1.282390 | 1.474319 | 1.491189 | 146.08 | 137.21 | 0.00119918 | 0.00622344 | 467.48 | 744 | 3 | 0.00337798 | 0.00875477 | -0.00228124 | 0.00430017 | 0.00201894 | 727 | 20 |
+| weighted_ladder_history_v3 | 747 | 1.084924 | 1.041428 | 1.083115 | 1.084924 | 131.53 | 118.96 | 0.00103966 | 0.00636965 | 410.22 | 744 | 3 | 0.00344028 | 0.00897956 | -0.00286625 | 0.00430017 | 0.00143392 | 727 | 20 |
+### high_demand:large_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 129 | 0.871432 | 0.871432 | 0.871432 | 0.871432 | 1450.07 | 2950.15 | 0.00092221 | 0.00098212 | 10278.91 | 129 | 0 | 0.00093219 | 0.00128442 | -0.00093217 | 0.00100207 | 0.00006990 | 0 | 129 |
+| bucket_empirical | 129 | 1.530194 | 1.296998 | 1.512559 | 1.530194 | 1531.87 | 2262.81 | 0.00070735 | 0.00074308 | 8066.76 | 129 | 0 | 0.00068977 | 0.00095959 | 0.00012268 | 0.00100207 | 0.00112474 | 125 | 4 |
+| weighted_ladder_history | 129 | 1.156287 | 1.061097 | 1.156287 | 1.156287 | 1170.76 | 2032.61 | 0.00063539 | 0.00067295 | 8458.51 | 129 | 0 | 0.00062651 | 0.00096326 | -0.00012020 | 0.00100207 | 0.00088186 | 125 | 4 |
+| weighted_ladder_history_v2 | 129 | 1.350107 | 1.195567 | 1.343526 | 1.350107 | 1341.65 | 2164.05 | 0.00067648 | 0.00071053 | 8282.57 | 129 | 0 | 0.00066274 | 0.00095994 | 0.00001064 | 0.00100207 | 0.00101270 | 125 | 4 |
+| weighted_ladder_history_v3 | 129 | 0.945786 | 0.907128 | 0.945786 | 0.945786 | 1015.01 | 1952.61 | 0.00061038 | 0.00065014 | 8864.29 | 129 | 0 | 0.00060759 | 0.00098905 | -0.00027893 | 0.00100207 | 0.00072313 | 125 | 4 |
+### high_demand:large_application:B:b_head
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 34 | 0.939116 | 0.939116 | 0.939116 | 0.939116 | 3929.57 | 6874.76 | 0.00098429 | 0.00102174 | 25108.24 | 34 | 0 | 0.00102174 | 0.00161152 | -0.00102174 | 0.00106209 | 0.00004035 | 0 | 34 |
+| bucket_empirical | 34 | 2.235742 | 1.950832 | 2.210935 | 2.235742 | 7060.77 | 10243.68 | 0.00146664 | 0.00128810 | 44344.62 | 34 | 0 | 0.00128810 | 0.00180183 | 0.00077229 | 0.00106209 | 0.00183439 | 33 | 1 |
+| weighted_ladder_history | 34 | 1.214737 | 1.214737 | 1.214737 | 1.214737 | 3408.65 | 5574.18 | 0.00079808 | 0.00086405 | 18588.87 | 34 | 0 | 0.00086405 | 0.00137452 | 0.00009235 | 0.00106209 | 0.00115445 | 33 | 1 |
+| weighted_ladder_history_v2 | 34 | 1.593493 | 1.579084 | 1.593493 | 1.593493 | 4555.15 | 6885.74 | 0.00098587 | 0.00103037 | 21494.06 | 34 | 0 | 0.00103037 | 0.00143879 | 0.00032095 | 0.00106209 | 0.00138305 | 33 | 1 |
+| weighted_ladder_history_v3 | 34 | 0.827652 | 0.827652 | 0.827652 | 0.827652 | 2437.94 | 4463.99 | 0.00063913 | 0.00071298 | 19670.89 | 34 | 0 | 0.00071298 | 0.00136255 | -0.00016306 | 0.00106209 | 0.00089903 | 33 | 1 |
+### high_demand:large_application:B:b_mid
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 268 | 0.883801 | 0.883801 | 0.883801 | 0.883801 | 6260.04 | 12492.41 | 0.00042326 | 0.00073586 | 51719.49 | 268 | 0 | 0.00058384 | 0.00101271 | -0.00058363 | 0.00062406 | 0.00004043 | 0 | 268 |
+| bucket_empirical | 268 | 2.766906 | 1.820217 | 2.479794 | 2.883489 | 13990.03 | 19377.16 | 0.00065653 | 0.00088356 | 80543.91 | 268 | 0 | 0.00078105 | 0.00124506 | 0.00043597 | 0.00062406 | 0.00106003 | 264 | 4 |
+| weighted_ladder_history | 268 | 1.843126 | 1.442067 | 1.766876 | 1.955066 | 9126.48 | 13373.43 | 0.00045311 | 0.00071233 | 61795.70 | 268 | 0 | 0.00058206 | 0.00101068 | 0.00016297 | 0.00062406 | 0.00078703 | 264 | 4 |
+| weighted_ladder_history_v2 | 268 | 2.213031 | 1.618523 | 2.070412 | 2.324971 | 10968.97 | 15669.65 | 0.00053091 | 0.00079273 | 68137.48 | 268 | 0 | 0.00067019 | 0.00109514 | 0.00028418 | 0.00062406 | 0.00090824 | 264 | 4 |
+| weighted_ladder_history_v3 | 268 | 1.425651 | 1.209330 | 1.382071 | 1.505978 | 7220.41 | 10979.53 | 0.00037200 | 0.00063204 | 54803.76 | 268 | 0 | 0.00049537 | 0.00094521 | 0.00001721 | 0.00062406 | 0.00064127 | 264 | 4 |
+### high_demand:large_application:B:b_top
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 33 | 0.823824 | 0.823824 | 0.823824 | 0.823824 | 11652.11 | 22820.44 | 0.00032553 | 0.00055028 | 73158.88 | 33 | 0 | 0.00055028 | 0.00119313 | -0.00055001 | 0.00059091 | 0.00004090 | 0 | 33 |
+| bucket_empirical | 33 | 4.706796 | 2.729609 | 3.630968 | 4.750398 | 46598.62 | 57385.18 | 0.00081858 | 0.00102368 | 186847.86 | 33 | 0 | 0.00102368 | 0.00147994 | 0.00069922 | 0.00059091 | 0.00129013 | 32 | 1 |
+| weighted_ladder_history | 33 | 1.928140 | 1.524028 | 1.893924 | 1.928140 | 14419.90 | 22153.58 | 0.00031601 | 0.00054673 | 70241.78 | 33 | 0 | 0.00054673 | 0.00108120 | -0.00000180 | 0.00059091 | 0.00058911 | 32 | 1 |
+| weighted_ladder_history_v2 | 33 | 2.418471 | 1.807626 | 2.294248 | 2.418471 | 19260.06 | 27291.23 | 0.00038930 | 0.00062989 | 81371.18 | 33 | 0 | 0.00062989 | 0.00109936 | 0.00012341 | 0.00059091 | 0.00071432 | 32 | 1 |
+| weighted_ladder_history_v3 | 33 | 1.403839 | 1.177578 | 1.403839 | 1.403839 | 9668.83 | 17194.23 | 0.00024527 | 0.00046691 | 62301.92 | 33 | 0 | 0.00046691 | 0.00109157 | -0.00013780 | 0.00059091 | 0.00045310 | 32 | 1 |
+### high_demand:medium_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 184 | 0.927810 | 0.927810 | 0.927810 | 0.927810 | 806.03 | 1534.69 | 0.00139936 | 0.00150605 | 5045.02 | 184 | 0 | 0.00154970 | 0.00221978 | -0.00154970 | 0.00161706 | 0.00006736 | 0 | 184 |
+| bucket_empirical | 184 | 1.469382 | 1.345882 | 1.436880 | 1.469382 | 1032.38 | 1336.74 | 0.00121886 | 0.00121858 | 4049.16 | 184 | 0 | 0.00128923 | 0.00182930 | 0.00034419 | 0.00161706 | 0.00196124 | 179 | 5 |
+| weighted_ladder_history | 184 | 1.146253 | 1.093298 | 1.134141 | 1.146253 | 808.76 | 1125.68 | 0.00102641 | 0.00107096 | 3817.57 | 184 | 0 | 0.00113225 | 0.00173536 | -0.00000161 | 0.00161706 | 0.00161544 | 179 | 5 |
+| weighted_ladder_history_v2 | 184 | 1.367737 | 1.279634 | 1.345272 | 1.367737 | 949.26 | 1251.11 | 0.00114078 | 0.00117557 | 3830.06 | 184 | 0 | 0.00123739 | 0.00177709 | 0.00024701 | 0.00161706 | 0.00186406 | 179 | 5 |
+| weighted_ladder_history_v3 | 184 | 0.899288 | 0.872943 | 0.899288 | 0.899288 | 657.35 | 1023.36 | 0.00093312 | 0.00098979 | 4020.44 | 184 | 0 | 0.00104778 | 0.00173537 | -0.00030309 | 0.00161706 | 0.00131396 | 179 | 5 |
+### high_demand:small_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 660 | 0.977841 | 0.977841 | 0.977841 | 0.977841 | 224.86 | 432.92 | 0.00364355 | 0.00811053 | 1672.36 | 660 | 0 | 0.00797266 | 0.01441426 | -0.00797266 | 0.00804083 | 0.00006818 | 0 | 660 |
+| bucket_empirical | 660 | 2.907935 | 2.053718 | 2.622555 | 2.908932 | 671.17 | 831.08 | 0.00699455 | 0.00807030 | 3300.82 | 660 | 0 | 0.00814460 | 0.01220915 | 0.00155425 | 0.00804083 | 0.00959508 | 638 | 22 |
+| weighted_ladder_history | 660 | 2.009671 | 1.666125 | 1.913139 | 2.009671 | 413.25 | 531.65 | 0.00447444 | 0.00668290 | 1976.67 | 660 | 0 | 0.00672272 | 0.01140601 | -0.00019772 | 0.00804083 | 0.00784311 | 638 | 22 |
+| weighted_ladder_history_v2 | 660 | 2.379193 | 1.885006 | 2.217348 | 2.379781 | 486.17 | 618.88 | 0.00520859 | 0.00718661 | 2269.84 | 660 | 0 | 0.00726204 | 0.01143808 | 0.00096852 | 0.00804083 | 0.00900936 | 638 | 22 |
+| weighted_ladder_history_v3 | 660 | 1.563735 | 1.371016 | 1.525204 | 1.563735 | 328.39 | 433.17 | 0.00364561 | 0.00619201 | 1654.05 | 660 | 0 | 0.00618264 | 0.01156393 | -0.00165552 | 0.00804083 | 0.00638531 | 638 | 22 |
+### low_demand:large_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 113 | 0.802023 | 0.802023 | 0.802023 | 0.802023 | 32874.59 | 184769.81 | 0.05728869 | 0.05469571 | 1186481.78 | 113 | 0 | 0.05376189 | 0.12930615 | -0.05371667 | 0.06193489 | 0.00821822 | 0 | 113 |
+| bucket_empirical | 113 | 3.466263 | 1.858989 | 2.551169 | 4.761014 | 41111.21 | 212649.14 | 0.06593280 | 0.06065613 | 1226471.73 | 113 | 0 | 0.06170295 | 0.14428185 | -0.02315408 | 0.06193489 | 0.03878081 | 111 | 2 |
+| weighted_ladder_history | 113 | 2.380388 | 1.371223 | 1.882929 | 2.599739 | 33601.03 | 183247.97 | 0.05681683 | 0.05316250 | 1226486.63 | 113 | 0 | 0.05278986 | 0.13969829 | -0.03612683 | 0.06193489 | 0.02580806 | 111 | 2 |
+| weighted_ladder_history_v2 | 113 | 2.662242 | 1.469588 | 2.031324 | 2.994890 | 35042.60 | 188239.94 | 0.05836462 | 0.05439932 | 1232487.36 | 113 | 0 | 0.05431294 | 0.14161791 | -0.03337996 | 0.06193489 | 0.02855493 | 111 | 2 |
+| weighted_ladder_history_v3 | 113 | 2.012773 | 1.231600 | 1.677015 | 2.117380 | 31939.00 | 177691.89 | 0.05509415 | 0.05177384 | 1218985.72 | 113 | 0 | 0.05111965 | 0.13742080 | -0.03949530 | 0.06193489 | 0.02243959 | 111 | 2 |
+### low_demand:large_application:B:b_head
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 32 | 0.934272 | 0.934272 | 0.934272 | 0.934272 | 109999.88 | 560986.18 | 0.08800762 | 0.08684399 | 2427786.69 | 32 | 0 | 0.08684399 | 0.17537433 | -0.08684399 | 0.09471332 | 0.00786933 | 0 | 32 |
+| bucket_empirical | 32 | 3.259347 | 2.107702 | 2.808657 | 3.259347 | 121100.75 | 608093.85 | 0.09539789 | 0.09482860 | 2301709.78 | 32 | 0 | 0.09482860 | 0.18198107 | -0.00036076 | 0.09471332 | 0.09435256 | 31 | 1 |
+| weighted_ladder_history | 32 | 1.748737 | 1.522892 | 1.748737 | 1.748737 | 98635.43 | 497299.28 | 0.07801641 | 0.07675703 | 2276818.56 | 32 | 0 | 0.07675703 | 0.17434244 | -0.03403330 | 0.09471332 | 0.06068002 | 31 | 1 |
+| weighted_ladder_history_v2 | 32 | 2.082872 | 1.718047 | 2.082872 | 2.082872 | 100399.01 | 515499.56 | 0.08087168 | 0.08012270 | 2260322.71 | 32 | 0 | 0.08012270 | 0.17573664 | -0.02420576 | 0.09471332 | 0.07050756 | 31 | 1 |
+| weighted_ladder_history_v3 | 32 | 1.371620 | 1.276619 | 1.371620 | 1.371620 | 97359.71 | 479857.31 | 0.07528011 | 0.07363817 | 2312711.08 | 32 | 0 | 0.07363817 | 0.17337056 | -0.04526160 | 0.09471332 | 0.04945172 | 31 | 1 |
+### low_demand:large_application:B:b_mid
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 277 | 0.900083 | 0.900083 | 0.900083 | 0.900083 | 134826.58 | 1200867.96 | 0.02730725 | 0.08184454 | 5725249.17 | 277 | 0 | 0.04418669 | 0.08280245 | -0.04417765 | 0.04800422 | 0.00382657 | 0 | 277 |
+| bucket_empirical | 277 | 3.390433 | 2.426055 | 3.279479 | 3.390433 | 171272.75 | 2231809.67 | 0.05075044 | 0.08096090 | 11163915.72 | 277 | 0 | 0.05121890 | 0.08181859 | 0.01476738 | 0.04800422 | 0.06277160 | 273 | 4 |
+| weighted_ladder_history | 277 | 2.196120 | 2.006672 | 2.196120 | 2.196120 | 136424.13 | 1643755.21 | 0.03737832 | 0.07197556 | 7998658.84 | 277 | 0 | 0.04105946 | 0.07546590 | 0.00059270 | 0.04800422 | 0.04859692 | 273 | 4 |
+| weighted_ladder_history_v2 | 277 | 2.580266 | 2.193837 | 2.578127 | 2.580266 | 146768.67 | 1832663.97 | 0.04167403 | 0.07425201 | 9030578.44 | 277 | 0 | 0.04421315 | 0.07694875 | 0.00737269 | 0.04800422 | 0.05537691 | 273 | 4 |
+| weighted_ladder_history_v3 | 277 | 1.730744 | 1.690801 | 1.730744 | 1.730744 | 124686.91 | 1425607.07 | 0.03241772 | 0.06993198 | 6865537.03 | 277 | 0 | 0.03780099 | 0.07456867 | -0.00785299 | 0.04800422 | 0.04015123 | 273 | 4 |
+### low_demand:large_application:B:b_top
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 32 | 0.908577 | 0.908577 | 0.908577 | 0.908577 | 657147.89 | 5725008.18 | 0.03831288 | 0.07897679 | 25582438.66 | 32 | 0 | 0.07897679 | 0.17261300 | -0.07883025 | 0.08669958 | 0.00786933 | 0 | 32 |
+| bucket_empirical | 32 | 5.243192 | 2.381334 | 3.598403 | 5.614909 | 863036.86 | 10375637.58 | 0.06943581 | 0.09373256 | 43692956.88 | 32 | 0 | 0.09373256 | 0.18330084 | 0.00094272 | 0.08669958 | 0.08764230 | 31 | 1 |
+| weighted_ladder_history | 32 | 3.055176 | 1.933364 | 2.679526 | 3.070998 | 662835.01 | 6812819.80 | 0.04559273 | 0.07576953 | 23300681.90 | 32 | 0 | 0.07576953 | 0.17484916 | -0.03263730 | 0.08669958 | 0.05406228 | 31 | 1 |
+| weighted_ladder_history_v2 | 32 | 3.490278 | 2.110222 | 2.996441 | 3.598443 | 693977.62 | 7487757.03 | 0.05010955 | 0.07871935 | 27786663.99 | 32 | 0 | 0.07871935 | 0.17634201 | -0.02394864 | 0.08669958 | 0.06275094 | 31 | 1 |
+| weighted_ladder_history_v3 | 32 | 2.448418 | 1.732674 | 2.235526 | 2.448418 | 628042.78 | 6079134.81 | 0.04068277 | 0.07239855 | 20444013.58 | 32 | 0 | 0.07239855 | 0.17357053 | -0.04251893 | 0.08669958 | 0.04418065 | 31 | 1 |
+### low_demand:medium_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 171 | 0.841678 | 0.841678 | 0.841678 | 0.841678 | 8547.31 | 54708.17 | 0.05138389 | 0.05374160 | 329074.62 | 171 | 0 | 0.05385260 | 0.12789634 | -0.05385260 | 0.06377209 | 0.00991949 | 0 | 171 |
+| bucket_empirical | 171 | 2.608134 | 1.627335 | 2.148150 | 2.736798 | 10239.90 | 61121.18 | 0.05740723 | 0.05912044 | 350741.05 | 171 | 0 | 0.06066792 | 0.14844028 | -0.02002810 | 0.06377209 | 0.04374399 | 166 | 5 |
+| weighted_ladder_history | 171 | 1.369366 | 1.143817 | 1.348706 | 1.369366 | 8243.72 | 50728.08 | 0.04764565 | 0.04950454 | 342076.01 | 171 | 0 | 0.05072316 | 0.14255765 | -0.03556267 | 0.06377209 | 0.02820942 | 166 | 5 |
+| weighted_ladder_history_v2 | 171 | 1.579269 | 1.247461 | 1.520357 | 1.579269 | 8589.18 | 51991.27 | 0.04883209 | 0.05054654 | 343845.90 | 171 | 0 | 0.05205205 | 0.14518031 | -0.03274743 | 0.06377209 | 0.03102465 | 166 | 5 |
+| weighted_ladder_history_v3 | 171 | 1.111991 | 0.999039 | 1.110061 | 1.111991 | 7816.04 | 49285.37 | 0.04629060 | 0.04828282 | 339781.68 | 171 | 0 | 0.04917241 | 0.13941859 | -0.03903566 | 0.06377209 | 0.02473643 | 166 | 5 |
+### low_demand:small_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 610 | 0.935527 | 0.935527 | 0.935527 | 0.935527 | 1521.82 | 9852.45 | 0.08543378 | 0.11038429 | 59351.54 | 610 | 0 | 0.11456595 | 0.19715605 | -0.11456595 | 0.12407020 | 0.00950426 | 0 | 610 |
+| bucket_empirical | 610 | 1.742045 | 1.488766 | 1.666857 | 1.757405 | 2340.96 | 11292.80 | 0.09792356 | 0.10357638 | 64143.17 | 610 | 0 | 0.10539614 | 0.18552039 | -0.02557584 | 0.12407020 | 0.09849437 | 608 | 2 |
+| weighted_ladder_history | 610 | 0.887232 | 0.853315 | 0.883120 | 0.887232 | 1506.72 | 8543.23 | 0.07408113 | 0.08599754 | 55178.52 | 610 | 0 | 0.08885840 | 0.18283493 | -0.05960669 | 0.12407020 | 0.06446351 | 608 | 2 |
+| weighted_ladder_history_v2 | 610 | 1.031590 | 0.980170 | 1.022232 | 1.031590 | 1614.28 | 8915.92 | 0.07731281 | 0.08793833 | 55915.91 | 610 | 0 | 0.09068929 | 0.18226704 | -0.05107308 | 0.12407020 | 0.07299712 | 608 | 2 |
+| weighted_ladder_history_v3 | 610 | 0.725396 | 0.710439 | 0.725385 | 0.725396 | 1378.21 | 8122.45 | 0.07043245 | 0.08473860 | 55055.49 | 610 | 0 | 0.08779845 | 0.18417458 | -0.07015781 | 0.12407020 | 0.05391239 | 608 | 2 |
+### mid_demand:large_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 98 | 0.810864 | 0.810864 | 0.810864 | 0.810864 | 5343.68 | 12264.56 | 0.00376854 | 0.00382350 | 54398.64 | 98 | 0 | 0.00372792 | 0.00609860 | -0.00372375 | 0.00413339 | 0.00040965 | 0 | 98 |
+| bucket_empirical | 98 | 1.474692 | 1.264769 | 1.417831 | 1.474692 | 3928.10 | 11594.50 | 0.00356265 | 0.00358933 | 47058.26 | 98 | 0 | 0.00341465 | 0.00541855 | 0.00014201 | 0.00413339 | 0.00427540 | 94 | 4 |
+| weighted_ladder_history | 98 | 0.978619 | 0.858687 | 0.962957 | 0.978619 | 3541.21 | 9960.55 | 0.00306058 | 0.00305670 | 46911.99 | 98 | 0 | 0.00290831 | 0.00532362 | -0.00085916 | 0.00413339 | 0.00327424 | 94 | 4 |
+| weighted_ladder_history_v2 | 98 | 1.187320 | 1.026192 | 1.153764 | 1.187320 | 3665.84 | 10749.98 | 0.00330315 | 0.00332399 | 46893.41 | 98 | 0 | 0.00315696 | 0.00535773 | -0.00039200 | 0.00413339 | 0.00374139 | 94 | 4 |
+| weighted_ladder_history_v3 | 98 | 0.755164 | 0.686726 | 0.755164 | 0.755164 | 3425.18 | 9175.29 | 0.00281930 | 0.00278833 | 47962.21 | 98 | 0 | 0.00266660 | 0.00534325 | -0.00142607 | 0.00413339 | 0.00270732 | 94 | 4 |
+### mid_demand:large_application:B:b_head
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 30 | 0.944330 | 0.944330 | 0.944330 | 0.944330 | 11709.96 | 41742.37 | 0.00667231 | 0.00650163 | 152501.01 | 30 | 0 | 0.00650163 | 0.00936873 | -0.00650163 | 0.00675389 | 0.00025226 | 0 | 30 |
+| bucket_empirical | 30 | 2.052584 | 1.971823 | 2.052584 | 2.052584 | 11458.22 | 40563.16 | 0.00648382 | 0.00666834 | 85325.78 | 30 | 0 | 0.00666834 | 0.00742607 | 0.00289047 | 0.00675389 | 0.00964435 | 29 | 1 |
+| weighted_ladder_history | 30 | 1.310860 | 1.310860 | 1.310860 | 1.310860 | 8298.79 | 31414.30 | 0.00502142 | 0.00537826 | 102553.04 | 30 | 0 | 0.00537826 | 0.00737356 | -0.00049847 | 0.00675389 | 0.00625542 | 29 | 1 |
+| weighted_ladder_history_v2 | 30 | 1.575493 | 1.575493 | 1.575493 | 1.575493 | 9494.03 | 33152.27 | 0.00529923 | 0.00576082 | 94744.85 | 30 | 0 | 0.00576082 | 0.00737459 | 0.00065900 | 0.00675389 | 0.00741289 | 29 | 1 |
+| weighted_ladder_history_v3 | 30 | 1.017197 | 1.017197 | 1.017197 | 1.017197 | 7049.27 | 30297.61 | 0.00484292 | 0.00502972 | 112109.79 | 30 | 0 | 0.00502972 | 0.00756002 | -0.00179634 | 0.00675389 | 0.00495755 | 29 | 1 |
+### mid_demand:large_application:B:b_mid
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 265 | 0.873022 | 0.873022 | 0.873022 | 0.873022 | 33630.14 | 601360.93 | 0.00995647 | 0.01452494 | 5349755.59 | 265 | 0 | 0.01509444 | 0.10657415 | -0.01509415 | 0.01532407 | 0.00022993 | 0 | 265 |
+| bucket_empirical | 265 | 8.405324 | 3.496299 | 5.741680 | 11.678783 | 280327.06 | 1312275.80 | 0.02172679 | 0.02008571 | 8661873.00 | 265 | 0 | 0.02451762 | 0.10681129 | -0.00051906 | 0.01532407 | 0.01480501 | 255 | 10 |
+| weighted_ladder_history | 265 | 7.069997 | 3.164193 | 5.045753 | 9.713123 | 202859.94 | 1128523.71 | 0.01868448 | 0.01825801 | 7663796.17 | 265 | 0 | 0.02202995 | 0.10671631 | -0.00330611 | 0.01532407 | 0.01201796 | 255 | 10 |
+| weighted_ladder_history_v2 | 265 | 7.664143 | 3.321014 | 5.382900 | 10.958038 | 236734.22 | 1230086.04 | 0.02036601 | 0.01925638 | 8103920.77 | 265 | 0 | 0.02355653 | 0.10688751 | -0.00152803 | 0.01532407 | 0.01379604 | 255 | 10 |
+| weighted_ladder_history_v3 | 265 | 6.245542 | 2.942217 | 4.488794 | 8.122654 | 161142.19 | 1001726.21 | 0.01658515 | 0.01704307 | 7113640.43 | 265 | 0 | 0.02014022 | 0.10655677 | -0.00552166 | 0.01532407 | 0.00980241 | 255 | 10 |
+### mid_demand:large_application:B:b_top
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 29 | 0.855519 | 0.855519 | 0.855519 | 0.855519 | 83356.25 | 289888.06 | 0.00168082 | 0.00526865 | 961251.34 | 29 | 0 | 0.00526865 | 0.00849316 | -0.00526581 | 0.00552079 | 0.00025498 | 0 | 29 |
+| bucket_empirical | 29 | 5.434386 | 2.668043 | 4.020335 | 6.729232 | 518865.17 | 1294621.20 | 0.00750645 | 0.00650669 | 6981420.75 | 29 | 0 | 0.00650669 | 0.00741301 | 0.00260647 | 0.00552079 | 0.00812725 | 28 | 1 |
+| weighted_ladder_history | 29 | 3.316364 | 2.157165 | 2.815480 | 3.792567 | 247035.34 | 632717.21 | 0.00366861 | 0.00491941 | 3163136.19 | 29 | 0 | 0.00491941 | 0.00687152 | -0.00060225 | 0.00552079 | 0.00491854 | 28 | 1 |
+| weighted_ladder_history_v2 | 29 | 3.762948 | 2.340051 | 3.129858 | 4.412346 | 303372.34 | 764201.95 | 0.00443098 | 0.00510328 | 4002157.09 | 29 | 0 | 0.00510328 | 0.00682180 | 0.00031078 | 0.00552079 | 0.00583156 | 28 | 1 |
+| weighted_ladder_history_v3 | 29 | 2.780738 | 1.876486 | 2.421053 | 3.040449 | 186402.20 | 488732.57 | 0.00283376 | 0.00467255 | 2305444.14 | 29 | 0 | 0.00467255 | 0.00706280 | -0.00161675 | 0.00552079 | 0.00390404 | 28 | 1 |
+### mid_demand:medium_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 184 | 0.889098 | 0.889098 | 0.889098 | 0.889098 | 1476.45 | 5371.81 | 0.00518063 | 0.00521152 | 20792.23 | 184 | 0 | 0.00525415 | 0.00744574 | -0.00525415 | 0.00562103 | 0.00036688 | 0 | 184 |
+| bucket_empirical | 184 | 1.082920 | 1.057397 | 1.082920 | 1.082920 | 1099.85 | 4378.74 | 0.00422289 | 0.00389946 | 15833.09 | 184 | 0 | 0.00410701 | 0.00580763 | 0.00041587 | 0.00562103 | 0.00603689 | 175 | 9 |
+| weighted_ladder_history | 184 | 0.808689 | 0.805098 | 0.808689 | 0.808689 | 891.96 | 3768.05 | 0.00363395 | 0.00327714 | 16316.83 | 184 | 0 | 0.00351908 | 0.00577993 | -0.00061559 | 0.00562103 | 0.00500544 | 175 | 9 |
+| weighted_ladder_history_v2 | 184 | 0.991563 | 0.975320 | 0.991563 | 0.991563 | 1018.04 | 4199.19 | 0.00404974 | 0.00373345 | 16094.31 | 184 | 0 | 0.00394155 | 0.00585352 | 0.00010948 | 0.00562103 | 0.00573051 | 175 | 9 |
+| weighted_ladder_history_v3 | 184 | 0.624197 | 0.624197 | 0.624197 | 0.624197 | 773.53 | 3434.46 | 0.00331222 | 0.00297994 | 16835.37 | 184 | 0 | 0.00320970 | 0.00582529 | -0.00150101 | 0.00562103 | 0.00412002 | 175 | 9 |
+### mid_demand:small_application:A
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 593 | 0.962627 | 0.962627 | 0.962627 | 0.962627 | 427.45 | 1340.88 | 0.01144035 | 0.02587522 | 4261.73 | 593 | 0 | 0.02539601 | 0.05277469 | -0.02539601 | 0.02579338 | 0.00039737 | 0 | 593 |
+| bucket_empirical | 593 | 1.993875 | 1.744579 | 1.974944 | 1.993875 | 805.63 | 1882.06 | 0.01605762 | 0.02288380 | 7666.27 | 593 | 0 | 0.02299671 | 0.04644866 | -0.00153489 | 0.02579338 | 0.02425849 | 574 | 19 |
+| weighted_ladder_history | 593 | 1.332896 | 1.219321 | 1.332846 | 1.332896 | 448.60 | 1124.54 | 0.00959455 | 0.01986570 | 3818.15 | 593 | 0 | 0.01980685 | 0.04602582 | -0.00747073 | 0.02579338 | 0.01832265 | 574 | 19 |
+| weighted_ladder_history_v2 | 593 | 1.567920 | 1.391574 | 1.550217 | 1.567920 | 527.74 | 1280.69 | 0.01092679 | 0.02050029 | 4471.93 | 593 | 0 | 0.02055883 | 0.04560486 | -0.00478194 | 0.02579338 | 0.02101144 | 574 | 19 |
+| weighted_ladder_history_v3 | 593 | 1.056401 | 1.006510 | 1.056401 | 1.056401 | 355.61 | 954.53 | 0.00814399 | 0.01936483 | 3237.46 | 593 | 0 | 0.01917557 | 0.04678818 | -0.01083172 | 0.02579338 | 0.01496166 | 574 | 19 |

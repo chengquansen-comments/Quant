@@ -272,109 +272,141 @@ type hkipoLivePlanSummaryView struct {
 }
 
 type hkipoLivePlanLegView struct {
-	StockCode                  string                          `json:"stock_code"`
-	Name                       string                          `json:"name,omitempty"`
-	Action                     string                          `json:"action"`
-	Reason                     string                          `json:"reason,omitempty"`
-	ExecutionMode              string                          `json:"execution_mode,omitempty"`
-	ApplicationAmountHKD       float64                         `json:"application_amount_hkd,omitempty"`
-	CashRequiredHKD            float64                         `json:"cash_required_hkd,omitempty"`
-	ApplicationLots            int                             `json:"application_lots,omitempty"`
-	ExpectedAllocationHKD      float64                         `json:"expected_allocation_hkd,omitempty"`
-	ExpectedAllocatedLots      float64                         `json:"expected_allocated_lots,omitempty"`
-	ExpectedGrossHKD           float64                         `json:"expected_gross_hkd,omitempty"`
-	FinancingCostHKD           float64                         `json:"financing_cost_hkd,omitempty"`
-	AllocationCostHKD          float64                         `json:"allocation_cost_hkd,omitempty"`
-	FixedFeeHKD                float64                         `json:"fixed_fee_hkd,omitempty"`
-	TailRiskCostHKD            float64                         `json:"tail_risk_cost_hkd,omitempty"`
-	AllocationRate             float64                         `json:"allocation_rate"`
-	OneLotSuccessRate          float64                         `json:"one_lot_success_rate,omitempty"`
-	GuaranteedOneLotLots       int                             `json:"guaranteed_one_lot_lots,omitempty"`
-	GuaranteedOneLotAmountHKD  float64                         `json:"guaranteed_one_lot_amount_hkd,omitempty"`
-	GuaranteedOneLotSource     string                          `json:"guaranteed_one_lot_source,omitempty"`
-	GuaranteedOneLotReason     string                          `json:"guaranteed_one_lot_reason,omitempty"`
-	LotsToGuaranteedOneLot     int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
-	BaseAllocationRate         float64                         `json:"base_allocation_rate,omitempty"`
-	OneLotAnchoredRate         float64                         `json:"one_lot_anchored_rate,omitempty"`
-	FinalAllocationRate        float64                         `json:"final_allocation_rate,omitempty"`
-	AllocationSource           string                          `json:"allocation_source,omitempty"`
-	AllocationConfidence       string                          `json:"allocation_confidence,omitempty"`
-	AllocationReason           string                          `json:"allocation_reason,omitempty"`
-	CalibratedAllocationRate   float64                         `json:"calibrated_allocation_rate,omitempty"`
-	CalibrationBucket          string                          `json:"calibration_bucket,omitempty"`
-	CalibrationSampleCount     int                             `json:"calibration_sample_count,omitempty"`
-	CalibrationShrinkageWeight float64                         `json:"calibration_shrinkage_weight,omitempty"`
-	EmpiricalAllocationRate    float64                         `json:"empirical_allocation_rate,omitempty"`
-	RuleAllocationRate         float64                         `json:"rule_allocation_rate,omitempty"`
-	AllocationGroup            string                          `json:"allocation_group,omitempty"`
-	AllocationRegime           string                          `json:"allocation_regime,omitempty"`
-	PublicFinalPct             float64                         `json:"public_final_pct,omitempty"`
-	EffectiveBHeadLots         int                             `json:"effective_b_head_lots,omitempty"`
-	EffectiveBHeadAmountHKD    float64                         `json:"effective_b_head_amount_hkd,omitempty"`
-	TopHeadLotsCap             int                             `json:"top_head_lots_cap,omitempty"`
-	TopHeadAmountHKD           float64                         `json:"top_head_amount_hkd,omitempty"`
-	AllocationLadderStructure  hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
-	ExpectedDay1ReturnPct      float64                         `json:"expected_day1_return_pct"`
-	PredictedReturnP05         float64                         `json:"predicted_return_p05,omitempty"`
-	PredictedReturnP50         float64                         `json:"predicted_return_p50,omitempty"`
-	PredictedReturnP95         float64                         `json:"predicted_return_p95,omitempty"`
-	LossProbability            float64                         `json:"loss_probability"`
-	ExpectedNetHKD             float64                         `json:"expected_net_hkd"`
-	ExpectedNetProfitP05       float64                         `json:"expected_net_profit_p05,omitempty"`
-	ExpectedNetProfitP50       float64                         `json:"expected_net_profit_p50,omitempty"`
-	ExpectedNetProfitP95       float64                         `json:"expected_net_profit_p95,omitempty"`
-	ExpectedCashROI            float64                         `json:"expected_cash_roi"`
-	Score                      float64                         `json:"score"`
-	LadderEvaluations          []hkipoLiveLadderEvaluationView `json:"ladder_evaluations,omitempty"`
+	StockCode                         string                          `json:"stock_code"`
+	Name                              string                          `json:"name,omitempty"`
+	Action                            string                          `json:"action"`
+	Reason                            string                          `json:"reason,omitempty"`
+	ExecutionMode                     string                          `json:"execution_mode,omitempty"`
+	ApplicationAmountHKD              float64                         `json:"application_amount_hkd,omitempty"`
+	CashRequiredHKD                   float64                         `json:"cash_required_hkd,omitempty"`
+	ApplicationLots                   int                             `json:"application_lots,omitempty"`
+	ExpectedAllocationHKD             float64                         `json:"expected_allocation_hkd,omitempty"`
+	ExpectedAllocatedLots             float64                         `json:"expected_allocated_lots,omitempty"`
+	ExpectedGrossHKD                  float64                         `json:"expected_gross_hkd,omitempty"`
+	FinancingCostHKD                  float64                         `json:"financing_cost_hkd,omitempty"`
+	AllocationCostHKD                 float64                         `json:"allocation_cost_hkd,omitempty"`
+	FixedFeeHKD                       float64                         `json:"fixed_fee_hkd,omitempty"`
+	TailRiskCostHKD                   float64                         `json:"tail_risk_cost_hkd,omitempty"`
+	AllocationRate                    float64                         `json:"allocation_rate"`
+	OneLotSuccessRate                 float64                         `json:"one_lot_success_rate,omitempty"`
+	GuaranteedOneLotLots              int                             `json:"guaranteed_one_lot_lots,omitempty"`
+	GuaranteedOneLotAmountHKD         float64                         `json:"guaranteed_one_lot_amount_hkd,omitempty"`
+	GuaranteedOneLotSource            string                          `json:"guaranteed_one_lot_source,omitempty"`
+	GuaranteedOneLotReason            string                          `json:"guaranteed_one_lot_reason,omitempty"`
+	LotsToGuaranteedOneLot            int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
+	BaseAllocationRate                float64                         `json:"base_allocation_rate,omitempty"`
+	OneLotAnchoredRate                float64                         `json:"one_lot_anchored_rate,omitempty"`
+	FinalAllocationRate               float64                         `json:"final_allocation_rate,omitempty"`
+	AllocationSource                  string                          `json:"allocation_source,omitempty"`
+	AllocationConfidence              string                          `json:"allocation_confidence,omitempty"`
+	AllocationReason                  string                          `json:"allocation_reason,omitempty"`
+	CalibratedAllocationRate          float64                         `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket                 string                          `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount            int                             `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight        float64                         `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate           float64                         `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate                float64                         `json:"rule_allocation_rate,omitempty"`
+	AllocationGroup                   string                          `json:"allocation_group,omitempty"`
+	AllocationRegime                  string                          `json:"allocation_regime,omitempty"`
+	PublicFinalPct                    float64                         `json:"public_final_pct,omitempty"`
+	EffectiveBHeadLots                int                             `json:"effective_b_head_lots,omitempty"`
+	EffectiveBHeadAmountHKD           float64                         `json:"effective_b_head_amount_hkd,omitempty"`
+	BPositionRatio                    float64                         `json:"b_position_ratio,omitempty"`
+	BLogPosition                      float64                         `json:"b_log_position,omitempty"`
+	BRankPct                          float64                         `json:"b_rank_pct,omitempty"`
+	BAmountLog                        float64                         `json:"b_amount_log,omitempty"`
+	PublicFinalPctSource              string                          `json:"public_final_pct_source,omitempty"`
+	DemandBucket                      string                          `json:"demand_bucket,omitempty"`
+	DemandBucketSource                string                          `json:"demand_bucket_source,omitempty"`
+	DemandBucketP25                   float64                         `json:"demand_bucket_p25,omitempty"`
+	DemandBucketP60                   float64                         `json:"demand_bucket_p60,omitempty"`
+	DemandBucketP85                   float64                         `json:"demand_bucket_p85,omitempty"`
+	BucketSelectedModel               string                          `json:"bucket_selected_model,omitempty"`
+	BucketSelectorReason              string                          `json:"bucket_selector_reason,omitempty"`
+	BucketSelectorSampleCount         int                             `json:"bucket_selector_sample_count,omitempty"`
+	BucketSelectorTrainProfitErrorHKD float64                         `json:"bucket_selector_train_profit_error_hkd,omitempty"`
+	BucketSelectorTrainClippedMAPE    float64                         `json:"bucket_selector_train_clipped_mape,omitempty"`
+	BucketSelectorTrainMAE            float64                         `json:"bucket_selector_train_mae,omitempty"`
+	TopHeadLotsCap                    int                             `json:"top_head_lots_cap,omitempty"`
+	TopHeadAmountHKD                  float64                         `json:"top_head_amount_hkd,omitempty"`
+	AllocationLadderStructure         hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
+	ExpectedDay1ReturnPct             float64                         `json:"expected_day1_return_pct"`
+	PredictedReturnP05                float64                         `json:"predicted_return_p05,omitempty"`
+	PredictedReturnP50                float64                         `json:"predicted_return_p50,omitempty"`
+	PredictedReturnP95                float64                         `json:"predicted_return_p95,omitempty"`
+	LossProbability                   float64                         `json:"loss_probability"`
+	ExpectedNetHKD                    float64                         `json:"expected_net_hkd"`
+	ExpectedNetProfitP05              float64                         `json:"expected_net_profit_p05,omitempty"`
+	ExpectedNetProfitP50              float64                         `json:"expected_net_profit_p50,omitempty"`
+	ExpectedNetProfitP95              float64                         `json:"expected_net_profit_p95,omitempty"`
+	ExpectedCashROI                   float64                         `json:"expected_cash_roi"`
+	Score                             float64                         `json:"score"`
+	LadderEvaluations                 []hkipoLiveLadderEvaluationView `json:"ladder_evaluations,omitempty"`
 }
 
 type hkipoLiveLadderEvaluationView struct {
-	Lots                       int                             `json:"lots"`
-	ApplicationAmountHKD       float64                         `json:"application_amount_hkd"`
-	CashRequiredHKD            float64                         `json:"cash_required_hkd"`
-	ExpectedAllocationRate     float64                         `json:"expected_allocation_rate"`
-	ExpectedAllocatedAmountHKD float64                         `json:"expected_allocated_amount_hkd"`
-	ExpectedAllocatedLots      float64                         `json:"expected_allocated_lots"`
-	OneLotSuccessRate          float64                         `json:"one_lot_success_rate,omitempty"`
-	GuaranteedOneLotLots       int                             `json:"guaranteed_one_lot_lots,omitempty"`
-	GuaranteedOneLotAmountHKD  float64                         `json:"guaranteed_one_lot_amount_hkd,omitempty"`
-	GuaranteedOneLotSource     string                          `json:"guaranteed_one_lot_source,omitempty"`
-	GuaranteedOneLotReason     string                          `json:"guaranteed_one_lot_reason,omitempty"`
-	LotsToGuaranteedOneLot     int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
-	PredictedFirstDayReturn    float64                         `json:"predicted_first_day_return"`
-	PredictedReturnP05         float64                         `json:"predicted_return_p05,omitempty"`
-	PredictedReturnP50         float64                         `json:"predicted_return_p50,omitempty"`
-	PredictedReturnP95         float64                         `json:"predicted_return_p95,omitempty"`
-	LossProbability            float64                         `json:"loss_probability"`
-	GrossProfitHKD             float64                         `json:"gross_profit_hkd"`
-	FixedFeeHKD                float64                         `json:"fixed_fee_hkd"`
-	TradingFeeHKD              float64                         `json:"trading_fee_hkd"`
-	TailRiskCostHKD            float64                         `json:"tail_risk_cost_hkd"`
-	FinancingCostHKD           float64                         `json:"financing_cost_hkd"`
-	ExpectedNetProfitHKD       float64                         `json:"expected_net_profit_hkd"`
-	ExpectedNetProfitP05       float64                         `json:"expected_net_profit_p05,omitempty"`
-	ExpectedNetProfitP50       float64                         `json:"expected_net_profit_p50,omitempty"`
-	ExpectedNetProfitP95       float64                         `json:"expected_net_profit_p95,omitempty"`
-	MarginalNetProfitHKD       float64                         `json:"marginal_net_profit_hkd"`
-	SelectedByOptimizer        bool                            `json:"selected_by_optimizer"`
-	SkipReason                 string                          `json:"skip_reason,omitempty"`
-	AllocationSource           string                          `json:"allocation_source,omitempty"`
-	AllocationReason           string                          `json:"allocation_reason,omitempty"`
-	AllocationConfidence       string                          `json:"allocation_confidence,omitempty"`
-	CalibratedAllocationRate   float64                         `json:"calibrated_allocation_rate,omitempty"`
-	CalibrationBucket          string                          `json:"calibration_bucket,omitempty"`
-	CalibrationSampleCount     int                             `json:"calibration_sample_count,omitempty"`
-	CalibrationShrinkageWeight float64                         `json:"calibration_shrinkage_weight,omitempty"`
-	EmpiricalAllocationRate    float64                         `json:"empirical_allocation_rate,omitempty"`
-	RuleAllocationRate         float64                         `json:"rule_allocation_rate,omitempty"`
-	AllocationGroup            string                          `json:"allocation_group,omitempty"`
-	AllocationRegime           string                          `json:"allocation_regime,omitempty"`
-	PublicFinalPct             float64                         `json:"public_final_pct,omitempty"`
-	EffectiveBHeadLots         int                             `json:"effective_b_head_lots,omitempty"`
-	EffectiveBHeadAmountHKD    float64                         `json:"effective_b_head_amount_hkd,omitempty"`
-	TopHeadLotsCap             int                             `json:"top_head_lots_cap,omitempty"`
-	TopHeadAmountHKD           float64                         `json:"top_head_amount_hkd,omitempty"`
-	AllocationLadderStructure  hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
+	Lots                              int                             `json:"lots"`
+	ApplicationAmountHKD              float64                         `json:"application_amount_hkd"`
+	CashRequiredHKD                   float64                         `json:"cash_required_hkd"`
+	ExpectedAllocationRate            float64                         `json:"expected_allocation_rate"`
+	ExpectedAllocatedAmountHKD        float64                         `json:"expected_allocated_amount_hkd"`
+	ExpectedAllocatedLots             float64                         `json:"expected_allocated_lots"`
+	OneLotSuccessRate                 float64                         `json:"one_lot_success_rate,omitempty"`
+	GuaranteedOneLotLots              int                             `json:"guaranteed_one_lot_lots,omitempty"`
+	GuaranteedOneLotAmountHKD         float64                         `json:"guaranteed_one_lot_amount_hkd,omitempty"`
+	GuaranteedOneLotSource            string                          `json:"guaranteed_one_lot_source,omitempty"`
+	GuaranteedOneLotReason            string                          `json:"guaranteed_one_lot_reason,omitempty"`
+	LotsToGuaranteedOneLot            int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
+	PredictedFirstDayReturn           float64                         `json:"predicted_first_day_return"`
+	PredictedReturnP05                float64                         `json:"predicted_return_p05,omitempty"`
+	PredictedReturnP50                float64                         `json:"predicted_return_p50,omitempty"`
+	PredictedReturnP95                float64                         `json:"predicted_return_p95,omitempty"`
+	LossProbability                   float64                         `json:"loss_probability"`
+	GrossProfitHKD                    float64                         `json:"gross_profit_hkd"`
+	FixedFeeHKD                       float64                         `json:"fixed_fee_hkd"`
+	TradingFeeHKD                     float64                         `json:"trading_fee_hkd"`
+	TailRiskCostHKD                   float64                         `json:"tail_risk_cost_hkd"`
+	FinancingCostHKD                  float64                         `json:"financing_cost_hkd"`
+	ExpectedNetProfitHKD              float64                         `json:"expected_net_profit_hkd"`
+	ExpectedNetProfitP05              float64                         `json:"expected_net_profit_p05,omitempty"`
+	ExpectedNetProfitP50              float64                         `json:"expected_net_profit_p50,omitempty"`
+	ExpectedNetProfitP95              float64                         `json:"expected_net_profit_p95,omitempty"`
+	MarginalNetProfitHKD              float64                         `json:"marginal_net_profit_hkd"`
+	SelectedByOptimizer               bool                            `json:"selected_by_optimizer"`
+	SkipReason                        string                          `json:"skip_reason,omitempty"`
+	AllocationSource                  string                          `json:"allocation_source,omitempty"`
+	AllocationReason                  string                          `json:"allocation_reason,omitempty"`
+	AllocationConfidence              string                          `json:"allocation_confidence,omitempty"`
+	CalibratedAllocationRate          float64                         `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket                 string                          `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount            int                             `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight        float64                         `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate           float64                         `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate                float64                         `json:"rule_allocation_rate,omitempty"`
+	AllocationGroup                   string                          `json:"allocation_group,omitempty"`
+	AllocationRegime                  string                          `json:"allocation_regime,omitempty"`
+	PublicFinalPct                    float64                         `json:"public_final_pct,omitempty"`
+	EffectiveBHeadLots                int                             `json:"effective_b_head_lots,omitempty"`
+	EffectiveBHeadAmountHKD           float64                         `json:"effective_b_head_amount_hkd,omitempty"`
+	BPositionRatio                    float64                         `json:"b_position_ratio,omitempty"`
+	BLogPosition                      float64                         `json:"b_log_position,omitempty"`
+	BRankPct                          float64                         `json:"b_rank_pct,omitempty"`
+	BAmountLog                        float64                         `json:"b_amount_log,omitempty"`
+	PublicFinalPctSource              string                          `json:"public_final_pct_source,omitempty"`
+	DemandBucket                      string                          `json:"demand_bucket,omitempty"`
+	DemandBucketSource                string                          `json:"demand_bucket_source,omitempty"`
+	DemandBucketP25                   float64                         `json:"demand_bucket_p25,omitempty"`
+	DemandBucketP60                   float64                         `json:"demand_bucket_p60,omitempty"`
+	DemandBucketP85                   float64                         `json:"demand_bucket_p85,omitempty"`
+	BucketSelectedModel               string                          `json:"bucket_selected_model,omitempty"`
+	BucketSelectorReason              string                          `json:"bucket_selector_reason,omitempty"`
+	BucketSelectorSampleCount         int                             `json:"bucket_selector_sample_count,omitempty"`
+	BucketSelectorTrainProfitErrorHKD float64                         `json:"bucket_selector_train_profit_error_hkd,omitempty"`
+	BucketSelectorTrainClippedMAPE    float64                         `json:"bucket_selector_train_clipped_mape,omitempty"`
+	BucketSelectorTrainMAE            float64                         `json:"bucket_selector_train_mae,omitempty"`
+	TopHeadLotsCap                    int                             `json:"top_head_lots_cap,omitempty"`
+	TopHeadAmountHKD                  float64                         `json:"top_head_amount_hkd,omitempty"`
+	AllocationLadderStructure         hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
 }
 
 func NewHKIPOResearchHandler(db *store.DB) *HKIPOResearchHandler {
@@ -1113,60 +1145,76 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 	legs := make([]hkipoLivePlanLegView, 0, len(output.Subscriptions))
 	for _, intent := range output.Subscriptions {
 		legs = append(legs, hkipoLivePlanLegView{
-			StockCode:                  intent.StockCode,
-			Name:                       nameByCode[intent.StockCode],
-			Action:                     intent.Action,
-			Reason:                     intent.Reason,
-			ExecutionMode:              intent.ExecutionMode,
-			ApplicationAmountHKD:       intent.ApplicationAmountHKD,
-			CashRequiredHKD:            intent.CashRequiredHKD,
-			ApplicationLots:            metadataInt(intent.Metadata, "application_lots"),
-			ExpectedAllocationHKD:      intent.ExpectedAllocationHKD,
-			ExpectedAllocatedLots:      intent.ExpectedAllocatedLots,
-			ExpectedGrossHKD:           intent.ExpectedGrossHKD,
-			FinancingCostHKD:           intent.FinancingCostHKD,
-			AllocationCostHKD:          intent.AllocationCostHKD,
-			FixedFeeHKD:                intent.FixedFeeHKD,
-			TailRiskCostHKD:            intent.TailRiskCostHKD,
-			AllocationRate:             intent.AllocationRate,
-			OneLotSuccessRate:          intent.OneLotSuccessRate,
-			GuaranteedOneLotLots:       intent.GuaranteedOneLotLots,
-			GuaranteedOneLotAmountHKD:  intent.GuaranteedOneLotAmountHKD,
-			GuaranteedOneLotSource:     intent.GuaranteedOneLotSource,
-			GuaranteedOneLotReason:     intent.GuaranteedOneLotReason,
-			LotsToGuaranteedOneLot:     intent.LotsToGuaranteedOneLot,
-			BaseAllocationRate:         intent.BaseAllocationRate,
-			OneLotAnchoredRate:         intent.OneLotAnchoredRate,
-			FinalAllocationRate:        intent.FinalAllocationRate,
-			AllocationSource:           intent.AllocationSource,
-			AllocationConfidence:       intent.AllocationConfidence,
-			AllocationReason:           intent.AllocationReason,
-			CalibratedAllocationRate:   intent.CalibratedAllocationRate,
-			CalibrationBucket:          intent.CalibrationBucket,
-			CalibrationSampleCount:     intent.CalibrationSampleCount,
-			CalibrationShrinkageWeight: intent.CalibrationShrinkageWeight,
-			EmpiricalAllocationRate:    intent.EmpiricalAllocationRate,
-			RuleAllocationRate:         intent.RuleAllocationRate,
-			AllocationGroup:            intent.AllocationGroup,
-			AllocationRegime:           intent.AllocationRegime,
-			PublicFinalPct:             intent.PublicFinalPct,
-			EffectiveBHeadLots:         intent.EffectiveBHeadLots,
-			EffectiveBHeadAmountHKD:    intent.EffectiveBHeadAmountHKD,
-			TopHeadLotsCap:             intent.TopHeadLotsCap,
-			TopHeadAmountHKD:           intent.TopHeadAmountHKD,
-			AllocationLadderStructure:  intent.AllocationLadderStructure,
-			ExpectedDay1ReturnPct:      intent.ExpectedReturnPct,
-			PredictedReturnP05:         intent.PredictedReturnP05,
-			PredictedReturnP50:         intent.PredictedReturnP50,
-			PredictedReturnP95:         intent.PredictedReturnP95,
-			LossProbability:            intent.LossProbability,
-			ExpectedNetHKD:             intent.ExpectedNetHKD,
-			ExpectedNetProfitP05:       intent.ExpectedNetProfitP05,
-			ExpectedNetProfitP50:       intent.ExpectedNetProfitP50,
-			ExpectedNetProfitP95:       intent.ExpectedNetProfitP95,
-			ExpectedCashROI:            intent.ExpectedCashROI,
-			Score:                      intent.Score,
-			LadderEvaluations:          liveLadderEvaluationViews(intent.LadderEvaluations),
+			StockCode:                         intent.StockCode,
+			Name:                              nameByCode[intent.StockCode],
+			Action:                            intent.Action,
+			Reason:                            intent.Reason,
+			ExecutionMode:                     intent.ExecutionMode,
+			ApplicationAmountHKD:              intent.ApplicationAmountHKD,
+			CashRequiredHKD:                   intent.CashRequiredHKD,
+			ApplicationLots:                   metadataInt(intent.Metadata, "application_lots"),
+			ExpectedAllocationHKD:             intent.ExpectedAllocationHKD,
+			ExpectedAllocatedLots:             intent.ExpectedAllocatedLots,
+			ExpectedGrossHKD:                  intent.ExpectedGrossHKD,
+			FinancingCostHKD:                  intent.FinancingCostHKD,
+			AllocationCostHKD:                 intent.AllocationCostHKD,
+			FixedFeeHKD:                       intent.FixedFeeHKD,
+			TailRiskCostHKD:                   intent.TailRiskCostHKD,
+			AllocationRate:                    intent.AllocationRate,
+			OneLotSuccessRate:                 intent.OneLotSuccessRate,
+			GuaranteedOneLotLots:              intent.GuaranteedOneLotLots,
+			GuaranteedOneLotAmountHKD:         intent.GuaranteedOneLotAmountHKD,
+			GuaranteedOneLotSource:            intent.GuaranteedOneLotSource,
+			GuaranteedOneLotReason:            intent.GuaranteedOneLotReason,
+			LotsToGuaranteedOneLot:            intent.LotsToGuaranteedOneLot,
+			BaseAllocationRate:                intent.BaseAllocationRate,
+			OneLotAnchoredRate:                intent.OneLotAnchoredRate,
+			FinalAllocationRate:               intent.FinalAllocationRate,
+			AllocationSource:                  intent.AllocationSource,
+			AllocationConfidence:              intent.AllocationConfidence,
+			AllocationReason:                  intent.AllocationReason,
+			CalibratedAllocationRate:          intent.CalibratedAllocationRate,
+			CalibrationBucket:                 intent.CalibrationBucket,
+			CalibrationSampleCount:            intent.CalibrationSampleCount,
+			CalibrationShrinkageWeight:        intent.CalibrationShrinkageWeight,
+			EmpiricalAllocationRate:           intent.EmpiricalAllocationRate,
+			RuleAllocationRate:                intent.RuleAllocationRate,
+			AllocationGroup:                   intent.AllocationGroup,
+			AllocationRegime:                  intent.AllocationRegime,
+			PublicFinalPct:                    intent.PublicFinalPct,
+			EffectiveBHeadLots:                intent.EffectiveBHeadLots,
+			EffectiveBHeadAmountHKD:           intent.EffectiveBHeadAmountHKD,
+			BPositionRatio:                    intent.BPositionRatio,
+			BLogPosition:                      intent.BLogPosition,
+			BRankPct:                          intent.BRankPct,
+			BAmountLog:                        intent.BAmountLog,
+			PublicFinalPctSource:              intent.PublicFinalPctSource,
+			DemandBucket:                      intent.DemandBucket,
+			DemandBucketSource:                intent.DemandBucketSource,
+			DemandBucketP25:                   intent.DemandBucketP25,
+			DemandBucketP60:                   intent.DemandBucketP60,
+			DemandBucketP85:                   intent.DemandBucketP85,
+			BucketSelectedModel:               intent.BucketSelectedModel,
+			BucketSelectorReason:              intent.BucketSelectorReason,
+			BucketSelectorSampleCount:         intent.BucketSelectorSampleCount,
+			BucketSelectorTrainProfitErrorHKD: intent.BucketSelectorTrainProfitErrorHKD,
+			BucketSelectorTrainClippedMAPE:    intent.BucketSelectorTrainClippedMAPE,
+			BucketSelectorTrainMAE:            intent.BucketSelectorTrainMAE,
+			TopHeadLotsCap:                    intent.TopHeadLotsCap,
+			TopHeadAmountHKD:                  intent.TopHeadAmountHKD,
+			AllocationLadderStructure:         intent.AllocationLadderStructure,
+			ExpectedDay1ReturnPct:             intent.ExpectedReturnPct,
+			PredictedReturnP05:                intent.PredictedReturnP05,
+			PredictedReturnP50:                intent.PredictedReturnP50,
+			PredictedReturnP95:                intent.PredictedReturnP95,
+			LossProbability:                   intent.LossProbability,
+			ExpectedNetHKD:                    intent.ExpectedNetHKD,
+			ExpectedNetProfitP05:              intent.ExpectedNetProfitP05,
+			ExpectedNetProfitP50:              intent.ExpectedNetProfitP50,
+			ExpectedNetProfitP95:              intent.ExpectedNetProfitP95,
+			ExpectedCashROI:                   intent.ExpectedCashROI,
+			Score:                             intent.Score,
+			LadderEvaluations:                 liveLadderEvaluationViews(intent.LadderEvaluations),
 		})
 	}
 
@@ -1217,52 +1265,68 @@ func liveLadderEvaluationViews(evaluations []hkipo.LadderEvaluation) []hkipoLive
 	out := make([]hkipoLiveLadderEvaluationView, 0, len(evaluations))
 	for _, evaluation := range evaluations {
 		out = append(out, hkipoLiveLadderEvaluationView{
-			Lots:                       evaluation.Lots,
-			ApplicationAmountHKD:       evaluation.ApplicationAmountHKD,
-			CashRequiredHKD:            evaluation.CashRequiredHKD,
-			ExpectedAllocationRate:     evaluation.ExpectedAllocationRate,
-			ExpectedAllocatedAmountHKD: evaluation.ExpectedAllocatedAmountHKD,
-			ExpectedAllocatedLots:      evaluation.ExpectedAllocatedLots,
-			OneLotSuccessRate:          evaluation.OneLotSuccessRate,
-			GuaranteedOneLotLots:       evaluation.GuaranteedOneLotLots,
-			GuaranteedOneLotAmountHKD:  evaluation.GuaranteedOneLotAmountHKD,
-			GuaranteedOneLotSource:     evaluation.GuaranteedOneLotSource,
-			GuaranteedOneLotReason:     evaluation.GuaranteedOneLotReason,
-			LotsToGuaranteedOneLot:     evaluation.LotsToGuaranteedOneLot,
-			PredictedFirstDayReturn:    evaluation.PredictedFirstDayReturn,
-			PredictedReturnP05:         evaluation.PredictedReturnP05,
-			PredictedReturnP50:         evaluation.PredictedReturnP50,
-			PredictedReturnP95:         evaluation.PredictedReturnP95,
-			LossProbability:            evaluation.LossProbability,
-			GrossProfitHKD:             evaluation.GrossProfitHKD,
-			FixedFeeHKD:                evaluation.FixedFeeHKD,
-			TradingFeeHKD:              evaluation.TradingFeeHKD,
-			TailRiskCostHKD:            evaluation.TailRiskCostHKD,
-			FinancingCostHKD:           evaluation.FinancingCostHKD,
-			ExpectedNetProfitHKD:       evaluation.ExpectedNetProfitHKD,
-			ExpectedNetProfitP05:       evaluation.ExpectedNetProfitP05,
-			ExpectedNetProfitP50:       evaluation.ExpectedNetProfitP50,
-			ExpectedNetProfitP95:       evaluation.ExpectedNetProfitP95,
-			MarginalNetProfitHKD:       evaluation.MarginalNetProfitHKD,
-			SelectedByOptimizer:        evaluation.SelectedByOptimizer,
-			SkipReason:                 evaluation.SkipReason,
-			AllocationSource:           evaluation.AllocationSource,
-			AllocationReason:           evaluation.AllocationReason,
-			AllocationConfidence:       evaluation.AllocationConfidence,
-			CalibratedAllocationRate:   evaluation.CalibratedAllocationRate,
-			CalibrationBucket:          evaluation.CalibrationBucket,
-			CalibrationSampleCount:     evaluation.CalibrationSampleCount,
-			CalibrationShrinkageWeight: evaluation.CalibrationShrinkageWeight,
-			EmpiricalAllocationRate:    evaluation.EmpiricalAllocationRate,
-			RuleAllocationRate:         evaluation.RuleAllocationRate,
-			AllocationGroup:            evaluation.AllocationGroup,
-			AllocationRegime:           evaluation.AllocationRegime,
-			PublicFinalPct:             evaluation.PublicFinalPct,
-			EffectiveBHeadLots:         evaluation.EffectiveBHeadLots,
-			EffectiveBHeadAmountHKD:    evaluation.EffectiveBHeadAmountHKD,
-			TopHeadLotsCap:             evaluation.TopHeadLotsCap,
-			TopHeadAmountHKD:           evaluation.TopHeadAmountHKD,
-			AllocationLadderStructure:  evaluation.AllocationLadderStructure,
+			Lots:                              evaluation.Lots,
+			ApplicationAmountHKD:              evaluation.ApplicationAmountHKD,
+			CashRequiredHKD:                   evaluation.CashRequiredHKD,
+			ExpectedAllocationRate:            evaluation.ExpectedAllocationRate,
+			ExpectedAllocatedAmountHKD:        evaluation.ExpectedAllocatedAmountHKD,
+			ExpectedAllocatedLots:             evaluation.ExpectedAllocatedLots,
+			OneLotSuccessRate:                 evaluation.OneLotSuccessRate,
+			GuaranteedOneLotLots:              evaluation.GuaranteedOneLotLots,
+			GuaranteedOneLotAmountHKD:         evaluation.GuaranteedOneLotAmountHKD,
+			GuaranteedOneLotSource:            evaluation.GuaranteedOneLotSource,
+			GuaranteedOneLotReason:            evaluation.GuaranteedOneLotReason,
+			LotsToGuaranteedOneLot:            evaluation.LotsToGuaranteedOneLot,
+			PredictedFirstDayReturn:           evaluation.PredictedFirstDayReturn,
+			PredictedReturnP05:                evaluation.PredictedReturnP05,
+			PredictedReturnP50:                evaluation.PredictedReturnP50,
+			PredictedReturnP95:                evaluation.PredictedReturnP95,
+			LossProbability:                   evaluation.LossProbability,
+			GrossProfitHKD:                    evaluation.GrossProfitHKD,
+			FixedFeeHKD:                       evaluation.FixedFeeHKD,
+			TradingFeeHKD:                     evaluation.TradingFeeHKD,
+			TailRiskCostHKD:                   evaluation.TailRiskCostHKD,
+			FinancingCostHKD:                  evaluation.FinancingCostHKD,
+			ExpectedNetProfitHKD:              evaluation.ExpectedNetProfitHKD,
+			ExpectedNetProfitP05:              evaluation.ExpectedNetProfitP05,
+			ExpectedNetProfitP50:              evaluation.ExpectedNetProfitP50,
+			ExpectedNetProfitP95:              evaluation.ExpectedNetProfitP95,
+			MarginalNetProfitHKD:              evaluation.MarginalNetProfitHKD,
+			SelectedByOptimizer:               evaluation.SelectedByOptimizer,
+			SkipReason:                        evaluation.SkipReason,
+			AllocationSource:                  evaluation.AllocationSource,
+			AllocationReason:                  evaluation.AllocationReason,
+			AllocationConfidence:              evaluation.AllocationConfidence,
+			CalibratedAllocationRate:          evaluation.CalibratedAllocationRate,
+			CalibrationBucket:                 evaluation.CalibrationBucket,
+			CalibrationSampleCount:            evaluation.CalibrationSampleCount,
+			CalibrationShrinkageWeight:        evaluation.CalibrationShrinkageWeight,
+			EmpiricalAllocationRate:           evaluation.EmpiricalAllocationRate,
+			RuleAllocationRate:                evaluation.RuleAllocationRate,
+			AllocationGroup:                   evaluation.AllocationGroup,
+			AllocationRegime:                  evaluation.AllocationRegime,
+			PublicFinalPct:                    evaluation.PublicFinalPct,
+			EffectiveBHeadLots:                evaluation.EffectiveBHeadLots,
+			EffectiveBHeadAmountHKD:           evaluation.EffectiveBHeadAmountHKD,
+			BPositionRatio:                    evaluation.BPositionRatio,
+			BLogPosition:                      evaluation.BLogPosition,
+			BRankPct:                          evaluation.BRankPct,
+			BAmountLog:                        evaluation.BAmountLog,
+			PublicFinalPctSource:              evaluation.PublicFinalPctSource,
+			DemandBucket:                      evaluation.DemandBucket,
+			DemandBucketSource:                evaluation.DemandBucketSource,
+			DemandBucketP25:                   evaluation.DemandBucketP25,
+			DemandBucketP60:                   evaluation.DemandBucketP60,
+			DemandBucketP85:                   evaluation.DemandBucketP85,
+			BucketSelectedModel:               evaluation.BucketSelectedModel,
+			BucketSelectorReason:              evaluation.BucketSelectorReason,
+			BucketSelectorSampleCount:         evaluation.BucketSelectorSampleCount,
+			BucketSelectorTrainProfitErrorHKD: evaluation.BucketSelectorTrainProfitErrorHKD,
+			BucketSelectorTrainClippedMAPE:    evaluation.BucketSelectorTrainClippedMAPE,
+			BucketSelectorTrainMAE:            evaluation.BucketSelectorTrainMAE,
+			TopHeadLotsCap:                    evaluation.TopHeadLotsCap,
+			TopHeadAmountHKD:                  evaluation.TopHeadAmountHKD,
+			AllocationLadderStructure:         evaluation.AllocationLadderStructure,
 		})
 	}
 	return out

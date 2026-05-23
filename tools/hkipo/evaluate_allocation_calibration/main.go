@@ -4,25 +4,30 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"strings"
+	"time"
 
 	"quantsaas/internal/strategies/hkipo"
 )
 
 func main() {
 	inputPath := flag.String("input", "data/hkipo/allocation_ladder_results.tsv", "allocation ladder TSV path")
+	eventsPath := flag.String("events", "data/hkipo_recent_events.json", "HK IPO event JSON path used to join actual day-1 returns")
 	mdPath := flag.String("md", "data/hkipo/allocation_calibration_evaluation_report.md", "markdown report output path")
 	jsonPath := flag.String("json", "data/hkipo/allocation_calibration_evaluation_summary.json", "json summary output path")
+	mode := flag.String("mode", "ordinary", "evaluation mode: ordinary or walk_forward")
 	flag.Parse()
 
-	if err := runEvaluation(*inputPath, *mdPath, *jsonPath); err != nil {
+	if err := runEvaluation(*inputPath, *eventsPath, *mdPath, *jsonPath, *mode); err != nil {
 		fmt.Fprintf(os.Stderr, "evaluate allocation calibration: %v\n", err)
 		os.Exit(1)
 	}
 }
 
-func runEvaluation(inputPath, mdPath, jsonPath string) error {
+func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
 	file, err := os.Open(inputPath)
 	if err != nil {
 		return fmt.Errorf("open input TSV %q: %w", inputPath, err)
@@ -36,7 +41,11 @@ func runEvaluation(inputPath, mdPath, jsonPath string) error {
 	if loadReport.SkippedRows > 0 {
 		return fmt.Errorf("input TSV has %d skipped rows; run validator first", loadReport.SkippedRows)
 	}
-	report := hkipo.EvaluateAllocationCalibration(results)
+	returnSamples, err := loadAllocationEvaluationReturnSamples(eventsPath)
+	if err != nil {
+		return err
+	}
+	report := hkipo.EvaluateAllocationCalibrationWithOptions(results, returnSamples, hkipo.AllocationCalibrationEvaluationOptions{Mode: mode})
 	if err := writeEvaluationFile(mdPath, []byte(hkipo.RenderAllocationCalibrationEvaluationMarkdown(report))); err != nil {
 		return err
 	}
@@ -49,16 +58,26 @@ func runEvaluation(inputPath, mdPath, jsonPath string) error {
 		return err
 	}
 
-	fmt.Printf("total_rows=%d evaluated_rows=%d skipped_rows=%d\n", report.TotalRows, report.EvaluatedRows, report.SkippedRows)
+	fmt.Printf("mode=%s total_rows=%d evaluated_rows=%d skipped_rows=%d profit_error_day1_return_rows=%d profit_error_fallback_rows=%d\n",
+		report.Mode,
+		report.TotalRows,
+		report.EvaluatedRows,
+		report.SkippedRows,
+		report.ProfitErrorDay1ReturnRows,
+		report.ProfitErrorFallbackRows,
+	)
 	for _, model := range []string{
 		hkipo.AllocationEvaluationModelRuleOnly,
 		hkipo.AllocationEvaluationModelBucketEmpirical,
 		hkipo.AllocationEvaluationModelWeightedHistory,
 		hkipo.AllocationEvaluationModelWeightedV2,
+		hkipo.AllocationEvaluationModelWeightedV3,
 	} {
 		metrics := report.Models[model]
-		fmt.Printf("%s mae=%.8f rmse=%.8f bias=%.8f calibrated=%d fallback=%d\n",
+		fmt.Printf("%s clipped_mape=%.6f profit_error_hkd=%.2f mae=%.8f rmse=%.8f bias=%.8f calibrated=%d fallback=%d\n",
 			model,
+			metrics.ClippedMAPE,
+			metrics.ProfitErrorHKD,
 			metrics.MAE,
 			metrics.RMSE,
 			metrics.Bias,
@@ -70,6 +89,61 @@ func runEvaluation(inputPath, mdPath, jsonPath string) error {
 	fmt.Printf("wrote %s\n", mdPath)
 	fmt.Printf("wrote %s\n", jsonPath)
 	return nil
+}
+
+type hkipoRecentEventsFile struct {
+	Events []hkipoRecentEvent `json:"events"`
+}
+
+type hkipoRecentEvent struct {
+	ListingMS           int64                `json:"listing_ms"`
+	Source              string               `json:"source"`
+	Candidate           hkipoRecentCandidate `json:"candidate"`
+	ActualExitReturnPct float64              `json:"actual_exit_return_pct"`
+}
+
+type hkipoRecentCandidate struct {
+	StockCode string `json:"stock_code"`
+}
+
+func loadAllocationEvaluationReturnSamples(path string) ([]hkipo.AllocationEvaluationReturnSample, error) {
+	path = strings.TrimSpace(path)
+	if path == "" {
+		return nil, nil
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("open event JSON %q: %w", path, err)
+	}
+	defer file.Close()
+	return parseAllocationEvaluationReturnSamples(file)
+}
+
+func parseAllocationEvaluationReturnSamples(r io.Reader) ([]hkipo.AllocationEvaluationReturnSample, error) {
+	var payload hkipoRecentEventsFile
+	if err := json.NewDecoder(r).Decode(&payload); err != nil {
+		return nil, fmt.Errorf("parse event JSON: %w", err)
+	}
+	out := make([]hkipo.AllocationEvaluationReturnSample, 0, len(payload.Events))
+	for _, event := range payload.Events {
+		code := strings.ToUpper(strings.TrimSpace(event.Candidate.StockCode))
+		if code == "" {
+			continue
+		}
+		sample := hkipo.AllocationEvaluationReturnSample{
+			StockCode:     code,
+			Day1ReturnPct: event.ActualExitReturnPct,
+			Source:        event.Source,
+		}
+		if event.ListingMS > 0 {
+			sample.ListingDate = time.UnixMilli(event.ListingMS).UTC()
+		}
+		out = append(out, sample)
+	}
+	return out, nil
 }
 
 func writeEvaluationFile(path string, contents []byte) error {

@@ -27,60 +27,79 @@ const (
 var allocationMechanismCutoverDate = time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC)
 
 type AllocationInput struct {
-	StockCode                  string                        `json:"stock_code"`
-	OfferPriceHKD              float64                       `json:"offer_price_hkd"`
-	OfferSizeHKD               float64                       `json:"offer_size_hkd,omitempty"`
-	LotSize                    int                           `json:"lot_size"`
-	AppliedLots                int                           `json:"applied_lots"`
-	AppliedAmountHKD           float64                       `json:"applied_amount_hkd"`
-	ApplicationLotTiers        []int                         `json:"-"`
-	ApplicationLotTiersSource  string                        `json:"-"`
-	PublicSubscriptionMultiple float64                       `json:"public_subscription_multiple"`
-	MarginSubscriptionMultiple float64                       `json:"margin_subscription_multiple"`
-	PublicOfferRatio           float64                       `json:"public_offer_ratio"`
-	ClawbackRatio              float64                       `json:"clawback_ratio"`
-	OneLotSuccessRate          float64                       `json:"one_lot_success_rate"`
-	HasRealLadder              bool                          `json:"has_real_ladder"`
-	ListingDate                time.Time                     `json:"listing_date,omitempty"`
-	Mechanism                  string                        `json:"mechanism,omitempty"`
-	IsSpecialist18C            bool                          `json:"is_specialist_18c,omitempty"`
-	CalibrationSamples         []AllocationCalibrationSample `json:"-"`
-	CalibrationProvider        AllocationCalibrationProvider `json:"-"`
-	ManualAllocationRate       float64                       `json:"manual_allocation_rate,omitempty"`
-	BaseAllocationRate         float64                       `json:"-"`
-	OneLotAnchoredRate         float64                       `json:"-"`
+	StockCode                  string                           `json:"stock_code"`
+	OfferPriceHKD              float64                          `json:"offer_price_hkd"`
+	OfferSizeHKD               float64                          `json:"offer_size_hkd,omitempty"`
+	LotSize                    int                              `json:"lot_size"`
+	AppliedLots                int                              `json:"applied_lots"`
+	AppliedAmountHKD           float64                          `json:"applied_amount_hkd"`
+	ApplicationLotTiers        []int                            `json:"-"`
+	ApplicationLotTiersSource  string                           `json:"-"`
+	PublicSubscriptionMultiple float64                          `json:"public_subscription_multiple"`
+	MarginSubscriptionMultiple float64                          `json:"margin_subscription_multiple"`
+	PublicOfferRatio           float64                          `json:"public_offer_ratio"`
+	ClawbackRatio              float64                          `json:"clawback_ratio"`
+	OneLotSuccessRate          float64                          `json:"one_lot_success_rate"`
+	HasRealLadder              bool                             `json:"has_real_ladder"`
+	ListingDate                time.Time                        `json:"listing_date,omitempty"`
+	Mechanism                  string                           `json:"mechanism,omitempty"`
+	IsSpecialist18C            bool                             `json:"is_specialist_18c,omitempty"`
+	CalibrationSamples         []AllocationCalibrationSample    `json:"-"`
+	CalibrationProvider        AllocationCalibrationProvider    `json:"-"`
+	ManualAllocationRate       float64                          `json:"manual_allocation_rate,omitempty"`
+	BaseAllocationRate         float64                          `json:"-"`
+	OneLotAnchoredRate         float64                          `json:"-"`
+	DisableBucketRuleOverrides bool                             `json:"-"`
+	DisableBucketSelector      bool                             `json:"-"`
+	DemandBucketThresholds     AllocationDemandBucketThresholds `json:"-"`
 }
 
 type AllocationResult struct {
-	ExpectedAllocationRate     float64                   `json:"expected_allocation_rate"`
-	ExpectedAllocatedAmountHKD float64                   `json:"expected_allocated_amount_hkd"`
-	ExpectedAllocatedLots      float64                   `json:"expected_allocated_lots"`
-	OneLotSuccessRate          float64                   `json:"one_lot_success_rate,omitempty"`
-	GuaranteedOneLotLots       int                       `json:"guaranteed_one_lot_lots,omitempty"`
-	GuaranteedOneLotAmountHKD  float64                   `json:"guaranteed_one_lot_amount_hkd,omitempty"`
-	GuaranteedOneLotSource     string                    `json:"guaranteed_one_lot_source,omitempty"`
-	GuaranteedOneLotReason     string                    `json:"guaranteed_one_lot_reason,omitempty"`
-	LotsToGuaranteedOneLot     int                       `json:"lots_to_guaranteed_one_lot,omitempty"`
-	BaseAllocationRate         float64                   `json:"base_allocation_rate"`
-	OneLotAnchoredRate         float64                   `json:"one_lot_anchored_rate"`
-	FinalAllocationRate        float64                   `json:"final_allocation_rate"`
-	AllocationSource           string                    `json:"allocation_source"`
-	AllocationConfidence       string                    `json:"allocation_confidence"`
-	AllocationReason           string                    `json:"allocation_reason"`
-	CalibratedAllocationRate   float64                   `json:"calibrated_allocation_rate,omitempty"`
-	CalibrationBucket          string                    `json:"calibration_bucket,omitempty"`
-	CalibrationSampleCount     int                       `json:"calibration_sample_count,omitempty"`
-	CalibrationShrinkageWeight float64                   `json:"calibration_shrinkage_weight,omitempty"`
-	EmpiricalAllocationRate    float64                   `json:"empirical_allocation_rate,omitempty"`
-	RuleAllocationRate         float64                   `json:"rule_allocation_rate,omitempty"`
-	AllocationGroup            string                    `json:"allocation_group,omitempty"`
-	AllocationRegime           string                    `json:"allocation_regime,omitempty"`
-	PublicFinalPct             float64                   `json:"public_final_pct,omitempty"`
-	EffectiveBHeadLots         int                       `json:"effective_b_head_lots,omitempty"`
-	EffectiveBHeadAmountHKD    float64                   `json:"effective_b_head_amount_hkd,omitempty"`
-	TopHeadLotsCap             int                       `json:"top_head_lots_cap,omitempty"`
-	TopHeadAmountHKD           float64                   `json:"top_head_amount_hkd,omitempty"`
-	AllocationLadderStructure  AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
+	ExpectedAllocationRate            float64                   `json:"expected_allocation_rate"`
+	ExpectedAllocatedAmountHKD        float64                   `json:"expected_allocated_amount_hkd"`
+	ExpectedAllocatedLots             float64                   `json:"expected_allocated_lots"`
+	OneLotSuccessRate                 float64                   `json:"one_lot_success_rate,omitempty"`
+	GuaranteedOneLotLots              int                       `json:"guaranteed_one_lot_lots,omitempty"`
+	GuaranteedOneLotAmountHKD         float64                   `json:"guaranteed_one_lot_amount_hkd,omitempty"`
+	GuaranteedOneLotSource            string                    `json:"guaranteed_one_lot_source,omitempty"`
+	GuaranteedOneLotReason            string                    `json:"guaranteed_one_lot_reason,omitempty"`
+	LotsToGuaranteedOneLot            int                       `json:"lots_to_guaranteed_one_lot,omitempty"`
+	BaseAllocationRate                float64                   `json:"base_allocation_rate"`
+	OneLotAnchoredRate                float64                   `json:"one_lot_anchored_rate"`
+	FinalAllocationRate               float64                   `json:"final_allocation_rate"`
+	AllocationSource                  string                    `json:"allocation_source"`
+	AllocationConfidence              string                    `json:"allocation_confidence"`
+	AllocationReason                  string                    `json:"allocation_reason"`
+	CalibratedAllocationRate          float64                   `json:"calibrated_allocation_rate,omitempty"`
+	CalibrationBucket                 string                    `json:"calibration_bucket,omitempty"`
+	CalibrationSampleCount            int                       `json:"calibration_sample_count,omitempty"`
+	CalibrationShrinkageWeight        float64                   `json:"calibration_shrinkage_weight,omitempty"`
+	EmpiricalAllocationRate           float64                   `json:"empirical_allocation_rate,omitempty"`
+	RuleAllocationRate                float64                   `json:"rule_allocation_rate,omitempty"`
+	AllocationGroup                   string                    `json:"allocation_group,omitempty"`
+	AllocationRegime                  string                    `json:"allocation_regime,omitempty"`
+	PublicFinalPct                    float64                   `json:"public_final_pct,omitempty"`
+	EffectiveBHeadLots                int                       `json:"effective_b_head_lots,omitempty"`
+	EffectiveBHeadAmountHKD           float64                   `json:"effective_b_head_amount_hkd,omitempty"`
+	BPositionRatio                    float64                   `json:"b_position_ratio,omitempty"`
+	BLogPosition                      float64                   `json:"b_log_position,omitempty"`
+	BRankPct                          float64                   `json:"b_rank_pct,omitempty"`
+	BAmountLog                        float64                   `json:"b_amount_log,omitempty"`
+	PublicFinalPctSource              string                    `json:"public_final_pct_source,omitempty"`
+	DemandBucket                      string                    `json:"demand_bucket,omitempty"`
+	DemandBucketSource                string                    `json:"demand_bucket_source,omitempty"`
+	DemandBucketP25                   float64                   `json:"demand_bucket_p25,omitempty"`
+	DemandBucketP60                   float64                   `json:"demand_bucket_p60,omitempty"`
+	DemandBucketP85                   float64                   `json:"demand_bucket_p85,omitempty"`
+	BucketSelectedModel               string                    `json:"bucket_selected_model,omitempty"`
+	BucketSelectorReason              string                    `json:"bucket_selector_reason,omitempty"`
+	BucketSelectorSampleCount         int                       `json:"bucket_selector_sample_count,omitempty"`
+	BucketSelectorTrainProfitErrorHKD float64                   `json:"bucket_selector_train_profit_error_hkd,omitempty"`
+	BucketSelectorTrainClippedMAPE    float64                   `json:"bucket_selector_train_clipped_mape,omitempty"`
+	BucketSelectorTrainMAE            float64                   `json:"bucket_selector_train_mae,omitempty"`
+	TopHeadLotsCap                    int                       `json:"top_head_lots_cap,omitempty"`
+	TopHeadAmountHKD                  float64                   `json:"top_head_amount_hkd,omitempty"`
+	AllocationLadderStructure         AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
 }
 
 func EstimateAllocation(input AllocationInput) AllocationResult {
@@ -102,59 +121,82 @@ func EstimateAllocation(input AllocationInput) AllocationResult {
 	}
 	guarantee := guaranteedOneLotEstimate(input)
 	return AllocationResult{
-		ExpectedAllocationRate:     finalRate,
-		ExpectedAllocatedAmountHKD: expectedAllocatedAmount,
-		ExpectedAllocatedLots:      expectedAllocatedAmount / lotAmount,
-		OneLotSuccessRate:          oneLotSuccessRate,
-		GuaranteedOneLotLots:       guarantee.Lots,
-		GuaranteedOneLotAmountHKD:  guarantee.AmountHKD,
-		GuaranteedOneLotSource:     guarantee.Source,
-		GuaranteedOneLotReason:     guarantee.Reason,
-		LotsToGuaranteedOneLot:     lotsToGuaranteedOneLot(input.AppliedLots, guarantee.Lots),
-		BaseAllocationRate:         estimate.BaseRate,
-		OneLotAnchoredRate:         estimate.OneLotAnchoredRate,
-		FinalAllocationRate:        finalRate,
-		AllocationSource:           estimate.Calibration.Source,
-		AllocationConfidence:       estimate.Calibration.Confidence,
-		AllocationReason:           allocationReason(estimate, input, guarantee),
-		CalibratedAllocationRate:   estimate.Calibration.CalibratedAllocationRate,
-		CalibrationBucket:          estimate.Calibration.BucketKey,
-		CalibrationSampleCount:     estimate.Calibration.SampleCount,
-		CalibrationShrinkageWeight: estimate.Calibration.ShrinkageWeight,
-		EmpiricalAllocationRate:    estimate.Calibration.EmpiricalRate,
-		RuleAllocationRate:         estimate.Calibration.RuleRate,
-		AllocationGroup:            estimate.Group,
-		AllocationRegime:           estimate.Regime,
-		PublicFinalPct:             estimate.PublicFinalPct,
-		EffectiveBHeadLots:         estimate.LadderStructure.EffectiveBHeadLots,
-		EffectiveBHeadAmountHKD:    estimate.LadderStructure.EffectiveBHeadAmountHKD,
-		TopHeadLotsCap:             estimate.LadderStructure.TopHeadLotsCap,
-		TopHeadAmountHKD:           estimate.LadderStructure.TopHeadAmountHKD,
-		AllocationLadderStructure:  estimate.LadderStructure,
+		ExpectedAllocationRate:            finalRate,
+		ExpectedAllocatedAmountHKD:        expectedAllocatedAmount,
+		ExpectedAllocatedLots:             expectedAllocatedAmount / lotAmount,
+		OneLotSuccessRate:                 oneLotSuccessRate,
+		GuaranteedOneLotLots:              guarantee.Lots,
+		GuaranteedOneLotAmountHKD:         guarantee.AmountHKD,
+		GuaranteedOneLotSource:            guarantee.Source,
+		GuaranteedOneLotReason:            guarantee.Reason,
+		LotsToGuaranteedOneLot:            lotsToGuaranteedOneLot(input.AppliedLots, guarantee.Lots),
+		BaseAllocationRate:                estimate.BaseRate,
+		OneLotAnchoredRate:                estimate.OneLotAnchoredRate,
+		FinalAllocationRate:               finalRate,
+		AllocationSource:                  estimate.Calibration.Source,
+		AllocationConfidence:              estimate.Calibration.Confidence,
+		AllocationReason:                  allocationReason(estimate, input, guarantee),
+		CalibratedAllocationRate:          estimate.Calibration.CalibratedAllocationRate,
+		CalibrationBucket:                 estimate.Calibration.BucketKey,
+		CalibrationSampleCount:            estimate.Calibration.SampleCount,
+		CalibrationShrinkageWeight:        estimate.Calibration.ShrinkageWeight,
+		EmpiricalAllocationRate:           estimate.Calibration.EmpiricalRate,
+		RuleAllocationRate:                estimate.Calibration.RuleRate,
+		AllocationGroup:                   estimate.Group,
+		AllocationRegime:                  estimate.Regime,
+		PublicFinalPct:                    estimate.PublicFinalPct,
+		EffectiveBHeadLots:                estimate.LadderStructure.EffectiveBHeadLots,
+		EffectiveBHeadAmountHKD:           estimate.LadderStructure.EffectiveBHeadAmountHKD,
+		BPositionRatio:                    estimate.LadderStructure.BPositionRatio,
+		BLogPosition:                      estimate.LadderStructure.BLogPosition,
+		BRankPct:                          estimate.LadderStructure.BRankPct,
+		BAmountLog:                        estimate.LadderStructure.BAmountLog,
+		PublicFinalPctSource:              estimate.PublicFinalPctSource,
+		DemandBucket:                      estimate.DemandBucket,
+		DemandBucketSource:                estimate.DemandBucketThresholds.Source,
+		DemandBucketP25:                   estimate.DemandBucketThresholds.P25,
+		DemandBucketP60:                   estimate.DemandBucketThresholds.P60,
+		DemandBucketP85:                   estimate.DemandBucketThresholds.P85,
+		BucketSelectedModel:               estimate.Calibration.SelectedModel,
+		BucketSelectorReason:              estimate.Calibration.SelectorReason,
+		BucketSelectorSampleCount:         estimate.Calibration.SelectorSampleCount,
+		BucketSelectorTrainProfitErrorHKD: estimate.Calibration.SelectorTrainProfitErrorHKD,
+		BucketSelectorTrainClippedMAPE:    estimate.Calibration.SelectorTrainClippedMAPE,
+		BucketSelectorTrainMAE:            estimate.Calibration.SelectorTrainMAE,
+		TopHeadLotsCap:                    estimate.LadderStructure.TopHeadLotsCap,
+		TopHeadAmountHKD:                  estimate.LadderStructure.TopHeadAmountHKD,
+		AllocationLadderStructure:         estimate.LadderStructure,
 	}
 }
 
 type allocationRateComponents struct {
-	Group              string
-	Regime             string
-	PublicFinalPct     float64
-	LadderStructure    AllocationLadderStructure
-	BaseRate           float64
-	OneLotAnchoredRate float64
-	FinalRate          float64
-	Calibration        AllocationCalibrationResult
+	Group                  string
+	Regime                 string
+	PublicFinalPct         float64
+	PublicFinalPctSource   string
+	LadderStructure        AllocationLadderStructure
+	DemandBucket           string
+	DemandBucketThresholds AllocationDemandBucketThresholds
+	BaseRate               float64
+	OneLotAnchoredRate     float64
+	FinalRate              float64
+	Calibration            AllocationCalibrationResult
 }
 
 func estimateAllocationRateComponents(input AllocationInput) allocationRateComponents {
 	lotAmount := input.OfferPriceHKD * float64(input.LotSize)
 	group := allocationApplicationGroup(input.AppliedAmountHKD)
 	regime := allocationRegime(input.ListingDate, input.Mechanism, input.IsSpecialist18C)
-	publicFinalPct := allocationPublicFinalPct(input, regime)
+	publicFinalPctResult := allocationPublicFinalPctWithSource(input, regime)
+	publicFinalPct := publicFinalPctResult.Value
 	ladderStructure := allocationLadderStructure(input, group)
 	baseRate := allocationRuleRate(input, group, publicFinalPct)
+	thresholds := allocationDemandBucketThresholdsForInput(input, regime)
+	input.DemandBucketThresholds = thresholds
+	demandBucket := AllocationCalibrationBucketForInput(input).DemandBucket
 
 	oneLotAnchoredRate := 0.0
-	if input.OneLotSuccessRate > 0 && group == allocationApplicationGroupA && AllocationCalibrationBucketFor(calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple), input.AppliedAmountHKD).ApplicationBucket == AllocationAmountSmall {
+	if input.OneLotSuccessRate > 0 && group == allocationApplicationGroupA && AllocationCalibrationBucketForWithThresholds(calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple), input.AppliedAmountHKD, thresholds).ApplicationBucket == AllocationAmountSmall {
 		oneLotAnchoredRate = quant.ClipFloat64(input.OneLotSuccessRate, allocationRateFloor, 1) * lotAmount / input.AppliedAmountHKD
 	}
 
@@ -165,14 +207,17 @@ func estimateAllocationRateComponents(input AllocationInput) allocationRateCompo
 	calibration := CalibrateAllocationRate(input, finalRate)
 	finalRate = calibration.FinalRate
 	return allocationRateComponents{
-		Group:              group,
-		Regime:             regime,
-		PublicFinalPct:     publicFinalPct,
-		LadderStructure:    ladderStructure,
-		BaseRate:           baseRate,
-		OneLotAnchoredRate: oneLotAnchoredRate,
-		FinalRate:          finalRate,
-		Calibration:        calibration,
+		Group:                  group,
+		Regime:                 regime,
+		PublicFinalPct:         publicFinalPct,
+		PublicFinalPctSource:   publicFinalPctResult.Source,
+		LadderStructure:        ladderStructure,
+		DemandBucket:           demandBucket,
+		DemandBucketThresholds: thresholds,
+		BaseRate:               baseRate,
+		OneLotAnchoredRate:     oneLotAnchoredRate,
+		FinalRate:              finalRate,
+		Calibration:            calibration,
 	}
 }
 
@@ -229,17 +274,53 @@ func effectiveBHeadLots(applicationLotTiers []int, applicationLotTiersSource str
 func allocationLadderStructure(input AllocationInput, group string) AllocationLadderStructure {
 	effectiveBHeadLots := effectiveBHeadLots(input.ApplicationLotTiers, input.ApplicationLotTiersSource, input.OfferPriceHKD, input.LotSize)
 	topHead := topHeadLimit(input)
+	bPositionRatio, bLogPosition, bRankPct, bAmountLog := allocationBContinuousPosition(input, effectiveBHeadLots, group)
 	return AllocationLadderStructure{
 		ApplicationGroup:             group,
 		ApplicationGroupThresholdHKD: allocationGroupThresholdHKD,
 		EffectiveBHeadLots:           effectiveBHeadLots,
 		EffectiveBHeadAmountHKD:      applicationAmountForLots(effectiveBHeadLots, input.OfferPriceHKD, input.LotSize),
+		BPositionRatio:               bPositionRatio,
+		BLogPosition:                 bLogPosition,
+		BRankPct:                     bRankPct,
+		BAmountLog:                   bAmountLog,
 		InitialHongKongOfferShares:   topHead.InitialHongKongOfferShares,
 		TopHeadPctOfInitialHKOffer:   topHeadPctOfInitialHKOffer,
 		TopHeadSharesCap:             topHead.TopHeadSharesCap,
 		TopHeadLotsCap:               topHead.TopHeadLotsCap,
 		TopHeadAmountHKD:             topHead.TopHeadAmountHKD,
 	}
+}
+
+func allocationBContinuousPosition(input AllocationInput, effectiveBHeadLots int, group string) (float64, float64, float64, float64) {
+	if group != allocationApplicationGroupB {
+		return 0, 0, 0, 0
+	}
+	amountLog := 0.0
+	if input.AppliedAmountHKD > 0 {
+		amountLog = math.Log(input.AppliedAmountHKD)
+	}
+	if effectiveBHeadLots <= 0 || input.AppliedLots <= 0 {
+		return 0, 0, 0, amountLog
+	}
+	ratio := float64(input.AppliedLots) / float64(effectiveBHeadLots)
+	logPosition := math.Log(math.Max(ratio, 1e-9))
+	rankPct := 0.0
+	tiers := NormalizeApplicationLotTiersWithSource(input.ApplicationLotTiers, input.ApplicationLotTiersSource)
+	var bRank, bCount int
+	for _, lots := range tiers {
+		if lots < effectiveBHeadLots {
+			continue
+		}
+		bCount++
+		if lots <= input.AppliedLots {
+			bRank = bCount
+		}
+	}
+	if bCount > 0 && bRank > 0 {
+		rankPct = float64(bRank) / float64(bCount)
+	}
+	return ratio, logPosition, rankPct, amountLog
 }
 
 type topHeadApplicationLimit struct {
@@ -286,16 +367,38 @@ func allocationRegime(listingDate time.Time, mechanism string, isSpecialist18C b
 	}
 }
 
+type allocationPublicFinalPctResult struct {
+	Value  float64
+	Source string
+}
+
 func allocationPublicFinalPct(input AllocationInput, regime string) float64 {
+	return allocationPublicFinalPctWithSource(input, regime).Value
+}
+
+func allocationPublicFinalPctWithSource(input AllocationInput, regime string) allocationPublicFinalPctResult {
 	publicOfferRatio := defaultPublicOfferRatio(input.PublicOfferRatio, regime)
+	if regime == allocationRegimeMechanismB {
+		switch {
+		case input.ClawbackRatio > 0:
+			return allocationPublicFinalPctResult{Value: quant.ClipFloat64(input.ClawbackRatio, 0.001, 1), Source: "clawback_ratio"}
+		case input.PublicOfferRatio > 0:
+			return allocationPublicFinalPctResult{Value: quant.ClipFloat64(input.PublicOfferRatio, 0.001, 1), Source: "public_offer_ratio"}
+		default:
+			return allocationPublicFinalPctResult{Value: 0.10, Source: "mechanism_b_fallback_10pct"}
+		}
+	}
 	if input.ListingDate.IsZero() && input.ClawbackRatio <= 0 && strings.TrimSpace(input.Mechanism) == "" && !input.IsSpecialist18C {
 		multiple := calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
-		return quant.ClipFloat64(publicOfferRatio*inferredClawbackBoost(multiple), 0.001, 1)
+		return allocationPublicFinalPctResult{Value: quant.ClipFloat64(publicOfferRatio*inferredClawbackBoost(multiple), 0.001, 1), Source: "inferred_clawback_boost"}
 	}
 	if input.ClawbackRatio > 0 {
-		return quant.ClipFloat64(publicOfferRatio*input.ClawbackRatio, 0.001, 1)
+		return allocationPublicFinalPctResult{Value: quant.ClipFloat64(publicOfferRatio*input.ClawbackRatio, 0.001, 1), Source: "clawback_ratio"}
 	}
-	return allocationPublicFinalPctFallback(regime, input.PublicSubscriptionMultiple, publicOfferRatio)
+	return allocationPublicFinalPctResult{
+		Value:  allocationPublicFinalPctFallback(regime, input.PublicSubscriptionMultiple, publicOfferRatio),
+		Source: allocationPublicFinalPctFallbackSource(regime),
+	}
 }
 
 func defaultPublicOfferRatio(publicOfferRatio float64, regime string) float64 {
@@ -336,6 +439,19 @@ func allocationPublicFinalPctFallback(regime string, publicSubscriptionMultiple,
 		default:
 			return 0.10
 		}
+	}
+}
+
+func allocationPublicFinalPctFallbackSource(regime string) string {
+	switch regime {
+	case allocationRegimeMechanismA:
+		return "mechanism_a_clawback_table"
+	case allocationRegimeMechanismB:
+		return "mechanism_b_fallback_10pct"
+	case allocationRegimeSpecialist18C:
+		return "public_offer_ratio"
+	default:
+		return "old_pn18_clawback_table"
 	}
 }
 
@@ -389,10 +505,16 @@ func allocationReason(estimate allocationRateComponents, input AllocationInput, 
 		fmt.Sprintf("group=%s", estimate.Group),
 		fmt.Sprintf("regime=%s", estimate.Regime),
 		fmt.Sprintf("public_final_pct=%.6f", estimate.PublicFinalPct),
+		fmt.Sprintf("public_final_pct_source=%s", estimate.PublicFinalPctSource),
 		fmt.Sprintf("application_lots=%d", input.AppliedLots),
 		fmt.Sprintf("application_amount_hkd=%.2f", input.AppliedAmountHKD),
 		fmt.Sprintf("effective_b_head_lots=%d", estimate.LadderStructure.EffectiveBHeadLots),
 		fmt.Sprintf("effective_b_head_amount_hkd=%.2f", estimate.LadderStructure.EffectiveBHeadAmountHKD),
+		fmt.Sprintf("demand_bucket=%s", estimate.DemandBucket),
+		fmt.Sprintf("demand_bucket_source=%s", estimate.DemandBucketThresholds.Source),
+		fmt.Sprintf("demand_bucket_p25=%.6f", estimate.DemandBucketThresholds.P25),
+		fmt.Sprintf("demand_bucket_p60=%.6f", estimate.DemandBucketThresholds.P60),
+		fmt.Sprintf("demand_bucket_p85=%.6f", estimate.DemandBucketThresholds.P85),
 		fmt.Sprintf("initial_hk_offer_shares=%.6f", estimate.LadderStructure.InitialHongKongOfferShares),
 		fmt.Sprintf("top_head_pct_of_initial_hk_offer=%.6f", estimate.LadderStructure.TopHeadPctOfInitialHKOffer),
 		fmt.Sprintf("top_head_shares_cap=%.6f", estimate.LadderStructure.TopHeadSharesCap),
@@ -406,6 +528,12 @@ func allocationReason(estimate allocationRateComponents, input AllocationInput, 
 		fmt.Sprintf("base_rate=%.6f", estimate.BaseRate),
 		fmt.Sprintf("one_lot_anchored_rate=%.6f", estimate.OneLotAnchoredRate),
 		fmt.Sprintf("one_lot_success_rate=%.6f", input.OneLotSuccessRate),
+		fmt.Sprintf("bucket_selected_model=%s", calibration.SelectedModel),
+		fmt.Sprintf("bucket_selector_reason=%s", calibration.SelectorReason),
+		fmt.Sprintf("bucket_selector_sample_count=%d", calibration.SelectorSampleCount),
+		fmt.Sprintf("bucket_selector_train_profit_error_hkd=%.6f", calibration.SelectorTrainProfitErrorHKD),
+		fmt.Sprintf("bucket_selector_train_clipped_mape=%.6f", calibration.SelectorTrainClippedMAPE),
+		fmt.Sprintf("bucket_selector_train_mae=%.6f", calibration.SelectorTrainMAE),
 		fmt.Sprintf("guaranteed_one_lot_lots=%d", guarantee.Lots),
 		fmt.Sprintf("guaranteed_one_lot_source=%s", guarantee.Source),
 		fmt.Sprintf("guaranteed_one_lot_amount_hkd=%.2f", guarantee.AmountHKD),
@@ -416,6 +544,15 @@ func allocationReason(estimate allocationRateComponents, input AllocationInput, 
 			publicMultiple = calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
 		}
 		parts = append(parts, fmt.Sprintf("b_multiple=%.6f", math.Max(1, publicMultiple*allocationBHotnessMultiplier(publicMultiple))))
+		parts = append(parts,
+			fmt.Sprintf("b_position_ratio=%.6f", estimate.LadderStructure.BPositionRatio),
+			fmt.Sprintf("b_log_position=%.6f", estimate.LadderStructure.BLogPosition),
+			fmt.Sprintf("b_rank_pct=%.6f", estimate.LadderStructure.BRankPct),
+			fmt.Sprintf("b_amount_log=%.6f", estimate.LadderStructure.BAmountLog),
+		)
+		if estimate.LadderStructure.EffectiveBHeadLots <= 0 {
+			parts = append(parts, "missing_effective_b_head=true")
+		}
 	}
 	if calibration.Reason != "" {
 		parts = append(parts, "detail="+calibration.Reason)

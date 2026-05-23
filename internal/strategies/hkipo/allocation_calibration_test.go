@@ -164,7 +164,7 @@ func TestAllocationShrinkageWeights(t *testing.T) {
 func TestCalibrationFinalRateFormulaAndBounds(t *testing.T) {
 	input := allocationCalibrationFixtureInput(4, 0.020)
 	result := CalibrateAllocationRate(input, 0.004)
-	want := 0.020*0.45 + 0.004*(1-0.45)
+	want := 0.020*allocationShrinkageWeight(4) + 0.004*(1-allocationShrinkageWeight(4))
 	if math.Abs(result.FinalRate-want) > 1e-9 {
 		t.Fatalf("expected shrinkage formula %.6f, got %+v", want, result)
 	}
@@ -230,7 +230,7 @@ func TestEstimateAllocationFallbackMatchesRule(t *testing.T) {
 
 func TestEstimateAllocationUsesHistoryCalibration(t *testing.T) {
 	result := EstimateAllocation(allocationCalibrationFixtureInput(3, 0.020))
-	want := 0.020*0.45 + result.RuleAllocationRate*(1-0.45)
+	want := 0.020*allocationShrinkageWeight(3) + result.RuleAllocationRate*(1-allocationShrinkageWeight(3))
 	if result.AllocationSource != AllocationSourceCalibratedLadder {
 		t.Fatalf("expected historical calibration source, got %+v", result)
 	}
@@ -247,6 +247,53 @@ func TestEstimateAllocationUsesHistoryCalibration(t *testing.T) {
 	}
 }
 
+func TestAllocationCalibrationRuleOnlyBucketOverride(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                100,
+		AppliedAmountHKD:           100_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		CalibrationSamples: []AllocationCalibrationSample{
+			{
+				StockCode:                  "hist",
+				PublicSubscriptionMultiple: 200,
+				AppliedLots:                100,
+				AppliedAmountHKD:           100_000,
+				ActualAllocationRate:       0.020,
+				Source:                     AllocationLadderSourceOfficialAllotmentResult,
+			},
+		},
+	}
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceRuleFallback {
+		t.Fatalf("expected rule-only bucket override source, got %+v", result)
+	}
+	if !strings.Contains(result.AllocationReason, "bucket_selector") {
+		t.Fatalf("expected selector reason, got %s", result.AllocationReason)
+	}
+	if math.Abs(result.ExpectedAllocationRate-result.RuleAllocationRate) > 1e-12 {
+		t.Fatalf("expected override to use rule rate, got %+v", result)
+	}
+
+	input.DisableBucketRuleOverrides = true
+	withoutOverride := EstimateAllocation(input)
+	if withoutOverride.AllocationSource != AllocationSourceRuleFallback {
+		t.Fatalf("expected selector to keep insufficient-history bucket on rule fallback, got %+v", withoutOverride)
+	}
+}
+
+func TestAllocationCalibrationUsesConservativeShrinkageBucket(t *testing.T) {
+	if !allocationConservativeShrinkageBucket("extreme_demand:medium_application:A") {
+		t.Fatalf("expected extreme medium A to be eligible for conservative selector")
+	}
+	if got := allocationShrinkageWeightForModel(AllocationEvaluationModelWeightedV3, 3); got != allocationShrinkageWeightV3(3) {
+		t.Fatalf("expected v3 shrinkage %.2f, got %.2f", allocationShrinkageWeightV3(3), got)
+	}
+}
+
 func TestAllocationCalibrationWeightsLadderSamplesBySimilarity(t *testing.T) {
 	input := AllocationInput{
 		StockCode:                  "9999",
@@ -256,6 +303,7 @@ func TestAllocationCalibrationWeightsLadderSamplesBySimilarity(t *testing.T) {
 		AppliedAmountHKD:           600_000,
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "near",
@@ -301,6 +349,7 @@ func TestAllocationCalibrationWeightsByFinalPublicPct(t *testing.T) {
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
 		ClawbackRatio:              3.5,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "same-final-pct",
@@ -344,6 +393,7 @@ func TestAllocationCalibrationDoesNotMixPoolATailAndPoolBHead(t *testing.T) {
 		ApplicationLotTiersSource:  ApplicationLotTiersSourceHKEXProspectus,
 		PublicSubscriptionMultiple: 3000,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "pool-a-tail",
@@ -386,6 +436,7 @@ func TestAllocationCalibrationDoesNotMixBHeadAndBTop(t *testing.T) {
 		ApplicationLotTiersSource:  ApplicationLotTiersSourceHKEXProspectus,
 		PublicSubscriptionMultiple: 3000,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "b-head",
@@ -467,6 +518,7 @@ func TestOneLotAnchorSamplesDoNotCalibrateMultiLotApplications(t *testing.T) {
 		AppliedAmountHKD:           100_000,
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "hist",
@@ -497,6 +549,7 @@ func TestOfficialOneLotLadderSampleDoesNotCalibrateMultiLotSmallApplication(t *t
 		AppliedAmountHKD:           100_000,
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "official-one-lot",
@@ -584,10 +637,11 @@ func TestAllocationCalibrationPrioritizesLadderHistoryOverOneLotAnchor(t *testin
 		StockCode:                  "9999",
 		OfferPriceHKD:              10,
 		LotSize:                    100,
-		AppliedLots:                100,
-		AppliedAmountHKD:           100_000,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples: []AllocationCalibrationSample{
 			{
 				StockCode:                  "one-lot",
@@ -601,8 +655,8 @@ func TestAllocationCalibrationPrioritizesLadderHistoryOverOneLotAnchor(t *testin
 			{
 				StockCode:                  "ladder",
 				PublicSubscriptionMultiple: 200,
-				AppliedLots:                100,
-				AppliedAmountHKD:           100_000,
+				AppliedLots:                600,
+				AppliedAmountHKD:           600_000,
 				ActualAllocationRate:       0.020,
 				Source:                     AllocationLadderSourceOfficialAllotmentResult,
 			},
@@ -653,8 +707,8 @@ func allocationCalibrationFixtureInput(sampleCount int, empiricalRate float64) A
 		samples = append(samples, AllocationCalibrationSample{
 			StockCode:                  "hist",
 			PublicSubscriptionMultiple: 200,
-			AppliedLots:                100,
-			AppliedAmountHKD:           100_000,
+			AppliedLots:                600,
+			AppliedAmountHKD:           600_000,
 			ActualAllocationRate:       empiricalRate,
 			Source:                     "actual_allocation_rate",
 		})
@@ -663,10 +717,11 @@ func allocationCalibrationFixtureInput(sampleCount int, empiricalRate float64) A
 		StockCode:                  "9999",
 		OfferPriceHKD:              10,
 		LotSize:                    100,
-		AppliedLots:                100,
-		AppliedAmountHKD:           100_000,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
 		PublicSubscriptionMultiple: 200,
 		PublicOfferRatio:           0.10,
+		DisableBucketSelector:      true,
 		CalibrationSamples:         samples,
 	}
 }
