@@ -19,15 +19,16 @@ func main() {
 	mdPath := flag.String("md", "data/hkipo/allocation_calibration_evaluation_report.md", "markdown report output path")
 	jsonPath := flag.String("json", "data/hkipo/allocation_calibration_evaluation_summary.json", "json summary output path")
 	mode := flag.String("mode", "ordinary", "evaluation mode: ordinary or walk_forward")
+	failOnGuard := flag.Bool("fail-on-guard", false, "exit 1 when production guard fails")
 	flag.Parse()
 
-	if err := runEvaluation(*inputPath, *eventsPath, *mdPath, *jsonPath, *mode); err != nil {
+	if err := runEvaluation(*inputPath, *eventsPath, *mdPath, *jsonPath, *mode, *failOnGuard); err != nil {
 		fmt.Fprintf(os.Stderr, "evaluate allocation calibration: %v\n", err)
 		os.Exit(1)
 	}
 }
 
-func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
+func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string, failOnGuard bool) error {
 	file, err := os.Open(inputPath)
 	if err != nil {
 		return fmt.Errorf("open input TSV %q: %w", inputPath, err)
@@ -46,6 +47,7 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
 		return err
 	}
 	report := hkipo.EvaluateAllocationCalibrationWithOptions(results, returnSamples, hkipo.AllocationCalibrationEvaluationOptions{Mode: mode})
+	report.ProductionGuardFailFastEnabled = failOnGuard
 	if err := writeEvaluationFile(mdPath, []byte(hkipo.RenderAllocationCalibrationEvaluationMarkdown(report))); err != nil {
 		return err
 	}
@@ -71,6 +73,7 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
 		hkipo.AllocationEvaluationModelBucketEmpirical,
 		hkipo.AllocationEvaluationModelWeightedHistory,
 		hkipo.AllocationEvaluationModelSelectorManaged,
+		hkipo.AllocationEvaluationModelResidualSurface,
 		hkipo.AllocationEvaluationModelWeightedV2,
 		hkipo.AllocationEvaluationModelWeightedV3,
 	} {
@@ -94,9 +97,34 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string) error {
 		report.SelectorSelectedV3Count,
 		report.SelectorVsRuleImprovementPct,
 	)
+	fmt.Printf("residual_surface active=%d fallback=%d active_pct=%.2f%% avg_neighbors=%.2f avg_effective_neighbors=%.2f avg_shrink=%.4f avg_residual=%.6f clipped=%d residual_vs_rule=%.2f%% residual_vs_selector=%.2f%% promotion_candidate=%t reason=%s fallback_reason=%s\n",
+		report.ResidualSurfaceActiveCount,
+		report.ResidualSurfaceFallbackCount,
+		report.ResidualSurfaceActivePct*100,
+		report.ResidualSurfaceAvgNeighbors,
+		report.ResidualSurfaceAvgEffectiveNeighbors,
+		report.ResidualSurfaceAvgShrink,
+		report.ResidualSurfaceAvgResidual,
+		report.ResidualSurfaceClippedCount,
+		report.ResidualVsRuleImprovementPct,
+		report.ResidualVsSelectorImprovementPct,
+		report.ResidualSurfacePromotionCandidate,
+		report.ResidualSurfacePromotionReason,
+		report.ResidualSurfaceFallbackReason,
+	)
+	fmt.Printf("production_guard_pass=%t production_guard_reason=%s external_model_name=%s actual_production_model=%s selector_policy_version=%s\n",
+		report.ProductionGuardPass,
+		report.ProductionGuardReason,
+		report.ExternalModelName,
+		report.ActualProductionModel,
+		report.SelectorPolicyVersion,
+	)
 	fmt.Printf("bucket_tuning_recommendations=%d promote_candidates=%d\n", len(report.BucketTuningRecommendations), len(report.BucketTuningPromoteCandidates))
 	fmt.Printf("wrote %s\n", mdPath)
 	fmt.Printf("wrote %s\n", jsonPath)
+	if failOnGuard && !report.ProductionGuardPass {
+		return fmt.Errorf("production guard failed: production_guard_pass=%t production_guard_reason=%s", report.ProductionGuardPass, report.ProductionGuardReason)
+	}
 	return nil
 }
 

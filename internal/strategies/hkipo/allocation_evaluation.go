@@ -15,55 +15,88 @@ const (
 	AllocationEvaluationModelSelectorManaged = "selector_managed_production"
 	AllocationEvaluationModelWeightedV2      = "weighted_ladder_history_v2"
 	AllocationEvaluationModelWeightedV3      = "weighted_ladder_history_v3"
+	AllocationEvaluationModelResidualSurface = "residual_surface_challenger"
+
+	AllocationProductionGuardRuleTolerance  = 1.01
+	AllocationProductionGuardOldWeightedMax = 0.95
+
+	allocationResidualSurfaceMinNeighbors    = 30
+	allocationResidualSurfaceTargetNeighbors = 80.0
+	allocationResidualSurfaceClip            = 1.5
 )
 
 type AllocationCalibrationEvaluationReport struct {
-	TotalRows                        int                                                          `json:"total_rows"`
-	EvaluatedRows                    int                                                          `json:"evaluated_rows"`
-	SkippedRows                      int                                                          `json:"skipped_rows"`
-	Mode                             string                                                       `json:"mode,omitempty"`
-	TrainStockCount                  int                                                          `json:"train_stock_count,omitempty"`
-	TestStockCount                   int                                                          `json:"test_stock_count,omitempty"`
-	TrainRowCount                    int                                                          `json:"train_row_count,omitempty"`
-	TestRowCount                     int                                                          `json:"test_row_count,omitempty"`
-	WalkForwardStartDate             string                                                       `json:"walk_forward_start_date,omitempty"`
-	WalkForwardEndDate               string                                                       `json:"walk_forward_end_date,omitempty"`
-	WalkForwardEnabled               bool                                                         `json:"walk_forward_enabled"`
-	LeakageGuardEnabled              bool                                                         `json:"leakage_guard_enabled"`
-	GroupedByStockCode               bool                                                         `json:"grouped_by_stock_code"`
-	BucketSelectorEnabled            bool                                                         `json:"bucket_selector_enabled"`
-	RollingDemandBucketEnabled       bool                                                         `json:"rolling_demand_bucket_enabled"`
-	OneLotSubmodelEnabled            bool                                                         `json:"one_lot_submodel_enabled"`
-	ProfitErrorDay1ReturnRows        int                                                          `json:"profit_error_day1_return_rows"`
-	ProfitErrorFallbackRows          int                                                          `json:"profit_error_fallback_rows"`
-	ProfitErrorUsesDay1Return        bool                                                         `json:"profit_error_uses_day1_return"`
-	BestModel                        string                                                       `json:"best_model"`
-	BestModelByProfitError           string                                                       `json:"best_model_by_profit_error,omitempty"`
-	BestModelByClippedMAPE20         string                                                       `json:"best_model_by_clipped_mape_20,omitempty"`
-	BestClippedMAPE                  float64                                                      `json:"best_clipped_mape"`
-	BestProfitErrorHKD               float64                                                      `json:"best_profit_error_hkd"`
-	BestMAE                          float64                                                      `json:"best_mae"`
-	BestVsRuleImprovementPct         float64                                                      `json:"best_vs_rule_improvement_pct"`
-	BestVsProdImprovementPct         float64                                                      `json:"best_vs_prod_improvement_pct"`
-	BestVsRuleMAEImprovementPct      float64                                                      `json:"best_vs_rule_mae_improvement_pct,omitempty"`
-	BestVsProdMAEImprovementPct      float64                                                      `json:"best_vs_prod_mae_improvement_pct,omitempty"`
-	ProductionModel                  string                                                       `json:"production_model"`
-	RuleOnlyMetrics                  AllocationCalibrationEvaluationMetrics                       `json:"rule_only_metrics"`
-	ProductionModelMetrics           AllocationCalibrationEvaluationMetrics                       `json:"production_model_metrics"`
-	ProductionVsRuleImprovementPct   float64                                                      `json:"production_vs_rule_improvement_pct,omitempty"`
-	SelectorManagedProductionMetrics AllocationCalibrationEvaluationMetrics                       `json:"selector_managed_production_metrics"`
-	SelectorVsRuleImprovementPct     float64                                                      `json:"selector_vs_rule_improvement_pct,omitempty"`
-	SelectorSelectedRuleOnlyCount    int                                                          `json:"selector_selected_rule_only_count,omitempty"`
-	SelectorSelectedHistoryCount     int                                                          `json:"selector_selected_history_count,omitempty"`
-	SelectorSelectedEmpiricalCount   int                                                          `json:"selector_selected_empirical_count,omitempty"`
-	SelectorSelectedV2Count          int                                                          `json:"selector_selected_v2_count,omitempty"`
-	SelectorSelectedV3Count          int                                                          `json:"selector_selected_v3_count,omitempty"`
-	ProductionModelStillBest         bool                                                         `json:"production_model_still_best"`
-	BucketTuningRecommendations      []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_recommendations,omitempty"`
-	BucketTuningPromoteCandidates    []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_promote_candidates,omitempty"`
-	Models                           map[string]AllocationCalibrationEvaluationMetrics            `json:"models"`
-	Segments                         map[string]map[string]AllocationCalibrationSegmentStats      `json:"segments,omitempty"`
-	PerPeriodMetrics                 map[string]map[string]AllocationCalibrationEvaluationMetrics `json:"per_period_metrics,omitempty"`
+	TotalRows                            int                                                          `json:"total_rows"`
+	EvaluatedRows                        int                                                          `json:"evaluated_rows"`
+	SkippedRows                          int                                                          `json:"skipped_rows"`
+	Mode                                 string                                                       `json:"mode,omitempty"`
+	TrainStockCount                      int                                                          `json:"train_stock_count,omitempty"`
+	TestStockCount                       int                                                          `json:"test_stock_count,omitempty"`
+	TrainRowCount                        int                                                          `json:"train_row_count,omitempty"`
+	TestRowCount                         int                                                          `json:"test_row_count,omitempty"`
+	WalkForwardStartDate                 string                                                       `json:"walk_forward_start_date,omitempty"`
+	WalkForwardEndDate                   string                                                       `json:"walk_forward_end_date,omitempty"`
+	WalkForwardEnabled                   bool                                                         `json:"walk_forward_enabled"`
+	LeakageGuardEnabled                  bool                                                         `json:"leakage_guard_enabled"`
+	GroupedByStockCode                   bool                                                         `json:"grouped_by_stock_code"`
+	BucketSelectorEnabled                bool                                                         `json:"bucket_selector_enabled"`
+	RollingDemandBucketEnabled           bool                                                         `json:"rolling_demand_bucket_enabled"`
+	OneLotSubmodelEnabled                bool                                                         `json:"one_lot_submodel_enabled"`
+	ProfitErrorDay1ReturnRows            int                                                          `json:"profit_error_day1_return_rows"`
+	ProfitErrorFallbackRows              int                                                          `json:"profit_error_fallback_rows"`
+	ProfitErrorUsesDay1Return            bool                                                         `json:"profit_error_uses_day1_return"`
+	BestModel                            string                                                       `json:"best_model"`
+	BestModelByProfitError               string                                                       `json:"best_model_by_profit_error,omitempty"`
+	BestModelByClippedMAPE20             string                                                       `json:"best_model_by_clipped_mape_20,omitempty"`
+	BestClippedMAPE                      float64                                                      `json:"best_clipped_mape"`
+	BestProfitErrorHKD                   float64                                                      `json:"best_profit_error_hkd"`
+	BestMAE                              float64                                                      `json:"best_mae"`
+	BestVsRuleImprovementPct             float64                                                      `json:"best_vs_rule_improvement_pct"`
+	BestVsProdImprovementPct             float64                                                      `json:"best_vs_prod_improvement_pct"`
+	BestVsRuleMAEImprovementPct          float64                                                      `json:"best_vs_rule_mae_improvement_pct,omitempty"`
+	BestVsProdMAEImprovementPct          float64                                                      `json:"best_vs_prod_mae_improvement_pct,omitempty"`
+	ProductionModel                      string                                                       `json:"production_model"`
+	ExternalModelName                    string                                                       `json:"external_model_name,omitempty"`
+	ActualProductionModel                string                                                       `json:"actual_production_model,omitempty"`
+	SelectorEnabled                      bool                                                         `json:"selector_enabled"`
+	SelectorPolicyVersion                string                                                       `json:"selector_policy_version,omitempty"`
+	ProductionGuardFailFastEnabled       bool                                                         `json:"production_guard_fail_fast_enabled"`
+	RecommendedCICommand                 string                                                       `json:"recommended_ci_command,omitempty"`
+	RuleOnlyMetrics                      AllocationCalibrationEvaluationMetrics                       `json:"rule_only_metrics"`
+	ProductionModelMetrics               AllocationCalibrationEvaluationMetrics                       `json:"production_model_metrics"`
+	ProductionVsRuleImprovementPct       float64                                                      `json:"production_vs_rule_improvement_pct,omitempty"`
+	SelectorManagedProductionMetrics     AllocationCalibrationEvaluationMetrics                       `json:"selector_managed_production_metrics"`
+	SelectorVsRuleImprovementPct         float64                                                      `json:"selector_vs_rule_improvement_pct,omitempty"`
+	ProductionGuardPass                  bool                                                         `json:"production_guard_pass"`
+	ProductionGuardReason                string                                                       `json:"production_guard_reason,omitempty"`
+	SelectorSelectedRuleOnlyCount        int                                                          `json:"selector_selected_rule_only_count,omitempty"`
+	SelectorSelectedHistoryCount         int                                                          `json:"selector_selected_history_count,omitempty"`
+	SelectorSelectedEmpiricalCount       int                                                          `json:"selector_selected_empirical_count,omitempty"`
+	SelectorSelectedV2Count              int                                                          `json:"selector_selected_v2_count,omitempty"`
+	SelectorSelectedV3Count              int                                                          `json:"selector_selected_v3_count,omitempty"`
+	SelectorRuleOnlyPct                  float64                                                      `json:"selector_rule_only_pct,omitempty"`
+	SelectorHistoryLikePct               float64                                                      `json:"selector_history_like_pct,omitempty"`
+	SelectorTotalRows                    int                                                          `json:"selector_total_rows,omitempty"`
+	ResidualSurfaceChallengerMetrics     AllocationCalibrationEvaluationMetrics                       `json:"residual_surface_challenger_metrics"`
+	ResidualVsRuleImprovementPct         float64                                                      `json:"residual_vs_rule_improvement_pct,omitempty"`
+	ResidualVsSelectorImprovementPct     float64                                                      `json:"residual_vs_selector_improvement_pct,omitempty"`
+	ResidualSurfaceActiveCount           int                                                          `json:"residual_surface_active_count,omitempty"`
+	ResidualSurfaceFallbackCount         int                                                          `json:"residual_surface_fallback_count,omitempty"`
+	ResidualSurfaceActivePct             float64                                                      `json:"residual_surface_active_pct,omitempty"`
+	ResidualSurfaceAvgNeighbors          float64                                                      `json:"residual_surface_avg_neighbors,omitempty"`
+	ResidualSurfaceAvgEffectiveNeighbors float64                                                      `json:"residual_surface_avg_effective_neighbors,omitempty"`
+	ResidualSurfaceAvgShrink             float64                                                      `json:"residual_surface_avg_shrink,omitempty"`
+	ResidualSurfaceAvgResidual           float64                                                      `json:"residual_surface_avg_residual,omitempty"`
+	ResidualSurfaceClippedCount          int                                                          `json:"residual_surface_clipped_count,omitempty"`
+	ResidualSurfaceFallbackReason        string                                                       `json:"residual_surface_fallback_reason,omitempty"`
+	ResidualSurfacePromotionCandidate    bool                                                         `json:"residual_surface_promotion_candidate"`
+	ResidualSurfacePromotionReason       string                                                       `json:"residual_surface_promotion_reason,omitempty"`
+	ProductionModelStillBest             bool                                                         `json:"production_model_still_best"`
+	BucketTuningRecommendations          []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_recommendations,omitempty"`
+	BucketTuningPromoteCandidates        []AllocationCalibrationBucketTuningRecommendation            `json:"bucket_tuning_promote_candidates,omitempty"`
+	Models                               map[string]AllocationCalibrationEvaluationMetrics            `json:"models"`
+	Segments                             map[string]map[string]AllocationCalibrationSegmentStats      `json:"segments,omitempty"`
+	PerPeriodMetrics                     map[string]map[string]AllocationCalibrationEvaluationMetrics `json:"per_period_metrics,omitempty"`
 }
 
 type AllocationCalibrationSegmentStats struct {
@@ -114,11 +147,18 @@ type AllocationCalibrationEvaluationMetrics struct {
 }
 
 type allocationEvaluationPrediction struct {
-	Model         string
-	Rate          float64
-	Source        string
-	SampleCount   int
-	SelectedModel string
+	Model                             string
+	Rate                              float64
+	Source                            string
+	SampleCount                       int
+	SelectedModel                     string
+	ResidualSurfaceActive             bool
+	ResidualSurfaceNeighbors          int
+	ResidualSurfaceEffectiveNeighbors float64
+	ResidualSurfaceShrink             float64
+	ResidualSurfaceAvgResidual        float64
+	ResidualSurfaceClipped            bool
+	ResidualSurfaceFallback           string
 }
 
 type allocationEvaluationAccumulator struct {
@@ -187,6 +227,11 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 	report := AllocationCalibrationEvaluationReport{
 		TotalRows:                  len(results),
 		Mode:                       mode,
+		ExternalModelName:          AllocationEvaluationModelWeightedHistory,
+		ActualProductionModel:      AllocationEvaluationModelSelectorManaged,
+		SelectorEnabled:            true,
+		SelectorPolicyVersion:      AllocationSelectorPolicyVersion,
+		RecommendedCICommand:       "go run ./tools/hkipo/evaluate_allocation_calibration --mode walk_forward --fail-on-guard",
 		WalkForwardEnabled:         mode == "walk_forward",
 		LeakageGuardEnabled:        true,
 		GroupedByStockCode:         true,
@@ -220,6 +265,7 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 			allocationEvaluationBucketEmpirical(input, historyProvider),
 			allocationEvaluationWeightedHistory(input, historyProvider),
 			allocationEvaluationSelectorManagedProduction(input, historyProvider),
+			allocationEvaluationResidualSurfaceChallenger(input, historyProvider),
 			allocationEvaluationWeightedHistoryV2(input, historyProvider),
 			allocationEvaluationWeightedHistoryV3(input, historyProvider),
 		}
@@ -237,6 +283,9 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 		for _, prediction := range predictions {
 			if prediction.Model == AllocationEvaluationModelSelectorManaged {
 				report.addSelectorManagedSelection(prediction.SelectedModel)
+			}
+			if prediction.Model == AllocationEvaluationModelResidualSurface {
+				report.addResidualSurfacePrediction(prediction)
 			}
 			addAllocationEvaluation(overall, prediction, actual, result, day1Return, hasDay1Return)
 			if _, ok := perPeriod[period]; !ok {
@@ -281,6 +330,9 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 		}
 	}
 	report.applyBestModelSummary()
+	report.applySelectorDistributionSummary()
+	report.applyResidualSurfaceSummary()
+	report.applyProductionGuard()
 	report.applyBucketTuningRecommendations()
 	report.ProfitErrorUsesDay1Return = report.ProfitErrorDay1ReturnRows > 0
 	report.TrainStockCount = len(stockCodes)
@@ -306,6 +358,14 @@ func RenderAllocationCalibrationEvaluationMarkdown(report AllocationCalibrationE
 	b.WriteString(fmt.Sprintf("- walk_forward_start_date: %s\n", report.WalkForwardStartDate))
 	b.WriteString(fmt.Sprintf("- walk_forward_end_date: %s\n", report.WalkForwardEndDate))
 	b.WriteString(fmt.Sprintf("- production_model: %s\n", report.ProductionModel))
+	b.WriteString(fmt.Sprintf("- external_model_name: %s\n", report.ExternalModelName))
+	b.WriteString(fmt.Sprintf("- actual_production_model: %s\n", report.ActualProductionModel))
+	b.WriteString(fmt.Sprintf("- selector_enabled: %t\n", report.SelectorEnabled))
+	b.WriteString(fmt.Sprintf("- selector_policy_version: %s\n", report.SelectorPolicyVersion))
+	b.WriteString(fmt.Sprintf("- production_guard_fail_fast_enabled: %t\n", report.ProductionGuardFailFastEnabled))
+	b.WriteString(fmt.Sprintf("- recommended_ci_command: %s\n", report.RecommendedCICommand))
+	b.WriteString(fmt.Sprintf("- production_guard_pass: %t\n", report.ProductionGuardPass))
+	b.WriteString(fmt.Sprintf("- production_guard_reason: %s\n", report.ProductionGuardReason))
 	b.WriteString(fmt.Sprintf("- best_model: %s\n", report.BestModel))
 	b.WriteString(fmt.Sprintf("- best_model_by_profit_error: %s\n", report.BestModelByProfitError))
 	b.WriteString(fmt.Sprintf("- best_model_by_clipped_mape_20: %s\n", report.BestModelByClippedMAPE20))
@@ -316,6 +376,23 @@ func RenderAllocationCalibrationEvaluationMarkdown(report AllocationCalibrationE
 	b.WriteString(fmt.Sprintf("- selector_selected_empirical_count: %d\n", report.SelectorSelectedEmpiricalCount))
 	b.WriteString(fmt.Sprintf("- selector_selected_v2_count: %d\n", report.SelectorSelectedV2Count))
 	b.WriteString(fmt.Sprintf("- selector_selected_v3_count: %d\n", report.SelectorSelectedV3Count))
+	b.WriteString(fmt.Sprintf("- selector_rule_only_pct: %.2f%%\n", report.SelectorRuleOnlyPct*100))
+	b.WriteString(fmt.Sprintf("- selector_history_like_pct: %.2f%%\n", report.SelectorHistoryLikePct*100))
+	b.WriteString(fmt.Sprintf("- selector_total_rows: %d\n", report.SelectorTotalRows))
+	b.WriteString("- selector_policy_note: selector 大量选择 rule_only 是保守生产策略结果，不代表 selector 未生效。\n")
+	b.WriteString(fmt.Sprintf("- residual_vs_rule_improvement_pct: %.2f%%\n", report.ResidualVsRuleImprovementPct))
+	b.WriteString(fmt.Sprintf("- residual_vs_selector_improvement_pct: %.2f%%\n", report.ResidualVsSelectorImprovementPct))
+	b.WriteString(fmt.Sprintf("- residual_surface_active_count: %d\n", report.ResidualSurfaceActiveCount))
+	b.WriteString(fmt.Sprintf("- residual_surface_fallback_count: %d\n", report.ResidualSurfaceFallbackCount))
+	b.WriteString(fmt.Sprintf("- residual_surface_active_pct: %.2f%%\n", report.ResidualSurfaceActivePct*100))
+	b.WriteString(fmt.Sprintf("- residual_surface_avg_neighbors: %.2f\n", report.ResidualSurfaceAvgNeighbors))
+	b.WriteString(fmt.Sprintf("- residual_surface_avg_effective_neighbors: %.2f\n", report.ResidualSurfaceAvgEffectiveNeighbors))
+	b.WriteString(fmt.Sprintf("- residual_surface_avg_shrink: %.4f\n", report.ResidualSurfaceAvgShrink))
+	b.WriteString(fmt.Sprintf("- residual_surface_avg_residual: %.6f\n", report.ResidualSurfaceAvgResidual))
+	b.WriteString(fmt.Sprintf("- residual_surface_clipped_count: %d\n", report.ResidualSurfaceClippedCount))
+	b.WriteString(fmt.Sprintf("- residual_surface_fallback_reason: %s\n", report.ResidualSurfaceFallbackReason))
+	b.WriteString(fmt.Sprintf("- residual_surface_promotion_candidate: %t\n", report.ResidualSurfacePromotionCandidate))
+	b.WriteString(fmt.Sprintf("- residual_surface_promotion_reason: %s\n", report.ResidualSurfacePromotionReason))
 	b.WriteString(fmt.Sprintf("- primary_metric: clipped_mape\n"))
 	b.WriteString(fmt.Sprintf("- secondary_metric: profit_error_hkd\n"))
 	b.WriteString(fmt.Sprintf("- profit_error_definition: abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd * abs(actual_day1_return_pct)\n"))
@@ -330,6 +407,7 @@ func RenderAllocationCalibrationEvaluationMarkdown(report AllocationCalibrationE
 	b.WriteString(fmt.Sprintf("- best_vs_prod_improvement_pct: %.2f%%\n", report.BestVsProdImprovementPct))
 	b.WriteString("\n## Model Metrics\n\n")
 	writeEvaluationMetricsTable(&b, report.Models)
+	writeResidualSurfaceSection(&b, report)
 	if len(report.BucketTuningRecommendations) > 0 {
 		b.WriteString("\n## Bucket Tuning Recommendations\n\n")
 		writeBucketTuningTable(&b, report.BucketTuningRecommendations)
@@ -443,6 +521,116 @@ func (report *AllocationCalibrationEvaluationReport) addSelectorManagedSelection
 	}
 }
 
+func (report *AllocationCalibrationEvaluationReport) applySelectorDistributionSummary() {
+	report.SelectorTotalRows = report.SelectorSelectedRuleOnlyCount +
+		report.SelectorSelectedHistoryCount +
+		report.SelectorSelectedEmpiricalCount +
+		report.SelectorSelectedV2Count +
+		report.SelectorSelectedV3Count
+	if report.SelectorTotalRows <= 0 {
+		return
+	}
+	total := float64(report.SelectorTotalRows)
+	historyLike := report.SelectorSelectedHistoryCount +
+		report.SelectorSelectedEmpiricalCount +
+		report.SelectorSelectedV2Count +
+		report.SelectorSelectedV3Count
+	report.SelectorRuleOnlyPct = float64(report.SelectorSelectedRuleOnlyCount) / total
+	report.SelectorHistoryLikePct = float64(historyLike) / total
+}
+
+func (report *AllocationCalibrationEvaluationReport) addResidualSurfacePrediction(prediction allocationEvaluationPrediction) {
+	if prediction.ResidualSurfaceActive {
+		report.ResidualSurfaceActiveCount++
+		report.ResidualSurfaceAvgNeighbors += float64(prediction.ResidualSurfaceNeighbors)
+		report.ResidualSurfaceAvgEffectiveNeighbors += prediction.ResidualSurfaceEffectiveNeighbors
+		report.ResidualSurfaceAvgShrink += prediction.ResidualSurfaceShrink
+		report.ResidualSurfaceAvgResidual += prediction.ResidualSurfaceAvgResidual
+		if prediction.ResidualSurfaceClipped {
+			report.ResidualSurfaceClippedCount++
+		}
+		return
+	}
+	report.ResidualSurfaceFallbackCount++
+	if report.ResidualSurfaceFallbackReason == "" {
+		report.ResidualSurfaceFallbackReason = prediction.ResidualSurfaceFallback
+	}
+}
+
+func (report *AllocationCalibrationEvaluationReport) applyResidualSurfaceSummary() {
+	report.ResidualSurfaceChallengerMetrics = report.Models[AllocationEvaluationModelResidualSurface]
+	total := report.ResidualSurfaceActiveCount + report.ResidualSurfaceFallbackCount
+	if total > 0 {
+		report.ResidualSurfaceActivePct = float64(report.ResidualSurfaceActiveCount) / float64(total)
+	}
+	if report.ResidualSurfaceActiveCount > 0 {
+		active := float64(report.ResidualSurfaceActiveCount)
+		report.ResidualSurfaceAvgNeighbors /= active
+		report.ResidualSurfaceAvgEffectiveNeighbors /= active
+		report.ResidualSurfaceAvgShrink /= active
+		report.ResidualSurfaceAvgResidual /= active
+	}
+	rule := report.Models[AllocationEvaluationModelRuleOnly]
+	selector := report.Models[AllocationEvaluationModelSelectorManaged]
+	residual := report.Models[AllocationEvaluationModelResidualSurface]
+	if rule.ProfitErrorHKD > 0 && residual.ProfitErrorHKD > 0 {
+		report.ResidualVsRuleImprovementPct = (rule.ProfitErrorHKD - residual.ProfitErrorHKD) / rule.ProfitErrorHKD * 100
+	}
+	if selector.ProfitErrorHKD > 0 && residual.ProfitErrorHKD > 0 {
+		report.ResidualVsSelectorImprovementPct = (selector.ProfitErrorHKD - residual.ProfitErrorHKD) / selector.ProfitErrorHKD * 100
+	}
+	report.ResidualSurfacePromotionCandidate, report.ResidualSurfacePromotionReason = residualSurfacePromotionDecision(rule, selector, residual, report.ResidualSurfaceActivePct)
+}
+
+func residualSurfacePromotionDecision(rule, selector, residual AllocationCalibrationEvaluationMetrics, activePct float64) (bool, string) {
+	reasons := []string{}
+	if residual.Count == 0 || selector.Count == 0 || rule.Count == 0 {
+		return false, "missing_required_metrics"
+	}
+	if residual.ProfitErrorHKD > selector.ProfitErrorHKD*0.95 {
+		reasons = append(reasons, "profit_error_not_5pct_better_than_selector")
+	}
+	if residual.ProfitErrorHKD > rule.ProfitErrorHKD*0.95 {
+		reasons = append(reasons, "profit_error_not_5pct_better_than_rule_only")
+	}
+	if residual.ClippedMAPE20 > selector.ClippedMAPE20*1.02 {
+		reasons = append(reasons, "clipped_mape20_worse_than_selector_over_2pct")
+	}
+	if activePct < 0.20 {
+		reasons = append(reasons, "active_rows_below_20pct")
+	}
+	if residual.WorstDecileError > selector.WorstDecileError*1.05 {
+		reasons = append(reasons, "worst_decile_error_worse_than_selector_over_5pct")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "meets_walk_forward_promotion_thresholds"
+}
+
+func (report *AllocationCalibrationEvaluationReport) applyProductionGuard() {
+	rule := report.Models[AllocationEvaluationModelRuleOnly]
+	selector := report.Models[AllocationEvaluationModelSelectorManaged]
+	oldWeighted := report.Models[AllocationEvaluationModelWeightedHistory]
+	if rule.Count == 0 || selector.Count == 0 || oldWeighted.Count == 0 {
+		report.ProductionGuardPass = false
+		report.ProductionGuardReason = "missing_required_model_metrics"
+		return
+	}
+	if selector.ProfitErrorHKD > rule.ProfitErrorHKD*AllocationProductionGuardRuleTolerance {
+		report.ProductionGuardPass = false
+		report.ProductionGuardReason = fmt.Sprintf("selector_profit_error %.2f exceeds rule_only %.2f tolerance %.2fx", selector.ProfitErrorHKD, rule.ProfitErrorHKD, AllocationProductionGuardRuleTolerance)
+		return
+	}
+	if selector.ProfitErrorHKD > oldWeighted.ProfitErrorHKD*AllocationProductionGuardOldWeightedMax {
+		report.ProductionGuardPass = false
+		report.ProductionGuardReason = fmt.Sprintf("selector_profit_error %.2f not at least %.2f%% better than old weighted %.2f", selector.ProfitErrorHKD, (1-AllocationProductionGuardOldWeightedMax)*100, oldWeighted.ProfitErrorHKD)
+		return
+	}
+	report.ProductionGuardPass = true
+	report.ProductionGuardReason = "selector_within_rule_tolerance_and_better_than_old_weighted"
+}
+
 func allocationEvaluationRuleOnly(input AllocationInput) allocationEvaluationPrediction {
 	input.CalibrationSamples = nil
 	input.CalibrationProvider = nil
@@ -511,6 +699,166 @@ func allocationEvaluationSelectorManagedProduction(input AllocationInput, provid
 		SampleCount:   estimate.Calibration.SampleCount,
 		SelectedModel: selectedModel,
 	}
+}
+
+func allocationEvaluationResidualSurfaceChallenger(input AllocationInput, provider StaticAllocationCalibrationProvider) allocationEvaluationPrediction {
+	rule := allocationEvaluationRuleOnly(input)
+	samples := allocationFilterSamplesForInput(input, provider.Samples)
+	targetGroup := allocationApplicationGroup(input.AppliedAmountHKD)
+	targetBucket := AllocationCalibrationBucketForInput(input)
+	targetRegime := allocationRegime(input.ListingDate, input.Mechanism, input.IsSpecialist18C)
+	targetEffectiveBHead := effectiveBHeadLots(input.ApplicationLotTiers, input.ApplicationLotTiersSource, input.OfferPriceHKD, input.LotSize)
+	targetBRatio, _, targetBRankPct, _ := allocationBContinuousPosition(input, targetEffectiveBHead, targetGroup)
+
+	var weightedResidualSum float64
+	var weightSum float64
+	var neighbors int
+	for _, sample := range samples {
+		if !residualSurfaceComparableSample(input, targetBucket, targetGroup, sample) {
+			continue
+		}
+		actual, ok := sampleAllocationRate(sample)
+		if !ok {
+			continue
+		}
+		sampleInput := residualSurfaceSampleInput(input, sample)
+		sampleGroup := normalizedAllocationPool(sample.AllocationPool, sample.AppliedAmountHKD)
+		sampleRuleRate := allocationRuleRate(sampleInput, sampleGroup, samplePublicFinalPctWithFallback(sample, input))
+		if sampleRuleRate <= 0 {
+			continue
+		}
+		residual := math.Log(clipAllocationEvaluationRate(actual) / clipAllocationEvaluationRate(sampleRuleRate))
+		weight := residualSurfaceSampleWeight(input, targetRegime, targetGroup, targetBucket, targetEffectiveBHead, targetBRatio, targetBRankPct, sample)
+		if weight <= 0 {
+			continue
+		}
+		weightedResidualSum += residual * weight
+		weightSum += weight
+		neighbors++
+	}
+	if neighbors < allocationResidualSurfaceMinNeighbors || weightSum <= 0 {
+		return allocationEvaluationPrediction{
+			Model:                             AllocationEvaluationModelResidualSurface,
+			Rate:                              rule.Rate,
+			Source:                            AllocationSourceRuleFallback,
+			ResidualSurfaceNeighbors:          neighbors,
+			ResidualSurfaceEffectiveNeighbors: weightSum,
+			ResidualSurfaceFallback:           "residual_surface_insufficient_neighbors",
+		}
+	}
+	avgResidual := weightedResidualSum / weightSum
+	shrink := math.Min(1, weightSum/allocationResidualSurfaceTargetNeighbors)
+	shrunkResidual := avgResidual * shrink
+	clippedResidual := math.Max(-allocationResidualSurfaceClip, math.Min(allocationResidualSurfaceClip, shrunkResidual))
+	rate := clipAllocationEvaluationRate(rule.Rate * math.Exp(clippedResidual))
+	return allocationEvaluationPrediction{
+		Model:                             AllocationEvaluationModelResidualSurface,
+		Rate:                              rate,
+		Source:                            AllocationSourceCalibratedLadder,
+		SampleCount:                       neighbors,
+		ResidualSurfaceActive:             true,
+		ResidualSurfaceNeighbors:          neighbors,
+		ResidualSurfaceEffectiveNeighbors: weightSum,
+		ResidualSurfaceShrink:             shrink,
+		ResidualSurfaceAvgResidual:        avgResidual,
+		ResidualSurfaceClipped:            clippedResidual != shrunkResidual,
+	}
+}
+
+func residualSurfaceComparableSample(input AllocationInput, targetBucket AllocationCalibrationBucket, targetGroup string, sample AllocationCalibrationSample) bool {
+	rate, ok := sampleAllocationRate(sample)
+	if !ok || rate <= 0 {
+		return false
+	}
+	sampleGroup := normalizedAllocationPool(sample.AllocationPool, sample.AppliedAmountHKD)
+	if targetGroup == allocationApplicationGroupB {
+		return sampleGroup == allocationApplicationGroupB && isLadderHistorySample(sample)
+	}
+	if sampleGroup != allocationApplicationGroupA {
+		return false
+	}
+	if isOneLotAnchorSample(sample) {
+		return input.AppliedLots <= 1 || targetBucket.ApplicationBucket == AllocationAmountSmall
+	}
+	if input.AppliedLots <= 1 {
+		return sample.AppliedLots <= 1 || targetBucket.ApplicationBucket == AllocationAmountSmall
+	}
+	if targetBucket.ApplicationBucket != AllocationAmountSmall && sample.AppliedLots <= 1 {
+		return false
+	}
+	return isLadderHistorySample(sample)
+}
+
+func residualSurfaceSampleInput(target AllocationInput, sample AllocationCalibrationSample) AllocationInput {
+	return AllocationInput{
+		StockCode:                  sample.StockCode,
+		OfferPriceHKD:              target.OfferPriceHKD,
+		LotSize:                    sample.LotSize,
+		AppliedLots:                sample.AppliedLots,
+		AppliedAmountHKD:           sample.AppliedAmountHKD,
+		PublicSubscriptionMultiple: sample.PublicSubscriptionMultiple,
+		MarginSubscriptionMultiple: sample.MarginSubscriptionMultiple,
+		PublicOfferRatio:           sample.PublicOfferRatio,
+		ClawbackRatio:              sample.ClawbackRatio,
+		ListingDate:                sample.ListingDate,
+		DemandBucketThresholds:     target.DemandBucketThresholds,
+	}
+}
+
+func residualSurfaceSampleWeight(input AllocationInput, targetRegime, targetGroup string, targetBucket AllocationCalibrationBucket, targetEffectiveBHead int, targetBRatio, targetBRankPct float64, sample AllocationCalibrationSample) float64 {
+	weight := 1.0
+	sampleRegime := allocationRegime(sample.ListingDate, "", false)
+	if targetRegime != "" && sampleRegime != targetRegime {
+		weight *= 0.35
+	}
+	inputDemand := calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	sampleDemand := calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple)
+	if inputDemand > 0 && sampleDemand > 0 {
+		weight *= 1 / (1 + math.Abs(math.Log(sampleDemand/inputDemand)))
+	}
+	if input.AppliedAmountHKD > 0 && sample.AppliedAmountHKD > 0 {
+		weight *= 1 / (1 + math.Abs(math.Log(sample.AppliedAmountHKD/input.AppliedAmountHKD)))
+	}
+	if input.AppliedLots > 0 && sample.AppliedLots > 0 {
+		weight *= 1 / (1 + 0.5*math.Abs(math.Log(float64(sample.AppliedLots)/float64(input.AppliedLots))))
+	}
+	if targetGroup == allocationApplicationGroupB {
+		weight *= residualSurfaceBPositionWeight(targetBucket, targetEffectiveBHead, targetBRatio, targetBRankPct, sample)
+	}
+	if !input.ListingDate.IsZero() && !sample.ListingDate.IsZero() {
+		monthsGap := input.ListingDate.Sub(sample.ListingDate).Hours() / 24 / 30.4375
+		if monthsGap > 0 {
+			weight *= 1 / (1 + monthsGap/12)
+		}
+	}
+	return weight
+}
+
+func residualSurfaceBPositionWeight(targetBucket AllocationCalibrationBucket, targetEffectiveBHead int, targetBRatio, targetBRankPct float64, sample AllocationCalibrationSample) float64 {
+	weight := 1.0
+	samplePosition := normalizedBPosition(sample.BPosition)
+	if samplePosition == targetBucket.BPosition {
+		weight *= 1
+	} else {
+		weight *= 0.45
+	}
+	if targetEffectiveBHead > 0 && targetBRatio > 0 && sample.AppliedLots > 0 {
+		sampleRatio := float64(sample.AppliedLots) / float64(targetEffectiveBHead)
+		if sampleRatio > 0 {
+			weight *= 1 / (1 + math.Abs(math.Log(sampleRatio/targetBRatio)))
+		}
+	}
+	if targetBRankPct > 0 {
+		switch samplePosition {
+		case AllocationBPositionHead:
+			weight *= 1 / (1 + math.Abs(0.05-targetBRankPct))
+		case AllocationBPositionTop:
+			weight *= 1 / (1 + math.Abs(0.90-targetBRankPct))
+		default:
+			weight *= 1 / (1 + math.Abs(0.50-targetBRankPct))
+		}
+	}
+	return weight
 }
 
 func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
@@ -1007,12 +1355,39 @@ func writeBucketTuningTable(b *strings.Builder, values []AllocationCalibrationBu
 	}
 }
 
+func writeResidualSurfaceSection(b *strings.Builder, report AllocationCalibrationEvaluationReport) {
+	metrics := report.ResidualSurfaceChallengerMetrics
+	if metrics.Count == 0 {
+		return
+	}
+	b.WriteString("\n## Residual Surface Challenger\n\n")
+	b.WriteString("- model: rule-prior local weighted residual surface\n")
+	b.WriteString("- rule_prior: rule_only allocation rate\n")
+	b.WriteString("- residual_target: log(actual_allocation_rate / rule_only_allocation_rate)\n")
+	b.WriteString("- fallback: rule_only when effective neighbors are below 30\n")
+	b.WriteString(fmt.Sprintf("- active_count: %d\n", report.ResidualSurfaceActiveCount))
+	b.WriteString(fmt.Sprintf("- fallback_count: %d\n", report.ResidualSurfaceFallbackCount))
+	b.WriteString(fmt.Sprintf("- active_pct: %.2f%%\n", report.ResidualSurfaceActivePct*100))
+	b.WriteString(fmt.Sprintf("- avg_neighbors: %.2f\n", report.ResidualSurfaceAvgNeighbors))
+	b.WriteString(fmt.Sprintf("- avg_effective_neighbors: %.2f\n", report.ResidualSurfaceAvgEffectiveNeighbors))
+	b.WriteString(fmt.Sprintf("- avg_shrink: %.4f\n", report.ResidualSurfaceAvgShrink))
+	b.WriteString(fmt.Sprintf("- avg_residual: %.6f\n", report.ResidualSurfaceAvgResidual))
+	b.WriteString(fmt.Sprintf("- clipped_count: %d\n", report.ResidualSurfaceClippedCount))
+	b.WriteString(fmt.Sprintf("- fallback_reason: %s\n", report.ResidualSurfaceFallbackReason))
+	b.WriteString(fmt.Sprintf("- residual_vs_rule_improvement_pct: %.2f%%\n", report.ResidualVsRuleImprovementPct))
+	b.WriteString(fmt.Sprintf("- residual_vs_selector_improvement_pct: %.2f%%\n", report.ResidualVsSelectorImprovementPct))
+	b.WriteString(fmt.Sprintf("- promotion_candidate: %t\n", report.ResidualSurfacePromotionCandidate))
+	b.WriteString(fmt.Sprintf("- promotion_reason: %s\n", report.ResidualSurfacePromotionReason))
+	b.WriteString("\n")
+}
+
 func sortedEvaluationModels(values map[string]AllocationCalibrationEvaluationMetrics) []string {
 	preferred := []string{
 		AllocationEvaluationModelRuleOnly,
 		AllocationEvaluationModelBucketEmpirical,
 		AllocationEvaluationModelWeightedHistory,
 		AllocationEvaluationModelSelectorManaged,
+		AllocationEvaluationModelResidualSurface,
 		AllocationEvaluationModelWeightedV2,
 		AllocationEvaluationModelWeightedV3,
 	}
