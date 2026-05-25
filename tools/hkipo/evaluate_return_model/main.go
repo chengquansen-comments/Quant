@@ -38,6 +38,7 @@ const (
 	modelR31             = "r31_baseline"
 	modelR29             = "r29_baseline"
 	modelR40             = "r40_topk_boundary_demand_batch_tail_alpha"
+	modelR41             = "r41_sparse_gated_r40_alpha"
 )
 
 var marketBucketFeatures = []string{
@@ -298,6 +299,7 @@ func main() {
 	championPath := flag.String("champion", "data/hkipo/return_model_champion_param_pack.json", "champion param pack output path")
 	mode := flag.String("mode", "ordinary", "evaluation mode: ordinary or walk_forward")
 	includeR40 := flag.Bool("include-r40", false, "write R40 breakthrough alpha diagnostics")
+	includeR41 := flag.Bool("include-r41", false, "write R41 sparse gated R40 diagnostics")
 	flag.Parse()
 
 	report, err := run(*inputPath, *allocationPath, *mode)
@@ -366,6 +368,32 @@ func main() {
 			os.Exit(1)
 		}
 		printMetrics(modelR40, r40Report.R40Metrics)
+		fmt.Printf("wrote %s\n", summaryPath)
+		fmt.Printf("wrote %s\n", reportPath)
+	}
+	if *includeR41 {
+		r41Report, err := runR41(*inputPath, *allocationPath, *mode)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model R41: %v\n", err)
+			os.Exit(1)
+		}
+		summaryPath := "data/hkipo/r41_sparse_gated_r40_summary.json"
+		reportPath := "data/hkipo/r41_sparse_gated_r40_report.md"
+		r41Bytes, err := json.MarshalIndent(r41Report, "", "  ")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model R41: %v\n", err)
+			os.Exit(1)
+		}
+		r41Bytes = append(r41Bytes, '\n')
+		if err := writeFile(summaryPath, r41Bytes); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model R41: %v\n", err)
+			os.Exit(1)
+		}
+		if err := writeFile(reportPath, []byte(renderR41Markdown(r41Report))); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model R41: %v\n", err)
+			os.Exit(1)
+		}
+		printMetrics(modelR41, r41Report.R41Metrics)
 		fmt.Printf("wrote %s\n", summaryPath)
 		fmt.Printf("wrote %s\n", reportPath)
 	}
@@ -476,6 +504,29 @@ type r40Report struct {
 	NextAlphaDirection      string                        `json:"next_alpha_direction"`
 }
 
+type r41Report struct {
+	GeneratedAt             time.Time                     `json:"generated_at"`
+	Mode                    string                        `json:"mode"`
+	ModelKey                string                        `json:"model_key"`
+	LeakageGuardPass        bool                          `json:"leakage_guard_pass"`
+	LiveFeatureAllowlist    []string                      `json:"live_feature_allowlist"`
+	BaselineMetrics         map[string]returnModelMetrics `json:"baseline_metrics"`
+	R40Metrics              returnModelMetrics            `json:"r40_metrics"`
+	R41Metrics              returnModelMetrics            `json:"r41_metrics"`
+	TopKBoundaryDiagnostics r40BoundaryDiagnostics        `json:"top_k_boundary_diagnostics"`
+	R41AlphaActiveCount     int                           `json:"r41_alpha_active_count"`
+	R41AlphaActiveBreakdown map[string]int                `json:"r41_alpha_active_breakdown"`
+	BeatsR39                bool                          `json:"beats_r39"`
+	BeatsMarketRegimePrior  bool                          `json:"beats_market_regime_prior_v2"`
+	PreservesR40EVRank      bool                          `json:"preserves_r40_ev_rank"`
+	PreservesR40TopK        bool                          `json:"preserves_r40_top_k"`
+	PreservesR40LossAvoid   bool                          `json:"preserves_r40_loss_avoidance"`
+	RepairsDirection        bool                          `json:"repairs_direction_accuracy"`
+	RepairsNetError         bool                          `json:"repairs_net_error_hkd"`
+	PromotionCandidate      bool                          `json:"promotion_candidate"`
+	PromotionReason         string                        `json:"promotion_reason"`
+}
+
 type r40BoundaryDiagnostics struct {
 	BatchCount           int                                   `json:"batch_count"`
 	TopKFraction         float64                               `json:"top_k_fraction"`
@@ -580,7 +631,7 @@ func runR40(inputPath, allocationPath, mode string) (r40Report, error) {
 		params[key] = decoded
 	}
 
-	metrics, boundary, alphaCount, alphaBreakdown := evaluateR40(events, allocationSamples, mode, params)
+	metrics, boundary, activeCounts, alphaBreakdowns := evaluateR40(events, allocationSamples, mode, params)
 	r40Metrics := metrics[modelR40]
 	report := r40Report{
 		GeneratedAt:          time.Now().UTC(),
@@ -601,8 +652,8 @@ func runR40(inputPath, allocationPath, mode string) (r40Report, error) {
 		},
 		R40Metrics:              r40Metrics,
 		TopKBoundaryDiagnostics: boundary,
-		R40AlphaActiveCount:     alphaCount,
-		R40AlphaActiveBreakdown: alphaBreakdown,
+		R40AlphaActiveCount:     activeCounts[modelR40],
+		R40AlphaActiveBreakdown: alphaBreakdowns[modelR40],
 		BeatsR39:                beatsBaseline(r40Metrics, metrics[modelR39]),
 		BeatsR31:                beatsBaseline(r40Metrics, metrics[modelR31]),
 		BeatsR29:                beatsBaseline(r40Metrics, metrics[modelR29]),
@@ -613,15 +664,81 @@ func runR40(inputPath, allocationPath, mode string) (r40Report, error) {
 	return report, nil
 }
 
-func evaluateR40(events []returnEvent, allocationSamples []hkipo.AllocationCalibrationSample, mode string, params map[string]hkipo.Params) (map[string]returnModelMetrics, r40BoundaryDiagnostics, int, map[string]int) {
-	modelKeys := []string{modelR39, modelR31, modelR29, modelMarketPriorV2, modelR40}
+func runR41(inputPath, allocationPath, mode string) (r41Report, error) {
+	events, err := loadEvents(inputPath)
+	if err != nil {
+		return r41Report{}, err
+	}
+	allocationSamples, err := loadAllocationSamples(allocationPath)
+	if err != nil {
+		return r41Report{}, err
+	}
+	db, sqlDB, err := openR40DB("config.yaml")
+	if err != nil {
+		return r41Report{}, err
+	}
+	defer sqlDB.Close()
+	genes := map[string]*store.GeneRecord{}
+	for key, id := range map[string]uint{modelR39: 39, modelR31: 31, modelR29: 29} {
+		gene, err := loadOptionalReturnGene(db, id)
+		if err != nil {
+			return r41Report{}, fmt.Errorf("load %s: %w", key, err)
+		}
+		genes[key] = gene
+	}
+	if genes[modelR39] == nil {
+		return r41Report{}, errors.New("R39 gene not found")
+	}
+	params := map[string]hkipo.Params{}
+	for key, gene := range genes {
+		if gene == nil {
+			continue
+		}
+		decoded, err := hkipo.DecodeParams(gene.ParamPack)
+		if err != nil {
+			return r41Report{}, fmt.Errorf("decode %s param_pack: %w", key, err)
+		}
+		params[key] = decoded
+	}
+	metrics, boundary, activeCounts, alphaBreakdowns := evaluateR40(events, allocationSamples, mode, params)
+	report := r41Report{
+		GeneratedAt:          time.Now().UTC(),
+		Mode:                 mode,
+		ModelKey:             modelR41,
+		LeakageGuardPass:     mode == "walk_forward",
+		LiveFeatureAllowlist: r40LiveFeatureAllowlist(),
+		BaselineMetrics: map[string]returnModelMetrics{
+			modelR39:           metrics[modelR39],
+			modelR31:           metrics[modelR31],
+			modelR29:           metrics[modelR29],
+			modelMarketPriorV2: metrics[modelMarketPriorV2],
+		},
+		R40Metrics:              metrics[modelR40],
+		R41Metrics:              metrics[modelR41],
+		TopKBoundaryDiagnostics: boundary,
+		R41AlphaActiveCount:     activeCounts[modelR41],
+		R41AlphaActiveBreakdown: alphaBreakdowns[modelR41],
+		BeatsR39:                beatsBaseline(metrics[modelR41], metrics[modelR39]),
+		BeatsMarketRegimePrior:  beatsBaseline(metrics[modelR41], metrics[modelMarketPriorV2]),
+		PreservesR40EVRank:      metrics[modelR41].EVRankCorrelation >= 0.45,
+		PreservesR40TopK:        metrics[modelR41].TopKEVHitRate+1e-9 >= metrics[modelR40].TopKEVHitRate,
+		PreservesR40LossAvoid:   metrics[modelR41].LossIPOAvoidanceRate >= 0.50,
+		RepairsDirection:        metrics[modelR41].DirectionAccuracy+1e-9 >= metrics[modelR39].DirectionAccuracy-0.01,
+		RepairsNetError:         metrics[modelR41].ExpectedNetProfitErrorHKD <= 400,
+	}
+	report.PromotionCandidate, report.PromotionReason = r41PromotionGuard(report)
+	return report, nil
+}
+
+func evaluateR40(events []returnEvent, allocationSamples []hkipo.AllocationCalibrationSample, mode string, params map[string]hkipo.Params) (map[string]returnModelMetrics, r40BoundaryDiagnostics, map[string]int, map[string]map[string]int) {
+	modelKeys := []string{modelR39, modelR31, modelR29, modelMarketPriorV2, modelR40, modelR41}
 	aggregates := map[string]*modelAggregate{}
 	for _, key := range modelKeys {
 		aggregates[key] = &modelAggregate{FallbackReasons: map[string]int{}, LevelCounts: map[string]int{}}
 	}
 	featureByRow := map[string]r40FeatureVector{}
-	alphaBreakdown := map[string]int{}
-	alphaActiveCount := 0
+	alphaBreakdowns := map[string]map[string]int{modelR40: {}, modelR41: {}}
+	activeCounts := map[string]int{}
 	allocationProvider := hkipo.StaticAllocationCalibrationProvider{Samples: allocationSamples}
 
 	for _, batch := range groupBatches(events) {
@@ -646,13 +763,11 @@ func evaluateR40(events []returnEvent, allocationSamples []hkipo.AllocationCalib
 			batchRows[key] = makeModelBatch(batch.DecisionMS)
 		}
 
-		for i, event := range batch.Events {
+		predictionsByCandidate := make([]map[string]modelPrediction, len(batch.Events))
+		r39EVs := make([]float64, len(batch.Events))
+		for i := range batch.Events {
 			candidate := enriched[i]
-			actualReturn := event.ActualExitReturnPct
 			exposure := allocationExposureHKD(candidate)
-			fixedFee := hkipo.FixedApplicationFeeHKD(hkipo.DefaultParams())
-			tradingFee := exposure * (math.Max(0, candidate.FeePct) + math.Max(0, candidate.FXCostPct))
-
 			rulePrediction := hkipo.PredictReturnFromCandidateFeatures(candidate, hkipo.DefaultParams())
 			marketPrediction := predictMarketBucketBaseline(candidate, trainSamples)
 			priorPrediction := predictMarketRegimePriorV2(candidate, rulePrediction.ExpectedReturnPct, trainSamples, marketPrediction)
@@ -672,16 +787,45 @@ func evaluateR40(events []returnEvent, allocationSamples []hkipo.AllocationCalib
 					LossProbability: prediction.LossProbability,
 				}
 			}
+			if r39Prediction, ok := predictions[modelR39]; ok {
+				r39EVs[i] = exposure * r39Prediction.PredictedReturn
+			}
+			predictionsByCandidate[i] = predictions
+		}
+		r39Ranks := rankIndexesDesc(r39EVs)
+		k := int(math.Ceil(float64(len(batch.Events)) * 0.30))
+		if k < 1 {
+			k = 1
+		}
+
+		for i, event := range batch.Events {
+			candidate := enriched[i]
+			actualReturn := event.ActualExitReturnPct
+			exposure := allocationExposureHKD(candidate)
+			fixedFee := hkipo.FixedApplicationFeeHKD(hkipo.DefaultParams())
+			tradingFee := exposure * (math.Max(0, candidate.FeePct) + math.Max(0, candidate.FXCostPct))
+			predictions := predictionsByCandidate[i]
 			baseReturn := r40BaseReturn(predictions)
 			r40Prediction := predictR40(candidate, baseReturn, exposure, trainSamples, enriched)
 			predictions[modelR40] = r40Prediction
+			r41Prediction := predictR41(candidate, baseReturn, exposure, r40Prediction, trainSamples, enriched, r39Ranks[i], k)
+			predictions[modelR41] = r41Prediction
 			if math.Abs(r40Prediction.AlphaAdjustment) > 0.005 {
-				alphaActiveCount++
+				activeCounts[modelR40]++
+			}
+			if math.Abs(r41Prediction.AlphaAdjustment) > 0.005 {
+				activeCounts[modelR41]++
 			}
 			for _, component := range strings.Split(r40Prediction.BucketLevel, "+") {
 				component = strings.TrimSpace(component)
 				if component != "" && component != "base_only" {
-					alphaBreakdown[component]++
+					alphaBreakdowns[modelR40][component]++
+				}
+			}
+			for _, component := range strings.Split(r41Prediction.BucketLevel, "+") {
+				component = strings.TrimSpace(component)
+				if component != "" && component != "base_only" {
+					alphaBreakdowns[modelR41][component]++
 				}
 			}
 
@@ -716,7 +860,7 @@ func evaluateR40(events []returnEvent, allocationSamples []hkipo.AllocationCalib
 		metrics[key] = computeMetrics(aggregates[key])
 	}
 	boundary := buildR40BoundaryDiagnostics(aggregates, featureByRow, []string{modelR39, modelR31, modelR29})
-	return metrics, boundary, alphaActiveCount, alphaBreakdown
+	return metrics, boundary, activeCounts, alphaBreakdowns
 }
 
 func r40BaseReturn(predictions map[string]modelPrediction) float64 {
@@ -778,6 +922,83 @@ func predictR40(candidate hkipo.CandidateSnapshot, baseReturn, exposure float64,
 		PredictedReturn: predictedReturn,
 		PredictedEVHKD:  exposure * scoreReturn,
 		AlphaAdjustment: adjustment,
+		BreakRiskScore:  breakPenalty,
+		TailUpsideScore: tailBonus,
+		RankConfidence:  math.Abs(boundaryAlpha) + math.Abs(batchAlpha),
+		BucketLevel:     strings.Join(components, "+"),
+	}
+}
+
+func predictR41(candidate hkipo.CandidateSnapshot, baseReturn, exposure float64, r40Prediction modelPrediction, samples []hkipo.CalibrationSample, batchCandidates []hkipo.CandidateSnapshot, baseRank, topK int) modelPrediction {
+	demandAlpha := r40DemandConvictionAlpha(candidate, samples)
+	batchAlpha := r40SameBatchCapitalAlpha(candidate, batchCandidates)
+	boundaryAlpha := r40TopKBoundaryCorrection(candidate, batchCandidates)
+	tailBonus := r40TailProbabilityBonus(candidate)
+	breakPenalty := r40BreakProbabilityPenalty(candidate)
+	components := make([]string, 0, 4)
+	boundaryWindow := baseRank >= maxInt(1, topK-1) && baseRank <= topK+3
+	boundaryGate := boundaryWindow && math.Abs(boundaryAlpha) >= 0.030
+	breakGate := breakPenalty >= 0.09 && baseReturn >= 0.10 && (baseRank <= topK+4 || candidate.SameBatchOfferSizeShare >= 0.45)
+	tailGate := tailBonus >= 0.10 && baseRank >= topK+1 && baseRank <= topK+3
+	mismatchGate := math.Abs(batchAlpha) >= 0.070 && boundaryWindow
+	if !boundaryGate && !breakGate && !tailGate && !mismatchGate {
+		return modelPrediction{
+			Model:           modelR41,
+			Source:          "r39_base_fallback",
+			PredictedReturn: clipReturn(baseReturn),
+			PredictedEVHKD:  exposure * baseReturn,
+			Fallback:        "sparse_gate_no_trigger",
+			BucketLevel:     "base_only",
+		}
+	}
+	returnCorrection := r40Prediction.PredictedReturn - baseReturn
+	scoreCorrection := returnCorrection
+	shrink := 0.0
+	if boundaryGate {
+		shrink = math.Max(shrink, 0.42)
+		components = append(components, "topk_boundary_correction")
+	}
+	if breakGate {
+		shrink = math.Max(shrink, 0.58)
+		components = append(components, "break_probability_penalty")
+	}
+	if tailGate {
+		shrink = math.Max(shrink, 0.62)
+		components = append(components, "tail_probability_bonus")
+	}
+	if mismatchGate {
+		shrink = math.Max(shrink, 0.48)
+		components = append(components, "same_batch_capital_competition_alpha")
+	}
+	if math.Abs(demandAlpha) >= 0.08 && (boundaryGate || tailGate || breakGate) {
+		shrink = math.Max(shrink, 0.38)
+		components = append(components, "demand_conviction_alpha")
+	}
+	returnCorrection = clipRange(returnCorrection*shrink*0.55, -0.08, 0.10)
+	scoreCorrection = clipRange((scoreCorrection+boundaryAlpha*0.75+batchAlpha*0.45+tailBonus*0.45-breakPenalty*0.65)*shrink, -0.26, 0.24)
+	if breakGate {
+		scoreCorrection = math.Min(scoreCorrection, -0.12)
+	}
+	if tailGate {
+		scoreCorrection = math.Max(scoreCorrection, 0.12)
+	}
+	if baseReturn >= 0 && baseReturn+returnCorrection < 0 && breakPenalty < 0.16 {
+		returnCorrection = -math.Max(0, baseReturn-0.015)
+	}
+	if baseReturn < 0 && baseReturn+returnCorrection >= 0 && tailBonus < 0.12 {
+		returnCorrection = math.Min(-baseReturn-0.015, returnCorrection)
+	}
+	predictedReturn := clipReturn(baseReturn + returnCorrection)
+	predictedEVReturn := clipReturn(baseReturn + scoreCorrection)
+	if len(components) == 0 || math.Abs(scoreCorrection) <= 0.005 {
+		components = []string{"base_only"}
+	}
+	return modelPrediction{
+		Model:           modelR41,
+		Source:          modelR41,
+		PredictedReturn: predictedReturn,
+		PredictedEVHKD:  exposure * predictedEVReturn,
+		AlphaAdjustment: scoreCorrection,
 		BreakRiskScore:  breakPenalty,
 		TailUpsideScore: tailBonus,
 		RankConfidence:  math.Abs(boundaryAlpha) + math.Abs(batchAlpha),
@@ -1188,6 +1409,49 @@ func r40PromotionGuard(report r40Report) (bool, string) {
 	return true, fmt.Sprintf("top_k_lift=%.2f%% ev_rank_lift=%.2f%% loss_avoid_delta=%.4f", improvementPctSafe(base.TopKEVHitRate, r40.TopKEVHitRate), improvementPctSafe(base.EVRankCorrelation, r40.EVRankCorrelation), r40.LossIPOAvoidanceRate-base.LossIPOAvoidanceRate)
 }
 
+func r41PromotionGuard(report r41Report) (bool, string) {
+	r39 := report.BaselineMetrics[modelR39]
+	r41 := report.R41Metrics
+	reasons := make([]string, 0)
+	if !report.LeakageGuardPass {
+		reasons = append(reasons, "leakage_guard_fail")
+	}
+	if r41.EVRankCorrelation < 0.45 {
+		reasons = append(reasons, "ev_rank_below_0_45")
+	}
+	if r41.TopKEVHitRate < 0.6562 {
+		reasons = append(reasons, "top_k_below_0_6562")
+	}
+	if r41.LossIPOAvoidanceRate < 0.50 {
+		reasons = append(reasons, "loss_avoidance_below_0_50")
+	}
+	if r41.DirectionAccuracy < r39.DirectionAccuracy-0.01 {
+		reasons = append(reasons, "direction_accuracy_below_r39_minus_1ppt")
+	}
+	if r41.ExpectedNetProfitErrorHKD > 400 {
+		reasons = append(reasons, "net_error_hkd_above_400")
+	}
+	if r41.ReturnMAE > r39.ReturnMAE*1.02 {
+		reasons = append(reasons, "mae_worse_than_r39_by_more_than_2pct")
+	}
+	if report.R41AlphaActiveCount > 70 {
+		reasons = append(reasons, "active_rows_above_70")
+	}
+	if report.R41AlphaActiveBreakdown["break_probability_penalty"] > 80 {
+		reasons = append(reasons, "break_probability_penalty_trigger_above_80")
+	}
+	if report.R41AlphaActiveBreakdown["demand_conviction_alpha"] > 80 {
+		reasons = append(reasons, "demand_conviction_alpha_trigger_above_80")
+	}
+	if report.R41AlphaActiveBreakdown["topk_boundary_correction"] == 0 {
+		reasons = append(reasons, "topk_boundary_correction_not_active")
+	}
+	if len(reasons) > 0 {
+		return false, strings.Join(reasons, ";")
+	}
+	return true, "r41_sparse_gate_pass"
+}
+
 func r40BoundaryConclusion(diagnostics r40BoundaryDiagnostics) string {
 	r39 := diagnostics.ModelSummaries[modelR39]
 	if r39.SelectedTopK == 0 {
@@ -1284,6 +1548,44 @@ func renderR40Markdown(report r40Report) string {
 	for _, key := range componentKeys {
 		fmt.Fprintf(&b, "| %s | %d |\n", key, report.R40AlphaActiveBreakdown[key])
 	}
+	return b.String()
+}
+
+func renderR41Markdown(report r41Report) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "# HKIPO Return Model v1.8 R41 Sparse Gated R40\n\n")
+	fmt.Fprintf(&b, "- model_key: `%s`\n", report.ModelKey)
+	fmt.Fprintf(&b, "- mode: `%s`\n", report.Mode)
+	fmt.Fprintf(&b, "- leakage_guard_pass: `%t`\n", report.LeakageGuardPass)
+	fmt.Fprintf(&b, "- promotion_candidate: `%t`\n", report.PromotionCandidate)
+	fmt.Fprintf(&b, "- promotion_reason: `%s`\n\n", report.PromotionReason)
+	fmt.Fprintf(&b, "## Metrics\n\n")
+	fmt.Fprintf(&b, "| model | count | mae | dir_acc | ev_rank | top_k | loss_avoid | net_err_hkd |\n")
+	fmt.Fprintf(&b, "|---|---:|---:|---:|---:|---:|---:|---:|\n")
+	writeR40MetricRow(&b, modelR39, report.BaselineMetrics[modelR39])
+	writeR40MetricRow(&b, modelMarketPriorV2, report.BaselineMetrics[modelMarketPriorV2])
+	writeR40MetricRow(&b, modelR40, report.R40Metrics)
+	writeR40MetricRow(&b, modelR41, report.R41Metrics)
+	fmt.Fprintf(&b, "\n## Sparse Gate\n\n")
+	fmt.Fprintf(&b, "- active_rows: `%d`\n", report.R41AlphaActiveCount)
+	fmt.Fprintf(&b, "- preserves_r40_ev_rank: `%t`\n", report.PreservesR40EVRank)
+	fmt.Fprintf(&b, "- preserves_r40_top_k: `%t`\n", report.PreservesR40TopK)
+	fmt.Fprintf(&b, "- preserves_r40_loss_avoidance: `%t`\n", report.PreservesR40LossAvoid)
+	fmt.Fprintf(&b, "- repairs_direction_accuracy: `%t`\n", report.RepairsDirection)
+	fmt.Fprintf(&b, "- repairs_net_error_hkd: `%t`\n", report.RepairsNetError)
+	fmt.Fprintf(&b, "- beats_r39: `%t`\n", report.BeatsR39)
+	fmt.Fprintf(&b, "- beats_market_regime_prior_v2: `%t`\n\n", report.BeatsMarketRegimePrior)
+	fmt.Fprintf(&b, "### Component Activation\n\n")
+	fmt.Fprintf(&b, "| component | count |\n|---|---:|\n")
+	componentKeys := make([]string, 0, len(report.R41AlphaActiveBreakdown))
+	for key := range report.R41AlphaActiveBreakdown {
+		componentKeys = append(componentKeys, key)
+	}
+	sort.Strings(componentKeys)
+	for _, key := range componentKeys {
+		fmt.Fprintf(&b, "| %s | %d |\n", key, report.R41AlphaActiveBreakdown[key])
+	}
+	fmt.Fprintf(&b, "\n## Boundary Diagnosis\n\n%s\n", report.TopKBoundaryDiagnostics.Conclusion)
 	return b.String()
 }
 
@@ -2430,7 +2732,7 @@ func updateAggregateMeta(agg *modelAggregate, prediction modelPrediction) {
 			agg.FallbackReasons[prediction.Fallback]++
 		}
 		return
-	case modelMarket, modelMarketPriorV2, modelMarketChallenge, modelAlphaOverlay, modelBatchRank, modelBreakTail, modelCombo, modelR39, modelR31, modelR29, modelR40:
+	case modelMarket, modelMarketPriorV2, modelMarketChallenge, modelAlphaOverlay, modelBatchRank, modelBreakTail, modelCombo, modelR39, modelR31, modelR29, modelR40, modelR41:
 		if prediction.BucketLevel != "" {
 			agg.LevelCounts[prediction.BucketLevel]++
 		}
