@@ -1,0 +1,1549 @@
+{
+  "guard_version": "HKIPO_ROI_ALPHA_GUARD_EVALUATOR_V1",
+  "generated_at": "2026-05-24T05:54:31Z",
+  "base_url": "http://localhost:8080",
+  "param_pack_path": "data/hkipo/return_model_champion_param_pack.json",
+  "starting_cash_hkd": 1000000,
+  "financing_leverage": 10,
+  "min_expected_net_pct_grid": [
+    0.00005479452054794521
+  ],
+  "max_loss_probability_grid": [
+    0.24,
+    0.3,
+    0.36,
+    0.42,
+    0.44,
+    0.46,
+    0.48,
+    0.5,
+    0.52,
+    0.54,
+    0.56,
+    0.565,
+    0.57,
+    0.575,
+    0.58
+  ],
+  "max_application_hkd_grid": [
+    0
+  ],
+  "guard_rules": {
+    "min_drop_top1_roi": 0.2,
+    "min_drop_top2_roi": 0.05,
+    "min_subscribe_count": 20,
+    "max_drawdown": 0.2,
+    "min_recent_period_roi": -0.26,
+    "require_top2_pass": true,
+    "require_recent_pass": true,
+    "period": "quarter"
+  },
+  "evaluated_count": 15,
+  "eligible_count": 1,
+  "selected": {
+    "label": "min_5.479452054794521e-05_loss_0.56_maxapp_0",
+    "min_expected_net_pct": 0.00005479452054794521,
+    "max_loss_probability": 0.56,
+    "max_application_hkd": 0,
+    "roi": 0.6404470204629154,
+    "net_profit_hkd": 640447.02,
+    "final_cash_hkd": 1640447.02,
+    "subscribe_count": 102,
+    "win_count": 74,
+    "loss_count": 28,
+    "max_drawdown": 0.18321819500860206,
+    "missing_actual_allocation_count": 7,
+    "drop_top1_roi": 0.27311902000000005,
+    "drop_top2_roi": 0.05011902000000002,
+    "drop_top3_roi": -0.10455097999999999,
+    "min_period_roi": -0.25842034999999997,
+    "weakest_period": "2026Q1",
+    "weakest_period_net_profit_hkd": -258420.35,
+    "period_slices": [
+      {
+        "period": "2025Q2",
+        "trade_count": 14,
+        "roi": 0.54211185,
+        "net_profit_hkd": 542111.85,
+        "wins": 8,
+        "losses": 6
+      },
+      {
+        "period": "2025Q3",
+        "trade_count": 18,
+        "roi": 0.10024946000000001,
+        "net_profit_hkd": 100249.46,
+        "wins": 16,
+        "losses": 2
+      },
+      {
+        "period": "2025Q4",
+        "trade_count": 36,
+        "roi": 0.20024673,
+        "net_profit_hkd": 200246.73,
+        "wins": 23,
+        "losses": 13
+      },
+      {
+        "period": "2026Q1",
+        "trade_count": 20,
+        "roi": -0.25842034999999997,
+        "net_profit_hkd": -258420.35,
+        "wins": 15,
+        "losses": 5
+      },
+      {
+        "period": "2026Q2",
+        "trade_count": 14,
+        "roi": 0.05625935000000001,
+        "net_profit_hkd": 56259.35,
+        "wins": 12,
+        "losses": 2
+      }
+    ],
+    "public_subscription_multiple_buckets": [
+      {
+        "bucket": "lt50",
+        "trade_count": 10,
+        "roi": 0.18533363,
+        "net_profit_hkd": 185333.63,
+        "wins": 5,
+        "losses": 5
+      },
+      {
+        "bucket": "50_100",
+        "trade_count": 8,
+        "roi": -0.058378309999999996,
+        "net_profit_hkd": -58378.31,
+        "wins": 3,
+        "losses": 5
+      },
+      {
+        "bucket": "100_200",
+        "trade_count": 12,
+        "roi": 0.33130659,
+        "net_profit_hkd": 331306.59,
+        "wins": 9,
+        "losses": 3
+      },
+      {
+        "bucket": "200_500",
+        "trade_count": 16,
+        "roi": 0.03624803,
+        "net_profit_hkd": 36248.03,
+        "wins": 11,
+        "losses": 5
+      },
+      {
+        "bucket": "gte500",
+        "trade_count": 56,
+        "roi": 0.14593710000000001,
+        "net_profit_hkd": 145937.1,
+        "wins": 46,
+        "losses": 10
+      }
+    ],
+    "concentration_pass": true,
+    "recent_slice_guard_pass": true,
+    "guard_pass": true
+  },
+  "top_raw": [
+    {
+      "label": "min_5.479452054794521e-05_loss_0.565_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.565,
+      "max_application_hkd": 0,
+      "roi": 0.7412356957937342,
+      "net_profit_hkd": 741235.7,
+      "final_cash_hkd": 1741235.7,
+      "subscribe_count": 104,
+      "win_count": 75,
+      "loss_count": 29,
+      "max_drawdown": 0.21117466969947832,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": 0.30261569999999993,
+      "drop_top2_roi": 0.07961569999999996,
+      "drop_top3_roi": -0.07505430000000005,
+      "min_period_roi": -0.28218229,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -282182.29,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 16,
+          "roi": 0.7573763799999998,
+          "net_profit_hkd": 757376.38,
+          "wins": 10,
+          "losses": 6
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.09926850999999999,
+          "net_profit_hkd": 99268.51,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 36,
+          "roi": 0.10702348999999999,
+          "net_profit_hkd": 107023.49,
+          "wins": 23,
+          "losses": 13
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 20,
+          "roi": -0.28218229,
+          "net_profit_hkd": -282182.29,
+          "wins": 14,
+          "losses": 6
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 14,
+          "roi": 0.05974960000000001,
+          "net_profit_hkd": 59749.6,
+          "wins": 12,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 11,
+          "roi": 0.24684676,
+          "net_profit_hkd": 246846.76,
+          "wins": 6,
+          "losses": 5
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 9,
+          "roi": -0.050380720000000004,
+          "net_profit_hkd": -50380.72,
+          "wins": 3,
+          "losses": 6
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 12,
+          "roi": 0.34675634000000005,
+          "net_profit_hkd": 346756.34,
+          "wins": 9,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 14,
+          "roi": 0.051017400000000004,
+          "net_profit_hkd": 51017.4,
+          "wins": 10,
+          "losses": 4
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 58,
+          "roi": 0.14699591,
+          "net_profit_hkd": 146995.91,
+          "wins": 47,
+          "losses": 11
+        }
+      ],
+      "concentration_pass": true,
+      "recent_slice_guard_pass": false,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.57_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.57,
+      "max_application_hkd": 0,
+      "roi": 0.665215548029623,
+      "net_profit_hkd": 665215.55,
+      "final_cash_hkd": 1665215.55,
+      "subscribe_count": 105,
+      "win_count": 75,
+      "loss_count": 30,
+      "max_drawdown": 0.21117466969947832,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": 0.22659555000000003,
+      "drop_top2_roi": 0.0035955500000000467,
+      "drop_top3_roi": -0.15107444999999994,
+      "min_period_roi": -0.30418187,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -304181.87,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 16,
+          "roi": 0.7573763799999998,
+          "net_profit_hkd": 757376.38,
+          "wins": 10,
+          "losses": 6
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.09926850999999999,
+          "net_profit_hkd": 99268.51,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 38,
+          "roi": 0.050379759999999996,
+          "net_profit_hkd": 50379.76,
+          "wins": 24,
+          "losses": 14
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 19,
+          "roi": -0.30418187,
+          "net_profit_hkd": -304181.87,
+          "wins": 13,
+          "losses": 6
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 14,
+          "roi": 0.06237277,
+          "net_profit_hkd": 62372.77,
+          "wins": 12,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 11,
+          "roi": 0.22799876000000002,
+          "net_profit_hkd": 227998.76,
+          "wins": 6,
+          "losses": 5
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 9,
+          "roi": -0.050380720000000004,
+          "net_profit_hkd": -50380.72,
+          "wins": 3,
+          "losses": 6
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 13,
+          "roi": 0.35011834000000003,
+          "net_profit_hkd": 350118.34,
+          "wins": 10,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 16,
+          "roi": -0.00882929,
+          "net_profit_hkd": -8829.29,
+          "wins": 11,
+          "losses": 5
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 56,
+          "roi": 0.14630846,
+          "net_profit_hkd": 146308.46,
+          "wins": 45,
+          "losses": 11
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": false,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.56_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.56,
+      "max_application_hkd": 0,
+      "roi": 0.6404470204629154,
+      "net_profit_hkd": 640447.02,
+      "final_cash_hkd": 1640447.02,
+      "subscribe_count": 102,
+      "win_count": 74,
+      "loss_count": 28,
+      "max_drawdown": 0.18321819500860206,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": 0.27311902000000005,
+      "drop_top2_roi": 0.05011902000000002,
+      "drop_top3_roi": -0.10455097999999999,
+      "min_period_roi": -0.25842034999999997,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -258420.35,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 14,
+          "roi": 0.54211185,
+          "net_profit_hkd": 542111.85,
+          "wins": 8,
+          "losses": 6
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.10024946000000001,
+          "net_profit_hkd": 100249.46,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 36,
+          "roi": 0.20024673,
+          "net_profit_hkd": 200246.73,
+          "wins": 23,
+          "losses": 13
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 20,
+          "roi": -0.25842034999999997,
+          "net_profit_hkd": -258420.35,
+          "wins": 15,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 14,
+          "roi": 0.05625935000000001,
+          "net_profit_hkd": 56259.35,
+          "wins": 12,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 10,
+          "roi": 0.18533363,
+          "net_profit_hkd": 185333.63,
+          "wins": 5,
+          "losses": 5
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 8,
+          "roi": -0.058378309999999996,
+          "net_profit_hkd": -58378.31,
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 12,
+          "roi": 0.33130659,
+          "net_profit_hkd": 331306.59,
+          "wins": 9,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 16,
+          "roi": 0.03624803,
+          "net_profit_hkd": 36248.03,
+          "wins": 11,
+          "losses": 5
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 56,
+          "roi": 0.14593710000000001,
+          "net_profit_hkd": 145937.1,
+          "wins": 46,
+          "losses": 10
+        }
+      ],
+      "concentration_pass": true,
+      "recent_slice_guard_pass": true,
+      "guard_pass": true
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.52_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.52,
+      "max_application_hkd": 0,
+      "roi": 0.547628448422506,
+      "net_profit_hkd": 547628.45,
+      "final_cash_hkd": 1547628.45,
+      "subscribe_count": 96,
+      "win_count": 72,
+      "loss_count": 24,
+      "max_drawdown": 0.18084450722099363,
+      "missing_actual_allocation_count": 6,
+      "drop_top1_roi": 0.18030044999999995,
+      "drop_top2_roi": -0.042699550000000044,
+      "drop_top3_roi": -0.19736955000000006,
+      "min_period_roi": -0.23509978999999998,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -235099.79,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 11,
+          "roi": 0.5031246799999999,
+          "net_profit_hkd": 503124.68,
+          "wins": 7,
+          "losses": 4
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.1001548,
+          "net_profit_hkd": 100154.8,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 33,
+          "roi": 0.12715039999999997,
+          "net_profit_hkd": 127150.4,
+          "wins": 22,
+          "losses": 11
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 20,
+          "roi": -0.23509978999999998,
+          "net_profit_hkd": -235099.79,
+          "wins": 15,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 14,
+          "roi": 0.05229836,
+          "net_profit_hkd": 52298.36,
+          "wins": 12,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 8,
+          "roi": 0.14004943,
+          "net_profit_hkd": 140049.43,
+          "wins": 4,
+          "losses": 4
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 8,
+          "roi": -0.018535470000000002,
+          "net_profit_hkd": -18535.47,
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 10,
+          "roi": 0.30591952,
+          "net_profit_hkd": 305919.52,
+          "wins": 7,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 13,
+          "roi": -0.0205409,
+          "net_profit_hkd": -20540.9,
+          "wins": 9,
+          "losses": 4
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 57,
+          "roi": 0.14073586999999999,
+          "net_profit_hkd": 140735.87,
+          "wins": 49,
+          "losses": 8
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.54_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.54,
+      "max_application_hkd": 0,
+      "roi": 0.49165766578090725,
+      "net_profit_hkd": 491657.67,
+      "final_cash_hkd": 1491657.67,
+      "subscribe_count": 97,
+      "win_count": 69,
+      "loss_count": 28,
+      "max_drawdown": 0.18691577118811772,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": 0.12432966999999999,
+      "drop_top2_roi": -0.09867033000000001,
+      "drop_top3_roi": -0.25334033,
+      "min_period_roi": -0.23709992,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -237099.92,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 13,
+          "roi": 0.50958005,
+          "net_profit_hkd": 509580.05,
+          "wins": 7,
+          "losses": 6
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.1001548,
+          "net_profit_hkd": 100154.8,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 34,
+          "roi": 0.07078847999999999,
+          "net_profit_hkd": 70788.48,
+          "wins": 21,
+          "losses": 13
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 19,
+          "roi": -0.23709992,
+          "net_profit_hkd": -237099.92,
+          "wins": 14,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 13,
+          "roi": 0.04823426,
+          "net_profit_hkd": 48234.26,
+          "wins": 11,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 9,
+          "roi": 0.038230730000000004,
+          "net_profit_hkd": 38230.73,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 8,
+          "roi": -0.03101431,
+          "net_profit_hkd": -31014.31,
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 10,
+          "roi": 0.30589602000000005,
+          "net_profit_hkd": 305896.02,
+          "wins": 7,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 16,
+          "roi": 0.040424470000000004,
+          "net_profit_hkd": 40424.47,
+          "wins": 11,
+          "losses": 5
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 54,
+          "roi": 0.13812076,
+          "net_profit_hkd": 138120.76,
+          "wins": 44,
+          "losses": 10
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.46_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.46,
+      "max_application_hkd": 0,
+      "roi": 0.33662241831517614,
+      "net_profit_hkd": 336622.42,
+      "final_cash_hkd": 1336622.42,
+      "subscribe_count": 74,
+      "win_count": 58,
+      "loss_count": 16,
+      "max_drawdown": 0.1256398219384942,
+      "missing_actual_allocation_count": 5,
+      "drop_top1_roi": 0.13665992,
+      "drop_top2_roi": -0.018010080000000015,
+      "drop_top3_roi": -0.07807508000000002,
+      "min_period_roi": -0.08970228,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -89702.28,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 4,
+          "roi": 0.18280744999999998,
+          "net_profit_hkd": 182807.45,
+          "wins": 4,
+          "losses": 0
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 14,
+          "roi": 0.05517991,
+          "net_profit_hkd": 55179.91,
+          "wins": 13,
+          "losses": 1
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 27,
+          "roi": 0.14075004000000002,
+          "net_profit_hkd": 140750.04,
+          "wins": 17,
+          "losses": 10
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 17,
+          "roi": -0.08970228,
+          "net_profit_hkd": -89702.28,
+          "wins": 14,
+          "losses": 3
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 12,
+          "roi": 0.047587290000000004,
+          "net_profit_hkd": 47587.29,
+          "wins": 10,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 6,
+          "roi": 0.06124875,
+          "net_profit_hkd": 61248.75,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 3,
+          "roi": -0.09277730000000001,
+          "net_profit_hkd": -92777.3,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 5,
+          "roi": 0.20183879000000002,
+          "net_profit_hkd": 201838.79,
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 9,
+          "roi": 0.02108918,
+          "net_profit_hkd": 21089.18,
+          "wins": 7,
+          "losses": 2
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 51,
+          "roi": 0.14522299,
+          "net_profit_hkd": 145222.99,
+          "wins": 45,
+          "losses": 6
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.58_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.58,
+      "max_application_hkd": 0,
+      "roi": 0.2691628941645455,
+      "net_profit_hkd": 269162.89,
+      "final_cash_hkd": 1269162.89,
+      "subscribe_count": 99,
+      "win_count": 68,
+      "loss_count": 31,
+      "max_drawdown": 0.2245617280153433,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": -0.025045109999999985,
+      "drop_top2_roi": -0.20277843999999995,
+      "drop_top3_roi": -0.3574484399999999,
+      "min_period_roi": -0.24109851000000002,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -241098.51,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 16,
+          "roi": 0.28718153999999996,
+          "net_profit_hkd": 287181.54,
+          "wins": 9,
+          "losses": 7
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.07171717999999999,
+          "net_profit_hkd": 71717.18,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 35,
+          "roi": 0.10930588000000001,
+          "net_profit_hkd": 109305.88,
+          "wins": 21,
+          "losses": 14
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 18,
+          "roi": -0.24109851000000002,
+          "net_profit_hkd": -241098.51,
+          "wins": 13,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 12,
+          "roi": 0.04205677000000001,
+          "net_profit_hkd": 42056.77,
+          "wins": 9,
+          "losses": 3
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 12,
+          "roi": -0.0119566,
+          "net_profit_hkd": -11956.6,
+          "wins": 6,
+          "losses": 6
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 9,
+          "roi": -0.06504451,
+          "net_profit_hkd": -65044.51,
+          "wins": 3,
+          "losses": 6
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 10,
+          "roi": 0.26909315,
+          "net_profit_hkd": 269093.15,
+          "wins": 8,
+          "losses": 2
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 17,
+          "roi": -0.039688949999999994,
+          "net_profit_hkd": -39688.95,
+          "wins": 10,
+          "losses": 7
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 51,
+          "roi": 0.11675977,
+          "net_profit_hkd": 116759.77,
+          "wins": 41,
+          "losses": 10
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.575_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.575,
+      "max_application_hkd": 0,
+      "roi": 0.2691628941645455,
+      "net_profit_hkd": 269162.89,
+      "final_cash_hkd": 1269162.89,
+      "subscribe_count": 99,
+      "win_count": 68,
+      "loss_count": 31,
+      "max_drawdown": 0.2245617280153433,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": -0.025045109999999985,
+      "drop_top2_roi": -0.20277843999999995,
+      "drop_top3_roi": -0.3574484399999999,
+      "min_period_roi": -0.24109851000000002,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -241098.51,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 16,
+          "roi": 0.28718153999999996,
+          "net_profit_hkd": 287181.54,
+          "wins": 9,
+          "losses": 7
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.07171717999999999,
+          "net_profit_hkd": 71717.18,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 35,
+          "roi": 0.10930588000000001,
+          "net_profit_hkd": 109305.88,
+          "wins": 21,
+          "losses": 14
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 18,
+          "roi": -0.24109851000000002,
+          "net_profit_hkd": -241098.51,
+          "wins": 13,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 12,
+          "roi": 0.04205677000000001,
+          "net_profit_hkd": 42056.77,
+          "wins": 9,
+          "losses": 3
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 12,
+          "roi": -0.0119566,
+          "net_profit_hkd": -11956.6,
+          "wins": 6,
+          "losses": 6
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 9,
+          "roi": -0.06504451,
+          "net_profit_hkd": -65044.51,
+          "wins": 3,
+          "losses": 6
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 10,
+          "roi": 0.26909315,
+          "net_profit_hkd": 269093.15,
+          "wins": 8,
+          "losses": 2
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 17,
+          "roi": -0.039688949999999994,
+          "net_profit_hkd": -39688.95,
+          "wins": 10,
+          "losses": 7
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 51,
+          "roi": 0.11675977,
+          "net_profit_hkd": 116759.77,
+          "wins": 41,
+          "losses": 10
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.5_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.5,
+      "max_application_hkd": 0,
+      "roi": 0.18714689032037765,
+      "net_profit_hkd": 187146.89,
+      "final_cash_hkd": 1187146.89,
+      "subscribe_count": 84,
+      "win_count": 63,
+      "loss_count": 21,
+      "max_drawdown": 0.19200140241988106,
+      "missing_actual_allocation_count": 5,
+      "drop_top1_roi": -0.012815609999999986,
+      "drop_top2_roi": -0.16748560999999998,
+      "drop_top3_roi": -0.23289760999999998,
+      "min_period_roi": -0.20038825000000002,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -200388.25,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 8,
+          "roi": 0.20457064,
+          "net_profit_hkd": 204570.64,
+          "wins": 7,
+          "losses": 1
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 17,
+          "roi": 0.06732471,
+          "net_profit_hkd": 67324.71,
+          "wins": 15,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 28,
+          "roi": 0.07997184000000004,
+          "net_profit_hkd": 79971.84,
+          "wins": 18,
+          "losses": 10
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 18,
+          "roi": -0.20038825000000002,
+          "net_profit_hkd": -200388.25,
+          "wins": 13,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 13,
+          "roi": 0.03566794,
+          "net_profit_hkd": 35667.94,
+          "wins": 10,
+          "losses": 3
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 8,
+          "roi": 0.10931075,
+          "net_profit_hkd": 109310.75,
+          "wins": 4,
+          "losses": 4
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 6,
+          "roi": -0.30713397,
+          "net_profit_hkd": -307133.97,
+          "wins": 2,
+          "losses": 4
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 8,
+          "roi": 0.23603526,
+          "net_profit_hkd": 236035.26,
+          "wins": 4,
+          "losses": 4
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 10,
+          "roi": 0.020393619999999998,
+          "net_profit_hkd": 20393.62,
+          "wins": 8,
+          "losses": 2
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 52,
+          "roi": 0.12854122,
+          "net_profit_hkd": 128541.22,
+          "wins": 45,
+          "losses": 7
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.48_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.48,
+      "max_application_hkd": 0,
+      "roi": 0.18444853353125765,
+      "net_profit_hkd": 184448.53,
+      "final_cash_hkd": 1184448.53,
+      "subscribe_count": 82,
+      "win_count": 61,
+      "loss_count": 21,
+      "max_drawdown": 0.19236563725298064,
+      "missing_actual_allocation_count": 5,
+      "drop_top1_roi": -0.015513970000000002,
+      "drop_top2_roi": -0.17018397,
+      "drop_top3_roi": -0.23559597,
+      "min_period_roi": -0.20294825000000002,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -202948.25,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 8,
+          "roi": 0.20457064,
+          "net_profit_hkd": 204570.64,
+          "wins": 7,
+          "losses": 1
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 17,
+          "roi": 0.06732471,
+          "net_profit_hkd": 67324.71,
+          "wins": 15,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 27,
+          "roi": 0.07983348000000004,
+          "net_profit_hkd": 79833.48,
+          "wins": 17,
+          "losses": 10
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 17,
+          "roi": -0.20294825000000002,
+          "net_profit_hkd": -202948.25,
+          "wins": 12,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 13,
+          "roi": 0.03566794,
+          "net_profit_hkd": 35667.94,
+          "wins": 10,
+          "losses": 3
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 8,
+          "roi": 0.10931075,
+          "net_profit_hkd": 109310.75,
+          "wins": 4,
+          "losses": 4
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 5,
+          "roi": -0.30969397,
+          "net_profit_hkd": -309693.97,
+          "wins": 1,
+          "losses": 4
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 8,
+          "roi": 0.23603526,
+          "net_profit_hkd": 236035.26,
+          "wins": 4,
+          "losses": 4
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 10,
+          "roi": 0.020393619999999998,
+          "net_profit_hkd": 20393.62,
+          "wins": 8,
+          "losses": 2
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 51,
+          "roi": 0.12840286,
+          "net_profit_hkd": 128402.86,
+          "wins": 44,
+          "losses": 7
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.44_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.44,
+      "max_application_hkd": 0,
+      "roi": 0.14911168486936296,
+      "net_profit_hkd": 149111.68,
+      "final_cash_hkd": 1149111.68,
+      "subscribe_count": 65,
+      "win_count": 51,
+      "loss_count": 14,
+      "max_drawdown": 0.139573931227038,
+      "missing_actual_allocation_count": 4,
+      "drop_top1_roi": -0.005558320000000007,
+      "drop_top2_roi": -0.06562332000000001,
+      "drop_top3_roi": -0.07866698000000001,
+      "min_period_roi": -0.06860116999999998,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -68601.17,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 3,
+          "roi": 0.15780413999999998,
+          "net_profit_hkd": 157804.14,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 14,
+          "roi": 0.05199357,
+          "net_profit_hkd": 51993.57,
+          "wins": 13,
+          "losses": 1
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 20,
+          "roi": -0.020521920000000006,
+          "net_profit_hkd": -20521.92,
+          "wins": 14,
+          "losses": 6
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 17,
+          "roi": -0.06860116999999998,
+          "net_profit_hkd": -68601.17,
+          "wins": 12,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 11,
+          "roi": 0.028437050000000002,
+          "net_profit_hkd": 28437.05,
+          "wins": 9,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 4,
+          "roi": 0.12021255,
+          "net_profit_hkd": 120212.55,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 3,
+          "roi": -0.10525506,
+          "net_profit_hkd": -105255.06,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 5,
+          "roi": 0.0018486700000000002,
+          "net_profit_hkd": 1848.67,
+          "wins": 1,
+          "losses": 4
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 7,
+          "roi": 0.01447131,
+          "net_profit_hkd": 14471.31,
+          "wins": 6,
+          "losses": 1
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 46,
+          "roi": 0.1178342,
+          "net_profit_hkd": 117834.2,
+          "wins": 41,
+          "losses": 5
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    },
+    {
+      "label": "min_5.479452054794521e-05_loss_0.42_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.42,
+      "max_application_hkd": 0,
+      "roi": 0.14554588860561327,
+      "net_profit_hkd": 145545.89,
+      "final_cash_hkd": 1145545.89,
+      "subscribe_count": 60,
+      "win_count": 47,
+      "loss_count": 13,
+      "max_drawdown": 0.13979462342770432,
+      "missing_actual_allocation_count": 3,
+      "drop_top1_roi": -0.009124109999999986,
+      "drop_top2_roi": -0.06918910999999998,
+      "drop_top3_roi": -0.08223276999999998,
+      "min_period_roi": -0.06868391999999997,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -68683.92,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 1,
+          "roi": 0.15467,
+          "net_profit_hkd": 154670,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 14,
+          "roi": 0.05199357,
+          "net_profit_hkd": 51993.57,
+          "wins": 13,
+          "losses": 1
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 19,
+          "roi": -0.02027022000000001,
+          "net_profit_hkd": -20270.22,
+          "wins": 14,
+          "losses": 5
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 16,
+          "roi": -0.06868391999999997,
+          "net_profit_hkd": -68683.92,
+          "wins": 11,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 10,
+          "roi": 0.027836460000000007,
+          "net_profit_hkd": 27836.46,
+          "wins": 8,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 4,
+          "roi": 0.12021255,
+          "net_profit_hkd": 120212.55,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 3,
+          "roi": -0.10525506,
+          "net_profit_hkd": -105255.06,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 4,
+          "roi": 0.00210037,
+          "net_profit_hkd": 2100.37,
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 6,
+          "roi": 0.014400129999999999,
+          "net_profit_hkd": 14400.13,
+          "wins": 5,
+          "losses": 1
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 43,
+          "roi": 0.11408789999999999,
+          "net_profit_hkd": 114087.9,
+          "wins": 38,
+          "losses": 5
+        }
+      ],
+      "concentration_pass": false,
+      "recent_slice_guard_pass": true,
+      "guard_pass": false
+    }
+  ],
+  "top_guarded": [
+    {
+      "label": "min_5.479452054794521e-05_loss_0.56_maxapp_0",
+      "min_expected_net_pct": 0.00005479452054794521,
+      "max_loss_probability": 0.56,
+      "max_application_hkd": 0,
+      "roi": 0.6404470204629154,
+      "net_profit_hkd": 640447.02,
+      "final_cash_hkd": 1640447.02,
+      "subscribe_count": 102,
+      "win_count": 74,
+      "loss_count": 28,
+      "max_drawdown": 0.18321819500860206,
+      "missing_actual_allocation_count": 7,
+      "drop_top1_roi": 0.27311902000000005,
+      "drop_top2_roi": 0.05011902000000002,
+      "drop_top3_roi": -0.10455097999999999,
+      "min_period_roi": -0.25842034999999997,
+      "weakest_period": "2026Q1",
+      "weakest_period_net_profit_hkd": -258420.35,
+      "period_slices": [
+        {
+          "period": "2025Q2",
+          "trade_count": 14,
+          "roi": 0.54211185,
+          "net_profit_hkd": 542111.85,
+          "wins": 8,
+          "losses": 6
+        },
+        {
+          "period": "2025Q3",
+          "trade_count": 18,
+          "roi": 0.10024946000000001,
+          "net_profit_hkd": 100249.46,
+          "wins": 16,
+          "losses": 2
+        },
+        {
+          "period": "2025Q4",
+          "trade_count": 36,
+          "roi": 0.20024673,
+          "net_profit_hkd": 200246.73,
+          "wins": 23,
+          "losses": 13
+        },
+        {
+          "period": "2026Q1",
+          "trade_count": 20,
+          "roi": -0.25842034999999997,
+          "net_profit_hkd": -258420.35,
+          "wins": 15,
+          "losses": 5
+        },
+        {
+          "period": "2026Q2",
+          "trade_count": 14,
+          "roi": 0.05625935000000001,
+          "net_profit_hkd": 56259.35,
+          "wins": 12,
+          "losses": 2
+        }
+      ],
+      "public_subscription_multiple_buckets": [
+        {
+          "bucket": "lt50",
+          "trade_count": 10,
+          "roi": 0.18533363,
+          "net_profit_hkd": 185333.63,
+          "wins": 5,
+          "losses": 5
+        },
+        {
+          "bucket": "50_100",
+          "trade_count": 8,
+          "roi": -0.058378309999999996,
+          "net_profit_hkd": -58378.31,
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "bucket": "100_200",
+          "trade_count": 12,
+          "roi": 0.33130659,
+          "net_profit_hkd": 331306.59,
+          "wins": 9,
+          "losses": 3
+        },
+        {
+          "bucket": "200_500",
+          "trade_count": 16,
+          "roi": 0.03624803,
+          "net_profit_hkd": 36248.03,
+          "wins": 11,
+          "losses": 5
+        },
+        {
+          "bucket": "gte500",
+          "trade_count": 56,
+          "roi": 0.14593710000000001,
+          "net_profit_hkd": 145937.1,
+          "wins": 46,
+          "losses": 10
+        }
+      ],
+      "concentration_pass": true,
+      "recent_slice_guard_pass": true,
+      "guard_pass": true
+    }
+  ],
+  "recommended_ci_command": "go run ./tools/hkipo/evaluate_roi_guard --email \"$HKIPO_GUARD_EMAIL\" --password \"$HKIPO_GUARD_PASSWORD\"",
+  "recommended_next_action": "promote_selected_threshold_if_it_improves_current_champion",
+  "recent_slice_guard_enabled": true,
+  "concentration_guard_enabled": true
+}

@@ -29,6 +29,7 @@
   "nav.agents": "Agents",
   "nav.backtesting": "Backtesting",
   "nav.hkipoResearch": "HK IPO",
+  "nav.hkipoModels": "HK IPO Models",
   "nav.hkipoLive": "HK IPO Live",
   "nav.settings": "Settings",
   "topbar.apiConfigured": "API config",

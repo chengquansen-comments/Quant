@@ -533,7 +533,7 @@ func attachLadderEvaluations(intent *SubscriptionIntent, candidate CandidateSnap
 }
 
 func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, config ModelConfig, selectedLots int, selectedByPlan, selectedByOptimizer bool) []LadderEvaluation {
-	lots := optimizerLotOptions(candidate, cashBudgetHKD, config)
+	lots := ladderEvaluationLotOptions(candidate, cashBudgetHKD, config)
 	if len(lots) == 0 {
 		return nil
 	}
@@ -619,6 +619,32 @@ func buildLadderEvaluations(candidate CandidateSnapshot, cashBudgetHKD float64, 
 		previousNet = breakdown.ExpectedNetHKD
 	}
 	return evaluations
+}
+
+func ladderEvaluationLotOptions(candidate CandidateSnapshot, cashBudget float64, config ModelConfig) []int {
+	minLots := config.MinApplicationLots
+	if minLots <= 0 {
+		minLots = DefaultParams().Config.MinApplicationLots
+	}
+	topHeadLots := topHeadLotsCapForCandidate(candidate)
+	if len(candidate.ApplicationLotTiers) > 0 {
+		normalized := NormalizeApplicationLotTiersWithSource(candidate.ApplicationLotTiers, candidate.ApplicationLotTiersSource)
+		out := make([]int, 0, len(normalized))
+		for _, lots := range normalized {
+			if lots < minLots {
+				continue
+			}
+			if topHeadLots > 0 && lots > topHeadLots {
+				continue
+			}
+			out = append(out, lots)
+		}
+		return out
+	}
+	if topHeadLots >= minLots {
+		return generatedLotTiers(topHeadLots, minLots)
+	}
+	return optimizerLotOptions(candidate, cashBudget, config)
 }
 
 func scoreCandidate(candidate CandidateSnapshot, availableCashHKD float64, config ModelConfig) scoreBreakdown {
@@ -764,7 +790,7 @@ func scoreCandidateExecution(candidate CandidateSnapshot, cashReserveHKD float64
 
 func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmount float64, config ModelConfig, executionMode string, returnScore, expectedReturnPct, lossProbability, demand, quality, market float64) scoreBreakdown {
 	lotAmount := boardLotAmount(candidate)
-	allocation := EstimateAllocation(allocationInputFromCandidate(candidate, applicationAmount))
+	allocation := EstimateAllocation(allocationInputFromCandidateWithConfig(candidate, applicationAmount, config))
 	allocationRate := allocation.ExpectedAllocationRate
 	expectedAllocation := allocation.ExpectedAllocatedAmountHKD
 	financingCostPct := estimatedFinancingCostPct(candidate, config)
@@ -1054,8 +1080,8 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 			"return_prior_sample_count":               candidate.RecentIPOCount30D,
 			"return_prior_fallback_level":             returnPriorFallbackLevel(candidate),
 			"return_prior_loss_rate":                  candidate.RecentIPOBreakRate,
-			"return_alpha_enabled":                    false,
-			"return_alpha_reason":                     "alpha_disabled_no_business_lift",
+			"return_alpha_enabled":                    returnModuleEnabled(config, "ridge_residual_alpha"),
+			"return_alpha_reason":                     returnAlphaReason(config),
 			"return_batch_rank_enabled":               false,
 			"return_batch_rank_reason":                "batch_rank_disabled_no_topk_lift",
 			"return_break_tail_enabled":               false,
@@ -1151,6 +1177,14 @@ func marketRegimeAlphaProductionPrediction(candidate CandidateSnapshot, config M
 	prior, ok := marketRegimePriorV2ProductionPrediction(candidate, fallback)
 	if !ok {
 		return fallback
+	}
+	if hasRidge && returnModuleEnabled(config, "ridge_residual_alpha") && config.ReturnAlphaWeight > 0 {
+		clip := config.ReturnAlphaClip
+		if clip <= 0 {
+			clip = 0.20
+		}
+		alphaAdjustment := quant.ClipFloat64((ridgePrediction-prior)*config.ReturnAlphaWeight, -clip, clip)
+		return quant.ClipFloat64(prior+alphaAdjustment, -1.5, 2.5)
 	}
 	return prior
 }
@@ -1292,6 +1326,22 @@ func returnDisabledModules(config ModelConfig) []string {
 		return []string{"alpha_overlay", "batch_rank", "break_tail"}
 	}
 	return nil
+}
+
+func returnModuleEnabled(config ModelConfig, module string) bool {
+	for _, enabled := range config.ReturnEnabledModules {
+		if enabled == module {
+			return true
+		}
+	}
+	return false
+}
+
+func returnAlphaReason(config ModelConfig) string {
+	if returnModuleEnabled(config, "ridge_residual_alpha") {
+		return "ridge_residual_alpha_enabled_from_backtest_guard"
+	}
+	return "alpha_disabled_no_business_lift"
 }
 
 func returnPriorModel(config ModelConfig) string {

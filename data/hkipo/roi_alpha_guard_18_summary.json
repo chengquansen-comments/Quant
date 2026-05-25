@@ -1,0 +1,145 @@
+{
+  "model": "gene:18",
+  "guard_version": "HKIPO_ROI_ALPHA_GUARD_V0_3",
+  "starting_cash_hkd": 1000000,
+  "model_note": "threshold_optimized_low_mid_allocation_alpha",
+  "search_space": {
+    "min_expected_net_pct": [
+      0.0005,
+      0.00075,
+      0.001,
+      0.00125,
+      0.0015,
+      0.00175,
+      0.002,
+      0.0025,
+      0.003,
+      0.004
+    ],
+    "max_loss_probability": [
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.25,
+      0.26,
+      0.28,
+      0.3
+    ],
+    "max_application_hkd": [
+      0
+    ]
+  },
+  "selection_guard": {
+    "min_drop_top1_roi": 0.4,
+    "min_subscribe_count": 20,
+    "max_drawdown": 0.12
+  },
+  "selected_config": {
+    "model_kind": "ridge_v1",
+    "min_expected_net_pct": 0.0005,
+    "max_loss_probability": 0.24,
+    "default_days_locked": 1
+  },
+  "baseline_roi": 1.0271107412809162,
+  "baseline_net_profit_hkd": 1027110.74,
+  "subscribe_count": 54,
+  "win_count": 48,
+  "loss_count": 6,
+  "max_drawdown": 0.05726948905068248,
+  "missing_actual_allocation_count": 4,
+  "guard_pass": true,
+  "guard_reason": "#18 is the best ROI candidate in the searched threshold grid while passing the top-1 concentration guard, minimum trade-count guard, and drawdown guard. It also narrowly passes the stricter top-2 40% ROI concentration check.",
+  "concentration_guard": {
+    "drop_top1_roi": 0.659783,
+    "drop_top2_roi": 0.404861,
+    "drop_top3_roi": 0.250191,
+    "drop_top4_roi": 0.163386,
+    "drop_top5_roi": 0.091068
+  },
+  "time_slices": [
+    {
+      "period": "2025Q2",
+      "trade_count": 5,
+      "roi": 0.522438,
+      "net_profit_hkd": 522438.1,
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "period": "2025Q3",
+      "trade_count": 12,
+      "roi": 0.068629,
+      "net_profit_hkd": 68628.62,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "period": "2025Q4",
+      "trade_count": 16,
+      "roi": 0.380363,
+      "net_profit_hkd": 380362.87,
+      "wins": 16,
+      "losses": 0
+    },
+    {
+      "period": "2026Q1",
+      "trade_count": 13,
+      "roi": -0.002967,
+      "net_profit_hkd": -2967.5,
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "period": "2026Q2",
+      "trade_count": 8,
+      "roi": 0.058649,
+      "net_profit_hkd": 58648.67,
+      "wins": 8,
+      "losses": 0
+    }
+  ],
+  "public_subscription_multiple_buckets": [
+    {
+      "bucket": "lt50",
+      "trade_count": 2,
+      "roi": 0.241475,
+      "net_profit_hkd": 241475,
+      "wins": 2,
+      "losses": 0
+    },
+    {
+      "bucket": "50_100",
+      "trade_count": 2,
+      "roi": 0.252988,
+      "net_profit_hkd": 252988,
+      "wins": 1,
+      "losses": 1
+    },
+    {
+      "bucket": "100_200",
+      "trade_count": 4,
+      "roi": 0.258196,
+      "net_profit_hkd": 258195.82,
+      "wins": 3,
+      "losses": 1
+    },
+    {
+      "bucket": "200_500",
+      "trade_count": 9,
+      "roi": 0.13179,
+      "net_profit_hkd": 131789.79,
+      "wins": 9,
+      "losses": 0
+    },
+    {
+      "bucket": "gte500",
+      "trade_count": 37,
+      "roi": 0.142662,
+      "net_profit_hkd": 142662.15,
+      "wins": 33,
+      "losses": 4
+    }
+  ],
+  "recommendation": "Use #18 as the current threshold-optimized high-alpha champion. The remaining weakness is a slightly negative 2026Q1 slice; the next model should add a time-slice deterioration guard without sacrificing the top-2 concentration pass."
+}

@@ -1,11 +1,14 @@
 package api
 
 import (
+	"context"
+	"crypto/md5"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -22,6 +25,16 @@ import (
 type HKIPOResearchHandler struct {
 	db *store.DB
 }
+
+const (
+	hkipoRetiredModelCutoffID uint = 16
+
+	hkipoModelTypeAllocation = "allocation"
+	hkipoModelTypeReturn     = "return"
+	hkipoModelTypeDecision   = "decision"
+)
+
+var hkipoModelTypes = []string{hkipoModelTypeAllocation, hkipoModelTypeReturn, hkipoModelTypeDecision}
 
 type hkipoEventPayload struct {
 	DecisionMS           int64                   `json:"decision_ms"`
@@ -45,6 +58,9 @@ type hkipoBacktestRequest struct {
 	FromMS            int64           `json:"from_ms,omitempty"`
 	ToMS              int64           `json:"to_ms,omitempty"`
 	ModelID           string          `json:"model_id,omitempty"`
+	AllocationModelID string          `json:"allocation_model_id,omitempty"`
+	ReturnModelID     string          `json:"return_model_id,omitempty"`
+	DecisionModelID   string          `json:"decision_model_id,omitempty"`
 	FinancingLeverage float64         `json:"financing_leverage,omitempty"`
 	ParamPack         json.RawMessage `json:"param_pack,omitempty"`
 }
@@ -57,7 +73,9 @@ type hkipoCalibrateRequest struct {
 }
 
 type hkipoCalibrationResponse struct {
-	ChampionID uint                       `json:"champion_id"`
+	ModelID    uint                       `json:"model_id,omitempty"`
+	ModelRole  string                     `json:"model_role,omitempty"`
+	ChampionID uint                       `json:"champion_id,omitempty"`
 	ParamPack  hkipo.CalibrationParamPack `json:"param_pack"`
 	Report     hkipo.CalibrationReport    `json:"report"`
 }
@@ -138,13 +156,26 @@ type hkipoPredictionView struct {
 
 type hkipoModelView struct {
 	ID          string                   `json:"id"`
+	DisplayID   string                   `json:"display_id,omitempty"`
 	Name        string                   `json:"name"`
+	ModelType   string                   `json:"model_type"`
 	Role        string                   `json:"role"`
 	IsDefault   bool                     `json:"is_default"`
 	IsChampion  bool                     `json:"is_champion"`
 	CreatedAt   *time.Time               `json:"created_at,omitempty"`
 	ActivatedAt *time.Time               `json:"activated_at,omitempty"`
 	Report      *hkipo.CalibrationReport `json:"report,omitempty"`
+}
+
+type hkipoModelBundleView struct {
+	AllocationModelID string           `json:"allocation_model_id"`
+	ReturnModelID     string           `json:"return_model_id"`
+	DecisionModelID   string           `json:"decision_model_id"`
+	Allocation        hkipoModelView   `json:"allocation"`
+	Return            hkipoModelView   `json:"return"`
+	Decision          hkipoModelView   `json:"decision"`
+	ParamPack         hkipo.Params     `json:"param_pack"`
+	Components        []hkipoModelView `json:"components"`
 }
 
 type hkipoDatasetSummary struct {
@@ -252,12 +283,18 @@ type hkipoLiveCandidateView struct {
 }
 
 type hkipoLiveComparisonPlanView struct {
-	ID      string                   `json:"id"`
-	Name    string                   `json:"name"`
-	Kind    string                   `json:"kind"`
-	ModelID string                   `json:"model_id,omitempty"`
-	Summary hkipoLivePlanSummaryView `json:"summary"`
-	Legs    []hkipoLivePlanLegView   `json:"legs"`
+	ID              string                   `json:"id"`
+	Name            string                   `json:"name"`
+	Kind            string                   `json:"kind"`
+	ModelID         string                   `json:"model_id,omitempty"`
+	AllocationModel string                   `json:"allocation_model_id,omitempty"`
+	ReturnModel     string                   `json:"return_model_id,omitempty"`
+	DecisionModel   string                   `json:"decision_model_id,omitempty"`
+	ModelBundle     *hkipoModelBundleView    `json:"model_bundle,omitempty"`
+	Role            string                   `json:"role,omitempty"`
+	IsChampion      bool                     `json:"is_champion,omitempty"`
+	Summary         hkipoLivePlanSummaryView `json:"summary"`
+	Legs            []hkipoLivePlanLegView   `json:"legs"`
 }
 
 type hkipoLivePlanSummaryView struct {
@@ -294,6 +331,20 @@ type hkipoLivePlanLegView struct {
 	GuaranteedOneLotSource            string                          `json:"guaranteed_one_lot_source,omitempty"`
 	GuaranteedOneLotReason            string                          `json:"guaranteed_one_lot_reason,omitempty"`
 	LotsToGuaranteedOneLot            int                             `json:"lots_to_guaranteed_one_lot,omitempty"`
+	ATailBHeadSignal                  string                          `json:"a_tail_b_head_signal,omitempty"`
+	ATailBHeadProbability             float64                         `json:"a_tail_b_head_probability,omitempty"`
+	ATailBHeadPredictedLotsRatio      float64                         `json:"a_tail_b_head_predicted_lots_ratio,omitempty"`
+	ATailBHeadDecisionMinProbability  float64                         `json:"a_tail_b_head_decision_min_probability,omitempty"`
+	ATailBHeadDecisionMaxProbability  float64                         `json:"a_tail_b_head_decision_max_probability,omitempty"`
+	ATailBHeadDecisionLotsRatioGate   float64                         `json:"a_tail_b_head_decision_lots_ratio_gate,omitempty"`
+	ATailBHeadReason                  string                          `json:"a_tail_b_head_reason,omitempty"`
+	Week1ContinuationSignal           string                          `json:"week1_continuation_signal,omitempty"`
+	Week1ContinuationProbability      float64                         `json:"week1_continuation_probability,omitempty"`
+	Week1ContinuationDeltaPct         float64                         `json:"week1_continuation_delta_pct,omitempty"`
+	Week1ContinuationReturnPct        float64                         `json:"week1_continuation_return_pct,omitempty"`
+	Week1ContinuationConfidence       string                          `json:"week1_continuation_confidence,omitempty"`
+	Week1ContinuationModelVersion     string                          `json:"week1_continuation_model_version,omitempty"`
+	Week1ContinuationReason           string                          `json:"week1_continuation_reason,omitempty"`
 	BaseAllocationRate                float64                         `json:"base_allocation_rate,omitempty"`
 	OneLotAnchoredRate                float64                         `json:"one_lot_anchored_rate,omitempty"`
 	FinalAllocationRate               float64                         `json:"final_allocation_rate,omitempty"`
@@ -465,34 +516,99 @@ func (h *HKIPOResearchHandler) ListModels(c *gin.Context) {
 	models := []hkipoModelView{{
 		ID:        "baseline",
 		Name:      "Baseline",
+		ModelType: hkipoModelTypeDecision,
 		Role:      "builtin",
 		IsDefault: true,
 	}}
+	if err := h.ensureHKIPOModelComponents(c.Request.Context()); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("ensure hk ipo model components: %v", err)})
+		return
+	}
 
 	var genes []store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
 		Where("strategy_id = ?", hkipo.StrategyID).
-		Order("CASE WHEN activated_at IS NULL THEN 1 ELSE 0 END, activated_at DESC, id DESC").
+		Where("(id > ? OR role IN ?)", hkipoRetiredModelCutoffID, []string{store.GeneRoleChampion, store.GeneRoleChallenger}).
+		Order("CASE WHEN role = 'champion' THEN 0 WHEN role = 'challenger' THEN 1 ELSE 2 END, activated_at DESC, id DESC").
 		Limit(50).
 		Find(&genes).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load hk ipo models: %v", err)})
 		return
 	}
-	for _, gene := range genes {
-		report := decodeCalibrationReport(gene.WindowScores)
-		createdAt := gene.CreatedAt
-		models = append(models, hkipoModelView{
-			ID:          fmt.Sprintf("gene:%d", gene.ID),
-			Name:        modelName(gene),
-			Role:        gene.Role,
-			IsChampion:  gene.Role == store.GeneRoleChampion,
-			CreatedAt:   &createdAt,
-			ActivatedAt: gene.ActivatedAt,
-			Report:      report,
-		})
-	}
+	models = append(models, h.buildHKIPOModelViews(c.Request.Context(), genes)...)
 
 	c.JSON(http.StatusOK, gin.H{"models": models})
+}
+
+func (h *HKIPOResearchHandler) ListModelComponents(c *gin.Context) {
+	if err := h.ensureHKIPOModelComponents(c.Request.Context()); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("ensure hk ipo model components: %v", err)})
+		return
+	}
+	components, err := h.loadHKIPOModelComponents(c)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"components": components,
+		"bundle":     h.buildHKIPOModelBundleView(c.Request.Context(), bundle),
+	})
+}
+
+func (h *HKIPOResearchHandler) ModelBundle(c *gin.Context) {
+	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
+		AllocationModelID: c.Query("allocation_model_id"),
+		ReturnModelID:     c.Query("return_model_id"),
+		DecisionModelID:   c.Query("decision_model_id"),
+		LegacyModelID:     c.Query("model_id"),
+	})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, h.buildHKIPOModelBundleView(c.Request.Context(), bundle))
+}
+
+func (h *HKIPOResearchHandler) PromoteModelComponent(c *gin.Context) {
+	modelID := strings.TrimSpace(c.Param("id"))
+	if modelID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "model component id is required"})
+		return
+	}
+	id, err := parseHKIPOGeneModelID(modelID)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	if err := h.promoteHKIPOModelComponent(c.Request.Context(), id); err != nil {
+		status := http.StatusInternalServerError
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			status = http.StatusNotFound
+		}
+		c.JSON(status, gin.H{"error": err.Error()})
+		return
+	}
+	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{})
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	var promoted store.GeneRecord
+	if err := h.db.WithContext(c.Request.Context()).Where("id = ? AND strategy_id = ?", id, hkipo.StrategyID).First(&promoted).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load promoted component: %v", err)})
+		return
+	}
+	componentView := h.buildHKIPOModelViews(c.Request.Context(), []store.GeneRecord{promoted})[0]
+	c.JSON(http.StatusOK, gin.H{
+		"component": componentView,
+		"bundle":    h.buildHKIPOModelBundleView(c.Request.Context(), bundle),
+	})
 }
 
 func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
@@ -515,12 +631,17 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		}
 		params = decoded
 	} else {
-		decoded, err := h.resolveModelParams(c, req.ModelID)
+		bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
+			AllocationModelID: req.AllocationModelID,
+			ReturnModelID:     req.ReturnModelID,
+			DecisionModelID:   req.DecisionModelID,
+			LegacyModelID:     req.ModelID,
+		})
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 			return
 		}
-		params = decoded
+		params = bundle.Params
 	}
 	if req.FinancingLeverage > 0 {
 		params.Config.FinancingLeverage = req.FinancingLeverage
@@ -588,10 +709,21 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load sponsor performance samples: %v", err)})
 		return
 	}
+	ladderResults, _, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load allocation ladder results: %v", err)})
+		return
+	}
+	aTailHistory := hkipo.BuildATailAdvantageObservations(ladderResults)
+	if err := h.ensureHKIPOModelComponents(c.Request.Context()); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("ensure hk ipo model components: %v", err)})
+		return
+	}
 
 	var genes []store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
 		Where("strategy_id = ?", hkipo.StrategyID).
+		Where("role IN ?", []string{store.GeneRoleChampion, store.GeneRoleChallenger}).
 		Order("CASE WHEN role = 'champion' THEN 0 ELSE 1 END, activated_at DESC, id DESC").
 		Limit(10).
 		Find(&genes).Error; err != nil {
@@ -599,7 +731,17 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 		return
 	}
 
-	batches := h.buildLiveComparisonBatches(rows, genes, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, publicMultipleOverrides)
+	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
+		AllocationModelID: c.Query("allocation_model_id"),
+		ReturnModelID:     c.Query("return_model_id"),
+		DecisionModelID:   c.Query("decision_model_id"),
+		LegacyModelID:     c.Query("model_id"),
+	})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	batches := h.buildLiveComparisonBatches(rows, genes, *bundle, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, publicMultipleOverrides, aTailHistory)
 	candidateViews := make([]hkipoLiveCandidateView, 0, len(rows))
 	for _, batch := range batches {
 		candidateViews = append(candidateViews, batch.Candidates...)
@@ -669,35 +811,39 @@ func (h *HKIPOResearchHandler) Calibrate(c *gin.Context) {
 
 	var record store.GeneRecord
 	err = h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
-		now := time.Now().UTC()
+		record = store.GeneRecord{
+			StrategyID:   hkipo.StrategyID,
+			ModelType:    hkipoModelTypeReturn,
+			Role:         store.GeneRoleChallenger,
+			ParamPack:    paramPack,
+			ScoreTotal:   result.Report.TestDirectionRate - result.Report.TestRMSE,
+			MaxDrawdown:  0,
+			WindowScores: reportBytes,
+		}
+		if err := tx.Create(&record).Error; err != nil {
+			return err
+		}
 		if err := tx.Model(&store.GeneRecord{}).
-			Where("strategy_id = ? AND role = ?", hkipo.StrategyID, store.GeneRoleChampion).
+			Where("strategy_id = ? AND id <= ? AND id <> ?", hkipo.StrategyID, hkipoRetiredModelCutoffID, record.ID).
+			Where("role <> ?", store.GeneRoleChampion).
 			Updates(map[string]any{
 				"role":         store.GeneRoleRetired,
 				"activated_at": nil,
 			}).Error; err != nil {
 			return err
 		}
-		record = store.GeneRecord{
-			StrategyID:   hkipo.StrategyID,
-			Role:         store.GeneRoleChampion,
-			ParamPack:    paramPack,
-			ScoreTotal:   result.Report.TestDirectionRate - result.Report.TestRMSE,
-			MaxDrawdown:  0,
-			WindowScores: reportBytes,
-			ActivatedAt:  &now,
-		}
-		return tx.Create(&record).Error
+		return ensureHKIPOModelComponentsTx(tx)
 	})
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("persist calibrated champion: %v", err)})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("persist calibrated challenger: %v", err)})
 		return
 	}
 
 	c.JSON(http.StatusOK, hkipoCalibrationResponse{
-		ChampionID: record.ID,
-		ParamPack:  result.Params,
-		Report:     result.Report,
+		ModelID:   record.ID,
+		ModelRole: record.Role,
+		ParamPack: result.Params,
+		Report:    result.Report,
 	})
 }
 
@@ -708,6 +854,8 @@ func (h *HKIPOResearchHandler) Calibration(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, hkipoCalibrationResponse{
+		ModelID:    record.ID,
+		ModelRole:  record.Role,
 		ChampionID: record.ID,
 		ParamPack:  hkipo.CalibrationParamPack{Config: params.Config},
 		Report:     report,
@@ -782,11 +930,17 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 	}
 
 	items := make([]hkipoPredictionView, 0, len(rows))
-	params, err := h.resolveModelParams(c, c.Query("model_id"))
+	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
+		AllocationModelID: c.Query("allocation_model_id"),
+		ReturnModelID:     c.Query("return_model_id"),
+		DecisionModelID:   c.Query("decision_model_id"),
+		LegacyModelID:     c.Query("model_id"),
+	})
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
+	params := bundle.Params
 	if leverage, err := optionalFloat64Query(c, "financing_leverage"); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -943,7 +1097,24 @@ func (h *HKIPOResearchHandler) loadResultRows(c *gin.Context, defaultLimit int) 
 }
 
 func (h *HKIPOResearchHandler) loadResultRowsWithRange(c *gin.Context, fromMS, toMS int64, limit int) ([]store.HKIPOEvent, error) {
-	query := h.db.WithContext(c.Request.Context()).
+	rows, err := h.loadResultRowsWithRangeContext(c.Request.Context(), fromMS, toMS, limit)
+	if err != nil {
+		return nil, err
+	}
+	if stockCode := strings.TrimSpace(c.Query("stock_code")); stockCode != "" {
+		filtered := make([]store.HKIPOEvent, 0, len(rows))
+		for _, row := range rows {
+			if row.StockCode == stockCode {
+				filtered = append(filtered, row)
+			}
+		}
+		return filtered, nil
+	}
+	return rows, nil
+}
+
+func (h *HKIPOResearchHandler) loadResultRowsWithRangeContext(ctx context.Context, fromMS, toMS int64, limit int) ([]store.HKIPOEvent, error) {
+	query := h.db.WithContext(ctx).
 		Model(&store.HKIPOEvent{}).
 		Where("listing_ms > 0").
 		Where("(actual_exit_return_pct <> 0 OR actual_week1_return_pct <> 0 OR actual_allocation_rate <> 0 OR actual_cost_pct <> 0)")
@@ -952,9 +1123,6 @@ func (h *HKIPOResearchHandler) loadResultRowsWithRange(c *gin.Context, fromMS, t
 	}
 	if toMS > 0 {
 		query = query.Where("decision_ms <= ?", toMS)
-	}
-	if stockCode := strings.TrimSpace(c.Query("stock_code")); stockCode != "" {
-		query = query.Where("stock_code = ?", stockCode)
 	}
 
 	var rows []store.HKIPOEvent
@@ -1025,8 +1193,8 @@ func loadAllocationLadderResultsFromFile(path string) ([]hkipo.AllocationLadderR
 	return results, report, nil
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64) []hkipoLiveComparisonBatchView {
-	displayParams := liveComparisonBaselineParams(genes)
+func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64, aTailHistory []hkipo.ATailAdvantageObservation) []hkipoLiveComparisonBatchView {
+	displayParams := bundle.Params
 	rowsByDecision := make(map[int64][]store.HKIPOEvent)
 	decisionOrder := make([]int64, 0)
 	for _, row := range rows {
@@ -1068,24 +1236,24 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 			ListingFromMS: listingFromMS,
 			ListingToMS:   listingToMS,
 			Candidates:    candidateViews,
-			Plans:         h.buildLiveComparisonPlans(candidates, genes, startingCashHKD, financingLeverage),
+			Plans:         h.buildLiveComparisonPlans(candidates, genes, bundle, startingCashHKD, financingLeverage, aTailHistory),
 		})
 	}
 	return batches
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.CandidateSnapshot, genes []store.GeneRecord, startingCashHKD, financingLeverage float64) []hkipoLiveComparisonPlanView {
+func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.CandidateSnapshot, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, aTailHistory []hkipo.ATailAdvantageObservation) []hkipoLiveComparisonPlanView {
 	if len(candidates) == 0 {
 		return nil
 	}
-	baselineParams := liveComparisonBaselineParams(genes)
+	baselineParams := bundle.Params
 	baselineParams.Config.FinancingLeverage = financingLeverage
 	baselineParams.Config.ApplicationPolicy = hkipo.ApplicationPolicyAll
 	baselineParams.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	baselineParams.Config.MaxLossProbability = 1
 	baselineParams.Config.MinExpectedNetPct = -1
 	plans := []hkipoLiveComparisonPlanView{
-		h.buildLiveComparisonPlan("baseline_equal", "Baseline 平分全申购", "baseline", "", candidates, startingCashHKD, baselineParams),
+		h.buildLiveComparisonPlan("baseline_equal", "Baseline 平分全申购", "baseline", "", candidates, startingCashHKD, baselineParams, aTailHistory),
 	}
 	for _, candidate := range candidates {
 		plans = append(plans, h.buildLiveComparisonPlan(
@@ -1096,17 +1264,47 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 			[]hkipo.CandidateSnapshot{candidate},
 			startingCashHKD,
 			baselineParams,
+			aTailHistory,
 		))
 	}
+	modelParams := bundle.Params
+	modelParams.Config.FinancingLeverage = financingLeverage
+	modelParams.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+	bundleView := bundle.view()
+	bundleIsChampion := hkipoModelBundleIsChampion(bundle)
+	bundlePlanName := "当前模型组合"
+	if bundleIsChampion {
+		bundlePlanName = "当前 Champion 组合"
+	}
+	plan := h.buildLiveComparisonPlan("champion_bundle", bundlePlanName, "model_bundle", "", candidates, startingCashHKD, modelParams, aTailHistory)
+	plan.AllocationModel = bundleView.AllocationModelID
+	plan.ReturnModel = bundleView.ReturnModelID
+	plan.DecisionModel = bundleView.DecisionModelID
+	plan.ModelBundle = &bundleView
+	plan.IsChampion = bundleIsChampion
+	plans = append(plans, plan)
 	for _, gene := range genes {
-		params, err := hkipo.DecodeParams(gene.ParamPack)
+		modelType := hkipoGeneModelType(gene)
+		if modelType == "" {
+			continue
+		}
+		componentBundle, err := h.bundleWithComponentOverride(bundle, gene)
 		if err != nil {
 			continue
 		}
+		params := componentBundle.Params
 		params.Config.FinancingLeverage = financingLeverage
 		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 		modelID := fmt.Sprintf("gene:%d", gene.ID)
-		plans = append(plans, h.buildLiveComparisonPlan(modelID, modelName(gene), "model", modelID, candidates, startingCashHKD, params))
+		componentBundleView := componentBundle.view()
+		plan := h.buildLiveComparisonPlan(modelID, modelNameForRole(gene, gene.Role, modelType), "model", modelID, candidates, startingCashHKD, params, aTailHistory)
+		plan.Role = gene.Role
+		plan.IsChampion = gene.Role == store.GeneRoleChampion
+		plan.AllocationModel = componentBundleView.AllocationModelID
+		plan.ReturnModel = componentBundleView.ReturnModelID
+		plan.DecisionModel = componentBundleView.DecisionModelID
+		plan.ModelBundle = &componentBundleView
+		plans = append(plans, plan)
 	}
 	return plans
 }
@@ -1114,6 +1312,15 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 func liveComparisonBaselineParams(genes []store.GeneRecord) hkipo.Params {
 	for _, gene := range genes {
 		if gene.Role != store.GeneRoleChampion {
+			continue
+		}
+		params, err := hkipo.DecodeParams(gene.ParamPack)
+		if err == nil {
+			return params
+		}
+	}
+	for _, gene := range genes {
+		if gene.Role != store.GeneRoleChallenger {
 			continue
 		}
 		params, err := hkipo.DecodeParams(gene.ParamPack)
@@ -1130,7 +1337,7 @@ func liveComparisonBaselineParams(genes []store.GeneRecord) hkipo.Params {
 	return hkipo.DefaultParams()
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID string, candidates []hkipo.CandidateSnapshot, startingCashHKD float64, params hkipo.Params) hkipoLiveComparisonPlanView {
+func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID string, candidates []hkipo.CandidateSnapshot, startingCashHKD float64, params hkipo.Params, aTailHistory []hkipo.ATailAdvantageObservation) hkipoLiveComparisonPlanView {
 	output := hkipo.Step(hkipo.Input{
 		NowMS:            time.Now().UTC().UnixMilli(),
 		AvailableCashHKD: startingCashHKD,
@@ -1138,13 +1345,19 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 	}, params)
 
 	nameByCode := make(map[string]string, len(candidates))
+	aTailByCode := make(map[string]hkipo.ATailAdvantagePrediction, len(candidates))
+	candidateByCode := make(map[string]hkipo.CandidateSnapshot, len(candidates))
 	for _, candidate := range candidates {
 		nameByCode[candidate.StockCode] = candidate.Name
+		candidateByCode[normalizeStockCode(candidate.StockCode)] = candidate
+		if prediction, ok := hkipo.PredictATailAdvantageForCandidate(candidate, aTailHistory); ok && prediction.PredictedAdvantage {
+			aTailByCode[normalizeStockCode(candidate.StockCode)] = prediction
+		}
 	}
 
 	legs := make([]hkipoLivePlanLegView, 0, len(output.Subscriptions))
 	for _, intent := range output.Subscriptions {
-		legs = append(legs, hkipoLivePlanLegView{
+		leg := hkipoLivePlanLegView{
 			StockCode:                         intent.StockCode,
 			Name:                              nameByCode[intent.StockCode],
 			Action:                            intent.Action,
@@ -1215,7 +1428,28 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 			ExpectedCashROI:                   intent.ExpectedCashROI,
 			Score:                             intent.Score,
 			LadderEvaluations:                 liveLadderEvaluationViews(intent.LadderEvaluations),
-		})
+		}
+		if prediction, ok := aTailByCode[normalizeStockCode(intent.StockCode)]; ok {
+			leg.ATailBHeadSignal = "甲尾可能优于乙头"
+			leg.ATailBHeadProbability = prediction.Probability
+			leg.ATailBHeadPredictedLotsRatio = prediction.PredictedLotsRatio
+			leg.ATailBHeadDecisionMinProbability = prediction.DecisionThreshold
+			leg.ATailBHeadDecisionMaxProbability = prediction.DecisionMaxProbability
+			leg.ATailBHeadDecisionLotsRatioGate = prediction.DecisionLotsRatioGate
+			leg.ATailBHeadReason = prediction.Reason
+		}
+		if candidate, ok := candidateByCode[normalizeStockCode(intent.StockCode)]; ok {
+			if prediction, ok := hkipo.PredictWeek1ContinuationForCandidate(candidate, intent.ExpectedReturnPct); ok {
+				leg.Week1ContinuationSignal = prediction.Signal
+				leg.Week1ContinuationProbability = prediction.Probability
+				leg.Week1ContinuationDeltaPct = prediction.PredictedWeek1DeltaPct
+				leg.Week1ContinuationReturnPct = prediction.PredictedWeek1ReturnPct
+				leg.Week1ContinuationConfidence = prediction.Confidence
+				leg.Week1ContinuationModelVersion = prediction.ModelVersion
+				leg.Week1ContinuationReason = prediction.Reason
+			}
+		}
+		legs = append(legs, leg)
 	}
 
 	return hkipoLiveComparisonPlanView{
@@ -1234,11 +1468,6 @@ func summarizeLivePlan(legs []hkipoLivePlanLegView) hkipoLivePlanSummaryView {
 	var weightedDay1Return float64
 	var weightedLossProbability float64
 	for _, leg := range legs {
-		if leg.ApplicationAmountHKD > 0 {
-			applicationWeight += leg.ApplicationAmountHKD
-			weightedDay1Return += leg.ExpectedDay1ReturnPct * leg.ApplicationAmountHKD
-			weightedLossProbability += leg.LossProbability * leg.ApplicationAmountHKD
-		}
 		if leg.Action != hkipo.ActionSubscribe {
 			summary.SkipCount++
 			continue
@@ -1247,6 +1476,11 @@ func summarizeLivePlan(legs []hkipoLivePlanLegView) hkipoLivePlanSummaryView {
 		summary.TotalApplicationHKD += leg.ApplicationAmountHKD
 		summary.TotalCashRequiredHKD += leg.CashRequiredHKD
 		summary.ExpectedNetHKD += leg.ExpectedNetHKD
+		if leg.ApplicationAmountHKD > 0 {
+			applicationWeight += leg.ApplicationAmountHKD
+			weightedDay1Return += leg.ExpectedDay1ReturnPct * leg.ApplicationAmountHKD
+			weightedLossProbability += leg.LossProbability * leg.ApplicationAmountHKD
+		}
 	}
 	if summary.TotalCashRequiredHKD > 0 {
 		summary.ExpectedCashROI = summary.ExpectedNetHKD / summary.TotalCashRequiredHKD
@@ -1719,45 +1953,30 @@ func rowsToCalibrationSamples(rows []store.HKIPOEvent) []hkipo.CalibrationSample
 	return samples
 }
 
-func (h *HKIPOResearchHandler) resolveModelParams(c *gin.Context, modelID string) (hkipo.Params, error) {
-	modelID = strings.TrimSpace(modelID)
-	if modelID == "" || modelID == "champion" {
-		_, _, decoded, ok := h.loadChampionCalibration(c)
-		if ok {
-			return decoded, nil
+func rowsToAllocationReturnSamples(rows []store.HKIPOEvent) []hkipo.AllocationEvaluationReturnSample {
+	samples := make([]hkipo.AllocationEvaluationReturnSample, 0, len(rows))
+	for _, row := range rows {
+		if row.StockCode == "" || row.ListingMS <= 0 {
+			continue
 		}
-		return hkipo.DefaultParams(), nil
+		samples = append(samples, hkipo.AllocationEvaluationReturnSample{
+			StockCode:     row.StockCode,
+			Day1ReturnPct: row.ActualExitReturnPct,
+			ListingDate:   time.UnixMilli(row.ListingMS).UTC(),
+			Source:        row.Source,
+		})
 	}
-	if modelID == "baseline" {
-		return hkipo.DefaultParams(), nil
-	}
-	if strings.HasPrefix(modelID, "gene:") {
-		id, err := strconv.ParseUint(strings.TrimPrefix(modelID, "gene:"), 10, 64)
-		if err != nil || id == 0 {
-			return hkipo.Params{}, fmt.Errorf("model_id has invalid gene id")
-		}
-		var gene store.GeneRecord
-		if err := h.db.WithContext(c.Request.Context()).
-			Where("id = ? AND strategy_id = ?", uint(id), hkipo.StrategyID).
-			First(&gene).Error; err != nil {
-			if errors.Is(err, gorm.ErrRecordNotFound) {
-				return hkipo.Params{}, fmt.Errorf("model_id not found")
-			}
-			return hkipo.Params{}, fmt.Errorf("load hk ipo model: %w", err)
-		}
-		params, err := hkipo.DecodeParams(gene.ParamPack)
-		if err != nil {
-			return hkipo.Params{}, fmt.Errorf("decode hk ipo model: %w", err)
-		}
-		return params, nil
-	}
-	return hkipo.Params{}, fmt.Errorf("unsupported model_id %q", modelID)
+	return samples
 }
 
 func (h *HKIPOResearchHandler) loadChampionCalibration(c *gin.Context) (store.GeneRecord, hkipo.CalibrationReport, hkipo.Params, bool) {
+	if err := h.ensureHKIPOModelComponents(c.Request.Context()); err != nil {
+		_ = c.Error(err)
+		return store.GeneRecord{}, hkipo.CalibrationReport{}, hkipo.DefaultParams(), false
+	}
 	var gene store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
-		Where("strategy_id = ? AND role = ?", hkipo.StrategyID, store.GeneRoleChampion).
+		Where("strategy_id = ? AND model_type = ? AND role = ?", hkipo.StrategyID, hkipoModelTypeReturn, store.GeneRoleChampion).
 		Order("activated_at DESC, id DESC").
 		First(&gene).Error; err != nil {
 		if !errors.Is(err, gorm.ErrRecordNotFound) {
@@ -1765,6 +1984,10 @@ func (h *HKIPOResearchHandler) loadChampionCalibration(c *gin.Context) (store.Ge
 		}
 		return store.GeneRecord{}, hkipo.CalibrationReport{}, hkipo.DefaultParams(), false
 	}
+	return decodeChampionGene(c, gene)
+}
+
+func decodeChampionGene(c *gin.Context, gene store.GeneRecord) (store.GeneRecord, hkipo.CalibrationReport, hkipo.Params, bool) {
 	params, err := hkipo.DecodeParams(gene.ParamPack)
 	if err != nil {
 		_ = c.Error(err)
@@ -1791,17 +2014,854 @@ func decodeCalibrationReport(raw []byte) *hkipo.CalibrationReport {
 	return &report
 }
 
-func modelName(gene store.GeneRecord) string {
-	switch gene.Role {
-	case store.GeneRoleChampion:
-		return fmt.Sprintf("Calibrated champion #%d", gene.ID)
-	case store.GeneRoleChallenger:
-		return fmt.Sprintf("Calibrated challenger #%d", gene.ID)
-	case store.GeneRoleRetired:
-		return fmt.Sprintf("Retired calibration #%d", gene.ID)
-	default:
-		return fmt.Sprintf("Calibration #%d", gene.ID)
+type hkipoModelBundleOverrides struct {
+	AllocationModelID string
+	ReturnModelID     string
+	DecisionModelID   string
+	LegacyModelID     string
+}
+
+type hkipoModelComponent struct {
+	ModelType string
+	Gene      *store.GeneRecord
+	Params    hkipo.Params
+}
+
+type hkipoModelBundle struct {
+	Allocation hkipoModelComponent
+	Return     hkipoModelComponent
+	Decision   hkipoModelComponent
+	Params     hkipo.Params
+}
+
+func (bundle hkipoModelBundle) components() []hkipoModelView {
+	return []hkipoModelView{
+		bundle.Allocation.view(),
+		bundle.Return.view(),
+		bundle.Decision.view(),
 	}
+}
+
+func (bundle hkipoModelBundle) view() hkipoModelBundleView {
+	components := bundle.components()
+	return hkipoModelBundleView{
+		AllocationModelID: components[0].ID,
+		ReturnModelID:     components[1].ID,
+		DecisionModelID:   components[2].ID,
+		Allocation:        components[0],
+		Return:            components[1],
+		Decision:          components[2],
+		ParamPack:         bundle.Params,
+		Components:        components,
+	}
+}
+
+func hkipoModelBundleIsChampion(bundle hkipoModelBundle) bool {
+	return hkipoModelComponentIsChampion(bundle.Allocation) &&
+		hkipoModelComponentIsChampion(bundle.Return) &&
+		hkipoModelComponentIsChampion(bundle.Decision)
+}
+
+func hkipoModelComponentIsChampion(component hkipoModelComponent) bool {
+	return component.Gene != nil && component.Gene.Role == store.GeneRoleChampion
+}
+
+func (component hkipoModelComponent) view() hkipoModelView {
+	if component.Gene == nil {
+		return baselineHKIPOModelView(component.ModelType)
+	}
+	return geneToHKIPOModelView(*component.Gene)
+}
+
+func (h *HKIPOResearchHandler) resolveModelBundle(c *gin.Context, overrides hkipoModelBundleOverrides) (*hkipoModelBundle, error) {
+	if err := h.ensureHKIPOModelComponents(c.Request.Context()); err != nil {
+		return nil, fmt.Errorf("ensure hk ipo model components: %w", err)
+	}
+	if strings.TrimSpace(overrides.LegacyModelID) != "" && strings.TrimSpace(overrides.DecisionModelID) == "" {
+		overrides.DecisionModelID = "legacy:" + strings.TrimSpace(overrides.LegacyModelID)
+	}
+	allocation, err := h.resolveModelComponent(c, hkipoModelTypeAllocation, overrides.AllocationModelID)
+	if err != nil {
+		return nil, err
+	}
+	returnModel, err := h.resolveModelComponent(c, hkipoModelTypeReturn, overrides.ReturnModelID)
+	if err != nil {
+		return nil, err
+	}
+	decision, err := h.resolveModelComponent(c, hkipoModelTypeDecision, overrides.DecisionModelID)
+	if err != nil {
+		return nil, err
+	}
+	params, err := composeHKIPOModelBundleParams(allocation, returnModel, decision)
+	if err != nil {
+		return nil, err
+	}
+	return &hkipoModelBundle{
+		Allocation: allocation,
+		Return:     returnModel,
+		Decision:   decision,
+		Params:     params,
+	}, nil
+}
+
+func (h *HKIPOResearchHandler) resolveModelComponent(c *gin.Context, modelType, modelID string) (hkipoModelComponent, error) {
+	modelID = strings.TrimSpace(modelID)
+	legacyDecisionOverride := modelType == hkipoModelTypeDecision && strings.HasPrefix(modelID, "legacy:")
+	if legacyDecisionOverride {
+		modelID = strings.TrimPrefix(modelID, "legacy:")
+	}
+	if modelID == "" || modelID == "champion" {
+		var gene store.GeneRecord
+		if err := h.db.WithContext(c.Request.Context()).
+			Where("strategy_id = ? AND model_type = ? AND role = ?", hkipo.StrategyID, modelType, store.GeneRoleChampion).
+			Order("activated_at DESC, id DESC").
+			First(&gene).Error; err != nil {
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				return hkipoModelComponent{ModelType: modelType, Params: hkipo.DefaultParams()}, nil
+			}
+			return hkipoModelComponent{}, fmt.Errorf("load hk ipo %s champion: %w", modelType, err)
+		}
+		return h.componentFromGene(gene, modelType)
+	}
+	if modelID == "baseline" {
+		return hkipoModelComponent{ModelType: modelType, Params: hkipo.DefaultParams()}, nil
+	}
+	id, err := parseHKIPOGeneModelID(modelID)
+	if err != nil {
+		return hkipoModelComponent{}, err
+	}
+	var gene store.GeneRecord
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("id = ? AND strategy_id = ?", id, hkipo.StrategyID).
+		First(&gene).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return hkipoModelComponent{}, fmt.Errorf("model_id not found")
+		}
+		return hkipoModelComponent{}, fmt.Errorf("load hk ipo model: %w", err)
+	}
+	if gene.ID <= hkipoRetiredModelCutoffID && gene.Role == store.GeneRoleRetired {
+		return hkipoModelComponent{}, fmt.Errorf("model_id not found")
+	}
+	geneType := hkipoGeneModelType(gene)
+	if geneType != modelType && !legacyDecisionOverride {
+		return hkipoModelComponent{}, fmt.Errorf("model_id %s is %s, expected %s", modelID, geneType, modelType)
+	}
+	if legacyDecisionOverride {
+		gene.ModelType = hkipoModelTypeDecision
+	}
+	return h.componentFromGene(gene, modelType)
+}
+
+func (h *HKIPOResearchHandler) componentFromGene(gene store.GeneRecord, modelType string) (hkipoModelComponent, error) {
+	params, err := hkipo.DecodeParams(gene.ParamPack)
+	if err != nil {
+		return hkipoModelComponent{}, fmt.Errorf("decode hk ipo %s model: %w", modelType, err)
+	}
+	return hkipoModelComponent{ModelType: modelType, Gene: &gene, Params: params}, nil
+}
+
+func (h *HKIPOResearchHandler) bundleWithComponentOverride(base hkipoModelBundle, gene store.GeneRecord) (hkipoModelBundle, error) {
+	modelType := hkipoGeneModelType(gene)
+	component, err := h.componentFromGene(gene, modelType)
+	if err != nil {
+		return hkipoModelBundle{}, err
+	}
+	next := base
+	switch modelType {
+	case hkipoModelTypeAllocation:
+		next.Allocation = component
+	case hkipoModelTypeReturn:
+		next.Return = component
+	case hkipoModelTypeDecision:
+		next.Decision = component
+	default:
+		return hkipoModelBundle{}, fmt.Errorf("unsupported hk ipo model_type %q", modelType)
+	}
+	params, err := composeHKIPOModelBundleParams(next.Allocation, next.Return, next.Decision)
+	if err != nil {
+		return hkipoModelBundle{}, err
+	}
+	next.Params = params
+	return next, nil
+}
+
+func composeHKIPOModelBundleParams(allocation, returnModel, decision hkipoModelComponent) (hkipo.Params, error) {
+	params := hkipo.DefaultParams()
+	params.Config = applyHKIPODecisionConfig(params.Config, decision.Params.Config)
+	params.Config = applyHKIPOReturnConfig(params.Config, returnModel.Params.Config)
+	params.Config = applyHKIPOAllocationConfig(params.Config, allocation.Params.Config)
+	return clampHKIPOParams(params)
+}
+
+func applyHKIPODecisionConfig(base, decision hkipo.ModelConfig) hkipo.ModelConfig {
+	base.ApplicationPolicy = decision.ApplicationPolicy
+	base.ExecutionMode = decision.ExecutionMode
+	base.MinExpectedNetPct = decision.MinExpectedNetPct
+	base.MaxLossProbability = decision.MaxLossProbability
+	base.MaxCashPctPerIPO = decision.MaxCashPctPerIPO
+	base.MaxApplicationHKD = decision.MaxApplicationHKD
+	base.MinApplicationLots = decision.MinApplicationLots
+	base.MaxApplicationLots = decision.MaxApplicationLots
+	base.FinancingLeverage = decision.FinancingLeverage
+	base.FixedApplicationFee = decision.FixedApplicationFee
+	base.TailRiskPenalty = decision.TailRiskPenalty
+	base.LiquidityPenaltyPct = decision.LiquidityPenaltyPct
+	base.DefaultDaysLocked = decision.DefaultDaysLocked
+	return base
+}
+
+func applyHKIPOReturnConfig(base, returnConfig hkipo.ModelConfig) hkipo.ModelConfig {
+	base.ModelKind = returnConfig.ModelKind
+	base.ReturnScalePct = returnConfig.ReturnScalePct
+	base.ReturnIntercept = returnConfig.ReturnIntercept
+	base.ReturnCalibrationIntercept = returnConfig.ReturnCalibrationIntercept
+	base.ReturnCalibrationSlope = returnConfig.ReturnCalibrationSlope
+	base.ReturnResidualP05 = returnConfig.ReturnResidualP05
+	base.ReturnResidualP50 = returnConfig.ReturnResidualP50
+	base.ReturnResidualP95 = returnConfig.ReturnResidualP95
+	base.ReturnModelVersion = returnConfig.ReturnModelVersion
+	base.ReturnEnabledModules = copyStrings(returnConfig.ReturnEnabledModules)
+	base.ReturnDisabledModules = copyStrings(returnConfig.ReturnDisabledModules)
+	base.ReturnFallbackChain = copyStrings(returnConfig.ReturnFallbackChain)
+	base.ReturnAlphaWeight = returnConfig.ReturnAlphaWeight
+	base.ReturnAlphaClip = returnConfig.ReturnAlphaClip
+	base.DemandWeight = returnConfig.DemandWeight
+	base.QualityWeight = returnConfig.QualityWeight
+	base.MarketWeight = returnConfig.MarketWeight
+	base.ValuationWeight = returnConfig.ValuationWeight
+	base.LossIntercept = returnConfig.LossIntercept
+	base.LossReturnWeight = returnConfig.LossReturnWeight
+	base.LossBreakRateWeight = returnConfig.LossBreakRateWeight
+	base.ReturnFeatureNames = copyStrings(returnConfig.ReturnFeatureNames)
+	base.ReturnCoefficients = copyFloat64s(returnConfig.ReturnCoefficients)
+	base.LossFeatureNames = copyStrings(returnConfig.LossFeatureNames)
+	base.LossCoefficients = copyFloat64s(returnConfig.LossCoefficients)
+	base.FeatureDefaults = copyFloat64Map(returnConfig.FeatureDefaults)
+	return base
+}
+
+func applyHKIPOAllocationConfig(base, allocation hkipo.ModelConfig) hkipo.ModelConfig {
+	if len(allocation.FeatureDefaults) > 0 {
+		base.FeatureDefaults = copyFloat64Map(allocation.FeatureDefaults)
+	}
+	base.AllocationModelVersion = allocation.AllocationModelVersion
+	base.AllocationProductionModel = allocation.AllocationProductionModel
+	base.AllocationPrimaryMetric = allocation.AllocationPrimaryMetric
+	return base
+}
+
+func clampHKIPOParams(params hkipo.Params) (hkipo.Params, error) {
+	raw, err := hkipo.EncodeParams(params)
+	if err != nil {
+		return params, err
+	}
+	return hkipo.DecodeParams(raw)
+}
+
+func (h *HKIPOResearchHandler) loadHKIPOModelComponents(c *gin.Context) ([]hkipoModelView, error) {
+	var genes []store.GeneRecord
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("strategy_id = ?", hkipo.StrategyID).
+		Where("(id > ? OR role IN ?)", hkipoRetiredModelCutoffID, []string{store.GeneRoleChampion, store.GeneRoleChallenger}).
+		Order("model_type ASC, CASE WHEN role = 'champion' THEN 0 WHEN role = 'challenger' THEN 1 ELSE 2 END, activated_at DESC, id DESC").
+		Limit(100).
+		Find(&genes).Error; err != nil {
+		return nil, fmt.Errorf("load hk ipo model components: %w", err)
+	}
+	components := make([]hkipoModelView, 0, len(genes)+len(hkipoModelTypes))
+	for _, modelType := range hkipoModelTypes {
+		components = append(components, baselineHKIPOModelView(modelType))
+	}
+	components = append(components, h.buildHKIPOModelViews(c.Request.Context(), genes)...)
+	return components, nil
+}
+
+func (h *HKIPOResearchHandler) promoteHKIPOModelComponent(ctx context.Context, id uint) error {
+	return h.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := ensureHKIPOModelComponentsTx(tx); err != nil {
+			return err
+		}
+		var target store.GeneRecord
+		if err := tx.Where("id = ? AND strategy_id = ?", id, hkipo.StrategyID).First(&target).Error; err != nil {
+			return err
+		}
+		modelType := hkipoGeneModelType(target)
+		if !validHKIPOModelType(modelType) {
+			return fmt.Errorf("unsupported hk ipo model_type %q", modelType)
+		}
+		now := time.Now().UTC()
+		if err := tx.Model(&store.GeneRecord{}).
+			Where("strategy_id = ? AND model_type = ? AND role = ? AND id <> ?", hkipo.StrategyID, modelType, store.GeneRoleChampion, target.ID).
+			Updates(map[string]any{
+				"role":         store.GeneRoleRetired,
+				"activated_at": nil,
+			}).Error; err != nil {
+			return err
+		}
+		return tx.Model(&store.GeneRecord{}).
+			Where("id = ? AND strategy_id = ?", target.ID, hkipo.StrategyID).
+			Updates(map[string]any{
+				"model_type":   modelType,
+				"role":         store.GeneRoleChampion,
+				"activated_at": &now,
+			}).Error
+	})
+}
+
+func (h *HKIPOResearchHandler) ensureHKIPOModelComponents(ctx context.Context) error {
+	return h.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		return ensureHKIPOModelComponentsTx(tx)
+	})
+}
+
+func (h *HKIPOResearchHandler) buildHKIPOModelBundleView(ctx context.Context, bundle *hkipoModelBundle) hkipoModelBundleView {
+	if bundle == nil {
+		return hkipoModelBundleView{}
+	}
+	genes := make([]store.GeneRecord, 0, 3)
+	if bundle.Allocation.Gene != nil {
+		genes = append(genes, *bundle.Allocation.Gene)
+	}
+	if bundle.Return.Gene != nil {
+		genes = append(genes, *bundle.Return.Gene)
+	}
+	if bundle.Decision.Gene != nil {
+		genes = append(genes, *bundle.Decision.Gene)
+	}
+	viewsByID := make(map[uint]hkipoModelView, len(genes))
+	for _, view := range h.buildHKIPOModelViews(ctx, genes) {
+		id, err := parseHKIPOGeneModelID(view.ID)
+		if err != nil {
+			continue
+		}
+		viewsByID[id] = view
+	}
+
+	allocationView := baselineHKIPOModelView(bundle.Allocation.ModelType)
+	if bundle.Allocation.Gene != nil {
+		allocationView = viewsByID[bundle.Allocation.Gene.ID]
+	}
+	returnView := baselineHKIPOModelView(bundle.Return.ModelType)
+	if bundle.Return.Gene != nil {
+		returnView = viewsByID[bundle.Return.Gene.ID]
+	}
+	decisionView := baselineHKIPOModelView(bundle.Decision.ModelType)
+	if bundle.Decision.Gene != nil {
+		decisionView = viewsByID[bundle.Decision.Gene.ID]
+	}
+	components := []hkipoModelView{allocationView, returnView, decisionView}
+	return hkipoModelBundleView{
+		AllocationModelID: allocationView.ID,
+		ReturnModelID:     returnView.ID,
+		DecisionModelID:   decisionView.ID,
+		Allocation:        allocationView,
+		Return:            returnView,
+		Decision:          decisionView,
+		ParamPack:         bundle.Params,
+		Components:        components,
+	}
+}
+
+func (h *HKIPOResearchHandler) buildHKIPOModelViews(ctx context.Context, genes []store.GeneRecord) []hkipoModelView {
+	views := make([]hkipoModelView, 0, len(genes))
+	reportOverrides := h.hkipoModelReportOverrides(ctx, genes)
+	for _, gene := range genes {
+		views = append(views, geneToHKIPOModelViewWithReport(gene, reportOverrides[gene.ID]))
+	}
+	return views
+}
+
+func (h *HKIPOResearchHandler) hkipoModelReportOverrides(ctx context.Context, genes []store.GeneRecord) map[uint]*hkipo.CalibrationReport {
+	missingReturnGenes := make([]store.GeneRecord, 0)
+	missingAllocationGenes := make([]store.GeneRecord, 0)
+	for _, gene := range genes {
+		switch hkipoGeneModelType(gene) {
+		case hkipoModelTypeReturn:
+			if decodeCalibrationReport(gene.WindowScores) == nil {
+				missingReturnGenes = append(missingReturnGenes, gene)
+			}
+		case hkipoModelTypeAllocation:
+			if decodeCalibrationReport(gene.WindowScores) == nil {
+				missingAllocationGenes = append(missingAllocationGenes, gene)
+			}
+		}
+	}
+	if len(missingReturnGenes) == 0 && len(missingAllocationGenes) == 0 {
+		return map[uint]*hkipo.CalibrationReport{}
+	}
+	selectedReturnGene, hasReturnGene := pickHKIPOModelFallbackTarget(missingReturnGenes)
+	selectedAllocationGene, hasAllocationGene := pickHKIPOModelFallbackTarget(missingAllocationGenes)
+
+	overrides := make(map[uint]*hkipo.CalibrationReport, len(missingReturnGenes)+len(missingAllocationGenes))
+	if hasReturnGene {
+		if report := loadStaticHKIPOReturnReport(); report != nil {
+			overrides[selectedReturnGene.ID] = report
+		}
+	}
+
+	if hasAllocationGene {
+		if report := loadStaticHKIPOAllocationReport(); report != nil {
+			overrides[selectedAllocationGene.ID] = report
+		}
+	}
+
+	return overrides
+}
+
+func pickHKIPOModelFallbackTarget(genes []store.GeneRecord) (store.GeneRecord, bool) {
+	if len(genes) == 0 {
+		return store.GeneRecord{}, false
+	}
+	for _, gene := range genes {
+		if gene.Role == store.GeneRoleChampion {
+			return gene, true
+		}
+	}
+	return genes[0], true
+}
+
+func loadStaticHKIPOReturnReport() *hkipo.CalibrationReport {
+	raw, err := readHKIPODataFile("return_model_evaluation_summary.json")
+	if err != nil {
+		return nil
+	}
+	var summary struct {
+		SampleCount            int    `json:"sample_count"`
+		ReturnPredictionSource string `json:"return_prediction_source"`
+		CurrentModelMetrics    struct {
+			Count             int     `json:"count"`
+			ReturnRMSE        float64 `json:"return_rmse"`
+			DirectionAccuracy float64 `json:"direction_accuracy"`
+			BreakRecall       float64 `json:"break_recall"`
+		} `json:"current_model_metrics"`
+		RuleBaselineMetrics struct {
+			ReturnRMSE        float64 `json:"return_rmse"`
+			DirectionAccuracy float64 `json:"direction_accuracy"`
+		} `json:"rule_baseline_metrics"`
+	}
+	if err := json.Unmarshal(raw, &summary); err != nil || summary.SampleCount == 0 {
+		return nil
+	}
+	count := summary.CurrentModelMetrics.Count
+	if count == 0 {
+		count = summary.SampleCount
+	}
+	return &hkipo.CalibrationReport{
+		ModelKind:         summary.ReturnPredictionSource,
+		SampleCount:       summary.SampleCount,
+		TestCount:         count,
+		TestRMSE:          summary.CurrentModelMetrics.ReturnRMSE,
+		TestDirectionRate: summary.CurrentModelMetrics.DirectionAccuracy,
+		BreakAUC:          summary.CurrentModelMetrics.BreakRecall,
+		BaselineRMSE:      summary.RuleBaselineMetrics.ReturnRMSE,
+		BaselineDirection: summary.RuleBaselineMetrics.DirectionAccuracy,
+	}
+}
+
+func loadStaticHKIPOAllocationReport() *hkipo.CalibrationReport {
+	raw, err := readHKIPODataFile("allocation_calibration_evaluation_summary.json")
+	if err != nil {
+		return nil
+	}
+	var summary struct {
+		EvaluatedRows               int     `json:"evaluated_rows"`
+		TrainRowCount               int     `json:"train_row_count"`
+		TestRowCount                int     `json:"test_row_count"`
+		ActualProductionModel       string  `json:"actual_production_model"`
+		ProductionVsRuleImprovement float64 `json:"production_vs_rule_improvement_pct"`
+		ProductionModelMetrics      struct {
+			RMSE                             float64 `json:"rmse"`
+			MAE                              float64 `json:"mae"`
+			ClippedMAPE20                    float64 `json:"clipped_mape_20"`
+			AmountWeightedAbsError           float64 `json:"amount_weighted_abs_error"`
+			AllocationProfitExposureErrorHKD float64 `json:"allocation_profit_exposure_error_hkd"`
+			WorstDecileError                 float64 `json:"worst_decile_error"`
+			CalibratedCount                  int     `json:"calibrated_count"`
+			RuleFallbackCount                int     `json:"rule_fallback_count"`
+		} `json:"production_model_metrics"`
+		RuleOnlyMetrics struct {
+			RMSE float64 `json:"rmse"`
+		} `json:"rule_only_metrics"`
+	}
+	if err := json.Unmarshal(raw, &summary); err != nil || summary.EvaluatedRows == 0 {
+		return nil
+	}
+	return &hkipo.CalibrationReport{
+		ModelKind:                   summary.ActualProductionModel,
+		SampleCount:                 summary.EvaluatedRows,
+		TrainCount:                  summary.TrainRowCount,
+		TestCount:                   summary.TestRowCount,
+		AllocationRMSE:              summary.ProductionModelMetrics.RMSE,
+		AllocationMAE:               summary.ProductionModelMetrics.MAE,
+		AllocationClippedMAPE20:     summary.ProductionModelMetrics.ClippedMAPE20,
+		AllocationAmountWeightedAbs: summary.ProductionModelMetrics.AmountWeightedAbsError,
+		AllocationExposureErrorHKD:  summary.ProductionModelMetrics.AllocationProfitExposureErrorHKD,
+		AllocationWorstDecileError:  summary.ProductionModelMetrics.WorstDecileError,
+		AllocationBaselineRMSE:      summary.RuleOnlyMetrics.RMSE,
+		AllocationVsRuleImprovePct:  summary.ProductionVsRuleImprovement,
+		AllocationCalibratedCount:   summary.ProductionModelMetrics.CalibratedCount,
+		AllocationRuleFallbackCount: summary.ProductionModelMetrics.RuleFallbackCount,
+		AllocationProductionModel:   summary.ActualProductionModel,
+		AllocationEvaluatedRows:     summary.EvaluatedRows,
+	}
+}
+
+func readHKIPODataFile(name string) ([]byte, error) {
+	candidates := []string{
+		filepath.Join("data", "hkipo", name),
+		filepath.Join("..", "..", "..", "data", "hkipo", name),
+		filepath.Join("/app", "data", "hkipo", name),
+	}
+	var lastErr error
+	for _, candidate := range candidates {
+		raw, err := os.ReadFile(candidate)
+		if err == nil {
+			return raw, nil
+		}
+		lastErr = err
+	}
+	if lastErr == nil {
+		lastErr = os.ErrNotExist
+	}
+	return nil, lastErr
+}
+
+func ensureHKIPOModelComponentsTx(tx *gorm.DB) error {
+	if err := splitLegacyHKIPOModelsTx(tx); err != nil {
+		return err
+	}
+	if err := tx.Model(&store.GeneRecord{}).
+		Where("strategy_id = ? AND model_type = ''", hkipo.StrategyID).
+		Update("model_type", hkipoModelTypeDecision).Error; err != nil {
+		return err
+	}
+	if err := bootstrapMissingHKIPOComponentTypesTx(tx); err != nil {
+		return err
+	}
+	if err := backfillHKIPODecisionSourceRefsTx(tx); err != nil {
+		return err
+	}
+	for _, modelType := range hkipoModelTypes {
+		if err := ensureSingleHKIPOChampionForTypeTx(tx, modelType); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func splitLegacyHKIPOModelsTx(tx *gorm.DB) error {
+	var legacyGenes []store.GeneRecord
+	if err := tx.
+		Where("strategy_id = ? AND model_type = ''", hkipo.StrategyID).
+		Order("id ASC").
+		Find(&legacyGenes).Error; err != nil {
+		return err
+	}
+	for _, gene := range legacyGenes {
+		allocationClone, err := createHKIPOComponentCloneTx(tx, gene, hkipoModelTypeAllocation)
+		if err != nil {
+			return err
+		}
+		returnClone, err := createHKIPOComponentCloneTx(tx, gene, hkipoModelTypeReturn)
+		if err != nil {
+			return err
+		}
+		if err := tx.Model(&store.GeneRecord{}).
+			Where("id = ?", gene.ID).
+			Update("source_models", formatDecisionSourceModels(allocationClone.ID, returnClone.ID)).Error; err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func bootstrapMissingHKIPOComponentTypesTx(tx *gorm.DB) error {
+	for _, modelType := range []string{hkipoModelTypeAllocation, hkipoModelTypeReturn} {
+		var count int64
+		if err := tx.Model(&store.GeneRecord{}).
+			Where("strategy_id = ? AND model_type = ?", hkipo.StrategyID, modelType).
+			Count(&count).Error; err != nil {
+			return err
+		}
+		if count > 0 {
+			continue
+		}
+		var decisionGenes []store.GeneRecord
+		if err := tx.
+			Where("strategy_id = ? AND model_type = ?", hkipo.StrategyID, hkipoModelTypeDecision).
+			Where("(id > ? OR role IN ?)", hkipoRetiredModelCutoffID, []string{store.GeneRoleChampion, store.GeneRoleChallenger}).
+			Order("id ASC").
+			Find(&decisionGenes).Error; err != nil {
+			return err
+		}
+		for _, gene := range decisionGenes {
+			clone, err := createHKIPOComponentCloneTx(tx, gene, modelType)
+			if err != nil {
+				return err
+			}
+			if err := tx.Model(&store.GeneRecord{}).
+				Where("id = ?", gene.ID).
+				Update("source_models", mergeDecisionSourceModels(gene.SourceModels, modelType, clone.ID)).Error; err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func createHKIPOComponentCloneTx(tx *gorm.DB, source store.GeneRecord, modelType string) (store.GeneRecord, error) {
+	clone := source
+	clone.BaseModel = store.BaseModel{}
+	clone.ModelType = modelType
+	clone.SourceModels = ""
+	if err := tx.Create(&clone).Error; err != nil {
+		return store.GeneRecord{}, err
+	}
+	return clone, nil
+}
+
+func backfillHKIPODecisionSourceRefsTx(tx *gorm.DB) error {
+	var genes []store.GeneRecord
+	if err := tx.
+		Where("strategy_id = ?", hkipo.StrategyID).
+		Find(&genes).Error; err != nil {
+		return err
+	}
+	allocationBySignature := map[string]store.GeneRecord{}
+	returnBySignature := map[string]store.GeneRecord{}
+	for _, gene := range genes {
+		signature := hkipoGeneSignature(gene)
+		switch hkipoGeneModelType(gene) {
+		case hkipoModelTypeAllocation:
+			allocationBySignature[signature] = preferLaterGene(allocationBySignature[signature], gene)
+		case hkipoModelTypeReturn:
+			returnBySignature[signature] = preferLaterGene(returnBySignature[signature], gene)
+		}
+	}
+	for _, gene := range genes {
+		if hkipoGeneModelType(gene) != hkipoModelTypeDecision {
+			continue
+		}
+		allocationID, returnID := parseDecisionSourceModels(gene.SourceModels)
+		if allocationID != 0 && returnID != 0 {
+			continue
+		}
+		signature := hkipoGeneSignature(gene)
+		allocationGene, hasAllocation := allocationBySignature[signature]
+		returnGene, hasReturn := returnBySignature[signature]
+		if !hasAllocation || !hasReturn {
+			continue
+		}
+		if err := tx.Model(&store.GeneRecord{}).
+			Where("id = ?", gene.ID).
+			Update("source_models", formatDecisionSourceModels(allocationGene.ID, returnGene.ID)).Error; err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func hkipoGeneSignature(gene store.GeneRecord) string {
+	paramHash := md5.Sum(gene.ParamPack)
+	reportHash := md5.Sum(gene.WindowScores)
+	return fmt.Sprintf("%x:%x", paramHash, reportHash)
+}
+
+func preferLaterGene(current, next store.GeneRecord) store.GeneRecord {
+	if current.ID == 0 || next.ID > current.ID {
+		return next
+	}
+	return current
+}
+
+func formatDecisionSourceModels(allocationID, returnID uint) string {
+	if allocationID == 0 || returnID == 0 {
+		return ""
+	}
+	return fmt.Sprintf("allocation:%d,return:%d", allocationID, returnID)
+}
+
+func parseDecisionSourceModels(raw string) (uint, uint) {
+	var allocationID uint
+	var returnID uint
+	for _, part := range strings.Split(strings.TrimSpace(raw), ",") {
+		key, value, ok := strings.Cut(strings.TrimSpace(part), ":")
+		if !ok {
+			continue
+		}
+		parsed, err := strconv.ParseUint(strings.TrimSpace(value), 10, 64)
+		if err != nil || parsed == 0 {
+			continue
+		}
+		switch strings.TrimSpace(key) {
+		case hkipoModelTypeAllocation:
+			allocationID = uint(parsed)
+		case hkipoModelTypeReturn:
+			returnID = uint(parsed)
+		}
+	}
+	return allocationID, returnID
+}
+
+func mergeDecisionSourceModels(raw string, modelType string, geneID uint) string {
+	allocationID, returnID := parseDecisionSourceModels(raw)
+	switch modelType {
+	case hkipoModelTypeAllocation:
+		allocationID = geneID
+	case hkipoModelTypeReturn:
+		returnID = geneID
+	}
+	return formatDecisionSourceModels(allocationID, returnID)
+}
+
+func ensureSingleHKIPOChampionForTypeTx(tx *gorm.DB, modelType string) error {
+	var champions []store.GeneRecord
+	if err := tx.
+		Where("strategy_id = ? AND model_type = ? AND role = ?", hkipo.StrategyID, modelType, store.GeneRoleChampion).
+		Order("activated_at DESC, id DESC").
+		Find(&champions).Error; err != nil {
+		return err
+	}
+	if len(champions) <= 1 {
+		return nil
+	}
+	keepID := champions[0].ID
+	return tx.Model(&store.GeneRecord{}).
+		Where("strategy_id = ? AND model_type = ? AND role = ? AND id <> ?", hkipo.StrategyID, modelType, store.GeneRoleChampion, keepID).
+		Updates(map[string]any{
+			"role":         store.GeneRoleRetired,
+			"activated_at": nil,
+		}).Error
+}
+
+func parseHKIPOGeneModelID(modelID string) (uint, error) {
+	modelID = strings.TrimSpace(strings.TrimPrefix(modelID, "gene:"))
+	id, err := strconv.ParseUint(modelID, 10, 64)
+	if err != nil || id == 0 {
+		return 0, fmt.Errorf("model_id has invalid gene id")
+	}
+	return uint(id), nil
+}
+
+func geneToHKIPOModelView(gene store.GeneRecord) hkipoModelView {
+	return geneToHKIPOModelViewWithReport(gene, nil)
+}
+
+func geneToHKIPOModelViewWithReport(gene store.GeneRecord, reportOverride *hkipo.CalibrationReport) hkipoModelView {
+	modelType := hkipoGeneModelType(gene)
+	createdAt := gene.CreatedAt
+	report := decodeCalibrationReport(gene.WindowScores)
+	if reportOverride != nil {
+		report = reportOverride
+	}
+	return hkipoModelView{
+		ID:          fmt.Sprintf("gene:%d", gene.ID),
+		DisplayID:   hkipoModelDisplayID(gene, modelType),
+		Name:        modelNameForRole(gene, gene.Role, modelType),
+		ModelType:   modelType,
+		Role:        gene.Role,
+		IsChampion:  gene.Role == store.GeneRoleChampion,
+		CreatedAt:   &createdAt,
+		ActivatedAt: gene.ActivatedAt,
+		Report:      report,
+	}
+}
+
+func baselineHKIPOModelView(modelType string) hkipoModelView {
+	return hkipoModelView{
+		ID:        "baseline",
+		DisplayID: "baseline",
+		Name:      fmt.Sprintf("Baseline %s", modelType),
+		ModelType: modelType,
+		Role:      "builtin",
+		IsDefault: true,
+	}
+}
+
+func hkipoGeneModelType(gene store.GeneRecord) string {
+	if validHKIPOModelType(gene.ModelType) {
+		return gene.ModelType
+	}
+	return hkipoModelTypeDecision
+}
+
+func validHKIPOModelType(modelType string) bool {
+	switch modelType {
+	case hkipoModelTypeAllocation, hkipoModelTypeReturn, hkipoModelTypeDecision:
+		return true
+	default:
+		return false
+	}
+}
+
+func modelNameForRole(gene store.GeneRecord, role string, modelType string) string {
+	label := hkipoModelTypeLabel(modelType)
+	displayID := hkipoModelDisplayID(gene, modelType)
+	switch role {
+	case store.GeneRoleChampion:
+		return fmt.Sprintf("%s champion %s", label, displayID)
+	case store.GeneRoleChallenger:
+		return fmt.Sprintf("%s challenger %s", label, displayID)
+	case store.GeneRoleRetired:
+		return fmt.Sprintf("Retired %s %s", label, displayID)
+	default:
+		return fmt.Sprintf("%s model %s", label, displayID)
+	}
+}
+
+func hkipoModelDisplayID(gene store.GeneRecord, modelType string) string {
+	switch modelType {
+	case hkipoModelTypeAllocation:
+		return fmt.Sprintf("A%d", gene.ID)
+	case hkipoModelTypeReturn:
+		return fmt.Sprintf("R%d", gene.ID)
+	case hkipoModelTypeDecision:
+		allocationID, returnID := parseDecisionSourceModels(gene.SourceModels)
+		if allocationID > 0 && returnID > 0 {
+			return fmt.Sprintf("D%d-A%dR%d", gene.ID, allocationID, returnID)
+		}
+		return fmt.Sprintf("D%d", gene.ID)
+	default:
+		return fmt.Sprintf("%d", gene.ID)
+	}
+}
+
+func hkipoModelTypeLabel(modelType string) string {
+	switch modelType {
+	case hkipoModelTypeAllocation:
+		return "Allocation"
+	case hkipoModelTypeReturn:
+		return "Return"
+	case hkipoModelTypeDecision:
+		return "Decision"
+	default:
+		return "HKIPO"
+	}
+}
+
+func copyStrings(values []string) []string {
+	if len(values) == 0 {
+		return nil
+	}
+	return append([]string(nil), values...)
+}
+
+func copyFloat64s(values []float64) []float64 {
+	if len(values) == 0 {
+		return nil
+	}
+	return append([]float64(nil), values...)
+}
+
+func copyFloat64Map(values map[string]float64) map[string]float64 {
+	if len(values) == 0 {
+		return nil
+	}
+	out := make(map[string]float64, len(values))
+	for key, value := range values {
+		out[key] = value
+	}
+	return out
 }
 
 func optionalInt64Query(c *gin.Context, key string) (int64, error) {

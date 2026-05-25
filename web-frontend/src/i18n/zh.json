@@ -29,6 +29,7 @@
   "nav.agents": "执行端",
   "nav.backtesting": "回测",
   "nav.hkipoResearch": "港股打新",
+  "nav.hkipoModels": "打新模型",
   "nav.hkipoLive": "未上市打新",
   "nav.settings": "设置",
   "topbar.apiConfigured": "API 配置",

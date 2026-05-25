@@ -1,42 +1,42 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowDown, ArrowUp, RefreshCw } from 'lucide-react'
 
 import { formatDateTime, formatMoney, formatPercent } from '../../shared/lib/format'
 import {
   calibrateHKIPOModel,
+  formatHKIPOModelDisplayID,
   getHKIPODatasetSummary,
-  getHKIPOModels,
+  getHKIPOModelBundle,
   getHKIPOPredictions,
   runHKIPOBacktest,
   type HKIPOBacktestMetrics,
   type HKIPOCalibrationReport,
-  type HKIPOModel,
+  type HKIPOModelBundle,
   type HKIPOPrediction,
+  type HKIPOTradeOutcome,
 } from '../../shared/services/hkipoResearch'
 import { Card } from '../../shared/ui/Card'
+import { HKIPONavTabs } from './HKIPONavTabs'
 
 export function HKIPOResearchPage() {
   const queryClient = useQueryClient()
-  const [selectedModelID, setSelectedModelID] = useState('baseline')
-  const [modelInitialized, setModelInitialized] = useState(false)
   const financingLeverage = 10
   const summaryQuery = useQuery({
     queryKey: ['hkipo-summary'],
     queryFn: () => getHKIPODatasetSummary({ limit: 5000 }),
   })
-  const modelsQuery = useQuery({
-    queryKey: ['hkipo-models'],
-    queryFn: getHKIPOModels,
+  const modelBundleQuery = useQuery({
+    queryKey: ['hkipo-model-bundle'],
+    queryFn: () => getHKIPOModelBundle(),
   })
   const predictionsQuery = useQuery({
-    queryKey: ['hkipo-predictions', selectedModelID, financingLeverage],
-    queryFn: () => getHKIPOPredictions({ limit: 200, model_id: selectedModelID, financing_leverage: financingLeverage }),
+    queryKey: ['hkipo-predictions', financingLeverage],
+    queryFn: () => getHKIPOPredictions({ limit: 200, financing_leverage: financingLeverage }),
   })
   const backtestQuery = useQuery({
-    queryKey: ['hkipo-backtest', selectedModelID, financingLeverage],
-    queryFn: () => runHKIPOBacktest({ starting_cash_hkd: 1_000_000, model_id: selectedModelID, financing_leverage: financingLeverage }),
-    enabled: Boolean(selectedModelID),
+    queryKey: ['hkipo-backtest', financingLeverage],
+    queryFn: () => runHKIPOBacktest({ starting_cash_hkd: 1_000_000, financing_leverage: financingLeverage }),
   })
 
   const predictions = useMemo(
@@ -52,36 +52,22 @@ export function HKIPOResearchPage() {
 
   const calibrateMutation = useMutation({
     mutationFn: () => calibrateHKIPOModel({ test_ratio: 0.25, ridge_lambda: 0.35 }),
-    onSuccess: async (result) => {
-      setSelectedModelID(`gene:${result.champion_id}`)
+    onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['hkipo-predictions'] })
       await queryClient.invalidateQueries({ queryKey: ['hkipo-summary'] })
-      await queryClient.invalidateQueries({ queryKey: ['hkipo-models'] })
+      await queryClient.invalidateQueries({ queryKey: ['hkipo-model-bundle'] })
+      await queryClient.invalidateQueries({ queryKey: ['hkipo-model-components'] })
       await queryClient.invalidateQueries({ queryKey: ['hkipo-backtest'] })
     },
   })
 
-  useEffect(() => {
-    const models = modelsQuery.data?.models ?? []
-    if (modelInitialized || !models.length) {
-      return
-    }
-    const champion = models.find((model) => model.is_champion)
-    if (champion) {
-      setSelectedModelID(champion.id)
-    } else if (!models.some((model) => model.id === selectedModelID)) {
-      setSelectedModelID('baseline')
-    }
-    setModelInitialized(true)
-  }, [modelInitialized, modelsQuery.data?.models, selectedModelID])
-
   const summary = summaryQuery.data
-  const loading = summaryQuery.isLoading || predictionsQuery.isLoading || backtestQuery.isLoading || calibrateMutation.isPending
-  const selectedModel = (modelsQuery.data?.models ?? []).find((model) => model.id === selectedModelID)
-  const calibrationReport = calibrateMutation.data?.report ?? selectedModel?.report
+  const loading = summaryQuery.isLoading || predictionsQuery.isLoading || backtestQuery.isLoading || modelBundleQuery.isLoading || calibrateMutation.isPending
+  const calibrationReport = calibrateMutation.data?.report ?? modelBundleQuery.data?.return.report
 
   return (
     <div className="space-y-4">
+      <HKIPONavTabs />
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-slate-100">港股打新预测</h1>
@@ -91,17 +77,6 @@ export function HKIPOResearchPage() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <select
-            className="rounded-full border border-white/8 bg-[#020617] px-4 py-2 text-sm text-slate-200 outline-none"
-            onChange={(event) => setSelectedModelID(event.target.value)}
-            value={selectedModelID}
-          >
-            {(modelsQuery.data?.models ?? [{ id: 'baseline', name: 'Baseline', role: 'builtin', is_default: true, is_champion: false }]).map((model) => (
-              <option key={model.id} value={model.id}>
-                {model.name}
-              </option>
-            ))}
-          </select>
           <button
             className="inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-[#2dd4bf]/20 hover:text-[#2dd4bf]"
             disabled={loading}
@@ -127,7 +102,7 @@ export function HKIPOResearchPage() {
         </div>
       </div>
 
-      <ModelPanel model={selectedModel} />
+      <ModelBundlePanel bundle={modelBundleQuery.data} />
       {calibrationReport ? <CalibrationPanel report={calibrationReport} /> : null}
       {backtestQuery.data ? <BacktestPanel metrics={backtestQuery.data} /> : null}
       {calibrateMutation.error ? (
@@ -222,33 +197,74 @@ export function HKIPOResearchPage() {
   )
 }
 
-function ModelPanel({ model }: { model?: HKIPOModel }) {
+function ModelBundlePanel({ bundle }: { bundle?: HKIPOModelBundle }) {
+  const allocation = bundle?.allocation
+  const returnModel = bundle?.return
+  const decision = bundle?.decision
   return (
     <Card className="p-5">
-      <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">当前模型</h2>
-          <div className="mt-1 text-sm text-slate-500">{model?.name ?? 'Baseline'}</div>
+          <h2 className="text-lg font-semibold text-slate-100">当前模型组合</h2>
+          <div className="mt-1 text-sm text-slate-500">预测与回测默认使用三个 Champion 组件组合。</div>
         </div>
-        <div className="flex flex-wrap gap-2 text-xs">
-          <span className="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1.5 text-slate-300">{model?.role ?? 'builtin'}</span>
-          {model?.is_champion ? <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-emerald-300">champion</span> : null}
-          {model?.is_default ? <span className="rounded-full border border-sky-500/20 bg-sky-500/10 px-3 py-1.5 text-sky-300">baseline</span> : null}
-          <span className="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1.5 text-slate-300">
-            10x financing
-          </span>
-          {model?.activated_at ? <span className="rounded-full border border-white/8 bg-white/[0.03] px-3 py-1.5 text-slate-400">{formatDateTime(model.activated_at)}</span> : null}
+        <div className="grid gap-3 md:grid-cols-3">
+          <BundleChip label="中签" modelID={bundle?.allocation_model_id} displayID={allocation?.display_id} name={allocation?.name} activatedAt={allocation?.activated_at} />
+          <BundleChip label="涨幅" modelID={bundle?.return_model_id} displayID={returnModel?.display_id} name={returnModel?.name} activatedAt={returnModel?.activated_at} />
+          <BundleChip label="决策" modelID={bundle?.decision_model_id} displayID={decision?.display_id} name={decision?.name} activatedAt={decision?.activated_at} />
         </div>
       </div>
     </Card>
   )
 }
 
+function BundleChip({ label, modelID, name, activatedAt, displayID }: { label: string; modelID?: string; name?: string; activatedAt?: string; displayID?: string }) {
+  return (
+    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-4 py-3">
+      <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{label}</div>
+      <div className="mt-2 font-mono text-sm text-slate-100">{formatHKIPOModelDisplayID(bundleLabelToModelType(label), modelID, displayID)}</div>
+      <div className="mt-1 truncate text-sm text-slate-400">{name ?? 'Baseline'}</div>
+      {activatedAt ? <div className="mt-2 text-xs text-slate-500">{formatDateTime(activatedAt)}</div> : null}
+    </div>
+  )
+}
+
+function bundleLabelToModelType(label: string) {
+  switch (label) {
+  case '中签':
+    return 'allocation' as const
+  case '涨幅':
+    return 'return' as const
+  case '决策':
+    return 'decision' as const
+  default:
+    return undefined
+  }
+}
+
 function BacktestPanel({ metrics }: { metrics: HKIPOBacktestMetrics }) {
+  const [sortKey, setSortKey] = useState<BacktestSortKey>('decision_ms')
+  const [sortDirection, setSortDirection] = useState<BacktestSortDirection>('desc')
   const tradeWinRate = metrics.subscribe_count > 0 ? metrics.win_count / metrics.subscribe_count : 0
   const settledCount = metrics.settled_count ?? metrics.subscribe_count
   const missingActualCount = metrics.missing_actual_allocation_count ?? 0
-  const trades = metrics.trades ?? []
+  const subscribedTrades = useMemo(
+    () =>
+      [...(metrics.trades ?? [])]
+        .filter((trade) => trade.action === 'SUBSCRIBE')
+        .sort((left, right) => compareBacktestTrades(left, right, sortKey, sortDirection)),
+    [metrics.trades, sortDirection, sortKey],
+  )
+
+  function toggleSort(nextKey: BacktestSortKey) {
+    if (sortKey === nextKey) {
+      setSortDirection((value) => (value === 'asc' ? 'desc' : 'asc'))
+      return
+    }
+    setSortKey(nextKey)
+    setSortDirection(nextKey === 'decision_ms' ? 'desc' : 'asc')
+  }
+
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-7">
@@ -264,54 +280,70 @@ function BacktestPanel({ metrics }: { metrics: HKIPOBacktestMetrics }) {
       <Card className="overflow-hidden">
         <div className="border-b border-white/6 px-5 py-4">
           <h2 className="text-lg font-semibold text-slate-100">回测明细</h2>
+          <div className="mt-1 text-sm text-slate-500">仅展示模型实际决定申购的票，便于对照预测与结算结果。</div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-white/6">
-            <thead className="bg-white/[0.02]">
+        <div className="max-h-[70vh] overflow-auto">
+          <table className="min-w-[1400px] divide-y divide-white/6">
+            <thead className="bg-[#0f172a]">
               <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
-                <th className="px-5 py-3 font-medium">决策日</th>
-                <th className="px-5 py-3 font-medium">代码</th>
-                <th className="px-5 py-3 font-medium">动作</th>
-                <th className="px-5 py-3 text-right font-medium">公开倍数</th>
-                <th className="px-5 py-3 text-right font-medium">孖展倍数</th>
-                <th className="px-5 py-3 text-right font-medium">国际倍数</th>
-                <th className="px-5 py-3 text-right font-medium">申购额</th>
-                <th className="px-5 py-3 text-right font-medium">手数</th>
-                <th className="px-5 py-3 text-right font-medium">结算获配</th>
-                <th className="px-5 py-3 text-right font-medium">获配来源</th>
-                <th className="px-5 py-3 text-right font-medium">真实首日</th>
-                <th className="px-5 py-3 text-right font-medium">实际收益</th>
-                <th className="px-5 py-3 text-right font-medium">预期净额</th>
+                <SortableHeader
+                  activeKey={sortKey}
+                  className="sticky left-0 top-0 z-30 min-w-[132px] bg-[#0f172a] px-5 py-3 font-medium"
+                  direction={sortDirection}
+                  label="决策日"
+                  onClick={() => toggleSort('decision_ms')}
+                  sortKey="decision_ms"
+                />
+                <SortableHeader
+                  activeKey={sortKey}
+                  className="sticky top-0 z-20 min-w-[108px] bg-[#0f172a] px-5 py-3 font-medium"
+                  direction={sortDirection}
+                  label="代码"
+                  onClick={() => toggleSort('stock_code')}
+                  sortKey="stock_code"
+                />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="公开倍数" onClick={() => toggleSort('public_subscription_multiple')} sortKey="public_subscription_multiple" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="手数" onClick={() => toggleSort('application_lots')} sortKey="application_lots" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="申购额" onClick={() => toggleSort('application_amount_hkd')} sortKey="application_amount_hkd" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="预测获配" onClick={() => toggleSort('predicted_allocation_rate')} sortKey="predicted_allocation_rate" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="实际获配" onClick={() => toggleSort('actual_allocation_rate')} sortKey="actual_allocation_rate" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="预测中签额" onClick={() => toggleSort('predicted_allocated_hkd')} sortKey="predicted_allocated_hkd" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="实际中签额" onClick={() => toggleSort('allocated_hkd')} sortKey="allocated_hkd" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="预测首日" onClick={() => toggleSort('predicted_day1_return_pct')} sortKey="predicted_day1_return_pct" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="实际首日" onClick={() => toggleSort('actual_exit_return_pct')} sortKey="actual_exit_return_pct" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="预期净额" onClick={() => toggleSort('expected_net_hkd')} sortKey="expected_net_hkd" />
+                <SortableHeader activeKey={sortKey} align="right" className="sticky top-0 z-20 bg-[#0f172a] px-5 py-3 font-medium" direction={sortDirection} label="实际收益" onClick={() => toggleSort('realized_pnl_hkd')} sortKey="realized_pnl_hkd" />
               </tr>
             </thead>
             <tbody className="divide-y divide-white/6">
-              {trades.map((trade, index) => (
-                <tr className="text-sm text-slate-300 transition hover:bg-white/[0.025]" key={`${trade.decision_ms}-${trade.stock_code}-${index}`}>
-                  <td className="px-5 py-3 text-slate-400">{formatDateTime(trade.decision_ms).split(' ')[0]}</td>
+              {subscribedTrades.map((trade, index) => (
+                <tr className="group text-sm text-slate-300 transition hover:bg-white/[0.025]" key={`${trade.decision_ms}-${trade.stock_code}-${index}`}>
+                  <td className="sticky left-0 z-10 bg-[#020617] px-5 py-3 text-slate-400 group-hover:bg-[#0b1425]">{formatDateTime(trade.decision_ms).split(' ')[0]}</td>
                   <td className="px-5 py-3 font-mono text-slate-100">{trade.stock_code}</td>
-                  <td className="px-5 py-3 text-xs">
-                    <span className={`rounded-full border px-2 py-1 ${trade.action === 'SUBSCRIBE' ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300' : 'border-white/8 bg-white/[0.03] text-slate-400'}`}>
-                      {trade.action === 'SUBSCRIBE' ? '申购' : '跳过'}
-                    </span>
-                  </td>
                   <td className="px-5 py-3 text-right font-mono text-slate-300">{formatMultiple(trade.public_subscription_multiple)}</td>
-                  <td className="px-5 py-3 text-right font-mono text-slate-300">{formatMultiple(trade.margin_subscription_multiple)}</td>
-                  <td className="px-5 py-3 text-right font-mono text-slate-300">{formatMultiple(trade.international_subscription_multiple)}</td>
-                  <td className="px-5 py-3 text-right font-mono text-slate-300">{trade.application_amount_hkd ? `HK$ ${formatMoney(trade.application_amount_hkd)}` : '—'}</td>
                   <td className="px-5 py-3 text-right font-mono text-slate-300">{trade.application_lots ? `${formatMoney(trade.application_lots)} 手` : '—'}</td>
-                  <td className="px-5 py-3 text-right font-mono text-slate-300">{formatOptionalPercent(trade.actual_allocation_rate)}</td>
-                  <td className="px-5 py-3 text-right text-xs text-slate-400">{allocationSourceLabel(trade.actual_allocation_source)}</td>
+                  <td className="px-5 py-3 text-right font-mono text-slate-300">{trade.application_amount_hkd ? `HK$ ${formatMoney(trade.application_amount_hkd)}` : '—'}</td>
+                  <td className="px-5 py-3 text-right font-mono text-slate-300">{formatOptionalPercent(trade.predicted_allocation_rate)}</td>
+                  <td className="px-5 py-3 text-right font-mono text-slate-300">
+                    <div>{formatOptionalPercent(trade.actual_allocation_rate)}</div>
+                    <div className="mt-1 text-[11px] text-slate-500">{allocationSourceLabel(trade.actual_allocation_source)}</div>
+                  </td>
+                  <td className="px-5 py-3 text-right font-mono text-slate-300">{trade.predicted_allocated_hkd ? `HK$ ${formatMoney(trade.predicted_allocated_hkd)}` : '—'}</td>
+                  <td className="px-5 py-3 text-right font-mono text-slate-300">{trade.allocated_hkd ? `HK$ ${formatMoney(trade.allocated_hkd)}` : '—'}</td>
+                  <td className="px-5 py-3 text-right">
+                    {trade.predicted_day1_return_pct == null ? <span className="text-slate-500">—</span> : <ReturnValue value={trade.predicted_day1_return_pct} />}
+                  </td>
                   <td className="px-5 py-3 text-right">{trade.settled ? <ReturnValue value={trade.actual_exit_return_pct ?? 0} /> : <span className="text-slate-500">—</span>}</td>
+                  <td className="px-5 py-3 text-right font-mono text-slate-300">HK$ {formatMoney(trade.expected_net_hkd)}</td>
                   <td className={`px-5 py-3 text-right font-mono ${trade.realized_pnl_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                     {trade.settled ? `HK$ ${formatMoney(trade.realized_pnl_hkd)}` : <span className="text-slate-500">未结算</span>}
                   </td>
-                  <td className="px-5 py-3 text-right font-mono text-slate-300">HK$ {formatMoney(trade.expected_net_hkd)}</td>
                 </tr>
               ))}
-              {trades.length === 0 ? (
+              {subscribedTrades.length === 0 ? (
                 <tr>
                   <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={13}>
-                    暂无回测明细
+                    暂无申购记录
                   </td>
                 </tr>
               ) : null}
@@ -321,6 +353,106 @@ function BacktestPanel({ metrics }: { metrics: HKIPOBacktestMetrics }) {
       </Card>
     </div>
   )
+}
+
+type BacktestSortKey =
+  | 'decision_ms'
+  | 'stock_code'
+  | 'public_subscription_multiple'
+  | 'application_lots'
+  | 'application_amount_hkd'
+  | 'predicted_allocation_rate'
+  | 'actual_allocation_rate'
+  | 'predicted_allocated_hkd'
+  | 'allocated_hkd'
+  | 'predicted_day1_return_pct'
+  | 'actual_exit_return_pct'
+  | 'expected_net_hkd'
+  | 'realized_pnl_hkd'
+
+type BacktestSortDirection = 'asc' | 'desc'
+
+function SortableHeader({
+  activeKey,
+  align = 'left',
+  className,
+  direction,
+  label,
+  onClick,
+  sortKey,
+}: {
+  activeKey: BacktestSortKey
+  align?: 'left' | 'right'
+  className?: string
+  direction: BacktestSortDirection
+  label: string
+  onClick: () => void
+  sortKey: BacktestSortKey
+}) {
+  const active = activeKey === sortKey
+  return (
+    <th className={className}>
+      <button
+        className={`inline-flex w-full items-center gap-1.5 ${align === 'right' ? 'justify-end text-right' : 'justify-start text-left'} transition hover:text-slate-200`}
+        onClick={onClick}
+        type="button"
+      >
+        <span>{label}</span>
+        {active ? (
+          direction === 'asc' ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />
+        ) : (
+          <span className="text-[10px] text-slate-600">↕</span>
+        )}
+      </button>
+    </th>
+  )
+}
+
+function compareBacktestTrades(
+  left: HKIPOTradeOutcome,
+  right: HKIPOTradeOutcome,
+  sortKey: BacktestSortKey,
+  sortDirection: BacktestSortDirection,
+) {
+  const leftValue = backtestTradeSortValue(left, sortKey)
+  const rightValue = backtestTradeSortValue(right, sortKey)
+  if (leftValue === rightValue) {
+    return 0
+  }
+  const result = leftValue > rightValue ? 1 : -1
+  return sortDirection === 'asc' ? result : -result
+}
+
+function backtestTradeSortValue(trade: HKIPOTradeOutcome, sortKey: BacktestSortKey) {
+  switch (sortKey) {
+  case 'stock_code':
+    return trade.stock_code ?? ''
+  case 'public_subscription_multiple':
+    return trade.public_subscription_multiple ?? Number.NEGATIVE_INFINITY
+  case 'application_lots':
+    return trade.application_lots ?? Number.NEGATIVE_INFINITY
+  case 'application_amount_hkd':
+    return trade.application_amount_hkd ?? Number.NEGATIVE_INFINITY
+  case 'predicted_allocation_rate':
+    return trade.predicted_allocation_rate ?? Number.NEGATIVE_INFINITY
+  case 'actual_allocation_rate':
+    return trade.actual_allocation_rate ?? Number.NEGATIVE_INFINITY
+  case 'predicted_allocated_hkd':
+    return trade.predicted_allocated_hkd ?? Number.NEGATIVE_INFINITY
+  case 'allocated_hkd':
+    return trade.allocated_hkd ?? Number.NEGATIVE_INFINITY
+  case 'predicted_day1_return_pct':
+    return trade.predicted_day1_return_pct ?? Number.NEGATIVE_INFINITY
+  case 'actual_exit_return_pct':
+    return trade.actual_exit_return_pct ?? Number.NEGATIVE_INFINITY
+  case 'expected_net_hkd':
+    return trade.expected_net_hkd
+  case 'realized_pnl_hkd':
+    return trade.realized_pnl_hkd
+  case 'decision_ms':
+  default:
+    return trade.decision_ms
+  }
 }
 
 function CalibrationPanel({ report }: { report: HKIPOCalibrationReport }) {

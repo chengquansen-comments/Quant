@@ -53,6 +53,9 @@ type HKIPOTradeOutcome struct {
 	ApplicationAmountHKD              float64 `json:"application_amount_hkd,omitempty"`
 	CashRequiredHKD                   float64 `json:"cash_required_hkd,omitempty"`
 	ExecutionMode                     string  `json:"execution_mode,omitempty"`
+	PredictedAllocationRate           float64 `json:"predicted_allocation_rate,omitempty"`
+	PredictedAllocatedHKD             float64 `json:"predicted_allocated_hkd,omitempty"`
+	PredictedDay1ReturnPct            float64 `json:"predicted_day1_return_pct,omitempty"`
 	AllocatedHKD                      float64 `json:"allocated_hkd,omitempty"`
 	RealizedPnLHKD                    float64 `json:"realized_pnl_hkd"`
 	ActualExitReturnPct               float64 `json:"actual_exit_return_pct,omitempty"`
@@ -131,6 +134,9 @@ func RunHKIPOBacktest(
 					InternationalSubscriptionMultiple: event.Candidate.InternationalSubscriptionMultiple,
 					ExpectedNetHKD:                    intent.ExpectedNetHKD,
 					ExpectedNetPct:                    intent.ExpectedNetPct,
+					PredictedAllocationRate:           intent.AllocationRate,
+					PredictedAllocatedHKD:             roundHKD(intent.ExpectedAllocationHKD),
+					PredictedDay1ReturnPct:            intent.ExpectedReturnPct,
 					CashAfterSettlementHKD:            roundHKD(cash),
 				})
 				continue
@@ -184,6 +190,9 @@ func RunHKIPOBacktest(
 				ApplicationAmountHKD:              roundHKD(application),
 				CashRequiredHKD:                   roundHKD(cashRequired),
 				ExecutionMode:                     intent.ExecutionMode,
+				PredictedAllocationRate:           intent.AllocationRate,
+				PredictedAllocatedHKD:             roundHKD(intent.ExpectedAllocationHKD),
+				PredictedDay1ReturnPct:            intent.ExpectedReturnPct,
 				AllocatedHKD:                      roundHKD(allocated),
 				RealizedPnLHKD:                    roundHKD(pnl),
 				ActualExitReturnPct:               event.ActualExitReturnPct,

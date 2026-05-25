@@ -12291,6 +12291,117 @@
       },
       "actual_exit_return_pct": 0.7622950819672132,
       "actual_week1_return_pct": 0.6386885245901639
+    },
+    {
+      "decision_ms": 1778544000000,
+      "listing_ms": 1779235200000,
+      "data_as_of_ms": 1778544000000,
+      "source": "hkex_new_listing_report+aastocks_listed_ipo+tencent_kline+official_allotment_result_ladder",
+      "sponsors": "CITIC Securities (Hong Kong) Limited",
+      "candidate": {
+        "stock_code": "01511",
+        "name": "UISEE Technologies (Beijing) Co., Ltd. - H Shares",
+        "stage": "post_allocation",
+        "offer_price_hkd": 60.3,
+        "board_lot_size": 50,
+        "days_locked": 8,
+        "offer_size_hkd": 1744020720.0,
+        "market_cap_hkd": 0.0,
+        "offer_to_market_cap_pct": 0.0,
+        "public_offer_pct": 0.1,
+        "public_subscription_multiple": 6777.29,
+        "one_lot_success_rate": 0.05,
+        "sponsor_score": 0.85,
+        "underwriter_score": 0.85,
+        "recent_ipo_avg_return": 0.8365804623371382,
+        "recent_ipo_win_rate": 0.85,
+        "recent_ipo_break_rate": 0.15,
+        "recent_ipo_momentum": 0.13639451671884417,
+        "recent_ipo_return_volatility": 0.9818230652608275,
+        "recent_ipo_count_30d": 11,
+        "application_lot_tiers": [
+          1,
+          200,
+          2000
+        ],
+        "application_lot_tiers_source": "manual_import"
+      },
+      "actual_exit_return_pct": -0.046434494195688125,
+      "actual_week1_return_pct": -0.021558872305140864
+    },
+    {
+      "decision_ms": 1778544000000,
+      "listing_ms": 1779235200000,
+      "data_as_of_ms": 1778544000000,
+      "source": "hkex_new_listing_report+aastocks_listed_ipo+tencent_kline+official_allotment_result_ladder",
+      "sponsors": "Guotai Junan Capital Limited / CCB International Capital Limited",
+      "candidate": {
+        "stock_code": "07688",
+        "name": "Shanghai Top Numerical Control Technology Co., Ltd. - H Shares",
+        "stage": "post_allocation",
+        "offer_price_hkd": 26.39,
+        "board_lot_size": 100,
+        "days_locked": 8,
+        "offer_size_hkd": 3448117400.0,
+        "market_cap_hkd": 0.0,
+        "offer_to_market_cap_pct": 0.0,
+        "public_offer_pct": 0.1,
+        "public_subscription_multiple": 3764.63,
+        "one_lot_success_rate": 0.08,
+        "sponsor_score": 0.7,
+        "underwriter_score": 0.7,
+        "recent_ipo_avg_return": 0.8365804623371382,
+        "recent_ipo_win_rate": 0.85,
+        "recent_ipo_break_rate": 0.15,
+        "recent_ipo_momentum": 0.13639451671884417,
+        "recent_ipo_return_volatility": 0.9818230652608275,
+        "recent_ipo_count_30d": 11,
+        "application_lot_tiers": [
+          1,
+          200,
+          2000
+        ],
+        "application_lot_tiers_source": "manual_import"
+      },
+      "actual_exit_return_pct": 0.799924213717317,
+      "actual_week1_return_pct": 0.47707464948844236
+    },
+    {
+      "decision_ms": 1778716800000,
+      "listing_ms": 1779408000000,
+      "data_as_of_ms": 1778716800000,
+      "source": "hkex_new_listing_report+aastocks_listed_ipo+tencent_kline+official_allotment_result_ladder",
+      "sponsors": "CITIC Securities (Hong Kong) Limited / ABCI Capital Limited",
+      "candidate": {
+        "stock_code": "06872",
+        "name": "TenNor Therapeutics (Suzhou) Limited - B - H Shares",
+        "stage": "post_allocation",
+        "offer_price_hkd": 75.7,
+        "board_lot_size": 50,
+        "days_locked": 8,
+        "offer_size_hkd": 1340798400.0,
+        "market_cap_hkd": 0.0,
+        "offer_to_market_cap_pct": 0.0,
+        "public_offer_pct": 0.1,
+        "public_subscription_multiple": 9015.11,
+        "one_lot_success_rate": 0.00800333,
+        "sponsor_score": 0.85,
+        "underwriter_score": 0.85,
+        "recent_ipo_avg_return": 0.9657739181350715,
+        "recent_ipo_win_rate": 0.9,
+        "recent_ipo_break_rate": 0.1,
+        "recent_ipo_momentum": -0.006326369645571872,
+        "recent_ipo_return_volatility": 0.9285598888649041,
+        "recent_ipo_count_30d": 13,
+        "application_lot_tiers": [
+          1,
+          200,
+          4000
+        ],
+        "application_lot_tiers_source": "manual_import"
+      },
+      "actual_exit_return_pct": 1.7873183619550859,
+      "actual_week1_return_pct": 1.7873183619550859
     }
   ]
 }

@@ -374,6 +374,136 @@ func TestAllocationCalibrationUsesConservativeShrinkageBucket(t *testing.T) {
 	}
 }
 
+func TestAllocationMAEChallengerUsesResidualSurfaceModel(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 200,
+		PublicOfferRatio:           0.10,
+		ProductionModel:            AllocationEvaluationModelResidualSurface,
+		PrimaryMetric:              "mae",
+		DisableBucketSelector:      true,
+	}
+	for i := 0; i < 40; i++ {
+		input.CalibrationSamples = append(input.CalibrationSamples, AllocationCalibrationSample{
+			StockCode:                  fmt.Sprintf("hist-%02d", i),
+			PublicSubscriptionMultiple: 190 + float64(i%10)*2,
+			PublicOfferRatio:           0.10,
+			AppliedLots:                560 + i%8*10,
+			AppliedAmountHKD:           float64(560+i%8*10) * 1000,
+			ActualAllocationRate:       0.004 + float64(i%5)*0.0002,
+			Source:                     AllocationLadderSourceOfficialAllotmentResult,
+		})
+	}
+
+	result := EstimateAllocation(input)
+	if result.AllocationSource != AllocationSourceCalibratedLadder {
+		t.Fatalf("expected MAE challenger to use residual surface, got %+v", result)
+	}
+	if !strings.Contains(result.AllocationReason, "actual_production_model=residual_surface_challenger") {
+		t.Fatalf("expected residual surface challenger reason, got %s", result.AllocationReason)
+	}
+	if !strings.Contains(result.AllocationReason, "primary_metric=mae") {
+		t.Fatalf("expected MAE primary metric in reason, got %s", result.AllocationReason)
+	}
+}
+
+func TestAllocationExposureRouterUsesV3ForOldPN18(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		LotSize:                    100,
+		AppliedLots:                600,
+		AppliedAmountHKD:           600_000,
+		PublicSubscriptionMultiple: 3000,
+		PublicOfferRatio:           0.10,
+		ListingDate:                time.Date(2025, 7, 15, 0, 0, 0, 0, time.UTC),
+		ProductionModel:            AllocationEvaluationModelExposureRouter,
+		PrimaryMetric:              "amount_weighted_abs_error",
+	}
+	for i := 0; i < 24; i++ {
+		input.CalibrationSamples = append(input.CalibrationSamples, AllocationCalibrationSample{
+			StockCode:                  fmt.Sprintf("hist-%02d", i),
+			PublicSubscriptionMultiple: 2800 + float64(i%4)*100,
+			PublicOfferRatio:           0.10,
+			AppliedLots:                600,
+			AppliedAmountHKD:           600_000,
+			ActualAllocationRate:       0.006 + float64(i%3)*0.0002,
+			ListingDate:                time.Date(2025, 6, 1+i%20, 0, 0, 0, 0, time.UTC),
+			Source:                     AllocationLadderSourceOfficialAllotmentResult,
+		})
+	}
+
+	result := EstimateAllocation(input)
+	if result.BucketSelectedModel != AllocationEvaluationModelWeightedV3 {
+		t.Fatalf("expected exposure router to choose v3 for old PN18, got %+v", result)
+	}
+	for _, token := range []string{
+		"actual_production_model=allocation_exposure_router",
+		"router_selected_model=weighted_ladder_history_v3",
+		"router_reason=old_pn18_v3_expert",
+		"primary_metric=amount_weighted_abs_error",
+	} {
+		if !strings.Contains(result.AllocationReason, token) {
+			t.Fatalf("expected reason to contain %q, got %s", token, result.AllocationReason)
+		}
+	}
+}
+
+func TestAllocationBCurveExpertUsesLowDemandLargeBHistory(t *testing.T) {
+	input := AllocationInput{
+		StockCode:                  "9999",
+		OfferPriceHKD:              10,
+		OfferSizeHKD:               300_000_000,
+		LotSize:                    500,
+		AppliedLots:                1200,
+		AppliedAmountHKD:           6_000_000,
+		ApplicationLotTiers:        []int{200, 1000, 1200, 2000},
+		ApplicationLotTiersSource:  ApplicationLotTiersSourceHKEXProspectus,
+		PublicSubscriptionMultiple: 45,
+		PublicOfferRatio:           0.10,
+		ListingDate:                time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+		ProductionModel:            AllocationEvaluationModelBCurveExpert,
+		PrimaryMetric:              "amount_weighted_abs_error",
+	}
+	for i := 0; i < 18; i++ {
+		input.CalibrationSamples = append(input.CalibrationSamples, AllocationCalibrationSample{
+			StockCode:                  fmt.Sprintf("hist-%02d", i),
+			PublicSubscriptionMultiple: 38 + float64(i%5)*2,
+			PublicOfferRatio:           0.10,
+			AllocationPool:             allocationApplicationGroupB,
+			BPosition:                  AllocationBPositionMid,
+			LotSize:                    500,
+			AppliedLots:                1000 + i%4*100,
+			AppliedAmountHKD:           float64(1000+i%4*100) * 5000,
+			ActualAllocationRate:       0.045 + float64(i%3)*0.002,
+			ListingDate:                time.Date(2025, 10, 1+i, 0, 0, 0, 0, time.UTC),
+			Source:                     AllocationLadderSourceOfficialAllotmentResult,
+		})
+	}
+
+	result := EstimateAllocation(input)
+	if result.BucketSelectedModel != AllocationEvaluationModelBCurveExpert {
+		t.Fatalf("expected B-curve expert to be selected, got %+v", result)
+	}
+	if result.ExpectedAllocationRate <= result.RuleAllocationRate*1.2 {
+		t.Fatalf("expected B-curve expert to materially lift low-demand B estimate, got %+v", result)
+	}
+	for _, token := range []string{
+		"actual_production_model=allocation_b_curve_expert",
+		"router_selected_model=allocation_b_curve_expert",
+		"router_reason=b_curve_low_mid_large_b",
+		"primary_metric=amount_weighted_abs_error",
+	} {
+		if !strings.Contains(result.AllocationReason, token) {
+			t.Fatalf("expected reason to contain %q, got %s", token, result.AllocationReason)
+		}
+	}
+}
+
 func TestAllocationCalibrationWeightsLadderSamplesBySimilarity(t *testing.T) {
 	input := AllocationInput{
 		StockCode:                  "9999",
@@ -613,10 +743,10 @@ func TestSelectorProductionFreezeReportMetadata(t *testing.T) {
 
 func TestProductionGuardPassesWithinCurrentThresholds(t *testing.T) {
 	report := AllocationCalibrationEvaluationReport{Models: map[string]AllocationCalibrationEvaluationMetrics{
-		AllocationEvaluationModelRuleOnly:          {Count: 10, ProfitErrorHKD: 100},
-		AllocationEvaluationModelSelectorManaged:   {Count: 10, ProfitErrorHKD: 100.5},
+		AllocationEvaluationModelRuleOnly:           {Count: 10, ProfitErrorHKD: 100},
+		AllocationEvaluationModelSelectorManaged:    {Count: 10, ProfitErrorHKD: 100.5},
 		AllocationEvaluationModelResidualProduction: {Count: 10, ProfitErrorHKD: 94},
-		AllocationEvaluationModelWeightedHistory:   {Count: 10, ProfitErrorHKD: 200},
+		AllocationEvaluationModelWeightedHistory:    {Count: 10, ProfitErrorHKD: 200},
 	}}
 	report.applyProductionGuard()
 	if !report.ProductionGuardPass {
@@ -626,10 +756,10 @@ func TestProductionGuardPassesWithinCurrentThresholds(t *testing.T) {
 
 func TestProductionGuardFailsWhenSelectorExceedsRuleTolerance(t *testing.T) {
 	report := AllocationCalibrationEvaluationReport{Models: map[string]AllocationCalibrationEvaluationMetrics{
-		AllocationEvaluationModelRuleOnly:          {Count: 10, ProfitErrorHKD: 100},
-		AllocationEvaluationModelSelectorManaged:   {Count: 10, ProfitErrorHKD: 102},
+		AllocationEvaluationModelRuleOnly:           {Count: 10, ProfitErrorHKD: 100},
+		AllocationEvaluationModelSelectorManaged:    {Count: 10, ProfitErrorHKD: 102},
 		AllocationEvaluationModelResidualProduction: {Count: 10, ProfitErrorHKD: 98},
-		AllocationEvaluationModelWeightedHistory:   {Count: 10, ProfitErrorHKD: 200},
+		AllocationEvaluationModelWeightedHistory:    {Count: 10, ProfitErrorHKD: 200},
 	}}
 	report.applyProductionGuard()
 	if report.ProductionGuardPass || !strings.Contains(report.ProductionGuardReason, "better than rule_only") {

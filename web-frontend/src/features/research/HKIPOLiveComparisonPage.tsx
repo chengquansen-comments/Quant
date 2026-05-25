@@ -4,7 +4,12 @@ import { Calculator, RefreshCw } from 'lucide-react'
 
 import { formatDateTime, formatMoney, formatPercent } from '../../shared/lib/format'
 import {
+  formatHKIPOModelDisplayID,
+  getHKIPOModelComponents,
   getHKIPOLiveComparison,
+  type HKIPOModel,
+  type HKIPOModelBundle,
+  type HKIPOModelType,
   type HKIPOLiveComparisonBatch,
   type HKIPOLiveCandidate,
   type HKIPOLiveComparisonPlan,
@@ -12,6 +17,7 @@ import {
   type HKIPOLivePlanLeg,
 } from '../../shared/services/hkipoResearch'
 import { Card } from '../../shared/ui/Card'
+import { HKIPONavTabs } from './HKIPONavTabs'
 
 const defaultStartingCashHKD = 1_000_000
 const financingLeverage = 10
@@ -20,18 +26,29 @@ export function HKIPOLiveComparisonPage() {
   const [cashInput, setCashInput] = useState(String(defaultStartingCashHKD))
   const [startingCashHKD, setStartingCashHKD] = useState(defaultStartingCashHKD)
   const [selectedBatchID, setSelectedBatchID] = useState('')
+  const [selectedAllocationModelID, setSelectedAllocationModelID] = useState('')
+  const [selectedReturnModelID, setSelectedReturnModelID] = useState('')
+  const [selectedDecisionModelID, setSelectedDecisionModelID] = useState('')
   const [publicMultipleInputs, setPublicMultipleInputs] = useState<Record<string, string>>({})
   const [appliedPublicMultipleOverrides, setAppliedPublicMultipleOverrides] = useState<Record<string, number>>({})
   const parsedCashInput = parseCashInput(cashInput)
   const cashInputValid = parsedCashInput > 0
   const publicMultipleOverrideKey = useMemo(() => serializePublicMultipleOverrides(appliedPublicMultipleOverrides), [appliedPublicMultipleOverrides])
+  const selectedModelKey = `${selectedAllocationModelID}|${selectedReturnModelID}|${selectedDecisionModelID}`
+  const modelComponentsQuery = useQuery({
+    queryKey: ['hkipo-model-components'],
+    queryFn: getHKIPOModelComponents,
+  })
   const comparisonQuery = useQuery({
-    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage, publicMultipleOverrideKey],
+    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage, publicMultipleOverrideKey, selectedAllocationModelID, selectedReturnModelID, selectedDecisionModelID],
     queryFn: () => getHKIPOLiveComparison({
       starting_cash_hkd: startingCashHKD,
       financing_leverage: financingLeverage,
       limit: 20,
       public_subscription_multiples: appliedPublicMultipleOverrides,
+      allocation_model_id: selectedAllocationModelID || undefined,
+      return_model_id: selectedReturnModelID || undefined,
+      decision_model_id: selectedDecisionModelID || undefined,
     }),
   })
 
@@ -64,13 +81,21 @@ export function HKIPOLiveComparisonPage() {
 
   const selectedBatch = batches.find((batch) => batch.id === selectedBatchID) ?? batches[0]
   const selectedBatchIndex = selectedBatch ? batches.findIndex((batch) => batch.id === selectedBatch.id) : -1
-  const selectedPlans = selectedBatch?.plans ?? []
+  const selectedPlans = useMemo(
+    () => (selectedBatch?.plans ?? []).filter((plan) => plan.kind !== 'model'),
+    [selectedBatch],
+  )
   const candidateCount = selectedBatch?.candidates.length ?? 0
   const bestNetPlan = bestBy(selectedPlans, (plan) => plan.summary.expected_net_hkd)
   const bestROIPlan = bestBy(selectedPlans.filter((plan) => plan.summary.subscribe_count > 0), (plan) => plan.summary.expected_cash_roi)
-  const loading = comparisonQuery.isLoading || comparisonQuery.isFetching
-  const errorMessage = comparisonQuery.error instanceof Error ? comparisonQuery.error.message : ''
+  const loading = comparisonQuery.isLoading || comparisonQuery.isFetching || modelComponentsQuery.isLoading
+  const errorMessage = comparisonQuery.error instanceof Error
+    ? comparisonQuery.error.message
+    : modelComponentsQuery.error instanceof Error
+      ? modelComponentsQuery.error.message
+      : ''
   const displayedStartingCashHKD = comparisonQuery.data?.starting_cash_hkd ?? startingCashHKD
+  const currentBundle = selectedPlans.find((plan) => plan.kind === 'model_bundle')?.model_bundle ?? modelComponentsQuery.data?.bundle
 
   function handleCapitalSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -90,6 +115,7 @@ export function HKIPOLiveComparisonPage() {
 
   return (
     <div className="space-y-4">
+      <HKIPONavTabs />
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-slate-100">未上市打新预测</h1>
@@ -142,6 +168,18 @@ export function HKIPOLiveComparisonPage() {
         </form>
       </Card>
 
+      <ModelBundleSelector
+        bundle={currentBundle}
+        components={modelComponentsQuery.data?.components ?? []}
+        disabled={loading}
+        selectedAllocationModelID={selectedAllocationModelID}
+        selectedDecisionModelID={selectedDecisionModelID}
+        selectedReturnModelID={selectedReturnModelID}
+        onAllocationChange={setSelectedAllocationModelID}
+        onDecisionChange={setSelectedDecisionModelID}
+        onReturnChange={setSelectedReturnModelID}
+      />
+
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <Stat label="申购批次" value={selectedBatch ? `${selectedBatchIndex + 1}/${batches.length}` : '0'} />
         <Stat label="本批候选" value={String(candidateCount)} />
@@ -166,7 +204,7 @@ export function HKIPOLiveComparisonPage() {
           onSubmit={handlePublicMultipleSubmit}
         />
       ) : null}
-      {selectedBatch ? <LiveBatchSection batch={selectedBatch} index={selectedBatchIndex} loading={loading} /> : null}
+      {selectedBatch ? <LiveBatchSection batch={selectedBatch} index={selectedBatchIndex} loading={loading} modelKey={selectedModelKey} /> : null}
       {!loading && batches.length === 0 ? (
         <Card className="p-8 text-center text-sm text-slate-500">暂无未上市候选</Card>
       ) : null}
@@ -203,6 +241,105 @@ function BatchSelector({
         </select>
       </label>
     </Card>
+  )
+}
+
+function ModelBundleSelector({
+  bundle,
+  components,
+  disabled,
+  selectedAllocationModelID,
+  selectedReturnModelID,
+  selectedDecisionModelID,
+  onAllocationChange,
+  onReturnChange,
+  onDecisionChange,
+}: {
+  bundle?: HKIPOModelBundle
+  components: HKIPOModel[]
+  disabled: boolean
+  selectedAllocationModelID: string
+  selectedReturnModelID: string
+  selectedDecisionModelID: string
+  onAllocationChange: (value: string) => void
+  onReturnChange: (value: string) => void
+  onDecisionChange: (value: string) => void
+}) {
+  const allocationModels = useMemo(() => selectableModels(components, 'allocation'), [components])
+  const returnModels = useMemo(() => selectableModels(components, 'return'), [components])
+  const decisionModels = useMemo(() => selectableModels(components, 'decision'), [components])
+  return (
+    <Card className="p-4">
+      <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+        <ModelSelect
+          disabled={disabled}
+          label="中签模型"
+          modelType="allocation"
+          models={allocationModels}
+          value={selectedAllocationModelID}
+          onChange={onAllocationChange}
+        />
+        <ModelSelect
+          disabled={disabled}
+          label="涨幅模型"
+          modelType="return"
+          models={returnModels}
+          value={selectedReturnModelID}
+          onChange={onReturnChange}
+        />
+        <ModelSelect
+          disabled={disabled}
+          label="决策模型"
+          modelType="decision"
+          models={decisionModels}
+          value={selectedDecisionModelID}
+          onChange={onDecisionChange}
+        />
+        <div className="rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-slate-400">
+          <div className="font-medium text-slate-300">当前组合</div>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            <span>{formatBundleComponent('allocation', bundle?.allocation_model_id, bundle?.allocation.display_id)}</span>
+            <span>{formatBundleComponent('return', bundle?.return_model_id, bundle?.return.display_id)}</span>
+            <span>{formatBundleComponent('decision', bundle?.decision_model_id, bundle?.decision.display_id)}</span>
+          </div>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+function ModelSelect({
+  disabled,
+  label,
+  modelType,
+  models,
+  value,
+  onChange,
+}: {
+  disabled: boolean
+  label: string
+  modelType: HKIPOModelType
+  models: HKIPOModel[]
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <label className="block">
+      <span className="text-sm font-medium text-slate-300">{label}</span>
+      <select
+        className="mt-2 h-10 w-full rounded-lg border border-white/8 bg-black/20 px-3 text-sm font-medium text-slate-100 outline-none transition focus:border-[#2dd4bf]/40 disabled:cursor-not-allowed disabled:text-slate-500"
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+        value={value}
+      >
+        <option className="bg-slate-950 text-slate-100" value="">当前 Champion</option>
+        {models.map((model) => (
+          <option className="bg-slate-950 text-slate-100" key={model.id} value={model.id}>
+            {formatModelOption(modelType, model)}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
 
@@ -283,9 +420,10 @@ function PublicMultipleOverrideForm({
   )
 }
 
-function LiveBatchSection({ batch, index, loading }: { batch: HKIPOLiveComparisonBatch; index: number; loading: boolean }) {
-  const bestNetPlan = bestBy(batch.plans, (plan) => plan.summary.expected_net_hkd)
-  const bestROIPlan = bestBy(batch.plans.filter((plan) => plan.summary.subscribe_count > 0), (plan) => plan.summary.expected_cash_roi)
+function LiveBatchSection({ batch, index, loading, modelKey }: { batch: HKIPOLiveComparisonBatch; index: number; loading: boolean; modelKey: string }) {
+  const visiblePlans = batch.plans.filter((plan) => plan.kind !== 'model')
+  const bestNetPlan = bestBy(visiblePlans, (plan) => plan.summary.expected_net_hkd)
+  const bestROIPlan = bestBy(visiblePlans.filter((plan) => plan.summary.subscribe_count > 0), (plan) => plan.summary.expected_cash_roi)
   return (
     <section className="space-y-4">
       <div className="flex flex-col gap-1 border-t border-white/6 pt-5">
@@ -295,8 +433,8 @@ function LiveBatchSection({ batch, index, loading }: { batch: HKIPOLiveCompariso
         </div>
       </div>
       <CandidateTable candidates={batch.candidates} loading={loading} />
-      <PlanSummaryTable plans={batch.plans} bestNetPlanID={bestNetPlan?.id} bestROIPlanID={bestROIPlan?.id} loading={loading} />
-      <PlanLegTabs key={batch.id} plans={batch.plans} />
+      <PlanSummaryTable plans={visiblePlans} bestNetPlanID={bestNetPlan?.id} bestROIPlanID={bestROIPlan?.id} loading={loading} />
+      <PlanLegTabs key={`${batch.id}-${modelKey}`} plans={visiblePlans} />
     </section>
   )
 }
@@ -449,33 +587,12 @@ function PlanSummaryTable({
           </thead>
           <tbody className="divide-y divide-white/6">
             {plans.map((plan) => (
-              <tr className="text-sm text-slate-300" key={plan.id}>
-                <td className="whitespace-normal break-words px-5 py-3 font-semibold leading-snug text-slate-100">{plan.name}</td>
-                <td className="px-5 py-3">
-                  <KindBadge kind={plan.kind} />
-                </td>
-                <td className="px-5 py-3 text-right">
-                  {plan.summary.subscribe_count}/{plan.summary.skip_count}
-                </td>
-                <td className="px-5 py-3 text-right">HK$ {formatMoney(plan.summary.total_application_hkd)}</td>
-                <td className="px-5 py-3 text-right">HK$ {formatMoney(plan.summary.total_cash_required_hkd)}</td>
-                <td className={`px-5 py-3 text-right ${plan.summary.expected_net_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
-                  HK$ {formatMoney(plan.summary.expected_net_hkd)}
-                </td>
-                <td className={`px-5 py-3 text-right ${plan.summary.expected_cash_roi >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
-                  {formatPercent(plan.summary.expected_cash_roi)}
-                </td>
-                <td className={`px-5 py-3 text-right ${plan.summary.average_day1_return_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
-                  {formatPercent(plan.summary.average_day1_return_pct)}
-                </td>
-                <td className="px-5 py-3 text-right">{formatPercent(plan.summary.average_loss_probability)}</td>
-                <td className="px-5 py-3 text-right">
-                  <div className="flex justify-end gap-1.5">
-                    {plan.id === bestNetPlanID ? <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-xs text-emerald-300">净额</span> : null}
-                    {plan.id === bestROIPlanID ? <span className="rounded-full border border-sky-500/20 bg-sky-500/10 px-2 py-1 text-xs text-sky-300">ROI</span> : null}
-                  </div>
-                </td>
-              </tr>
+              <PlanSummaryRow
+                bestNetPlanID={bestNetPlanID}
+                bestROIPlanID={bestROIPlanID}
+                key={plan.id}
+                plan={plan}
+              />
             ))}
             {!loading && plans.length === 0 ? (
               <tr>
@@ -488,6 +605,47 @@ function PlanSummaryTable({
         </table>
       </div>
     </Card>
+  )
+}
+
+function PlanSummaryRow({
+  plan,
+  bestNetPlanID,
+  bestROIPlanID,
+}: {
+  plan: HKIPOLiveComparisonPlan
+  bestNetPlanID?: string
+  bestROIPlanID?: string
+}) {
+  const hasSubscriptions = plan.summary.subscribe_count > 0
+  return (
+    <tr className="text-sm text-slate-300">
+      <td className="whitespace-normal break-words px-5 py-3 font-semibold leading-snug text-slate-100">{plan.name}</td>
+      <td className="px-5 py-3">
+        <KindBadge kind={plan.kind} />
+      </td>
+      <td className="px-5 py-3 text-right">
+        {plan.summary.subscribe_count}/{plan.summary.skip_count}
+      </td>
+      <td className="px-5 py-3 text-right">HK$ {formatMoney(plan.summary.total_application_hkd)}</td>
+      <td className="px-5 py-3 text-right">HK$ {formatMoney(plan.summary.total_cash_required_hkd)}</td>
+      <td className={`px-5 py-3 text-right ${plan.summary.expected_net_hkd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+        HK$ {formatMoney(plan.summary.expected_net_hkd)}
+      </td>
+      <td className={`px-5 py-3 text-right ${plan.summary.expected_cash_roi >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+        {hasSubscriptions ? formatPercent(plan.summary.expected_cash_roi) : '—'}
+      </td>
+      <td className={`px-5 py-3 text-right ${plan.summary.average_day1_return_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+        {hasSubscriptions ? formatPercent(plan.summary.average_day1_return_pct) : '—'}
+      </td>
+      <td className="px-5 py-3 text-right">{hasSubscriptions ? formatPercent(plan.summary.average_loss_probability) : '—'}</td>
+      <td className="px-5 py-3 text-right">
+        <div className="flex justify-end gap-1.5">
+          {plan.id === bestNetPlanID ? <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-xs text-emerald-300">净额</span> : null}
+          {plan.id === bestROIPlanID ? <span className="rounded-full border border-sky-500/20 bg-sky-500/10 px-2 py-1 text-xs text-sky-300">ROI</span> : null}
+        </div>
+      </td>
+    </tr>
   )
 }
 
@@ -516,6 +674,7 @@ function PlanLegTabs({ plans }: { plans: HKIPOLiveComparisonPlan[] }) {
           <div className="min-w-0">
             <h2 className="text-lg font-semibold text-slate-100">方案明细</h2>
             <div className="mt-1 truncate text-sm text-slate-500">{selectedPlan.name}</div>
+            <PlanBundleLine plan={selectedPlan} />
           </div>
           <KindBadge kind={selectedPlan.kind} />
         </div>
@@ -549,25 +708,68 @@ function PlanLegTabs({ plans }: { plans: HKIPOLiveComparisonPlan[] }) {
   )
 }
 
+function PlanBundleLine({ plan }: { plan: HKIPOLiveComparisonPlan }) {
+  const decision = plan.decision_model_id ?? plan.model_bundle?.decision_model_id
+  const decisionDisplayID = plan.model_bundle?.decision.display_id
+  if (!decision) {
+    return null
+  }
+  return (
+    <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-400">
+      <span className="rounded-md border border-white/8 bg-white/[0.02] px-2 py-1">决策模型：{formatHKIPOModelDisplayID('decision', decision, decisionDisplayID)}</span>
+    </div>
+  )
+}
+
 function latestModelPlanID(plans: HKIPOLiveComparisonPlan[]) {
-  const modelPlans = plans.filter((plan) => plan.kind === 'model')
+  const modelPlans = plans.filter((plan) => plan.kind === 'model_bundle')
   if (modelPlans.length === 0) {
     return plans[0]?.id ?? ''
   }
-  return modelPlans.reduce((latest, plan) => (modelPlanSortKey(plan) >= modelPlanSortKey(latest) ? plan : latest), modelPlans[0]).id
+  return modelPlans.find((plan) => plan.is_champion)?.id ?? modelPlans[0].id
 }
 
-function modelPlanSortKey(plan: HKIPOLiveComparisonPlan) {
-  const idMatch = plan.id.match(/gene:(\d+)/)
-  if (idMatch) {
-    return Number(idMatch[1])
+function selectableModels(components: HKIPOModel[], modelType: HKIPOModelType) {
+  return components
+    .filter((model) => model.model_type === modelType && model.id !== 'baseline')
+    .sort((left, right) => {
+      if (left.is_champion !== right.is_champion) {
+        return left.is_champion ? -1 : 1
+      }
+      const leftID = numericModelID(left.id)
+      const rightID = numericModelID(right.id)
+      if (leftID !== rightID) {
+        return rightID - leftID
+      }
+      return formatHKIPOModelDisplayID(modelType, left.id, left.display_id).localeCompare(formatHKIPOModelDisplayID(modelType, right.id, right.display_id))
+    })
+}
+
+function numericModelID(id: string) {
+  const normalized = id.startsWith('gene:') ? id.slice(5) : id
+  const parsed = Number(normalized)
+  return Number.isFinite(parsed) ? parsed : 0
+}
+
+function formatModelOption(modelType: HKIPOModelType, model: HKIPOModel) {
+  const displayID = formatHKIPOModelDisplayID(modelType, model.id, model.display_id)
+  const role = model.is_champion ? 'Champion' : model.role
+  return `${displayID} · ${role}`
+}
+
+function formatBundleComponent(modelType: HKIPOModelType, id?: string, displayID?: string) {
+  const labelMap: Record<HKIPOModelType, string> = {
+    allocation: '中签',
+    return: '涨幅',
+    decision: '决策',
   }
-  const nameMatch = plan.name.match(/#(\d+)/)
-  return nameMatch ? Number(nameMatch[1]) : 0
+  return `${labelMap[modelType]} ${formatHKIPOModelDisplayID(modelType, id, displayID)}`
 }
 
 function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
   const subscribed = leg.action === 'SUBSCRIBE'
+  const displayApplicationHKD = subscribed ? (leg.application_amount_hkd ?? 0) : 0
+  const displayCashRequiredHKD = subscribed ? (leg.cash_required_hkd ?? 0) : 0
   const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
   const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
   const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
@@ -593,6 +795,18 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
             <span className="text-slate-400">预测必中一手档</span>
             <span className="font-medium text-slate-100">{formatGuaranteedOneLot(leg)}</span>
           </div>
+          {leg.a_tail_b_head_signal ? (
+            <div className="mt-2 inline-flex max-w-full items-center gap-2 rounded-md border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 text-xs text-amber-200">
+              <span className="text-slate-400">甲尾提示</span>
+              <span className="font-medium text-amber-100">{formatATailBHeadSignal(leg)}</span>
+            </div>
+          ) : null}
+          {subscribed && leg.week1_continuation_signal ? (
+            <div className="mt-2 inline-flex max-w-full items-center gap-2 rounded-md border border-sky-400/20 bg-sky-400/10 px-2.5 py-1 text-xs text-sky-200">
+              <span className="text-slate-400">首周提示</span>
+              <span className="font-medium text-sky-100">{formatWeek1ContinuationSignal(leg)}</span>
+            </div>
+          ) : null}
         </div>
         <div className="text-right">
           <div className={`text-lg font-semibold ${moneyTone(planNetP50)}`}>
@@ -605,24 +819,32 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
       <div className="mt-4 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
         <Metric label="申购手数" value={subscribed && leg.application_lots ? `${leg.application_lots.toLocaleString()} 手` : '—'} />
         <Metric label="资金内有效阶梯" value={formatLotTierPreview(eligibleLotTiers)} />
-        <Metric label="申购额" value={`HK$ ${formatMoney(leg.application_amount_hkd ?? 0)}`} />
-        <Metric label="现金占用" value={`HK$ ${formatMoney(leg.cash_required_hkd ?? 0)}`} />
+        <Metric label="申购额" value={subscribed ? `HK$ ${formatMoney(displayApplicationHKD)}` : '—'} />
+        <Metric label="现金占用" value={subscribed ? `HK$ ${formatMoney(displayCashRequiredHKD)}` : '—'} />
         <Metric label="中签率" value={formatPercent(leg.allocation_rate)} />
         <Metric label="一手中签率" value={formatOptionalRate(leg.one_lot_success_rate)} />
         <Metric label="预测必中一手档" value={formatGuaranteedOneLot(leg)} />
+        {leg.a_tail_b_head_signal ? <Metric label="甲尾 > 乙头" value={formatATailBHeadSignal(leg)} /> : null}
+        {subscribed && leg.week1_continuation_signal ? <Metric label="首周 > 首日" value={formatWeek1ContinuationSignal(leg)} /> : null}
         <Metric label="获配来源" value={allocationSourceLabel(leg.allocation_source)} />
         <Metric label="校准样本" value={String(leg.calibration_sample_count ?? 0)} />
         <Metric label="预计中签金额" value={`HK$ ${formatMoney(leg.expected_allocation_hkd ?? 0)}`} />
-        <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
-        <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
-        <Metric label="中性首日" value={formatPercent(returnP50)} tone={returnP50 >= 0 ? 'up' : 'down'} />
-        <Metric label="乐观首日" value={formatPercent(returnP95)} tone={returnP95 >= 0 ? 'up' : 'down'} />
-        <Metric label="悲观净收益" value={`HK$ ${formatMoney(netP05)}`} tone={netP05 >= 0 ? 'up' : 'down'} />
-        <Metric label="中性净收益" value={`HK$ ${formatMoney(netP50)}`} tone={netP50 >= 0 ? 'up' : 'down'} />
-        <Metric label="乐观净收益" value={`HK$ ${formatMoney(netP95)}`} tone={netP95 >= 0 ? 'up' : 'down'} />
+        {subscribed ? (
+          <>
+            <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
+            <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
+            <Metric label="中性首日" value={formatPercent(returnP50)} tone={returnP50 >= 0 ? 'up' : 'down'} />
+            <Metric label="乐观首日" value={formatPercent(returnP95)} tone={returnP95 >= 0 ? 'up' : 'down'} />
+            <Metric label="悲观净收益" value={`HK$ ${formatMoney(netP05)}`} tone={netP05 >= 0 ? 'up' : 'down'} />
+            <Metric label="中性净收益" value={`HK$ ${formatMoney(netP50)}`} tone={netP50 >= 0 ? 'up' : 'down'} />
+            <Metric label="乐观净收益" value={`HK$ ${formatMoney(netP95)}`} tone={netP95 >= 0 ? 'up' : 'down'} />
+            <Metric label="亏损概率" value={formatPercent(leg.loss_probability)} />
+          </>
+        ) : (
+          <Metric label="收益预测" value="未申购不展示" />
+        )}
         <Metric label="方案计入净收益" value={`HK$ ${formatMoney(planNetP50)}`} tone={planNetP50 >= 0 ? 'up' : 'down'} />
-        <Metric label="亏损概率" value={formatPercent(leg.loss_probability)} />
-        <Metric label="预计成本" value={`HK$ ${formatMoney(expectedCostHKD(leg))}`} />
+        <Metric label="预计成本" value={subscribed ? `HK$ ${formatMoney(expectedCostHKD(leg))}` : '—'} />
       </div>
       <div className="mt-3 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-slate-500">
         {allocationCalibrationText(leg)}
@@ -767,8 +989,9 @@ function Stat({ label, value, tone = 'neutral' }: { label: string; value: string
 }
 
 function KindBadge({ kind }: { kind: string }) {
-  const label = kind === 'model' ? '模型' : 'Baseline'
-  const className = kind === 'model' ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/10 text-[#2dd4bf]' : 'border-white/8 bg-white/[0.03] text-slate-300'
+  const modelLike = kind === 'model' || kind === 'model_bundle'
+  const label = kind === 'model_bundle' ? '模型组合' : kind === 'model' ? '模型' : 'Baseline'
+  const className = modelLike ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/10 text-[#2dd4bf]' : 'border-white/8 bg-white/[0.03] text-slate-300'
   return <span className={`rounded-full border px-2.5 py-1 text-xs ${className}`}>{label}</span>
 }
 
@@ -968,6 +1191,34 @@ function formatGuaranteedOneLot(item: {
     ? `，还差 ${item.lots_to_guaranteed_one_lot.toLocaleString()} 手`
     : '，已达'
   return `${prefix}${lots.toLocaleString()} 手${amount}${distance}`
+}
+
+function formatATailBHeadSignal(item: {
+  a_tail_b_head_signal?: string
+  a_tail_b_head_probability?: number
+  a_tail_b_head_predicted_lots_ratio?: number
+}) {
+  if (!item.a_tail_b_head_signal) {
+    return '—'
+  }
+  const probability = item.a_tail_b_head_probability ? `，概率 ${formatPercent(item.a_tail_b_head_probability)}` : ''
+  const ratio = item.a_tail_b_head_predicted_lots_ratio ? `，预测手数比 ${item.a_tail_b_head_predicted_lots_ratio.toFixed(2)}` : ''
+  return `${item.a_tail_b_head_signal}${probability}${ratio}`
+}
+
+function formatWeek1ContinuationSignal(item: {
+  week1_continuation_signal?: string
+  week1_continuation_probability?: number
+  week1_continuation_delta_pct?: number
+  week1_continuation_return_pct?: number
+}) {
+  if (!item.week1_continuation_signal) {
+    return '—'
+  }
+  const probability = item.week1_continuation_probability ? `，概率 ${formatPercent(item.week1_continuation_probability)}` : ''
+  const delta = item.week1_continuation_delta_pct ? `，首周-首日 ${formatPercent(item.week1_continuation_delta_pct)}` : ''
+  const week1 = item.week1_continuation_return_pct ? `，首周 ${formatPercent(item.week1_continuation_return_pct)}` : ''
+  return `${item.week1_continuation_signal}${probability}${delta}${week1}`
 }
 
 function ForecastPercent({ actual, forecast }: { actual?: number; forecast?: number }) {

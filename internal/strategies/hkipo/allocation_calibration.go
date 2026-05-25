@@ -319,6 +319,14 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 	selector.RuleOnlyRate = ruleRate
 
 	residual := estimateAllocationResidualSurface(input, ruleRate)
+	switch input.ProductionModel {
+	case AllocationEvaluationModelBCurveExpert:
+		return chooseAllocationBCurveExpert(input, ruleRate, selector, residual)
+	case AllocationEvaluationModelExposureRouter:
+		return chooseAllocationExposureRouter(input, ruleRate, selector, residual)
+	case AllocationEvaluationModelResidualSurface:
+		return chooseResidualSurfaceChallenger(input, ruleRate, selector, residual)
+	}
 	return chooseResidualSurfaceProduction(input, ruleRate, selector, residual)
 }
 
@@ -589,6 +597,330 @@ func chooseResidualSurfaceProduction(input AllocationInput, ruleRate float64, se
 	result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=true residual_surface_fallback_reason= residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
 		result.Reason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
 	return result
+}
+
+func chooseResidualSurfaceChallenger(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult, residual allocationResidualSurfaceEstimate) AllocationCalibrationResult {
+	result := selector
+	result.ActualProductionModel = AllocationEvaluationModelResidualSurface
+	result.RuleOnlyRate = ruleRate
+	result.SelectorRate = selector.FinalRate
+	result.ResidualSurfaceRate = residual.Rate
+	result.ResidualSurfaceNeighbors = residual.Neighbors
+	result.ResidualSurfaceShrink = residual.Shrink
+	result.ResidualSurfaceClipped = residual.Clipped
+
+	if !residual.Enabled {
+		result.Source = AllocationSourceResidualFallbackRule
+		result.FinalRate = ruleRate
+		result.CalibratedAllocationRate = ruleRate
+		result.Confidence = "low"
+		result.ResidualSurfaceFallbackReason = residual.FallbackReason
+		result.ProductionFallbackRule = true
+		result.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s residual_surface_enabled=false residual_surface_fallback_reason=%s residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
+			result.Reason, AllocationEvaluationModelResidualSurface, input.PrimaryMetric, residual.FallbackReason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
+		return result
+	}
+
+	result.Source = AllocationSourceCalibratedLadder
+	result.FinalRate = residual.Rate
+	result.CalibratedAllocationRate = residual.Rate
+	result.ResidualSurfaceEnabled = true
+	result.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s residual_surface_enabled=true residual_surface_fallback_reason= residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
+		result.Reason, AllocationEvaluationModelResidualSurface, input.PrimaryMetric, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
+	return result
+}
+
+func chooseAllocationExposureRouter(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult, residual allocationResidualSurfaceEstimate) AllocationCalibrationResult {
+	if reason, ok := allocationExposureRouterV3Reason(input); ok {
+		v3 := calibrateAllocationRateWeightedHistoryModel(input, ruleRate, AllocationEvaluationModelWeightedV3)
+		if v3.SampleCount > 0 && v3.Source != AllocationSourceRuleFallback {
+			v3.ActualProductionModel = AllocationEvaluationModelExposureRouter
+			v3.RuleOnlyRate = ruleRate
+			v3.SelectorRate = selector.FinalRate
+			v3.ResidualSurfaceRate = residual.Rate
+			v3.ResidualSurfaceNeighbors = residual.Neighbors
+			v3.ResidualSurfaceShrink = residual.Shrink
+			v3.ResidualSurfaceClipped = residual.Clipped
+			v3.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s router_selected_model=%s router_reason=%s residual_surface_rate=%.6f selector_rate=%.6f",
+				v3.Reason, AllocationEvaluationModelExposureRouter, input.PrimaryMetric, AllocationEvaluationModelWeightedV3, reason, residual.Rate, selector.FinalRate)
+			return v3
+		}
+	}
+
+	result := chooseResidualSurfaceChallenger(input, ruleRate, selector, residual)
+	result.ActualProductionModel = AllocationEvaluationModelExposureRouter
+	routerReason := "residual_surface_default"
+	if !residual.Enabled {
+		routerReason = "residual_surface_default_rule_fallback"
+	}
+	result.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s router_selected_model=%s router_reason=%s",
+		result.Reason, AllocationEvaluationModelExposureRouter, input.PrimaryMetric, AllocationEvaluationModelResidualSurface, routerReason)
+	return result
+}
+
+type allocationBCurveExpertEstimate struct {
+	Rate            float64
+	Enabled         bool
+	Neighbors       int
+	EffectiveWeight float64
+	Shrink          float64
+	AvgLogUplift    float64
+	Clipped         bool
+	FallbackReason  string
+}
+
+func chooseAllocationBCurveExpert(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult, residual allocationResidualSurfaceEstimate) AllocationCalibrationResult {
+	bCurve := estimateAllocationBCurveExpert(input, ruleRate)
+	if bCurve.Enabled {
+		result := selector
+		result.ActualProductionModel = AllocationEvaluationModelBCurveExpert
+		result.RuleOnlyRate = ruleRate
+		result.SelectorRate = selector.FinalRate
+		result.ResidualSurfaceRate = residual.Rate
+		result.ResidualSurfaceNeighbors = residual.Neighbors
+		result.ResidualSurfaceShrink = residual.Shrink
+		result.ResidualSurfaceClipped = residual.Clipped
+		result.Source = AllocationSourceCalibratedLadder
+		result.FinalRate = bCurve.Rate
+		result.CalibratedAllocationRate = bCurve.Rate
+		result.SampleCount = bCurve.Neighbors
+		result.ShrinkageWeight = bCurve.Shrink
+		result.Confidence = allocationCalibrationConfidence(bCurve.Neighbors)
+		result.SelectedModel = AllocationEvaluationModelBCurveExpert
+		result.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s router_selected_model=%s router_reason=b_curve_low_mid_large_b b_curve_neighbors=%d b_curve_effective_weight=%.6f b_curve_shrink=%.6f b_curve_avg_log_uplift=%.6f b_curve_clipped=%t b_curve_rate=%.6f residual_surface_rate=%.6f selector_rate=%.6f",
+			result.Reason, AllocationEvaluationModelBCurveExpert, input.PrimaryMetric, AllocationEvaluationModelBCurveExpert, bCurve.Neighbors, bCurve.EffectiveWeight, bCurve.Shrink, bCurve.AvgLogUplift, bCurve.Clipped, bCurve.Rate, residual.Rate, selector.FinalRate)
+		return result
+	}
+
+	result := chooseAllocationExposureRouter(input, ruleRate, selector, residual)
+	result.ActualProductionModel = AllocationEvaluationModelBCurveExpert
+	result.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s router_selected_model=%s router_reason=a45_fallback b_curve_fallback_reason=%s",
+		result.Reason, AllocationEvaluationModelBCurveExpert, input.PrimaryMetric, result.SelectedModel, bCurve.FallbackReason)
+	return result
+}
+
+func estimateAllocationBCurveExpert(input AllocationInput, ruleRate float64) allocationBCurveExpertEstimate {
+	targetBucket := AllocationCalibrationBucketForInput(input)
+	if !allocationBCurveExpertEligible(targetBucket) {
+		return allocationBCurveExpertEstimate{Rate: ruleRate, FallbackReason: "b_curve_ineligible_bucket"}
+	}
+	samples := input.CalibrationSamples
+	if input.CalibrationProvider != nil {
+		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
+	}
+	samples = allocationFilterSamplesForInput(input, samples)
+	targetRegime := allocationRegime(input.ListingDate, input.Mechanism, input.IsSpecialist18C)
+
+	var weightedLogUpliftSum float64
+	var weightSum float64
+	var neighbors int
+	for _, sample := range samples {
+		actual, ok := sampleAllocationRate(sample)
+		if !ok || !allocationBCurveComparableSample(targetBucket, sample) {
+			continue
+		}
+		sampleInput := residualSurfaceSampleInput(input, sample)
+		sampleGroup := normalizedAllocationPool(sample.AllocationPool, sample.AppliedAmountHKD)
+		sampleRuleRate := allocationRuleRate(sampleInput, sampleGroup, samplePublicFinalPctWithFallback(sample, input))
+		if sampleRuleRate <= 0 {
+			continue
+		}
+		weight := allocationBCurveSampleWeight(input, targetBucket, targetRegime, sample)
+		if weight <= 0 {
+			continue
+		}
+		weightedLogUpliftSum += math.Log(clipAllocationEvaluationRate(actual)/clipAllocationEvaluationRate(sampleRuleRate)) * weight
+		weightSum += weight
+		neighbors++
+	}
+	if neighbors < allocationBCurveExpertMinNeighbors || weightSum <= 0 {
+		return allocationBCurveExpertEstimate{
+			Rate:            ruleRate,
+			Neighbors:       neighbors,
+			EffectiveWeight: weightSum,
+			FallbackReason:  "b_curve_insufficient_neighbors",
+		}
+	}
+
+	avgLogUplift := weightedLogUpliftSum / weightSum
+	shrink := math.Min(1, weightSum/allocationBCurveExpertTargetNeighbors)
+	shrunk := avgLogUplift * shrink
+	clipped := math.Max(-allocationBCurveExpertClip, math.Min(allocationBCurveExpertClip, shrunk))
+	return allocationBCurveExpertEstimate{
+		Rate:            clipAllocationEvaluationRate(ruleRate * math.Exp(clipped)),
+		Enabled:         true,
+		Neighbors:       neighbors,
+		EffectiveWeight: weightSum,
+		Shrink:          shrink,
+		AvgLogUplift:    avgLogUplift,
+		Clipped:         clipped != shrunk,
+	}
+}
+
+func allocationBCurveExpertEligible(bucket AllocationCalibrationBucket) bool {
+	if bucket.AllocationPool != allocationApplicationGroupB || bucket.ApplicationBucket != AllocationAmountLarge {
+		return false
+	}
+	return bucket.DemandBucket == AllocationDemandLow || bucket.DemandBucket == AllocationDemandMid
+}
+
+func allocationBCurveComparableSample(targetBucket AllocationCalibrationBucket, sample AllocationCalibrationSample) bool {
+	if !isLadderHistorySample(sample) || normalizedAllocationPool(sample.AllocationPool, sample.AppliedAmountHKD) != allocationApplicationGroupB {
+		return false
+	}
+	sampleBucket := AllocationCalibrationBucketForPoolPositionWithThresholds(
+		calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple),
+		sample.AppliedAmountHKD,
+		sample.AllocationPool,
+		sample.BPosition,
+		AllocationDemandBucketThresholds{},
+	)
+	if sampleBucket.ApplicationBucket != AllocationAmountLarge || sampleBucket.AllocationPool != allocationApplicationGroupB {
+		return false
+	}
+	if sampleBucket.DemandBucket != AllocationDemandLow && sampleBucket.DemandBucket != AllocationDemandMid {
+		return false
+	}
+	return targetBucket.DemandBucket == sampleBucket.DemandBucket || targetBucket.BPosition == sampleBucket.BPosition
+}
+
+func allocationBCurveSampleWeight(input AllocationInput, targetBucket AllocationCalibrationBucket, targetRegime string, sample AllocationCalibrationSample) float64 {
+	weight := 1.0
+	sampleBucket := AllocationCalibrationBucketForPoolPositionWithThresholds(
+		calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple),
+		sample.AppliedAmountHKD,
+		sample.AllocationPool,
+		sample.BPosition,
+		AllocationDemandBucketThresholds{},
+	)
+	if sampleBucket.DemandBucket == targetBucket.DemandBucket {
+		weight *= 1.0
+	} else {
+		weight *= 0.55
+	}
+	if sampleBucket.BPosition == targetBucket.BPosition {
+		weight *= 1.0
+	} else {
+		weight *= 0.35
+	}
+	inputDemand := calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	sampleDemand := calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple)
+	if inputDemand > 0 && sampleDemand > 0 {
+		weight *= 1 / (1 + 1.2*math.Abs(math.Log(sampleDemand/inputDemand)))
+	}
+	if input.AppliedAmountHKD > 0 && sample.AppliedAmountHKD > 0 {
+		weight *= 1 / (1 + 1.2*math.Abs(math.Log(sample.AppliedAmountHKD/input.AppliedAmountHKD)))
+	}
+	inputFinalPct := allocationPublicFinalPct(input, targetRegime)
+	sampleFinalPct := samplePublicFinalPctWithFallback(sample, input)
+	if inputFinalPct > 0 && sampleFinalPct > 0 {
+		weight *= 1 / (1 + 0.8*math.Abs(math.Log(sampleFinalPct/inputFinalPct)))
+	}
+	sampleRegime := allocationRegime(sample.ListingDate, "", false)
+	if targetRegime != "" && sampleRegime != targetRegime {
+		weight *= 0.70
+	}
+	if !input.ListingDate.IsZero() && !sample.ListingDate.IsZero() {
+		monthsGap := input.ListingDate.Sub(sample.ListingDate).Hours() / 24 / 30.4375
+		if monthsGap > 0 {
+			weight *= 1 / (1 + monthsGap/9)
+		}
+	}
+	return weight
+}
+
+func allocationExposureRouterV3Reason(input AllocationInput) (string, bool) {
+	regime := allocationRegime(input.ListingDate, input.Mechanism, input.IsSpecialist18C)
+	if regime == allocationRegimeOldPN18 {
+		return "old_pn18_v3_expert", true
+	}
+	switch AllocationCalibrationBucketForInput(input).Key {
+	case
+		"extreme_demand:large_application:B:b_head",
+		"extreme_demand:large_application:B:b_mid",
+		"extreme_demand:large_application:B:b_top",
+		"extreme_demand:medium_application:A",
+		"mid_demand:medium_application:A":
+		return "money_aware_bucket_v3_expert", true
+	default:
+		return "", false
+	}
+}
+
+func calibrateAllocationRateWeightedHistoryModel(input AllocationInput, ruleRate float64, model string) AllocationCalibrationResult {
+	bucket := AllocationCalibrationBucketForInput(input)
+	samples := input.CalibrationSamples
+	if input.CalibrationProvider != nil {
+		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
+	}
+	samples = allocationFilterSamplesForInput(input, samples)
+
+	var ladderWeightedSum float64
+	var ladderWeightSum float64
+	var ladderCount int
+	var oneLotSum float64
+	var oneLotCount int
+	for _, sample := range samples {
+		if !sampleMatchesAllocationBucketWithThresholds(sample, bucket, input.DemandBucketThresholds) {
+			continue
+		}
+		rate, ok := sampleAllocationRate(sample)
+		if !ok {
+			continue
+		}
+		if isLadderHistorySample(sample) {
+			weight := allocationCalibrationSampleWeight(input, sample)
+			ladderWeightedSum += rate * weight
+			ladderWeightSum += weight
+			ladderCount++
+			continue
+		}
+		if !isOneLotAnchorSample(sample) || input.AppliedLots > 1 || bucket.ApplicationBucket != AllocationAmountSmall {
+			continue
+		}
+		oneLotSum += rate
+		oneLotCount++
+	}
+	count := ladderCount
+	empiricalRate := 0.0
+	source := AllocationSourceCalibratedLadder
+	sourceReason := "weighted_ladder_history"
+	if count > 0 && ladderWeightSum > 0 {
+		empiricalRate = ladderWeightedSum / ladderWeightSum
+	} else if count == 0 && oneLotCount > 0 {
+		count = oneLotCount
+		empiricalRate = oneLotSum / float64(oneLotCount)
+		source = AllocationSourceCalibratedOneLotAnchor
+		sourceReason = "one_lot_anchor"
+	}
+	if count == 0 {
+		return AllocationCalibrationResult{
+			BucketKey:      bucket.Key,
+			RuleRate:       ruleRate,
+			FinalRate:      ruleRate,
+			Confidence:     "low",
+			Source:         AllocationSourceRuleFallback,
+			Reason:         fmt.Sprintf("source=weighted_history selector_policy_version=%s actual_selected_model=rule_only bucket=%s sample_count=0 rule_rate=%.6f final_rate=%.6f", AllocationSelectorPolicyVersion, bucket.Key, ruleRate, ruleRate),
+			SelectedModel:  AllocationEvaluationModelRuleOnly,
+			SelectorReason: "insufficient_bucket_samples",
+		}
+	}
+	weight := allocationShrinkageWeightForModel(model, count)
+	finalRate := quant.ClipFloat64(empiricalRate*weight+ruleRate*(1-weight), allocationRateFloor, 1)
+	return AllocationCalibrationResult{
+		CalibratedAllocationRate: finalRate,
+		BucketKey:                bucket.Key,
+		SampleCount:              count,
+		ShrinkageWeight:          weight,
+		RuleRate:                 ruleRate,
+		EmpiricalRate:            empiricalRate,
+		FinalRate:                finalRate,
+		Confidence:               allocationCalibrationConfidence(count),
+		Source:                   source,
+		Reason: fmt.Sprintf("source=%s selector_policy_version=%s actual_selected_model=%s bucket=%s sample_count=%d rule_rate=%.6f empirical_rate=%.6f shrinkage_weight=%.2f final_rate=%.6f",
+			sourceReason, AllocationSelectorPolicyVersion, allocationActualSelectedModelLabel(model), bucket.Key, count, ruleRate, empiricalRate, weight, finalRate),
+		SelectedModel: model,
+	}
 }
 
 func allocationActualSelectedModelLabel(model string) string {

@@ -1,0 +1,124 @@
+{
+  "model": "gene:19",
+  "guard_version": "HKIPO_ROI_ALPHA_GUARD_V0_4_RECENT_SLICE",
+  "starting_cash_hkd": 1000000,
+  "model_note": "recent_slice_guarded_threshold_alpha",
+  "selected_config": {
+    "model_kind": "ridge_v1",
+    "min_expected_net_pct": 0.0004,
+    "max_loss_probability": 0.24,
+    "default_days_locked": 1
+  },
+  "recent_slice_guard": {
+    "enabled": true,
+    "rule": "minimum quarterly ROI across populated slices must be non-negative",
+    "min_quarter_roi": 0.00026996,
+    "weakest_period": "2026Q1",
+    "weakest_period_net_profit_hkd": 269.96,
+    "pass": true
+  },
+  "concentration_guard": {
+    "drop_top1_roi": 0.67317,
+    "drop_top2_roi": 0.418248,
+    "drop_top3_roi": 0.263578,
+    "drop_top4_roi": 0.176773,
+    "drop_top5_roi": 0.104455,
+    "pass": true
+  },
+  "overall": {
+    "roi": 1.0404977324530162,
+    "net_profit_hkd": 1040497.73,
+    "subscribe_count": 58,
+    "win_count": 52,
+    "loss_count": 6,
+    "max_drawdown": 0.05697827030912113,
+    "missing_actual_allocation_count": 4
+  },
+  "time_slices": [
+    {
+      "period": "2025Q2",
+      "trade_count": 5,
+      "roi": 0.522438,
+      "net_profit_hkd": 522438.1,
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "period": "2025Q3",
+      "trade_count": 13,
+      "roi": 0.071987,
+      "net_profit_hkd": 71986.84,
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "period": "2025Q4",
+      "trade_count": 19,
+      "roi": 0.387154,
+      "net_profit_hkd": 387154.15,
+      "wins": 19,
+      "losses": 0
+    },
+    {
+      "period": "2026Q1",
+      "trade_count": 13,
+      "roi": 0.00027,
+      "net_profit_hkd": 269.96,
+      "wins": 11,
+      "losses": 2
+    },
+    {
+      "period": "2026Q2",
+      "trade_count": 8,
+      "roi": 0.058649,
+      "net_profit_hkd": 58648.67,
+      "wins": 8,
+      "losses": 0
+    }
+  ],
+  "public_subscription_multiple_buckets": [
+    {
+      "bucket": "lt50",
+      "trade_count": 2,
+      "roi": 0.241475,
+      "net_profit_hkd": 241475,
+      "wins": 2,
+      "losses": 0
+    },
+    {
+      "bucket": "50_100",
+      "trade_count": 2,
+      "roi": 0.252988,
+      "net_profit_hkd": 252988,
+      "wins": 1,
+      "losses": 1
+    },
+    {
+      "bucket": "100_200",
+      "trade_count": 4,
+      "roi": 0.258196,
+      "net_profit_hkd": 258195.82,
+      "wins": 3,
+      "losses": 1
+    },
+    {
+      "bucket": "200_500",
+      "trade_count": 9,
+      "roi": 0.13179,
+      "net_profit_hkd": 131789.79,
+      "wins": 9,
+      "losses": 0
+    },
+    {
+      "bucket": "gte500",
+      "trade_count": 41,
+      "roi": 0.156049,
+      "net_profit_hkd": 156049.11,
+      "wins": 37,
+      "losses": 4
+    }
+  ],
+  "guard_pass": true,
+  "guard_reason": "#19 improves #18 and passes both concentration and recent time-slice deterioration guards. The weakest populated slice, 2026Q1, is slightly positive rather than negative.",
+  "recommendation": "Use #19 as the current guarded high-alpha champion. Next work should convert this threshold search into a reusable evaluation guard rather than a manual grid."
+}

@@ -1,0 +1,111 @@
+{
+  "model": "gene:17",
+  "guard_version": "HKIPO_ROI_ALPHA_GUARD_V0_2",
+  "starting_cash_hkd": 1000000,
+  "model_note": "low_mid_allocation_alpha_guarded",
+  "config": {
+    "model_kind": "ridge_v1",
+    "min_expected_net_pct": 0.001,
+    "max_loss_probability": 0.25,
+    "default_days_locked": 1
+  },
+  "baseline_roi": 0.8809783302893943,
+  "baseline_net_profit_hkd": 880978.33,
+  "subscribe_count": 40,
+  "win_count": 33,
+  "loss_count": 7,
+  "max_drawdown": 0.060999080863331674,
+  "missing_actual_allocation_count": 3,
+  "guard_pass": true,
+  "guard_reason": "Compared with #16, #17 broadens the trade set and keeps ROI above 40% after removing the largest winning trade. It still fails the stricter top-2 concentration stress and has one negative quarter, so it should be treated as a guarded research champion rather than fully stable production alpha.",
+  "concentration_guard": {
+    "drop_top1_roi": 0.51365,
+    "drop_top2_roi": 0.258729,
+    "drop_top3_roi": 0.104059
+  },
+  "time_slices": [
+    {
+      "period": "2025Q2",
+      "trade_count": 7,
+      "roi": 0.454989,
+      "net_profit_hkd": 454989.38,
+      "wins": 3,
+      "losses": 4
+    },
+    {
+      "period": "2025Q3",
+      "trade_count": 7,
+      "roi": 0.064211,
+      "net_profit_hkd": 64210.95,
+      "wins": 6,
+      "losses": 1
+    },
+    {
+      "period": "2025Q4",
+      "trade_count": 8,
+      "roi": 0.343206,
+      "net_profit_hkd": 343205.65,
+      "wins": 8,
+      "losses": 0
+    },
+    {
+      "period": "2026Q1",
+      "trade_count": 12,
+      "roi": -0.012825,
+      "net_profit_hkd": -12824.84,
+      "wins": 10,
+      "losses": 2
+    },
+    {
+      "period": "2026Q2",
+      "trade_count": 6,
+      "roi": 0.031397,
+      "net_profit_hkd": 31397.18,
+      "wins": 6,
+      "losses": 0
+    }
+  ],
+  "public_subscription_multiple_buckets": [
+    {
+      "bucket": "lt50",
+      "trade_count": 2,
+      "roi": 0.241475,
+      "net_profit_hkd": 241475,
+      "wins": 2,
+      "losses": 0
+    },
+    {
+      "bucket": "50_100",
+      "trade_count": 2,
+      "roi": 0.252988,
+      "net_profit_hkd": 252988,
+      "wins": 1,
+      "losses": 1
+    },
+    {
+      "bucket": "100_200",
+      "trade_count": 4,
+      "roi": 0.258196,
+      "net_profit_hkd": 258195.82,
+      "wins": 3,
+      "losses": 1
+    },
+    {
+      "bucket": "200_500",
+      "trade_count": 11,
+      "roi": 0.056148,
+      "net_profit_hkd": 56148.45,
+      "wins": 9,
+      "losses": 2
+    },
+    {
+      "bucket": "gte500",
+      "trade_count": 21,
+      "roi": 0.072171,
+      "net_profit_hkd": 72171.05,
+      "wins": 18,
+      "losses": 3
+    }
+  ],
+  "recommendation": "Keep #17 as the current high-alpha research champion. The next refinement should reduce dependence on the top two trades and add a negative-quarter guard before treating this as a stable production model."
+}

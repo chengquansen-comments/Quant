@@ -150,6 +150,8 @@ type AuditLog struct {
 type GeneRecord struct {
 	BaseModel
 	StrategyID   string  `gorm:"size:128;not null;index"`
+	ModelType    string  `gorm:"size:32;not null;default:'';index"`
+	SourceModels string  `gorm:"size:128;not null;default:''"`
 	Role         string  `gorm:"size:32;not null;index"`
 	ParamPack    []byte  `gorm:"type:jsonb;not null;default:'{}'"`
 	ScoreTotal   float64 `gorm:"not null;default:0"`

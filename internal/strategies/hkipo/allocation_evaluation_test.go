@@ -56,7 +56,7 @@ func TestEvaluateAllocationCalibrationComparesModelFamilies(t *testing.T) {
 		t.Fatalf("expected bucket tuning recommendations to be initialized, got nil")
 	}
 	md := RenderAllocationCalibrationEvaluationMarkdown(report)
-	for _, token := range []string{"best_model", "primary_metric: clipped_mape", "profit_error_hkd", "production_model", "rule_only", "bucket_empirical", "weighted_ladder_history", "residual_surface_production", "weighted_ladder_history_v2", "weighted_ladder_history_v3", "By demand"} {
+	for _, token := range []string{"best_model", "primary_metric: amount_weighted_abs_error", "profit_error_hkd", "production_model", "rule_only", "bucket_empirical", "weighted_ladder_history", "residual_surface_production", "allocation_exposure_router", "allocation_b_curve_expert", "weighted_ladder_history_v2", "weighted_ladder_history_v3", "By demand"} {
 		if !strings.Contains(md, token) {
 			t.Fatalf("expected markdown to contain %q:\n%s", token, md)
 		}

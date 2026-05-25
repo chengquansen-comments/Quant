@@ -67,6 +67,41 @@ func TestMarketRegimeAlphaProductionUsesPriorAndKeepsRidgeFallback(t *testing.T)
 	}
 }
 
+func TestMarketRegimeAlphaProductionAppliesRidgeResidualAlpha(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindMarketRegimeAlphaReturn
+	params.Config.ReturnFeatureNames = []string{"intercept"}
+	params.Config.ReturnCoefficients = []float64{0.80}
+	params.Config.ReturnEnabledModules = []string{"market_regime_prior_v2_production", "ridge_residual_alpha"}
+	params.Config.ReturnDisabledModules = []string{"batch_rank", "break_tail"}
+	params.Config.ReturnAlphaWeight = 0.50
+	params.Config.ReturnAlphaClip = 0.20
+
+	candidate := CandidateSnapshot{
+		StockCode:                  "alpha",
+		Stage:                      StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		PublicSubscriptionMultiple: 1000,
+		MarginSubscriptionMultiple: 800,
+		OfferSizeHKD:               300_000_000,
+		RecentIPOAvgReturn:         0.20,
+		RecentIPOMomentum:          0.08,
+		RecentIPOBreakRate:         0.05,
+		RecentIPOCount30D:          6,
+	}
+	noAlpha := params.Config
+	noAlpha.ReturnEnabledModules = []string{"market_regime_prior_v2_production"}
+	_, priorReturnPct := expectedReturn(candidate, noAlpha, 0, 0, 0, 0)
+	_, alphaReturnPct := expectedReturn(candidate, params.Config, 0, 0, 0, 0)
+	if alphaReturnPct <= priorReturnPct {
+		t.Fatalf("expected ridge residual alpha to lift return above prior, got prior %.4f alpha %.4f", priorReturnPct, alphaReturnPct)
+	}
+	if alphaReturnPct-priorReturnPct > params.Config.ReturnAlphaClip+1e-9 {
+		t.Fatalf("expected alpha adjustment to respect clip %.4f, got delta %.4f", params.Config.ReturnAlphaClip, alphaReturnPct-priorReturnPct)
+	}
+}
+
 func TestMarketRegimeAlphaProductionFallsBackToHeuristicAndEmitsMetadata(t *testing.T) {
 	params := DefaultParams()
 	params.Config.ModelKind = ModelKindMarketRegimeAlphaReturn
@@ -199,8 +234,20 @@ func TestCalibrateStoresReturnAffineCalibrationAndResidualBands(t *testing.T) {
 	if config.ModelKind != ModelKindMarketRegimeAlphaReturn {
 		t.Fatalf("expected calibrated production return model kind, got %s", config.ModelKind)
 	}
-	if config.ReturnModelVersion != ReturnModelVersionV1AlphaSeeking {
-		t.Fatalf("expected return model version %s, got %s", ReturnModelVersionV1AlphaSeeking, config.ReturnModelVersion)
+	if config.ReturnModelVersion != ReturnModelVersionModel20 {
+		t.Fatalf("expected return model version %s, got %s", ReturnModelVersionModel20, config.ReturnModelVersion)
+	}
+	if config.MinExpectedNetPct != Model20MinExpectedNetPct {
+		t.Fatalf("expected model #20 min expected net pct, got %.8f", config.MinExpectedNetPct)
+	}
+	if config.MaxLossProbability != Model20MaxLossProbability {
+		t.Fatalf("expected model #20 max loss probability, got %.4f", config.MaxLossProbability)
+	}
+	if config.DefaultDaysLocked != 1 {
+		t.Fatalf("expected model #20 one-day lock assumption, got %d", config.DefaultDaysLocked)
+	}
+	if !returnModuleEnabled(config, "ridge_residual_alpha") {
+		t.Fatalf("expected model #20 ridge residual alpha module, got %#v", config.ReturnEnabledModules)
 	}
 	if len(config.ReturnFallbackChain) != 4 || config.ReturnFallbackChain[2] != "ridge_v1_affine_calibrated" || config.ReturnFallbackChain[3] != "heuristic_rule_baseline" {
 		t.Fatalf("expected champion fallback chain, got %#v", config.ReturnFallbackChain)
@@ -250,6 +297,62 @@ func TestPredictedReturnBandsUseCalibratedResiduals(t *testing.T) {
 	p05, p50, p95 := predictedReturnBands(0.20, config)
 	if p05 != 0.14 || p50 != 0.20 || p95 != 0.34 {
 		t.Fatalf("expected calibrated residual bands, got %.4f %.4f %.4f", p05, p50, p95)
+	}
+}
+
+func TestEvaluateCalibrationReportSupportsLegacyRidgeParams(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ReturnFeatureNames = []string{"intercept", "public_subscription_log", "recent_ipo_avg_return"}
+	params.Config.ReturnCoefficients = []float64{-0.04, 0.12, 0.28}
+	params.Config.ReturnCalibrationIntercept = -0.02
+	params.Config.ReturnCalibrationSlope = 1.10
+
+	samples := make([]CalibrationSample, 0, 32)
+	for i := 0; i < 32; i++ {
+		multiple := 15.0 + float64(i%10)*80
+		recent := -0.06 + float64(i%6)*0.05
+		samples = append(samples, CalibrationSample{
+			DecisionMS: int64(1 + i/2),
+			Candidate: CandidateSnapshot{
+				StockCode:                  "legacy",
+				Stage:                      StagePreSubscription,
+				OfferPriceHKD:              10,
+				BoardLotSize:               100,
+				PublicOfferPct:             0.10,
+				PublicSubscriptionMultiple: multiple,
+				MarginSubscriptionMultiple: multiple * 0.75,
+				RecentIPOAvgReturn:         recent,
+				RecentIPOWinRate:           0.42 + float64(i%5)*0.08,
+				RecentIPOBreakRate:         0.12 + float64(i%4)*0.06,
+				RecentIPOMomentum:          recent * 0.5,
+				RecentIPOReturnVolatility:  0.18 + float64(i%4)*0.05,
+			},
+			Day1ReturnPct: -0.03 + scaledMultiple(multiple, 220)*0.15 + recent*0.30,
+		})
+	}
+
+	report, err := EvaluateCalibrationReport(samples, params, CalibrationOptions{TestRatio: 0.25})
+	if err != nil {
+		t.Fatalf("evaluate calibration report: %v", err)
+	}
+	if report.ModelKind != ModelKindRidgeV1 {
+		t.Fatalf("expected ridge model kind, got %s", report.ModelKind)
+	}
+	if report.SampleCount != len(samples) {
+		t.Fatalf("expected sample count %d, got %d", len(samples), report.SampleCount)
+	}
+	if report.FeatureCount != len(params.Config.ReturnFeatureNames) {
+		t.Fatalf("expected feature count %d, got %d", len(params.Config.ReturnFeatureNames), report.FeatureCount)
+	}
+	if report.TrainCount == 0 || report.TestCount == 0 {
+		t.Fatalf("expected non-zero split, got %+v", report)
+	}
+	if report.RawTrainRMSE == 0 || report.RawTestRMSE == 0 {
+		t.Fatalf("expected raw RMSE for legacy ridge params, got %+v", report)
+	}
+	if report.ReturnCalibrationSlope != params.Config.ReturnCalibrationSlope {
+		t.Fatalf("expected calibration slope %.4f, got %.4f", params.Config.ReturnCalibrationSlope, report.ReturnCalibrationSlope)
 	}
 }
 

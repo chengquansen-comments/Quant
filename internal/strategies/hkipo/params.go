@@ -12,6 +12,10 @@ const (
 	ModelKindRidgeV1                 = "ridge_v1"
 	ModelKindMarketRegimeAlphaReturn = "market_regime_alpha_production"
 	ReturnModelVersionV1AlphaSeeking = "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING"
+	ReturnModelVersionModel20        = "HKIPO_RETURN_MODEL_20_DECISION_ALPHA"
+
+	Model20MinExpectedNetPct  = 0.02 / 365
+	Model20MaxLossProbability = 0.56
 
 	ApplicationPolicyAll      = "all"
 	ApplicationPolicyEVFilter = "ev_filter"
@@ -47,6 +51,11 @@ type ModelConfig struct {
 	ReturnEnabledModules       []string           `json:"return_enabled_modules,omitempty"`
 	ReturnDisabledModules      []string           `json:"return_disabled_modules,omitempty"`
 	ReturnFallbackChain        []string           `json:"return_fallback_chain,omitempty"`
+	ReturnAlphaWeight          float64            `json:"return_alpha_weight,omitempty"`
+	ReturnAlphaClip            float64            `json:"return_alpha_clip,omitempty"`
+	AllocationModelVersion     string             `json:"allocation_model_version,omitempty"`
+	AllocationProductionModel  string             `json:"allocation_production_model,omitempty"`
+	AllocationPrimaryMetric    string             `json:"allocation_primary_metric,omitempty"`
 	DemandWeight               float64            `json:"demand_weight"`
 	QualityWeight              float64            `json:"quality_weight"`
 	MarketWeight               float64            `json:"market_weight"`
@@ -160,6 +169,20 @@ func clampConfig(config ModelConfig) ModelConfig {
 		config.ReturnEnabledModules = nil
 		config.ReturnDisabledModules = nil
 		config.ReturnFallbackChain = nil
+		config.ReturnAlphaWeight = 0
+		config.ReturnAlphaClip = 0
+	}
+	if config.ReturnAlphaWeight < 0 {
+		config.ReturnAlphaWeight = 0
+	}
+	if config.ReturnAlphaWeight > 1 {
+		config.ReturnAlphaWeight = 1
+	}
+	if config.ReturnAlphaClip < 0 {
+		config.ReturnAlphaClip = 0
+	}
+	if config.ReturnAlphaClip > 0.50 {
+		config.ReturnAlphaClip = 0.50
 	}
 	switch config.ApplicationPolicy {
 	case ApplicationPolicyAll, ApplicationPolicyEVFilter:

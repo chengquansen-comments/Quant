@@ -19,6 +19,8 @@ const (
 	AllocationEvaluationModelWeightedV3         = "weighted_ladder_history_v3"
 	AllocationEvaluationModelResidualSurface    = "residual_surface_challenger"
 	AllocationEvaluationModelResidualProduction = "residual_surface_production"
+	AllocationEvaluationModelExposureRouter     = "allocation_exposure_router"
+	AllocationEvaluationModelBCurveExpert       = "allocation_b_curve_expert"
 
 	AllocationProductionGuardRuleTolerance  = 1.01
 	AllocationProductionGuardOldWeightedMax = 0.95
@@ -26,6 +28,9 @@ const (
 	allocationResidualSurfaceMinNeighbors    = 30
 	allocationResidualSurfaceTargetNeighbors = 80.0
 	allocationResidualSurfaceClip            = 1.5
+	allocationBCurveExpertMinNeighbors       = 12
+	allocationBCurveExpertTargetNeighbors    = 8.0
+	allocationBCurveExpertClip               = 3.0
 )
 
 type AllocationCalibrationEvaluationReport struct {
@@ -52,6 +57,7 @@ type AllocationCalibrationEvaluationReport struct {
 	BestModelByProfitError                            string                                                       `json:"best_model_by_profit_error,omitempty"`
 	BestModelByClippedMAPE20                          string                                                       `json:"best_model_by_clipped_mape_20,omitempty"`
 	BestClippedMAPE                                   float64                                                      `json:"best_clipped_mape"`
+	BestAmountWeightedAbsError                        float64                                                      `json:"best_amount_weighted_abs_error,omitempty"`
 	BestProfitErrorHKD                                float64                                                      `json:"best_profit_error_hkd"`
 	BestMAE                                           float64                                                      `json:"best_mae"`
 	BestVsRuleImprovementPct                          float64                                                      `json:"best_vs_rule_improvement_pct"`
@@ -283,6 +289,37 @@ func EvaluateAllocationCalibrationWithReturns(results []AllocationLadderResult, 
 	return EvaluateAllocationCalibrationWithOptions(results, returns, AllocationCalibrationEvaluationOptions{})
 }
 
+func EvaluateAllocationModelReport(results []AllocationLadderResult, returns []AllocationEvaluationReturnSample) CalibrationReport {
+	report := EvaluateAllocationCalibrationWithReturns(results, returns)
+	production := report.ProductionModelMetrics
+	ruleOnly := report.RuleOnlyMetrics
+	modelKind := report.ActualProductionModel
+	if strings.TrimSpace(modelKind) == "" {
+		modelKind = report.ProductionModel
+	}
+	if strings.TrimSpace(modelKind) == "" {
+		modelKind = AllocationEvaluationModelResidualProduction
+	}
+	return CalibrationReport{
+		ModelKind:                   modelKind,
+		SampleCount:                 report.EvaluatedRows,
+		TrainCount:                  report.TrainRowCount,
+		TestCount:                   report.TestRowCount,
+		AllocationRMSE:              production.RMSE,
+		AllocationMAE:               production.MAE,
+		AllocationClippedMAPE20:     production.ClippedMAPE20,
+		AllocationAmountWeightedAbs: production.AmountWeightedAbsError,
+		AllocationExposureErrorHKD:  production.AllocationProfitExposureErrorHKD,
+		AllocationWorstDecileError:  production.WorstDecileError,
+		AllocationBaselineRMSE:      ruleOnly.RMSE,
+		AllocationVsRuleImprovePct:  report.ProductionVsRuleImprovementPct,
+		AllocationCalibratedCount:   production.CalibratedCount,
+		AllocationRuleFallbackCount: production.RuleFallbackCount,
+		AllocationProductionModel:   modelKind,
+		AllocationEvaluatedRows:     report.EvaluatedRows,
+	}
+}
+
 func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, returns []AllocationEvaluationReturnSample, options AllocationCalibrationEvaluationOptions) AllocationCalibrationEvaluationReport {
 	mode := strings.TrimSpace(options.Mode)
 	if mode == "" {
@@ -343,6 +380,8 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 			allocationEvaluationSelectorManagedProductionFromContext(rowContext),
 			allocationEvaluationResidualSurfaceProductionFromContext(rowContext),
 			allocationEvaluationResidualSurfaceChallengerFromContext(rowContext),
+			allocationEvaluationExposureRouterFromContext(rowContext),
+			allocationEvaluationBCurveExpertFromContext(rowContext),
 			allocationEvaluationWeightedHistoryV2(input, historyProvider),
 			allocationEvaluationWeightedHistoryV3(input, historyProvider),
 		}
@@ -490,8 +529,9 @@ func RenderAllocationCalibrationEvaluationMarkdown(report AllocationCalibrationE
 	b.WriteString(fmt.Sprintf("- residual_surface_production_active_pct: %.2f%%\n", report.ResidualSurfaceProductionActivePct*100))
 	b.WriteString(fmt.Sprintf("- residual_surface_production_vs_selector_improvement_pct: %.2f%%\n", report.ResidualSurfaceProductionVsSelectorImprovementPct))
 	b.WriteString(fmt.Sprintf("- residual_surface_production_vs_rule_improvement_pct: %.2f%%\n", report.ResidualSurfaceProductionVsRuleImprovementPct))
-	b.WriteString(fmt.Sprintf("- primary_metric: clipped_mape\n"))
+	b.WriteString(fmt.Sprintf("- primary_metric: amount_weighted_abs_error\n"))
 	b.WriteString(fmt.Sprintf("- secondary_metric: profit_error_hkd\n"))
+	b.WriteString(fmt.Sprintf("- primary_metric_definition: sum(abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd) / sum(application_amount_hkd)\n"))
 	b.WriteString(fmt.Sprintf("- profit_error_definition: abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd * abs(actual_day1_return_pct)\n"))
 	b.WriteString(fmt.Sprintf("- profit_error_hkd_alias: allocation_profit_exposure_error_hkd when day1 return is unavailable\n"))
 	b.WriteString(fmt.Sprintf("- profit_error_day1_return_rows: %d\n", report.ProfitErrorDay1ReturnRows))
@@ -499,6 +539,7 @@ func RenderAllocationCalibrationEvaluationMarkdown(report AllocationCalibrationE
 	b.WriteString(fmt.Sprintf("- clipped_mape_denominator_floor: %.8f\n", allocationEvaluationMAPEDenominatorFloor))
 	b.WriteString(fmt.Sprintf("- clipped_mape_row_cap: %.2f\n", allocationEvaluationMAPEClip))
 	b.WriteString(fmt.Sprintf("- best_clipped_mape: %.6f\n", report.BestClippedMAPE))
+	b.WriteString(fmt.Sprintf("- best_amount_weighted_abs_error: %.8f\n", report.BestAmountWeightedAbsError))
 	b.WriteString(fmt.Sprintf("- best_profit_error_hkd: %.2f\n", report.BestProfitErrorHKD))
 	b.WriteString(fmt.Sprintf("- best_vs_rule_improvement_pct: %.2f%%\n", report.BestVsRuleImprovementPct))
 	b.WriteString(fmt.Sprintf("- best_vs_prod_improvement_pct: %.2f%%\n", report.BestVsProdImprovementPct))
@@ -1025,6 +1066,40 @@ func allocationEvaluationResidualSurfaceChallengerFromContext(ctx allocationEval
 	}
 }
 
+func allocationEvaluationExposureRouterFromContext(ctx allocationEvaluationRowContext) allocationEvaluationPrediction {
+	result := chooseAllocationExposureRouter(ctx.Input, ctx.RuleRate, ctx.Selector, ctx.Residual)
+	return allocationEvaluationPrediction{
+		Model:                             AllocationEvaluationModelExposureRouter,
+		Rate:                              result.FinalRate,
+		Source:                            result.Source,
+		SampleCount:                       result.SampleCount,
+		SelectedModel:                     result.SelectedModel,
+		ResidualSurfaceActive:             result.ResidualSurfaceEnabled,
+		ResidualSurfaceNeighbors:          result.ResidualSurfaceNeighbors,
+		ResidualSurfaceEffectiveNeighbors: float64(result.ResidualSurfaceNeighbors),
+		ResidualSurfaceShrink:             result.ResidualSurfaceShrink,
+		ResidualSurfaceClipped:            result.ResidualSurfaceClipped,
+		ResidualSurfaceFallback:           result.ResidualSurfaceFallbackReason,
+	}
+}
+
+func allocationEvaluationBCurveExpertFromContext(ctx allocationEvaluationRowContext) allocationEvaluationPrediction {
+	result := chooseAllocationBCurveExpert(ctx.Input, ctx.RuleRate, ctx.Selector, ctx.Residual)
+	return allocationEvaluationPrediction{
+		Model:                             AllocationEvaluationModelBCurveExpert,
+		Rate:                              result.FinalRate,
+		Source:                            result.Source,
+		SampleCount:                       result.SampleCount,
+		SelectedModel:                     result.SelectedModel,
+		ResidualSurfaceActive:             result.ResidualSurfaceEnabled,
+		ResidualSurfaceNeighbors:          result.ResidualSurfaceNeighbors,
+		ResidualSurfaceEffectiveNeighbors: float64(result.ResidualSurfaceNeighbors),
+		ResidualSurfaceShrink:             result.ResidualSurfaceShrink,
+		ResidualSurfaceClipped:            result.ResidualSurfaceClipped,
+		ResidualSurfaceFallback:           result.ResidualSurfaceFallbackReason,
+	}
+}
+
 func residualSurfaceComparableSample(input AllocationInput, targetBucket AllocationCalibrationBucket, targetGroup string, sample AllocationCalibrationSample) bool {
 	rate, ok := sampleAllocationRate(sample)
 	if !ok || rate <= 0 {
@@ -1127,6 +1202,8 @@ func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 	bestMetrics := AllocationCalibrationEvaluationMetrics{}
 	bestProfitModel := ""
 	bestProfitMetrics := AllocationCalibrationEvaluationMetrics{}
+	bestClippedMAPEModel := ""
+	bestClippedMAPEMetrics := AllocationCalibrationEvaluationMetrics{}
 	for model, metrics := range report.Models {
 		if metrics.Count == 0 {
 			continue
@@ -1139,11 +1216,16 @@ func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 			bestProfitModel = model
 			bestProfitMetrics = metrics
 		}
+		if bestClippedMAPEModel == "" || metrics.ClippedMAPE20 < bestClippedMAPEMetrics.ClippedMAPE20 {
+			bestClippedMAPEModel = model
+			bestClippedMAPEMetrics = metrics
+		}
 	}
 	report.BestModel = bestModel
 	report.BestModelByProfitError = bestProfitModel
-	report.BestModelByClippedMAPE20 = bestModel
+	report.BestModelByClippedMAPE20 = bestClippedMAPEModel
 	report.BestClippedMAPE = bestMetrics.ClippedMAPE
+	report.BestAmountWeightedAbsError = bestMetrics.AmountWeightedAbsError
 	report.BestProfitErrorHKD = bestMetrics.ProfitErrorHKD
 	report.BestMAE = bestMetrics.MAE
 	report.ProductionModelStillBest = bestModel == report.ProductionModel
@@ -1175,11 +1257,17 @@ func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 }
 
 func evaluationMetricsBetter(candidate, current AllocationCalibrationEvaluationMetrics) bool {
-	if candidate.ClippedMAPE != current.ClippedMAPE {
-		return candidate.ClippedMAPE < current.ClippedMAPE
+	if candidate.AmountWeightedAbsError > 0 && current.AmountWeightedAbsError > 0 && candidate.AmountWeightedAbsError != current.AmountWeightedAbsError {
+		return candidate.AmountWeightedAbsError < current.AmountWeightedAbsError
 	}
 	if candidate.ProfitErrorHKD != current.ProfitErrorHKD {
 		return candidate.ProfitErrorHKD < current.ProfitErrorHKD
+	}
+	if candidate.WorstDecileError > 0 && current.WorstDecileError > 0 && candidate.WorstDecileError != current.WorstDecileError {
+		return candidate.WorstDecileError < current.WorstDecileError
+	}
+	if candidate.ClippedMAPE != current.ClippedMAPE {
+		return candidate.ClippedMAPE < current.ClippedMAPE
 	}
 	return candidate.MAE < current.MAE
 }
@@ -1837,6 +1925,7 @@ func sortedEvaluationModels(values map[string]AllocationCalibrationEvaluationMet
 		AllocationEvaluationModelSelectorManaged,
 		AllocationEvaluationModelResidualProduction,
 		AllocationEvaluationModelResidualSurface,
+		AllocationEvaluationModelExposureRouter,
 		AllocationEvaluationModelWeightedV2,
 		AllocationEvaluationModelWeightedV3,
 	}

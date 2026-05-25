@@ -15,6 +15,7 @@ import { RegisterPage } from '../features/auth/RegisterPage'
 import { BacktestingPage } from '../features/backtesting/BacktestingPage'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { HKIPOLiveComparisonPage } from '../features/research/HKIPOLiveComparisonPage'
+import { HKIPOModelsPage } from '../features/research/HKIPOModelsPage'
 import { HKIPOResearchPage } from '../features/research/HKIPOResearchPage'
 import { EvolutionPage } from '../features/strategies/EvolutionPage'
 import { InstanceCreatePage } from '../features/strategies/InstanceCreatePage'
@@ -47,6 +48,7 @@ export function AppRouter() {
           <Route path="/agents" element={<FeatureRoute feature="agents"><AgentsPage /></FeatureRoute>} />
           <Route path="/backtesting" element={<FeatureRoute feature="backtesting"><BacktestingPage /></FeatureRoute>} />
           <Route path="/research/hkipo" element={<FeatureRoute feature="research"><HKIPOResearchPage /></FeatureRoute>} />
+          <Route path="/research/hkipo/models" element={<FeatureRoute feature="research"><HKIPOModelsPage /></FeatureRoute>} />
           <Route path="/research/hkipo/live" element={<FeatureRoute feature="research"><HKIPOLiveComparisonPage /></FeatureRoute>} />
           <Route path="/settings" element={<SettingsPlaceholder />} />
         </Route>

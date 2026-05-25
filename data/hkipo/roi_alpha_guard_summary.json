@@ -1,0 +1,116 @@
+{
+  "model": "gene:16",
+  "guard_version": "HKIPO_ROI_ALPHA_GUARD_V0_1",
+  "starting_cash_hkd": 1000000,
+  "baseline_roi": 0.7553892768495102,
+  "baseline_net_profit_hkd": 755389.28,
+  "subscribe_count": 9,
+  "win_count": 7,
+  "loss_count": 2,
+  "max_drawdown": 0.06413059796462181,
+  "guard_pass": false,
+  "guard_reason": "ROI is concentrated in a small number of winning IPOs; removing the largest winner drops ROI below 40%, and removing the top two winners drops ROI to 13.31%.",
+  "leave_one_out": [
+    {
+      "dropped_stock_code": "09678",
+      "roi": 0.388061,
+      "net_profit_hkd": 388061.28
+    },
+    {
+      "dropped_stock_code": "02635",
+      "roi": 0.500467,
+      "net_profit_hkd": 500467.46
+    },
+    {
+      "dropped_stock_code": "02629",
+      "roi": 0.600719,
+      "net_profit_hkd": 600719.28
+    }
+  ],
+  "top_k_removed": [
+    {
+      "removed_top_winners": 1,
+      "roi": 0.388061,
+      "net_profit_hkd": 388061.28
+    },
+    {
+      "removed_top_winners": 2,
+      "roi": 0.133139,
+      "net_profit_hkd": 133139.46
+    },
+    {
+      "removed_top_winners": 3,
+      "roi": -0.021531,
+      "net_profit_hkd": -21530.54
+    }
+  ],
+  "time_slices": [
+    {
+      "period": "2025Q2",
+      "trade_count": 2,
+      "net_profit_hkd": 521998,
+      "roi": 0.521998,
+      "wins": 2,
+      "losses": 0
+    },
+    {
+      "period": "2025Q3",
+      "trade_count": 1,
+      "net_profit_hkd": 3742.46,
+      "roi": 0.003742,
+      "wins": 1,
+      "losses": 0
+    },
+    {
+      "period": "2025Q4",
+      "trade_count": 1,
+      "net_profit_hkd": 254921.82,
+      "roi": 0.254922,
+      "wins": 1,
+      "losses": 0
+    },
+    {
+      "period": "2026Q1",
+      "trade_count": 5,
+      "net_profit_hkd": -25273,
+      "roi": -0.025273,
+      "wins": 3,
+      "losses": 2
+    }
+  ],
+  "public_subscription_multiple_buckets": [
+    {
+      "bucket": "lt50",
+      "trade_count": 2,
+      "net_profit_hkd": 241475,
+      "roi": 0.241475,
+      "wins": 2,
+      "losses": 0
+    },
+    {
+      "bucket": "50_100",
+      "trade_count": 2,
+      "net_profit_hkd": 252988,
+      "roi": 0.252988,
+      "wins": 1,
+      "losses": 1
+    },
+    {
+      "bucket": "100_200",
+      "trade_count": 4,
+      "net_profit_hkd": 257183.82,
+      "roi": 0.257184,
+      "wins": 3,
+      "losses": 1
+    },
+    {
+      "bucket": "gte200",
+      "trade_count": 1,
+      "net_profit_hkd": 3742.46,
+      "roi": 0.003742,
+      "wins": 1,
+      "losses": 0
+    }
+  ],
+  "recommendation": "Do not treat #16 as a stable production ROI model without an additional concentration guard. Continue with a #17 candidate that explicitly targets low/mid subscription multiple excess allocation while capping single-trade contribution and requiring time-slice stability."
+}

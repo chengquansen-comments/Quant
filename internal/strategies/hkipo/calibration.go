@@ -23,26 +23,38 @@ type CalibrationOptions struct {
 }
 
 type CalibrationReport struct {
-	ModelKind                  string  `json:"model_kind,omitempty"`
-	SampleCount                int     `json:"sample_count"`
-	TrainCount                 int     `json:"train_count"`
-	TestCount                  int     `json:"test_count"`
-	FeatureCount               int     `json:"feature_count,omitempty"`
-	TrainRMSE                  float64 `json:"train_rmse"`
-	TestRMSE                   float64 `json:"test_rmse"`
-	RawTrainRMSE               float64 `json:"raw_train_rmse,omitempty"`
-	RawTestRMSE                float64 `json:"raw_test_rmse,omitempty"`
-	TrainDirectionRate         float64 `json:"train_direction_rate"`
-	TestDirectionRate          float64 `json:"test_direction_rate"`
-	BreakAUC                   float64 `json:"break_auc"`
-	BreakBrier                 float64 `json:"break_brier"`
-	BaselineRMSE               float64 `json:"baseline_rmse"`
-	BaselineDirection          float64 `json:"baseline_direction_rate"`
-	ReturnCalibrationIntercept float64 `json:"return_calibration_intercept,omitempty"`
-	ReturnCalibrationSlope     float64 `json:"return_calibration_slope,omitempty"`
-	ReturnResidualP05          float64 `json:"return_residual_p05,omitempty"`
-	ReturnResidualP50          float64 `json:"return_residual_p50,omitempty"`
-	ReturnResidualP95          float64 `json:"return_residual_p95,omitempty"`
+	ModelKind                   string  `json:"model_kind,omitempty"`
+	SampleCount                 int     `json:"sample_count"`
+	TrainCount                  int     `json:"train_count"`
+	TestCount                   int     `json:"test_count"`
+	FeatureCount                int     `json:"feature_count,omitempty"`
+	TrainRMSE                   float64 `json:"train_rmse"`
+	TestRMSE                    float64 `json:"test_rmse"`
+	RawTrainRMSE                float64 `json:"raw_train_rmse,omitempty"`
+	RawTestRMSE                 float64 `json:"raw_test_rmse,omitempty"`
+	TrainDirectionRate          float64 `json:"train_direction_rate"`
+	TestDirectionRate           float64 `json:"test_direction_rate"`
+	BreakAUC                    float64 `json:"break_auc"`
+	BreakBrier                  float64 `json:"break_brier"`
+	BaselineRMSE                float64 `json:"baseline_rmse"`
+	BaselineDirection           float64 `json:"baseline_direction_rate"`
+	ReturnCalibrationIntercept  float64 `json:"return_calibration_intercept,omitempty"`
+	ReturnCalibrationSlope      float64 `json:"return_calibration_slope,omitempty"`
+	ReturnResidualP05           float64 `json:"return_residual_p05,omitempty"`
+	ReturnResidualP50           float64 `json:"return_residual_p50,omitempty"`
+	ReturnResidualP95           float64 `json:"return_residual_p95,omitempty"`
+	AllocationRMSE              float64 `json:"allocation_rmse,omitempty"`
+	AllocationMAE               float64 `json:"allocation_mae,omitempty"`
+	AllocationClippedMAPE20     float64 `json:"allocation_clipped_mape_20,omitempty"`
+	AllocationAmountWeightedAbs float64 `json:"allocation_amount_weighted_abs_error,omitempty"`
+	AllocationExposureErrorHKD  float64 `json:"allocation_profit_exposure_error_hkd,omitempty"`
+	AllocationWorstDecileError  float64 `json:"allocation_worst_decile_error_hkd,omitempty"`
+	AllocationBaselineRMSE      float64 `json:"allocation_baseline_rmse,omitempty"`
+	AllocationVsRuleImprovePct  float64 `json:"allocation_vs_rule_improvement_pct,omitempty"`
+	AllocationCalibratedCount   int     `json:"allocation_calibrated_count,omitempty"`
+	AllocationRuleFallbackCount int     `json:"allocation_rule_fallback_count,omitempty"`
+	AllocationProductionModel   string  `json:"allocation_production_model,omitempty"`
+	AllocationEvaluatedRows     int     `json:"allocation_evaluated_rows,omitempty"`
 }
 
 type CalibrationResult struct {
@@ -175,10 +187,15 @@ func Calibrate(samples []CalibrationSample, options CalibrationOptions) (Calibra
 	config := defaultConfig
 	config.ModelKind = ModelKindMarketRegimeAlphaReturn
 	config.ApplicationPolicy = ApplicationPolicyEVFilter
-	config.ReturnModelVersion = ReturnModelVersionV1AlphaSeeking
-	config.ReturnEnabledModules = []string{"market_regime_prior_v2_production"}
+	config.MinExpectedNetPct = Model20MinExpectedNetPct
+	config.MaxLossProbability = Model20MaxLossProbability
+	config.DefaultDaysLocked = 1
+	config.ReturnModelVersion = ReturnModelVersionModel20
+	config.ReturnEnabledModules = []string{"market_regime_prior_v2_production", "ridge_residual_alpha"}
 	config.ReturnDisabledModules = []string{"alpha_overlay", "batch_rank", "break_tail"}
 	config.ReturnFallbackChain = []string{"market_regime_alpha_production", "market_regime_prior_v2", "ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
+	config.ReturnAlphaWeight = 0.50
+	config.ReturnAlphaClip = 0.20
 	config.ReturnScalePct = quant.ClipFloat64(maxAbs(targets)*1.15, 0.08, 1.20)
 	if config.ReturnScalePct <= 0 {
 		config.ReturnScalePct = defaultConfig.ReturnScalePct
@@ -245,6 +262,101 @@ func Calibrate(samples []CalibrationSample, options CalibrationOptions) (Calibra
 		Params: CalibrationParamPack{Config: clampConfig(config)},
 		Report: report,
 	}, nil
+}
+
+func EvaluateCalibrationReport(samples []CalibrationSample, params Params, options CalibrationOptions) (CalibrationReport, error) {
+	if len(samples) < 20 {
+		return CalibrationReport{}, errors.New("at least 20 calibration samples are required")
+	}
+	if options.TestRatio <= 0 || options.TestRatio >= 0.5 {
+		options.TestRatio = 0.25
+	}
+
+	filtered := make([]CalibrationSample, 0, len(samples))
+	for _, sample := range samples {
+		if sample.Candidate.OfferPriceHKD > 0 && sample.Candidate.BoardLotSize > 0 {
+			filtered = append(filtered, sample)
+		}
+	}
+	if len(filtered) < 20 {
+		return CalibrationReport{}, errors.New("not enough valid calibration samples")
+	}
+	filtered = EnrichCalibrationSamplesByDecision(filtered)
+
+	testCount := int(math.Round(float64(len(filtered)) * options.TestRatio))
+	if testCount < 10 && len(filtered) >= 40 {
+		testCount = 10
+	}
+	if testCount >= len(filtered) {
+		testCount = len(filtered) / 4
+	}
+	trainCount := len(filtered) - testCount
+	if trainCount < 10 {
+		return CalibrationReport{}, errors.New("not enough training samples after split")
+	}
+
+	config := clampConfig(params.Config)
+	defaultConfig := DefaultParams().Config
+	targets := make([]float64, 0, len(filtered))
+	baseline := make([]float64, 0, len(filtered))
+	predictions := make([]float64, 0, len(filtered))
+	rawPredictions := make([]float64, 0, len(filtered))
+	lossProbabilities := make([]float64, 0, len(filtered))
+	for _, sample := range filtered {
+		targets = append(targets, quant.ClipFloat64(sample.Day1ReturnPct, -1.5, 2.5))
+		baseline = append(baseline, scoreCandidate(sample.Candidate, 1_000_000, defaultConfig).ExpectedReturnPct)
+
+		prediction := PredictReturnFromCandidateFeatures(sample.Candidate, Params{Config: config})
+		predictions = append(predictions, prediction.ExpectedReturnPct)
+		rawPredictions = append(rawPredictions, rawReturnPredictionForReport(sample.Candidate, config, prediction.ExpectedReturnPct))
+		lossProbabilities = append(lossProbabilities, prediction.LossProbability)
+	}
+
+	residualP05 := config.ReturnResidualP05
+	residualP50 := config.ReturnResidualP50
+	residualP95 := config.ReturnResidualP95
+	if residualP05 == 0 && residualP50 == 0 && residualP95 == 0 {
+		residualP05, residualP50, residualP95 = residualQuantiles(predictions[:trainCount], targets[:trainCount])
+	}
+
+	return CalibrationReport{
+		ModelKind:                  config.ModelKind,
+		SampleCount:                len(filtered),
+		TrainCount:                 trainCount,
+		TestCount:                  testCount,
+		FeatureCount:               calibrationReportFeatureCount(config),
+		TrainRMSE:                  rmse(predictions[:trainCount], targets[:trainCount]),
+		TestRMSE:                   rmse(predictions[trainCount:], targets[trainCount:]),
+		RawTrainRMSE:               rmse(rawPredictions[:trainCount], targets[:trainCount]),
+		RawTestRMSE:                rmse(rawPredictions[trainCount:], targets[trainCount:]),
+		TrainDirectionRate:         directionRate(predictions[:trainCount], targets[:trainCount]),
+		TestDirectionRate:          directionRate(predictions[trainCount:], targets[trainCount:]),
+		BreakAUC:                   aucBreakProbability(lossProbabilities, targets),
+		BreakBrier:                 brierBreakProbability(lossProbabilities, targets),
+		BaselineRMSE:               rmse(baseline, targets),
+		BaselineDirection:          directionRate(baseline, targets),
+		ReturnCalibrationIntercept: config.ReturnCalibrationIntercept,
+		ReturnCalibrationSlope:     config.ReturnCalibrationSlope,
+		ReturnResidualP05:          residualP05,
+		ReturnResidualP50:          residualP50,
+		ReturnResidualP95:          residualP95,
+	}, nil
+}
+
+func calibrationReportFeatureCount(config ModelConfig) int {
+	if len(config.ReturnFeatureNames) > 0 {
+		return len(config.ReturnFeatureNames)
+	}
+	return len(returnPredictionFeatureNames(config))
+}
+
+func rawReturnPredictionForReport(candidate CandidateSnapshot, config ModelConfig, fallback float64) float64 {
+	if (config.ModelKind == ModelKindRidgeV1 || config.ModelKind == ModelKindMarketRegimeAlphaReturn) &&
+		len(config.ReturnCoefficients) > 0 &&
+		len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
+		return dot(config.ReturnCoefficients, ridgeV1ReturnFeaturesForNames(candidate, config.ReturnFeatureNames))
+	}
+	return fallback
 }
 
 func ridgeV1FeatureDefaults(samples []CalibrationSample) map[string]float64 {

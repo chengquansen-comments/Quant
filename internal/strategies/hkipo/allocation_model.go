@@ -52,6 +52,8 @@ type AllocationInput struct {
 	DisableBucketRuleOverrides bool                             `json:"-"`
 	DisableBucketSelector      bool                             `json:"-"`
 	DemandBucketThresholds     AllocationDemandBucketThresholds `json:"-"`
+	ProductionModel            string                           `json:"-"`
+	PrimaryMetric              string                           `json:"-"`
 }
 
 type AllocationResult struct {
@@ -222,6 +224,10 @@ func estimateAllocationRateComponents(input AllocationInput) allocationRateCompo
 }
 
 func allocationInputFromCandidate(candidate CandidateSnapshot, applicationAmountHKD float64) AllocationInput {
+	return allocationInputFromCandidateWithConfig(candidate, applicationAmountHKD, ModelConfig{})
+}
+
+func allocationInputFromCandidateWithConfig(candidate CandidateSnapshot, applicationAmountHKD float64, config ModelConfig) AllocationInput {
 	return AllocationInput{
 		StockCode:                  candidate.StockCode,
 		OfferPriceHKD:              candidate.OfferPriceHKD,
@@ -240,6 +246,8 @@ func allocationInputFromCandidate(candidate CandidateSnapshot, applicationAmount
 		Mechanism:                  candidate.AllocationMechanism,
 		IsSpecialist18C:            candidate.IsSpecialist18C,
 		CalibrationSamples:         candidate.AllocationCalibrationSamples,
+		ProductionModel:            config.AllocationProductionModel,
+		PrimaryMetric:              config.AllocationPrimaryMetric,
 	}
 }
 

@@ -3,7 +3,7 @@ package hkipo
 func Step(input Input, params Params) Output {
 	config := clampConfig(params.Config)
 	runtimeState := cloneMap(input.RuntimeState)
-	input.Candidates = EnrichBatchCandidateFeatures(input.Candidates)
+	input.Candidates = enrichStepCandidates(input.Candidates)
 	subscriptions := rankCandidates(input, config)
 
 	decisionCount := intFromAny(runtimeState["decision_count"])
@@ -23,6 +23,30 @@ func Step(input Input, params Params) Output {
 			"decision_count":        decisionCount,
 		},
 	}
+}
+
+func enrichStepCandidates(candidates []CandidateSnapshot) []CandidateSnapshot {
+	if !hasExistingSameBatchFeatures(candidates) {
+		return EnrichBatchCandidateFeatures(candidates)
+	}
+	out := make([]CandidateSnapshot, len(candidates))
+	copy(out, candidates)
+	for i := range out {
+		out[i] = enrichIssuanceStructureFeatures(out[i])
+	}
+	return out
+}
+
+func hasExistingSameBatchFeatures(candidates []CandidateSnapshot) bool {
+	for _, candidate := range candidates {
+		if candidate.SameBatchIPOCount > 0 ||
+			candidate.SameBatchTotalOfferSizeHKD > 0 ||
+			candidate.SameBatchMaxPublicSubscriptionMultiple > 0 ||
+			candidate.SameBatchTotalPublicDemandHKD > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func cloneMap(in map[string]any) map[string]any {

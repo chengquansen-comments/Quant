@@ -194,6 +194,48 @@ func TestStepAttachesSameBatchAndIssuanceFeatureMetadata(t *testing.T) {
 	}
 }
 
+func TestStepPreservesPrecomputedSameBatchContext(t *testing.T) {
+	params := DefaultParams()
+	params.Config.MaxCashPctPerIPO = 1
+	enriched := EnrichBatchCandidateFeatures([]CandidateSnapshot{
+		{
+			StockCode:                  "A",
+			OfferPriceHKD:              10,
+			BoardLotSize:               100,
+			OfferSizeHKD:               1_000_000_000,
+			PublicOfferPct:             0.10,
+			PublicSubscriptionMultiple: 500,
+			OneLotSuccessRate:          0.01,
+		},
+		{
+			StockCode:                  "B",
+			OfferPriceHKD:              10,
+			BoardLotSize:               100,
+			OfferSizeHKD:               500_000_000,
+			PublicOfferPct:             0.10,
+			PublicSubscriptionMultiple: 50,
+			OneLotSuccessRate:          0.05,
+		},
+	})
+
+	output := Step(Input{
+		NowMS:            1_700_000_000_000,
+		AvailableCashHKD: 100_000,
+		Candidates:       []CandidateSnapshot{enriched[0]},
+	}, params)
+
+	if len(output.Subscriptions) != 1 {
+		t.Fatalf("expected one decision, got %d", len(output.Subscriptions))
+	}
+	intent := output.Subscriptions[0]
+	if intent.Metadata["same_batch_ipo_count"] != float64(2) {
+		t.Fatalf("expected precomputed same-batch context to be preserved, got %+v", intent.Metadata)
+	}
+	if got := metadataFloatForTest(intent.Metadata, "same_batch_public_subscription_relative"); got != 1 {
+		t.Fatalf("expected original batch-relative demand to be preserved, got %.4f metadata=%+v", got, intent.Metadata)
+	}
+}
+
 func TestStepDefaultDoesNotCapApplicationByLotCount(t *testing.T) {
 	output := Step(Input{
 		NowMS:            1_700_000_000_000,
@@ -648,6 +690,52 @@ func TestLadderEvaluationsUseFinancingRulesAndValidTiers(t *testing.T) {
 	}
 	if selectedCount != 1 {
 		t.Fatalf("expected exactly one selected optimizer ladder, got %d in %+v", selectedCount, evaluations)
+	}
+}
+
+func TestLadderEvaluationsKeepPublishedTiersUpToTopHead(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+	params.Config.ExecutionMode = ExecutionModeFinancing
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.TailRiskPenalty = 0
+	params.Config.LiquidityPenaltyPct = 0
+	params.Config.MaxApplicationLots = 100
+	params.Config.MaxApplicationHKD = 100_000
+	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
+	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
+	params.Config.ReturnCoefficients[0] = 0.20
+
+	candidate := CandidateSnapshot{
+		StockCode:                  "tophead",
+		Stage:                      StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		DaysLocked:                 6,
+		OfferSizeHKD:               20_000_000,
+		PublicOfferPct:             0.10,
+		ApplicationLotTiers:        []int{1, 10, 100, 500, 1000, 1500},
+		ApplicationLotTiersSource:  ApplicationLotTiersSourceHKEXProspectus,
+		PublicSubscriptionMultiple: 500,
+		RecentIPOAvgReturn:         0.20,
+	}
+	evaluations := BuildLadderEvaluations(candidate, params, 20_000, 10, true)
+	got := make([]int, 0, len(evaluations))
+	selectedCount := 0
+	for _, evaluation := range evaluations {
+		got = append(got, evaluation.Lots)
+		if evaluation.SelectedByOptimizer {
+			selectedCount++
+		}
+	}
+	expected := []int{1, 10, 100, 500, 1000}
+	if !reflect.DeepEqual(got, expected) {
+		t.Fatalf("expected display ladder tiers up to top-head %+v, got %+v", expected, got)
+	}
+	if selectedCount != 1 {
+		t.Fatalf("expected optimizer selection to remain singular, got %d in %+v", selectedCount, evaluations)
 	}
 }
 
