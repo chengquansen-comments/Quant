@@ -38,6 +38,7 @@ const (
 	AllocationSourceResidualProduction       = "residual_surface_production"
 	AllocationSourceResidualFallbackSelector = "residual_surface_fallback_selector"
 	AllocationSourceResidualFallbackRule     = "residual_surface_fallback_rule"
+	AllocationSourceLotInterval              = "allocation_lot_interval_model_v0"
 
 	AllocationSelectorPolicyVersion = "HKIPO_ALLOCATION_SELECTOR_V0_3"
 )
@@ -320,6 +321,8 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 
 	residual := estimateAllocationResidualSurface(input, ruleRate)
 	switch input.ProductionModel {
+	case AllocationEvaluationModelLotInterval:
+		return chooseAllocationLotInterval(input, ruleRate, selector)
 	case AllocationEvaluationModelBCurveExpert:
 		return chooseAllocationBCurveExpert(input, ruleRate, selector, residual)
 	case AllocationEvaluationModelExposureRouter:
@@ -697,6 +700,274 @@ func chooseAllocationBCurveExpert(input AllocationInput, ruleRate float64, selec
 	result.Reason = fmt.Sprintf("%s actual_production_model=%s primary_metric=%s router_selected_model=%s router_reason=a45_fallback b_curve_fallback_reason=%s",
 		result.Reason, AllocationEvaluationModelBCurveExpert, input.PrimaryMetric, result.SelectedModel, bCurve.FallbackReason)
 	return result
+}
+
+type allocationLotIntervalEstimate struct {
+	Rate           float64
+	LotsP05        float64
+	LotsP50        float64
+	LotsP95        float64
+	Enabled        bool
+	BucketKey      string
+	Neighbors      int
+	Shrink         float64
+	MedianResidual float64
+	FallbackReason string
+}
+
+func chooseAllocationLotInterval(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult) AllocationCalibrationResult {
+	estimate := estimateAllocationLotInterval(input, ruleRate)
+	if !estimate.Enabled {
+		result := selector
+		result.ActualProductionModel = AllocationEvaluationModelLotInterval
+		result.RuleOnlyRate = ruleRate
+		result.SelectorRate = selector.FinalRate
+		result.Source = selector.Source
+		result.FinalRate = selector.FinalRate
+		result.CalibratedAllocationRate = selector.FinalRate
+		result.ResidualSurfaceFallbackReason = estimate.FallbackReason
+		result.ProductionFallbackSelector = true
+		result.Reason = fmt.Sprintf("%s actual_production_model=%s lot_interval_enabled=false lot_interval_fallback_reason=%s lot_interval_bucket=%s lot_interval_neighbors=%d lot_interval_shrink=%.6f selector_rate=%.6f rule_only_rate=%.6f",
+			result.Reason, AllocationEvaluationModelLotInterval, estimate.FallbackReason, estimate.BucketKey, estimate.Neighbors, estimate.Shrink, selector.FinalRate, ruleRate)
+		return result
+	}
+	result := selector
+	result.ActualProductionModel = AllocationEvaluationModelLotInterval
+	result.RuleOnlyRate = ruleRate
+	result.SelectorRate = selector.FinalRate
+	result.Source = AllocationSourceLotInterval
+	result.FinalRate = estimate.Rate
+	result.CalibratedAllocationRate = estimate.Rate
+	result.SampleCount = estimate.Neighbors
+	result.ShrinkageWeight = estimate.Shrink
+	result.Confidence = allocationCalibrationConfidence(estimate.Neighbors)
+	result.SelectedModel = AllocationEvaluationModelLotInterval
+	result.Reason = fmt.Sprintf("%s actual_production_model=%s lot_interval_enabled=true lot_interval_bucket=%s lot_interval_neighbors=%d lot_interval_shrink=%.6f lot_interval_median_residual=%.6f lot_interval_lots_p05=%.4f lot_interval_lots_p50=%.4f lot_interval_lots_p95=%.4f lot_interval_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f",
+		result.Reason, AllocationEvaluationModelLotInterval, estimate.BucketKey, estimate.Neighbors, estimate.Shrink, estimate.MedianResidual, estimate.LotsP05, estimate.LotsP50, estimate.LotsP95, estimate.Rate, selector.FinalRate, ruleRate)
+	return result
+}
+
+func estimateAllocationLotInterval(input AllocationInput, ruleRate float64) allocationLotIntervalEstimate {
+	if input.AppliedLots <= 0 || input.AppliedAmountHKD <= 0 || input.OfferPriceHKD <= 0 || input.LotSize <= 0 {
+		return allocationLotIntervalEstimate{Rate: ruleRate, FallbackReason: "invalid_input"}
+	}
+	samples := input.CalibrationSamples
+	if input.CalibrationProvider != nil {
+		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
+	}
+	samples = allocationFilterSamplesForInput(input, samples)
+	if len(samples) < 80 {
+		return allocationLotIntervalEstimate{Rate: ruleRate, FallbackReason: "insufficient_global_samples"}
+	}
+	stats := allocationLotIntervalStats(samples)
+	keys := allocationLotIntervalInputKeys(input)
+	var selected allocationLotIntervalStatsBucket
+	for _, key := range keys {
+		if bucket, ok := stats[key]; ok && bucket.Count >= allocationLotIntervalMinBucketCount(key) {
+			selected = bucket
+			break
+		}
+	}
+	if selected.Count == 0 {
+		selected = stats["global"]
+	}
+	if selected.Count < 30 || len(selected.Residuals) == 0 {
+		return allocationLotIntervalEstimate{Rate: ruleRate, BucketKey: selected.Key, Neighbors: selected.Count, FallbackReason: "insufficient_bucket_samples"}
+	}
+	sort.Float64s(selected.Residuals)
+	structural := allocationLotIntervalStructuralLotsInput(input)
+	if structural <= 0 {
+		return allocationLotIntervalEstimate{Rate: ruleRate, BucketKey: selected.Key, Neighbors: selected.Count, FallbackReason: "invalid_structural_lots"}
+	}
+	shrink := float64(selected.Count) / float64(selected.Count+24)
+	if allocationLotIntervalHighTierInput(input) {
+		shrink = math.Min(0.92, float64(selected.Count)/float64(selected.Count+14))
+	}
+	medianResidual := allocationQuantile(selected.Residuals, 0.50) * shrink
+	p05Residual := allocationQuantile(selected.Residuals, 0.05) * shrink
+	p95Residual := allocationQuantile(selected.Residuals, 0.95) * shrink
+	scale := 1.0
+	if allocationLotIntervalHighTierInput(input) {
+		scale = 0.92
+	}
+	capLots := float64(input.AppliedLots)
+	lotsP05 := quant.ClipFloat64(structural*math.Exp(p05Residual)*scale, 0, capLots)
+	lotsP50 := quant.ClipFloat64(structural*math.Exp(medianResidual)*scale, 0, capLots)
+	lotsP95 := quant.ClipFloat64(structural*math.Exp(p95Residual)*scale, 0, capLots)
+	rate := quant.ClipFloat64(lotsP50/float64(input.AppliedLots), allocationRateFloor, 1)
+	return allocationLotIntervalEstimate{
+		Rate: rate, LotsP05: lotsP05, LotsP50: lotsP50, LotsP95: lotsP95, Enabled: true,
+		BucketKey: selected.Key, Neighbors: selected.Count, Shrink: shrink, MedianResidual: medianResidual,
+	}
+}
+
+type allocationLotIntervalStatsBucket struct {
+	Key       string
+	Count     int
+	Residuals []float64
+}
+
+func allocationLotIntervalStats(samples []AllocationCalibrationSample) map[string]allocationLotIntervalStatsBucket {
+	stats := map[string]allocationLotIntervalStatsBucket{}
+	for _, sample := range samples {
+		actualLots := allocationLotIntervalActualLots(sample)
+		structural := allocationLotIntervalStructuralLotsSample(sample)
+		if actualLots <= 0 || structural <= 0 || math.IsNaN(structural) || math.IsInf(structural, 0) {
+			continue
+		}
+		residual := math.Log(quant.ClipFloat64(actualLots/structural, 0.03, 30))
+		for _, key := range allocationLotIntervalSampleKeys(sample) {
+			bucket := stats[key]
+			bucket.Key = key
+			bucket.Count++
+			bucket.Residuals = append(bucket.Residuals, residual)
+			stats[key] = bucket
+		}
+	}
+	return stats
+}
+
+func allocationLotIntervalInputKeys(input AllocationInput) []string {
+	demand := allocationLotIntervalDemandBucket(calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple))
+	amount := allocationLotIntervalAmountBucket(input.AppliedAmountHKD)
+	pool := allocationApplicationGroup(input.AppliedAmountHKD)
+	keys := []string{strings.Join([]string{demand, amount, pool}, ":"), strings.Join([]string{demand, amount}, ":"), amount, "global"}
+	return keys
+}
+
+func allocationLotIntervalSampleKeys(sample AllocationCalibrationSample) []string {
+	demand := allocationLotIntervalDemandBucket(calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple))
+	amount := allocationLotIntervalAmountBucket(sample.AppliedAmountHKD)
+	pool := strings.TrimSpace(sample.AllocationPool)
+	if pool == "" {
+		pool = allocationApplicationGroup(sample.AppliedAmountHKD)
+	}
+	bpos := strings.ReplaceAll(strings.ToLower(strings.TrimSpace(sample.BPosition)), " ", "_")
+	keys := []string{}
+	if bpos != "" {
+		keys = append(keys, strings.Join([]string{demand, amount, strings.ToUpper(pool), bpos}, ":"))
+	}
+	keys = append(keys, strings.Join([]string{demand, amount, strings.ToUpper(pool)}, ":"), strings.Join([]string{demand, amount}, ":"), amount, "global")
+	return keys
+}
+
+func allocationLotIntervalMinBucketCount(key string) int {
+	parts := strings.Count(key, ":")
+	switch {
+	case parts >= 3:
+		return 8
+	case parts == 2:
+		return 12
+	case parts == 1:
+		return 18
+	default:
+		return 30
+	}
+}
+
+func allocationLotIntervalActualLots(sample AllocationCalibrationSample) float64 {
+	if sample.ActualAllocatedLots > 0 {
+		return sample.ActualAllocatedLots
+	}
+	return sample.ActualAllocationRate * float64(sample.AppliedLots)
+}
+
+func allocationLotIntervalStructuralLotsInput(input AllocationInput) float64 {
+	demand := calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	if demand <= 0 {
+		demand = 1
+	}
+	base := float64(input.AppliedLots) / demand
+	if allocationLotIntervalHighTierInput(input) {
+		base *= 1.08
+	}
+	if input.PublicSubscriptionMultiple >= 1000 && allocationLotIntervalHighTierInput(input) {
+		base *= 1.12
+	}
+	return quant.ClipFloat64(base, 0.0001, float64(input.AppliedLots))
+}
+
+func allocationLotIntervalStructuralLotsSample(sample AllocationCalibrationSample) float64 {
+	demand := calibrationDemandMultiple(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple)
+	if demand <= 0 {
+		demand = 1
+	}
+	publicShares := sample.FinalPublicOfferShares
+	if publicShares <= 0 {
+		publicShares = sample.PoolPublicOfferShares
+	}
+	if publicShares <= 0 {
+		publicShares = sample.InitialPublicOfferShares * math.Max(1, sample.ClawbackRatio)
+	}
+	poolShares := sample.PoolPublicOfferShares
+	if poolShares <= 0 {
+		poolShares = publicShares
+	}
+	poolRatio := quant.ClipFloat64(safeDivide(poolShares, publicShares), 0.10, 1.0)
+	base := float64(sample.AppliedLots) * poolRatio / demand
+	if allocationLotIntervalHighTierSample(sample) {
+		base *= 1.08
+	}
+	if sample.PublicSubscriptionMultiple >= 1000 && allocationLotIntervalHighTierSample(sample) {
+		base *= 1.12
+	}
+	return quant.ClipFloat64(base, 0.0001, float64(sample.AppliedLots))
+}
+
+func allocationLotIntervalHighTierInput(input AllocationInput) bool {
+	if input.AppliedLots <= 0 {
+		return false
+	}
+	aTail := allocationLotIntervalATailLots(input.ApplicationLotTiers, input.ApplicationLotTiersSource, input.OfferPriceHKD, input.LotSize)
+	if aTail > 0 {
+		return input.AppliedLots >= aTail
+	}
+	return input.AppliedAmountHKD >= 4_000_000
+}
+
+func allocationLotIntervalHighTierSample(sample AllocationCalibrationSample) bool {
+	return strings.TrimSpace(sample.BPosition) != "" || strings.EqualFold(sample.AllocationPool, allocationApplicationGroupB) || sample.AppliedAmountHKD >= 4_000_000
+}
+
+func allocationLotIntervalATailLots(applicationLotTiers []int, applicationLotTiersSource string, offerPriceHKD float64, lotSize int) int {
+	if offerPriceHKD <= 0 || lotSize <= 0 {
+		return 0
+	}
+	lotAmount := offerPriceHKD * float64(lotSize)
+	best := 0
+	for _, lots := range NormalizeApplicationLotTiersWithSource(applicationLotTiers, applicationLotTiersSource) {
+		if lots <= 0 {
+			continue
+		}
+		if float64(lots)*lotAmount <= allocationGroupThresholdHKD {
+			best = lots
+		}
+	}
+	return best
+}
+
+func allocationLotIntervalDemandBucket(multiple float64) string {
+	switch {
+	case multiple >= allocationDemandExtremeThreshold:
+		return AllocationDemandExtreme
+	case multiple >= allocationDemandHighThreshold:
+		return AllocationDemandHigh
+	case multiple >= allocationDemandMidThreshold:
+		return AllocationDemandMid
+	default:
+		return AllocationDemandLow
+	}
+}
+
+func allocationLotIntervalAmountBucket(amount float64) string {
+	switch {
+	case amount > allocationGroupThresholdHKD:
+		return AllocationAmountLarge
+	case amount > 500_000:
+		return AllocationAmountMedium
+	default:
+		return AllocationAmountSmall
+	}
 }
 
 func estimateAllocationBCurveExpert(input AllocationInput, ruleRate float64) allocationBCurveExpertEstimate {

@@ -1,0 +1,12 @@
+{
+  "gene_id": 48,
+  "display_id": "R48",
+  "role": "challenger",
+  "model_type": "return",
+  "created": false,
+  "updated": true,
+  "promotion_changed": false,
+  "retired_stale": 1,
+  "source_models": "return:39,source:exp_rank_score_sidecar_v1,target:R44,runtime_guard_pass:true",
+  "published_at": "2026-05-25T09:41:27.076093Z"
+}

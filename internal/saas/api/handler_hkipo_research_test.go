@@ -775,7 +775,7 @@ func TestHKIPOResearchLiveComparisonUsesAllocationLadderFile(t *testing.T) {
 	}
 }
 
-func TestRowsToBatchesInjectsOfficialApplicationTiersForBacktestDecision(t *testing.T) {
+func TestRowsToBatchesAlignsAllotmentResultsToApplicationTiersForBacktestDecision(t *testing.T) {
 	rows := []store.HKIPOEvent{{
 		DecisionMS:                 testMS(2025, time.June, 1),
 		StockCode:                  "09999",
@@ -785,9 +785,11 @@ func TestRowsToBatchesInjectsOfficialApplicationTiersForBacktestDecision(t *test
 		PublicSubscriptionMultiple: 100,
 		OneLotSuccessRate:          0.50,
 		ActualExitReturnPct:        0.20,
+		ApplicationLotTiersJSON:    `[10,20,40]`,
+		ApplicationLotTiersSource:  hkipo.ApplicationLotTiersSourceHKEXProspectus,
 	}}
 	batches := rowsToBatchesWithActualAllocationRates(rows, map[string]map[int]float64{
-		"09999": map[int]float64{10: 0.20, 20: 0.15},
+		"09999": {9: 0.30, 11: 0.20, 40: 0.05},
 	})
 
 	if len(batches) != 1 || len(batches[0].Events) != 1 {
@@ -800,8 +802,21 @@ func TestRowsToBatchesInjectsOfficialApplicationTiersForBacktestDecision(t *test
 	if candidate.ApplicationLotTiersSource != hkipo.ApplicationLotTiersSourceHKEXProspectus {
 		t.Fatalf("expected official public application tier source, got %+v", candidate)
 	}
-	if len(candidate.ApplicationLotTiers) != 2 || candidate.ApplicationLotTiers[0] != 10 || candidate.ApplicationLotTiers[1] != 20 {
-		t.Fatalf("expected official application tiers to drive backtest decisions, got %+v", candidate.ApplicationLotTiers)
+	if len(candidate.ApplicationLotTiers) != 3 || candidate.ApplicationLotTiers[0] != 10 || candidate.ApplicationLotTiers[1] != 20 || candidate.ApplicationLotTiers[2] != 40 {
+		t.Fatalf("expected stored application tiers to drive backtest decisions, got %+v", candidate.ApplicationLotTiers)
+	}
+	rates := batches[0].Events[0].ActualAllocationRatesByLots
+	if len(rates) != 2 {
+		t.Fatalf("expected result rates to align onto application tiers, got %+v", rates)
+	}
+	if diff := rates[10] - 0.25; diff < -1e-12 || diff > 1e-12 {
+		t.Fatalf("expected 9/11 result tiers to align into 10-lot application tier average, got %+v", rates)
+	}
+	if diff := rates[40] - 0.05; diff < -1e-12 || diff > 1e-12 {
+		t.Fatalf("expected exact 40-lot result tier to remain at 40-lot application tier, got %+v", rates)
+	}
+	if _, ok := rates[9]; ok {
+		t.Fatalf("result tier 9 should not be recorded as an application tier, got %+v", rates)
 	}
 }
 

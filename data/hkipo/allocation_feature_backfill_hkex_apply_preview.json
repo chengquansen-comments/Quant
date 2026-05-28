@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-05-25T12:22:46.827182Z",
+  "input_path": "data/hkipo/allocation_ladder_results.tsv",
+  "backfill_path": "data/hkipo/allocation_feature_backfill_hkex_suggestions.tsv",
+  "output_path": "data/hkipo/allocation_ladder_results.backfilled.tsv",
+  "apply": false,
+  "rows_read": 5149,
+  "rows_changed": 47,
+  "stocks_changed": 1,
+  "field_changes": {
+    "final_public_offer_shares": 47,
+    "pool_public_offer_shares": 47
+  },
+  "stock_changes": [
+    {
+      "stock_code": "06031",
+      "fields": {
+        "final_public_offer_shares": 47,
+        "pool_public_offer_shares": 47
+      }
+    }
+  ],
+  "warnings": [],
+  "next_step": "preview only; review warnings and rerun with --apply to write the output TSV"
+}

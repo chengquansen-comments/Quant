@@ -1,6 +1,7 @@
 .git
 .gitignore
 .codex
+.codegraph
 .DS_Store
 node_modules
 web-frontend/node_modules
@@ -9,3 +10,7 @@ bin
 *.exe
 *.env
 config.agent.yaml
+__pycache__
+*.py[cod]
+data/hkipo/source_pdfs
+data/hkipo/source_text

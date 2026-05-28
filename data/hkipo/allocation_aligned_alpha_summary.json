@@ -1,0 +1,1857 @@
+{
+  "generated_at": "2026-05-25T14:29:09.779138Z",
+  "input_path": "data/hkipo/allocation_ladder_results.tsv",
+  "alignment_path": "data/hkipo/allocation_tier_alignment_records.tsv",
+  "baseline_name": "current_allocation_champion:A46:allocation_b_curve_expert",
+  "baseline_gene_id": 46,
+  "baseline_model": "allocation_b_curve_expert",
+  "rows": 4490,
+  "high_tier_rows": 989,
+  "one_to_many_rows": 525,
+  "feature_coverage": {
+    "ladder_rows": 5149,
+    "public_subscription_rows": 5149,
+    "public_subscription_coverage": 1,
+    "margin_subscription_rows": 12,
+    "margin_subscription_coverage": 0.0023305496212856864,
+    "pool_public_offer_rows": 3171,
+    "pool_public_offer_coverage": 0.6158477374247426,
+    "high_tier_rows": 989,
+    "high_tier_margin_rows": 4,
+    "high_tier_margin_coverage": 0.004044489383215369,
+    "high_tier_pool_rows": 665,
+    "high_tier_pool_coverage": 0.6723963599595552
+  },
+  "leakage_guard_pass": true,
+  "baseline_metrics": {
+    "count": 4490,
+    "lots_mae": 20.225479847872137,
+    "amount_error_hkd": 102466.60693680283,
+    "allocation_rate_mae": 0.02028125423897058,
+    "under_prediction_rate": 0.7746102449888641,
+    "severe_under_prediction_rate": 0.1220489977728285,
+    "over_prediction_rate": 0.16525612472160356,
+    "predicted_mean_lots": 20.897183183791203,
+    "actual_mean_lots": 32.550469851447666
+  },
+  "baseline_high_tier_metrics": {
+    "count": 989,
+    "lots_mae": 86.69967253965709,
+    "amount_error_hkd": 443603.96149423573,
+    "allocation_rate_mae": 0.013844098331155612,
+    "under_prediction_rate": 0.6370070778564206,
+    "severe_under_prediction_rate": 0.2517694641051567,
+    "over_prediction_rate": 0.35085945399393326,
+    "predicted_mean_lots": 91.49951703395774,
+    "actual_mean_lots": 140.06115043882707
+  },
+  "baseline_high_tier_interval_metrics": {
+    "count": 989,
+    "coverage_rate": 0.03741152679474216,
+    "interval_distance_mae": 84.50993722821092,
+    "average_interval_width": 4.912580895854401,
+    "one_to_many_count": 282,
+    "one_to_many_coverage_rate": 0.1276595744680851,
+    "one_to_many_interval_distance_mae": 25.556338683652747
+  },
+  "candidates": [
+    {
+      "model_key": "exp_aligned_high_tier_residual_v1",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 21.20348852088111,
+        "amount_error_hkd": 109068.56430676836,
+        "allocation_rate_mae": 0.0203265460179979,
+        "under_prediction_rate": 0.7596881959910913,
+        "severe_under_prediction_rate": 0.11870824053452116,
+        "over_prediction_rate": 0.1799554565701559,
+        "predicted_mean_lots": 23.25670418668245,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 91.1397725819324,
+        "amount_error_hkd": 473576.44743068196,
+        "allocation_rate_mae": 0.014049720260207692,
+        "under_prediction_rate": 0.5692618806875632,
+        "severe_under_prediction_rate": 0.23660262891809908,
+        "over_prediction_rate": 0.41759352881698686,
+        "predicted_mean_lots": 102.21159924121932,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03538928210313448,
+        "interval_distance_mae": 88.8343247629868,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.12056737588652482,
+        "one_to_many_interval_distance_mae": 26.202185212542563
+      },
+      "active_rows": 898,
+      "high_tier_active_rows": 898,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 80.83383430287299,
+        "drop_top5_high_tier_lots_mae": 75.57713805746037,
+        "drop_top1_improvement_pct": -0.06670308909701858,
+        "drop_top5_improvement_pct": -0.08989753550487734,
+        "top_stock_contribution": [
+          {
+            "stock_code": "01828",
+            "improvement": 572.4586189145168,
+            "share": 0.19151454811619517
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 339.81820871118316,
+            "share": 0.11368530149197617
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 238.04797972540223,
+            "share": 0.0796383350005799
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 220.23412320749046,
+            "share": 0.07367875544581028
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 210.15830416576352,
+            "share": 0.07030791628483148
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 137.5500086322269,
+          "2026": 42.71586926499261
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 96.21843824262677,
+          "1:1_nearest": 218.19584141046818,
+          "1:N_aligned": 34.287603272603064
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_b_tier_residual_v1",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 21.347257627808805,
+        "amount_error_hkd": 110758.17814227511,
+        "allocation_rate_mae": 0.020344915439773077,
+        "under_prediction_rate": 0.7572383073496659,
+        "severe_under_prediction_rate": 0.11826280623608018,
+        "over_prediction_rate": 0.18329621380846325,
+        "predicted_mean_lots": 24.062456306989578,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 91.79247560529474,
+        "amount_error_hkd": 481247.1917395043,
+        "allocation_rate_mae": 0.014133116320643064,
+        "under_prediction_rate": 0.5581395348837209,
+        "severe_under_prediction_rate": 0.2345803842264914,
+        "over_prediction_rate": 0.4327603640040445,
+        "predicted_mean_lots": 105.86966498457521,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.032355915065722954,
+        "interval_distance_mae": 89.44617611220916,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1099290780141844,
+        "one_to_many_interval_distance_mae": 27.14521923240976
+      },
+      "active_rows": 852,
+      "high_tier_active_rows": 852,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 81.87189317939384,
+        "drop_top5_high_tier_lots_mae": 77.0117638450086,
+        "drop_top1_improvement_pct": -0.08040156845036055,
+        "drop_top5_improvement_pct": -0.10804005221282674,
+        "top_stock_contribution": [
+          {
+            "stock_code": "01828",
+            "improvement": 946.3091455525683,
+            "share": 0.21793361300219835
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 495.8613484747495,
+            "share": 0.11419614375399817
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 348.6064016680049,
+            "share": 0.08028354474672413
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 331.1569215117183,
+            "share": 0.07626495497260843
+          },
+          {
+            "stock_code": "03317",
+            "improvement": 278.99372836826524,
+            "share": 0.06425184783852683
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 137.142625934245,
+          "2026": 44.47465346455117
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 96.49466515951475,
+          "1:1_nearest": 219.88278362675374,
+          "1:N_aligned": 35.37390788014645
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_conservative_combo_v1",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 21.045458850122884,
+        "amount_error_hkd": 107677.79505949657,
+        "allocation_rate_mae": 0.020322037034363395,
+        "under_prediction_rate": 0.7643652561247216,
+        "severe_under_prediction_rate": 0.11959910913140312,
+        "over_prediction_rate": 0.17572383073496659,
+        "predicted_mean_lots": 22.573701514651713,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 90.42232746392997,
+        "amount_error_hkd": 467262.4394223397,
+        "allocation_rate_mae": 0.014029249748054954,
+        "under_prediction_rate": 0.5904954499494439,
+        "severe_under_prediction_rate": 0.24064711830131447,
+        "over_prediction_rate": 0.39838220424671383,
+        "predicted_mean_lots": 99.1108085461556,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03842264914054601,
+        "interval_distance_mae": 88.15503638724739,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.13120567375886524,
+        "one_to_many_interval_distance_mae": 25.600906447111015
+      },
+      "active_rows": 869,
+      "high_tier_active_rows": 869,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 90.29556957524953,
+        "drop_top5_high_tier_lots_mae": 74.1666945043464,
+        "drop_top1_improvement_pct": -0.046421135647174885,
+        "drop_top5_improvement_pct": -0.06955753597566885,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02581",
+            "improvement": 259.8783868542961,
+            "share": 0.13860019108899832
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 191.89582039088532,
+            "share": 0.10234324484347603
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 164.8686495255535,
+            "share": 0.08792892169843426
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 162.4279954110665,
+            "share": 0.08662725467354347
+          },
+          {
+            "stock_code": "01828",
+            "improvement": 159.99468036358758,
+            "share": 0.08532950177210885
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.32670142639105,
+          "2026": 40.43945793698214
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 95.93580333106244,
+          "1:1_nearest": 214.94817993735006,
+          "1:N_aligned": 33.55250529405833
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_non_extreme_sparse_uplift_v2",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 21.633313474556115,
+        "amount_error_hkd": 112036.41071632347,
+        "allocation_rate_mae": 0.02034988845142224,
+        "under_prediction_rate": 0.765478841870824,
+        "severe_under_prediction_rate": 0.11937639198218263,
+        "over_prediction_rate": 0.17438752783964365,
+        "predicted_mean_lots": 24.27611424996136,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 93.09115179528001,
+        "amount_error_hkd": 487050.29007871274,
+        "allocation_rate_mae": 0.014155693491830965,
+        "under_prediction_rate": 0.5955510616784631,
+        "severe_under_prediction_rate": 0.2396359959555106,
+        "over_prediction_rate": 0.3923154701718908,
+        "predicted_mean_lots": 106.83965908360788,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03640040444893832,
+        "interval_distance_mae": 90.7481767407887,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.12411347517730496,
+        "one_to_many_interval_distance_mae": 26.72569158598379
+      },
+      "active_rows": 335,
+      "high_tier_active_rows": 335,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 83.0727539648098,
+        "drop_top5_high_tier_lots_mae": 78.41484347652684,
+        "drop_top1_improvement_pct": -0.09624842169474708,
+        "drop_top5_improvement_pct": -0.13082007136986276,
+        "top_stock_contribution": [
+          {
+            "stock_code": "01828",
+            "improvement": 841.1636849356163,
+            "share": 0.19955928990437963
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 458.2040967016973,
+            "share": 0.10870522088226771
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 396.56309211983745,
+            "share": 0.09408139043921893
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 349.78478653528487,
+            "share": 0.08298361528253476
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 323.60932389672064,
+            "share": 0.07677369819907161
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 136.4700881783981,
+          "2026": 47.83007147818401
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 97.57727178080113,
+          "1:1_nearest": 227.2456111961585,
+          "1:N_aligned": 34.942721121061666
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_mid_high_demand_uplift_v3",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.333379942901896,
+        "amount_error_hkd": 104890.3860918939,
+        "allocation_rate_mae": 0.020275162451509728,
+        "under_prediction_rate": 0.7661469933184856,
+        "severe_under_prediction_rate": 0.12048997772828508,
+        "over_prediction_rate": 0.17371937639198218,
+        "predicted_mean_lots": 22.205765971359618,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 87.18953242508037,
+        "amount_error_hkd": 454607.77181411325,
+        "allocation_rate_mae": 0.013816441985655875,
+        "under_prediction_rate": 0.5985844287158746,
+        "severe_under_prediction_rate": 0.24469160768452983,
+        "over_prediction_rate": 0.38928210313447925,
+        "predicted_mean_lots": 97.44040350128041,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03134479271991911,
+        "interval_distance_mae": 84.95573169656201,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.10638297872340426,
+        "one_to_many_interval_distance_mae": 27.887419826405274
+      },
+      "active_rows": 238,
+      "high_tier_active_rows": 238,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 77.46218131071696,
+        "drop_top5_high_tier_lots_mae": 68.33645803452464,
+        "drop_top1_improvement_pct": -0.022209929851098528,
+        "drop_top5_improvement_pct": -0.030271806638515145,
+        "top_stock_contribution": [
+          {
+            "stock_code": "01828",
+            "improvement": 1168.282895743912,
+            "share": 0.4650961730472232
+          },
+          {
+            "stock_code": "06883",
+            "improvement": 331.6894401320027,
+            "share": 0.1320463475135786
+          },
+          {
+            "stock_code": "06031",
+            "improvement": 202.78498669770798,
+            "share": 0.080729180927091
+          },
+          {
+            "stock_code": "02590",
+            "improvement": 166.92139904678191,
+            "share": 0.06645180219548827
+          },
+          {
+            "stock_code": "02632",
+            "improvement": 134.05430598583933,
+            "share": 0.053367335019327444
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.82790726900845,
+          "2026": 33.31064958172578
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.25406549868276,
+          "1:1_nearest": 199.44369245245704,
+          "1:N_aligned": 35.72156493457788
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_5_20m_non_extreme_uplift_v4",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.21826606761248,
+        "amount_error_hkd": 102951.95726925171,
+        "allocation_rate_mae": 0.020320204082618264,
+        "under_prediction_rate": 0.7674832962138085,
+        "severe_under_prediction_rate": 0.1200445434298441,
+        "over_prediction_rate": 0.17238307349665924,
+        "predicted_mean_lots": 21.563657154389112,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.66692241491911,
+        "amount_error_hkd": 445807.4225586396,
+        "allocation_rate_mae": 0.014020928258332663,
+        "under_prediction_rate": 0.6046511627906976,
+        "severe_under_prediction_rate": 0.24266936299292213,
+        "over_prediction_rate": 0.3832153690596562,
+        "predicted_mean_lots": 94.5252684272688,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.04044489383215369,
+        "interval_distance_mae": 84.50777540296303,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.13829787234042554,
+        "one_to_many_interval_distance_mae": 25.39157463077953
+      },
+      "active_rows": 144,
+      "high_tier_active_rows": 144,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 85.31393528687428,
+        "drop_top5_high_tier_lots_mae": 75.42869130417566,
+        "drop_top1_improvement_pct": -0.002917910965005343,
+        "drop_top5_improvement_pct": -0.011996561577978007,
+        "top_stock_contribution": [
+          {
+            "stock_code": "03881",
+            "improvement": 275.8880038646653,
+            "share": 0.20329668716702082
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 237.3981366621208,
+            "share": 0.17493422710292073
+          },
+          {
+            "stock_code": "06883",
+            "improvement": 168.68654746883954,
+            "share": 0.12430194785446289
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 120.34798117575201,
+            "share": 0.08868216644994519
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 90.3481276638156,
+            "share": 0.06657583797955494
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.00054056944484,
+          "2026": 33.10601917517662
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.99102130291482,
+          "1:1_nearest": 197.629391562621,
+          "1:N_aligned": 32.96390227200138
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_5_20m_micro_uplift_v5",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.1914823129769,
+        "amount_error_hkd": 102511.24622830964,
+        "allocation_rate_mae": 0.020283049939265115,
+        "under_prediction_rate": 0.7717149220489977,
+        "severe_under_prediction_rate": 0.12048997772828508,
+        "over_prediction_rate": 0.16815144766146994,
+        "predicted_mean_lots": 21.163771502158493,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.54532579377276,
+        "amount_error_hkd": 443806.6211695295,
+        "allocation_rate_mae": 0.013852250701552436,
+        "under_prediction_rate": 0.6238624873609707,
+        "severe_under_prediction_rate": 0.24469160768452983,
+        "over_prediction_rate": 0.3640040444893832,
+        "predicted_mean_lots": 92.70981182614088,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03943377148634985,
+        "interval_distance_mae": 84.3697940918082,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1347517730496454,
+        "one_to_many_interval_distance_mae": 25.33387151421188
+      },
+      "active_rows": 144,
+      "high_tier_active_rows": 144,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 86.29818602056937,
+        "drop_top5_high_tier_lots_mae": 74.83195172341532,
+        "drop_top1_improvement_pct": -0.00009608715828074675,
+        "drop_top5_improvement_pct": -0.003990345462525936,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02581",
+            "improvement": 160.80762083448593,
+            "share": 0.24240654890608843
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 110.35520154586611,
+            "share": 0.1663529590311083
+          },
+          {
+            "stock_code": "06883",
+            "improvement": 67.47461898753579,
+            "share": 0.1017133979263133
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 62.50177848981902,
+            "share": 0.09421717917090563
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 36.139251065526196,
+            "share": 0.054477462482090136
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.6938792343338,
+          "2026": 32.134128505584215
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.76477462244424,
+          "1:1_nearest": 197.7929994432553,
+          "1:N_aligned": 32.963661773938625
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_mid_high_micro_uplift_v6",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.23529340540921,
+        "amount_error_hkd": 103465.03658747577,
+        "allocation_rate_mae": 0.02027321494434744,
+        "under_prediction_rate": 0.7697104677060134,
+        "severe_under_prediction_rate": 0.12071269487750556,
+        "over_prediction_rate": 0.17015590200445435,
+        "predicted_mean_lots": 21.52529155396925,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.74422549551295,
+        "amount_error_hkd": 448136.77153621905,
+        "allocation_rate_mae": 0.01380760042128919,
+        "under_prediction_rate": 0.6147623862487361,
+        "severe_under_prediction_rate": 0.24570273003033366,
+        "over_prediction_rate": 0.3731041456016178,
+        "predicted_mean_lots": 94.35109092890158,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03538928210313448,
+        "interval_distance_mae": 84.50392655025502,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.12056737588652482,
+        "one_to_many_interval_distance_mae": 26.46870062317228
+      },
+      "active_rows": 238,
+      "high_tier_active_rows": 238,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 76.39505742158364,
+        "drop_top5_high_tier_lots_mae": 67.3694047142828,
+        "drop_top1_improvement_pct": -0.008127901467752718,
+        "drop_top5_improvement_pct": -0.011882313663685905,
+        "top_stock_contribution": [
+          {
+            "stock_code": "01828",
+            "improvement": 560.7757899570768,
+            "share": 0.4190371278065137
+          },
+          {
+            "stock_code": "06883",
+            "improvement": 159.21093126336132,
+            "share": 0.11896963554205106
+          },
+          {
+            "stock_code": "06031",
+            "improvement": 120.96435857880064,
+            "share": 0.09039006015166537
+          },
+          {
+            "stock_code": "02590",
+            "improvement": 80.12227154245542,
+            "share": 0.05987099860900547
+          },
+          {
+            "stock_code": "02658",
+            "improvement": 70.97900605518103,
+            "share": 0.05303873555989426
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.91426461933168,
+          "2026": 32.31061029400825
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.39330504484799,
+          "1:1_nearest": 198.1594140228908,
+          "1:N_aligned": 34.32563557657701
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_aligned_combo_guarded_v7",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.187485963924686,
+        "amount_error_hkd": 102490.14023118667,
+        "allocation_rate_mae": 0.02028185199763475,
+        "under_prediction_rate": 0.7708240534521158,
+        "severe_under_prediction_rate": 0.12071269487750556,
+        "over_prediction_rate": 0.1690423162583519,
+        "predicted_mean_lots": 21.12397106550567,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.52718261152359,
+        "amount_error_hkd": 443710.80122303596,
+        "allocation_rate_mae": 0.013846812119226556,
+        "under_prediction_rate": 0.6198179979777553,
+        "severe_under_prediction_rate": 0.24570273003033366,
+        "over_prediction_rate": 0.36804853387259856,
+        "predicted_mean_lots": 92.52912025832374,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03741152679474216,
+        "interval_distance_mae": 84.33817182973694,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1276595744680851,
+        "one_to_many_interval_distance_mae": 25.43662040960203
+      },
+      "active_rows": 161,
+      "high_tier_active_rows": 161,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 86.23077969341725,
+        "drop_top5_high_tier_lots_mae": 78.64049417730168,
+        "drop_top1_improvement_pct": 0.0006850741516277359,
+        "drop_top5_improvement_pct": -0.0024964645129620837,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02581",
+            "improvement": 112.42340216124455,
+            "share": 0.19382387513770596
+          },
+          {
+            "stock_code": "06883",
+            "improvement": 94.46446658255013,
+            "share": 0.16286172294969004
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 88.28416123669287,
+            "share": 0.15220655055106214
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 32.62048555847646,
+            "share": 0.05623943768174867
+          },
+          {
+            "stock_code": "02632",
+            "improvement": 30.00460908978519,
+            "share": 0.05172952867440444
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.7446760376248,
+          "2026": 32.044054140075055
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.67316978655218,
+          "1:1_nearest": 197.7456594435116,
+          "1:N_aligned": 33.113683045016735
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_structural_pool_share_v1",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.189262703255988,
+        "amount_error_hkd": 103812.70713678285,
+        "allocation_rate_mae": 0.019946697888237584,
+        "under_prediction_rate": 0.744097995545657,
+        "severe_under_prediction_rate": 0.10467706013363029,
+        "over_prediction_rate": 0.19443207126948775,
+        "predicted_mean_lots": 23.54027636205547,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.53524890029765,
+        "amount_error_hkd": 449715.17473782564,
+        "allocation_rate_mae": 0.012325232795471925,
+        "under_prediction_rate": 0.49848331648129424,
+        "severe_under_prediction_rate": 0.17290192113245703,
+        "over_prediction_rate": 0.4833164812942366,
+        "predicted_mean_lots": 103.49899971384305,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.05358948432760364,
+        "interval_distance_mae": 84.5201441533396,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.18439716312056736,
+        "one_to_many_interval_distance_mae": 22.501079454240806
+      },
+      "active_rows": 945,
+      "high_tier_active_rows": 945,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 85.51624187545596,
+        "drop_top5_high_tier_lots_mae": 79.28050066970167,
+        "drop_top1_improvement_pct": -0.02862737182802137,
+        "drop_top5_improvement_pct": -0.05746574196775344,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 2506.888270844806,
+            "share": 0.31458557104172313
+          },
+          {
+            "stock_code": "06031",
+            "improvement": 822.280763048439,
+            "share": 0.10318675403632738
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 648.174806864753,
+            "share": 0.08133846415248963
+          },
+          {
+            "stock_code": "02579",
+            "improvement": 401.4633333503686,
+            "share": 0.0503790190584676
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 331.70016225682144,
+            "share": 0.04162454552592794
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 132.39222616980615,
+          "2026": 38.68860939388907
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 94.59443834753452,
+          "1:1_nearest": 196.23022511077045,
+          "1:N_aligned": 29.568237591622417
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_tier_curve_residual_v2",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 21.063130889549768,
+        "amount_error_hkd": 109390.68244103788,
+        "allocation_rate_mae": 0.01998956409007589,
+        "under_prediction_rate": 0.7318485523385301,
+        "severe_under_prediction_rate": 0.10200445434298441,
+        "over_prediction_rate": 0.20623608017817371,
+        "predicted_mean_lots": 25.17052363979085,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 90.50255745081239,
+        "amount_error_hkd": 475038.8442182148,
+        "allocation_rate_mae": 0.012519842751239437,
+        "under_prediction_rate": 0.44287158746208294,
+        "severe_under_prediction_rate": 0.16076845298281092,
+        "over_prediction_rate": 0.5369059656218402,
+        "predicted_mean_lots": 110.90022345199458,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.056622851365015166,
+        "interval_distance_mae": 88.44467008001654,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1950354609929078,
+        "one_to_many_interval_distance_mae": 23.4232632725067
+      },
+      "active_rows": 951,
+      "high_tier_active_rows": 951,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 89.8073389284136,
+        "drop_top5_high_tier_lots_mae": 82.25164984713535,
+        "drop_top1_improvement_pct": -0.0802425947031233,
+        "drop_top5_improvement_pct": -0.12287624020361966,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 2809.9507115490514,
+            "share": 0.32038523904846117
+          },
+          {
+            "stock_code": "06031",
+            "improvement": 792.343409124331,
+            "share": 0.09034148944229267
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 754.852519769531,
+            "share": 0.0860668494997809
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 472.4046842331533,
+            "share": 0.05386268416153661
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 448.3496569637227,
+            "share": 0.05111997567545602
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 131.9423130902391,
+          "2026": 47.264795884881345
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 97.77001438591377,
+          "1:1_nearest": 212.89764473344752,
+          "1:N_aligned": 30.640464016183795
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_large_amount_router_v3",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.013441884366653,
+        "amount_error_hkd": 101388.88337938607,
+        "allocation_rate_mae": 0.020077650702004044,
+        "under_prediction_rate": 0.7694877505567929,
+        "severe_under_prediction_rate": 0.11804008908685969,
+        "over_prediction_rate": 0.17037861915367483,
+        "predicted_mean_lots": 21.240373723470547,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 85.73703304912159,
+        "amount_error_hkd": 438711.1619261859,
+        "allocation_rate_mae": 0.012919750625412719,
+        "under_prediction_rate": 0.6137512639029322,
+        "severe_under_prediction_rate": 0.23356926188068755,
+        "over_prediction_rate": 0.3741152679474216,
+        "predicted_mean_lots": 93.05758126364456,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.04044489383215369,
+        "interval_distance_mae": 83.54361913008039,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.13829787234042554,
+        "one_to_many_interval_distance_mae": 24.46614136939105
+      },
+      "active_rows": 171,
+      "high_tier_active_rows": 171,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 82.72565156967377,
+        "drop_top5_high_tier_lots_mae": 73.40516133606326,
+        "drop_top1_improvement_pct": 0.004939088871526092,
+        "drop_top5_improvement_pct": -0.0003655988592183501,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 547.5922964624871,
+            "share": 0.38554806425335614
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 133.50575971026922,
+            "share": 0.0939985597962008
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 109.34321640735777,
+            "share": 0.07698622807046845
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 106.17515187602832,
+            "share": 0.0747556613598437
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 97.56198962859281,
+            "share": 0.06869131740714103
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 137.46092428715752,
+          "2026": 31.76892338960084
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 91.77771745769383,
+          "1:1_nearest": 198.03596462330052,
+          "1:N_aligned": 32.158646213120605
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_mapping_confidence_interval_v4",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.249883465573863,
+        "amount_error_hkd": 103672.1056680634,
+        "allocation_rate_mae": 0.02002568656715903,
+        "under_prediction_rate": 0.7530066815144766,
+        "severe_under_prediction_rate": 0.10734966592427617,
+        "over_prediction_rate": 0.18574610244988865,
+        "predicted_mean_lots": 22.86688710519541,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.81046348352034,
+        "amount_error_hkd": 449076.85259975644,
+        "allocation_rate_mae": 0.012683836605742188,
+        "under_prediction_rate": 0.538928210313448,
+        "severe_under_prediction_rate": 0.18503538928210314,
+        "over_prediction_rate": 0.44388270980788674,
+        "predicted_mean_lots": 100.44185334043387,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.04044489383215369,
+        "interval_distance_mae": 84.57457350025004,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.13829787234042554,
+        "one_to_many_interval_distance_mae": 23.587059799139908
+      },
+      "active_rows": 935,
+      "high_tier_active_rows": 935,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 85.4010257376039,
+        "drop_top5_high_tier_lots_mae": 72.9077602572047,
+        "drop_top1_improvement_pct": -0.027241500904886785,
+        "drop_top5_improvement_pct": -0.0514727883301699,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 2121.2131522532973,
+            "share": 0.35837857844108784
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 548.4556058086371,
+            "share": 0.09266147541040425
+          },
+          {
+            "stock_code": "06031",
+            "improvement": 396.1950337985742,
+            "share": 0.0669370793063972
+          },
+          {
+            "stock_code": "02579",
+            "improvement": 267.4709134466918,
+            "share": 0.04518916245335365
+          },
+          {
+            "stock_code": "06883",
+            "improvement": 262.7305714518219,
+            "share": 0.04438828253063516
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 134.01449278696816,
+          "2026": 37.558325470625405
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 94.16504849313745,
+          "1:1_nearest": 196.3024312749185,
+          "1:N_aligned": 31.42853211635402
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_structural_curve_combo_v5",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.04912779056776,
+        "amount_error_hkd": 101632.72954093113,
+        "allocation_rate_mae": 0.020109643335708364,
+        "under_prediction_rate": 0.7690423162583518,
+        "severe_under_prediction_rate": 0.11848552338530066,
+        "over_prediction_rate": 0.17082405345211582,
+        "predicted_mean_lots": 21.320786713254165,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 85.89904489830559,
+        "amount_error_hkd": 439818.2087061023,
+        "allocation_rate_mae": 0.013064995241522426,
+        "under_prediction_rate": 0.6117290192113246,
+        "severe_under_prediction_rate": 0.23559150657229525,
+        "over_prediction_rate": 0.37613751263902934,
+        "predicted_mean_lots": 93.42265135881993,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03741152679474216,
+        "interval_distance_mae": 83.70774360690005,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1276595744680851,
+        "one_to_many_interval_distance_mae": 24.85039337224837
+      },
+      "active_rows": 171,
+      "high_tier_active_rows": 171,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 82.90538914882715,
+        "drop_top5_high_tier_lots_mae": 73.65688751053375,
+        "drop_top1_improvement_pct": 0.002777125370691545,
+        "drop_top5_improvement_pct": -0.0037961233712460484,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 564.4040930856393,
+            "share": 0.38777176137980957
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 191.4702548020648,
+            "share": 0.13154893606551477
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 117.02998899369314,
+            "share": 0.08040502456005097
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 98.67971440164035,
+            "share": 0.06779753572796027
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 87.09066098499947,
+            "share": 0.0598353190978026
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 137.44333008204467,
+          "2026": 32.11833411775155
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 91.86457410238943,
+          "1:1_nearest": 198.04980553239943,
+          "1:N_aligned": 32.53548903607835
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_pool_position_router_v6",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.068914561734278,
+        "amount_error_hkd": 101631.70210819544,
+        "allocation_rate_mae": 0.02011173101106063,
+        "under_prediction_rate": 0.7706013363028953,
+        "severe_under_prediction_rate": 0.11893095768374165,
+        "over_prediction_rate": 0.16926503340757237,
+        "predicted_mean_lots": 21.19020810103292,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 85.98887563899079,
+        "amount_error_hkd": 439813.54422381386,
+        "allocation_rate_mae": 0.013074473160967909,
+        "under_prediction_rate": 0.6188068756319515,
+        "severe_under_prediction_rate": 0.23761375126390294,
+        "over_prediction_rate": 0.3690596562184024,
+        "predicted_mean_lots": 92.82983238119265,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03943377148634985,
+        "interval_distance_mae": 83.7999397986688,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1347517730496454,
+        "one_to_many_interval_distance_mae": 24.954717216799242
+      },
+      "active_rows": 171,
+      "high_tier_active_rows": 171,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 82.98842041305335,
+        "drop_top5_high_tier_lots_mae": 73.49349986419513,
+        "drop_top1_improvement_pct": 0.0017783884146764096,
+        "drop_top5_improvement_pct": -0.0015694763930119476,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 557.34728581074,
+            "share": 0.5032434063469884
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 96.35792026551741,
+            "share": 0.0870040803238017
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 56.581787393553256,
+            "share": 0.05108917213746326
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 54.20110534921815,
+            "share": 0.04893959220423086
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 53.19935455003235,
+            "share": 0.048035085270533746
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 137.79859253042548,
+          "2026": 31.93121648573773
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 91.97421507950351,
+          "1:1_nearest": 198.0050008102606,
+          "1:N_aligned": 32.63151702558798
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_pool_position_5_20m_router_v7",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.15729335402888,
+        "amount_error_hkd": 102127.4406618077,
+        "allocation_rate_mae": 0.020215446299712097,
+        "under_prediction_rate": 0.7710467706013363,
+        "severe_under_prediction_rate": 0.12026726057906459,
+        "over_prediction_rate": 0.1688195991091314,
+        "predicted_mean_lots": 21.092725466013707,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.39010999430195,
+        "amount_error_hkd": 442064.1671820738,
+        "allocation_rate_mae": 0.01354533427931469,
+        "under_prediction_rate": 0.6208291203235592,
+        "severe_under_prediction_rate": 0.243680485338726,
+        "over_prediction_rate": 0.36703741152679475,
+        "predicted_mean_lots": 92.38726713221766,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03943377148634985,
+        "interval_distance_mae": 84.20153696557546,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1347517730496454,
+        "one_to_many_interval_distance_mae": 25.242648800172834
+      },
+      "active_rows": 144,
+      "high_tier_active_rows": 144,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 83.09774897865414,
+        "drop_top5_high_tier_lots_mae": 72.53339843756751,
+        "drop_top1_improvement_pct": 0.000463335827783609,
+        "drop_top5_improvement_pct": -0.002785785453454784,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 268.21514552479005,
+            "share": 0.39296518622364446
+          },
+          {
+            "stock_code": "03881",
+            "improvement": 96.35792026551741,
+            "share": 0.14117513016341723
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 56.581787393553256,
+            "share": 0.08289864681753868
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 41.622385595697494,
+            "share": 0.06098145007688937
+          },
+          {
+            "stock_code": "00800",
+            "improvement": 36.216716535243265,
+            "share": 0.05306154031620639
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.59731687176574,
+          "2026": 31.917714388683834
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.49650085067597,
+          "1:1_nearest": 198.0050008102606,
+          "1:N_aligned": 32.91817619524556
+        }
+      },
+      "live_safe": false,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_live_safe_segment_residual_v8",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.213915481544703,
+        "amount_error_hkd": 102409.76142146543,
+        "allocation_rate_mae": 0.020268271718602085,
+        "under_prediction_rate": 0.7714922048997773,
+        "severe_under_prediction_rate": 0.12115812917594655,
+        "over_prediction_rate": 0.16792873051224944,
+        "predicted_mean_lots": 20.916015541210594,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.64717101810993,
+        "amount_error_hkd": 443345.8863032701,
+        "allocation_rate_mae": 0.013785158476297627,
+        "under_prediction_rate": 0.6228513650151668,
+        "severe_under_prediction_rate": 0.24772497472194135,
+        "over_prediction_rate": 0.36299292214357937,
+        "predicted_mean_lots": 91.58501479413273,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.044489383215369056,
+        "interval_distance_mae": 84.46510141197778,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1524822695035461,
+        "one_to_many_interval_distance_mae": 25.555411600055802
+      },
+      "active_rows": 248,
+      "high_tier_active_rows": 248,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 83.12407449796211,
+        "drop_top5_high_tier_lots_mae": 84.6862120760587,
+        "drop_top1_improvement_pct": 0.00014668077905956702,
+        "drop_top5_improvement_pct": 3.21062561697866e-7,
+        "top_stock_contribution": [
+          {
+            "stock_code": "02691",
+            "improvement": 39.91242949705804,
+            "share": 0.589214369698599
+          },
+          {
+            "stock_code": "02651",
+            "improvement": 6.604850784158579,
+            "share": 0.09750528947450195
+          },
+          {
+            "stock_code": "00664",
+            "improvement": 2.0546977022821,
+            "share": 0.030332841844682625
+          },
+          {
+            "stock_code": "09981",
+            "improvement": 1.719236370408725,
+            "share": 0.02538053401204135
+          },
+          {
+            "stock_code": "00470",
+            "improvement": 1.6068244064812252,
+            "share": 0.023721032315282806
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 139.40863604448924,
+          "2026": 31.59646887281791
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.79701401714163,
+          "1:1_nearest": 197.91338965548994,
+          "1:N_aligned": 33.20813089248361
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_allocation_capacity_curve_router_v1",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.23574214397806,
+        "amount_error_hkd": 102790.50809789359,
+        "allocation_rate_mae": 0.020303075079710554,
+        "under_prediction_rate": 0.7697104677060134,
+        "severe_under_prediction_rate": 0.12026726057906459,
+        "over_prediction_rate": 0.16993318485523384,
+        "predicted_mean_lots": 21.25811733744725,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.74626274139173,
+        "amount_error_hkd": 445074.45311536564,
+        "allocation_rate_mae": 0.013943163624302585,
+        "under_prediction_rate": 0.6147623862487361,
+        "severe_under_prediction_rate": 0.243680485338726,
+        "over_prediction_rate": 0.37209302325581395,
+        "predicted_mean_lots": 93.13813619464091,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03741152679474216,
+        "interval_distance_mae": 84.55550093879225,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1276595744680851,
+        "one_to_many_interval_distance_mae": 25.13934252521937
+      },
+      "active_rows": 334,
+      "high_tier_active_rows": 334,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 85.24581877451568,
+        "drop_top5_high_tier_lots_mae": 59.76922876578148,
+        "drop_top1_improvement_pct": -0.002117159363907658,
+        "drop_top5_improvement_pct": 0.0021900067699252737,
+        "top_stock_contribution": [
+          {
+            "stock_code": "03881",
+            "improvement": 130.5981223594426,
+            "share": 0.14861451528284522
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 76.16621683719075,
+            "share": 0.08667356920364455
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 71.99830787084409,
+            "share": 0.08193068500603075
+          },
+          {
+            "stock_code": "01828",
+            "improvement": 62.37569654653845,
+            "share": 0.07098060630749499
+          },
+          {
+            "stock_code": "02714",
+            "improvement": 61.29908972602061,
+            "share": 0.06975547842747004
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.5912646564891,
+          "2026": 32.6517876027057
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 93.35569665648494,
+          "1:1_nearest": 196.62646430569072,
+          "1:N_aligned": 32.82254615206689
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_allocation_capacity_curve_sparse_v2",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.26649682224489,
+        "amount_error_hkd": 102797.54007345013,
+        "allocation_rate_mae": 0.02030767299384664,
+        "under_prediction_rate": 0.7714922048997773,
+        "severe_under_prediction_rate": 0.12093541202672606,
+        "over_prediction_rate": 0.16837416481069042,
+        "predicted_mean_lots": 21.072889860415362,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.88588711491863,
+        "amount_error_hkd": 445106.3778577811,
+        "allocation_rate_mae": 0.013964037875537304,
+        "under_prediction_rate": 0.6228513650151668,
+        "severe_under_prediction_rate": 0.24671385237613752,
+        "over_prediction_rate": 0.36501516683518703,
+        "predicted_mean_lots": 92.29721468617463,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03842264914054601,
+        "interval_distance_mae": 84.70022218998791,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.13120567375886524,
+        "one_to_many_interval_distance_mae": 25.332899039128613
+      },
+      "active_rows": 89,
+      "high_tier_active_rows": 89,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 85.35487752606413,
+        "drop_top5_high_tier_lots_mae": 81.47935904687058,
+        "drop_top1_improvement_pct": -0.003399212230272699,
+        "drop_top5_improvement_pct": -0.005505205983623558,
+        "top_stock_contribution": [
+          {
+            "stock_code": "03881",
+            "improvement": 99.49625221039072,
+            "share": 0.34251930715948126
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 53.952117008894035,
+            "share": 0.18573203841484753
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 40.59160679679917,
+            "share": 0.13973801753989848
+          },
+          {
+            "stock_code": "07618",
+            "improvement": 24.905949056931064,
+            "share": 0.08573959546828507
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 23.36400710451568,
+            "share": 0.08043140669244392
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 139.17626803453192,
+          "2026": 32.32670867606598
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 93.2853018585212,
+          "1:1_nearest": 197.91210384763363,
+          "1:N_aligned": 32.99822744606646
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    },
+    {
+      "model_key": "exp_allocation_capacity_curve_hybrid_guard_v3",
+      "metrics": {
+        "count": 4490,
+        "lots_mae": 20.182454886891488,
+        "amount_error_hkd": 102388.83949165011,
+        "allocation_rate_mae": 0.020249429069562494,
+        "under_prediction_rate": 0.7699331848552339,
+        "severe_under_prediction_rate": 0.11982182628062361,
+        "over_prediction_rate": 0.16971046770601336,
+        "predicted_mean_lots": 21.148258392381745,
+        "actual_mean_lots": 32.550469851447666
+      },
+      "high_tier_metrics": {
+        "count": 989,
+        "lots_mae": 86.50434182701491,
+        "amount_error_hkd": 443250.90201118647,
+        "allocation_rate_mae": 0.013699613992791305,
+        "under_prediction_rate": 0.6157735085945399,
+        "severe_under_prediction_rate": 0.2416582406471183,
+        "over_prediction_rate": 0.3710819009100101,
+        "predicted_mean_lots": 92.6393832488936,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "high_tier_interval_metrics": {
+        "count": 989,
+        "coverage_rate": 0.03943377148634985,
+        "interval_distance_mae": 84.31456997929494,
+        "average_interval_width": 4.912580895854401,
+        "one_to_many_count": 282,
+        "one_to_many_coverage_rate": 0.1347517730496454,
+        "one_to_many_interval_distance_mae": 25.00593282300605
+      },
+      "active_rows": 171,
+      "high_tier_active_rows": 171,
+      "stability": {
+        "drop_top1_high_tier_lots_mae": 85.03409343126484,
+        "drop_top5_high_tier_lots_mae": 73.68323864861512,
+        "drop_top1_improvement_pct": 0.0003718025886440523,
+        "drop_top5_improvement_pct": -0.004155236702619351,
+        "top_stock_contribution": [
+          {
+            "stock_code": "03881",
+            "improvement": 162.1553449490583,
+            "share": 0.21890991798583087
+          },
+          {
+            "stock_code": "02691",
+            "improvement": 139.95077522000702,
+            "share": 0.18893372114924606
+          },
+          {
+            "stock_code": "02715",
+            "improvement": 101.18532119250777,
+            "share": 0.13660030984843874
+          },
+          {
+            "stock_code": "02643",
+            "improvement": 51.578497791534375,
+            "share": 0.06963103636777605
+          },
+          {
+            "stock_code": "02581",
+            "improvement": 38.07479687114116,
+            "share": 0.051401023278061765
+          }
+        ],
+        "year_high_tier_lots_mae": {
+          "2025": 138.69778861910456,
+          "2026": 32.04630333526861
+        },
+        "mapping_type_high_tier_lots_mae": {
+          "1:1_exact": 92.79364814806527,
+          "1:1_nearest": 197.9929365083892,
+          "1:N_aligned": 32.68566458681814
+        }
+      },
+      "live_safe": true,
+      "promotion_guard_pass": false,
+      "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct"
+    }
+  ],
+  "error_segments": [
+    {
+      "name": "high_tier",
+      "metrics": {
+        "count": 989,
+        "lots_mae": 86.69967253965709,
+        "amount_error_hkd": 443603.96149423573,
+        "allocation_rate_mae": 0.013844098331155612,
+        "under_prediction_rate": 0.6370070778564206,
+        "severe_under_prediction_rate": 0.2517694641051567,
+        "over_prediction_rate": 0.35085945399393326,
+        "predicted_mean_lots": 91.49951703395774,
+        "actual_mean_lots": 140.06115043882707
+      },
+      "bias": -48.561633404869326
+    },
+    {
+      "name": "high_tier_exact",
+      "metrics": {
+        "count": 707,
+        "lots_mae": 108.02466818940694,
+        "amount_error_hkd": 563498.7981607722,
+        "allocation_rate_mae": 0.016903495227077046,
+        "under_prediction_rate": 0.6082036775106082,
+        "severe_under_prediction_rate": 0.26025459688826025,
+        "over_prediction_rate": 0.38330975954738333,
+        "predicted_mean_lots": 109.83250097515463,
+        "actual_mean_lots": 169.92026859123058
+      },
+      "bias": -60.08776761607595
+    },
+    {
+      "name": "high_tier_one_to_many",
+      "metrics": {
+        "count": 282,
+        "lots_mae": 33.23594231138413,
+        "amount_error_hkd": 143016.5518373508,
+        "allocation_rate_mae": 0.0061739082410263825,
+        "under_prediction_rate": 0.7092198581560284,
+        "severe_under_prediction_rate": 0.23049645390070922,
+        "over_prediction_rate": 0.2695035460992908,
+        "predicted_mean_lots": 45.53703601826194,
+        "actual_mean_lots": 65.20158826241135
+      },
+      "bias": -19.664552244149412
+    },
+    {
+      "name": "high_amount_4_5m",
+      "metrics": {
+        "count": 84,
+        "lots_mae": 14.318163507251743,
+        "amount_error_hkd": 82123.43499232874,
+        "allocation_rate_mae": 0.017648047616667203,
+        "under_prediction_rate": 0.8571428571428571,
+        "severe_under_prediction_rate": 0.2976190476190476,
+        "over_prediction_rate": 0.13095238095238096,
+        "predicted_mean_lots": 5.84681116277355,
+        "actual_mean_lots": 19.42391479761904
+      },
+      "bias": -13.577103634845491
+    },
+    {
+      "name": "high_amount_5_20m",
+      "metrics": {
+        "count": 457,
+        "lots_mae": 28.91183105313631,
+        "amount_error_hkd": 107238.44458616576,
+        "allocation_rate_mae": 0.010363628210547444,
+        "under_prediction_rate": 0.7417943107221007,
+        "severe_under_prediction_rate": 0.26914660831509846,
+        "over_prediction_rate": 0.24288840262582057,
+        "predicted_mean_lots": 33.03660388168777,
+        "actual_mean_lots": 55.49724947702416
+      },
+      "bias": -22.460645595336395
+    },
+    {
+      "name": "high_amount_gte20m",
+      "metrics": {
+        "count": 448,
+        "lots_mae": 159.21996342818872,
+        "amount_error_hkd": 854504.4200950126,
+        "allocation_rate_mae": 0.01668124811940331,
+        "under_prediction_rate": 0.4888392857142857,
+        "severe_under_prediction_rate": 0.22544642857142858,
+        "over_prediction_rate": 0.5022321428571429,
+        "predicted_mean_lots": 167.19679070308013,
+        "actual_mean_lots": 248.94336145089278
+      },
+      "bias": -81.74657074781265
+    },
+    {
+      "name": "high_demand_low",
+      "metrics": {
+        "count": 108,
+        "lots_mae": 324.4058708810656,
+        "amount_error_hkd": 1660221.8355388704,
+        "allocation_rate_mae": 0.06551733065733502,
+        "under_prediction_rate": 0.6296296296296297,
+        "severe_under_prediction_rate": 0.2962962962962963,
+        "over_prediction_rate": 0.3611111111111111,
+        "predicted_mean_lots": 586.4852426521843,
+        "actual_mean_lots": 643.8614624814815
+      },
+      "bias": -57.376219829297156
+    },
+    {
+      "name": "high_demand_mid",
+      "metrics": {
+        "count": 103,
+        "lots_mae": 228.49941252870136,
+        "amount_error_hkd": 835039.9176746578,
+        "allocation_rate_mae": 0.024050503106462666,
+        "under_prediction_rate": 0.6116504854368932,
+        "severe_under_prediction_rate": 0.3106796116504854,
+        "over_prediction_rate": 0.3883495145631068,
+        "predicted_mean_lots": 163.1887607878265,
+        "actual_mean_lots": 360.33424502912624
+      },
+      "bias": -197.14548424129973
+    },
+    {
+      "name": "high_demand_high",
+      "metrics": {
+        "count": 142,
+        "lots_mae": 173.7461999273573,
+        "amount_error_hkd": 1142030.7230509513,
+        "allocation_rate_mae": 0.02625383369834868,
+        "under_prediction_rate": 0.5774647887323944,
+        "severe_under_prediction_rate": 0.2676056338028169,
+        "over_prediction_rate": 0.4225352112676056,
+        "predicted_mean_lots": 47.31244351539578,
+        "actual_mean_lots": 195.71095682394372
+      },
+      "bias": -148.39851330854793
+    },
+    {
+      "name": "high_demand_extreme",
+      "metrics": {
+        "count": 636,
+        "lots_mae": 3.9351292553852093,
+        "amount_error_hkd": 17677.492902322116,
+        "allocation_rate_mae": 0.0006457473795433311,
+        "under_prediction_rate": 0.6556603773584906,
+        "severe_under_prediction_rate": 0.23113207547169812,
+        "over_prediction_rate": 0.3270440251572327,
+        "predicted_mean_lots": 5.700954087760971,
+        "actual_mean_lots": 6.412038882075468
+      },
+      "bias": -0.7110847943144964
+    }
+  ],
+  "best_candidate": "exp_large_amount_router_v3",
+  "best_metrics": {
+    "count": 4490,
+    "lots_mae": 20.013441884366653,
+    "amount_error_hkd": 101388.88337938607,
+    "allocation_rate_mae": 0.020077650702004044,
+    "under_prediction_rate": 0.7694877505567929,
+    "severe_under_prediction_rate": 0.11804008908685969,
+    "over_prediction_rate": 0.17037861915367483,
+    "predicted_mean_lots": 21.240373723470547,
+    "actual_mean_lots": 32.550469851447666
+  },
+  "best_high_tier_metrics": {
+    "count": 989,
+    "lots_mae": 85.73703304912159,
+    "amount_error_hkd": 438711.1619261859,
+    "allocation_rate_mae": 0.012919750625412719,
+    "under_prediction_rate": 0.6137512639029322,
+    "severe_under_prediction_rate": 0.23356926188068755,
+    "over_prediction_rate": 0.3741152679474216,
+    "predicted_mean_lots": 93.05758126364456,
+    "actual_mean_lots": 140.06115043882707
+  },
+  "promotion_candidate": false,
+  "promotion_reason": "high_tier_lots_mae_not_improved_5pct;high_tier_amount_error_not_improved_5pct",
+  "next_step": "do not publish; aligned labels are ready, but alpha did not clear promotion guard"
+}

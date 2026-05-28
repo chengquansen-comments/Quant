@@ -16,6 +16,7 @@ const (
 	ApplicationLotTiersSourceHKEXProspectus        = "hkex_prospectus"
 	ApplicationLotTiersSourceDuetopia              = "duetopia"
 	ApplicationLotTiersSourceOfficialProspectus    = "official_prospectus"
+	ApplicationLotTiersSourceOfficialAllotment     = "official_allotment_result"
 	ApplicationLotTiersSourceManualImport          = "manual_import"
 	ApplicationLotTiersSourceDerivedPublicOfferCap = "derived_public_offer_cap"
 )

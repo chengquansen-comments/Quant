@@ -1,0 +1,1219 @@
+{
+  "generated_at": "2026-05-25T03:32:10.862494Z",
+  "mode": "walk_forward",
+  "leakage_guard_pass": true,
+  "code_path": [
+    "Step -\u003e scoreCandidate -\u003e expectedReturn",
+    "gene_records.param_pack -\u003e hkipo.DecodeParams",
+    "gene_records.window_scores -\u003e CalibrationReport JSON decode",
+    "bundle assembly: decision -\u003e return -\u003e allocation"
+  ],
+  "target_gene": {
+    "id": 39,
+    "display_id": "R39",
+    "role": "champion",
+    "activated_at": "2026-05-24T19:56:48.379945+08:00",
+    "created_at": "2026-05-24T17:07:00.899955+08:00"
+  },
+  "champion_return_gene": {
+    "id": 39,
+    "display_id": "R39",
+    "role": "champion",
+    "activated_at": "2026-05-24T19:56:48.379945+08:00",
+    "created_at": "2026-05-24T17:07:00.899955+08:00"
+  },
+  "recent_return_genes": [
+    {
+      "id": 39,
+      "display_id": "R39",
+      "role": "champion",
+      "activated_at": "2026-05-24T19:56:48.379945+08:00",
+      "created_at": "2026-05-24T17:07:00.899955+08:00"
+    },
+    {
+      "id": 43,
+      "display_id": "R43",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.902275+08:00",
+      "return_model_version": "HKIPO_RETURN_MODEL_20_DECISION_ALPHA",
+      "report": {
+        "model_kind": "market_regime_alpha_production",
+        "sample_count": 147,
+        "train_count": 110,
+        "test_count": 37,
+        "feature_count": 51,
+        "train_rmse": 0.4517266838087568,
+        "test_rmse": 0.7082844149358016,
+        "raw_train_rmse": 0.4532983809973865,
+        "raw_test_rmse": 0.7084150812801417,
+        "train_direction_rate": 0.7454545454545455,
+        "test_direction_rate": 0.7837837837837838,
+        "break_auc": 0.7521739130434782,
+        "break_brier": 0.1445719190675597,
+        "baseline_rmse": 0.7721076486291741,
+        "baseline_direction_rate": 0.7755102040816326,
+        "return_calibration_intercept": -0.03563262907562115,
+        "return_calibration_slope": 1.0979404450205903,
+        "return_residual_p05": -0.6433952020154955,
+        "return_residual_p50": 0.02313159109390556,
+        "return_residual_p95": 0.7435216624976723
+      }
+    },
+    {
+      "id": 41,
+      "display_id": "R41",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.900938+08:00",
+      "return_model_version": "HKIPO_RETURN_MODEL_20_DECISION_ALPHA",
+      "report": {
+        "model_kind": "market_regime_alpha_production",
+        "sample_count": 147,
+        "train_count": 110,
+        "test_count": 37,
+        "feature_count": 51,
+        "train_rmse": 0.4517266838087568,
+        "test_rmse": 0.7082844149358016,
+        "raw_train_rmse": 0.4532983809973865,
+        "raw_test_rmse": 0.7084150812801417,
+        "train_direction_rate": 0.7454545454545455,
+        "test_direction_rate": 0.7837837837837838,
+        "break_auc": 0.7521739130434782,
+        "break_brier": 0.1445719190675597,
+        "baseline_rmse": 0.7721076486291741,
+        "baseline_direction_rate": 0.7755102040816326,
+        "return_calibration_intercept": -0.03563262907562115,
+        "return_calibration_slope": 1.0979404450205903,
+        "return_residual_p05": -0.6433952020154955,
+        "return_residual_p50": 0.02313159109390556,
+        "return_residual_p95": 0.7435216624976723
+      }
+    },
+    {
+      "id": 37,
+      "display_id": "R37",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.898949+08:00"
+    },
+    {
+      "id": 35,
+      "display_id": "R35",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.897131+08:00"
+    },
+    {
+      "id": 33,
+      "display_id": "R33",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.895362+08:00"
+    },
+    {
+      "id": 31,
+      "display_id": "R31",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.892868+08:00",
+      "return_model_version": "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING",
+      "report": {
+        "model_kind": "market_regime_alpha_production",
+        "sample_count": 144,
+        "train_count": 108,
+        "test_count": 36,
+        "feature_count": 51,
+        "train_rmse": 0.45029985580579907,
+        "test_rmse": 0.7022375826695415,
+        "raw_train_rmse": 0.45215069793634016,
+        "raw_test_rmse": 0.6987863090253917,
+        "train_direction_rate": 0.75,
+        "test_direction_rate": 0.8333333333333334,
+        "break_auc": 0.7841849842991722,
+        "break_brier": 0.1394181239879373,
+        "baseline_rmse": 0.7646101301502977,
+        "baseline_direction_rate": 0.7777777777777778,
+        "return_calibration_intercept": -0.038710920329080786,
+        "return_calibration_slope": 1.1048552758791215,
+        "return_residual_p05": -0.6624089187272372,
+        "return_residual_p50": 0.003303382009037262,
+        "return_residual_p95": 0.7059980244675914
+      }
+    },
+    {
+      "id": 29,
+      "display_id": "R29",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.889412+08:00",
+      "return_model_version": "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING",
+      "report": {
+        "model_kind": "market_regime_alpha_production",
+        "sample_count": 144,
+        "train_count": 108,
+        "test_count": 36,
+        "feature_count": 51,
+        "train_rmse": 0.45029985580579907,
+        "test_rmse": 0.7022375826695415,
+        "raw_train_rmse": 0.45215069793634016,
+        "raw_test_rmse": 0.6987863090253917,
+        "train_direction_rate": 0.75,
+        "test_direction_rate": 0.8333333333333334,
+        "break_auc": 0.7841849842991722,
+        "break_brier": 0.1394181239879373,
+        "baseline_rmse": 0.7646101301502977,
+        "baseline_direction_rate": 0.7777777777777778,
+        "return_calibration_intercept": -0.038710920329080786,
+        "return_calibration_slope": 1.1048552758791215,
+        "return_residual_p05": -0.6624089187272372,
+        "return_residual_p50": 0.003303382009037262,
+        "return_residual_p95": 0.7059980244675914
+      }
+    },
+    {
+      "id": 27,
+      "display_id": "R27",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.886498+08:00",
+      "report": {
+        "model_kind": "ridge_v1",
+        "sample_count": 144,
+        "train_count": 108,
+        "test_count": 36,
+        "feature_count": 51,
+        "train_rmse": 0.45029985580579907,
+        "test_rmse": 0.7022375826695415,
+        "raw_train_rmse": 0.45215069793634016,
+        "raw_test_rmse": 0.6987863090253917,
+        "train_direction_rate": 0.75,
+        "test_direction_rate": 0.8333333333333334,
+        "break_auc": 0.7841849842991722,
+        "break_brier": 0.1394181239879373,
+        "baseline_rmse": 0.7646101301502977,
+        "baseline_direction_rate": 0.7777777777777778,
+        "return_calibration_intercept": -0.038710920329080786,
+        "return_calibration_slope": 1.1048552758791215,
+        "return_residual_p05": -0.6624089187272372,
+        "return_residual_p50": 0.003303382009037262,
+        "return_residual_p95": 0.7059980244675914
+      }
+    },
+    {
+      "id": 25,
+      "display_id": "R25",
+      "role": "retired",
+      "created_at": "2026-05-24T17:07:00.88176+08:00",
+      "report": {
+        "model_kind": "ridge_v1",
+        "sample_count": 144,
+        "train_count": 108,
+        "test_count": 36,
+        "feature_count": 52,
+        "train_rmse": 0.44816818371539774,
+        "test_rmse": 0.711843146063636,
+        "raw_train_rmse": 0.45010752586781044,
+        "raw_test_rmse": 0.7074710005946271,
+        "train_direction_rate": 0.75,
+        "test_direction_rate": 0.8333333333333334,
+        "break_auc": 0.775906365972024,
+        "break_brier": 0.1400021743239062,
+        "baseline_rmse": 0.7646101301502977,
+        "baseline_direction_rate": 0.7777777777777778,
+        "return_calibration_intercept": -0.039397477108830195,
+        "return_calibration_slope": 1.106714934599064,
+        "return_residual_p05": -0.6870676758180767,
+        "return_residual_p50": 0.0024850160795168276,
+        "return_residual_p95": 0.7112864289830582
+      }
+    }
+  ],
+  "r39_param_pack": {
+    "config": {
+      "model_kind": "ridge_v1",
+      "application_policy": "ev_filter",
+      "min_expected_net_pct": 0.0004,
+      "max_loss_probability": 0.24,
+      "max_cash_pct_per_ipo": 0.25,
+      "max_application_hkd": 0,
+      "min_application_lots": 1,
+      "max_application_lots": 0,
+      "financing_leverage": 10,
+      "fixed_application_fee_hkd": 100,
+      "tail_risk_penalty": 0.35,
+      "liquidity_penalty_pct": 0,
+      "default_days_locked": 1,
+      "return_scale_pct": 1.2,
+      "return_intercept": 0,
+      "return_calibration_intercept": -0.038710920329080786,
+      "return_calibration_slope": 1.1048552758791215,
+      "return_residual_p05": -0.6624089187272372,
+      "return_residual_p50": 0.003303382009037262,
+      "return_residual_p95": 0.7059980244675914,
+      "demand_weight": 0.32,
+      "quality_weight": 0.28,
+      "market_weight": 0.28,
+      "valuation_weight": 0.12,
+      "loss_intercept": 0,
+      "loss_return_weight": -1.35,
+      "loss_break_rate_weight": 1.1,
+      "return_feature_names": [
+        "intercept",
+        "public_subscription_log",
+        "recent_ipo_avg_return",
+        "recent_ipo_win_rate",
+        "recent_ipo_break_rate",
+        "recent_ipo_momentum",
+        "recent_ipo_return_volatility",
+        "recent_ipo_count_30d",
+        "sponsor_score",
+        "underwriter_score",
+        "market_cap_log",
+        "offer_to_market_cap",
+        "hsi_20d_log_return",
+        "hstech_20d_log_return",
+        "sector_20d_log_return",
+        "market_volatility_21d",
+        "days_locked",
+        "public_offer_pct",
+        "sponsor_history_avg_day1_return",
+        "sponsor_history_alpha",
+        "sponsor_history_win_rate",
+        "sponsor_history_break_rate",
+        "sponsor_history_sample_count",
+        "sponsor_history_decayed_count",
+        "sponsor_history_recent_count",
+        "sponsor_history_confidence",
+        "sponsor_syndicate_top_score",
+        "sponsor_syndicate_avg_score",
+        "sponsor_syndicate_count",
+        "demand_score",
+        "quality_score",
+        "market_score",
+        "valuation_score",
+        "public_subscription_log_sq",
+        "margin_subscription_log",
+        "hot_demand_x_recent_ipo_return",
+        "recent_ipo_risk_adjusted_return",
+        "same_batch_ipo_count",
+        "same_batch_total_offer_size_log",
+        "same_batch_offer_size_share",
+        "same_batch_public_subscription_rank_pct",
+        "same_batch_public_subscription_relative",
+        "same_batch_hot_ipo_count",
+        "same_batch_public_demand_log",
+        "same_batch_total_public_demand_log",
+        "estimated_final_public_offer_pct",
+        "estimated_final_public_offer_hkd_log",
+        "top_head_application_hkd_log",
+        "top_head_to_offer_size_pct",
+        "cornerstone_x_public_final_pct",
+        "old_share_x_public_final_pct"
+      ],
+      "return_coefficients": [
+        -0.3498229683295484,
+        0.235163505518243,
+        -0.30796676403675954,
+        0.10100268678595685,
+        0.22312499518716372,
+        -0.3275003096350039,
+        0.09096488799462439,
+        -0.4636673886522372,
+        0.43173722510422213,
+        0.43173722510422263,
+        0.07050790755291796,
+        -0.07932381077796039,
+        0,
+        0,
+        0,
+        0,
+        0.3883331543644492,
+        -6.848331562621064e-14,
+        -0.14492342597560734,
+        -0.02558103223456197,
+        -0.21330612220670797,
+        -0.24515114738798344,
+        0.03437124553659892,
+        0.1347747705595357,
+        0.03437124553659878,
+        -0.20677644623641725,
+        -0.06533845962391449,
+        -0.22986104224993187,
+        -0.25300448990773944,
+        0.08230722693129493,
+        0.10793430627604676,
+        1.0404246612292567,
+        0.15342252647184557,
+        0.45677160169631364,
+        0,
+        0.21578507344236406,
+        -0.38179251316459295,
+        -0.913790803239903,
+        0.495348899035461,
+        0.05302988647992832,
+        -0.19548518455182132,
+        -0.016080894201053852,
+        0.7323844157113583,
+        -0.14401787723290935,
+        0.07284514961474355,
+        -0.2229584409845989,
+        -0.4880757841257164,
+        -0.17543877261600668,
+        -0.000009517090834964271,
+        0,
+        0
+      ],
+      "loss_feature_names": [
+        "intercept",
+        "expected_return_pct",
+        "recent_ipo_break_rate",
+        "recent_ipo_return_volatility",
+        "public_subscription_log"
+      ],
+      "loss_coefficients": [
+        -0.04772581015188658,
+        -1.2434816039604293,
+        0.0187018554271075,
+        -0.3382094226047978,
+        -0.22254973137006703
+      ],
+      "feature_defaults": {
+        "international_subscription_multiple": 10,
+        "margin_subscription_multiple": 744.8499999999999,
+        "public_subscription_multiple": 744.8499999999999
+      }
+    }
+  },
+  "comparator_metrics": {
+    "current_production": {
+      "count": 147,
+      "return_mae": 0.40409052874806467,
+      "return_rmse": 0.6012762530833059,
+      "direction_accuracy": 0.7687074829931972,
+      "ev_rank_correlation": 0.16741071428571427,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.3125,
+      "expected_net_profit_error_hkd": 370.30928213038936,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.46089725139671806,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "heuristic_rule_baseline": {
+      "count": 147,
+      "return_mae": 0.5214740727965984,
+      "return_rmse": 0.837609273178274,
+      "direction_accuracy": 0.7755102040816326,
+      "ev_rank_correlation": 0.065625,
+      "top_k_ev_hit_rate": 0.5,
+      "loss_ipo_avoidance_rate": 0,
+      "expected_net_profit_error_hkd": 378.58272233326346,
+      "same_batch_best_pick_rate": 0.46875,
+      "same_batch_loss_avoidance": 0.71875,
+      "pairwise_accuracy": 0.6203703703703703,
+      "mean_predicted_return": 0.05635903250980257,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "market_regime_prior_v2": {
+      "count": 147,
+      "return_mae": 0.5067245073460553,
+      "return_rmse": 0.70959357046053,
+      "direction_accuracy": 0.7619047619047619,
+      "ev_rank_correlation": 0.11383928571428573,
+      "top_k_ev_hit_rate": 0.53125,
+      "loss_ipo_avoidance_rate": 0,
+      "expected_net_profit_error_hkd": 573.2141619905998,
+      "same_batch_best_pick_rate": 0.5,
+      "same_batch_loss_avoidance": 0.75,
+      "pairwise_accuracy": 0.5648148148148148,
+      "mean_predicted_return": 0.4365213883028291,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_alpha_combo": {
+      "count": 147,
+      "return_mae": 0.42364972011291346,
+      "return_rmse": 0.6273790765021614,
+      "direction_accuracy": 0.7619047619047619,
+      "ev_rank_correlation": 0.16741071428571427,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.3125,
+      "expected_net_profit_error_hkd": 364.9299414424076,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.3812575701507765,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_baseline": {
+      "count": 147,
+      "return_mae": 0.40409052874806467,
+      "return_rmse": 0.6012762530833059,
+      "direction_accuracy": 0.7687074829931972,
+      "ev_rank_correlation": 0.16741071428571427,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.3125,
+      "expected_net_profit_error_hkd": 370.30928213038936,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.46089725139671806,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_plus_break_tail_guard": {
+      "count": 147,
+      "return_mae": 0.40984958458020526,
+      "return_rmse": 0.6088284732908668,
+      "direction_accuracy": 0.7755102040816326,
+      "ev_rank_correlation": 0.16919642857142855,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.375,
+      "expected_net_profit_error_hkd": 375.29659448718473,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.6018518518518519,
+      "mean_predicted_return": 0.43531528079086834,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_plus_demand_divergence_alpha": {
+      "count": 147,
+      "return_mae": 0.41098333895431294,
+      "return_rmse": 0.611370029654503,
+      "direction_accuracy": 0.7619047619047619,
+      "ev_rank_correlation": 0.1611607142857143,
+      "top_k_ev_hit_rate": 0.53125,
+      "loss_ipo_avoidance_rate": 0.375,
+      "expected_net_profit_error_hkd": 380.3897283522085,
+      "same_batch_best_pick_rate": 0.40625,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.4303340795104101,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_plus_hot_extreme_rank_alpha_v3": {
+      "count": 147,
+      "return_mae": 0.40409052874806467,
+      "return_rmse": 0.6012762530833059,
+      "direction_accuracy": 0.7687074829931972,
+      "ev_rank_correlation": 0.16741071428571427,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.3125,
+      "expected_net_profit_error_hkd": 370.45461560236595,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.46089725139671806,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_plus_market_state_alpha": {
+      "count": 147,
+      "return_mae": 0.40676689973520647,
+      "return_rmse": 0.6042664891213771,
+      "direction_accuracy": 0.7755102040816326,
+      "ev_rank_correlation": 0.1861607142857143,
+      "top_k_ev_hit_rate": 0.546875,
+      "loss_ipo_avoidance_rate": 0.375,
+      "expected_net_profit_error_hkd": 378.58780654291627,
+      "same_batch_best_pick_rate": 0.46875,
+      "same_batch_loss_avoidance": 0.734375,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.43740271264293423,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_plus_same_batch_rank_alpha": {
+      "count": 147,
+      "return_mae": 0.40409052874806467,
+      "return_rmse": 0.6012762530833059,
+      "direction_accuracy": 0.7687074829931972,
+      "ev_rank_correlation": 0.16741071428571427,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.3125,
+      "expected_net_profit_error_hkd": 364.9299414424076,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.46089725139671806,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "r39_plus_state_residual_alpha_v2": {
+      "count": 147,
+      "return_mae": 0.4132562232109163,
+      "return_rmse": 0.6099117014890107,
+      "direction_accuracy": 0.7687074829931972,
+      "ev_rank_correlation": 0.165625,
+      "top_k_ev_hit_rate": 0.515625,
+      "loss_ipo_avoidance_rate": 0.34375,
+      "expected_net_profit_error_hkd": 370.6995329860509,
+      "same_batch_best_pick_rate": 0.4375,
+      "same_batch_loss_avoidance": 0.703125,
+      "pairwise_accuracy": 0.5833333333333334,
+      "mean_predicted_return": 0.46174651116948845,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "recent_reference_return": {
+      "count": 147,
+      "return_mae": 0.44658276701540306,
+      "return_rmse": 0.6496709397132844,
+      "direction_accuracy": 0.7755102040816326,
+      "ev_rank_correlation": 0.15,
+      "top_k_ev_hit_rate": 0.5625,
+      "loss_ipo_avoidance_rate": 0.09375,
+      "expected_net_profit_error_hkd": 425.83966980233157,
+      "same_batch_best_pick_rate": 0.5,
+      "same_batch_loss_avoidance": 0.71875,
+      "pairwise_accuracy": 0.5740740740740741,
+      "mean_predicted_return": 0.43496969619914605,
+      "mean_actual_return": 0.4595524166189412
+    }
+  },
+  "r39_issue_summary": {
+    "overestimate_to_loss_count": 22,
+    "overestimate_to_loss_rate": 0.14965986394557823,
+    "underestimate_big_winner_count": 15,
+    "underestimate_big_winner_rate": 0.10204081632653061,
+    "same_batch_top1_miss_count": 18,
+    "same_batch_top1_miss_rate": 0.20689655172413793,
+    "cold_break_failure_count": 0,
+    "cold_break_failure_rate": 0,
+    "extreme_demand_misjudge_count": 5,
+    "extreme_demand_misjudge_rate": 0.034013605442176874,
+    "divergence_break_failure_count": 0,
+    "divergence_break_failure_rate": 0
+  },
+  "r39_segment_diagnostics": {
+    "demand_divergence": [
+      {
+        "bucket": "extreme_unknown",
+        "count": 39,
+        "return_mae": 0.6612093689860739,
+        "bias": -0.051023438037590574,
+        "overestimate_loss_rate": 1,
+        "miss_top_tail_rate": 0.2564102564102564,
+        "loss_avoidance_rate": 0
+      },
+      {
+        "bucket": "high_unknown",
+        "count": 35,
+        "return_mae": 0.38439172859860016,
+        "bias": -0.04291741827397843,
+        "overestimate_loss_rate": 0.6666666666666666,
+        "miss_top_tail_rate": 0.11428571428571428,
+        "loss_avoidance_rate": 0.3333333333333333
+      },
+      {
+        "bucket": "mid_unknown",
+        "count": 37,
+        "return_mae": 0.29398547563048993,
+        "bias": 0.010366727904372694,
+        "overestimate_loss_rate": 0.7777777777777778,
+        "miss_top_tail_rate": 0.02702702702702703,
+        "loss_avoidance_rate": 0.2222222222222222
+      },
+      {
+        "bucket": "low_unknown",
+        "count": 36,
+        "return_mae": 0.25786025656192996,
+        "bias": 0.09183737508129795,
+        "overestimate_loss_rate": 0.5333333333333333,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0.4666666666666667
+      }
+    ],
+    "industry": [
+      {
+        "bucket": "unknown",
+        "count": 147,
+        "return_mae": 0.40409052874806467,
+        "bias": 0.001344834777777133,
+        "overestimate_loss_rate": 0.6875,
+        "miss_top_tail_rate": 0.10204081632653061,
+        "loss_avoidance_rate": 0.3125
+      }
+    ],
+    "listing_quarter": [
+      {
+        "bucket": "2026q2",
+        "count": 17,
+        "return_mae": 0.6872761048019529,
+        "bias": -0.3281971843357939,
+        "overestimate_loss_rate": 1,
+        "miss_top_tail_rate": 0.17647058823529413,
+        "loss_avoidance_rate": 0
+      },
+      {
+        "bucket": "2025q3",
+        "count": 24,
+        "return_mae": 0.39771833390438993,
+        "bias": -0.11222732204427162,
+        "overestimate_loss_rate": 0.3333333333333333,
+        "miss_top_tail_rate": 0.16666666666666666,
+        "loss_avoidance_rate": 0.6666666666666666
+      },
+      {
+        "bucket": "2026q1",
+        "count": 38,
+        "return_mae": 0.39671384780717284,
+        "bias": 0.2119152838289631,
+        "overestimate_loss_rate": 1,
+        "miss_top_tail_rate": 0.05263157894736842,
+        "loss_avoidance_rate": 0
+      },
+      {
+        "bucket": "2025q4",
+        "count": 47,
+        "return_mae": 0.393433735763396,
+        "bias": -0.03188156045069827,
+        "overestimate_loss_rate": 0.625,
+        "miss_top_tail_rate": 0.1276595744680851,
+        "loss_avoidance_rate": 0.375
+      },
+      {
+        "bucket": "2025q2",
+        "count": 21,
+        "return_mae": 0.21932676824165526,
+        "bias": 0.09124529194221306,
+        "overestimate_loss_rate": 0.7142857142857143,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0.2857142857142857
+      }
+    ],
+    "margin_subscription_multiple": [
+      {
+        "bucket": "unknown",
+        "count": 147,
+        "return_mae": 0.40409052874806467,
+        "bias": 0.001344834777777133,
+        "overestimate_loss_rate": 0.6875,
+        "miss_top_tail_rate": 0.10204081632653061,
+        "loss_avoidance_rate": 0.3125
+      }
+    ],
+    "market_regime": [
+      {
+        "bucket": "hot",
+        "count": 116,
+        "return_mae": 0.4380770541787128,
+        "bias": 0.001953754666640493,
+        "overestimate_loss_rate": 0.68,
+        "miss_top_tail_rate": 0.11206896551724138,
+        "loss_avoidance_rate": 0.32
+      },
+      {
+        "bucket": "neutral",
+        "count": 23,
+        "return_mae": 0.3244459278624818,
+        "bias": -0.014434005384794514,
+        "overestimate_loss_rate": 0.7142857142857143,
+        "miss_top_tail_rate": 0.08695652173913043,
+        "loss_avoidance_rate": 0.2857142857142857
+      },
+      {
+        "bucket": "cold",
+        "count": 8,
+        "return_mae": 0.1402641375497156,
+        "bias": 0.03787966185665183,
+        "overestimate_loss_rate": 0,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0
+      }
+    ],
+    "mechanism_18c": [
+      {
+        "bucket": "unknown",
+        "count": 147,
+        "return_mae": 0.40409052874806467,
+        "bias": 0.001344834777777133,
+        "overestimate_loss_rate": 0.6875,
+        "miss_top_tail_rate": 0.10204081632653061,
+        "loss_avoidance_rate": 0.3125
+      }
+    ],
+    "offer_size_bucket": [
+      {
+        "bucket": "medium",
+        "count": 91,
+        "return_mae": 0.47237545062271546,
+        "bias": -0.009790680901264923,
+        "overestimate_loss_rate": 0.6666666666666666,
+        "miss_top_tail_rate": 0.15384615384615385,
+        "loss_avoidance_rate": 0.3333333333333333
+      },
+      {
+        "bucket": "small",
+        "count": 13,
+        "return_mae": 0.33190244065490926,
+        "bias": 0.24249050710786557,
+        "overestimate_loss_rate": 0.8,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0.2
+      },
+      {
+        "bucket": "large",
+        "count": 43,
+        "return_mae": 0.2814048835066176,
+        "bias": -0.04799381204776524,
+        "overestimate_loss_rate": 0.6666666666666666,
+        "miss_top_tail_rate": 0.023255813953488372,
+        "loss_avoidance_rate": 0.3333333333333333
+      }
+    ],
+    "public_subscription_multiple": [
+      {
+        "bucket": "extreme",
+        "count": 39,
+        "return_mae": 0.6612093689860739,
+        "bias": -0.051023438037590574,
+        "overestimate_loss_rate": 1,
+        "miss_top_tail_rate": 0.2564102564102564,
+        "loss_avoidance_rate": 0
+      },
+      {
+        "bucket": "high",
+        "count": 35,
+        "return_mae": 0.38439172859860016,
+        "bias": -0.04291741827397843,
+        "overestimate_loss_rate": 0.6666666666666666,
+        "miss_top_tail_rate": 0.11428571428571428,
+        "loss_avoidance_rate": 0.3333333333333333
+      },
+      {
+        "bucket": "mid",
+        "count": 37,
+        "return_mae": 0.29398547563048993,
+        "bias": 0.010366727904372694,
+        "overestimate_loss_rate": 0.7777777777777778,
+        "miss_top_tail_rate": 0.02702702702702703,
+        "loss_avoidance_rate": 0.2222222222222222
+      },
+      {
+        "bucket": "low",
+        "count": 36,
+        "return_mae": 0.25786025656192996,
+        "bias": 0.09183737508129795,
+        "overestimate_loss_rate": 0.5333333333333333,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0.4666666666666667
+      }
+    ],
+    "recent_ipo_market_phase": [
+      {
+        "bucket": "hot",
+        "count": 43,
+        "return_mae": 0.4895261469602262,
+        "bias": 0.08733632201047632,
+        "overestimate_loss_rate": 0.6666666666666666,
+        "miss_top_tail_rate": 0.11627906976744186,
+        "loss_avoidance_rate": 0.3333333333333333
+      },
+      {
+        "bucket": "hot_top_tail",
+        "count": 73,
+        "return_mae": 0.4077714241841227,
+        "bias": -0.048340086371509355,
+        "overestimate_loss_rate": 0.6923076923076923,
+        "miss_top_tail_rate": 0.1095890410958904,
+        "loss_avoidance_rate": 0.3076923076923077
+      },
+      {
+        "bucket": "neutral",
+        "count": 23,
+        "return_mae": 0.3244459278624818,
+        "bias": -0.014434005384794514,
+        "overestimate_loss_rate": 0.7142857142857143,
+        "miss_top_tail_rate": 0.08695652173913043,
+        "loss_avoidance_rate": 0.2857142857142857
+      },
+      {
+        "bucket": "cold",
+        "count": 8,
+        "return_mae": 0.1402641375497156,
+        "bias": 0.03787966185665183,
+        "overestimate_loss_rate": 0,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0
+      }
+    ],
+    "same_batch_size": [
+      {
+        "bucket": "pair",
+        "count": 34,
+        "return_mae": 0.5046023762246508,
+        "bias": 0.012189770683512399,
+        "overestimate_loss_rate": 0.7,
+        "miss_top_tail_rate": 0.08823529411764706,
+        "loss_avoidance_rate": 0.3
+      },
+      {
+        "bucket": "3_to_4",
+        "count": 41,
+        "return_mae": 0.413589749177717,
+        "bias": 0.13768049964624707,
+        "overestimate_loss_rate": 0.8333333333333334,
+        "miss_top_tail_rate": 0.12195121951219512,
+        "loss_avoidance_rate": 0.16666666666666666
+      },
+      {
+        "bucket": "solo",
+        "count": 55,
+        "return_mae": 0.40606351788130735,
+        "bias": -0.08933007502392074,
+        "overestimate_loss_rate": 0.5,
+        "miss_top_tail_rate": 0.12727272727272726,
+        "loss_avoidance_rate": 0.5
+      },
+      {
+        "bucket": "5_plus",
+        "count": 17,
+        "return_mae": 0.1737737490922979,
+        "bias": -0.05579457941686308,
+        "overestimate_loss_rate": 0,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0
+      }
+    ],
+    "sponsor": [
+      {
+        "bucket": "china_international_capital_corporation_hong_kong_securities_limited",
+        "count": 46,
+        "return_mae": 0.45308908435722,
+        "bias": 0.030632397772302016,
+        "overestimate_loss_rate": 0.8,
+        "miss_top_tail_rate": 0.08695652173913043,
+        "loss_avoidance_rate": 0.2
+      },
+      {
+        "bucket": "citic_securities_(hong_kong)_limited",
+        "count": 27,
+        "return_mae": 0.44964700412173497,
+        "bias": 0.000014585906343762474,
+        "overestimate_loss_rate": 0.25,
+        "miss_top_tail_rate": 0.25925925925925924,
+        "loss_avoidance_rate": 0.75
+      },
+      {
+        "bucket": "huatai_financial_holdings_(hong_kong)_limited",
+        "count": 10,
+        "return_mae": 0.23900335178671545,
+        "bias": 0.16565398789063104,
+        "overestimate_loss_rate": 0.75,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0.25
+      },
+      {
+        "bucket": "morgan_stanley_asia_limited",
+        "count": 10,
+        "return_mae": 0.220213039908329,
+        "bias": -0.0752635802064567,
+        "overestimate_loss_rate": 0,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 1
+      },
+      {
+        "bucket": "guotai_junan_capital_limited",
+        "count": 6,
+        "return_mae": 0.13915786139843464,
+        "bias": 0.03667978322337149,
+        "overestimate_loss_rate": 0,
+        "miss_top_tail_rate": 0,
+        "loss_avoidance_rate": 0
+      }
+    ]
+  },
+  "challenger_results": [
+    {
+      "model_key": "r39_plus_market_state_alpha",
+      "label": "R39 + market state alpha",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.40676689973520647,
+        "return_rmse": 0.6042664891213771,
+        "direction_accuracy": 0.7755102040816326,
+        "ev_rank_correlation": 0.1861607142857143,
+        "top_k_ev_hit_rate": 0.546875,
+        "loss_ipo_avoidance_rate": 0.375,
+        "expected_net_profit_error_hkd": 378.58780654291627,
+        "same_batch_best_pick_rate": 0.46875,
+        "same_batch_loss_avoidance": 0.734375,
+        "pairwise_accuracy": 0.5925925925925926,
+        "mean_predicted_return": 0.43740271264293423,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "ev_rank_correlation_lift_below_20pct",
+          "expected_net_profit_error_hkd_worse_than_base"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 6.0606060606060606,
+      "ev_rank_lift_pct_vs_r39": 11.200000000000012,
+      "loss_avoid_lift_vs_r39": 0.0625
+    },
+    {
+      "model_key": "r39_plus_break_tail_guard",
+      "label": "R39 + break/tail guard",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.40984958458020526,
+        "return_rmse": 0.6088284732908668,
+        "direction_accuracy": 0.7755102040816326,
+        "ev_rank_correlation": 0.16919642857142855,
+        "top_k_ev_hit_rate": 0.515625,
+        "loss_ipo_avoidance_rate": 0.375,
+        "expected_net_profit_error_hkd": 375.29659448718473,
+        "same_batch_best_pick_rate": 0.4375,
+        "same_batch_loss_avoidance": 0.703125,
+        "pairwise_accuracy": 0.6018518518518519,
+        "mean_predicted_return": 0.43531528079086834,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct",
+          "ev_rank_correlation_lift_below_20pct",
+          "expected_net_profit_error_hkd_worse_than_base"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 0,
+      "ev_rank_lift_pct_vs_r39": 1.0666666666666629,
+      "loss_avoid_lift_vs_r39": 0.0625
+    },
+    {
+      "model_key": "r39_plus_demand_divergence_alpha",
+      "label": "R39 + demand divergence alpha",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.41098333895431294,
+        "return_rmse": 0.611370029654503,
+        "direction_accuracy": 0.7619047619047619,
+        "ev_rank_correlation": 0.1611607142857143,
+        "top_k_ev_hit_rate": 0.53125,
+        "loss_ipo_avoidance_rate": 0.375,
+        "expected_net_profit_error_hkd": 380.3897283522085,
+        "same_batch_best_pick_rate": 0.40625,
+        "same_batch_loss_avoidance": 0.703125,
+        "pairwise_accuracy": 0.5925925925925926,
+        "mean_predicted_return": 0.4303340795104101,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct",
+          "ev_rank_correlation_lift_below_20pct",
+          "expected_net_profit_error_hkd_worse_than_base"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 3.0303030303030303,
+      "ev_rank_lift_pct_vs_r39": -3.7333333333333205,
+      "loss_avoid_lift_vs_r39": 0.0625
+    },
+    {
+      "model_key": "r39_plus_state_residual_alpha_v2",
+      "label": "R39 + state residual alpha v2",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.4132562232109163,
+        "return_rmse": 0.6099117014890107,
+        "direction_accuracy": 0.7687074829931972,
+        "ev_rank_correlation": 0.165625,
+        "top_k_ev_hit_rate": 0.515625,
+        "loss_ipo_avoidance_rate": 0.34375,
+        "expected_net_profit_error_hkd": 370.6995329860509,
+        "same_batch_best_pick_rate": 0.4375,
+        "same_batch_loss_avoidance": 0.703125,
+        "pairwise_accuracy": 0.5833333333333334,
+        "mean_predicted_return": 0.46174651116948845,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct",
+          "ev_rank_correlation_lift_below_20pct",
+          "expected_net_profit_error_hkd_worse_than_base",
+          "mae_worse_than_base_by_more_than_2pct"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 0,
+      "ev_rank_lift_pct_vs_r39": -1.0666666666666629,
+      "loss_avoid_lift_vs_r39": 0.03125
+    },
+    {
+      "model_key": "r39_plus_hot_extreme_rank_alpha_v3",
+      "label": "R39 + hot/extreme rank alpha v3",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.40409052874806467,
+        "return_rmse": 0.6012762530833059,
+        "direction_accuracy": 0.7687074829931972,
+        "ev_rank_correlation": 0.16741071428571427,
+        "top_k_ev_hit_rate": 0.515625,
+        "loss_ipo_avoidance_rate": 0.3125,
+        "expected_net_profit_error_hkd": 370.45461560236595,
+        "same_batch_best_pick_rate": 0.4375,
+        "same_batch_loss_avoidance": 0.703125,
+        "pairwise_accuracy": 0.5925925925925926,
+        "mean_predicted_return": 0.46089725139671806,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct",
+          "ev_rank_correlation_lift_below_20pct",
+          "expected_net_profit_error_hkd_worse_than_base"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 0,
+      "ev_rank_lift_pct_vs_r39": 0,
+      "loss_avoid_lift_vs_r39": 0
+    },
+    {
+      "model_key": "r39_plus_same_batch_rank_alpha",
+      "label": "R39 + same-batch rank alpha",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.40409052874806467,
+        "return_rmse": 0.6012762530833059,
+        "direction_accuracy": 0.7687074829931972,
+        "ev_rank_correlation": 0.16741071428571427,
+        "top_k_ev_hit_rate": 0.515625,
+        "loss_ipo_avoidance_rate": 0.3125,
+        "expected_net_profit_error_hkd": 364.9299414424076,
+        "same_batch_best_pick_rate": 0.4375,
+        "same_batch_loss_avoidance": 0.703125,
+        "pairwise_accuracy": 0.5925925925925926,
+        "mean_predicted_return": 0.46089725139671806,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct",
+          "ev_rank_correlation_lift_below_20pct"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 0,
+      "ev_rank_lift_pct_vs_r39": 0,
+      "loss_avoid_lift_vs_r39": 0
+    },
+    {
+      "model_key": "r39_alpha_combo",
+      "label": "R39 alpha combo",
+      "metrics": {
+        "count": 147,
+        "return_mae": 0.42364972011291346,
+        "return_rmse": 0.6273790765021614,
+        "direction_accuracy": 0.7619047619047619,
+        "ev_rank_correlation": 0.16741071428571427,
+        "top_k_ev_hit_rate": 0.515625,
+        "loss_ipo_avoidance_rate": 0.3125,
+        "expected_net_profit_error_hkd": 364.9299414424076,
+        "same_batch_best_pick_rate": 0.4375,
+        "same_batch_loss_avoidance": 0.703125,
+        "pairwise_accuracy": 0.5925925925925926,
+        "mean_predicted_return": 0.3812575701507765,
+        "mean_actual_return": 0.4595524166189412
+      },
+      "vs_r39_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct",
+          "ev_rank_correlation_lift_below_20pct",
+          "mae_worse_than_base_by_more_than_2pct"
+        ]
+      },
+      "vs_prior_guard": {
+        "pass": false,
+        "reasons": [
+          "top_k_ev_hit_rate_lift_below_5pct"
+        ]
+      },
+      "top_k_lift_pct_vs_r39": 0,
+      "ev_rank_lift_pct_vs_r39": 0,
+      "loss_avoid_lift_vs_r39": 0
+    }
+  ],
+  "best_challenger": {
+    "model_key": "r39_plus_market_state_alpha",
+    "label": "R39 + market state alpha",
+    "metrics": {
+      "count": 147,
+      "return_mae": 0.40676689973520647,
+      "return_rmse": 0.6042664891213771,
+      "direction_accuracy": 0.7755102040816326,
+      "ev_rank_correlation": 0.1861607142857143,
+      "top_k_ev_hit_rate": 0.546875,
+      "loss_ipo_avoidance_rate": 0.375,
+      "expected_net_profit_error_hkd": 378.58780654291627,
+      "same_batch_best_pick_rate": 0.46875,
+      "same_batch_loss_avoidance": 0.734375,
+      "pairwise_accuracy": 0.5925925925925926,
+      "mean_predicted_return": 0.43740271264293423,
+      "mean_actual_return": 0.4595524166189412
+    },
+    "vs_r39_guard": {
+      "pass": false,
+      "reasons": [
+        "ev_rank_correlation_lift_below_20pct",
+        "expected_net_profit_error_hkd_worse_than_base"
+      ]
+    },
+    "vs_prior_guard": {
+      "pass": false,
+      "reasons": [
+        "top_k_ev_hit_rate_lift_below_5pct"
+      ]
+    },
+    "top_k_lift_pct_vs_r39": 6.0606060606060606,
+    "ev_rank_lift_pct_vs_r39": 11.200000000000012,
+    "loss_avoid_lift_vs_r39": 0.0625
+  },
+  "best_challenger_promotion": {
+    "pass": false,
+    "reasons": [
+      "ev_rank_correlation_lift_below_20pct",
+      "expected_net_profit_error_hkd_worse_than_base"
+    ]
+  },
+  "best_challenger_vs_prior": {
+    "pass": false,
+    "reasons": [
+      "top_k_ev_hit_rate_lift_below_5pct"
+    ]
+  },
+  "promotion_recommendation": "do_not_promote",
+  "recommendation_reason": "ev_rank_correlation_lift_below_20pct; expected_net_profit_error_hkd_worse_than_base",
+  "next_best_alpha_direction": "market_state_alpha"
+}

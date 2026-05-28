@@ -770,10 +770,11 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
   const subscribed = leg.action === 'SUBSCRIBE'
   const displayApplicationHKD = subscribed ? (leg.application_amount_hkd ?? 0) : 0
   const displayCashRequiredHKD = subscribed ? (leg.cash_required_hkd ?? 0) : 0
-  const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
-  const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
-  const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
-  const netP05 = leg.expected_net_profit_p05 ?? leg.expected_net_hkd
+	const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
+	const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
+	const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
+	const rankingReturn = typeof leg.return_ranking_return_pct === 'number' ? leg.return_ranking_return_pct : undefined
+	const netP05 = leg.expected_net_profit_p05 ?? leg.expected_net_hkd
   const netP50 = leg.expected_net_profit_p50 ?? leg.expected_net_hkd
   const netP95 = leg.expected_net_profit_p95 ?? leg.expected_net_hkd
   const planNetP50 = subscribed ? netP50 : 0
@@ -831,15 +832,17 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
         <Metric label="预计中签金额" value={`HK$ ${formatMoney(leg.expected_allocation_hkd ?? 0)}`} />
         {subscribed ? (
           <>
-            <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
-            <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
+	            <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
+	            {rankingReturn !== undefined ? <Metric label="排序涨幅分" value={formatPercent(rankingReturn)} tone={rankingReturn >= 0 ? 'up' : 'down'} /> : null}
+	            <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
             <Metric label="中性首日" value={formatPercent(returnP50)} tone={returnP50 >= 0 ? 'up' : 'down'} />
             <Metric label="乐观首日" value={formatPercent(returnP95)} tone={returnP95 >= 0 ? 'up' : 'down'} />
             <Metric label="悲观净收益" value={`HK$ ${formatMoney(netP05)}`} tone={netP05 >= 0 ? 'up' : 'down'} />
             <Metric label="中性净收益" value={`HK$ ${formatMoney(netP50)}`} tone={netP50 >= 0 ? 'up' : 'down'} />
             <Metric label="乐观净收益" value={`HK$ ${formatMoney(netP95)}`} tone={netP95 >= 0 ? 'up' : 'down'} />
-            <Metric label="亏损概率" value={formatPercent(leg.loss_probability)} />
-          </>
+	            <Metric label="亏损概率" value={formatPercent(leg.loss_probability)} />
+	            {leg.return_alpha_components ? <Metric label="R44组件" value={leg.return_alpha_components} /> : null}
+	          </>
         ) : (
           <Metric label="收益预测" value="未申购不展示" />
         )}

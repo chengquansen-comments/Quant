@@ -41,6 +41,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=365)
     parser.add_argument("--as-of", default=dt.date.today().isoformat())
+    parser.add_argument("--future-days", type=int, default=0, help="also include IPOs with listing date up to N days after --as-of")
     parser.add_argument("--output", default="data/hkipo_recent_events.json")
     parser.add_argument("--api-base", default="")
     parser.add_argument("--token", default="")
@@ -54,6 +55,7 @@ def main() -> int:
     events = build_events(
         since,
         as_of,
+        future_days=max(0, args.future_days),
         should_fetch_prices=not args.skip_prices,
         should_enrich_aastocks=not args.skip_aastocks,
         aastocks_pages=args.aastocks_pages,
@@ -77,17 +79,19 @@ def main() -> int:
 def build_events(
     since: dt.date,
     as_of: dt.date,
+    future_days: int,
     should_fetch_prices: bool,
     should_enrich_aastocks: bool,
     aastocks_pages: int,
 ) -> list[dict[str, Any]]:
     rows: dict[str, dict[str, Any]] = {}
+    listing_cutoff = as_of + dt.timedelta(days=future_days)
     for year, url in HKEX_NLR_URLS.items():
-        if year < since.year or year > as_of.year:
+        if year < since.year or year > listing_cutoff.year:
             continue
         for row in parse_hkex_new_listing_report(url):
             listing_date = row["listing_date"]
-            if listing_date < since or listing_date > as_of:
+            if listing_date < since or listing_date > listing_cutoff:
                 continue
             existing = rows.setdefault(row["stock_code"], row)
             existing["offer_size_hkd"] = existing.get("offer_size_hkd", 0) + row.get("offer_size_hkd", 0)
@@ -102,7 +106,7 @@ def build_events(
         day1_return = 0.0
         week1_return = 0.0
         price_labels_found = False
-        if should_fetch_prices:
+        if should_fetch_prices and row["listing_date"] <= as_of:
             prices = fetch_prices(row["stock_code"], row["listing_date"])
             if prices:
                 price_labels_found = True
@@ -461,7 +465,7 @@ def hkipo_stage(listed_info: dict[str, Any]) -> str:
 
 
 def date_ms(value: dt.date) -> int:
-    return int(dt.datetime(value.year, value.month, value.day, tzinfo=dt.UTC).timestamp() * 1000)
+    return int(dt.datetime(value.year, value.month, value.day, tzinfo=dt.timezone.utc).timestamp() * 1000)
 
 
 if __name__ == "__main__":

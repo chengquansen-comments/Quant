@@ -2,4 +2,22 @@
 bin/
 *.exe
 *.env
+.env
+.env.*
 config.agent.yaml
+
+# Local dependency/build output
+node_modules/
+web-frontend/node_modules/
+web-frontend/dist/
+dist/
+
+# Python/local caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local indexes and generated source caches
+.codegraph/*.db*
+data/hkipo/source_pdfs/
+data/hkipo/source_text/

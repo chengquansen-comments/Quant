@@ -13,6 +13,7 @@ const (
 	ModelKindMarketRegimeAlphaReturn = "market_regime_alpha_production"
 	ReturnModelVersionV1AlphaSeeking = "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING"
 	ReturnModelVersionModel20        = "HKIPO_RETURN_MODEL_20_DECISION_ALPHA"
+	ReturnModelVersionR44            = "HKIPO_RETURN_MODEL_R44_PROMOTION_CANDIDATE"
 
 	Model20MinExpectedNetPct  = 0.02 / 365
 	Model20MaxLossProbability = 0.56

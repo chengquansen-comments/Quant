@@ -21,6 +21,7 @@ const (
 	AllocationEvaluationModelResidualProduction = "residual_surface_production"
 	AllocationEvaluationModelExposureRouter     = "allocation_exposure_router"
 	AllocationEvaluationModelBCurveExpert       = "allocation_b_curve_expert"
+	AllocationEvaluationModelLotInterval        = "allocation_lot_interval_model_v0"
 
 	AllocationProductionGuardRuleTolerance  = 1.01
 	AllocationProductionGuardOldWeightedMax = 0.95

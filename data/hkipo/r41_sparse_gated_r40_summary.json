@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-25T04:11:29.780252Z",
+  "generated_at": "2026-05-25T06:33:31.207937Z",
   "mode": "walk_forward",
   "model_key": "r41_sparse_gated_r40_alpha",
   "leakage_guard_pass": true,

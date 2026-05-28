@@ -292,13 +292,16 @@ def parse_pdf_meta(text: str, event: dict[str, Any]) -> dict[str, Any]:
     clawback_ratio = 1.0
     if initial_public > 0 and final_public > 0:
         clawback_ratio = final_public / initial_public
+    public_subscription_multiple = parse_public_subscription_multiple(normalized)
+    if public_subscription_multiple <= 0:
+        public_subscription_multiple = event.get("public_subscription_multiple", 0)
     return {
         "stock_code": event["stock_code"],
         "stock_name": event["stock_name"],
         "listing_date": event["listing_date"].isoformat() if event.get("listing_date") else "",
         "offer_price": event["offer_price"],
         "lot_size": event["lot_size"],
-        "public_subscription_multiple": event.get("public_subscription_multiple", 0),
+        "public_subscription_multiple": public_subscription_multiple,
         "margin_subscription_multiple": event.get("margin_subscription_multiple", 0),
         "public_offer_ratio": public_offer_ratio,
         "clawback_ratio": clawback_ratio,
@@ -307,6 +310,25 @@ def parse_pdf_meta(text: str, event: dict[str, Any]) -> dict[str, Any]:
         "pool_public_offer_shares": final_public / 2 if final_public > 0 else 0,
         "public_final_pct": public_final_pct,
     }
+
+
+def parse_public_subscription_multiple(text: str) -> float:
+    sections = [text]
+    start = re.search(r"HONG KONG PUBLIC OFFERING|PUBLIC OFFER|香港公開發售", text, re.IGNORECASE)
+    if start:
+        sections.insert(0, text[start.start():start.start() + 8000])
+    patterns = [
+        r"Subscription level\s*([0-9,.]+)\s*times",
+        r"subscription level of\s*([0-9,.]+)\s*times",
+        r"approximately\s*([0-9,.]+)\s*times of the total number of",
+        r"equivalent to approximately\s*([0-9,.]+)\s*times",
+    ]
+    for section in sections:
+        for pattern in patterns:
+            match = re.search(pattern, section, re.IGNORECASE)
+            if match:
+                return numeric(match.group(1))
+    return 0
 
 
 def extract_allocation_rows(page_texts: list[str]) -> list[dict[str, Any]]:

@@ -1,0 +1,4296 @@
+{
+  "generated_at": "2026-05-25T12:24:08.505449Z",
+  "mode": "walk_forward",
+  "baseline_name": "current_allocation_champion:A46:allocation_b_curve_expert",
+  "baseline_gene_id": 46,
+  "baseline_display_id": "A46",
+  "baseline_model": "allocation_b_curve_expert",
+  "leakage_guard_pass": true,
+  "total_rows": 5149,
+  "evaluated_rows": 4942,
+  "high_tier_rows": 1392,
+  "train_min_rows": 200,
+  "baseline_metrics": {
+    "count": 4942,
+    "lots_mae": 19.82938978418383,
+    "lots_rmse": 210.32645072408968,
+    "lots_bias": -9.247455872996357,
+    "amount_error_hkd": 100759.84275978661,
+    "allocation_rate_mae": 0.01759491115836473,
+    "allocation_rate_clipped_mape": 0.8082548656308502,
+    "under_prediction_rate": 0.7108458114123837,
+    "severe_under_prediction_rate": 0.6325374342371509,
+    "over_prediction_rate": 0.17604208822339135,
+    "one_lot_accuracy": 0.8626062322946175,
+    "predicted_mean_lots": 24.09445626649112,
+    "actual_mean_lots": 33.34191213948737
+  },
+  "baseline_high_tier_metrics": {
+    "count": 1392,
+    "lots_mae": 67.25736221440984,
+    "lots_rmse": 396.12261979047815,
+    "lots_bias": -30.515345545629447,
+    "amount_error_hkd": 344878.1204810953,
+    "allocation_rate_mae": 0.010252143196790376,
+    "allocation_rate_clipped_mape": 0.7098052824538184,
+    "under_prediction_rate": 0.41163793103448276,
+    "severe_under_prediction_rate": 0.3239942528735632,
+    "over_prediction_rate": 0.36278735632183906,
+    "one_lot_accuracy": 0.8484195402298851,
+    "predicted_mean_lots": 82.4072124453291,
+    "actual_mean_lots": 112.92255799095858
+  },
+  "candidates": [
+    {
+      "model_key": "exp_sparse_high_tier_boundary_alpha_v1",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 20.985285879388453,
+        "lots_rmse": 217.0224882899047,
+        "lots_bias": -6.213330350855788,
+        "amount_error_hkd": 108239.55246057584,
+        "allocation_rate_mae": 0.017913433866318898,
+        "allocation_rate_clipped_mape": 0.9056810343371723,
+        "under_prediction_rate": 0.6594496155402672,
+        "severe_under_prediction_rate": 0.5797248077701336,
+        "over_prediction_rate": 0.2490894374747066,
+        "one_lot_accuracy": 0.8668555240793201,
+        "predicted_mean_lots": 27.12858178863164,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 71.49982292106507,
+        "lots_rmse": 408.7745773509283,
+        "lots_bias": -20.142758308112747,
+        "amount_error_hkd": 372125.9058101069,
+        "allocation_rate_mae": 0.010866484825428577,
+        "allocation_rate_clipped_mape": 0.8971912882932576,
+        "under_prediction_rate": 0.3110632183908046,
+        "severe_under_prediction_rate": 0.20689655172413793,
+        "over_prediction_rate": 0.5581896551724138,
+        "one_lot_accuracy": 0.8635057471264368,
+        "predicted_mean_lots": 92.77979968284578,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 1643,
+      "high_tier_active_rows": 1391,
+      "boundary_active_rows": 752,
+      "demand_active_rows": 1638,
+      "same_batch_active_rows": 471,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "overall_lots_mae_worse_than_2pct",
+        "overall_amount_error_worse_than_2pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 1157.2254298403855,
+          "share": 0.2683433470384971
+        },
+        {
+          "stock_code": "01828",
+          "improvement": 617.8751675071328,
+          "share": 0.14327605168830848
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 465.78704892203297,
+          "share": 0.10800908145629182
+        },
+        {
+          "stock_code": "02715",
+          "improvement": 225.8277763681002,
+          "share": 0.05236609894861679
+        },
+        {
+          "stock_code": "06883",
+          "improvement": 210.50507019090992,
+          "share": 0.048812991528706544
+        },
+        {
+          "stock_code": "02643",
+          "improvement": 175.7242757574173,
+          "share": 0.04074784315720156
+        },
+        {
+          "stock_code": "06031",
+          "improvement": 156.36041532488093,
+          "share": 0.03625765223496282
+        },
+        {
+          "stock_code": "02590",
+          "improvement": 127.97334347211327,
+          "share": 0.02967511293262079
+        },
+        {
+          "stock_code": "02581",
+          "improvement": 121.13225533899531,
+          "share": 0.02808876645276559
+        },
+        {
+          "stock_code": "02579",
+          "improvement": 112.4314135282934,
+          "share": 0.026071170785291982
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.43775673735652,
+          "improvement": 0.013248942192261515
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.23414552853663723,
+          "improvement": -0.02865007692780204
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5432386035265211,
+          "improvement": -0.03228964101916854
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 63.49100690798119,
+          "improvement": -0.06914765425795467
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.977767401277962,
+          "improvement": -0.02685051962172932
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 71.49982292106507,
+          "improvement": -0.06307801208633028
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 70.40450223192168,
+          "lots_rmse": 407.85189925635945,
+          "lots_bias": -18.8994345509205,
+          "amount_error_hkd": 365390.08244839846,
+          "allocation_rate_mae": 0.010203032502531515,
+          "allocation_rate_clipped_mape": 0.8990820861244464,
+          "under_prediction_rate": 0.30979827089337175,
+          "severe_under_prediction_rate": 0.207492795389049,
+          "over_prediction_rate": 0.5597982708933718,
+          "one_lot_accuracy": 0.8631123919308358,
+          "predicted_mean_lots": 88.7289521374183,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1348,
+          "lots_mae": 57.08116978497835,
+          "lots_rmse": 366.76625703095306,
+          "lots_bias": -4.539811494187697,
+          "amount_error_hkd": 324324.567474905,
+          "allocation_rate_mae": 0.009064400078247594,
+          "allocation_rate_clipped_mape": 0.9130389281590977,
+          "under_prediction_rate": 0.29896142433234424,
+          "severe_under_prediction_rate": 0.20400593471810088,
+          "over_prediction_rate": 0.5741839762611276,
+          "one_lot_accuracy": 0.8590504451038575,
+          "predicted_mean_lots": 80.68735880101646,
+          "actual_mean_lots": 85.22717029520413
+        },
+        "drop_top1_improvement_pct": -0.07645810181557598,
+        "drop_top5_improvement_pct": -0.11858666885913194,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 105.60166371732248,
+            "improvement_pct": -0.005011107256343136
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 32.232633750722364,
+            "improvement_pct": -0.3593722229588842
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_demand_divergence_curve_v1",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 18.99860657540145,
+        "lots_rmse": 207.603511070431,
+        "lots_bias": -11.259379967379804,
+        "amount_error_hkd": 94719.7505381157,
+        "allocation_rate_mae": 0.017509463469000126,
+        "allocation_rate_clipped_mape": 0.8022383937155428,
+        "under_prediction_rate": 0.7387697288547147,
+        "severe_under_prediction_rate": 0.6610683933630109,
+        "over_prediction_rate": 0.1386078510724403,
+        "one_lot_accuracy": 0.858761634965601,
+        "predicted_mean_lots": 22.08253217210765,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 64.32757982131572,
+        "lots_rmse": 390.99625602678975,
+        "lots_bias": -37.65406927590384,
+        "amount_error_hkd": 323546.0532223805,
+        "allocation_rate_mae": 0.009979916742262125,
+        "allocation_rate_clipped_mape": 0.6729733009202453,
+        "under_prediction_rate": 0.4949712643678161,
+        "severe_under_prediction_rate": 0.39870689655172414,
+        "over_prediction_rate": 0.2413793103448276,
+        "one_lot_accuracy": 0.8354885057471264,
+        "predicted_mean_lots": 75.26848871505452,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 1639,
+      "high_tier_active_rows": 1391,
+      "boundary_active_rows": 748,
+      "demand_active_rows": 1634,
+      "same_batch_active_rows": 470,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "high_tier_one_lot_accuracy_worse",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02714",
+          "improvement": 1794.9364971090372,
+          "share": 0.2495109392603645
+        },
+        {
+          "stock_code": "06031",
+          "improvement": 920.9130467039531,
+          "share": 0.12801448944311533
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 606.5769687851931,
+          "share": 0.0843191887061531
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 562.618884290741,
+          "share": 0.07820865333737402
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 425.7792049337409,
+          "share": 0.059186812186200345
+        },
+        {
+          "stock_code": "02026",
+          "improvement": 369.7284320047288,
+          "share": 0.051395293643727
+        },
+        {
+          "stock_code": "02658",
+          "improvement": 289.02375018408463,
+          "share": 0.04017667894832669
+        },
+        {
+          "stock_code": "02726",
+          "improvement": 260.2251751558067,
+          "share": 0.03617344010603956
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 259.1736797950266,
+          "share": 0.03602727360069593
+        },
+        {
+          "stock_code": "02691",
+          "improvement": 243.29468457634616,
+          "share": 0.03381996263570912
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.60347546275746,
+          "improvement": 0.004380014701933217
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2425772694979363,
+          "improvement": -0.06569247121430428
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.508645293459792,
+          "improvement": 0.0334463272986742
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 56.61032427581177,
+          "improvement": 0.04671860860568612
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.671484188252084,
+          "improvement": 0.029091202291766007
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 64.32757982131572,
+          "improvement": 0.043560768615252224
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1380,
+          "lots_mae": 59.211862571969036,
+          "lots_rmse": 383.1355449059607,
+          "lots_bias": -43.38626772099909,
+          "amount_error_hkd": 304226.6558796609,
+          "allocation_rate_mae": 0.009469109459130985,
+          "allocation_rate_clipped_mape": 0.6748340048778333,
+          "under_prediction_rate": 0.4985507246376812,
+          "severe_under_prediction_rate": 0.40144927536231884,
+          "over_prediction_rate": 0.23623188405797102,
+          "one_lot_accuracy": 0.8340579710144927,
+          "predicted_mean_lots": 52.21001299645073,
+          "actual_mean_lots": 95.59628071745004
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1309,
+          "lots_mae": 57.019045494868344,
+          "lots_rmse": 390.58939712241636,
+          "lots_bias": -48.35532053631767,
+          "amount_error_hkd": 290359.11955488054,
+          "allocation_rate_mae": 0.009406889494008246,
+          "allocation_rate_clipped_mape": 0.6784114144220569,
+          "under_prediction_rate": 0.5210084033613446,
+          "severe_under_prediction_rate": 0.4216959511077158,
+          "over_prediction_rate": 0.2108479755538579,
+          "one_lot_accuracy": 0.825057295645531,
+          "predicted_mean_lots": 38.834697843939615,
+          "actual_mean_lots": 87.19001838025744
+        },
+        "drop_top1_improvement_pct": 0.02754449693510258,
+        "drop_top5_improvement_pct": 0.0008535063022438915,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 103.33218671266116,
+            "improvement_pct": 0.01658750698000953
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 19.415010835145445,
+            "improvement_pct": 0.18119547282880627
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_same_batch_capital_pressure_v1",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.824772584337023,
+        "lots_rmse": 210.07015009017294,
+        "lots_bias": -9.085391215932633,
+        "amount_error_hkd": 100725.66451999763,
+        "allocation_rate_mae": 0.01757247628926494,
+        "allocation_rate_clipped_mape": 0.811520937481473,
+        "under_prediction_rate": 0.7037636584378794,
+        "severe_under_prediction_rate": 0.6220153783893161,
+        "over_prediction_rate": 0.17988668555240794,
+        "one_lot_accuracy": 0.8619991906110887,
+        "predicted_mean_lots": 24.256520923554834,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 67.27918112503964,
+        "lots_rmse": 395.64853065583293,
+        "lots_bias": -30.013898976837037,
+        "amount_error_hkd": 344963.5304646752,
+        "allocation_rate_mae": 0.010274868323758025,
+        "allocation_rate_clipped_mape": 0.7166014861350168,
+        "under_prediction_rate": 0.40301724137931033,
+        "severe_under_prediction_rate": 0.3160919540229885,
+        "over_prediction_rate": 0.367816091954023,
+        "one_lot_accuracy": 0.8462643678160919,
+        "predicted_mean_lots": 82.90865901412144,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 861,
+      "high_tier_active_rows": 652,
+      "boundary_active_rows": 628,
+      "demand_active_rows": 856,
+      "same_batch_active_rows": 347,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "high_tier_one_lot_accuracy_worse",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 243.29468457634616,
+          "share": 0.3948625800024098
+        },
+        {
+          "stock_code": "01828",
+          "improvement": 65.40734169645239,
+          "share": 0.10615485388977282
+        },
+        {
+          "stock_code": "03880",
+          "improvement": 41.6798750450167,
+          "share": 0.06764563320859922
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 36.94827804542513,
+          "share": 0.05996634254902829
+        },
+        {
+          "stock_code": "02643",
+          "improvement": 25.698315208501057,
+          "share": 0.04170786987234675
+        },
+        {
+          "stock_code": "06883",
+          "improvement": 24.40830118155371,
+          "share": 0.03961420199050742
+        },
+        {
+          "stock_code": "02632",
+          "improvement": 17.755311000511064,
+          "share": 0.028816527260409328
+        },
+        {
+          "stock_code": "02714",
+          "improvement": 17.28655284305748,
+          "share": 0.02805574181303464
+        },
+        {
+          "stock_code": "03317",
+          "improvement": 12.065697226042836,
+          "share": 0.01958239385500489
+        },
+        {
+          "stock_code": "02651",
+          "improvement": 11.646529772698592,
+          "share": 0.018902093163813218
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.56059827167971,
+          "improvement": 0.006674714336735983
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2295028973604457,
+          "improvement": -0.008254031159242515
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5190014280783926,
+          "improvement": 0.013767073250117981
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 59.38819958515753,
+          "improvement": -0.00005902204541587247
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.331010806835536,
+          "improvement": 0.0008469024925826553
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 67.27918112503964,
+          "improvement": -0.0003244092529268036
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 65.57492339277627,
+          "lots_rmse": 392.90286672122375,
+          "lots_bias": -28.202248500630702,
+          "amount_error_hkd": 334568.78650254855,
+          "allocation_rate_mae": 0.009305524147229929,
+          "allocation_rate_clipped_mape": 0.7176676653527574,
+          "under_prediction_rate": 0.4020172910662824,
+          "severe_under_prediction_rate": 0.31628242074927954,
+          "over_prediction_rate": 0.3688760806916426,
+          "one_lot_accuracy": 0.845821325648415,
+          "predicted_mean_lots": 79.42613818770812,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1351,
+          "lots_mae": 50.67705888524089,
+          "lots_rmse": 343.1547466686922,
+          "lots_bias": -12.428304241531597,
+          "amount_error_hkd": 280658.7765929039,
+          "allocation_rate_mae": 0.007719538602953534,
+          "allocation_rate_clipped_mape": 0.7232998471910809,
+          "under_prediction_rate": 0.3923019985196151,
+          "severe_under_prediction_rate": 0.3131014063656551,
+          "over_prediction_rate": 0.37823834196891193,
+          "one_lot_accuracy": 0.84159881569208,
+          "predicted_mean_lots": 74.90904712710206,
+          "actual_mean_lots": 87.33735136863365
+        },
+        "drop_top1_improvement_pct": -0.0026156754799776696,
+        "drop_top5_improvement_pct": -0.005850198089477211,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 104.87533021887151,
+            "improvement_pct": 0.0019014091550421566
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 23.988406666145096,
+            "improvement_pct": -0.01168194777966516
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_sparse_high_tier_alpha_combo_v1",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 20.372217444902812,
+        "lots_rmse": 214.48044291368163,
+        "lots_bias": -7.470244248204121,
+        "amount_error_hkd": 104001.87216630149,
+        "allocation_rate_mae": 0.017679744522998815,
+        "allocation_rate_clipped_mape": 0.8435107593856086,
+        "under_prediction_rate": 0.6754350465398624,
+        "severe_under_prediction_rate": 0.5932820720356131,
+        "over_prediction_rate": 0.2161068393363011,
+        "one_lot_accuracy": 0.868069607446378,
+        "predicted_mean_lots": 25.871667891283366,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 69.30953047974933,
+        "lots_rmse": 403.9781324648762,
+        "lots_bias": -24.454639084096037,
+        "amount_error_hkd": 357039.8892340588,
+        "allocation_rate_mae": 0.0105773417074712,
+        "allocation_rate_clipped_mape": 0.794501427551414,
+        "under_prediction_rate": 0.34626436781609193,
+        "severe_under_prediction_rate": 0.2478448275862069,
+        "over_prediction_rate": 0.4734195402298851,
+        "one_lot_accuracy": 0.8627873563218391,
+        "predicted_mean_lots": 88.46791890686254,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 1608,
+      "high_tier_active_rows": 1356,
+      "boundary_active_rows": 752,
+      "demand_active_rows": 1603,
+      "same_batch_active_rows": 471,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "overall_lots_mae_worse_than_2pct",
+        "overall_amount_error_worse_than_2pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 1152.4311953586785,
+          "share": 0.3854090287321176
+        },
+        {
+          "stock_code": "01828",
+          "improvement": 357.6357877565515,
+          "share": 0.11960459084604931
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 268.4939717778932,
+          "share": 0.0897927800810179
+        },
+        {
+          "stock_code": "02581",
+          "improvement": 131.95722916980756,
+          "share": 0.04413062379198116
+        },
+        {
+          "stock_code": "02643",
+          "improvement": 129.73712787675692,
+          "share": 0.043388152496091556
+        },
+        {
+          "stock_code": "02715",
+          "improvement": 126.19641481760918,
+          "share": 0.042204027329538304
+        },
+        {
+          "stock_code": "06883",
+          "improvement": 125.94981370639486,
+          "share": 0.04212155620662863
+        },
+        {
+          "stock_code": "02632",
+          "improvement": 67.215415489767,
+          "share": 0.022478936793857023
+        },
+        {
+          "stock_code": "02714",
+          "improvement": 66.28841544026417,
+          "share": 0.022168918989625065
+        },
+        {
+          "stock_code": "02579",
+          "improvement": 54.85426946275103,
+          "share": 0.018344983024230595
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.3452281038409,
+          "improvement": 0.01820088554956026
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.22724978710335184,
+          "improvement": 0.0016443514994884058
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5168665602045922,
+          "improvement": 0.017823857831998545
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 61.49510939856681,
+          "improvement": -0.03553802599324007
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.456507941281014,
+          "improvement": -0.0045275260586555574
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 69.30953047974933,
+          "improvement": -0.030512172909745984
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 68.20789770864248,
+          "lots_rmse": 403.0305370396895,
+          "lots_bias": -23.223741496286987,
+          "amount_error_hkd": 350260.590320258,
+          "allocation_rate_mae": 0.00991305611910452,
+          "allocation_rate_clipped_mape": 0.7960962891844995,
+          "under_prediction_rate": 0.3451008645533141,
+          "severe_under_prediction_rate": 0.24855907780979827,
+          "over_prediction_rate": 0.47478386167146974,
+          "one_lot_accuracy": 0.8623919308357348,
+          "predicted_mean_lots": 84.40464519205187,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1355,
+          "lots_mae": 53.38713864172364,
+          "lots_rmse": 355.37685755490287,
+          "lots_bias": -8.031428699387629,
+          "amount_error_hkd": 295812.22340916103,
+          "allocation_rate_mae": 0.008150881627776873,
+          "allocation_rate_clipped_mape": 0.803392912516195,
+          "under_prediction_rate": 0.33505535055350555,
+          "severe_under_prediction_rate": 0.24354243542435425,
+          "over_prediction_rate": 0.4841328413284133,
+          "one_lot_accuracy": 0.8590405904059041,
+          "predicted_mean_lots": 76.52559100468919,
+          "actual_mean_lots": 84.5570197040768
+        },
+        "drop_top1_improvement_pct": -0.04287285285266883,
+        "drop_top5_improvement_pct": -0.06401509560637988,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 104.11150764898242,
+            "improvement_pct": 0.009170709085453138
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 29.23615645953497,
+            "improvement_pct": -0.23299942860800574
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_sparse_boundary_demand_veto_v2",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.703576413123564,
+        "lots_rmse": 212.0595393273174,
+        "lots_bias": -11.289739556863594,
+        "amount_error_hkd": 98787.94230494664,
+        "allocation_rate_mae": 0.017653524247233137,
+        "allocation_rate_clipped_mape": 0.7875251694460753,
+        "under_prediction_rate": 0.7308781869688386,
+        "severe_under_prediction_rate": 0.6402266288951841,
+        "over_prediction_rate": 0.1442735734520437,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 22.05217258262391,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 66.81068859387835,
+        "lots_rmse": 399.389603132573,
+        "lots_bias": -37.766039486485695,
+        "amount_error_hkd": 337877.30722835136,
+        "allocation_rate_mae": 0.010460236505114968,
+        "allocation_rate_clipped_mape": 0.6362089041886182,
+        "under_prediction_rate": 0.4827586206896552,
+        "severe_under_prediction_rate": 0.35129310344827586,
+        "over_prediction_rate": 0.25,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 75.15651850447293,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 762,
+      "high_tier_active_rows": 762,
+      "boundary_active_rows": 218,
+      "demand_active_rows": 762,
+      "same_batch_active_rows": 175,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 1207.9916513804328,
+          "share": 0.24872589612934431
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 683.5883045746683,
+          "share": 0.14075106681786761
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 472.4788223949509,
+          "share": 0.09728355189212447
+        },
+        {
+          "stock_code": "02726",
+          "improvement": 348.90992640210817,
+          "share": 0.07184067374440602
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 296.1514727950925,
+          "share": 0.06097769001698721
+        },
+        {
+          "stock_code": "02658",
+          "improvement": 279.1923756229284,
+          "share": 0.057485806081472565
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 180.4217895961571,
+          "share": 0.0371489084773745
+        },
+        {
+          "stock_code": "00600",
+          "improvement": 174.44398489624422,
+          "share": 0.035918076435470105
+        },
+        {
+          "stock_code": "09927",
+          "improvement": 170.8611188544744,
+          "share": 0.03518036308626589
+        },
+        {
+          "stock_code": "09973",
+          "improvement": 166.9541856275383,
+          "share": 0.034375924192274594
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 20.386735607468253,
+          "improvement": -0.09105642364604566
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2233353133097125,
+          "improvement": 0.018841450218923913
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5064230154917716,
+          "improvement": 0.037669212990082225
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 59.451907891519866,
+          "improvement": -0.0011318288824968719
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.703167495695876,
+          "improvement": 0.027734361174429154
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 66.81068859387835,
+          "improvement": 0.0066412598684369014
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 65.29213004871163,
+          "lots_rmse": 400.3101332380445,
+          "lots_bias": -38.62509374984213,
+          "amount_error_hkd": 332184.6876775217,
+          "allocation_rate_mae": 0.010486422365892378,
+          "allocation_rate_clipped_mape": 0.6353335454280716,
+          "under_prediction_rate": 0.48760932944606417,
+          "severe_under_prediction_rate": 0.35495626822157433,
+          "over_prediction_rate": 0.24271137026239067,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 71.05177575977626,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1311,
+          "lots_mae": 66.22777975173216,
+          "lots_rmse": 409.24733400397486,
+          "lots_bias": -42.163172866068265,
+          "amount_error_hkd": 336624.5619406356,
+          "allocation_rate_mae": 0.010848196824190451,
+          "allocation_rate_clipped_mape": 0.6438590194885441,
+          "under_prediction_rate": 0.501906941266209,
+          "severe_under_prediction_rate": 0.3699466056445461,
+          "over_prediction_rate": 0.2295957284515637,
+          "one_lot_accuracy": 0.8390541571319603,
+          "predicted_mean_lots": 67.42636256674061,
+          "actual_mean_lots": 109.58953543280879
+        },
+        "drop_top1_improvement_pct": -0.006492313838879392,
+        "drop_top5_improvement_pct": -0.02676991597810203,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 104.74025665385822,
+            "improvement_pct": 0.0031869043674892347
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 23.135992759743587,
+            "improvement_pct": 0.024267574551879237
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_sparse_low_mid_demand_veto_v3",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.572863722282776,
+        "lots_rmse": 210.99461935742653,
+        "lots_bias": -10.22708475556469,
+        "amount_error_hkd": 98266.43631000786,
+        "allocation_rate_mae": 0.01756660554252869,
+        "allocation_rate_clipped_mape": 0.7992661698007668,
+        "under_prediction_rate": 0.7126669364629704,
+        "severe_under_prediction_rate": 0.6335491703763658,
+        "over_prediction_rate": 0.1661270740590854,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 23.114827383922815,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 66.34662098027549,
+        "lots_rmse": 397.3821634310169,
+        "lots_bias": -33.99330958129949,
+        "amount_error_hkd": 336025.8110882746,
+        "allocation_rate_mae": 0.010151650126774821,
+        "allocation_rate_clipped_mape": 0.6778928292984528,
+        "under_prediction_rate": 0.41810344827586204,
+        "severe_under_prediction_rate": 0.3275862068965517,
+        "over_prediction_rate": 0.3275862068965517,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 78.92924840965915,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 589,
+      "high_tier_active_rows": 589,
+      "boundary_active_rows": 169,
+      "demand_active_rows": 589,
+      "same_batch_active_rows": 68,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 606.4340926654141,
+          "share": 0.20116438547787927
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 362.84738726587426,
+          "share": 0.12036257948621844
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 239.71338686203705,
+          "share": 0.07951696110450715
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 239.68216838058717,
+          "share": 0.07950660540928425
+        },
+        {
+          "stock_code": "02026",
+          "improvement": 219.365274243802,
+          "share": 0.07276715000386323
+        },
+        {
+          "stock_code": "02658",
+          "improvement": 199.4473547054995,
+          "share": 0.0661600411813533
+        },
+        {
+          "stock_code": "02726",
+          "improvement": 176.51554591876868,
+          "share": 0.05855317461782701
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 156.41613218429407,
+          "share": 0.051885861118696246
+        },
+        {
+          "stock_code": "09973",
+          "improvement": 99.59482474954692,
+          "share": 0.033037278015590546
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 93.30956782824566,
+          "share": 0.030952352610775384
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.828424374268103,
+          "improvement": -0.0076587912953332326
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 58.700983121695856,
+          "improvement": 0.011513260481814537
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.936729608043514,
+          "improvement": 0.017732038088446676
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 66.34662098027549,
+          "improvement": 0.013541138161663191
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 64.31535326139397,
+          "lots_rmse": 398.0379755031158,
+          "lots_bias": -35.16832950446761,
+          "amount_error_hkd": 328150.87891068327,
+          "allocation_rate_mae": 0.010138657072248829,
+          "allocation_rate_clipped_mape": 0.6748395076619869,
+          "under_prediction_rate": 0.4227405247813411,
+          "severe_under_prediction_rate": 0.33090379008746357,
+          "over_prediction_rate": 0.3206997084548105,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 74.50854000515076,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1304,
+          "lots_mae": 62.33695865712152,
+          "lots_rmse": 406.4847894479875,
+          "lots_bias": -42.08535576646375,
+          "amount_error_hkd": 290563.67919912015,
+          "allocation_rate_mae": 0.009647502379566061,
+          "allocation_rate_clipped_mape": 0.6456377814068411,
+          "under_prediction_rate": 0.44171779141104295,
+          "severe_under_prediction_rate": 0.34662576687116564,
+          "over_prediction_rate": 0.29984662576687116,
+          "one_lot_accuracy": 0.8381901840490797,
+          "predicted_mean_lots": 64.12360376932966,
+          "actual_mean_lots": 106.20895953579333
+        },
+        "drop_top1_improvement_pct": 0.008564911710937984,
+        "drop_top5_improvement_pct": -0.003454127558590202,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 104.0651295978306,
+            "improvement_pct": 0.00961208903061432
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 22.91495340673817,
+            "improvement_pct": 0.033589641094134176
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_sparse_low_mid_demand_veto_v4",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.44426953894959,
+        "lots_rmse": 211.51232339101128,
+        "lots_bias": -10.878176335115223,
+        "amount_error_hkd": 96803.43061586232,
+        "allocation_rate_mae": 0.017557976218788917,
+        "allocation_rate_clipped_mape": 0.7937109018115777,
+        "under_prediction_rate": 0.7159044921084581,
+        "severe_under_prediction_rate": 0.6365843787940105,
+        "over_prediction_rate": 0.15803318494536625,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 22.46373580437228,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 65.89007467709116,
+        "lots_rmse": 398.35806853217093,
+        "lots_bias": -36.30487178398535,
+        "amount_error_hkd": 330831.7204701226,
+        "allocation_rate_mae": 0.010121013547807884,
+        "allocation_rate_clipped_mape": 0.6581700315954556,
+        "under_prediction_rate": 0.4295977011494253,
+        "severe_under_prediction_rate": 0.33836206896551724,
+        "over_prediction_rate": 0.2988505747126437,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 76.61768620697325,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 598,
+      "high_tier_active_rows": 598,
+      "boundary_active_rows": 169,
+      "demand_active_rows": 598,
+      "same_batch_active_rows": 68,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 1010.7234877756904,
+          "share": 0.2087387382173271
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 591.0413551288252,
+          "share": 0.1220642719754726
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 399.52231143672856,
+          "share": 0.08251097771805292
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 399.47028063431225,
+          "share": 0.08250023210446407
+        },
+        {
+          "stock_code": "02026",
+          "improvement": 363.5595257694967,
+          "share": 0.07508379650207217
+        },
+        {
+          "stock_code": "02658",
+          "improvement": 295.7363080475664,
+          "share": 0.061076668874840534
+        },
+        {
+          "stock_code": "02726",
+          "improvement": 294.19257653128113,
+          "share": 0.06075785114402391
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 256.55292248047533,
+          "share": 0.052984356228225955
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 155.5159463804095,
+          "share": 0.03211778771616368
+        },
+        {
+          "stock_code": "00600",
+          "improvement": 151.74073532057352,
+          "share": 0.03133811572608409
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.959284888429153,
+          "improvement": -0.014662178562725604
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 58.387548578315645,
+          "improvement": 0.016791296272049276
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.694616866569184,
+          "improvement": 0.028100542804891052
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 65.89007467709116,
+          "improvement": 0.020329187650266395
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 64.097753922483,
+          "lots_rmse": 399.1457414335146,
+          "lots_bias": -37.169846965812326,
+          "amount_error_hkd": 323927.3378797734,
+          "allocation_rate_mae": 0.010125049156380803,
+          "allocation_rate_clipped_mape": 0.6562338905504899,
+          "under_prediction_rate": 0.4336734693877551,
+          "severe_under_prediction_rate": 0.34183673469387754,
+          "over_prediction_rate": 0.2922740524781341,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 72.50702254380602,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1304,
+          "lots_mae": 62.62672408274467,
+          "lots_rmse": 407.8726570458369,
+          "lots_bias": -43.63655077994399,
+          "amount_error_hkd": 290264.4938883843,
+          "allocation_rate_mae": 0.009684180449331887,
+          "allocation_rate_clipped_mape": 0.6302799133020017,
+          "under_prediction_rate": 0.4532208588957055,
+          "severe_under_prediction_rate": 0.3581288343558282,
+          "over_prediction_rate": 0.27223926380368096,
+          "one_lot_accuracy": 0.8381901840490797,
+          "predicted_mean_lots": 62.572408755849416,
+          "actual_mean_lots": 106.20895953579333
+        },
+        "drop_top1_improvement_pct": 0.011919252608484431,
+        "drop_top5_improvement_pct": -0.008118556472497531,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 103.5727101174007,
+            "improvement_pct": 0.01429844556933493
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 22.49971393052132,
+            "improvement_pct": 0.051101862224141356
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_sparse_low_mid_demand_veto_v5",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.401323551963298,
+        "lots_rmse": 212.22791077094297,
+        "lots_bias": -11.700496792414144,
+        "amount_error_hkd": 95396.27675509326,
+        "allocation_rate_mae": 0.017565247887648842,
+        "allocation_rate_clipped_mape": 0.7886560224451826,
+        "under_prediction_rate": 0.7246054229057062,
+        "severe_under_prediction_rate": 0.6380008093889113,
+        "over_prediction_rate": 0.15034399028733306,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 21.641415347073373,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 65.73760408248897,
+        "lots_rmse": 399.7069928456921,
+        "lots_bias": -39.224345706378514,
+        "amount_error_hkd": 325835.91990983475,
+        "allocation_rate_mae": 0.010146830061820733,
+        "allocation_rate_clipped_mape": 0.6402237572932065,
+        "under_prediction_rate": 0.46048850574712646,
+        "severe_under_prediction_rate": 0.34339080459770116,
+        "over_prediction_rate": 0.27155172413793105,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 73.69821228458014,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 600,
+      "high_tier_active_rows": 600,
+      "boundary_active_rows": 169,
+      "demand_active_rows": 600,
+      "same_batch_active_rows": 68,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 1484.1676332900151,
+          "share": 0.2230238982256692
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 852.206424210891,
+          "share": 0.12805992703071695
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 639.1524490148993,
+          "share": 0.0960445892650266
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 586.358023484767,
+          "share": 0.08811124108911061
+        },
+        {
+          "stock_code": "02026",
+          "improvement": 579.7808899837844,
+          "share": 0.08712290397702298
+        },
+        {
+          "stock_code": "02726",
+          "improvement": 434.3208046973478,
+          "share": 0.06526481023534372
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 363.5432455582115,
+          "share": 0.054629160466377544
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 228.31906370171967,
+          "share": 0.03430920233256577
+        },
+        {
+          "stock_code": "09927",
+          "improvement": 213.31379125616544,
+          "share": 0.03205437997983239
+        },
+        {
+          "stock_code": "00600",
+          "improvement": 212.60862981068752,
+          "share": 0.0319484163063757
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 19.18086189190028,
+          "improvement": -0.026520526933165672
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 58.38686926623381,
+          "improvement": 0.016802735449882075
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.491145345504744,
+          "improvement": 0.03681423301785509
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 65.73760408248897,
+          "improvement": 0.022596160210328016
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 64.23064447184463,
+          "lots_rmse": 400.6034598403047,
+          "lots_bias": -39.72931074886845,
+          "amount_error_hkd": 320083.8190022862,
+          "allocation_rate_mae": 0.010172153756363824,
+          "allocation_rate_clipped_mape": 0.6397067498201632,
+          "under_prediction_rate": 0.4642857142857143,
+          "severe_under_prediction_rate": 0.3469387755102041,
+          "over_prediction_rate": 0.2653061224489796,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 69.94755876074993,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1304,
+          "lots_mae": 63.441710867495246,
+          "lots_rmse": 409.66365300243115,
+          "lots_bias": -45.60187572059579,
+          "amount_error_hkd": 291964.3423289992,
+          "allocation_rate_mae": 0.009805930390402312,
+          "allocation_rate_clipped_mape": 0.6184623820585209,
+          "under_prediction_rate": 0.4831288343558282,
+          "severe_under_prediction_rate": 0.36349693251533743,
+          "over_prediction_rate": 0.25,
+          "one_lot_accuracy": 0.8381901840490797,
+          "predicted_mean_lots": 60.607083815197605,
+          "actual_mean_lots": 106.20895953579333
+        },
+        "drop_top1_improvement_pct": 0.009870716032720668,
+        "drop_top5_improvement_pct": -0.02123760928933301,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 103.5940900703528,
+            "improvement_pct": 0.014094972542176964
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 22.14705993881273,
+            "improvement_pct": 0.06597461647536618
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_sparse_high_tier_under_alloc_uplift_v6",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.826987101622127,
+        "lots_rmse": 210.32111108069736,
+        "lots_bias": -9.245053190434648,
+        "amount_error_hkd": 100745.42666441636,
+        "allocation_rate_mae": 0.017591907805162597,
+        "allocation_rate_clipped_mape": 0.8082518622776481,
+        "under_prediction_rate": 0.7108458114123837,
+        "severe_under_prediction_rate": 0.6325374342371509,
+        "over_prediction_rate": 0.17604208822339135,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 24.09685894905283,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 67.24883200088976,
+        "lots_rmse": 396.11255418243326,
+        "lots_bias": -30.506815332109362,
+        "amount_error_hkd": 344826.93919997476,
+        "allocation_rate_mae": 0.010241480429890265,
+        "allocation_rate_clipped_mape": 0.7097946196869183,
+        "under_prediction_rate": 0.41163793103448276,
+        "severe_under_prediction_rate": 0.3239942528735632,
+        "over_prediction_rate": 0.36278735632183906,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 82.41574265884917,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 1,
+      "high_tier_active_rows": 1,
+      "boundary_active_rows": 1,
+      "demand_active_rows": 1,
+      "same_batch_active_rows": 0,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 11.874057219963447,
+          "share": 1
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.6695484275094,
+          "improvement": 0.0008439246672178421
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 59.375001471082406,
+          "improvement": 0.0001632256931417831
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.35078664625001,
+          "improvement": 0
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 67.24883200088976,
+          "improvement": 0.0001268294390267849
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 65.40384815087185,
+          "lots_rmse": 392.8385904356886,
+          "lots_bias": -28.555946707829847,
+          "amount_error_hkd": 333587.9696652698,
+          "allocation_rate_mae": 0.009206686803247753,
+          "allocation_rate_clipped_mape": 0.7107758293434373,
+          "under_prediction_rate": 0.4106628242074928,
+          "severe_under_prediction_rate": 0.3242074927953891,
+          "over_prediction_rate": 0.3638328530259366,
+          "one_lot_accuracy": 0.8479827089337176,
+          "predicted_mean_lots": 79.072439980509,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 65.40384815087185,
+          "lots_rmse": 392.8385904356886,
+          "lots_bias": -28.555946707829847,
+          "amount_error_hkd": 333587.9696652698,
+          "allocation_rate_mae": 0.009206686803247753,
+          "allocation_rate_clipped_mape": 0.7107758293434373,
+          "under_prediction_rate": 0.4106628242074928,
+          "severe_under_prediction_rate": 0.3242074927953891,
+          "over_prediction_rate": 0.3638328530259366,
+          "one_lot_accuracy": 0.8479827089337176,
+          "predicted_mean_lots": 79.072439980509,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top1_improvement_pct": 0,
+        "drop_top5_improvement_pct": 0,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 105.05918268409951,
+            "improvement_pct": 0.00015168511522770561
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 23.711411198739256,
+            "improvement_pct": 0
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_sparse_high_tier_under_alloc_uplift_v7",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.824985770886187,
+        "lots_rmse": 210.3177404195832,
+        "lots_bias": -9.243051859698715,
+        "amount_error_hkd": 100734.30513443117,
+        "allocation_rate_mae": 0.01758957276851531,
+        "allocation_rate_clipped_mape": 0.8082471363761163,
+        "under_prediction_rate": 0.7108458114123837,
+        "severe_under_prediction_rate": 0.6325374342371509,
+        "over_prediction_rate": 0.17604208822339135,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 24.098860279788767,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 67.24172670168215,
+        "lots_rmse": 396.10620024608033,
+        "lots_bias": -30.499710032901756,
+        "amount_error_hkd": 344787.45457268535,
+        "allocation_rate_mae": 0.010233190378804867,
+        "allocation_rate_clipped_mape": 0.7097778413784631,
+        "under_prediction_rate": 0.41163793103448276,
+        "severe_under_prediction_rate": 0.3239942528735632,
+        "over_prediction_rate": 0.36278735632183906,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 82.42284795805679,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 2,
+      "high_tier_active_rows": 2,
+      "boundary_active_rows": 2,
+      "demand_active_rows": 2,
+      "same_batch_active_rows": 0,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 18.47075567549865,
+          "share": 0.8486591557528147
+        },
+        {
+          "stock_code": "02581",
+          "improvement": 3.293878041454434,
+          "share": 0.15134084424718527
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.656413531763064,
+          "improvement": 0.0015468774426838604
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 59.36692753108487,
+          "improvement": 0.0002991856413199114
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.35078664625001,
+          "improvement": 0
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 67.24172670168215,
+          "improvement": 0.00023247288048317235
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 65.40147503989098,
+          "lots_rmse": 392.8377083300657,
+          "lots_bias": -28.55357359684897,
+          "amount_error_hkd": 333576.88723698905,
+          "allocation_rate_mae": 0.00920431369226688,
+          "allocation_rate_clipped_mape": 0.7107649435132498,
+          "under_prediction_rate": 0.4106628242074928,
+          "severe_under_prediction_rate": 0.3242074927953891,
+          "over_prediction_rate": 0.3638328530259366,
+          "one_lot_accuracy": 0.8479827089337176,
+          "predicted_mean_lots": 79.07481309148989,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1381,
+          "lots_mae": 65.47493968884638,
+          "lots_rmse": 393.79845358772013,
+          "lots_bias": -28.515277994682986,
+          "amount_error_hkd": 334062.66373820085,
+          "allocation_rate_mae": 0.009100771310917027,
+          "allocation_rate_clipped_mape": 0.7136775705815045,
+          "under_prediction_rate": 0.41202027516292544,
+          "severe_under_prediction_rate": 0.32512671976828383,
+          "over_prediction_rate": 0.36567704561911657,
+          "one_lot_accuracy": 0.8472121650977552,
+          "predicted_mean_lots": 76.53989993682632,
+          "actual_mean_lots": 105.05517793150929
+        },
+        "drop_top1_improvement_pct": 0.00003628396566812266,
+        "drop_top5_improvement_pct": 0,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 105.04590674249282,
+            "improvement_pct": 0.00027803226075875324
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 23.711411198739256,
+            "improvement_pct": 0
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_sparse_high_tier_under_alloc_combo_v8",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.666440031574773,
+        "lots_rmse": 210.6875988720564,
+        "lots_bias": -9.81443316619712,
+        "amount_error_hkd": 99230.01255462578,
+        "allocation_rate_mae": 0.017571629590955994,
+        "allocation_rate_clipped_mape": 0.8026513177225022,
+        "under_prediction_rate": 0.7116552003237555,
+        "severe_under_prediction_rate": 0.632942128692837,
+        "over_prediction_rate": 0.17118575475515985,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 23.527478973290396,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 66.67884376800613,
+        "lots_rmse": 396.8034092330182,
+        "lots_bias": -32.52827786100169,
+        "amount_error_hkd": 339446.78364639333,
+        "allocation_rate_mae": 0.010169486942383815,
+        "allocation_rate_clipped_mape": 0.6899110771642675,
+        "under_prediction_rate": 0.41451149425287354,
+        "severe_under_prediction_rate": 0.3254310344827586,
+        "over_prediction_rate": 0.34554597701149425,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 80.39428012995693,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 600,
+      "high_tier_active_rows": 600,
+      "boundary_active_rows": 171,
+      "demand_active_rows": 600,
+      "same_batch_active_rows": 68,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 353.7532207214917,
+          "share": 0.19633096807609218
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 211.70027535542528,
+          "share": 0.1174924143948036
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 139.83280900285502,
+          "share": 0.07760639098730313
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 139.81459822200924,
+          "share": 0.07759628411046514
+        },
+        {
+          "stock_code": "02026",
+          "improvement": 127.96307664221783,
+          "share": 0.07101875896400989
+        },
+        {
+          "stock_code": "02658",
+          "improvement": 116.34429024487477,
+          "share": 0.06457040048233371
+        },
+        {
+          "stock_code": "02726",
+          "improvement": 103.58407595008819,
+          "share": 0.05748855619482632
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 92.85243845443537,
+          "share": 0.05153256016384742
+        },
+        {
+          "stock_code": "09973",
+          "improvement": 58.09698110390234,
+          "share": 0.03224348465058261
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 54.43058123314333,
+          "share": 0.030208654170418892
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.739582217422456,
+          "improvement": -0.0029041406350527326
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 58.942086920447494,
+          "improvement": 0.007453227834331167
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.09755922021902,
+          "improvement": 0.010844492302003851
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 66.67884376800613,
+          "improvement": 0.008601563120472167
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 64.4989175980316,
+          "lots_rmse": 397.35789430974455,
+          "lots_bias": -33.896779751245376,
+          "amount_error_hkd": 330967.8041272389,
+          "allocation_rate_mae": 0.010145831861959697,
+          "allocation_rate_clipped_mape": 0.6861550205633827,
+          "under_prediction_rate": 0.41909620991253643,
+          "severe_under_prediction_rate": 0.32871720116618075,
+          "over_prediction_rate": 0.3389212827988338,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 75.78008975837297,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1304,
+          "lots_mae": 62.19834979440928,
+          "lots_rmse": 405.61335895174955,
+          "lots_bias": -41.09418324015689,
+          "amount_error_hkd": 290904.9477521473,
+          "allocation_rate_mae": 0.009620139722695962,
+          "allocation_rate_clipped_mape": 0.654796543529036,
+          "under_prediction_rate": 0.4378834355828221,
+          "severe_under_prediction_rate": 0.34432515337423314,
+          "over_prediction_rate": 0.31901840490797545,
+          "one_lot_accuracy": 0.8381901840490797,
+          "predicted_mean_lots": 65.11477629563647,
+          "actual_mean_lots": 106.20895953579333
+        },
+        "drop_top1_improvement_pct": 0.0057352277385684354,
+        "drop_top5_improvement_pct": -0.0012229048874644502,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 104.43326418031356,
+            "improvement_pct": 0.006108551952345229
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 23.205824900666038,
+            "improvement_pct": 0.021322488730662344
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_low_mid_high_tier_surface_uplift_v9",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 21.494400252621087,
+        "lots_rmse": 231.8370126589726,
+        "lots_bias": -7.26184753712581,
+        "amount_error_hkd": 107249.46297396233,
+        "allocation_rate_mae": 0.017711573555569415,
+        "allocation_rate_clipped_mape": 0.8093475664706232,
+        "under_prediction_rate": 0.7108458114123837,
+        "severe_under_prediction_rate": 0.632335087009308,
+        "over_prediction_rate": 0.17786321327397814,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 26.080064602361674,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 73.16862782864612,
+        "lots_rmse": 436.6698618091929,
+        "lots_bias": -23.46586537618097,
+        "amount_error_hkd": 367918.13707481406,
+        "allocation_rate_mae": 0.010666328230544376,
+        "allocation_rate_clipped_mape": 0.7136846844295069,
+        "under_prediction_rate": 0.41163793103448276,
+        "severe_under_prediction_rate": 0.3232758620689655,
+        "over_prediction_rate": 0.3692528735632184,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 89.45669261477754,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 30,
+      "high_tier_active_rows": 30,
+      "boundary_active_rows": 15,
+      "demand_active_rows": 30,
+      "same_batch_active_rows": 0,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "overall_lots_mae_worse_than_2pct",
+        "overall_amount_error_worse_than_2pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 530.7177697527233,
+          "share": 0.926999682433725
+        },
+        {
+          "stock_code": "02714",
+          "improvement": 16.408505714521226,
+          "share": 0.028660580921683162
+        },
+        {
+          "stock_code": "03317",
+          "improvement": 12.76748046599117,
+          "share": 0.02230083673845532
+        },
+        {
+          "stock_code": "02581",
+          "improvement": 12.61751867625324,
+          "share": 0.022038899906136656
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.863889304859597,
+          "improvement": -0.00955680189796432
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 66.10182252596961,
+          "improvement": -0.11311210732951976
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.35078664625001,
+          "improvement": 0
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 73.16862782864612,
+          "improvement": -0.08789023862386623
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 71.71451061828513,
+          "lots_rmse": 434.98933453121646,
+          "lots_bias": -21.868512539155798,
+          "amount_error_hkd": 358988.5530348468,
+          "allocation_rate_mae": 0.009816962350617641,
+          "allocation_rate_clipped_mape": 0.7148613080487127,
+          "under_prediction_rate": 0.4106628242074928,
+          "severe_under_prediction_rate": 0.3234870317002882,
+          "over_prediction_rate": 0.3703170028818444,
+          "one_lot_accuracy": 0.8479827089337176,
+          "predicted_mean_lots": 85.759874149183,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1361,
+          "lots_mae": 59.0809299259338,
+          "lots_rmse": 380.2989966392468,
+          "lots_bias": -35.79080761078437,
+          "amount_error_hkd": 310007.36074911576,
+          "allocation_rate_mae": 0.008401140480292797,
+          "allocation_rate_clipped_mape": 0.7186186512771054,
+          "under_prediction_rate": 0.4166054371785452,
+          "severe_under_prediction_rate": 0.328434974283615,
+          "over_prediction_rate": 0.36223365172667155,
+          "one_lot_accuracy": 0.8449669360764144,
+          "predicted_mean_lots": 49.07470343060872,
+          "actual_mean_lots": 84.865511041393
+        },
+        "drop_top1_improvement_pct": -0.09648763254504555,
+        "drop_top5_improvement_pct": 0,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 106.09198235090226,
+            "improvement_pct": -0.009677470034125722
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 35.25842826283332,
+            "improvement_pct": -0.48698143553379153
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_low_mid_high_tier_surface_uplift_v10",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 21.510271903166974,
+        "lots_rmse": 231.62029281017405,
+        "lots_bias": -7.11082213903283,
+        "amount_error_hkd": 107211.95790634432,
+        "allocation_rate_mae": 0.01771536935581349,
+        "allocation_rate_clipped_mape": 0.8095306385356152,
+        "under_prediction_rate": 0.7108458114123837,
+        "severe_under_prediction_rate": 0.632132739781465,
+        "over_prediction_rate": 0.17786321327397814,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 26.231090000454653,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 73.22497674890315,
+        "lots_rmse": 436.2613619613107,
+        "lots_bias": -22.929681814847967,
+        "amount_error_hkd": 367784.9833074519,
+        "allocation_rate_mae": 0.010679804412158034,
+        "allocation_rate_clipped_mape": 0.7143346428671438,
+        "under_prediction_rate": 0.41163793103448276,
+        "severe_under_prediction_rate": 0.3225574712643678,
+        "over_prediction_rate": 0.3692528735632184,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 89.99287617611054,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 30,
+      "high_tier_active_rows": 30,
+      "boundary_active_rows": 15,
+      "demand_active_rows": 30,
+      "same_batch_active_rows": 0,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "overall_lots_mae_worse_than_2pct",
+        "overall_amount_error_worse_than_2pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02691",
+          "improvement": 840.3031354418117,
+          "share": 0.9269996824337249
+        },
+        {
+          "stock_code": "02714",
+          "improvement": 25.980134047991953,
+          "share": 0.02866058092168318
+        },
+        {
+          "stock_code": "03317",
+          "improvement": 20.215177404486028,
+          "share": 0.02230083673845533
+        },
+        {
+          "stock_code": "02581",
+          "improvement": 19.977737904067624,
+          "share": 0.02203889990613665
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.968056233143475,
+          "improvement": -0.01513160300511006
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 66.16585329902905,
+          "improvement": -0.11419034429804106
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.35078664625001,
+          "improvement": 0
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 73.22497674890315,
+          "improvement": -0.08872804906426661
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1388,
+          "lots_mae": 71.99406613895292,
+          "lots_rmse": 435.1541834797191,
+          "lots_bias": -21.553827991831287,
+          "amount_error_hkd": 360193.28080859774,
+          "allocation_rate_mae": 0.009944167224958503,
+          "allocation_rate_clipped_mape": 0.7156268294218894,
+          "under_prediction_rate": 0.4106628242074928,
+          "severe_under_prediction_rate": 0.3234870317002882,
+          "over_prediction_rate": 0.3703170028818444,
+          "one_lot_accuracy": 0.8479827089337176,
+          "predicted_mean_lots": 86.07455869650752,
+          "actual_mean_lots": 107.62838668833886
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1361,
+          "lots_mae": 59.0809299259338,
+          "lots_rmse": 380.2989966392468,
+          "lots_bias": -35.79080761078437,
+          "amount_error_hkd": 310007.36074911576,
+          "allocation_rate_mae": 0.008401140480292797,
+          "allocation_rate_clipped_mape": 0.7186186512771054,
+          "under_prediction_rate": 0.4166054371785452,
+          "severe_under_prediction_rate": 0.328434974283615,
+          "over_prediction_rate": 0.36223365172667155,
+          "one_lot_accuracy": 0.8449669360764144,
+          "predicted_mean_lots": 49.07470343060872,
+          "actual_mean_lots": 84.865511041393
+        },
+        "drop_top1_improvement_pct": -0.10076193029007904,
+        "drop_top5_improvement_pct": 0,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 105.9359291188332,
+            "improvement_pct": -0.008192311315675285
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 35.559351531595645,
+            "improvement_pct": -0.4996725093058294
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_cluster_low_mid_public_margin_uplift_v11",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 22.38271411375432,
+        "lots_rmse": 227.04642779130117,
+        "lots_bias": -5.318207582072438,
+        "amount_error_hkd": 116901.33519134914,
+        "allocation_rate_mae": 0.01789059823663628,
+        "allocation_rate_clipped_mape": 0.8341359065877715,
+        "under_prediction_rate": 0.7065965196276811,
+        "severe_under_prediction_rate": 0.6317280453257791,
+        "over_prediction_rate": 0.1954674220963173,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 28.02370455741502,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 76.32239729827286,
+        "lots_rmse": 427.6399189476324,
+        "lots_bias": -16.565385018513144,
+        "amount_error_hkd": 402185.0569730354,
+        "allocation_rate_mae": 0.01130191729220565,
+        "allocation_rate_clipped_mape": 0.8016904149316252,
+        "under_prediction_rate": 0.39655172413793105,
+        "severe_under_prediction_rate": 0.32112068965517243,
+        "over_prediction_rate": 0.4317528735632184,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 96.35717297244538,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 630,
+      "high_tier_active_rows": 630,
+      "boundary_active_rows": 190,
+      "demand_active_rows": 630,
+      "same_batch_active_rows": 34,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "overall_lots_mae_worse_than_2pct",
+        "overall_amount_error_worse_than_2pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "01828",
+          "improvement": 686.4380366629041,
+          "share": 0.23989021960915435
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 564.9697380483829,
+          "share": 0.19744056607327745
+        },
+        {
+          "stock_code": "02715",
+          "improvement": 221.28342861852562,
+          "share": 0.07733215155912622
+        },
+        {
+          "stock_code": "06883",
+          "improvement": 212.99772094766786,
+          "share": 0.07443653662140763
+        },
+        {
+          "stock_code": "02632",
+          "improvement": 162.00151473272376,
+          "share": 0.05661483902491462
+        },
+        {
+          "stock_code": "06031",
+          "improvement": 142.0102598121893,
+          "share": 0.04962847423012008
+        },
+        {
+          "stock_code": "02643",
+          "improvement": 134.12530073620033,
+          "share": 0.04687290932357181
+        },
+        {
+          "stock_code": "02579",
+          "improvement": 123.94779924480706,
+          "share": 0.0433161672180323
+        },
+        {
+          "stock_code": "00800",
+          "improvement": 94.98412415966624,
+          "share": 0.033194201351104825
+        },
+        {
+          "stock_code": "02525",
+          "improvement": 77.30747827299477,
+          "share": 0.02701672539956563
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 19.022356931268522,
+          "improvement": -0.01803766538991355
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 68.77442850741738,
+          "improvement": -0.15811707031525363
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 24.424997208758956,
+          "improvement": -0.04600318519382543
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 76.32239729827286,
+          "improvement": -0.13478130550176182
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1384,
+          "lots_mae": 68.4685290892472,
+          "lots_rmse": 394.3660549422572,
+          "lots_bias": -8.366100553535006,
+          "amount_error_hkd": 372988.6811731869,
+          "allocation_rate_mae": 0.010938887411317362,
+          "allocation_rate_clipped_mape": 0.8028340546666939,
+          "under_prediction_rate": 0.3930635838150289,
+          "severe_under_prediction_rate": 0.3179190751445087,
+          "over_prediction_rate": 0.4342485549132948,
+          "one_lot_accuracy": 0.8475433526011561,
+          "predicted_mean_lots": 93.6181485240765,
+          "actual_mean_lots": 101.98424907761152
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1344,
+          "lots_mae": 63.605392879343384,
+          "lots_rmse": 391.8714036966937,
+          "lots_bias": -2.4519901513697966,
+          "amount_error_hkd": 364622.5359891286,
+          "allocation_rate_mae": 0.010208233553846183,
+          "allocation_rate_clipped_mape": 0.8136677878868238,
+          "under_prediction_rate": 0.38913690476190477,
+          "severe_under_prediction_rate": 0.31994047619047616,
+          "over_prediction_rate": 0.4427083333333333,
+          "one_lot_accuracy": 0.8430059523809523,
+          "predicted_mean_lots": 87.92612151505456,
+          "actual_mean_lots": 90.3781116664243
+        },
+        "drop_top1_improvement_pct": -0.163340358443074,
+        "drop_top5_improvement_pct": -0.1983376512340873,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 109.9391803870469,
+            "improvement_pct": -0.04629125642758686
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 37.613736709189766,
+            "improvement_pct": -0.5863137117368071
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_cluster_low_mid_uncrowded_uplift_v12",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 20.018045585531354,
+        "lots_rmse": 210.41377850074963,
+        "lots_bias": -8.963572393076646,
+        "amount_error_hkd": 101657.04346621833,
+        "allocation_rate_mae": 0.01765496321652101,
+        "allocation_rate_clipped_mape": 0.8085852200406257,
+        "under_prediction_rate": 0.7108458114123837,
+        "severe_under_prediction_rate": 0.6325374342371509,
+        "over_prediction_rate": 0.1772561715904492,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 24.378339746410838,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 67.92714452063072,
+        "lots_rmse": 396.2872388355932,
+        "lots_bias": -29.507477616201854,
+        "amount_error_hkd": 348063.4408052229,
+        "allocation_rate_mae": 0.010465345259583708,
+        "allocation_rate_clipped_mape": 0.7109781355379489,
+        "under_prediction_rate": 0.41163793103448276,
+        "severe_under_prediction_rate": 0.3239942528735632,
+        "over_prediction_rate": 0.3670977011494253,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 83.41508037475668,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 15,
+      "high_tier_active_rows": 15,
+      "boundary_active_rows": 8,
+      "demand_active_rows": 15,
+      "same_batch_active_rows": 0,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "03317",
+          "improvement": 7.856911055994573,
+          "share": 0.5029537481742197
+        },
+        {
+          "stock_code": "02581",
+          "improvement": 7.7646268776942975,
+          "share": 0.49704625182578027
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.95616470460744,
+          "improvement": -0.014495192701566411
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 60.14578598331052,
+          "improvement": -0.012816288939243975
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.35078664625001,
+          "improvement": 0
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 67.92714452063072,
+          "improvement": -0.00995849798696656
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1384,
+          "lots_mae": 67.57458270763308,
+          "lots_rmse": 397.2763415783058,
+          "lots_bias": -30.300703508390484,
+          "amount_error_hkd": 346498.3877277255,
+          "allocation_rate_mae": 0.010229451179462716,
+          "allocation_rate_clipped_mape": 0.7132730549743139,
+          "under_prediction_rate": 0.41329479768786126,
+          "severe_under_prediction_rate": 0.32514450867052025,
+          "over_prediction_rate": 0.36488439306358383,
+          "one_lot_accuracy": 0.8475433526011561,
+          "predicted_mean_lots": 80.15760130423179,
+          "actual_mean_lots": 110.45830481262227
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1377,
+          "lots_mae": 67.42647291599738,
+          "lots_rmse": 398.21822298762737,
+          "lots_bias": -30.743163182132637,
+          "amount_error_hkd": 345963.9231383187,
+          "allocation_rate_mae": 0.01003903007011524,
+          "allocation_rate_clipped_mape": 0.7157835786665258,
+          "under_prediction_rate": 0.41466957153231665,
+          "severe_under_prediction_rate": 0.3260711692084241,
+          "over_prediction_rate": 0.3660130718954248,
+          "one_lot_accuracy": 0.8467683369644154,
+          "predicted_mean_lots": 77.1488439788472,
+          "actual_mean_lots": 107.89200716097983
+        },
+        "drop_top1_improvement_pct": -0.003404502608026979,
+        "drop_top5_improvement_pct": 0,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 106.32658003642089,
+            "improvement_pct": -0.011910136370841635
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 23.711411198739256,
+            "improvement_pct": 0
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;year_window_improvement_not_broad"
+      }
+    },
+    {
+      "model_key": "exp_cluster_offer_proxy_router_v13",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 18.31894269139735,
+        "lots_rmse": 202.42804048784703,
+        "lots_bias": -10.504130242256766,
+        "amount_error_hkd": 92869.32332724563,
+        "allocation_rate_mae": 0.01752796319260793,
+        "allocation_rate_clipped_mape": 0.8024746261306804,
+        "under_prediction_rate": 0.7118575475515986,
+        "severe_under_prediction_rate": 0.6325374342371509,
+        "over_prediction_rate": 0.17300687980574667,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 22.837781897230734,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 61.89484099849694,
+        "lots_rmse": 381.23329188125393,
+        "lots_bias": -34.9769006698284,
+        "amount_error_hkd": 316864.50910493336,
+        "allocation_rate_mae": 0.010014458680432515,
+        "allocation_rate_clipped_mape": 0.6892837712398503,
+        "under_prediction_rate": 0.41522988505747127,
+        "severe_under_prediction_rate": 0.3239942528735632,
+        "over_prediction_rate": 0.35201149425287354,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 77.9456573211302,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 435,
+      "high_tier_active_rows": 435,
+      "boundary_active_rows": 115,
+      "demand_active_rows": 435,
+      "same_batch_active_rows": 27,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02714",
+          "improvement": 5393.657065499933,
+          "share": 0.5448790548816965
+        },
+        {
+          "stock_code": "06031",
+          "improvement": 1077.0918053117825,
+          "share": 0.10881017420500509
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 841.4040266913988,
+          "share": 0.08500047838965982
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 573.8358155319786,
+          "share": 0.05797015142551538
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 425.9331512215208,
+          "share": 0.04302870020507199
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 403.43720765566115,
+          "share": 0.040756110694841155
+        },
+        {
+          "stock_code": "02715",
+          "improvement": 254.63165508947702,
+          "share": 0.025723447724471958
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 173.36645051225634,
+          "share": 0.017513858696642383
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 165.7528138474163,
+          "share": 0.01674471243840393
+        },
+        {
+          "stock_code": "09927",
+          "improvement": 154.94830742648796,
+          "share": 0.01565321752584167
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.701961383791716,
+          "improvement": -0.0008907505079594311
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 53.6044906572198,
+          "improvement": 0.09733491032956582
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.981316262853326,
+          "improvement": 0.015822609704500872
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 61.89484099849694,
+          "improvement": 0.07973136381438378
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1380,
+          "lots_mae": 59.381422428331724,
+          "lots_rmse": 380.8315883766459,
+          "lots_bias": -38.04662095304682,
+          "amount_error_hkd": 307718.47780486103,
+          "allocation_rate_mae": 0.009664428571269134,
+          "allocation_rate_clipped_mape": 0.692551699246829,
+          "under_prediction_rate": 0.4181159420289855,
+          "severe_under_prediction_rate": 0.32608695652173914,
+          "over_prediction_rate": 0.34782608695652173,
+          "one_lot_accuracy": 0.8471014492753624,
+          "predicted_mean_lots": 57.549659764403245,
+          "actual_mean_lots": 95.59628071745004
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1315,
+          "lots_mae": 56.067557838807694,
+          "lots_rmse": 386.79955088847424,
+          "lots_bias": -40.04858209590756,
+          "amount_error_hkd": 292070.2804525604,
+          "allocation_rate_mae": 0.009420880777185385,
+          "allocation_rate_clipped_mape": 0.6947306286427343,
+          "under_prediction_rate": 0.42737642585551333,
+          "severe_under_prediction_rate": 0.3406844106463878,
+          "over_prediction_rate": 0.3338403041825095,
+          "one_lot_accuracy": 0.8395437262357415,
+          "predicted_mean_lots": 44.418562417679404,
+          "actual_mean_lots": 84.4671445135869
+        },
+        "drop_top1_improvement_pct": 0.024759760764738483,
+        "drop_top5_improvement_pct": -0.007684339822220404,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 103.2497524185015,
+            "improvement_pct": 0.017372034215025988
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 14.275970816266017,
+            "improvement_pct": 0.3979282508067223
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_cluster_offer_proxy_router_v14",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 17.92605168021853,
+        "lots_rmse": 201.71968297964838,
+        "lots_bias": -11.063102865252464,
+        "amount_error_hkd": 90725.92075869929,
+        "allocation_rate_mae": 0.0175119588157232,
+        "allocation_rate_clipped_mape": 0.8003470410088795,
+        "under_prediction_rate": 0.7122622420072845,
+        "severe_under_prediction_rate": 0.632335087009308,
+        "over_prediction_rate": 0.17199514366653176,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 22.278809274235016,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 60.49996500909626,
+        "lots_rmse": 379.8979372937358,
+        "lots_bias": -36.96141410578008,
+        "amount_error_hkd": 309254.8140663153,
+        "allocation_rate_mae": 0.00995763854353282,
+        "allocation_rate_clipped_mape": 0.681730232682426,
+        "under_prediction_rate": 0.4166666666666667,
+        "severe_under_prediction_rate": 0.3232758620689655,
+        "over_prediction_rate": 0.3484195402298851,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 75.96114388517849,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 435,
+      "high_tier_active_rows": 435,
+      "boundary_active_rows": 115,
+      "demand_active_rows": 435,
+      "same_batch_active_rows": 27,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "02714",
+          "improvement": 6913.846153379483,
+          "share": 0.543211806842931
+        },
+        {
+          "stock_code": "06031",
+          "improvement": 1481.0012323037008,
+          "share": 0.11636032065062121
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 1060.070476184277,
+          "share": 0.08328834428394617
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 720.5647201979872,
+          "share": 0.0566138231778117
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 585.658082929591,
+          "share": 0.04601438596733099
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 555.0507333909379,
+          "share": 0.043609606734944115
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 240.06573961068625,
+          "share": 0.01886164969280707
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 227.91011904019737,
+          "share": 0.017906598558184297
+        },
+        {
+          "stock_code": "09927",
+          "improvement": 213.0539227114209,
+          "share": 0.016739366735037155
+        },
+        {
+          "stock_code": "02715",
+          "improvement": 183.50828349230258,
+          "share": 0.014418004687271366
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.775034781440244,
+          "improvement": -0.004801489403933646
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 52.13775432027049,
+          "improvement": 0.12203380534531226
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 22.841840454881332,
+          "improvement": 0.021795676483148056
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 60.49996500909626,
+          "improvement": 0.10047074376440254
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1380,
+          "lots_mae": 59.07341854729845,
+          "lots_rmse": 380.78575559256024,
+          "lots_bias": -38.580138515961735,
+          "amount_error_hkd": 304328.71721774596,
+          "allocation_rate_mae": 0.009684476762836205,
+          "allocation_rate_clipped_mape": 0.685540886033237,
+          "under_prediction_rate": 0.41956521739130437,
+          "severe_under_prediction_rate": 0.3253623188405797,
+          "over_prediction_rate": 0.3492753623188406,
+          "one_lot_accuracy": 0.8471014492753624,
+          "predicted_mean_lots": 57.016142201488286,
+          "actual_mean_lots": 95.59628071745004
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1315,
+          "lots_mae": 56.37220428411533,
+          "lots_rmse": 386.905289189159,
+          "lots_bias": -39.956880872073796,
+          "amount_error_hkd": 292371.32224286767,
+          "allocation_rate_mae": 0.009530271682359572,
+          "allocation_rate_clipped_mape": 0.6912190075995454,
+          "under_prediction_rate": 0.4296577946768061,
+          "severe_under_prediction_rate": 0.33992395437262357,
+          "over_prediction_rate": 0.3376425855513308,
+          "one_lot_accuracy": 0.8395437262357415,
+          "predicted_mean_lots": 44.51026364151312,
+          "actual_mean_lots": 84.4671445135869
+        },
+        "drop_top1_improvement_pct": 0.02981820777292202,
+        "drop_top5_improvement_pct": -0.013159653246814111,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 102.77168546076926,
+            "improvement_pct": 0.021921797785221856
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 11.825418275716842,
+            "improvement_pct": 0.5012773311296798
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_cluster_offer_proxy_router_capped_v15",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.468258142939067,
+        "lots_rmse": 209.70366490016218,
+        "lots_bias": -9.51725341083272,
+        "amount_error_hkd": 97842.82651144627,
+        "allocation_rate_mae": 0.01755588833345975,
+        "allocation_rate_clipped_mape": 0.802951811878677,
+        "under_prediction_rate": 0.7120598947794415,
+        "severe_under_prediction_rate": 0.632132739781465,
+        "over_prediction_rate": 0.17381626871711858,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 23.824658728654768,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 65.9752411145308,
+        "lots_rmse": 394.9486226013167,
+        "lots_bias": -31.473204332976646,
+        "amount_error_hkd": 334521.8745764272,
+        "allocation_rate_mae": 0.010113600954922251,
+        "allocation_rate_clipped_mape": 0.6909779177675839,
+        "under_prediction_rate": 0.41594827586206895,
+        "severe_under_prediction_rate": 0.3225574712643678,
+        "over_prediction_rate": 0.35488505747126436,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 81.44935365798189,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 435,
+      "high_tier_active_rows": 435,
+      "boundary_active_rows": 115,
+      "demand_active_rows": 435,
+      "same_batch_active_rows": 27,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 443.8091921232697,
+          "share": 0.13155786164634406
+        },
+        {
+          "stock_code": "02714",
+          "improvement": 385,
+          "share": 0.11412511870591063
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 377.2518941033298,
+          "share": 0.11182835635473283
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 321.8393381911643,
+          "share": 0.09540247448129441
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 308.33313354544487,
+          "share": 0.09139884536841375
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 306.832437532404,
+          "share": 0.09095399573041434
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 190.0077210831219,
+          "share": 0.05632377590558662
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 165.55475015633272,
+          "share": 0.049075209127061946
+        },
+        {
+          "stock_code": "09927",
+          "improvement": 164.72246395386293,
+          "share": 0.04882849546042777
+        },
+        {
+          "stock_code": "00600",
+          "improvement": 116.93517826413253,
+          "share": 0.0346629638968596
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.804385559508347,
+          "improvement": -0.0063722830595144084
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 58.12280415028424,
+          "improvement": 0.02124942188687648
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.120857102617784,
+          "improvement": 0.009846757932206653
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 65.9752411145308,
+          "improvement": 0.019062910849696413
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 63.840067413342226,
+          "lots_rmse": 395.40122674650166,
+          "lots_bias": -32.750058283628384,
+          "amount_error_hkd": 326205.4420062813,
+          "allocation_rate_mae": 0.010107899388160972,
+          "allocation_rate_clipped_mape": 0.6887423898657117,
+          "under_prediction_rate": 0.4205539358600583,
+          "severe_under_prediction_rate": 0.32580174927113703,
+          "over_prediction_rate": 0.34839650145772594,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 76.92681122598991,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1316,
+          "lots_mae": 55.90977318486342,
+          "lots_rmse": 386.61262453042843,
+          "lots_bias": -40.62662725441594,
+          "amount_error_hkd": 295157.2000685468,
+          "allocation_rate_mae": 0.009276372434139483,
+          "allocation_rate_clipped_mape": 0.7034314894567327,
+          "under_prediction_rate": 0.4278115501519757,
+          "severe_under_prediction_rate": 0.33890577507598785,
+          "over_prediction_rate": 0.33890577507598785,
+          "one_lot_accuracy": 0.8396656534954408,
+          "predicted_mean_lots": 42.29668509372294,
+          "actual_mean_lots": 82.9233123481389
+        },
+        "drop_top1_improvement_pct": 0.01589154590993835,
+        "drop_top5_improvement_pct": 0.0007578040610647529,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 103.48739537966591,
+            "improvement_pct": 0.015110385987865115
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 22.78118403952984,
+            "improvement_pct": 0.039231201863635864
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    },
+    {
+      "model_key": "exp_cluster_offer_proxy_router_capped_v16",
+      "metrics": {
+        "count": 4942,
+        "lots_mae": 19.349936848933904,
+        "lots_rmse": 209.50895935860765,
+        "lots_bias": -9.616624737119231,
+        "amount_error_hkd": 96943.20270545108,
+        "allocation_rate_mae": 0.017552038600306717,
+        "allocation_rate_clipped_mape": 0.8014512828220104,
+        "under_prediction_rate": 0.7118575475515986,
+        "severe_under_prediction_rate": 0.632335087009308,
+        "over_prediction_rate": 0.1736139214892756,
+        "one_lot_accuracy": 0.8626062322946175,
+        "predicted_mean_lots": 23.72528740236823,
+        "actual_mean_lots": 33.34191213948737
+      },
+      "high_tier_metrics": {
+        "count": 1392,
+        "lots_mae": 65.55516652044062,
+        "lots_rmse": 394.58158765345314,
+        "lots_bias": -31.826001096272584,
+        "amount_error_hkd": 331327.95155255636,
+        "allocation_rate_mae": 0.010099933295983812,
+        "allocation_rate_clipped_mape": 0.6856506084299057,
+        "under_prediction_rate": 0.41522988505747127,
+        "severe_under_prediction_rate": 0.3232758620689655,
+        "over_prediction_rate": 0.3541666666666667,
+        "one_lot_accuracy": 0.8484195402298851,
+        "predicted_mean_lots": 81.09655689468592,
+        "actual_mean_lots": 112.92255799095858
+      },
+      "active_rows": 435,
+      "high_tier_active_rows": 435,
+      "boundary_active_rows": 115,
+      "demand_active_rows": 435,
+      "same_batch_active_rows": 27,
+      "promotion_guard_pass": false,
+      "promotion_guard_reasons": [
+        "high_tier_lots_mae_not_improved_8pct",
+        "high_tier_amount_error_not_improved_8pct",
+        "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      ],
+      "top_stock_contribution": [
+        {
+          "stock_code": "06031",
+          "improvement": 607.4334570395519,
+          "share": 0.13841995301394783
+        },
+        {
+          "stock_code": "02714",
+          "improvement": 550,
+          "share": 0.12533220433512304
+        },
+        {
+          "stock_code": "00501",
+          "improvement": 513.4605431205514,
+          "share": 0.11700571219710583
+        },
+        {
+          "stock_code": "03881",
+          "improvement": 439.64589455635837,
+          "share": 0.10018507107570085
+        },
+        {
+          "stock_code": "02259",
+          "improvement": 411.1285347618271,
+          "share": 0.09368662823048919
+        },
+        {
+          "stock_code": "07618",
+          "improvement": 409.1191358984663,
+          "share": 0.09322873297788282
+        },
+        {
+          "stock_code": "00470",
+          "improvement": 235.550922611362,
+          "share": 0.053676575207370875
+        },
+        {
+          "stock_code": "09980",
+          "improvement": 214.13875221096254,
+          "share": 0.04879723972395025
+        },
+        {
+          "stock_code": "09927",
+          "improvement": 208.5496781658325,
+          "share": 0.04752361977800776
+        },
+        {
+          "stock_code": "00600",
+          "improvement": 142.24420150601193,
+          "share": 0.0324141442338871
+        }
+      ],
+      "segment_diagnostics": [
+        {
+          "segment": "boundary",
+          "count": 753,
+          "baseline_lots_mae": 18.685317427801518,
+          "candidate_lots_mae": 18.85361644251671,
+          "improvement": -0.00900701930087541
+        },
+        {
+          "segment": "demand_extreme",
+          "count": 1407,
+          "baseline_lots_mae": 0.2276240811024323,
+          "candidate_lots_mae": 0.2276240811024323,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_high",
+          "count": 1271,
+          "baseline_lots_mae": 0.5262462994302524,
+          "candidate_lots_mae": 0.5262462994302524,
+          "improvement": 0
+        },
+        {
+          "segment": "demand_low",
+          "count": 1225,
+          "baseline_lots_mae": 59.38469457901708,
+          "candidate_lots_mae": 57.73964081465717,
+          "improvement": 0.027701645617979977
+        },
+        {
+          "segment": "demand_mid",
+          "count": 1039,
+          "baseline_lots_mae": 23.35078664625001,
+          "candidate_lots_mae": 23.009818845803142,
+          "improvement": 0.014601983462583951
+        },
+        {
+          "segment": "high_tier",
+          "count": 1392,
+          "baseline_lots_mae": 67.25736221440984,
+          "candidate_lots_mae": 65.55516652044062,
+          "improvement": 0.025308689456817888
+        }
+      ],
+      "stability_diagnostics": {
+        "drop_top1_high_tier_metrics": {
+          "count": 1372,
+          "lots_mae": 63.510697567825396,
+          "lots_rmse": 395.05183803432925,
+          "lots_bias": -32.966306805202564,
+          "amount_error_hkd": 323377.4488315507,
+          "allocation_rate_mae": 0.010103543070464028,
+          "allocation_rate_clipped_mape": 0.6841013967540807,
+          "under_prediction_rate": 0.4198250728862974,
+          "severe_under_prediction_rate": 0.32653061224489793,
+          "over_prediction_rate": 0.34766763848396504,
+          "one_lot_accuracy": 0.8462099125364432,
+          "predicted_mean_lots": 76.71056270441571,
+          "actual_mean_lots": 109.67686950961831
+        },
+        "drop_top5_high_tier_metrics": {
+          "count": 1315,
+          "lots_mae": 55.64012599829078,
+          "lots_rmse": 386.6437450535692,
+          "lots_bias": -41.013470935748174,
+          "amount_error_hkd": 288942.30691401113,
+          "allocation_rate_mae": 0.009355992552560564,
+          "allocation_rate_clipped_mape": 0.6902161109665885,
+          "under_prediction_rate": 0.42889733840304184,
+          "severe_under_prediction_rate": 0.33992395437262357,
+          "over_prediction_rate": 0.3338403041825095,
+          "one_lot_accuracy": 0.8395437262357415,
+          "predicted_mean_lots": 43.45367357783875,
+          "actual_mean_lots": 84.4671445135869
+        },
+        "drop_top1_improvement_pct": 0.02096885335381657,
+        "drop_top5_improvement_pct": -0.0000022436398152288053,
+        "year_windows": [
+          {
+            "year": 2025,
+            "count": 2907,
+            "high_tier_count": 745,
+            "baseline_high_tier_lots_mae": 105.07512101593838,
+            "candidate_high_tier_lots_mae": 103.06595727110754,
+            "improvement_pct": 0.019121212760973953
+          },
+          {
+            "year": 2026,
+            "count": 2035,
+            "high_tier_count": 647,
+            "baseline_high_tier_lots_mae": 23.711411198739256,
+            "candidate_high_tier_lots_mae": 22.362679489147098,
+            "improvement_pct": 0.056881123535315804
+          }
+        ],
+        "pass": false,
+        "reason": "drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct"
+      }
+    }
+  ],
+  "best_candidate": "exp_cluster_offer_proxy_router_v14",
+  "best_metrics": {
+    "count": 4942,
+    "lots_mae": 17.92605168021853,
+    "lots_rmse": 201.71968297964838,
+    "lots_bias": -11.063102865252464,
+    "amount_error_hkd": 90725.92075869929,
+    "allocation_rate_mae": 0.0175119588157232,
+    "allocation_rate_clipped_mape": 0.8003470410088795,
+    "under_prediction_rate": 0.7122622420072845,
+    "severe_under_prediction_rate": 0.632335087009308,
+    "over_prediction_rate": 0.17199514366653176,
+    "one_lot_accuracy": 0.8626062322946175,
+    "predicted_mean_lots": 22.278809274235016,
+    "actual_mean_lots": 33.34191213948737
+  },
+  "best_high_tier_metrics": {
+    "count": 1392,
+    "lots_mae": 60.49996500909626,
+    "lots_rmse": 379.8979372937358,
+    "lots_bias": -36.96141410578008,
+    "amount_error_hkd": 309254.8140663153,
+    "allocation_rate_mae": 0.00995763854353282,
+    "allocation_rate_clipped_mape": 0.681730232682426,
+    "under_prediction_rate": 0.4166666666666667,
+    "severe_under_prediction_rate": 0.3232758620689655,
+    "over_prediction_rate": 0.3484195402298851,
+    "one_lot_accuracy": 0.8484195402298851,
+    "predicted_mean_lots": 75.96114388517849,
+    "actual_mean_lots": 112.92255799095858
+  },
+  "boundary_diagnostics": {
+    "a_tail_rows": 129,
+    "a_tail_baseline_lots_mae": 11.777565861795432,
+    "a_tail_best_lots_mae": 11.574700131976996,
+    "b_head_rows": 128,
+    "b_head_baseline_lots_mae": 19.7677703451001,
+    "b_head_best_lots_mae": 20.14171458392883,
+    "boundary_rows": 753,
+    "boundary_baseline_lots_mae": 18.685317427801518,
+    "boundary_best_lots_mae": 18.775034781440244
+  },
+  "error_clusters": [
+    {
+      "name": "low_mid_crowded",
+      "count": 37,
+      "baseline_lots_mae": 149.28451143682477,
+      "baseline_amount_error_hkd": 489983.74279066647,
+      "bias": -147.9191679698559,
+      "under_prediction_rate": 0.7837837837837838,
+      "over_prediction_rate": 0.16216216216216217,
+      "predicted_mean_lots": 34.42251316586845,
+      "actual_mean_lots": 182.34168113572431,
+      "error_share": 0.05899801627512583,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "low_mid_uncrowded",
+      "count": 384,
+      "baseline_lots_mae": 117.46943735606555,
+      "baseline_amount_error_hkd": 569645.7834045884,
+      "bias": -69.2051258511582,
+      "under_prediction_rate": 0.3177083333333333,
+      "over_prediction_rate": 0.40625,
+      "predicted_mean_lots": 132.04868993358193,
+      "actual_mean_lots": 201.25381578474006,
+      "error_share": 0.4818113729461225,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_low_demand",
+      "count": 366,
+      "baseline_lots_mae": 188.50391163034845,
+      "baseline_amount_error_hkd": 855407.7576962421,
+      "bias": -68.11467536534383,
+      "under_prediction_rate": 0.3469945355191257,
+      "over_prediction_rate": 0.3825136612021858,
+      "predicted_mean_lots": 286.5880054357874,
+      "actual_mean_lots": 354.70268080113135,
+      "error_share": 0.7369234661777307,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "low_mid_public_gt_margin",
+      "count": 687,
+      "baseline_lots_mae": 131.02517086386783,
+      "baseline_amount_error_hkd": 668513.4454876721,
+      "bias": -57.284164607778415,
+      "under_prediction_rate": 0.2780203784570597,
+      "over_prediction_rate": 0.438136826783115,
+      "predicted_mean_lots": 158.45716381567632,
+      "actual_mean_lots": 215.74132842345503,
+      "error_share": 0.9614626235937095,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_mid_demand",
+      "count": 325,
+      "baseline_lots_mae": 73.42636214097858,
+      "baseline_amount_error_hkd": 502276.1216846032,
+      "bias": -53.126021141157814,
+      "under_prediction_rate": 0.20615384615384616,
+      "over_prediction_rate": 0.49538461538461537,
+      "predicted_mean_lots": 27.46816794714806,
+      "actual_mean_lots": 80.59418908830585,
+      "error_share": 0.2548920598895786,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_non_boundary",
+      "count": 891,
+      "baseline_lots_mae": 90.92942759919151,
+      "baseline_amount_error_hkd": 477488.59269584186,
+      "bias": -36.587899066267155,
+      "under_prediction_rate": 0.32996632996632996,
+      "over_prediction_rate": 0.45230078563411896,
+      "predicted_mean_lots": 111.74424073596379,
+      "actual_mean_lots": 148.332139802231,
+      "error_share": 0.8653725107698507,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_same_batch_uncrowded",
+      "count": 741,
+      "baseline_lots_mae": 61.338977996251515,
+      "baseline_amount_error_hkd": 297491.7929056358,
+      "bias": -36.03596715406854,
+      "under_prediction_rate": 0.41025641025641024,
+      "over_prediction_rate": 0.3697705802968961,
+      "predicted_mean_lots": 68.95622062124708,
+      "actual_mean_lots": 104.99218777531564,
+      "error_share": 0.4854848454069576,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_public_gt_margin",
+      "count": 1388,
+      "baseline_lots_mae": 65.40384815087185,
+      "baseline_amount_error_hkd": 333587.9696652698,
+      "bias": -28.555946707829847,
+      "under_prediction_rate": 0.4106628242074928,
+      "over_prediction_rate": 0.3638328530259366,
+      "predicted_mean_lots": 79.072439980509,
+      "actual_mean_lots": 107.62838668833886,
+      "error_share": 0.9696470975264003,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_boundary",
+      "count": 501,
+      "baseline_lots_mae": 25.15794054207378,
+      "baseline_amount_error_hkd": 109037.9393566651,
+      "bias": -19.71565455383672,
+      "under_prediction_rate": 0.5568862275449101,
+      "over_prediction_rate": 0.20359281437125748,
+      "predicted_mean_lots": 30.232976503302027,
+      "actual_mean_lots": 49.94863105713872,
+      "error_share": 0.13462748923015055,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_same_batch_crowded",
+      "count": 310,
+      "baseline_lots_mae": 18.938759051002517,
+      "baseline_amount_error_hkd": 63918.42524675483,
+      "bias": -18.27344356891095,
+      "under_prediction_rate": 0.6483870967741936,
+      "over_prediction_rate": 0.2064516129032258,
+      "predicted_mean_lots": 5.1206768346441836,
+      "actual_mean_lots": 23.39412040355517,
+      "error_share": 0.06270961676881211,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "b_head",
+      "count": 128,
+      "baseline_lots_mae": 19.7677703451001,
+      "baseline_amount_error_hkd": 84244.86138026191,
+      "bias": -14.101803571866371,
+      "under_prediction_rate": 0.5078125,
+      "over_prediction_rate": 0.2109375,
+      "predicted_mean_lots": 21.365347827003937,
+      "actual_mean_lots": 35.4671513988703,
+      "error_share": 0.027026424303559594,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "a_tail",
+      "count": 129,
+      "baseline_lots_mae": 11.777565861795432,
+      "baseline_amount_error_hkd": 57077.57485645602,
+      "bias": -10.96936394053824,
+      "under_prediction_rate": 0.7984496124031008,
+      "over_prediction_rate": 0.11627906976744186,
+      "predicted_mean_lots": 7.415019019444704,
+      "actual_mean_lots": 18.38438295998294,
+      "error_share": 0.016228044352087183,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_extreme_demand",
+      "count": 339,
+      "baseline_lots_mae": 0.6843662385237831,
+      "baseline_amount_error_hkd": 2648.427172474952,
+      "bias": -0.460884735593789,
+      "under_prediction_rate": 0.6076696165191741,
+      "over_prediction_rate": 0.22123893805309736,
+      "predicted_mean_lots": 0.4418187004118155,
+      "actual_mean_lots": 0.9027034360056048,
+      "error_share": 0.00247804511549286,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "high_tier_high_demand",
+      "count": 362,
+      "baseline_lots_mae": 1.4758251245121128,
+      "baseline_amount_error_hkd": 7882.729375397542,
+      "bias": -0.34583707060150415,
+      "under_prediction_rate": 0.47790055248618785,
+      "over_prediction_rate": 0.356353591160221,
+      "predicted_mean_lots": 2.0516536246882757,
+      "actual_mean_lots": 2.3974906952897803,
+      "error_share": 0.005706428817198129,
+      "direction": "mixed"
+    }
+  ],
+  "error_splits": [
+    {
+      "name": "lm_pub_gt_margin_non_boundary",
+      "count": 465,
+      "baseline_lots_mae": 172.96406450280833,
+      "baseline_amount_error_hkd": 908323.0880701089,
+      "bias": -69.81309222031983,
+      "under_prediction_rate": 0.2021505376344086,
+      "over_prediction_rate": 0.5225806451612903,
+      "predicted_mean_lots": 212.47652355552674,
+      "actual_mean_lots": 282.2896157758466,
+      "error_share": 0.8590724057371424,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_tier_gte5x_atail",
+      "count": 351,
+      "baseline_lots_mae": 224.77711583928314,
+      "baseline_amount_error_hkd": 1180841.750026404,
+      "bias": -93.28503396151729,
+      "under_prediction_rate": 0.1908831908831909,
+      "over_prediction_rate": 0.5754985754985755,
+      "predicted_mean_lots": 263.314920940586,
+      "actual_mean_lots": 356.5999549021034,
+      "error_share": 0.8427138759686031,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_amount_gte20m",
+      "count": 335,
+      "baseline_lots_mae": 227.74391712138913,
+      "baseline_amount_error_hkd": 1214586.1978295713,
+      "bias": -92.28173194774523,
+      "under_prediction_rate": 0.1791044776119403,
+      "over_prediction_rate": 0.5940298507462687,
+      "predicted_mean_lots": 268.50275960797603,
+      "actual_mean_lots": 360.7844915557215,
+      "error_share": 0.8149154041962207,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_offer_proxy_small",
+      "count": 391,
+      "baseline_lots_mae": 173.90851546356083,
+      "baseline_amount_error_hkd": 873698.1239521926,
+      "bias": -144.019315137487,
+      "under_prediction_rate": 0.42710997442455245,
+      "over_prediction_rate": 0.2864450127877238,
+      "predicted_mean_lots": 101.17946885614894,
+      "actual_mean_lots": 245.19878399363597,
+      "error_share": 0.7263041729056308,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_baseline_gte100",
+      "count": 189,
+      "baseline_lots_mae": 310.1044457625052,
+      "baseline_amount_error_hkd": 1423797.2815866293,
+      "bias": -65.74131792971639,
+      "under_prediction_rate": 0.2328042328042328,
+      "over_prediction_rate": 0.5026455026455027,
+      "predicted_mean_lots": 511.8806359820311,
+      "actual_mean_lots": 577.6219539117477,
+      "error_share": 0.6260236362020455,
+      "direction": "mixed"
+    },
+    {
+      "name": "lm_pub_gt_margin_batch_uncrowded",
+      "count": 384,
+      "baseline_lots_mae": 117.46943735606555,
+      "baseline_amount_error_hkd": 569645.7834045884,
+      "bias": -69.2051258511582,
+      "under_prediction_rate": 0.3177083333333333,
+      "over_prediction_rate": 0.40625,
+      "predicted_mean_lots": 132.04868993358193,
+      "actual_mean_lots": 201.25381578474006,
+      "error_share": 0.4818113729461225,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_batch_mid",
+      "count": 266,
+      "baseline_lots_mae": 148.0545169758854,
+      "baseline_amount_error_hkd": 836072.7734564429,
+      "bias": -27.46783287148269,
+      "under_prediction_rate": 0.15037593984962405,
+      "over_prediction_rate": 0.5225563909774437,
+      "predicted_mean_lots": 213.83361511179368,
+      "actual_mean_lots": 241.30144798327638,
+      "error_share": 0.42065323437246127,
+      "direction": "mixed"
+    },
+    {
+      "name": "lm_pub_gt_margin_baseline_20_100",
+      "count": 223,
+      "baseline_lots_mae": 113.414887490168,
+      "baseline_amount_error_hkd": 687023.7273288285,
+      "bias": -97.13417279354027,
+      "under_prediction_rate": 0.3094170403587444,
+      "over_prediction_rate": 0.4170403587443946,
+      "predicted_mean_lots": 45.49041389611128,
+      "actual_mean_lots": 142.62458668965158,
+      "error_share": 0.27014433423575185,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_offer_proxy_large",
+      "count": 88,
+      "baseline_lots_mae": 188.84284949960073,
+      "baseline_amount_error_hkd": 925173.7747270145,
+      "bias": 146.65970255675654,
+      "under_prediction_rate": 0.06818181818181818,
+      "over_prediction_rate": 0.8522727272727273,
+      "predicted_mean_lots": 542.7938314848053,
+      "actual_mean_lots": 396.1341289280488,
+      "error_share": 0.17750236802718092,
+      "direction": "over_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_amount_5_20m",
+      "count": 296,
+      "baseline_lots_mae": 43.10205070926634,
+      "baseline_amount_error_hkd": 162505.41043862826,
+      "bias": -25.61047156408189,
+      "under_prediction_rate": 0.30067567567567566,
+      "over_prediction_rate": 0.3141891891891892,
+      "predicted_mean_lots": 61.960986453284356,
+      "actual_mean_lots": 87.57145801736623,
+      "error_share": 0.1362732390526786,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_boundary",
+      "count": 222,
+      "baseline_lots_mae": 43.18019094446563,
+      "baseline_amount_error_hkd": 166209.46440283884,
+      "bias": -31.041140554482464,
+      "under_prediction_rate": 0.4369369369369369,
+      "over_prediction_rate": 0.26126126126126126,
+      "predicted_mean_lots": 45.30850490112477,
+      "actual_mean_lots": 76.34964545560725,
+      "error_share": 0.10239021785656761,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_tier_2_5x_atail",
+      "count": 191,
+      "baseline_lots_mae": 45.36783026102256,
+      "baseline_amount_error_hkd": 179853.86464958318,
+      "bias": -26.32996571676459,
+      "under_prediction_rate": 0.2774869109947644,
+      "over_prediction_rate": 0.3507853403141361,
+      "predicted_mean_lots": 66.24526265852177,
+      "actual_mean_lots": 92.57522837528639,
+      "error_share": 0.09255551694418467,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_baseline_5_20",
+      "count": 155,
+      "baseline_lots_mae": 36.242127452644304,
+      "baseline_amount_error_hkd": 222041.17546248718,
+      "bias": -31.252731824395386,
+      "under_prediction_rate": 0.25161290322580643,
+      "over_prediction_rate": 0.5096774193548387,
+      "predicted_mean_lots": 10.866746813845262,
+      "actual_mean_lots": 42.11947863824064,
+      "error_share": 0.0600020813750588,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_batch_crowded",
+      "count": 37,
+      "baseline_lots_mae": 149.28451143682477,
+      "baseline_amount_error_hkd": 489983.74279066647,
+      "bias": -147.9191679698559,
+      "under_prediction_rate": 0.7837837837837838,
+      "over_prediction_rate": 0.16216216216216217,
+      "predicted_mean_lots": 34.42251316586845,
+      "actual_mean_lots": 182.34168113572431,
+      "error_share": 0.05899801627512583,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_offer_proxy_mid",
+      "count": 208,
+      "baseline_lots_mae": 25.951404236827198,
+      "baseline_amount_error_hkd": 174218.6461958955,
+      "bias": 19.477294751053236,
+      "under_prediction_rate": 0.08653846153846154,
+      "over_prediction_rate": 0.5480769230769231,
+      "predicted_mean_lots": 103.52424061515659,
+      "actual_mean_lots": 84.04694586410339,
+      "error_share": 0.057656082660898014,
+      "direction": "over_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_tier_1_2x_atail",
+      "count": 145,
+      "baseline_lots_mae": 16.91220099333459,
+      "baseline_amount_error_hkd": 72008.23891512069,
+      "bias": -10.911384228615109,
+      "under_prediction_rate": 0.4896551724137931,
+      "over_prediction_rate": 0.2206896551724138,
+      "predicted_mean_lots": 26.094407747905596,
+      "actual_mean_lots": 37.005791976520705,
+      "error_share": 0.026193230680921845,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_b_head",
+      "count": 56,
+      "baseline_lots_mae": 37.07146535259902,
+      "baseline_amount_error_hkd": 145575.48176686367,
+      "bias": -24.245828074578274,
+      "under_prediction_rate": 0.3392857142857143,
+      "over_prediction_rate": 0.26785714285714285,
+      "predicted_mean_lots": 37.74751321316995,
+      "actual_mean_lots": 61.993341287748216,
+      "error_share": 0.022174238491434024,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_a_tail",
+      "count": 57,
+      "baseline_lots_mae": 17.702794165523034,
+      "baseline_amount_error_hkd": 76756.6937968755,
+      "bias": -15.900481221872562,
+      "under_prediction_rate": 0.7543859649122807,
+      "over_prediction_rate": 0.15789473684210525,
+      "predicted_mean_lots": 10.82471847297656,
+      "actual_mean_lots": 26.725199694849124,
+      "error_share": 0.010777985861359774,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_amount_lt5m",
+      "count": 56,
+      "baseline_lots_mae": 17.17630603337467,
+      "baseline_amount_error_hkd": 76442.13013018286,
+      "bias": -15.341808930016152,
+      "under_prediction_rate": 0.75,
+      "over_prediction_rate": 0.16071428571428573,
+      "predicted_mean_lots": 10.199912187955277,
+      "actual_mean_lots": 25.54172111797143,
+      "error_share": 0.010273980344809995,
+      "direction": "under_allocated_by_baseline"
+    },
+    {
+      "name": "lm_pub_gt_margin_baseline_lt5",
+      "count": 120,
+      "baseline_lots_mae": 4.129187240803352,
+      "baseline_amount_error_hkd": 21236.478659525703,
+      "bias": -3.5334835923888424,
+      "under_prediction_rate": 0.325,
+      "over_prediction_rate": 0.2833333333333333,
+      "predicted_mean_lots": 2.3826940482244905,
+      "actual_mean_lots": 5.9161776406133315,
+      "error_share": 0.005292571780853587,
+      "direction": "under_allocated_by_baseline"
+    }
+  ],
+  "feature_audit": {
+    "groups": [
+      {
+        "name": "all_evaluated",
+        "rows": 4942,
+        "high_tier_rows": 1392,
+        "unique_stocks": 129,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.26062322946175637,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 0.6491299069202752,
+        "pool_public_offer_shares_coverage": 0.6491299069202752,
+        "initial_public_offer_shares_coverage": 0.7938081748280048,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0.0024281667341157424,
+        "offer_proxy_coverage": 0.6491299069202752
+      },
+      {
+        "name": "high_tier",
+        "rows": 1392,
+        "high_tier_rows": 1392,
+        "unique_stocks": 129,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.9216954022988506,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 0.6889367816091954,
+        "pool_public_offer_shares_coverage": 0.6889367816091954,
+        "initial_public_offer_shares_coverage": 0.7974137931034483,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0.005747126436781609,
+        "offer_proxy_coverage": 0.6889367816091954
+      },
+      {
+        "name": "low_mid_public_gt_margin",
+        "rows": 687,
+        "high_tier_rows": 687,
+        "unique_stocks": 57,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.9286754002911208,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 0.653566229985444,
+        "pool_public_offer_shares_coverage": 0.653566229985444,
+        "initial_public_offer_shares_coverage": 0.7874818049490538,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0.002911208151382824,
+        "offer_proxy_coverage": 0.653566229985444
+      },
+      {
+        "name": "v14_active",
+        "rows": 435,
+        "high_tier_rows": 435,
+        "unique_stocks": 33,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.9517241379310345,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 1,
+        "pool_public_offer_shares_coverage": 1,
+        "initial_public_offer_shares_coverage": 0.9126436781609195,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0,
+        "offer_proxy_coverage": 1
+      },
+      {
+        "name": "v14_top5_stock_rows",
+        "rows": 218,
+        "high_tier_rows": 77,
+        "unique_stocks": 5,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.3302752293577982,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 1,
+        "pool_public_offer_shares_coverage": 1,
+        "initial_public_offer_shares_coverage": 0.7844036697247706,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0,
+        "offer_proxy_coverage": 1
+      },
+      {
+        "name": "v14_active_offer_proxy_small",
+        "rows": 152,
+        "high_tier_rows": 152,
+        "unique_stocks": 14,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.9407894736842105,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 1,
+        "pool_public_offer_shares_coverage": 1,
+        "initial_public_offer_shares_coverage": 1,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0,
+        "offer_proxy_coverage": 1
+      },
+      {
+        "name": "v14_active_offer_proxy_mid_large",
+        "rows": 283,
+        "high_tier_rows": 283,
+        "unique_stocks": 19,
+        "valid_applications_coverage": 1,
+        "b_position_coverage": 0.9575971731448764,
+        "allocation_pool_coverage": 1,
+        "public_final_pct_coverage": 1,
+        "final_public_offer_shares_coverage": 1,
+        "pool_public_offer_shares_coverage": 1,
+        "initial_public_offer_shares_coverage": 0.8657243816254417,
+        "public_offer_ratio_coverage": 1,
+        "clawback_ratio_coverage": 1,
+        "margin_subscription_multiple_coverage": 0,
+        "offer_proxy_coverage": 1
+      }
+    ],
+    "top_contributors": [
+      {
+        "stock_code": "02714",
+        "contribution_share": 0.543211806842931,
+        "contribution_improvement": 6913.846153379483,
+        "listing_year": 2026,
+        "high_tier_rows": 12,
+        "v14_active_rows": 12,
+        "offer_proxy_hkd": 1068412800,
+        "demand_bucket": "low",
+        "public_subscription_multiple": 4.9,
+        "margin_subscription_multiple": 0,
+        "demand_divergence": 0.6901960800285136,
+        "same_batch_pressure": 0.3503590138110415,
+        "has_valid_applications": true,
+        "has_b_position": true,
+        "has_public_final_pct": true,
+        "has_pool_public_offer_shares": true,
+        "has_final_public_offer_shares": true,
+        "baseline_high_tier_lots_mae": 799.6167172570099,
+        "v14_high_tier_lots_mae": 224.5528081158436
+      },
+      {
+        "stock_code": "06031",
+        "contribution_share": 0.11636032065062121,
+        "contribution_improvement": 1481.0012323037008,
+        "listing_year": 2025,
+        "high_tier_rows": 20,
+        "v14_active_rows": 20,
+        "offer_proxy_hkd": 1236307380,
+        "demand_bucket": "low",
+        "public_subscription_multiple": 51.9,
+        "margin_subscription_multiple": 0,
+        "demand_divergence": 1.7151673578484576,
+        "same_batch_pressure": 0.3513714195116795,
+        "has_valid_applications": true,
+        "has_b_position": true,
+        "has_public_final_pct": true,
+        "has_pool_public_offer_shares": true,
+        "has_final_public_offer_shares": true,
+        "baseline_high_tier_lots_mae": 230.96404857405642,
+        "v14_high_tier_lots_mae": 174.1247871999446
+      },
+      {
+        "stock_code": "00501",
+        "contribution_share": 0.08328834428394617,
+        "contribution_improvement": 1060.070476184277,
+        "listing_year": 2026,
+        "high_tier_rows": 16,
+        "v14_active_rows": 16,
+        "offer_proxy_hkd": 479984000,
+        "demand_bucket": "low",
+        "public_subscription_multiple": 8.3,
+        "margin_subscription_multiple": 0,
+        "demand_divergence": 0.9190780923760739,
+        "same_batch_pressure": 0,
+        "has_valid_applications": true,
+        "has_b_position": true,
+        "has_public_final_pct": true,
+        "has_pool_public_offer_shares": true,
+        "has_final_public_offer_shares": true,
+        "baseline_high_tier_lots_mae": 106.2162766299542,
+        "v14_high_tier_lots_mae": 39.96187186843689
+      },
+      {
+        "stock_code": "03881",
+        "contribution_share": 0.0566138231778117,
+        "contribution_improvement": 720.5647201979872,
+        "listing_year": 2025,
+        "high_tier_rows": 11,
+        "v14_active_rows": 11,
+        "offer_proxy_hkd": 142230400,
+        "demand_bucket": "low",
+        "public_subscription_multiple": 21.6,
+        "margin_subscription_multiple": 0,
+        "demand_divergence": 1.334453751150931,
+        "same_batch_pressure": 0.350823296234182,
+        "has_valid_applications": true,
+        "has_b_position": true,
+        "has_public_final_pct": true,
+        "has_pool_public_offer_shares": true,
+        "has_final_public_offer_shares": true,
+        "baseline_high_tier_lots_mae": 255.00602912407666,
+        "v14_high_tier_lots_mae": 189.50014546971414
+      },
+      {
+        "stock_code": "02259",
+        "contribution_share": 0.04601438596733099,
+        "contribution_improvement": 585.658082929591,
+        "listing_year": 2025,
+        "high_tier_rows": 18,
+        "v14_active_rows": 17,
+        "offer_proxy_hkd": 2498426569,
+        "demand_bucket": "mid",
+        "public_subscription_multiple": 239.7,
+        "margin_subscription_multiple": 0,
+        "demand_divergence": 2,
+        "same_batch_pressure": 0.36913848856241765,
+        "has_valid_applications": true,
+        "has_b_position": true,
+        "has_public_final_pct": true,
+        "has_pool_public_offer_shares": true,
+        "has_final_public_offer_shares": true,
+        "baseline_high_tier_lots_mae": 96.46879717761622,
+        "v14_high_tier_lots_mae": 65.86009264441648
+      }
+    ],
+    "warnings": [
+      "high_tier final_public_offer_shares coverage 68.9%",
+      "high_tier margin_subscription_multiple coverage 0.6%",
+      "low_mid_public_gt_margin final_public_offer_shares coverage 65.4%",
+      "low_mid_public_gt_margin margin_subscription_multiple coverage 0.3%",
+      "v14_active margin_subscription_multiple coverage 0.0%",
+      "v14_top5_stock_rows b_position coverage 33.0%",
+      "v14_top5_stock_rows margin_subscription_multiple coverage 0.0%",
+      "v14_active_offer_proxy_small margin_subscription_multiple coverage 0.0%",
+      "v14_active_offer_proxy_mid_large margin_subscription_multiple coverage 0.0%"
+    ],
+    "recommendation": "feature completeness is insufficient for allocation promotion; prioritize real B-position, margin subscription coverage, and final/pool public shares before another alpha round"
+  },
+  "overfit_guard": {
+    "single_stock_contribution_max": 0.543211806842931,
+    "top5_stock_contribution": 0.8454886809226411,
+    "active_ratio": 0.08802104411169567,
+    "high_tier_active_ratio": 0.3125,
+    "pass": false,
+    "reason": "single_stock_contribution_gt_20pct;top5_stock_contribution_gt_50pct"
+  },
+  "promotion_candidate": false,
+  "promotion_reason": "stability_guard_failed:drop_top1_high_tier_mae_not_improved_5pct;drop_top5_high_tier_mae_not_improved_3pct;overfit_guard_failed:single_stock_contribution_gt_20pct;top5_stock_contribution_gt_50pct",
+  "next_step": "do not publish; inspect failing segments and design narrower high-tier boundary alpha"
+}

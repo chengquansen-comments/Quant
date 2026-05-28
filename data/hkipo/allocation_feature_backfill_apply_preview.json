@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-05-25T12:25:15.229595Z",
+  "input_path": "data/hkipo/allocation_ladder_results.tsv",
+  "backfill_path": "data/hkipo/allocation_feature_backfill_template.tsv",
+  "output_path": "data/hkipo/allocation_ladder_results.backfilled.tsv",
+  "apply": false,
+  "rows_read": 5149,
+  "rows_changed": 0,
+  "stocks_changed": 0,
+  "field_changes": {},
+  "stock_changes": null,
+  "warnings": [],
+  "next_step": "preview only; review warnings and rerun with --apply to write the output TSV"
+}

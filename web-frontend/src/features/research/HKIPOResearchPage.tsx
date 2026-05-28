@@ -525,9 +525,9 @@ function PredictionRow({ item }: { item: HKIPOPrediction }) {
         <ReturnValue value={item.expected_cash_roi} />
       </td>
       <td className="px-5 py-4 text-right font-mono text-slate-300">HK$ {formatMoney(item.expected_net_hkd)}</td>
-      <td className="px-5 py-4 text-right">
-        <ReturnValue value={item.expected_day1_return_pct} />
-      </td>
+	      <td className="px-5 py-4 text-right">
+	        <ReturnStack expected={item.expected_day1_return_pct} ranking={item.return_ranking_return_pct} />
+	      </td>
       <td className="px-5 py-4 text-right">
         <ReturnValue value={item.expected_week1_return_pct} />
       </td>
@@ -583,14 +583,27 @@ function Coverage({ label, count, total }: { label: string; count: number; total
 }
 
 function ReturnValue({ value }: { value: number }) {
-  const positive = value >= 0
-  const Icon = positive ? ArrowUp : ArrowDown
-  return (
+	const positive = value >= 0
+	const Icon = positive ? ArrowUp : ArrowDown
+	return (
     <span className={`inline-flex items-center justify-end gap-1 font-mono ${positive ? 'text-emerald-300' : 'text-rose-300'}`}>
       <Icon className="h-3.5 w-3.5" />
       {formatPercent(value)}
     </span>
-  )
+	)
+}
+
+function ReturnStack({ expected, ranking }: { expected: number; ranking?: number }) {
+	return (
+		<div className="flex flex-col items-end gap-1">
+			<ReturnValue value={expected} />
+			{ranking !== undefined ? (
+				<div className="text-[11px] text-slate-500">
+					排序 <ReturnValue value={ranking} />
+				</div>
+			) : null}
+		</div>
+	)
 }
 
 function formatOptionalPercent(value?: number) {

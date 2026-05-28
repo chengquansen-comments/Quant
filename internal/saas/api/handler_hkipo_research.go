@@ -138,6 +138,11 @@ type hkipoPredictionView struct {
 	ExpectedCashROI                           float64 `json:"expected_cash_roi"`
 	ExpectedNetHKD                            float64 `json:"expected_net_hkd"`
 	ExpectedDay1ReturnPct                     float64 `json:"expected_day1_return_pct"`
+	ReturnRankingReturnPct                    float64 `json:"return_ranking_return_pct,omitempty"`
+	ReturnModelVersion                        string  `json:"return_model_version,omitempty"`
+	ReturnAlphaComponents                     string  `json:"return_alpha_components,omitempty"`
+	ReturnBreakRiskScore                      float64 `json:"return_break_risk_score,omitempty"`
+	ReturnTailUpsideScore                     float64 `json:"return_tail_upside_score,omitempty"`
 	PredictedReturnP05                        float64 `json:"predicted_return_p05,omitempty"`
 	PredictedReturnP50                        float64 `json:"predicted_return_p50,omitempty"`
 	PredictedReturnP95                        float64 `json:"predicted_return_p95,omitempty"`
@@ -382,6 +387,11 @@ type hkipoLivePlanLegView struct {
 	TopHeadAmountHKD                  float64                         `json:"top_head_amount_hkd,omitempty"`
 	AllocationLadderStructure         hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
 	ExpectedDay1ReturnPct             float64                         `json:"expected_day1_return_pct"`
+	ReturnRankingReturnPct            float64                         `json:"return_ranking_return_pct,omitempty"`
+	ReturnModelVersion                string                          `json:"return_model_version,omitempty"`
+	ReturnAlphaComponents             string                          `json:"return_alpha_components,omitempty"`
+	ReturnBreakRiskScore              float64                         `json:"return_break_risk_score,omitempty"`
+	ReturnTailUpsideScore             float64                         `json:"return_tail_upside_score,omitempty"`
 	PredictedReturnP05                float64                         `json:"predicted_return_p05,omitempty"`
 	PredictedReturnP50                float64                         `json:"predicted_return_p50,omitempty"`
 	PredictedReturnP95                float64                         `json:"predicted_return_p95,omitempty"`
@@ -1028,6 +1038,11 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				ExpectedCashROI:                   intent.ExpectedCashROI,
 				ExpectedNetHKD:                    intent.ExpectedNetHKD,
 				ExpectedDay1ReturnPct:             intent.ExpectedReturnPct,
+				ReturnRankingReturnPct:            metadataFloat(intent.Metadata, "return_r44_r41_score_return"),
+				ReturnModelVersion:                metadataString(intent.Metadata, "return_model_version"),
+				ReturnAlphaComponents:             metadataStringList(intent.Metadata, "return_r44_components"),
+				ReturnBreakRiskScore:              metadataFloat(intent.Metadata, "return_r44_break_risk_score"),
+				ReturnTailUpsideScore:             metadataFloat(intent.Metadata, "return_r44_tail_upside_score"),
 				PredictedReturnP05:                intent.PredictedReturnP05,
 				PredictedReturnP50:                intent.PredictedReturnP50,
 				PredictedReturnP95:                intent.PredictedReturnP95,
@@ -1417,6 +1432,11 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 			TopHeadAmountHKD:                  intent.TopHeadAmountHKD,
 			AllocationLadderStructure:         intent.AllocationLadderStructure,
 			ExpectedDay1ReturnPct:             intent.ExpectedReturnPct,
+			ReturnRankingReturnPct:            metadataFloat(intent.Metadata, "return_r44_r41_score_return"),
+			ReturnModelVersion:                metadataString(intent.Metadata, "return_model_version"),
+			ReturnAlphaComponents:             metadataStringList(intent.Metadata, "return_r44_components"),
+			ReturnBreakRiskScore:              metadataFloat(intent.Metadata, "return_r44_break_risk_score"),
+			ReturnTailUpsideScore:             metadataFloat(intent.Metadata, "return_r44_tail_upside_score"),
 			PredictedReturnP05:                intent.PredictedReturnP05,
 			PredictedReturnP50:                intent.PredictedReturnP50,
 			PredictedReturnP95:                intent.PredictedReturnP95,
@@ -1830,11 +1850,11 @@ func rowsToBatchesWithActualAllocationRates(rows []store.HKIPOEvent, actualAlloc
 			candidate = enriched
 			candidate = sanitizeDecisionTimeAllocationFields(candidate)
 		}
-		actualAllocationRatesByLots := actualAllocationRatesByStockLots[normalizeStockCode(row.StockCode)]
-		if len(actualAllocationRatesByLots) > 0 {
-			candidate.ApplicationLotTiers = officialApplicationLotTiersFromRates(actualAllocationRatesByLots)
-			candidate.ApplicationLotTiersSource = hkipo.ApplicationLotTiersSourceHKEXProspectus
-		}
+		actualAllocationRatesByLots := alignActualAllocationRatesToApplicationTiers(
+			actualAllocationRatesByStockLots[normalizeStockCode(row.StockCode)],
+			candidate.ApplicationLotTiers,
+			candidate.ApplicationLotTiersSource,
+		)
 		batches[idx].Events = append(batches[idx].Events, backtest.HKIPOEvent{
 			Candidate:                   candidate,
 			ActualAllocationRate:        row.ActualAllocationRate,
@@ -1874,14 +1894,59 @@ func buildActualAllocationRatesByStockLots(results []hkipo.AllocationLadderResul
 	return out
 }
 
-func officialApplicationLotTiersFromRates(ratesByLots map[int]float64) []int {
-	tiers := make([]int, 0, len(ratesByLots))
-	for lots := range ratesByLots {
-		if lots > 0 {
-			tiers = append(tiers, lots)
+func alignActualAllocationRatesToApplicationTiers(ratesByResultLots map[int]float64, applicationLotTiers []int, applicationLotTiersSource string) map[int]float64 {
+	if len(ratesByResultLots) == 0 {
+		return nil
+	}
+	applicationTiers := hkipo.NormalizeApplicationLotTiersWithSource(applicationLotTiers, applicationLotTiersSource)
+	if len(applicationTiers) == 0 {
+		out := make(map[int]float64, len(ratesByResultLots))
+		for lots, rate := range ratesByResultLots {
+			if lots > 0 && rate > 0 {
+				out[lots] = rate
+			}
+		}
+		return out
+	}
+	sumByTier := make(map[int]float64, len(applicationTiers))
+	countByTier := make(map[int]int, len(applicationTiers))
+	for resultLots, rate := range ratesByResultLots {
+		if resultLots <= 0 || rate <= 0 {
+			continue
+		}
+		targetLots := nearestApplicationTier(resultLots, applicationTiers)
+		if targetLots <= 0 {
+			continue
+		}
+		sumByTier[targetLots] += rate
+		countByTier[targetLots]++
+	}
+	out := make(map[int]float64, len(sumByTier))
+	for lots, sum := range sumByTier {
+		if count := countByTier[lots]; count > 0 {
+			out[lots] = sum / float64(count)
 		}
 	}
-	return hkipo.NormalizeApplicationLotTiersWithSource(tiers, hkipo.ApplicationLotTiersSourceHKEXProspectus)
+	return out
+}
+
+func nearestApplicationTier(resultLots int, applicationTiers []int) int {
+	best := 0
+	bestDistance := 0
+	for _, tier := range applicationTiers {
+		if tier <= 0 {
+			continue
+		}
+		distance := tier - resultLots
+		if distance < 0 {
+			distance = -distance
+		}
+		if best == 0 || distance < bestDistance || (distance == bestDistance && tier < best) {
+			best = tier
+			bestDistance = distance
+		}
+	}
+	return best
 }
 
 func hkipoEventKey(decisionMS int64, stockCode string) string {
@@ -1936,6 +2001,58 @@ func metadataBool(metadata map[string]any, key string) bool {
 	}
 	typed, ok := value.(bool)
 	return ok && typed
+}
+
+func metadataFloat(metadata map[string]any, key string) float64 {
+	value, ok := metadata[key]
+	if !ok {
+		return 0
+	}
+	switch typed := value.(type) {
+	case float64:
+		return typed
+	case float32:
+		return float64(typed)
+	case int:
+		return float64(typed)
+	case int64:
+		return float64(typed)
+	default:
+		return 0
+	}
+}
+
+func metadataString(metadata map[string]any, key string) string {
+	value, ok := metadata[key]
+	if !ok {
+		return ""
+	}
+	typed, ok := value.(string)
+	if !ok {
+		return ""
+	}
+	return typed
+}
+
+func metadataStringList(metadata map[string]any, key string) string {
+	value, ok := metadata[key]
+	if !ok {
+		return ""
+	}
+	switch typed := value.(type) {
+	case []string:
+		return strings.Join(typed, ",")
+	case []any:
+		parts := make([]string, 0, len(typed))
+		for _, item := range typed {
+			if part, ok := item.(string); ok && strings.TrimSpace(part) != "" {
+				parts = append(parts, part)
+			}
+		}
+		return strings.Join(parts, ",")
+	default:
+		return ""
+	}
 }
 
 func rowsToCalibrationSamples(rows []store.HKIPOEvent) []hkipo.CalibrationSample {
@@ -2288,6 +2405,9 @@ func (h *HKIPOResearchHandler) promoteHKIPOModelComponent(ctx context.Context, i
 		modelType := hkipoGeneModelType(target)
 		if !validHKIPOModelType(modelType) {
 			return fmt.Errorf("unsupported hk ipo model_type %q", modelType)
+		}
+		if strings.Contains(target.SourceModels, "target:R44") && !strings.Contains(target.SourceModels, "runtime_guard_pass:true") {
+			return fmt.Errorf("R44 runtime guard has not passed; refresh the R44 challenger before promotion")
 		}
 		now := time.Now().UTC()
 		if err := tx.Model(&store.GeneRecord{}).
@@ -2814,6 +2934,9 @@ func hkipoModelDisplayID(gene store.GeneRecord, modelType string) string {
 	case hkipoModelTypeAllocation:
 		return fmt.Sprintf("A%d", gene.ID)
 	case hkipoModelTypeReturn:
+		if strings.Contains(gene.SourceModels, "target:R44") {
+			return "R44"
+		}
 		return fmt.Sprintf("R%d", gene.ID)
 	case hkipoModelTypeDecision:
 		allocationID, returnID := parseDecisionSourceModels(gene.SourceModels)

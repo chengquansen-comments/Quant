@@ -186,6 +186,9 @@ func EstimateAllocationForCandidate(candidate CandidateSnapshot, applicationAmou
 }
 
 func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget float64, config ModelConfig) []SubscriptionIntent {
+	if isR44ReturnModel(config) {
+		return rankCandidatesByR44ExpectedReturn(candidates, cashBudget, config)
+	}
 	optionsByCandidate := make([][]optimizerOption, len(candidates))
 	intents := make([]SubscriptionIntent, len(candidates))
 	for i, candidate := range candidates {
@@ -215,6 +218,84 @@ func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget f
 			intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
 			intent.Metadata["optimizer_option_count"] = len(options)
 			intent.Metadata["optimizer_option_rank"] = options[choice].OptionRank
+		}
+		attachLadderEvaluations(&intent, candidates[i], cashBudget, config, true)
+		intents[i] = intent
+	}
+	return intents
+}
+
+func rankCandidatesByR44ExpectedReturn(candidates []CandidateSnapshot, cashBudget float64, config ModelConfig) []SubscriptionIntent {
+	optionsByCandidate := make([][]optimizerOption, len(candidates))
+	intents := make([]SubscriptionIntent, len(candidates))
+	baseReturns := make([]float64, len(candidates))
+	baseRankEVs := make([]float64, len(candidates))
+	for i, candidate := range candidates {
+		options, fallback := optimizerOptionsForCandidate(i, candidate, cashBudget, config)
+		optionsByCandidate[i] = options
+		intents[i] = fallback
+		baseReturns[i] = fallback.ExpectedReturnPct
+		baseRankEVs[i] = fallback.ExpectedGrossHKD
+		bestNet := fallback.ExpectedNetHKD
+		for _, option := range options {
+			if option.Intent.ExpectedNetHKD > bestNet {
+				bestNet = option.Intent.ExpectedNetHKD
+				baseReturns[i] = option.Intent.ExpectedReturnPct
+				baseRankEVs[i] = option.Intent.ExpectedGrossHKD
+			}
+		}
+	}
+
+	baseRanks := rankFloatIndexesDesc(baseRankEVs)
+	k := int(math.Ceil(float64(len(candidates)) * 0.30))
+	if k < 1 {
+		k = 1
+	}
+
+	r41ScoreReturns := make([]float64, len(candidates))
+	r41EVs := make([]float64, len(candidates))
+	for i, candidate := range candidates {
+		r41 := r44RuntimeR41Score(candidate, candidates, baseReturns[i], baseRanks[i], k)
+		r41ScoreReturns[i] = r41.ScoreReturn
+		r41EVs[i] = r41.ScoreReturn * r44BestExpectedAllocationHKD(optionsByCandidate[i], intents[i])
+		r44ApplyRuntimeScoreToIntent(&intents[i], r41, false)
+		for optionIndex := range optionsByCandidate[i] {
+			r44ApplyRuntimeScoreToOption(&optionsByCandidate[i][optionIndex], r41)
+		}
+	}
+	ranks := rankFloatIndexesDesc(r41EVs)
+	for i, candidate := range candidates {
+		if !r44RuntimeVeto(candidate, r41EVs[i], ranks[i], k) {
+			continue
+		}
+		optionsByCandidate[i] = nil
+		intents[i] = r44VetoIntent(intents[i], candidate, r41EVs[i], ranks[i])
+	}
+
+	state := optimizeCandidateOptions(optionsByCandidate, cashBudget)
+	for i, options := range optionsByCandidate {
+		choice := -1
+		if i < len(state.Choices) {
+			choice = state.Choices[i]
+		}
+		if choice < 0 || choice >= len(options) {
+			markOptimizerSkip(&intents[i], state, cashBudget, len(options))
+			attachLadderEvaluations(&intents[i], candidates[i], cashBudget, config, false)
+			continue
+		}
+		intent := options[choice].Intent
+		if intent.Metadata != nil {
+			intent.Metadata["allocation_mode"] = "knapsack_optimizer"
+			intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
+			intent.Metadata["optimizer_selected"] = true
+			intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+			intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
+			intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
+			intent.Metadata["optimizer_option_count"] = len(options)
+			intent.Metadata["optimizer_option_rank"] = options[choice].OptionRank
+			intent.Metadata["return_r44_sidecar_rank"] = ranks[i]
+			intent.Metadata["return_r44_sidecar_active"] = false
+			intent.Metadata["return_r44_r41_score_return"] = r41ScoreReturns[i]
 		}
 		attachLadderEvaluations(&intent, candidates[i], cashBudget, config, true)
 		intents[i] = intent
@@ -406,6 +487,7 @@ func preservesPublishedHalfThousandTiers(source string) bool {
 	case ApplicationLotTiersSourceHKEXProspectus,
 		ApplicationLotTiersSourceDuetopia,
 		ApplicationLotTiersSourceOfficialProspectus,
+		ApplicationLotTiersSourceOfficialAllotment,
 		ApplicationLotTiersSourceManualImport:
 		return true
 	default:
@@ -462,6 +544,21 @@ func optimizerCostUnits(cashRequiredHKD float64) int {
 	return int(math.Ceil(cashRequiredHKD - 1e-9))
 }
 
+func rankFloatIndexesDesc(values []float64) map[int]int {
+	indexes := make([]int, len(values))
+	for i := range values {
+		indexes[i] = i
+	}
+	sort.SliceStable(indexes, func(i, j int) bool {
+		return values[indexes[i]] > values[indexes[j]]
+	})
+	ranks := make(map[int]int, len(values))
+	for rank, index := range indexes {
+		ranks[index] = rank + 1
+	}
+	return ranks
+}
+
 func makeSkipChoices(count int) []int {
 	choices := make([]int, count)
 	for i := range choices {
@@ -506,6 +603,19 @@ func betterOptimizerFallback(candidate, incumbent SubscriptionIntent) bool {
 
 func markOptimizerSkip(intent *SubscriptionIntent, state optimizerState, cashBudget float64, optionCount int) {
 	intent.Action = ActionSkip
+	if intent.Reason == "r44_rank_score_sidecar_veto" {
+		if intent.Metadata == nil {
+			intent.Metadata = map[string]any{}
+		}
+		intent.Metadata["allocation_mode"] = "knapsack_optimizer"
+		intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
+		intent.Metadata["optimizer_selected"] = false
+		intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+		intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
+		intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
+		intent.Metadata["optimizer_option_count"] = optionCount
+		return
+	}
 	if intent.ExpectedNetHKD <= 0 {
 		intent.Reason = "negative_ev"
 	} else if intent.Reason == "" || intent.Reason == "positive_expected_value" {
@@ -521,6 +631,81 @@ func markOptimizerSkip(intent *SubscriptionIntent, state optimizerState, cashBud
 	intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
 	intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
 	intent.Metadata["optimizer_option_count"] = optionCount
+}
+
+func r44VetoIntent(intent SubscriptionIntent, candidate CandidateSnapshot, originalEV float64, rank int) SubscriptionIntent {
+	intent.Action = ActionSkip
+	intent.Reason = "r44_rank_score_sidecar_veto"
+	intent.ExpectedNetHKD = -0.01
+	intent.ExpectedNetPct = 0
+	intent.ExpectedCashROI = 0
+	if intent.Metadata == nil {
+		intent.Metadata = map[string]any{}
+	}
+	intent.Metadata["return_actual_model"] = "r44_rank_score_sidecar"
+	intent.Metadata["return_model_version"] = ReturnModelVersionR44
+	intent.Metadata["return_r44_sidecar_active"] = true
+	intent.Metadata["return_r44_sidecar_rank"] = rank
+	intent.Metadata["return_r44_sidecar_original_ev_hkd"] = roundHKD(originalEV)
+	intent.Metadata["return_r44_sidecar_risk_score"] = r44RuntimeBreakRiskScore(candidate)
+	intent.Metadata["return_r44_sidecar_tail_score"] = r44RuntimeTailRecoveryScore(candidate)
+	return intent
+}
+
+type r44RuntimeScore struct {
+	PredictedReturn float64
+	ScoreReturn     float64
+	BreakRisk       float64
+	TailUpside      float64
+	RankConfidence  float64
+	Components      []string
+}
+
+func r44ApplyRuntimeScoreToOption(option *optimizerOption, score r44RuntimeScore) {
+	r44ApplyRuntimeScoreToIntent(&option.Intent, score, true)
+}
+
+func r44ApplyRuntimeScoreToIntent(intent *SubscriptionIntent, score r44RuntimeScore, candidateOption bool) {
+	if intent == nil {
+		return
+	}
+	expectedGrossHKD := intent.ExpectedAllocationHKD * score.ScoreReturn
+	costHKD := intent.FinancingCostHKD + intent.AllocationCostHKD + intent.FixedFeeHKD + intent.TailRiskCostHKD
+	expectedNetHKD := expectedGrossHKD - costHKD
+	intent.ExpectedReturnPct = score.PredictedReturn
+	intent.ExpectedGrossHKD = roundHKD(expectedGrossHKD)
+	intent.ExpectedNetHKD = roundHKD(expectedNetHKD)
+	if intent.ApplicationAmountHKD > 0 {
+		intent.ExpectedNetPct = expectedNetHKD / intent.ApplicationAmountHKD
+	}
+	if intent.CashRequiredHKD > 0 {
+		intent.ExpectedCashROI = expectedNetHKD / intent.CashRequiredHKD
+		intent.Score = intent.ExpectedCashROI
+	}
+	if intent.Metadata == nil {
+		intent.Metadata = map[string]any{}
+	}
+	intent.Metadata["return_actual_model"] = "r44_sparse_gated_runtime"
+	intent.Metadata["return_model_version"] = ReturnModelVersionR44
+	intent.Metadata["return_r44_r41_score_return"] = score.ScoreReturn
+	intent.Metadata["return_r44_predicted_return"] = score.PredictedReturn
+	intent.Metadata["return_r44_break_risk_score"] = score.BreakRisk
+	intent.Metadata["return_r44_tail_upside_score"] = score.TailUpside
+	intent.Metadata["return_r44_rank_confidence"] = score.RankConfidence
+	intent.Metadata["return_r44_components"] = append([]string(nil), score.Components...)
+	intent.Metadata["return_r44_runtime_candidate_option"] = candidateOption
+}
+
+func r44BestExpectedAllocationHKD(options []optimizerOption, fallback SubscriptionIntent) float64 {
+	bestNet := fallback.ExpectedNetHKD
+	bestAllocation := fallback.ExpectedAllocationHKD
+	for _, option := range options {
+		if option.Intent.ExpectedNetHKD > bestNet {
+			bestNet = option.Intent.ExpectedNetHKD
+			bestAllocation = option.Intent.ExpectedAllocationHKD
+		}
+	}
+	return bestAllocation
 }
 
 func BuildLadderEvaluations(candidate CandidateSnapshot, params Params, cashBudgetHKD float64, selectedLots int, selectedByOptimizer bool) []LadderEvaluation {
@@ -1132,6 +1317,371 @@ func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, qua
 	}
 
 	return heuristicReturnPrediction(candidate, config, demand, quality, market, valuation)
+}
+
+func isR44ReturnModel(config ModelConfig) bool {
+	return strings.TrimSpace(config.ReturnModelVersion) == ReturnModelVersionR44
+}
+
+func r44RuntimeVeto(candidate CandidateSnapshot, predictedEVHKD float64, rank, k int) bool {
+	if rank > k || predictedEVHKD <= 0 || predictedEVHKD > 150 {
+		return false
+	}
+	return r44RuntimeBreakRiskScore(candidate) >= 0.50 && r44RuntimeTailRecoveryScore(candidate) < 0.72
+}
+
+func r44RuntimeR41Score(candidate CandidateSnapshot, batchCandidates []CandidateSnapshot, baseReturn float64, baseRank, topK int) r44RuntimeScore {
+	r40 := r44RuntimeR40Score(candidate, batchCandidates, baseReturn)
+	demandAlpha := r44RuntimeDemandConvictionAlpha(candidate)
+	batchAlpha := r44RuntimeSameBatchCapitalAlpha(candidate, batchCandidates)
+	boundaryAlpha := r44RuntimeTopKBoundaryCorrection(candidate, batchCandidates)
+	tailBonus := r44RuntimeTailBonus(candidate)
+	breakPenalty := r44RuntimeBaseBreakPenalty(candidate)
+	components := make([]string, 0, 5)
+	boundaryWindow := baseRank >= maxInt(1, topK-1) && baseRank <= topK+3
+	boundaryGate := boundaryWindow && math.Abs(boundaryAlpha) >= 0.030
+	breakGate := breakPenalty >= 0.09 && baseReturn >= 0.10 && (baseRank <= topK+4 || candidate.SameBatchOfferSizeShare >= 0.45)
+	tailGate := tailBonus >= 0.10 && baseRank >= topK+1 && baseRank <= topK+3
+	mismatchGate := math.Abs(batchAlpha) >= 0.070 && boundaryWindow
+	if !boundaryGate && !breakGate && !tailGate && !mismatchGate {
+		return r44RuntimeScore{
+			PredictedReturn: quant.ClipFloat64(baseReturn, -1.5, 2.5),
+			ScoreReturn:     quant.ClipFloat64(baseReturn, -1.5, 2.5),
+			BreakRisk:       breakPenalty,
+			TailUpside:      tailBonus,
+			Components:      []string{"base_only"},
+		}
+	}
+	returnCorrection := r40.PredictedReturn - baseReturn
+	scoreCorrection := returnCorrection
+	shrink := 0.0
+	if boundaryGate {
+		shrink = math.Max(shrink, 0.42)
+		components = append(components, "topk_boundary_correction")
+	}
+	if breakGate {
+		shrink = math.Max(shrink, 0.58)
+		components = append(components, "break_probability_penalty")
+	}
+	if tailGate {
+		shrink = math.Max(shrink, 0.62)
+		components = append(components, "tail_probability_bonus")
+	}
+	if mismatchGate {
+		shrink = math.Max(shrink, 0.48)
+		components = append(components, "same_batch_capital_competition_alpha")
+	}
+	if math.Abs(demandAlpha) >= 0.08 && (boundaryGate || tailGate || breakGate) {
+		shrink = math.Max(shrink, 0.38)
+		components = append(components, "demand_conviction_alpha")
+	}
+	returnCorrection = quant.ClipFloat64(returnCorrection*shrink*0.55, -0.08, 0.10)
+	scoreCorrection = quant.ClipFloat64((scoreCorrection+boundaryAlpha*0.75+batchAlpha*0.45+tailBonus*0.45-breakPenalty*0.65)*shrink, -0.26, 0.24)
+	if breakGate {
+		scoreCorrection = math.Min(scoreCorrection, -0.12)
+	}
+	if tailGate {
+		scoreCorrection = math.Max(scoreCorrection, 0.12)
+	}
+	if baseReturn >= 0 && baseReturn+returnCorrection < 0 && breakPenalty < 0.16 {
+		returnCorrection = -math.Max(0, baseReturn-0.015)
+	}
+	if baseReturn < 0 && baseReturn+returnCorrection >= 0 && tailBonus < 0.12 {
+		returnCorrection = math.Min(-baseReturn-0.015, returnCorrection)
+	}
+	if len(components) == 0 || math.Abs(scoreCorrection) <= 0.005 {
+		components = []string{"base_only"}
+	}
+	return r44RuntimeScore{
+		PredictedReturn: quant.ClipFloat64(baseReturn+returnCorrection, -1.5, 2.5),
+		ScoreReturn:     quant.ClipFloat64(baseReturn+scoreCorrection, -1.5, 2.5),
+		BreakRisk:       breakPenalty,
+		TailUpside:      tailBonus,
+		RankConfidence:  math.Abs(boundaryAlpha) + math.Abs(batchAlpha),
+		Components:      components,
+	}
+}
+
+func r44RuntimeR40Score(candidate CandidateSnapshot, batchCandidates []CandidateSnapshot, baseReturn float64) r44RuntimeScore {
+	demandAlpha := r44RuntimeDemandConvictionAlpha(candidate)
+	batchAlpha := r44RuntimeSameBatchCapitalAlpha(candidate, batchCandidates)
+	boundaryAlpha := r44RuntimeTopKBoundaryCorrection(candidate, batchCandidates)
+	tailBonus := r44RuntimeTailBonus(candidate)
+	breakPenalty := r44RuntimeBaseBreakPenalty(candidate)
+	positive := math.Max(0, demandAlpha) + math.Max(0, batchAlpha) + math.Max(0, boundaryAlpha) + tailBonus
+	negative := math.Min(0, demandAlpha) + math.Min(0, batchAlpha) + math.Min(0, boundaryAlpha) - breakPenalty
+	switch r44RuntimeMarketState(candidate) {
+	case "hot":
+		positive *= 1.12
+		negative *= 0.85
+	case "cold":
+		positive *= 0.35
+		negative *= 1.25
+	}
+	adjustment := quant.ClipFloat64(positive+negative, -0.30, 0.35)
+	predictedReturn := quant.ClipFloat64(baseReturn+adjustment, -1.5, 2.5)
+	scoreReturn := quant.ClipFloat64(predictedReturn+boundaryAlpha*0.65+batchAlpha*0.35, -1.5, 2.5)
+	return r44RuntimeScore{
+		PredictedReturn: predictedReturn,
+		ScoreReturn:     scoreReturn,
+		BreakRisk:       breakPenalty,
+		TailUpside:      tailBonus,
+		RankConfidence:  math.Abs(boundaryAlpha) + math.Abs(batchAlpha),
+	}
+}
+
+func R44RuntimeVetoForCandidate(candidate CandidateSnapshot, predictedEVHKD float64, rank, k int) bool {
+	return r44RuntimeVeto(candidate, predictedEVHKD, rank, k)
+}
+
+func R44RuntimeBreakRiskScore(candidate CandidateSnapshot) float64 {
+	return r44RuntimeBreakRiskScore(candidate)
+}
+
+func R44RuntimeTailRecoveryScore(candidate CandidateSnapshot) float64 {
+	return r44RuntimeTailRecoveryScore(candidate)
+}
+
+func R44RuntimeScoreForCandidate(candidate CandidateSnapshot, batchCandidates []CandidateSnapshot, baseReturn float64, baseRank, topK int) (float64, float64) {
+	score := r44RuntimeR41Score(candidate, batchCandidates, baseReturn, baseRank, topK)
+	return score.PredictedReturn, score.ScoreReturn
+}
+
+func r44RuntimeDemandConvictionAlpha(candidate CandidateSnapshot) float64 {
+	publicBucket := r44RuntimeDemandBucket(candidate.PublicSubscriptionMultiple)
+	marginBucket := r44RuntimeDemandBucket(candidate.MarginSubscriptionMultiple)
+	publicLog := math.Log1p(math.Max(0, candidate.PublicSubscriptionMultiple))
+	marginLog := math.Log1p(math.Max(0, candidate.MarginSubscriptionMultiple))
+	divergence := publicLog - marginLog
+	alpha := 0.0
+	if (publicBucket == "high" || publicBucket == "extreme") && (marginBucket == "high" || marginBucket == "extreme") {
+		alpha += 0.055
+	}
+	if publicBucket == "extreme" && marginBucket == "extreme" {
+		alpha += 0.045
+	}
+	if publicBucket == "extreme" && (marginBucket == "low" || marginBucket == "mid") {
+		alpha -= 0.070
+	}
+	if marginBucket == "extreme" && (publicBucket == "low" || publicBucket == "mid") {
+		alpha -= 0.035
+	}
+	if divergence > 2.2 {
+		alpha -= 0.030
+	}
+	if divergence < -2.0 {
+		alpha -= 0.020
+	}
+	return alpha
+}
+
+func r44RuntimeDemandBucket(multiple float64) string {
+	if multiple <= 0 {
+		return "unknown"
+	}
+	switch {
+	case multiple > 2800:
+		return "extreme"
+	case multiple > 750:
+		return "high"
+	case multiple > 140:
+		return "mid"
+	default:
+		return "low"
+	}
+}
+
+func r44RuntimeSameBatchCapitalAlpha(candidate CandidateSnapshot, batchCandidates []CandidateSnapshot) float64 {
+	if len(batchCandidates) < 2 {
+		return 0
+	}
+	rankPct := candidate.SameBatchPublicSubscriptionRankPct
+	if rankPct == 0 {
+		rankPct = r44RuntimePercentileRank(candidate.PublicSubscriptionMultiple, batchCandidates, func(c CandidateSnapshot) float64 { return c.PublicSubscriptionMultiple })
+	}
+	demandShare := r44RuntimeSafeRatio(candidate.SameBatchPublicDemandHKD, candidate.SameBatchTotalPublicDemandHKD)
+	alpha := (rankPct - 0.50) * 0.09
+	if demandShare > 0 && candidate.SameBatchOfferSizeShare > 0 {
+		alpha += quant.ClipFloat64((demandShare-candidate.SameBatchOfferSizeShare)*0.18, -0.06, 0.08)
+	}
+	if candidate.SameBatchOfferSizeShare >= 0.55 && rankPct < 0.65 {
+		alpha -= 0.055
+	}
+	if candidate.SameBatchIPOCount >= 4 && rankPct < 0.35 {
+		alpha -= 0.035
+	}
+	return alpha
+}
+
+func r44RuntimeTopKBoundaryCorrection(candidate CandidateSnapshot, batchCandidates []CandidateSnapshot) float64 {
+	if len(batchCandidates) < 3 {
+		return 0
+	}
+	publicRank := r44RuntimePercentileRank(candidate.PublicSubscriptionMultiple, batchCandidates, func(c CandidateSnapshot) float64 { return c.PublicSubscriptionMultiple })
+	marginRank := r44RuntimePercentileRank(candidate.MarginSubscriptionMultiple, batchCandidates, func(c CandidateSnapshot) float64 { return c.MarginSubscriptionMultiple })
+	sizeRank := r44RuntimePercentileRank(-math.Log1p(math.Max(0, candidate.OfferSizeHKD)), batchCandidates, func(c CandidateSnapshot) float64 {
+		return -math.Log1p(math.Max(0, c.OfferSizeHKD))
+	})
+	sponsorRank := r44RuntimePercentileRank(candidate.SponsorScore, batchCandidates, func(c CandidateSnapshot) float64 { return c.SponsorScore })
+	score := 0.48*publicRank + 0.22*marginRank + 0.20*sizeRank + 0.10*sponsorRank
+	if score >= 0.72 {
+		return 0.070
+	}
+	if score >= 0.62 {
+		return 0.035
+	}
+	if score <= 0.30 {
+		return -0.060
+	}
+	if score <= 0.40 {
+		return -0.030
+	}
+	return 0
+}
+
+func r44RuntimePercentileRank(value float64, candidates []CandidateSnapshot, getter func(CandidateSnapshot) float64) float64 {
+	if len(candidates) <= 1 {
+		return 0.5
+	}
+	less := 0
+	total := 0
+	for _, candidate := range candidates {
+		other := getter(candidate)
+		if math.IsNaN(other) || math.IsInf(other, 0) {
+			continue
+		}
+		total++
+		if other < value {
+			less++
+		}
+	}
+	if total <= 1 {
+		return 0.5
+	}
+	return float64(less) / float64(total-1)
+}
+
+func r44RuntimeSafeRatio(numerator, denominator float64) float64 {
+	if denominator == 0 || math.IsNaN(denominator) || math.IsInf(denominator, 0) {
+		return 0
+	}
+	return numerator / denominator
+}
+
+func r44RuntimeBreakRiskScore(candidate CandidateSnapshot) float64 {
+	risk := r44RuntimeBaseBreakPenalty(candidate) * 1.6
+	divergence := math.Abs(math.Log1p(math.Max(0, candidate.PublicSubscriptionMultiple)) - math.Log1p(math.Max(0, candidate.MarginSubscriptionMultiple)))
+	if divergence >= 2.2 {
+		risk += 0.16
+	}
+	if candidate.PublicSubscriptionMultiple >= 900 && candidate.MarginSubscriptionMultiple < 80 {
+		risk += 0.18
+	}
+	if candidate.MarginSubscriptionMultiple <= 0 && candidate.PublicSubscriptionMultiple >= 250 {
+		risk += 0.24
+	}
+	if candidate.MarginSubscriptionMultiple <= 0 && candidate.PublicSubscriptionMultiple >= 700 {
+		risk += 0.12
+	}
+	if r44RuntimeOfferSizeBucket(candidate.OfferSizeHKD) == "large" {
+		risk += 0.12
+	}
+	if candidate.SameBatchOfferSizeShare >= 0.45 && candidate.SameBatchPublicSubscriptionRankPct < 0.65 {
+		risk += 0.16
+	}
+	if candidate.SponsorScore > 0 && candidate.SponsorScore < 0.38 {
+		risk += 0.10
+	}
+	if r44RuntimeTailBonus(candidate) >= 0.10 {
+		risk -= 0.20
+	}
+	return quant.ClipFloat64(risk, 0, 1)
+}
+
+func r44RuntimeTailRecoveryScore(candidate CandidateSnapshot) float64 {
+	score := r44RuntimeTailBonus(candidate) * 2.8
+	if candidate.SameBatchPublicSubscriptionRankPct >= 0.75 {
+		score += 0.18
+	}
+	if candidate.PublicSubscriptionMultiple >= 1000 && candidate.MarginSubscriptionMultiple >= 120 {
+		score += 0.18
+	}
+	if r44RuntimeOfferSizeBucket(candidate.OfferSizeHKD) == "small" {
+		score += 0.10
+	}
+	if candidate.SponsorScore >= 0.65 {
+		score += 0.08
+	}
+	if r44RuntimeBreakRiskScore(candidate) >= 0.55 {
+		score -= 0.18
+	}
+	return quant.ClipFloat64(score, 0, 1)
+}
+
+func r44RuntimeBaseBreakPenalty(candidate CandidateSnapshot) float64 {
+	penalty := 0.0
+	if r44RuntimeMarketState(candidate) == "cold" {
+		penalty += 0.060
+	}
+	if candidate.RecentIPOBreakRate >= 0.45 {
+		penalty += 0.070
+	}
+	if r44RuntimeOfferSizeBucket(candidate.OfferSizeHKD) == "large" {
+		penalty += 0.040
+	}
+	if candidate.IsSpecialist18C {
+		penalty += 0.035
+	}
+	if candidate.SponsorScore > 0 && candidate.SponsorScore < 0.35 {
+		penalty += 0.035
+	}
+	publicLog := math.Log1p(math.Max(0, candidate.PublicSubscriptionMultiple))
+	marginLog := math.Log1p(math.Max(0, candidate.MarginSubscriptionMultiple))
+	if publicLog-marginLog > 2.4 || marginLog-publicLog > 2.2 {
+		penalty += 0.045
+	}
+	return math.Min(0.20, penalty)
+}
+
+func r44RuntimeMarketState(candidate CandidateSnapshot) string {
+	if candidate.RecentIPOAvgReturn >= 0.20 || candidate.RecentIPOMomentum >= 0.10 {
+		return "hot"
+	}
+	if candidate.RecentIPOAvgReturn <= -0.05 || candidate.RecentIPOBreakRate >= 0.45 || candidate.RecentIPOMomentum <= -0.05 {
+		return "cold"
+	}
+	return "neutral"
+}
+
+func r44RuntimeTailBonus(candidate CandidateSnapshot) float64 {
+	if r44RuntimeMarketState(candidate) != "hot" && candidate.RecentIPOAvgReturn < 0.20 {
+		return 0
+	}
+	alpha := 0.0
+	if candidate.PublicSubscriptionMultiple >= 800 && candidate.MarginSubscriptionMultiple >= 100 {
+		alpha += 0.055
+	}
+	if candidate.PublicSubscriptionMultiple >= 2500 && candidate.SameBatchPublicSubscriptionRankPct >= 0.70 {
+		alpha += 0.060
+	}
+	if r44RuntimeOfferSizeBucket(candidate.OfferSizeHKD) == "small" {
+		alpha += 0.025
+	}
+	if candidate.SponsorScore >= 0.65 {
+		alpha += 0.025
+	}
+	return math.Min(0.14, alpha)
+}
+
+func r44RuntimeOfferSizeBucket(offerSizeHKD float64) string {
+	switch {
+	case offerSizeHKD >= 5_000_000_000:
+		return "large"
+	case offerSizeHKD > 0 && offerSizeHKD < 500_000_000:
+		return "small"
+	default:
+		return "mid"
+	}
 }
 
 func ridgeReturnPrediction(candidate CandidateSnapshot, config ModelConfig) (float64, bool) {

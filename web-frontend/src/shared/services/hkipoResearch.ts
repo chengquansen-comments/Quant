@@ -302,6 +302,11 @@ export type HKIPOPrediction = {
   expected_cash_roi: number
   expected_net_hkd: number
   expected_day1_return_pct: number
+  return_ranking_return_pct?: number
+  return_model_version?: string
+  return_alpha_components?: string
+  return_break_risk_score?: number
+  return_tail_upside_score?: number
   predicted_return_p05?: number
   predicted_return_p50?: number
   predicted_return_p95?: number
@@ -465,6 +470,11 @@ export type HKIPOLivePlanLeg = {
   empirical_allocation_rate?: number
   rule_allocation_rate?: number
   expected_day1_return_pct: number
+  return_ranking_return_pct?: number
+  return_model_version?: string
+  return_alpha_components?: string
+  return_break_risk_score?: number
+  return_tail_upside_score?: number
   predicted_return_p05?: number
   predicted_return_p50?: number
   predicted_return_p95?: number

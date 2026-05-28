@@ -236,6 +236,46 @@ func TestStepPreservesPrecomputedSameBatchContext(t *testing.T) {
 	}
 }
 
+func TestStepRecomputesPartialPrecomputedSameBatchContext(t *testing.T) {
+	params := DefaultParams()
+	params.Config.MaxCashPctPerIPO = 1
+	output := Step(Input{
+		NowMS:            1_700_000_000_000,
+		AvailableCashHKD: 100_000,
+		Candidates: []CandidateSnapshot{
+			{
+				StockCode:                          "A",
+				OfferPriceHKD:                      10,
+				BoardLotSize:                       100,
+				OfferSizeHKD:                       1_000_000_000,
+				PublicOfferPct:                     0.10,
+				PublicSubscriptionMultiple:         500,
+				OneLotSuccessRate:                  0.01,
+				SameBatchIPOCount:                  5,
+				SameBatchPublicSubscriptionRankPct: 0.90,
+			},
+			{
+				StockCode:                  "B",
+				OfferPriceHKD:              10,
+				BoardLotSize:               100,
+				OfferSizeHKD:               500_000_000,
+				PublicOfferPct:             0.10,
+				PublicSubscriptionMultiple: 50,
+				OneLotSuccessRate:          0.05,
+			},
+		},
+	}, params)
+
+	if len(output.Subscriptions) != 2 {
+		t.Fatalf("expected two decisions, got %d", len(output.Subscriptions))
+	}
+	for _, intent := range output.Subscriptions {
+		if intent.Metadata["same_batch_ipo_count"] != float64(2) {
+			t.Fatalf("expected partial precomputed context to be recomputed, got %+v", intent.Metadata)
+		}
+	}
+}
+
 func TestStepDefaultDoesNotCapApplicationByLotCount(t *testing.T) {
 	output := Step(Input{
 		NowMS:            1_700_000_000_000,
@@ -867,6 +907,11 @@ func TestNormalizeApplicationLotTiersRemovesSyntheticHalfThousandBSteps(t *testi
 	officialExpected := []int{1000, 1500, 2000, 2500, 3000, 3500, 4000}
 	if !reflect.DeepEqual(official, officialExpected) {
 		t.Fatalf("expected HKEX prospectus tiers to preserve published half-thousand steps %+v, got %+v", officialExpected, official)
+	}
+
+	allotment := NormalizeApplicationLotTiersWithSource([]int{4000, 3500, 3000, 2500, 2000, 1500, 1000}, ApplicationLotTiersSourceOfficialAllotment)
+	if !reflect.DeepEqual(allotment, officialExpected) {
+		t.Fatalf("expected official allotment tiers to preserve published half-thousand steps %+v, got %+v", officialExpected, allotment)
 	}
 
 	params := DefaultParams()

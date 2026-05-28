@@ -1,0 +1,296 @@
+{
+  "generated_at": "2026-05-25T10:40:30.877465Z",
+  "mode": "walk_forward",
+  "model_key": "allocation_lot_interval_model_v0",
+  "leakage_guard_pass": true,
+  "total_rows": 5149,
+  "evaluated_rows": 4942,
+  "skipped_rows": 207,
+  "train_min_rows": 200,
+  "baseline_name": "current_allocation_champion:A46:allocation_b_curve_expert",
+  "baseline_gene_id": 46,
+  "baseline_display_id": "A46",
+  "baseline_metrics": {
+    "count": 4942,
+    "lots_mae": 19.82938978418383,
+    "lots_rmse": 210.32645072408968,
+    "lots_bias": -9.247455872996357,
+    "amount_error_hkd": 100759.84275978661,
+    "allocation_rate_mae": 0.01759491115836473,
+    "allocation_rate_clipped_mape": 0.8082548656308502,
+    "under_prediction_rate": 0.7108458114123837,
+    "severe_under_prediction_rate": 0.6325374342371509,
+    "one_lot_accuracy": 0.8626062322946175,
+    "predicted_mean_lots": 24.09445626649112,
+    "actual_mean_lots": 33.34191213948737
+  },
+  "lot_interval_metrics": {
+    "count": 4942,
+    "lots_mae": 22.641315740176562,
+    "lots_rmse": 260.1783963834946,
+    "lots_bias": 0.5340275976772787,
+    "amount_error_hkd": 142818.7033692415,
+    "allocation_rate_mae": 0.018292488336695785,
+    "allocation_rate_clipped_mape": 0.9879875199786523,
+    "under_prediction_rate": 0.45710238769728856,
+    "severe_under_prediction_rate": 0.31545932820720357,
+    "one_lot_accuracy": 0.8838526912181303,
+    "predicted_mean_lots": 33.875939737164785,
+    "actual_mean_lots": 33.34191213948737
+  },
+  "high_tier_baseline_metrics": {
+    "count": 1392,
+    "lots_mae": 67.25736221440984,
+    "lots_rmse": 396.12261979047815,
+    "lots_bias": -30.515345545629447,
+    "amount_error_hkd": 344878.1204810953,
+    "allocation_rate_mae": 0.010252143196790376,
+    "allocation_rate_clipped_mape": 0.7098052824538184,
+    "under_prediction_rate": 0.41163793103448276,
+    "severe_under_prediction_rate": 0.3239942528735632,
+    "one_lot_accuracy": 0.8484195402298851,
+    "predicted_mean_lots": 82.4072124453291,
+    "actual_mean_lots": 112.92255799095858
+  },
+  "high_tier_lot_model_metrics": {
+    "count": 1392,
+    "lots_mae": 77.01721657866572,
+    "lots_rmse": 490.11130761733483,
+    "lots_bias": 1.5348165791062183,
+    "amount_error_hkd": 491811.07351970277,
+    "allocation_rate_mae": 0.010139194456811867,
+    "allocation_rate_clipped_mape": 0.9738790739006289,
+    "under_prediction_rate": 0.3297413793103448,
+    "severe_under_prediction_rate": 0.19755747126436782,
+    "one_lot_accuracy": 0.889367816091954,
+    "predicted_mean_lots": 114.45737457006487,
+    "actual_mean_lots": 112.92255799095858
+  },
+  "bucket_diagnostics": [
+    {
+      "bucket": "small_application",
+      "count": 2612,
+      "median_uplift": 9.835851095551261,
+      "p05_uplift": 1.5564125075516164,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "large_application",
+      "count": 1301,
+      "median_uplift": 1.3435126359160001,
+      "p05_uplift": 0.47842455862309846,
+      "p95_uplift": 13.309257279727614
+    },
+    {
+      "bucket": "medium_application",
+      "count": 1236,
+      "median_uplift": 2.795248719839241,
+      "p05_uplift": 0.3858304866659123,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "extreme_demand:small_application",
+      "count": 747,
+      "median_uplift": 18.905528836007996,
+      "p05_uplift": 3.0238789808155646,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "extreme_demand:small_application:a",
+      "count": 747,
+      "median_uplift": 18.905528836007996,
+      "p05_uplift": 3.0238789808155646,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "high_demand:small_application",
+      "count": 661,
+      "median_uplift": 15.080357141892001,
+      "p05_uplift": 3.2640478367120007,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "high_demand:small_application:a",
+      "count": 661,
+      "median_uplift": 15.080357141892001,
+      "p05_uplift": 3.2640478367120007,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "low_demand:small_application",
+      "count": 610,
+      "median_uplift": 4.096577173630442,
+      "p05_uplift": 1.1159168114865614,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "low_demand:small_application:a",
+      "count": 610,
+      "median_uplift": 4.096577173630442,
+      "p05_uplift": 1.1159168114865614,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "mid_demand:small_application",
+      "count": 594,
+      "median_uplift": 7.22726450872278,
+      "p05_uplift": 1.6755232357012924,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "mid_demand:small_application:a",
+      "count": 594,
+      "median_uplift": 7.22726450872278,
+      "p05_uplift": 1.6755232357012924,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "extreme_demand:medium_application",
+      "count": 359,
+      "median_uplift": 3.97215,
+      "p05_uplift": 1.02567,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "extreme_demand:medium_application:a",
+      "count": 353,
+      "median_uplift": 3.97215,
+      "p05_uplift": 1.02567,
+      "p95_uplift": 29.398527072403066
+    },
+    {
+      "bucket": "low_demand:large_application",
+      "count": 341,
+      "median_uplift": 1.7249999999999996,
+      "p05_uplift": 0.7849999999999999,
+      "p95_uplift": 8.00185185185185
+    },
+    {
+      "bucket": "low_demand:large_application:b",
+      "count": 341,
+      "median_uplift": 1.7249999999999996,
+      "p05_uplift": 0.7849999999999999,
+      "p95_uplift": 8.00185185185185
+    },
+    {
+      "bucket": "high_demand:large_application",
+      "count": 335,
+      "median_uplift": 1.0712913243247575,
+      "p05_uplift": 0.3679559189723558,
+      "p95_uplift": 22.262548057826436
+    },
+    {
+      "bucket": "high_demand:large_application:b",
+      "count": 335,
+      "median_uplift": 1.0712913243247575,
+      "p05_uplift": 0.3679559189723558,
+      "p95_uplift": 22.262548057826436
+    },
+    {
+      "bucket": "mid_demand:large_application",
+      "count": 324,
+      "median_uplift": 1.465817877596706,
+      "p05_uplift": 0.4203515248713743,
+      "p95_uplift": 12.369693729475225
+    },
+    {
+      "bucket": "mid_demand:large_application:b",
+      "count": 324,
+      "median_uplift": 1.465817877596706,
+      "p05_uplift": 0.4203515248713743,
+      "p95_uplift": 12.369693729475225
+    },
+    {
+      "bucket": "high_demand:medium_application",
+      "count": 312,
+      "median_uplift": 3.2293970164073897,
+      "p05_uplift": 0.9433300670129904,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "high_demand:medium_application:a",
+      "count": 305,
+      "median_uplift": 3.2852444441917337,
+      "p05_uplift": 0.9334486545287457,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "extreme_demand:large_application",
+      "count": 301,
+      "median_uplift": 1.215246353929508,
+      "p05_uplift": 0.684879298941799,
+      "p95_uplift": 6.369893476301566
+    },
+    {
+      "bucket": "extreme_demand:large_application:b",
+      "count": 301,
+      "median_uplift": 1.215246353929508,
+      "p05_uplift": 0.684879298941799,
+      "p95_uplift": 6.369893476301566
+    },
+    {
+      "bucket": "low_demand:large_application:b:b_mid",
+      "count": 285,
+      "median_uplift": 1.6748148148148148,
+      "p05_uplift": 0.7919070095276743,
+      "p95_uplift": 7.769914314628552
+    },
+    {
+      "bucket": "low_demand:medium_application",
+      "count": 284,
+      "median_uplift": 1.576444550944768,
+      "p05_uplift": 0.19847246236996288,
+      "p95_uplift": 11.455306708452591
+    },
+    {
+      "bucket": "mid_demand:medium_application",
+      "count": 281,
+      "median_uplift": 2.4887628866591998,
+      "p05_uplift": 0.31164000000000003,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "mid_demand:medium_application:a",
+      "count": 278,
+      "median_uplift": 2.5660934919197866,
+      "p05_uplift": 0.311235653808165,
+      "p95_uplift": 30.000000000000004
+    },
+    {
+      "bucket": "high_demand:large_application:b:b_mid",
+      "count": 275,
+      "median_uplift": 1.0708285115663954,
+      "p05_uplift": 0.37971513766193554,
+      "p95_uplift": 21.830200203869847
+    },
+    {
+      "bucket": "low_demand:medium_application:a",
+      "count": 274,
+      "median_uplift": 1.57,
+      "p05_uplift": 0.19409714256072838,
+      "p95_uplift": 11.112008385534779
+    },
+    {
+      "bucket": "mid_demand:large_application:b:b_mid",
+      "count": 267,
+      "median_uplift": 1.4425,
+      "p05_uplift": 0.4375869542021267,
+      "p95_uplift": 11.425187176033717
+    }
+  ],
+  "guaranteed_one_lot_baseline": {
+    "stock_count": 98,
+    "exact_match_rate": 0.07142857142857142,
+    "median_abs_lots_error": 135,
+    "mean_abs_lots_error": 803.8163265306123
+  },
+  "guaranteed_one_lot_model": {
+    "stock_count": 102,
+    "exact_match_rate": 0.049019607843137254,
+    "median_abs_lots_error": 949.5,
+    "mean_abs_lots_error": 2033.9705882352941
+  },
+  "promotion_candidate": false,
+  "promotion_reason": "high_tier_lots_mae_not_improved_15pct;overall_amount_error_worse_than_3pct",
+  "next_step": "do not enter allocation promotion; inspect high-tier buckets and add stronger B-curve/valid-applicant proxy"
+}

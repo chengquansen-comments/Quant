@@ -26,7 +26,7 @@ func Step(input Input, params Params) Output {
 }
 
 func enrichStepCandidates(candidates []CandidateSnapshot) []CandidateSnapshot {
-	if !hasExistingSameBatchFeatures(candidates) {
+	if !hasCompleteSameBatchFeatures(candidates) {
 		return EnrichBatchCandidateFeatures(candidates)
 	}
 	out := make([]CandidateSnapshot, len(candidates))
@@ -37,16 +37,22 @@ func enrichStepCandidates(candidates []CandidateSnapshot) []CandidateSnapshot {
 	return out
 }
 
-func hasExistingSameBatchFeatures(candidates []CandidateSnapshot) bool {
+func hasCompleteSameBatchFeatures(candidates []CandidateSnapshot) bool {
+	eligibleCount := 0
+	enrichedCount := 0
 	for _, candidate := range candidates {
+		if boardLotAmount(candidate) <= 0 {
+			continue
+		}
+		eligibleCount++
 		if candidate.SameBatchIPOCount > 0 ||
 			candidate.SameBatchTotalOfferSizeHKD > 0 ||
 			candidate.SameBatchMaxPublicSubscriptionMultiple > 0 ||
 			candidate.SameBatchTotalPublicDemandHKD > 0 {
-			return true
+			enrichedCount++
 		}
 	}
-	return false
+	return eligibleCount > 0 && enrichedCount == eligibleCount
 }
 
 func cloneMap(in map[string]any) map[string]any {

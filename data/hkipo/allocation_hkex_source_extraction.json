@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-05-25T12:22:40.446879+00:00",
+  "template_path": "data/hkipo/allocation_feature_backfill_template.tsv",
+  "rows": 6,
+  "downloaded": 0,
+  "final_public_suggestions": 5,
+  "margin_suggestions": 0,
+  "extractions": [
+    {
+      "stock_code": "02714",
+      "stock_name": "Muyuan Foods Co., Ltd. - H shares",
+      "listing_date": "2026-02-06",
+      "source_note": "HKEX 2026020502402.pdf",
+      "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf",
+      "pdf_path": "data/hkipo/source_pdfs/2026020502402.pdf",
+      "text_path": "data/hkipo/source_text/2026020502402.txt",
+      "downloaded": false,
+      "public_subscription_multiple": null,
+      "initial_public_offer_shares": 27395200,
+      "final_public_offer_shares": 27395200,
+      "pool_public_offer_shares": 13697600,
+      "public_final_pct": null,
+      "margin_subscription_multiple": null,
+      "margin_found": false,
+      "warnings": [
+        "margin_subscription_multiple_not_in_hkex_pdf"
+      ],
+      "snippets": [
+        "may only be offered and sold (a) in the United States to QIBs in reliance on Rule 144A or another available exemption / from registration requirements under the U.S. Securities Act, and (b) outside the United States in offshore transactions / in reliance on Regulation S. There will be no public offer of securities in the United States. / In connection with the Global Offering, Morgan Stanley Asia Limited as stabilizing manager (the “Stabilizing / Manager ”) (or its affiliates or any person acting for it), on behalf of the Underwriters, to the extent permitted by the / applicable laws and regulatory requirements of Hong Kong or elsewhere, may over-allocate or effect transactions with",
+        "acting for it) and in what the Stabilizing Manager reasonably regards as the best interest of the Company, (b) may / be discontinued at any time and (c) is required to be brought to an end within 30 days of the last day for lodging / applications under the Hong Kong Public Offering (which is Thursday, March 5, 2026). Such Stabilizing action, / if taken, may be effected in all jurisdictions where it is permissible to do so, in each case in compliance with all / applicable laws, rules and regulatory requirements, including the Securities and Futures (Price Stabilizing) Rules / (Chapter 571W of the Laws of Hong Kong), as amended, made under the Securities and Futures Ordinance (Chapter",
+        "Potential investors should be aware that no stabilizing action can be taken to support the price of the H Shares for / longer than the stabilization period, which will begin on the Listing Date, and is expected to expire on the 30th day / after the last day for lodging applications under the Hong Kong Public Offering (which is Thursday, March 5, 2026). / After this date, when no further stabilizing action may be taken, demand for the H Shares, and therefore the price of / the H Shares, could fall. / The Hong Kong Offer Shares will be offered to the public in Hong Kong subject to terms and conditions set out in",
+        "Coordinators (for themselves and on behalf of the Hong Kong Underwriters) shall be entitled to terminate the Hong / Kong Underwriting Agreement with immediate effect upon the occurrence of any of the events set out in the section / headed “Underwriting { Underwriting Arrangements and Expenses { Hong Kong Public Offering { Grounds for / Termination ” in the Prospectus at any time prior to 8:00 a.m. on the Listing Date. / 2 / MUYUAN FOODS CO., LTD.",
+        "Option) / 273,951,400 / Number of Offer Shares in Hong Kong Public Offering 27,395,200 / Number of Offer Shares in International Offering (before / exercise of the Over-allotment Option) / 246,556,200",
+        "purposes as set out in the section headed “Future Plans and Use of Proceeds ” of the Prospectus on a pro rata basis. / ALLOTMENT RESULTS DETAILS / HONG KONG PUBLIC OFFERING / Number of valid applications 21,268 / Number of successful applications 21,268 / Subscription level 5.88 times",
+        "Number of valid applications 21,268 / Number of successful applications 21,268 / Subscription level 5.88 times / Claw-back triggered N/A / Number of Offer Shares initially available under the Hong Kong / Public Offering",
+        "Claw-back triggered N/A / Number of Offer Shares initially available under the Hong Kong / Public Offering / 27,395,200 / Number of Offer Shares reallocated from the International Offering 0 / Final number of Offer Shares under the Hong Kong Public Offering 27,395,200"
+      ]
+    },
+    {
+      "stock_code": "00501",
+      "stock_name": "OmniVision Integrated Circuits Group, Inc. - H shares",
+      "listing_date": "2026-01-12",
+      "source_note": "HKEX 2026010901581.pdf",
+      "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/2026010901581.pdf",
+      "pdf_path": "data/hkipo/source_pdfs/2026010901581.pdf",
+      "text_path": "data/hkipo/source_text/2026010901581.txt",
+      "downloaded": false,
+      "public_subscription_multiple": null,
+      "initial_public_offer_shares": 4580000,
+      "final_public_offer_shares": 4580000,
+      "pool_public_offer_shares": 2290000,
+      "public_final_pct": null,
+      "margin_subscription_multiple": null,
+      "margin_found": false,
+      "warnings": [
+        "margin_subscription_multiple_not_in_hkex_pdf"
+      ],
+      "snippets": [
+        "transferred within the United States except pursuant to an exemption from the registration requirements of the U.S. Securities Act / and in compliance with any applicable state securities laws, or outside the United States unless in compliance with Regulation S / under the U.S. Securities Act. There will be no public offer of securities in the United States. / In connection with the Global Offering, China International Capital Corporation Hong Kong Securities Limited as stabilizing / manager (the “ Stabilizing Manager ”) (or its affiliates or any person acting for it), on behalf of the Underwriters, to the / extent permitted by the applicable laws and regulatory requirements of Hong Kong or elsewhere, may over-allocate or effect",
+        "will be conducted at the absolute discretion of the Stabilizing Manager (or its affiliates or any person acting for it) and in what / the Stabilizing Manager reasonably regards as the best interest of the Company, (b) may be discontinued at any time and (c) is / required to be brought to an end within 30 days of the last day for lodging applications under the Hong Kong Public Offering / (which is Friday, February 6, 2026). Such Stabilizing action, if taken, may be effected in all jurisdictions where it is permissible / to do so, in each case in compliance with all applicable laws, rules and regulatory requirements, including the Securities and / Futures (Price Stabilizing) Rules (Chapter 571W of the Laws of Hong Kong), as amended, made under the Securities and Futures",
+        "Potential investors should be aware that no stabilizing action can be taken to support the price of the H Shares for longer than / the stabilization period, which will begin on the Listing Date, and is expected to expire on the 30th day after the last day for / lodging applications under the Hong Kong Public Offering (which is Friday, February 6, 2026). After this date, when no further / stabilizing action may be taken, demand for the H Shares, and therefore the price of the H Shares, could fall. / The Hong Kong Offer Shares will be offered to the public in Hong Kong subject to terms and conditions set out in the Prospectus. / The Hong Kong Offer Shares will not be offered to any person who is outside Hong Kong and/or not resident in Hong Kong.",
+        "behalf of the Hong Kong Underwriters) shall be entitled to terminate the Hong Kong Underwriting Agreement with immediate / effect upon the occurrence of any of the events set out in the section headed “Underwriting — Underwriting Arrangements and / Expenses — Hong Kong Public Offering — Grounds for Termination” in the Prospectus at any time prior to 8:00 a.m. on the / Listing Date. / 2 / OmniVision Integrated Circuits Group, Inc.",
+        "Offer Shares and Share Capital / Number of Offer Shares 45,800,000 / Number of Offer Shares in Hong Kong Public Offering 4,580,000 / Number of Offer Shares in International Offering (before exercise / of the Over-allotment Option) / 41,220,000",
+        "“Future Plans and Use of Proceeds” of the Prospectus on a pro rata basis. / ALLOTMENT RESULTS DETAILS / HONG KONG PUBLIC OFFERING / Number of valid applications 14,551 / Number of successful applications 14,551 / Subscription level 9.28 times",
+        "Number of valid applications 14,551 / Number of successful applications 14,551 / Subscription level 9.28 times / Claw-back triggered N/A / Number of Offer Shares initially available under the Hong Kong / Public Offering",
+        "Claw-back triggered N/A / Number of Offer Shares initially available under the Hong Kong / Public Offering / 4,580,000 / Final number of Offer Shares under the Hong Kong Public / Offering"
+      ]
+    },
+    {
+      "stock_code": "02259",
+      "stock_name": "Zijin Gold International Company Limited",
+      "listing_date": "2025-09-30",
+      "source_note": "HKEX 2025092903788.pdf",
+      "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0929/2025092903788.pdf",
+      "pdf_path": "data/hkipo/source_pdfs/2025092903788.pdf",
+      "text_path": "data/hkipo/source_text/2025092903788.txt",
+      "downloaded": false,
+      "public_subscription_multiple": 240.74,
+      "initial_public_offer_shares": 34899100,
+      "final_public_offer_shares": 34899100,
+      "pool_public_offer_shares": 17449550,
+      "public_final_pct": null,
+      "margin_subscription_multiple": null,
+      "margin_found": false,
+      "warnings": [
+        "margin_subscription_multiple_not_in_hkex_pdf"
+      ],
+      "snippets": [
+        "securities of the Company. This announcement i s not a prospectus. Potential investors / should read the Prospectus for detailed i nformation about the Company, the Hong Kong / Public Offering and the International Offering described below before deciding whether or / not to invest in the Offer Shares. / This announcement does not constitute an offer t o sell or the solicitation of an offer to buy / nor shall there be any sale of Offer Shares in any jurisdiction in which such offer,",
+        "offshore transactions in accordance with Re gulation S under the U.S. Securities Act and the / applicable laws of each jurisdiction where thos e offers and sales occur. There will not be and / is not currently intended to be any public offeri ng of securities of the Company in the United / States. / –1– / In connection with the Global Offering, Morgan Stanley Asia Limited, as the stabilizing",
+        "may be discontinued at any time. Any such stabi lization activity is required to be brought to / an end within 30 days from the last date for lodging of applications under the Hong Kong / Public Offering. Such stabilization action, if co mmenced, may be effected in all jurisdictions / where it is permissible to do so, in each case in compliance with all applicable laws, rules and / regulatory requirements, incl uding the Securities and Futures (Price Stabilizing) Rules / (Chapter 571W of the Laws of Hong Kong), as amended, made under the Securities and",
+        "Offer Shares and Share Capital / Number of Offer Shares 348,990,700 / Number of Offer Shares in Hong Kong Public Offering 34,899,100 / Number of Offer Shares in International Offering / (excluding Reserved Shares under the Preferential / Offering)",
+        "ALLOTMENT RESULTS DETAILS / HONG KONG PUBLIC OFFERING / Number of valid applications 350,775 / Number of successful applications 198,629",
+        "Number of valid applications 350,775 / Number of successful applications 198,629 / Subscription level 240.74 times / Number of Offer Shares initially available under the Hong Kong / Public Offering / 34,899,100",
+        "Subscription level 240.74 times / Number of Offer Shares initially available under the Hong Kong / Public Offering / 34,899,100 / Final number of Offer Shares under the Hong Kong Public / Offering",
+        "Offering / 34,899,100 / % of Offer Shares under the Hong Kong Public Offering to the / Global Offering / 10.00%"
+      ]
+    },
+    {
+      "stock_code": "07618",
+      "stock_name": "JINGDONG Industrials, Inc.",
+      "listing_date": "2025-12-11",
+      "source_note": "HKEX 2025121001474.pdf",
+      "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1210/2025121001474.pdf",
+      "pdf_path": "data/hkipo/source_pdfs/2025121001474.pdf",
+      "text_path": "data/hkipo/source_text/2025121001474.txt",
+      "downloaded": false,
+      "public_subscription_multiple": 60.52,
+      "initial_public_offer_shares": 21121000,
+      "final_public_offer_shares": 21121000,
+      "pool_public_offer_shares": 10560500,
+      "public_final_pct": null,
+      "margin_subscription_multiple": null,
+      "margin_found": false,
+      "warnings": [
+        "margin_subscription_multiple_not_in_hkex_pdf"
+      ],
+      "snippets": [
+        "1933, as amended from time to time (the “ U.S. Securities Act ”) or securities law of any state or other jurisdiction of the United / States and may not be offered, sold, pledged or transferred within the United States, except in transactions exempt from, or not / subject to, the registration requirements of the U.S. Securities Act. There will be no public offer of the Offer Shares in the United / States. The Offer Shares are being offered and sold (1) solely to qualified institutional buyers as defined in Rule 144A under the / U.S. Securities Act pursuant to an exemption from registration under the U.S. Securities Act and (2) outside the United States in / offshore transactions in reliance on Regulation S under the U.S. Securities Act.",
+        "Potential investors should be aware that stabilizing action cannot be taken to support the price of the Shares for longer than the / stabilization period which begins on the Listing Date and is expected to expire on Wednesday, January 7, 2026, being the 30th / day after the last day for the lodging of applications under the Hong Kong Public Offering. After this date, no further stabilizing / action may be taken, and demand for the Shares and the price of the Shares could fall. / The Hong Kong Offer Shares will be offered to the public in Hong Kong subject to the terms and conditions set out in the / Prospectus. The Hong Kong Offer Shares will not be offered to any person who is outside Hong Kong and/or not resident in Hong",
+        "and on behalf of the Hong Kong Underwriters) shall be entitled to terminate, by giving notice in writing to the Company, their / obligations under the Hong Kong Underwriting Agreement with immediate effect upon the occurrence of any of the events set out / in the section headed “Underwriting — Underwriting Arrangements and Expenses — Hong Kong Public Offering — Grounds for / Termination” in the Prospectus at any time prior to 8:00 a.m. (Hong Kong time) on the Listing Date (which is currently expected / to be on Thursday, December 11, 2025). / 2",
+        "(1) / 211,208,800 / Number of Offer Shares in Hong Kong Public Offering 21,121,000 / Number of Offer Shares in International Offering 190,087,800 / Number of issued Shares immediately upon completion of the / Global Offering and the Conversion Adjustment",
+        "allotment Option is exercised, the Company will adjust the allocation of the net proceeds on a pro rata basis. / ALLOTMENT RESULTS DETAILS / HONG KONG PUBLIC OFFERING / No. of valid applications 72,234 / No. of successful applications 39,172 / Subscription level 60.52 times",
+        "No. of valid applications 72,234 / No. of successful applications 39,172 / Subscription level 60.52 times / Claw-back triggered N/A / No. of Offer Shares initially available under the Hong Kong Public / Offering",
+        "Offering / 21,121,000 / Final no. of Offer Shares under the Hong Kong Public Offering 21,121,000 / % of Offer Shares under the Hong Kong Public Offering to the / Global Offering / 10.00%",
+        "21,121,000 / Final no. of Offer Shares under the Hong Kong Public Offering 21,121,000 / % of Offer Shares under the Hong Kong Public Offering to the / Global Offering / 10.00% / Note: For details of the final allocation of Offer Shares to the Hong Kong Public Offering, investors can refer to"
+      ]
+    },
+    {
+      "stock_code": "03881",
+      "stock_name": "CiDi Inc. - H shares",
+      "listing_date": "2025-12-19",
+      "source_note": "HKEX 2025121801904.pdf",
+      "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121801904.pdf",
+      "pdf_path": "data/hkipo/source_pdfs/2025121801904.pdf",
+      "text_path": "data/hkipo/source_text/2025121801904.txt",
+      "downloaded": false,
+      "public_subscription_multiple": 22.55,
+      "initial_public_offer_shares": null,
+      "final_public_offer_shares": null,
+      "pool_public_offer_shares": null,
+      "public_final_pct": null,
+      "margin_subscription_multiple": null,
+      "margin_found": false,
+      "warnings": [
+        "missing_final_public_offer_shares_pattern",
+        "margin_subscription_multiple_not_in_hkex_pdf"
+      ],
+      "snippets": [
+        "(the “U.S. Securities Act”) or securities law of any state or other jurisdiction of the United States and may / not be offered, sold, pledged or otherwise transferred within the United States except in transactions exempt / from, or not subject to, the registration requirements of the U.S. Securities Act. There will be no public offer / of securities in the United States. The Offer Shares are being offered and sold outside the United States in / offshore transactions in reliance on Regulation S under the U.S. Securities Act. / In connection with the Global Offering, China International Capital Corporation Hong Kong Securities",
+        "of the Stabilizing Manager, or any person acting for it, and may be discontinued at any time. Any such / stabilizing action is required to be brought to an end on the 30th day after the last day for the lodging of / applications under the Hong Kong Public Offering. Such stabilizing action, if taken, may be effected in all / jurisdictions where it is permissible to do so, in each case in compliance with all applicable laws, rules and / regulatory requirements, including the Securities and Futures (Price Stabilizing) Rules (Chapter 571W of / the Laws of Hong Kong), as amended, made under the Securities and Futures Ordinance (Chapter 571 of the",
+        "Potential investors should be aware that no stabilizing action can be taken to support the price of the Shares / for longer than the stabilization period, which begins on the Listing Date and is expected to expire on the / 30th day after the last day for lodging applications under the Hong Kong Public Offering. After this date, / when no further stabilizing action may be taken, demand for the Shares, and therefore the price of the Shares, / could fall. / Potential investors of the Offer Shares should note that the Overall Coordinators (for themselves and on",
+        "behalf of the Hong Kong Underwriters) shall be entitled to terminate their obligations under the Hong Kong / Underwriting Agreement with immediate effect upon the occurrence of any of the events set out in the section / headed “Underwriting — Underwriting Arrangements and Expenses — Hong Kong Public Offering — Hong / Kong Underwriting Agreement — Grounds for Termination” in the Prospectus at any time prior to 8:00 a.m. / (Hong Kong time) on the Listing Date (which is currently expected to be on Friday, December 19, 2025). / – 2 –",
+        "Option) / 5,407,980 / Number of Offer Shares in Hong Kong Public Offering (after / reallocation) / 540,800 / Number of offer shares in International Offering (after",
+        "ALLOTMENT RESULTS DETAILS / HONG KONG PUBLIC OFFERING / No. of valid applications 17,353",
+        "No. of valid applications 17,353 / No. of successful applications 12,473 / Subscription level 22.55 times / Clawback triggered Yes / No. of Offer Shares initially available under the Hong Kong Public / Offering",
+        "back) / 270,400 / Final no. of Offer Shares under the Hong Kong Public Offering 540,800 / % of Offer Shares under the Hong Kong Public Offering to the Global / Offering / 10.00%"
+      ]
+    },
+    {
+      "stock_code": "06031",
+      "stock_name": "SANY HEAVY INDUSTRY CO., LTD. - H shares",
+      "listing_date": "2025-10-28",
+      "source_note": "HKEX 2025102701586.pdf",
+      "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1027/2025102701586.pdf",
+      "pdf_path": "data/hkipo/source_pdfs/2025102701586.pdf",
+      "text_path": "data/hkipo/source_text/2025102701586.txt",
+      "downloaded": false,
+      "public_subscription_multiple": null,
+      "initial_public_offer_shares": null,
+      "final_public_offer_shares": 58042600,
+      "pool_public_offer_shares": 29021300,
+      "public_final_pct": 0.0919,
+      "margin_subscription_multiple": null,
+      "margin_found": false,
+      "warnings": [
+        "margin_subscription_multiple_not_in_hkex_pdf"
+      ],
+      "snippets": [
+        "or otherwise transferred within the United States except pursuant to an exemption from the registration requirements of / the U. S. Securities Act and in compliance with any applicable state securities laws, or outside the United States unless / in compliance with Regulation S under the U.S. Securities Act. There will be no public offer of securities in the United / States. / This announcement is for information purposes only and does not constitute an invitation or offer to acquire, purchase / or subscribe for securities. This announcement is not a prospectus. Potential investors should read the prospectus",
+        "what the Stabilizing Manager reasonably regards as the best interest of our Company, (b) may be discontinued at any / time and (c) is required to be brought to an end within 30 days of the last day for lodging applications under the Hong / Kong Public Offering (which is Saturday, November 22, 2025). Such stabilizing action, if taken, may be effected in all / jurisdictions where it is permissible to do so, in each case in compliance with all applicable laws, rules and regulatory / requirements, including the Securities and Futures (Price Stabilizing) Rules (Chapter 571W of the Laws of Hong / Kong), as amended, made under the Securities and Futures Ordinance (Chapter 571 of the Laws of Hong Kong).",
+        "Potential investors should be aware that no stabilizing action can be taken to support the price of the H Shares for / longer than the stabilization period, which will begin on the Listing Date, and is expected to expire on the 30th day / after the last day for lodging applications under the Hong Kong Public Offering (which is Saturday, November 22, / 2025). After this date, when no further stabilizing action may be taken, demand for the H Shares, and therefore the / price of the H Shares, could fall. / Potential investors of the Offer Shares should note that the Overall Coordinators (for themselves and on behalf of",
+        "the Hong Kong Underwriters) shall be entitled to terminate their obligations under the Hong Kong Underwriting / Agreement with immediate effect upon the occurrence of any of the events set out in the section headed “Underwriting / – Underwriting Arrangements – Hong Kong Public Offering – Grounds for Termination ” in the Prospectus at any time / prior to 8:00 a.m. (Hong Kong time) on the Listing Date (which is currently expected to be on Tuesday, October 28, / 2025). / 2",
+        "Offer Shares and Share Capital / Number of Offer Shares 631,598,800 / Number of Offer Shares in Public Offer 58,042,600 / Number of Offer Shares in International Offer / (taking into account the partial exercise of the Offer / Size Adjustment Option)",
+        "Offer Size Adjustment Option / Number of additional shares issued under the option 51,174,200 / – Hong Kong Public Offering N/A / – International Offering 51,174,200 / The Offer Size Adjustment Option has been exercised partially, pursuant to which the Company / is issuing and allotting 51,174,200 additional Offer Shares, representing approximately 8.82% of",
+        "purposes as set out in the section headed “Future Plans and Use of Proceeds ” of the Prospectus on a pro rata basis. / ALLOTMENT RESULTS DETAILS / PUBLIC OFFER / No. of valid applications 115,863 / No. of successful applications 81,769 / Subscription level 52.93 times",
+        "No. of valid applications 115,863 / No. of successful applications 81,769 / Subscription level 52.93 times / Claw-back triggered N/A / No. of Offer Shares initially available under the / Public Offer"
+      ]
+    }
+  ]
+}
