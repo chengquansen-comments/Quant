@@ -199,6 +199,7 @@ export function HKIPOResearchPage() {
 
 function ModelBundlePanel({ bundle }: { bundle?: HKIPOModelBundle }) {
   const allocation = bundle?.allocation
+  const subscription = bundle?.subscription
   const returnModel = bundle?.return
   const decision = bundle?.decision
   return (
@@ -206,10 +207,11 @@ function ModelBundlePanel({ bundle }: { bundle?: HKIPOModelBundle }) {
       <div className="flex flex-col gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-100">当前模型组合</h2>
-          <div className="mt-1 text-sm text-slate-500">预测与回测默认使用三个 Champion 组件组合。</div>
+          <div className="mt-1 text-sm text-slate-500">预测与回测默认使用四个 Champion 组件组合。</div>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           <BundleChip label="中签" modelID={bundle?.allocation_model_id} displayID={allocation?.display_id} name={allocation?.name} activatedAt={allocation?.activated_at} />
+          <BundleChip label="申购倍数" modelID={bundle?.subscription_model_id} displayID={subscription?.display_id} name={subscription?.name} activatedAt={subscription?.activated_at} />
           <BundleChip label="涨幅" modelID={bundle?.return_model_id} displayID={returnModel?.display_id} name={returnModel?.name} activatedAt={returnModel?.activated_at} />
           <BundleChip label="决策" modelID={bundle?.decision_model_id} displayID={decision?.display_id} name={decision?.name} activatedAt={decision?.activated_at} />
         </div>
@@ -246,12 +248,13 @@ function BacktestPanel({ metrics }: { metrics: HKIPOBacktestMetrics }) {
   const [sortKey, setSortKey] = useState<BacktestSortKey>('decision_ms')
   const [sortDirection, setSortDirection] = useState<BacktestSortDirection>('desc')
   const tradeWinRate = metrics.subscribe_count > 0 ? metrics.win_count / metrics.subscribe_count : 0
+  const annualizedReturn = backtestAnnualizedReturn(metrics)
   const settledCount = metrics.settled_count ?? metrics.subscribe_count
   const missingActualCount = metrics.missing_actual_allocation_count ?? 0
   const subscribedTrades = useMemo(
     () =>
       [...(metrics.trades ?? [])]
-        .filter((trade) => trade.action === 'SUBSCRIBE')
+        .filter(isSubscribedBacktestTrade)
         .sort((left, right) => compareBacktestTrades(left, right, sortKey, sortDirection)),
     [metrics.trades, sortDirection, sortKey],
   )
@@ -267,8 +270,9 @@ function BacktestPanel({ metrics }: { metrics: HKIPOBacktestMetrics }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-7">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-8">
         <Stat label="回测 ROI" value={formatPercent(metrics.roi)} tone={metrics.roi >= 0 ? 'up' : 'down'} />
+        <Stat label="整体年化" value={formatPercent(annualizedReturn)} tone={annualizedReturn >= 0 ? 'up' : 'down'} />
         <Stat label="回测收益" value={`HK$ ${formatMoney(metrics.net_profit_hkd)}`} tone={metrics.net_profit_hkd >= 0 ? 'up' : 'down'} />
         <Stat label="最大回撤" value={formatPercent(metrics.max_drawdown)} tone={metrics.max_drawdown > 0.1 ? 'down' : 'neutral'} />
         <Stat label="申购次数" value={String(metrics.subscribe_count)} />
@@ -353,6 +357,36 @@ function BacktestPanel({ metrics }: { metrics: HKIPOBacktestMetrics }) {
       </Card>
     </div>
   )
+}
+
+function isSubscribedBacktestTrade(trade: HKIPOTradeOutcome) {
+  const action = (trade.action ?? '').toUpperCase()
+  return action === 'SUBSCRIBE' || (action === '' && (trade.application_amount_hkd ?? 0) > 0)
+}
+
+function backtestAnnualizedReturn(metrics: HKIPOBacktestMetrics) {
+  if (metrics.annualized_return_pct != null) {
+    return metrics.annualized_return_pct
+  }
+  if (metrics.annualized_return != null) {
+    return metrics.annualized_return
+  }
+  const dates = (metrics.trades ?? [])
+    .map((trade) => trade.decision_ms)
+    .filter((value) => Number.isFinite(value) && value > 0)
+  if (dates.length < 2) {
+    return metrics.roi
+  }
+  const fromMS = Math.min(...dates)
+  const toMS = Math.max(...dates)
+  const years = (toMS - fromMS) / (365 * 24 * 60 * 60 * 1000)
+  if (years <= 0) {
+    return metrics.roi
+  }
+  if (metrics.roi <= -1) {
+    return -1
+  }
+  return Math.pow(1 + metrics.roi, 1 / years) - 1
 }
 
 type BacktestSortKey =

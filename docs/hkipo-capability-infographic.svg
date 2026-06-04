@@ -1,0 +1,131 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="header" x1="80" y1="70" x2="1520" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#073B4C"/>
+      <stop offset="0.48" stop-color="#118AB2"/>
+      <stop offset="1" stop-color="#06D6A0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#073B4C" flood-opacity="0.16"/>
+    </filter>
+    <style>
+      .bg { fill: #F7FAFC; }
+      .ink { fill: #102A43; }
+      .muted { fill: #627D98; }
+      .white { fill: #FFFFFF; }
+      .teal { fill: #06D6A0; }
+      .blue { fill: #118AB2; }
+      .amber { fill: #FFD166; }
+      .coral { fill: #EF476F; }
+      .violet { fill: #7C3AED; }
+      .card { fill: #FFFFFF; stroke: #D9E2EC; stroke-width: 1.4; }
+      .small { font: 400 22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .tiny { font: 400 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .label { font: 600 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .title { font: 800 54px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+      .subtitle { font: 500 25px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .section { font: 800 30px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .metric { font: 800 34px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .mono { font: 800 26px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000"/>
+  <circle cx="1420" cy="140" r="150" fill="#FFD166" opacity="0.18"/>
+  <circle cx="175" cy="885" r="130" fill="#06D6A0" opacity="0.14"/>
+
+  <rect x="80" y="64" width="1440" height="190" rx="34" fill="url(#header)" filter="url(#shadow)"/>
+  <text x="120" y="140" class="title white">港股打新研究与决策系统</text>
+  <text x="122" y="190" class="subtitle white" opacity="0.9">从 HKEX 资料、历史样本、模型组件到未上市打新方案与回测验证</text>
+  <rect x="1260" y="98" width="215" height="104" rx="22" fill="#FFFFFF" opacity="0.16"/>
+  <text x="1290" y="138" class="small white">当前模型组合</text>
+  <text x="1290" y="178" class="mono white">A46 S143 R48 D19</text>
+
+  <rect x="80" y="296" width="335" height="520" rx="28" class="card" filter="url(#shadow)"/>
+  <text x="116" y="348" class="section ink">数据底座</text>
+  <rect x="116" y="374" width="92" height="8" rx="4" class="teal"/>
+  <text x="116" y="430" class="metric ink">155</text>
+  <text x="196" y="430" class="small muted">已上市首日样本</text>
+  <text x="116" y="476" class="metric ink">167</text>
+  <text x="196" y="476" class="small muted">带申购档位记录</text>
+  <text x="116" y="522" class="metric ink">4</text>
+  <text x="196" y="522" class="small muted">未上市候选</text>
+  <line x1="116" y1="555" x2="379" y2="555" stroke="#D9E2EC" stroke-width="2"/>
+  <text x="116" y="606" class="label ink">输入信息</text>
+  <text x="116" y="646" class="tiny muted">HKEX 招股/配售资料、发行规模、</text>
+  <text x="116" y="676" class="tiny muted">公开/孖展/国际认购、申购档位、</text>
+  <text x="116" y="706" class="tiny muted">基石比例、财务质量、保荐/承销、</text>
+  <text x="116" y="736" class="tiny muted">指数与行业环境、历史首日表现。</text>
+  <rect x="116" y="766" width="256" height="32" rx="16" fill="#E0F7F1"/>
+  <text x="136" y="789" class="tiny ink">官方档位用于中签/回测校准</text>
+
+  <rect x="455" y="296" width="690" height="520" rx="28" class="card" filter="url(#shadow)"/>
+  <text x="492" y="348" class="section ink">四组件模型架构</text>
+  <rect x="492" y="374" width="92" height="8" rx="4" class="blue"/>
+  <text x="492" y="414" class="small muted">Champion 独立管理，每类模型只能有一个 Champion，可单独 promote。</text>
+
+  <rect x="492" y="458" width="288" height="118" rx="22" fill="#E0F7F1" stroke="#8EE8D4"/>
+  <circle cx="538" cy="518" r="28" class="teal"/>
+  <text x="524" y="528" class="mono white">A</text>
+  <text x="584" y="504" class="label ink">中签预测</text>
+  <text x="584" y="536" class="tiny muted">allocation rate / 一手率 / 分档中签</text>
+  <text x="584" y="564" class="mono ink">Champion A46</text>
+
+  <rect x="818" y="458" width="288" height="118" rx="22" fill="#EAF2FF" stroke="#9FC5FF"/>
+  <circle cx="864" cy="518" r="28" class="blue"/>
+  <text x="850" y="528" class="mono white">S</text>
+  <text x="910" y="504" class="label ink">申购倍数预测</text>
+  <text x="910" y="536" class="tiny muted">默认公开倍数 / 资金池假设 / MAPE</text>
+  <text x="910" y="564" class="mono ink">Champion S143</text>
+
+  <rect x="492" y="612" width="288" height="118" rx="22" fill="#FFF6D8" stroke="#F4D35E"/>
+  <circle cx="538" cy="672" r="28" class="amber"/>
+  <text x="524" y="682" class="mono ink">R</text>
+  <text x="584" y="658" class="label ink">涨幅预测</text>
+  <text x="584" y="690" class="tiny muted">首日涨幅 / P05 P50 P95 / 破发概率</text>
+  <text x="584" y="718" class="mono ink">Champion R48</text>
+
+  <rect x="818" y="612" width="288" height="118" rx="22" fill="#FFE7EE" stroke="#F3A1B6"/>
+  <circle cx="864" cy="672" r="28" class="coral"/>
+  <text x="850" y="682" class="mono white">D</text>
+  <text x="910" y="658" class="label ink">打新决策</text>
+  <text x="910" y="690" class="tiny muted">申购/跳过 / 手数 / 风险阈值 / 资金</text>
+  <text x="910" y="718" class="mono ink">Champion D19</text>
+
+  <path d="M640 584 C640 600, 640 600, 640 612" stroke="#9FB3C8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M956 584 C956 600, 956 600, 956 612" stroke="#9FB3C8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M780 518 H818" stroke="#9FB3C8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M780 672 H818" stroke="#9FB3C8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="492" y="758" width="614" height="34" rx="17" fill="#F0F4F8"/>
+  <text x="522" y="782" class="tiny muted">D 模型依赖 A + S + R 输出：中签概率 × 涨幅预期 × 资金约束 = 最终申购方案</text>
+
+  <rect x="1185" y="296" width="335" height="520" rx="28" class="card" filter="url(#shadow)"/>
+  <text x="1222" y="348" class="section ink">输出能力</text>
+  <rect x="1222" y="374" width="92" height="8" rx="4" class="coral"/>
+  <text x="1222" y="426" class="label ink">未上市打新</text>
+  <text x="1222" y="462" class="tiny muted">展示当前候选、模型组合结果、</text>
+  <text x="1222" y="492" class="tiny muted">申购/跳过、申购手数、现金占用、</text>
+  <text x="1222" y="522" class="tiny muted">方案比较与手动公开倍数重算。</text>
+  <rect x="1222" y="548" width="248" height="72" rx="18" fill="#F0F4F8"/>
+  <text x="1244" y="578" class="small ink">当前批次</text>
+  <text x="1244" y="608" class="mono ink">4 候选 / 13 方案</text>
+  <text x="1222" y="668" class="label ink">回测验证</text>
+  <text x="1222" y="704" class="tiny muted">使用历史样本与官方档位，输出</text>
+  <text x="1222" y="734" class="tiny muted">ROI、年化、申购股票、实际收益。</text>
+  <rect x="1222" y="760" width="248" height="34" rx="17" fill="#E0F7F1"/>
+  <text x="1240" y="784" class="tiny ink">最新回测 ROI 83.15% / 申购 64 次</text>
+
+  <rect x="80" y="850" width="1440" height="102" rx="28" class="card" filter="url(#shadow)"/>
+  <text x="120" y="900" class="section ink">能力 Review</text>
+  <circle cx="352" cy="894" r="10" class="teal"/>
+  <text x="374" y="902" class="small ink">强项：模型组件化、Champion 可控、HKEX 档位校准、资金约束与回测闭环</text>
+  <circle cx="352" cy="930" r="10" class="amber"/>
+  <text x="374" y="938" class="small ink">待加强：样本仍小、保荐分区分度有限、实时/准实时倍数未引入、解释需继续做分段归因</text>
+
+  <path d="M420 556 H455" stroke="#9FB3C8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1145 556 H1185" stroke="#9FB3C8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1145 556 l-14 -10 v20 z" fill="#9FB3C8"/>
+  <path d="M455 556 l-14 -10 v20 z" fill="#9FB3C8"/>
+
+  <text x="120" y="974" class="tiny muted">QuantSaaS / HKIPO Research Module · 数据、模型、决策、回测一体化视图</text>
+</svg>

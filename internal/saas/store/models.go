@@ -211,6 +211,10 @@ type HKIPOEvent struct {
 	PublicOfferPct      float64 `gorm:"not null;default:0"`
 	CornerstonePct      float64 `gorm:"not null;default:0"`
 	OldSharePct         float64 `gorm:"not null;default:0"`
+	AShareListed        bool    `gorm:"not null;default:false;index"`
+	AShareCode          string  `gorm:"size:32"`
+	ASharePriceCNY      float64 `gorm:"not null;default:0"`
+	HAPremiumPct        float64 `gorm:"not null;default:0"`
 
 	PriceToSales            float64 `gorm:"not null;default:0"`
 	PriceToEarnings         float64 `gorm:"not null;default:0"`

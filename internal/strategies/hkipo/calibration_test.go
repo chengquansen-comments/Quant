@@ -2,6 +2,7 @@ package hkipo
 
 import (
 	"encoding/json"
+	"fmt"
 	"math"
 	"testing"
 )
@@ -279,6 +280,22 @@ func TestCleanRidgeFeatureSetExcludesPostAllocationSignals(t *testing.T) {
 	}
 }
 
+func TestRidgeReturnFeaturesIncludeAHSharePremiumSignals(t *testing.T) {
+	candidate := CandidateSnapshot{
+		AShareListed:   true,
+		HAPremiumPct:   0.25,
+		OfferPriceHKD:  20,
+		BoardLotSize:   100,
+		PublicOfferPct: 0.10,
+	}
+	if got := ridgeV1ReturnFeatureByName(candidate, "a_share_listed"); got != 1 {
+		t.Fatalf("expected listed A-share flag feature, got %.4f", got)
+	}
+	if got := ridgeV1ReturnFeatureByName(candidate, "h_a_premium_pct"); got != 0.50 {
+		t.Fatalf("expected scaled H/A premium feature, got %.4f", got)
+	}
+}
+
 func containsString(values []string, target string) bool {
 	for _, value := range values {
 		if value == target {
@@ -419,6 +436,178 @@ func TestCalibrateEnrichesSamplesWithinDecisionBatch(t *testing.T) {
 	}
 }
 
+func TestSubscriptionHistoryUsesOnlyPriorDecisionSamples(t *testing.T) {
+	samples := []CalibrationSample{
+		{DecisionMS: 1_700_000_000_000, Candidate: CandidateSnapshot{StockCode: "A", OfferPriceHKD: 10, BoardLotSize: 100, PublicSubscriptionMultiple: 100}},
+		{DecisionMS: 1_700_000_000_000 + millisecondsPerDay, Candidate: CandidateSnapshot{StockCode: "B", OfferPriceHKD: 10, BoardLotSize: 100, PublicSubscriptionMultiple: 900}},
+		{DecisionMS: 1_700_000_000_000 + 2*millisecondsPerDay, Candidate: CandidateSnapshot{StockCode: "C", OfferPriceHKD: 10, BoardLotSize: 100, PublicSubscriptionMultiple: 3000}},
+	}
+
+	enriched := EnrichCalibrationSamplesByDecision(samples)
+	if enriched[0].Candidate.RecentPublicSubscriptionMedian != 0 {
+		t.Fatalf("first decision should not see its own subscription multiple, got %.2f", enriched[0].Candidate.RecentPublicSubscriptionMedian)
+	}
+	if enriched[1].Candidate.RecentPublicSubscriptionMedian != 100 {
+		t.Fatalf("second decision should see only first decision, got %.2f", enriched[1].Candidate.RecentPublicSubscriptionMedian)
+	}
+	if enriched[2].Candidate.RecentPublicSubscriptionMedian != 500 {
+		t.Fatalf("third decision should use prior history median, got %.2f", enriched[2].Candidate.RecentPublicSubscriptionMedian)
+	}
+	if got := subscriptionMultipleFeatureByName(enriched[2].Candidate, "recent_public_subscription_heat_boost"); got <= 0 {
+		t.Fatalf("expected S57 recent heat feature to be positive, got %.4f", got)
+	}
+}
+
+func TestSubscriptionHistoryTracksPriorPublicDemandPool(t *testing.T) {
+	samples := []CalibrationSample{
+		{DecisionMS: 1_700_000_000_000, Candidate: CandidateSnapshot{StockCode: "A", OfferPriceHKD: 10, BoardLotSize: 100, OfferSizeHKD: 100_000_000, PublicOfferPct: 0.10, PublicSubscriptionMultiple: 100}},
+		{DecisionMS: 1_700_000_000_000, Candidate: CandidateSnapshot{StockCode: "B", OfferPriceHKD: 10, BoardLotSize: 100, OfferSizeHKD: 100_000_000, PublicOfferPct: 0.10, PublicSubscriptionMultiple: 200}},
+		{DecisionMS: 1_700_000_000_000 + millisecondsPerDay, Candidate: CandidateSnapshot{StockCode: "C", OfferPriceHKD: 10, BoardLotSize: 100, OfferSizeHKD: 100_000_000, PublicOfferPct: 0.10, PublicSubscriptionMultiple: 500}},
+	}
+
+	enriched := EnrichCalibrationSamplesByDecision(samples)
+	if enriched[0].Candidate.RecentPublicDemandPoolHKD != 0 {
+		t.Fatalf("first decision should not see its own public demand pool, got %.2f", enriched[0].Candidate.RecentPublicDemandPoolHKD)
+	}
+	if got, want := enriched[2].Candidate.RecentPublicDemandPoolHKD, 3_000_000_000.0; math.Abs(got-want) > 1e-9 {
+		t.Fatalf("expected second decision to see prior batch demand pool %.2f, got %.2f", want, got)
+	}
+	if got := subscriptionMultipleFeatureByName(enriched[2].Candidate, "initial_public_offer_to_pool"); got <= 0 {
+		t.Fatalf("expected S58 capital pool size feature to be positive, got %.4f", got)
+	}
+}
+
+func TestSubscriptionEquilibriumDampensOverheatedMultiple(t *testing.T) {
+	config := DefaultParams().Config
+	config.ModelKind = ModelKindRidgeV1
+	config.SubscriptionModelVersion = SubscriptionModelVersionS60
+	config.SubscriptionDefaultMultiple = 500
+	config.SubscriptionPredictionFloor = 1
+	config.SubscriptionPredictionCeiling = 20000
+	config.SubscriptionEquilibriumStrength = 1
+	config.SubscriptionEquilibriumMinDamp = 0.35
+	config.SubscriptionEquilibriumTargetEV = 0.00025
+	config.ReturnFeatureNames = []string{"intercept"}
+	config.ReturnCoefficients = []float64{1.20}
+	candidate := enrichIssuanceStructureFeatures(CandidateSnapshot{
+		StockCode:      "9999",
+		Stage:          StagePreSubscription,
+		OfferPriceHKD:  10,
+		BoardLotSize:   100,
+		OfferSizeHKD:   1_000_000_000,
+		PublicOfferPct: 0.10,
+		DaysLocked:     7,
+	})
+
+	adjusted := subscriptionEquilibriumAdjustedMultiple(candidate, 10000, config)
+	if adjusted >= 10000 {
+		t.Fatalf("expected EV feedback to dampen overheated multiple, got %.2f", adjusted)
+	}
+	if adjusted <= config.SubscriptionDefaultMultiple {
+		t.Fatalf("expected EV feedback to preserve excess demand above baseline, got %.2f", adjusted)
+	}
+}
+
+func TestSubscriptionMAPEVariants(t *testing.T) {
+	pred := []float64{110, 1000, 1000}
+	actual := []float64{100, 500, 10}
+
+	if got, want := subscriptionMAPE(pred, actual), (0.10+1.0+99.0)/3; math.Abs(got-want) > 1e-12 {
+		t.Fatalf("expected MAPE %.6f, got %.6f", want, got)
+	}
+	if got, want := subscriptionClippedMAPE(pred, actual, 20), (0.10+1.0+20.0)/3; math.Abs(got-want) > 1e-12 {
+		t.Fatalf("expected clipped MAPE %.6f, got %.6f", want, got)
+	}
+}
+
+func TestSubscriptionPublicDemandTargetRoundTrip(t *testing.T) {
+	config := DefaultParams().Config
+	config.SubscriptionTargetKind = SubscriptionTargetPublicDemand
+	config.SubscriptionDefaultMultiple = 100
+	config.SubscriptionPredictionFloor = 1
+	config.SubscriptionPredictionCeiling = 20000
+	config.SubscriptionPredictionShrinkage = 1
+	config.SubscriptionDemandTargetScaleHKD = subscriptionPublicDemandTargetScaleHKD
+
+	candidate := CandidateSnapshot{
+		OfferSizeHKD:   1_000_000_000,
+		PublicOfferPct: 0.10,
+	}
+	target := subscriptionTargetForCandidate(candidate, 250, SubscriptionTargetPublicDemand, config.SubscriptionDemandTargetScaleHKD)
+	if got := subscriptionMultiplePredictionFromTargetForCandidate(target, candidate, config); math.Abs(got-250) > 1e-9 {
+		t.Fatalf("expected demand target round trip to 250x, got %.6f", got)
+	}
+
+	largerOffer := candidate
+	largerOffer.OfferSizeHKD = 2_000_000_000
+	if got := subscriptionMultiplePredictionFromTargetForCandidate(target, largerOffer, config); math.Abs(got-125) > 1e-9 {
+		t.Fatalf("expected same public demand to imply lower multiple for larger offer, got %.6f", got)
+	}
+}
+
+func TestSubscriptionMAPETrainingWeightsFavorLowMultiples(t *testing.T) {
+	samples := []CalibrationSample{
+		{DecisionMS: 1, Candidate: CandidateSnapshot{PublicSubscriptionMultiple: 10}},
+		{DecisionMS: 2, Candidate: CandidateSnapshot{PublicSubscriptionMultiple: 1000}},
+	}
+	weights := subscriptionTrainingWeightsForTarget(samples, CalibrationOptions{
+		SubscriptionTrainingWeighting: SubscriptionWeightMAPEInverse,
+	})
+	if len(weights) != 2 {
+		t.Fatalf("expected two weights, got %+v", weights)
+	}
+	if weights[0] <= weights[1]*50 {
+		t.Fatalf("expected low-multiple sample to receive much larger MAPE weight, got %+v", weights)
+	}
+}
+
+func TestCalibrateSubscriptionMultipleDefaultsToS63MAPEDemand(t *testing.T) {
+	samples := make([]CalibrationSample, 0, 48)
+	for i := 0; i < 48; i++ {
+		multiple := 40.0 + float64((i%12)*45)
+		if i%10 == 0 {
+			multiple = 2500 + float64(i*20)
+		}
+		samples = append(samples, CalibrationSample{
+			DecisionMS: int64(1_700_000_000_000 + i*int(millisecondsPerDay)),
+			Candidate: CandidateSnapshot{
+				StockCode:                  fmt.Sprintf("%05d", i+1),
+				Name:                       fmt.Sprintf("IPO %d", i+1),
+				Industry:                   "technology",
+				OfferPriceHKD:              5 + float64(i%5),
+				BoardLotSize:               500,
+				OfferSizeHKD:               200_000_000 + float64(i%8)*75_000_000,
+				PublicOfferPct:             0.10,
+				MarketCapHKD:               2_000_000_000 + float64(i%8)*500_000_000,
+				SponsorScore:               0.45 + float64(i%6)*0.04,
+				UnderwriterScore:           0.40 + float64(i%5)*0.05,
+				PublicSubscriptionMultiple: multiple,
+			},
+		})
+	}
+
+	result, err := CalibrateSubscriptionMultiple(samples, CalibrationOptions{TestRatio: 0.25})
+	if err != nil {
+		t.Fatalf("calibrate S63: %v", err)
+	}
+	config := result.Params.Config
+	if config.SubscriptionModelVersion != SubscriptionModelVersionS63 {
+		t.Fatalf("expected S63 model version, got %s", config.SubscriptionModelVersion)
+	}
+	if config.SubscriptionTargetKind != SubscriptionTargetPublicDemand {
+		t.Fatalf("expected public-demand target kind, got %s", config.SubscriptionTargetKind)
+	}
+	if config.SubscriptionTrainingWeighting != SubscriptionWeightMAPEInverse {
+		t.Fatalf("expected MAPE inverse weighting, got %s", config.SubscriptionTrainingWeighting)
+	}
+	if config.SubscriptionEquilibriumStrength != 0 {
+		t.Fatalf("expected S63 to keep EV equilibrium disabled by default, got %.4f", config.SubscriptionEquilibriumStrength)
+	}
+	if result.Report.SubscriptionBaselineQuantile != subscriptionMultipleS63BaselineQuantile {
+		t.Fatalf("expected S63 baseline quantile %.2f, got %.2f", subscriptionMultipleS63BaselineQuantile, result.Report.SubscriptionBaselineQuantile)
+	}
+}
+
 func TestParseSponsorNamesCanonicalizesSyndicate(t *testing.T) {
 	names := ParseSponsorNames("China International Capital Corporation Hong Kong Securities Limited / J.P. Morgan Securities (Far East) Limited / CMB International Capital Limited")
 	expected := []string{"cicc", "jpmorgan", "cmb"}
@@ -428,6 +617,28 @@ func TestParseSponsorNamesCanonicalizesSyndicate(t *testing.T) {
 	for i := range expected {
 		if names[i] != expected[i] {
 			t.Fatalf("expected %+v, got %+v", expected, names)
+		}
+	}
+}
+
+func TestSponsorBaseScoreCoversCurrentHKEXSponsorNames(t *testing.T) {
+	tests := []struct {
+		raw  string
+		name string
+		want float64
+	}{
+		{"Sinolink Securities (Hong Kong) Company Limited", "sinolink", 0.50},
+		{"DBS Asia Capital Limited", "dbs", 0.60},
+		{"GF Securities (Hong Kong) Brokerage Limited", "gf", 0.70},
+		{"China Merchants Securities (HK) Co., Limited", "cmb", 0.60},
+	}
+	for _, test := range tests {
+		names := ParseSponsorNames(test.raw)
+		if len(names) != 1 || names[0] != test.name {
+			t.Fatalf("expected %q to canonicalize to %q, got %+v", test.raw, test.name, names)
+		}
+		if got := SponsorBaseScore(names[0], 0); got != test.want {
+			t.Fatalf("expected %s score %.2f, got %.2f", names[0], test.want, got)
 		}
 	}
 }

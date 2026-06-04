@@ -16,6 +16,7 @@ import { HKIPONavTabs } from './HKIPONavTabs'
 
 const tabs: Array<{ type: HKIPOModelType; label: string }> = [
   { type: 'allocation', label: '中签预测' },
+  { type: 'subscription', label: '申购倍数' },
   { type: 'return', label: '涨幅预测' },
   { type: 'decision', label: '打新决策' },
 ]
@@ -52,7 +53,7 @@ export function HKIPOModelsPage() {
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-slate-100">HKIPO 模型组件</h1>
-          <div className="mt-2 text-sm text-slate-500">allocation / return / decision</div>
+          <div className="mt-2 text-sm text-slate-500">allocation / subscription / return / decision</div>
         </div>
         <button
           className="inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-[#2dd4bf]/20 hover:text-[#2dd4bf]"
@@ -105,8 +106,9 @@ export function HKIPOModelsPage() {
 
 function BundleSummary({ bundle }: { bundle?: HKIPOModelBundle }) {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       <BundleCard title="中签 Champion" model={bundle?.allocation} id={bundle?.allocation_model_id} />
+      <BundleCard title="申购倍数 Champion" model={bundle?.subscription} id={bundle?.subscription_model_id} />
       <BundleCard title="涨幅 Champion" model={bundle?.return} id={bundle?.return_model_id} />
       <BundleCard title="决策 Champion" model={bundle?.decision} id={bundle?.decision_model_id} />
     </div>
@@ -197,6 +199,21 @@ function formatReport(model: HKIPOModel) {
       </div>
     )
   }
+  if (model.model_type === 'subscription') {
+    return (
+      <div className="space-y-1 font-mono text-xs text-slate-300">
+        <div>MAPE {formatPercent(report.subscription_mape ?? 0)} / cMAPE20 {formatPercent(report.subscription_clipped_mape_20 ?? 0)}</div>
+        <div>LogMAE {(report.subscription_log_mae ?? 0).toFixed(3)} / Fold {(report.subscription_fold_mae ?? 0).toFixed(2)}x</div>
+        <div>LogRMSE {(report.subscription_log_rmse ?? report.raw_test_rmse ?? 0).toFixed(3)} / base LogMAE {(report.subscription_baseline_log_mae ?? 0).toFixed(3)}</div>
+        <div>raw MAE {formatMoney(report.subscription_mae ?? 0)}x / RMSE {formatMoney(report.subscription_rmse ?? report.test_rmse)}x</div>
+        <div>{report.subscription_target_kind ?? 'multiple'} / weight {report.subscription_training_weighting ?? 'recent'}</div>
+        <div>BaseQ {(report.subscription_baseline_quantile ?? 0).toFixed(2)} / shrink {(report.subscription_prediction_shrinkage ?? 0).toFixed(2)}</div>
+        <div>RecentW {(report.subscription_recent_weight ?? 0).toFixed(2)} / base {formatMoney(report.subscription_baseline_multiple ?? report.subscription_median_multiple ?? 0)}x</div>
+        <div>EV fb {(report.subscription_equilibrium_strength ?? 0).toFixed(2)} / min {(report.subscription_equilibrium_min_damp ?? 0).toFixed(2)}</div>
+        <div>Median {formatMoney(report.subscription_median_multiple ?? 0)}x / {formatMoney(report.subscription_evaluated_rows ?? report.sample_count)} samples</div>
+      </div>
+    )
+  }
   return (
     <div className="space-y-1 font-mono text-xs text-slate-300">
       <div>test {formatPercent(report.test_direction_rate)} / RMSE {formatPercent(report.test_rmse)}</div>
@@ -218,6 +235,9 @@ function formatParamSummary(model: HKIPOModel) {
   }
   if (model.model_type === 'allocation') {
     return `${report.allocation_production_model ?? report.model_kind ?? 'allocation'} · ${formatMoney(report.allocation_evaluated_rows ?? report.sample_count)} samples`
+  }
+  if (model.model_type === 'subscription') {
+    return `${report.model_kind ?? 'subscription'} · ${formatMoney(report.subscription_evaluated_rows ?? report.sample_count)} samples`
   }
   return `${report.model_kind ?? 'ridge_v1'} · ${formatMoney(report.sample_count)} samples`
 }

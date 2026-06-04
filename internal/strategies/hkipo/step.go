@@ -3,7 +3,7 @@ package hkipo
 func Step(input Input, params Params) Output {
 	config := clampConfig(params.Config)
 	runtimeState := cloneMap(input.RuntimeState)
-	input.Candidates = enrichStepCandidates(input.Candidates)
+	input.Candidates = enrichStepCandidates(ApplySubscriptionMultipleForecasts(input.Candidates, Params{Config: config}))
 	subscriptions := rankCandidates(input, config)
 
 	decisionCount := intFromAny(runtimeState["decision_count"])

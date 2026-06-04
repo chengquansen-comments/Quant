@@ -18,43 +18,77 @@ type CalibrationSample struct {
 }
 
 type CalibrationOptions struct {
-	RidgeLambda float64 `json:"ridge_lambda,omitempty"`
-	TestRatio   float64 `json:"test_ratio,omitempty"`
+	RidgeLambda                      float64 `json:"ridge_lambda,omitempty"`
+	TestRatio                        float64 `json:"test_ratio,omitempty"`
+	SubscriptionTargetKind           string  `json:"subscription_target_kind,omitempty"`
+	SubscriptionRecentWeight         float64 `json:"subscription_recent_weight,omitempty"`
+	SubscriptionRecentHalfLifeDays   float64 `json:"subscription_recent_half_life_days,omitempty"`
+	SubscriptionPredictionShrinkage  float64 `json:"subscription_prediction_shrinkage,omitempty"`
+	SubscriptionBaselineQuantile     float64 `json:"subscription_baseline_quantile,omitempty"`
+	SubscriptionDemandTargetScaleHKD float64 `json:"subscription_demand_target_scale_hkd,omitempty"`
+	SubscriptionTrainingWeighting    string  `json:"subscription_training_weighting,omitempty"`
+	SubscriptionEquilibriumStrength  float64 `json:"subscription_equilibrium_strength,omitempty"`
+	SubscriptionEquilibriumMinDamp   float64 `json:"subscription_equilibrium_min_damp,omitempty"`
+	SubscriptionEquilibriumTargetEV  float64 `json:"subscription_equilibrium_target_ev,omitempty"`
 }
 
 type CalibrationReport struct {
-	ModelKind                   string  `json:"model_kind,omitempty"`
-	SampleCount                 int     `json:"sample_count"`
-	TrainCount                  int     `json:"train_count"`
-	TestCount                   int     `json:"test_count"`
-	FeatureCount                int     `json:"feature_count,omitempty"`
-	TrainRMSE                   float64 `json:"train_rmse"`
-	TestRMSE                    float64 `json:"test_rmse"`
-	RawTrainRMSE                float64 `json:"raw_train_rmse,omitempty"`
-	RawTestRMSE                 float64 `json:"raw_test_rmse,omitempty"`
-	TrainDirectionRate          float64 `json:"train_direction_rate"`
-	TestDirectionRate           float64 `json:"test_direction_rate"`
-	BreakAUC                    float64 `json:"break_auc"`
-	BreakBrier                  float64 `json:"break_brier"`
-	BaselineRMSE                float64 `json:"baseline_rmse"`
-	BaselineDirection           float64 `json:"baseline_direction_rate"`
-	ReturnCalibrationIntercept  float64 `json:"return_calibration_intercept,omitempty"`
-	ReturnCalibrationSlope      float64 `json:"return_calibration_slope,omitempty"`
-	ReturnResidualP05           float64 `json:"return_residual_p05,omitempty"`
-	ReturnResidualP50           float64 `json:"return_residual_p50,omitempty"`
-	ReturnResidualP95           float64 `json:"return_residual_p95,omitempty"`
-	AllocationRMSE              float64 `json:"allocation_rmse,omitempty"`
-	AllocationMAE               float64 `json:"allocation_mae,omitempty"`
-	AllocationClippedMAPE20     float64 `json:"allocation_clipped_mape_20,omitempty"`
-	AllocationAmountWeightedAbs float64 `json:"allocation_amount_weighted_abs_error,omitempty"`
-	AllocationExposureErrorHKD  float64 `json:"allocation_profit_exposure_error_hkd,omitempty"`
-	AllocationWorstDecileError  float64 `json:"allocation_worst_decile_error_hkd,omitempty"`
-	AllocationBaselineRMSE      float64 `json:"allocation_baseline_rmse,omitempty"`
-	AllocationVsRuleImprovePct  float64 `json:"allocation_vs_rule_improvement_pct,omitempty"`
-	AllocationCalibratedCount   int     `json:"allocation_calibrated_count,omitempty"`
-	AllocationRuleFallbackCount int     `json:"allocation_rule_fallback_count,omitempty"`
-	AllocationProductionModel   string  `json:"allocation_production_model,omitempty"`
-	AllocationEvaluatedRows     int     `json:"allocation_evaluated_rows,omitempty"`
+	ModelKind                         string  `json:"model_kind,omitempty"`
+	SampleCount                       int     `json:"sample_count"`
+	TrainCount                        int     `json:"train_count"`
+	TestCount                         int     `json:"test_count"`
+	FeatureCount                      int     `json:"feature_count,omitempty"`
+	TrainRMSE                         float64 `json:"train_rmse"`
+	TestRMSE                          float64 `json:"test_rmse"`
+	RawTrainRMSE                      float64 `json:"raw_train_rmse,omitempty"`
+	RawTestRMSE                       float64 `json:"raw_test_rmse,omitempty"`
+	TrainDirectionRate                float64 `json:"train_direction_rate"`
+	TestDirectionRate                 float64 `json:"test_direction_rate"`
+	BreakAUC                          float64 `json:"break_auc"`
+	BreakBrier                        float64 `json:"break_brier"`
+	BaselineRMSE                      float64 `json:"baseline_rmse"`
+	BaselineDirection                 float64 `json:"baseline_direction_rate"`
+	ReturnCalibrationIntercept        float64 `json:"return_calibration_intercept,omitempty"`
+	ReturnCalibrationSlope            float64 `json:"return_calibration_slope,omitempty"`
+	ReturnResidualP05                 float64 `json:"return_residual_p05,omitempty"`
+	ReturnResidualP50                 float64 `json:"return_residual_p50,omitempty"`
+	ReturnResidualP95                 float64 `json:"return_residual_p95,omitempty"`
+	AllocationRMSE                    float64 `json:"allocation_rmse,omitempty"`
+	AllocationMAE                     float64 `json:"allocation_mae,omitempty"`
+	AllocationClippedMAPE20           float64 `json:"allocation_clipped_mape_20,omitempty"`
+	AllocationAmountWeightedAbs       float64 `json:"allocation_amount_weighted_abs_error,omitempty"`
+	AllocationExposureErrorHKD        float64 `json:"allocation_profit_exposure_error_hkd,omitempty"`
+	AllocationWorstDecileError        float64 `json:"allocation_worst_decile_error_hkd,omitempty"`
+	AllocationBaselineRMSE            float64 `json:"allocation_baseline_rmse,omitempty"`
+	AllocationVsRuleImprovePct        float64 `json:"allocation_vs_rule_improvement_pct,omitempty"`
+	AllocationCalibratedCount         int     `json:"allocation_calibrated_count,omitempty"`
+	AllocationRuleFallbackCount       int     `json:"allocation_rule_fallback_count,omitempty"`
+	AllocationProductionModel         string  `json:"allocation_production_model,omitempty"`
+	AllocationEvaluatedRows           int     `json:"allocation_evaluated_rows,omitempty"`
+	SubscriptionRMSE                  float64 `json:"subscription_rmse,omitempty"`
+	SubscriptionMAE                   float64 `json:"subscription_mae,omitempty"`
+	SubscriptionMAPE                  float64 `json:"subscription_mape,omitempty"`
+	SubscriptionClippedMAPE20         float64 `json:"subscription_clipped_mape_20,omitempty"`
+	SubscriptionLogMAE                float64 `json:"subscription_log_mae,omitempty"`
+	SubscriptionLogRMSE               float64 `json:"subscription_log_rmse,omitempty"`
+	SubscriptionFoldMAE               float64 `json:"subscription_fold_mae,omitempty"`
+	SubscriptionBaselineMAE           float64 `json:"subscription_baseline_mae,omitempty"`
+	SubscriptionBaselineMAPE          float64 `json:"subscription_baseline_mape,omitempty"`
+	SubscriptionBaselineClippedMAPE20 float64 `json:"subscription_baseline_clipped_mape_20,omitempty"`
+	SubscriptionBaselineLogMAE        float64 `json:"subscription_baseline_log_mae,omitempty"`
+	SubscriptionMedianMultiple        float64 `json:"subscription_median_multiple,omitempty"`
+	SubscriptionBaselineMultiple      float64 `json:"subscription_baseline_multiple,omitempty"`
+	SubscriptionEvaluatedRows         int     `json:"subscription_evaluated_rows,omitempty"`
+	SubscriptionTargetKind            string  `json:"subscription_target_kind,omitempty"`
+	SubscriptionBaselineQuantile      float64 `json:"subscription_baseline_quantile,omitempty"`
+	SubscriptionDemandTargetScaleHKD  float64 `json:"subscription_demand_target_scale_hkd,omitempty"`
+	SubscriptionTrainingWeighting     string  `json:"subscription_training_weighting,omitempty"`
+	SubscriptionRecentWeight          float64 `json:"subscription_recent_weight,omitempty"`
+	SubscriptionRecentHalfLifeDays    float64 `json:"subscription_recent_half_life_days,omitempty"`
+	SubscriptionPredictionShrinkage   float64 `json:"subscription_prediction_shrinkage,omitempty"`
+	SubscriptionEquilibriumStrength   float64 `json:"subscription_equilibrium_strength,omitempty"`
+	SubscriptionEquilibriumMinDamp    float64 `json:"subscription_equilibrium_min_damp,omitempty"`
+	SubscriptionEquilibriumTargetEV   float64 `json:"subscription_equilibrium_target_ev,omitempty"`
 }
 
 type CalibrationResult struct {
@@ -118,6 +152,8 @@ var ridgeV1ReturnFeatureNames = []string{
 	"top_head_to_offer_size_pct",
 	"cornerstone_x_public_final_pct",
 	"old_share_x_public_final_pct",
+	"a_share_listed",
+	"h_a_premium_pct",
 }
 
 var ridgeV1LossFeatureNames = []string{
@@ -396,6 +432,19 @@ func calibrationFeatures(candidate CandidateSnapshot) []float64 {
 	return ridgeV1ReturnFeatures(candidate)
 }
 
+func RidgeV1ReturnFeatureNames() []string {
+	return copyStrings(ridgeV1ReturnFeatureNames)
+}
+
+func RidgeV1ReturnFeatureVector(candidate CandidateSnapshot, params Params, names []string) []float64 {
+	config := clampConfig(params.Config)
+	candidate = applyModelFeatureDefaults(candidate, config)
+	if len(names) == 0 {
+		names = ridgeV1ReturnFeatureNames
+	}
+	return ridgeV1ReturnFeaturesForNames(candidate, names)
+}
+
 func ridgeV1ReturnFeatures(candidate CandidateSnapshot) []float64 {
 	return ridgeV1ReturnFeaturesForNames(candidate, ridgeV1ReturnFeatureNames)
 }
@@ -523,6 +572,13 @@ func ridgeV1ReturnFeatureByName(candidate CandidateSnapshot, name string) float6
 		return quant.ClipFloat64(candidate.CornerstonePct*candidate.EstimatedFinalPublicOfferPct/0.20, 0, 2)
 	case "old_share_x_public_final_pct":
 		return quant.ClipFloat64(candidate.OldSharePct*candidate.EstimatedFinalPublicOfferPct/0.20, 0, 2)
+	case "a_share_listed":
+		if candidate.AShareListed {
+			return 1
+		}
+		return 0
+	case "h_a_premium_pct":
+		return quant.ClipFloat64(candidate.HAPremiumPct/0.50, -2, 3)
 	default:
 		return 0
 	}

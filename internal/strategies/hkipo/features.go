@@ -109,11 +109,12 @@ func EnrichCalibrationSamplesByDecision(samples []CalibrationSample) []Calibrati
 	}
 	sort.Slice(decisionOrder, func(i, j int) bool { return decisionOrder[i] < decisionOrder[j] })
 	stats := sponsorPerformanceStats{}
+	subscriptionStats := publicSubscriptionHistoryStats{}
 	for _, decisionMS := range decisionOrder {
 		indexes := groups[decisionMS]
 		candidates := make([]CandidateSnapshot, len(indexes))
 		for i, index := range indexes {
-			candidates[i] = out[index].Candidate
+			candidates[i] = enrichPublicSubscriptionHistoryFeatures(out[index].Candidate, subscriptionStats, decisionMS)
 		}
 		candidates = enrichCandidatesWithSponsorStats(candidates, stats, decisionMS)
 		enriched := EnrichBatchCandidateFeatures(candidates)
@@ -123,13 +124,31 @@ func EnrichCalibrationSamplesByDecision(samples []CalibrationSample) []Calibrati
 		batchBenchmark := sponsorBatchBenchmark(out, indexes)
 		for _, index := range indexes {
 			stats.add(out[index], sponsorSampleBenchmark(out[index], batchBenchmark))
+			subscriptionStats.add(out[index])
 		}
 	}
 	for i := range out {
 		if out[i].DecisionMS <= 0 {
+			out[i].Candidate = enrichPublicSubscriptionHistoryFeatures(out[i].Candidate, subscriptionStats, subscriptionStats.asOfMS())
 			out[i].Candidate = enrichCandidatesWithSponsorStats([]CandidateSnapshot{out[i].Candidate}, stats, stats.asOfMS())[0]
 			out[i].Candidate = enrichIssuanceStructureFeatures(out[i].Candidate)
 		}
+	}
+	return out
+}
+
+func EnrichCandidatesWithSubscriptionHistory(candidates []CandidateSnapshot, history []CalibrationSample) []CandidateSnapshot {
+	if len(candidates) == 0 {
+		return nil
+	}
+	stats := publicSubscriptionHistoryStats{}
+	for _, sample := range history {
+		stats.add(sample)
+	}
+	asOfMS := stats.asOfMS()
+	out := make([]CandidateSnapshot, len(candidates))
+	for i, candidate := range candidates {
+		out[i] = enrichPublicSubscriptionHistoryFeatures(candidate, stats, asOfMS)
 	}
 	return out
 }
@@ -189,6 +208,129 @@ func enrichIssuanceStructureFeatures(candidate CandidateSnapshot) CandidateSnaps
 		candidate.TopHeadToOfferSizePct = quant.ClipFloat64(topHead.TopHeadAmountHKD/candidate.OfferSizeHKD, 0, 1)
 	}
 	return candidate
+}
+
+type publicSubscriptionHistoryStats []publicSubscriptionObservation
+
+type publicSubscriptionObservation struct {
+	DecisionMS            int64
+	Multiple              float64
+	InitialPublicOfferHKD float64
+	PublicDemandHKD       float64
+}
+
+func (stats *publicSubscriptionHistoryStats) add(sample CalibrationSample) {
+	if sample.DecisionMS <= 0 || sample.Candidate.PublicSubscriptionMultiple <= 0 {
+		return
+	}
+	initialPublicOfferHKD := sample.Candidate.InitialPublicOfferHKD
+	if initialPublicOfferHKD <= 0 {
+		initialPublicOfferHKD = initialPublicOfferAmountHKD(sample.Candidate)
+	}
+	*stats = append(*stats, publicSubscriptionObservation{
+		DecisionMS:            sample.DecisionMS,
+		Multiple:              sample.Candidate.PublicSubscriptionMultiple,
+		InitialPublicOfferHKD: initialPublicOfferHKD,
+		PublicDemandHKD:       initialPublicOfferHKD * sample.Candidate.PublicSubscriptionMultiple,
+	})
+}
+
+func (stats publicSubscriptionHistoryStats) asOfMS() int64 {
+	var out int64
+	for _, observation := range stats {
+		if observation.DecisionMS > out {
+			out = observation.DecisionMS
+		}
+	}
+	return out
+}
+
+func enrichPublicSubscriptionHistoryFeatures(candidate CandidateSnapshot, stats publicSubscriptionHistoryStats, asOfMS int64) CandidateSnapshot {
+	if asOfMS <= 0 {
+		return candidate
+	}
+	recent := make([]float64, 0)
+	medium := make([]float64, 0)
+	recentDemandByDecision := map[int64]float64{}
+	mediumDemandByDecision := map[int64]float64{}
+	for _, observation := range stats {
+		if observation.Multiple <= 0 || observation.DecisionMS >= asOfMS {
+			continue
+		}
+		ageDays := float64(asOfMS-observation.DecisionMS) / millisecondsPerDay
+		if ageDays <= 90 {
+			recent = append(recent, observation.Multiple)
+			if observation.PublicDemandHKD > 0 {
+				recentDemandByDecision[observation.DecisionMS] += observation.PublicDemandHKD
+			}
+		}
+		if ageDays <= 365 {
+			medium = append(medium, observation.Multiple)
+			if observation.PublicDemandHKD > 0 {
+				mediumDemandByDecision[observation.DecisionMS] += observation.PublicDemandHKD
+			}
+		}
+	}
+	if len(recent) == 0 {
+		recent = append(recent, medium...)
+		recentDemandByDecision = mediumDemandByDecision
+	}
+	if len(recent) == 0 {
+		return candidate
+	}
+	sort.Float64s(recent)
+	candidate.RecentPublicSubscriptionMedian = quantileSorted(recent, 0.50)
+	candidate.RecentPublicSubscriptionP75 = quantileSorted(recent, 0.75)
+	candidate.RecentPublicSubscriptionMax = recent[len(recent)-1]
+	candidate.RecentPublicSubscriptionCount = float64(len(recent))
+	var hot int
+	for _, value := range recent {
+		if value >= 1000 {
+			hot++
+		}
+	}
+	candidate.RecentPublicSubscriptionHotRate = float64(hot) / float64(len(recent))
+	if len(medium) > 0 {
+		sort.Float64s(medium)
+		mediumMedian := quantileSorted(medium, 0.50)
+		if mediumMedian > 0 {
+			candidate.RecentPublicSubscriptionMomentum = math.Log1p(candidate.RecentPublicSubscriptionMedian) - math.Log1p(mediumMedian)
+		}
+	}
+	recentDemand := demandMapValues(recentDemandByDecision)
+	if len(recentDemand) > 0 {
+		sort.Float64s(recentDemand)
+		candidate.RecentPublicDemandMedianHKD = quantileSorted(recentDemand, 0.50)
+		candidate.RecentPublicDemandP75HKD = quantileSorted(recentDemand, 0.75)
+		candidate.RecentPublicDemandMaxHKD = recentDemand[len(recentDemand)-1]
+		candidate.RecentPublicDemandPoolHKD = candidate.RecentPublicDemandP75HKD
+		candidate.RecentPublicDemandCount = float64(len(recentDemand))
+	}
+	return candidate
+}
+
+func initialPublicOfferAmountHKD(candidate CandidateSnapshot) float64 {
+	if candidate.InitialPublicOfferHKD > 0 {
+		return candidate.InitialPublicOfferHKD
+	}
+	publicOfferPct := candidate.PublicOfferPct
+	if publicOfferPct <= 0 {
+		publicOfferPct = 0.10
+	}
+	if candidate.OfferSizeHKD <= 0 {
+		return 0
+	}
+	return candidate.OfferSizeHKD * publicOfferPct
+}
+
+func demandMapValues(valuesByDecision map[int64]float64) []float64 {
+	out := make([]float64, 0, len(valuesByDecision))
+	for _, value := range valuesByDecision {
+		if value > 0 && !math.IsNaN(value) && !math.IsInf(value, 0) {
+			out = append(out, value)
+		}
+	}
+	return out
 }
 
 type sponsorPerformanceStats map[string]sponsorPerformanceStat
@@ -423,6 +565,10 @@ func canonicalSponsorName(raw string) string {
 		return "deutsche"
 	case strings.Contains(s, "bnp"):
 		return "bnp"
+	case strings.Contains(s, "dbs"):
+		return "dbs"
+	case strings.Contains(s, "sinolink"):
+		return "sinolink"
 	case strings.Contains(s, "huatai"):
 		return "huatai"
 	case strings.Contains(s, "haitong"):
@@ -439,7 +585,7 @@ func canonicalSponsorName(raw string) string {
 		return "shenwan"
 	case strings.Contains(s, "ping an"):
 		return "ping_an"
-	case strings.Contains(s, "gf capital"):
+	case strings.Contains(s, "gf capital") || strings.Contains(s, "gf securities"):
 		return "gf"
 	case strings.Contains(s, "abci"):
 		return "abci"
@@ -457,7 +603,9 @@ func SponsorBaseScore(canonicalName string, fallback float64) float64 {
 		return 0.85
 	case "huatai", "haitong", "guotai_junan", "ccb", "gf", "ping_an", "bocom":
 		return 0.70
-	case "cmb", "china_securities", "shenwan", "abci":
+	case "dbs", "cmb", "china_securities", "shenwan", "abci":
+		return 0.60
+	case "sinolink":
 		return 0.50
 	default:
 		if fallback > 0 {

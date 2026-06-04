@@ -29,12 +29,13 @@ type HKIPOResearchHandler struct {
 const (
 	hkipoRetiredModelCutoffID uint = 16
 
-	hkipoModelTypeAllocation = "allocation"
-	hkipoModelTypeReturn     = "return"
-	hkipoModelTypeDecision   = "decision"
+	hkipoModelTypeAllocation   = "allocation"
+	hkipoModelTypeSubscription = "subscription"
+	hkipoModelTypeReturn       = "return"
+	hkipoModelTypeDecision     = "decision"
 )
 
-var hkipoModelTypes = []string{hkipoModelTypeAllocation, hkipoModelTypeReturn, hkipoModelTypeDecision}
+var hkipoModelTypes = []string{hkipoModelTypeAllocation, hkipoModelTypeSubscription, hkipoModelTypeReturn, hkipoModelTypeDecision}
 
 type hkipoEventPayload struct {
 	DecisionMS           int64                   `json:"decision_ms"`
@@ -54,22 +55,34 @@ type upsertHKIPOEventsRequest struct {
 }
 
 type hkipoBacktestRequest struct {
-	StartingCashHKD   float64         `json:"starting_cash_hkd"`
-	FromMS            int64           `json:"from_ms,omitempty"`
-	ToMS              int64           `json:"to_ms,omitempty"`
-	ModelID           string          `json:"model_id,omitempty"`
-	AllocationModelID string          `json:"allocation_model_id,omitempty"`
-	ReturnModelID     string          `json:"return_model_id,omitempty"`
-	DecisionModelID   string          `json:"decision_model_id,omitempty"`
-	FinancingLeverage float64         `json:"financing_leverage,omitempty"`
-	ParamPack         json.RawMessage `json:"param_pack,omitempty"`
+	StartingCashHKD     float64         `json:"starting_cash_hkd"`
+	FromMS              int64           `json:"from_ms,omitempty"`
+	ToMS                int64           `json:"to_ms,omitempty"`
+	ModelID             string          `json:"model_id,omitempty"`
+	AllocationModelID   string          `json:"allocation_model_id,omitempty"`
+	SubscriptionModelID string          `json:"subscription_model_id,omitempty"`
+	ReturnModelID       string          `json:"return_model_id,omitempty"`
+	DecisionModelID     string          `json:"decision_model_id,omitempty"`
+	FinancingLeverage   float64         `json:"financing_leverage,omitempty"`
+	ParamPack           json.RawMessage `json:"param_pack,omitempty"`
 }
 
 type hkipoCalibrateRequest struct {
-	FromMS      int64   `json:"from_ms,omitempty"`
-	ToMS        int64   `json:"to_ms,omitempty"`
-	RidgeLambda float64 `json:"ridge_lambda,omitempty"`
-	TestRatio   float64 `json:"test_ratio,omitempty"`
+	ModelType                        string  `json:"model_type,omitempty"`
+	FromMS                           int64   `json:"from_ms,omitempty"`
+	ToMS                             int64   `json:"to_ms,omitempty"`
+	RidgeLambda                      float64 `json:"ridge_lambda,omitempty"`
+	TestRatio                        float64 `json:"test_ratio,omitempty"`
+	SubscriptionTargetKind           string  `json:"subscription_target_kind,omitempty"`
+	SubscriptionRecentWeight         float64 `json:"subscription_recent_weight,omitempty"`
+	SubscriptionRecentHalfLifeDays   float64 `json:"subscription_recent_half_life_days,omitempty"`
+	SubscriptionPredictionShrinkage  float64 `json:"subscription_prediction_shrinkage,omitempty"`
+	SubscriptionBaselineQuantile     float64 `json:"subscription_baseline_quantile,omitempty"`
+	SubscriptionDemandTargetScaleHKD float64 `json:"subscription_demand_target_scale_hkd,omitempty"`
+	SubscriptionTrainingWeighting    string  `json:"subscription_training_weighting,omitempty"`
+	SubscriptionEquilibriumStrength  float64 `json:"subscription_equilibrium_strength,omitempty"`
+	SubscriptionEquilibriumMinDamp   float64 `json:"subscription_equilibrium_min_damp,omitempty"`
+	SubscriptionEquilibriumTargetEV  float64 `json:"subscription_equilibrium_target_ev,omitempty"`
 }
 
 type hkipoCalibrationResponse struct {
@@ -95,9 +108,13 @@ type hkipoPredictionView struct {
 	OfferToMarketCapPct                       float64 `json:"offer_to_market_cap_pct,omitempty"`
 	PublicOfferPct                            float64 `json:"public_offer_pct,omitempty"`
 	CornerstonePct                            float64 `json:"cornerstone_pct,omitempty"`
-	RevenueGrowth                             float64 `json:"revenue_growth,omitempty"`
-	GrossMargin                               float64 `json:"gross_margin,omitempty"`
-	NetMargin                                 float64 `json:"net_margin,omitempty"`
+	AShareListed                              bool    `json:"a_share_listed,omitempty"`
+	AShareCode                                string  `json:"a_share_code,omitempty"`
+	ASharePriceCNY                            float64 `json:"a_share_price_cny,omitempty"`
+	HAPremiumPct                              float64 `json:"h_a_premium_pct,omitempty"`
+	RevenueGrowth                             float64 `json:"revenue_growth"`
+	GrossMargin                               float64 `json:"gross_margin"`
+	NetMargin                                 float64 `json:"net_margin"`
 	SponsorScore                              float64 `json:"sponsor_score,omitempty"`
 	UnderwriterScore                          float64 `json:"underwriter_score,omitempty"`
 	SponsorHistoryAvgDay1Return               float64 `json:"sponsor_history_avg_day1_return,omitempty"`
@@ -125,6 +142,7 @@ type hkipoPredictionView struct {
 	RecentIPOMomentum                         float64 `json:"recent_ipo_momentum,omitempty"`
 	RecentIPOReturnVolatility                 float64 `json:"recent_ipo_return_volatility,omitempty"`
 	RecentIPOCount30D                         float64 `json:"recent_ipo_count_30d,omitempty"`
+	RecentPublicDemandPoolHKD                 float64 `json:"recent_public_demand_pool_hkd,omitempty"`
 	GreyMarketReturn                          float64 `json:"grey_market_return,omitempty"`
 	FinancingAPR                              float64 `json:"financing_apr,omitempty"`
 	FeePct                                    float64 `json:"fee_pct,omitempty"`
@@ -143,6 +161,7 @@ type hkipoPredictionView struct {
 	ReturnAlphaComponents                     string  `json:"return_alpha_components,omitempty"`
 	ReturnBreakRiskScore                      float64 `json:"return_break_risk_score,omitempty"`
 	ReturnTailUpsideScore                     float64 `json:"return_tail_upside_score,omitempty"`
+	ReturnHAPremiumCap                        float64 `json:"return_ha_premium_cap,omitempty"`
 	PredictedReturnP05                        float64 `json:"predicted_return_p05,omitempty"`
 	PredictedReturnP50                        float64 `json:"predicted_return_p50,omitempty"`
 	PredictedReturnP95                        float64 `json:"predicted_return_p95,omitempty"`
@@ -173,14 +192,16 @@ type hkipoModelView struct {
 }
 
 type hkipoModelBundleView struct {
-	AllocationModelID string           `json:"allocation_model_id"`
-	ReturnModelID     string           `json:"return_model_id"`
-	DecisionModelID   string           `json:"decision_model_id"`
-	Allocation        hkipoModelView   `json:"allocation"`
-	Return            hkipoModelView   `json:"return"`
-	Decision          hkipoModelView   `json:"decision"`
-	ParamPack         hkipo.Params     `json:"param_pack"`
-	Components        []hkipoModelView `json:"components"`
+	AllocationModelID   string           `json:"allocation_model_id"`
+	SubscriptionModelID string           `json:"subscription_model_id"`
+	ReturnModelID       string           `json:"return_model_id"`
+	DecisionModelID     string           `json:"decision_model_id"`
+	Allocation          hkipoModelView   `json:"allocation"`
+	Subscription        hkipoModelView   `json:"subscription"`
+	Return              hkipoModelView   `json:"return"`
+	Decision            hkipoModelView   `json:"decision"`
+	ParamPack           hkipo.Params     `json:"param_pack"`
+	Components          []hkipoModelView `json:"components"`
 }
 
 type hkipoDatasetSummary struct {
@@ -235,9 +256,13 @@ type hkipoLiveCandidateView struct {
 	OfferToMarketCapPct                       float64 `json:"offer_to_market_cap_pct,omitempty"`
 	PublicOfferPct                            float64 `json:"public_offer_pct,omitempty"`
 	CornerstonePct                            float64 `json:"cornerstone_pct,omitempty"`
-	RevenueGrowth                             float64 `json:"revenue_growth,omitempty"`
-	GrossMargin                               float64 `json:"gross_margin,omitempty"`
-	NetMargin                                 float64 `json:"net_margin,omitempty"`
+	AShareListed                              bool    `json:"a_share_listed,omitempty"`
+	AShareCode                                string  `json:"a_share_code,omitempty"`
+	ASharePriceCNY                            float64 `json:"a_share_price_cny,omitempty"`
+	HAPremiumPct                              float64 `json:"h_a_premium_pct,omitempty"`
+	RevenueGrowth                             float64 `json:"revenue_growth"`
+	GrossMargin                               float64 `json:"gross_margin"`
+	NetMargin                                 float64 `json:"net_margin"`
 	SponsorScore                              float64 `json:"sponsor_score,omitempty"`
 	UnderwriterScore                          float64 `json:"underwriter_score,omitempty"`
 	SponsorHistoryAvgDay1Return               float64 `json:"sponsor_history_avg_day1_return,omitempty"`
@@ -265,6 +290,7 @@ type hkipoLiveCandidateView struct {
 	RecentIPOMomentum                         float64 `json:"recent_ipo_momentum,omitempty"`
 	RecentIPOReturnVolatility                 float64 `json:"recent_ipo_return_volatility,omitempty"`
 	RecentIPOCount30D                         float64 `json:"recent_ipo_count_30d,omitempty"`
+	RecentPublicDemandPoolHKD                 float64 `json:"recent_public_demand_pool_hkd,omitempty"`
 	GreyMarketReturn                          float64 `json:"grey_market_return,omitempty"`
 	FinancingAPR                              float64 `json:"financing_apr,omitempty"`
 	FeePct                                    float64 `json:"fee_pct,omitempty"`
@@ -285,21 +311,26 @@ type hkipoLiveCandidateView struct {
 	TopHeadApplicationLots                    int     `json:"top_head_application_lots,omitempty"`
 	TopHeadApplicationAmountHKD               float64 `json:"top_head_application_amount_hkd,omitempty"`
 	TopHeadToOfferSizePct                     float64 `json:"top_head_to_offer_size_pct,omitempty"`
+	ActualAllocationRate                      float64 `json:"actual_allocation_rate,omitempty"`
+	ActualDay1ReturnPct                       float64 `json:"actual_day1_return_pct,omitempty"`
+	ActualWeek1ReturnPct                      float64 `json:"actual_week1_return_pct,omitempty"`
+	ActualCostPct                             float64 `json:"actual_cost_pct,omitempty"`
 }
 
 type hkipoLiveComparisonPlanView struct {
-	ID              string                   `json:"id"`
-	Name            string                   `json:"name"`
-	Kind            string                   `json:"kind"`
-	ModelID         string                   `json:"model_id,omitempty"`
-	AllocationModel string                   `json:"allocation_model_id,omitempty"`
-	ReturnModel     string                   `json:"return_model_id,omitempty"`
-	DecisionModel   string                   `json:"decision_model_id,omitempty"`
-	ModelBundle     *hkipoModelBundleView    `json:"model_bundle,omitempty"`
-	Role            string                   `json:"role,omitempty"`
-	IsChampion      bool                     `json:"is_champion,omitempty"`
-	Summary         hkipoLivePlanSummaryView `json:"summary"`
-	Legs            []hkipoLivePlanLegView   `json:"legs"`
+	ID                string                   `json:"id"`
+	Name              string                   `json:"name"`
+	Kind              string                   `json:"kind"`
+	ModelID           string                   `json:"model_id,omitempty"`
+	AllocationModel   string                   `json:"allocation_model_id,omitempty"`
+	SubscriptionModel string                   `json:"subscription_model_id,omitempty"`
+	ReturnModel       string                   `json:"return_model_id,omitempty"`
+	DecisionModel     string                   `json:"decision_model_id,omitempty"`
+	ModelBundle       *hkipoModelBundleView    `json:"model_bundle,omitempty"`
+	Role              string                   `json:"role,omitempty"`
+	IsChampion        bool                     `json:"is_champion,omitempty"`
+	Summary           hkipoLivePlanSummaryView `json:"summary"`
+	Legs              []hkipoLivePlanLegView   `json:"legs"`
 }
 
 type hkipoLivePlanSummaryView struct {
@@ -392,6 +423,7 @@ type hkipoLivePlanLegView struct {
 	ReturnAlphaComponents             string                          `json:"return_alpha_components,omitempty"`
 	ReturnBreakRiskScore              float64                         `json:"return_break_risk_score,omitempty"`
 	ReturnTailUpsideScore             float64                         `json:"return_tail_upside_score,omitempty"`
+	ReturnHAPremiumCap                float64                         `json:"return_ha_premium_cap,omitempty"`
 	PredictedReturnP05                float64                         `json:"predicted_return_p05,omitempty"`
 	PredictedReturnP50                float64                         `json:"predicted_return_p50,omitempty"`
 	PredictedReturnP95                float64                         `json:"predicted_return_p95,omitempty"`
@@ -573,10 +605,11 @@ func (h *HKIPOResearchHandler) ListModelComponents(c *gin.Context) {
 
 func (h *HKIPOResearchHandler) ModelBundle(c *gin.Context) {
 	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
-		AllocationModelID: c.Query("allocation_model_id"),
-		ReturnModelID:     c.Query("return_model_id"),
-		DecisionModelID:   c.Query("decision_model_id"),
-		LegacyModelID:     c.Query("model_id"),
+		AllocationModelID:   c.Query("allocation_model_id"),
+		SubscriptionModelID: c.Query("subscription_model_id"),
+		ReturnModelID:       c.Query("return_model_id"),
+		DecisionModelID:     c.Query("decision_model_id"),
+		LegacyModelID:       c.Query("model_id"),
 	})
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -642,10 +675,11 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		params = decoded
 	} else {
 		bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
-			AllocationModelID: req.AllocationModelID,
-			ReturnModelID:     req.ReturnModelID,
-			DecisionModelID:   req.DecisionModelID,
-			LegacyModelID:     req.ModelID,
+			AllocationModelID:   req.AllocationModelID,
+			SubscriptionModelID: req.SubscriptionModelID,
+			ReturnModelID:       req.ReturnModelID,
+			DecisionModelID:     req.DecisionModelID,
+			LegacyModelID:       req.ModelID,
 		})
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -657,6 +691,7 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		params.Config.FinancingLeverage = req.FinancingLeverage
 		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	}
+	params.Config.DisableLadderEvaluations = true
 
 	rows, err := h.loadResultRowsWithRange(c, req.FromMS, req.ToMS, 5000)
 	if err != nil {
@@ -704,7 +739,7 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 	now := time.Now().UTC()
 	asOfMS := now.UnixMilli()
 	asOfDateMS := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC).UnixMilli()
-	rows, err := h.loadPendingRows(c, asOfDateMS, intQuery(c, "limit", 20, 1, 100))
+	rows, err := h.loadLiveComparisonRows(c, intQuery(c, "limit", 20, 1, 100))
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -717,6 +752,11 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 	sponsorSamples, err := h.loadSponsorPerformanceSamples(c, asOfDateMS)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load sponsor performance samples: %v", err)})
+		return
+	}
+	subscriptionSamples, err := h.loadSubscriptionHistorySamples(c, asOfDateMS)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load subscription history samples: %v", err)})
 		return
 	}
 	ladderResults, _, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
@@ -742,16 +782,17 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 	}
 
 	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
-		AllocationModelID: c.Query("allocation_model_id"),
-		ReturnModelID:     c.Query("return_model_id"),
-		DecisionModelID:   c.Query("decision_model_id"),
-		LegacyModelID:     c.Query("model_id"),
+		AllocationModelID:   c.Query("allocation_model_id"),
+		SubscriptionModelID: c.Query("subscription_model_id"),
+		ReturnModelID:       c.Query("return_model_id"),
+		DecisionModelID:     c.Query("decision_model_id"),
+		LegacyModelID:       c.Query("model_id"),
 	})
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	batches := h.buildLiveComparisonBatches(rows, genes, *bundle, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, publicMultipleOverrides, aTailHistory)
+	batches := h.buildLiveComparisonBatches(rows, genes, *bundle, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, subscriptionSamples, publicMultipleOverrides, aTailHistory)
 	candidateViews := make([]hkipoLiveCandidateView, 0, len(rows))
 	for _, batch := range batches {
 		candidateViews = append(candidateViews, batch.Candidates...)
@@ -799,12 +840,39 @@ func (h *HKIPOResearchHandler) Calibrate(c *gin.Context) {
 		return
 	}
 
-	result, err := hkipo.Calibrate(rowsToCalibrationSamples(rows), hkipo.CalibrationOptions{
-		RidgeLambda: req.RidgeLambda,
-		TestRatio:   req.TestRatio,
-	})
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("calibrate hk ipo model: %v", err)})
+	modelType := strings.TrimSpace(req.ModelType)
+	if modelType == "" {
+		modelType = hkipoModelTypeReturn
+	}
+	var result hkipo.CalibrationResult
+	var calibrateErr error
+	switch modelType {
+	case hkipoModelTypeReturn:
+		result, calibrateErr = hkipo.Calibrate(rowsToCalibrationSamples(rows), hkipo.CalibrationOptions{
+			RidgeLambda: req.RidgeLambda,
+			TestRatio:   req.TestRatio,
+		})
+	case hkipoModelTypeSubscription:
+		result, calibrateErr = hkipo.CalibrateSubscriptionMultiple(rowsToCalibrationSamples(rows), hkipo.CalibrationOptions{
+			RidgeLambda:                      req.RidgeLambda,
+			TestRatio:                        req.TestRatio,
+			SubscriptionTargetKind:           req.SubscriptionTargetKind,
+			SubscriptionRecentWeight:         req.SubscriptionRecentWeight,
+			SubscriptionRecentHalfLifeDays:   req.SubscriptionRecentHalfLifeDays,
+			SubscriptionPredictionShrinkage:  req.SubscriptionPredictionShrinkage,
+			SubscriptionBaselineQuantile:     req.SubscriptionBaselineQuantile,
+			SubscriptionDemandTargetScaleHKD: req.SubscriptionDemandTargetScaleHKD,
+			SubscriptionTrainingWeighting:    req.SubscriptionTrainingWeighting,
+			SubscriptionEquilibriumStrength:  req.SubscriptionEquilibriumStrength,
+			SubscriptionEquilibriumMinDamp:   req.SubscriptionEquilibriumMinDamp,
+			SubscriptionEquilibriumTargetEV:  req.SubscriptionEquilibriumTargetEV,
+		})
+	default:
+		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("unsupported hk ipo calibration model_type %q", modelType)})
+		return
+	}
+	if calibrateErr != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("calibrate hk ipo %s model: %v", modelType, calibrateErr)})
 		return
 	}
 
@@ -821,12 +889,21 @@ func (h *HKIPOResearchHandler) Calibrate(c *gin.Context) {
 
 	var record store.GeneRecord
 	err = h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
+		scoreTotal := result.Report.TestDirectionRate - result.Report.TestRMSE
+		if modelType == hkipoModelTypeSubscription {
+			switch {
+			case result.Report.SubscriptionMAPE > 0:
+				scoreTotal = -result.Report.SubscriptionMAPE
+			case result.Report.SubscriptionLogMAE > 0:
+				scoreTotal = -result.Report.SubscriptionLogMAE
+			}
+		}
 		record = store.GeneRecord{
 			StrategyID:   hkipo.StrategyID,
-			ModelType:    hkipoModelTypeReturn,
+			ModelType:    modelType,
 			Role:         store.GeneRoleChallenger,
 			ParamPack:    paramPack,
-			ScoreTotal:   result.Report.TestDirectionRate - result.Report.TestRMSE,
+			ScoreTotal:   scoreTotal,
 			MaxDrawdown:  0,
 			WindowScores: reportBytes,
 		}
@@ -941,10 +1018,11 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 
 	items := make([]hkipoPredictionView, 0, len(rows))
 	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
-		AllocationModelID: c.Query("allocation_model_id"),
-		ReturnModelID:     c.Query("return_model_id"),
-		DecisionModelID:   c.Query("decision_model_id"),
-		LegacyModelID:     c.Query("model_id"),
+		AllocationModelID:   c.Query("allocation_model_id"),
+		SubscriptionModelID: c.Query("subscription_model_id"),
+		ReturnModelID:       c.Query("return_model_id"),
+		DecisionModelID:     c.Query("decision_model_id"),
+		LegacyModelID:       c.Query("model_id"),
 	})
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -958,6 +1036,7 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 		params.Config.FinancingLeverage = leverage
 		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	}
+	params.Config.DisableLadderEvaluations = true
 
 	rowsByKey := make(map[string]store.HKIPOEvent, len(rows))
 	for _, row := range rows {
@@ -999,6 +1078,10 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				OfferToMarketCapPct:               row.OfferToMarketCapPct,
 				PublicOfferPct:                    row.PublicOfferPct,
 				CornerstonePct:                    row.CornerstonePct,
+				AShareListed:                      row.AShareListed,
+				AShareCode:                        row.AShareCode,
+				ASharePriceCNY:                    row.ASharePriceCNY,
+				HAPremiumPct:                      row.HAPremiumPct,
 				RevenueGrowth:                     row.RevenueGrowth,
 				GrossMargin:                       row.GrossMargin,
 				NetMargin:                         row.NetMargin,
@@ -1043,6 +1126,7 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				ReturnAlphaComponents:             metadataStringList(intent.Metadata, "return_r44_components"),
 				ReturnBreakRiskScore:              metadataFloat(intent.Metadata, "return_r44_break_risk_score"),
 				ReturnTailUpsideScore:             metadataFloat(intent.Metadata, "return_r44_tail_upside_score"),
+				ReturnHAPremiumCap:                metadataFloat(intent.Metadata, "return_ha_premium_cap"),
 				PredictedReturnP05:                intent.PredictedReturnP05,
 				PredictedReturnP50:                intent.PredictedReturnP50,
 				PredictedReturnP95:                intent.PredictedReturnP95,
@@ -1147,15 +1231,28 @@ func (h *HKIPOResearchHandler) loadResultRowsWithRangeContext(ctx context.Contex
 	return rows, nil
 }
 
-func (h *HKIPOResearchHandler) loadPendingRows(c *gin.Context, asOfDateMS int64, limit int) ([]store.HKIPOEvent, error) {
+func (h *HKIPOResearchHandler) loadLiveComparisonRows(c *gin.Context, limit int) ([]store.HKIPOEvent, error) {
+	var decisionMS []int64
+	if err := h.db.WithContext(c.Request.Context()).
+		Model(&store.HKIPOEvent{}).
+		Where("decision_ms > 0").
+		Group("decision_ms").
+		Order("decision_ms DESC").
+		Limit(limit).
+		Pluck("decision_ms", &decisionMS).Error; err != nil {
+		return nil, fmt.Errorf("load hk ipo live comparison batches: %w", err)
+	}
+	if len(decisionMS) == 0 {
+		return []store.HKIPOEvent{}, nil
+	}
+
 	var rows []store.HKIPOEvent
 	if err := h.db.WithContext(c.Request.Context()).
 		Model(&store.HKIPOEvent{}).
-		Where("(listing_ms >= ? AND actual_exit_return_pct = 0) OR (listing_ms = 0 AND actual_exit_return_pct = 0)", asOfDateMS).
-		Order("listing_ms ASC, decision_ms ASC, stock_code ASC").
-		Limit(limit).
+		Where("decision_ms IN ?", decisionMS).
+		Order("decision_ms DESC, listing_ms ASC, stock_code ASC").
 		Find(&rows).Error; err != nil {
-		return nil, fmt.Errorf("load pending hk ipo events: %w", err)
+		return nil, fmt.Errorf("load hk ipo live comparison rows: %w", err)
 	}
 	return rows, nil
 }
@@ -1185,6 +1282,20 @@ func (h *HKIPOResearchHandler) loadSponsorPerformanceSamples(c *gin.Context, asO
 	return rowsToCalibrationSamples(rows), nil
 }
 
+func (h *HKIPOResearchHandler) loadSubscriptionHistorySamples(c *gin.Context, asOfDateMS int64) ([]hkipo.CalibrationSample, error) {
+	var rows []store.HKIPOEvent
+	if err := h.db.WithContext(c.Request.Context()).
+		Model(&store.HKIPOEvent{}).
+		Where("listing_ms > 0 AND listing_ms < ?", asOfDateMS).
+		Where("public_subscription_multiple > 0").
+		Order("decision_ms ASC, stock_code ASC").
+		Limit(5000).
+		Find(&rows).Error; err != nil {
+		return nil, fmt.Errorf("load hk ipo subscription history rows: %w", err)
+	}
+	return rowsToCalibrationSamples(rows), nil
+}
+
 func allocationLadderResultsPath() string {
 	if path := strings.TrimSpace(os.Getenv("HKIPO_ALLOCATION_LADDER_RESULTS_PATH")); path != "" {
 		return path
@@ -1208,7 +1319,7 @@ func loadAllocationLadderResultsFromFile(path string) ([]hkipo.AllocationLadderR
 	return results, report, nil
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64, aTailHistory []hkipo.ATailAdvantageObservation) []hkipoLiveComparisonBatchView {
+func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, subscriptionSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64, aTailHistory []hkipo.ATailAdvantageObservation) []hkipoLiveComparisonBatchView {
 	displayParams := bundle.Params
 	rowsByDecision := make(map[int64][]store.HKIPOEvent)
 	decisionOrder := make([]int64, 0)
@@ -1241,6 +1352,8 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 			}
 		}
 		candidates = hkipo.EnrichCandidatesWithSponsorHistory(candidates, sponsorSamples)
+		candidates = hkipo.EnrichCandidatesWithSubscriptionHistory(candidates, subscriptionSamples)
+		candidates = hkipo.ApplySubscriptionMultipleForecasts(candidates, displayParams)
 		candidates = hkipo.EnrichBatchCandidateFeatures(candidates)
 		for i, row := range batchRows {
 			candidateViews = append(candidateViews, rowToLiveCandidateView(row, candidates[i], displayParams))
@@ -1293,6 +1406,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 	}
 	plan := h.buildLiveComparisonPlan("champion_bundle", bundlePlanName, "model_bundle", "", candidates, startingCashHKD, modelParams, aTailHistory)
 	plan.AllocationModel = bundleView.AllocationModelID
+	plan.SubscriptionModel = bundleView.SubscriptionModelID
 	plan.ReturnModel = bundleView.ReturnModelID
 	plan.DecisionModel = bundleView.DecisionModelID
 	plan.ModelBundle = &bundleView
@@ -1316,6 +1430,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 		plan.Role = gene.Role
 		plan.IsChampion = gene.Role == store.GeneRoleChampion
 		plan.AllocationModel = componentBundleView.AllocationModelID
+		plan.SubscriptionModel = componentBundleView.SubscriptionModelID
 		plan.ReturnModel = componentBundleView.ReturnModelID
 		plan.DecisionModel = componentBundleView.DecisionModelID
 		plan.ModelBundle = &componentBundleView
@@ -1437,6 +1552,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 			ReturnAlphaComponents:             metadataStringList(intent.Metadata, "return_r44_components"),
 			ReturnBreakRiskScore:              metadataFloat(intent.Metadata, "return_r44_break_risk_score"),
 			ReturnTailUpsideScore:             metadataFloat(intent.Metadata, "return_r44_tail_upside_score"),
+			ReturnHAPremiumCap:                metadataFloat(intent.Metadata, "return_ha_premium_cap"),
 			PredictedReturnP05:                intent.PredictedReturnP05,
 			PredictedReturnP50:                intent.PredictedReturnP50,
 			PredictedReturnP95:                intent.PredictedReturnP95,
@@ -1636,6 +1752,10 @@ func payloadToHKIPOEvent(payload hkipoEventPayload) (store.HKIPOEvent, error) {
 		PublicOfferPct:      candidate.PublicOfferPct,
 		CornerstonePct:      candidate.CornerstonePct,
 		OldSharePct:         candidate.OldSharePct,
+		AShareListed:        candidate.AShareListed,
+		AShareCode:          strings.TrimSpace(candidate.AShareCode),
+		ASharePriceCNY:      candidate.ASharePriceCNY,
+		HAPremiumPct:        candidate.HAPremiumPct,
 
 		PriceToSales:            candidate.PriceToSales,
 		PriceToEarnings:         candidate.PriceToEarnings,
@@ -1708,6 +1828,10 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		OfferToMarketCapPct:                row.OfferToMarketCapPct,
 		PublicOfferPct:                     row.PublicOfferPct,
 		CornerstonePct:                     row.CornerstonePct,
+		AShareListed:                       row.AShareListed,
+		AShareCode:                         row.AShareCode,
+		ASharePriceCNY:                     row.ASharePriceCNY,
+		HAPremiumPct:                       row.HAPremiumPct,
 		RevenueGrowth:                      row.RevenueGrowth,
 		GrossMargin:                        row.GrossMargin,
 		NetMargin:                          row.NetMargin,
@@ -1724,10 +1848,10 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		SponsorSyndicateTopScore:           candidate.SponsorSyndicateTopScore,
 		SponsorSyndicateAvgScore:           candidate.SponsorSyndicateAvgScore,
 		SponsorSyndicateCount:              candidate.SponsorSyndicateCount,
-		MarginSubscriptionMultiple:         candidate.MarginSubscriptionMultiple,
-		PublicSubscriptionMultiple:         candidate.PublicSubscriptionMultiple,
-		InternationalSubscriptionMultiple:  candidate.InternationalSubscriptionMultiple,
-		OneLotSuccessRate:                  candidate.OneLotSuccessRate,
+		MarginSubscriptionMultiple:         row.MarginSubscriptionMultiple,
+		PublicSubscriptionMultiple:         row.PublicSubscriptionMultiple,
+		InternationalSubscriptionMultiple:  row.InternationalSubscriptionMultiple,
+		OneLotSuccessRate:                  row.OneLotSuccessRate,
 		ForecastMarginSubscriptionMultiple: forecast.MarginSubscriptionMultiple,
 		ForecastPublicSubscriptionMultiple: forecast.PublicSubscriptionMultiple,
 		ForecastInternationalSubscriptionMultiple: forecast.InternationalSubscriptionMultiple,
@@ -1738,6 +1862,7 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		RecentIPOMomentum:                         row.RecentIPOMomentum,
 		RecentIPOReturnVolatility:                 row.RecentIPOReturnVolatility,
 		RecentIPOCount30D:                         row.RecentIPOCount30D,
+		RecentPublicDemandPoolHKD:                 candidate.RecentPublicDemandPoolHKD,
 		GreyMarketReturn:                          row.GreyMarketReturn,
 		FinancingAPR:                              row.FinancingAPR,
 		FeePct:                                    row.FeePct,
@@ -1758,6 +1883,10 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		TopHeadApplicationLots:                    candidate.TopHeadApplicationLots,
 		TopHeadApplicationAmountHKD:               candidate.TopHeadApplicationAmountHKD,
 		TopHeadToOfferSizePct:                     candidate.TopHeadToOfferSizePct,
+		ActualAllocationRate:                      row.ActualAllocationRate,
+		ActualDay1ReturnPct:                       row.ActualExitReturnPct,
+		ActualWeek1ReturnPct:                      row.ActualWeek1ReturnPct,
+		ActualCostPct:                             row.ActualCostPct,
 	}
 }
 
@@ -1789,6 +1918,10 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 		PublicOfferPct:      row.PublicOfferPct,
 		CornerstonePct:      row.CornerstonePct,
 		OldSharePct:         row.OldSharePct,
+		AShareListed:        row.AShareListed,
+		AShareCode:          row.AShareCode,
+		ASharePriceCNY:      row.ASharePriceCNY,
+		HAPremiumPct:        row.HAPremiumPct,
 
 		PriceToSales:            row.PriceToSales,
 		PriceToEarnings:         row.PriceToEarnings,
@@ -2132,10 +2265,11 @@ func decodeCalibrationReport(raw []byte) *hkipo.CalibrationReport {
 }
 
 type hkipoModelBundleOverrides struct {
-	AllocationModelID string
-	ReturnModelID     string
-	DecisionModelID   string
-	LegacyModelID     string
+	AllocationModelID   string
+	SubscriptionModelID string
+	ReturnModelID       string
+	DecisionModelID     string
+	LegacyModelID       string
 }
 
 type hkipoModelComponent struct {
@@ -2145,15 +2279,17 @@ type hkipoModelComponent struct {
 }
 
 type hkipoModelBundle struct {
-	Allocation hkipoModelComponent
-	Return     hkipoModelComponent
-	Decision   hkipoModelComponent
-	Params     hkipo.Params
+	Allocation   hkipoModelComponent
+	Subscription hkipoModelComponent
+	Return       hkipoModelComponent
+	Decision     hkipoModelComponent
+	Params       hkipo.Params
 }
 
 func (bundle hkipoModelBundle) components() []hkipoModelView {
 	return []hkipoModelView{
 		bundle.Allocation.view(),
+		bundle.Subscription.view(),
 		bundle.Return.view(),
 		bundle.Decision.view(),
 	}
@@ -2162,19 +2298,22 @@ func (bundle hkipoModelBundle) components() []hkipoModelView {
 func (bundle hkipoModelBundle) view() hkipoModelBundleView {
 	components := bundle.components()
 	return hkipoModelBundleView{
-		AllocationModelID: components[0].ID,
-		ReturnModelID:     components[1].ID,
-		DecisionModelID:   components[2].ID,
-		Allocation:        components[0],
-		Return:            components[1],
-		Decision:          components[2],
-		ParamPack:         bundle.Params,
-		Components:        components,
+		AllocationModelID:   components[0].ID,
+		SubscriptionModelID: components[1].ID,
+		ReturnModelID:       components[2].ID,
+		DecisionModelID:     components[3].ID,
+		Allocation:          components[0],
+		Subscription:        components[1],
+		Return:              components[2],
+		Decision:            components[3],
+		ParamPack:           bundle.Params,
+		Components:          components,
 	}
 }
 
 func hkipoModelBundleIsChampion(bundle hkipoModelBundle) bool {
 	return hkipoModelComponentIsChampion(bundle.Allocation) &&
+		hkipoModelComponentIsChampion(bundle.Subscription) &&
 		hkipoModelComponentIsChampion(bundle.Return) &&
 		hkipoModelComponentIsChampion(bundle.Decision)
 }
@@ -2201,6 +2340,10 @@ func (h *HKIPOResearchHandler) resolveModelBundle(c *gin.Context, overrides hkip
 	if err != nil {
 		return nil, err
 	}
+	subscription, err := h.resolveModelComponent(c, hkipoModelTypeSubscription, overrides.SubscriptionModelID)
+	if err != nil {
+		return nil, err
+	}
 	returnModel, err := h.resolveModelComponent(c, hkipoModelTypeReturn, overrides.ReturnModelID)
 	if err != nil {
 		return nil, err
@@ -2209,15 +2352,16 @@ func (h *HKIPOResearchHandler) resolveModelBundle(c *gin.Context, overrides hkip
 	if err != nil {
 		return nil, err
 	}
-	params, err := composeHKIPOModelBundleParams(allocation, returnModel, decision)
+	params, err := composeHKIPOModelBundleParams(allocation, subscription, returnModel, decision)
 	if err != nil {
 		return nil, err
 	}
 	return &hkipoModelBundle{
-		Allocation: allocation,
-		Return:     returnModel,
-		Decision:   decision,
-		Params:     params,
+		Allocation:   allocation,
+		Subscription: subscription,
+		Return:       returnModel,
+		Decision:     decision,
+		Params:       params,
 	}, nil
 }
 
@@ -2287,6 +2431,8 @@ func (h *HKIPOResearchHandler) bundleWithComponentOverride(base hkipoModelBundle
 	switch modelType {
 	case hkipoModelTypeAllocation:
 		next.Allocation = component
+	case hkipoModelTypeSubscription:
+		next.Subscription = component
 	case hkipoModelTypeReturn:
 		next.Return = component
 	case hkipoModelTypeDecision:
@@ -2294,7 +2440,7 @@ func (h *HKIPOResearchHandler) bundleWithComponentOverride(base hkipoModelBundle
 	default:
 		return hkipoModelBundle{}, fmt.Errorf("unsupported hk ipo model_type %q", modelType)
 	}
-	params, err := composeHKIPOModelBundleParams(next.Allocation, next.Return, next.Decision)
+	params, err := composeHKIPOModelBundleParams(next.Allocation, next.Subscription, next.Return, next.Decision)
 	if err != nil {
 		return hkipoModelBundle{}, err
 	}
@@ -2302,12 +2448,31 @@ func (h *HKIPOResearchHandler) bundleWithComponentOverride(base hkipoModelBundle
 	return next, nil
 }
 
-func composeHKIPOModelBundleParams(allocation, returnModel, decision hkipoModelComponent) (hkipo.Params, error) {
+func composeHKIPOModelBundleParams(allocation, subscription, returnModel, decision hkipoModelComponent) (hkipo.Params, error) {
 	params := hkipo.DefaultParams()
 	params.Config = applyHKIPODecisionConfig(params.Config, decision.Params.Config)
+	params.Config = applyHKIPOSubscriptionConfig(params.Config, subscription.Params.Config)
 	params.Config = applyHKIPOReturnConfig(params.Config, returnModel.Params.Config)
 	params.Config = applyHKIPOAllocationConfig(params.Config, allocation.Params.Config)
 	return clampHKIPOParams(params)
+}
+
+func applyHKIPOSubscriptionConfig(base, subscription hkipo.ModelConfig) hkipo.ModelConfig {
+	base.SubscriptionModelVersion = subscription.SubscriptionModelVersion
+	base.SubscriptionTargetKind = subscription.SubscriptionTargetKind
+	base.SubscriptionFeatureNames = copyStrings(subscription.SubscriptionFeatureNames)
+	base.SubscriptionCoefficients = copyFloat64s(subscription.SubscriptionCoefficients)
+	base.SubscriptionDefaultMultiple = subscription.SubscriptionDefaultMultiple
+	base.SubscriptionBaselineQuantile = subscription.SubscriptionBaselineQuantile
+	base.SubscriptionDemandTargetScaleHKD = subscription.SubscriptionDemandTargetScaleHKD
+	base.SubscriptionTrainingWeighting = subscription.SubscriptionTrainingWeighting
+	base.SubscriptionPredictionFloor = subscription.SubscriptionPredictionFloor
+	base.SubscriptionPredictionCeiling = subscription.SubscriptionPredictionCeiling
+	base.SubscriptionPredictionShrinkage = subscription.SubscriptionPredictionShrinkage
+	base.SubscriptionEquilibriumStrength = subscription.SubscriptionEquilibriumStrength
+	base.SubscriptionEquilibriumMinDamp = subscription.SubscriptionEquilibriumMinDamp
+	base.SubscriptionEquilibriumTargetEV = subscription.SubscriptionEquilibriumTargetEV
+	return base
 }
 
 func applyHKIPODecisionConfig(base, decision hkipo.ModelConfig) hkipo.ModelConfig {
@@ -2323,6 +2488,7 @@ func applyHKIPODecisionConfig(base, decision hkipo.ModelConfig) hkipo.ModelConfi
 	base.FixedApplicationFee = decision.FixedApplicationFee
 	base.TailRiskPenalty = decision.TailRiskPenalty
 	base.LiquidityPenaltyPct = decision.LiquidityPenaltyPct
+	base.DisableLadderEvaluations = decision.DisableLadderEvaluations
 	base.DefaultDaysLocked = decision.DefaultDaysLocked
 	return base
 }
@@ -2442,6 +2608,9 @@ func (h *HKIPOResearchHandler) buildHKIPOModelBundleView(ctx context.Context, bu
 	if bundle.Allocation.Gene != nil {
 		genes = append(genes, *bundle.Allocation.Gene)
 	}
+	if bundle.Subscription.Gene != nil {
+		genes = append(genes, *bundle.Subscription.Gene)
+	}
 	if bundle.Return.Gene != nil {
 		genes = append(genes, *bundle.Return.Gene)
 	}
@@ -2461,6 +2630,10 @@ func (h *HKIPOResearchHandler) buildHKIPOModelBundleView(ctx context.Context, bu
 	if bundle.Allocation.Gene != nil {
 		allocationView = viewsByID[bundle.Allocation.Gene.ID]
 	}
+	subscriptionView := baselineHKIPOModelView(bundle.Subscription.ModelType)
+	if bundle.Subscription.Gene != nil {
+		subscriptionView = viewsByID[bundle.Subscription.Gene.ID]
+	}
 	returnView := baselineHKIPOModelView(bundle.Return.ModelType)
 	if bundle.Return.Gene != nil {
 		returnView = viewsByID[bundle.Return.Gene.ID]
@@ -2469,16 +2642,18 @@ func (h *HKIPOResearchHandler) buildHKIPOModelBundleView(ctx context.Context, bu
 	if bundle.Decision.Gene != nil {
 		decisionView = viewsByID[bundle.Decision.Gene.ID]
 	}
-	components := []hkipoModelView{allocationView, returnView, decisionView}
+	components := []hkipoModelView{allocationView, subscriptionView, returnView, decisionView}
 	return hkipoModelBundleView{
-		AllocationModelID: allocationView.ID,
-		ReturnModelID:     returnView.ID,
-		DecisionModelID:   decisionView.ID,
-		Allocation:        allocationView,
-		Return:            returnView,
-		Decision:          decisionView,
-		ParamPack:         bundle.Params,
-		Components:        components,
+		AllocationModelID:   allocationView.ID,
+		SubscriptionModelID: subscriptionView.ID,
+		ReturnModelID:       returnView.ID,
+		DecisionModelID:     decisionView.ID,
+		Allocation:          allocationView,
+		Subscription:        subscriptionView,
+		Return:              returnView,
+		Decision:            decisionView,
+		ParamPack:           bundle.Params,
+		Components:          components,
 	}
 }
 
@@ -2686,6 +2861,9 @@ func splitLegacyHKIPOModelsTx(tx *gorm.DB) error {
 		if err != nil {
 			return err
 		}
+		if _, err := createHKIPOComponentCloneTx(tx, gene, hkipoModelTypeSubscription); err != nil {
+			return err
+		}
 		if err := tx.Model(&store.GeneRecord{}).
 			Where("id = ?", gene.ID).
 			Update("source_models", formatDecisionSourceModels(allocationClone.ID, returnClone.ID)).Error; err != nil {
@@ -2696,7 +2874,7 @@ func splitLegacyHKIPOModelsTx(tx *gorm.DB) error {
 }
 
 func bootstrapMissingHKIPOComponentTypesTx(tx *gorm.DB) error {
-	for _, modelType := range []string{hkipoModelTypeAllocation, hkipoModelTypeReturn} {
+	for _, modelType := range []string{hkipoModelTypeAllocation, hkipoModelTypeSubscription, hkipoModelTypeReturn} {
 		var count int64
 		if err := tx.Model(&store.GeneRecord{}).
 			Where("strategy_id = ? AND model_type = ?", hkipo.StrategyID, modelType).
@@ -2907,7 +3085,7 @@ func hkipoGeneModelType(gene store.GeneRecord) string {
 
 func validHKIPOModelType(modelType string) bool {
 	switch modelType {
-	case hkipoModelTypeAllocation, hkipoModelTypeReturn, hkipoModelTypeDecision:
+	case hkipoModelTypeAllocation, hkipoModelTypeSubscription, hkipoModelTypeReturn, hkipoModelTypeDecision:
 		return true
 	default:
 		return false
@@ -2933,6 +3111,8 @@ func hkipoModelDisplayID(gene store.GeneRecord, modelType string) string {
 	switch modelType {
 	case hkipoModelTypeAllocation:
 		return fmt.Sprintf("A%d", gene.ID)
+	case hkipoModelTypeSubscription:
+		return fmt.Sprintf("S%d", gene.ID)
 	case hkipoModelTypeReturn:
 		if strings.Contains(gene.SourceModels, "target:R44") {
 			return "R44"
@@ -2953,6 +3133,8 @@ func hkipoModelTypeLabel(modelType string) string {
 	switch modelType {
 	case hkipoModelTypeAllocation:
 		return "Allocation"
+	case hkipoModelTypeSubscription:
+		return "Subscription"
 	case hkipoModelTypeReturn:
 		return "Return"
 	case hkipoModelTypeDecision:

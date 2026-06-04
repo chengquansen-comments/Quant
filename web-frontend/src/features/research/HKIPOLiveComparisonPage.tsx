@@ -27,6 +27,7 @@ export function HKIPOLiveComparisonPage() {
   const [startingCashHKD, setStartingCashHKD] = useState(defaultStartingCashHKD)
   const [selectedBatchID, setSelectedBatchID] = useState('')
   const [selectedAllocationModelID, setSelectedAllocationModelID] = useState('')
+  const [selectedSubscriptionModelID, setSelectedSubscriptionModelID] = useState('')
   const [selectedReturnModelID, setSelectedReturnModelID] = useState('')
   const [selectedDecisionModelID, setSelectedDecisionModelID] = useState('')
   const [publicMultipleInputs, setPublicMultipleInputs] = useState<Record<string, string>>({})
@@ -34,19 +35,20 @@ export function HKIPOLiveComparisonPage() {
   const parsedCashInput = parseCashInput(cashInput)
   const cashInputValid = parsedCashInput > 0
   const publicMultipleOverrideKey = useMemo(() => serializePublicMultipleOverrides(appliedPublicMultipleOverrides), [appliedPublicMultipleOverrides])
-  const selectedModelKey = `${selectedAllocationModelID}|${selectedReturnModelID}|${selectedDecisionModelID}`
+  const selectedModelKey = `${selectedAllocationModelID}|${selectedSubscriptionModelID}|${selectedReturnModelID}|${selectedDecisionModelID}`
   const modelComponentsQuery = useQuery({
     queryKey: ['hkipo-model-components'],
     queryFn: getHKIPOModelComponents,
   })
   const comparisonQuery = useQuery({
-    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage, publicMultipleOverrideKey, selectedAllocationModelID, selectedReturnModelID, selectedDecisionModelID],
+    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage, publicMultipleOverrideKey, selectedAllocationModelID, selectedSubscriptionModelID, selectedReturnModelID, selectedDecisionModelID],
     queryFn: () => getHKIPOLiveComparison({
       starting_cash_hkd: startingCashHKD,
       financing_leverage: financingLeverage,
       limit: 20,
       public_subscription_multiples: appliedPublicMultipleOverrides,
       allocation_model_id: selectedAllocationModelID || undefined,
+      subscription_model_id: selectedSubscriptionModelID || undefined,
       return_model_id: selectedReturnModelID || undefined,
       decision_model_id: selectedDecisionModelID || undefined,
     }),
@@ -173,9 +175,11 @@ export function HKIPOLiveComparisonPage() {
         components={modelComponentsQuery.data?.components ?? []}
         disabled={loading}
         selectedAllocationModelID={selectedAllocationModelID}
+        selectedSubscriptionModelID={selectedSubscriptionModelID}
         selectedDecisionModelID={selectedDecisionModelID}
         selectedReturnModelID={selectedReturnModelID}
         onAllocationChange={setSelectedAllocationModelID}
+        onSubscriptionChange={setSelectedSubscriptionModelID}
         onDecisionChange={setSelectedDecisionModelID}
         onReturnChange={setSelectedReturnModelID}
       />
@@ -249,9 +253,11 @@ function ModelBundleSelector({
   components,
   disabled,
   selectedAllocationModelID,
+  selectedSubscriptionModelID,
   selectedReturnModelID,
   selectedDecisionModelID,
   onAllocationChange,
+  onSubscriptionChange,
   onReturnChange,
   onDecisionChange,
 }: {
@@ -259,18 +265,21 @@ function ModelBundleSelector({
   components: HKIPOModel[]
   disabled: boolean
   selectedAllocationModelID: string
+  selectedSubscriptionModelID: string
   selectedReturnModelID: string
   selectedDecisionModelID: string
   onAllocationChange: (value: string) => void
+  onSubscriptionChange: (value: string) => void
   onReturnChange: (value: string) => void
   onDecisionChange: (value: string) => void
 }) {
   const allocationModels = useMemo(() => selectableModels(components, 'allocation'), [components])
+  const subscriptionModels = useMemo(() => selectableModels(components, 'subscription'), [components])
   const returnModels = useMemo(() => selectableModels(components, 'return'), [components])
   const decisionModels = useMemo(() => selectableModels(components, 'decision'), [components])
   return (
     <Card className="p-4">
-      <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+      <div className="grid gap-3 xl:grid-cols-[1fr_1fr_1fr_1fr_auto] xl:items-end">
         <ModelSelect
           disabled={disabled}
           label="中签模型"
@@ -278,6 +287,14 @@ function ModelBundleSelector({
           models={allocationModels}
           value={selectedAllocationModelID}
           onChange={onAllocationChange}
+        />
+        <ModelSelect
+          disabled={disabled}
+          label="申购倍数模型"
+          modelType="subscription"
+          models={subscriptionModels}
+          value={selectedSubscriptionModelID}
+          onChange={onSubscriptionChange}
         />
         <ModelSelect
           disabled={disabled}
@@ -299,6 +316,7 @@ function ModelBundleSelector({
           <div className="font-medium text-slate-300">当前组合</div>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <span>{formatBundleComponent('allocation', bundle?.allocation_model_id, bundle?.allocation.display_id)}</span>
+            <span>{formatBundleComponent('subscription', bundle?.subscription_model_id, bundle?.subscription.display_id)}</span>
             <span>{formatBundleComponent('return', bundle?.return_model_id, bundle?.return.display_id)}</span>
             <span>{formatBundleComponent('decision', bundle?.decision_model_id, bundle?.decision.display_id)}</span>
           </div>
@@ -760,6 +778,7 @@ function formatModelOption(modelType: HKIPOModelType, model: HKIPOModel) {
 function formatBundleComponent(modelType: HKIPOModelType, id?: string, displayID?: string) {
   const labelMap: Record<HKIPOModelType, string> = {
     allocation: '中签',
+    subscription: '申购倍数',
     return: '涨幅',
     decision: '决策',
   }

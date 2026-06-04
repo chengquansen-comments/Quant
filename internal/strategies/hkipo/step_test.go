@@ -428,6 +428,33 @@ func TestStepSnapsApplicationToPublishedLotTier(t *testing.T) {
 	}
 }
 
+func TestHAPremiumConstrainsAListedReturnPrediction(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
+	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
+	params.Config.ReturnCoefficients[0] = 0.60
+	candidate := CandidateSnapshot{
+		StockCode:     "6618",
+		OfferPriceHKD: 20,
+		BoardLotSize:  100,
+		DaysLocked:    7,
+	}
+
+	plain := PredictReturnFromCandidateFeatures(candidate, params)
+	if plain.ExpectedReturnPct != 0.60 {
+		t.Fatalf("expected unconstrained ridge return, got %.4f", plain.ExpectedReturnPct)
+	}
+
+	candidate.AShareListed = true
+	candidate.AShareCode = "688618"
+	candidate.HAPremiumPct = 0.30
+	constrained := PredictReturnFromCandidateFeatures(candidate, params)
+	if constrained.ExpectedReturnPct > 0.1100001 {
+		t.Fatalf("expected H/A premium cap near 11%%, got %.4f", constrained.ExpectedReturnPct)
+	}
+}
+
 func TestRidgeModelAllocatesCashByExpectedReturn(t *testing.T) {
 	params := DefaultParams()
 	params.Config.ModelKind = ModelKindRidgeV1
@@ -523,6 +550,15 @@ func TestRidgeModelOptimizesPublishedLotTiersWithinCashBudget(t *testing.T) {
 	}
 }
 
+func TestOptimizerUsesCoarseCashUnits(t *testing.T) {
+	if got := optimizerBudgetUnits(1_000_000); got != 1000 {
+		t.Fatalf("expected 1m HKD budget to use 1000 optimizer units, got %d", got)
+	}
+	if got := optimizerCostUnits(99_001); got != 100 {
+		t.Fatalf("expected cash requirement to round up to the next 1000 HKD unit, got %d", got)
+	}
+}
+
 func TestOneLotSuccessRateDoesNotScaleToLargeApplications(t *testing.T) {
 	candidate := CandidateSnapshot{
 		StockCode:                  "9999",
@@ -583,6 +619,31 @@ func TestRidgeModelImputesPendingDemandDefaults(t *testing.T) {
 	}
 	if intent.AllocationRate >= 0.10 {
 		t.Fatalf("expected allocation estimate to use imputed subscription demand, got %.6f", intent.AllocationRate)
+	}
+}
+
+func TestSubscriptionModelDefaultFeedsReturnModel(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.ReturnFeatureNames = []string{"public_subscription_log"}
+	params.Config.ReturnCoefficients = []float64{0.24}
+	params.Config.SubscriptionDefaultMultiple = 123
+
+	candidate := CandidateSnapshot{
+		StockCode:     "9999",
+		Stage:         StagePreSubscription,
+		OfferPriceHKD: 10,
+		BoardLotSize:  100,
+		DaysLocked:    7,
+	}
+	fromDefault := scoreCandidate(candidate, 1_000_000, params.Config)
+	candidate.PublicSubscriptionMultiple = 123
+	fromExplicit := scoreCandidate(candidate, 1_000_000, params.Config)
+	if math.Abs(fromDefault.ExpectedReturnPct-fromExplicit.ExpectedReturnPct) > 1e-12 {
+		t.Fatalf("expected subscription default to feed return model, default=%f explicit=%f", fromDefault.ExpectedReturnPct, fromExplicit.ExpectedReturnPct)
 	}
 }
 
@@ -730,6 +791,32 @@ func TestLadderEvaluationsUseFinancingRulesAndValidTiers(t *testing.T) {
 	}
 	if selectedCount != 1 {
 		t.Fatalf("expected exactly one selected optimizer ladder, got %d in %+v", selectedCount, evaluations)
+	}
+}
+
+func TestStepCanSkipLadderEvaluationsForBacktest(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
+	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
+	params.Config.ReturnCoefficients[0] = 0.12
+	params.Config.DisableLadderEvaluations = true
+
+	output := Step(Input{
+		NowMS:            1_700_000_000_000,
+		AvailableCashHKD: 100_000,
+		Candidates: []CandidateSnapshot{
+			optimizerTierCandidate("strong", 1.00, []int{100, 300, 500, 700}),
+		},
+	}, params)
+	if len(output.Subscriptions) != 1 {
+		t.Fatalf("expected one decision, got %d", len(output.Subscriptions))
+	}
+	if len(output.Subscriptions[0].LadderEvaluations) != 0 {
+		t.Fatalf("expected ladder evaluations to be skipped, got %+v", output.Subscriptions[0].LadderEvaluations)
 	}
 }
 

@@ -89,6 +89,8 @@ type optimizerOption struct {
 	OptionRank int
 }
 
+const optimizerCashUnitHKD = 1000.0
+
 type optimizerState struct {
 	ExpectedNetHKD float64
 	CashUsedHKD    float64
@@ -256,11 +258,12 @@ func rankCandidatesByR44ExpectedReturn(candidates []CandidateSnapshot, cashBudge
 	r41EVs := make([]float64, len(candidates))
 	for i, candidate := range candidates {
 		r41 := r44RuntimeR41Score(candidate, candidates, baseReturns[i], baseRanks[i], k)
+		r41 = applyHAPremiumRuntimeScoreConstraint(candidate, r41)
 		r41ScoreReturns[i] = r41.ScoreReturn
 		r41EVs[i] = r41.ScoreReturn * r44BestExpectedAllocationHKD(optionsByCandidate[i], intents[i])
-		r44ApplyRuntimeScoreToIntent(&intents[i], r41, false)
+		r44ApplyRuntimeScoreToIntent(&intents[i], candidate, r41, false)
 		for optionIndex := range optionsByCandidate[i] {
-			r44ApplyRuntimeScoreToOption(&optionsByCandidate[i][optionIndex], r41)
+			r44ApplyRuntimeScoreToOption(&optionsByCandidate[i][optionIndex], candidate, r41)
 		}
 	}
 	ranks := rankFloatIndexesDesc(r41EVs)
@@ -353,7 +356,7 @@ func optimizerOptionsForCandidate(index int, candidate CandidateSnapshot, cashBu
 }
 
 func optimizeCandidateOptions(optionsByCandidate [][]optimizerOption, cashBudget float64) optimizerState {
-	budgetUnits := int(math.Floor(cashBudget))
+	budgetUnits := optimizerBudgetUnits(cashBudget)
 	if budgetUnits <= 0 {
 		return optimizerState{Choices: makeSkipChoices(len(optionsByCandidate))}
 	}
@@ -541,7 +544,14 @@ func optimizerCostUnits(cashRequiredHKD float64) int {
 	if cashRequiredHKD <= 0 {
 		return 0
 	}
-	return int(math.Ceil(cashRequiredHKD - 1e-9))
+	return int(math.Ceil((cashRequiredHKD - 1e-9) / optimizerCashUnitHKD))
+}
+
+func optimizerBudgetUnits(cashBudgetHKD float64) int {
+	if cashBudgetHKD <= 0 {
+		return 0
+	}
+	return int(math.Floor(cashBudgetHKD / optimizerCashUnitHKD))
 }
 
 func rankFloatIndexesDesc(values []float64) map[int]int {
@@ -661,14 +671,15 @@ type r44RuntimeScore struct {
 	Components      []string
 }
 
-func r44ApplyRuntimeScoreToOption(option *optimizerOption, score r44RuntimeScore) {
-	r44ApplyRuntimeScoreToIntent(&option.Intent, score, true)
+func r44ApplyRuntimeScoreToOption(option *optimizerOption, candidate CandidateSnapshot, score r44RuntimeScore) {
+	r44ApplyRuntimeScoreToIntent(&option.Intent, candidate, score, true)
 }
 
-func r44ApplyRuntimeScoreToIntent(intent *SubscriptionIntent, score r44RuntimeScore, candidateOption bool) {
+func r44ApplyRuntimeScoreToIntent(intent *SubscriptionIntent, candidate CandidateSnapshot, score r44RuntimeScore, candidateOption bool) {
 	if intent == nil {
 		return
 	}
+	score = applyHAPremiumRuntimeScoreConstraint(candidate, score)
 	expectedGrossHKD := intent.ExpectedAllocationHKD * score.ScoreReturn
 	costHKD := intent.FinancingCostHKD + intent.AllocationCostHKD + intent.FixedFeeHKD + intent.TailRiskCostHKD
 	expectedNetHKD := expectedGrossHKD - costHKD
@@ -713,6 +724,9 @@ func BuildLadderEvaluations(candidate CandidateSnapshot, params Params, cashBudg
 }
 
 func attachLadderEvaluations(intent *SubscriptionIntent, candidate CandidateSnapshot, cashBudgetHKD float64, config ModelConfig, selectedByOptimizer bool) {
+	if config.DisableLadderEvaluations {
+		return
+	}
 	selectedLots := applicationLots(candidate, intent.ApplicationAmountHKD)
 	intent.LadderEvaluations = buildLadderEvaluations(candidate, cashBudgetHKD, config, selectedLots, intent.Action == ActionSubscribe, selectedByOptimizer)
 }
@@ -916,10 +930,12 @@ func scenarioNetProfitHKD(applicationAmountHKD, allocationRate, predictedReturn,
 }
 
 func ForecastCandidateFeatures(candidate CandidateSnapshot, params Params) CandidateSnapshot {
-	return applyModelFeatureDefaults(candidate, clampConfig(params.Config))
+	config := clampConfig(params.Config)
+	return applyModelFeatureDefaults(applySubscriptionMultipleForecast(candidate, config), config)
 }
 
 func applyModelFeatureDefaults(candidate CandidateSnapshot, config ModelConfig) CandidateSnapshot {
+	candidate = applySubscriptionMultipleForecast(candidate, config)
 	if config.ModelKind != ModelKindRidgeV1 || candidate.Stage != StagePreSubscription {
 		return candidate
 	}
@@ -1273,6 +1289,11 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 			"return_break_tail_reason":                "break_tail_disabled_no_loss_avoid_lift",
 			"return_final_fallback_model":             returnFinalFallbackModel(config),
 			"return_leakage_guard_pass":               returnPredictionLiveSafe(config),
+			"a_share_listed":                          candidate.AShareListed,
+			"a_share_code":                            candidate.AShareCode,
+			"a_share_price_cny":                       candidate.ASharePriceCNY,
+			"h_a_premium_pct":                         candidate.HAPremiumPct,
+			"return_ha_premium_cap":                   haPremiumCapMetadata(candidate),
 			"application_policy":                      config.ApplicationPolicy,
 			"offer_price_hkd":                         candidate.OfferPriceHKD,
 			"board_lot_size":                          candidate.BoardLotSize,
@@ -1310,13 +1331,65 @@ func intentFromBreakdown(candidate CandidateSnapshot, breakdown scoreBreakdown, 
 func expectedReturn(candidate CandidateSnapshot, config ModelConfig, demand, quality, market, valuation float64) (float64, float64) {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
 		prediction := marketRegimeAlphaProductionPrediction(candidate, config, demand, quality, market, valuation)
+		prediction = applyHAPremiumReturnConstraint(candidate, prediction)
 		return prediction, quant.ClipFloat64(prediction, -1.5, 2.5)
 	}
 	if prediction, ok := ridgeReturnPrediction(candidate, config); ok {
+		prediction = applyHAPremiumReturnConstraint(candidate, prediction)
 		return prediction, quant.ClipFloat64(prediction, -1.5, 2.5)
 	}
 
-	return heuristicReturnPrediction(candidate, config, demand, quality, market, valuation)
+	returnScore, prediction := heuristicReturnPrediction(candidate, config, demand, quality, market, valuation)
+	constrained := applyHAPremiumReturnConstraint(candidate, prediction)
+	if constrained != prediction {
+		returnScore = returnScoreForExpectedReturn(constrained, config.ReturnScalePct)
+	}
+	return returnScore, constrained
+}
+
+func applyHAPremiumRuntimeScoreConstraint(candidate CandidateSnapshot, score r44RuntimeScore) r44RuntimeScore {
+	score.PredictedReturn = applyHAPremiumReturnConstraint(candidate, score.PredictedReturn)
+	score.ScoreReturn = applyHAPremiumReturnConstraint(candidate, score.ScoreReturn)
+	return score
+}
+
+func applyHAPremiumReturnConstraint(candidate CandidateSnapshot, prediction float64) float64 {
+	capValue, ok := haPremiumPositiveReturnCap(candidate)
+	if !ok || prediction <= capValue {
+		return quant.ClipFloat64(prediction, -1.5, 2.5)
+	}
+	return quant.ClipFloat64(capValue, -1.5, 2.5)
+}
+
+func haPremiumPositiveReturnCap(candidate CandidateSnapshot) (float64, bool) {
+	if !candidate.AShareListed && candidate.HAPremiumPct == 0 {
+		return 0, false
+	}
+	premium := quant.ClipFloat64(candidate.HAPremiumPct, -0.80, 1.50)
+	capValue := 0.35
+	if premium > 0 {
+		capValue -= premium * 0.80
+	} else if premium < 0 {
+		capValue += math.Min(-premium*0.20, 0.15)
+	}
+	return quant.ClipFloat64(capValue, 0.04, 0.55), true
+}
+
+func haPremiumCapMetadata(candidate CandidateSnapshot) any {
+	capValue, ok := haPremiumPositiveReturnCap(candidate)
+	if !ok {
+		return nil
+	}
+	return capValue
+}
+
+func returnScoreForExpectedReturn(expectedReturnPct, returnScalePct float64) float64 {
+	scale := returnScalePct
+	if scale <= 0 {
+		scale = DefaultParams().Config.ReturnScalePct
+	}
+	ratio := quant.ClipFloat64(expectedReturnPct/scale, -0.999999, 0.999999)
+	return 0.5 * math.Log((1+ratio)/(1-ratio))
 }
 
 func isR44ReturnModel(config ModelConfig) bool {
@@ -1819,12 +1892,12 @@ func returnPredictionSource(config ModelConfig) string {
 
 func returnPredictionFeatureNames(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
-		return []string{"market_regime_prior_v2", "recent_ipo_avg_return", "recent_ipo_momentum", "recent_ipo_break_rate", "public_subscription_multiple", "margin_subscription_multiple", "offer_size_hkd", "sponsor_history_alpha"}
+		return []string{"market_regime_prior_v2", "recent_ipo_avg_return", "recent_ipo_momentum", "recent_ipo_break_rate", "public_subscription_multiple", "margin_subscription_multiple", "offer_size_hkd", "sponsor_history_alpha", "a_share_listed", "h_a_premium_pct"}
 	}
 	if config.ModelKind == ModelKindRidgeV1 && len(config.ReturnFeatureNames) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
 		return copyStrings(config.ReturnFeatureNames)
 	}
-	return []string{"demand_score", "quality_score", "market_score", "valuation_score"}
+	return []string{"demand_score", "quality_score", "market_score", "valuation_score", "a_share_listed", "h_a_premium_pct"}
 }
 
 func returnPredictionLeakageRisk(config ModelConfig) string {

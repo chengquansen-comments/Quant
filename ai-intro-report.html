@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>港股打新研究与决策系统 - 人工智能导论汇报</title>
+  <style>
+    :root {
+      --ink: #142033;
+      --muted: #66758a;
+      --paper: #f6f8fb;
+      --panel: #ffffff;
+      --line: #d9e2ec;
+      --blue: #1463d8;
+      --teal: #008f7a;
+      --amber: #a56500;
+      --coral: #c23b54;
+      --violet: #7452c7;
+      --shadow: 0 18px 50px rgba(20, 32, 51, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        linear-gradient(180deg, #eaf2ff 0, rgba(234, 242, 255, 0) 360px),
+        radial-gradient(circle at 100% 0, rgba(0, 143, 122, 0.10), transparent 360px),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.62;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(20, 32, 51, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 32, 51, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 74%);
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px clamp(16px, 4vw, 52px);
+      border-bottom: 1px solid rgba(217, 226, 236, 0.86);
+      background: rgba(246, 248, 251, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav a,
+    .nav button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      line-height: 1;
+      padding: 9px 11px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav button:hover {
+      border-color: rgba(20, 99, 216, 0.42);
+      color: var(--blue);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: clamp(44px, 7vw, 84px) 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(380px, 1.06fr);
+      gap: clamp(28px, 5vw, 62px);
+      align-items: center;
+      min-height: calc(100vh - 56px);
+      padding-top: 36px;
+      padding-bottom: 52px;
+    }
+
+    .kicker {
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 820;
+      letter-spacing: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.14;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: clamp(40px, 6.6vw, 74px);
+      font-weight: 880;
+    }
+
+    .h1-line {
+      display: block;
+    }
+
+    h2 {
+      max-width: 900px;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 850;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 820;
+    }
+
+    .lead {
+      max-width: 740px;
+      margin: 22px 0 0;
+      color: #35475d;
+      font-size: clamp(17px, 2vw, 21px);
+      overflow-wrap: anywhere;
+    }
+
+    .lead-line {
+      display: block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 760;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .hero-media {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .decision-board {
+      padding: 28px;
+    }
+
+    .board-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .board-title h3 {
+      font-size: 26px;
+    }
+
+    .board-badge {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #e8f8f4;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 820;
+      white-space: nowrap;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 18px;
+    }
+
+    .board-col {
+      display: grid;
+      gap: 10px;
+    }
+
+    .signal-box,
+    .core-box,
+    .optimizer-box {
+      min-height: 92px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f9fbfe;
+    }
+
+    .signal-box b,
+    .core-box b,
+    .optimizer-box b {
+      display: block;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .signal-box span,
+    .core-box span,
+    .optimizer-box span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .core-box {
+      background: #ffffff;
+    }
+
+    .core-box.a {
+      border-color: rgba(0, 143, 122, 0.34);
+    }
+
+    .core-box.r {
+      border-color: rgba(165, 101, 0, 0.34);
+    }
+
+    .core-box.d {
+      border-color: rgba(194, 59, 84, 0.34);
+    }
+
+    .arrow-column {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .optimizer-box {
+      display: grid;
+      align-content: center;
+      min-height: 100%;
+      background: #142033;
+      color: #ffffff;
+    }
+
+    .optimizer-box span {
+      color: #cbd5e1;
+    }
+
+    .board-foot {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .board-foot div {
+      padding: 12px;
+      border-radius: 8px;
+      background: #f2f5fa;
+      color: #45576e;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .gain-board {
+      display: grid;
+      gap: 12px;
+    }
+
+    .gain-board-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gain-board-head h3 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .gain-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .gain-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 86px 86px;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .gain-row.gain-header {
+      padding: 4px 12px;
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .gain-row b {
+      color: var(--ink);
+    }
+
+    .gain-row span {
+      color: var(--muted);
+    }
+
+    .gain-return {
+      color: var(--coral);
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .gain-muted {
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .case-card {
+      padding: 22px;
+      border: 1px solid rgba(20, 99, 216, 0.24);
+      border-radius: 8px;
+      background: #f8fbff;
+    }
+
+    .hook-grid .case-card {
+      grid-column: 1 / -1;
+    }
+
+    .case-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .case-stat {
+      min-height: 92px;
+      padding: 13px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .case-stat strong {
+      display: block;
+      color: var(--ink);
+      font-size: 23px;
+      line-height: 1.1;
+    }
+
+    .case-stat span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      min-height: 108px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--ink);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(280px, 0.34fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 12px 34px rgba(20, 32, 51, 0.06);
+    }
+
+    .card p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #eaf2ff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .tag.teal {
+      background: #e8f8f4;
+      color: var(--teal);
+    }
+
+    .tag.amber {
+      background: #fff4df;
+      color: var(--amber);
+    }
+
+    .tag.coral {
+      background: #fff0f2;
+      color: var(--coral);
+    }
+
+    .tag.violet {
+      background: #f2edff;
+      color: var(--violet);
+    }
+
+    .value-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .value-list li {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .value-list b {
+      color: var(--ink);
+    }
+
+    .value-list span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pipe-step {
+      position: relative;
+      min-height: 152px;
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .pipe-step::after {
+      content: ">";
+      position: absolute;
+      top: 50%;
+      right: -11px;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 18px;
+      text-align: center;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .pipe-step:last-child::after {
+      content: none;
+    }
+
+    .pipe-step b,
+    .model-row b {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .pipe-step span,
+    .model-row span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .feature-map {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .feature code {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #f2f5fa;
+      color: #243246;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .weight-grid,
+    .model-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .weight-card,
+    .model-detail,
+    .formula-box {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .weight-card p,
+    .model-detail p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .weight-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .weight-line {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .weight-line b {
+      color: var(--ink);
+      font-weight: 820;
+    }
+
+    .formula-box {
+      margin-top: 16px;
+      background: #f8fbff;
+      border-color: rgba(20, 99, 216, 0.22);
+    }
+
+    .formula-box code,
+    .model-detail code {
+      display: block;
+      margin: 12px 0;
+      padding: 10px 12px;
+      overflow-x: auto;
+      border-radius: 8px;
+      background: #111827;
+      color: #f8fafc;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    .model-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .model-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(160px, 0.34fr);
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .model-token {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 880;
+    }
+
+    .model-token.a {
+      background: var(--teal);
+    }
+
+    .model-token.s {
+      background: var(--blue);
+    }
+
+    .model-token.r {
+      background: var(--amber);
+    }
+
+    .model-token.d {
+      background: var(--coral);
+    }
+
+    .mini-metric {
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mini-metric strong {
+      display: block;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .matrix {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .screenshot-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .screenshot-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 14px 38px rgba(20, 32, 51, 0.08);
+    }
+
+    .screenshot-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top left;
+      background: #06101f;
+    }
+
+    .screenshot-caption {
+      padding: 14px 16px 16px;
+    }
+
+    .screenshot-caption b {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .screenshot-caption span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .uplift-panel {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      border: 1px solid rgba(20, 99, 216, 0.22);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 14px 38px rgba(20, 32, 51, 0.08);
+    }
+
+    .uplift-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .uplift-metric {
+      min-height: 102px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7fafc;
+    }
+
+    .uplift-metric strong {
+      display: block;
+      color: var(--ink);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .uplift-metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .bar-compare {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-line {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 88px;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bar-track {
+      overflow: hidden;
+      height: 12px;
+      border-radius: 999px;
+      background: #edf2f7;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+    }
+
+    .bar-fill.negative {
+      width: 35%;
+      background: var(--coral);
+    }
+
+    table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f2f5fb;
+      color: #314158;
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .timeline-item::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 8px;
+      background: #e8f8f4;
+      color: var(--teal);
+      font-weight: 850;
+    }
+
+    .timeline-item p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .callout {
+      padding: 22px;
+      border: 1px solid rgba(0, 143, 122, 0.35);
+      border-radius: 8px;
+      background: #edf9f6;
+    }
+
+    .callout p {
+      margin: 10px 0 0;
+      color: #315c55;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 16px;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      background: #fff8eb;
+      color: #60430f;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .source-list li {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 32px 16px 46px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .section-head,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .hook-grid,
+      .feature-map,
+      .weight-grid,
+      .model-detail-grid,
+      .screenshot-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .pipe-step::after {
+        top: auto;
+        right: 50%;
+        bottom: -13px;
+        transform: translateX(50%) rotate(90deg);
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+
+      .metric-strip,
+      .model-row,
+      .case-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .gain-row {
+        grid-template-columns: 34px minmax(0, 1fr) 78px;
+      }
+
+      .gain-row .gain-muted {
+        display: none;
+      }
+
+      .board-grid,
+      .board-foot {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow-column {
+        min-height: 32px;
+        transform: rotate(90deg);
+      }
+
+      .board-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .lead,
+      .card p,
+      .feature p,
+      .value-list span,
+      .pipe-step span,
+      .signal-box span,
+      .core-box span,
+      .optimizer-box span,
+      .metric span,
+      .model-row span,
+      .timeline-item p,
+      .section-head p {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+
+      .mini-metric {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      body::before,
+      .topbar,
+      .hero-actions {
+        display: none;
+      }
+
+      .section {
+        width: 100%;
+        padding: 28px 0;
+        break-inside: avoid;
+      }
+
+      .card,
+      .hero-media,
+      .pipe-step,
+      .feature,
+      .model-row,
+      .timeline-item,
+      .matrix {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="页面导航">
+    <div class="brand">
+      <span class="brand-mark">IPO</span>
+      <span>港股打新 AI 汇报</span>
+    </div>
+    <nav class="nav" aria-label="章节">
+      <a href="#hook">涨幅榜</a>
+      <a href="#mechanism">打新机制</a>
+      <a href="#value">商业价值</a>
+      <a href="#features">特征工程</a>
+      <a href="#models">模型构建</a>
+      <a href="#optimization">优化过程</a>
+      <a href="#screenshots">系统截图</a>
+      <button type="button" id="printBtn">打印</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section hero" id="top">
+      <div>
+        <p class="kicker">人工智能导论课程汇报</p>
+        <h1><span class="h1-line">港股打新研究</span><span class="h1-line">与决策系统</span></h1>
+        <p class="lead" style="font-size: 18px; margin-top: 12px;">
+          14组：程泉森、赵阳、徐镇东、侯云龙、姜世举
+        </p>
+        <p class="lead">
+          <span class="lead-line">过去一年港股新股出现大量首日翻倍行情。</span>
+          <span class="lead-line">但热度只决定“有多少人抢”，</span>
+          <span class="lead-line">不直接决定“上市能涨多少”，</span>
+          <span class="lead-line">更不保证投资者能拿到足够获配。</span>
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#hook">先看反差案例</a>
+          <a class="button secondary" href="#screenshots">查看系统截图</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-media gain-board" aria-label="过去一年港股新股首日涨幅榜">
+          <div class="gain-board-head">
+            <div>
+              <p class="kicker" style="margin-bottom: 8px;">Past 12 Months</p>
+              <h3>港股新股首日涨幅 Top</h3>
+            </div>
+            <span class="board-badge">涨幅 ≠ 到手利润</span>
+          </div>
+          <div class="gain-list">
+            <div class="gain-row gain-header">
+              <span>代码</span>
+              <span>公司</span>
+              <span class="gain-muted">首日</span>
+              <span class="gain-muted">公开倍数</span>
+            </div>
+            <div class="gain-row">
+              <b>01879</b>
+              <span>上海细知科技</span>
+              <div class="gain-return">+383.6%</div>
+              <div class="gain-muted">5783.7x</div>
+            </div>
+            <div class="gain-row">
+              <b>02635</b>
+              <span>诺比侃人工智能</span>
+              <div class="gain-return">+363.8%</div>
+              <div class="gain-muted">187.7x</div>
+            </div>
+            <div class="gain-row">
+              <b>02723</b>
+              <span>北京滴普科技</span>
+              <div class="gain-return">+265.8%</div>
+              <div class="gain-muted">5480.2x</div>
+            </div>
+            <div class="gain-row">
+              <b>02583</b>
+              <span>深圳市合发齿轮</span>
+              <div class="gain-return">+258.1%</div>
+              <div class="gain-muted">2504.9x</div>
+            </div>
+            <div class="gain-row">
+              <b>02706</b>
+              <span>北京海致科技</span>
+              <div class="gain-return">+242.2%</div>
+              <div class="gain-muted">5064.1x</div>
+            </div>
+            <div class="gain-row">
+              <b>06810</b>
+              <span>商米科技</span>
+              <div class="gain-return">+241.1%</div>
+              <div class="gain-muted">2002.2x</div>
+            </div>
+          </div>
+          <div class="board-foot">
+            <div>首日涨幅榜确实诱人</div>
+            <div>100 万本金也可能不足一手</div>
+            <div>热度不能替代涨幅预测</div>
+          </div>
+        </div>
+        <div class="metric-strip" aria-label="项目关键指标">
+          <div class="metric">
+            <strong>5149</strong>
+            <span>分档中签评估行，覆盖 135 只股票的 walk-forward 校准</span>
+          </div>
+          <div class="metric">
+            <strong>167</strong>
+            <span>涨幅预测样本，使用 live-safe 特征与防未来函数评估</span>
+          </div>
+          <div class="metric">
+            <strong>4349</strong>
+            <span>决策候选方案，用于比较申购组合与资金分配</span>
+          </div>
+          <div class="metric">
+            <strong>A/R/D</strong>
+            <span>中签、涨幅、决策三类核心模型；申购倍数作为辅助信号</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hook">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 / 开场问题</p>
+          <h2>高热度股票容易被追逐，但真正决定利润的是“预测涨幅”和“能拿到多少”</h2>
+        </div>
+        <p>
+          公开认购倍数代表需求强弱，却不是涨幅模型本身。港股打新的商业价值在于：
+          先判断哪只股票有更好的上市涨幅预期，再判断资金投进去能不能获得足够获配。
+        </p>
+      </div>
+
+      <div class="hook-grid">
+        <article class="card">
+          <span class="tag amber">大众直觉</span>
+          <h3>越热越想抢，但越热越难拿到货</h3>
+          <p>
+            过去一年首日涨幅 Top 中，不少股票公开认购超过 2000x、5000x，甚至接近 9000x。
+            这些股票确实很吸睛，但公开池被大量资金挤压后，一手中签率可能只有 0.1% 到几个百分点。
+          </p>
+          <p>
+            更直观地说，一些头部涨幅票几乎与普通散户无关：在接近 100 万港元申购金额的档位，
+            02723 平均获配约 0.036 手，02706 平均约 0.09 手，02650 一手中签率甚至接近 0。
+            因此问题不是“有没有看到暴涨股”，而是“看到了也拿不到一手，拿不到利润的厚度”。
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag coral">模型边界</span>
+          <h3>02635 这种暴涨票，为什么不能直接当作系统案例？</h3>
+          <p>
+            02635 首日涨幅达到 363.8%，但在 2025-12-15 的 live-safe 预测里，
+            walk-forward R 模型给出的首日预期为 -3.10%，预测净收益为负；
+            market prior 虽给出 +15.03%，但同桶历史样本只有 4 个，且正收益率为 0。
+          </p>
+          <p>
+            所以它属于“事后看非常漂亮、当时没有被稳定识别”的尾部机会。
+            这恰好说明：涨幅预测很重要，系统不能用事后涨幅倒推当时应该申购。
+          </p>
+        </article>
+
+        <article class="case-card">
+          <span class="tag teal">模型选中案例</span>
+          <h3>09678 云知声：热度不是最高，但涨幅预期与获配空间同时成立</h3>
+          <p>
+            ROI guard 的 Top Trades 中，系统实际选中了 09678 Unisound AI。
+            它公开认购 90.7x，属于中等偏热，不是几千倍认购的全民追逐票；
+            但 R 模型识别到更好的涨幅预期，A 模型又确认可获配金额不会被极端热度压得太薄。
+          </p>
+          <div class="case-stats">
+            <div class="case-stat">
+              <strong>90.7x</strong>
+              <span>公开认购倍数，热度足够但未过载。</span>
+            </div>
+            <div class="case-stat">
+              <strong>8.04%</strong>
+              <span>实际获配率，可以形成有效仓位。</span>
+            </div>
+            <div class="case-stat">
+              <strong>44.59%</strong>
+              <span>首日涨幅，说明涨幅预测同样关键。</span>
+            </div>
+            <div class="case-stat">
+              <strong>HK$367,328</strong>
+              <span>回测 PnL，为该报告最大正贡献。</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="matrix" style="margin-top: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>决策问题</th>
+              <th>只看热度会怎样</th>
+              <th>系统如何拆解</th>
+              <th>对应模型</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>会不会涨</td>
+              <td>误以为认购倍数越高，上市涨幅一定越好。</td>
+              <td>把需求、市场、质量、估值、保荐历史和 H/A 溢价放入涨幅预测。</td>
+              <td>R / Return</td>
+            </tr>
+            <tr>
+              <td>能拿到多少</td>
+              <td>忽略超高认购会显著压低一手率和大额获配率。</td>
+              <td>按官方申购档位、A/B 组、回拨和历史分配曲线估算获配。</td>
+              <td>A / Allocation</td>
+            </tr>
+            <tr>
+              <td>该投多少钱</td>
+              <td>把资金平均撒向热门票，或只冲最热的一只。</td>
+              <td>计算“获配金额 x 预测涨幅 - 成本 - 尾部风险”，选择更优组合。</td>
+              <td>D / Decision</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="mechanism">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 / 港股打新机制</p>
+          <h2>先理解业务规则：打新不是“买股票”，而是参与新股公开发售的配售博弈</h2>
+        </div>
+        <p>
+          港股 IPO 通常包含公开发售和国际配售。散户打新参与的是公开发售部分，
+          结果取决于申购热度、公开比例、回拨规则、有效申购档位和最终配发基准。
+        </p>
+      </div>
+
+      <div class="pipeline" aria-label="港股打新基础流程">
+        <div class="pipe-step">
+          <b>招股与公开发售</b>
+          <span>公司公布发行价、每手股数、公开发售比例、招股期、上市日和有效申购档位。</span>
+        </div>
+        <div class="pipe-step">
+          <b>投资者申购</b>
+          <span>散户按“一手、十手、乙头、顶头槌”等官方档位提交申请，资金在申购期被占用。</span>
+        </div>
+        <div class="pipe-step">
+          <b>超购与回拨</b>
+          <span>公开认购倍数越高，可能触发回拨，提高公开发售最终比例，但不等于一定更好中。</span>
+        </div>
+        <div class="pipe-step">
+          <b>甲乙组分配</b>
+          <span>申请金额不超过 HK$500 万通常归 A 组，超过则进入 B 组；不同池子的获配逻辑不同。</span>
+        </div>
+        <div class="pipe-step">
+          <b>上市与兑现</b>
+          <span>真实收益由获配数量、首日/首周涨幅、费用、融资成本和资金占用共同决定。</span>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top: 16px;">
+        <article class="card">
+          <span class="tag teal">中签率</span>
+          <h3>不是单一概率</h3>
+          <p>
+            一手中签率、多手获配率、A/B 组分配基准、乙头附近获配都可能不同，
+            因此系统需要做分档中签预测。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag amber">申购倍数</span>
+          <h3>只是需求信号</h3>
+          <p>
+            公开认购倍数反映市场热度，但不是核心模型；它不能单独决定中签率、涨幅或最终资金分配。
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag coral">商业难点</span>
+          <h3>资金有限且批次竞争</h3>
+          <p>
+            同一时间多只 IPO 抢占资金，最重要的问题是把钱投到预期净收益和风险收益比更好的组合。
+          </p>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top: 16px;">
+        <h3>为什么这适合做 AI 决策系统</h3>
+        <p>
+          因为它同时包含概率预测、收益预测、约束优化和模型治理：
+          先估算“能中多少”和“可能赚多少”，再在现金预算内选择申购方案。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="value">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 / 商业价值</p>
+          <h2>把“凭经验打新”升级为“可复盘的资金分配系统”</h2>
+        </div>
+        <p>
+          港股打新最大的业务难点不是单只票能不能涨，而是资金被多只 IPO 同时占用时，
+          如何在不确定中签率、破发风险和同批竞争下做最优选择。
+        </p>
+      </div>
+
+      <div class="grid cols-2">
+        <ul class="value-list">
+          <li>
+            <b>提高资金效率</b>
+            <span>系统按预期净收益、现金占用、融资倍率和申购档位进行统一演算，避免把资金平均撒到低性价比标的。</span>
+          </li>
+          <li>
+            <b>减少盲目追热</b>
+            <span>公开认购倍数不是充分统计量。模型同时考虑发行规模、公开比例、回拨机制、近期 IPO 环境和保荐历史。</span>
+          </li>
+          <li>
+            <b>支持批量决策</b>
+            <span>同一批 IPO 可以形成候选方案列表，比较“最高预期净额”“最高资金 ROI”和不同模型组合的结果。</span>
+          </li>
+        </ul>
+        <div class="card">
+          <span class="tag teal">业务闭环</span>
+          <h3>从研究报告到产品页面</h3>
+          <p>
+            后端提供事件入库、校准、回测、模型组件、未上市候选对比接口；
+            前端已形成“港股打新预测”“模型组件”“未上市打新预测”三个研究视图。
+          </p>
+          <p>
+            这意味着课程汇报可以强调：AI 不只是训练模型，还要接入数据、服务决策、接受回测和人工治理。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 / 决策对象</p>
+          <h2>系统回答三个商业问题</h2>
+        </div>
+        <p>
+          每个问题都对应一个可计算输出，最后合成为 SUBSCRIBE 或 SKIP 的申购意图。
+        </p>
+      </div>
+
+      <div class="pipeline" aria-label="港股打新决策流水线">
+        <div class="pipe-step">
+          <b>有哪些候选 IPO</b>
+          <span>股票代码、上市日、行业、发行价、每手股数、申购档位、锁资天数。</span>
+        </div>
+        <div class="pipe-step">
+          <b>预计能中多少</b>
+          <span>根据公开发售、回拨、申请档位、历史分档结果估算 allocation rate。</span>
+        </div>
+        <div class="pipe-step">
+          <b>上市可能涨多少</b>
+          <span>用市场情绪、认购热度、发行结构、保荐历史预测首日/首周涨幅。</span>
+        </div>
+        <div class="pipe-step">
+          <b>申购哪一档</b>
+          <span>在有效申购阶梯上枚举方案，计算现金占用、预期净额和亏损概率。</span>
+        </div>
+        <div class="pipe-step">
+          <b>组合怎么选</b>
+          <span>资金预算下用优化器选择一组 SUBSCRIBE，其他标的 SKIP。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <div>
+          <p class="kicker">05 / 特征工程</p>
+          <h2>特征不是越多越好，而是必须在申购决策时真实可见</h2>
+        </div>
+        <p>
+          项目把原始 IPO 信息拆成制度、需求、发行、质量、市场、同批竞争六类特征，
+          并用 walk-forward 规则防止使用上市后的未来信息。
+        </p>
+      </div>
+
+      <div class="feature-map">
+        <article class="feature">
+          <span class="tag">需求热度</span>
+          <h3>公开/孖展/国际认购</h3>
+          <p>衡量资金追捧程度，但不直接等同于收益或中签率。</p>
+          <code>public_subscription_multiple</code>
+        </article>
+        <article class="feature">
+          <span class="tag teal">发行结构</span>
+          <h3>公开比例、回拨、18C</h3>
+          <p>区分旧 PN18、Mechanism A/B、specialist 18C 等制度环境。</p>
+          <code>allocation_mechanism</code>
+        </article>
+        <article class="feature">
+          <span class="tag amber">申购阶梯</span>
+          <h3>官方有效档位</h3>
+          <p>申购金额必须落在招股书或配发公告的有效手数阶梯上。</p>
+          <code>application_lot_tiers</code>
+        </article>
+        <article class="feature">
+          <span class="tag violet">市场状态</span>
+          <h3>近期新股情绪</h3>
+          <p>近期香港 IPO 均值、破发率、动量和 top-tail 环境影响涨幅预测。</p>
+          <code>recent_ipo_momentum</code>
+        </article>
+        <article class="feature">
+          <span class="tag coral">保荐与行业</span>
+          <h3>历史 alpha 与质量</h3>
+          <p>保荐人历史表现、行业、收入增长、毛利率、净利率进入质量判断。</p>
+          <code>sponsor_history_alpha</code>
+        </article>
+        <article class="feature">
+          <span class="tag">同批竞争</span>
+          <h3>同一天资金排序</h3>
+          <p>同批 IPO 数量、最大热度、相对吸金能力用于资金优先级判断。</p>
+          <code>same_batch_rank_pct</code>
+        </article>
+      </div>
+
+      <div class="weight-grid" aria-label="关键特征权重含义">
+        <article class="weight-card">
+          <span class="tag">需求权重</span>
+          <h3>Demand Score：热度要拆开看</h3>
+          <div class="weight-list">
+            <div class="weight-line"><b>45%</b><span>孖展认购：杠杆资金反应最快，代表短期抢筹强度。</span></div>
+            <div class="weight-line"><b>35%</b><span>公开认购：代表散户覆盖面，能确认热度是否有广泛基础。</span></div>
+            <div class="weight-line"><b>20%</b><span>国际认购：反映机构订单支持，但对散户首日收益不是唯一决定因素。</span></div>
+          </div>
+          <p>灰市阶段会加入灰市涨跌信号，但它只修正需求强度，不直接替代最终决策。</p>
+        </article>
+        <article class="weight-card">
+          <span class="tag teal">质量权重</span>
+          <h3>Quality Score：避免只追热门票</h3>
+          <div class="weight-list">
+            <div class="weight-line"><b>20%</b><span>收入增长：判断公司是否有基本面弹性。</span></div>
+            <div class="weight-line"><b>15% x4</b><span>毛利率、净利率、现金流、保荐人历史表现共同描述质量与发行信用。</span></div>
+            <div class="weight-line"><b>10% x2</b><span>承销商与基石投资者给出机构背书。</span></div>
+            <div class="weight-line"><b>-15%</b><span>老股出售比例过高会削弱上市后资金承接。</span></div>
+          </div>
+          <p>这组特征的业务含义是把“公司质量”和“发行动机”纳入涨幅预测。</p>
+        </article>
+        <article class="weight-card">
+          <span class="tag violet">市场权重</span>
+          <h3>Market Score：环境决定热度能否兑现</h3>
+          <div class="weight-list">
+            <div class="weight-line"><b>25/35/40</b><span>恒指、恒生科技、行业动量合成市场背景，行业动量权重最高。</span></div>
+            <div class="weight-line"><b>25%</b><span>近期 IPO 平均收益：衡量同类资产当前赚钱效应。</span></div>
+            <div class="weight-line"><b>15%</b><span>近期胜率：判断赚钱效应是否稳定。</span></div>
+            <div class="weight-line"><b>-25%</b><span>近期破发率：破发越多，涨幅预测越保守。</span></div>
+          </div>
+          <p>市场特征不是预测单票质量，而是约束“当下是否适合用更积极的涨幅假设”。</p>
+        </article>
+        <article class="weight-card">
+          <span class="tag coral">估值权重</span>
+          <h3>Valuation Score：高估值是上限约束</h3>
+          <div class="weight-list">
+            <div class="weight-line"><b>35%</b><span>市销率惩罚：收入规模和估值不匹配时降低预期涨幅。</span></div>
+            <div class="weight-line"><b>25%</b><span>市盈率惩罚：盈利估值过高时压低安全边际。</span></div>
+            <div class="weight-line"><b>25%</b><span>发行规模：太小容易波动，太大需要更多承接资金。</span></div>
+            <div class="weight-line"><b>-15%</b><span>发行 overhang：供给压力越大，上市后弹性越弱。</span></div>
+          </div>
+          <p>A 股已上市再发港股的标的会额外看 H/A 溢价，溢价过高时收紧上涨空间。</p>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top: 16px;">
+        <h3>特征工程的课程亮点</h3>
+        <p>
+          这里的 AI 难点不是调用一个模型 API，而是把金融制度文本、公告表格、历史结果和实时可见信息，
+          转换成可训练、可解释、可防泄漏的结构化特征。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <div class="section-head">
+        <div>
+          <p class="kicker">06 / 模型构建</p>
+          <h2>三类核心模型分工协作，申购倍数作为辅助信号</h2>
+        </div>
+        <p>
+          项目使用 Champion / Challenger / Retired 的模型治理方式。
+          中签、涨幅、决策是核心模型；申购倍数预测不作为核心模型，而是进入特征工程和 live 场景假设。
+        </p>
+      </div>
+
+      <div class="model-stack" aria-label="三核心模型架构">
+        <div class="model-row">
+          <div class="model-token a">A</div>
+          <div>
+            <b>Allocation：中签与分配预测</b>
+            <span>从一手中签率、分档获配、甲乙组/乙头、公开发售回拨和历史相似样本估计获配率。</span>
+          </div>
+          <div class="mini-metric">
+            <strong>9.6%</strong>
+            production 相对规则基线的误差改善
+          </div>
+        </div>
+        <div class="model-row">
+          <div class="model-token r">R</div>
+          <div>
+            <b>Return：首日/首周涨幅预测</b>
+            <span>用市场状态、需求结构、发行规模、保荐历史等 live-safe 特征预测收益与亏损概率，并对 A+H 标的加入 H/A 溢价约束。</span>
+          </div>
+          <div class="mini-metric">
+            <strong>76.9%</strong>
+            R44 评估中的涨跌方向准确率
+          </div>
+        </div>
+        <div class="model-row">
+          <div class="model-token d">D</div>
+          <div>
+            <b>Decision：组合决策模型</b>
+            <span>把中签、涨幅、成本、风险和资金约束合成申购方案；若新候选没有明显提升，就不替换 Champion。</span>
+          </div>
+          <div class="mini-metric">
+            <strong>81.5%</strong>
+            当前决策基线 Top-K 命中率
+          </div>
+        </div>
+        <div class="card">
+          <span class="tag violet">辅助模型 S</span>
+          <h3>申购倍数不作为核心模型</h3>
+          <p>
+            公开/孖展申购倍数用于刻画需求热度和 live 假设，但最终商业决策仍由
+            中签预测、涨幅预测和资金组合决策三类核心模型共同决定。
+          </p>
+        </div>
+      </div>
+
+      <div class="model-detail-grid" aria-label="模型构建细节">
+        <article class="model-detail">
+          <span class="tag teal">A / Allocation</span>
+          <h3>中签模型怎么构建</h3>
+          <p>
+            训练目标是每个有效申购档位的真实获配率，而不是只预测一手中签率。
+            输入包括申请金额、申请手数、公开/孖展需求、公开发售比例、回拨结果、甲乙组机制、
+            一手中签锚点和历史同类分配曲线。
+          </p>
+          <p>
+            模型先用港交所制度规则生成 rule allocation 作为先验，再用相似历史样本做经验校准。
+            shrinkage weight 越高，说明历史样本足够可靠；越低，系统回退到制度规则，减少小样本过拟合。
+          </p>
+          <code>final_allocation = shrinkage * empirical_rate + (1 - shrinkage) * rule_rate</code>
+          <p>
+            关键特征含义：B 组 rank pct 表示在大额申购池中的相对位置；one-lot anchor 用来保证小额申购不被曲线拟合扭曲；
+            clawback 和 public final pct 决定散户池最终有多少货可分。
+          </p>
+        </article>
+        <article class="model-detail">
+          <span class="tag violet">S / Subscription</span>
+          <h3>申购倍数模型怎么使用</h3>
+          <p>
+            S 模型预测的是 live 阶段尚未公布的公开认购需求，目标是给 A/R/D 提供场景假设。
+            它使用近期 IPO 热度、资金池容量、发行规模、保荐/承销质量、估值、同批竞争和题材标签。
+          </p>
+          <p>
+            这个模型不直接输出 SUBSCRIBE，也不单独决定涨幅。它的权重含义更像“需求温度计”：
+            近期赚钱效应和同批资金排名提高预测热度，发行规模和可吸纳资金池约束极端倍数。
+          </p>
+          <code>subscription_view -> demand_score -> allocation / return / decision</code>
+          <p>
+            因此汇报时可以强调：申购倍数是重要特征和场景变量，但不是核心决策模型。
+          </p>
+        </article>
+        <article class="model-detail">
+          <span class="tag amber">R / Return</span>
+          <h3>涨幅模型怎么构建</h3>
+          <p>
+            训练目标是上市后的收益方向、收益幅度和亏损概率。模型只使用申购时可见的 live-safe 特征，
+            把需求、质量、市场和估值压缩成可解释的 return score。
+          </p>
+          <code>return_score = 0.32 * demand + 0.28 * quality + 0.28 * market + 0.12 * valuation</code>
+          <p>
+            这说明需求热度权重最高，但质量和市场几乎同等重要；估值权重较小，却负责压住过贵发行的上行空间。
+            A 股已上市再上港股的公司会额外读取 H/A 溢价，高溢价会降低正收益预测的上限。
+          </p>
+          <code>loss_prob = logistic(intercept - 1.35 * return_score + 1.10 * recent_break_rate)</code>
+          <p>
+            权重含义：return score 越高，破发概率越低；近期破发率越高，亏损概率越高。
+            这让模型在市场转冷时自动变保守。
+          </p>
+        </article>
+        <article class="model-detail">
+          <span class="tag coral">D / Decision</span>
+          <h3>决策模型怎么构建</h3>
+          <p>
+            D 模型不是再预测一个新指标，而是把 A 的预期获配、R 的预期涨幅和亏损概率、费用、融资成本、
+            锁资天数和现金预算合成为可执行申购方案。
+          </p>
+          <code>expected_net = allocation * return - financing_cost - allocation_cost - fixed_fee - tail_risk_cost</code>
+          <p>
+            优化器枚举官方有效申购档位，在总现金预算下选择 expected net 和年化 cash ROI 更好的组合；
+            如果亏损概率超过上限，或预期净 ROI 不达标，就输出 SKIP。
+          </p>
+          <p>
+            关键参数含义：MaxCashPctPerIPO=25% 控制单票集中度；FinancingLeverage=10 把申购金额转换为实际现金占用；
+            TailRiskPenalty=0.35 对负收益情形扣分；DaysLocked 用来把现金 ROI 年化，方便不同锁资天数比较。
+          </p>
+        </article>
+      </div>
+
+      <div class="formula-box">
+        <span class="tag">模型治理</span>
+        <h3>为什么要保留 Baseline 和 Champion / Challenger</h3>
+        <p>
+          每个新模型都必须和固定配置的 baseline 比较，只有在收益、回撤、Top-K 命中和亏损规避上同时有足够提升，
+          才会替换 Champion。这样可以避免一次回测看起来更好、上线后却破坏真实申购流程。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="kicker">07 / 资金优化</p>
+          <h2>模型输出不是终点，真正的商业决策发生在资金约束下</h2>
+        </div>
+        <p>
+          系统为每只 IPO 枚举多个有效申购档位，计算预期中签、预期收益、费用、融资成本、尾部风险，
+          再选择全局更优的组合。
+        </p>
+      </div>
+
+      <div class="grid cols-3">
+        <article class="card">
+          <span class="tag teal">预期净收益</span>
+          <h3>Expected Net HKD</h3>
+          <p>考虑预期获配金额、预测涨幅、固定费用、交易费、融资成本和尾部风险成本。</p>
+        </article>
+        <article class="card">
+          <span class="tag amber">现金占用</span>
+          <h3>Cash Required</h3>
+          <p>live 研究默认按融资场景估算现金要求，前端可以输入起始资金并统一演算。</p>
+        </article>
+        <article class="card">
+          <span class="tag coral">风险约束</span>
+          <h3>Loss Probability</h3>
+          <p>破发概率、亏损回避、同批最佳票命中率都参与模型对比，而不是只看平均收益。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="optimization">
+      <div class="section-head">
+        <div>
+          <p class="kicker">08 / 模型优化过程</p>
+          <h2>每次升级都要经过复现、walk-forward、guard 和人工 Promote</h2>
+        </div>
+        <p>
+          项目把模型优化做成可审计流程：候选模型先作为 challenger，只有指标全面通过才有资格成为 champion。
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div>
+            <h3>复现 baseline</h3>
+            <p>训练新模型前先复现当前 champion、历史模型、启发式 baseline 和 current production，保证对比口径一致。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div>
+            <h3>Walk-forward 评估</h3>
+            <p>每个决策批次只使用此前历史样本训练；当前批次不能进入训练集，上市后字段不得进入 live 特征。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div>
+            <h3>Alpha challenger</h3>
+            <p>尝试市场状态、需求结构、同批排序、破发 veto、尾部收益 bonus 等模块，先写报告再决定是否入库。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div>
+            <h3>Promotion guard</h3>
+            <p>候选必须优于当前 champion，并通过 ROI、回撤、Top-K、亏损回避、时间切片和分桶稳定性检查。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div>
+            <h3>人工审批</h3>
+            <p>即使报告显示 promotion_candidate=true，也需要人工确认；若提升不足，保留诊断但不替换线上默认模型。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix" style="margin-top: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>模块</th>
+              <th>评估方式</th>
+              <th>当前可讲指标</th>
+              <th>优化结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>中签预测</td>
+              <td>5149 行分档 walk-forward，135 只股票</td>
+              <td>production guard 通过；相对规则基线改善约 9.6%；MAE 约 2.0%</td>
+              <td>保留生产模型，并继续比较 residual surface challenger。</td>
+            </tr>
+            <tr>
+              <td>涨幅预测</td>
+              <td>167 个样本，live-safe 特征，防未来函数</td>
+              <td>R44 评估方向准确率 76.9%，Top-K 命中率 70.3%，亏损回避 59.4%</td>
+              <td>通过 formal promotion guard 的候选可进入 Champion 审批。</td>
+            </tr>
+            <tr>
+              <td>决策模型</td>
+              <td>143 样本、84 批次、4349 个候选方案</td>
+              <td>当前基线 Top-K 命中率 81.5%，同批 Top1 命中率 82.3%</td>
+              <td>新 decision alpha 因 Top-K 和 EV rank 提升不足，不 Promote。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="kicker">09 / 系统落地</p>
+          <h2>研究不是停在 notebook，而是进入 API、数据库和前端页面</h2>
+        </div>
+        <p>
+          这部分适合作为课程汇报的工程亮点：AI 模型只有嵌入业务系统，才真正产生价值。
+        </p>
+      </div>
+
+      <div class="grid cols-3">
+        <article class="card">
+          <span class="tag">后端 API</span>
+          <h3>HKIPOResearchHandler</h3>
+          <p>提供事件 upsert、预测列表、回测、校准、模型组件、live comparison 等接口。</p>
+        </article>
+        <article class="card">
+          <span class="tag teal">策略内核</span>
+          <h3>hkipo.Step()</h3>
+          <p>输入候选 IPO 与可用资金，输出订阅意图、运行状态和诊断信息，保持可测试。</p>
+        </article>
+        <article class="card">
+          <span class="tag amber">前端页面</span>
+          <h3>Research / Models / Live</h3>
+          <p>展示历史预测、模型 Champion 组件、未上市候选批次和投入资金统一演算。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="section-head">
+        <div>
+          <p class="kicker">10 / 系统截图与组合提升</p>
+          <h2>最优模型组合把 baseline 的“平均申购”升级为可解释的资金组合决策</h2>
+        </div>
+        <p>
+          当前 Champion 组合为 A46 / S143 / R44 / D19-A38R39。系统把每只新股的申购档位、获配率、
+          涨幅、亏损概率和现金占用放在同一个预算约束下比较，最终选择更优的一组 SUBSCRIBE。
+        </p>
+      </div>
+
+      <div class="screenshot-grid">
+        <div class="screenshot-card">
+          <img src="docs/report-assets/hkipo-research-dashboard.png" alt="港股打新预测与回测概览系统截图">
+          <div class="screenshot-caption">
+            <b>历史预测与回测概览</b>
+            <span>页面展示当前模型组合、校准结果、回测 ROI、年化、最大回撤、申购次数和明细列表。</span>
+          </div>
+        </div>
+
+        <div class="uplift-panel">
+          <span class="tag teal">Best Combo vs Baseline</span>
+          <h3>申购组合提升效果</h3>
+          <p>
+            在相同资金、相同融资倍率、相同数据范围下，最优组合不再机械申购或平均分配，
+            而是把资金集中到预期净收益更高、亏损概率更可控的 IPO 档位。
+          </p>
+          <div class="uplift-metrics">
+            <div class="uplift-metric">
+              <strong>83.15%</strong>
+              <span>最优组合回测 ROI；baseline 为 -34.80%，绝对提升 117.95 个百分点。</span>
+            </div>
+            <div class="uplift-metric">
+              <strong>62.84%</strong>
+              <span>最优组合整体年化；baseline 年化为 -29.15%。</span>
+            </div>
+            <div class="uplift-metric">
+              <strong>HK$ 831,537</strong>
+              <span>最优组合回测收益；baseline 约为 -HK$ 347,993。</span>
+            </div>
+            <div class="uplift-metric">
+              <strong>6.28%</strong>
+              <span>最大回撤；baseline 最大回撤约 46.75%，风险暴露显著降低。</span>
+            </div>
+          </div>
+          <div class="bar-compare" aria-label="最优组合和 baseline 的 ROI 对比">
+            <div class="bar-line">
+              <b>最优组合</b>
+              <div class="bar-track"><div class="bar-fill" style="width: 83%;"></div></div>
+              <span>+83.15%</span>
+            </div>
+            <div class="bar-line">
+              <b>Baseline</b>
+              <div class="bar-track"><div class="bar-fill negative"></div></div>
+              <span>-34.80%</span>
+            </div>
+          </div>
+          <div class="note" style="margin-top: 0;">
+            课程汇报时可以这样解释：AI 的价值不是“预测某一只一定上涨”，而是在多只 IPO 同时占用资金时，
+            用模型组合减少低质量申购，把现金预算转化为更高胜率、更低回撤的申购组合。
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-stack" style="margin-top: 16px;">
+        <div class="screenshot-card">
+          <img src="docs/report-assets/hkipo-model-components.png" alt="HKIPO 模型组件系统截图">
+          <div class="screenshot-caption">
+            <b>模型组件页：A / S / R / D 分层治理</b>
+            <span>中签、申购倍数、涨幅、决策四类组件可独立比较；课程汇报中突出 A/R/D 为核心，申购倍数作为辅助特征与 live 假设。</span>
+          </div>
+        </div>
+        <div class="screenshot-card">
+          <img src="docs/report-assets/hkipo-live-comparison.png" alt="未上市打新预测系统截图">
+          <div class="screenshot-caption">
+            <b>未上市打新页：实时批次组合演算</b>
+            <span>输入资金后统一演算当前批次，展示本批候选、最高预期净额、最高资金 ROI 和不同模型组合的申购方案。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="kicker">11 / 资料来源</p>
+          <h2>本页聚焦项目内 HKIPO 研究与实现文件</h2>
+        </div>
+        <p>
+          页面内容根据当前项目文件整理，仅用于课程汇报与系统说明，不构成投资建议。
+        </p>
+      </div>
+
+      <ul class="source-list">
+        <li><strong>data/hkipo/港股打新中签率研究落地.md</strong>：中签率定义、制度断点、数据源优先级、申购阶梯与分档校准规则。</li>
+        <li><strong>data/hkipo/港股打新涨幅预测模型训练流程.md</strong>：return 模型目标、live 特征、防未来函数、walk-forward 与 challenger 流程。</li>
+        <li><strong>data/hkipo/*_summary.json / *_report.md</strong>：allocation、return、decision 模型的评估指标与 promotion 结论。</li>
+        <li><strong>internal/strategies/hkipo/</strong>：候选快照、特征补齐、中签估计、涨幅预测、优化器和 Step() 决策实现。</li>
+        <li><strong>web-frontend/src/features/research/</strong>：港股打新预测、模型组件、未上市 live comparison 页面。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    港股打新研究与决策系统 · 人工智能导论课程汇报 · 可直接打开或打印为 PDF
+  </footer>
+
+  <script>
+    const printBtn = document.querySelector("#printBtn");
+    printBtn?.addEventListener("click", () => window.print());
+
+    const sections = [...document.querySelectorAll("main > section")];
+    function activeIndex() {
+      const y = window.scrollY + window.innerHeight * 0.35;
+      return Math.max(0, sections.findIndex((section, index) => {
+        const next = sections[index + 1];
+        return y >= section.offsetTop && (!next || y < next.offsetTop);
+      }));
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const index = activeIndex();
+      if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        sections[Math.min(index + 1, sections.length - 1)]?.scrollIntoView();
+      }
+      if (event.key === "ArrowUp" || event.key === "PageUp") {
+        event.preventDefault();
+        sections[Math.max(index - 1, 0)]?.scrollIntoView();
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        sections[0]?.scrollIntoView();
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        sections[sections.length - 1]?.scrollIntoView();
+      }
+    });
+  </script>
+</body>
+</html>

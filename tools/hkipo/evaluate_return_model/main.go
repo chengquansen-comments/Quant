@@ -294,6 +294,8 @@ func main() {
 	mdPath := flag.String("md", "data/hkipo/return_model_evaluation_report.md", "markdown report output path")
 	jsonPath := flag.String("json", "data/hkipo/return_model_evaluation_summary.json", "json summary output path")
 	championPath := flag.String("champion", "data/hkipo/return_model_champion_param_pack.json", "champion param pack output path")
+	datasetCSVPath := flag.String("dataset-csv", "", "optional return model training dataset CSV output path")
+	datasetMDPath := flag.String("dataset-md", "", "optional return model training dataset markdown documentation output path")
 	mode := flag.String("mode", "ordinary", "evaluation mode: ordinary or walk_forward")
 	includeR40 := flag.Bool("include-r40", false, "write R40 breakthrough alpha diagnostics")
 	includeR41 := flag.Bool("include-r41", false, "write R41 sparse gated R40 diagnostics")
@@ -346,6 +348,18 @@ func main() {
 	fmt.Printf("wrote %s\n", *mdPath)
 	fmt.Printf("wrote %s\n", *jsonPath)
 	fmt.Printf("wrote %s\n", *championPath)
+	if strings.TrimSpace(*datasetCSVPath) != "" || strings.TrimSpace(*datasetMDPath) != "" {
+		if err := exportReturnDataset(*inputPath, *allocationPath, *mode, *datasetCSVPath, *datasetMDPath, report); err != nil {
+			fmt.Fprintf(os.Stderr, "export return dataset: %v\n", err)
+			os.Exit(1)
+		}
+		if strings.TrimSpace(*datasetCSVPath) != "" {
+			fmt.Printf("wrote %s\n", *datasetCSVPath)
+		}
+		if strings.TrimSpace(*datasetMDPath) != "" {
+			fmt.Printf("wrote %s\n", *datasetMDPath)
+		}
+	}
 
 	if *includeR40 {
 		r40Report, err := runR40(*inputPath, *allocationPath, *mode)

@@ -24,6 +24,10 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 	candidate := attractiveResearchCandidate("9999")
 	candidate.ApplicationLotTiers = []int{20, 10, 5, 1}
 	candidate.ApplicationLotTiersSource = hkipo.ApplicationLotTiersSourceHKEXProspectus
+	candidate.AShareListed = true
+	candidate.AShareCode = "600999"
+	candidate.ASharePriceCNY = 18.5
+	candidate.HAPremiumPct = 0.22
 	payload := upsertHKIPOEventsRequest{
 		Events: []hkipoEventPayload{{
 			DecisionMS:           testMS(2024, time.January, 8),
@@ -74,6 +78,9 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 	}
 	if listPayload.Events[0].Candidate.ApplicationLotTiersSource != hkipo.ApplicationLotTiersSourceHKEXProspectus {
 		t.Fatalf("expected application lot tiers source to round trip, got %q", listPayload.Events[0].Candidate.ApplicationLotTiersSource)
+	}
+	if !listPayload.Events[0].Candidate.AShareListed || listPayload.Events[0].Candidate.AShareCode != "600999" || listPayload.Events[0].Candidate.HAPremiumPct != 0.22 {
+		t.Fatalf("expected A/H premium fields to round trip, got %+v", listPayload.Events[0].Candidate)
 	}
 	if listPayload.Events[0].ActualWeek1ReturnPct != 0.18 {
 		t.Fatalf("unexpected week-1 return %.4f", listPayload.Events[0].ActualWeek1ReturnPct)
@@ -275,6 +282,8 @@ func TestHKIPOResearchHandlerCalibratePersistsChallengerWithoutRetiringChampion(
 func TestHKIPOModelComponentPromoteIsScopedByModelType(t *testing.T) {
 	router, gormDB := newHKIPOResearchTestRouterWithDB(t)
 	allocationChampion := seedHKIPOTestGene(t, gormDB, 7, hkipoModelTypeAllocation, store.GeneRoleChampion, hkipo.DefaultParams())
+	subscriptionChampion := seedHKIPOTestGene(t, gormDB, 22, hkipoModelTypeSubscription, store.GeneRoleChampion, hkipo.DefaultParams())
+	subscriptionChallenger := seedHKIPOTestGene(t, gormDB, 23, hkipoModelTypeSubscription, store.GeneRoleChallenger, hkipo.DefaultParams())
 	oldReturnChampion := seedHKIPOTestGene(t, gormDB, 18, hkipoModelTypeReturn, store.GeneRoleChampion, hkipo.DefaultParams())
 	returnChallenger := seedHKIPOTestGene(t, gormDB, 20, hkipoModelTypeReturn, store.GeneRoleChallenger, hkipo.DefaultParams())
 	decisionChampion := seedHKIPOTestGene(t, gormDB, 19, hkipoModelTypeDecision, store.GeneRoleChampion, hkipo.DefaultParams())
@@ -287,6 +296,19 @@ func TestHKIPOModelComponentPromoteIsScopedByModelType(t *testing.T) {
 	assertHKIPOTestGeneRole(t, gormDB, returnChallenger.ID, hkipoModelTypeReturn, store.GeneRoleChampion)
 	assertHKIPOTestGeneRole(t, gormDB, oldReturnChampion.ID, hkipoModelTypeReturn, store.GeneRoleRetired)
 	assertHKIPOTestGeneRole(t, gormDB, allocationChampion.ID, hkipoModelTypeAllocation, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, subscriptionChampion.ID, hkipoModelTypeSubscription, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, subscriptionChallenger.ID, hkipoModelTypeSubscription, store.GeneRoleChallenger)
+	assertHKIPOTestGeneRole(t, gormDB, decisionChampion.ID, hkipoModelTypeDecision, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, decisionChallenger.ID, hkipoModelTypeDecision, store.GeneRoleChallenger)
+
+	promoteSubscriptionResp := performJSON(router, http.MethodPost, "/model-components/23/promote", nil)
+	if promoteSubscriptionResp.Code != http.StatusOK {
+		t.Fatalf("expected subscription promote status 200, got %d body=%s", promoteSubscriptionResp.Code, promoteSubscriptionResp.Body.String())
+	}
+	assertHKIPOTestGeneRole(t, gormDB, subscriptionChallenger.ID, hkipoModelTypeSubscription, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, subscriptionChampion.ID, hkipoModelTypeSubscription, store.GeneRoleRetired)
+	assertHKIPOTestGeneRole(t, gormDB, returnChallenger.ID, hkipoModelTypeReturn, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, allocationChampion.ID, hkipoModelTypeAllocation, store.GeneRoleChampion)
 	assertHKIPOTestGeneRole(t, gormDB, decisionChampion.ID, hkipoModelTypeDecision, store.GeneRoleChampion)
 	assertHKIPOTestGeneRole(t, gormDB, decisionChallenger.ID, hkipoModelTypeDecision, store.GeneRoleChallenger)
 
@@ -295,12 +317,13 @@ func TestHKIPOModelComponentPromoteIsScopedByModelType(t *testing.T) {
 		t.Fatalf("expected decision promote status 200, got %d body=%s", promoteDecisionResp.Code, promoteDecisionResp.Body.String())
 	}
 	assertHKIPOTestGeneRole(t, gormDB, returnChallenger.ID, hkipoModelTypeReturn, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, subscriptionChallenger.ID, hkipoModelTypeSubscription, store.GeneRoleChampion)
 	assertHKIPOTestGeneRole(t, gormDB, allocationChampion.ID, hkipoModelTypeAllocation, store.GeneRoleChampion)
 	assertHKIPOTestGeneRole(t, gormDB, decisionChallenger.ID, hkipoModelTypeDecision, store.GeneRoleChampion)
 	assertHKIPOTestGeneRole(t, gormDB, decisionChampion.ID, hkipoModelTypeDecision, store.GeneRoleRetired)
 }
 
-func TestHKIPOModelComponentsSplitLegacyGenesIntoThreeTypes(t *testing.T) {
+func TestHKIPOModelComponentsSplitLegacyGenesIntoComponentTypes(t *testing.T) {
 	router, gormDB := newHKIPOResearchTestRouterWithDB(t)
 	legacyParams := hkipo.DefaultParams()
 	legacyParams.Config.MinExpectedNetPct = 0.091
@@ -333,7 +356,7 @@ func TestHKIPOModelComponentsSplitLegacyGenesIntoThreeTypes(t *testing.T) {
 	if payload.Bundle.Decision.DisplayID != "D19-A21R22" {
 		t.Fatalf("expected decision display id to include source bundle, got %+v", payload.Bundle.Decision)
 	}
-	if payload.Bundle.AllocationModelID == "baseline" || payload.Bundle.ReturnModelID == "baseline" || payload.Bundle.DecisionModelID == "baseline" {
+	if payload.Bundle.AllocationModelID == "baseline" || payload.Bundle.SubscriptionModelID == "baseline" || payload.Bundle.ReturnModelID == "baseline" || payload.Bundle.DecisionModelID == "baseline" {
 		t.Fatalf("expected split legacy champions in bundle, got %+v", payload.Bundle)
 	}
 	assertHKIPOTestGeneRole(t, gormDB, 19, hkipoModelTypeDecision, store.GeneRoleChampion)
@@ -463,6 +486,11 @@ func TestHKIPOResolveModelBundleComposesThreeChampions(t *testing.T) {
 	allocationParams.Config.AllocationModelVersion = "HKIPO_ALLOCATION_MAE_V1"
 	allocationParams.Config.AllocationProductionModel = hkipo.AllocationEvaluationModelResidualSurface
 	allocationParams.Config.AllocationPrimaryMetric = "mae"
+	subscriptionParams := hkipo.DefaultParams()
+	subscriptionParams.Config.SubscriptionModelVersion = hkipo.SubscriptionModelVersionV1
+	subscriptionParams.Config.SubscriptionFeatureNames = []string{"intercept"}
+	subscriptionParams.Config.SubscriptionCoefficients = []float64{0.71}
+	subscriptionParams.Config.SubscriptionDefaultMultiple = 123
 	returnParams := hkipo.DefaultParams()
 	returnParams.Config.ReturnScalePct = 0.77
 	returnParams.Config.ReturnIntercept = 0.12
@@ -471,6 +499,7 @@ func TestHKIPOResolveModelBundleComposesThreeChampions(t *testing.T) {
 	decisionParams.Config.MaxLossProbability = 0.88
 	decisionParams.Config.MaxCashPctPerIPO = 0.11
 	seedHKIPOTestGene(t, gormDB, 7, hkipoModelTypeAllocation, store.GeneRoleChampion, allocationParams)
+	seedHKIPOTestGene(t, gormDB, 8, hkipoModelTypeSubscription, store.GeneRoleChampion, subscriptionParams)
 	seedHKIPOTestGene(t, gormDB, 20, hkipoModelTypeReturn, store.GeneRoleChampion, returnParams)
 	seedHKIPOTestGene(t, gormDB, 19, hkipoModelTypeDecision, store.GeneRoleChampion, decisionParams)
 
@@ -482,7 +511,7 @@ func TestHKIPOResolveModelBundleComposesThreeChampions(t *testing.T) {
 	if err := json.Unmarshal(bundleResp.Body.Bytes(), &bundle); err != nil {
 		t.Fatalf("decode bundle response: %v", err)
 	}
-	if bundle.AllocationModelID != "gene:7" || bundle.ReturnModelID != "gene:20" || bundle.DecisionModelID != "gene:19" {
+	if bundle.AllocationModelID != "gene:7" || bundle.SubscriptionModelID != "gene:8" || bundle.ReturnModelID != "gene:20" || bundle.DecisionModelID != "gene:19" {
 		t.Fatalf("unexpected bundle ids %+v", bundle)
 	}
 	config := bundle.ParamPack.Config
@@ -491,6 +520,9 @@ func TestHKIPOResolveModelBundleComposesThreeChampions(t *testing.T) {
 	}
 	if config.AllocationModelVersion != "HKIPO_ALLOCATION_MAE_V1" || config.AllocationProductionModel != hkipo.AllocationEvaluationModelResidualSurface || config.AllocationPrimaryMetric != "mae" {
 		t.Fatalf("expected allocation model fields in bundle, got %+v", config)
+	}
+	if config.SubscriptionModelVersion != hkipo.SubscriptionModelVersionV1 || config.SubscriptionDefaultMultiple != 123 || len(config.SubscriptionCoefficients) != 1 {
+		t.Fatalf("expected subscription model fields in bundle, got %+v", config)
 	}
 	if config.ReturnScalePct != 0.77 || config.ReturnIntercept != 0.12 {
 		t.Fatalf("expected return fields in bundle, got %+v", config)
@@ -624,12 +656,28 @@ func TestHKIPOResearchHandlerLiveComparison(t *testing.T) {
 		ListingMS:  testMS(2030, time.June, 8),
 		Candidate:  secondBatchCandidate,
 	})
+	listedCandidate := attractiveResearchCandidate("06666")
+	listedCandidate.Stage = hkipo.StagePostAllocation
+	liveEvents = append(liveEvents, hkipoEventPayload{
+		DecisionMS:          testMS(2030, time.May, 28),
+		ListingMS:           testMS(2030, time.June, 8),
+		Candidate:           listedCandidate,
+		ActualExitReturnPct: 0.16,
+	})
+	completedBatchCandidate := attractiveResearchCandidate("05555")
+	completedBatchCandidate.Stage = hkipo.StagePostAllocation
+	liveEvents = append(liveEvents, hkipoEventPayload{
+		DecisionMS:          testMS(2030, time.May, 15),
+		ListingMS:           testMS(2030, time.May, 30),
+		Candidate:           completedBatchCandidate,
+		ActualExitReturnPct: 0.09,
+	})
 	upsertLiveResp := performJSON(router, http.MethodPost, "/events", upsertHKIPOEventsRequest{Events: liveEvents})
 	if upsertLiveResp.Code != http.StatusCreated {
 		t.Fatalf("expected status 201, got %d body=%s", upsertLiveResp.Code, upsertLiveResp.Body.String())
 	}
 
-	comparisonResp := performJSON(router, http.MethodGet, "/live-comparison?starting_cash_hkd=1000000&financing_leverage=10", nil)
+	comparisonResp := performJSON(router, http.MethodGet, "/live-comparison?starting_cash_hkd=1000000&financing_leverage=10&limit=3", nil)
 	if comparisonResp.Code != http.StatusOK {
 		t.Fatalf("expected status 200, got %d body=%s", comparisonResp.Code, comparisonResp.Body.String())
 	}
@@ -637,17 +685,26 @@ func TestHKIPOResearchHandlerLiveComparison(t *testing.T) {
 	if err := json.Unmarshal(comparisonResp.Body.Bytes(), &comparison); err != nil {
 		t.Fatalf("decode live comparison response: %v", err)
 	}
-	if len(comparison.Candidates) != 4 {
-		t.Fatalf("expected 4 live candidates, got %+v", comparison.Candidates)
+	if len(comparison.Candidates) != 6 {
+		t.Fatalf("expected 6 live candidates, got %+v", comparison.Candidates)
 	}
-	if len(comparison.Batches) != 2 {
-		t.Fatalf("expected 2 live batches, got %+v", comparison.Batches)
+	if len(comparison.Batches) != 3 {
+		t.Fatalf("expected 3 live batches, got %+v", comparison.Batches)
 	}
-	if len(comparison.Batches[0].Candidates) != 3 || len(comparison.Batches[1].Candidates) != 1 {
-		t.Fatalf("expected 3+1 live batch split, got %+v", comparison.Batches)
+	if comparison.Batches[0].DecisionMS != testMS(2030, time.May, 28) || comparison.Batches[1].DecisionMS != testMS(2030, time.May, 20) || comparison.Batches[2].DecisionMS != testMS(2030, time.May, 15) {
+		t.Fatalf("expected newest live batches first, got %+v", comparison.Batches)
+	}
+	if len(comparison.Batches[0].Candidates) != 2 || len(comparison.Batches[1].Candidates) != 3 || len(comparison.Batches[2].Candidates) != 1 {
+		t.Fatalf("expected 2+3+1 live batch split, got %+v", comparison.Batches)
+	}
+	if comparison.Batches[2].Candidates[0].StockCode != "05555" {
+		t.Fatalf("expected completed historical batch to stay available, got %+v", comparison.Batches[2])
+	}
+	if comparison.Batches[2].Candidates[0].ActualDay1ReturnPct != 0.09 {
+		t.Fatalf("expected completed historical batch to expose actual return, got %+v", comparison.Batches[2].Candidates[0])
 	}
 	if len(comparison.Plans) < 5 {
-		t.Fatalf("expected first batch baseline equal, three all-in baselines, and champion model, got %+v", comparison.Plans)
+		t.Fatalf("expected first batch baseline equal, two all-in baselines, and champion model, got %+v", comparison.Plans)
 	}
 	planByID := make(map[string]hkipoLiveComparisonPlanView, len(comparison.Plans))
 	for _, plan := range comparison.Plans {
@@ -657,14 +714,14 @@ func TestHKIPOResearchHandlerLiveComparison(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected baseline_equal plan, got %+v", comparison.Plans)
 	}
-	if equalPlan.Summary.SubscribeCount != 3 {
+	if equalPlan.Summary.SubscribeCount != 2 {
 		t.Fatalf("expected equal baseline to subscribe all candidates, got %+v", equalPlan.Summary)
 	}
-	if planByID["baseline_all_in_02723"].Summary.SubscribeCount != 1 {
-		t.Fatalf("expected 02723 all-in baseline, got %+v", planByID["baseline_all_in_02723"])
+	if planByID["baseline_all_in_03388"].Summary.SubscribeCount != 1 {
+		t.Fatalf("expected 03388 all-in baseline, got %+v", planByID["baseline_all_in_03388"])
 	}
 	modelPlan, hasModel := planByID["gene:19"]
-	if !hasModel || len(modelPlan.Legs) != 3 {
+	if !hasModel || len(modelPlan.Legs) != 2 {
 		t.Fatalf("expected champion model #19 comparison plan, got %+v", comparison.Plans)
 	}
 	if modelPlan.Role != store.GeneRoleChampion || !modelPlan.IsChampion {

@@ -17,6 +17,10 @@ export type HKIPOCandidateSnapshot = {
   public_offer_pct?: number
   cornerstone_pct?: number
   old_share_pct?: number
+  a_share_listed?: boolean
+  a_share_code?: string
+  a_share_price_cny?: number
+  h_a_premium_pct?: number
   price_to_sales?: number
   price_to_earnings?: number
   revenue_growth?: number
@@ -46,6 +50,7 @@ export type HKIPOCandidateSnapshot = {
   recent_ipo_momentum?: number
   recent_ipo_return_volatility?: number
   recent_ipo_count_30d?: number
+  recent_public_demand_pool_hkd?: number
   margin_subscription_multiple?: number
   public_subscription_multiple?: number
   international_subscription_multiple?: number
@@ -81,6 +86,7 @@ export type HKIPOBacktestRequest = {
   to_ms?: number
   model_id?: string
   allocation_model_id?: string
+  subscription_model_id?: string
   return_model_id?: string
   decision_model_id?: string
   financing_leverage?: number
@@ -101,6 +107,7 @@ export type HKIPOModelConfig = {
   fixed_application_fee_hkd: number
   tail_risk_penalty: number
   liquidity_penalty_pct: number
+  disable_ladder_evaluations?: boolean
   default_days_locked: number
   return_scale_pct: number
   return_intercept: number
@@ -109,6 +116,20 @@ export type HKIPOModelConfig = {
   return_residual_p05?: number
   return_residual_p50?: number
   return_residual_p95?: number
+  subscription_model_version?: string
+  subscription_target_kind?: string
+  subscription_feature_names?: string[]
+  subscription_coefficients?: number[]
+  subscription_default_public_multiple?: number
+  subscription_baseline_quantile?: number
+  subscription_demand_target_scale_hkd?: number
+  subscription_training_weighting?: string
+  subscription_prediction_floor?: number
+  subscription_prediction_ceiling?: number
+  subscription_prediction_shrinkage?: number
+  subscription_equilibrium_strength?: number
+  subscription_equilibrium_min_damp?: number
+  subscription_equilibrium_target_ev?: number
   allocation_model_version?: string
   allocation_production_model?: string
   allocation_primary_metric?: string
@@ -158,6 +179,30 @@ export type HKIPOCalibrationReport = {
   allocation_rule_fallback_count?: number
   allocation_production_model?: string
   allocation_evaluated_rows?: number
+  subscription_rmse?: number
+  subscription_mae?: number
+  subscription_mape?: number
+  subscription_clipped_mape_20?: number
+  subscription_log_mae?: number
+  subscription_log_rmse?: number
+  subscription_fold_mae?: number
+  subscription_baseline_mae?: number
+  subscription_baseline_mape?: number
+  subscription_baseline_clipped_mape_20?: number
+  subscription_baseline_log_mae?: number
+  subscription_median_multiple?: number
+  subscription_baseline_multiple?: number
+  subscription_evaluated_rows?: number
+  subscription_target_kind?: string
+  subscription_baseline_quantile?: number
+  subscription_demand_target_scale_hkd?: number
+  subscription_training_weighting?: string
+  subscription_recent_weight?: number
+  subscription_recent_half_life_days?: number
+  subscription_prediction_shrinkage?: number
+  subscription_equilibrium_strength?: number
+  subscription_equilibrium_min_damp?: number
+  subscription_equilibrium_target_ev?: number
 }
 
 export type HKIPOCalibrationResponse = {
@@ -184,13 +229,15 @@ export type HKIPOModel = {
   report?: HKIPOCalibrationReport
 }
 
-export type HKIPOModelType = 'allocation' | 'return' | 'decision'
+export type HKIPOModelType = 'allocation' | 'subscription' | 'return' | 'decision'
 
 export type HKIPOModelBundle = {
   allocation_model_id: string
+  subscription_model_id: string
   return_model_id: string
   decision_model_id: string
   allocation: HKIPOModel
+  subscription: HKIPOModel
   return: HKIPOModel
   decision: HKIPOModel
   param_pack: {
@@ -229,6 +276,8 @@ export type HKIPOBacktestMetrics = {
   final_cash_hkd: number
   net_profit_hkd: number
   roi: number
+  annualized_return?: number
+  annualized_return_pct?: number
   max_drawdown: number
   equity_curve: number[]
   decision_count: number
@@ -259,6 +308,10 @@ export type HKIPOPrediction = {
   offer_to_market_cap_pct?: number
   public_offer_pct?: number
   cornerstone_pct?: number
+  a_share_listed?: boolean
+  a_share_code?: string
+  a_share_price_cny?: number
+  h_a_premium_pct?: number
   revenue_growth?: number
   gross_margin?: number
   net_margin?: number
@@ -289,6 +342,7 @@ export type HKIPOPrediction = {
   recent_ipo_momentum?: number
   recent_ipo_return_volatility?: number
   recent_ipo_count_30d?: number
+  recent_public_demand_pool_hkd?: number
   grey_market_return?: number
   financing_apr?: number
   fee_pct?: number
@@ -307,6 +361,7 @@ export type HKIPOPrediction = {
   return_alpha_components?: string
   return_break_risk_score?: number
   return_tail_upside_score?: number
+  return_ha_premium_cap?: number
   predicted_return_p05?: number
   predicted_return_p50?: number
   predicted_return_p95?: number
@@ -357,6 +412,10 @@ export type HKIPOLiveCandidate = {
   offer_to_market_cap_pct?: number
   public_offer_pct?: number
   cornerstone_pct?: number
+  a_share_listed?: boolean
+  a_share_code?: string
+  a_share_price_cny?: number
+  h_a_premium_pct?: number
   revenue_growth?: number
   gross_margin?: number
   net_margin?: number
@@ -475,6 +534,7 @@ export type HKIPOLivePlanLeg = {
   return_alpha_components?: string
   return_break_risk_score?: number
   return_tail_upside_score?: number
+  return_ha_premium_cap?: number
   predicted_return_p05?: number
   predicted_return_p50?: number
   predicted_return_p95?: number
@@ -535,6 +595,7 @@ export type HKIPOLiveComparisonPlan = {
   kind: string
   model_id?: string
   allocation_model_id?: string
+  subscription_model_id?: string
   return_model_id?: string
   decision_model_id?: string
   model_bundle?: HKIPOModelBundle
@@ -610,7 +671,7 @@ export function promoteHKIPOModelComponent(id: string) {
   })
 }
 
-export function getHKIPOModelBundle(params: { allocation_model_id?: string; return_model_id?: string; decision_model_id?: string; model_id?: string } = {}) {
+export function getHKIPOModelBundle(params: { allocation_model_id?: string; subscription_model_id?: string; return_model_id?: string; decision_model_id?: string; model_id?: string } = {}) {
   const query = new URLSearchParams()
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== '') {
@@ -634,7 +695,7 @@ export function runHKIPOBacktest(request: HKIPOBacktestRequest) {
   })
 }
 
-export function calibrateHKIPOModel(request: { from_ms?: number; to_ms?: number; ridge_lambda?: number; test_ratio?: number } = {}) {
+export function calibrateHKIPOModel(request: { from_ms?: number; to_ms?: number; ridge_lambda?: number; test_ratio?: number; model_type?: HKIPOModelType; subscription_target_kind?: string; subscription_recent_weight?: number; subscription_recent_half_life_days?: number; subscription_prediction_shrinkage?: number; subscription_baseline_quantile?: number; subscription_demand_target_scale_hkd?: number; subscription_training_weighting?: string; subscription_equilibrium_strength?: number; subscription_equilibrium_min_damp?: number; subscription_equilibrium_target_ev?: number } = {}) {
   return apiFetch<HKIPOCalibrationResponse>('/api/v1/research/hkipo/calibrate', {
     method: 'POST',
     body: JSON.stringify(request),
@@ -656,7 +717,7 @@ export function getHKIPODatasetSummary(params: { from_ms?: number; to_ms?: numbe
   return apiFetch<HKIPODatasetSummary>(`/api/v1/research/hkipo/summary${suffix}`)
 }
 
-export function getHKIPOLiveComparison(params: { starting_cash_hkd?: number; financing_leverage?: number; limit?: number; public_subscription_multiples?: Record<string, number>; allocation_model_id?: string; return_model_id?: string; decision_model_id?: string } = {}) {
+export function getHKIPOLiveComparison(params: { starting_cash_hkd?: number; financing_leverage?: number; limit?: number; public_subscription_multiples?: Record<string, number>; allocation_model_id?: string; subscription_model_id?: string; return_model_id?: string; decision_model_id?: string } = {}) {
   const query = new URLSearchParams()
   const { public_subscription_multiples, ...scalarParams } = params
   Object.entries(scalarParams).forEach(([key, value]) => {
@@ -683,7 +744,7 @@ function serializeStockFloatOverrides(overrides?: Record<string, number>) {
     .join(',')
 }
 
-export function getHKIPOPredictions(params: { from_ms?: number; to_ms?: number; stock_code?: string; limit?: number; model_id?: string; allocation_model_id?: string; return_model_id?: string; decision_model_id?: string; financing_leverage?: number } = {}) {
+export function getHKIPOPredictions(params: { from_ms?: number; to_ms?: number; stock_code?: string; limit?: number; model_id?: string; allocation_model_id?: string; subscription_model_id?: string; return_model_id?: string; decision_model_id?: string; financing_leverage?: number } = {}) {
   const query = new URLSearchParams()
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== '') {
@@ -702,7 +763,7 @@ export function formatHKIPOModelDisplayID(modelType: HKIPOModelType | undefined,
     return 'baseline'
   }
   const normalized = stripGenePrefix(id)
-  if (/^[ARD]\d+$/i.test(normalized)) {
+  if (/^[ASRD]\d+$/i.test(normalized)) {
     return normalized.toUpperCase()
   }
   if (!/^\d+$/.test(normalized)) {
@@ -720,6 +781,8 @@ function modelTypeToDisplayPrefix(modelType: HKIPOModelType | undefined) {
   switch (modelType) {
   case 'allocation':
     return 'A'
+  case 'subscription':
+    return 'S'
   case 'return':
     return 'R'
   case 'decision':
@@ -747,24 +810,27 @@ function buildLegacyModelComponents(models: HKIPOModel[]): { components: HKIPOMo
       })),
   ])
   const allocation = selectLegacyBundleModel(components, 'allocation')
+  const subscription = selectLegacyBundleModel(components, 'subscription')
   const returnModel = selectLegacyBundleModel(components, 'return')
   const decision = selectLegacyBundleModel(components, 'decision')
   return {
     components,
     bundle: {
       allocation_model_id: allocation.id,
+      subscription_model_id: subscription.id,
       return_model_id: returnModel.id,
       decision_model_id: decision.id,
       allocation,
+      subscription,
       return: returnModel,
       decision,
-      components: [allocation, returnModel, decision],
+      components: [allocation, subscription, returnModel, decision],
       param_pack: { config: {} as HKIPOModelConfig },
     },
   }
 }
 
-const modelTypes: HKIPOModelType[] = ['allocation', 'return', 'decision']
+const modelTypes: HKIPOModelType[] = ['allocation', 'subscription', 'return', 'decision']
 
 function normalizeLegacyModel(model: HKIPOModel): HKIPOModel {
   return {

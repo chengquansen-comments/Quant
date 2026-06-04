@@ -50,6 +50,10 @@ type CandidateSnapshot struct {
 	PublicOfferPct      float64 `json:"public_offer_pct,omitempty"`
 	CornerstonePct      float64 `json:"cornerstone_pct,omitempty"`
 	OldSharePct         float64 `json:"old_share_pct,omitempty"`
+	AShareListed        bool    `json:"a_share_listed,omitempty"`
+	AShareCode          string  `json:"a_share_code,omitempty"`
+	ASharePriceCNY      float64 `json:"a_share_price_cny,omitempty"`
+	HAPremiumPct        float64 `json:"h_a_premium_pct,omitempty"`
 
 	PriceToSales            float64 `json:"price_to_sales,omitempty"`
 	PriceToEarnings         float64 `json:"price_to_earnings,omitempty"`
@@ -77,12 +81,23 @@ type CandidateSnapshot struct {
 	Sector20DLogReturn  float64 `json:"sector_20d_log_return,omitempty"`
 	MarketVolatility21D float64 `json:"market_volatility_21d,omitempty"`
 
-	RecentIPOAvgReturn        float64 `json:"recent_ipo_avg_return,omitempty"`
-	RecentIPOWinRate          float64 `json:"recent_ipo_win_rate,omitempty"`
-	RecentIPOBreakRate        float64 `json:"recent_ipo_break_rate,omitempty"`
-	RecentIPOMomentum         float64 `json:"recent_ipo_momentum,omitempty"`
-	RecentIPOReturnVolatility float64 `json:"recent_ipo_return_volatility,omitempty"`
-	RecentIPOCount30D         float64 `json:"recent_ipo_count_30d,omitempty"`
+	RecentIPOAvgReturn               float64 `json:"recent_ipo_avg_return,omitempty"`
+	RecentIPOWinRate                 float64 `json:"recent_ipo_win_rate,omitempty"`
+	RecentIPOBreakRate               float64 `json:"recent_ipo_break_rate,omitempty"`
+	RecentIPOMomentum                float64 `json:"recent_ipo_momentum,omitempty"`
+	RecentIPOReturnVolatility        float64 `json:"recent_ipo_return_volatility,omitempty"`
+	RecentIPOCount30D                float64 `json:"recent_ipo_count_30d,omitempty"`
+	RecentPublicSubscriptionMedian   float64 `json:"recent_public_subscription_median,omitempty"`
+	RecentPublicSubscriptionP75      float64 `json:"recent_public_subscription_p75,omitempty"`
+	RecentPublicSubscriptionMax      float64 `json:"recent_public_subscription_max,omitempty"`
+	RecentPublicSubscriptionHotRate  float64 `json:"recent_public_subscription_hot_rate,omitempty"`
+	RecentPublicSubscriptionMomentum float64 `json:"recent_public_subscription_momentum,omitempty"`
+	RecentPublicSubscriptionCount    float64 `json:"recent_public_subscription_count,omitempty"`
+	RecentPublicDemandMedianHKD      float64 `json:"recent_public_demand_median_hkd,omitempty"`
+	RecentPublicDemandP75HKD         float64 `json:"recent_public_demand_p75_hkd,omitempty"`
+	RecentPublicDemandMaxHKD         float64 `json:"recent_public_demand_max_hkd,omitempty"`
+	RecentPublicDemandPoolHKD        float64 `json:"recent_public_demand_pool_hkd,omitempty"`
+	RecentPublicDemandCount          float64 `json:"recent_public_demand_count,omitempty"`
 
 	MarginSubscriptionMultiple        float64 `json:"margin_subscription_multiple,omitempty"`
 	PublicSubscriptionMultiple        float64 `json:"public_subscription_multiple,omitempty"`
