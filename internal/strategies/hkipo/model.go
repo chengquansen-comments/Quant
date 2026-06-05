@@ -90,6 +90,8 @@ type optimizerOption struct {
 }
 
 const optimizerCashUnitHKD = 1000.0
+const defaultAListedReturnCap = 0.16
+const defaultHShareIssuerReturnCap = 0.22
 
 type optimizerState struct {
 	ExpectedNetHKD float64
@@ -1005,6 +1007,7 @@ func scoreCandidateExecutionAmount(candidate CandidateSnapshot, applicationAmoun
 	tailRiskCostHKD := applicationAmount * config.TailRiskPenalty * lossProbability * math.Max(0, -expectedReturnPct)
 	expectedNetHKD := expectedGrossHKD - financingCostHKD - allocationCostHKD - fixedFeeHKD - tailRiskCostHKD
 	predictedReturnP05, predictedReturnP50, predictedReturnP95 := predictedReturnBands(expectedReturnPct, config)
+	predictedReturnP05, predictedReturnP50, predictedReturnP95 = applyHAPremiumReturnBandConstraint(candidate, predictedReturnP05, predictedReturnP50, predictedReturnP95)
 	expectedNetProfitP05 := scenarioNetProfitHKD(applicationAmount, allocationRate, predictedReturnP05, fixedFeeHKD, allocationCostHKD, tailRiskCostHKD)
 	expectedNetProfitP50 := scenarioNetProfitHKD(applicationAmount, allocationRate, predictedReturnP50, fixedFeeHKD, allocationCostHKD, tailRiskCostHKD)
 	expectedNetProfitP95 := scenarioNetProfitHKD(applicationAmount, allocationRate, predictedReturnP95, fixedFeeHKD, allocationCostHKD, tailRiskCostHKD)
@@ -1361,18 +1364,46 @@ func applyHAPremiumReturnConstraint(candidate CandidateSnapshot, prediction floa
 	return quant.ClipFloat64(capValue, -1.5, 2.5)
 }
 
+func applyHAPremiumReturnBandConstraint(candidate CandidateSnapshot, p05, p50, p95 float64) (float64, float64, float64) {
+	capValue, ok := haPremiumPositiveReturnCap(candidate)
+	if !ok {
+		return p05, p50, p95
+	}
+	if p50 > capValue {
+		p50 = capValue
+	}
+	if p95 > capValue {
+		p95 = capValue
+	}
+	if p05 > p50 {
+		p05 = p50
+	}
+	return p05, p50, p95
+}
+
 func haPremiumPositiveReturnCap(candidate CandidateSnapshot) (float64, bool) {
-	if !candidate.AShareListed && candidate.HAPremiumPct == 0 {
-		return 0, false
+	if candidate.HAPremiumPct != 0 {
+		premium := quant.ClipFloat64(candidate.HAPremiumPct, -0.80, 1.50)
+		capValue := 0.35
+		if premium > 0 {
+			capValue -= premium * 0.80
+		} else if premium < 0 {
+			capValue += math.Min(-premium*0.20, 0.15)
+		}
+		return quant.ClipFloat64(capValue, 0.04, 0.55), true
 	}
-	premium := quant.ClipFloat64(candidate.HAPremiumPct, -0.80, 1.50)
-	capValue := 0.35
-	if premium > 0 {
-		capValue -= premium * 0.80
-	} else if premium < 0 {
-		capValue += math.Min(-premium*0.20, 0.15)
+	if candidate.AShareListed {
+		return defaultAListedReturnCap, true
 	}
-	return quant.ClipFloat64(capValue, 0.04, 0.55), true
+	if looksLikeHShareIssuer(candidate) {
+		return defaultHShareIssuerReturnCap, true
+	}
+	return 0, false
+}
+
+func looksLikeHShareIssuer(candidate CandidateSnapshot) bool {
+	name := strings.ToLower(strings.TrimSpace(candidate.Name))
+	return strings.Contains(name, "- h shares") || strings.HasSuffix(name, " h shares")
 }
 
 func haPremiumCapMetadata(candidate CandidateSnapshot) any {

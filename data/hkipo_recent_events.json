@@ -13398,6 +13398,7 @@
         "stock_code": "01081",
         "name": "Dajin Heavy Industry Co., Ltd. - H Shares",
         "stage": "pre_subscription",
+        "a_share_listed": true,
         "offer_price_hkd": 66.4,
         "board_lot_size": 100,
         "days_locked": 8,
