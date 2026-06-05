@@ -448,10 +448,43 @@ func TestHAPremiumConstrainsAListedReturnPrediction(t *testing.T) {
 
 	candidate.AShareListed = true
 	candidate.AShareCode = "688618"
+	aListedNoPremium := PredictReturnFromCandidateFeatures(candidate, params)
+	if aListedNoPremium.ExpectedReturnPct > defaultAListedReturnCap+0.0000001 {
+		t.Fatalf("expected A-listed no-premium cap near %.0f%%, got %.4f", defaultAListedReturnCap*100, aListedNoPremium.ExpectedReturnPct)
+	}
+
 	candidate.HAPremiumPct = 0.30
 	constrained := PredictReturnFromCandidateFeatures(candidate, params)
 	if constrained.ExpectedReturnPct > 0.1100001 {
 		t.Fatalf("expected H/A premium cap near 11%%, got %.4f", constrained.ExpectedReturnPct)
+	}
+	breakdown := scoreCandidateAtApplicationAmount(candidate, boardLotAmount(candidate), clampConfig(params.Config))
+	if breakdown.PredictedReturnP95 > 0.1100001 {
+		t.Fatalf("expected H/A premium cap to constrain P95 near 11%%, got %.4f", breakdown.PredictedReturnP95)
+	}
+}
+
+func TestHShareIssuerNameGetsFallbackReturnCap(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
+	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
+	params.Config.ReturnCoefficients[0] = 0.60
+	candidate := CandidateSnapshot{
+		StockCode:     "01081",
+		Name:          "Dajin Heavy Industry Co., Ltd. - H Shares",
+		OfferPriceHKD: 66.4,
+		BoardLotSize:  100,
+		DaysLocked:    8,
+	}
+
+	constrained := PredictReturnFromCandidateFeatures(candidate, params)
+	if constrained.ExpectedReturnPct > defaultHShareIssuerReturnCap+0.0000001 {
+		t.Fatalf("expected H-share issuer fallback cap near %.0f%%, got %.4f", defaultHShareIssuerReturnCap*100, constrained.ExpectedReturnPct)
+	}
+	breakdown := scoreCandidateAtApplicationAmount(candidate, boardLotAmount(candidate), clampConfig(params.Config))
+	if breakdown.PredictedReturnP95 > defaultHShareIssuerReturnCap+0.0000001 {
+		t.Fatalf("expected H-share issuer fallback cap to constrain P95 near %.0f%%, got %.4f", defaultHShareIssuerReturnCap*100, breakdown.PredictedReturnP95)
 	}
 }
 
