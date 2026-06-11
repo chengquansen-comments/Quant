@@ -17,7 +17,6 @@ export function InstanceCreatePage() {
   const [capitalQuota, setCapitalQuota] = useState(1000)
   const [monthlyInject, setMonthlyInject] = useState(200)
   const [coldSealedBTC, setColdSealedBTC] = useState(0)
-  const [riskPreference, setRiskPreference] = useState(35)
 
   const templatesQuery = useQuery({
     queryKey: ['strategies'],
@@ -61,12 +60,12 @@ export function InstanceCreatePage() {
               return (
                 <button
                   key={template.id}
-                  className={`rounded-3xl border p-5 text-left transition ${active ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}
+                  className={`rounded-lg border p-5 text-left transition ${active ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}
                   onClick={() => setSelectedTemplateID(template.id)}
                   type="button"
                 >
                   <div className="text-lg font-semibold text-slate-100">{catalog?.title ?? template.name}</div>
-                  <div className="mt-2 text-sm leading-6 text-slate-400">{catalog?.description}</div>
+                  <div className="mt-2 text-sm leading-6 text-slate-400">{template.manifest?.description ?? catalog?.description}</div>
                 </button>
               )
             })}
@@ -109,18 +108,6 @@ export function InstanceCreatePage() {
             <Field label="初始资金配额 (USDT)" type="number" value={String(capitalQuota)} onChange={(value) => setCapitalQuota(Number(value))} />
             <Field label="月度注资金额 (USDT)" type="number" value={String(monthlyInject)} onChange={(value) => setMonthlyInject(Number(value))} />
             <Field label="封存资产量 (BTC)" type="number" value={String(coldSealedBTC)} onChange={(value) => setColdSealedBTC(Number(value))} />
-            <div className="rounded-3xl border border-white/6 bg-white/[0.02] p-4">
-              <div className="text-xs uppercase tracking-[0.22em] text-slate-500">风险偏好</div>
-              <input
-                className="mt-4 w-full accent-[#2dd4bf]"
-                max={80}
-                min={10}
-                onChange={(event) => setRiskPreference(Number(event.target.value))}
-                type="range"
-                value={riskPreference}
-              />
-              <div className="mt-2 text-sm text-slate-400">最大可接受回撤：{riskPreference}%</div>
-            </div>
           </div>
 
           <div className="mt-6 flex justify-end">
@@ -162,7 +149,7 @@ function Field({
   disabled?: boolean
 }) {
   return (
-    <label className="rounded-3xl border border-white/6 bg-white/[0.02] p-4">
+    <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
       <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</div>
       <input
         className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"

@@ -1,22 +1,20 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { Card } from '../../shared/ui/Card'
 import { formatPercent } from '../../shared/lib/format'
-import { getInstances } from '../../shared/services/instances'
+import { getStrategies } from '../../shared/services/strategies'
 import { createEvolutionTask, getChampion, getEvolutionTasks, getGenomes, promoteGenome } from '../../shared/services/evolution'
+import { getCatalogItem } from './strategyCatalog'
 
 export function EvolutionPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
   const queryClient = useQueryClient()
   const [tab, setTab] = useState<'optimize' | 'library'>('optimize')
   const [popSize, setPopSize] = useState(300)
   const [maxGenerations, setMaxGenerations] = useState(25)
   const [spawnMode, setSpawnMode] = useState('inherit')
 
-  const selectedInstanceID = Number(searchParams.get('instance') ?? 0)
-  const instancesQuery = useQuery({ queryKey: ['instances'], queryFn: getInstances })
+  const strategiesQuery = useQuery({ queryKey: ['strategies'], queryFn: getStrategies })
   const tasksQuery = useQuery({
     queryKey: ['evolution-tasks'],
     queryFn: getEvolutionTasks,
@@ -41,8 +39,11 @@ export function EvolutionPage() {
     },
   })
 
-  const evolvableInstances = instancesQuery.data ?? []
-  const selectedInstance = evolvableInstances.find((instance) => instance.id === selectedInstanceID) ?? evolvableInstances[0]
+  const currentTemplate =
+    strategiesQuery.data?.find((template) => template.strategy_id === (championQuery.data?.strategy_id ?? 'sigbalance-btc-spot')) ??
+    strategiesQuery.data?.find((template) => template.strategy_id === 'sigbalance-btc-spot') ??
+    null
+  const catalog = getCatalogItem(currentTemplate?.strategy_id)
 
   const championScores = useMemo(
     () => championQuery.data?.window_scores?.reduce<Record<string, number>>((acc, item) => {
@@ -60,17 +61,11 @@ export function EvolutionPage() {
             <h1 className="text-2xl font-semibold text-slate-100">进化实验室</h1>
             <p className="mt-2 text-sm text-slate-500">启动参数优化、观察任务进度，并管理历史候选参数。</p>
           </div>
-          <select
-            className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-sm text-slate-100"
-            onChange={(event) => setSearchParams({ instance: event.target.value })}
-            value={selectedInstance?.id ?? ''}
-          >
-            {evolvableInstances.map((instance) => (
-              <option key={instance.id} value={instance.id}>
-                {instance.name}
-              </option>
-            ))}
-          </select>
+          <div className="rounded-lg border border-white/8 bg-white/[0.03] px-4 py-3 text-right">
+            <div className="text-xs uppercase tracking-[0.18em] text-slate-500">策略模板</div>
+            <div className="mt-1 text-sm font-medium text-slate-100">{catalog?.title ?? currentTemplate?.name ?? 'SigBalance BTC Spot'}</div>
+            <div className="mt-1 text-xs text-slate-500">v{currentTemplate?.version ?? '0.1.0'} · {currentTemplate?.strategy_id ?? 'sigbalance-btc-spot'}</div>
+          </div>
         </div>
       </Card>
 
@@ -95,7 +90,7 @@ export function EvolutionPage() {
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 <Field label="种群大小" type="number" value={String(popSize)} onChange={(value) => setPopSize(Number(value))} />
                 <Field label="最大代数" type="number" value={String(maxGenerations)} onChange={(value) => setMaxGenerations(Number(value))} />
-                <label className="rounded-3xl border border-white/6 bg-white/[0.02] p-4">
+                <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
                   <div className="text-xs uppercase tracking-[0.22em] text-slate-500">继承方式</div>
                   <select
                     className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"
@@ -165,7 +160,7 @@ export function EvolutionPage() {
             {(genomesQuery.data?.genomes ?? []).map((genome) => (
               <div
                 key={genome.id}
-                className={`rounded-3xl border p-4 ${genome.role === 'champion' ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}
+                className={`rounded-lg border p-4 ${genome.role === 'champion' ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}
               >
                 <div className="grid gap-4 md:grid-cols-[1.4fr_1fr_1fr_1fr_auto] md:items-center">
                   <div>
@@ -209,7 +204,7 @@ function Field({
   type?: string
 }) {
   return (
-    <label className="rounded-3xl border border-white/6 bg-white/[0.02] p-4">
+    <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
       <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</div>
       <input
         className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"

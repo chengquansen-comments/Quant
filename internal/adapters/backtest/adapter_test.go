@@ -34,6 +34,49 @@ func TestRunSigbalanceBacktestDeterministic(t *testing.T) {
 	}
 }
 
+func TestRunSigbalanceBacktestMonthlyMetrics(t *testing.T) {
+	bars := syntheticBars(420)
+	params := sigbalance.DefaultParams()
+	params.SpawnPoint.Policy.InitialCapitalUSDT = 1500
+	params.SpawnPoint.Policy.MonthlyInjectUSDT = 150
+
+	evalStartMS := bars[90].OpenTime
+	metrics, err := RunSigbalanceBacktest(context.Background(), bars, evalStartMS, params, 0.000001, 0.000001)
+	if err != nil {
+		t.Fatalf("backtest run failed: %v", err)
+	}
+
+	if metrics.MonthlyTargetROI != monthlyTargetROI {
+		t.Fatalf("expected monthly target %.2f, got %.2f", monthlyTargetROI, metrics.MonthlyTargetROI)
+	}
+	if metrics.DCABaseline.FinalEquity <= 0 {
+		t.Fatalf("expected DCA baseline to be populated, got %+v", metrics.DCABaseline)
+	}
+	if len(metrics.DCABaseline.EquityCurve) != len(metrics.EquityCurve) {
+		t.Fatalf("expected DCA curve length %d to match strategy curve length %d", len(metrics.DCABaseline.EquityCurve), len(metrics.EquityCurve))
+	}
+	if metrics.MonthCount == 0 || len(metrics.MonthlyReturns) != metrics.MonthCount {
+		t.Fatalf("expected monthly returns to be populated, count=%d len=%d", metrics.MonthCount, len(metrics.MonthlyReturns))
+	}
+	if metrics.MonthlyTargetHitRate < 0 || metrics.MonthlyTargetHitRate > 1 {
+		t.Fatalf("expected hit rate in [0,1], got %.4f", metrics.MonthlyTargetHitRate)
+	}
+	if metrics.BestMonthlyROI < metrics.WorstMonthlyROI {
+		t.Fatalf("expected best monthly ROI >= worst monthly ROI, best=%.4f worst=%.4f", metrics.BestMonthlyROI, metrics.WorstMonthlyROI)
+	}
+
+	hasInjectionMonth := false
+	for _, item := range metrics.MonthlyReturns {
+		if item.CashFlow > 0 {
+			hasInjectionMonth = true
+			break
+		}
+	}
+	if !hasInjectionMonth {
+		t.Fatalf("expected at least one monthly return to include injected cash")
+	}
+}
+
 func syntheticBars(count int) []quant.Bar {
 	start := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	bars := make([]quant.Bar, 0, count)

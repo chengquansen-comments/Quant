@@ -26,6 +26,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
 
   const response = await fetch(path, {
     ...init,
+    cache: 'no-store',
     headers,
   })
 

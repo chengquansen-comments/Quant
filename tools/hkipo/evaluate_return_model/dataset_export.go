@@ -442,6 +442,10 @@ func ridgeFeatureDescriptions() map[string]string {
 		"top_head_to_offer_size_pct":              "顶头槌金额占发行规模比例缩放特征。",
 		"cornerstone_x_public_final_pct":          "基石占比与最终公开发售比例交互项。",
 		"old_share_x_public_final_pct":            "旧股占比与最终公开发售比例交互项。",
+		"float_pressure":                          "最终公开发售盘对市值的供给压力。",
+		"scarcity_adjusted_float":                 "以公开认购热度调整后的供给压力。",
+		"old_share_pressure":                      "旧股出售占比与发行/市值比例的供给压力交互项。",
+		"quality_x_demand":                        "质量分与公开认购热度的交互项。",
 	}
 }
 

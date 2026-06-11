@@ -296,6 +296,35 @@ func TestRidgeReturnFeaturesIncludeAHSharePremiumSignals(t *testing.T) {
 	}
 }
 
+func TestRidgeReturnFeaturesIncludeProspectusDerivedInteractions(t *testing.T) {
+	candidate := CandidateSnapshot{
+		OfferSizeHKD:                 500_000_000,
+		MarketCapHKD:                 2_000_000_000,
+		EstimatedFinalPublicOfferPct: 0.50,
+		PublicSubscriptionMultiple:   99,
+		PublicOfferPct:               0.10,
+		SponsorScore:                 0.80,
+		RevenueGrowth:                0.40,
+		GrossMargin:                  0.50,
+		NetMargin:                    0.12,
+		OperatingCashFlowMargin:      0.10,
+		CornerstonePct:               0.20,
+		OldSharePct:                  0.10,
+	}
+	if got := ridgeV1ReturnFeatureByName(candidate, "float_pressure"); got <= 0 {
+		t.Fatalf("expected positive float pressure feature, got %.4f", got)
+	}
+	if got := ridgeV1ReturnFeatureByName(candidate, "scarcity_adjusted_float"); got <= 0 {
+		t.Fatalf("expected positive scarcity adjusted float feature, got %.4f", got)
+	}
+	if got := ridgeV1ReturnFeatureByName(candidate, "old_share_pressure"); got <= 0 {
+		t.Fatalf("expected positive old share pressure feature, got %.4f", got)
+	}
+	if got := ridgeV1ReturnFeatureByName(candidate, "quality_x_demand"); got == 0 {
+		t.Fatalf("expected non-zero quality demand interaction, got %.4f", got)
+	}
+}
+
 func containsString(values []string, target string) bool {
 	for _, value := range values {
 		if value == target {

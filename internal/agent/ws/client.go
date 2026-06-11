@@ -220,9 +220,10 @@ func (c *AgentClient) sendInitialDelta(writer *connWriter) error {
 	if err != nil {
 		return fmt.Errorf("load initial balances: %w", err)
 	}
-	return writer.write(protocol.MessageTypeDeltaReport, protocol.DeltaReport{
+	report := protocol.DeltaReport{
 		Balances: balances,
-	})
+	}
+	return writer.write(protocol.MessageTypeDeltaReport, report)
 }
 
 func (c *AgentClient) executeCommand(writer *connWriter, cmd protocol.TradeCommand) {

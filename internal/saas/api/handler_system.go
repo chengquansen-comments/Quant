@@ -46,6 +46,25 @@ func (h *SystemHandler) Get(c *gin.Context) {
 		return
 	}
 
+	var accountBalances []store.AccountBalance
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("user_id = ?", userID).
+		Order("asset ASC").
+		Find(&accountBalances).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load account balances: %v", err)})
+		return
+	}
+	syncedBalances := 0
+	lastBalanceSyncedAtMS := int64(0)
+	for _, balance := range accountBalances {
+		if balance.LastSyncedAtMS > 0 {
+			syncedBalances++
+			if balance.LastSyncedAtMS > lastBalanceSyncedAtMS {
+				lastBalanceSyncedAtMS = balance.LastSyncedAtMS
+			}
+		}
+	}
+
 	apiConnected := false
 	if h.agents != nil {
 		apiConnected = h.agents.IsConnected(userID)
@@ -71,17 +90,21 @@ func (h *SystemHandler) Get(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"app_role":       h.appRole,
-		"features":       featuresForRole(h.appRole),
-		"api_connected":  apiConnected,
-		"api_configured": apiConnected || syncedPortfolios > 0,
-		"engine_status":  engineStatus,
+		"app_role":                  h.appRole,
+		"features":                  featuresForRole(h.appRole),
+		"api_connected":             apiConnected,
+		"api_configured":            apiConnected || syncedPortfolios > 0 || syncedBalances > 0,
+		"engine_status":             engineStatus,
+		"account_balances":          accountBalanceViews(accountBalances),
+		"account_balance_count":     syncedBalances,
+		"last_balance_synced_at_ms": lastBalanceSyncedAtMS,
 	})
 }
 
 func featuresForRole(role saasconfig.AppRole) []string {
 	features := []string{"dashboard", "strategies", "agents", "settings"}
 	if role == saasconfig.AppRoleLab || role == saasconfig.AppRoleDev {
+		features = append(features, "evolution")
 		features = append(features, "backtesting")
 		features = append(features, "research")
 		features = append(features, "risk")

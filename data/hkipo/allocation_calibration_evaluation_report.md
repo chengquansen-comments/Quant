@@ -3,16 +3,16 @@
 ## Overview
 
 - mode: walk_forward
-- total_rows: 5149
-- evaluated_rows: 5149
+- total_rows: 5810
+- evaluated_rows: 5810
 - skipped_rows: 0
 - walk_forward_enabled: true
 - leakage_guard_enabled: true
 - grouped_by_stock_code: true
-- train_stock_count: 135
-- test_stock_count: 135
-- walk_forward_start_date: 2025-05-23
-- walk_forward_end_date: 2026-05-22
+- train_stock_count: 150
+- test_stock_count: 150
+- walk_forward_start_date: 2025-04-14
+- walk_forward_end_date: 2026-05-29
 - production_model: residual_surface_production
 - external_model_name: weighted_ladder_history
 - actual_production_model: residual_surface_production
@@ -24,72 +24,72 @@
 - production_guard_reason: production_better_than_selector_rule_and_old_weighted
 - best_model: allocation_b_curve_expert
 - best_model_by_profit_error: allocation_b_curve_expert
-- best_model_by_clipped_mape_20: allocation_exposure_router
+- best_model_by_clipped_mape_20: residual_surface_challenger
 - production_model_still_best: false
 - selector_vs_rule_improvement_pct: 0.00%
-- selector_selected_rule_only_count: 5102
+- selector_selected_rule_only_count: 5810
 - selector_selected_history_count: 0
-- selector_selected_empirical_count: 20
+- selector_selected_empirical_count: 0
 - selector_selected_v2_count: 0
-- selector_selected_v3_count: 27
-- selector_rule_only_pct: 99.09%
-- selector_history_like_pct: 0.91%
-- selector_total_rows: 5149
+- selector_selected_v3_count: 0
+- selector_rule_only_pct: 100.00%
+- selector_history_like_pct: 0.00%
+- selector_total_rows: 5810
 - selector_policy_note: selector 大量选择 rule_only 是保守生产策略结果，不代表 selector 未生效。
-- residual_vs_rule_improvement_pct: 9.76%
-- residual_vs_selector_improvement_pct: 9.76%
-- residual_surface_active_count: 5075
-- residual_surface_fallback_count: 74
-- residual_surface_active_pct: 98.56%
-- residual_surface_avg_neighbors: 1575.98
-- residual_surface_avg_effective_neighbors: 109.01
-- residual_surface_avg_shrink: 0.7255
-- residual_surface_avg_residual: 3.189340
-- residual_surface_clipped_count: 3585
+- residual_vs_rule_improvement_pct: 5.12%
+- residual_vs_selector_improvement_pct: 5.12%
+- residual_surface_active_count: 5724
+- residual_surface_fallback_count: 86
+- residual_surface_active_pct: 98.52%
+- residual_surface_avg_neighbors: 1782.44
+- residual_surface_avg_effective_neighbors: 116.04
+- residual_surface_avg_shrink: 0.7444
+- residual_surface_avg_residual: 3.320225
+- residual_surface_clipped_count: 4224
 - residual_surface_fallback_reason: residual_surface_insufficient_neighbors
 - residual_surface_promotion_candidate: true
 - residual_surface_promotion_reason: meets_walk_forward_promotion_thresholds
 - residual_surface_promotion_guard_pass: true
 - residual_surface_promotion_guard_reason: residual_surface_stable_across_segments_and_clip_diagnostics
-- residual_surface_segment_win_rate_vs_selector: 85.00%
-- residual_surface_segment_win_rate_vs_rule: 95.00%
-- residual_surface_bad_segment_count: 2
-- residual_surface_high_clip_segment_count: 5
-- residual_surface_production_active_count: 3694
-- residual_surface_production_fallback_selector_count: 1455
+- residual_surface_segment_win_rate_vs_selector: 94.44%
+- residual_surface_segment_win_rate_vs_rule: 94.44%
+- residual_surface_bad_segment_count: 0
+- residual_surface_high_clip_segment_count: 7
+- residual_surface_production_active_count: 4067
+- residual_surface_production_fallback_selector_count: 1743
 - residual_surface_production_fallback_rule_count: 0
-- residual_surface_production_active_pct: 71.74%
-- residual_surface_production_vs_selector_improvement_pct: 9.59%
-- residual_surface_production_vs_rule_improvement_pct: 9.59%
+- residual_surface_production_active_pct: 70.00%
+- residual_surface_production_vs_selector_improvement_pct: 5.01%
+- residual_surface_production_vs_rule_improvement_pct: 5.01%
 - primary_metric: amount_weighted_abs_error
 - secondary_metric: profit_error_hkd
 - primary_metric_definition: sum(abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd) / sum(application_amount_hkd)
 - profit_error_definition: abs(predicted_allocation_rate - actual_allocation_rate) * application_amount_hkd * abs(actual_day1_return_pct)
 - profit_error_hkd_alias: allocation_profit_exposure_error_hkd when day1 return is unavailable
-- profit_error_day1_return_rows: 5149
+- profit_error_day1_return_rows: 5810
 - profit_error_fallback_rows: 0
 - clipped_mape_denominator_floor: 0.00000100
 - clipped_mape_row_cap: 20.00
-- best_clipped_mape: 0.751777
-- best_amount_weighted_abs_error: 0.00904317
-- best_profit_error_hkd: 10143.46
-- best_vs_rule_improvement_pct: 18.94%
-- best_vs_prod_improvement_pct: 8.89%
+- best_clipped_mape: 0.845693
+- best_amount_weighted_abs_error: 0.01571882
+- best_profit_error_hkd: 24545.21
+- best_vs_rule_improvement_pct: 9.11%
+- best_vs_prod_improvement_pct: -1.54%
 
 ## Model Metrics
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 5149 | 0.927444 | 0.927444 | 0.927444 | 0.927444 | 16529.47 | 145430.23 | 0.01330414 | 0.02621334 | 1402547.28 | 5149 | 0 | 0.02578543 | 0.08491032 | -0.02578292 | 0.02782557 | 0.00204265 | 0 | 5149 |
-| bucket_empirical | 5149 | 2.475455 | 1.759565 | 2.199321 | 2.695181 | 36019.02 | 273949.75 | 0.02506126 | 0.02591007 | 2646798.62 | 5149 | 0 | 0.02570425 | 0.08312368 | -0.00359763 | 0.02782557 | 0.02422794 | 5014 | 135 |
-| weighted_ladder_history | 5149 | 1.668105 | 1.302325 | 1.528081 | 1.817557 | 26227.86 | 204095.33 | 0.01867089 | 0.02207641 | 1977523.95 | 5149 | 0 | 0.02166232 | 0.08129844 | -0.01089571 | 0.02782557 | 0.01692986 | 5014 | 135 |
-| selector_managed_production | 5149 | 0.924411 | 0.924411 | 0.924411 | 0.924411 | 16529.21 | 145430.13 | 0.01330413 | 0.02620232 | 1402547.28 | 5149 | 0 | 0.02577493 | 0.08491003 | -0.02576720 | 0.02782557 | 0.00205837 | 47 | 5102 |
-| residual_surface_production | 5149 | 0.825168 | 0.823041 | 0.824264 | 0.825168 | 14944.40 | 136032.10 | 0.01244439 | 0.02044517 | 1320611.20 | 5149 | 0 | 0.02029303 | 0.06665330 | -0.01990687 | 0.02782557 | 0.00791870 | 5149 | 0 |
-| residual_surface_challenger | 5149 | 0.796066 | 0.793939 | 0.795162 | 0.796066 | 14915.46 | 136005.19 | 0.01244192 | 0.02043610 | 1320611.20 | 5149 | 0 | 0.02028544 | 0.06665276 | -0.01990427 | 0.02782557 | 0.00792130 | 5075 | 74 |
-| allocation_exposure_router | 5149 | 0.749618 | 0.746064 | 0.748714 | 0.749618 | 13901.57 | 126197.02 | 0.01154466 | 0.01875310 | 1225987.98 | 5149 | 0 | 0.01872578 | 0.06509881 | -0.01715391 | 0.02782557 | 0.01067166 | 5149 | 0 |
-| weighted_ladder_history_v2 | 5149 | 1.925454 | 1.458462 | 1.749329 | 2.112511 | 29294.77 | 224980.27 | 0.02058148 | 0.02277206 | 2179757.09 | 5149 | 0 | 0.02243345 | 0.08147132 | -0.00859015 | 0.02782557 | 0.01923542 | 5014 | 135 |
-| weighted_ladder_history_v3 | 5149 | 1.364650 | 1.107012 | 1.255984 | 1.469197 | 22627.17 | 179891.64 | 0.01645671 | 0.02146375 | 1744687.66 | 5149 | 0 | 0.02097231 | 0.08136077 | -0.01374253 | 0.02782557 | 0.01408304 | 5014 | 135 |
-| allocation_b_curve_expert | 5149 | 0.751777 | 0.735931 | 0.747897 | 0.751777 | 10143.46 | 98852.75 | 0.00904317 | 0.01764023 | 958708.64 | 5149 | 0 | 0.01759531 | 0.06195480 | -0.01520361 | 0.02782557 | 0.01262196 | 5149 | 0 |
+| rule_only | 5810 | 0.930434 | 0.930434 | 0.930434 | 0.930434 | 31797.29 | 223449.38 | 0.01897056 | 0.02970123 | 2174849.43 | 5810 | 0 | 0.02884340 | 0.09043327 | -0.02884118 | 0.03116032 | 0.00231915 | 0 | 5810 |
+| bucket_empirical | 5810 | 3.114951 | 2.069933 | 2.673751 | 3.409709 | 75179.50 | 394422.64 | 0.03348596 | 0.03308599 | 3814233.04 | 5810 | 0 | 0.03252624 | 0.08963616 | 0.00381173 | 0.03116032 | 0.03497206 | 5655 | 155 |
+| weighted_ladder_history | 5810 | 2.160467 | 1.566576 | 1.906563 | 2.355631 | 46362.33 | 286937.65 | 0.02436063 | 0.02514988 | 2793359.74 | 5810 | 0 | 0.02453446 | 0.08377315 | -0.00800445 | 0.03116032 | 0.02315587 | 5655 | 155 |
+| selector_managed_production | 5810 | 0.930434 | 0.930434 | 0.930434 | 0.930434 | 31797.29 | 223449.38 | 0.01897056 | 0.02970123 | 2174849.43 | 5810 | 0 | 0.02884340 | 0.09043327 | -0.02884118 | 0.03116032 | 0.00231915 | 0 | 5810 |
+| residual_surface_production | 5810 | 0.832859 | 0.830792 | 0.832057 | 0.832859 | 30205.26 | 213860.83 | 0.01815650 | 0.02417077 | 2092035.83 | 5810 | 0 | 0.02365099 | 0.07508391 | -0.02330473 | 0.03116032 | 0.00785560 | 5810 | 0 |
+| residual_surface_challenger | 5810 | 0.797848 | 0.795782 | 0.797047 | 0.797848 | 30170.04 | 213826.29 | 0.01815357 | 0.02415130 | 2092035.83 | 5810 | 0 | 0.02363120 | 0.07508285 | -0.02328473 | 0.03116032 | 0.00787559 | 5724 | 86 |
+| allocation_exposure_router | 5810 | 0.826176 | 0.813601 | 0.825175 | 0.826176 | 25048.96 | 193363.77 | 0.01641633 | 0.02134864 | 1893006.03 | 5810 | 0 | 0.02111983 | 0.07143322 | -0.01684725 | 0.03116032 | 0.01431308 | 5810 | 0 |
+| weighted_ladder_history_v2 | 5810 | 2.497145 | 1.760722 | 2.176052 | 2.749136 | 53331.06 | 313812.65 | 0.02664228 | 0.02660591 | 3051540.89 | 5810 | 0 | 0.02602985 | 0.08440833 | -0.00477519 | 0.03116032 | 0.02638513 | 5655 | 155 |
+| weighted_ladder_history_v3 | 5810 | 1.745991 | 1.314707 | 1.566053 | 1.872208 | 38679.68 | 255707.94 | 0.02170927 | 0.02373302 | 2497624.24 | 5810 | 0 | 0.02306823 | 0.08362254 | -0.01199113 | 0.03116032 | 0.01916920 | 5655 | 155 |
+| allocation_b_curve_expert | 5810 | 0.845693 | 0.818565 | 0.837813 | 0.845693 | 24545.21 | 185148.01 | 0.01571882 | 0.02057564 | 1812210.79 | 5810 | 0 | 0.02030115 | 0.06861907 | -0.01489073 | 0.03116032 | 0.01626959 | 5810 | 0 |
 
 ## Residual Surface Challenger
 
@@ -97,296 +97,305 @@
 - rule_prior: rule_only allocation rate
 - residual_target: log(actual_allocation_rate / rule_only_allocation_rate)
 - fallback: rule_only when effective neighbors are below 30
-- active_count: 5075
-- fallback_count: 74
-- active_pct: 98.56%
-- avg_neighbors: 1575.98
-- avg_effective_neighbors: 109.01
-- avg_shrink: 0.7255
-- avg_residual: 3.189340
-- clipped_count: 3585
+- active_count: 5724
+- fallback_count: 86
+- active_pct: 98.52%
+- avg_neighbors: 1782.44
+- avg_effective_neighbors: 116.04
+- avg_shrink: 0.7444
+- avg_residual: 3.320225
+- clipped_count: 4224
 - fallback_reason: residual_surface_insufficient_neighbors
-- residual_vs_rule_improvement_pct: 9.76%
-- residual_vs_selector_improvement_pct: 9.76%
+- residual_vs_rule_improvement_pct: 5.12%
+- residual_vs_selector_improvement_pct: 5.12%
 - promotion_candidate: true
 - promotion_reason: meets_walk_forward_promotion_thresholds
-- production_active_count: 3694
-- production_fallback_selector_count: 1455
+- production_active_count: 4067
+- production_fallback_selector_count: 1743
 - production_fallback_rule_count: 0
-- production_active_pct: 71.74%
-- production_vs_selector_improvement_pct: 9.59%
-- production_vs_rule_improvement_pct: 9.59%
+- production_active_pct: 70.00%
+- production_vs_selector_improvement_pct: 5.01%
+- production_vs_rule_improvement_pct: 5.01%
 
 
 ## Residual Surface Promotion Guard
 
 - pass: true
 - reason: residual_surface_stable_across_segments_and_clip_diagnostics
-- segment_win_rate_vs_selector: 85.00%
-- segment_win_rate_vs_rule: 95.00%
-- bad_segment_count: 2
-- high_clip_segment_count: 5
+- segment_win_rate_vs_selector: 94.44%
+- segment_win_rate_vs_rule: 94.44%
+- bad_segment_count: 0
+- high_clip_segment_count: 7
 
 
 ## Residual Surface Segment Diagnostics
 
 | group_key | rows | residual_profit_error_hkd | selector_profit_error_hkd | rule_only_profit_error_hkd | residual_regret_hkd | vs_selector | vs_rule | clipped_pct | fallback_pct | avg_neighbors | avg_shrink |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| actual_selected_model=empirical | 20 | 142.10 | 123.56 | 145.46 | 18.54 | -15.00% | 2.31% | 0.00% | 0.00% | 624.00 | 0.2173 |
-| actual_selected_model=rule_only | 5102 | 15051.53 | 16680.23 | 16680.23 | -1628.71 | 9.76% | 9.76% | 70.11% | 1.45% | 1560.81 | 0.7288 |
-| actual_selected_model=v3 | 27 | 147.81 | 143.69 | 177.73 | 4.12 | -2.87% | 16.83% | 29.63% | 0.00% | 853.30 | 0.4888 |
-| allocation_group=A | 3848 | 1413.77 | 2105.60 | 2105.96 | -691.84 | 32.86% | 32.87% | 84.75% | 0.94% | 1857.69 | 0.8297 |
-| allocation_group=B | 1301 | 54849.77 | 59190.27 | 59190.27 | -4340.50 | 7.33% | 7.33% | 24.90% | 2.92% | 653.63 | 0.4109 |
-| amount_bucket=large_application | 1788 | 41794.63 | 45647.64 | 45647.64 | -3853.01 | 8.44% | 8.44% | 38.20% | 2.46% | 974.21 | 0.5147 |
-| amount_bucket=medium_application | 751 | 1485.83 | 2687.75 | 2686.43 | -1201.92 | 44.72% | 44.69% | 80.69% | 1.20% | 1796.54 | 0.8252 |
-| amount_bucket=small_application | 2610 | 365.93 | 564.15 | 565.05 | -198.22 | 35.14% | 35.24% | 87.97% | 0.80% | 1880.33 | 0.8389 |
-| demand_bucket=extreme_demand | 1407 | 1092.68 | 1207.85 | 1208.81 | -115.17 | 9.54% | 9.61% | 74.84% | 0.00% | 1627.36 | 0.7727 |
-| demand_bucket=high_demand | 1308 | 1636.51 | 2048.62 | 2048.62 | -412.11 | 20.12% | 20.12% | 77.37% | 0.46% | 1794.29 | 0.7923 |
-| demand_bucket=low_demand | 1235 | 49879.13 | 55061.07 | 55061.07 | -5181.94 | 9.41% | 9.41% | 63.72% | 0.81% | 1430.73 | 0.6585 |
-| demand_bucket=mid_demand | 1199 | 9608.88 | 10616.72 | 10616.72 | -1007.84 | 9.49% | 9.49% | 61.13% | 4.84% | 1330.43 | 0.6630 |
-| pool=A | 3848 | 1413.77 | 2105.60 | 2105.96 | -691.84 | 32.86% | 32.87% | 84.75% | 0.94% | 1857.69 | 0.8297 |
-| pool=B | 1301 | 54849.77 | 59190.27 | 59190.27 | -4340.50 | 7.33% | 7.33% | 24.90% | 2.92% | 653.63 | 0.4109 |
-| regime=mechanism_a | 4372 | 12939.16 | 14801.28 | 14801.59 | -1862.12 | 12.58% | 12.58% | 77.08% | 0.00% | 1787.83 | 0.7879 |
-| regime=old_pn18 | 777 | 26035.66 | 26251.84 | 26251.84 | -216.18 | 0.82% | 0.82% | 27.67% | 9.52% | 234.71 | 0.3375 |
-| residual_active=active | 5075 | 14541.64 | 16178.92 | 16179.19 | -1637.28 | 10.12% | 10.12% | 70.64% | 0.00% | 1575.98 | 0.7255 |
-| residual_active=fallback | 74 | 40552.41 | 40552.41 | 40552.41 | 0.00 | 0.00% | 0.00% | 0.00% | 100.00% | 8.70 | 0.0000 |
-| residual_clipped=clipped | 3585 | 1527.23 | 2327.46 | 2327.19 | -800.24 | 34.38% | 34.37% | 100.00% | 0.00% | 2029.14 | 0.9161 |
-| residual_clipped=not_clipped | 1564 | 45603.97 | 49082.44 | 49083.95 | -3478.47 | 7.09% | 7.09% | 0.00% | 4.73% | 463.09 | 0.2669 |
+| actual_selected_model=rule_only | 5810 | 30170.04 | 31797.29 | 31797.29 | -1627.25 | 5.12% | 5.12% | 72.70% | 1.48% | 1756.23 | 0.7444 |
+| allocation_group=A | 4342 | 1614.62 | 2303.02 | 2303.02 | -688.40 | 29.89% | 29.89% | 87.91% | 1.29% | 2100.06 | 0.8536 |
+| allocation_group=B | 1468 | 114630.28 | 119034.43 | 119034.43 | -4404.15 | 3.70% | 3.70% | 27.72% | 2.04% | 739.28 | 0.4187 |
+| amount_bucket=large_application | 2019 | 85344.16 | 89285.49 | 89285.49 | -3941.32 | 4.41% | 4.41% | 41.65% | 1.78% | 1103.34 | 0.5249 |
+| amount_bucket=medium_application | 837 | 1983.27 | 3120.90 | 3120.90 | -1137.63 | 36.45% | 36.45% | 85.42% | 1.31% | 2028.58 | 0.8475 |
+| amount_bucket=small_application | 2954 | 446.19 | 630.56 | 630.56 | -184.36 | 29.24% | 29.24% | 90.32% | 1.32% | 2125.31 | 0.8645 |
+| demand_bucket=extreme_demand | 1685 | 985.39 | 1116.07 | 1116.07 | -130.68 | 11.71% | 11.71% | 78.64% | 0.36% | 2011.72 | 0.7981 |
+| demand_bucket=high_demand | 1348 | 1580.40 | 2014.77 | 2014.77 | -434.36 | 21.56% | 21.56% | 82.79% | 0.00% | 2088.66 | 0.8286 |
+| demand_bucket=low_demand | 1392 | 64465.66 | 69660.90 | 69660.90 | -5195.25 | 7.46% | 7.46% | 63.43% | 5.75% | 1497.05 | 0.6925 |
+| demand_bucket=mid_demand | 1385 | 59033.18 | 60056.17 | 60056.17 | -1022.99 | 1.70% | 1.70% | 64.98% | 0.00% | 1382.36 | 0.6464 |
+| pool=A | 4342 | 1614.62 | 2303.02 | 2303.02 | -688.40 | 29.89% | 29.89% | 87.91% | 1.29% | 2100.06 | 0.8536 |
+| pool=B | 1468 | 114630.28 | 119034.43 | 119034.43 | -4404.15 | 3.70% | 3.70% | 27.72% | 2.04% | 739.28 | 0.4187 |
+| regime=mechanism_a | 4648 | 12029.99 | 13962.12 | 13962.12 | -1932.13 | 13.84% | 13.84% | 80.55% | 0.00% | 2108.69 | 0.8161 |
+| regime=old_pn18 | 1162 | 102730.21 | 103137.97 | 103137.97 | -407.76 | 0.40% | 0.40% | 41.31% | 7.40% | 346.40 | 0.4344 |
+| residual_active=active | 5724 | 26018.99 | 27670.69 | 27670.69 | -1651.70 | 5.97% | 5.97% | 73.79% | 0.00% | 1782.44 | 0.7444 |
+| residual_active=fallback | 86 | 306455.88 | 306455.88 | 306455.88 | 0.00 | 0.00% | 0.00% | 0.00% | 100.00% | 12.19 | 0.0000 |
+| residual_clipped=clipped | 4224 | 1552.25 | 2291.92 | 2291.92 | -739.66 | 32.27% | 32.27% | 100.00% | 0.00% | 2226.19 | 0.9174 |
+| residual_clipped=not_clipped | 1586 | 106387.89 | 110379.06 | 110379.06 | -3991.17 | 3.62% | 3.62% | 0.00% | 5.42% | 504.60 | 0.2572 |
 
 
 ## Residual Surface Clip Diagnostics
 
-- residual_clip_count: 3585
-- residual_clip_pct: 69.63%
-- clipped_rows_profit_error_hkd: 1527.23
-- unclipped_rows_profit_error_hkd: 45603.97
-- clipped_rows_vs_selector_improvement_pct: 34.38%
-- unclipped_rows_vs_selector_improvement_pct: 7.09%
+- residual_clip_count: 4224
+- residual_clip_pct: 72.70%
+- clipped_rows_profit_error_hkd: 1552.25
+- unclipped_rows_profit_error_hkd: 106387.89
+- clipped_rows_vs_selector_improvement_pct: 32.27%
+- unclipped_rows_vs_selector_improvement_pct: 3.62%
 - clip_driven_gain_risk: false
 - conclusion: both_clipped_and_unclipped_rows_improve
 
 
 ## Residual Surface Bad Segments
 
-| group_key | rows | residual_profit_error_hkd | selector_profit_error_hkd | rule_only_profit_error_hkd | residual_regret_hkd | vs_selector | vs_rule | clipped_pct | fallback_pct | avg_neighbors | avg_shrink |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| actual_selected_model=empirical | 20 | 142.10 | 123.56 | 145.46 | 18.54 | -15.00% | 2.31% | 0.00% | 0.00% | 624.00 | 0.2173 |
-| actual_selected_model=v3 | 27 | 147.81 | 143.69 | 177.73 | 4.12 | -2.87% | 16.83% | 29.63% | 0.00% | 853.30 | 0.4888 |
+- none
 
 
 ## Bucket Tuning Recommendations
 
 | bucket | count | production_model | production_clipped_mape | best_model | best_clipped_mape | best_profit_error_hkd | improvement | promote | recommendation |
 |---|---:|---|---:|---|---:|---:|---:|---|---|
-| mid_demand:large_application:B:b_head | 30 | residual_surface_production | 0.889700 | allocation_b_curve_expert | 0.407828 | 6080.96 | 54.16% | true | evaluate_bucket_override |
-| low_demand:large_application:B:b_head | 32 | residual_surface_production | 0.891364 | allocation_b_curve_expert | 0.457723 | 60038.00 | 48.65% | true | evaluate_bucket_override |
-| extreme_demand:large_application:B:b_head | 38 | residual_surface_production | 0.937537 | allocation_b_curve_expert | 0.502216 | 1253.65 | 46.43% | true | evaluate_bucket_override |
-| extreme_demand:large_application:B:b_mid | 228 | residual_surface_production | 0.900289 | allocation_b_curve_expert | 0.548007 | 2846.99 | 39.13% | true | evaluate_bucket_override |
-| extreme_demand:large_application:B:b_top | 35 | residual_surface_production | 0.903872 | weighted_ladder_history | 0.575675 | 3813.83 | 36.31% | true | evaluate_bucket_override |
-| extreme_demand:medium_application:A | 212 | residual_surface_production | 0.960815 | weighted_ladder_history | 0.675725 | 408.98 | 29.67% | true | evaluate_bucket_override |
-| low_demand:large_application:B:b_top | 32 | residual_surface_production | 0.889378 | allocation_b_curve_expert | 0.639589 | 332723.99 | 28.09% | true | evaluate_bucket_override |
-| low_demand:large_application:B:b_mid | 277 | residual_surface_production | 0.780937 | allocation_b_curve_expert | 0.595228 | 70085.76 | 23.78% | true | evaluate_bucket_override |
-| extreme_demand:large_application:A | 147 | residual_surface_production | 0.886938 | weighted_ladder_history_v3 | 0.743733 | 938.25 | 16.15% | true | evaluate_bucket_override |
-| mid_demand:medium_application:A | 184 | residual_surface_production | 0.712949 | weighted_ladder_history_v3 | 0.624197 | 773.53 | 12.45% | true | evaluate_bucket_override |
-| low_demand:small_application:A | 610 | residual_surface_production | 0.742575 | allocation_exposure_router | 0.680630 | 686.21 | 8.34% | true | evaluate_bucket_override |
-| mid_demand:large_application:B:b_mid | 265 | residual_surface_production | 0.713489 | allocation_exposure_router | 0.660783 | 28649.33 | 7.39% | true | evaluate_bucket_override |
-| high_demand:small_application:A | 660 | residual_surface_production | 0.901785 | allocation_exposure_router | 0.869364 | 195.68 | 3.60% | true | evaluate_bucket_override |
-| high_demand:large_application:B:b_head | 34 | residual_surface_production | 0.832481 | weighted_ladder_history_v3 | 0.827652 | 2437.94 | 0.58% | false | keep_production_model |
-| high_demand:large_application:B:b_mid | 268 | residual_surface_production | 0.722291 | allocation_exposure_router | 0.719887 | 4716.76 | 0.33% | false | keep_production_model |
-| mid_demand:large_application:A | 98 | residual_surface_production | 0.665387 | weighted_ladder_history_v3 | 0.755164 | 3425.18 | -13.49% | false | keep_production_model |
-| extreme_demand:small_application:A | 747 | residual_surface_production | 0.951695 | weighted_ladder_history_v3 | 1.084924 | 131.32 | -14.00% | false | keep_production_model |
-| low_demand:medium_application:A | 171 | residual_surface_production | 0.635852 | allocation_exposure_router | 0.741692 | 3451.39 | -16.65% | false | keep_production_model |
-| low_demand:large_application:A | 113 | residual_surface_production | 0.822690 | allocation_b_curve_expert | 0.961128 | 23151.90 | -16.83% | false | keep_production_model |
-| mid_demand:small_application:A | 593 | residual_surface_production | 0.851443 | weighted_ladder_history_v3 | 1.056401 | 355.61 | -24.07% | false | keep_production_model |
-| high_demand:medium_application:A | 184 | residual_surface_production | 0.711973 | weighted_ladder_history_v3 | 0.899288 | 657.35 | -26.31% | false | keep_production_model |
-| high_demand:large_application:A | 129 | residual_surface_production | 0.693573 | weighted_ladder_history_v3 | 0.945786 | 1015.01 | -36.36% | false | keep_production_model |
-| mid_demand:large_application:B:b_top | 29 | residual_surface_production | 0.829417 | allocation_b_curve_expert | 1.247230 | 41558.94 | -50.37% | false | keep_production_model |
-| high_demand:large_application:B:b_top | 33 | residual_surface_production | 0.747316 | weighted_ladder_history_v3 | 1.403839 | 9668.83 | -87.85% | false | keep_production_model |
+| mid_demand:large_application:B:b_head | 34 | residual_surface_production | 0.893378 | allocation_b_curve_expert | 0.450595 | 5822.75 | 49.56% | true | evaluate_bucket_override |
+| low_demand:large_application:B:b_head | 36 | residual_surface_production | 0.891298 | allocation_b_curve_expert | 0.495659 | 56624.03 | 44.39% | true | evaluate_bucket_override |
+| extreme_demand:medium_application:A | 249 | residual_surface_production | 0.942893 | allocation_b_curve_expert | 0.656380 | 382.64 | 30.39% | true | evaluate_bucket_override |
+| low_demand:large_application:B:b_top | 36 | residual_surface_production | 0.891631 | allocation_b_curve_expert | 0.681859 | 395937.80 | 23.53% | true | evaluate_bucket_override |
+| extreme_demand:large_application:B:b_head | 43 | residual_surface_production | 0.937003 | allocation_b_curve_expert | 0.830433 | 1240.87 | 11.37% | true | evaluate_bucket_override |
+| mid_demand:large_application:B:b_top | 33 | residual_surface_production | 0.841705 | allocation_exposure_router | 0.753634 | 90146.85 | 10.46% | true | evaluate_bucket_override |
+| extreme_demand:large_application:B:b_top | 42 | residual_surface_production | 0.894107 | allocation_exposure_router | 0.818163 | 4115.59 | 8.49% | true | evaluate_bucket_override |
+| low_demand:large_application:B:b_mid | 307 | residual_surface_production | 0.785150 | allocation_b_curve_expert | 0.719292 | 89194.33 | 8.39% | true | evaluate_bucket_override |
+| extreme_demand:small_application:A | 901 | residual_surface_production | 0.980641 | residual_surface_challenger | 0.914240 | 176.62 | 6.77% | true | evaluate_bucket_override |
+| high_demand:small_application:A | 683 | residual_surface_production | 0.901494 | allocation_exposure_router | 0.870248 | 194.34 | 3.47% | true | evaluate_bucket_override |
+| high_demand:large_application:B:b_head | 35 | residual_surface_production | 0.822847 | weighted_ladder_history_v3 | 0.816480 | 2403.71 | 0.77% | false | keep_production_model |
+| high_demand:large_application:B:b_mid | 274 | residual_surface_production | 0.701955 | allocation_exposure_router | 0.699674 | 4562.24 | 0.32% | false | keep_production_model |
+| extreme_demand:large_application:B:b_mid | 271 | residual_surface_production | 0.902963 | allocation_exposure_router | 0.936610 | 3092.51 | -3.73% | false | keep_production_model |
+| low_demand:small_application:A | 694 | residual_surface_production | 0.750488 | allocation_exposure_router | 0.800425 | 1677.91 | -6.65% | false | keep_production_model |
+| extreme_demand:large_application:A | 179 | residual_surface_production | 0.900626 | weighted_ladder_history_v3 | 0.961699 | 883.62 | -6.78% | false | keep_production_model |
+| mid_demand:medium_application:A | 206 | residual_surface_production | 0.692886 | allocation_b_curve_expert | 0.746887 | 827.83 | -7.79% | false | keep_production_model |
+| mid_demand:small_application:A | 676 | residual_surface_production | 0.852130 | allocation_exposure_router | 0.919809 | 361.38 | -7.94% | false | keep_production_model |
+| mid_demand:large_application:B:b_mid | 323 | residual_surface_production | 0.751283 | allocation_exposure_router | 0.845472 | 226408.02 | -12.54% | false | keep_production_model |
+| low_demand:large_application:A | 126 | residual_surface_production | 0.817947 | allocation_b_curve_expert | 0.983991 | 23014.81 | -20.30% | false | keep_production_model |
+| high_demand:medium_application:A | 189 | residual_surface_production | 0.703193 | weighted_ladder_history_v3 | 0.908828 | 658.95 | -29.24% | false | keep_production_model |
+| low_demand:medium_application:A | 193 | residual_surface_production | 0.646158 | allocation_b_curve_expert | 0.854565 | 5394.82 | -32.25% | false | keep_production_model |
+| mid_demand:large_application:A | 113 | residual_surface_production | 0.688792 | weighted_ladder_history_v3 | 0.926832 | 3285.53 | -34.56% | false | keep_production_model |
+| high_demand:large_application:A | 133 | residual_surface_production | 0.683933 | weighted_ladder_history_v3 | 0.953017 | 1010.29 | -39.34% | false | keep_production_model |
+| high_demand:large_application:B:b_top | 34 | residual_surface_production | 0.730381 | weighted_ladder_history_v3 | 1.375570 | 9458.41 | -88.34% | false | keep_production_model |
 
 ## Walk-forward Metrics By Month
 
+### 2025-04
+
+| model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule_only | 76 | 0.915624 | 0.915624 | 0.915624 | 0.915624 | 261383.38 | 505924.23 | 0.06384135 | 0.19828266 | 3423370.13 | 76 | 0 | 0.18366875 | 0.27955499 | -0.18366875 | 0.20126579 | 0.01759704 | 0 | 76 |
+| bucket_empirical | 76 | 3.021092 | 2.504448 | 3.021092 | 3.021092 | 1773434.88 | 1801577.05 | 0.22733665 | 0.27059417 | 12016579.21 | 76 | 0 | 0.26549493 | 0.31639519 | -0.01230072 | 0.20126579 | 0.18896507 | 43 | 33 |
+| weighted_ladder_history | 76 | 1.265010 | 1.224917 | 1.265010 | 1.265010 | 267702.05 | 511338.59 | 0.06452458 | 0.20617853 | 3641082.06 | 76 | 0 | 0.19260355 | 0.27536467 | -0.08849599 | 0.20126579 | 0.11276980 | 43 | 33 |
+| selector_managed_production | 76 | 0.915624 | 0.915624 | 0.915624 | 0.915624 | 261383.38 | 505924.23 | 0.06384135 | 0.19828266 | 3423370.13 | 76 | 0 | 0.18366875 | 0.27955499 | -0.18366875 | 0.20126579 | 0.01759704 | 0 | 76 |
+| residual_surface_production | 76 | 0.915624 | 0.915624 | 0.915624 | 0.915624 | 261383.38 | 505924.23 | 0.06384135 | 0.19828266 | 3423370.13 | 76 | 0 | 0.18366875 | 0.27955499 | -0.18366875 | 0.20126579 | 0.01759704 | 76 | 0 |
+| residual_surface_challenger | 76 | 0.915624 | 0.915624 | 0.915624 | 0.915624 | 261383.38 | 505924.23 | 0.06384135 | 0.19828266 | 3423370.13 | 76 | 0 | 0.18366875 | 0.27955499 | -0.18366875 | 0.20126579 | 0.01759704 | 0 | 76 |
+| allocation_exposure_router | 76 | 0.898886 | 0.898140 | 0.898886 | 0.898886 | 66341.59 | 338796.02 | 0.04275185 | 0.19057986 | 2828807.03 | 76 | 0 | 0.17495242 | 0.26900051 | -0.11025922 | 0.20126579 | 0.09100657 | 76 | 0 |
+| weighted_ladder_history_v2 | 76 | 1.612607 | 1.519678 | 1.612607 | 1.612607 | 471648.66 | 686097.19 | 0.08657694 | 0.22064395 | 4654088.43 | 76 | 0 | 0.20897232 | 0.28324985 | -0.06953752 | 0.20126579 | 0.13172827 | 43 | 33 |
+| weighted_ladder_history_v3 | 76 | 0.898886 | 0.898140 | 0.898886 | 0.898886 | 66341.59 | 338796.02 | 0.04275185 | 0.19057986 | 2828807.03 | 76 | 0 | 0.17495242 | 0.26900051 | -0.11025922 | 0.20126579 | 0.09100657 | 43 | 33 |
+| allocation_b_curve_expert | 76 | 0.898886 | 0.898140 | 0.898886 | 0.898886 | 66341.59 | 338796.02 | 0.04275185 | 0.19057986 | 2828807.03 | 76 | 0 | 0.17495242 | 0.26900051 | -0.11025922 | 0.20126579 | 0.09100657 | 76 | 0 |
 ### 2025-05
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
-| bucket_empirical | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
-| weighted_ladder_history | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
-| selector_managed_production | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
-| residual_surface_production | 91 | 0.964652 | 0.964652 | 0.964652 | 0.964652 | 27388.85 | 97404.21 | 0.02442528 | 0.02731370 | 795266.76 | 91 | 0 | 0.01666833 | 0.03317848 | -0.01666833 | 0.01730949 | 0.00064116 | 91 | 0 |
-| residual_surface_challenger | 91 | 0.964652 | 0.964652 | 0.964652 | 0.964652 | 27388.85 | 97404.21 | 0.02442528 | 0.02731370 | 795266.76 | 91 | 0 | 0.01666833 | 0.03317848 | -0.01666833 | 0.01730949 | 0.00064116 | 31 | 60 |
-| allocation_exposure_router | 91 | 0.964652 | 0.964652 | 0.964652 | 0.964652 | 27388.85 | 97404.21 | 0.02442528 | 0.02731370 | 795266.76 | 91 | 0 | 0.01666833 | 0.03317848 | -0.01666833 | 0.01730949 | 0.00064116 | 91 | 0 |
-| weighted_ladder_history_v2 | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
-| weighted_ladder_history_v3 | 91 | 0.966539 | 0.966539 | 0.966539 | 0.966539 | 27390.03 | 97410.68 | 0.02442690 | 0.02732478 | 795266.76 | 91 | 0 | 0.01668185 | 0.03318356 | -0.01668185 | 0.01730949 | 0.00062765 | 0 | 91 |
-| allocation_b_curve_expert | 91 | 0.964652 | 0.964652 | 0.964652 | 0.964652 | 27388.85 | 97404.21 | 0.02442528 | 0.02731370 | 795266.76 | 91 | 0 | 0.01666833 | 0.03317848 | -0.01666833 | 0.01730949 | 0.00064116 | 91 | 0 |
+| rule_only | 272 | 0.948966 | 0.948966 | 0.948966 | 0.948966 | 292225.94 | 1727614.22 | 0.06729872 | 0.05086506 | 16561338.49 | 272 | 0 | 0.04898777 | 0.10725062 | -0.04898777 | 0.05472562 | 0.00573785 | 0 | 272 |
+| bucket_empirical | 272 | 1.288258 | 1.177354 | 1.279880 | 1.288258 | 297586.48 | 1740088.43 | 0.06778465 | 0.04295894 | 16577315.86 | 272 | 0 | 0.03676132 | 0.08702445 | -0.01073629 | 0.05472562 | 0.04398933 | 150 | 122 |
+| weighted_ladder_history | 272 | 0.896169 | 0.892406 | 0.896169 | 0.896169 | 274695.62 | 1634036.08 | 0.06365341 | 0.03270342 | 15683331.98 | 272 | 0 | 0.03150816 | 0.08490250 | -0.02062511 | 0.05472562 | 0.03410051 | 150 | 122 |
+| selector_managed_production | 272 | 0.948966 | 0.948966 | 0.948966 | 0.948966 | 292225.94 | 1727614.22 | 0.06729872 | 0.05086506 | 16561338.49 | 272 | 0 | 0.04898777 | 0.10725062 | -0.04898777 | 0.05472562 | 0.00573785 | 0 | 272 |
+| residual_surface_production | 272 | 0.929106 | 0.929106 | 0.929106 | 0.929106 | 291945.11 | 1726283.46 | 0.06724688 | 0.04904047 | 16554057.71 | 272 | 0 | 0.04715038 | 0.10425739 | -0.04715038 | 0.05472562 | 0.00757524 | 272 | 0 |
+| residual_surface_challenger | 272 | 0.928759 | 0.928759 | 0.928759 | 0.928759 | 291944.97 | 1726283.10 | 0.06724686 | 0.04903989 | 16554057.71 | 272 | 0 | 0.04714966 | 0.10425732 | -0.04714966 | 0.05472562 | 0.00757596 | 262 | 10 |
+| allocation_exposure_router | 272 | 0.800028 | 0.800028 | 0.800028 | 0.800028 | 268898.51 | 1606435.05 | 0.06257822 | 0.03101253 | 15496052.78 | 272 | 0 | 0.03076111 | 0.08600780 | -0.02614487 | 0.05472562 | 0.02858075 | 272 | 0 |
+| weighted_ladder_history_v2 | 272 | 0.984622 | 0.977127 | 0.984622 | 0.984622 | 280346.59 | 1661217.29 | 0.06471224 | 0.03493958 | 15914191.73 | 272 | 0 | 0.03289789 | 0.08529175 | -0.01604413 | 0.05472562 | 0.03868149 | 150 | 122 |
+| weighted_ladder_history_v3 | 272 | 0.805195 | 0.805195 | 0.805195 | 0.805195 | 268905.41 | 1606468.58 | 0.06257952 | 0.03105316 | 15496169.45 | 272 | 0 | 0.03080319 | 0.08601352 | -0.02618695 | 0.05472562 | 0.02853867 | 150 | 122 |
+| allocation_b_curve_expert | 272 | 0.835039 | 0.835039 | 0.835039 | 0.835039 | 283829.56 | 1688326.87 | 0.06576829 | 0.03302623 | 16216948.90 | 272 | 0 | 0.03120805 | 0.08530241 | -0.02745771 | 0.05472562 | 0.02726791 | 272 | 0 |
 ### 2025-06
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 498 | 0.934354 | 0.934354 | 0.934354 | 0.934354 | 28940.31 | 152165.96 | 0.05555123 | 0.04071256 | 1399407.62 | 498 | 0 | 0.04099787 | 0.07665353 | -0.04099787 | 0.04227466 | 0.00127679 | 0 | 498 |
-| bucket_empirical | 498 | 0.939421 | 0.932219 | 0.939421 | 0.939421 | 16698.97 | 89110.51 | 0.03253157 | 0.02971439 | 803628.06 | 498 | 0 | 0.02995948 | 0.06102961 | -0.00755663 | 0.04227466 | 0.03471803 | 454 | 44 |
-| weighted_ladder_history | 498 | 0.655744 | 0.655744 | 0.655744 | 0.655744 | 19073.19 | 106761.45 | 0.03897540 | 0.02686027 | 989105.49 | 498 | 0 | 0.02717859 | 0.06097579 | -0.02016842 | 0.04227466 | 0.02210624 | 454 | 44 |
-| selector_managed_production | 498 | 0.934354 | 0.934354 | 0.934354 | 0.934354 | 28940.31 | 152165.96 | 0.05555123 | 0.04071256 | 1399407.62 | 498 | 0 | 0.04099787 | 0.07665353 | -0.04099787 | 0.04227466 | 0.00127679 | 0 | 498 |
-| residual_surface_production | 498 | 0.883988 | 0.883988 | 0.883988 | 0.883988 | 28729.36 | 151153.92 | 0.05518176 | 0.03931449 | 1393987.97 | 498 | 0 | 0.03956986 | 0.07519511 | -0.03947222 | 0.04227466 | 0.00280244 | 498 | 0 |
-| residual_surface_challenger | 498 | 0.882064 | 0.882064 | 0.882064 | 0.882064 | 28728.50 | 151152.82 | 0.05518136 | 0.03931291 | 1393987.97 | 498 | 0 | 0.03956825 | 0.07519507 | -0.03947061 | 0.04227466 | 0.00280405 | 484 | 14 |
-| allocation_exposure_router | 498 | 0.592401 | 0.592401 | 0.592401 | 0.592401 | 20702.41 | 115160.67 | 0.04204171 | 0.02744204 | 1078816.47 | 498 | 0 | 0.02775306 | 0.06340686 | -0.02453480 | 0.04227466 | 0.01773986 | 498 | 0 |
-| weighted_ladder_history_v2 | 498 | 0.723048 | 0.723048 | 0.723048 | 0.723048 | 17684.78 | 99495.64 | 0.03632287 | 0.02655314 | 918124.87 | 498 | 0 | 0.02687462 | 0.05937744 | -0.01644956 | 0.04227466 | 0.02582510 | 454 | 44 |
-| weighted_ladder_history_v3 | 498 | 0.595232 | 0.595232 | 0.595232 | 0.595232 | 20709.73 | 115177.07 | 0.04204769 | 0.02746124 | 1078816.47 | 498 | 0 | 0.02777215 | 0.06341106 | -0.02455389 | 0.04227466 | 0.01772077 | 454 | 44 |
-| allocation_b_curve_expert | 498 | 0.613068 | 0.613068 | 0.613068 | 0.613068 | 25070.29 | 130869.44 | 0.04777651 | 0.02836253 | 1228329.28 | 498 | 0 | 0.02866976 | 0.06440082 | -0.02534048 | 0.04227466 | 0.01693418 | 498 | 0 |
+| rule_only | 542 | 0.938966 | 0.938966 | 0.938966 | 0.938966 | 26601.83 | 148014.00 | 0.02646451 | 0.03974083 | 1325933.03 | 542 | 0 | 0.03987030 | 0.07454113 | -0.03987030 | 0.04104886 | 0.00117855 | 0 | 542 |
+| bucket_empirical | 542 | 2.158248 | 1.782846 | 2.064197 | 2.158248 | 21135.06 | 156255.36 | 0.02793805 | 0.04264237 | 1395903.01 | 542 | 0 | 0.04258670 | 0.07292604 | 0.02205185 | 0.04104886 | 0.06310071 | 542 | 0 |
+| weighted_ladder_history | 542 | 1.297028 | 1.178323 | 1.283508 | 1.297028 | 15415.62 | 145449.43 | 0.02600598 | 0.02851752 | 1342770.52 | 542 | 0 | 0.02865790 | 0.05550978 | -0.00198969 | 0.04104886 | 0.03905917 | 542 | 0 |
+| selector_managed_production | 542 | 0.938966 | 0.938966 | 0.938966 | 0.938966 | 26601.83 | 148014.00 | 0.02646451 | 0.03974083 | 1325933.03 | 542 | 0 | 0.03987030 | 0.07454113 | -0.03987030 | 0.04104886 | 0.00117855 | 0 | 542 |
+| residual_surface_production | 542 | 0.841960 | 0.841960 | 0.841960 | 0.841960 | 26144.28 | 145908.91 | 0.02608813 | 0.03714275 | 1315250.57 | 542 | 0 | 0.03726773 | 0.07157863 | -0.03712164 | 0.04104886 | 0.00392721 | 542 | 0 |
+| residual_surface_challenger | 542 | 0.835826 | 0.835826 | 0.835826 | 0.835826 | 26141.88 | 145905.85 | 0.02608758 | 0.03713766 | 1315250.57 | 542 | 0 | 0.03726261 | 0.07157851 | -0.03711652 | 0.04104886 | 0.00393234 | 542 | 0 |
+| allocation_exposure_router | 542 | 1.038337 | 0.977033 | 1.037044 | 1.038337 | 15823.73 | 139301.76 | 0.02490679 | 0.02639842 | 1288885.17 | 542 | 0 | 0.02657537 | 0.05536085 | -0.00923167 | 0.04104886 | 0.03181719 | 542 | 0 |
+| weighted_ladder_history_v2 | 542 | 1.523161 | 1.349724 | 1.488749 | 1.523161 | 15711.69 | 151443.34 | 0.02707767 | 0.03065170 | 1402020.86 | 542 | 0 | 0.03075216 | 0.05710167 | 0.00390363 | 0.04104886 | 0.04495248 | 542 | 0 |
+| weighted_ladder_history_v3 | 542 | 1.038337 | 0.977033 | 1.037044 | 1.038337 | 15823.73 | 139301.76 | 0.02490679 | 0.02639842 | 1288885.17 | 542 | 0 | 0.02657537 | 0.05536085 | -0.00923167 | 0.04104886 | 0.03181719 | 542 | 0 |
+| allocation_b_curve_expert | 542 | 0.933150 | 0.906447 | 0.933150 | 0.933150 | 20136.95 | 108565.53 | 0.01941123 | 0.02678731 | 988101.31 | 542 | 0 | 0.02690692 | 0.05541807 | -0.01016685 | 0.04104886 | 0.03088201 | 542 | 0 |
 ### 2025-07
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 188 | 0.947847 | 0.947847 | 0.947847 | 0.947847 | 18579.33 | 460937.84 | 0.05390175 | 0.04113197 | 4193188.33 | 188 | 0 | 0.03298403 | 0.04887689 | -0.03298403 | 0.03389581 | 0.00091178 | 0 | 188 |
-| bucket_empirical | 188 | 1.886622 | 1.566500 | 1.833849 | 1.886622 | 31884.26 | 369379.79 | 0.04319502 | 0.03897328 | 3026490.14 | 188 | 0 | 0.03866510 | 0.04854775 | 0.02910142 | 0.03389581 | 0.06299724 | 188 | 0 |
-| weighted_ladder_history | 188 | 1.214783 | 1.114392 | 1.213810 | 1.214783 | 18898.33 | 309650.73 | 0.03621034 | 0.02815172 | 2694023.09 | 188 | 0 | 0.02527098 | 0.03251324 | 0.01076446 | 0.03389581 | 0.04466027 | 188 | 0 |
-| selector_managed_production | 188 | 0.947847 | 0.947847 | 0.947847 | 0.947847 | 18579.33 | 460937.84 | 0.05390175 | 0.04113197 | 4193188.33 | 188 | 0 | 0.03298403 | 0.04887689 | -0.03298403 | 0.03389581 | 0.00091178 | 0 | 188 |
-| residual_surface_production | 188 | 0.850958 | 0.850958 | 0.850958 | 0.850958 | 18299.96 | 458305.21 | 0.05359390 | 0.03841678 | 4180523.64 | 188 | 0 | 0.03068478 | 0.04645411 | -0.03061941 | 0.03389581 | 0.00327640 | 188 | 0 |
-| residual_surface_challenger | 188 | 0.826406 | 0.826406 | 0.826406 | 0.826406 | 18247.50 | 458248.01 | 0.05358721 | 0.03836086 | 4180523.64 | 188 | 0 | 0.03062084 | 0.04645089 | -0.03055547 | 0.03389581 | 0.00334035 | 188 | 0 |
-| allocation_exposure_router | 188 | 0.955113 | 0.916037 | 0.955113 | 0.955113 | 13654.71 | 287333.18 | 0.03360054 | 0.02496466 | 2592154.99 | 188 | 0 | 0.02048391 | 0.02983345 | 0.00239351 | 0.03389581 | 0.03628932 | 188 | 0 |
-| weighted_ladder_history_v2 | 188 | 1.426723 | 1.270276 | 1.415033 | 1.426723 | 23723.13 | 328244.42 | 0.03838468 | 0.03085095 | 2787317.14 | 188 | 0 | 0.02929417 | 0.03661729 | 0.01759334 | 0.03389581 | 0.05148915 | 188 | 0 |
-| weighted_ladder_history_v3 | 188 | 0.955113 | 0.916037 | 0.955113 | 0.955113 | 13654.71 | 287333.18 | 0.03360054 | 0.02496466 | 2592154.99 | 188 | 0 | 0.02048391 | 0.02983345 | 0.00239351 | 0.03389581 | 0.03628932 | 188 | 0 |
-| allocation_b_curve_expert | 188 | 0.950084 | 0.911008 | 0.950084 | 0.950084 | 13475.35 | 359361.34 | 0.04202347 | 0.02623840 | 3307265.47 | 188 | 0 | 0.02099200 | 0.03170528 | -0.00650560 | 0.03389581 | 0.02739021 | 188 | 0 |
+| rule_only | 272 | 0.956757 | 0.956757 | 0.956757 | 0.956757 | 22343.89 | 483343.36 | 0.03698553 | 0.04950011 | 4066629.43 | 272 | 0 | 0.04500317 | 0.07717107 | -0.04500317 | 0.04602433 | 0.00102116 | 0 | 272 |
+| bucket_empirical | 272 | 2.663928 | 1.892973 | 2.304155 | 2.686689 | 36307.31 | 445451.18 | 0.03408601 | 0.05677672 | 3353217.09 | 272 | 0 | 0.05864621 | 0.08129261 | 0.04253310 | 0.04602433 | 0.08855743 | 272 | 0 |
+| weighted_ladder_history | 272 | 1.331708 | 1.144671 | 1.311888 | 1.331708 | 16926.42 | 271575.97 | 0.02078105 | 0.03418656 | 2210804.77 | 272 | 0 | 0.03344036 | 0.05829636 | 0.00541282 | 0.04602433 | 0.05143715 | 272 | 0 |
+| selector_managed_production | 272 | 0.956757 | 0.956757 | 0.956757 | 0.956757 | 22343.89 | 483343.36 | 0.03698553 | 0.04950011 | 4066629.43 | 272 | 0 | 0.04500317 | 0.07717107 | -0.04500317 | 0.04602433 | 0.00102116 | 0 | 272 |
+| residual_surface_production | 272 | 0.876173 | 0.876173 | 0.876173 | 0.876173 | 21873.42 | 476330.16 | 0.03644888 | 0.04647404 | 4024298.16 | 272 | 0 | 0.04226804 | 0.07452166 | -0.04220237 | 0.04602433 | 0.00382196 | 272 | 0 |
+| residual_surface_challenger | 272 | 0.855237 | 0.855237 | 0.855237 | 0.855237 | 21799.40 | 476249.45 | 0.03644270 | 0.04642613 | 4024298.16 | 272 | 0 | 0.04221502 | 0.07452002 | -0.04214935 | 0.04602433 | 0.00387498 | 272 | 0 |
+| allocation_exposure_router | 272 | 1.043532 | 0.943534 | 1.041844 | 1.043532 | 11062.94 | 219878.96 | 0.01682518 | 0.03140765 | 1930898.60 | 272 | 0 | 0.02950514 | 0.05772374 | -0.00411676 | 0.04602433 | 0.04190757 | 272 | 0 |
+| weighted_ladder_history_v2 | 272 | 1.571657 | 1.303179 | 1.514692 | 1.571657 | 22004.28 | 315127.44 | 0.02411361 | 0.03690144 | 2505591.91 | 272 | 0 | 0.03707311 | 0.06033485 | 0.01311799 | 0.04602433 | 0.05914231 | 272 | 0 |
+| weighted_ladder_history_v3 | 272 | 1.043532 | 0.943534 | 1.041844 | 1.043532 | 11062.94 | 219878.96 | 0.01682518 | 0.03140765 | 1930898.60 | 272 | 0 | 0.02950514 | 0.05772374 | -0.00411676 | 0.04602433 | 0.04190757 | 272 | 0 |
+| allocation_b_curve_expert | 272 | 1.067489 | 0.967491 | 1.065801 | 1.067489 | 12309.43 | 291553.59 | 0.02230974 | 0.03278088 | 2476716.92 | 272 | 0 | 0.03084277 | 0.05826495 | -0.01037605 | 0.04602433 | 0.03564828 | 272 | 0 |
 ### 2025-08
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 151 | 0.953479 | 0.953479 | 0.953479 | 0.953479 | 1197.71 | 846.57 | 0.00020485 | 0.00146370 | 3904.20 | 151 | 0 | 0.00142626 | 0.00234644 | -0.00142626 | 0.00145304 | 0.00002678 | 0 | 151 |
-| bucket_empirical | 151 | 3.172694 | 2.342704 | 2.923867 | 3.183116 | 11105.37 | 6460.57 | 0.00156327 | 0.00343536 | 49191.39 | 151 | 0 | 0.00337721 | 0.00644591 | 0.00303242 | 0.00145304 | 0.00448546 | 151 | 0 |
-| weighted_ladder_history | 151 | 1.767949 | 1.575639 | 1.741647 | 1.767949 | 5438.32 | 3094.19 | 0.00074870 | 0.00230467 | 23965.00 | 151 | 0 | 0.00226016 | 0.00444689 | 0.00183234 | 0.00145304 | 0.00328538 | 151 | 0 |
-| selector_managed_production | 151 | 0.819812 | 0.819812 | 0.819812 | 0.819812 | 1182.17 | 838.61 | 0.00020292 | 0.00108969 | 3904.20 | 151 | 0 | 0.00106577 | 0.00194989 | -0.00090624 | 0.00145304 | 0.00054680 | 39 | 112 |
-| residual_surface_production | 151 | 0.806735 | 0.806735 | 0.806735 | 0.806735 | 1155.65 | 823.70 | 0.00019931 | 0.00106250 | 3828.24 | 151 | 0 | 0.00103912 | 0.00190692 | -0.00087959 | 0.00145304 | 0.00057345 | 151 | 0 |
-| residual_surface_challenger | 151 | 0.902310 | 0.902310 | 0.902310 | 0.902310 | 1156.71 | 816.62 | 0.00019760 | 0.00141280 | 3800.86 | 151 | 0 | 0.00137537 | 0.00230008 | -0.00137537 | 0.00145304 | 0.00007767 | 151 | 0 |
-| allocation_exposure_router | 151 | 0.890548 | 0.890548 | 0.890548 | 0.890548 | 1557.48 | 921.68 | 0.00022302 | 0.00137509 | 5305.01 | 151 | 0 | 0.00133758 | 0.00229567 | -0.00126795 | 0.00145304 | 0.00018510 | 151 | 0 |
-| weighted_ladder_history_v2 | 151 | 2.176785 | 1.823779 | 2.099055 | 2.176785 | 6925.98 | 3950.94 | 0.00095601 | 0.00273932 | 30715.03 | 151 | 0 | 0.00269046 | 0.00531730 | 0.00233840 | 0.00145304 | 0.00379144 | 151 | 0 |
-| weighted_ladder_history_v3 | 151 | 1.316988 | 1.240658 | 1.314852 | 1.316988 | 3886.24 | 2219.61 | 0.00053708 | 0.00180263 | 17093.54 | 151 | 0 | 0.00176389 | 0.00339619 | 0.00121043 | 0.00145304 | 0.00266347 | 151 | 0 |
-| allocation_b_curve_expert | 151 | 0.890548 | 0.890548 | 0.890548 | 0.890548 | 1557.48 | 921.68 | 0.00022302 | 0.00137509 | 5305.01 | 151 | 0 | 0.00133758 | 0.00229567 | -0.00126795 | 0.00145304 | 0.00018510 | 151 | 0 |
+| rule_only | 191 | 0.961309 | 0.961309 | 0.961309 | 0.961309 | 1087.44 | 2864.95 | 0.00063338 | 0.00624691 | 20903.16 | 191 | 0 | 0.00644270 | 0.02722501 | -0.00644270 | 0.00647073 | 0.00002803 | 0 | 191 |
+| bucket_empirical | 191 | 4.385659 | 2.610077 | 3.623216 | 4.395615 | 9206.52 | 6978.37 | 0.00154278 | 0.00843769 | 49911.87 | 191 | 0 | 0.00859264 | 0.02703587 | -0.00084306 | 0.00647073 | 0.00562767 | 191 | 0 |
+| weighted_ladder_history | 191 | 3.293372 | 2.219015 | 2.870956 | 3.314558 | 4845.69 | 4661.70 | 0.00103061 | 0.00764872 | 32868.31 | 191 | 0 | 0.00781364 | 0.02653106 | -0.00166521 | 0.00647073 | 0.00480552 | 191 | 0 |
+| selector_managed_production | 191 | 0.961309 | 0.961309 | 0.961309 | 0.961309 | 1087.44 | 2864.95 | 0.00063338 | 0.00624691 | 20903.16 | 191 | 0 | 0.00644270 | 0.02722501 | -0.00644270 | 0.00647073 | 0.00002803 | 0 | 191 |
+| residual_surface_production | 191 | 0.946974 | 0.946974 | 0.946974 | 0.946974 | 1050.83 | 2844.36 | 0.00062883 | 0.00622037 | 20868.53 | 191 | 0 | 0.00641699 | 0.02722217 | -0.00641699 | 0.00647073 | 0.00005374 | 191 | 0 |
+| residual_surface_challenger | 191 | 0.900280 | 0.900280 | 0.900280 | 0.900280 | 1031.03 | 2808.05 | 0.00062080 | 0.00617463 | 20720.68 | 191 | 0 | 0.00637040 | 0.02720104 | -0.00637040 | 0.00647073 | 0.00010033 | 191 | 0 |
+| allocation_exposure_router | 191 | 1.016249 | 1.013244 | 1.016249 | 1.016249 | 1576.18 | 2878.99 | 0.00063649 | 0.00614690 | 19888.08 | 191 | 0 | 0.00634225 | 0.02719988 | -0.00623118 | 0.00647073 | 0.00023955 | 191 | 0 |
+| weighted_ladder_history_v2 | 191 | 3.867347 | 2.466832 | 3.231227 | 3.942377 | 6113.86 | 5367.58 | 0.00118667 | 0.00821869 | 37470.54 | 191 | 0 | 0.00836792 | 0.02657960 | -0.00093439 | 0.00647073 | 0.00553633 | 191 | 0 |
+| weighted_ladder_history_v3 | 191 | 2.565795 | 1.864970 | 2.370381 | 2.565795 | 3502.92 | 3920.67 | 0.00086678 | 0.00695738 | 28267.46 | 191 | 0 | 0.00714204 | 0.02652759 | -0.00257005 | 0.00647073 | 0.00390067 | 191 | 0 |
+| allocation_b_curve_expert | 191 | 1.016249 | 1.013244 | 1.016249 | 1.016249 | 1576.18 | 2878.99 | 0.00063649 | 0.00614690 | 19888.08 | 191 | 0 | 0.00634225 | 0.02719988 | -0.00623118 | 0.00647073 | 0.00023955 | 191 | 0 |
 ### 2025-09
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 403 | 0.931895 | 0.931895 | 0.931895 | 0.931895 | 14006.12 | 39420.84 | 0.00166589 | 0.01242976 | 353665.34 | 403 | 0 | 0.01210707 | 0.03946342 | -0.01210707 | 0.01228864 | 0.00018157 | 0 | 403 |
-| bucket_empirical | 403 | 4.357836 | 2.759185 | 3.888005 | 4.359470 | 94054.59 | 183168.66 | 0.00774056 | 0.01318193 | 1716502.33 | 403 | 0 | 0.01329691 | 0.03447880 | 0.00033207 | 0.01228864 | 0.01262071 | 403 | 0 |
-| weighted_ladder_history | 403 | 2.968194 | 2.217742 | 2.810029 | 2.968194 | 50734.29 | 99943.37 | 0.00422353 | 0.01186101 | 930792.39 | 403 | 0 | 0.01177770 | 0.03463347 | -0.00289170 | 0.01228864 | 0.00939694 | 403 | 0 |
+| bucket_empirical | 403 | 5.682822 | 3.139080 | 4.600442 | 6.649278 | 143487.97 | 273998.26 | 0.01157895 | 0.01442663 | 2586758.34 | 403 | 0 | 0.01473564 | 0.03433826 | 0.00341831 | 0.01228864 | 0.01570695 | 403 | 0 |
+| weighted_ladder_history | 403 | 4.355979 | 2.697988 | 3.609162 | 5.264885 | 148266.34 | 265188.32 | 0.01120665 | 0.01270724 | 2548045.44 | 403 | 0 | 0.01283853 | 0.03390532 | 0.00010330 | 0.01228864 | 0.01239194 | 403 | 0 |
 | selector_managed_production | 403 | 0.931895 | 0.931895 | 0.931895 | 0.931895 | 14006.12 | 39420.84 | 0.00166589 | 0.01242976 | 353665.34 | 403 | 0 | 0.01210707 | 0.03946342 | -0.01210707 | 0.01228864 | 0.00018157 | 0 | 403 |
-| residual_surface_production | 403 | 0.824143 | 0.824143 | 0.824143 | 0.824143 | 13608.46 | 38599.51 | 0.00163119 | 0.01199922 | 348388.11 | 403 | 0 | 0.01166631 | 0.03912291 | -0.01166007 | 0.01228864 | 0.00062856 | 403 | 0 |
-| residual_surface_challenger | 403 | 0.800154 | 0.800154 | 0.800154 | 0.800154 | 13603.63 | 38586.91 | 0.00163065 | 0.01198882 | 348388.11 | 403 | 0 | 0.01165592 | 0.03912259 | -0.01164968 | 0.01228864 | 0.00063896 | 403 | 0 |
-| allocation_exposure_router | 403 | 0.762243 | 0.762243 | 0.762243 | 0.762243 | 13555.13 | 38341.53 | 0.00162028 | 0.01181462 | 348388.11 | 403 | 0 | 0.01149624 | 0.03908225 | -0.01134390 | 0.01228864 | 0.00094473 | 403 | 0 |
-| weighted_ladder_history_v2 | 403 | 3.501570 | 2.426873 | 3.206397 | 3.502533 | 61446.09 | 121669.40 | 0.00514165 | 0.01233199 | 1138229.04 | 403 | 0 | 0.01230669 | 0.03424999 | -0.00149133 | 0.01228864 | 0.01079730 | 403 | 0 |
-| weighted_ladder_history_v3 | 403 | 2.327699 | 1.921601 | 2.264597 | 2.327699 | 38149.01 | 74518.36 | 0.00314909 | 0.01139689 | 691513.61 | 403 | 0 | 0.01124892 | 0.03525052 | -0.00462999 | 0.01228864 | 0.00765864 | 403 | 0 |
-| allocation_b_curve_expert | 403 | 0.764622 | 0.764622 | 0.764622 | 0.764622 | 23040.03 | 46927.68 | 0.00198313 | 0.01176092 | 436588.47 | 403 | 0 | 0.01144416 | 0.03907669 | -0.01076849 | 0.01228864 | 0.00152014 | 403 | 0 |
+| residual_surface_production | 403 | 0.820362 | 0.820362 | 0.820362 | 0.820362 | 13428.31 | 38140.97 | 0.00161181 | 0.01196218 | 344618.62 | 403 | 0 | 0.01162992 | 0.03909541 | -0.01161897 | 0.01228864 | 0.00066967 | 403 | 0 |
+| residual_surface_challenger | 403 | 0.792040 | 0.792040 | 0.792040 | 0.792040 | 13421.64 | 38123.33 | 0.00161106 | 0.01195081 | 344618.62 | 403 | 0 | 0.01161855 | 0.03909508 | -0.01160759 | 0.01228864 | 0.00068104 | 403 | 0 |
+| allocation_exposure_router | 403 | 0.833550 | 0.833550 | 0.833550 | 0.833550 | 13418.46 | 38012.48 | 0.00160638 | 0.01177341 | 344618.62 | 403 | 0 | 0.01146134 | 0.03904874 | -0.01125928 | 0.01228864 | 0.00102936 | 403 | 0 |
+| weighted_ladder_history_v2 | 403 | 4.963358 | 2.932614 | 4.012288 | 6.020674 | 172603.09 | 309858.99 | 0.01309440 | 0.01339759 | 2975488.40 | 403 | 0 | 0.01362022 | 0.03368363 | 0.00193818 | 0.01228864 | 0.01422682 | 403 | 0 |
+| weighted_ladder_history_v3 | 403 | 3.612555 | 2.332030 | 3.059875 | 4.225741 | 117922.56 | 209829.40 | 0.00886723 | 0.01195719 | 2014960.23 | 403 | 0 | 0.01197792 | 0.03442741 | -0.00218862 | 0.01228864 | 0.01010001 | 403 | 0 |
+| allocation_b_curve_expert | 403 | 0.871657 | 0.871657 | 0.871657 | 0.871657 | 38251.05 | 69798.85 | 0.00294964 | 0.01177808 | 658561.20 | 403 | 0 | 0.01147662 | 0.03904684 | -0.01055068 | 0.01228864 | 0.00173795 | 403 | 0 |
 ### 2025-10
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 366 | 0.946055 | 0.946055 | 0.946055 | 0.946055 | 2550.03 | 69988.82 | 0.00721458 | 0.00864574 | 683484.67 | 366 | 0 | 0.00967023 | 0.03985724 | -0.00967023 | 0.00992544 | 0.00025520 | 0 | 366 |
-| bucket_empirical | 366 | 2.160420 | 1.872193 | 2.152899 | 2.160420 | 13582.68 | 443855.76 | 0.04575350 | 0.00887540 | 4381934.67 | 366 | 0 | 0.00982392 | 0.03274096 | 0.00095843 | 0.00992544 | 0.01088386 | 366 | 0 |
-| weighted_ladder_history | 366 | 1.438166 | 1.374519 | 1.438166 | 1.438166 | 9961.03 | 335689.52 | 0.03460352 | 0.00824528 | 3315128.57 | 366 | 0 | 0.00916542 | 0.03310282 | -0.00152325 | 0.00992544 | 0.00840218 | 366 | 0 |
+| bucket_empirical | 366 | 3.993399 | 2.546289 | 3.400000 | 4.009528 | 16084.04 | 516658.30 | 0.05325812 | 0.01018765 | 5096288.24 | 366 | 0 | 0.01125890 | 0.03061350 | 0.00627088 | 0.00992544 | 0.01619632 | 366 | 0 |
+| weighted_ladder_history | 366 | 3.127921 | 2.080630 | 2.626931 | 3.234319 | 10394.97 | 337240.99 | 0.03476345 | 0.00807073 | 3327284.04 | 366 | 0 | 0.00891459 | 0.03003906 | 0.00128190 | 0.00992544 | 0.01120734 | 366 | 0 |
 | selector_managed_production | 366 | 0.946055 | 0.946055 | 0.946055 | 0.946055 | 2550.03 | 69988.82 | 0.00721458 | 0.00864574 | 683484.67 | 366 | 0 | 0.00967023 | 0.03985724 | -0.00967023 | 0.00992544 | 0.00025520 | 0 | 366 |
-| residual_surface_production | 366 | 0.899693 | 0.899693 | 0.899693 | 0.899693 | 2479.36 | 68250.79 | 0.00703542 | 0.00815643 | 666739.38 | 366 | 0 | 0.00911037 | 0.03864921 | -0.00911037 | 0.00992544 | 0.00081506 | 366 | 0 |
-| residual_surface_challenger | 366 | 0.818816 | 0.818816 | 0.818816 | 0.818816 | 2435.38 | 68194.57 | 0.00702963 | 0.00810315 | 666739.38 | 366 | 0 | 0.00905744 | 0.03864525 | -0.00905617 | 0.00992544 | 0.00086927 | 366 | 0 |
-| allocation_exposure_router | 366 | 0.718132 | 0.718132 | 0.718132 | 0.718132 | 2266.55 | 68003.51 | 0.00700993 | 0.00807451 | 666739.38 | 366 | 0 | 0.00902925 | 0.03864506 | -0.00901933 | 0.00992544 | 0.00090611 | 366 | 0 |
-| weighted_ladder_history_v2 | 366 | 1.690921 | 1.562158 | 1.690921 | 1.690921 | 12017.08 | 404464.81 | 0.04169301 | 0.00858126 | 3994952.16 | 366 | 0 | 0.00952500 | 0.03301523 | -0.00027393 | 0.00992544 | 0.00965150 | 366 | 0 |
-| weighted_ladder_history_v3 | 366 | 1.158518 | 1.146635 | 1.158518 | 1.158518 | 7597.84 | 255628.21 | 0.02635064 | 0.00790120 | 2523438.20 | 366 | 0 | 0.00880072 | 0.03361226 | -0.00306542 | 0.00992544 | 0.00686002 | 366 | 0 |
-| allocation_b_curve_expert | 366 | 0.730164 | 0.730164 | 0.730164 | 0.730164 | 1905.19 | 55175.37 | 0.00568758 | 0.00820454 | 539943.00 | 366 | 0 | 0.00917953 | 0.03871685 | -0.00786319 | 0.00992544 | 0.00206224 | 366 | 0 |
+| residual_surface_production | 366 | 0.898647 | 0.898647 | 0.898647 | 0.898647 | 2460.57 | 67641.03 | 0.00697257 | 0.00814000 | 660741.75 | 366 | 0 | 0.00909145 | 0.03859738 | -0.00909145 | 0.00992544 | 0.00083399 | 366 | 0 |
+| residual_surface_challenger | 366 | 0.814238 | 0.814238 | 0.814238 | 0.814238 | 2411.19 | 67577.26 | 0.00696599 | 0.00808607 | 660741.75 | 366 | 0 | 0.00903784 | 0.03859341 | -0.00903657 | 0.00992544 | 0.00088887 | 366 | 0 |
+| allocation_exposure_router | 366 | 0.803939 | 0.803939 | 0.803939 | 0.803939 | 2399.11 | 67520.29 | 0.00696012 | 0.00806464 | 660741.75 | 366 | 0 | 0.00901710 | 0.03859320 | -0.00897023 | 0.00992544 | 0.00095521 | 366 | 0 |
+| weighted_ladder_history_v2 | 366 | 3.598838 | 2.327753 | 2.972215 | 3.814280 | 12308.04 | 398235.52 | 0.04105088 | 0.00873862 | 3928891.44 | 366 | 0 | 0.00962790 | 0.02979640 | 0.00292582 | 0.00992544 | 0.01285125 | 366 | 0 |
+| weighted_ladder_history_v3 | 366 | 2.509978 | 1.754213 | 2.196104 | 2.527136 | 8023.45 | 261068.73 | 0.02691146 | 0.00743787 | 2575493.29 | 366 | 0 | 0.00825038 | 0.03086959 | -0.00077221 | 0.00992544 | 0.00915322 | 366 | 0 |
+| allocation_b_curve_expert | 366 | 0.839585 | 0.839585 | 0.839585 | 0.839585 | 3399.43 | 103031.72 | 0.01062071 | 0.00844825 | 1012017.01 | 366 | 0 | 0.00946044 | 0.03876207 | -0.00752216 | 0.00992544 | 0.00240328 | 366 | 0 |
 ### 2025-11
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 430 | 0.908352 | 0.908352 | 0.908352 | 0.908352 | 5107.23 | 114901.48 | 0.00764895 | 0.01974664 | 1047863.58 | 430 | 0 | 0.01989033 | 0.04453293 | -0.01986082 | 0.02092668 | 0.00106587 | 0 | 430 |
-| bucket_empirical | 430 | 2.365143 | 1.674357 | 2.162656 | 2.392471 | 18892.28 | 565519.48 | 0.03764644 | 0.01446703 | 5506415.65 | 430 | 0 | 0.01489293 | 0.03447451 | 0.00567526 | 0.02092668 | 0.02660195 | 430 | 0 |
-| weighted_ladder_history | 430 | 1.470521 | 1.220897 | 1.424776 | 1.471698 | 14024.72 | 354915.57 | 0.02362661 | 0.01119778 | 3428617.56 | 430 | 0 | 0.01145964 | 0.03194419 | -0.00041343 | 0.02092668 | 0.02051325 | 430 | 0 |
-| selector_managed_production | 430 | 0.918976 | 0.918976 | 0.918976 | 0.918976 | 5109.53 | 114903.06 | 0.00764906 | 0.01974737 | 1047863.58 | 430 | 0 | 0.01989119 | 0.04453293 | -0.01985518 | 0.02092668 | 0.00107150 | 8 | 422 |
-| residual_surface_production | 430 | 0.902138 | 0.899124 | 0.902138 | 0.902138 | 4917.38 | 110066.59 | 0.00732709 | 0.01791096 | 1012077.31 | 430 | 0 | 0.01804355 | 0.04149815 | -0.01719115 | 0.02092668 | 0.00373553 | 430 | 0 |
-| residual_surface_challenger | 430 | 0.835307 | 0.832293 | 0.835307 | 0.835307 | 4887.28 | 110037.31 | 0.00732515 | 0.01789321 | 1012077.31 | 430 | 0 | 0.01802497 | 0.04149741 | -0.01717865 | 0.02092668 | 0.00374803 | 430 | 0 |
-| allocation_exposure_router | 430 | 0.861263 | 0.858250 | 0.861263 | 0.861263 | 4831.83 | 109990.58 | 0.00732204 | 0.01789573 | 1012077.31 | 430 | 0 | 0.01801390 | 0.04149646 | -0.01705811 | 0.02092668 | 0.00386857 | 430 | 0 |
-| weighted_ladder_history_v2 | 430 | 1.734669 | 1.370468 | 1.671989 | 1.742718 | 16112.87 | 422183.70 | 0.02810462 | 0.01212122 | 4094396.60 | 430 | 0 | 0.01243146 | 0.03197356 | 0.00251983 | 0.02092668 | 0.02344652 | 430 | 0 |
-| weighted_ladder_history_v3 | 430 | 1.172204 | 1.059263 | 1.152216 | 1.172204 | 11653.69 | 278936.72 | 0.01856872 | 0.01110990 | 2690163.50 | 430 | 0 | 0.01132297 | 0.03274966 | -0.00406847 | 0.02092668 | 0.01685821 | 430 | 0 |
-| allocation_b_curve_expert | 430 | 0.959452 | 0.918422 | 0.949623 | 0.959452 | 13377.86 | 154921.14 | 0.01031305 | 0.01721938 | 1471001.29 | 430 | 0 | 0.01733016 | 0.04094832 | -0.01337885 | 0.02092668 | 0.00754783 | 430 | 0 |
+| bucket_empirical | 430 | 3.501981 | 2.293695 | 2.981753 | 3.771536 | 26726.46 | 729347.46 | 0.04855241 | 0.02304316 | 7067194.16 | 430 | 0 | 0.02387831 | 0.04214939 | 0.01792119 | 0.02092668 | 0.03884787 | 430 | 0 |
+| weighted_ladder_history | 430 | 2.315377 | 1.719971 | 2.104529 | 2.401234 | 18584.57 | 432274.65 | 0.02877637 | 0.01286814 | 4195466.28 | 430 | 0 | 0.01322404 | 0.03155576 | 0.00482358 | 0.02092668 | 0.02575026 | 430 | 0 |
+| selector_managed_production | 430 | 0.908352 | 0.908352 | 0.908352 | 0.908352 | 5107.23 | 114901.48 | 0.00764895 | 0.01974664 | 1047863.58 | 430 | 0 | 0.01989033 | 0.04453293 | -0.01986082 | 0.02092668 | 0.00106587 | 0 | 430 |
+| residual_surface_production | 430 | 0.890858 | 0.885395 | 0.890858 | 0.890858 | 4869.33 | 108972.64 | 0.00725427 | 0.01787840 | 1002931.87 | 430 | 0 | 0.01800980 | 0.04145336 | -0.01714422 | 0.02092668 | 0.00378246 | 430 | 0 |
+| residual_surface_challenger | 430 | 0.832442 | 0.826979 | 0.832442 | 0.832442 | 4838.75 | 108940.74 | 0.00725215 | 0.01786109 | 1002931.87 | 430 | 0 | 0.01799178 | 0.04145262 | -0.01712580 | 0.02092668 | 0.00380088 | 430 | 0 |
+| allocation_exposure_router | 430 | 0.941212 | 0.935749 | 0.941212 | 0.941212 | 4904.30 | 109010.38 | 0.00725678 | 0.01787712 | 1002931.87 | 430 | 0 | 0.01799127 | 0.04145242 | -0.01697491 | 0.02092668 | 0.00395177 | 430 | 0 |
+| weighted_ladder_history_v2 | 430 | 2.734401 | 1.951842 | 2.453285 | 2.861613 | 21599.46 | 508732.35 | 0.03386614 | 0.01535425 | 4930061.25 | 430 | 0 | 0.01579587 | 0.03277356 | 0.00852653 | 0.02092668 | 0.02945321 | 430 | 0 |
+| weighted_ladder_history_v3 | 430 | 1.819722 | 1.434128 | 1.689750 | 1.855647 | 15310.40 | 341799.62 | 0.02275348 | 0.01095933 | 3310578.93 | 430 | 0 | 0.01122470 | 0.03131955 | 0.00019510 | 0.02092668 | 0.02112178 | 430 | 0 |
+| allocation_b_curve_expert | 430 | 1.143021 | 1.064167 | 1.118248 | 1.143021 | 17391.28 | 201764.49 | 0.01343139 | 0.01787950 | 1905299.06 | 430 | 0 | 0.01801875 | 0.04144766 | -0.01230671 | 0.02092668 | 0.00861997 | 430 | 0 |
 ### 2025-12
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 987 | 0.911238 | 0.911238 | 0.911238 | 0.911238 | 28789.88 | 273361.23 | 0.04742800 | 0.04944512 | 2662509.00 | 987 | 0 | 0.04645727 | 0.13808137 | -0.04645727 | 0.05348444 | 0.00702717 | 0 | 987 |
-| bucket_empirical | 987 | 1.668336 | 1.461421 | 1.637811 | 1.669460 | 29816.42 | 283566.93 | 0.04919868 | 0.04584584 | 2770777.03 | 987 | 0 | 0.04235463 | 0.14717189 | -0.03029026 | 0.05348444 | 0.02319417 | 987 | 0 |
-| weighted_ladder_history | 987 | 1.098156 | 1.023117 | 1.095898 | 1.098156 | 27400.48 | 263503.23 | 0.04571764 | 0.04458322 | 2583324.29 | 987 | 0 | 0.04105013 | 0.14440672 | -0.03404107 | 0.05348444 | 0.01944336 | 987 | 0 |
+| bucket_empirical | 987 | 2.398376 | 1.834089 | 2.171708 | 2.423921 | 31906.74 | 301663.65 | 0.05233845 | 0.04683373 | 2939586.52 | 987 | 0 | 0.04367169 | 0.14306035 | -0.02232960 | 0.05348444 | 0.03115483 | 987 | 0 |
+| weighted_ladder_history | 987 | 1.716839 | 1.353646 | 1.534070 | 1.722601 | 27319.90 | 267296.00 | 0.04637569 | 0.04380278 | 2612863.76 | 987 | 0 | 0.04042026 | 0.14060442 | -0.02945437 | 0.05348444 | 0.02403007 | 987 | 0 |
 | selector_managed_production | 987 | 0.911238 | 0.911238 | 0.911238 | 0.911238 | 28789.88 | 273361.23 | 0.04742800 | 0.04944512 | 2662509.00 | 987 | 0 | 0.04645727 | 0.13808137 | -0.04645727 | 0.05348444 | 0.00702717 | 0 | 987 |
-| residual_surface_production | 987 | 0.764872 | 0.764872 | 0.764872 | 0.764872 | 25158.98 | 256075.66 | 0.04442896 | 0.02646262 | 2516401.90 | 987 | 0 | 0.02613114 | 0.08774124 | -0.02488754 | 0.05348444 | 0.02859690 | 987 | 0 |
-| residual_surface_challenger | 987 | 0.720385 | 0.720385 | 0.720385 | 0.720385 | 25138.01 | 256048.28 | 0.04442421 | 0.02644446 | 2516401.90 | 987 | 0 | 0.02611286 | 0.08774071 | -0.02486873 | 0.05348444 | 0.02861571 | 987 | 0 |
-| allocation_exposure_router | 987 | 0.692733 | 0.692733 | 0.692733 | 0.692733 | 25093.61 | 255978.92 | 0.04441218 | 0.02639764 | 2516401.90 | 987 | 0 | 0.02606784 | 0.08773868 | -0.02478737 | 0.05348444 | 0.02869707 | 987 | 0 |
-| weighted_ladder_history_v2 | 987 | 1.296454 | 1.172822 | 1.290068 | 1.296454 | 28414.65 | 270915.05 | 0.04700359 | 0.04513045 | 2649282.78 | 987 | 0 | 0.04157407 | 0.14578605 | -0.03217847 | 0.05348444 | 0.02130597 | 987 | 0 |
-| weighted_ladder_history_v3 | 987 | 0.873145 | 0.848814 | 0.873145 | 0.873145 | 26431.92 | 256872.24 | 0.04456717 | 0.04415952 | 2525046.51 | 987 | 0 | 0.04067115 | 0.14283374 | -0.03636921 | 0.05348444 | 0.01711523 | 987 | 0 |
-| allocation_b_curve_expert | 987 | 0.631204 | 0.631204 | 0.631204 | 0.631204 | 8376.30 | 175141.94 | 0.03038702 | 0.02153011 | 1721273.44 | 987 | 0 | 0.02149600 | 0.07519102 | -0.01950401 | 0.05348444 | 0.03398043 | 987 | 0 |
+| residual_surface_production | 987 | 0.760146 | 0.760146 | 0.760146 | 0.760146 | 24787.07 | 254345.61 | 0.04412880 | 0.02608429 | 2499605.74 | 987 | 0 | 0.02579805 | 0.08692788 | -0.02455187 | 0.05348444 | 0.02893257 | 987 | 0 |
+| residual_surface_challenger | 987 | 0.714523 | 0.714523 | 0.714523 | 0.714523 | 24764.28 | 254315.58 | 0.04412359 | 0.02606593 | 2499605.74 | 987 | 0 | 0.02577956 | 0.08692734 | -0.02453285 | 0.05348444 | 0.02895158 | 987 | 0 |
+| allocation_exposure_router | 987 | 0.718664 | 0.718664 | 0.718664 | 0.718664 | 24767.49 | 254287.44 | 0.04411871 | 0.02602723 | 2499605.74 | 987 | 0 | 0.02574300 | 0.08692522 | -0.02443299 | 0.05348444 | 0.02905144 | 987 | 0 |
+| weighted_ladder_history_v2 | 987 | 2.005542 | 1.560249 | 1.780707 | 2.041532 | 28372.47 | 275679.18 | 0.04783016 | 0.04449507 | 2693042.85 | 987 | 0 | 0.04111432 | 0.14160313 | -0.02690376 | 0.05348444 | 0.02658068 | 987 | 0 |
+| weighted_ladder_history_v3 | 987 | 1.340289 | 1.095638 | 1.238857 | 1.340289 | 26094.95 | 258253.09 | 0.04480675 | 0.04316680 | 2534687.55 | 987 | 0 | 0.03978555 | 0.13957794 | -0.03264251 | 0.05348444 | 0.02084193 | 987 | 0 |
+| allocation_b_curve_expert | 987 | 0.675170 | 0.675170 | 0.675170 | 0.675170 | 7954.30 | 176795.01 | 0.03067382 | 0.02110669 | 1733564.24 | 987 | 0 | 0.02116961 | 0.07284255 | -0.01838710 | 0.05348444 | 0.03509733 | 987 | 0 |
 ### 2026-01
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 457 | 0.907604 | 0.907604 | 0.907604 | 0.907604 | 28784.26 | 154999.81 | 0.00928629 | 0.01720555 | 1461184.76 | 457 | 0 | 0.01838452 | 0.07047636 | -0.01838417 | 0.01961450 | 0.00123032 | 0 | 457 |
-| bucket_empirical | 457 | 3.304482 | 1.972406 | 2.622995 | 4.373299 | 67190.79 | 252202.72 | 0.01510988 | 0.01903904 | 2223816.31 | 457 | 0 | 0.02030867 | 0.06066802 | 0.00325650 | 0.01961450 | 0.02287099 | 457 | 0 |
-| weighted_ladder_history | 457 | 2.498247 | 1.601681 | 2.031768 | 3.419214 | 50736.66 | 214079.22 | 0.01282584 | 0.01555382 | 1930676.13 | 457 | 0 | 0.01663379 | 0.06090958 | -0.00399958 | 0.01961450 | 0.01561492 | 457 | 0 |
+| bucket_empirical | 457 | 3.429362 | 2.028943 | 2.752339 | 4.481203 | 68879.94 | 253056.97 | 0.01516106 | 0.01997282 | 2235477.73 | 457 | 0 | 0.02128898 | 0.06023178 | 0.00570388 | 0.01961450 | 0.02531838 | 457 | 0 |
+| weighted_ladder_history | 457 | 2.539496 | 1.666315 | 2.089821 | 3.375388 | 47222.08 | 190917.58 | 0.01143818 | 0.01553063 | 1708962.12 | 457 | 0 | 0.01659359 | 0.05939453 | -0.00263093 | 0.01961450 | 0.01698356 | 457 | 0 |
 | selector_managed_production | 457 | 0.907604 | 0.907604 | 0.907604 | 0.907604 | 28784.26 | 154999.81 | 0.00928629 | 0.01720555 | 1461184.76 | 457 | 0 | 0.01838452 | 0.07047636 | -0.01838417 | 0.01961450 | 0.00123032 | 0 | 457 |
-| residual_surface_production | 457 | 0.765566 | 0.765566 | 0.765566 | 0.765566 | 25411.95 | 138174.70 | 0.00827827 | 0.01450941 | 1309041.07 | 457 | 0 | 0.01549566 | 0.06406522 | -0.01503714 | 0.01961450 | 0.00457735 | 457 | 0 |
-| residual_surface_challenger | 457 | 0.765566 | 0.765566 | 0.765566 | 0.765566 | 25411.95 | 138174.70 | 0.00827827 | 0.01450941 | 1309041.07 | 457 | 0 | 0.01549566 | 0.06406522 | -0.01503714 | 0.01961450 | 0.00457735 | 457 | 0 |
-| allocation_exposure_router | 457 | 0.795575 | 0.795575 | 0.795575 | 0.795575 | 25399.24 | 138180.03 | 0.00827859 | 0.01450407 | 1309041.07 | 457 | 0 | 0.01549251 | 0.06406512 | -0.01487978 | 0.01961450 | 0.00473471 | 457 | 0 |
-| weighted_ladder_history_v2 | 457 | 2.776490 | 1.765816 | 2.266417 | 3.821747 | 55566.72 | 227313.29 | 0.01361871 | 0.01616355 | 2043531.26 | 457 | 0 | 0.01728015 | 0.06008667 | -0.00184189 | 0.01961450 | 0.01777260 | 457 | 0 |
-| weighted_ladder_history_v3 | 457 | 2.156654 | 1.376699 | 1.724273 | 2.930418 | 44866.89 | 197993.24 | 0.01186210 | 0.01493306 | 1791636.52 | 457 | 0 | 0.01597488 | 0.06218583 | -0.00669669 | 0.01961450 | 0.01291780 | 457 | 0 |
-| allocation_b_curve_expert | 457 | 0.943919 | 0.841199 | 0.919648 | 0.943919 | 9990.89 | 52832.53 | 0.00316528 | 0.01348434 | 468600.68 | 457 | 0 | 0.01440094 | 0.06338779 | -0.01113059 | 0.01961450 | 0.00848391 | 457 | 0 |
+| residual_surface_production | 457 | 0.767336 | 0.767336 | 0.767336 | 0.767336 | 25053.51 | 136385.84 | 0.00817110 | 0.01446792 | 1291171.70 | 457 | 0 | 0.01545138 | 0.06403079 | -0.01499081 | 0.01961450 | 0.00462368 | 457 | 0 |
+| residual_surface_challenger | 457 | 0.767336 | 0.767336 | 0.767336 | 0.767336 | 25053.51 | 136385.84 | 0.00817110 | 0.01446792 | 1291171.70 | 457 | 0 | 0.01545138 | 0.06403079 | -0.01499081 | 0.01961450 | 0.00462368 | 457 | 0 |
+| allocation_exposure_router | 457 | 0.805599 | 0.805599 | 0.805599 | 0.805599 | 25044.34 | 136406.78 | 0.00817235 | 0.01447609 | 1291171.70 | 457 | 0 | 0.01546324 | 0.06403126 | -0.01481108 | 0.01961450 | 0.00480342 | 457 | 0 |
+| weighted_ladder_history_v2 | 457 | 2.834037 | 1.841028 | 2.342847 | 3.774600 | 52077.65 | 204082.98 | 0.01222694 | 0.01627529 | 1822169.11 | 457 | 0 | 0.01738337 | 0.05852593 | -0.00026795 | 0.01961450 | 0.01934655 | 457 | 0 |
+| weighted_ladder_history_v3 | 457 | 2.183214 | 1.425723 | 1.760651 | 2.874696 | 41980.87 | 178990.85 | 0.01072363 | 0.01480699 | 1611493.89 | 457 | 0 | 0.01582662 | 0.06080595 | -0.00558467 | 0.01961450 | 0.01402983 | 457 | 0 |
+| allocation_b_curve_expert | 457 | 1.037795 | 0.880793 | 0.972117 | 1.037795 | 14089.25 | 76177.47 | 0.00456392 | 0.01390297 | 687775.52 | 457 | 0 | 0.01485156 | 0.06361812 | -0.01066107 | 0.01961450 | 0.00895343 | 457 | 0 |
 ### 2026-02
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 437 | 0.925558 | 0.925558 | 0.925558 | 0.925558 | 10125.23 | 260967.88 | 0.01355886 | 0.04565736 | 2447533.11 | 437 | 0 | 0.04864557 | 0.14980778 | -0.04864557 | 0.05094422 | 0.00229864 | 0 | 437 |
-| bucket_empirical | 437 | 4.359678 | 2.545236 | 3.483614 | 5.212210 | 55761.13 | 704930.71 | 0.03662541 | 0.05204259 | 5896717.12 | 437 | 0 | 0.05289523 | 0.13062424 | -0.01499528 | 0.05094422 | 0.03594894 | 437 | 0 |
-| weighted_ladder_history | 437 | 3.000744 | 1.916050 | 2.439215 | 3.637468 | 43231.66 | 436182.51 | 0.02266232 | 0.04360210 | 3537524.27 | 437 | 0 | 0.04565494 | 0.13414066 | -0.02850419 | 0.05094422 | 0.02244003 | 437 | 0 |
+| bucket_empirical | 437 | 4.755576 | 2.757127 | 3.825746 | 5.647242 | 57632.79 | 761599.82 | 0.03956972 | 0.05337684 | 6416401.32 | 437 | 0 | 0.05401872 | 0.12775203 | -0.01100820 | 0.05094422 | 0.03993601 | 437 | 0 |
+| weighted_ladder_history | 437 | 3.287448 | 2.150800 | 2.754882 | 3.799138 | 41573.71 | 435799.78 | 0.02264243 | 0.04361953 | 3538975.88 | 437 | 0 | 0.04551440 | 0.13091460 | -0.02571895 | 0.05094422 | 0.02522527 | 437 | 0 |
 | selector_managed_production | 437 | 0.925558 | 0.925558 | 0.925558 | 0.925558 | 10125.23 | 260967.88 | 0.01355886 | 0.04565736 | 2447533.11 | 437 | 0 | 0.04864557 | 0.14980778 | -0.04864557 | 0.05094422 | 0.00229864 | 0 | 437 |
-| residual_surface_production | 437 | 0.750427 | 0.750427 | 0.750427 | 0.750427 | 8896.74 | 231890.55 | 0.01204812 | 0.03930656 | 2201152.52 | 437 | 0 | 0.04194382 | 0.13172657 | -0.04194288 | 0.05094422 | 0.00900133 | 437 | 0 |
-| residual_surface_challenger | 437 | 0.721630 | 0.721630 | 0.721630 | 0.721630 | 8825.55 | 231852.79 | 0.01204615 | 0.03929346 | 2201152.52 | 437 | 0 | 0.04193083 | 0.13172644 | -0.04192989 | 0.05094422 | 0.00901432 | 437 | 0 |
-| allocation_exposure_router | 437 | 0.672458 | 0.672458 | 0.672458 | 0.672458 | 8690.26 | 231736.19 | 0.01204010 | 0.03921774 | 2201152.52 | 437 | 0 | 0.04184815 | 0.13172538 | -0.04176577 | 0.05094422 | 0.00917844 | 437 | 0 |
-| weighted_ladder_history_v2 | 437 | 3.367076 | 2.113083 | 2.723839 | 4.224757 | 48848.59 | 480237.13 | 0.02495122 | 0.04464824 | 3877995.60 | 437 | 0 | 0.04650155 | 0.13218244 | -0.02548298 | 0.05094422 | 0.02546124 | 437 | 0 |
-| weighted_ladder_history_v3 | 437 | 2.544892 | 1.625788 | 2.054132 | 2.891245 | 36220.74 | 381146.57 | 0.01980287 | 0.04256697 | 3123270.88 | 437 | 0 | 0.04487550 | 0.13674463 | -0.03228070 | 0.05094422 | 0.01866352 | 437 | 0 |
-| allocation_b_curve_expert | 437 | 0.642402 | 0.642402 | 0.642402 | 0.642402 | 4981.28 | 126230.45 | 0.00655844 | 0.03819506 | 1180135.53 | 437 | 0 | 0.04082070 | 0.13133040 | -0.03693029 | 0.05094422 | 0.01401392 | 437 | 0 |
+| residual_surface_production | 437 | 0.747403 | 0.747403 | 0.747403 | 0.747403 | 8796.18 | 229302.39 | 0.01191365 | 0.03924373 | 2176735.32 | 437 | 0 | 0.04187854 | 0.13169108 | -0.04187679 | 0.05094422 | 0.00906743 | 437 | 0 |
+| residual_surface_challenger | 437 | 0.718492 | 0.718492 | 0.718492 | 0.718492 | 8724.53 | 229264.36 | 0.01191167 | 0.03923062 | 2176735.32 | 437 | 0 | 0.04186553 | 0.13169095 | -0.04186378 | 0.05094422 | 0.00908044 | 437 | 0 |
+| allocation_exposure_router | 437 | 0.682721 | 0.682721 | 0.682721 | 0.682721 | 8669.18 | 229192.48 | 0.01190794 | 0.03917012 | 2176735.32 | 437 | 0 | 0.04179967 | 0.13169005 | -0.04167549 | 0.05094422 | 0.00926873 | 437 | 0 |
+| weighted_ladder_history_v2 | 437 | 3.723561 | 2.364166 | 3.112058 | 4.435377 | 46953.99 | 479817.25 | 0.02492941 | 0.04489098 | 3878461.54 | 437 | 0 | 0.04657019 | 0.12859002 | -0.02227996 | 0.05094422 | 0.02866426 | 437 | 0 |
+| weighted_ladder_history_v3 | 437 | 2.743255 | 1.836758 | 2.277652 | 2.996890 | 34850.51 | 380798.00 | 0.01978476 | 0.04232725 | 3123282.60 | 437 | 0 | 0.04450084 | 0.13402699 | -0.03001769 | 0.05094422 | 0.02092652 | 437 | 0 |
+| allocation_b_curve_expert | 437 | 0.699625 | 0.699625 | 0.699625 | 0.699625 | 7442.62 | 182442.61 | 0.00947900 | 0.03871603 | 1721886.32 | 437 | 0 | 0.04136163 | 0.13154762 | -0.03635691 | 0.05094422 | 0.01458730 | 437 | 0 |
 ### 2026-03
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 615 | 0.925153 | 0.925153 | 0.925153 | 0.925153 | 11191.58 | 43817.84 | 0.00657929 | 0.01553849 | 401539.29 | 615 | 0 | 0.01559310 | 0.03190683 | -0.01559295 | 0.01637914 | 0.00078619 | 0 | 615 |
-| bucket_empirical | 615 | 2.518004 | 1.719086 | 2.107295 | 2.855693 | 24973.76 | 95716.31 | 0.01437188 | 0.02579721 | 877808.53 | 615 | 0 | 0.02584227 | 0.04454520 | 0.01963093 | 0.01637914 | 0.03601007 | 615 | 0 |
-| weighted_ladder_history | 615 | 1.501213 | 1.163604 | 1.374340 | 1.590297 | 12114.52 | 51193.56 | 0.00768676 | 0.01316790 | 473984.84 | 615 | 0 | 0.01319507 | 0.02447916 | 0.00455866 | 0.01637914 | 0.02093780 | 615 | 0 |
+| bucket_empirical | 615 | 2.819218 | 1.820016 | 2.373653 | 3.202942 | 28135.80 | 107765.12 | 0.01618102 | 0.02882014 | 984778.67 | 615 | 0 | 0.02886684 | 0.05005414 | 0.02340204 | 0.01637914 | 0.03978118 | 615 | 0 |
+| weighted_ladder_history | 615 | 1.746332 | 1.263987 | 1.586334 | 1.844815 | 13789.54 | 56725.52 | 0.00851738 | 0.01434911 | 528561.03 | 615 | 0 | 0.01437403 | 0.02610240 | 0.00704567 | 0.01637914 | 0.02342481 | 615 | 0 |
 | selector_managed_production | 615 | 0.925153 | 0.925153 | 0.925153 | 0.925153 | 11191.58 | 43817.84 | 0.00657929 | 0.01553849 | 401539.29 | 615 | 0 | 0.01559310 | 0.03190683 | -0.01559295 | 0.01637914 | 0.00078619 | 0 | 615 |
-| residual_surface_production | 615 | 0.845154 | 0.829451 | 0.837581 | 0.845154 | 8741.27 | 34489.42 | 0.00517861 | 0.01313698 | 317218.98 | 615 | 0 | 0.01320069 | 0.02937171 | -0.01304311 | 0.01637914 | 0.00333603 | 615 | 0 |
-| residual_surface_challenger | 615 | 0.818625 | 0.802922 | 0.811052 | 0.818625 | 8712.05 | 34458.05 | 0.00517391 | 0.01311476 | 317218.98 | 615 | 0 | 0.01317877 | 0.02936596 | -0.01302118 | 0.01637914 | 0.00335796 | 615 | 0 |
-| allocation_exposure_router | 615 | 0.796648 | 0.780945 | 0.789075 | 0.796648 | 8693.87 | 34403.87 | 0.00516577 | 0.01309528 | 317218.98 | 615 | 0 | 0.01315903 | 0.02936511 | -0.01299538 | 0.01637914 | 0.00338376 | 615 | 0 |
-| weighted_ladder_history_v2 | 615 | 1.740817 | 1.312600 | 1.566635 | 1.850718 | 14883.92 | 61452.70 | 0.00922717 | 0.01505064 | 571319.65 | 615 | 0 | 0.01507341 | 0.02683767 | 0.00758140 | 0.01637914 | 0.02396054 | 615 | 0 |
-| weighted_ladder_history_v3 | 615 | 1.218358 | 0.984991 | 1.137652 | 1.272582 | 8874.34 | 39532.43 | 0.00593583 | 0.01114505 | 367490.28 | 615 | 0 | 0.01118004 | 0.02270213 | 0.00078023 | 0.01637914 | 0.01715937 | 615 | 0 |
-| allocation_b_curve_expert | 615 | 0.751278 | 0.735576 | 0.743706 | 0.751278 | 4411.19 | 13001.45 | 0.00195218 | 0.01205639 | 111062.94 | 615 | 0 | 0.01213079 | 0.02876479 | -0.01170268 | 0.01637914 | 0.00467646 | 615 | 0 |
+| residual_surface_production | 615 | 0.843673 | 0.827970 | 0.836100 | 0.843673 | 8617.81 | 33995.17 | 0.00510440 | 0.01311930 | 312446.04 | 615 | 0 | 0.01318307 | 0.02935644 | -0.01302548 | 0.01637914 | 0.00335366 | 615 | 0 |
+| residual_surface_challenger | 615 | 0.817238 | 0.801535 | 0.809665 | 0.817238 | 8589.47 | 33964.34 | 0.00509977 | 0.01309718 | 312446.04 | 615 | 0 | 0.01316125 | 0.02935068 | -0.01300365 | 0.01637914 | 0.00337549 | 615 | 0 |
+| allocation_exposure_router | 615 | 0.793116 | 0.777414 | 0.785544 | 0.793116 | 8561.25 | 33893.57 | 0.00508915 | 0.01307466 | 312446.04 | 615 | 0 | 0.01313864 | 0.02934975 | -0.01297011 | 0.01637914 | 0.00340903 | 615 | 0 |
+| weighted_ladder_history_v2 | 615 | 2.036169 | 1.411979 | 1.803705 | 2.158980 | 16938.29 | 68525.51 | 0.01028916 | 0.01659881 | 636763.19 | 615 | 0 | 0.01662011 | 0.02936308 | 0.01044146 | 0.01637914 | 0.02682060 | 615 | 0 |
+| weighted_ladder_history_v3 | 615 | 1.403093 | 1.087072 | 1.308861 | 1.463021 | 10155.63 | 43683.67 | 0.00655914 | 0.01190351 | 405697.25 | 615 | 0 | 0.01193358 | 0.02324092 | 0.00280093 | 0.01637914 | 0.01918007 | 615 | 0 |
+| allocation_b_curve_expert | 615 | 0.751773 | 0.736071 | 0.744201 | 0.751773 | 4551.53 | 13436.07 | 0.00201744 | 0.01208496 | 114972.43 | 615 | 0 | 0.01215869 | 0.02876609 | -0.01155241 | 0.01637914 | 0.00482673 | 615 | 0 |
 ### 2026-04
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rule_only | 315 | 0.942123 | 0.942123 | 0.942123 | 0.942123 | 8210.94 | 14507.91 | 0.00078491 | 0.00555270 | 109746.96 | 315 | 0 | 0.00566237 | 0.01243478 | -0.00566237 | 0.00576982 | 0.00010745 | 0 | 315 |
-| bucket_empirical | 315 | 2.651877 | 1.654409 | 2.278589 | 2.802971 | 50157.78 | 143160.92 | 0.00774532 | 0.00675403 | 1334579.64 | 315 | 0 | 0.00685811 | 0.01168017 | 0.00259321 | 0.00576982 | 0.00836303 | 315 | 0 |
-| weighted_ladder_history | 315 | 2.075842 | 1.327989 | 1.775544 | 2.123804 | 37354.00 | 108588.85 | 0.00587490 | 0.00544860 | 1020531.93 | 315 | 0 | 0.00554038 | 0.01057108 | 0.00085593 | 0.00576982 | 0.00662575 | 315 | 0 |
+| bucket_empirical | 315 | 2.805830 | 1.721000 | 2.357599 | 3.001406 | 52839.64 | 152060.92 | 0.00822683 | 0.00723284 | 1418148.82 | 315 | 0 | 0.00734219 | 0.01226478 | 0.00349263 | 0.00576982 | 0.00926245 | 315 | 0 |
+| weighted_ladder_history | 315 | 2.113646 | 1.391820 | 1.832352 | 2.163952 | 42015.45 | 117973.51 | 0.00638263 | 0.00569109 | 1112999.58 | 315 | 0 | 0.00576653 | 0.01048641 | 0.00164898 | 0.00576982 | 0.00741880 | 315 | 0 |
 | selector_managed_production | 315 | 0.942123 | 0.942123 | 0.942123 | 0.942123 | 8210.94 | 14507.91 | 0.00078491 | 0.00555270 | 109746.96 | 315 | 0 | 0.00566237 | 0.01243478 | -0.00566237 | 0.00576982 | 0.00010745 | 0 | 315 |
-| residual_surface_production | 315 | 0.769901 | 0.769901 | 0.769901 | 0.769901 | 6505.74 | 10945.20 | 0.00059216 | 0.00520670 | 85309.56 | 315 | 0 | 0.00530975 | 0.01224456 | -0.00530975 | 0.00576982 | 0.00046006 | 315 | 0 |
-| residual_surface_challenger | 315 | 0.767715 | 0.767715 | 0.767715 | 0.767715 | 6460.96 | 10933.53 | 0.00059153 | 0.00520350 | 85309.56 | 315 | 0 | 0.00530659 | 0.01224198 | -0.00530659 | 0.00576982 | 0.00046323 | 315 | 0 |
-| allocation_exposure_router | 315 | 0.720832 | 0.720832 | 0.720832 | 0.720832 | 5972.49 | 10658.67 | 0.00057666 | 0.00503298 | 85309.56 | 315 | 0 | 0.00513037 | 0.01219475 | -0.00508383 | 0.00576982 | 0.00068599 | 315 | 0 |
-| weighted_ladder_history_v2 | 315 | 2.365885 | 1.466164 | 1.986824 | 2.490411 | 43648.60 | 126730.31 | 0.00685639 | 0.00598973 | 1189912.20 | 315 | 0 | 0.00608547 | 0.01089132 | 0.00183367 | 0.00576982 | 0.00760349 | 315 | 0 |
-| weighted_ladder_history_v3 | 315 | 1.691637 | 1.166210 | 1.490119 | 1.691637 | 29600.70 | 86031.18 | 0.00465448 | 0.00485699 | 808806.60 | 315 | 0 | 0.00494502 | 0.01039409 | -0.00036625 | 0.00576982 | 0.00540356 | 315 | 0 |
-| allocation_b_curve_expert | 315 | 0.684979 | 0.684979 | 0.684979 | 0.684979 | 2605.67 | 3757.79 | 0.00020330 | 0.00497557 | 21190.89 | 315 | 0 | 0.00507133 | 0.01219181 | -0.00495224 | 0.00576982 | 0.00081758 | 315 | 0 |
+| residual_surface_production | 315 | 0.767993 | 0.767993 | 0.767993 | 0.767993 | 6430.76 | 10794.17 | 0.00058399 | 0.00520555 | 84076.80 | 315 | 0 | 0.00530858 | 0.01224450 | -0.00530855 | 0.00576982 | 0.00046126 | 315 | 0 |
+| residual_surface_challenger | 315 | 0.765722 | 0.765722 | 0.765722 | 0.765722 | 6384.18 | 10782.03 | 0.00058333 | 0.00520229 | 84076.80 | 315 | 0 | 0.00530535 | 0.01224191 | -0.00530533 | 0.00576982 | 0.00046449 | 315 | 0 |
+| allocation_exposure_router | 315 | 0.714185 | 0.714185 | 0.714185 | 0.714185 | 5740.79 | 10463.05 | 0.00056607 | 0.00502223 | 84076.80 | 315 | 0 | 0.00511904 | 0.01219202 | -0.00505246 | 0.00576982 | 0.00071736 | 315 | 0 |
+| weighted_ladder_history_v2 | 315 | 2.418411 | 1.541305 | 2.056001 | 2.539477 | 49084.74 | 137544.82 | 0.00744148 | 0.00628497 | 1296250.00 | 315 | 0 | 0.00636421 | 0.01100477 | 0.00274568 | 0.00576982 | 0.00851550 | 315 | 0 |
+| weighted_ladder_history_v3 | 315 | 1.717396 | 1.213636 | 1.530683 | 1.719863 | 33332.02 | 93633.64 | 0.00506579 | 0.00502634 | 883936.56 | 315 | 0 | 0.00509725 | 0.01012836 | 0.00027810 | 0.00576982 | 0.00604792 | 315 | 0 |
+| allocation_b_curve_expert | 315 | 0.697176 | 0.697176 | 0.697176 | 0.697176 | 3186.20 | 5698.17 | 0.00030828 | 0.00498380 | 39724.27 | 315 | 0 | 0.00507939 | 0.01218985 | -0.00489628 | 0.00576982 | 0.00087354 | 315 | 0 |
 ### 2026-05
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 211 | 0.963025 | 0.963025 | 0.963025 | 0.963025 | 1392.51 | 1324.98 | 0.00024657 | 0.00826685 | 8100.39 | 211 | 0 | 0.00265395 | 0.00825117 | -0.00265395 | 0.00267462 | 0.00002067 | 0 | 211 |
-| bucket_empirical | 211 | 1.643340 | 1.459459 | 1.640614 | 1.643340 | 1526.49 | 1479.61 | 0.00027534 | 0.00689792 | 7979.13 | 211 | 0 | 0.00247653 | 0.00709412 | -0.00012109 | 0.00267462 | 0.00255353 | 211 | 0 |
-| weighted_ladder_history | 211 | 0.996685 | 0.989985 | 0.996685 | 0.996685 | 1041.97 | 982.51 | 0.00018284 | 0.00680340 | 5460.54 | 211 | 0 | 0.00206597 | 0.00708409 | -0.00061775 | 0.00267462 | 0.00205687 | 211 | 0 |
-| selector_managed_production | 211 | 0.963025 | 0.963025 | 0.963025 | 0.963025 | 1392.51 | 1324.98 | 0.00024657 | 0.00826685 | 8100.39 | 211 | 0 | 0.00265395 | 0.00825117 | -0.00265395 | 0.00267462 | 0.00002067 | 0 | 211 |
-| residual_surface_production | 211 | 0.922426 | 0.922426 | 0.922426 | 0.922426 | 1278.79 | 1202.14 | 0.00022371 | 0.00817283 | 7199.53 | 211 | 0 | 0.00261858 | 0.00821985 | -0.00261858 | 0.00267462 | 0.00005603 | 211 | 0 |
-| residual_surface_challenger | 211 | 0.840906 | 0.840906 | 0.840906 | 0.840906 | 1165.12 | 1100.54 | 0.00020480 | 0.00810725 | 6968.77 | 211 | 0 | 0.00258410 | 0.00819584 | -0.00258410 | 0.00267462 | 0.00009052 | 211 | 0 |
-| allocation_exposure_router | 211 | 0.779231 | 0.779231 | 0.779231 | 0.779231 | 967.84 | 928.60 | 0.00017281 | 0.00810105 | 5715.60 | 211 | 0 | 0.00255469 | 0.00819447 | -0.00251573 | 0.00267462 | 0.00015889 | 211 | 0 |
-| weighted_ladder_history_v2 | 211 | 1.220714 | 1.190721 | 1.220714 | 1.220714 | 1208.23 | 1162.85 | 0.00021640 | 0.00677040 | 6251.23 | 211 | 0 | 0.00220154 | 0.00700506 | -0.00031232 | 0.00267462 | 0.00236230 | 211 | 0 |
-| weighted_ladder_history_v3 | 211 | 0.739280 | 0.739280 | 0.739280 | 0.739280 | 846.50 | 772.24 | 0.00014371 | 0.00687337 | 4648.69 | 211 | 0 | 0.00194459 | 0.00722167 | -0.00099954 | 0.00267462 | 0.00167508 | 211 | 0 |
-| allocation_b_curve_expert | 211 | 0.776627 | 0.776627 | 0.776627 | 0.776627 | 967.17 | 867.16 | 0.00016137 | 0.00804000 | 5126.27 | 211 | 0 | 0.00254688 | 0.00819294 | -0.00250792 | 0.00267462 | 0.00016670 | 211 | 0 |
+| rule_only | 447 | 0.958780 | 0.958780 | 0.958780 | 0.958780 | 1007.45 | 1176.47 | 0.00023821 | 0.00584189 | 7246.73 | 447 | 0 | 0.00303736 | 0.00964633 | -0.00303736 | 0.00305851 | 0.00002115 | 0 | 447 |
+| bucket_empirical | 447 | 2.008865 | 1.675557 | 1.930846 | 2.008865 | 1500.42 | 1487.89 | 0.00030126 | 0.00493561 | 8366.53 | 447 | 0 | 0.00289446 | 0.00861054 | 0.00002945 | 0.00305851 | 0.00308796 | 447 | 0 |
+| weighted_ladder_history | 447 | 1.321690 | 1.231611 | 1.319109 | 1.321690 | 989.15 | 1014.60 | 0.00020543 | 0.00449443 | 5761.92 | 447 | 0 | 0.00239158 | 0.00848189 | -0.00038129 | 0.00305851 | 0.00267722 | 447 | 0 |
+| selector_managed_production | 447 | 0.958780 | 0.958780 | 0.958780 | 0.958780 | 1007.45 | 1176.47 | 0.00023821 | 0.00584189 | 7246.73 | 447 | 0 | 0.00303736 | 0.00964633 | -0.00303736 | 0.00305851 | 0.00002115 | 0 | 447 |
+| residual_surface_production | 447 | 0.917596 | 0.917596 | 0.917596 | 0.917596 | 912.75 | 1071.43 | 0.00021694 | 0.00576356 | 6555.34 | 447 | 0 | 0.00300596 | 0.00962902 | -0.00300596 | 0.00305851 | 0.00005255 | 447 | 0 |
+| residual_surface_challenger | 447 | 0.820689 | 0.820689 | 0.820689 | 0.820689 | 779.52 | 944.33 | 0.00019121 | 0.00572281 | 6114.42 | 447 | 0 | 0.00296481 | 0.00961311 | -0.00296481 | 0.00305851 | 0.00009370 | 447 | 0 |
+| allocation_exposure_router | 447 | 0.782974 | 0.782974 | 0.782974 | 0.782974 | 711.86 | 812.41 | 0.00016449 | 0.00571863 | 5190.39 | 447 | 0 | 0.00293625 | 0.00961222 | -0.00289432 | 0.00305851 | 0.00016419 | 447 | 0 |
+| weighted_ladder_history_v2 | 447 | 1.604623 | 1.453952 | 1.591956 | 1.604623 | 1192.23 | 1211.02 | 0.00024520 | 0.00456088 | 6713.84 | 447 | 0 | 0.00256636 | 0.00843139 | 0.00001712 | 0.00305851 | 0.00307563 | 447 | 0 |
+| weighted_ladder_history_v3 | 447 | 0.984172 | 0.948082 | 0.984172 | 0.984172 | 741.17 | 778.61 | 0.00015765 | 0.00445140 | 4745.88 | 447 | 0 | 0.00221932 | 0.00859408 | -0.00087930 | 0.00305851 | 0.00217921 | 447 | 0 |
+| allocation_b_curve_expert | 447 | 0.781627 | 0.781627 | 0.781627 | 0.781627 | 711.51 | 780.62 | 0.00015806 | 0.00567231 | 4874.61 | 447 | 0 | 0.00293220 | 0.00961159 | -0.00289027 | 0.00305851 | 0.00016824 | 447 | 0 |
 
 ## By regime
 
@@ -394,30 +403,30 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 4372 | 0.924965 | 0.924965 | 0.924965 | 0.924965 | 14801.59 | 132095.36 | 0.01090690 | 0.02387634 | 1276860.47 | 4372 | 0 | 0.02393257 | 0.08772776 | -0.02392961 | 0.02613758 | 0.00220797 | 0 | 4372 |
-| bucket_empirical | 4372 | 2.707146 | 1.878614 | 2.384207 | 2.965923 | 38577.11 | 294575.12 | 0.02432258 | 0.02486606 | 2850968.24 | 4372 | 0 | 0.02485002 | 0.08711485 | -0.00428042 | 0.02613758 | 0.02185716 | 4372 | 0 |
-| weighted_ladder_history | 4372 | 1.817515 | 1.391045 | 1.652648 | 1.993529 | 27333.81 | 212863.89 | 0.01757582 | 0.02112631 | 2069463.83 | 4372 | 0 | 0.02098246 | 0.08539433 | -0.01065045 | 0.02613758 | 0.01548713 | 4372 | 0 |
-| selector_managed_production | 4372 | 0.921394 | 0.921394 | 0.921394 | 0.921394 | 14801.28 | 132095.24 | 0.01090689 | 0.02386329 | 1276860.47 | 4372 | 0 | 0.02392021 | 0.08772743 | -0.02391110 | 0.02613758 | 0.00222648 | 47 | 4325 |
-| residual_surface_production | 4372 | 0.814456 | 0.811951 | 0.813391 | 0.814456 | 12970.88 | 121255.60 | 0.01001187 | 0.01732443 | 1180330.87 | 4372 | 0 | 0.01772586 | 0.06687638 | -0.01728500 | 0.02613758 | 0.00885258 | 4372 | 0 |
-| residual_surface_challenger | 4372 | 0.781457 | 0.778952 | 0.780392 | 0.781457 | 12939.16 | 121226.49 | 0.01000947 | 0.01731632 | 1180330.87 | 4372 | 0 | 0.01771986 | 0.06687584 | -0.01728488 | 0.02613758 | 0.00885270 | 4372 | 0 |
-| allocation_exposure_router | 4372 | 0.754214 | 0.751709 | 0.753149 | 0.754214 | 12856.80 | 121124.43 | 0.01000104 | 0.01726454 | 1180330.87 | 4372 | 0 | 0.01766474 | 0.06687209 | -0.01716385 | 0.02613758 | 0.00897374 | 4372 | 0 |
-| weighted_ladder_history_v2 | 4372 | 2.103821 | 1.560562 | 1.896897 | 2.324122 | 30896.46 | 237488.62 | 0.01960904 | 0.02186673 | 2307110.59 | 4372 | 0 | 0.02175227 | 0.08564487 | -0.00865241 | 0.02613758 | 0.01748517 | 4372 | 0 |
-| weighted_ladder_history_v3 | 4372 | 1.478188 | 1.176443 | 1.350210 | 1.601316 | 23132.26 | 184359.75 | 0.01522228 | 0.02047204 | 1794346.44 | 4372 | 0 | 0.02030806 | 0.08530423 | -0.01314373 | 0.02613758 | 0.01299385 | 4372 | 0 |
-| allocation_b_curve_expert | 4372 | 0.754618 | 0.737637 | 0.750049 | 0.754618 | 7940.96 | 84033.88 | 0.00693854 | 0.01578583 | 815888.27 | 4372 | 0 | 0.01620709 | 0.06310311 | -0.01439249 | 0.02613758 | 0.01174510 | 4372 | 0 |
+| rule_only | 4648 | 0.927057 | 0.927057 | 0.927057 | 0.927057 | 13962.12 | 124394.71 | 0.01065511 | 0.02309938 | 1205957.22 | 4648 | 0 | 0.02290149 | 0.08529535 | -0.02289870 | 0.02497694 | 0.00207824 | 0 | 4648 |
+| bucket_empirical | 4648 | 3.361337 | 2.158894 | 2.842349 | 3.728453 | 42972.79 | 317452.35 | 0.02719159 | 0.02591268 | 3085337.34 | 4648 | 0 | 0.02576743 | 0.08340500 | 0.00053360 | 0.02497694 | 0.02551054 | 4648 | 0 |
+| weighted_ladder_history | 4648 | 2.398278 | 1.681579 | 2.083635 | 2.642234 | 34712.42 | 221834.33 | 0.01900136 | 0.02067182 | 2166052.55 | 4648 | 0 | 0.02037625 | 0.08094792 | -0.00743632 | 0.02497694 | 0.01754062 | 4648 | 0 |
+| selector_managed_production | 4648 | 0.927057 | 0.927057 | 0.927057 | 0.927057 | 13962.12 | 124394.71 | 0.01065511 | 0.02309938 | 1205957.22 | 4648 | 0 | 0.02290149 | 0.08529535 | -0.02289870 | 0.02497694 | 0.00207824 | 0 | 4648 |
+| residual_surface_production | 4648 | 0.822277 | 0.819694 | 0.821275 | 0.822277 | 12069.40 | 113142.78 | 0.00969132 | 0.01673453 | 1104064.34 | 4648 | 0 | 0.01698204 | 0.06488923 | -0.01657009 | 0.02497694 | 0.00840685 | 4648 | 0 |
+| residual_surface_challenger | 4648 | 0.780475 | 0.777892 | 0.779473 | 0.780475 | 12029.99 | 113104.71 | 0.00968806 | 0.01671345 | 1104062.26 | 4648 | 0 | 0.01696104 | 0.06488784 | -0.01654883 | 0.02497694 | 0.00842811 | 4648 | 0 |
+| allocation_exposure_router | 4648 | 0.789058 | 0.786351 | 0.788056 | 0.789058 | 11997.97 | 113045.63 | 0.00968300 | 0.01666894 | 1103983.75 | 4648 | 0 | 0.01691341 | 0.06488394 | -0.01640879 | 0.02497694 | 0.00856814 | 4648 | 0 |
+| weighted_ladder_history_v2 | 4648 | 2.767856 | 1.885221 | 2.373836 | 3.082845 | 39426.20 | 247732.37 | 0.02121968 | 0.02170292 | 2416688.09 | 4648 | 0 | 0.02143970 | 0.08108724 | -0.00511594 | 0.02497694 | 0.01986100 | 4648 | 0 |
+| weighted_ladder_history_v3 | 4648 | 1.938524 | 1.412432 | 1.713851 | 2.096296 | 29035.96 | 190973.86 | 0.01635799 | 0.01967174 | 1866979.80 | 4648 | 0 | 0.01934645 | 0.08107033 | -0.01033618 | 0.02497694 | 0.01464075 | 4648 | 0 |
+| allocation_b_curve_expert | 4648 | 0.822269 | 0.797337 | 0.812518 | 0.822269 | 9918.60 | 97373.37 | 0.00834058 | 0.01543267 | 949465.28 | 4648 | 0 | 0.01574697 | 0.06099119 | -0.01341098 | 0.02497694 | 0.01156596 | 4648 | 0 |
 ### old_pn18
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 777 | 0.941388 | 0.941388 | 0.941388 | 0.941388 | 26251.84 | 220462.47 | 0.05136894 | 0.03889988 | 2050714.49 | 777 | 0 | 0.03621105 | 0.06687988 | -0.03621105 | 0.03732350 | 0.00111245 | 0 | 777 |
-| bucket_empirical | 777 | 1.171779 | 1.089707 | 1.159010 | 1.171779 | 21625.25 | 157895.50 | 0.03679050 | 0.03157751 | 1461207.33 | 777 | 0 | 0.03051082 | 0.05555565 | 0.00024430 | 0.03732350 | 0.03756779 | 642 | 135 |
-| weighted_ladder_history | 777 | 0.827406 | 0.803116 | 0.827171 | 0.827406 | 20004.93 | 154756.65 | 0.03605913 | 0.02723412 | 1437562.73 | 777 | 0 | 0.02548768 | 0.05260925 | -0.01227568 | 0.03732350 | 0.02504781 | 642 | 135 |
-| selector_managed_production | 777 | 0.941388 | 0.941388 | 0.941388 | 0.941388 | 26251.84 | 220462.47 | 0.05136894 | 0.03889988 | 2050714.49 | 777 | 0 | 0.03621105 | 0.06687988 | -0.03621105 | 0.03732350 | 0.00111245 | 0 | 777 |
-| residual_surface_production | 777 | 0.885443 | 0.885443 | 0.885443 | 0.885443 | 26048.90 | 219176.08 | 0.05106920 | 0.03738635 | 2043860.36 | 777 | 0 | 0.03473790 | 0.06538391 | -0.03465950 | 0.03732350 | 0.00266399 | 777 | 0 |
-| residual_surface_challenger | 777 | 0.878270 | 0.878270 | 0.878270 | 0.878270 | 26035.66 | 219161.54 | 0.05106581 | 0.03737206 | 2043860.36 | 777 | 0 | 0.03472140 | 0.06538333 | -0.03464300 | 0.03732350 | 0.00268050 | 703 | 74 |
-| allocation_exposure_router | 777 | 0.723758 | 0.714303 | 0.723758 | 0.723758 | 19780.27 | 154739.30 | 0.03605508 | 0.02683385 | 1443723.67 | 777 | 0 | 0.02469603 | 0.05404696 | -0.01709803 | 0.03732350 | 0.02022547 | 777 | 0 |
-| weighted_ladder_history_v2 | 777 | 0.921824 | 0.883971 | 0.918995 | 0.921824 | 20282.45 | 154598.65 | 0.03602231 | 0.02768666 | 1437607.96 | 777 | 0 | 0.02626630 | 0.05208730 | -0.00823987 | 0.03732350 | 0.02908363 | 642 | 135 |
-| weighted_ladder_history_v3 | 777 | 0.725794 | 0.716339 | 0.725794 | 0.725794 | 19785.10 | 154750.57 | 0.03605771 | 0.02684732 | 1443723.67 | 777 | 0 | 0.02470985 | 0.05405048 | -0.01711185 | 0.03732350 | 0.02021165 | 642 | 135 |
-| allocation_b_curve_expert | 777 | 0.735788 | 0.726333 | 0.735788 | 0.735788 | 22536.37 | 182235.13 | 0.04246176 | 0.02770695 | 1710072.64 | 777 | 0 | 0.02540650 | 0.05504875 | -0.01976761 | 0.03732350 | 0.01755589 | 777 | 0 |
+| rule_only | 1162 | 0.943945 | 0.943945 | 0.943945 | 0.943945 | 103137.97 | 619668.07 | 0.05081280 | 0.05504381 | 5883858.64 | 1162 | 0 | 0.05261107 | 0.10858037 | -0.05261107 | 0.05589386 | 0.00328279 | 0 | 1162 |
+| bucket_empirical | 1162 | 2.129404 | 1.714087 | 1.999359 | 2.134732 | 204006.33 | 702303.82 | 0.05758893 | 0.06062226 | 6600374.76 | 1162 | 0 | 0.05956149 | 0.11111991 | 0.01692425 | 0.05589386 | 0.07281811 | 1007 | 155 |
+| weighted_ladder_history | 1162 | 1.209219 | 1.106566 | 1.198273 | 1.209219 | 92961.98 | 547350.95 | 0.04488279 | 0.04233986 | 5240807.08 | 1162 | 0 | 0.04116734 | 0.09423080 | -0.01027698 | 0.05589386 | 0.04561688 | 1007 | 155 |
+| selector_managed_production | 1162 | 0.943945 | 0.943945 | 0.943945 | 0.943945 | 103137.97 | 619668.07 | 0.05081280 | 0.05504381 | 5883858.64 | 1162 | 0 | 0.05261107 | 0.10858037 | -0.05261107 | 0.05589386 | 0.00328279 | 0 | 1162 |
+| residual_surface_production | 1162 | 0.875185 | 0.875185 | 0.875185 | 0.875185 | 102748.69 | 616733.02 | 0.05057213 | 0.05271632 | 5867113.17 | 1162 | 0 | 0.05032680 | 0.10651534 | -0.05024329 | 0.05589386 | 0.00565057 | 1162 | 0 |
+| residual_surface_challenger | 1162 | 0.867343 | 0.867343 | 0.867343 | 0.867343 | 102730.21 | 616712.62 | 0.05057045 | 0.05270305 | 5867113.17 | 1162 | 0 | 0.05031184 | 0.10651501 | -0.05022832 | 0.05589386 | 0.00566554 | 1076 | 86 |
+| allocation_exposure_router | 1162 | 0.974649 | 0.922599 | 0.973651 | 0.974649 | 77252.96 | 514636.37 | 0.04220020 | 0.03931263 | 4980901.06 | 1162 | 0 | 0.03794548 | 0.09313335 | -0.01860105 | 0.05589386 | 0.03729281 | 1162 | 0 |
+| weighted_ladder_history_v2 | 1162 | 1.414302 | 1.262727 | 1.384917 | 1.414302 | 108950.49 | 578133.77 | 0.04740699 | 0.04542704 | 5513144.29 | 1162 | 0 | 0.04439043 | 0.09655706 | -0.00341222 | 0.05589386 | 0.05248164 | 1007 | 155 |
+| weighted_ladder_history_v3 | 1162 | 0.975858 | 0.923808 | 0.974860 | 0.975858 | 77254.57 | 514644.22 | 0.04220084 | 0.03932311 | 4980928.98 | 1162 | 0 | 0.03795533 | 0.09313459 | -0.01861090 | 0.05589386 | 0.03728296 | 1007 | 155 |
+| allocation_b_curve_expert | 1162 | 0.939389 | 0.903478 | 0.938994 | 0.939389 | 83051.63 | 536246.56 | 0.04397223 | 0.04031800 | 5162397.40 | 1162 | 0 | 0.03851786 | 0.09307624 | -0.02080974 | 0.05589386 | 0.03508412 | 1162 | 0 |
 
 ## By demand
 
@@ -425,58 +434,58 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1407 | 0.951683 | 0.951683 | 0.951683 | 0.951683 | 1208.81 | 1062.77 | 0.00026832 | 0.00341964 | 6601.40 | 1407 | 0 | 0.00244320 | 0.00705447 | -0.00244320 | 0.00246621 | 0.00002301 | 0 | 1407 |
-| bucket_empirical | 1407 | 1.636077 | 1.433634 | 1.620066 | 1.638521 | 1138.69 | 1004.56 | 0.00025362 | 0.00294021 | 5749.72 | 1407 | 0 | 0.00205365 | 0.00642987 | -0.00104266 | 0.00246621 | 0.00142355 | 1368 | 39 |
-| weighted_ladder_history | 1407 | 1.032808 | 0.964222 | 1.028053 | 1.032808 | 857.67 | 738.27 | 0.00018639 | 0.00282452 | 5135.69 | 1407 | 0 | 0.00191393 | 0.00645547 | -0.00140256 | 0.00246621 | 0.00106366 | 1368 | 39 |
-| selector_managed_production | 1407 | 0.940584 | 0.940584 | 0.940584 | 0.940584 | 1207.85 | 1062.40 | 0.00026822 | 0.00338049 | 6601.40 | 1407 | 0 | 0.00240477 | 0.00704150 | -0.00238567 | 0.00246621 | 0.00008055 | 47 | 1360 |
-| residual_surface_production | 1407 | 0.936401 | 0.936401 | 0.936401 | 0.936401 | 1198.56 | 1053.36 | 0.00026594 | 0.00337920 | 6561.66 | 1407 | 0 | 0.00240331 | 0.00704121 | -0.00238420 | 0.00246621 | 0.00008201 | 1407 | 0 |
-| residual_surface_challenger | 1407 | 0.829901 | 0.829901 | 0.829901 | 0.829901 | 1092.68 | 954.89 | 0.00024108 | 0.00334697 | 6203.14 | 1407 | 0 | 0.00237553 | 0.00702227 | -0.00237471 | 0.00246621 | 0.00009150 | 1407 | 0 |
-| allocation_exposure_router | 1407 | 0.745874 | 0.745874 | 0.745874 | 0.745874 | 863.56 | 742.14 | 0.00018737 | 0.00329897 | 5173.26 | 1407 | 0 | 0.00232757 | 0.00701722 | -0.00230131 | 0.00246621 | 0.00016490 | 1407 | 0 |
-| weighted_ladder_history_v2 | 1407 | 1.195299 | 1.080899 | 1.186343 | 1.195299 | 906.25 | 784.72 | 0.00019812 | 0.00280886 | 5191.04 | 1407 | 0 | 0.00191206 | 0.00638604 | -0.00124574 | 0.00246621 | 0.00122047 | 1368 | 39 |
-| weighted_ladder_history_v3 | 1407 | 0.858015 | 0.834922 | 0.857054 | 0.858015 | 821.19 | 707.11 | 0.00017852 | 0.00286630 | 5129.00 | 1407 | 0 | 0.00194002 | 0.00655024 | -0.00159820 | 0.00246621 | 0.00086802 | 1368 | 39 |
-| allocation_b_curve_expert | 1407 | 0.745874 | 0.745874 | 0.745874 | 0.745874 | 863.56 | 742.14 | 0.00018737 | 0.00329897 | 5173.26 | 1407 | 0 | 0.00232757 | 0.00701722 | -0.00230131 | 0.00246621 | 0.00016490 | 1407 | 0 |
+| rule_only | 1685 | 0.954257 | 0.954257 | 0.954257 | 0.954257 | 1116.07 | 1306.14 | 0.00032360 | 0.00380470 | 8690.33 | 1685 | 0 | 0.00328734 | 0.01228557 | -0.00328734 | 0.00330990 | 0.00002256 | 0 | 1685 |
+| bucket_empirical | 1685 | 3.094836 | 2.006252 | 2.598615 | 3.384807 | 1420.40 | 1518.63 | 0.00037624 | 0.00409154 | 8414.56 | 1685 | 0 | 0.00364382 | 0.01178384 | -0.00029321 | 0.00330990 | 0.00301669 | 1643 | 42 |
+| weighted_ladder_history | 1685 | 2.467838 | 1.652062 | 2.064753 | 2.729907 | 1076.07 | 1237.68 | 0.00030664 | 0.00377766 | 7588.81 | 1685 | 0 | 0.00332160 | 0.01160597 | -0.00051596 | 0.00330990 | 0.00279393 | 1643 | 42 |
+| selector_managed_production | 1685 | 0.954257 | 0.954257 | 0.954257 | 0.954257 | 1116.07 | 1306.14 | 0.00032360 | 0.00380470 | 8690.33 | 1685 | 0 | 0.00328734 | 0.01228557 | -0.00328734 | 0.00330990 | 0.00002256 | 0 | 1685 |
+| residual_surface_production | 1685 | 0.950799 | 0.950799 | 0.950799 | 0.950799 | 1106.83 | 1298.08 | 0.00032160 | 0.00380422 | 8659.43 | 1685 | 0 | 0.00328683 | 0.01228556 | -0.00328683 | 0.00330990 | 0.00002307 | 1685 | 0 |
+| residual_surface_challenger | 1685 | 0.830080 | 0.830080 | 0.830080 | 0.830080 | 985.39 | 1178.99 | 0.00029209 | 0.00373631 | 8183.31 | 1685 | 0 | 0.00321858 | 0.01226335 | -0.00321789 | 0.00330990 | 0.00009201 | 1679 | 6 |
+| allocation_exposure_router | 1685 | 0.870432 | 0.867711 | 0.870432 | 0.870432 | 887.27 | 1061.70 | 0.00026304 | 0.00373869 | 7279.62 | 1685 | 0 | 0.00322355 | 0.01227305 | -0.00297892 | 0.00330990 | 0.00033097 | 1685 | 0 |
+| weighted_ladder_history_v2 | 1685 | 2.825985 | 1.850798 | 2.336351 | 3.176904 | 1213.45 | 1362.33 | 0.00033752 | 0.00400110 | 8012.67 | 1685 | 0 | 0.00355720 | 0.01161382 | -0.00009892 | 0.00330990 | 0.00321098 | 1643 | 42 |
+| weighted_ladder_history_v3 | 1685 | 2.002972 | 1.391813 | 1.722166 | 2.161541 | 921.97 | 1094.70 | 0.00027121 | 0.00352719 | 7208.58 | 1685 | 0 | 0.00305623 | 0.01163751 | -0.00103648 | 0.00330990 | 0.00227341 | 1643 | 42 |
+| allocation_b_curve_expert | 1685 | 0.870432 | 0.867711 | 0.870432 | 0.870432 | 887.27 | 1061.70 | 0.00026304 | 0.00373869 | 7279.62 | 1685 | 0 | 0.00322355 | 0.01227305 | -0.00297892 | 0.00330990 | 0.00033097 | 1685 | 0 |
 ### high_demand
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1308 | 0.936148 | 0.936148 | 0.936148 | 0.936148 | 2048.62 | 4039.35 | 0.00047370 | 0.00456677 | 26574.83 | 1308 | 0 | 0.00449290 | 0.01029602 | -0.00449285 | 0.00455399 | 0.00006113 | 0 | 1308 |
-| bucket_empirical | 1308 | 2.568707 | 1.846049 | 2.331782 | 2.594197 | 4860.62 | 6514.87 | 0.00076400 | 0.00458484 | 46451.11 | 1308 | 0 | 0.00457839 | 0.00873122 | 0.00097181 | 0.00455399 | 0.00552580 | 1271 | 37 |
-| weighted_ladder_history | 1308 | 1.747203 | 1.464647 | 1.680304 | 1.770139 | 2760.12 | 4071.02 | 0.00047741 | 0.00378313 | 28450.31 | 1308 | 0 | 0.00376878 | 0.00815159 | -0.00007610 | 0.00455399 | 0.00447788 | 1271 | 37 |
-| selector_managed_production | 1308 | 0.936148 | 0.936148 | 0.936148 | 0.936148 | 2048.62 | 4039.35 | 0.00047370 | 0.00456677 | 26574.83 | 1308 | 0 | 0.00449290 | 0.01029602 | -0.00449285 | 0.00455399 | 0.00006113 | 0 | 1308 |
-| residual_surface_production | 1308 | 0.812073 | 0.804690 | 0.808513 | 0.812073 | 1636.51 | 3365.43 | 0.00039467 | 0.00438851 | 22846.42 | 1308 | 0 | 0.00431125 | 0.01020163 | -0.00430514 | 0.00455399 | 0.00024884 | 1308 | 0 |
-| residual_surface_challenger | 1308 | 0.812073 | 0.804690 | 0.808513 | 0.812073 | 1636.51 | 3365.43 | 0.00039467 | 0.00438851 | 22846.42 | 1308 | 0 | 0.00431125 | 0.01020163 | -0.00430514 | 0.00455399 | 0.00024884 | 1302 | 6 |
-| allocation_exposure_router | 1308 | 0.787406 | 0.780023 | 0.783846 | 0.787406 | 1614.31 | 3276.66 | 0.00038426 | 0.00398473 | 22443.99 | 1308 | 0 | 0.00397293 | 0.00932905 | -0.00394559 | 0.00455399 | 0.00060839 | 1308 | 0 |
-| weighted_ladder_history_v2 | 1308 | 2.081938 | 1.667347 | 1.964108 | 2.105171 | 3362.96 | 4779.83 | 0.00056053 | 0.00408876 | 32662.31 | 1308 | 0 | 0.00408375 | 0.00817803 | 0.00059418 | 0.00455399 | 0.00514817 | 1271 | 37 |
-| weighted_ladder_history_v3 | 1308 | 1.357861 | 1.203067 | 1.329489 | 1.374319 | 2144.99 | 3354.57 | 0.00039339 | 0.00348619 | 24259.06 | 1308 | 0 | 0.00345881 | 0.00826179 | -0.00090969 | 0.00455399 | 0.00364430 | 1271 | 37 |
-| allocation_b_curve_expert | 1308 | 0.787406 | 0.780023 | 0.783846 | 0.787406 | 1614.31 | 3276.66 | 0.00038426 | 0.00398473 | 22443.99 | 1308 | 0 | 0.00397293 | 0.00932905 | -0.00394559 | 0.00455399 | 0.00060839 | 1308 | 0 |
+| rule_only | 1348 | 0.936107 | 0.936107 | 0.936107 | 0.936107 | 2014.77 | 3950.59 | 0.00047044 | 0.00452031 | 26075.74 | 1348 | 0 | 0.00444684 | 0.01017896 | -0.00444679 | 0.00450750 | 0.00006070 | 0 | 1348 |
+| bucket_empirical | 1348 | 2.546578 | 1.845232 | 2.316683 | 2.571312 | 4771.37 | 6385.05 | 0.00076034 | 0.00452751 | 45524.07 | 1348 | 0 | 0.00451904 | 0.00862295 | 0.00098422 | 0.00450750 | 0.00549171 | 1311 | 37 |
+| weighted_ladder_history | 1348 | 1.730644 | 1.456473 | 1.665730 | 1.752899 | 2711.64 | 3988.82 | 0.00047499 | 0.00372702 | 27893.25 | 1348 | 0 | 0.00371093 | 0.00804425 | -0.00005232 | 0.00450750 | 0.00445518 | 1311 | 37 |
+| selector_managed_production | 1348 | 0.936107 | 0.936107 | 0.936107 | 0.936107 | 2014.77 | 3950.59 | 0.00047044 | 0.00452031 | 26075.74 | 1348 | 0 | 0.00444684 | 0.01017896 | -0.00444679 | 0.00450750 | 0.00006070 | 0 | 1348 |
+| residual_surface_production | 1348 | 0.805308 | 0.798144 | 0.801853 | 0.805308 | 1580.40 | 3238.84 | 0.00038568 | 0.00433347 | 22087.18 | 1348 | 0 | 0.00425717 | 0.01007316 | -0.00425044 | 0.00450750 | 0.00025705 | 1348 | 0 |
+| residual_surface_challenger | 1348 | 0.805308 | 0.798144 | 0.801853 | 0.805308 | 1580.40 | 3238.84 | 0.00038568 | 0.00433347 | 22087.18 | 1348 | 0 | 0.00425717 | 0.01007316 | -0.00425044 | 0.00450750 | 0.00025705 | 1348 | 0 |
+| allocation_exposure_router | 1348 | 0.782187 | 0.775023 | 0.778732 | 0.782187 | 1559.65 | 3157.41 | 0.00037599 | 0.00394454 | 21707.59 | 1348 | 0 | 0.00393194 | 0.00922200 | -0.00390460 | 0.00450750 | 0.00060290 | 1348 | 0 |
+| weighted_ladder_history_v2 | 1348 | 2.063952 | 1.661663 | 1.949618 | 2.086495 | 3305.57 | 4686.97 | 0.00055813 | 0.00403286 | 32030.02 | 1348 | 0 | 0.00402585 | 0.00807191 | 0.00061439 | 0.00450750 | 0.00512189 | 1311 | 37 |
+| weighted_ladder_history_v3 | 1348 | 1.342811 | 1.192611 | 1.315282 | 1.358781 | 2103.61 | 3280.75 | 0.00039067 | 0.00343115 | 23755.69 | 1348 | 0 | 0.00340246 | 0.00815291 | -0.00088157 | 0.00450750 | 0.00362593 | 1311 | 37 |
+| allocation_b_curve_expert | 1348 | 0.782187 | 0.775023 | 0.778732 | 0.782187 | 1559.65 | 3157.41 | 0.00037599 | 0.00394454 | 21707.59 | 1348 | 0 | 0.00393194 | 0.00922200 | -0.00390460 | 0.00450750 | 0.00060290 | 1348 | 0 |
 ### low_demand
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1235 | 0.901637 | 0.901637 | 0.901637 | 0.901637 | 55061.07 | 461567.87 | 0.03205346 | 0.08497336 | 3750241.48 | 1235 | 0 | 0.08317012 | 0.16155703 | -0.08316015 | 0.09124605 | 0.00808590 | 0 | 1235 |
-| bucket_empirical | 1235 | 2.519479 | 1.791218 | 2.255741 | 2.672980 | 70250.63 | 818672.36 | 0.05685249 | 0.08387691 | 6823473.90 | 1235 | 0 | 0.08247764 | 0.15870008 | -0.01419700 | 0.09124605 | 0.07704906 | 1220 | 15 |
-| weighted_ladder_history | 1235 | 1.462678 | 1.244949 | 1.402537 | 1.483158 | 55289.26 | 586102.75 | 0.04070175 | 0.07082732 | 4832344.58 | 1235 | 0 | 0.06890434 | 0.15481581 | -0.03926551 | 0.09124605 | 0.05198054 | 1220 | 15 |
-| selector_managed_production | 1235 | 0.901637 | 0.901637 | 0.901637 | 0.901637 | 55061.07 | 461567.87 | 0.03205346 | 0.08497336 | 3750241.48 | 1235 | 0 | 0.08317012 | 0.16155703 | -0.08316015 | 0.09124605 | 0.00808590 | 0 | 1235 |
-| residual_surface_production | 1235 | 0.751392 | 0.750670 | 0.751392 | 0.751392 | 49879.13 | 425803.05 | 0.02956978 | 0.06169676 | 3555182.74 | 1235 | 0 | 0.06131774 | 0.12085124 | -0.05980984 | 0.09124605 | 0.03143621 | 1235 | 0 |
-| residual_surface_challenger | 1235 | 0.751392 | 0.750670 | 0.751392 | 0.751392 | 49879.13 | 425803.05 | 0.02956978 | 0.06169676 | 3555182.74 | 1235 | 0 | 0.06131774 | 0.12085124 | -0.05980984 | 0.09124605 | 0.03143621 | 1225 | 10 |
-| allocation_exposure_router | 1235 | 0.734002 | 0.727332 | 0.734002 | 0.734002 | 46440.44 | 387810.54 | 0.02693140 | 0.05620079 | 3223552.34 | 1235 | 0 | 0.05639973 | 0.11769647 | -0.05071876 | 0.09124605 | 0.04052729 | 1235 | 0 |
-| weighted_ladder_history_v2 | 1235 | 1.694925 | 1.382576 | 1.611143 | 1.728165 | 58694.93 | 647248.96 | 0.04494803 | 0.07271417 | 5335803.18 | 1235 | 0 | 0.07100301 | 0.15522998 | -0.03240893 | 0.09124605 | 0.05883712 | 1220 | 15 |
-| weighted_ladder_history_v3 | 1235 | 1.183597 | 1.059129 | 1.147087 | 1.193169 | 51447.38 | 516795.61 | 0.03588874 | 0.06924813 | 4276703.01 | 1235 | 0 | 0.06711426 | 0.15485472 | -0.04770736 | 0.09124605 | 0.04353869 | 1220 | 15 |
-| allocation_b_curve_expert | 1235 | 0.688756 | 0.668849 | 0.685333 | 0.688756 | 28831.64 | 272129.07 | 0.01889793 | 0.05166354 | 2347109.77 | 1235 | 0 | 0.05183025 | 0.11044928 | -0.04311101 | 0.09124605 | 0.04813504 | 1235 | 0 |
+| rule_only | 1392 | 0.902788 | 0.902788 | 0.902788 | 0.902788 | 69660.90 | 489367.73 | 0.03558503 | 0.09523259 | 3952034.93 | 1392 | 0 | 0.09263883 | 0.17153249 | -0.09262999 | 0.10188723 | 0.00925724 | 0 | 1392 |
+| bucket_empirical | 1392 | 3.097179 | 2.164300 | 2.749201 | 3.272516 | 173304.77 | 978342.02 | 0.07114145 | 0.10729210 | 8098910.93 | 1392 | 0 | 0.10540043 | 0.17108951 | 0.01315164 | 0.10188723 | 0.11503886 | 1359 | 33 |
+| weighted_ladder_history | 1392 | 1.611006 | 1.349830 | 1.539659 | 1.637609 | 67359.71 | 592716.48 | 0.04310017 | 0.07888384 | 4900546.77 | 1392 | 0 | 0.07688040 | 0.15854862 | -0.02969242 | 0.10188723 | 0.07219480 | 1359 | 33 |
+| selector_managed_production | 1392 | 0.902788 | 0.902788 | 0.902788 | 0.902788 | 69660.90 | 489367.73 | 0.03558503 | 0.09523259 | 3952034.93 | 1392 | 0 | 0.09263883 | 0.17153249 | -0.09262999 | 0.10188723 | 0.00925724 | 0 | 1392 |
+| residual_surface_production | 1392 | 0.757065 | 0.755668 | 0.757065 | 0.757065 | 64465.66 | 452957.53 | 0.03293741 | 0.07323859 | 3759564.57 | 1392 | 0 | 0.07200642 | 0.13735256 | -0.07065668 | 0.10188723 | 0.03123054 | 1392 | 0 |
+| residual_surface_challenger | 1392 | 0.757065 | 0.755668 | 0.757065 | 0.757065 | 64465.66 | 452957.53 | 0.03293741 | 0.07323859 | 3759564.57 | 1392 | 0 | 0.07200642 | 0.13735256 | -0.07065668 | 0.10188723 | 0.03123054 | 1312 | 80 |
+| allocation_exposure_router | 1392 | 0.784252 | 0.763275 | 0.783922 | 0.784252 | 46474.17 | 372304.49 | 0.02707262 | 0.06371527 | 3160432.41 | 1392 | 0 | 0.06367644 | 0.12994111 | -0.04898069 | 0.10188723 | 0.05290654 | 1392 | 0 |
+| weighted_ladder_history_v2 | 1392 | 1.894975 | 1.529932 | 1.791250 | 1.935091 | 83029.38 | 665265.26 | 0.04837565 | 0.08336476 | 5440957.64 | 1392 | 0 | 0.08145405 | 0.15997531 | -0.01984795 | 0.10188723 | 0.08203928 | 1359 | 33 |
+| weighted_ladder_history_v3 | 1392 | 1.274435 | 1.121141 | 1.233373 | 1.286634 | 51691.61 | 510163.29 | 0.03709720 | 0.07462332 | 4332763.55 | 1392 | 0 | 0.07250326 | 0.15809632 | -0.04180758 | 0.10188723 | 0.06007965 | 1359 | 33 |
+| allocation_b_curve_expert | 1392 | 0.795705 | 0.753142 | 0.787723 | 0.795705 | 35043.41 | 330451.05 | 0.02402919 | 0.06066124 | 2810156.78 | 1392 | 0 | 0.06043213 | 0.12348439 | -0.04092119 | 0.10188723 | 0.06096603 | 1392 | 0 |
 ### mid_demand
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1199 | 0.916086 | 0.916086 | 0.916086 | 0.916086 | 10616.72 | 143457.18 | 0.00789949 | 0.01723988 | 1355885.32 | 1199 | 0 | 0.01729758 | 0.06247641 | -0.01729711 | 0.01764672 | 0.00034961 | 0 | 1199 |
-| bucket_empirical | 1199 | 3.313370 | 2.015088 | 2.676446 | 4.068180 | 75681.88 | 324914.10 | 0.01789144 | 0.01761888 | 2981066.93 | 1199 | 0 | 0.01802610 | 0.05999033 | -0.00066305 | 0.01764672 | 0.01698366 | 1155 | 44 |
-| weighted_ladder_history | 1199 | 2.538916 | 1.581102 | 2.078103 | 3.134611 | 51666.43 | 267461.49 | 0.01472780 | 0.01541559 | 2481123.00 | 1199 | 0 | 0.01569636 | 0.05978862 | -0.00461730 | 0.01764672 | 0.01302941 | 1155 | 44 |
-| selector_managed_production | 1199 | 0.916086 | 0.916086 | 0.916086 | 0.916086 | 10616.72 | 143457.18 | 0.00789949 | 0.01723988 | 1355885.32 | 1199 | 0 | 0.01729758 | 0.06247641 | -0.01729711 | 0.01764672 | 0.00034961 | 0 | 1199 |
-| residual_surface_production | 1199 | 0.784916 | 0.784579 | 0.784916 | 0.784916 | 9608.88 | 140682.62 | 0.00774671 | 0.01639300 | 1344262.76 | 1199 | 0 | 0.01646442 | 0.06215603 | -0.01638833 | 0.01764672 | 0.00125838 | 1199 | 0 |
-| residual_surface_challenger | 1199 | 0.784916 | 0.784579 | 0.784916 | 0.784916 | 9608.88 | 140682.62 | 0.00774671 | 0.01639300 | 1344262.76 | 1199 | 0 | 0.01646442 | 0.06215603 | -0.01638833 | 0.01764672 | 0.00125838 | 1141 | 58 |
-| allocation_exposure_router | 1199 | 0.728873 | 0.728536 | 0.728873 | 0.728873 | 9089.82 | 138042.01 | 0.00760130 | 0.01523875 | 1325170.21 | 1199 | 0 | 0.01525763 | 0.06146537 | -0.01441956 | 0.01764672 | 0.00322716 | 1199 | 0 |
-| weighted_ladder_history_v2 | 1199 | 2.849016 | 1.751813 | 2.318010 | 3.592731 | 60614.43 | 293340.14 | 0.01615282 | 0.01618128 | 2716817.66 | 1199 | 0 | 0.01650485 | 0.05969782 | -0.00269400 | 0.01764672 | 0.01495272 | 1155 | 44 |
-| weighted_ladder_history_v3 | 1199 | 2.153069 | 1.370837 | 1.756097 | 2.574225 | 40874.64 | 235727.08 | 0.01298034 | 0.01465214 | 2193580.95 | 1199 | 0 | 0.01488456 | 0.06001988 | -0.00700848 | 0.01764672 | 0.01063824 | 1155 | 44 |
-| allocation_b_curve_expert | 1199 | 0.784748 | 0.745259 | 0.775497 | 0.784748 | 11088.43 | 139769.28 | 0.00769642 | 0.01507599 | 1351365.74 | 1199 | 0 | 0.01510958 | 0.06136458 | -0.01388031 | 0.01764672 | 0.00376640 | 1199 | 0 |
+| rule_only | 1385 | 0.923717 | 0.923717 | 0.923717 | 0.923717 | 60056.17 | 440082.88 | 0.01955427 | 0.01958326 | 4286767.65 | 1385 | 0 | 0.01956204 | 0.06671154 | -0.01956163 | 0.01989977 | 0.00033814 | 0 | 1385 |
+| bucket_empirical | 1385 | 3.710472 | 2.271262 | 3.036860 | 4.393888 | 134821.29 | 663232.87 | 0.02946953 | 0.02127732 | 6186708.84 | 1385 | 0 | 0.02168127 | 0.06359260 | 0.00217070 | 0.01989977 | 0.02207047 | 1342 | 43 |
+| weighted_ladder_history | 1385 | 2.757094 | 1.787577 | 2.317265 | 3.208567 | 122838.95 | 602587.71 | 0.02677488 | 0.01777164 | 5755064.54 | 1385 | 0 | 0.01799890 | 0.06283558 | -0.00305710 | 0.01989977 | 0.01684267 | 1342 | 43 |
+| selector_managed_production | 1385 | 0.923717 | 0.923717 | 0.923717 | 0.923717 | 60056.17 | 440082.88 | 0.01955427 | 0.01958326 | 4286767.65 | 1385 | 0 | 0.01956204 | 0.06671154 | -0.01956163 | 0.01989977 | 0.00033814 | 0 | 1385 |
+| residual_surface_production | 1385 | 0.792364 | 0.792072 | 0.792364 | 0.792364 | 59033.18 | 437156.19 | 0.01942423 | 0.01871593 | 4275961.36 | 1385 | 0 | 0.01870206 | 0.06637721 | -0.01861260 | 0.01989977 | 0.00128717 | 1385 | 0 |
+| residual_surface_challenger | 1385 | 0.792364 | 0.792072 | 0.792364 | 0.792364 | 59033.18 | 437156.19 | 0.01942423 | 0.01871593 | 4275961.36 | 1385 | 0 | 0.01870206 | 0.06637721 | -0.01861260 | 0.01989977 | 0.00128717 | 1385 | 0 |
+| allocation_exposure_router | 1385 | 0.857284 | 0.835898 | 0.856778 | 0.857284 | 55772.54 | 432599.65 | 0.01922177 | 0.01693675 | 4241816.40 | 1385 | 0 | 0.01684957 | 0.06457177 | -0.01402057 | 0.01989977 | 0.00587920 | 1385 | 0 |
+| weighted_ladder_history_v2 | 1385 | 3.123910 | 1.979505 | 2.588164 | 3.691811 | 135578.33 | 641580.28 | 0.02850744 | 0.01879327 | 6102502.42 | 1385 | 0 | 0.01908205 | 0.06276186 | -0.00056106 | 0.01989977 | 0.01933871 | 1342 | 43 |
+| weighted_ladder_history_v3 | 1385 | 2.299695 | 1.534280 | 1.954559 | 2.608448 | 107137.21 | 555414.28 | 0.02467881 | 0.01671541 | 5339415.48 | 1385 | 0 | 0.01687046 | 0.06311805 | -0.00616425 | 0.01989977 | 0.01373552 | 1342 | 43 |
+| allocation_b_curve_expert | 1385 | 0.927647 | 0.866905 | 0.905976 | 0.927647 | 65147.85 | 440199.92 | 0.01955947 | 0.01676998 | 4313161.69 | 1385 | 0 | 0.01667597 | 0.06450378 | -0.01391334 | 0.01989977 | 0.00598643 | 1385 | 0 |
 
 ## By application_amount
 
@@ -484,44 +493,44 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1788 | 0.883537 | 0.883537 | 0.883537 | 0.883537 | 45647.64 | 408758.34 | 0.01324425 | 0.01928785 | 3559894.19 | 1788 | 0 | 0.01610305 | 0.06993590 | -0.01609581 | 0.01757185 | 0.00147604 | 0 | 1788 |
-| bucket_empirical | 1788 | 3.379574 | 2.046492 | 2.781583 | 3.992494 | 101076.98 | 777564.78 | 0.02519401 | 0.02129592 | 6419822.98 | 1788 | 0 | 0.01953056 | 0.07239822 | 0.00097586 | 0.01757185 | 0.01854771 | 1744 | 44 |
-| weighted_ladder_history | 1788 | 2.361381 | 1.564666 | 2.002162 | 2.791768 | 73644.79 | 578811.55 | 0.01875418 | 0.01857498 | 4770454.22 | 1788 | 0 | 0.01623121 | 0.06998732 | -0.00394128 | 0.01757185 | 0.01363057 | 1744 | 44 |
-| selector_managed_production | 1788 | 0.883537 | 0.883537 | 0.883537 | 0.883537 | 45647.64 | 408758.34 | 0.01324425 | 0.01928785 | 3559894.19 | 1788 | 0 | 0.01610305 | 0.06993590 | -0.01609581 | 0.01757185 | 0.00147604 | 0 | 1788 |
-| residual_surface_production | 1788 | 0.788709 | 0.782583 | 0.786104 | 0.788709 | 41867.59 | 385684.17 | 0.01249662 | 0.01672526 | 3405537.46 | 1788 | 0 | 0.01421320 | 0.06342341 | -0.01390902 | 0.01757185 | 0.00366283 | 1788 | 0 |
-| residual_surface_challenger | 1788 | 0.747092 | 0.740966 | 0.744487 | 0.747092 | 41794.63 | 385618.65 | 0.01249450 | 0.01671443 | 3405537.46 | 1788 | 0 | 0.01420435 | 0.06342335 | -0.01389954 | 0.01757185 | 0.00367231 | 1744 | 44 |
-| allocation_exposure_router | 1788 | 0.689740 | 0.680135 | 0.687136 | 0.689740 | 39016.07 | 357849.08 | 0.01159473 | 0.01542526 | 3166914.90 | 1788 | 0 | 0.01316184 | 0.06208680 | -0.01181220 | 0.01757185 | 0.00575965 | 1788 | 0 |
-| weighted_ladder_history_v2 | 1788 | 2.687621 | 1.730949 | 2.264222 | 3.226080 | 82322.39 | 638561.31 | 0.02069014 | 0.01929919 | 5234719.12 | 1788 | 0 | 0.01720214 | 0.07064663 | -0.00201985 | 0.01757185 | 0.01555200 | 1744 | 44 |
-| weighted_ladder_history_v3 | 1788 | 1.967776 | 1.350316 | 1.670012 | 2.268847 | 63452.71 | 509532.89 | 0.01650947 | 0.01781541 | 4246227.32 | 1788 | 0 | 0.01518078 | 0.06941546 | -0.00628902 | 0.01757185 | 0.01128283 | 1744 | 44 |
-| allocation_b_curve_expert | 1788 | 0.695956 | 0.650954 | 0.684784 | 0.695956 | 28193.63 | 279104.33 | 0.00904331 | 0.01103101 | 2528430.94 | 1788 | 0 | 0.00990635 | 0.05200413 | -0.00619580 | 0.01757185 | 0.01137605 | 1788 | 0 |
+| rule_only | 2019 | 0.889981 | 0.889981 | 0.889981 | 0.889981 | 89285.49 | 631964.41 | 0.01898736 | 0.02167428 | 5685863.65 | 2019 | 0 | 0.01737110 | 0.07278357 | -0.01736469 | 0.01894896 | 0.00158427 | 0 | 2019 |
+| bucket_empirical | 2019 | 3.641084 | 2.239831 | 3.032944 | 4.220441 | 212091.50 | 1119841.25 | 0.03364561 | 0.02571202 | 9406437.91 | 2019 | 0 | 0.02342131 | 0.07701344 | 0.00536621 | 0.01894896 | 0.02431517 | 1977 | 42 |
+| weighted_ladder_history | 2019 | 2.460663 | 1.679483 | 2.121933 | 2.803566 | 130770.26 | 815453.63 | 0.02450029 | 0.02007790 | 7036108.26 | 2019 | 0 | 0.01674620 | 0.07098849 | -0.00344821 | 0.01894896 | 0.01550076 | 1977 | 42 |
+| selector_managed_production | 2019 | 0.889981 | 0.889981 | 0.889981 | 0.889981 | 89285.49 | 631964.41 | 0.01898736 | 0.02167428 | 5685863.65 | 2019 | 0 | 0.01737110 | 0.07278357 | -0.01736469 | 0.01894896 | 0.00158427 | 0 | 2019 |
+| residual_surface_production | 2019 | 0.796249 | 0.790302 | 0.793942 | 0.796249 | 85432.79 | 608080.20 | 0.01826976 | 0.01898208 | 5533375.38 | 2019 | 0 | 0.01544326 | 0.06672793 | -0.01515180 | 0.01894896 | 0.00379717 | 2019 | 0 |
+| residual_surface_challenger | 2019 | 0.747927 | 0.741980 | 0.745620 | 0.747927 | 85344.16 | 607994.86 | 0.01826720 | 0.01897075 | 5533375.38 | 2019 | 0 | 0.01543261 | 0.06672784 | -0.01514058 | 0.01894896 | 0.00380838 | 1983 | 36 |
+| allocation_exposure_router | 2019 | 0.768699 | 0.747252 | 0.765818 | 0.768699 | 70533.37 | 549575.93 | 0.01651200 | 0.01665264 | 5091215.45 | 2019 | 0 | 0.01333498 | 0.06460804 | -0.01160591 | 0.01894896 | 0.00734305 | 2019 | 0 |
+| weighted_ladder_history_v2 | 2019 | 2.830052 | 1.879320 | 2.416872 | 3.262139 | 150466.55 | 892091.42 | 0.02680287 | 0.02112929 | 7590375.23 | 2019 | 0 | 0.01809214 | 0.07153755 | -0.00109495 | 0.01894896 | 0.01785402 | 1977 | 42 |
+| weighted_ladder_history_v3 | 2019 | 2.013150 | 1.419722 | 1.745625 | 2.244022 | 109067.49 | 726290.95 | 0.02182140 | 0.01902221 | 6437389.44 | 2019 | 0 | 0.01532979 | 0.07069747 | -0.00626156 | 0.01894896 | 0.01268741 | 1977 | 42 |
+| allocation_b_curve_expert | 2019 | 0.824864 | 0.761537 | 0.802187 | 0.824864 | 69083.73 | 525933.72 | 0.01580167 | 0.01287171 | 4871682.86 | 2019 | 0 | 0.01097910 | 0.05513649 | -0.00597572 | 0.01894896 | 0.01297324 | 2019 | 0 |
 ### medium_application
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 751 | 0.902344 | 0.902344 | 0.902344 | 0.902344 | 2686.43 | 14303.34 | 0.01346369 | 0.01427982 | 110569.83 | 751 | 0 | 0.01408361 | 0.06115128 | -0.01408361 | 0.01645529 | 0.00237167 | 0 | 751 |
-| bucket_empirical | 751 | 1.516399 | 1.256496 | 1.403699 | 1.545696 | 2993.95 | 15432.57 | 0.01452663 | 0.01510128 | 121591.29 | 751 | 0 | 0.01524524 | 0.07089674 | -0.00438038 | 0.01645529 | 0.01207491 | 723 | 28 |
-| weighted_ladder_history | 751 | 0.981524 | 0.916313 | 0.973852 | 0.981524 | 2409.21 | 12846.23 | 0.01209212 | 0.01266707 | 103179.67 | 751 | 0 | 0.01278298 | 0.06809116 | -0.00830354 | 0.01645529 | 0.00815175 | 723 | 28 |
-| selector_managed_production | 751 | 0.908426 | 0.908426 | 0.908426 | 0.908426 | 2687.75 | 14304.24 | 0.01346454 | 0.01428016 | 110569.83 | 751 | 0 | 0.01408411 | 0.06115128 | -0.01408038 | 0.01645529 | 0.00237490 | 8 | 743 |
-| residual_surface_production | 751 | 0.765125 | 0.765125 | 0.765125 | 0.765125 | 1505.25 | 8107.21 | 0.00763129 | 0.00810730 | 56328.19 | 751 | 0 | 0.00737193 | 0.02262311 | -0.00611598 | 0.01645529 | 0.01033931 | 751 | 0 |
-| residual_surface_challenger | 751 | 0.708147 | 0.708147 | 0.708147 | 0.708147 | 1485.83 | 8086.81 | 0.00761209 | 0.00808373 | 56328.19 | 751 | 0 | 0.00735216 | 0.02262261 | -0.00609988 | 0.01645529 | 0.01035541 | 742 | 9 |
-| allocation_exposure_router | 751 | 0.656370 | 0.655081 | 0.656370 | 0.656370 | 1243.73 | 7401.48 | 0.00696699 | 0.00734827 | 52570.23 | 751 | 0 | 0.00665829 | 0.02206358 | -0.00452863 | 0.01645529 | 0.01192665 | 751 | 0 |
-| weighted_ladder_history_v2 | 751 | 1.152418 | 1.051301 | 1.133500 | 1.152418 | 2555.07 | 13271.19 | 0.01249213 | 0.01304134 | 105091.01 | 751 | 0 | 0.01321474 | 0.06934317 | -0.00740890 | 0.01645529 | 0.00904639 | 723 | 28 |
-| weighted_ladder_history_v3 | 751 | 0.794616 | 0.762443 | 0.794177 | 0.794616 | 2246.90 | 12412.44 | 0.01168380 | 0.01229689 | 102119.25 | 751 | 0 | 0.01233632 | 0.06659579 | -0.00940388 | 0.01645529 | 0.00705141 | 723 | 28 |
-| allocation_b_curve_expert | 751 | 0.656370 | 0.655081 | 0.656370 | 0.656370 | 1243.73 | 7401.48 | 0.00696699 | 0.00734827 | 52570.23 | 751 | 0 | 0.00665829 | 0.02206358 | -0.00452863 | 0.01645529 | 0.01192665 | 751 | 0 |
+| rule_only | 837 | 0.904956 | 0.904956 | 0.904956 | 0.904956 | 3120.90 | 16049.90 | 0.01505794 | 0.01560579 | 125081.23 | 837 | 0 | 0.01545703 | 0.06089606 | -0.01545703 | 0.01818599 | 0.00272895 | 0 | 837 |
+| bucket_empirical | 837 | 1.828623 | 1.480307 | 1.655924 | 1.874109 | 4576.62 | 20172.29 | 0.01892555 | 0.01899502 | 149019.61 | 837 | 0 | 0.01946683 | 0.06984581 | 0.00050489 | 0.01818599 | 0.01869088 | 813 | 24 |
+| weighted_ladder_history | 837 | 1.129905 | 1.036989 | 1.116344 | 1.129905 | 2926.06 | 14269.61 | 0.01338767 | 0.01342396 | 114850.32 | 837 | 0 | 0.01386150 | 0.06500118 | -0.00667307 | 0.01818599 | 0.01151292 | 813 | 24 |
+| selector_managed_production | 837 | 0.904956 | 0.904956 | 0.904956 | 0.904956 | 3120.90 | 16049.90 | 0.01505794 | 0.01560579 | 125081.23 | 837 | 0 | 0.01545703 | 0.06089606 | -0.01545703 | 0.01818599 | 0.00272895 | 0 | 837 |
+| residual_surface_production | 837 | 0.758813 | 0.758813 | 0.758813 | 0.758813 | 2004.91 | 10218.84 | 0.00958727 | 0.00979243 | 74786.69 | 837 | 0 | 0.00919437 | 0.02782262 | -0.00806393 | 0.01818599 | 0.01012206 | 837 | 0 |
+| residual_surface_challenger | 837 | 0.703828 | 0.703828 | 0.703828 | 0.703828 | 1983.27 | 10195.43 | 0.00956530 | 0.00976930 | 74786.69 | 837 | 0 | 0.00917250 | 0.02782210 | -0.00804202 | 0.01818599 | 0.01014397 | 826 | 11 |
+| allocation_exposure_router | 837 | 0.728676 | 0.713463 | 0.728676 | 0.728676 | 1698.86 | 9186.39 | 0.00861862 | 0.00855729 | 68211.51 | 837 | 0 | 0.00819083 | 0.02621769 | -0.00492306 | 0.01818599 | 0.01326293 | 837 | 0 |
+| weighted_ladder_history_v2 | 837 | 1.344425 | 1.206225 | 1.312585 | 1.344425 | 3272.42 | 14993.72 | 0.01406703 | 0.01410165 | 119143.72 | 837 | 0 | 0.01458968 | 0.06609828 | -0.00527644 | 0.01818599 | 0.01290954 | 813 | 24 |
+| weighted_ladder_history_v3 | 837 | 0.887017 | 0.836599 | 0.885264 | 0.887017 | 2563.40 | 13587.62 | 0.01274784 | 0.01286032 | 111191.22 | 837 | 0 | 0.01316980 | 0.06382321 | -0.00838182 | 0.01818599 | 0.00980416 | 813 | 24 |
+| allocation_b_curve_expert | 837 | 0.728676 | 0.713463 | 0.728676 | 0.728676 | 1698.86 | 9186.39 | 0.00861862 | 0.00855729 | 68211.51 | 837 | 0 | 0.00819083 | 0.02621769 | -0.00492306 | 0.01818599 | 0.01326293 | 837 | 0 |
 ### small_application
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 2610 | 0.964745 | 0.964745 | 0.964745 | 0.964745 | 565.05 | 2765.72 | 0.02376514 | 0.03643190 | 20746.50 | 2610 | 0 | 0.03578550 | 0.09897861 | -0.03578550 | 0.03812164 | 0.00233614 | 0 | 2610 |
-| bucket_empirical | 2610 | 2.132039 | 1.707756 | 2.029369 | 2.137199 | 953.20 | 3330.10 | 0.02861470 | 0.03383414 | 24627.15 | 2610 | 0 | 0.03294306 | 0.09270448 | -0.00650551 | 0.03812164 | 0.03161613 | 2547 | 63 |
-| weighted_ladder_history | 2610 | 1.390727 | 1.233677 | 1.362781 | 1.390727 | 598.10 | 2423.10 | 0.02082107 | 0.02855714 | 18602.98 | 2610 | 0 | 0.02793787 | 0.09137523 | -0.01640576 | 0.03812164 | 0.02171588 | 2547 | 63 |
-| selector_managed_production | 2610 | 0.957011 | 0.957011 | 0.957011 | 0.957011 | 564.15 | 2765.26 | 0.02376119 | 0.03641112 | 20746.50 | 2610 | 0 | 0.03576464 | 0.09897811 | -0.03575541 | 0.03812164 | 0.00236623 | 39 | 2571 |
-| residual_surface_production | 2610 | 0.867422 | 0.867422 | 0.867422 | 0.867422 | 367.44 | 1815.12 | 0.01559687 | 0.02928629 | 12296.48 | 2610 | 0 | 0.02817598 | 0.07656070 | -0.02798393 | 0.03812164 | 0.01013771 | 2610 | 0 |
-| residual_surface_challenger | 2610 | 0.854914 | 0.854914 | 0.854914 | 0.854914 | 365.93 | 1812.80 | 0.01557690 | 0.02928187 | 12296.48 | 2610 | 0 | 0.02817276 | 0.07655984 | -0.02798993 | 0.03812164 | 0.01013171 | 2589 | 21 |
-| allocation_exposure_router | 2610 | 0.817469 | 0.817409 | 0.817469 | 0.817469 | 338.85 | 1684.21 | 0.01447196 | 0.02718098 | 11654.72 | 2610 | 0 | 0.02600969 | 0.07469683 | -0.02444609 | 0.03812164 | 0.01367555 | 2610 | 0 |
-| weighted_ladder_history_v2 | 2610 | 1.625759 | 1.388949 | 1.573796 | 1.625908 | 661.87 | 2570.54 | 0.02208802 | 0.02927750 | 19431.95 | 2610 | 0 | 0.02866979 | 0.09105996 | -0.01343108 | 0.03812164 | 0.02469056 | 2547 | 63 |
-| weighted_ladder_history_v3 | 2610 | 1.115495 | 1.039481 | 1.105231 | 1.115495 | 523.53 | 2258.81 | 0.01940936 | 0.02804722 | 17949.94 | 2610 | 0 | 0.02742475 | 0.09209776 | -0.02009701 | 0.03812164 | 0.01802462 | 2547 | 63 |
-| allocation_b_curve_expert | 2610 | 0.817469 | 0.817409 | 0.817469 | 0.817469 | 338.85 | 1684.21 | 0.01447196 | 0.02718098 | 11654.72 | 2610 | 0 | 0.02600969 | 0.07469683 | -0.02444609 | 0.03812164 | 0.01367555 | 2610 | 0 |
+| rule_only | 2954 | 0.965303 | 0.965303 | 0.965303 | 0.965303 | 630.56 | 3003.04 | 0.02585268 | 0.04112211 | 22179.82 | 2954 | 0 | 0.04047745 | 0.10683447 | -0.04047745 | 0.04318275 | 0.00270530 | 0 | 2954 |
+| bucket_empirical | 2954 | 3.119823 | 2.120878 | 2.716646 | 3.290693 | 1607.84 | 4655.33 | 0.04007701 | 0.04324577 | 33932.86 | 2954 | 0 | 0.04244959 | 0.10181692 | 0.00368625 | 0.04318275 | 0.04686900 | 2865 | 89 |
+| weighted_ladder_history | 2954 | 2.247292 | 1.639463 | 1.983266 | 2.396780 | 978.63 | 2966.56 | 0.02553861 | 0.03312915 | 22028.45 | 2954 | 0 | 0.03288171 | 0.09571614 | -0.01149579 | 0.04318275 | 0.03168696 | 2865 | 89 |
+| selector_managed_production | 2954 | 0.965303 | 0.965303 | 0.965303 | 0.965303 | 630.56 | 3003.04 | 0.02585268 | 0.04112211 | 22179.82 | 2954 | 0 | 0.04047745 | 0.10683447 | -0.04047745 | 0.04318275 | 0.00270530 | 0 | 2954 |
+| residual_surface_production | 2954 | 0.878861 | 0.878861 | 0.878861 | 0.878861 | 448.75 | 2120.62 | 0.01825611 | 0.03432293 | 14585.80 | 2954 | 0 | 0.03335702 | 0.08846212 | -0.03319549 | 0.04318275 | 0.00998727 | 2954 | 0 |
+| residual_surface_challenger | 2954 | 0.858609 | 0.858609 | 0.858609 | 0.858609 | 446.19 | 2117.66 | 0.01823059 | 0.03429925 | 14585.74 | 2954 | 0 | 0.03333157 | 0.08846045 | -0.03317003 | 0.04318275 | 0.01001272 | 2915 | 39 |
+| allocation_exposure_router | 2954 | 0.893086 | 0.887322 | 0.893086 | 0.893086 | 577.41 | 2085.55 | 0.01795420 | 0.03083817 | 14657.96 | 2954 | 0 | 0.03010398 | 0.08359654 | -0.02380825 | 0.04318275 | 0.01937450 | 2954 | 0 |
+| weighted_ladder_history_v2 | 2954 | 2.596227 | 1.836777 | 2.256116 | 2.796527 | 1124.74 | 3239.40 | 0.02788745 | 0.03484999 | 23797.72 | 2954 | 0 | 0.03469662 | 0.09631950 | -0.00714854 | 0.04318275 | 0.03603421 | 2865 | 89 |
+| weighted_ladder_history_v3 | 2954 | 1.806779 | 1.378402 | 1.636217 | 1.897229 | 804.37 | 2677.33 | 0.02304871 | 0.03150459 | 20313.35 | 2954 | 0 | 0.03116195 | 0.09582887 | -0.01692985 | 0.04318275 | 0.02625290 | 2865 | 89 |
+| allocation_b_curve_expert | 2954 | 0.893086 | 0.887322 | 0.893086 | 0.893086 | 577.41 | 2085.55 | 0.01795420 | 0.03083817 | 14657.96 | 2954 | 0 | 0.03010398 | 0.08359654 | -0.02380825 | 0.04318275 | 0.01937450 | 2954 | 0 |
 
 ## By allocation_pool
 
@@ -529,30 +538,30 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 3848 | 0.938006 | 0.938006 | 0.938006 | 0.938006 | 2105.96 | 10549.87 | 0.01517509 | 0.02866592 | 92486.78 | 3848 | 0 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
-| bucket_empirical | 3848 | 2.008888 | 1.601716 | 1.888343 | 2.056127 | 2644.30 | 11942.14 | 0.01717774 | 0.02710394 | 103940.30 | 3848 | 0 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
-| weighted_ladder_history | 3848 | 1.303646 | 1.148516 | 1.268187 | 1.310088 | 2028.83 | 9888.34 | 0.01422353 | 0.02297156 | 88444.73 | 3848 | 0 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
-| selector_managed_production | 3848 | 0.933948 | 0.933948 | 0.933948 | 0.933948 | 2105.60 | 10549.74 | 0.01517490 | 0.02865188 | 92486.78 | 3848 | 0 | 0.02872676 | 0.08869424 | -0.02871834 | 0.03104187 | 0.00232352 | 47 | 3801 |
-| residual_surface_production | 3848 | 0.835915 | 0.835579 | 0.835915 | 0.835915 | 1425.96 | 6953.42 | 0.01000190 | 0.02206367 | 59102.62 | 3848 | 0 | 0.02174706 | 0.06532001 | -0.02123494 | 0.03104187 | 0.00980693 | 3848 | 0 |
-| residual_surface_challenger | 3848 | 0.806248 | 0.805911 | 0.806248 | 0.806248 | 1413.77 | 6940.01 | 0.00998262 | 0.02205369 | 59100.73 | 3848 | 0 | 0.02173852 | 0.06531927 | -0.02123308 | 0.03104187 | 0.00980878 | 3812 | 36 |
-| allocation_exposure_router | 3848 | 0.773112 | 0.770866 | 0.773112 | 0.773112 | 1328.92 | 6628.11 | 0.00953397 | 0.02042262 | 57082.92 | 3848 | 0 | 0.02010598 | 0.06378597 | -0.01842238 | 0.03104187 | 0.01261949 | 3848 | 0 |
-| weighted_ladder_history_v2 | 3848 | 1.523182 | 1.298247 | 1.464641 | 1.533051 | 2153.90 | 10245.09 | 0.01473669 | 0.02356124 | 90657.49 | 3848 | 0 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
-| weighted_ladder_history_v3 | 3848 | 1.050151 | 0.966335 | 1.033244 | 1.053223 | 1888.63 | 9504.55 | 0.01367149 | 0.02252499 | 86308.38 | 3848 | 0 | 0.02260938 | 0.08469957 | -0.01667864 | 0.03104187 | 0.01436323 | 3743 | 105 |
-| allocation_b_curve_expert | 3848 | 0.773112 | 0.770866 | 0.773112 | 0.773112 | 1328.92 | 6628.11 | 0.00953397 | 0.02042262 | 57082.92 | 3848 | 0 | 0.02010598 | 0.06378597 | -0.01842238 | 0.03104187 | 0.01261949 | 3848 | 0 |
+| rule_only | 4342 | 0.939978 | 0.939978 | 0.939978 | 0.939978 | 2303.02 | 11324.72 | 0.01629168 | 0.03248653 | 98571.92 | 4342 | 0 | 0.03230944 | 0.09464375 | -0.03230816 | 0.03495139 | 0.00264322 | 0 | 4342 |
+| bucket_empirical | 4342 | 2.756223 | 1.937772 | 2.417882 | 2.917476 | 3637.74 | 14072.01 | 0.02024391 | 0.03477876 | 119760.09 | 4342 | 0 | 0.03466130 | 0.09254779 | 0.00228000 | 0.03495139 | 0.03723138 | 4213 | 129 |
+| weighted_ladder_history | 4342 | 1.934424 | 1.465243 | 1.736248 | 2.043165 | 2384.53 | 10511.96 | 0.01512245 | 0.02662258 | 91897.81 | 4342 | 0 | 0.02669071 | 0.08704020 | -0.01005928 | 0.03495139 | 0.02489210 | 4213 | 129 |
+| selector_managed_production | 4342 | 0.939978 | 0.939978 | 0.939978 | 0.939978 | 2303.02 | 11324.72 | 0.01629168 | 0.03248653 | 98571.92 | 4342 | 0 | 0.03230944 | 0.09464375 | -0.03230816 | 0.03495139 | 0.00264322 | 0 | 4342 |
+| residual_surface_production | 4342 | 0.843932 | 0.843391 | 0.843932 | 0.843932 | 1629.33 | 7813.63 | 0.01124065 | 0.02616952 | 66209.80 | 4342 | 0 | 0.02572312 | 0.07523241 | -0.02526452 | 0.03495139 | 0.00968687 | 4342 | 0 |
+| residual_surface_challenger | 4342 | 0.808678 | 0.808137 | 0.808678 | 0.808678 | 1614.62 | 7797.82 | 0.01121790 | 0.02614657 | 66209.76 | 4342 | 0 | 0.02569864 | 0.07523101 | -0.02523976 | 0.03495139 | 0.00971162 | 4286 | 56 |
+| allocation_exposure_router | 4342 | 0.843134 | 0.832982 | 0.843028 | 0.843134 | 1555.40 | 7289.37 | 0.01048645 | 0.02353725 | 62027.91 | 4342 | 0 | 0.02322833 | 0.07117987 | -0.01805606 | 0.03495139 | 0.01689532 | 4342 | 0 |
+| weighted_ladder_history_v2 | 4342 | 2.243435 | 1.652632 | 1.985342 | 2.390191 | 2647.69 | 11000.59 | 0.01582539 | 0.02798358 | 95394.19 | 4342 | 0 | 0.02811519 | 0.08771993 | -0.00669105 | 0.03495139 | 0.02826033 | 4213 | 129 |
+| weighted_ladder_history_v3 | 4342 | 1.552282 | 1.224342 | 1.425717 | 1.617348 | 2125.64 | 10028.16 | 0.01442645 | 0.02534774 | 88994.99 | 4342 | 0 | 0.02533727 | 0.08688015 | -0.01425332 | 0.03495139 | 0.02069807 | 4213 | 129 |
+| allocation_b_curve_expert | 4342 | 0.843134 | 0.832982 | 0.843028 | 0.843134 | 1555.40 | 7289.37 | 0.01048645 | 0.02353725 | 62027.91 | 4342 | 0 | 0.02322833 | 0.07117987 | -0.01805606 | 0.03495139 | 0.01689532 | 4342 | 0 |
 ### B
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1301 | 0.896202 | 0.896202 | 0.896202 | 0.896202 | 59190.27 | 544369.21 | 0.01321078 | 0.02269562 | 4554404.79 | 1301 | 0 | 0.01704423 | 0.07257149 | -0.01703853 | 0.01831265 | 0.00127413 | 0 | 1301 |
-| bucket_empirical | 1301 | 3.855430 | 2.226439 | 3.119108 | 4.585326 | 134732.25 | 1048896.16 | 0.02545466 | 0.02392327 | 8062898.55 | 1301 | 0 | 0.02110562 | 0.07343760 | 0.00331850 | 0.01831265 | 0.02163116 | 1271 | 30 |
-| weighted_ladder_history | 1301 | 2.746072 | 1.757250 | 2.296776 | 3.318513 | 97801.95 | 778506.17 | 0.01889282 | 0.02106612 | 5961683.87 | 1301 | 0 | 0.01740739 | 0.07095385 | -0.00218852 | 0.01831265 | 0.01612414 | 1271 | 30 |
-| selector_managed_production | 1301 | 0.896202 | 0.896202 | 0.896202 | 0.896202 | 59190.27 | 544369.21 | 0.01321078 | 0.02269562 | 4554404.79 | 1301 | 0 | 0.01704423 | 0.07257149 | -0.01703853 | 0.01831265 | 0.00127413 | 0 | 1301 |
-| residual_surface_production | 1301 | 0.793382 | 0.785959 | 0.789802 | 0.793382 | 54928.20 | 517811.31 | 0.01256627 | 0.02147670 | 4392778.96 | 1301 | 0 | 0.01599243 | 0.07044928 | -0.01597882 | 0.01831265 | 0.00233384 | 1301 | 0 |
-| residual_surface_challenger | 1301 | 0.765952 | 0.758529 | 0.762373 | 0.765952 | 54849.77 | 517744.48 | 0.01256465 | 0.02146948 | 4392778.96 | 1301 | 0 | 0.01598763 | 0.07044926 | -0.01597402 | 0.01831265 | 0.00233863 | 1263 | 38 |
-| allocation_exposure_router | 1301 | 0.680129 | 0.672706 | 0.676550 | 0.680129 | 51088.00 | 479848.95 | 0.01164500 | 0.01948480 | 4079315.79 | 1301 | 0 | 0.01464352 | 0.06883544 | -0.01340214 | 0.01831265 | 0.00491051 | 1301 | 0 |
-| weighted_ladder_history_v2 | 1301 | 3.115266 | 1.932333 | 2.591357 | 3.826393 | 109570.01 | 860107.84 | 0.02087314 | 0.02177823 | 6531186.80 | 1301 | 0 | 0.01858493 | 0.07151884 | 0.00016077 | 0.01831265 | 0.01847342 | 1271 | 30 |
-| weighted_ladder_history_v3 | 1301 | 2.294850 | 1.523095 | 1.914787 | 2.699534 | 83966.03 | 683849.74 | 0.01659570 | 0.02034593 | 5317569.07 | 1301 | 0 | 0.01613029 | 0.07056688 | -0.00505833 | 0.01831265 | 0.01325432 | 1271 | 30 |
-| allocation_b_curve_expert | 1301 | 0.688672 | 0.632602 | 0.673318 | 0.688672 | 36214.42 | 371627.88 | 0.00901868 | 0.01226422 | 3282982.20 | 1301 | 0 | 0.01016942 | 0.05619050 | -0.00568337 | 0.01831265 | 0.01262928 | 1301 | 0 |
+| rule_only | 1468 | 0.902205 | 0.902205 | 0.902205 | 0.902205 | 119034.43 | 850864.41 | 0.01909416 | 0.02561520 | 7448120.66 | 1468 | 0 | 0.01859169 | 0.07663745 | -0.01858664 | 0.01994725 | 0.00136061 | 0 | 1468 |
+| bucket_empirical | 1468 | 4.175982 | 2.460833 | 3.430553 | 4.865617 | 286783.27 | 1519410.69 | 0.03409693 | 0.02930196 | 12028060.34 | 1468 | 0 | 0.02621124 | 0.08040953 | 0.00834224 | 0.01994725 | 0.02828949 | 1442 | 26 |
+| weighted_ladder_history | 1468 | 2.829048 | 1.866297 | 2.410314 | 3.279834 | 176438.36 | 1104540.06 | 0.02478687 | 0.02291577 | 9058485.00 | 1468 | 0 | 0.01815678 | 0.07326215 | -0.00192675 | 0.01994725 | 0.01802051 | 1442 | 26 |
+| selector_managed_production | 1468 | 0.902205 | 0.902205 | 0.902205 | 0.902205 | 119034.43 | 850864.41 | 0.01909416 | 0.02561520 | 7448120.66 | 1468 | 0 | 0.01859169 | 0.07663745 | -0.01858664 | 0.01994725 | 0.00136061 | 0 | 1468 |
+| residual_surface_production | 1468 | 0.800107 | 0.793528 | 0.796934 | 0.800107 | 114726.15 | 823300.16 | 0.01847559 | 0.02435186 | 7285949.71 | 1468 | 0 | 0.01752211 | 0.07464293 | -0.01750813 | 0.01994725 | 0.00243913 | 1468 | 0 |
+| residual_surface_challenger | 1468 | 0.765815 | 0.759236 | 0.762642 | 0.765815 | 114630.28 | 823210.24 | 0.01847357 | 0.02434477 | 7285949.71 | 1468 | 0 | 0.01751620 | 0.07464291 | -0.01750221 | 0.01994725 | 0.00244504 | 1438 | 30 |
+| allocation_exposure_router | 1468 | 0.776018 | 0.756274 | 0.772369 | 0.776018 | 94537.41 | 743728.26 | 0.01668993 | 0.02100827 | 6750404.50 | 1468 | 0 | 0.01488337 | 0.07217735 | -0.01327185 | 0.01994725 | 0.00667540 | 1468 | 0 |
+| weighted_ladder_history_v2 | 1468 | 3.247559 | 2.080427 | 2.740129 | 3.810812 | 203240.58 | 1209459.75 | 0.02714136 | 0.02410736 | 9735771.64 | 1468 | 0 | 0.01986187 | 0.07374810 | 0.00089147 | 0.01994725 | 0.02083872 | 1442 | 26 |
+| weighted_ladder_history_v3 | 1468 | 2.318938 | 1.581987 | 1.981135 | 2.626024 | 146797.98 | 982371.15 | 0.02204529 | 0.02179142 | 8353966.80 | 1468 | 0 | 0.01635693 | 0.07314298 | -0.00530010 | 0.01994725 | 0.01464716 | 1442 | 26 |
+| allocation_b_curve_expert | 1468 | 0.853263 | 0.775921 | 0.822389 | 0.853263 | 92543.66 | 711212.17 | 0.01596024 | 0.01440857 | 6472861.99 | 1468 | 0 | 0.01164324 | 0.06041279 | -0.00552843 | 0.01994725 | 0.01441883 | 1468 | 0 |
 
 ## By b_position
 
@@ -560,58 +569,58 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 134 | 0.938977 | 0.938977 | 0.938977 | 0.938977 | 30425.77 | 145569.57 | 0.02284982 | 0.02254258 | 1111195.35 | 134 | 0 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
-| bucket_empirical | 134 | 2.131937 | 1.766546 | 2.018015 | 2.131937 | 33745.01 | 157312.63 | 0.02469311 | 0.02453543 | 1066084.41 | 134 | 0 | 0.02453543 | 0.08900427 | 0.00076446 | 0.02449312 | 0.02525758 | 130 | 4 |
-| weighted_ladder_history | 134 | 1.192225 | 1.138292 | 1.192225 | 1.192225 | 26637.47 | 127533.77 | 0.02001877 | 0.01980818 | 923459.33 | 134 | 0 | 0.01980818 | 0.08527164 | -0.00824584 | 0.02449312 | 0.01624727 | 130 | 4 |
-| selector_managed_production | 134 | 0.938977 | 0.938977 | 0.938977 | 0.938977 | 30425.77 | 145569.57 | 0.02284982 | 0.02254258 | 1111195.35 | 134 | 0 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
-| residual_surface_production | 134 | 0.889145 | 0.889145 | 0.889145 | 0.889145 | 29443.82 | 140793.74 | 0.02210016 | 0.02179766 | 1077152.70 | 134 | 0 | 0.02179766 | 0.08291964 | -0.02179766 | 0.02449312 | 0.00269546 | 134 | 0 |
-| residual_surface_challenger | 134 | 0.867150 | 0.867150 | 0.867150 | 0.867150 | 29415.88 | 140758.74 | 0.02209467 | 0.02179183 | 1077152.70 | 134 | 0 | 0.02179183 | 0.08291961 | -0.02179183 | 0.02449312 | 0.00270129 | 128 | 6 |
-| allocation_exposure_router | 134 | 0.722567 | 0.722567 | 0.722567 | 0.722567 | 26933.04 | 129116.67 | 0.02026723 | 0.02002734 | 1006651.35 | 134 | 0 | 0.02002734 | 0.08146385 | -0.01955094 | 0.02449312 | 0.00494218 | 134 | 0 |
-| weighted_ladder_history_v2 | 134 | 1.463090 | 1.372312 | 1.463090 | 1.463090 | 27632.53 | 132613.45 | 0.02081612 | 0.02074134 | 925222.38 | 134 | 0 | 0.02074134 | 0.08595264 | -0.00557100 | 0.02449312 | 0.01892212 | 130 | 4 |
-| weighted_ladder_history_v3 | 134 | 0.907720 | 0.885033 | 0.907720 | 0.907720 | 25802.42 | 122835.42 | 0.01928127 | 0.01894736 | 934763.99 | 134 | 0 | 0.01894736 | 0.08480076 | -0.01129510 | 0.02449312 | 0.01319802 | 130 | 4 |
-| allocation_b_curve_expert | 134 | 0.546435 | 0.546435 | 0.546435 | 0.546435 | 16905.20 | 86086.78 | 0.01351290 | 0.01301105 | 683429.30 | 134 | 0 | 0.01301105 | 0.04710690 | -0.00921152 | 0.02449312 | 0.01528160 | 134 | 0 |
+| rule_only | 148 | 0.941276 | 0.941276 | 0.941276 | 0.941276 | 33050.27 | 162787.58 | 0.02589115 | 0.02530482 | 1274115.85 | 148 | 0 | 0.02530482 | 0.08889478 | -0.02530482 | 0.02758070 | 0.00227588 | 0 | 148 |
+| bucket_empirical | 148 | 2.397822 | 1.958841 | 2.243303 | 2.397822 | 48848.22 | 194482.56 | 0.03093220 | 0.03078589 | 1283285.99 | 148 | 0 | 0.03078589 | 0.09242732 | 0.00732845 | 0.02758070 | 0.03490914 | 144 | 4 |
+| weighted_ladder_history | 148 | 1.349365 | 1.271401 | 1.349365 | 1.349365 | 27079.86 | 138791.32 | 0.02207458 | 0.02182111 | 1013871.97 | 148 | 0 | 0.02182111 | 0.08459278 | -0.00731440 | 0.02758070 | 0.02026630 | 144 | 4 |
+| selector_managed_production | 148 | 0.941276 | 0.941276 | 0.941276 | 0.941276 | 33050.27 | 162787.58 | 0.02589115 | 0.02530482 | 1274115.85 | 148 | 0 | 0.02530482 | 0.08889478 | -0.02530482 | 0.02758070 | 0.00227588 | 0 | 148 |
+| residual_surface_production | 148 | 0.888867 | 0.888867 | 0.888867 | 0.888867 | 32052.12 | 157918.62 | 0.02511675 | 0.02454595 | 1241094.35 | 148 | 0 | 0.02454595 | 0.08611874 | -0.02454595 | 0.02758070 | 0.00303475 | 148 | 0 |
+| residual_surface_challenger | 148 | 0.866522 | 0.866522 | 0.866522 | 0.866522 | 32022.59 | 157887.99 | 0.02511188 | 0.02454067 | 1241094.35 | 148 | 0 | 0.02454067 | 0.08611872 | -0.02454067 | 0.02758070 | 0.00304003 | 144 | 4 |
+| allocation_exposure_router | 148 | 0.780614 | 0.780614 | 0.780614 | 0.780614 | 25227.71 | 134722.06 | 0.02142737 | 0.02114622 | 1109302.53 | 148 | 0 | 0.02114622 | 0.08302688 | -0.01985369 | 0.02758070 | 0.00772701 | 148 | 0 |
+| weighted_ladder_history_v2 | 148 | 1.660493 | 1.533798 | 1.657144 | 1.660493 | 30791.39 | 148051.85 | 0.02354745 | 0.02333266 | 1036616.83 | 148 | 0 | 0.02333266 | 0.08493510 | -0.00389282 | 0.02758070 | 0.02368788 | 144 | 4 |
+| weighted_ladder_history_v3 | 148 | 1.008916 | 0.970809 | 1.008916 | 1.008916 | 24040.03 | 130307.10 | 0.02072518 | 0.02038366 | 1031549.34 | 148 | 0 | 0.02038366 | 0.08471829 | -0.01120940 | 0.02758070 | 0.01637130 | 144 | 4 |
+| allocation_b_curve_expert | 148 | 0.652904 | 0.652904 | 0.652904 | 0.652904 | 16252.14 | 94225.68 | 0.01498647 | 0.01426026 | 768646.13 | 148 | 0 | 0.01426026 | 0.04652114 | -0.00952691 | 0.02758070 | 0.01805379 | 148 | 0 |
 ### b_mid
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 1038 | 0.893410 | 0.893410 | 0.893410 | 0.893410 | 47092.29 | 477998.27 | 0.01250909 | 0.02408213 | 3923406.24 | 1038 | 0 | 0.01584650 | 0.06877234 | -0.01584396 | 0.01693759 | 0.00109363 | 0 | 1038 |
-| bucket_empirical | 1038 | 4.049804 | 2.284986 | 3.266041 | 4.915614 | 121739.96 | 936315.18 | 0.02450312 | 0.02511516 | 6819150.16 | 1038 | 0 | 0.02017556 | 0.06855261 | 0.00393501 | 0.01693759 | 0.02087260 | 1016 | 22 |
-| weighted_ladder_history | 1038 | 3.020390 | 1.867808 | 2.483916 | 3.724078 | 91220.45 | 730763.37 | 0.01912389 | 0.02239068 | 5327379.13 | 1038 | 0 | 0.01676591 | 0.06653949 | -0.00065317 | 0.01693759 | 0.01628442 | 1016 | 22 |
-| selector_managed_production | 1038 | 0.893410 | 0.893410 | 0.893410 | 0.893410 | 47092.29 | 477998.27 | 0.01250909 | 0.02408213 | 3923406.24 | 1038 | 0 | 0.01584650 | 0.06877234 | -0.01584396 | 0.01693759 | 0.00109363 | 0 | 1038 |
-| residual_surface_production | 1038 | 0.774792 | 0.765488 | 0.770305 | 0.774792 | 42407.02 | 448330.85 | 0.01173270 | 0.02240030 | 3746988.73 | 1038 | 0 | 0.01467659 | 0.06680642 | -0.01466518 | 0.01693759 | 0.00227241 | 1038 | 0 |
-| residual_surface_challenger | 1038 | 0.745252 | 0.735948 | 0.740765 | 0.745252 | 42320.02 | 448258.56 | 0.01173081 | 0.02239353 | 3746988.73 | 1038 | 0 | 0.01467162 | 0.06680641 | -0.01466021 | 0.01693759 | 0.00227737 | 1012 | 26 |
-| allocation_exposure_router | 1038 | 0.672832 | 0.663528 | 0.668345 | 0.672832 | 39224.10 | 416646.60 | 0.01090353 | 0.02004953 | 3480752.13 | 1038 | 0 | 0.01342712 | 0.06512494 | -0.01199373 | 0.01693759 | 0.00494386 | 1038 | 0 |
-| weighted_ladder_history_v2 | 1038 | 3.402100 | 2.032882 | 2.782308 | 4.271929 | 103146.93 | 807732.90 | 0.02113816 | 0.02320781 | 5834967.62 | 1038 | 0 | 0.01802239 | 0.06706115 | 0.00164786 | 0.01693759 | 0.01858545 | 1016 | 22 |
-| weighted_ladder_history_v3 | 1038 | 2.544831 | 1.634986 | 2.085084 | 3.044795 | 76902.91 | 639527.86 | 0.01673628 | 0.02158527 | 4741431.96 | 1038 | 0 | 0.01538965 | 0.06620318 | -0.00351821 | 0.01693759 | 0.01341937 | 1016 | 22 |
-| allocation_b_curve_expert | 1038 | 0.697974 | 0.637168 | 0.683383 | 0.697974 | 31325.90 | 352224.20 | 0.00921761 | 0.01045407 | 3120978.11 | 1038 | 0 | 0.00949422 | 0.05768609 | -0.00452315 | 0.01693759 | 0.01241444 | 1038 | 0 |
+| rule_only | 1175 | 0.900022 | 0.900022 | 0.900022 | 0.900022 | 117991.00 | 841130.27 | 0.02015352 | 0.02666144 | 7342577.07 | 1175 | 0 | 0.01715233 | 0.07333337 | -0.01715008 | 0.01827683 | 0.00112675 | 0 | 1175 |
+| bucket_empirical | 1175 | 4.407921 | 2.534276 | 3.609200 | 5.210899 | 289859.68 | 1438270.32 | 0.03446102 | 0.03008140 | 10975739.28 | 1175 | 0 | 0.02499349 | 0.07687600 | 0.00857358 | 0.01827683 | 0.02685041 | 1157 | 18 |
+| weighted_ladder_history | 1175 | 3.085529 | 1.972012 | 2.590428 | 3.631181 | 186451.49 | 1106092.34 | 0.02650202 | 0.02396568 | 8902896.61 | 1175 | 0 | 0.01722711 | 0.07015907 | -0.00075927 | 0.01827683 | 0.01751756 | 1157 | 18 |
+| selector_managed_production | 1175 | 0.900022 | 0.900022 | 0.900022 | 0.900022 | 117991.00 | 841130.27 | 0.02015352 | 0.02666144 | 7342577.07 | 1175 | 0 | 0.01715233 | 0.07333337 | -0.01715008 | 0.01827683 | 0.00112675 | 0 | 1175 |
+| residual_surface_production | 1175 | 0.783612 | 0.775393 | 0.779648 | 0.783612 | 113276.26 | 810406.04 | 0.01941736 | 0.02495526 | 7167020.60 | 1175 | 0 | 0.01596546 | 0.07150085 | -0.01595321 | 0.01827683 | 0.00232362 | 1175 | 0 |
+| residual_surface_challenger | 1175 | 0.746074 | 0.737855 | 0.742111 | 0.746074 | 113169.88 | 810307.60 | 0.01941501 | 0.02494703 | 7167020.60 | 1175 | 0 | 0.01595909 | 0.07150082 | -0.01594684 | 0.01827683 | 0.00233000 | 1153 | 22 |
+| allocation_exposure_router | 1175 | 0.776877 | 0.752210 | 0.772317 | 0.776877 | 93218.63 | 739885.49 | 0.01772769 | 0.02140431 | 6718938.53 | 1175 | 0 | 0.01347609 | 0.06923359 | -0.01185775 | 0.01827683 | 0.00641909 | 1175 | 0 |
+| weighted_ladder_history_v2 | 1175 | 3.520130 | 2.178656 | 2.926504 | 4.198699 | 214674.96 | 1210264.30 | 0.02899799 | 0.02512942 | 9515717.30 | 1175 | 0 | 0.01898901 | 0.07067440 | 0.00191233 | 0.01827683 | 0.02018917 | 1157 | 18 |
+| weighted_ladder_history_v3 | 1175 | 2.547241 | 1.688999 | 2.142402 | 2.922851 | 154709.92 | 984179.44 | 0.02358098 | 0.02285767 | 8242305.55 | 1175 | 0 | 0.01533941 | 0.06997657 | -0.00400999 | 0.01827683 | 0.01426684 | 1157 | 18 |
+| allocation_b_curve_expert | 1175 | 0.869391 | 0.786470 | 0.838279 | 0.869391 | 98422.42 | 747941.11 | 0.01792070 | 0.01335339 | 6818265.29 | 1175 | 0 | 0.01101875 | 0.06295447 | -0.00426370 | 0.01827683 | 0.01401313 | 1175 | 0 |
 ### b_top
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 129 | 0.874240 | 0.874240 | 0.874240 | 0.874240 | 186416.15 | 1492680.75 | 0.01470814 | 0.02097030 | 12206856.88 | 129 | 0 | 0.02097030 | 0.08606782 | -0.02093324 | 0.02295714 | 0.00202390 | 0 | 129 |
-| bucket_empirical | 129 | 4.081691 | 2.233059 | 3.080581 | 4.476143 | 344176.34 | 2880921.33 | 0.02838719 | 0.02502659 | 21962761.43 | 129 | 0 | 0.02502659 | 0.09136527 | 0.00101080 | 0.02295714 | 0.02396794 | 125 | 4 |
-| weighted_ladder_history | 129 | 2.152848 | 1.510597 | 1.938309 | 2.263826 | 224682.84 | 1838873.08 | 0.01811935 | 0.02007525 | 13755010.08 | 129 | 0 | 0.02007525 | 0.08714778 | -0.00825061 | 0.02295714 | 0.01470652 | 125 | 4 |
-| selector_managed_production | 129 | 0.874240 | 0.874240 | 0.874240 | 0.874240 | 186416.15 | 1492680.75 | 0.01470814 | 0.02097030 | 12206856.88 | 129 | 0 | 0.02097030 | 0.08606782 | -0.02093324 | 0.02295714 | 0.00202390 | 0 | 129 |
-| residual_surface_production | 129 | 0.843489 | 0.843489 | 0.843489 | 0.843489 | 182152.17 | 1468517.26 | 0.01447005 | 0.02055009 | 12016001.38 | 129 | 0 | 0.02055009 | 0.08366414 | -0.02050461 | 0.02295714 | 0.00245253 | 129 | 0 |
-| residual_surface_challenger | 129 | 0.827399 | 0.827399 | 0.827399 | 0.827399 | 182090.20 | 1468461.32 | 0.01446950 | 0.02054776 | 12016001.38 | 129 | 0 | 0.02054776 | 0.08366413 | -0.02050228 | 0.02295714 | 0.00245486 | 123 | 6 |
-| allocation_exposure_router | 129 | 0.694768 | 0.694768 | 0.694768 | 0.694768 | 171642.28 | 1352733.96 | 0.01332918 | 0.01883882 | 11136206.73 | 129 | 0 | 0.01883882 | 0.08225762 | -0.01834782 | 0.02295714 | 0.00460932 | 129 | 0 |
-| weighted_ladder_history_v2 | 129 | 2.523467 | 1.704989 | 2.226864 | 2.696288 | 246366.75 | 2037235.28 | 0.02007392 | 0.02087148 | 15269602.17 | 129 | 0 | 0.02087148 | 0.08788996 | -0.00585126 | 0.02295714 | 0.01710587 | 125 | 4 |
-| weighted_ladder_history_v3 | 129 | 1.724265 | 1.285554 | 1.590595 | 1.782649 | 201217.50 | 1623245.34 | 0.01599466 | 0.01916358 | 12537617.17 | 129 | 0 | 0.01916358 | 0.08651491 | -0.01097241 | 0.02295714 | 0.01198473 | 125 | 4 |
-| allocation_b_curve_expert | 129 | 0.761576 | 0.685371 | 0.724131 | 0.761576 | 95607.60 | 824368.34 | 0.00812292 | 0.01265066 | 6762803.71 | 129 | 0 | 0.01265066 | 0.05255122 | -0.01135422 | 0.02295714 | 0.01160292 | 129 | 0 |
+| rule_only | 145 | 0.880015 | 0.880015 | 0.880015 | 0.880015 | 215252.92 | 1632057.48 | 0.01532123 | 0.02340349 | 12686106.52 | 145 | 0 | 0.02340349 | 0.08841790 | -0.02337052 | 0.02569202 | 0.00232150 | 0 | 145 |
+| bucket_empirical | 145 | 4.111425 | 2.378077 | 3.194709 | 4.586497 | 504711.56 | 3529267.94 | 0.03313163 | 0.03140993 | 25440637.05 | 145 | 0 | 0.03140993 | 0.09407058 | 0.00750237 | 0.02569202 | 0.03319440 | 141 | 4 |
+| weighted_ladder_history | 145 | 2.260960 | 1.616844 | 2.033669 | 2.403120 | 247746.11 | 2077690.96 | 0.01950469 | 0.02195019 | 15444921.05 | 145 | 0 | 0.02195019 | 0.08454680 | -0.00588818 | 0.02569202 | 0.01980385 | 141 | 4 |
+| selector_managed_production | 145 | 0.880015 | 0.880015 | 0.880015 | 0.880015 | 215252.92 | 1632057.48 | 0.01532123 | 0.02340349 | 12686106.52 | 145 | 0 | 0.02340349 | 0.08841790 | -0.02337052 | 0.02569202 | 0.00232150 | 0 | 145 |
+| residual_surface_production | 145 | 0.843175 | 0.843175 | 0.843175 | 0.843175 | 210859.78 | 1606935.03 | 0.01508539 | 0.02296720 | 12504439.34 | 145 | 0 | 0.02296720 | 0.08607904 | -0.02292486 | 0.02569202 | 0.00276717 | 145 | 0 |
+| residual_surface_challenger | 145 | 0.822993 | 0.822993 | 0.822993 | 0.822993 | 210781.42 | 1606853.67 | 0.01508462 | 0.02296433 | 12504439.34 | 145 | 0 | 0.02296433 | 0.08607903 | -0.02292199 | 0.02569202 | 0.00277004 | 141 | 4 |
+| allocation_exposure_router | 145 | 0.764366 | 0.764366 | 0.764366 | 0.764366 | 175967.82 | 1396474.30 | 0.01310965 | 0.01989481 | 11178686.07 | 145 | 0 | 0.01989481 | 0.08285010 | -0.01801298 | 0.02569202 | 0.00767904 | 145 | 0 |
+| weighted_ladder_history_v2 | 145 | 2.658703 | 1.842376 | 2.335243 | 2.862396 | 286599.76 | 2286308.19 | 0.02146312 | 0.02339246 | 16800606.25 | 145 | 0 | 0.02339246 | 0.08499456 | -0.00249778 | 0.02569202 | 0.02319425 | 141 | 4 |
+| weighted_ladder_history_v3 | 145 | 1.806024 | 1.338641 | 1.666656 | 1.871269 | 207981.70 | 1837410.79 | 0.01724902 | 0.02049236 | 13951499.37 | 145 | 0 | 0.02049236 | 0.08459948 | -0.00972284 | 0.02569202 | 0.01596919 | 141 | 4 |
+| allocation_b_curve_expert | 145 | 0.927077 | 0.816000 | 0.866613 | 0.927077 | 122775.39 | 1043332.88 | 0.00979447 | 0.01403253 | 8521607.45 | 145 | 0 | 0.01403253 | 0.05123487 | -0.01169583 | 0.02569202 | 0.01399619 | 145 | 0 |
 ### none
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 3848 | 0.938006 | 0.938006 | 0.938006 | 0.938006 | 2105.96 | 10549.87 | 0.01517509 | 0.02866592 | 92486.78 | 3848 | 0 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
-| bucket_empirical | 3848 | 2.008888 | 1.601716 | 1.888343 | 2.056127 | 2644.30 | 11942.14 | 0.01717774 | 0.02710394 | 103940.30 | 3848 | 0 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
-| weighted_ladder_history | 3848 | 1.303646 | 1.148516 | 1.268187 | 1.310088 | 2028.83 | 9888.34 | 0.01422353 | 0.02297156 | 88444.73 | 3848 | 0 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
-| selector_managed_production | 3848 | 0.933948 | 0.933948 | 0.933948 | 0.933948 | 2105.60 | 10549.74 | 0.01517490 | 0.02865188 | 92486.78 | 3848 | 0 | 0.02872676 | 0.08869424 | -0.02871834 | 0.03104187 | 0.00232352 | 47 | 3801 |
-| residual_surface_production | 3848 | 0.835915 | 0.835579 | 0.835915 | 0.835915 | 1425.96 | 6953.42 | 0.01000190 | 0.02206367 | 59102.62 | 3848 | 0 | 0.02174706 | 0.06532001 | -0.02123494 | 0.03104187 | 0.00980693 | 3848 | 0 |
-| residual_surface_challenger | 3848 | 0.806248 | 0.805911 | 0.806248 | 0.806248 | 1413.77 | 6940.01 | 0.00998262 | 0.02205369 | 59100.73 | 3848 | 0 | 0.02173852 | 0.06531927 | -0.02123308 | 0.03104187 | 0.00980878 | 3812 | 36 |
-| allocation_exposure_router | 3848 | 0.773112 | 0.770866 | 0.773112 | 0.773112 | 1328.92 | 6628.11 | 0.00953397 | 0.02042262 | 57082.92 | 3848 | 0 | 0.02010598 | 0.06378597 | -0.01842238 | 0.03104187 | 0.01261949 | 3848 | 0 |
-| weighted_ladder_history_v2 | 3848 | 1.523182 | 1.298247 | 1.464641 | 1.533051 | 2153.90 | 10245.09 | 0.01473669 | 0.02356124 | 90657.49 | 3848 | 0 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
-| weighted_ladder_history_v3 | 3848 | 1.050151 | 0.966335 | 1.033244 | 1.053223 | 1888.63 | 9504.55 | 0.01367149 | 0.02252499 | 86308.38 | 3848 | 0 | 0.02260938 | 0.08469957 | -0.01667864 | 0.03104187 | 0.01436323 | 3743 | 105 |
-| allocation_b_curve_expert | 3848 | 0.773112 | 0.770866 | 0.773112 | 0.773112 | 1328.92 | 6628.11 | 0.00953397 | 0.02042262 | 57082.92 | 3848 | 0 | 0.02010598 | 0.06378597 | -0.01842238 | 0.03104187 | 0.01261949 | 3848 | 0 |
+| rule_only | 4342 | 0.939978 | 0.939978 | 0.939978 | 0.939978 | 2303.02 | 11324.72 | 0.01629168 | 0.03248653 | 98571.92 | 4342 | 0 | 0.03230944 | 0.09464375 | -0.03230816 | 0.03495139 | 0.00264322 | 0 | 4342 |
+| bucket_empirical | 4342 | 2.756223 | 1.937772 | 2.417882 | 2.917476 | 3637.74 | 14072.01 | 0.02024391 | 0.03477876 | 119760.09 | 4342 | 0 | 0.03466130 | 0.09254779 | 0.00228000 | 0.03495139 | 0.03723138 | 4213 | 129 |
+| weighted_ladder_history | 4342 | 1.934424 | 1.465243 | 1.736248 | 2.043165 | 2384.53 | 10511.96 | 0.01512245 | 0.02662258 | 91897.81 | 4342 | 0 | 0.02669071 | 0.08704020 | -0.01005928 | 0.03495139 | 0.02489210 | 4213 | 129 |
+| selector_managed_production | 4342 | 0.939978 | 0.939978 | 0.939978 | 0.939978 | 2303.02 | 11324.72 | 0.01629168 | 0.03248653 | 98571.92 | 4342 | 0 | 0.03230944 | 0.09464375 | -0.03230816 | 0.03495139 | 0.00264322 | 0 | 4342 |
+| residual_surface_production | 4342 | 0.843932 | 0.843391 | 0.843932 | 0.843932 | 1629.33 | 7813.63 | 0.01124065 | 0.02616952 | 66209.80 | 4342 | 0 | 0.02572312 | 0.07523241 | -0.02526452 | 0.03495139 | 0.00968687 | 4342 | 0 |
+| residual_surface_challenger | 4342 | 0.808678 | 0.808137 | 0.808678 | 0.808678 | 1614.62 | 7797.82 | 0.01121790 | 0.02614657 | 66209.76 | 4342 | 0 | 0.02569864 | 0.07523101 | -0.02523976 | 0.03495139 | 0.00971162 | 4286 | 56 |
+| allocation_exposure_router | 4342 | 0.843134 | 0.832982 | 0.843028 | 0.843134 | 1555.40 | 7289.37 | 0.01048645 | 0.02353725 | 62027.91 | 4342 | 0 | 0.02322833 | 0.07117987 | -0.01805606 | 0.03495139 | 0.01689532 | 4342 | 0 |
+| weighted_ladder_history_v2 | 4342 | 2.243435 | 1.652632 | 1.985342 | 2.390191 | 2647.69 | 11000.59 | 0.01582539 | 0.02798358 | 95394.19 | 4342 | 0 | 0.02811519 | 0.08771993 | -0.00669105 | 0.03495139 | 0.02826033 | 4213 | 129 |
+| weighted_ladder_history_v3 | 4342 | 1.552282 | 1.224342 | 1.425717 | 1.617348 | 2125.64 | 10028.16 | 0.01442645 | 0.02534774 | 88994.99 | 4342 | 0 | 0.02533727 | 0.08688015 | -0.01425332 | 0.03495139 | 0.02069807 | 4213 | 129 |
+| allocation_b_curve_expert | 4342 | 0.843134 | 0.832982 | 0.843028 | 0.843134 | 1555.40 | 7289.37 | 0.01048645 | 0.02353725 | 62027.91 | 4342 | 0 | 0.02322833 | 0.07117987 | -0.01805606 | 0.03495139 | 0.01689532 | 4342 | 0 |
 
 ## By b_rank_pct
 
@@ -619,58 +628,58 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 134 | 0.938977 | 0.938977 | 0.938977 | 0.938977 | 30425.77 | 145569.57 | 0.02284982 | 0.02254258 | 1111195.35 | 134 | 0 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
-| bucket_empirical | 134 | 2.131937 | 1.766546 | 2.018015 | 2.131937 | 33745.01 | 157312.63 | 0.02469311 | 0.02453543 | 1066084.41 | 134 | 0 | 0.02453543 | 0.08900427 | 0.00076446 | 0.02449312 | 0.02525758 | 130 | 4 |
-| weighted_ladder_history | 134 | 1.192225 | 1.138292 | 1.192225 | 1.192225 | 26637.47 | 127533.77 | 0.02001877 | 0.01980818 | 923459.33 | 134 | 0 | 0.01980818 | 0.08527164 | -0.00824584 | 0.02449312 | 0.01624727 | 130 | 4 |
-| selector_managed_production | 134 | 0.938977 | 0.938977 | 0.938977 | 0.938977 | 30425.77 | 145569.57 | 0.02284982 | 0.02254258 | 1111195.35 | 134 | 0 | 0.02254258 | 0.08582022 | -0.02254258 | 0.02449312 | 0.00195054 | 0 | 134 |
-| residual_surface_production | 134 | 0.889145 | 0.889145 | 0.889145 | 0.889145 | 29443.82 | 140793.74 | 0.02210016 | 0.02179766 | 1077152.70 | 134 | 0 | 0.02179766 | 0.08291964 | -0.02179766 | 0.02449312 | 0.00269546 | 134 | 0 |
-| residual_surface_challenger | 134 | 0.867150 | 0.867150 | 0.867150 | 0.867150 | 29415.88 | 140758.74 | 0.02209467 | 0.02179183 | 1077152.70 | 134 | 0 | 0.02179183 | 0.08291961 | -0.02179183 | 0.02449312 | 0.00270129 | 128 | 6 |
-| allocation_exposure_router | 134 | 0.722567 | 0.722567 | 0.722567 | 0.722567 | 26933.04 | 129116.67 | 0.02026723 | 0.02002734 | 1006651.35 | 134 | 0 | 0.02002734 | 0.08146385 | -0.01955094 | 0.02449312 | 0.00494218 | 134 | 0 |
-| weighted_ladder_history_v2 | 134 | 1.463090 | 1.372312 | 1.463090 | 1.463090 | 27632.53 | 132613.45 | 0.02081612 | 0.02074134 | 925222.38 | 134 | 0 | 0.02074134 | 0.08595264 | -0.00557100 | 0.02449312 | 0.01892212 | 130 | 4 |
-| weighted_ladder_history_v3 | 134 | 0.907720 | 0.885033 | 0.907720 | 0.907720 | 25802.42 | 122835.42 | 0.01928127 | 0.01894736 | 934763.99 | 134 | 0 | 0.01894736 | 0.08480076 | -0.01129510 | 0.02449312 | 0.01319802 | 130 | 4 |
-| allocation_b_curve_expert | 134 | 0.546435 | 0.546435 | 0.546435 | 0.546435 | 16905.20 | 86086.78 | 0.01351290 | 0.01301105 | 683429.30 | 134 | 0 | 0.01301105 | 0.04710690 | -0.00921152 | 0.02449312 | 0.01528160 | 134 | 0 |
+| rule_only | 148 | 0.941276 | 0.941276 | 0.941276 | 0.941276 | 33050.27 | 162787.58 | 0.02589115 | 0.02530482 | 1274115.85 | 148 | 0 | 0.02530482 | 0.08889478 | -0.02530482 | 0.02758070 | 0.00227588 | 0 | 148 |
+| bucket_empirical | 148 | 2.397822 | 1.958841 | 2.243303 | 2.397822 | 48848.22 | 194482.56 | 0.03093220 | 0.03078589 | 1283285.99 | 148 | 0 | 0.03078589 | 0.09242732 | 0.00732845 | 0.02758070 | 0.03490914 | 144 | 4 |
+| weighted_ladder_history | 148 | 1.349365 | 1.271401 | 1.349365 | 1.349365 | 27079.86 | 138791.32 | 0.02207458 | 0.02182111 | 1013871.97 | 148 | 0 | 0.02182111 | 0.08459278 | -0.00731440 | 0.02758070 | 0.02026630 | 144 | 4 |
+| selector_managed_production | 148 | 0.941276 | 0.941276 | 0.941276 | 0.941276 | 33050.27 | 162787.58 | 0.02589115 | 0.02530482 | 1274115.85 | 148 | 0 | 0.02530482 | 0.08889478 | -0.02530482 | 0.02758070 | 0.00227588 | 0 | 148 |
+| residual_surface_production | 148 | 0.888867 | 0.888867 | 0.888867 | 0.888867 | 32052.12 | 157918.62 | 0.02511675 | 0.02454595 | 1241094.35 | 148 | 0 | 0.02454595 | 0.08611874 | -0.02454595 | 0.02758070 | 0.00303475 | 148 | 0 |
+| residual_surface_challenger | 148 | 0.866522 | 0.866522 | 0.866522 | 0.866522 | 32022.59 | 157887.99 | 0.02511188 | 0.02454067 | 1241094.35 | 148 | 0 | 0.02454067 | 0.08611872 | -0.02454067 | 0.02758070 | 0.00304003 | 144 | 4 |
+| allocation_exposure_router | 148 | 0.780614 | 0.780614 | 0.780614 | 0.780614 | 25227.71 | 134722.06 | 0.02142737 | 0.02114622 | 1109302.53 | 148 | 0 | 0.02114622 | 0.08302688 | -0.01985369 | 0.02758070 | 0.00772701 | 148 | 0 |
+| weighted_ladder_history_v2 | 148 | 1.660493 | 1.533798 | 1.657144 | 1.660493 | 30791.39 | 148051.85 | 0.02354745 | 0.02333266 | 1036616.83 | 148 | 0 | 0.02333266 | 0.08493510 | -0.00389282 | 0.02758070 | 0.02368788 | 144 | 4 |
+| weighted_ladder_history_v3 | 148 | 1.008916 | 0.970809 | 1.008916 | 1.008916 | 24040.03 | 130307.10 | 0.02072518 | 0.02038366 | 1031549.34 | 148 | 0 | 0.02038366 | 0.08471829 | -0.01120940 | 0.02758070 | 0.01637130 | 144 | 4 |
+| allocation_b_curve_expert | 148 | 0.652904 | 0.652904 | 0.652904 | 0.652904 | 16252.14 | 94225.68 | 0.01498647 | 0.01426026 | 768646.13 | 148 | 0 | 0.01426026 | 0.04652114 | -0.00952691 | 0.02758070 | 0.01805379 | 148 | 0 |
 ### b_mid
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 692 | 0.910784 | 0.910784 | 0.910784 | 0.910784 | 34745.08 | 253948.80 | 0.01299227 | 0.02340405 | 1930905.55 | 692 | 0 | 0.01530111 | 0.06088089 | -0.01530103 | 0.01646419 | 0.00116316 | 0 | 692 |
-| bucket_empirical | 692 | 3.656713 | 2.138798 | 3.022922 | 4.143185 | 62500.84 | 404249.75 | 0.02068182 | 0.02406305 | 2504531.47 | 692 | 0 | 0.01908142 | 0.06109873 | 0.00424746 | 0.01646419 | 0.02071165 | 676 | 16 |
-| weighted_ladder_history | 692 | 2.684105 | 1.756067 | 2.288082 | 3.141619 | 49875.99 | 331375.36 | 0.01695350 | 0.02138268 | 2150831.99 | 692 | 0 | 0.01580279 | 0.05865790 | -0.00000129 | 0.01646419 | 0.01646290 | 676 | 16 |
-| selector_managed_production | 692 | 0.910784 | 0.910784 | 0.910784 | 0.910784 | 34745.08 | 253948.80 | 0.01299227 | 0.02340405 | 1930905.55 | 692 | 0 | 0.01530111 | 0.06088089 | -0.01530103 | 0.01646419 | 0.00116316 | 0 | 692 |
-| residual_surface_production | 692 | 0.786866 | 0.772911 | 0.780136 | 0.786866 | 30717.68 | 228885.93 | 0.01171003 | 0.02155966 | 1777171.04 | 692 | 0 | 0.01391119 | 0.05791315 | -0.01390576 | 0.01646419 | 0.00255842 | 692 | 0 |
-| residual_surface_challenger | 692 | 0.757290 | 0.743335 | 0.750560 | 0.757290 | 30643.45 | 228823.07 | 0.01170682 | 0.02155256 | 1777171.04 | 692 | 0 | 0.01390591 | 0.05791312 | -0.01390048 | 0.01646419 | 0.00256370 | 674 | 18 |
-| allocation_exposure_router | 692 | 0.670911 | 0.656955 | 0.664181 | 0.670911 | 28194.06 | 208191.44 | 0.01065128 | 0.01919151 | 1610322.54 | 692 | 0 | 0.01268064 | 0.05596729 | -0.01133343 | 0.01646419 | 0.00513075 | 692 | 0 |
-| weighted_ladder_history_v2 | 692 | 3.057445 | 1.917843 | 2.579990 | 3.627989 | 55541.32 | 364616.80 | 0.01865416 | 0.02221807 | 2307804.70 | 692 | 0 | 0.01705977 | 0.05930981 | 0.00231789 | 0.01646419 | 0.01878207 | 676 | 16 |
-| weighted_ladder_history_v3 | 692 | 2.222726 | 1.531224 | 1.904165 | 2.547907 | 43334.01 | 292644.00 | 0.01497196 | 0.02059281 | 1982966.85 | 692 | 0 | 0.01443732 | 0.05820457 | -0.00288823 | 0.01646419 | 0.01357596 | 676 | 16 |
-| allocation_b_curve_expert | 692 | 0.608077 | 0.584874 | 0.601347 | 0.608077 | 18602.33 | 158247.08 | 0.00809608 | 0.00947746 | 1317070.44 | 692 | 0 | 0.00814195 | 0.04357961 | -0.00297373 | 0.01646419 | 0.01349046 | 692 | 0 |
+| rule_only | 782 | 0.915593 | 0.915593 | 0.915593 | 0.915593 | 42555.80 | 266381.95 | 0.01288990 | 0.02575445 | 1956831.54 | 782 | 0 | 0.01563552 | 0.05964913 | -0.01563544 | 0.01679448 | 0.00115904 | 0 | 782 |
+| bucket_empirical | 782 | 4.000337 | 2.404925 | 3.356781 | 4.447812 | 121596.91 | 486152.15 | 0.02352432 | 0.02875534 | 2892478.50 | 782 | 0 | 0.02280727 | 0.06420895 | 0.00988228 | 0.01679448 | 0.02667676 | 770 | 12 |
+| weighted_ladder_history | 782 | 2.650708 | 1.831978 | 2.319060 | 2.978617 | 58531.96 | 324228.78 | 0.01568904 | 0.02260540 | 2074179.42 | 782 | 0 | 0.01507821 | 0.05605582 | 0.00079478 | 0.01679448 | 0.01758926 | 770 | 12 |
+| selector_managed_production | 782 | 0.915593 | 0.915593 | 0.915593 | 0.915593 | 42555.80 | 266381.95 | 0.01288990 | 0.02575445 | 1956831.54 | 782 | 0 | 0.01563552 | 0.05964913 | -0.01563544 | 0.01679448 | 0.00115904 | 0 | 782 |
+| residual_surface_production | 782 | 0.794950 | 0.782601 | 0.788995 | 0.794950 | 38550.11 | 240661.58 | 0.01164532 | 0.02389100 | 1804994.81 | 782 | 0 | 0.01423353 | 0.05664367 | -0.01422799 | 0.01679448 | 0.00256650 | 782 | 0 |
+| residual_surface_challenger | 782 | 0.757711 | 0.745361 | 0.751755 | 0.757711 | 38461.14 | 240576.69 | 0.01164122 | 0.02388231 | 1804994.81 | 782 | 0 | 0.01422672 | 0.05664363 | -0.01422117 | 0.01679448 | 0.00257331 | 768 | 14 |
+| allocation_exposure_router | 782 | 0.722505 | 0.710014 | 0.716550 | 0.722505 | 24802.02 | 190746.36 | 0.00922999 | 0.02023900 | 1499064.93 | 782 | 0 | 0.01161685 | 0.05382965 | -0.01019622 | 0.01679448 | 0.00659826 | 782 | 0 |
+| weighted_ladder_history_v2 | 782 | 3.065393 | 2.038755 | 2.656538 | 3.471152 | 71721.53 | 369116.88 | 0.01786112 | 0.02377330 | 2257938.10 | 782 | 0 | 0.01684388 | 0.05677770 | 0.00346518 | 0.01679448 | 0.02025967 | 770 | 12 |
+| weighted_ladder_history_v3 | 782 | 2.142266 | 1.549958 | 1.881707 | 2.366088 | 44204.08 | 273363.97 | 0.01322775 | 0.02152170 | 1897665.45 | 782 | 0 | 0.01322073 | 0.05573587 | -0.00245735 | 0.01679448 | 0.01433713 | 770 | 12 |
+| allocation_b_curve_expert | 782 | 0.735001 | 0.706544 | 0.728437 | 0.735001 | 20872.22 | 174764.00 | 0.00845662 | 0.01220718 | 1349308.59 | 782 | 0 | 0.00871685 | 0.04245752 | -0.00198961 | 0.01679448 | 0.01480487 | 782 | 0 |
 ### b_top
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 475 | 0.862892 | 0.862892 | 0.862892 | 0.862892 | 102917.66 | 1079969.38 | 0.01307636 | 0.02427614 | 8758629.87 | 475 | 0 | 0.01803256 | 0.08335168 | -0.01801706 | 0.01926204 | 0.00124498 | 0 | 475 |
-| bucket_empirical | 475 | 4.631136 | 2.483856 | 3.569861 | 5.921571 | 268451.05 | 2239564.59 | 0.02711684 | 0.02639158 | 15320048.89 | 475 | 0 | 0.02308699 | 0.08425035 | 0.00268566 | 0.01926204 | 0.02194771 | 465 | 10 |
-| weighted_ladder_history | 475 | 3.274698 | 1.933585 | 2.621040 | 4.176056 | 187698.37 | 1613547.91 | 0.01953697 | 0.02328039 | 10973048.11 | 475 | 0 | 0.01906776 | 0.08200733 | -0.00366617 | 0.01926204 | 0.01559587 | 465 | 10 |
-| selector_managed_production | 475 | 0.862892 | 0.862892 | 0.862892 | 0.862892 | 102917.66 | 1079969.38 | 0.01307636 | 0.02427614 | 8758629.87 | 475 | 0 | 0.01803256 | 0.08335168 | -0.01801706 | 0.01926204 | 0.00124498 | 0 | 475 |
-| residual_surface_production | 475 | 0.775858 | 0.775858 | 0.775858 | 0.775858 | 97388.39 | 1045088.60 | 0.01265402 | 0.02348372 | 8561553.04 | 475 | 0 | 0.01738677 | 0.08226702 | -0.01735740 | 0.01926204 | 0.00190464 | 475 | 0 |
-| residual_surface_challenger | 475 | 0.750023 | 0.750023 | 0.750023 | 0.750023 | 97289.57 | 1045007.00 | 0.01265303 | 0.02347919 | 8561553.04 | 475 | 0 | 0.01738297 | 0.08226701 | -0.01735360 | 0.01926204 | 0.00190844 | 461 | 14 |
-| allocation_exposure_router | 475 | 0.681587 | 0.681587 | 0.681587 | 0.681587 | 91255.11 | 974554.47 | 0.01179999 | 0.02151362 | 7973507.70 | 475 | 0 | 0.01598434 | 0.08088592 | -0.01468132 | 0.01926204 | 0.00458072 | 475 | 0 |
-| weighted_ladder_history_v2 | 475 | 3.665589 | 2.111427 | 2.926207 | 4.782137 | 211396.26 | 1787190.05 | 0.02163945 | 0.02398734 | 12057465.41 | 475 | 0 | 0.02019853 | 0.08246664 | -0.00136486 | 0.01926204 | 0.01789718 | 465 | 10 |
-| weighted_ladder_history_v3 | 475 | 2.791240 | 1.691252 | 2.214362 | 3.425910 | 159568.73 | 1412039.83 | 0.01709710 | 0.02251363 | 9901833.46 | 475 | 0 | 0.01780197 | 0.08170054 | -0.00646041 | 0.01926204 | 0.01280163 | 465 | 10 |
-| allocation_b_curve_expert | 475 | 0.846212 | 0.726442 | 0.813963 | 0.846212 | 67319.69 | 763042.65 | 0.00923898 | 0.01555830 | 6519687.32 | 475 | 0 | 0.01232148 | 0.07249179 | -0.00863558 | 0.01926204 | 0.01062646 | 475 | 0 |
+| rule_only | 538 | 0.871997 | 0.871997 | 0.871997 | 0.871997 | 253852.17 | 1889713.22 | 0.02103809 | 0.02723167 | 16298830.75 | 538 | 0 | 0.02104186 | 0.09316906 | -0.02102817 | 0.02243000 | 0.00140182 | 0 | 538 |
+| bucket_empirical | 538 | 4.920445 | 2.680192 | 3.864386 | 6.151782 | 592341.11 | 3385763.00 | 0.03769355 | 0.03209670 | 24723126.00 | 538 | 0 | 0.02990058 | 0.09643534 | 0.00638263 | 0.02243000 | 0.02881263 | 528 | 10 |
+| weighted_ladder_history | 538 | 3.495320 | 2.079830 | 2.834814 | 4.248720 | 388906.50 | 2504417.81 | 0.02788157 | 0.02531869 | 19277225.32 | 538 | 0 | 0.02162355 | 0.09005304 | -0.00440046 | 0.02243000 | 0.01802953 | 528 | 10 |
+| selector_managed_production | 538 | 0.871997 | 0.871997 | 0.871997 | 0.871997 | 253852.17 | 1889713.22 | 0.02103809 | 0.02723167 | 16298830.75 | 538 | 0 | 0.02104186 | 0.09316906 | -0.02102817 | 0.02243000 | 0.00140182 | 0 | 538 |
+| residual_surface_production | 538 | 0.783184 | 0.783184 | 0.783184 | 0.783184 | 248193.46 | 1853225.50 | 0.02063188 | 0.02640459 | 16108801.79 | 538 | 0 | 0.02036996 | 0.09218917 | -0.02033986 | 0.02243000 | 0.00209014 | 538 | 0 |
+| residual_surface_challenger | 538 | 0.749891 | 0.749891 | 0.749891 | 0.749891 | 248069.33 | 1853111.97 | 0.02063061 | 0.02639899 | 16108801.79 | 538 | 0 | 0.02036518 | 0.09218915 | -0.02033507 | 0.02243000 | 0.00209492 | 526 | 12 |
+| allocation_exposure_router | 538 | 0.852537 | 0.816819 | 0.851235 | 0.852537 | 214966.62 | 1715038.23 | 0.01909345 | 0.02323588 | 15297420.60 | 538 | 0 | 0.01790850 | 0.09003788 | -0.01593176 | 0.02243000 | 0.00649824 | 538 | 0 |
+| weighted_ladder_history_v2 | 538 | 3.948935 | 2.291373 | 3.159553 | 4.896056 | 441847.23 | 2722910.48 | 0.03031404 | 0.02650735 | 20374274.68 | 538 | 0 | 0.02329382 | 0.09038872 | -0.00153338 | 0.02243000 | 0.02089661 | 528 | 10 |
+| weighted_ladder_history_v3 | 538 | 2.936113 | 1.796673 | 2.393109 | 3.448705 | 329691.30 | 2247332.31 | 0.02501945 | 0.02412918 | 17987335.80 | 538 | 0 | 0.01980778 | 0.09004490 | -0.00780651 | 0.02243000 | 0.01462349 | 528 | 10 |
+| allocation_b_curve_expert | 538 | 1.080280 | 0.910603 | 1.005574 | 1.080280 | 217707.63 | 1660685.17 | 0.01848834 | 0.01745534 | 14911796.78 | 538 | 0 | 0.01517690 | 0.08211650 | -0.00957226 | 0.02243000 | 0.01285774 | 538 | 0 |
 ### none
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 3848 | 0.938006 | 0.938006 | 0.938006 | 0.938006 | 2105.96 | 10549.87 | 0.01517509 | 0.02866592 | 92486.78 | 3848 | 0 | 0.02874081 | 0.08869462 | -0.02873938 | 0.03104187 | 0.00230249 | 0 | 3848 |
-| bucket_empirical | 3848 | 2.008888 | 1.601716 | 1.888343 | 2.056127 | 2644.30 | 11942.14 | 0.01717774 | 0.02710394 | 103940.30 | 3848 | 0 | 0.02725904 | 0.08615253 | -0.00593596 | 0.03104187 | 0.02510591 | 3743 | 105 |
-| weighted_ladder_history | 3848 | 1.303646 | 1.148516 | 1.268187 | 1.310088 | 2028.83 | 9888.34 | 0.01422353 | 0.02297156 | 88444.73 | 3848 | 0 | 0.02310090 | 0.08450998 | -0.01383959 | 0.03104187 | 0.01720228 | 3743 | 105 |
-| selector_managed_production | 3848 | 0.933948 | 0.933948 | 0.933948 | 0.933948 | 2105.60 | 10549.74 | 0.01517490 | 0.02865188 | 92486.78 | 3848 | 0 | 0.02872676 | 0.08869424 | -0.02871834 | 0.03104187 | 0.00232352 | 47 | 3801 |
-| residual_surface_production | 3848 | 0.835915 | 0.835579 | 0.835915 | 0.835915 | 1425.96 | 6953.42 | 0.01000190 | 0.02206367 | 59102.62 | 3848 | 0 | 0.02174706 | 0.06532001 | -0.02123494 | 0.03104187 | 0.00980693 | 3848 | 0 |
-| residual_surface_challenger | 3848 | 0.806248 | 0.805911 | 0.806248 | 0.806248 | 1413.77 | 6940.01 | 0.00998262 | 0.02205369 | 59100.73 | 3848 | 0 | 0.02173852 | 0.06531927 | -0.02123308 | 0.03104187 | 0.00980878 | 3812 | 36 |
-| allocation_exposure_router | 3848 | 0.773112 | 0.770866 | 0.773112 | 0.773112 | 1328.92 | 6628.11 | 0.00953397 | 0.02042262 | 57082.92 | 3848 | 0 | 0.02010598 | 0.06378597 | -0.01842238 | 0.03104187 | 0.01261949 | 3848 | 0 |
-| weighted_ladder_history_v2 | 3848 | 1.523182 | 1.298247 | 1.464641 | 1.533051 | 2153.90 | 10245.09 | 0.01473669 | 0.02356124 | 90657.49 | 3848 | 0 | 0.02373463 | 0.08457171 | -0.01154882 | 0.03104187 | 0.01949305 | 3743 | 105 |
-| weighted_ladder_history_v3 | 3848 | 1.050151 | 0.966335 | 1.033244 | 1.053223 | 1888.63 | 9504.55 | 0.01367149 | 0.02252499 | 86308.38 | 3848 | 0 | 0.02260938 | 0.08469957 | -0.01667864 | 0.03104187 | 0.01436323 | 3743 | 105 |
-| allocation_b_curve_expert | 3848 | 0.773112 | 0.770866 | 0.773112 | 0.773112 | 1328.92 | 6628.11 | 0.00953397 | 0.02042262 | 57082.92 | 3848 | 0 | 0.02010598 | 0.06378597 | -0.01842238 | 0.03104187 | 0.01261949 | 3848 | 0 |
+| rule_only | 4342 | 0.939978 | 0.939978 | 0.939978 | 0.939978 | 2303.02 | 11324.72 | 0.01629168 | 0.03248653 | 98571.92 | 4342 | 0 | 0.03230944 | 0.09464375 | -0.03230816 | 0.03495139 | 0.00264322 | 0 | 4342 |
+| bucket_empirical | 4342 | 2.756223 | 1.937772 | 2.417882 | 2.917476 | 3637.74 | 14072.01 | 0.02024391 | 0.03477876 | 119760.09 | 4342 | 0 | 0.03466130 | 0.09254779 | 0.00228000 | 0.03495139 | 0.03723138 | 4213 | 129 |
+| weighted_ladder_history | 4342 | 1.934424 | 1.465243 | 1.736248 | 2.043165 | 2384.53 | 10511.96 | 0.01512245 | 0.02662258 | 91897.81 | 4342 | 0 | 0.02669071 | 0.08704020 | -0.01005928 | 0.03495139 | 0.02489210 | 4213 | 129 |
+| selector_managed_production | 4342 | 0.939978 | 0.939978 | 0.939978 | 0.939978 | 2303.02 | 11324.72 | 0.01629168 | 0.03248653 | 98571.92 | 4342 | 0 | 0.03230944 | 0.09464375 | -0.03230816 | 0.03495139 | 0.00264322 | 0 | 4342 |
+| residual_surface_production | 4342 | 0.843932 | 0.843391 | 0.843932 | 0.843932 | 1629.33 | 7813.63 | 0.01124065 | 0.02616952 | 66209.80 | 4342 | 0 | 0.02572312 | 0.07523241 | -0.02526452 | 0.03495139 | 0.00968687 | 4342 | 0 |
+| residual_surface_challenger | 4342 | 0.808678 | 0.808137 | 0.808678 | 0.808678 | 1614.62 | 7797.82 | 0.01121790 | 0.02614657 | 66209.76 | 4342 | 0 | 0.02569864 | 0.07523101 | -0.02523976 | 0.03495139 | 0.00971162 | 4286 | 56 |
+| allocation_exposure_router | 4342 | 0.843134 | 0.832982 | 0.843028 | 0.843134 | 1555.40 | 7289.37 | 0.01048645 | 0.02353725 | 62027.91 | 4342 | 0 | 0.02322833 | 0.07117987 | -0.01805606 | 0.03495139 | 0.01689532 | 4342 | 0 |
+| weighted_ladder_history_v2 | 4342 | 2.243435 | 1.652632 | 1.985342 | 2.390191 | 2647.69 | 11000.59 | 0.01582539 | 0.02798358 | 95394.19 | 4342 | 0 | 0.02811519 | 0.08771993 | -0.00669105 | 0.03495139 | 0.02826033 | 4213 | 129 |
+| weighted_ladder_history_v3 | 4342 | 1.552282 | 1.224342 | 1.425717 | 1.617348 | 2125.64 | 10028.16 | 0.01442645 | 0.02534774 | 88994.99 | 4342 | 0 | 0.02533727 | 0.08688015 | -0.01425332 | 0.03495139 | 0.02069807 | 4213 | 129 |
+| allocation_b_curve_expert | 4342 | 0.843134 | 0.832982 | 0.843028 | 0.843134 | 1555.40 | 7289.37 | 0.01048645 | 0.02353725 | 62027.91 | 4342 | 0 | 0.02322833 | 0.07117987 | -0.01805606 | 0.03495139 | 0.01689532 | 4342 | 0 |
 
 ## By bucket
 
@@ -678,335 +687,335 @@
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 147 | 0.893175 | 0.893175 | 0.893175 | 0.893175 | 1264.42 | 1184.28 | 0.00036456 | 0.00039572 | 5169.66 | 147 | 0 | 0.00038791 | 0.00064486 | -0.00038791 | 0.00041305 | 0.00002514 | 0 | 147 |
-| bucket_empirical | 147 | 1.994291 | 1.776902 | 1.994291 | 1.994291 | 1434.31 | 1458.54 | 0.00044899 | 0.00047300 | 5054.80 | 147 | 0 | 0.00045021 | 0.00065734 | 0.00009622 | 0.00041305 | 0.00050927 | 143 | 4 |
-| weighted_ladder_history | 147 | 0.921494 | 0.921494 | 0.921494 | 0.921494 | 963.09 | 905.85 | 0.00027885 | 0.00029743 | 4617.00 | 147 | 0 | 0.00029458 | 0.00057611 | -0.00012050 | 0.00041305 | 0.00029256 | 143 | 4 |
-| selector_managed_production | 147 | 0.893175 | 0.893175 | 0.893175 | 0.893175 | 1264.42 | 1184.28 | 0.00036456 | 0.00039572 | 5169.66 | 147 | 0 | 0.00038791 | 0.00064486 | -0.00038791 | 0.00041305 | 0.00002514 | 0 | 147 |
-| residual_surface_production | 147 | 0.886938 | 0.886938 | 0.886938 | 0.886938 | 1255.06 | 1174.64 | 0.00036159 | 0.00039296 | 5121.41 | 147 | 0 | 0.00038450 | 0.00063574 | -0.00038450 | 0.00041305 | 0.00002855 | 147 | 0 |
-| residual_surface_challenger | 147 | 0.623496 | 0.623496 | 0.623496 | 0.623496 | 1061.81 | 969.16 | 0.00029834 | 0.00033129 | 4729.80 | 147 | 0 | 0.00031931 | 0.00057626 | -0.00031163 | 0.00041305 | 0.00010143 | 147 | 0 |
-| allocation_exposure_router | 147 | 0.626705 | 0.626705 | 0.626705 | 0.626705 | 1083.52 | 992.84 | 0.00030563 | 0.00033858 | 4961.85 | 147 | 0 | 0.00032799 | 0.00061167 | -0.00032031 | 0.00041305 | 0.00009274 | 147 | 0 |
-| weighted_ladder_history_v2 | 147 | 1.096260 | 1.089199 | 1.096260 | 1.096260 | 1018.52 | 976.50 | 0.00030060 | 0.00031889 | 4533.44 | 147 | 0 | 0.00031416 | 0.00057728 | -0.00007940 | 0.00041305 | 0.00033366 | 143 | 4 |
-| weighted_ladder_history_v3 | 147 | 0.743733 | 0.743733 | 0.743733 | 0.743733 | 938.25 | 857.43 | 0.00026395 | 0.00028422 | 4726.92 | 147 | 0 | 0.00028233 | 0.00057938 | -0.00017124 | 0.00041305 | 0.00024181 | 143 | 4 |
-| allocation_b_curve_expert | 147 | 0.626705 | 0.626705 | 0.626705 | 0.626705 | 1083.52 | 992.84 | 0.00030563 | 0.00033858 | 4961.85 | 147 | 0 | 0.00032799 | 0.00061167 | -0.00032031 | 0.00041305 | 0.00009274 | 147 | 0 |
+| rule_only | 179 | 0.900626 | 0.900626 | 0.900626 | 0.900626 | 1153.87 | 1250.09 | 0.00038575 | 0.00040610 | 5426.65 | 179 | 0 | 0.00040945 | 0.00066161 | -0.00040945 | 0.00043417 | 0.00002472 | 0 | 179 |
+| bucket_empirical | 179 | 2.110235 | 1.837687 | 2.093719 | 2.110235 | 1426.77 | 1490.14 | 0.00045983 | 0.00046019 | 4393.10 | 179 | 0 | 0.00045943 | 0.00060880 | 0.00013814 | 0.00043417 | 0.00057231 | 174 | 5 |
+| weighted_ladder_history | 179 | 1.250430 | 1.207596 | 1.250430 | 1.250430 | 1007.56 | 1087.06 | 0.00033544 | 0.00033227 | 4390.58 | 179 | 0 | 0.00034574 | 0.00056487 | -0.00004670 | 0.00043417 | 0.00038747 | 174 | 5 |
+| selector_managed_production | 179 | 0.900626 | 0.900626 | 0.900626 | 0.900626 | 1153.87 | 1250.09 | 0.00038575 | 0.00040610 | 5426.65 | 179 | 0 | 0.00040945 | 0.00066161 | -0.00040945 | 0.00043417 | 0.00002472 | 0 | 179 |
+| residual_surface_production | 179 | 0.900626 | 0.900626 | 0.900626 | 0.900626 | 1153.87 | 1250.09 | 0.00038575 | 0.00040610 | 5426.65 | 179 | 0 | 0.00040945 | 0.00066161 | -0.00040945 | 0.00043417 | 0.00002472 | 179 | 0 |
+| residual_surface_challenger | 179 | 0.636819 | 0.636819 | 0.636819 | 0.636819 | 940.40 | 1024.89 | 0.00031626 | 0.00033704 | 4905.09 | 179 | 0 | 0.00033781 | 0.00058368 | -0.00033150 | 0.00043417 | 0.00010266 | 179 | 0 |
+| allocation_exposure_router | 179 | 0.630356 | 0.630356 | 0.630356 | 0.630356 | 957.12 | 1042.03 | 0.00032155 | 0.00034234 | 5152.26 | 179 | 0 | 0.00034455 | 0.00061732 | -0.00033824 | 0.00043417 | 0.00009593 | 179 | 0 |
+| weighted_ladder_history_v2 | 179 | 1.503666 | 1.413982 | 1.503666 | 1.503666 | 1121.53 | 1207.02 | 0.00037246 | 0.00036765 | 4251.43 | 179 | 0 | 0.00038016 | 0.00057056 | 0.00000888 | 0.00043417 | 0.00044304 | 174 | 5 |
+| weighted_ladder_history_v3 | 179 | 0.961699 | 0.955106 | 0.961699 | 0.961699 | 883.62 | 960.31 | 0.00029633 | 0.00029608 | 4589.89 | 179 | 0 | 0.00031047 | 0.00056524 | -0.00011555 | 0.00043417 | 0.00031862 | 174 | 5 |
+| allocation_b_curve_expert | 179 | 0.630356 | 0.630356 | 0.630356 | 0.630356 | 957.12 | 1042.03 | 0.00032155 | 0.00034234 | 5152.26 | 179 | 0 | 0.00034455 | 0.00061732 | -0.00033824 | 0.00043417 | 0.00009593 | 179 | 0 |
 ### extreme_demand:large_application:B:b_head
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 38 | 0.938588 | 0.938588 | 0.938588 | 0.938588 | 1898.76 | 1809.25 | 0.00030618 | 0.00031343 | 5339.29 | 38 | 0 | 0.00031343 | 0.00040788 | -0.00031343 | 0.00032957 | 0.00001614 | 0 | 38 |
-| bucket_empirical | 38 | 1.152308 | 1.152308 | 1.152308 | 1.152308 | 1652.50 | 1466.04 | 0.00024810 | 0.00024704 | 3799.37 | 38 | 0 | 0.00024704 | 0.00030694 | 0.00002658 | 0.00032957 | 0.00035615 | 37 | 1 |
-| weighted_ladder_history | 38 | 0.609783 | 0.609783 | 0.609783 | 0.609783 | 1269.22 | 1157.83 | 0.00019594 | 0.00019330 | 4255.86 | 38 | 0 | 0.00019330 | 0.00029569 | -0.00010693 | 0.00032957 | 0.00022264 | 37 | 1 |
-| selector_managed_production | 38 | 0.938588 | 0.938588 | 0.938588 | 0.938588 | 1898.76 | 1809.25 | 0.00030618 | 0.00031343 | 5339.29 | 38 | 0 | 0.00031343 | 0.00040788 | -0.00031343 | 0.00032957 | 0.00001614 | 0 | 38 |
-| residual_surface_production | 38 | 0.937537 | 0.937537 | 0.937537 | 0.937537 | 1888.81 | 1804.77 | 0.00030542 | 0.00031259 | 5315.04 | 38 | 0 | 0.00031259 | 0.00040626 | -0.00031259 | 0.00032957 | 0.00001698 | 38 | 0 |
-| residual_surface_challenger | 38 | 0.859976 | 0.859976 | 0.859976 | 0.859976 | 1790.28 | 1681.33 | 0.00028453 | 0.00029202 | 5069.90 | 38 | 0 | 0.00029202 | 0.00038454 | -0.00029202 | 0.00032957 | 0.00003755 | 38 | 0 |
-| allocation_exposure_router | 38 | 0.502216 | 0.502216 | 0.502216 | 0.502216 | 1253.65 | 1152.62 | 0.00019506 | 0.00019447 | 4478.48 | 38 | 0 | 0.00019447 | 0.00031193 | -0.00015095 | 0.00032957 | 0.00017862 | 38 | 0 |
-| weighted_ladder_history_v2 | 38 | 0.735754 | 0.735754 | 0.735754 | 0.735754 | 1323.57 | 1198.23 | 0.00020278 | 0.00019883 | 4054.15 | 38 | 0 | 0.00019883 | 0.00028677 | -0.00006873 | 0.00032957 | 0.00026084 | 37 | 1 |
-| weighted_ladder_history_v3 | 38 | 0.502278 | 0.502278 | 0.502278 | 0.502278 | 1253.82 | 1152.84 | 0.00019510 | 0.00019451 | 4480.64 | 38 | 0 | 0.00019451 | 0.00031203 | -0.00015099 | 0.00032957 | 0.00017858 | 37 | 1 |
-| allocation_b_curve_expert | 38 | 0.502216 | 0.502216 | 0.502216 | 0.502216 | 1253.65 | 1152.62 | 0.00019506 | 0.00019447 | 4478.48 | 38 | 0 | 0.00019447 | 0.00031193 | -0.00015095 | 0.00032957 | 0.00017862 | 38 | 0 |
+| rule_only | 43 | 0.943932 | 0.943932 | 0.943932 | 0.943932 | 1873.48 | 2308.70 | 0.00040490 | 0.00038066 | 8776.60 | 43 | 0 | 0.00038066 | 0.00056821 | -0.00038066 | 0.00039536 | 0.00001471 | 0 | 43 |
+| bucket_empirical | 43 | 1.801409 | 1.714220 | 1.801409 | 1.801409 | 1946.73 | 2285.70 | 0.00040086 | 0.00038886 | 6825.02 | 43 | 0 | 0.00038886 | 0.00049927 | 0.00014541 | 0.00039536 | 0.00054077 | 42 | 1 |
+| weighted_ladder_history | 43 | 1.131769 | 1.131769 | 1.131769 | 1.131769 | 1423.63 | 1882.60 | 0.00033017 | 0.00030856 | 7211.02 | 43 | 0 | 0.00030856 | 0.00046800 | -0.00003117 | 0.00039536 | 0.00036419 | 42 | 1 |
+| selector_managed_production | 43 | 0.943932 | 0.943932 | 0.943932 | 0.943932 | 1873.48 | 2308.70 | 0.00040490 | 0.00038066 | 8776.60 | 43 | 0 | 0.00038066 | 0.00056821 | -0.00038066 | 0.00039536 | 0.00001471 | 0 | 43 |
+| residual_surface_production | 43 | 0.937003 | 0.937003 | 0.937003 | 0.937003 | 1854.00 | 2294.46 | 0.00040240 | 0.00037818 | 8721.60 | 43 | 0 | 0.00037818 | 0.00056546 | -0.00037818 | 0.00039536 | 0.00001718 | 43 | 0 |
+| residual_surface_challenger | 43 | 0.860094 | 0.860094 | 0.860094 | 0.860094 | 1752.38 | 2189.04 | 0.00038391 | 0.00036000 | 8555.56 | 43 | 0 | 0.00036000 | 0.00055378 | -0.00036000 | 0.00039536 | 0.00003536 | 42 | 1 |
+| allocation_exposure_router | 43 | 0.830433 | 0.830433 | 0.830433 | 0.830433 | 1240.87 | 1705.01 | 0.00029902 | 0.00027571 | 7647.94 | 43 | 0 | 0.00027571 | 0.00047384 | -0.00010571 | 0.00039536 | 0.00028966 | 43 | 0 |
+| weighted_ladder_history_v2 | 43 | 1.406705 | 1.385393 | 1.406705 | 1.406705 | 1615.10 | 2058.02 | 0.00036093 | 0.00034112 | 6982.45 | 43 | 0 | 0.00034112 | 0.00047365 | 0.00003389 | 0.00039536 | 0.00042926 | 42 | 1 |
+| weighted_ladder_history_v3 | 43 | 0.830433 | 0.830433 | 0.830433 | 0.830433 | 1240.87 | 1705.01 | 0.00029902 | 0.00027571 | 7647.94 | 43 | 0 | 0.00027571 | 0.00047384 | -0.00010571 | 0.00039536 | 0.00028966 | 42 | 1 |
+| allocation_b_curve_expert | 43 | 0.830433 | 0.830433 | 0.830433 | 0.830433 | 1240.87 | 1705.01 | 0.00029902 | 0.00027571 | 7647.94 | 43 | 0 | 0.00027571 | 0.00047384 | -0.00010571 | 0.00039536 | 0.00028966 | 43 | 0 |
 ### extreme_demand:large_application:B:b_mid
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 228 | 0.920293 | 0.920293 | 0.920293 | 0.920293 | 4145.44 | 3566.52 | 0.00022796 | 0.00024773 | 14831.40 | 228 | 0 | 0.00023008 | 0.00031474 | -0.00023008 | 0.00024526 | 0.00001518 | 0 | 228 |
-| bucket_empirical | 228 | 1.296514 | 1.252021 | 1.296514 | 1.296514 | 3892.69 | 3235.59 | 0.00020681 | 0.00021527 | 10731.32 | 228 | 0 | 0.00021098 | 0.00026539 | 0.00006441 | 0.00024526 | 0.00030967 | 224 | 4 |
-| weighted_ladder_history | 228 | 0.698827 | 0.692768 | 0.698827 | 0.698827 | 3041.96 | 2497.03 | 0.00015960 | 0.00016668 | 11792.43 | 228 | 0 | 0.00015619 | 0.00024411 | -0.00004266 | 0.00024526 | 0.00020261 | 224 | 4 |
-| selector_managed_production | 228 | 0.920293 | 0.920293 | 0.920293 | 0.920293 | 4145.44 | 3566.52 | 0.00022796 | 0.00024773 | 14831.40 | 228 | 0 | 0.00023008 | 0.00031474 | -0.00023008 | 0.00024526 | 0.00001518 | 0 | 228 |
-| residual_surface_production | 228 | 0.900289 | 0.900289 | 0.900289 | 0.900289 | 4103.70 | 3526.01 | 0.00022537 | 0.00024513 | 14831.40 | 228 | 0 | 0.00022716 | 0.00031357 | -0.00022716 | 0.00024526 | 0.00001810 | 228 | 0 |
-| residual_surface_challenger | 228 | 0.765804 | 0.765804 | 0.765804 | 0.765804 | 3707.61 | 3196.89 | 0.00020434 | 0.00021985 | 14305.20 | 228 | 0 | 0.00020455 | 0.00029383 | -0.00020455 | 0.00024526 | 0.00004072 | 228 | 0 |
-| allocation_exposure_router | 228 | 0.548007 | 0.548007 | 0.548007 | 0.548007 | 2846.99 | 2353.89 | 0.00015045 | 0.00015995 | 12212.01 | 228 | 0 | 0.00014759 | 0.00024939 | -0.00007888 | 0.00024526 | 0.00016638 | 228 | 0 |
-| weighted_ladder_history_v2 | 228 | 0.844544 | 0.827220 | 0.844544 | 0.844544 | 3233.94 | 2660.37 | 0.00017004 | 0.00017613 | 11398.79 | 228 | 0 | 0.00016713 | 0.00024309 | -0.00001310 | 0.00024526 | 0.00023216 | 224 | 4 |
-| weighted_ladder_history_v3 | 228 | 0.548138 | 0.548138 | 0.548138 | 0.548138 | 2847.38 | 2354.39 | 0.00015049 | 0.00016006 | 12212.01 | 228 | 0 | 0.00014766 | 0.00024953 | -0.00007895 | 0.00024526 | 0.00016632 | 224 | 4 |
-| allocation_b_curve_expert | 228 | 0.548007 | 0.548007 | 0.548007 | 0.548007 | 2846.99 | 2353.89 | 0.00015045 | 0.00015995 | 12212.01 | 228 | 0 | 0.00014759 | 0.00024939 | -0.00007888 | 0.00024526 | 0.00016638 | 228 | 0 |
+| rule_only | 271 | 0.921366 | 0.921366 | 0.921366 | 0.921366 | 3830.79 | 4407.80 | 0.00027503 | 0.00029719 | 21501.89 | 271 | 0 | 0.00026783 | 0.00042057 | -0.00026783 | 0.00028292 | 0.00001509 | 0 | 271 |
+| bucket_empirical | 271 | 1.837552 | 1.755520 | 1.837552 | 1.837552 | 4466.97 | 4626.99 | 0.00028871 | 0.00030617 | 15967.45 | 271 | 0 | 0.00029671 | 0.00038129 | 0.00013950 | 0.00028292 | 0.00042241 | 267 | 4 |
+| weighted_ladder_history | 271 | 1.247557 | 1.232171 | 1.247557 | 1.247557 | 3594.69 | 3979.05 | 0.00024828 | 0.00024844 | 16494.05 | 271 | 0 | 0.00023862 | 0.00034621 | 0.00002988 | 0.00028292 | 0.00031279 | 267 | 4 |
+| selector_managed_production | 271 | 0.921366 | 0.921366 | 0.921366 | 0.921366 | 3830.79 | 4407.80 | 0.00027503 | 0.00029719 | 21501.89 | 271 | 0 | 0.00026783 | 0.00042057 | -0.00026783 | 0.00028292 | 0.00001509 | 0 | 271 |
+| residual_surface_production | 271 | 0.902963 | 0.902963 | 0.902963 | 0.902963 | 3786.77 | 4365.42 | 0.00027239 | 0.00029519 | 21501.89 | 271 | 0 | 0.00026540 | 0.00041997 | -0.00026540 | 0.00028292 | 0.00001752 | 271 | 0 |
+| residual_surface_challenger | 271 | 0.740207 | 0.740207 | 0.740207 | 0.740207 | 3325.51 | 3938.59 | 0.00024575 | 0.00026648 | 20884.07 | 271 | 0 | 0.00023777 | 0.00040214 | -0.00023777 | 0.00028292 | 0.00004515 | 267 | 4 |
+| allocation_exposure_router | 271 | 0.936610 | 0.934492 | 0.936610 | 0.936610 | 3092.51 | 3548.73 | 0.00022143 | 0.00022604 | 16615.05 | 271 | 0 | 0.00021022 | 0.00034009 | -0.00002759 | 0.00028292 | 0.00025532 | 271 | 0 |
+| weighted_ladder_history_v2 | 271 | 1.503702 | 1.469966 | 1.503702 | 1.503702 | 4003.86 | 4330.34 | 0.00027020 | 0.00027089 | 16602.14 | 271 | 0 | 0.00026357 | 0.00035866 | 0.00007701 | 0.00028292 | 0.00035992 | 267 | 4 |
+| weighted_ladder_history_v3 | 271 | 0.936610 | 0.934492 | 0.936610 | 0.936610 | 3092.51 | 3548.73 | 0.00022143 | 0.00022604 | 16615.05 | 271 | 0 | 0.00021022 | 0.00034009 | -0.00002759 | 0.00028292 | 0.00025532 | 267 | 4 |
+| allocation_b_curve_expert | 271 | 0.936610 | 0.934492 | 0.936610 | 0.936610 | 3092.51 | 3548.73 | 0.00022143 | 0.00022604 | 16615.05 | 271 | 0 | 0.00021022 | 0.00034009 | -0.00002759 | 0.00028292 | 0.00025532 | 271 | 0 |
 ### extreme_demand:large_application:B:b_top
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 35 | 0.905894 | 0.905894 | 0.905894 | 0.905894 | 6202.86 | 5592.20 | 0.00019669 | 0.00019890 | 22608.94 | 35 | 0 | 0.00019890 | 0.00027611 | -0.00019890 | 0.00021376 | 0.00001486 | 0 | 35 |
-| bucket_empirical | 35 | 1.309556 | 1.268902 | 1.309556 | 1.309556 | 5620.70 | 5163.54 | 0.00018161 | 0.00018610 | 16722.14 | 35 | 0 | 0.00018610 | 0.00023393 | 0.00004470 | 0.00021376 | 0.00025846 | 34 | 1 |
-| weighted_ladder_history | 35 | 0.575675 | 0.575675 | 0.575675 | 0.575675 | 3813.83 | 3557.91 | 0.00012514 | 0.00012506 | 17509.62 | 35 | 0 | 0.00012506 | 0.00021628 | -0.00006889 | 0.00021376 | 0.00014487 | 34 | 1 |
-| selector_managed_production | 35 | 0.905894 | 0.905894 | 0.905894 | 0.905894 | 6202.86 | 5592.20 | 0.00019669 | 0.00019890 | 22608.94 | 35 | 0 | 0.00019890 | 0.00027611 | -0.00019890 | 0.00021376 | 0.00001486 | 0 | 35 |
-| residual_surface_production | 35 | 0.903872 | 0.903872 | 0.903872 | 0.903872 | 6184.72 | 5574.06 | 0.00019605 | 0.00019739 | 22608.94 | 35 | 0 | 0.00019739 | 0.00027224 | -0.00019739 | 0.00021376 | 0.00001637 | 35 | 0 |
-| residual_surface_challenger | 35 | 0.844569 | 0.844569 | 0.844569 | 0.844569 | 5956.30 | 5367.89 | 0.00018880 | 0.00018879 | 22344.73 | 35 | 0 | 0.00018879 | 0.00026537 | -0.00018879 | 0.00021376 | 0.00002496 | 35 | 0 |
-| allocation_exposure_router | 35 | 0.488786 | 0.488786 | 0.488786 | 0.488786 | 3855.33 | 3590.28 | 0.00012628 | 0.00012670 | 18564.64 | 35 | 0 | 0.00012670 | 0.00022490 | -0.00009715 | 0.00021376 | 0.00011661 | 35 | 0 |
-| weighted_ladder_history_v2 | 35 | 0.711524 | 0.711524 | 0.711524 | 0.711524 | 4018.47 | 3790.27 | 0.00013331 | 0.00013201 | 17299.55 | 35 | 0 | 0.00013201 | 0.00021181 | -0.00004405 | 0.00021376 | 0.00016970 | 34 | 1 |
-| weighted_ladder_history_v3 | 35 | 0.488934 | 0.488934 | 0.488934 | 0.488934 | 3855.80 | 3590.88 | 0.00012630 | 0.00012676 | 18564.64 | 35 | 0 | 0.00012676 | 0.00022500 | -0.00009721 | 0.00021376 | 0.00011655 | 34 | 1 |
-| allocation_b_curve_expert | 35 | 0.488786 | 0.488786 | 0.488786 | 0.488786 | 3855.33 | 3590.28 | 0.00012628 | 0.00012670 | 18564.64 | 35 | 0 | 0.00012670 | 0.00022490 | -0.00009715 | 0.00021376 | 0.00011661 | 35 | 0 |
+| rule_only | 42 | 0.906986 | 0.906986 | 0.906986 | 0.906986 | 5697.73 | 7123.43 | 0.00023704 | 0.00023163 | 32449.89 | 42 | 0 | 0.00023163 | 0.00035506 | -0.00023163 | 0.00024631 | 0.00001468 | 0 | 42 |
+| bucket_empirical | 42 | 1.919287 | 1.834518 | 1.919287 | 1.919287 | 7225.31 | 7767.13 | 0.00025846 | 0.00026009 | 23874.60 | 42 | 0 | 0.00026009 | 0.00032140 | 0.00011283 | 0.00024631 | 0.00035914 | 41 | 1 |
+| weighted_ladder_history | 42 | 1.100920 | 1.100920 | 1.100920 | 1.100920 | 4801.11 | 6381.28 | 0.00021234 | 0.00019569 | 27113.78 | 42 | 0 | 0.00019569 | 0.00029762 | -0.00002104 | 0.00024631 | 0.00022528 | 41 | 1 |
+| selector_managed_production | 42 | 0.906986 | 0.906986 | 0.906986 | 0.906986 | 5697.73 | 7123.43 | 0.00023704 | 0.00023163 | 32449.89 | 42 | 0 | 0.00023163 | 0.00035506 | -0.00023163 | 0.00024631 | 0.00001468 | 0 | 42 |
+| residual_surface_production | 42 | 0.894107 | 0.894107 | 0.894107 | 0.894107 | 5631.02 | 7088.16 | 0.00023586 | 0.00022952 | 32449.89 | 42 | 0 | 0.00022952 | 0.00035229 | -0.00022952 | 0.00024631 | 0.00001679 | 42 | 0 |
+| residual_surface_challenger | 42 | 0.824431 | 0.824431 | 0.824431 | 0.824431 | 5360.50 | 6807.28 | 0.00022652 | 0.00021961 | 32155.71 | 42 | 0 | 0.00021961 | 0.00034605 | -0.00021961 | 0.00024631 | 0.00002670 | 41 | 1 |
+| allocation_exposure_router | 42 | 0.818163 | 0.818163 | 0.818163 | 0.818163 | 4115.59 | 5731.14 | 0.00019071 | 0.00017681 | 27825.47 | 42 | 0 | 0.00017681 | 0.00030135 | -0.00006633 | 0.00024631 | 0.00017998 | 42 | 0 |
+| weighted_ladder_history_v2 | 42 | 1.361515 | 1.361515 | 1.361515 | 1.361515 | 5675.03 | 7027.37 | 0.00023384 | 0.00021559 | 27311.76 | 42 | 0 | 0.00021559 | 0.00030068 | 0.00001870 | 0.00024631 | 0.00026501 | 41 | 1 |
+| weighted_ladder_history_v3 | 42 | 0.818163 | 0.818163 | 0.818163 | 0.818163 | 4115.59 | 5731.14 | 0.00019071 | 0.00017681 | 27825.47 | 42 | 0 | 0.00017681 | 0.00030135 | -0.00006633 | 0.00024631 | 0.00017998 | 41 | 1 |
+| allocation_b_curve_expert | 42 | 0.818163 | 0.818163 | 0.818163 | 0.818163 | 4115.59 | 5731.14 | 0.00019071 | 0.00017681 | 27825.47 | 42 | 0 | 0.00017681 | 0.00030135 | -0.00006633 | 0.00024631 | 0.00017998 | 42 | 0 |
 ### extreme_demand:medium_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 212 | 0.940669 | 0.940669 | 0.940669 | 0.940669 | 641.23 | 546.76 | 0.00051936 | 0.00057814 | 1883.66 | 212 | 0 | 0.00054760 | 0.00073165 | -0.00054760 | 0.00057116 | 0.00002357 | 0 | 212 |
-| bucket_empirical | 212 | 1.052837 | 1.052600 | 1.052837 | 1.052837 | 495.77 | 407.99 | 0.00038754 | 0.00038527 | 1373.23 | 212 | 0 | 0.00038705 | 0.00054678 | -0.00002222 | 0.00057116 | 0.00054895 | 203 | 9 |
-| weighted_ladder_history | 212 | 0.675725 | 0.675725 | 0.675725 | 0.675725 | 408.98 | 342.31 | 0.00032515 | 0.00034596 | 1476.84 | 212 | 0 | 0.00033261 | 0.00053719 | -0.00019422 | 0.00057116 | 0.00037695 | 203 | 9 |
-| selector_managed_production | 212 | 0.962217 | 0.962217 | 0.962217 | 0.962217 | 645.89 | 549.97 | 0.00052240 | 0.00057935 | 1883.66 | 212 | 0 | 0.00054934 | 0.00073200 | -0.00053616 | 0.00057116 | 0.00003500 | 8 | 204 |
-| residual_surface_production | 212 | 0.960815 | 0.960815 | 0.960815 | 0.960815 | 640.44 | 544.02 | 0.00051675 | 0.00057406 | 1826.37 | 212 | 0 | 0.00054555 | 0.00071954 | -0.00053236 | 0.00057116 | 0.00003880 | 212 | 0 |
-| residual_surface_challenger | 212 | 0.758973 | 0.758973 | 0.758973 | 0.758973 | 571.65 | 471.74 | 0.00044810 | 0.00049157 | 1752.96 | 212 | 0 | 0.00047549 | 0.00066172 | -0.00047534 | 0.00057116 | 0.00009582 | 212 | 0 |
-| allocation_exposure_router | 212 | 0.593886 | 0.593886 | 0.593886 | 0.593886 | 412.58 | 346.89 | 0.00032950 | 0.00035942 | 1554.27 | 212 | 0 | 0.00034216 | 0.00056079 | -0.00025982 | 0.00057116 | 0.00031135 | 212 | 0 |
-| weighted_ladder_history_v2 | 212 | 0.760848 | 0.760848 | 0.760848 | 0.760848 | 415.68 | 345.77 | 0.00032844 | 0.00034277 | 1412.61 | 212 | 0 | 0.00033230 | 0.00052263 | -0.00014087 | 0.00057116 | 0.00043029 | 203 | 9 |
-| weighted_ladder_history_v3 | 212 | 0.595685 | 0.595685 | 0.595685 | 0.595685 | 413.21 | 347.68 | 0.00033026 | 0.00035995 | 1554.27 | 212 | 0 | 0.00034300 | 0.00056147 | -0.00026066 | 0.00057116 | 0.00031050 | 203 | 9 |
-| allocation_b_curve_expert | 212 | 0.593886 | 0.593886 | 0.593886 | 0.593886 | 412.58 | 346.89 | 0.00032950 | 0.00035942 | 1554.27 | 212 | 0 | 0.00034216 | 0.00056079 | -0.00025982 | 0.00057116 | 0.00031135 | 212 | 0 |
+| rule_only | 249 | 0.942893 | 0.942893 | 0.942893 | 0.942893 | 599.70 | 578.69 | 0.00054050 | 0.00060970 | 1987.90 | 249 | 0 | 0.00056918 | 0.00075692 | -0.00056918 | 0.00059235 | 0.00002317 | 0 | 249 |
+| bucket_empirical | 249 | 1.200416 | 1.191141 | 1.200416 | 1.200416 | 514.65 | 471.19 | 0.00044009 | 0.00043270 | 1425.87 | 249 | 0 | 0.00043641 | 0.00057156 | 0.00005714 | 0.00059235 | 0.00064949 | 241 | 8 |
+| weighted_ladder_history | 249 | 0.827758 | 0.827758 | 0.827758 | 0.827758 | 415.88 | 382.87 | 0.00035760 | 0.00037721 | 1496.67 | 249 | 0 | 0.00035965 | 0.00054395 | -0.00009420 | 0.00059235 | 0.00049815 | 241 | 8 |
+| selector_managed_production | 249 | 0.942893 | 0.942893 | 0.942893 | 0.942893 | 599.70 | 578.69 | 0.00054050 | 0.00060970 | 1987.90 | 249 | 0 | 0.00056918 | 0.00075692 | -0.00056918 | 0.00059235 | 0.00002317 | 0 | 249 |
+| residual_surface_production | 249 | 0.942893 | 0.942893 | 0.942893 | 0.942893 | 599.70 | 578.69 | 0.00054050 | 0.00060970 | 1987.90 | 249 | 0 | 0.00056918 | 0.00075692 | -0.00056918 | 0.00059235 | 0.00002317 | 249 | 0 |
+| residual_surface_challenger | 249 | 0.758062 | 0.758062 | 0.758062 | 0.758062 | 526.97 | 500.00 | 0.00046700 | 0.00053008 | 1855.83 | 249 | 0 | 0.00049566 | 0.00069016 | -0.00049553 | 0.00059235 | 0.00009682 | 249 | 0 |
+| allocation_exposure_router | 249 | 0.656380 | 0.656380 | 0.656380 | 0.656380 | 382.64 | 355.80 | 0.00033231 | 0.00036673 | 1582.67 | 249 | 0 | 0.00033924 | 0.00055737 | -0.00018418 | 0.00059235 | 0.00040816 | 249 | 0 |
+| weighted_ladder_history_v2 | 249 | 0.990875 | 0.990551 | 0.990875 | 0.990875 | 450.79 | 417.40 | 0.00038985 | 0.00039671 | 1434.67 | 249 | 0 | 0.00038816 | 0.00054524 | -0.00002095 | 0.00059235 | 0.00057139 | 241 | 8 |
+| weighted_ladder_history_v3 | 249 | 0.656520 | 0.656520 | 0.656520 | 0.656520 | 382.70 | 355.95 | 0.00033246 | 0.00036684 | 1583.79 | 249 | 0 | 0.00033939 | 0.00055765 | -0.00018433 | 0.00059235 | 0.00040802 | 241 | 8 |
+| allocation_b_curve_expert | 249 | 0.656380 | 0.656380 | 0.656380 | 0.656380 | 382.64 | 355.80 | 0.00033231 | 0.00036673 | 1582.67 | 249 | 0 | 0.00033924 | 0.00055737 | -0.00018418 | 0.00059235 | 0.00040816 | 249 | 0 |
 ### extreme_demand:small_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 747 | 0.978715 | 0.978715 | 0.978715 | 0.978715 | 193.54 | 170.91 | 0.00149364 | 0.00736310 | 564.92 | 747 | 0 | 0.00427461 | 0.00966742 | -0.00427461 | 0.00430017 | 0.00002556 | 0 | 747 |
-| bucket_empirical | 747 | 1.874659 | 1.551684 | 1.844502 | 1.879263 | 186.27 | 185.24 | 0.00161891 | 0.00641088 | 690.32 | 747 | 0 | 0.00358400 | 0.00881321 | -0.00199963 | 0.00430017 | 0.00230055 | 727 | 20 |
-| weighted_ladder_history | 747 | 1.300931 | 1.173594 | 1.291974 | 1.300931 | 138.14 | 127.41 | 0.00111349 | 0.00627272 | 430.75 | 747 | 0 | 0.00338923 | 0.00884989 | -0.00254124 | 0.00430017 | 0.00175893 | 727 | 20 |
-| selector_managed_production | 747 | 0.951695 | 0.951695 | 0.951695 | 0.951695 | 190.39 | 169.30 | 0.00147959 | 0.00728983 | 566.95 | 747 | 0 | 0.00420174 | 0.00964959 | -0.00416950 | 0.00430017 | 0.00013068 | 39 | 708 |
-| residual_surface_production | 747 | 0.951695 | 0.951695 | 0.951695 | 0.951695 | 190.39 | 169.30 | 0.00147959 | 0.00728983 | 566.95 | 747 | 0 | 0.00420174 | 0.00964959 | -0.00416950 | 0.00430017 | 0.00013068 | 747 | 0 |
-| residual_surface_challenger | 747 | 0.907995 | 0.907995 | 0.907995 | 0.907995 | 185.12 | 161.18 | 0.00140864 | 0.00727424 | 536.63 | 747 | 0 | 0.00419048 | 0.00962573 | -0.00419048 | 0.00430017 | 0.00010969 | 747 | 0 |
-| allocation_exposure_router | 747 | 0.897293 | 0.897293 | 0.897293 | 0.897293 | 182.86 | 158.72 | 0.00138712 | 0.00724949 | 524.84 | 747 | 0 | 0.00416152 | 0.00962074 | -0.00416152 | 0.00430017 | 0.00013865 | 747 | 0 |
-| weighted_ladder_history_v2 | 747 | 1.491189 | 1.282390 | 1.474319 | 1.491189 | 145.87 | 137.21 | 0.00119918 | 0.00622344 | 467.48 | 747 | 0 | 0.00337798 | 0.00875477 | -0.00228124 | 0.00430017 | 0.00201894 | 727 | 20 |
-| weighted_ladder_history_v3 | 747 | 1.084924 | 1.041428 | 1.083115 | 1.084924 | 131.32 | 118.96 | 0.00103966 | 0.00636965 | 410.22 | 747 | 0 | 0.00344028 | 0.00897956 | -0.00286625 | 0.00430017 | 0.00143392 | 727 | 20 |
-| allocation_b_curve_expert | 747 | 0.897293 | 0.897293 | 0.897293 | 0.897293 | 182.86 | 158.72 | 0.00138712 | 0.00724949 | 524.84 | 747 | 0 | 0.00416152 | 0.00962074 | -0.00416152 | 0.00430017 | 0.00013865 | 747 | 0 |
+| rule_only | 901 | 0.980641 | 0.980641 | 0.980641 | 0.980641 | 185.01 | 266.38 | 0.00230892 | 0.00728171 | 1347.07 | 901 | 0 | 0.00579963 | 0.01679139 | -0.00579963 | 0.00582458 | 0.00002495 | 0 | 901 |
+| bucket_empirical | 901 | 4.308674 | 2.362361 | 3.383951 | 4.850963 | 457.39 | 550.96 | 0.00477565 | 0.00786826 | 2497.55 | 901 | 0 | 0.00648267 | 0.01610782 | -0.00064574 | 0.00582458 | 0.00517885 | 878 | 23 |
+| weighted_ladder_history | 901 | 3.657464 | 2.144984 | 2.903637 | 4.147571 | 324.36 | 408.75 | 0.00354303 | 0.00734020 | 1864.75 | 901 | 0 | 0.00594818 | 0.01586537 | -0.00093614 | 0.00582458 | 0.00488845 | 878 | 23 |
+| selector_managed_production | 901 | 0.980641 | 0.980641 | 0.980641 | 0.980641 | 185.01 | 266.38 | 0.00230892 | 0.00728171 | 1347.07 | 901 | 0 | 0.00579963 | 0.01679139 | -0.00579963 | 0.00582458 | 0.00002495 | 0 | 901 |
+| residual_surface_production | 901 | 0.980641 | 0.980641 | 0.980641 | 0.980641 | 185.01 | 266.38 | 0.00230892 | 0.00728171 | 1347.07 | 901 | 0 | 0.00579963 | 0.01679139 | -0.00579963 | 0.00582458 | 0.00002495 | 901 | 0 |
+| residual_surface_challenger | 901 | 0.914240 | 0.914240 | 0.914240 | 0.914240 | 176.62 | 256.66 | 0.00222467 | 0.00719964 | 1327.86 | 901 | 0 | 0.00571618 | 0.01676253 | -0.00571618 | 0.00582458 | 0.00010841 | 901 | 0 |
+| allocation_exposure_router | 901 | 0.961723 | 0.957271 | 0.961723 | 0.961723 | 182.20 | 264.29 | 0.00229084 | 0.00726849 | 1387.90 | 901 | 0 | 0.00578167 | 0.01677750 | -0.00543648 | 0.00582458 | 0.00038810 | 901 | 0 |
+| weighted_ladder_history_v2 | 901 | 4.129552 | 2.334882 | 3.213866 | 4.785820 | 376.04 | 464.35 | 0.00402492 | 0.00773934 | 2061.04 | 901 | 0 | 0.00636407 | 0.01587596 | -0.00020661 | 0.00582458 | 0.00561797 | 878 | 23 |
+| weighted_ladder_history_v3 | 901 | 3.013871 | 1.872862 | 2.488723 | 3.310418 | 261.69 | 342.20 | 0.00296613 | 0.00688735 | 1629.58 | 901 | 0 | 0.00547548 | 0.01590841 | -0.00184804 | 0.00582458 | 0.00397654 | 878 | 23 |
+| allocation_b_curve_expert | 901 | 0.961723 | 0.957271 | 0.961723 | 0.961723 | 182.20 | 264.29 | 0.00229084 | 0.00726849 | 1387.90 | 901 | 0 | 0.00578167 | 0.01677750 | -0.00543648 | 0.00582458 | 0.00038810 | 901 | 0 |
 ### high_demand:large_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 129 | 0.871432 | 0.871432 | 0.871432 | 0.871432 | 1450.07 | 2950.15 | 0.00092221 | 0.00098212 | 10278.91 | 129 | 0 | 0.00093219 | 0.00128442 | -0.00093217 | 0.00100207 | 0.00006990 | 0 | 129 |
-| bucket_empirical | 129 | 1.530194 | 1.296998 | 1.512559 | 1.530194 | 1531.87 | 2262.81 | 0.00070735 | 0.00074308 | 8066.76 | 129 | 0 | 0.00068977 | 0.00095959 | 0.00012268 | 0.00100207 | 0.00112474 | 125 | 4 |
-| weighted_ladder_history | 129 | 1.156287 | 1.061097 | 1.156287 | 1.156287 | 1170.76 | 2032.61 | 0.00063539 | 0.00067295 | 8458.51 | 129 | 0 | 0.00062651 | 0.00096326 | -0.00012020 | 0.00100207 | 0.00088186 | 125 | 4 |
-| selector_managed_production | 129 | 0.871432 | 0.871432 | 0.871432 | 0.871432 | 1450.07 | 2950.15 | 0.00092221 | 0.00098212 | 10278.91 | 129 | 0 | 0.00093219 | 0.00128442 | -0.00093217 | 0.00100207 | 0.00006990 | 0 | 129 |
-| residual_surface_production | 129 | 0.693573 | 0.693573 | 0.693573 | 0.693573 | 1149.43 | 2391.05 | 0.00074744 | 0.00081522 | 9763.78 | 129 | 0 | 0.00075752 | 0.00114639 | -0.00072088 | 0.00100207 | 0.00028119 | 129 | 0 |
-| residual_surface_challenger | 129 | 0.693573 | 0.693573 | 0.693573 | 0.693573 | 1149.43 | 2391.05 | 0.00074744 | 0.00081522 | 9763.78 | 129 | 0 | 0.00075752 | 0.00114639 | -0.00072088 | 0.00100207 | 0.00028119 | 129 | 0 |
-| allocation_exposure_router | 129 | 0.667545 | 0.667545 | 0.667545 | 0.667545 | 1117.41 | 2278.04 | 0.00071211 | 0.00077020 | 9455.76 | 129 | 0 | 0.00071460 | 0.00108808 | -0.00067796 | 0.00100207 | 0.00032411 | 129 | 0 |
-| weighted_ladder_history_v2 | 129 | 1.350107 | 1.195567 | 1.343526 | 1.350107 | 1341.65 | 2164.05 | 0.00067648 | 0.00071053 | 8282.57 | 129 | 0 | 0.00066274 | 0.00095994 | 0.00001064 | 0.00100207 | 0.00101270 | 125 | 4 |
-| weighted_ladder_history_v3 | 129 | 0.945786 | 0.907128 | 0.945786 | 0.945786 | 1015.01 | 1952.61 | 0.00061038 | 0.00065014 | 8864.29 | 129 | 0 | 0.00060759 | 0.00098905 | -0.00027893 | 0.00100207 | 0.00072313 | 125 | 4 |
-| allocation_b_curve_expert | 129 | 0.667545 | 0.667545 | 0.667545 | 0.667545 | 1117.41 | 2278.04 | 0.00071211 | 0.00077020 | 9455.76 | 129 | 0 | 0.00071460 | 0.00108808 | -0.00067796 | 0.00100207 | 0.00032411 | 129 | 0 |
+| rule_only | 133 | 0.870214 | 0.870214 | 0.870214 | 0.870214 | 1424.56 | 2882.33 | 0.00090451 | 0.00096118 | 9970.64 | 133 | 0 | 0.00091165 | 0.00126570 | -0.00091163 | 0.00098095 | 0.00006932 | 0 | 133 |
+| bucket_empirical | 133 | 1.551793 | 1.325611 | 1.534688 | 1.551793 | 1534.77 | 2251.32 | 0.00070649 | 0.00074112 | 7812.20 | 133 | 0 | 0.00068931 | 0.00095226 | 0.00013927 | 0.00098095 | 0.00112023 | 129 | 4 |
+| weighted_ladder_history | 133 | 1.171188 | 1.078861 | 1.171188 | 1.171188 | 1171.49 | 2012.99 | 0.00063170 | 0.00066788 | 8116.36 | 133 | 0 | 0.00062257 | 0.00095255 | -0.00010169 | 0.00098095 | 0.00087927 | 129 | 4 |
+| selector_managed_production | 133 | 0.870214 | 0.870214 | 0.870214 | 0.870214 | 1424.56 | 2882.33 | 0.00090451 | 0.00096118 | 9970.64 | 133 | 0 | 0.00091165 | 0.00126570 | -0.00091163 | 0.00098095 | 0.00006932 | 0 | 133 |
+| residual_surface_production | 133 | 0.683933 | 0.683933 | 0.683933 | 0.683933 | 1112.06 | 2291.11 | 0.00071898 | 0.00078337 | 9230.40 | 133 | 0 | 0.00072525 | 0.00110267 | -0.00068271 | 0.00098095 | 0.00029824 | 133 | 0 |
+| residual_surface_challenger | 133 | 0.683933 | 0.683933 | 0.683933 | 0.683933 | 1112.06 | 2291.11 | 0.00071898 | 0.00078337 | 9230.40 | 133 | 0 | 0.00072525 | 0.00110267 | -0.00068271 | 0.00098095 | 0.00029824 | 133 | 0 |
+| allocation_exposure_router | 133 | 0.663113 | 0.663113 | 0.663113 | 0.663113 | 1085.42 | 2208.46 | 0.00069304 | 0.00074821 | 9045.23 | 133 | 0 | 0.00069384 | 0.00106687 | -0.00065130 | 0.00098095 | 0.00032965 | 133 | 0 |
+| weighted_ladder_history_v2 | 133 | 1.370379 | 1.220486 | 1.363996 | 1.370379 | 1345.35 | 2149.84 | 0.00067464 | 0.00070758 | 7978.20 | 133 | 0 | 0.00066107 | 0.00095124 | 0.00002858 | 0.00098095 | 0.00100953 | 129 | 4 |
+| weighted_ladder_history_v3 | 133 | 0.953017 | 0.915522 | 0.953017 | 0.953017 | 1010.29 | 1923.69 | 0.00060368 | 0.00064173 | 8535.42 | 133 | 0 | 0.00060002 | 0.00097602 | -0.00025984 | 0.00098095 | 0.00072111 | 129 | 4 |
+| allocation_b_curve_expert | 133 | 0.663113 | 0.663113 | 0.663113 | 0.663113 | 1085.42 | 2208.46 | 0.00069304 | 0.00074821 | 9045.23 | 133 | 0 | 0.00069384 | 0.00106687 | -0.00065130 | 0.00098095 | 0.00032965 | 133 | 0 |
 ### high_demand:large_application:B:b_head
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 34 | 0.939116 | 0.939116 | 0.939116 | 0.939116 | 3929.57 | 6874.76 | 0.00098429 | 0.00102174 | 25108.24 | 34 | 0 | 0.00102174 | 0.00161152 | -0.00102174 | 0.00106209 | 0.00004035 | 0 | 34 |
-| bucket_empirical | 34 | 2.235742 | 1.950832 | 2.210935 | 2.235742 | 7060.77 | 10243.68 | 0.00146664 | 0.00128810 | 44344.62 | 34 | 0 | 0.00128810 | 0.00180183 | 0.00077229 | 0.00106209 | 0.00183439 | 33 | 1 |
-| weighted_ladder_history | 34 | 1.214737 | 1.214737 | 1.214737 | 1.214737 | 3408.65 | 5574.18 | 0.00079808 | 0.00086405 | 18588.87 | 34 | 0 | 0.00086405 | 0.00137452 | 0.00009235 | 0.00106209 | 0.00115445 | 33 | 1 |
-| selector_managed_production | 34 | 0.939116 | 0.939116 | 0.939116 | 0.939116 | 3929.57 | 6874.76 | 0.00098429 | 0.00102174 | 25108.24 | 34 | 0 | 0.00102174 | 0.00161152 | -0.00102174 | 0.00106209 | 0.00004035 | 0 | 34 |
-| residual_surface_production | 34 | 0.832481 | 0.832481 | 0.832481 | 0.832481 | 3611.66 | 6470.61 | 0.00092643 | 0.00096280 | 25010.35 | 34 | 0 | 0.00096280 | 0.00158464 | -0.00096280 | 0.00106209 | 0.00009929 | 34 | 0 |
-| residual_surface_challenger | 34 | 0.832481 | 0.832481 | 0.832481 | 0.832481 | 3611.66 | 6470.61 | 0.00092643 | 0.00096280 | 25010.35 | 34 | 0 | 0.00096280 | 0.00158464 | -0.00096280 | 0.00106209 | 0.00009929 | 33 | 1 |
-| allocation_exposure_router | 34 | 0.801651 | 0.801651 | 0.801651 | 0.801651 | 3353.35 | 5752.68 | 0.00082364 | 0.00091167 | 22298.93 | 34 | 0 | 0.00091167 | 0.00150204 | -0.00091167 | 0.00106209 | 0.00015043 | 34 | 0 |
-| weighted_ladder_history_v2 | 34 | 1.593493 | 1.579084 | 1.593493 | 1.593493 | 4555.15 | 6885.74 | 0.00098587 | 0.00103037 | 21494.06 | 34 | 0 | 0.00103037 | 0.00143879 | 0.00032095 | 0.00106209 | 0.00138305 | 33 | 1 |
-| weighted_ladder_history_v3 | 34 | 0.827652 | 0.827652 | 0.827652 | 0.827652 | 2437.94 | 4463.99 | 0.00063913 | 0.00071298 | 19670.89 | 34 | 0 | 0.00071298 | 0.00136255 | -0.00016306 | 0.00106209 | 0.00089903 | 33 | 1 |
-| allocation_b_curve_expert | 34 | 0.801651 | 0.801651 | 0.801651 | 0.801651 | 3353.35 | 5752.68 | 0.00082364 | 0.00091167 | 22298.93 | 34 | 0 | 0.00091167 | 0.00150204 | -0.00091167 | 0.00106209 | 0.00015043 | 34 | 0 |
+| rule_only | 35 | 0.939117 | 0.939117 | 0.939117 | 0.939117 | 3893.50 | 6766.35 | 0.00097046 | 0.00100596 | 25108.24 | 35 | 0 | 0.00100596 | 0.00159032 | -0.00100596 | 0.00104603 | 0.00004007 | 0 | 35 |
+| bucket_empirical | 35 | 2.205634 | 1.928865 | 2.181536 | 2.205634 | 6954.95 | 10061.78 | 0.00144310 | 0.00126818 | 44344.62 | 35 | 0 | 0.00126818 | 0.00177871 | 0.00076711 | 0.00104603 | 0.00181315 | 34 | 1 |
+| weighted_ladder_history | 35 | 1.201575 | 1.201575 | 1.201575 | 1.201575 | 3372.44 | 5485.59 | 0.00078677 | 0.00085014 | 18588.87 | 35 | 0 | 0.00085014 | 0.00135624 | 0.00010049 | 0.00104603 | 0.00114652 | 34 | 1 |
+| selector_managed_production | 35 | 0.939117 | 0.939117 | 0.939117 | 0.939117 | 3893.50 | 6766.35 | 0.00097046 | 0.00100596 | 25108.24 | 35 | 0 | 0.00100596 | 0.00159032 | -0.00100596 | 0.00104603 | 0.00004007 | 0 | 35 |
+| residual_surface_production | 35 | 0.822847 | 0.822847 | 0.822847 | 0.822847 | 3550.53 | 6323.50 | 0.00090694 | 0.00094109 | 24952.75 | 35 | 0 | 0.00094109 | 0.00155847 | -0.00094109 | 0.00104603 | 0.00010494 | 35 | 0 |
+| residual_surface_challenger | 35 | 0.822847 | 0.822847 | 0.822847 | 0.822847 | 3550.53 | 6323.50 | 0.00090694 | 0.00094109 | 24952.75 | 35 | 0 | 0.00094109 | 0.00155847 | -0.00094109 | 0.00104603 | 0.00010494 | 35 | 0 |
+| allocation_exposure_router | 35 | 0.793063 | 0.793063 | 0.793063 | 0.793063 | 3300.58 | 5630.37 | 0.00080753 | 0.00089196 | 22265.62 | 35 | 0 | 0.00089196 | 0.00147850 | -0.00089196 | 0.00104603 | 0.00015407 | 35 | 0 |
+| weighted_ladder_history_v2 | 35 | 1.576766 | 1.562770 | 1.576766 | 1.576766 | 4506.80 | 6783.47 | 0.00097291 | 0.00101533 | 21494.06 | 35 | 0 | 0.00101533 | 0.00142064 | 0.00032619 | 0.00104603 | 0.00137222 | 34 | 1 |
+| weighted_ladder_history_v3 | 35 | 0.816480 | 0.816480 | 0.816480 | 0.816480 | 2403.71 | 4377.36 | 0.00062782 | 0.00069884 | 19670.89 | 35 | 0 | 0.00069884 | 0.00134345 | -0.00015216 | 0.00104603 | 0.00089387 | 34 | 1 |
+| allocation_b_curve_expert | 35 | 0.793063 | 0.793063 | 0.793063 | 0.793063 | 3300.58 | 5630.37 | 0.00080753 | 0.00089196 | 22265.62 | 35 | 0 | 0.00089196 | 0.00147850 | -0.00089196 | 0.00104603 | 0.00015407 | 35 | 0 |
 ### high_demand:large_application:B:b_mid
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 268 | 0.883801 | 0.883801 | 0.883801 | 0.883801 | 6260.04 | 12492.41 | 0.00042326 | 0.00073586 | 51719.49 | 268 | 0 | 0.00058384 | 0.00101271 | -0.00058363 | 0.00062406 | 0.00004043 | 0 | 268 |
-| bucket_empirical | 268 | 2.766906 | 1.820217 | 2.479794 | 2.883489 | 13990.03 | 19377.16 | 0.00065653 | 0.00088356 | 80543.91 | 268 | 0 | 0.00078105 | 0.00124506 | 0.00043597 | 0.00062406 | 0.00106003 | 264 | 4 |
-| weighted_ladder_history | 268 | 1.843126 | 1.442067 | 1.766876 | 1.955066 | 9126.48 | 13373.43 | 0.00045311 | 0.00071233 | 61795.70 | 268 | 0 | 0.00058206 | 0.00101068 | 0.00016297 | 0.00062406 | 0.00078703 | 264 | 4 |
-| selector_managed_production | 268 | 0.883801 | 0.883801 | 0.883801 | 0.883801 | 6260.04 | 12492.41 | 0.00042326 | 0.00073586 | 51719.49 | 268 | 0 | 0.00058384 | 0.00101271 | -0.00058363 | 0.00062406 | 0.00004043 | 0 | 268 |
-| residual_surface_production | 268 | 0.722291 | 0.686256 | 0.704913 | 0.722291 | 4727.39 | 9940.20 | 0.00033679 | 0.00064717 | 48376.35 | 268 | 0 | 0.00048839 | 0.00096346 | -0.00048076 | 0.00062406 | 0.00014330 | 268 | 0 |
-| residual_surface_challenger | 268 | 0.722291 | 0.686256 | 0.704913 | 0.722291 | 4727.39 | 9940.20 | 0.00033679 | 0.00064717 | 48376.35 | 268 | 0 | 0.00048839 | 0.00096346 | -0.00048076 | 0.00062406 | 0.00014330 | 264 | 4 |
-| allocation_exposure_router | 268 | 0.719887 | 0.683852 | 0.702509 | 0.719887 | 4716.76 | 9850.72 | 0.00033376 | 0.00060098 | 47488.12 | 268 | 0 | 0.00047701 | 0.00091673 | -0.00046938 | 0.00062406 | 0.00015468 | 268 | 0 |
-| weighted_ladder_history_v2 | 268 | 2.213031 | 1.618523 | 2.070412 | 2.324971 | 10968.97 | 15669.65 | 0.00053091 | 0.00079273 | 68137.48 | 268 | 0 | 0.00067019 | 0.00109514 | 0.00028418 | 0.00062406 | 0.00090824 | 264 | 4 |
-| weighted_ladder_history_v3 | 268 | 1.425651 | 1.209330 | 1.382071 | 1.505978 | 7220.41 | 10979.53 | 0.00037200 | 0.00063204 | 54803.76 | 268 | 0 | 0.00049537 | 0.00094521 | 0.00001721 | 0.00062406 | 0.00064127 | 264 | 4 |
-| allocation_b_curve_expert | 268 | 0.719887 | 0.683852 | 0.702509 | 0.719887 | 4716.76 | 9850.72 | 0.00033376 | 0.00060098 | 47488.12 | 268 | 0 | 0.00047701 | 0.00091673 | -0.00046938 | 0.00062406 | 0.00015468 | 268 | 0 |
+| rule_only | 274 | 0.883514 | 0.883514 | 0.883514 | 0.883514 | 6195.47 | 12302.60 | 0.00042041 | 0.00072060 | 50791.75 | 274 | 0 | 0.00057581 | 0.00100211 | -0.00057561 | 0.00061581 | 0.00004021 | 0 | 274 |
+| bucket_empirical | 274 | 2.744198 | 1.818239 | 2.463373 | 2.858228 | 13820.46 | 19110.82 | 0.00065306 | 0.00086918 | 79336.94 | 274 | 0 | 0.00077259 | 0.00123276 | 0.00043507 | 0.00061581 | 0.00105088 | 270 | 4 |
+| weighted_ladder_history | 274 | 1.826911 | 1.434635 | 1.752331 | 1.936400 | 9010.76 | 13177.74 | 0.00045032 | 0.00069874 | 60780.45 | 274 | 0 | 0.00057479 | 0.00100027 | 0.00016488 | 0.00061581 | 0.00078069 | 270 | 4 |
+| selector_managed_production | 274 | 0.883514 | 0.883514 | 0.883514 | 0.883514 | 6195.47 | 12302.60 | 0.00042041 | 0.00072060 | 50791.75 | 274 | 0 | 0.00057581 | 0.00100211 | -0.00057561 | 0.00061581 | 0.00004021 | 0 | 274 |
+| residual_surface_production | 274 | 0.701955 | 0.666709 | 0.684957 | 0.701955 | 4572.34 | 9599.64 | 0.00032804 | 0.00062346 | 46961.41 | 274 | 0 | 0.00047362 | 0.00094673 | -0.00046579 | 0.00061581 | 0.00015002 | 274 | 0 |
+| residual_surface_challenger | 274 | 0.701955 | 0.666709 | 0.684957 | 0.701955 | 4572.34 | 9599.64 | 0.00032804 | 0.00062346 | 46961.41 | 274 | 0 | 0.00047362 | 0.00094673 | -0.00046579 | 0.00061581 | 0.00015002 | 274 | 0 |
+| allocation_exposure_router | 274 | 0.699674 | 0.664428 | 0.682677 | 0.699674 | 4562.24 | 9514.71 | 0.00032514 | 0.00057998 | 46130.25 | 274 | 0 | 0.00046283 | 0.00090190 | -0.00045500 | 0.00061581 | 0.00016081 | 274 | 0 |
+| weighted_ladder_history_v2 | 274 | 2.195197 | 1.613708 | 2.055701 | 2.304686 | 10836.40 | 15450.82 | 0.00052799 | 0.00077884 | 67073.39 | 274 | 0 | 0.00066253 | 0.00108414 | 0.00028497 | 0.00061581 | 0.00090079 | 270 | 4 |
+| weighted_ladder_history_v3 | 274 | 1.410475 | 1.198892 | 1.367850 | 1.489043 | 7117.05 | 10802.34 | 0.00036914 | 0.00061824 | 53777.05 | 274 | 0 | 0.00048808 | 0.00093514 | 0.00002039 | 0.00061581 | 0.00063621 | 270 | 4 |
+| allocation_b_curve_expert | 274 | 0.699674 | 0.664428 | 0.682677 | 0.699674 | 4562.24 | 9514.71 | 0.00032514 | 0.00057998 | 46130.25 | 274 | 0 | 0.00046283 | 0.00090190 | -0.00045500 | 0.00061581 | 0.00016081 | 274 | 0 |
 ### high_demand:large_application:B:b_top
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 33 | 0.823824 | 0.823824 | 0.823824 | 0.823824 | 11652.11 | 22820.44 | 0.00032553 | 0.00055028 | 73158.88 | 33 | 0 | 0.00055028 | 0.00119313 | -0.00055001 | 0.00059091 | 0.00004090 | 0 | 33 |
-| bucket_empirical | 33 | 4.706796 | 2.729609 | 3.630968 | 4.750398 | 46598.62 | 57385.18 | 0.00081858 | 0.00102368 | 186847.86 | 33 | 0 | 0.00102368 | 0.00147994 | 0.00069922 | 0.00059091 | 0.00129013 | 32 | 1 |
-| weighted_ladder_history | 33 | 1.928140 | 1.524028 | 1.893924 | 1.928140 | 14419.90 | 22153.58 | 0.00031601 | 0.00054673 | 70241.78 | 33 | 0 | 0.00054673 | 0.00108120 | -0.00000180 | 0.00059091 | 0.00058911 | 32 | 1 |
-| selector_managed_production | 33 | 0.823824 | 0.823824 | 0.823824 | 0.823824 | 11652.11 | 22820.44 | 0.00032553 | 0.00055028 | 73158.88 | 33 | 0 | 0.00055028 | 0.00119313 | -0.00055001 | 0.00059091 | 0.00004090 | 0 | 33 |
-| residual_surface_production | 33 | 0.747316 | 0.747316 | 0.747316 | 0.747316 | 10511.96 | 21248.13 | 0.00030310 | 0.00052631 | 71798.99 | 33 | 0 | 0.00052631 | 0.00118556 | -0.00052417 | 0.00059091 | 0.00006674 | 33 | 0 |
-| residual_surface_challenger | 33 | 0.747316 | 0.747316 | 0.747316 | 0.747316 | 10511.96 | 21248.13 | 0.00030310 | 0.00052631 | 71798.99 | 33 | 0 | 0.00052631 | 0.00118556 | -0.00052417 | 0.00059091 | 0.00006674 | 32 | 1 |
-| allocation_exposure_router | 33 | 0.742401 | 0.742401 | 0.742401 | 0.742401 | 10486.90 | 21037.28 | 0.00030009 | 0.00050469 | 71798.99 | 33 | 0 | 0.00050469 | 0.00111112 | -0.00050256 | 0.00059091 | 0.00008835 | 33 | 0 |
-| weighted_ladder_history_v2 | 33 | 2.418471 | 1.807626 | 2.294248 | 2.418471 | 19260.06 | 27291.23 | 0.00038930 | 0.00062989 | 81371.18 | 33 | 0 | 0.00062989 | 0.00109936 | 0.00012341 | 0.00059091 | 0.00071432 | 32 | 1 |
-| weighted_ladder_history_v3 | 33 | 1.403839 | 1.177578 | 1.403839 | 1.403839 | 9668.83 | 17194.23 | 0.00024527 | 0.00046691 | 62301.92 | 33 | 0 | 0.00046691 | 0.00109157 | -0.00013780 | 0.00059091 | 0.00045310 | 32 | 1 |
-| allocation_b_curve_expert | 33 | 0.742401 | 0.742401 | 0.742401 | 0.742401 | 10486.90 | 21037.28 | 0.00030009 | 0.00050469 | 71798.99 | 33 | 0 | 0.00050469 | 0.00111112 | -0.00050256 | 0.00059091 | 0.00008835 | 33 | 0 |
+| rule_only | 34 | 0.824708 | 0.824708 | 0.824708 | 0.824708 | 11452.05 | 22314.01 | 0.00032354 | 0.00053933 | 73158.88 | 34 | 0 | 0.00053933 | 0.00117585 | -0.00053906 | 0.00057965 | 0.00004059 | 0 | 34 |
+| bucket_empirical | 34 | 4.622407 | 2.703371 | 3.578220 | 4.664726 | 45535.05 | 56051.92 | 0.00081273 | 0.00100482 | 186847.86 | 34 | 0 | 0.00100482 | 0.00145949 | 0.00068991 | 0.00057965 | 0.00126956 | 33 | 1 |
+| weighted_ladder_history | 34 | 1.893250 | 1.501024 | 1.860040 | 1.893250 | 14119.73 | 21645.14 | 0.00031384 | 0.00053519 | 70241.78 | 34 | 0 | 0.00053519 | 0.00106551 | 0.00000280 | 0.00057965 | 0.00058245 | 33 | 1 |
+| selector_managed_production | 34 | 0.824708 | 0.824708 | 0.824708 | 0.824708 | 11452.05 | 22314.01 | 0.00032354 | 0.00053933 | 73158.88 | 34 | 0 | 0.00053933 | 0.00117585 | -0.00053906 | 0.00057965 | 0.00004059 | 0 | 34 |
+| residual_surface_production | 34 | 0.730381 | 0.730381 | 0.730381 | 0.730381 | 10165.12 | 20538.67 | 0.00029780 | 0.00051043 | 71602.25 | 34 | 0 | 0.00051043 | 0.00116485 | -0.00050820 | 0.00057965 | 0.00007146 | 34 | 0 |
+| residual_surface_challenger | 34 | 0.730381 | 0.730381 | 0.730381 | 0.730381 | 10165.12 | 20538.67 | 0.00029780 | 0.00051043 | 71602.25 | 34 | 0 | 0.00051043 | 0.00116485 | -0.00050820 | 0.00057965 | 0.00007146 | 34 | 0 |
+| allocation_exposure_router | 34 | 0.725698 | 0.725698 | 0.725698 | 0.725698 | 10141.24 | 20337.78 | 0.00029489 | 0.00048983 | 71602.25 | 34 | 0 | 0.00048983 | 0.00109281 | -0.00048761 | 0.00057965 | 0.00009205 | 34 | 0 |
+| weighted_ladder_history_v2 | 34 | 2.376200 | 1.783321 | 2.255630 | 2.376200 | 18857.51 | 26677.87 | 0.00038682 | 0.00061738 | 81371.18 | 34 | 0 | 0.00061738 | 0.00108364 | 0.00012579 | 0.00057965 | 0.00070544 | 33 | 1 |
+| weighted_ladder_history_v3 | 34 | 1.375570 | 1.155963 | 1.375570 | 1.375570 | 9458.41 | 16773.93 | 0.00024321 | 0.00045589 | 62301.92 | 34 | 0 | 0.00045589 | 0.00107552 | -0.00013104 | 0.00057965 | 0.00044861 | 33 | 1 |
+| allocation_b_curve_expert | 34 | 0.725698 | 0.725698 | 0.725698 | 0.725698 | 10141.24 | 20337.78 | 0.00029489 | 0.00048983 | 71602.25 | 34 | 0 | 0.00048983 | 0.00109281 | -0.00048761 | 0.00057965 | 0.00009205 | 34 | 0 |
 ### high_demand:medium_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 184 | 0.927810 | 0.927810 | 0.927810 | 0.927810 | 806.03 | 1534.69 | 0.00139936 | 0.00150605 | 5045.02 | 184 | 0 | 0.00154970 | 0.00221978 | -0.00154970 | 0.00161706 | 0.00006736 | 0 | 184 |
-| bucket_empirical | 184 | 1.469382 | 1.345882 | 1.436880 | 1.469382 | 1032.38 | 1336.74 | 0.00121886 | 0.00121858 | 4049.16 | 184 | 0 | 0.00128923 | 0.00182930 | 0.00034419 | 0.00161706 | 0.00196124 | 179 | 5 |
-| weighted_ladder_history | 184 | 1.146253 | 1.093298 | 1.134141 | 1.146253 | 808.76 | 1125.68 | 0.00102641 | 0.00107096 | 3817.57 | 184 | 0 | 0.00113225 | 0.00173536 | -0.00000161 | 0.00161706 | 0.00161544 | 179 | 5 |
-| selector_managed_production | 184 | 0.927810 | 0.927810 | 0.927810 | 0.927810 | 806.03 | 1534.69 | 0.00139936 | 0.00150605 | 5045.02 | 184 | 0 | 0.00154970 | 0.00221978 | -0.00154970 | 0.00161706 | 0.00006736 | 0 | 184 |
-| residual_surface_production | 184 | 0.711973 | 0.711973 | 0.711973 | 0.711973 | 648.84 | 1308.89 | 0.00119347 | 0.00129475 | 4810.86 | 184 | 0 | 0.00133915 | 0.00207113 | -0.00133296 | 0.00161706 | 0.00028410 | 184 | 0 |
-| residual_surface_challenger | 184 | 0.711973 | 0.711973 | 0.711973 | 0.711973 | 648.84 | 1308.89 | 0.00119347 | 0.00129475 | 4810.86 | 184 | 0 | 0.00133915 | 0.00207113 | -0.00133296 | 0.00161706 | 0.00028410 | 184 | 0 |
-| allocation_exposure_router | 184 | 0.681244 | 0.681244 | 0.681244 | 0.681244 | 619.86 | 1216.46 | 0.00110919 | 0.00121375 | 4544.95 | 184 | 0 | 0.00125770 | 0.00198825 | -0.00123975 | 0.00161706 | 0.00037731 | 184 | 0 |
-| weighted_ladder_history_v2 | 184 | 1.367737 | 1.279634 | 1.345272 | 1.367737 | 949.26 | 1251.11 | 0.00114078 | 0.00117557 | 3830.06 | 184 | 0 | 0.00123739 | 0.00177709 | 0.00024701 | 0.00161706 | 0.00186406 | 179 | 5 |
-| weighted_ladder_history_v3 | 184 | 0.899288 | 0.872943 | 0.899288 | 0.899288 | 657.35 | 1023.36 | 0.00093312 | 0.00098979 | 4020.44 | 184 | 0 | 0.00104778 | 0.00173537 | -0.00030309 | 0.00161706 | 0.00131396 | 179 | 5 |
-| allocation_b_curve_expert | 184 | 0.681244 | 0.681244 | 0.681244 | 0.681244 | 619.86 | 1216.46 | 0.00110919 | 0.00121375 | 4544.95 | 184 | 0 | 0.00125770 | 0.00198825 | -0.00123975 | 0.00161706 | 0.00037731 | 184 | 0 |
+| rule_only | 189 | 0.927011 | 0.927011 | 0.927011 | 0.927011 | 797.61 | 1508.99 | 0.00136881 | 0.00147556 | 5045.02 | 189 | 0 | 0.00152112 | 0.00219163 | -0.00152112 | 0.00158803 | 0.00006692 | 0 | 189 |
+| bucket_empirical | 189 | 1.490427 | 1.370195 | 1.458786 | 1.490427 | 1039.24 | 1340.84 | 0.00121628 | 0.00121501 | 4049.16 | 189 | 0 | 0.00128414 | 0.00181384 | 0.00036411 | 0.00158803 | 0.00195214 | 184 | 5 |
+| weighted_ladder_history | 189 | 1.162431 | 1.110878 | 1.150640 | 1.162431 | 813.72 | 1126.34 | 0.00102171 | 0.00106474 | 3817.57 | 189 | 0 | 0.00112504 | 0.00171797 | 0.00002117 | 0.00158803 | 0.00160920 | 184 | 5 |
+| selector_managed_production | 189 | 0.927011 | 0.927011 | 0.927011 | 0.927011 | 797.61 | 1508.99 | 0.00136881 | 0.00147556 | 5045.02 | 189 | 0 | 0.00152112 | 0.00219163 | -0.00152112 | 0.00158803 | 0.00006692 | 0 | 189 |
+| residual_surface_production | 189 | 0.703193 | 0.703193 | 0.703193 | 0.703193 | 634.63 | 1270.02 | 0.00115205 | 0.00125230 | 4735.12 | 189 | 0 | 0.00129929 | 0.00202538 | -0.00129298 | 0.00158803 | 0.00029506 | 189 | 0 |
+| residual_surface_challenger | 189 | 0.703193 | 0.703193 | 0.703193 | 0.703193 | 634.63 | 1270.02 | 0.00115205 | 0.00125230 | 4735.12 | 189 | 0 | 0.00129929 | 0.00202538 | -0.00129298 | 0.00158803 | 0.00029506 | 189 | 0 |
+| allocation_exposure_router | 189 | 0.675519 | 0.675519 | 0.675519 | 0.675519 | 608.11 | 1188.93 | 0.00107849 | 0.00118124 | 4526.16 | 189 | 0 | 0.00122704 | 0.00195421 | -0.00120928 | 0.00158803 | 0.00037876 | 189 | 0 |
+| weighted_ladder_history_v2 | 189 | 1.388594 | 1.302822 | 1.366724 | 1.388594 | 956.39 | 1255.25 | 0.00113865 | 0.00117214 | 3830.06 | 189 | 0 | 0.00123267 | 0.00176188 | 0.00026849 | 0.00158803 | 0.00185652 | 184 | 5 |
+| weighted_ladder_history_v3 | 189 | 0.908828 | 0.883181 | 0.908828 | 0.908828 | 658.95 | 1018.23 | 0.00092364 | 0.00097864 | 4020.44 | 189 | 0 | 0.00103621 | 0.00171517 | -0.00027893 | 0.00158803 | 0.00130911 | 184 | 5 |
+| allocation_b_curve_expert | 189 | 0.675519 | 0.675519 | 0.675519 | 0.675519 | 608.11 | 1188.93 | 0.00107849 | 0.00118124 | 4526.16 | 189 | 0 | 0.00122704 | 0.00195421 | -0.00120928 | 0.00158803 | 0.00037876 | 189 | 0 |
 ### high_demand:small_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 660 | 0.977841 | 0.977841 | 0.977841 | 0.977841 | 224.86 | 432.92 | 0.00364355 | 0.00811053 | 1672.36 | 660 | 0 | 0.00797266 | 0.01441426 | -0.00797266 | 0.00804083 | 0.00006818 | 0 | 660 |
-| bucket_empirical | 660 | 2.907935 | 2.053718 | 2.622555 | 2.908932 | 671.17 | 831.08 | 0.00699455 | 0.00807030 | 3300.82 | 660 | 0 | 0.00814460 | 0.01220915 | 0.00155425 | 0.00804083 | 0.00959508 | 638 | 22 |
-| weighted_ladder_history | 660 | 2.009671 | 1.666125 | 1.913139 | 2.009671 | 413.25 | 531.65 | 0.00447444 | 0.00668290 | 1976.67 | 660 | 0 | 0.00672272 | 0.01140601 | -0.00019772 | 0.00804083 | 0.00784311 | 638 | 22 |
-| selector_managed_production | 660 | 0.977841 | 0.977841 | 0.977841 | 0.977841 | 224.86 | 432.92 | 0.00364355 | 0.00811053 | 1672.36 | 660 | 0 | 0.00797266 | 0.01441426 | -0.00797266 | 0.00804083 | 0.00006818 | 0 | 660 |
-| residual_surface_production | 660 | 0.901785 | 0.901785 | 0.901785 | 0.901785 | 206.45 | 405.35 | 0.00341152 | 0.00788576 | 1622.46 | 660 | 0 | 0.00774848 | 0.01429073 | -0.00774848 | 0.00804083 | 0.00029235 | 660 | 0 |
-| residual_surface_challenger | 660 | 0.901785 | 0.901785 | 0.901785 | 0.901785 | 206.45 | 405.35 | 0.00341152 | 0.00788576 | 1622.46 | 660 | 0 | 0.00774848 | 0.01429073 | -0.00774848 | 0.00804083 | 0.00029235 | 660 | 0 |
-| allocation_exposure_router | 660 | 0.869364 | 0.869364 | 0.869364 | 0.869364 | 195.68 | 361.15 | 0.00303950 | 0.00726756 | 1398.74 | 660 | 0 | 0.00711744 | 0.01306244 | -0.00707863 | 0.00804083 | 0.00096221 | 660 | 0 |
-| weighted_ladder_history_v2 | 660 | 2.379193 | 1.885006 | 2.217348 | 2.379781 | 486.17 | 618.88 | 0.00520859 | 0.00718661 | 2269.84 | 660 | 0 | 0.00726204 | 0.01143808 | 0.00096852 | 0.00804083 | 0.00900936 | 638 | 22 |
-| weighted_ladder_history_v3 | 660 | 1.563735 | 1.371016 | 1.525204 | 1.563735 | 328.39 | 433.17 | 0.00364561 | 0.00619201 | 1654.05 | 660 | 0 | 0.00618264 | 0.01156393 | -0.00165552 | 0.00804083 | 0.00638531 | 638 | 22 |
-| allocation_b_curve_expert | 660 | 0.869364 | 0.869364 | 0.869364 | 0.869364 | 195.68 | 361.15 | 0.00303950 | 0.00726756 | 1398.74 | 660 | 0 | 0.00711744 | 0.01306244 | -0.00707863 | 0.00804083 | 0.00096221 | 660 | 0 |
+| rule_only | 683 | 0.977945 | 0.977945 | 0.977945 | 0.977945 | 223.26 | 425.24 | 0.00359610 | 0.00801564 | 1642.31 | 683 | 0 | 0.00786865 | 0.01422144 | -0.00786865 | 0.00793624 | 0.00006759 | 0 | 683 |
+| bucket_empirical | 683 | 2.867406 | 2.041694 | 2.591636 | 2.868370 | 663.03 | 819.79 | 0.00693261 | 0.00795009 | 3253.34 | 683 | 0 | 0.00800446 | 0.01203271 | 0.00156643 | 0.00793624 | 0.00950266 | 661 | 22 |
+| weighted_ladder_history | 683 | 1.977220 | 1.645243 | 1.883939 | 1.977220 | 407.96 | 523.71 | 0.00442877 | 0.00656877 | 1949.71 | 683 | 0 | 0.00659070 | 0.01123250 | -0.00016075 | 0.00793624 | 0.00777549 | 661 | 22 |
+| selector_managed_production | 683 | 0.977945 | 0.977945 | 0.977945 | 0.977945 | 223.26 | 425.24 | 0.00359610 | 0.00801564 | 1642.31 | 683 | 0 | 0.00786865 | 0.01422144 | -0.00786865 | 0.00793624 | 0.00006759 | 0 | 683 |
+| residual_surface_production | 683 | 0.901494 | 0.901494 | 0.901494 | 0.901494 | 204.73 | 397.16 | 0.00335861 | 0.00778467 | 1586.97 | 683 | 0 | 0.00763774 | 0.01408330 | -0.00763774 | 0.00793624 | 0.00029849 | 683 | 0 |
+| residual_surface_challenger | 683 | 0.901494 | 0.901494 | 0.901494 | 0.901494 | 204.73 | 397.16 | 0.00335861 | 0.00778467 | 1586.97 | 683 | 0 | 0.00763774 | 0.01408330 | -0.00763774 | 0.00793624 | 0.00029849 | 683 | 0 |
+| allocation_exposure_router | 683 | 0.870248 | 0.870248 | 0.870248 | 0.870248 | 194.34 | 354.59 | 0.00299862 | 0.00718633 | 1365.66 | 683 | 0 | 0.00702983 | 0.01288693 | -0.00699232 | 0.00793624 | 0.00094391 | 683 | 0 |
+| weighted_ladder_history_v2 | 683 | 2.342666 | 1.865121 | 2.186271 | 2.343234 | 480.46 | 610.36 | 0.00516153 | 0.00707107 | 2239.44 | 683 | 0 | 0.00712721 | 0.01126613 | 0.00099543 | 0.00793624 | 0.00893167 | 661 | 22 |
+| weighted_ladder_history_v3 | 683 | 1.537004 | 1.350774 | 1.499770 | 1.537004 | 323.53 | 425.75 | 0.00360037 | 0.00608231 | 1629.71 | 683 | 0 | 0.00605735 | 0.01138804 | -0.00160598 | 0.00793624 | 0.00633025 | 661 | 22 |
+| allocation_b_curve_expert | 683 | 0.870248 | 0.870248 | 0.870248 | 0.870248 | 194.34 | 354.59 | 0.00299862 | 0.00718633 | 1365.66 | 683 | 0 | 0.00702983 | 0.01288693 | -0.00699232 | 0.00793624 | 0.00094391 | 683 | 0 |
 ### low_demand:large_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 113 | 0.802023 | 0.802023 | 0.802023 | 0.802023 | 32874.59 | 184769.81 | 0.05728869 | 0.05469571 | 1186481.78 | 113 | 0 | 0.05376189 | 0.12930615 | -0.05371667 | 0.06193489 | 0.00821822 | 0 | 113 |
-| bucket_empirical | 113 | 3.466263 | 1.858989 | 2.551169 | 4.761014 | 41111.21 | 212649.14 | 0.06593280 | 0.06065613 | 1226471.73 | 113 | 0 | 0.06170295 | 0.14428185 | -0.02315408 | 0.06193489 | 0.03878081 | 111 | 2 |
-| weighted_ladder_history | 113 | 2.380388 | 1.371223 | 1.882929 | 2.599739 | 33601.03 | 183247.97 | 0.05681683 | 0.05316250 | 1226486.63 | 113 | 0 | 0.05278986 | 0.13969829 | -0.03612683 | 0.06193489 | 0.02580806 | 111 | 2 |
-| selector_managed_production | 113 | 0.802023 | 0.802023 | 0.802023 | 0.802023 | 32874.59 | 184769.81 | 0.05728869 | 0.05469571 | 1186481.78 | 113 | 0 | 0.05376189 | 0.12930615 | -0.05371667 | 0.06193489 | 0.00821822 | 0 | 113 |
-| residual_surface_production | 113 | 0.822690 | 0.814800 | 0.822690 | 0.822690 | 23698.49 | 127781.25 | 0.03961913 | 0.03700756 | 745865.92 | 113 | 0 | 0.03671992 | 0.08047434 | -0.03239123 | 0.06193489 | 0.02954366 | 113 | 0 |
-| residual_surface_challenger | 113 | 0.822690 | 0.814800 | 0.822690 | 0.822690 | 23698.49 | 127781.25 | 0.03961913 | 0.03700756 | 745865.92 | 113 | 0 | 0.03671992 | 0.08047434 | -0.03239123 | 0.06193489 | 0.02954366 | 111 | 2 |
-| allocation_exposure_router | 113 | 0.961128 | 0.898185 | 0.961128 | 0.961128 | 23151.90 | 125056.50 | 0.03877432 | 0.03567725 | 745814.37 | 113 | 0 | 0.03582212 | 0.08006862 | -0.02916613 | 0.06193489 | 0.03276876 | 113 | 0 |
-| weighted_ladder_history_v2 | 113 | 2.662242 | 1.469588 | 2.031324 | 2.994890 | 35042.60 | 188239.94 | 0.05836462 | 0.05439932 | 1232487.36 | 113 | 0 | 0.05431294 | 0.14161791 | -0.03337996 | 0.06193489 | 0.02855493 | 111 | 2 |
-| weighted_ladder_history_v3 | 113 | 2.012773 | 1.231600 | 1.677015 | 2.117380 | 31939.00 | 177691.89 | 0.05509415 | 0.05177384 | 1218985.72 | 113 | 0 | 0.05111965 | 0.13742080 | -0.03949530 | 0.06193489 | 0.02243959 | 111 | 2 |
-| allocation_b_curve_expert | 113 | 0.961128 | 0.898185 | 0.961128 | 0.961128 | 23151.90 | 125056.50 | 0.03877432 | 0.03567725 | 745814.37 | 113 | 0 | 0.03582212 | 0.08006862 | -0.02916613 | 0.06193489 | 0.03276876 | 113 | 0 |
+| rule_only | 126 | 0.808503 | 0.808503 | 0.808503 | 0.808503 | 36245.91 | 196803.62 | 0.06024400 | 0.05994365 | 1214722.76 | 126 | 0 | 0.05665011 | 0.12814758 | -0.05660955 | 0.06567989 | 0.00907034 | 0 | 126 |
+| bucket_empirical | 126 | 3.723196 | 2.052831 | 2.760042 | 4.971912 | 50380.32 | 227264.31 | 0.06956839 | 0.06825188 | 1230624.39 | 126 | 0 | 0.06554167 | 0.14030031 | -0.01190108 | 0.06567989 | 0.05377881 | 123 | 3 |
+| weighted_ladder_history | 126 | 2.426363 | 1.389698 | 1.895478 | 2.668961 | 34098.51 | 185071.77 | 0.05665274 | 0.05648023 | 1230385.32 | 126 | 0 | 0.05291319 | 0.13488083 | -0.03209109 | 0.06567989 | 0.03358880 | 123 | 3 |
+| selector_managed_production | 126 | 0.808503 | 0.808503 | 0.808503 | 0.808503 | 36245.91 | 196803.62 | 0.06024400 | 0.05994365 | 1214722.76 | 126 | 0 | 0.05665011 | 0.12814758 | -0.05660955 | 0.06567989 | 0.00907034 | 0 | 126 |
+| residual_surface_production | 126 | 0.817947 | 0.802511 | 0.817947 | 0.817947 | 26202.53 | 137478.19 | 0.04208376 | 0.04158968 | 780686.91 | 126 | 0 | 0.03893954 | 0.08002891 | -0.03493827 | 0.06567989 | 0.03074162 | 126 | 0 |
+| residual_surface_challenger | 126 | 0.817947 | 0.802511 | 0.817947 | 0.817947 | 26202.53 | 137478.19 | 0.04208376 | 0.04158968 | 780686.91 | 126 | 0 | 0.03893954 | 0.08002891 | -0.03493827 | 0.06567989 | 0.03074162 | 120 | 6 |
+| allocation_exposure_router | 126 | 0.983991 | 0.873559 | 0.980347 | 0.983991 | 23014.81 | 128272.37 | 0.03926574 | 0.03908988 | 777433.86 | 126 | 0 | 0.03625636 | 0.07851357 | -0.02808692 | 0.06567989 | 0.03759297 | 126 | 0 |
+| weighted_ladder_history_v2 | 126 | 2.726638 | 1.515535 | 2.057723 | 3.087979 | 36993.81 | 189852.48 | 0.05811617 | 0.05789473 | 1231002.25 | 126 | 0 | 0.05435575 | 0.13643417 | -0.02790906 | 0.06567989 | 0.03777083 | 123 | 3 |
+| weighted_ladder_history_v3 | 126 | 2.037469 | 1.226816 | 1.686378 | 2.159121 | 32095.55 | 180455.41 | 0.05523961 | 0.05511176 | 1228826.68 | 126 | 0 | 0.05141336 | 0.13317232 | -0.03702452 | 0.06567989 | 0.02865537 | 123 | 3 |
+| allocation_b_curve_expert | 126 | 0.983991 | 0.873559 | 0.980347 | 0.983991 | 23014.81 | 128272.37 | 0.03926574 | 0.03908988 | 777433.86 | 126 | 0 | 0.03625636 | 0.07851357 | -0.02808692 | 0.06567989 | 0.03759297 | 126 | 0 |
 ### low_demand:large_application:B:b_head
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 32 | 0.934272 | 0.934272 | 0.934272 | 0.934272 | 109999.88 | 560986.18 | 0.08800762 | 0.08684399 | 2427786.69 | 32 | 0 | 0.08684399 | 0.17537433 | -0.08684399 | 0.09471332 | 0.00786933 | 0 | 32 |
-| bucket_empirical | 32 | 3.259347 | 2.107702 | 2.808657 | 3.259347 | 121100.75 | 608093.85 | 0.09539789 | 0.09482860 | 2301709.78 | 32 | 0 | 0.09482860 | 0.18198107 | -0.00036076 | 0.09471332 | 0.09435256 | 31 | 1 |
-| weighted_ladder_history | 32 | 1.748737 | 1.522892 | 1.748737 | 1.748737 | 98635.43 | 497299.28 | 0.07801641 | 0.07675703 | 2276818.56 | 32 | 0 | 0.07675703 | 0.17434244 | -0.03403330 | 0.09471332 | 0.06068002 | 31 | 1 |
-| selector_managed_production | 32 | 0.934272 | 0.934272 | 0.934272 | 0.934272 | 109999.88 | 560986.18 | 0.08800762 | 0.08684399 | 2427786.69 | 32 | 0 | 0.08684399 | 0.17537433 | -0.08684399 | 0.09471332 | 0.00786933 | 0 | 32 |
-| residual_surface_production | 32 | 0.891364 | 0.891364 | 0.891364 | 0.891364 | 106578.93 | 542492.62 | 0.08510635 | 0.08396425 | 2354151.78 | 32 | 0 | 0.08396425 | 0.16943669 | -0.08396425 | 0.09471332 | 0.01074907 | 32 | 0 |
-| residual_surface_challenger | 32 | 0.891364 | 0.891364 | 0.891364 | 0.891364 | 106578.93 | 542492.62 | 0.08510635 | 0.08396425 | 2354151.78 | 32 | 0 | 0.08396425 | 0.16943669 | -0.08396425 | 0.09471332 | 0.01074907 | 31 | 1 |
-| allocation_exposure_router | 32 | 0.788899 | 0.788899 | 0.788899 | 0.788899 | 97741.44 | 498609.69 | 0.07822199 | 0.07731483 | 2326524.43 | 32 | 0 | 0.07731483 | 0.16650652 | -0.07537159 | 0.09471332 | 0.01934173 | 32 | 0 |
-| weighted_ladder_history_v2 | 32 | 2.082872 | 1.718047 | 2.082872 | 2.082872 | 100399.01 | 515499.56 | 0.08087168 | 0.08012270 | 2260322.71 | 32 | 0 | 0.08012270 | 0.17573664 | -0.02420576 | 0.09471332 | 0.07050756 | 31 | 1 |
-| weighted_ladder_history_v3 | 32 | 1.371620 | 1.276619 | 1.371620 | 1.371620 | 97359.71 | 479857.31 | 0.07528011 | 0.07363817 | 2312711.08 | 32 | 0 | 0.07363817 | 0.17337056 | -0.04526160 | 0.09471332 | 0.04945172 | 31 | 1 |
-| allocation_b_curve_expert | 32 | 0.457723 | 0.457723 | 0.457723 | 0.457723 | 60038.00 | 326987.31 | 0.05129784 | 0.04935863 | 1517205.09 | 32 | 0 | 0.04935863 | 0.09607465 | -0.03394335 | 0.09471332 | 0.06076997 | 32 | 0 |
+| rule_only | 36 | 0.934000 | 0.934000 | 0.934000 | 0.934000 | 119518.28 | 619446.35 | 0.09784989 | 0.09630018 | 2788129.74 | 36 | 0 | 0.09630018 | 0.18000718 | -0.09630018 | 0.10536986 | 0.00906969 | 0 | 36 |
+| bucket_empirical | 36 | 3.827047 | 2.434864 | 3.215229 | 3.827047 | 182374.38 | 750706.13 | 0.11858414 | 0.11878496 | 2512105.86 | 36 | 0 | 0.11878496 | 0.18725907 | 0.02673713 | 0.10536986 | 0.13210699 | 35 | 1 |
+| weighted_ladder_history | 36 | 1.855743 | 1.535225 | 1.855743 | 1.855743 | 99411.85 | 534659.09 | 0.08445660 | 0.08364558 | 2645715.92 | 36 | 0 | 0.08364558 | 0.17137725 | -0.02979649 | 0.10536986 | 0.07557337 | 35 | 1 |
+| selector_managed_production | 36 | 0.934000 | 0.934000 | 0.934000 | 0.934000 | 119518.28 | 619446.35 | 0.09784989 | 0.09630018 | 2788129.74 | 36 | 0 | 0.09630018 | 0.18000718 | -0.09630018 | 0.10536986 | 0.00906969 | 0 | 36 |
+| residual_surface_production | 36 | 0.891298 | 0.891298 | 0.891298 | 0.891298 | 116125.26 | 601061.19 | 0.09494571 | 0.09343934 | 2733569.13 | 36 | 0 | 0.09343934 | 0.17437896 | -0.09343934 | 0.10536986 | 0.01193052 | 36 | 0 |
+| residual_surface_challenger | 36 | 0.891298 | 0.891298 | 0.891298 | 0.891298 | 116125.26 | 601061.19 | 0.09494571 | 0.09343934 | 2733569.13 | 36 | 0 | 0.09343934 | 0.17437896 | -0.09343934 | 0.10536986 | 0.01193052 | 33 | 3 |
+| allocation_exposure_router | 36 | 0.725900 | 0.725900 | 0.725900 | 0.725900 | 90269.71 | 513988.22 | 0.08119136 | 0.08071041 | 2622162.98 | 36 | 0 | 0.08071041 | 0.16816971 | -0.07563807 | 0.10536986 | 0.02973180 | 36 | 0 |
+| weighted_ladder_history_v2 | 36 | 2.219818 | 1.738025 | 2.206050 | 2.219818 | 112338.18 | 569347.04 | 0.08993603 | 0.08930368 | 2587028.06 | 36 | 0 | 0.08930368 | 0.17207213 | -0.01711600 | 0.10536986 | 0.08825386 | 35 | 1 |
+| weighted_ladder_history_v3 | 36 | 1.432585 | 1.275924 | 1.432585 | 1.432585 | 89028.45 | 501936.19 | 0.07928758 | 0.07818442 | 2703076.93 | 36 | 0 | 0.07818442 | 0.17162493 | -0.04422157 | 0.10536986 | 0.06114830 | 35 | 1 |
+| allocation_b_curve_expert | 36 | 0.495659 | 0.495659 | 0.495659 | 0.495659 | 56624.03 | 355872.22 | 0.05621481 | 0.05375447 | 1728410.63 | 36 | 0 | 0.05375447 | 0.09407837 | -0.03540323 | 0.10536986 | 0.06996663 | 36 | 0 |
 ### low_demand:large_application:B:b_mid
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 277 | 0.900083 | 0.900083 | 0.900083 | 0.900083 | 134826.58 | 1200867.96 | 0.02730725 | 0.08184454 | 5725249.17 | 277 | 0 | 0.04418669 | 0.08280245 | -0.04417765 | 0.04800422 | 0.00382657 | 0 | 277 |
-| bucket_empirical | 277 | 3.390433 | 2.426055 | 3.279479 | 3.390433 | 171272.75 | 2231809.67 | 0.05075044 | 0.08096090 | 11163915.72 | 277 | 0 | 0.05121890 | 0.08181859 | 0.01476738 | 0.04800422 | 0.06277160 | 273 | 4 |
-| weighted_ladder_history | 277 | 2.196120 | 2.006672 | 2.196120 | 2.196120 | 136424.13 | 1643755.21 | 0.03737832 | 0.07197556 | 7998658.84 | 277 | 0 | 0.04105946 | 0.07546590 | 0.00059270 | 0.04800422 | 0.04859692 | 273 | 4 |
-| selector_managed_production | 277 | 0.900083 | 0.900083 | 0.900083 | 0.900083 | 134826.58 | 1200867.96 | 0.02730725 | 0.08184454 | 5725249.17 | 277 | 0 | 0.04418669 | 0.08280245 | -0.04417765 | 0.04800422 | 0.00382657 | 0 | 277 |
-| residual_surface_production | 277 | 0.780937 | 0.780937 | 0.780937 | 0.780937 | 122066.55 | 1102010.61 | 0.02505927 | 0.07553643 | 5408082.62 | 277 | 0 | 0.04022175 | 0.07662437 | -0.04020246 | 0.04800422 | 0.00780176 | 277 | 0 |
-| residual_surface_challenger | 277 | 0.780937 | 0.780937 | 0.780937 | 0.780937 | 122066.55 | 1102010.61 | 0.02505927 | 0.07553643 | 5408082.62 | 277 | 0 | 0.04022175 | 0.07662437 | -0.04020246 | 0.04800422 | 0.00780176 | 273 | 4 |
-| allocation_exposure_router | 277 | 0.741575 | 0.741575 | 0.741575 | 0.741575 | 112669.08 | 992449.62 | 0.02256790 | 0.06727257 | 4635188.86 | 277 | 0 | 0.03619235 | 0.07109521 | -0.03090630 | 0.04800422 | 0.01709792 | 277 | 0 |
-| weighted_ladder_history_v2 | 277 | 2.580266 | 2.193837 | 2.578127 | 2.580266 | 146768.67 | 1832663.97 | 0.04167403 | 0.07425201 | 9030578.44 | 277 | 0 | 0.04421315 | 0.07694875 | 0.00737269 | 0.04800422 | 0.05537691 | 273 | 4 |
-| weighted_ladder_history_v3 | 277 | 1.730744 | 1.690801 | 1.730744 | 1.730744 | 124686.91 | 1425607.07 | 0.03241772 | 0.06993198 | 6865537.03 | 277 | 0 | 0.03780099 | 0.07456867 | -0.00785299 | 0.04800422 | 0.04015123 | 273 | 4 |
-| allocation_b_curve_expert | 277 | 0.595228 | 0.536215 | 0.579970 | 0.595228 | 70085.76 | 736685.94 | 0.01675194 | 0.02957458 | 4185224.54 | 277 | 0 | 0.02189843 | 0.04104626 | -0.00492366 | 0.04800422 | 0.04308056 | 277 | 0 |
+| rule_only | 307 | 0.906242 | 0.906242 | 0.906242 | 0.906242 | 188164.47 | 1289734.95 | 0.03011163 | 0.09148561 | 5917513.69 | 307 | 0 | 0.04756544 | 0.08668868 | -0.04755728 | 0.05158808 | 0.00403080 | 0 | 307 |
+| bucket_empirical | 307 | 3.733594 | 2.571895 | 3.518278 | 3.733594 | 536618.89 | 2643885.41 | 0.06172718 | 0.09661944 | 12771172.29 | 307 | 0 | 0.06492748 | 0.09778731 | 0.02908174 | 0.05158808 | 0.08066982 | 305 | 2 |
+| weighted_ladder_history | 307 | 2.083326 | 1.853706 | 2.081217 | 2.083326 | 177997.98 | 1588266.86 | 0.03708150 | 0.07756366 | 7736169.04 | 307 | 0 | 0.04101226 | 0.07642875 | 0.00052133 | 0.05158808 | 0.05210941 | 305 | 2 |
+| selector_managed_production | 307 | 0.906242 | 0.906242 | 0.906242 | 0.906242 | 188164.47 | 1289734.95 | 0.03011163 | 0.09148561 | 5917513.69 | 307 | 0 | 0.04756544 | 0.08668868 | -0.04755728 | 0.05158808 | 0.00403080 | 0 | 307 |
+| residual_surface_production | 307 | 0.785150 | 0.785150 | 0.785150 | 0.785150 | 175120.46 | 1185408.72 | 0.02767591 | 0.08511176 | 5611575.38 | 307 | 0 | 0.04346722 | 0.08071245 | -0.04344565 | 0.05158808 | 0.00814242 | 307 | 0 |
+| residual_surface_challenger | 307 | 0.785150 | 0.785150 | 0.785150 | 0.785150 | 175120.46 | 1185408.72 | 0.02767591 | 0.08511176 | 5611575.38 | 307 | 0 | 0.04346722 | 0.08071245 | -0.04344565 | 0.05158808 | 0.00814242 | 289 | 18 |
+| allocation_exposure_router | 307 | 0.632611 | 0.632611 | 0.632611 | 0.632611 | 111771.90 | 924379.66 | 0.02158163 | 0.07220216 | 4768769.90 | 307 | 0 | 0.03441757 | 0.07304774 | -0.03096651 | 0.05158808 | 0.02062157 | 307 | 0 |
+| weighted_ladder_history_v2 | 307 | 2.489250 | 2.076659 | 2.481861 | 2.489250 | 230642.55 | 1817806.11 | 0.04244059 | 0.08081732 | 8597992.76 | 307 | 0 | 0.04584614 | 0.07808114 | 0.00850126 | 0.05158808 | 0.06008934 | 305 | 2 |
+| weighted_ladder_history_v3 | 307 | 1.600709 | 1.542865 | 1.600709 | 1.600709 | 124447.94 | 1326702.25 | 0.03097471 | 0.07469384 | 6749037.38 | 307 | 0 | 0.03611066 | 0.07589800 | -0.00914633 | 0.05158808 | 0.04244175 | 305 | 2 |
+| allocation_b_curve_expert | 307 | 0.719292 | 0.624172 | 0.684595 | 0.719292 | 89194.33 | 922134.46 | 0.02152921 | 0.04061076 | 5093477.42 | 307 | 0 | 0.02558176 | 0.04686670 | -0.00195599 | 0.05158808 | 0.04963209 | 307 | 0 |
 ### low_demand:large_application:B:b_top
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 32 | 0.908577 | 0.908577 | 0.908577 | 0.908577 | 657147.89 | 5725008.18 | 0.03831288 | 0.07897679 | 25582438.66 | 32 | 0 | 0.07897679 | 0.17261300 | -0.07883025 | 0.08669958 | 0.00786933 | 0 | 32 |
-| bucket_empirical | 32 | 5.243192 | 2.381334 | 3.598403 | 5.614909 | 863036.86 | 10375637.58 | 0.06943581 | 0.09373256 | 43692956.88 | 32 | 0 | 0.09373256 | 0.18330084 | 0.00094272 | 0.08669958 | 0.08764230 | 31 | 1 |
-| weighted_ladder_history | 32 | 3.055176 | 1.933364 | 2.679526 | 3.070998 | 662835.01 | 6812819.80 | 0.04559273 | 0.07576953 | 23300681.90 | 32 | 0 | 0.07576953 | 0.17484916 | -0.03263730 | 0.08669958 | 0.05406228 | 31 | 1 |
-| selector_managed_production | 32 | 0.908577 | 0.908577 | 0.908577 | 0.908577 | 657147.89 | 5725008.18 | 0.03831288 | 0.07897679 | 25582438.66 | 32 | 0 | 0.07897679 | 0.17261300 | -0.07883025 | 0.08669958 | 0.00786933 | 0 | 32 |
-| residual_surface_production | 32 | 0.889378 | 0.889378 | 0.889378 | 0.889378 | 643086.67 | 5634630.81 | 0.03770806 | 0.07738059 | 25160661.31 | 32 | 0 | 0.07738059 | 0.16778366 | -0.07720600 | 0.08669958 | 0.00949358 | 32 | 0 |
-| residual_surface_challenger | 32 | 0.889378 | 0.889378 | 0.889378 | 0.889378 | 643086.67 | 5634630.81 | 0.03770806 | 0.07738059 | 25160661.31 | 32 | 0 | 0.07738059 | 0.16778366 | -0.07720600 | 0.08669958 | 0.00949358 | 31 | 1 |
-| allocation_exposure_router | 32 | 0.787839 | 0.787839 | 0.787839 | 0.787839 | 605998.28 | 5185424.07 | 0.03470188 | 0.07107609 | 22942372.13 | 32 | 0 | 0.07107609 | 0.16499913 | -0.06913784 | 0.08669958 | 0.01756174 | 32 | 0 |
-| weighted_ladder_history_v2 | 32 | 3.490278 | 2.110222 | 2.996441 | 3.598443 | 693977.62 | 7487757.03 | 0.05010955 | 0.07871935 | 27786663.99 | 32 | 0 | 0.07871935 | 0.17634201 | -0.02394864 | 0.08669958 | 0.06275094 | 31 | 1 |
-| weighted_ladder_history_v3 | 32 | 2.448418 | 1.732674 | 2.235526 | 2.448418 | 628042.78 | 6079134.81 | 0.04068277 | 0.07239855 | 20444013.58 | 32 | 0 | 0.07239855 | 0.17357053 | -0.04251893 | 0.08669958 | 0.04418065 | 31 | 1 |
-| allocation_b_curve_expert | 32 | 0.639589 | 0.639589 | 0.639589 | 0.639589 | 332723.99 | 3106418.99 | 0.02078877 | 0.04641056 | 14120122.40 | 32 | 0 | 0.04641056 | 0.10524539 | -0.04186693 | 0.08669958 | 0.04483265 | 32 | 0 |
+| rule_only | 36 | 0.910833 | 0.910833 | 0.910833 | 0.910833 | 751606.91 | 6083576.97 | 0.04321822 | 0.08864238 | 25582438.66 | 36 | 0 | 0.08864238 | 0.17727004 | -0.08851212 | 0.09758181 | 0.00906969 | 0 | 36 |
+| bucket_empirical | 36 | 5.627764 | 2.650281 | 4.031704 | 6.549149 | 1586977.67 | 13001186.80 | 0.09236147 | 0.11979200 | 56075656.47 | 36 | 0 | 0.11979200 | 0.18867082 | 0.02749729 | 0.09758181 | 0.12507910 | 35 | 1 |
+| weighted_ladder_history | 36 | 3.265406 | 1.985777 | 2.771523 | 3.444948 | 759169.04 | 7698467.94 | 0.05469053 | 0.08346879 | 30677879.98 | 36 | 0 | 0.08346879 | 0.16956792 | -0.02317397 | 0.09758181 | 0.07440785 | 35 | 1 |
+| selector_managed_production | 36 | 0.910833 | 0.910833 | 0.910833 | 0.910833 | 751606.91 | 6083576.97 | 0.04321822 | 0.08864238 | 25582438.66 | 36 | 0 | 0.08864238 | 0.17727004 | -0.08851212 | 0.09758181 | 0.00906969 | 0 | 36 |
+| residual_surface_production | 36 | 0.891631 | 0.891631 | 0.891631 | 0.891631 | 737293.80 | 5990284.23 | 0.04255546 | 0.08700024 | 25105808.27 | 36 | 0 | 0.08700024 | 0.17257466 | -0.08683823 | 0.09758181 | 0.01074359 | 36 | 0 |
+| residual_surface_challenger | 36 | 0.891631 | 0.891631 | 0.891631 | 0.891631 | 737293.80 | 5990284.23 | 0.04255546 | 0.08700024 | 25105808.27 | 36 | 0 | 0.08700024 | 0.17257466 | -0.08683823 | 0.09758181 | 0.01074359 | 33 | 3 |
+| allocation_exposure_router | 36 | 0.747962 | 0.747962 | 0.747962 | 0.747962 | 611745.31 | 5232778.98 | 0.03717408 | 0.07545291 | 23159794.21 | 36 | 0 | 0.07545291 | 0.16613898 | -0.06813155 | 0.09758181 | 0.02945026 | 36 | 0 |
+| weighted_ladder_history_v2 | 36 | 3.761679 | 2.190508 | 3.067463 | 4.048126 | 879432.80 | 8466367.49 | 0.06014575 | 0.08906087 | 35768149.51 | 36 | 0 | 0.08906087 | 0.17047082 | -0.01046921 | 0.09758181 | 0.08711260 | 35 | 1 |
+| weighted_ladder_history_v3 | 36 | 2.674801 | 1.723708 | 2.391235 | 2.720712 | 642693.94 | 6813854.63 | 0.04840617 | 0.07782005 | 25481733.75 | 36 | 0 | 0.07782005 | 0.16966608 | -0.03753473 | 0.09758181 | 0.06004708 | 35 | 1 |
+| allocation_b_curve_expert | 36 | 0.681859 | 0.658390 | 0.681859 | 0.681859 | 395937.80 | 3791708.66 | 0.02693660 | 0.05231212 | 17448519.82 | 36 | 0 | 0.05231212 | 0.10264077 | -0.04412770 | 0.09758181 | 0.05345411 | 36 | 0 |
 ### low_demand:medium_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 171 | 0.841678 | 0.841678 | 0.841678 | 0.841678 | 8547.31 | 54708.17 | 0.05138389 | 0.05374160 | 329074.62 | 171 | 0 | 0.05385260 | 0.12789634 | -0.05385260 | 0.06377209 | 0.00991949 | 0 | 171 |
-| bucket_empirical | 171 | 2.608134 | 1.627335 | 2.148150 | 2.736798 | 10239.90 | 61121.18 | 0.05740723 | 0.05912044 | 350741.05 | 171 | 0 | 0.06066792 | 0.14844028 | -0.02002810 | 0.06377209 | 0.04374399 | 166 | 5 |
-| weighted_ladder_history | 171 | 1.369366 | 1.143817 | 1.348706 | 1.369366 | 8243.72 | 50728.08 | 0.04764565 | 0.04950454 | 342076.01 | 171 | 0 | 0.05072316 | 0.14255765 | -0.03556267 | 0.06377209 | 0.02820942 | 166 | 5 |
-| selector_managed_production | 171 | 0.841678 | 0.841678 | 0.841678 | 0.841678 | 8547.31 | 54708.17 | 0.05138389 | 0.05374160 | 329074.62 | 171 | 0 | 0.05385260 | 0.12789634 | -0.05385260 | 0.06377209 | 0.00991949 | 0 | 171 |
-| residual_surface_production | 171 | 0.635852 | 0.635852 | 0.635852 | 0.635852 | 3860.96 | 28522.11 | 0.02678900 | 0.02833941 | 138145.71 | 171 | 0 | 0.02540383 | 0.04679934 | -0.02019707 | 0.06377209 | 0.04357501 | 171 | 0 |
-| residual_surface_challenger | 171 | 0.635852 | 0.635852 | 0.635852 | 0.635852 | 3860.96 | 28522.11 | 0.02678900 | 0.02833941 | 138145.71 | 171 | 0 | 0.02540383 | 0.04679934 | -0.02019707 | 0.06377209 | 0.04357501 | 171 | 0 |
-| allocation_exposure_router | 171 | 0.741692 | 0.736027 | 0.741692 | 0.741692 | 3451.39 | 27071.35 | 0.02542639 | 0.02681385 | 133815.07 | 171 | 0 | 0.02401075 | 0.04579065 | -0.01661768 | 0.06377209 | 0.04715441 | 171 | 0 |
-| weighted_ladder_history_v2 | 171 | 1.579269 | 1.247461 | 1.520357 | 1.579269 | 8589.18 | 51991.27 | 0.04883209 | 0.05054654 | 343845.90 | 171 | 0 | 0.05205205 | 0.14518031 | -0.03274743 | 0.06377209 | 0.03102465 | 166 | 5 |
-| weighted_ladder_history_v3 | 171 | 1.111991 | 0.999039 | 1.110061 | 1.111991 | 7816.04 | 49285.37 | 0.04629060 | 0.04828282 | 339781.68 | 171 | 0 | 0.04917241 | 0.13941859 | -0.03903566 | 0.06377209 | 0.02473643 | 166 | 5 |
-| allocation_b_curve_expert | 171 | 0.741692 | 0.736027 | 0.741692 | 0.741692 | 3451.39 | 27071.35 | 0.02542639 | 0.02681385 | 133815.07 | 171 | 0 | 0.02401075 | 0.04579065 | -0.01661768 | 0.06377209 | 0.04715441 | 171 | 0 |
+| rule_only | 193 | 0.843090 | 0.843090 | 0.843090 | 0.843090 | 10416.40 | 61242.32 | 0.05747583 | 0.05764022 | 355505.04 | 193 | 0 | 0.05862220 | 0.12653205 | -0.05862220 | 0.06997324 | 0.01135104 | 0 | 193 |
+| bucket_empirical | 193 | 3.590181 | 2.265728 | 2.872206 | 3.787445 | 16885.91 | 80478.74 | 0.07552918 | 0.07399217 | 364084.97 | 193 | 0 | 0.07767373 | 0.14531689 | 0.00050049 | 0.06997324 | 0.07047373 | 188 | 5 |
+| weighted_ladder_history | 193 | 1.648450 | 1.305552 | 1.601184 | 1.648450 | 10300.00 | 55834.96 | 0.05240103 | 0.05116669 | 351562.07 | 193 | 0 | 0.05421025 | 0.13522413 | -0.02879647 | 0.06997324 | 0.04117677 | 188 | 5 |
+| selector_managed_production | 193 | 0.843090 | 0.843090 | 0.843090 | 0.843090 | 10416.40 | 61242.32 | 0.05747583 | 0.05764022 | 355505.04 | 193 | 0 | 0.05862220 | 0.12653205 | -0.05862220 | 0.06997324 | 0.01135104 | 0 | 193 |
+| residual_surface_production | 193 | 0.646158 | 0.646158 | 0.646158 | 0.646158 | 6075.93 | 37076.21 | 0.03479597 | 0.03420140 | 190874.18 | 193 | 0 | 0.03257950 | 0.05740334 | -0.02796605 | 0.06997324 | 0.04200719 | 193 | 0 |
+| residual_surface_challenger | 193 | 0.646158 | 0.646158 | 0.646158 | 0.646158 | 6075.93 | 37076.21 | 0.03479597 | 0.03420140 | 190874.18 | 193 | 0 | 0.03257950 | 0.05740334 | -0.02796605 | 0.06997324 | 0.04200719 | 182 | 11 |
+| allocation_exposure_router | 193 | 0.854565 | 0.788592 | 0.854565 | 0.854565 | 5394.82 | 34256.10 | 0.03214930 | 0.03088956 | 182161.23 | 193 | 0 | 0.03003681 | 0.05423777 | -0.01873254 | 0.06997324 | 0.05124070 | 193 | 0 |
+| weighted_ladder_history_v2 | 193 | 1.932820 | 1.453349 | 1.816153 | 1.932820 | 11464.89 | 58320.44 | 0.05473365 | 0.05345529 | 352343.26 | 193 | 0 | 0.05673735 | 0.13750515 | -0.02400721 | 0.06997324 | 0.04596603 | 188 | 5 |
+| weighted_ladder_history_v3 | 193 | 1.312080 | 1.118543 | 1.304475 | 1.312080 | 9092.85 | 53506.57 | 0.05021584 | 0.04927853 | 350809.65 | 193 | 0 | 0.05181258 | 0.13276694 | -0.03463967 | 0.06997324 | 0.03533357 | 188 | 5 |
+| allocation_b_curve_expert | 193 | 0.854565 | 0.788592 | 0.854565 | 0.854565 | 5394.82 | 34256.10 | 0.03214930 | 0.03088956 | 182161.23 | 193 | 0 | 0.03003681 | 0.05423777 | -0.01873254 | 0.06997324 | 0.05124070 | 193 | 0 |
 ### low_demand:small_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 610 | 0.935527 | 0.935527 | 0.935527 | 0.935527 | 1521.82 | 9852.45 | 0.08543378 | 0.11038429 | 59351.54 | 610 | 0 | 0.11456595 | 0.19715605 | -0.11456595 | 0.12407020 | 0.00950426 | 0 | 610 |
-| bucket_empirical | 610 | 1.742045 | 1.488766 | 1.666857 | 1.757405 | 2340.96 | 11292.80 | 0.09792356 | 0.10357638 | 64143.17 | 610 | 0 | 0.10539614 | 0.18552039 | -0.02557584 | 0.12407020 | 0.09849437 | 608 | 2 |
-| weighted_ladder_history | 610 | 0.887232 | 0.853315 | 0.883120 | 0.887232 | 1506.72 | 8543.23 | 0.07408113 | 0.08599754 | 55178.52 | 610 | 0 | 0.08885840 | 0.18283493 | -0.05960669 | 0.12407020 | 0.06446351 | 608 | 2 |
-| selector_managed_production | 610 | 0.935527 | 0.935527 | 0.935527 | 0.935527 | 1521.82 | 9852.45 | 0.08543378 | 0.11038429 | 59351.54 | 610 | 0 | 0.11456595 | 0.19715605 | -0.11456595 | 0.12407020 | 0.00950426 | 0 | 610 |
-| residual_surface_production | 610 | 0.742575 | 0.742575 | 0.742575 | 0.742575 | 755.47 | 5943.14 | 0.05153487 | 0.08189653 | 30899.87 | 610 | 0 | 0.08349105 | 0.14868278 | -0.08271757 | 0.12407020 | 0.04135264 | 610 | 0 |
-| residual_surface_challenger | 610 | 0.742575 | 0.742575 | 0.742575 | 0.742575 | 755.47 | 5943.14 | 0.05153487 | 0.08189653 | 30899.87 | 610 | 0 | 0.08349105 | 0.14868278 | -0.08271757 | 0.12407020 | 0.04135264 | 608 | 2 |
-| allocation_exposure_router | 610 | 0.680630 | 0.680373 | 0.680630 | 0.680630 | 686.21 | 5553.78 | 0.04815862 | 0.07512129 | 29628.58 | 610 | 0 | 0.07660023 | 0.14523197 | -0.07100807 | 0.12407020 | 0.05306213 | 610 | 0 |
-| weighted_ladder_history_v2 | 610 | 1.031590 | 0.980170 | 1.022232 | 1.031590 | 1614.28 | 8915.92 | 0.07731281 | 0.08793833 | 55915.91 | 610 | 0 | 0.09068929 | 0.18226704 | -0.05107308 | 0.12407020 | 0.07299712 | 608 | 2 |
-| weighted_ladder_history_v3 | 610 | 0.725396 | 0.710439 | 0.725385 | 0.725396 | 1378.21 | 8122.45 | 0.07043245 | 0.08473860 | 55055.49 | 610 | 0 | 0.08779845 | 0.18417458 | -0.07015781 | 0.12407020 | 0.05391239 | 608 | 2 |
-| allocation_b_curve_expert | 610 | 0.680630 | 0.680373 | 0.680630 | 0.680630 | 686.21 | 5553.78 | 0.04815862 | 0.07512129 | 29628.58 | 610 | 0 | 0.07660023 | 0.14523197 | -0.07100807 | 0.12407020 | 0.05306213 | 610 | 0 |
+| rule_only | 694 | 0.932944 | 0.932944 | 0.932944 | 0.932944 | 1820.80 | 10555.31 | 0.09060692 | 0.12360003 | 59103.74 | 694 | 0 | 0.12858895 | 0.21200755 | -0.12858895 | 0.13962927 | 0.01104033 | 0 | 694 |
+| bucket_empirical | 694 | 2.395763 | 1.936782 | 2.282112 | 2.418082 | 4603.26 | 15768.63 | 0.13535813 | 0.13414294 | 77817.60 | 694 | 0 | 0.13681067 | 0.20339626 | 0.01272260 | 0.13962927 | 0.15235188 | 673 | 21 |
+| weighted_ladder_history | 694 | 1.145109 | 1.089404 | 1.138086 | 1.145109 | 2775.38 | 10051.38 | 0.08628117 | 0.09851504 | 61441.55 | 694 | 0 | 0.10271037 | 0.19087422 | -0.04320428 | 0.13962927 | 0.09642499 | 673 | 21 |
+| selector_managed_production | 694 | 0.932944 | 0.932944 | 0.932944 | 0.932944 | 1820.80 | 10555.31 | 0.09060692 | 0.12360003 | 59103.74 | 694 | 0 | 0.12858895 | 0.21200755 | -0.12858895 | 0.13962927 | 0.01104033 | 0 | 694 |
+| residual_surface_production | 694 | 0.750488 | 0.750488 | 0.750488 | 0.750488 | 1119.53 | 6959.67 | 0.05974191 | 0.09685243 | 34637.31 | 694 | 0 | 0.09970958 | 0.17250216 | -0.09902972 | 0.13962927 | 0.04059955 | 694 | 0 |
+| residual_surface_challenger | 694 | 0.750488 | 0.750488 | 0.750488 | 0.750488 | 1119.53 | 6959.67 | 0.05974191 | 0.09685243 | 34637.31 | 694 | 0 | 0.09970958 | 0.17250216 | -0.09902972 | 0.13962927 | 0.04059955 | 655 | 39 |
+| allocation_exposure_router | 694 | 0.800425 | 0.796745 | 0.800425 | 0.800425 | 1677.91 | 6924.96 | 0.05944398 | 0.08630879 | 37539.04 | 694 | 0 | 0.08945839 | 0.16330998 | -0.06677862 | 0.13962927 | 0.07285065 | 694 | 0 |
+| weighted_ladder_history_v2 | 694 | 1.356889 | 1.266932 | 1.342726 | 1.356889 | 3158.41 | 10835.42 | 0.09301138 | 0.10376720 | 64486.47 | 694 | 0 | 0.10819744 | 0.19223342 | -0.03039658 | 0.13962927 | 0.10923269 | 673 | 21 |
+| weighted_ladder_history_v3 | 694 | 0.900256 | 0.876835 | 0.898463 | 0.900256 | 2317.35 | 9246.53 | 0.07937238 | 0.09358070 | 58362.26 | 694 | 0 | 0.09761456 | 0.19089685 | -0.05921391 | 0.13962927 | 0.08041537 | 673 | 21 |
+| allocation_b_curve_expert | 694 | 0.800425 | 0.796745 | 0.800425 | 0.800425 | 1677.91 | 6924.96 | 0.05944398 | 0.08630879 | 37539.04 | 694 | 0 | 0.08945839 | 0.16330998 | -0.06677862 | 0.13962927 | 0.07285065 | 694 | 0 |
 ### mid_demand:large_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 98 | 0.810864 | 0.810864 | 0.810864 | 0.810864 | 5343.68 | 12264.56 | 0.00376854 | 0.00382350 | 54398.64 | 98 | 0 | 0.00372792 | 0.00609860 | -0.00372375 | 0.00413339 | 0.00040965 | 0 | 98 |
-| bucket_empirical | 98 | 1.474692 | 1.264769 | 1.417831 | 1.474692 | 3928.10 | 11594.50 | 0.00356265 | 0.00358933 | 47058.26 | 98 | 0 | 0.00341465 | 0.00541855 | 0.00014201 | 0.00413339 | 0.00427540 | 94 | 4 |
-| weighted_ladder_history | 98 | 0.978619 | 0.858687 | 0.962957 | 0.978619 | 3541.21 | 9960.55 | 0.00306058 | 0.00305670 | 46911.99 | 98 | 0 | 0.00290831 | 0.00532362 | -0.00085916 | 0.00413339 | 0.00327424 | 94 | 4 |
-| selector_managed_production | 98 | 0.810864 | 0.810864 | 0.810864 | 0.810864 | 5343.68 | 12264.56 | 0.00376854 | 0.00382350 | 54398.64 | 98 | 0 | 0.00372792 | 0.00609860 | -0.00372375 | 0.00413339 | 0.00040965 | 0 | 98 |
-| residual_surface_production | 98 | 0.665387 | 0.661263 | 0.665387 | 0.665387 | 3948.51 | 10310.11 | 0.00316799 | 0.00324260 | 52461.86 | 98 | 0 | 0.00309651 | 0.00576403 | -0.00276694 | 0.00413339 | 0.00136645 | 98 | 0 |
-| residual_surface_challenger | 98 | 0.665387 | 0.661263 | 0.665387 | 0.665387 | 3948.51 | 10310.11 | 0.00316799 | 0.00324260 | 52461.86 | 98 | 0 | 0.00309651 | 0.00576403 | -0.00276694 | 0.00413339 | 0.00136645 | 94 | 4 |
-| allocation_exposure_router | 98 | 0.628174 | 0.624049 | 0.628174 | 0.628174 | 3833.21 | 9994.65 | 0.00307106 | 0.00316411 | 51091.82 | 98 | 0 | 0.00299837 | 0.00565098 | -0.00258887 | 0.00413339 | 0.00154452 | 98 | 0 |
-| weighted_ladder_history_v2 | 98 | 1.187320 | 1.026192 | 1.153764 | 1.187320 | 3665.84 | 10749.98 | 0.00330315 | 0.00332399 | 46893.41 | 98 | 0 | 0.00315696 | 0.00535773 | -0.00039200 | 0.00413339 | 0.00374139 | 94 | 4 |
-| weighted_ladder_history_v3 | 98 | 0.755164 | 0.686726 | 0.755164 | 0.755164 | 3425.18 | 9175.29 | 0.00281930 | 0.00278833 | 47962.21 | 98 | 0 | 0.00266660 | 0.00534325 | -0.00142607 | 0.00413339 | 0.00270732 | 94 | 4 |
-| allocation_b_curve_expert | 98 | 0.628174 | 0.624049 | 0.628174 | 0.628174 | 3833.21 | 9994.65 | 0.00307106 | 0.00316411 | 51091.82 | 98 | 0 | 0.00299837 | 0.00565098 | -0.00258887 | 0.00413339 | 0.00154452 | 98 | 0 |
+| rule_only | 113 | 0.828429 | 0.828429 | 0.828429 | 0.828429 | 4972.20 | 12945.33 | 0.00398117 | 0.00404607 | 49593.59 | 113 | 0 | 0.00395741 | 0.00602854 | -0.00395379 | 0.00434990 | 0.00039611 | 0 | 113 |
+| bucket_empirical | 113 | 1.484635 | 1.290328 | 1.423071 | 1.484635 | 3605.76 | 11178.20 | 0.00343771 | 0.00341238 | 39728.08 | 113 | 0 | 0.00333934 | 0.00497839 | 0.00039168 | 0.00434990 | 0.00474159 | 109 | 4 |
+| weighted_ladder_history | 113 | 1.147963 | 1.030108 | 1.127586 | 1.147963 | 3372.27 | 10218.70 | 0.00314263 | 0.00308207 | 39752.58 | 113 | 0 | 0.00305025 | 0.00492847 | -0.00060269 | 0.00434990 | 0.00374721 | 109 | 4 |
+| selector_managed_production | 113 | 0.828429 | 0.828429 | 0.828429 | 0.828429 | 4972.20 | 12945.33 | 0.00398117 | 0.00404607 | 49593.59 | 113 | 0 | 0.00395741 | 0.00602854 | -0.00395379 | 0.00434990 | 0.00039611 | 0 | 113 |
+| residual_surface_production | 113 | 0.688792 | 0.685215 | 0.688792 | 0.688792 | 3671.30 | 11137.73 | 0.00342526 | 0.00347965 | 46552.50 | 113 | 0 | 0.00337474 | 0.00560344 | -0.00286049 | 0.00434990 | 0.00148942 | 113 | 0 |
+| residual_surface_challenger | 113 | 0.688792 | 0.685215 | 0.688792 | 0.688792 | 3671.30 | 11137.73 | 0.00342526 | 0.00347965 | 46552.50 | 113 | 0 | 0.00337474 | 0.00560344 | -0.00286049 | 0.00434990 | 0.00148942 | 113 | 0 |
+| allocation_exposure_router | 113 | 0.776979 | 0.773402 | 0.776979 | 0.776979 | 3631.83 | 10249.06 | 0.00315196 | 0.00316255 | 43921.43 | 113 | 0 | 0.00311748 | 0.00526068 | -0.00232861 | 0.00434990 | 0.00202129 | 113 | 0 |
+| weighted_ladder_history_v2 | 113 | 1.340575 | 1.184917 | 1.303662 | 1.340575 | 3485.73 | 10816.41 | 0.00332645 | 0.00326513 | 39434.40 | 113 | 0 | 0.00323907 | 0.00494813 | -0.00007276 | 0.00434990 | 0.00427715 | 109 | 4 |
+| weighted_ladder_history_v3 | 113 | 0.926832 | 0.856232 | 0.926832 | 0.926832 | 3285.53 | 9694.22 | 0.00298133 | 0.00291034 | 40928.51 | 113 | 0 | 0.00287981 | 0.00498263 | -0.00124964 | 0.00434990 | 0.00310027 | 109 | 4 |
+| allocation_b_curve_expert | 113 | 0.776979 | 0.773402 | 0.776979 | 0.776979 | 3631.83 | 10249.06 | 0.00315196 | 0.00316255 | 43921.43 | 113 | 0 | 0.00311748 | 0.00526068 | -0.00232861 | 0.00434990 | 0.00202129 | 113 | 0 |
 ### mid_demand:large_application:B:b_head
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 30 | 0.944330 | 0.944330 | 0.944330 | 0.944330 | 11709.96 | 41742.37 | 0.00667231 | 0.00650163 | 152501.01 | 30 | 0 | 0.00650163 | 0.00936873 | -0.00650163 | 0.00675389 | 0.00025226 | 0 | 30 |
-| bucket_empirical | 30 | 2.052584 | 1.971823 | 2.052584 | 2.052584 | 11458.22 | 40563.16 | 0.00648382 | 0.00666834 | 85325.78 | 30 | 0 | 0.00666834 | 0.00742607 | 0.00289047 | 0.00675389 | 0.00964435 | 29 | 1 |
-| weighted_ladder_history | 30 | 1.310860 | 1.310860 | 1.310860 | 1.310860 | 8298.79 | 31414.30 | 0.00502142 | 0.00537826 | 102553.04 | 30 | 0 | 0.00537826 | 0.00737356 | -0.00049847 | 0.00675389 | 0.00625542 | 29 | 1 |
-| selector_managed_production | 30 | 0.944330 | 0.944330 | 0.944330 | 0.944330 | 11709.96 | 41742.37 | 0.00667231 | 0.00650163 | 152501.01 | 30 | 0 | 0.00650163 | 0.00936873 | -0.00650163 | 0.00675389 | 0.00025226 | 0 | 30 |
-| residual_surface_production | 30 | 0.889700 | 0.889700 | 0.889700 | 0.889700 | 11345.83 | 40600.52 | 0.00648979 | 0.00631391 | 152241.83 | 30 | 0 | 0.00631391 | 0.00924881 | -0.00631391 | 0.00675389 | 0.00043998 | 30 | 0 |
-| residual_surface_challenger | 30 | 0.889700 | 0.889700 | 0.889700 | 0.889700 | 11345.83 | 40600.52 | 0.00648979 | 0.00631391 | 152241.83 | 30 | 0 | 0.00631391 | 0.00924881 | -0.00631391 | 0.00675389 | 0.00043998 | 26 | 4 |
-| allocation_exposure_router | 30 | 0.841297 | 0.841297 | 0.841297 | 0.841297 | 10654.94 | 36891.09 | 0.00589686 | 0.00570675 | 143115.60 | 30 | 0 | 0.00570675 | 0.00818552 | -0.00570675 | 0.00675389 | 0.00104714 | 30 | 0 |
-| weighted_ladder_history_v2 | 30 | 1.575493 | 1.575493 | 1.575493 | 1.575493 | 9494.03 | 33152.27 | 0.00529923 | 0.00576082 | 94744.85 | 30 | 0 | 0.00576082 | 0.00737459 | 0.00065900 | 0.00675389 | 0.00741289 | 29 | 1 |
-| weighted_ladder_history_v3 | 30 | 1.017197 | 1.017197 | 1.017197 | 1.017197 | 7049.27 | 30297.61 | 0.00484292 | 0.00502972 | 112109.79 | 30 | 0 | 0.00502972 | 0.00756002 | -0.00179634 | 0.00675389 | 0.00495755 | 29 | 1 |
-| allocation_b_curve_expert | 30 | 0.407828 | 0.407828 | 0.407828 | 0.407828 | 6080.96 | 27754.79 | 0.00443647 | 0.00418725 | 144957.37 | 30 | 0 | 0.00418725 | 0.00796394 | -0.00371411 | 0.00675389 | 0.00303977 | 30 | 0 |
+| rule_only | 34 | 0.947845 | 0.947845 | 0.947845 | 0.947845 | 10939.71 | 42835.19 | 0.00682421 | 0.00666855 | 146271.55 | 34 | 0 | 0.00666855 | 0.00930247 | -0.00666855 | 0.00691225 | 0.00024370 | 0 | 34 |
+| bucket_empirical | 34 | 1.836652 | 1.795048 | 1.836652 | 1.836652 | 9909.62 | 38457.39 | 0.00612677 | 0.00643957 | 78630.44 | 34 | 0 | 0.00643957 | 0.00735604 | 0.00261682 | 0.00691225 | 0.00952907 | 33 | 1 |
+| weighted_ladder_history | 34 | 1.240532 | 1.240532 | 1.240532 | 1.240532 | 7345.35 | 30012.96 | 0.00478146 | 0.00515473 | 94220.86 | 34 | 0 | 0.00515473 | 0.00702787 | -0.00035396 | 0.00691225 | 0.00655829 | 33 | 1 |
+| selector_managed_production | 34 | 0.947845 | 0.947845 | 0.947845 | 0.947845 | 10939.71 | 42835.19 | 0.00682421 | 0.00666855 | 146271.55 | 34 | 0 | 0.00666855 | 0.00930247 | -0.00666855 | 0.00691225 | 0.00024370 | 0 | 34 |
+| residual_surface_production | 34 | 0.893378 | 0.893378 | 0.893378 | 0.893378 | 10565.09 | 41581.41 | 0.00662446 | 0.00646425 | 144615.73 | 34 | 0 | 0.00646425 | 0.00914790 | -0.00646425 | 0.00691225 | 0.00044800 | 34 | 0 |
+| residual_surface_challenger | 34 | 0.893378 | 0.893378 | 0.893378 | 0.893378 | 10565.09 | 41581.41 | 0.00662446 | 0.00646425 | 144615.73 | 34 | 0 | 0.00646425 | 0.00914790 | -0.00646425 | 0.00691225 | 0.00044800 | 34 | 0 |
+| allocation_exposure_router | 34 | 0.762723 | 0.762723 | 0.762723 | 0.762723 | 9268.04 | 34262.06 | 0.00545840 | 0.00532326 | 124778.06 | 34 | 0 | 0.00532326 | 0.00772389 | -0.00528267 | 0.00691225 | 0.00162958 | 34 | 0 |
+| weighted_ladder_history_v2 | 34 | 1.475423 | 1.475423 | 1.475423 | 1.475423 | 8404.84 | 32037.19 | 0.00510394 | 0.00553227 | 86941.11 | 34 | 0 | 0.00553227 | 0.00700845 | 0.00079895 | 0.00691225 | 0.00771121 | 33 | 1 |
+| weighted_ladder_history_v3 | 34 | 0.984149 | 0.984149 | 0.984149 | 0.984149 | 6335.67 | 29094.86 | 0.00463519 | 0.00487728 | 101500.61 | 34 | 0 | 0.00487728 | 0.00720898 | -0.00168068 | 0.00691225 | 0.00523157 | 33 | 1 |
+| allocation_b_curve_expert | 34 | 0.450595 | 0.450595 | 0.450595 | 0.450595 | 5822.75 | 25400.65 | 0.00404666 | 0.00389070 | 114562.34 | 34 | 0 | 0.00389070 | 0.00684119 | -0.00293242 | 0.00691225 | 0.00397983 | 34 | 0 |
 ### mid_demand:large_application:B:b_mid
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 265 | 0.873022 | 0.873022 | 0.873022 | 0.873022 | 33630.14 | 601360.93 | 0.00995647 | 0.01452494 | 5349755.59 | 265 | 0 | 0.01509444 | 0.10657415 | -0.01509415 | 0.01532407 | 0.00022993 | 0 | 265 |
-| bucket_empirical | 265 | 8.405324 | 3.496299 | 5.741680 | 11.678783 | 280327.06 | 1312275.80 | 0.02172679 | 0.02008571 | 8661873.00 | 265 | 0 | 0.02451762 | 0.10681129 | -0.00051906 | 0.01532407 | 0.01480501 | 255 | 10 |
-| weighted_ladder_history | 265 | 7.069997 | 3.164193 | 5.045753 | 9.713123 | 202859.94 | 1128523.71 | 0.01868448 | 0.01825801 | 7663796.17 | 265 | 0 | 0.02202995 | 0.10671631 | -0.00330611 | 0.01532407 | 0.01201796 | 255 | 10 |
-| selector_managed_production | 265 | 0.873022 | 0.873022 | 0.873022 | 0.873022 | 33630.14 | 601360.93 | 0.00995647 | 0.01452494 | 5349755.59 | 265 | 0 | 0.01509444 | 0.10657415 | -0.01509415 | 0.01532407 | 0.00022993 | 0 | 265 |
-| residual_surface_production | 265 | 0.713489 | 0.713489 | 0.713489 | 0.713489 | 30201.77 | 591104.07 | 0.00978666 | 0.01421362 | 5336631.88 | 265 | 0 | 0.01475544 | 0.10650674 | -0.01473865 | 0.01532407 | 0.00058543 | 265 | 0 |
-| residual_surface_challenger | 265 | 0.713489 | 0.713489 | 0.713489 | 0.713489 | 30201.77 | 591104.07 | 0.00978666 | 0.01421362 | 5336631.88 | 265 | 0 | 0.01475544 | 0.10650674 | -0.01473865 | 0.01532407 | 0.00058543 | 247 | 18 |
-| allocation_exposure_router | 265 | 0.660783 | 0.660783 | 0.660783 | 0.660783 | 28649.33 | 582618.67 | 0.00964617 | 0.01315346 | 5317678.45 | 265 | 0 | 0.01415314 | 0.10643593 | -0.01413083 | 0.01532407 | 0.00119325 | 265 | 0 |
-| weighted_ladder_history_v2 | 265 | 7.664143 | 3.321014 | 5.382900 | 10.958038 | 236734.22 | 1230086.04 | 0.02036601 | 0.01925638 | 8103920.77 | 265 | 0 | 0.02355653 | 0.10688751 | -0.00152803 | 0.01532407 | 0.01379604 | 255 | 10 |
-| weighted_ladder_history_v3 | 265 | 6.245542 | 2.942217 | 4.488794 | 8.122654 | 161142.19 | 1001726.21 | 0.01658515 | 0.01704307 | 7113640.43 | 265 | 0 | 0.02014022 | 0.10655677 | -0.00552166 | 0.01532407 | 0.00980241 | 255 | 10 |
-| allocation_b_curve_expert | 265 | 0.912238 | 0.772191 | 0.888610 | 0.912238 | 42223.86 | 597622.79 | 0.00989458 | 0.01271464 | 5492699.56 | 265 | 0 | 0.01368921 | 0.10617197 | -0.01202791 | 0.01532407 | 0.00329617 | 265 | 0 |
+| rule_only | 323 | 0.890206 | 0.890206 | 0.890206 | 0.890206 | 241910.94 | 1819857.61 | 0.02498226 | 0.01507559 | 16992137.06 | 323 | 0 | 0.01647382 | 0.11144269 | -0.01647358 | 0.01669454 | 0.00022096 | 0 | 323 |
+| bucket_empirical | 323 | 8.616740 | 3.759314 | 6.154049 | 11.441058 | 528934.29 | 2699085.22 | 0.03705193 | 0.02441360 | 20625027.35 | 323 | 0 | 0.02830502 | 0.11139497 | 0.00306144 | 0.01669454 | 0.01975599 | 315 | 8 |
+| weighted_ladder_history | 323 | 6.647846 | 3.161046 | 4.912051 | 8.539922 | 498427.29 | 2499602.33 | 0.03431351 | 0.01877680 | 20514190.69 | 323 | 0 | 0.02299979 | 0.11114511 | -0.00342251 | 0.01669454 | 0.01327204 | 315 | 8 |
+| selector_managed_production | 323 | 0.890206 | 0.890206 | 0.890206 | 0.890206 | 241910.94 | 1819857.61 | 0.02498226 | 0.01507559 | 16992137.06 | 323 | 0 | 0.01647382 | 0.11144269 | -0.01647358 | 0.01669454 | 0.00022096 | 0 | 323 |
+| residual_surface_production | 323 | 0.751283 | 0.751283 | 0.751283 | 0.751283 | 238571.48 | 1809576.75 | 0.02484112 | 0.01472742 | 16980824.46 | 323 | 0 | 0.01614021 | 0.11137740 | -0.01612278 | 0.01669454 | 0.00057176 | 323 | 0 |
+| residual_surface_challenger | 323 | 0.751283 | 0.751283 | 0.751283 | 0.751283 | 238571.48 | 1809576.75 | 0.02484112 | 0.01472742 | 16980824.46 | 323 | 0 | 0.01614021 | 0.11137740 | -0.01612278 | 0.01669454 | 0.00057176 | 323 | 0 |
+| allocation_exposure_router | 323 | 0.845472 | 0.787412 | 0.843303 | 0.845472 | 226408.02 | 1801895.22 | 0.02473567 | 0.01351725 | 17065533.55 | 323 | 0 | 0.01574125 | 0.11119557 | -0.01329407 | 0.01669454 | 0.00340048 | 323 | 0 |
+| weighted_ladder_history_v2 | 323 | 7.315681 | 3.349441 | 5.281566 | 9.691284 | 549169.04 | 2658164.18 | 0.03649018 | 0.02020302 | 21282180.78 | 323 | 0 | 0.02471937 | 0.11124040 | -0.00142987 | 0.01669454 | 0.01526467 | 315 | 8 |
+| weighted_ladder_history_v3 | 323 | 5.762534 | 2.876689 | 4.325983 | 7.062271 | 435883.90 | 2307095.04 | 0.03167085 | 0.01716816 | 19607944.68 | 323 | 0 | 0.02088894 | 0.11107274 | -0.00588832 | 0.01669454 | 0.01080622 | 315 | 8 |
+| allocation_b_curve_expert | 323 | 1.099629 | 0.920065 | 1.033847 | 1.099629 | 266797.41 | 1833333.71 | 0.02516725 | 0.01308000 | 17258710.16 | 323 | 0 | 0.01520016 | 0.11103595 | -0.01324215 | 0.01669454 | 0.00345239 | 323 | 0 |
 ### mid_demand:large_application:B:b_top
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 29 | 0.855519 | 0.855519 | 0.855519 | 0.855519 | 83356.25 | 289888.06 | 0.00168082 | 0.00526865 | 961251.34 | 29 | 0 | 0.00526865 | 0.00849316 | -0.00526581 | 0.00552079 | 0.00025498 | 0 | 29 |
-| bucket_empirical | 29 | 5.434386 | 2.668043 | 4.020335 | 6.729232 | 518865.17 | 1294621.20 | 0.00750645 | 0.00650669 | 6981420.75 | 29 | 0 | 0.00650669 | 0.00741301 | 0.00260647 | 0.00552079 | 0.00812725 | 28 | 1 |
-| weighted_ladder_history | 29 | 3.316364 | 2.157165 | 2.815480 | 3.792567 | 247035.34 | 632717.21 | 0.00366861 | 0.00491941 | 3163136.19 | 29 | 0 | 0.00491941 | 0.00687152 | -0.00060225 | 0.00552079 | 0.00491854 | 28 | 1 |
-| selector_managed_production | 29 | 0.855519 | 0.855519 | 0.855519 | 0.855519 | 83356.25 | 289888.06 | 0.00168082 | 0.00526865 | 961251.34 | 29 | 0 | 0.00526865 | 0.00849316 | -0.00526581 | 0.00552079 | 0.00025498 | 0 | 29 |
-| residual_surface_production | 29 | 0.829417 | 0.829417 | 0.829417 | 0.829417 | 81224.02 | 283940.01 | 0.00164634 | 0.00518988 | 945306.43 | 29 | 0 | 0.00518988 | 0.00844314 | -0.00518265 | 0.00552079 | 0.00033814 | 29 | 0 |
-| residual_surface_challenger | 29 | 0.829417 | 0.829417 | 0.829417 | 0.829417 | 81224.02 | 283940.01 | 0.00164634 | 0.00518988 | 945306.43 | 29 | 0 | 0.00518988 | 0.00844314 | -0.00518265 | 0.00552079 | 0.00033814 | 25 | 4 |
-| allocation_exposure_router | 29 | 0.786463 | 0.786463 | 0.786463 | 0.786463 | 78238.09 | 267214.53 | 0.00154936 | 0.00464424 | 945306.43 | 29 | 0 | 0.00464424 | 0.00747741 | -0.00463700 | 0.00552079 | 0.00088378 | 29 | 0 |
-| weighted_ladder_history_v2 | 29 | 3.762948 | 2.340051 | 3.129858 | 4.412346 | 303372.34 | 764201.95 | 0.00443098 | 0.00510328 | 4002157.09 | 29 | 0 | 0.00510328 | 0.00682180 | 0.00031078 | 0.00552079 | 0.00583156 | 28 | 1 |
-| weighted_ladder_history_v3 | 29 | 2.780738 | 1.876486 | 2.421053 | 3.040449 | 186402.20 | 488732.57 | 0.00283376 | 0.00467255 | 2305444.14 | 29 | 0 | 0.00467255 | 0.00706280 | -0.00161675 | 0.00552079 | 0.00390404 | 28 | 1 |
-| allocation_b_curve_expert | 29 | 1.247230 | 0.908252 | 1.080665 | 1.247230 | 41558.94 | 210973.04 | 0.00122326 | 0.00433477 | 792604.92 | 29 | 0 | 0.00433477 | 0.00778359 | -0.00361958 | 0.00552079 | 0.00190121 | 29 | 0 |
+| rule_only | 33 | 0.869053 | 0.869053 | 0.869053 | 0.869053 | 106822.75 | 502475.84 | 0.00244886 | 0.00528226 | 2258657.39 | 33 | 0 | 0.00528226 | 0.00822005 | -0.00527977 | 0.00552560 | 0.00024583 | 0 | 33 |
+| bucket_empirical | 33 | 4.720763 | 2.437779 | 3.509757 | 5.759452 | 430312.91 | 1256640.65 | 0.00612435 | 0.00596486 | 5608552.02 | 33 | 0 | 0.00596486 | 0.00693627 | 0.00211351 | 0.00552560 | 0.00763911 | 32 | 1 |
+| weighted_ladder_history | 33 | 3.020468 | 1.990333 | 2.594764 | 3.449247 | 239738.87 | 700496.83 | 0.00341394 | 0.00459046 | 3119503.77 | 33 | 0 | 0.00459046 | 0.00633179 | -0.00056771 | 0.00552560 | 0.00495789 | 32 | 1 |
+| selector_managed_production | 33 | 0.869053 | 0.869053 | 0.869053 | 0.869053 | 106822.75 | 502475.84 | 0.00244886 | 0.00528226 | 2258657.39 | 33 | 0 | 0.00528226 | 0.00822005 | -0.00527977 | 0.00552560 | 0.00024583 | 0 | 33 |
+| residual_surface_production | 33 | 0.841705 | 0.841705 | 0.841705 | 0.841705 | 104544.68 | 495737.24 | 0.00241602 | 0.00518910 | 2242889.33 | 33 | 0 | 0.00518910 | 0.00814329 | -0.00518210 | 0.00552560 | 0.00034350 | 33 | 0 |
+| residual_surface_challenger | 33 | 0.841705 | 0.841705 | 0.841705 | 0.841705 | 104544.68 | 495737.24 | 0.00241602 | 0.00518910 | 2242889.33 | 33 | 0 | 0.00518910 | 0.00814329 | -0.00518210 | 0.00552560 | 0.00034350 | 33 | 0 |
+| allocation_exposure_router | 33 | 0.753634 | 0.753634 | 0.753634 | 0.753634 | 90146.85 | 399289.01 | 0.00194597 | 0.00437462 | 1698089.10 | 33 | 0 | 0.00437462 | 0.00691501 | -0.00423582 | 0.00552560 | 0.00128978 | 33 | 0 |
+| weighted_ladder_history_v2 | 33 | 3.397487 | 2.135446 | 2.857772 | 3.980012 | 273269.01 | 773432.16 | 0.00376939 | 0.00471728 | 3334695.94 | 33 | 0 | 0.00471728 | 0.00621886 | 0.00029247 | 0.00552560 | 0.00581808 | 32 | 1 |
+| weighted_ladder_history_v3 | 33 | 2.559045 | 1.769209 | 2.256015 | 2.795642 | 197755.26 | 615599.31 | 0.00300018 | 0.00445286 | 2808793.73 | 33 | 0 | 0.00445286 | 0.00654914 | -0.00155514 | 0.00552560 | 0.00397046 | 32 | 1 |
+| allocation_b_curve_expert | 33 | 1.540687 | 1.078223 | 1.275010 | 1.540687 | 91848.91 | 419683.75 | 0.00204537 | 0.00386060 | 2040899.83 | 33 | 0 | 0.00386060 | 0.00631906 | -0.00266466 | 0.00552560 | 0.00286094 | 33 | 0 |
 ### mid_demand:medium_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 184 | 0.889098 | 0.889098 | 0.889098 | 0.889098 | 1476.45 | 5371.81 | 0.00518063 | 0.00521152 | 20792.23 | 184 | 0 | 0.00525415 | 0.00744574 | -0.00525415 | 0.00562103 | 0.00036688 | 0 | 184 |
-| bucket_empirical | 184 | 1.082920 | 1.057397 | 1.082920 | 1.082920 | 1099.85 | 4378.74 | 0.00422289 | 0.00389946 | 15833.09 | 184 | 0 | 0.00410701 | 0.00580763 | 0.00041587 | 0.00562103 | 0.00603689 | 175 | 9 |
-| weighted_ladder_history | 184 | 0.808689 | 0.805098 | 0.808689 | 0.808689 | 891.96 | 3768.05 | 0.00363395 | 0.00327714 | 16316.83 | 184 | 0 | 0.00351908 | 0.00577993 | -0.00061559 | 0.00562103 | 0.00500544 | 175 | 9 |
-| selector_managed_production | 184 | 0.889098 | 0.889098 | 0.889098 | 0.889098 | 1476.45 | 5371.81 | 0.00518063 | 0.00521152 | 20792.23 | 184 | 0 | 0.00525415 | 0.00744574 | -0.00525415 | 0.00562103 | 0.00036688 | 0 | 184 |
-| residual_surface_production | 184 | 0.712949 | 0.712949 | 0.712949 | 0.712949 | 1168.80 | 4647.11 | 0.00448172 | 0.00436155 | 20133.96 | 184 | 0 | 0.00451199 | 0.00697285 | -0.00424606 | 0.00562103 | 0.00137497 | 184 | 0 |
-| residual_surface_challenger | 184 | 0.712949 | 0.712949 | 0.712949 | 0.712949 | 1168.80 | 4647.11 | 0.00448172 | 0.00436155 | 20133.96 | 184 | 0 | 0.00451199 | 0.00697285 | -0.00424606 | 0.00562103 | 0.00137497 | 175 | 9 |
-| allocation_exposure_router | 184 | 0.624197 | 0.624197 | 0.624197 | 0.624197 | 773.53 | 3434.46 | 0.00331222 | 0.00297994 | 16835.37 | 184 | 0 | 0.00320970 | 0.00582529 | -0.00150101 | 0.00562103 | 0.00412002 | 184 | 0 |
-| weighted_ladder_history_v2 | 184 | 0.991563 | 0.975320 | 0.991563 | 0.991563 | 1018.04 | 4199.19 | 0.00404974 | 0.00373345 | 16094.31 | 184 | 0 | 0.00394155 | 0.00585352 | 0.00010948 | 0.00562103 | 0.00573051 | 175 | 9 |
-| weighted_ladder_history_v3 | 184 | 0.624197 | 0.624197 | 0.624197 | 0.624197 | 773.53 | 3434.46 | 0.00331222 | 0.00297994 | 16835.37 | 184 | 0 | 0.00320970 | 0.00582529 | -0.00150101 | 0.00562103 | 0.00412002 | 175 | 9 |
-| allocation_b_curve_expert | 184 | 0.624197 | 0.624197 | 0.624197 | 0.624197 | 773.53 | 3434.46 | 0.00331222 | 0.00297994 | 16835.37 | 184 | 0 | 0.00320970 | 0.00582529 | -0.00150101 | 0.00562103 | 0.00412002 | 184 | 0 |
+| rule_only | 206 | 0.896825 | 0.896825 | 0.896825 | 0.896825 | 1464.82 | 5751.00 | 0.00560044 | 0.00599619 | 20293.20 | 206 | 0 | 0.00579726 | 0.00788957 | -0.00579726 | 0.00616118 | 0.00036392 | 0 | 206 |
+| bucket_empirical | 206 | 1.247855 | 1.195000 | 1.247855 | 1.247855 | 1199.44 | 4762.46 | 0.00463778 | 0.00448946 | 14561.57 | 206 | 0 | 0.00461816 | 0.00581571 | 0.00117940 | 0.00616118 | 0.00734058 | 200 | 6 |
+| weighted_ladder_history | 206 | 0.979458 | 0.970487 | 0.979458 | 0.979458 | 989.64 | 4171.36 | 0.00406215 | 0.00398585 | 14832.63 | 206 | 0 | 0.00406463 | 0.00570625 | -0.00003974 | 0.00616118 | 0.00612144 | 200 | 6 |
+| selector_managed_production | 206 | 0.896825 | 0.896825 | 0.896825 | 0.896825 | 1464.82 | 5751.00 | 0.00560044 | 0.00599619 | 20293.20 | 206 | 0 | 0.00579726 | 0.00788957 | -0.00579726 | 0.00616118 | 0.00036392 | 0 | 206 |
+| residual_surface_production | 206 | 0.692886 | 0.692886 | 0.692886 | 0.692886 | 1146.53 | 4919.09 | 0.00479031 | 0.00509542 | 19283.44 | 206 | 0 | 0.00495414 | 0.00732050 | -0.00468914 | 0.00616118 | 0.00147204 | 206 | 0 |
+| residual_surface_challenger | 206 | 0.692886 | 0.692886 | 0.692886 | 0.692886 | 1146.53 | 4919.09 | 0.00479031 | 0.00509542 | 19283.44 | 206 | 0 | 0.00495414 | 0.00732050 | -0.00468914 | 0.00616118 | 0.00147204 | 206 | 0 |
+| allocation_exposure_router | 206 | 0.746887 | 0.746887 | 0.746887 | 0.746887 | 827.83 | 3710.08 | 0.00361295 | 0.00359479 | 15355.95 | 206 | 0 | 0.00360308 | 0.00573378 | -0.00112041 | 0.00616118 | 0.00504077 | 206 | 0 |
+| weighted_ladder_history_v2 | 206 | 1.179987 | 1.146762 | 1.179987 | 1.179987 | 1132.46 | 4624.85 | 0.00450377 | 0.00442218 | 14600.47 | 206 | 0 | 0.00452246 | 0.00582857 | 0.00083243 | 0.00616118 | 0.00699361 | 200 | 6 |
+| weighted_ladder_history_v3 | 206 | 0.747379 | 0.747379 | 0.747379 | 0.747379 | 829.16 | 3713.56 | 0.00361634 | 0.00359808 | 15376.01 | 206 | 0 | 0.00360653 | 0.00573768 | -0.00112386 | 0.00616118 | 0.00503732 | 200 | 6 |
+| allocation_b_curve_expert | 206 | 0.746887 | 0.746887 | 0.746887 | 0.746887 | 827.83 | 3710.08 | 0.00361295 | 0.00359479 | 15355.95 | 206 | 0 | 0.00360308 | 0.00573378 | -0.00112041 | 0.00616118 | 0.00504077 | 206 | 0 |
 ### mid_demand:small_application:A
 
 | model | count | clipped_mape@20 | clipped_mape@5 | clipped_mape@10 | clipped_mape@50 | profit_error_hkd | exposure_error_hkd | amount_weighted_abs_error | per_stock_avg_error | worst_decile_error | pnl_error_rows | exposure_fallback_rows | mae | rmse | bias | mean_actual | mean_predicted | calibrated | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| rule_only | 593 | 0.962627 | 0.962627 | 0.962627 | 0.962627 | 427.45 | 1340.88 | 0.01144035 | 0.02587522 | 4261.73 | 593 | 0 | 0.02539601 | 0.05277469 | -0.02539601 | 0.02579338 | 0.00039737 | 0 | 593 |
-| bucket_empirical | 593 | 1.993875 | 1.744579 | 1.974944 | 1.993875 | 805.63 | 1882.06 | 0.01605762 | 0.02288380 | 7666.27 | 593 | 0 | 0.02299671 | 0.04644866 | -0.00153489 | 0.02579338 | 0.02425849 | 574 | 19 |
-| weighted_ladder_history | 593 | 1.332896 | 1.219321 | 1.332846 | 1.332896 | 448.60 | 1124.54 | 0.00959455 | 0.01986570 | 3818.15 | 593 | 0 | 0.01980685 | 0.04602582 | -0.00747073 | 0.02579338 | 0.01832265 | 574 | 19 |
-| selector_managed_production | 593 | 0.962627 | 0.962627 | 0.962627 | 0.962627 | 427.45 | 1340.88 | 0.01144035 | 0.02587522 | 4261.73 | 593 | 0 | 0.02539601 | 0.05277469 | -0.02539601 | 0.02579338 | 0.00039737 | 0 | 593 |
-| residual_surface_production | 593 | 0.851443 | 0.851443 | 0.851443 | 0.851443 | 370.47 | 1211.05 | 0.01033260 | 0.02472357 | 4030.60 | 593 | 0 | 0.02421090 | 0.05209395 | -0.02420189 | 0.02579338 | 0.00159149 | 593 | 0 |
-| residual_surface_challenger | 593 | 0.851443 | 0.851443 | 0.851443 | 0.851443 | 370.47 | 1211.05 | 0.01033260 | 0.02472357 | 4030.60 | 593 | 0 | 0.02421090 | 0.05209395 | -0.02420189 | 0.02579338 | 0.00159149 | 574 | 19 |
-| allocation_exposure_router | 593 | 0.799919 | 0.799919 | 0.799919 | 0.799919 | 337.41 | 1097.90 | 0.00936723 | 0.02332453 | 3596.13 | 593 | 0 | 0.02251771 | 0.05054051 | -0.02143139 | 0.02579338 | 0.00436199 | 593 | 0 |
-| weighted_ladder_history_v2 | 593 | 1.567920 | 1.391574 | 1.550217 | 1.567920 | 527.74 | 1280.69 | 0.01092679 | 0.02050029 | 4471.93 | 593 | 0 | 0.02055883 | 0.04560486 | -0.00478194 | 0.02579338 | 0.02101144 | 574 | 19 |
-| weighted_ladder_history_v3 | 593 | 1.056401 | 1.006510 | 1.056401 | 1.056401 | 355.61 | 954.53 | 0.00814399 | 0.01936483 | 3237.46 | 593 | 0 | 0.01917557 | 0.04678818 | -0.01083172 | 0.02579338 | 0.01496166 | 574 | 19 |
-| allocation_b_curve_expert | 593 | 0.799919 | 0.799919 | 0.799919 | 0.799919 | 337.41 | 1097.90 | 0.00936723 | 0.02332453 | 3596.13 | 593 | 0 | 0.02251771 | 0.05054051 | -0.02143139 | 0.02579338 | 0.00436199 | 593 | 0 |
+| rule_only | 676 | 0.965307 | 0.965307 | 0.965307 | 0.965307 | 413.98 | 1501.70 | 0.01308592 | 0.03033189 | 5000.78 | 676 | 0 | 0.02918626 | 0.05613612 | -0.02918626 | 0.02957210 | 0.00038584 | 0 | 676 |
+| bucket_empirical | 676 | 2.533644 | 2.068023 | 2.399644 | 2.533644 | 1020.61 | 2591.86 | 0.02258567 | 0.02793990 | 10648.55 | 676 | 0 | 0.02831593 | 0.04834106 | 0.00232491 | 0.02957210 | 0.03189701 | 653 | 23 |
+| weighted_ladder_history | 676 | 1.772158 | 1.524549 | 1.724598 | 1.772158 | 582.65 | 1570.38 | 0.01368440 | 0.02363154 | 5674.69 | 676 | 0 | 0.02365505 | 0.04656641 | -0.00446975 | 0.02957210 | 0.02510235 | 653 | 23 |
+| selector_managed_production | 676 | 0.965307 | 0.965307 | 0.965307 | 0.965307 | 413.98 | 1501.70 | 0.01308592 | 0.03033189 | 5000.78 | 676 | 0 | 0.02918626 | 0.05613612 | -0.02918626 | 0.02957210 | 0.00038584 | 0 | 676 |
+| residual_surface_production | 676 | 0.852130 | 0.852130 | 0.852130 | 0.852130 | 358.19 | 1365.45 | 0.01189868 | 0.02915658 | 4820.42 | 676 | 0 | 0.02795287 | 0.05541407 | -0.02794497 | 0.02957210 | 0.00162713 | 676 | 0 |
+| residual_surface_challenger | 676 | 0.852130 | 0.852130 | 0.852130 | 0.852130 | 358.19 | 1365.45 | 0.01189868 | 0.02915658 | 4820.42 | 676 | 0 | 0.02795287 | 0.05541407 | -0.02794497 | 0.02957210 | 0.00162713 | 676 | 0 |
+| allocation_exposure_router | 676 | 0.919809 | 0.904332 | 0.919809 | 0.919809 | 361.38 | 1293.63 | 0.01127280 | 0.02585805 | 4237.26 | 676 | 0 | 0.02489996 | 0.05113434 | -0.02117039 | 0.02957210 | 0.00840171 | 676 | 0 |
+| weighted_ladder_history_v2 | 676 | 2.081075 | 1.729265 | 1.987869 | 2.081075 | 685.75 | 1796.08 | 0.01565119 | 0.02455060 | 6796.48 | 676 | 0 | 0.02485632 | 0.04624885 | -0.00076228 | 0.02957210 | 0.02880983 | 653 | 23 |
+| weighted_ladder_history_v3 | 676 | 1.401150 | 1.262201 | 1.395222 | 1.401150 | 460.25 | 1320.47 | 0.01150666 | 0.02284233 | 4431.71 | 676 | 0 | 0.02254042 | 0.04741882 | -0.00910410 | 0.02957210 | 0.02046800 | 653 | 23 |
+| allocation_b_curve_expert | 676 | 0.919809 | 0.904332 | 0.919809 | 0.919809 | 361.38 | 1293.63 | 0.01127280 | 0.02585805 | 4237.26 | 676 | 0 | 0.02489996 | 0.05113434 | -0.02117039 | 0.02957210 | 0.00840171 | 676 | 0 |

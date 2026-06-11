@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-06-10T04:19:37.762243+00:00",
+  "source_manifest": "data/hkipo/hkex_documents_manifest.json",
+  "allocation_ladder_tsv": "data/hkipo/allocation_ladder_results.tsv",
+  "events_json": "data/hkipo_recent_events.json",
+  "newly_imported_codes_from_local_traditional_chinese_pdfs": [
+    "01333",
+    "01511",
+    "02050",
+    "02589",
+    "02631",
+    "02648",
+    "02865",
+    "03677",
+    "03750",
+    "06613",
+    "06831",
+    "06872",
+    "09606"
+  ],
+  "newly_imported_code_count": 13,
+  "total_rows": 5810,
+  "stock_codes_with_any_rows": 150,
+  "stock_codes_with_full_ladders_min_8_rows": 148,
+  "events_with_application_lot_tiers": 148,
+  "quality": {
+    "total_rows": 5810,
+    "usable_rows": 5810,
+    "skipped_rows": 0,
+    "invalid_rows": 0,
+    "latest_listing_date": "2026-05-29"
+  },
+  "not_full_from_available_allotment_pdfs": [
+    {
+      "stock_code": "00638",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/00638/00638_2025-10-22_allotment_result_2025102101037_c.pdf"
+    },
+    {
+      "stock_code": "01081",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/01081/01081_2026-06-05_allotment_result_2026060402920_c.pdf"
+    },
+    {
+      "stock_code": "01187",
+      "rows": 3,
+      "pdf": "data/hkipo/hkex_documents/01187/01187_2026-05-06_allotment_result_2026050501943_c.pdf"
+    },
+    {
+      "stock_code": "01276",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/01276/01276_2025-05-23_allotment_result_2025052201652_c.pdf"
+    },
+    {
+      "stock_code": "01304",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/01304/01304_2025-07-09_allotment_result_2025070801155_c.pdf"
+    },
+    {
+      "stock_code": "01779",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/01779/01779_2026-06-05_allotment_result_2026060402924_c.pdf"
+    },
+    {
+      "stock_code": "02290",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/02290/02290_2026-06-05_allotment_result_2026060402522_c.pdf"
+    },
+    {
+      "stock_code": "02553",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/02553/02553_2026-06-03_allotment_result_2026060202645_c.pdf"
+    },
+    {
+      "stock_code": "02597",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/02597/02597_2025-07-09_allotment_result_2025070801153_c.pdf"
+    },
+    {
+      "stock_code": "02603",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/02603/02603_2025-05-27_allotment_result_2025052601654_c.pdf"
+    },
+    {
+      "stock_code": "03288",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/03288/03288_2025-06-19_allotment_result_2025061801932_c.pdf"
+    },
+    {
+      "stock_code": "06166",
+      "rows": 0,
+      "pdf": "data/hkipo/hkex_documents/06166/06166_2025-10-28_allotment_result_2025102701699_c.pdf"
+    },
+    {
+      "stock_code": "07688",
+      "rows": 3,
+      "pdf": "data/hkipo/hkex_documents/07688/07688_2026-05-20_allotment_result_2026051901262_c.pdf"
+    }
+  ],
+  "allotment_pdf_missing_codes": [
+    "06658",
+    "06675"
+  ]
+}

@@ -43,6 +43,7 @@ type MarketDataSource interface {
 type CreateInstanceRequest struct {
 	UserID            uint
 	TemplateID        uint
+	ActiveGeneID      *uint
 	Name              string
 	Symbol            string
 	CapitalQuotaUSDT  float64
@@ -122,9 +123,23 @@ func (m *Manager) CreateInstance(ctx context.Context, req CreateInstanceRequest)
 		return nil, errors.New("instance manager is not initialized")
 	}
 
+	var template store.StrategyTemplate
+	if err := m.db.WithContext(ctx).First(&template, req.TemplateID).Error; err != nil {
+		return nil, fmt.Errorf("load strategy template: %w", err)
+	}
+	if !template.IsSpot || template.StrategyID != sigbalance.StrategyID {
+		return nil, ErrUnsupportedStrategy
+	}
+
+	activeGeneID, err := m.resolveInitialActiveGeneID(ctx, template.StrategyID, req.ActiveGeneID)
+	if err != nil {
+		return nil, err
+	}
+
 	inst := &store.StrategyInstance{
 		UserID:            req.UserID,
 		TemplateID:        req.TemplateID,
+		ActiveGeneID:      activeGeneID,
 		Name:              strings.TrimSpace(req.Name),
 		Symbol:            strings.TrimSpace(req.Symbol),
 		Status:            store.InstanceStatusStopped,
@@ -284,7 +299,7 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 		return fmt.Errorf("load runtime state: %w", err)
 	}
 
-	params, err := m.loadChampionParams(ctx, inst.Template.StrategyID)
+	params, err := m.loadInstanceParams(ctx, inst)
 	if err != nil {
 		return err
 	}
@@ -435,6 +450,61 @@ func (m *Manager) retryPendingExecutions(ctx context.Context, inst store.Strateg
 		}
 	}
 	return nil
+}
+
+func (m *Manager) resolveInitialActiveGeneID(ctx context.Context, strategyID string, requested *uint) (*uint, error) {
+	if requested != nil {
+		var gene store.GeneRecord
+		err := m.db.WithContext(ctx).
+			Where("id = ? AND strategy_id = ?", *requested, strategyID).
+			First(&gene).Error
+		if err != nil {
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				return nil, errors.New("active gene not found")
+			}
+			return nil, fmt.Errorf("load active gene: %w", err)
+		}
+		id := gene.ID
+		return &id, nil
+	}
+
+	var champion store.GeneRecord
+	err := m.db.WithContext(ctx).
+		Where("strategy_id = ? AND role = ?", strategyID, store.GeneRoleChampion).
+		Order("activated_at DESC, id DESC").
+		First(&champion).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("load current champion gene: %w", err)
+	}
+	id := champion.ID
+	return &id, nil
+}
+
+func (m *Manager) loadInstanceParams(ctx context.Context, inst store.StrategyInstance) (sigbalance.Params, error) {
+	if inst.ActiveGeneID == nil {
+		return m.loadChampionParams(ctx, inst.Template.StrategyID)
+	}
+	if inst.Template.StrategyID != sigbalance.StrategyID {
+		return sigbalance.Params{}, ErrUnsupportedStrategy
+	}
+
+	var gene store.GeneRecord
+	if err := m.db.WithContext(ctx).
+		Where("id = ? AND strategy_id = ?", *inst.ActiveGeneID, inst.Template.StrategyID).
+		First(&gene).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return sigbalance.Params{}, errors.New("bound active gene not found")
+		}
+		return sigbalance.Params{}, fmt.Errorf("load bound active gene: %w", err)
+	}
+	params, err := sigbalance.DecodeParams(gene.ParamPack)
+	if err != nil {
+		return sigbalance.Params{}, fmt.Errorf("decode bound active gene: %w", err)
+	}
+	return params, nil
 }
 
 func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (sigbalance.Params, error) {

@@ -21,3 +21,5 @@ __pycache__/
 .codegraph/*.db*
 data/hkipo/source_pdfs/
 data/hkipo/source_text/
+data/local/
+logs/

@@ -23,6 +23,9 @@ const (
 	bitgetProdBaseURL    = "https://api.bitget.com"
 	bitgetSandboxBaseURL = "https://api.bitget.com"
 	defaultLocale        = "en-US"
+
+	bitgetSpotAssetsPath = "/api/v2/spot/account/assets"
+	bitgetUTAAssetsPath  = "/api/v3/account/assets"
 )
 
 type BitgetClient struct {
@@ -59,6 +62,16 @@ type assetResponse struct {
 	Coin      string `json:"coin"`
 	Available string `json:"available"`
 	Frozen    string `json:"frozen"`
+	Locked    string `json:"locked"`
+}
+
+type utaAssetsResponse struct {
+	Assets []utaAssetResponse `json:"assets"`
+}
+
+type utaAssetResponse struct {
+	Coin      string `json:"coin"`
+	Available string `json:"available"`
 	Locked    string `json:"locked"`
 }
 
@@ -126,11 +139,22 @@ func (c *BitgetClient) PlaceOrder(cmd protocol.TradeCommand) (protocol.Execution
 }
 
 func (c *BitgetClient) GetBalances() ([]protocol.Balance, error) {
+	balances, err := c.getClassicSpotBalances()
+	if err == nil {
+		return balances, nil
+	}
+	if !isUnifiedAccountModeError(err) {
+		return nil, err
+	}
+	return c.getUTABalances()
+}
+
+func (c *BitgetClient) getClassicSpotBalances() ([]protocol.Balance, error) {
 	query := url.Values{}
 	query.Set("assetType", "all")
 
 	var assets []assetResponse
-	if err := c.signedRequest(http.MethodGet, "/api/v2/spot/account/assets", query, nil, &assets); err != nil {
+	if err := c.signedRequest(http.MethodGet, bitgetSpotAssetsPath, query, nil, &assets); err != nil {
 		return nil, err
 	}
 
@@ -148,6 +172,36 @@ func (c *BitgetClient) GetBalances() ([]protocol.Balance, error) {
 		})
 	}
 	return balances, nil
+}
+
+func (c *BitgetClient) getUTABalances() ([]protocol.Balance, error) {
+	var resp utaAssetsResponse
+	if err := c.signedRequest(http.MethodGet, bitgetUTAAssetsPath, nil, nil, &resp); err != nil {
+		return nil, err
+	}
+
+	balances := make([]protocol.Balance, 0, len(resp.Assets))
+	for _, asset := range resp.Assets {
+		available, err := strconv.ParseFloat(asset.Available, 64)
+		if err != nil {
+			continue
+		}
+		balances = append(balances, protocol.Balance{
+			Asset:     strings.ToUpper(asset.Coin),
+			Available: available,
+			Frozen:    parseFloat(asset.Locked),
+		})
+	}
+	return balances, nil
+}
+
+func isUnifiedAccountModeError(err error) bool {
+	if err == nil {
+		return false
+	}
+	return strings.Contains(err.Error(), `"code":"40085"`) ||
+		strings.Contains(err.Error(), "Unified Account mode") ||
+		strings.Contains(err.Error(), "Classic Account API is not supported")
 }
 
 func (c *BitgetClient) signedRequest(method, path string, query url.Values, body []byte, dst any) error {

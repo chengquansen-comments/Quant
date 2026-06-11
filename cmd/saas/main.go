@@ -21,6 +21,7 @@ import (
 	saasws "quantsaas/internal/saas/ws"
 	"quantsaas/internal/strategies/hkipo"
 	"quantsaas/internal/strategies/sigbalance"
+	"quantsaas/internal/strategies/trendvol"
 	"quantsaas/internal/strategy"
 
 	"go.uber.org/zap"
@@ -124,6 +125,7 @@ func main() {
 func ensureStrategyTemplate(db *store.DB) error {
 	for _, manifest := range []strategy.Manifest{
 		sigbalance.Manifest,
+		trendvol.Manifest,
 		hkipo.Manifest,
 	} {
 		if err := ensureOneStrategyTemplate(db, manifest); err != nil {

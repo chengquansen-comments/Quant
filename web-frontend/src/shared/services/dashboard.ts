@@ -6,11 +6,21 @@ export type Template = {
   name: string
   version: string
   is_spot: boolean
+  manifest?: StrategyManifest
+}
+
+export type StrategyManifest = {
+  strategy_id?: string
+  name?: string
+  version?: string
+  is_spot?: boolean
+  description?: string
 }
 
 export type Instance = {
   id: number
   template_id: number
+  active_gene_id?: number | null
   name: string
   symbol: string
   status: string
@@ -48,10 +58,19 @@ export type TradeRecord = {
   executed_at_ms: number
 }
 
+export type AccountBalance = {
+  asset: string
+  available: number
+  frozen: number
+  total: number
+  last_synced_at_ms: number
+}
+
 export type DashboardResponse = {
   total_equity: number
   instances: Instance[]
   portfolios: Portfolio[]
+  account_balances: AccountBalance[]
   recent_trades: TradeRecord[]
   agent_connected: boolean
 }

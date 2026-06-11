@@ -428,6 +428,53 @@ func TestStepSnapsApplicationToPublishedLotTier(t *testing.T) {
 	}
 }
 
+func TestStepKeepsFinancedApplicationWithinCashLeverageAndPublishedTier(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+	params.Config.ExecutionMode = ExecutionModeFinancing
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.MaxCashPctPerIPO = 1
+	params.Config.FinancingLeverage = 10
+	params.Config.FixedApplicationFee = 0
+	params.Config.TailRiskPenalty = 0
+	params.Config.LiquidityPenaltyPct = 0
+	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
+	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
+	params.Config.ReturnCoefficients[0] = 0.20
+
+	output := Step(Input{
+		NowMS:            1_700_000_000_000,
+		AvailableCashHKD: 1_000_000,
+		Candidates: []CandidateSnapshot{{
+			StockCode:                  "cap10x",
+			OfferPriceHKD:              10,
+			BoardLotSize:               1000,
+			DaysLocked:                 6,
+			ApplicationLotTiers:        []int{100, 500, 1000, 1500},
+			ApplicationLotTiersSource:  ApplicationLotTiersSourceOfficialAllotment,
+			PublicSubscriptionMultiple: 500,
+			RecentIPOAvgReturn:         0.20,
+			OneLotSuccessRate:          1,
+		}},
+	}, params)
+
+	if len(output.Subscriptions) != 1 {
+		t.Fatalf("expected one subscription decision, got %d", len(output.Subscriptions))
+	}
+	intent := output.Subscriptions[0]
+	if intent.ApplicationAmountHKD > 10_000_000 {
+		t.Fatalf("application amount must not exceed 10x financed notional, got %.2f", intent.ApplicationAmountHKD)
+	}
+	if intent.ApplicationAmountHKD != 10_000_000 {
+		t.Fatalf("expected optimizer to choose the largest legal published tier within cap, got %.2f", intent.ApplicationAmountHKD)
+	}
+	if intent.Metadata["application_lots"] != 1000 {
+		t.Fatalf("expected selected lots to match published tier, got %+v", intent.Metadata)
+	}
+}
+
 func TestHAPremiumConstrainsAListedReturnPrediction(t *testing.T) {
 	params := DefaultParams()
 	params.Config.ModelKind = ModelKindRidgeV1

@@ -62,6 +62,8 @@ type StrategyInstance struct {
 	User              User             `gorm:"foreignKey:UserID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 	TemplateID        uint             `gorm:"not null;index"`
 	Template          StrategyTemplate `gorm:"foreignKey:TemplateID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
+	ActiveGeneID      *uint            `gorm:"index"`
+	ActiveGene        *GeneRecord      `gorm:"foreignKey:ActiveGeneID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:SET NULL;"`
 	Name              string           `gorm:"size:255;not null"`
 	Symbol            string           `gorm:"size:64;not null;index"`
 	Status            string           `gorm:"size:16;not null;default:'STOPPED';index"`
@@ -84,6 +86,16 @@ type PortfolioState struct {
 	TotalEquity           float64          `gorm:"not null;default:0"`
 	LastProcessedBarTime  int64            `gorm:"not null;default:0"`
 	LastBalanceSyncedTime int64            `gorm:"not null;default:0"`
+}
+
+type AccountBalance struct {
+	BaseModel
+	UserID         uint    `gorm:"not null;index;uniqueIndex:ux_account_balance_user_asset"`
+	User           User    `gorm:"foreignKey:UserID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+	Asset          string  `gorm:"size:32;not null;uniqueIndex:ux_account_balance_user_asset"`
+	Available      float64 `gorm:"not null;default:0"`
+	Frozen         float64 `gorm:"not null;default:0"`
+	LastSyncedAtMS int64   `gorm:"not null;default:0;index"`
 }
 
 type RuntimeState struct {
@@ -189,6 +201,7 @@ type HKIPOEvent struct {
 	BaseModel
 	StockCode string `gorm:"size:32;not null;uniqueIndex:ux_hk_ipo_stock_decision"`
 	Name      string `gorm:"size:255"`
+	NameZH    string `gorm:"size:255"`
 	Industry  string `gorm:"size:128;index"`
 	Stage     string `gorm:"size:32;not null;default:'pre_subscription';index"`
 
@@ -254,20 +267,67 @@ type HKIPOEvent struct {
 	ActualCostPct        float64 `gorm:"not null;default:0"`
 }
 
+type HKIPOUnlistedSubscription struct {
+	BaseModel
+	StockCode string `gorm:"size:32;not null;uniqueIndex:ux_hk_ipo_unlisted_stock_decision"`
+	Name      string `gorm:"size:255"`
+	NameZH    string `gorm:"size:255"`
+	Industry  string `gorm:"size:128;index"`
+	Stage     string `gorm:"size:32;not null;default:'pre_subscription';index"`
+	Status    string `gorm:"size:32;not null;default:'pending_listing';index"`
+
+	DecisionMS int64  `gorm:"not null;uniqueIndex:ux_hk_ipo_unlisted_stock_decision;index"`
+	ListingMS  int64  `gorm:"not null;default:0;index"`
+	DataAsOfMS int64  `gorm:"not null;default:0;index"`
+	Source     string `gorm:"size:128"`
+	Sponsors   string `gorm:"type:text"`
+
+	OfferPriceHKD float64 `gorm:"not null;default:0"`
+	BoardLotSize  int     `gorm:"not null;default:0"`
+
+	CandidateJSON   []byte `gorm:"type:jsonb;not null;default:'{}'"`
+	PredictionJSON  []byte `gorm:"type:jsonb;not null;default:'{}'"`
+	ModelBundleJSON []byte `gorm:"type:jsonb;not null;default:'{}'"`
+
+	PredictedAction          string  `gorm:"size:32"`
+	PredictedApplicationHKD  float64 `gorm:"not null;default:0"`
+	PredictedApplicationLots int     `gorm:"not null;default:0"`
+	PredictedExpectedNetHKD  float64 `gorm:"not null;default:0"`
+	PredictedDay1ReturnPct   float64 `gorm:"not null;default:0"`
+	PredictedScore           float64 `gorm:"not null;default:0"`
+
+	ModelPublicSubscriptionMultiple     float64 `gorm:"not null;default:0"`
+	ManualPublicSubscriptionMultiple    float64 `gorm:"not null;default:0"`
+	EffectivePublicSubscriptionMultiple float64 `gorm:"not null;default:0"`
+	PublicSubscriptionMultipleSource    string  `gorm:"size:32"`
+
+	ActualAllocationRate float64 `gorm:"not null;default:0"`
+	ActualExitReturnPct  float64 `gorm:"not null;default:0"`
+	ActualWeek1ReturnPct float64 `gorm:"not null;default:0"`
+	ActualCostPct        float64 `gorm:"not null;default:0"`
+
+	FirstPredictedAt *time.Time
+	LastPredictedAt  *time.Time
+	ListedAt         *time.Time
+	ResultUpdatedAt  *time.Time
+}
+
 func allModels() []any {
 	return []any{
 		&User{},
 		&StrategyTemplate{},
+		&GeneRecord{},
 		&StrategyInstance{},
 		&PortfolioState{},
+		&AccountBalance{},
 		&RuntimeState{},
 		&SpotLot{},
 		&TradeRecord{},
 		&SpotExecution{},
 		&AuditLog{},
-		&GeneRecord{},
 		&EvolutionTask{},
 		&KLine{},
 		&HKIPOEvent{},
+		&HKIPOUnlistedSubscription{},
 	}
 }

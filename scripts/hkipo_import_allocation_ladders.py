@@ -53,6 +53,10 @@ COMPACT_ROW_RE = re.compile(
 )
 PCT_EXPLICIT_RE = re.compile(r"([0-9]+(?:\.\d+)?)\s*%")
 PCT_TRAILING_RE = re.compile(r"([0-9]+(?:\.\d+)?)\s*$")
+ALLOCATION_SECTION_RE = re.compile(
+    r"BASIS OF ALLOCATION|BASIS OF ALLOTMENT|分配基準|分配準則|分配准則",
+    re.IGNORECASE,
+)
 
 
 def main() -> int:
@@ -60,6 +64,8 @@ def main() -> int:
     parser.add_argument("--events", default=DEFAULT_RECENT_EVENTS)
     parser.add_argument("--tsv", default=DEFAULT_TSV)
     parser.add_argument("--pdf-cache-dir", default="/tmp/hkipo_allotment_pdfs")
+    parser.add_argument("--manifest-json", default="", help="local HKEX document manifest; uses local allotment_result PDFs when set")
+    parser.add_argument("--only-missing-codes", action="store_true", help="when using --manifest-json, only import stock codes absent from the TSV")
     parser.add_argument("--codes", default="", help="comma-separated stock codes; empty means recent events")
     parser.add_argument("--since", default="", help="include listing_date >= YYYY-MM-DD")
     parser.add_argument("--limit", type=int, default=50)
@@ -70,40 +76,54 @@ def main() -> int:
 
     events = load_recent_events(Path(args.events))
     existing_rows = read_tsv(Path(args.tsv))
+    manifest_docs = load_manifest_allotment_docs(Path(args.manifest_json)) if args.manifest_json else {}
     existing_full_codes = {
         code
         for code, count in stock_row_counts(existing_rows).items()
         if count >= 8
     }
-    target_codes = choose_target_codes(
-        events=events,
-        existing_full_codes=existing_full_codes,
-        explicit_codes=parse_code_filter(args.codes),
-        since=parse_date(args.since),
-        limit=args.limit,
-        target_total_stocks=args.target_total_stocks,
-    )
+    explicit_codes = parse_code_filter(args.codes)
+    if manifest_docs:
+        target_codes = explicit_codes or sorted(code for code in manifest_docs if code in events)
+        if args.only_missing_codes:
+            target_codes = [code for code in target_codes if code not in existing_full_codes]
+        if args.limit > 0:
+            target_codes = target_codes[:args.limit]
+    else:
+        target_codes = choose_target_codes(
+            events=events,
+            existing_full_codes=existing_full_codes,
+            explicit_codes=explicit_codes,
+            since=parse_date(args.since),
+            limit=args.limit,
+            target_total_stocks=args.target_total_stocks,
+        )
     if not target_codes:
         print("no target codes selected")
         return 0
 
-    stock_ids = load_stock_ids()
+    stock_ids = {} if manifest_docs else load_stock_ids()
     imported: dict[str, list[dict[str, str]]] = {}
     failures: list[str] = []
     cache_dir = Path(args.pdf_cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     for code in target_codes:
         event = events.get(code)
-        stock_id = stock_ids.get(code)
-        if not event or not stock_id:
+        stock_id = stock_ids.get(code, 0)
+        if not event or (not manifest_docs and not stock_id):
             failures.append(f"{code}: missing event or HKEX stockId")
             continue
         try:
-            allotment_url = find_allotment_pdf_url(stock_id)
-            if not allotment_url:
+            manifest_doc = manifest_docs.get(code)
+            allotment_url = (manifest_doc or {}).get("source_url", "")
+            if manifest_doc:
+                pdf_path = Path(manifest_doc.get("local_path", ""))
+            else:
+                allotment_url = find_allotment_pdf_url(stock_id)
+                pdf_path = cache_pdf(allotment_url, cache_dir) if allotment_url else Path()
+            if not allotment_url or not pdf_path.exists() or pdf_path.stat().st_size <= 0:
                 failures.append(f"{code}: allotment PDF not found")
                 continue
-            pdf_path = cache_pdf(allotment_url, cache_dir)
             rows = parse_allotment_pdf(pdf_path, event, allotment_url)
             if len(rows) < 8:
                 failures.append(f"{code}: parsed too few rows ({len(rows)})")
@@ -192,6 +212,27 @@ def load_stock_ids() -> dict[str, int]:
         stock_id = int(numeric(item.get("i")))
         if code and stock_id > 0:
             out[code] = stock_id
+    return out
+
+
+def load_manifest_allotment_docs(path: Path) -> dict[str, dict[str, str]]:
+    if not path.exists():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    rows = payload.get("rows", payload if isinstance(payload, list) else [])
+    out: dict[str, dict[str, str]] = {}
+    for row in rows:
+        code = normalize_code(row.get("stock_code"))
+        if (
+            code
+            and row.get("doc_type") == "allotment_result"
+            and row.get("status") in {"cached", "downloaded"}
+            and row.get("local_path")
+        ):
+            out[code] = {
+                "source_url": row.get("source_url") or "",
+                "local_path": row.get("local_path") or "",
+            }
     return out
 
 
@@ -337,7 +378,7 @@ def extract_allocation_rows(page_texts: list[str]) -> list[dict[str, Any]]:
     pool = ""
     pending = ""
     for text in page_texts:
-        if re.search(r"BASIS OF ALLOCATION|BASIS OF ALLOTMENT|分配基準", text, re.IGNORECASE):
+        if ALLOCATION_SECTION_RE.search(text):
             active = True
         if not active:
             continue
@@ -411,7 +452,7 @@ def parse_allocation_row(pool: str, line: str) -> dict[str, Any] | None:
 
 def extract_compact_allocation_rows(text: str) -> list[dict[str, Any]]:
     normalized = " ".join(text.replace("\u00a0", " ").split())
-    start_match = re.search(r"BASIS OF ALLOCATION|BASIS OF ALLOTMENT|分配基準", normalized, re.IGNORECASE)
+    start_match = ALLOCATION_SECTION_RE.search(normalized)
     section = normalized[start_match.start():] if start_match else normalized
     stop_match = re.search(r"COMPLIANCE WITH|遵守上市規則|PUBLIC FLOAT|公眾持股量", section, re.IGNORECASE)
     if stop_match:
@@ -451,11 +492,12 @@ def pct_match(line: str) -> re.Match[str] | None:
 
 def looks_like_allocation_basis(basis: str) -> bool:
     text = " ".join(basis.replace(",", "").split())
-    if re.search(r"receive|獲發", text, re.IGNORECASE):
+    has_share_count = re.search(r"\d+\s*(?:H\s*)?[Ss]hares|\d+\s*(?:股H股|股股份)", text)
+    if re.search(r"receive|獲發", text, re.IGNORECASE) and has_share_count:
         return True
     if re.fullmatch(r"\d+\s+(?:H\s+)?[Ss]hares", text):
         return True
-    if re.fullmatch(r"\d+\s*股H股", text):
+    if re.fullmatch(r"\d+\s*(?:股H股|股股份)", text):
         return True
     return False
 
@@ -467,7 +509,7 @@ def allocation_rate_from_basis(basis: str, application_shares: int) -> float:
     fixed = re.fullmatch(r"(\d+)\s+(?:H\s+)?[Ss]hares", text)
     if fixed:
         return int(fixed.group(1)) / application_shares
-    zh_fixed = re.fullmatch(r"(\d+)股H股", text)
+    zh_fixed = re.fullmatch(r"(\d+)(?:股H股|股股份)", text)
     if zh_fixed:
         return int(zh_fixed.group(1)) / application_shares
     plus = re.search(
@@ -489,7 +531,7 @@ def allocation_rate_from_basis(basis: str, application_shares: int) -> float:
         shares = int(simple.group(3))
         if valid > 0:
             return winners / valid * shares / application_shares
-    zh_plus = re.search(r"(\d+)股H股.*?(\d+)名申請人中的(\d+)名.*?額外(\d+)股H股", text)
+    zh_plus = re.search(r"(\d+)(?:股H股|股股份).*?(\d+)名申請人中(?:的)?(\d+)名.*?額外(\d+)(?:股H股|股股份)", text)
     if zh_plus:
         base_shares = int(zh_plus.group(1))
         valid = int(zh_plus.group(2))
@@ -497,7 +539,7 @@ def allocation_rate_from_basis(basis: str, application_shares: int) -> float:
         extra = int(zh_plus.group(4))
         if valid > 0:
             return (base_shares + winners / valid * extra) / application_shares
-    zh_simple = re.search(r"(\d+)名申請人中的(\d+)名獲發(\d+)股H股", text)
+    zh_simple = re.search(r"(\d+)名(?:申請人)?中(?:的)?(\d+)名獲發(\d+)(?:股H股|股股份)", text)
     if zh_simple:
         valid = int(zh_simple.group(1))
         winners = int(zh_simple.group(2))

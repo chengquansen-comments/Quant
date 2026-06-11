@@ -28,37 +28,37 @@ export function LoginPage() {
       login(response.token, response.user)
       navigate(redirectTo, { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed')
+      setError(err instanceof Error ? err.message : '登录失败')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <Card className="w-full max-w-[400px] border-white/10 bg-slate-900/60 p-8">
+    <Card className="w-full max-w-[400px] border-white/10 bg-slate-950/70 p-8">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 inline-flex rounded-2xl border border-[#ff8c6b]/20 bg-[#ff8c6b]/10 p-3 text-[#ff8c6b]">
+        <div className="mx-auto mb-4 inline-flex rounded-lg border border-[var(--qs-accent)]/20 bg-[var(--qs-accent)]/10 p-3 text-[var(--qs-accent)]">
           <Activity className="h-7 w-7" />
         </div>
-        <h1 className="text-3xl font-semibold text-slate-200">QuantSaaS</h1>
+        <h1 className="text-3xl font-semibold text-slate-100">QuantSaaS</h1>
         <p className="mt-2 text-sm text-slate-400">{t('common.tagline')}</p>
       </div>
       <form className="space-y-4" onSubmit={onSubmit}>
-        <Field label="Email" type="email" value={email} onChange={setEmail} disabled={loading} />
-        <Field label="Password" type="password" value={password} onChange={setPassword} disabled={loading} />
+        <Field label="邮箱" type="email" value={email} onChange={setEmail} disabled={loading} />
+        <Field label="密码" type="password" value={password} onChange={setPassword} disabled={loading} />
         <button
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2dd4bf] px-4 py-3 text-sm font-semibold tracking-[0.22em] text-slate-950 uppercase transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70"
+          className="qs-primary inline-flex w-full items-center justify-center gap-2 px-4 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
           disabled={loading}
           type="submit"
         >
           {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
-          Sign In
+          登录
         </button>
-        {error ? <p className="text-sm text-rose-400">{error}</p> : null}
+        {error ? <p className="text-sm text-rose-300">{error}</p> : null}
       </form>
       <p className="mt-6 text-center text-sm text-slate-400">
         没有账号？
-        <Link className="ml-2 text-[#2dd4bf]" to="/register">
+        <Link className="ml-2 text-[var(--qs-accent)]" to="/register">
           注册
         </Link>
       </p>
@@ -81,9 +81,9 @@ function Field({
 }) {
   return (
     <label className="block space-y-2">
-      <span className="text-xs tracking-[0.22em] text-slate-500 uppercase">{label}</span>
+      <span className="text-xs font-medium text-slate-500">{label}</span>
       <input
-        className="w-full rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition focus:border-[#2dd4bf]"
+        className="h-11 w-full rounded-md border border-white/10 bg-slate-950/80 px-3 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[var(--qs-accent)]/50"
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         type={type}

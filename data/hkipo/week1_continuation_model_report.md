@@ -3,7 +3,8 @@
 ## Executive Summary
 
 - mode: walk_forward
-- evaluated_count: 147
+- data_window: `listing_date >= 2025-04-01`
+- evaluated_count: 161
 - leakage_guard_pass: true
 - promotion_candidate: true
 - promotion_reason: high_precision_continuation_guard_pass
@@ -42,42 +43,42 @@
 
 | model | precision | recall | f1 | accuracy | delta_mae | week1_mae | top_decile_capture | day1_peak_avoidance |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| always_day1_peak_baseline | 0.0000 | 0.0000 | 0.0000 | 0.5102 | 0.2120 | 0.6256 | 0.0000 | 1.0000 |
-| week1_market_prior | 0.0000 | 0.0000 | 0.0000 | 0.5034 | 0.2202 | 0.6173 | 0.0000 | 0.9867 |
-| week1_continuation_model_v0 | 0.7500 | 0.3333 | 0.4615 | 0.6190 | 0.2259 | 0.6058 | 0.3333 | 0.8933 |
+| always_day1_peak_baseline | 0.0000 | 0.0000 | 0.0000 | 0.5217 | 0.2307 | 0.6358 | 0.0000 | 1.0000 |
+| week1_market_prior | 0.0000 | 0.0000 | 0.0000 | 0.5155 | 0.2380 | 0.6297 | 0.0000 | 0.9881 |
+| week1_continuation_model_v0 | 0.7647 | 0.3377 | 0.4685 | 0.6335 | 0.2415 | 0.6164 | 0.3529 | 0.9048 |
 
 ## Model Diagnostics
 
-- active_count: 126
+- active_count: 140
 - fallback_count: 21
-- avg_peer_count: 72.35
-- avg_shrink: 0.7039
+- avg_peer_count: 79.36
+- avg_shrink: 0.7295
 - fallback_reasons: map[insufficient_peers:21]
 
 ## Top Bucket Coverage
 
 | bucket | count |
 |---|---:|
-| hot:extreme:unknown:modest_positive_day1:medium:unknown | 27 |
-| hot:high:unknown:modest_positive_day1:medium:unknown | 19 |
-| hot:low:unknown:flat_day1:medium:unknown | 14 |
-| hot:mid:unknown:modest_positive_day1:large:unknown | 14 |
+| hot:extreme:unknown:modest_positive_day1:medium:unknown | 31 |
+| hot:high:unknown:modest_positive_day1:medium:unknown | 20 |
+| hot:low:unknown:flat_day1:medium:unknown | 17 |
+| hot:mid:unknown:modest_positive_day1:large:unknown | 15 |
 | hot:high:unknown:modest_positive_day1:large:unknown | 9 |
+| hot:mid:unknown:modest_positive_day1:medium:unknown | 8 |
 | hot:low:unknown:flat_day1:large:unknown | 7 |
-| hot:mid:unknown:modest_positive_day1:medium:unknown | 7 |
-| neutral:low:unknown:flat_day1:medium:unknown | 5 |
+| cold:low:unknown:flat_day1:medium:unknown | 5 |
+| hot:mid:unknown:flat_day1:medium:unknown | 4 |
 | neutral:extreme:unknown:modest_positive_day1:medium:unknown | 4 |
+| cold:mid:unknown:flat_day1:medium:unknown | 3 |
 | hot:extreme:unknown:modest_positive_day1:small:unknown | 3 |
 | hot:high:unknown:flat_day1:medium:unknown | 3 |
 | hot:low:unknown:modest_positive_day1:large:unknown | 3 |
-| hot:mid:unknown:flat_day1:medium:unknown | 3 |
-| neutral:mid:unknown:flat_day1:medium:unknown | 3 |
-| neutral:mid:unknown:flat_day1:small:unknown | 3 |
+| hot:unknown:unknown:modest_positive_day1:medium:unknown | 3 |
 | cold:low:unknown:flat_day1:large:unknown | 2 |
-| cold:low:unknown:flat_day1:medium:unknown | 2 |
 | hot:extreme:unknown:flat_day1:small:unknown | 2 |
-| neutral:mid:unknown:flat_day1:large:unknown | 2 |
-| cold:high:unknown:flat_day1:medium:unknown | 1 |
+| hot:mid:unknown:flat_day1:large:unknown | 2 |
+| hot:mid:unknown:flat_day1:small:unknown | 2 |
+| neutral:low:unknown:flat_day1:medium:unknown | 2 |
 
 ## Leakage Guard
 

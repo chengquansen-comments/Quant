@@ -24,6 +24,7 @@ export function DashboardPage() {
 
   const instances = dashboardQuery.data?.instances ?? []
   const portfolios = dashboardQuery.data?.portfolios ?? []
+  const accountBalances = dashboardQuery.data?.account_balances ?? []
 
   useEffect(() => {
     if (!selectedInstanceID && instances.length > 0) {
@@ -86,7 +87,7 @@ export function DashboardPage() {
             return (
               <button
                 key={instance.id}
-                className={`w-full rounded-3xl border p-4 text-left transition ${isActive ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02] hover:border-white/12'}`}
+                className={`w-full rounded-lg border p-4 text-left transition ${isActive ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02] hover:border-white/12'}`}
                 onClick={() => setSearchParams({ instance: String(instance.id), range })}
                 type="button"
               >
@@ -145,6 +146,46 @@ export function DashboardPage() {
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <Metric label="封存资产" value={`${formatAsset(selectedPortfolio?.cold_sealed_btc ?? 0)} BTC`} />
             <Metric label="最后决策时间" value={formatDateTime(selectedPortfolio?.last_processed_bar_time)} />
+          </div>
+        </Card>
+
+        <Card className="p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-100">账户持仓</h3>
+              <div className="mt-1 text-sm text-slate-500">全部 Agent 同步资产</div>
+            </div>
+            <div className="rounded-lg border border-white/8 px-3 py-2 text-xs text-slate-400">
+              {dashboardQuery.data?.agent_connected ? 'Agent 在线' : 'Agent 离线'}
+            </div>
+          </div>
+          <div className="mt-5 overflow-x-auto">
+            {accountBalances.length > 0 ? (
+              <table className="w-full min-w-[620px] text-left text-sm">
+                <thead className="border-b border-white/8 text-xs uppercase tracking-[0.18em] text-slate-500">
+                  <tr>
+                    <th className="py-3 pr-4 font-medium">资产</th>
+                    <th className="py-3 pr-4 font-medium">可用</th>
+                    <th className="py-3 pr-4 font-medium">冻结</th>
+                    <th className="py-3 pr-4 font-medium">合计</th>
+                    <th className="py-3 font-medium">同步时间</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/6">
+                  {accountBalances.map((balance) => (
+                    <tr key={balance.asset} className="text-slate-300">
+                      <td className="py-4 pr-4 font-semibold text-slate-100">{balance.asset}</td>
+                      <td className="py-4 pr-4 font-mono">{formatAsset(balance.available)}</td>
+                      <td className="py-4 pr-4 font-mono">{formatAsset(balance.frozen)}</td>
+                      <td className="py-4 pr-4 font-mono text-slate-100">{formatAsset(balance.total)}</td>
+                      <td className="py-4 text-slate-500">{formatDateTime(balance.last_synced_at_ms)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="rounded-lg border border-white/6 bg-white/[0.02] px-4 py-5 text-sm text-slate-500">暂无同步持仓</div>
+            )}
           </div>
         </Card>
 

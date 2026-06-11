@@ -5,7 +5,7 @@
 - 数据集：`data/hkipo/return_model_training_dataset.csv`
 - 输入事件：`data/hkipo_recent_events.json`
 - 获配辅助数据：`data/hkipo/allocation_ladder_results.tsv`
-- 样本数：167
+- 样本数：163
 - 评估模式：`walk_forward`
 
 ## 目标
@@ -24,7 +24,7 @@ CSV 同时包含三类字段：样本/标签字段、live 可见原始候选字�
 
 - 评估报告选定生产模型：`market_regime_prior_v2_production`
 - 生产模型 kind：`market_regime_alpha_production`
-- 启用模块：`market_regime_prior_v2_production, break_tail_alpha`
+- 启用模块：`market_regime_prior_v2_production`
 - fallback chain：`market_regime_alpha_production -> market_regime_prior_v2 -> ridge_v1_affine_calibrated -> heuristic_rule_baseline`
 - 泄漏检查通过：`true`
 
@@ -42,7 +42,7 @@ CSV 同时包含三类字段：样本/标签字段、live 可见原始候选字�
 - `expected_net_profit_error_hkd`：预期净收益误差。
 - `same_batch_best_pick_rate` / `pairwise_accuracy`：同批最佳票与两两排序质量。
 
-当前 `walk_forward` 评估摘要：样本数 167，生产参考 Top-K 命中率 0.6000，EV 排序相关 0.3514，破发回避率 0.2647。
+当前 `walk_forward` 评估摘要：样本数 163，生产参考 Top-K 命中率 0.6000，EV 排序相关 0.2886，破发回避率 0.2353。
 
 ## 字段字典
 
@@ -212,3 +212,9 @@ CSV 同时包含三类字段：样本/标签字段、live 可见原始候选字�
 | `feature_top_head_to_offer_size_pct` | 顶头槌金额占发行规模比例缩放特征。 |
 | `feature_cornerstone_x_public_final_pct` | 基石占比与最终公开发售比例交互项。 |
 | `feature_old_share_x_public_final_pct` | 旧股占比与最终公开发售比例交互项。 |
+| `feature_float_pressure` | 最终公开发售盘对市值的供给压力。 |
+| `feature_scarcity_adjusted_float` | 以公开认购热度调整后的供给压力。 |
+| `feature_old_share_pressure` | 旧股出售占比与发行/市值比例的供给压力交互项。 |
+| `feature_quality_x_demand` | 质量分与公开认购热度的交互项。 |
+| `feature_a_share_listed` | ridge_v1 工程特征。 |
+| `feature_h_a_premium_pct` | ridge_v1 工程特征。 |

@@ -27,7 +27,7 @@ func (h *StrategyHandler) List(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load strategy templates: %v", err)})
 		return
 	}
-	c.JSON(http.StatusOK, templates)
+	c.JSON(http.StatusOK, templateViews(templates))
 }
 
 func (h *StrategyHandler) Get(c *gin.Context) {
@@ -41,5 +41,5 @@ func (h *StrategyHandler) Get(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load strategy template: %v", err)})
 		return
 	}
-	c.JSON(http.StatusOK, template)
+	c.JSON(http.StatusOK, templateToView(template))
 }

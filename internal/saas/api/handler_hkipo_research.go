@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"quantsaas/internal/adapters/backtest"
@@ -27,15 +28,26 @@ type HKIPOResearchHandler struct {
 }
 
 const (
-	hkipoRetiredModelCutoffID uint = 16
+	hkipoRetiredModelCutoffID         uint  = 16
+	hkipoResearchDefaultListingFromMS int64 = 1743465600000 // 2025-04-01 UTC
 
 	hkipoModelTypeAllocation   = "allocation"
 	hkipoModelTypeSubscription = "subscription"
 	hkipoModelTypeReturn       = "return"
 	hkipoModelTypeDecision     = "decision"
+
+	hkipoUnlistedStatusPendingListing = "pending_listing"
+	hkipoUnlistedStatusListed         = "listed"
+	hkipoUnlistedStatusResulted       = "resulted"
+
+	hkipoPublicMultipleSourceActual   = "actual"
+	hkipoPublicMultipleSourceForecast = "model_forecast"
+	hkipoPublicMultipleSourceManual   = "manual"
 )
 
 var hkipoModelTypes = []string{hkipoModelTypeAllocation, hkipoModelTypeSubscription, hkipoModelTypeReturn, hkipoModelTypeDecision}
+
+var hkipoModelComponentsEnsureMu sync.Mutex
 
 type hkipoEventPayload struct {
 	DecisionMS           int64                   `json:"decision_ms"`
@@ -54,6 +66,56 @@ type upsertHKIPOEventsRequest struct {
 	Events []hkipoEventPayload `json:"events"`
 }
 
+type hkipoUnlistedSubscriptionView struct {
+	ID                                  uint                    `json:"id"`
+	StockCode                           string                  `json:"stock_code"`
+	Name                                string                  `json:"name,omitempty"`
+	NameZH                              string                  `json:"name_zh,omitempty"`
+	Industry                            string                  `json:"industry,omitempty"`
+	Stage                               string                  `json:"stage"`
+	Status                              string                  `json:"status"`
+	DecisionMS                          int64                   `json:"decision_ms"`
+	ListingMS                           int64                   `json:"listing_ms,omitempty"`
+	DataAsOfMS                          int64                   `json:"data_as_of_ms,omitempty"`
+	Source                              string                  `json:"source,omitempty"`
+	Sponsors                            string                  `json:"sponsors,omitempty"`
+	OfferPriceHKD                       float64                 `json:"offer_price_hkd"`
+	BoardLotSize                        int                     `json:"board_lot_size"`
+	Candidate                           hkipo.CandidateSnapshot `json:"candidate"`
+	Prediction                          hkipoPredictionView     `json:"prediction"`
+	ModelBundle                         hkipoModelBundleView    `json:"model_bundle"`
+	PredictedAction                     string                  `json:"predicted_action,omitempty"`
+	PredictedApplicationHKD             float64                 `json:"predicted_application_hkd,omitempty"`
+	PredictedApplicationLots            int                     `json:"predicted_application_lots,omitempty"`
+	PredictedExpectedNetHKD             float64                 `json:"predicted_expected_net_hkd,omitempty"`
+	PredictedDay1ReturnPct              float64                 `json:"predicted_day1_return_pct,omitempty"`
+	PredictedScore                      float64                 `json:"predicted_score,omitempty"`
+	ModelPublicSubscriptionMultiple     float64                 `json:"model_public_subscription_multiple,omitempty"`
+	ManualPublicSubscriptionMultiple    float64                 `json:"manual_public_subscription_multiple,omitempty"`
+	EffectivePublicSubscriptionMultiple float64                 `json:"effective_public_subscription_multiple,omitempty"`
+	PublicSubscriptionMultipleSource    string                  `json:"public_subscription_multiple_source,omitempty"`
+	ActualAllocationRate                float64                 `json:"actual_allocation_rate,omitempty"`
+	ActualExitReturnPct                 float64                 `json:"actual_exit_return_pct,omitempty"`
+	ActualWeek1ReturnPct                float64                 `json:"actual_week1_return_pct,omitempty"`
+	ActualCostPct                       float64                 `json:"actual_cost_pct,omitempty"`
+	CreatedAt                           time.Time               `json:"created_at"`
+	UpdatedAt                           time.Time               `json:"updated_at"`
+	FirstPredictedAt                    *time.Time              `json:"first_predicted_at,omitempty"`
+	LastPredictedAt                     *time.Time              `json:"last_predicted_at,omitempty"`
+	ListedAt                            *time.Time              `json:"listed_at,omitempty"`
+	ResultUpdatedAt                     *time.Time              `json:"result_updated_at,omitempty"`
+}
+
+type updateHKIPOUnlistedPublicMultiplesRequest struct {
+	Updates []hkipoUnlistedPublicMultipleUpdate `json:"updates"`
+}
+
+type hkipoUnlistedPublicMultipleUpdate struct {
+	StockCode                        string  `json:"stock_code"`
+	DecisionMS                       int64   `json:"decision_ms"`
+	ManualPublicSubscriptionMultiple float64 `json:"manual_public_subscription_multiple"`
+}
+
 type hkipoBacktestRequest struct {
 	StartingCashHKD     float64         `json:"starting_cash_hkd"`
 	FromMS              int64           `json:"from_ms,omitempty"`
@@ -65,6 +127,34 @@ type hkipoBacktestRequest struct {
 	DecisionModelID     string          `json:"decision_model_id,omitempty"`
 	FinancingLeverage   float64         `json:"financing_leverage,omitempty"`
 	ParamPack           json.RawMessage `json:"param_pack,omitempty"`
+}
+
+type hkipoBacktestResponse struct {
+	backtest.HKIPOMetrics
+	Model    hkipoBacktestRunView   `json:"model"`
+	Baseline hkipoBacktestRunView   `json:"baseline"`
+	Delta    hkipoBacktestDeltaView `json:"delta"`
+}
+
+type hkipoBacktestRunView struct {
+	ID        string                `json:"id"`
+	DisplayID string                `json:"display_id,omitempty"`
+	Name      string                `json:"name"`
+	Metrics   backtest.HKIPOMetrics `json:"metrics"`
+}
+
+type hkipoBacktestDeltaView struct {
+	NetProfitHKD         float64 `json:"net_profit_hkd"`
+	ROI                  float64 `json:"roi"`
+	SubscribeCount       int     `json:"subscribe_count"`
+	WinCount             int     `json:"win_count"`
+	LossCount            int     `json:"loss_count"`
+	Day1UpCount          int     `json:"day1_up_count"`
+	Day1UpRate           float64 `json:"day1_up_rate"`
+	AverageDay1ReturnPct float64 `json:"average_day1_return_pct"`
+	TotalApplicationHKD  float64 `json:"total_application_hkd"`
+	TotalAllocatedHKD    float64 `json:"total_allocated_hkd"`
+	TotalCostHKD         float64 `json:"total_cost_hkd"`
 }
 
 type hkipoCalibrateRequest struct {
@@ -98,6 +188,7 @@ type hkipoPredictionView struct {
 	ListingMS                                 int64   `json:"listing_ms,omitempty"`
 	StockCode                                 string  `json:"stock_code"`
 	Name                                      string  `json:"name,omitempty"`
+	NameZH                                    string  `json:"name_zh,omitempty"`
 	Industry                                  string  `json:"industry,omitempty"`
 	Sponsors                                  string  `json:"sponsors,omitempty"`
 	OfferPriceHKD                             float64 `json:"offer_price_hkd"`
@@ -136,6 +227,10 @@ type hkipoPredictionView struct {
 	ForecastPublicSubscriptionMultiple        float64 `json:"forecast_public_subscription_multiple,omitempty"`
 	ForecastInternationalSubscriptionMultiple float64 `json:"forecast_international_subscription_multiple,omitempty"`
 	ForecastOneLotSuccessRate                 float64 `json:"forecast_one_lot_success_rate,omitempty"`
+	ModelPublicSubscriptionMultiple           float64 `json:"model_public_subscription_multiple,omitempty"`
+	ManualPublicSubscriptionMultiple          float64 `json:"manual_public_subscription_multiple,omitempty"`
+	EffectivePublicSubscriptionMultiple       float64 `json:"effective_public_subscription_multiple,omitempty"`
+	PublicSubscriptionMultipleSource          string  `json:"public_subscription_multiple_source,omitempty"`
 	RecentIPOAvgReturn                        float64 `json:"recent_ipo_avg_return,omitempty"`
 	RecentIPOWinRate                          float64 `json:"recent_ipo_win_rate,omitempty"`
 	RecentIPOBreakRate                        float64 `json:"recent_ipo_break_rate,omitempty"`
@@ -152,6 +247,8 @@ type hkipoPredictionView struct {
 	ApplicationLots                           int     `json:"application_lots,omitempty"`
 	HasLotTiers                               bool    `json:"has_lot_tiers"`
 	ApplicationTierCount                      int     `json:"application_tier_count,omitempty"`
+	ApplicationLotTiers                       []int   `json:"application_lot_tiers,omitempty"`
+	ApplicationLotTiersSource                 string  `json:"application_lot_tiers_source,omitempty"`
 	AllocationRate                            float64 `json:"allocation_rate"`
 	ExpectedCashROI                           float64 `json:"expected_cash_roi"`
 	ExpectedNetHKD                            float64 `json:"expected_net_hkd"`
@@ -246,6 +343,7 @@ type hkipoLiveCandidateView struct {
 	ListingMS                                 int64   `json:"listing_ms,omitempty"`
 	StockCode                                 string  `json:"stock_code"`
 	Name                                      string  `json:"name,omitempty"`
+	NameZH                                    string  `json:"name_zh,omitempty"`
 	Industry                                  string  `json:"industry,omitempty"`
 	Sponsors                                  string  `json:"sponsors,omitempty"`
 	OfferPriceHKD                             float64 `json:"offer_price_hkd"`
@@ -284,6 +382,10 @@ type hkipoLiveCandidateView struct {
 	ForecastPublicSubscriptionMultiple        float64 `json:"forecast_public_subscription_multiple,omitempty"`
 	ForecastInternationalSubscriptionMultiple float64 `json:"forecast_international_subscription_multiple,omitempty"`
 	ForecastOneLotSuccessRate                 float64 `json:"forecast_one_lot_success_rate,omitempty"`
+	ModelPublicSubscriptionMultiple           float64 `json:"model_public_subscription_multiple,omitempty"`
+	ManualPublicSubscriptionMultiple          float64 `json:"manual_public_subscription_multiple,omitempty"`
+	EffectivePublicSubscriptionMultiple       float64 `json:"effective_public_subscription_multiple,omitempty"`
+	PublicSubscriptionMultipleSource          string  `json:"public_subscription_multiple_source,omitempty"`
 	RecentIPOAvgReturn                        float64 `json:"recent_ipo_avg_return,omitempty"`
 	RecentIPOWinRate                          float64 `json:"recent_ipo_win_rate,omitempty"`
 	RecentIPOBreakRate                        float64 `json:"recent_ipo_break_rate,omitempty"`
@@ -347,6 +449,7 @@ type hkipoLivePlanSummaryView struct {
 type hkipoLivePlanLegView struct {
 	StockCode                         string                          `json:"stock_code"`
 	Name                              string                          `json:"name,omitempty"`
+	NameZH                            string                          `json:"name_zh,omitempty"`
 	Action                            string                          `json:"action"`
 	Reason                            string                          `json:"reason,omitempty"`
 	ExecutionMode                     string                          `json:"execution_mode,omitempty"`
@@ -537,7 +640,17 @@ func (h *HKIPOResearchHandler) UpsertEvents(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{"upserted": len(rows)})
+	ledgerCount, ledgerErr := h.syncUnlistedSubscriptions(c, rows)
+	if ledgerErr != nil {
+		c.JSON(http.StatusCreated, gin.H{
+			"upserted":              len(rows),
+			"unlisted_synced":       ledgerCount,
+			"unlisted_sync_warning": ledgerErr.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{"upserted": len(rows), "unlisted_synced": ledgerCount})
 }
 
 func (h *HKIPOResearchHandler) ListEvents(c *gin.Context) {
@@ -546,12 +659,223 @@ func (h *HKIPOResearchHandler) ListEvents(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-
 	items := make([]hkipoEventPayload, 0, len(rows))
 	for _, row := range rows {
 		items = append(items, rowToPayload(row))
 	}
 	c.JSON(http.StatusOK, gin.H{"events": items})
+}
+
+func (h *HKIPOResearchHandler) ListUnlistedSubscriptions(c *gin.Context) {
+	limit := intQuery(c, "limit", 200, 1, 1000)
+	query := h.db.WithContext(c.Request.Context()).Model(&store.HKIPOUnlistedSubscription{})
+	if status := strings.TrimSpace(c.Query("status")); status != "" {
+		query = query.Where("status = ?", status)
+	}
+	if stockCode := strings.TrimSpace(c.Query("stock_code")); stockCode != "" {
+		query = query.Where("stock_code = ?", stockCode)
+	}
+
+	var rows []store.HKIPOUnlistedSubscription
+	if err := query.Order("decision_ms DESC, listing_ms ASC, stock_code ASC").Limit(limit).Find(&rows).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load hk ipo unlisted subscriptions: %v", err)})
+		return
+	}
+	items := make([]hkipoUnlistedSubscriptionView, 0, len(rows))
+	for _, row := range rows {
+		items = append(items, rowToUnlistedSubscriptionView(row))
+	}
+	c.JSON(http.StatusOK, gin.H{"records": items})
+}
+
+func (h *HKIPOResearchHandler) UpdateUnlistedPublicSubscriptionMultiples(c *gin.Context) {
+	var req updateHKIPOUnlistedPublicMultiplesRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("invalid request body: %v", err)})
+		return
+	}
+	if len(req.Updates) == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "updates is required"})
+		return
+	}
+
+	updated := make([]hkipoUnlistedSubscriptionView, 0, len(req.Updates))
+	err := h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
+		for _, item := range req.Updates {
+			stockCode := strings.TrimSpace(item.StockCode)
+			if stockCode == "" || item.DecisionMS <= 0 {
+				return fmt.Errorf("stock_code and decision_ms are required")
+			}
+			if item.ManualPublicSubscriptionMultiple < 0 {
+				return fmt.Errorf("manual_public_subscription_multiple must be greater than or equal to 0")
+			}
+
+			var record store.HKIPOUnlistedSubscription
+			if err := tx.Where("stock_code = ? AND decision_ms = ?", stockCode, item.DecisionMS).First(&record).Error; err != nil {
+				if errors.Is(err, gorm.ErrRecordNotFound) {
+					return fmt.Errorf("unlisted subscription not found: %s", stockCode)
+				}
+				return fmt.Errorf("load unlisted subscription %s: %w", stockCode, err)
+			}
+			record.ManualPublicSubscriptionMultiple = item.ManualPublicSubscriptionMultiple
+			applyUnlistedPublicMultipleSource(&record)
+			if err := tx.Save(&record).Error; err != nil {
+				return fmt.Errorf("save unlisted subscription %s: %w", stockCode, err)
+			}
+			updated = append(updated, rowToUnlistedSubscriptionView(record))
+		}
+		return nil
+	})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"records": updated})
+}
+
+func (h *HKIPOResearchHandler) syncUnlistedSubscriptions(c *gin.Context, rows []store.HKIPOEvent) (int, error) {
+	if len(rows) == 0 {
+		return 0, nil
+	}
+	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{})
+	if err != nil {
+		return 0, fmt.Errorf("resolve model bundle for unlisted ledger: %w", err)
+	}
+	params := bundle.Params
+	params.Config.FinancingLeverage = 10
+	params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+	params.Config.DisableLadderEvaluations = true
+	params = applyHKIPOResearchCashCap(params, 1_000_000)
+
+	ladderResults, _, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
+	if err != nil {
+		return 0, fmt.Errorf("load allocation ladder results for unlisted ledger: %w", err)
+	}
+	predictions := h.buildHKIPOPredictionViews(rows, params, buildActualAllocationRatesByStockLots(ladderResults))
+	predictionByKey := make(map[string]hkipoPredictionView, len(predictions))
+	for _, prediction := range predictions {
+		predictionByKey[hkipoEventKey(prediction.DecisionMS, prediction.StockCode)] = prediction
+	}
+
+	now := time.Now().UTC()
+	nowMS := now.UnixMilli()
+	bundleView := bundle.view()
+	synced := 0
+	for _, row := range rows {
+		key := hkipoEventKey(row.DecisionMS, row.StockCode)
+		var existing store.HKIPOUnlistedSubscription
+		err := h.db.WithContext(c.Request.Context()).
+			Where("stock_code = ? AND decision_ms = ?", row.StockCode, row.DecisionMS).
+			First(&existing).Error
+		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+			return synced, fmt.Errorf("load unlisted ledger %s: %w", key, err)
+		}
+		hasExisting := err == nil
+		if !hasExisting && row.Stage != hkipo.StagePreSubscription && (row.ListingMS == 0 || row.ListingMS <= nowMS) {
+			continue
+		}
+
+		candidateJSON, err := json.Marshal(rowToCandidate(row))
+		if err != nil {
+			return synced, fmt.Errorf("encode unlisted candidate %s: %w", key, err)
+		}
+		bundleJSON, err := json.Marshal(bundleView)
+		if err != nil {
+			return synced, fmt.Errorf("encode unlisted model bundle %s: %w", key, err)
+		}
+
+		prediction := predictionByKey[key]
+		predictionJSON := existing.PredictionJSON
+		if len(predictionJSON) == 0 || string(predictionJSON) == "{}" || row.Stage == hkipo.StagePreSubscription {
+			predictionJSON, err = json.Marshal(prediction)
+			if err != nil {
+				return synced, fmt.Errorf("encode unlisted prediction %s: %w", key, err)
+			}
+		}
+
+		status := hkipoUnlistedStatus(row, nowMS)
+		record := existing
+		if !hasExisting {
+			record = store.HKIPOUnlistedSubscription{
+				StockCode:        row.StockCode,
+				DecisionMS:       row.DecisionMS,
+				FirstPredictedAt: &now,
+			}
+		}
+		record.Name = row.Name
+		record.NameZH = row.NameZH
+		record.Industry = row.Industry
+		record.Stage = row.Stage
+		record.Status = status
+		record.ListingMS = row.ListingMS
+		record.DataAsOfMS = row.DataAsOfMS
+		record.Source = row.Source
+		record.Sponsors = row.Sponsors
+		record.OfferPriceHKD = row.OfferPriceHKD
+		record.BoardLotSize = row.BoardLotSize
+		record.CandidateJSON = candidateJSON
+		record.PredictionJSON = predictionJSON
+		record.ModelBundleJSON = bundleJSON
+		if !hasExisting || row.Stage == hkipo.StagePreSubscription {
+			record.PredictedAction = prediction.Action
+			record.PredictedApplicationHKD = prediction.ApplicationAmountHKD
+			record.PredictedApplicationLots = prediction.ApplicationLots
+			record.PredictedExpectedNetHKD = prediction.ExpectedNetHKD
+			record.PredictedDay1ReturnPct = prediction.ExpectedDay1ReturnPct
+			record.PredictedScore = prediction.Score
+			record.LastPredictedAt = &now
+		}
+		if row.Stage == hkipo.StagePreSubscription || record.ModelPublicSubscriptionMultiple <= 0 {
+			record.ModelPublicSubscriptionMultiple = prediction.ForecastPublicSubscriptionMultiple
+		}
+		applyUnlistedPublicMultipleSource(&record)
+		record.ActualAllocationRate = row.ActualAllocationRate
+		record.ActualExitReturnPct = row.ActualExitReturnPct
+		record.ActualWeek1ReturnPct = row.ActualWeek1ReturnPct
+		record.ActualCostPct = row.ActualCostPct
+		if row.ListingMS > 0 && row.ListingMS <= nowMS {
+			listedAt := time.UnixMilli(row.ListingMS).UTC()
+			record.ListedAt = &listedAt
+		}
+		if hkipoEventHasActualResult(row) {
+			record.ResultUpdatedAt = &now
+		}
+
+		if err := h.db.WithContext(c.Request.Context()).Save(&record).Error; err != nil {
+			return synced, fmt.Errorf("save unlisted ledger %s: %w", key, err)
+		}
+		synced++
+	}
+	return synced, nil
+}
+
+func applyUnlistedPublicMultipleSource(record *store.HKIPOUnlistedSubscription) {
+	switch {
+	case record.ManualPublicSubscriptionMultiple > 0:
+		record.EffectivePublicSubscriptionMultiple = record.ManualPublicSubscriptionMultiple
+		record.PublicSubscriptionMultipleSource = hkipoPublicMultipleSourceManual
+	case record.ModelPublicSubscriptionMultiple > 0:
+		record.EffectivePublicSubscriptionMultiple = record.ModelPublicSubscriptionMultiple
+		record.PublicSubscriptionMultipleSource = hkipoPublicMultipleSourceForecast
+	default:
+		record.EffectivePublicSubscriptionMultiple = 0
+		record.PublicSubscriptionMultipleSource = ""
+	}
+}
+
+func hkipoUnlistedStatus(row store.HKIPOEvent, nowMS int64) string {
+	if hkipoEventHasActualResult(row) {
+		return hkipoUnlistedStatusResulted
+	}
+	if row.Stage != hkipo.StagePreSubscription || (row.ListingMS > 0 && row.ListingMS <= nowMS) {
+		return hkipoUnlistedStatusListed
+	}
+	return hkipoUnlistedStatusPendingListing
+}
+
+func hkipoEventHasActualResult(row store.HKIPOEvent) bool {
+	return row.ActualAllocationRate != 0 || row.ActualExitReturnPct != 0 || row.ActualWeek1ReturnPct != 0 || row.ActualCostPct != 0
 }
 
 func (h *HKIPOResearchHandler) ListModels(c *gin.Context) {
@@ -666,6 +990,7 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 	}
 
 	params := hkipo.DefaultParams()
+	var bundle *hkipoModelBundle
 	if len(req.ParamPack) > 0 && string(req.ParamPack) != "null" {
 		decoded, err := hkipo.DecodeParams(req.ParamPack)
 		if err != nil {
@@ -674,7 +999,7 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		}
 		params = decoded
 	} else {
-		bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
+		resolvedBundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
 			AllocationModelID:   req.AllocationModelID,
 			SubscriptionModelID: req.SubscriptionModelID,
 			ReturnModelID:       req.ReturnModelID,
@@ -685,6 +1010,7 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 			return
 		}
+		bundle = resolvedBundle
 		params = bundle.Params
 	}
 	if req.FinancingLeverage > 0 {
@@ -692,6 +1018,7 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	}
 	params.Config.DisableLadderEvaluations = true
+	params = applyHKIPOResearchCashCap(params, req.StartingCashHKD)
 
 	rows, err := h.loadResultRowsWithRange(c, req.FromMS, req.ToMS, 5000)
 	if err != nil {
@@ -707,12 +1034,70 @@ func (h *HKIPOResearchHandler) Backtest(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load allocation ladder results: %v", err)})
 		return
 	}
-	metrics, err := backtest.RunHKIPOBacktest(c.Request.Context(), rowsToBatchesWithActualAllocationRates(rows, buildActualAllocationRatesByStockLots(ladderResults)), req.StartingCashHKD, params)
+	batches := rowsToBatchesWithActualAllocationRates(rows, buildActualAllocationRatesByStockLots(ladderResults))
+	metrics, err := backtest.RunHKIPOBacktest(c.Request.Context(), batches, req.StartingCashHKD, params)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("run hk ipo backtest: %v", err)})
 		return
 	}
-	c.JSON(http.StatusOK, metrics)
+	if bundle == nil {
+		c.JSON(http.StatusOK, metrics)
+		return
+	}
+
+	baselineBundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
+		AllocationModelID:   req.AllocationModelID,
+		SubscriptionModelID: req.SubscriptionModelID,
+		ReturnModelID:       req.ReturnModelID,
+		DecisionModelID:     "baseline",
+	})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	baselineParams := baselineBundle.Params
+	if req.FinancingLeverage > 0 {
+		baselineParams.Config.FinancingLeverage = req.FinancingLeverage
+		baselineParams.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+	}
+	baselineParams.Config.DisableLadderEvaluations = true
+	baselineParams = applyHKIPOResearchCashCap(baselineParams, req.StartingCashHKD)
+	baselineMetrics, err := backtest.RunHKIPOBacktest(c.Request.Context(), batches, req.StartingCashHKD, baselineParams)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("run hk ipo baseline backtest: %v", err)})
+		return
+	}
+
+	modelView := bundle.view().Decision
+	baselineView := baselineBundle.view().Decision
+	c.JSON(http.StatusOK, hkipoBacktestResponse{
+		HKIPOMetrics: metrics,
+		Model: hkipoBacktestRunView{
+			ID:        modelView.ID,
+			DisplayID: modelView.DisplayID,
+			Name:      modelView.Name,
+			Metrics:   metrics,
+		},
+		Baseline: hkipoBacktestRunView{
+			ID:        baselineView.ID,
+			DisplayID: baselineView.DisplayID,
+			Name:      baselineView.Name,
+			Metrics:   baselineMetrics,
+		},
+		Delta: hkipoBacktestDeltaView{
+			NetProfitHKD:         metrics.NetProfitHKD - baselineMetrics.NetProfitHKD,
+			ROI:                  metrics.ROI - baselineMetrics.ROI,
+			SubscribeCount:       metrics.SubscribeCount - baselineMetrics.SubscribeCount,
+			WinCount:             metrics.WinCount - baselineMetrics.WinCount,
+			LossCount:            metrics.LossCount - baselineMetrics.LossCount,
+			Day1UpCount:          metrics.Day1UpCount - baselineMetrics.Day1UpCount,
+			Day1UpRate:           metrics.Day1UpRate - baselineMetrics.Day1UpRate,
+			AverageDay1ReturnPct: metrics.AverageDay1ReturnPct - baselineMetrics.AverageDay1ReturnPct,
+			TotalApplicationHKD:  metrics.TotalApplicationHKD - baselineMetrics.TotalApplicationHKD,
+			TotalAllocatedHKD:    metrics.TotalAllocatedHKD - baselineMetrics.TotalAllocatedHKD,
+			TotalCostHKD:         metrics.TotalCostHKD - baselineMetrics.TotalCostHKD,
+		},
+	})
 }
 
 func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
@@ -743,6 +1128,19 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
+	}
+	persistedPublicMultiples, err := h.loadUnlistedPublicMultipleInputs(c.Request.Context(), rows)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load unlisted public multiples: %v", err)})
+		return
+	}
+	if publicMultipleOverrides == nil {
+		publicMultipleOverrides = make(map[string]float64)
+	}
+	for key, value := range persistedPublicMultiples {
+		if _, ok := publicMultipleOverrides[key]; !ok && value.ManualPublicSubscriptionMultiple > 0 {
+			publicMultipleOverrides[key] = value.ManualPublicSubscriptionMultiple
+		}
 	}
 	calibrationSamples, calibrationCoverage, err := h.loadAllocationCalibrationSamples(c, asOfDateMS)
 	if err != nil {
@@ -792,7 +1190,9 @@ func (h *HKIPOResearchHandler) LiveComparison(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	batches := h.buildLiveComparisonBatches(rows, genes, *bundle, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, subscriptionSamples, publicMultipleOverrides, aTailHistory)
+	planScope := strings.TrimSpace(c.Query("plan_scope"))
+	includeModelPlans := planScope != "essential"
+	batches := h.buildLiveComparisonBatches(rows, genes, *bundle, startingCashHKD, financingLeverage, calibrationSamples, sponsorSamples, subscriptionSamples, publicMultipleOverrides, persistedPublicMultiples, aTailHistory, includeModelPlans)
 	candidateViews := make([]hkipoLiveCandidateView, 0, len(rows))
 	for _, batch := range batches {
 		candidateViews = append(candidateViews, batch.Candidates...)
@@ -1016,7 +1416,6 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 		return
 	}
 
-	items := make([]hkipoPredictionView, 0, len(rows))
 	bundle, err := h.resolveModelBundle(c, hkipoModelBundleOverrides{
 		AllocationModelID:   c.Query("allocation_model_id"),
 		SubscriptionModelID: c.Query("subscription_model_id"),
@@ -1037,12 +1436,27 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
 	}
 	params.Config.DisableLadderEvaluations = true
+	params = applyHKIPOResearchCashCap(params, 1_000_000)
 
+	ladderResults, _, err := loadAllocationLadderResultsFromFile(allocationLadderResultsPath())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load allocation ladder results: %v", err)})
+		return
+	}
+	items := h.buildHKIPOPredictionViews(rows, params, buildActualAllocationRatesByStockLots(ladderResults))
+	c.JSON(http.StatusOK, gin.H{
+		"predictions": items,
+		"note":        "expected_week1_return_pct uses a baseline decay from the day-1 expected return until a calibrated week-1 model is introduced",
+	})
+}
+
+func (h *HKIPOResearchHandler) buildHKIPOPredictionViews(rows []store.HKIPOEvent, params hkipo.Params, actualAllocationRatesByStockLots map[string]map[int]float64) []hkipoPredictionView {
+	items := make([]hkipoPredictionView, 0, len(rows))
 	rowsByKey := make(map[string]store.HKIPOEvent, len(rows))
 	for _, row := range rows {
 		rowsByKey[hkipoEventKey(row.DecisionMS, row.StockCode)] = row
 	}
-	for _, batch := range rowsToBatches(rows) {
+	for _, batch := range rowsToBatchesWithActualAllocationRates(rows, actualAllocationRatesByStockLots) {
 		candidates := make([]hkipo.CandidateSnapshot, 0, len(batch.Events))
 		candidatesByCode := make(map[string]hkipo.CandidateSnapshot, len(batch.Events))
 		for _, event := range batch.Events {
@@ -1068,6 +1482,7 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				ListingMS:                         row.ListingMS,
 				StockCode:                         row.StockCode,
 				Name:                              row.Name,
+				NameZH:                            row.NameZH,
 				Industry:                          row.Industry,
 				Sponsors:                          row.Sponsors,
 				OfferPriceHKD:                     row.OfferPriceHKD,
@@ -1117,6 +1532,8 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 				ApplicationLots:                   metadataInt(intent.Metadata, "application_lots"),
 				HasLotTiers:                       metadataBool(intent.Metadata, "has_lot_tiers"),
 				ApplicationTierCount:              len(candidate.ApplicationLotTiers),
+				ApplicationLotTiers:               hkipo.NormalizeApplicationLotTiersWithSource(candidate.ApplicationLotTiers, candidate.ApplicationLotTiersSource),
+				ApplicationLotTiersSource:         candidate.ApplicationLotTiersSource,
 				AllocationRate:                    intent.AllocationRate,
 				ExpectedCashROI:                   intent.ExpectedCashROI,
 				ExpectedNetHKD:                    intent.ExpectedNetHKD,
@@ -1144,10 +1561,7 @@ func (h *HKIPOResearchHandler) Predictions(c *gin.Context) {
 			})
 		}
 	}
-	c.JSON(http.StatusOK, gin.H{
-		"predictions": items,
-		"note":        "expected_week1_return_pct uses a baseline decay from the day-1 expected return until a calibrated week-1 model is introduced",
-	})
+	return items
 }
 
 func (h *HKIPOResearchHandler) loadRows(c *gin.Context, defaultLimit int) ([]store.HKIPOEvent, error) {
@@ -1167,6 +1581,8 @@ func (h *HKIPOResearchHandler) loadRowsWithRange(c *gin.Context, fromMS, toMS in
 	query := h.db.WithContext(c.Request.Context()).Model(&store.HKIPOEvent{})
 	if fromMS > 0 {
 		query = query.Where("decision_ms >= ?", fromMS)
+	} else {
+		query = query.Where("(listing_ms = 0 OR listing_ms >= ?)", hkipoResearchDefaultListingFromMS)
 	}
 	if toMS > 0 {
 		query = query.Where("decision_ms <= ?", toMS)
@@ -1219,6 +1635,8 @@ func (h *HKIPOResearchHandler) loadResultRowsWithRangeContext(ctx context.Contex
 		Where("(actual_exit_return_pct <> 0 OR actual_week1_return_pct <> 0 OR actual_allocation_rate <> 0 OR actual_cost_pct <> 0)")
 	if fromMS > 0 {
 		query = query.Where("decision_ms >= ?", fromMS)
+	} else {
+		query = query.Where("listing_ms >= ?", hkipoResearchDefaultListingFromMS)
 	}
 	if toMS > 0 {
 		query = query.Where("decision_ms <= ?", toMS)
@@ -1255,6 +1673,32 @@ func (h *HKIPOResearchHandler) loadLiveComparisonRows(c *gin.Context, limit int)
 		return nil, fmt.Errorf("load hk ipo live comparison rows: %w", err)
 	}
 	return rows, nil
+}
+
+func (h *HKIPOResearchHandler) loadUnlistedPublicMultipleInputs(ctx context.Context, rows []store.HKIPOEvent) (map[string]store.HKIPOUnlistedSubscription, error) {
+	if len(rows) == 0 {
+		return map[string]store.HKIPOUnlistedSubscription{}, nil
+	}
+	decisionMS := make([]int64, 0, len(rows))
+	seenDecision := make(map[int64]bool)
+	for _, row := range rows {
+		if !seenDecision[row.DecisionMS] {
+			decisionMS = append(decisionMS, row.DecisionMS)
+			seenDecision[row.DecisionMS] = true
+		}
+	}
+	var records []store.HKIPOUnlistedSubscription
+	if err := h.db.WithContext(ctx).
+		Model(&store.HKIPOUnlistedSubscription{}).
+		Where("decision_ms IN ?", decisionMS).
+		Find(&records).Error; err != nil {
+		return nil, fmt.Errorf("load unlisted public multiple inputs: %w", err)
+	}
+	out := make(map[string]store.HKIPOUnlistedSubscription, len(records))
+	for _, record := range records {
+		out[normalizeStockCode(record.StockCode)] = record
+	}
+	return out, nil
 }
 
 func (h *HKIPOResearchHandler) loadAllocationCalibrationSamples(c *gin.Context, asOfDateMS int64) ([]hkipo.AllocationCalibrationSample, hkipo.AllocationCalibrationCoverage, error) {
@@ -1319,7 +1763,7 @@ func loadAllocationLadderResultsFromFile(path string) ([]hkipo.AllocationLadderR
 	return results, report, nil
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, subscriptionSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64, aTailHistory []hkipo.ATailAdvantageObservation) []hkipoLiveComparisonBatchView {
+func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, subscriptionSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64, persistedPublicMultiples map[string]store.HKIPOUnlistedSubscription, aTailHistory []hkipo.ATailAdvantageObservation, includeModelPlans bool) []hkipoLiveComparisonBatchView {
 	displayParams := bundle.Params
 	rowsByDecision := make(map[int64][]store.HKIPOEvent)
 	decisionOrder := make([]int64, 0)
@@ -1339,9 +1783,6 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 		var listingToMS int64
 		for _, row := range batchRows {
 			candidate := decisionTimeCandidate(row)
-			if value, ok := publicMultipleOverrides[normalizeStockCode(candidate.StockCode)]; ok && value > 0 {
-				candidate.PublicSubscriptionMultiple = value
-			}
 			candidate.AllocationCalibrationSamples = calibrationSamples
 			candidates = append(candidates, candidate)
 			if row.ListingMS > 0 && (listingFromMS == 0 || row.ListingMS < listingFromMS) {
@@ -1354,9 +1795,21 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 		candidates = hkipo.EnrichCandidatesWithSponsorHistory(candidates, sponsorSamples)
 		candidates = hkipo.EnrichCandidatesWithSubscriptionHistory(candidates, subscriptionSamples)
 		candidates = hkipo.ApplySubscriptionMultipleForecasts(candidates, displayParams)
+		modelForecasts := make([]hkipo.CandidateSnapshot, len(candidates))
+		copy(modelForecasts, candidates)
+		for i := range candidates {
+			code := normalizeStockCode(candidates[i].StockCode)
+			if value, ok := publicMultipleOverrides[code]; ok && value > 0 {
+				candidates[i].PublicSubscriptionMultiple = value
+				continue
+			}
+			if candidates[i].PublicSubscriptionMultiple <= 0 && modelForecasts[i].PublicSubscriptionMultiple > 0 {
+				candidates[i].PublicSubscriptionMultiple = modelForecasts[i].PublicSubscriptionMultiple
+			}
+		}
 		candidates = hkipo.EnrichBatchCandidateFeatures(candidates)
 		for i, row := range batchRows {
-			candidateViews = append(candidateViews, rowToLiveCandidateView(row, candidates[i], displayParams))
+			candidateViews = append(candidateViews, rowToLiveCandidateView(row, candidates[i], modelForecasts[i], persistedPublicMultiples[normalizeStockCode(row.StockCode)]))
 		}
 		batches = append(batches, hkipoLiveComparisonBatchView{
 			ID:            fmt.Sprintf("%d", decisionMS),
@@ -1364,13 +1817,13 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 			ListingFromMS: listingFromMS,
 			ListingToMS:   listingToMS,
 			Candidates:    candidateViews,
-			Plans:         h.buildLiveComparisonPlans(candidates, genes, bundle, startingCashHKD, financingLeverage, aTailHistory),
+			Plans:         h.buildLiveComparisonPlans(candidates, genes, bundle, startingCashHKD, financingLeverage, aTailHistory, includeModelPlans),
 		})
 	}
 	return batches
 }
 
-func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.CandidateSnapshot, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, aTailHistory []hkipo.ATailAdvantageObservation) []hkipoLiveComparisonPlanView {
+func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.CandidateSnapshot, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, aTailHistory []hkipo.ATailAdvantageObservation, includeModelPlans bool) []hkipoLiveComparisonPlanView {
 	if len(candidates) == 0 {
 		return nil
 	}
@@ -1378,8 +1831,10 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 	baselineParams.Config.FinancingLeverage = financingLeverage
 	baselineParams.Config.ApplicationPolicy = hkipo.ApplicationPolicyAll
 	baselineParams.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+	baselineParams.Config.MaxCashPctPerIPO = 1
 	baselineParams.Config.MaxLossProbability = 1
 	baselineParams.Config.MinExpectedNetPct = -1
+	baselineParams = applyHKIPOResearchCashCap(baselineParams, startingCashHKD)
 	plans := []hkipoLiveComparisonPlanView{
 		h.buildLiveComparisonPlan("baseline_equal", "Baseline 平分全申购", "baseline", "", candidates, startingCashHKD, baselineParams, aTailHistory),
 	}
@@ -1398,6 +1853,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 	modelParams := bundle.Params
 	modelParams.Config.FinancingLeverage = financingLeverage
 	modelParams.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+	modelParams = applyHKIPOResearchCashCap(modelParams, startingCashHKD)
 	bundleView := bundle.view()
 	bundleIsChampion := hkipoModelBundleIsChampion(bundle)
 	bundlePlanName := "当前模型组合"
@@ -1412,6 +1868,9 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 	plan.ModelBundle = &bundleView
 	plan.IsChampion = bundleIsChampion
 	plans = append(plans, plan)
+	if !includeModelPlans {
+		return plans
+	}
 	for _, gene := range genes {
 		modelType := hkipoGeneModelType(gene)
 		if modelType == "" {
@@ -1424,6 +1883,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.Candi
 		params := componentBundle.Params
 		params.Config.FinancingLeverage = financingLeverage
 		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+		params = applyHKIPOResearchCashCap(params, startingCashHKD)
 		modelID := fmt.Sprintf("gene:%d", gene.ID)
 		componentBundleView := componentBundle.view()
 		plan := h.buildLiveComparisonPlan(modelID, modelNameForRole(gene, gene.Role, modelType), "model", modelID, candidates, startingCashHKD, params, aTailHistory)
@@ -1475,10 +1935,12 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 	}, params)
 
 	nameByCode := make(map[string]string, len(candidates))
+	nameZHByCode := make(map[string]string, len(candidates))
 	aTailByCode := make(map[string]hkipo.ATailAdvantagePrediction, len(candidates))
 	candidateByCode := make(map[string]hkipo.CandidateSnapshot, len(candidates))
 	for _, candidate := range candidates {
 		nameByCode[candidate.StockCode] = candidate.Name
+		nameZHByCode[candidate.StockCode] = candidate.NameZH
 		candidateByCode[normalizeStockCode(candidate.StockCode)] = candidate
 		if prediction, ok := hkipo.PredictATailAdvantageForCandidate(candidate, aTailHistory); ok && prediction.PredictedAdvantage {
 			aTailByCode[normalizeStockCode(candidate.StockCode)] = prediction
@@ -1490,6 +1952,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 		leg := hkipoLivePlanLegView{
 			StockCode:                         intent.StockCode,
 			Name:                              nameByCode[intent.StockCode],
+			NameZH:                            nameZHByCode[intent.StockCode],
 			Action:                            intent.Action,
 			Reason:                            intent.Reason,
 			ExecutionMode:                     intent.ExecutionMode,
@@ -1731,6 +2194,7 @@ func payloadToHKIPOEvent(payload hkipoEventPayload) (store.HKIPOEvent, error) {
 	return store.HKIPOEvent{
 		StockCode: stockCode,
 		Name:      strings.TrimSpace(candidate.Name),
+		NameZH:    strings.TrimSpace(candidate.NameZH),
 		Industry:  strings.TrimSpace(candidate.Industry),
 		Stage:     candidate.Stage,
 
@@ -1811,13 +2275,93 @@ func rowToPayload(row store.HKIPOEvent) hkipoEventPayload {
 	}
 }
 
-func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnapshot, params hkipo.Params) hkipoLiveCandidateView {
-	forecast := hkipo.ForecastCandidateFeatures(candidate, params)
+func rowToUnlistedSubscriptionView(row store.HKIPOUnlistedSubscription) hkipoUnlistedSubscriptionView {
+	var candidate hkipo.CandidateSnapshot
+	if len(row.CandidateJSON) > 0 {
+		_ = json.Unmarshal(row.CandidateJSON, &candidate)
+	}
+	var prediction hkipoPredictionView
+	if len(row.PredictionJSON) > 0 {
+		_ = json.Unmarshal(row.PredictionJSON, &prediction)
+	}
+	if candidate.NameZH == "" {
+		candidate.NameZH = row.NameZH
+	}
+	if candidate.Name == "" {
+		candidate.Name = row.Name
+	}
+	if prediction.NameZH == "" {
+		prediction.NameZH = row.NameZH
+	}
+	if prediction.Name == "" {
+		prediction.Name = row.Name
+	}
+	var bundle hkipoModelBundleView
+	if len(row.ModelBundleJSON) > 0 {
+		_ = json.Unmarshal(row.ModelBundleJSON, &bundle)
+	}
+	return hkipoUnlistedSubscriptionView{
+		ID:                                  row.ID,
+		StockCode:                           row.StockCode,
+		Name:                                row.Name,
+		NameZH:                              firstNonEmptyString(row.NameZH, candidate.NameZH, prediction.NameZH),
+		Industry:                            row.Industry,
+		Stage:                               row.Stage,
+		Status:                              row.Status,
+		DecisionMS:                          row.DecisionMS,
+		ListingMS:                           row.ListingMS,
+		DataAsOfMS:                          row.DataAsOfMS,
+		Source:                              row.Source,
+		Sponsors:                            row.Sponsors,
+		OfferPriceHKD:                       row.OfferPriceHKD,
+		BoardLotSize:                        row.BoardLotSize,
+		Candidate:                           candidate,
+		Prediction:                          prediction,
+		ModelBundle:                         bundle,
+		PredictedAction:                     row.PredictedAction,
+		PredictedApplicationHKD:             row.PredictedApplicationHKD,
+		PredictedApplicationLots:            row.PredictedApplicationLots,
+		PredictedExpectedNetHKD:             row.PredictedExpectedNetHKD,
+		PredictedDay1ReturnPct:              row.PredictedDay1ReturnPct,
+		PredictedScore:                      row.PredictedScore,
+		ModelPublicSubscriptionMultiple:     row.ModelPublicSubscriptionMultiple,
+		ManualPublicSubscriptionMultiple:    row.ManualPublicSubscriptionMultiple,
+		EffectivePublicSubscriptionMultiple: row.EffectivePublicSubscriptionMultiple,
+		PublicSubscriptionMultipleSource:    row.PublicSubscriptionMultipleSource,
+		ActualAllocationRate:                row.ActualAllocationRate,
+		ActualExitReturnPct:                 row.ActualExitReturnPct,
+		ActualWeek1ReturnPct:                row.ActualWeek1ReturnPct,
+		ActualCostPct:                       row.ActualCostPct,
+		CreatedAt:                           row.CreatedAt,
+		UpdatedAt:                           row.UpdatedAt,
+		FirstPredictedAt:                    row.FirstPredictedAt,
+		LastPredictedAt:                     row.LastPredictedAt,
+		ListedAt:                            row.ListedAt,
+		ResultUpdatedAt:                     row.ResultUpdatedAt,
+	}
+}
+
+func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnapshot, modelForecast hkipo.CandidateSnapshot, unlisted store.HKIPOUnlistedSubscription) hkipoLiveCandidateView {
+	modelPublicMultiple := modelForecast.PublicSubscriptionMultiple
+	if modelPublicMultiple <= 0 {
+		modelPublicMultiple = unlisted.ModelPublicSubscriptionMultiple
+	}
+	manualPublicMultiple := unlisted.ManualPublicSubscriptionMultiple
+	effectivePublicMultiple := candidate.PublicSubscriptionMultiple
+	publicMultipleSource := unlisted.PublicSubscriptionMultipleSource
+	if manualPublicMultiple > 0 {
+		publicMultipleSource = hkipoPublicMultipleSourceManual
+	} else if row.PublicSubscriptionMultiple > 0 {
+		publicMultipleSource = hkipoPublicMultipleSourceActual
+	} else if modelPublicMultiple > 0 {
+		publicMultipleSource = hkipoPublicMultipleSourceForecast
+	}
 	return hkipoLiveCandidateView{
 		DecisionMS:                         row.DecisionMS,
 		ListingMS:                          row.ListingMS,
 		StockCode:                          row.StockCode,
 		Name:                               row.Name,
+		NameZH:                             firstNonEmptyString(row.NameZH, candidate.NameZH, unlisted.NameZH),
 		Industry:                           row.Industry,
 		Sponsors:                           row.Sponsors,
 		OfferPriceHKD:                      row.OfferPriceHKD,
@@ -1849,13 +2393,17 @@ func rowToLiveCandidateView(row store.HKIPOEvent, candidate hkipo.CandidateSnaps
 		SponsorSyndicateAvgScore:           candidate.SponsorSyndicateAvgScore,
 		SponsorSyndicateCount:              candidate.SponsorSyndicateCount,
 		MarginSubscriptionMultiple:         row.MarginSubscriptionMultiple,
-		PublicSubscriptionMultiple:         row.PublicSubscriptionMultiple,
+		PublicSubscriptionMultiple:         candidate.PublicSubscriptionMultiple,
 		InternationalSubscriptionMultiple:  row.InternationalSubscriptionMultiple,
 		OneLotSuccessRate:                  row.OneLotSuccessRate,
-		ForecastMarginSubscriptionMultiple: forecast.MarginSubscriptionMultiple,
-		ForecastPublicSubscriptionMultiple: forecast.PublicSubscriptionMultiple,
-		ForecastInternationalSubscriptionMultiple: forecast.InternationalSubscriptionMultiple,
-		ForecastOneLotSuccessRate:                 forecast.OneLotSuccessRate,
+		ForecastMarginSubscriptionMultiple: modelForecast.MarginSubscriptionMultiple,
+		ForecastPublicSubscriptionMultiple: modelForecast.PublicSubscriptionMultiple,
+		ForecastInternationalSubscriptionMultiple: modelForecast.InternationalSubscriptionMultiple,
+		ForecastOneLotSuccessRate:                 modelForecast.OneLotSuccessRate,
+		ModelPublicSubscriptionMultiple:           modelPublicMultiple,
+		ManualPublicSubscriptionMultiple:          manualPublicMultiple,
+		EffectivePublicSubscriptionMultiple:       effectivePublicMultiple,
+		PublicSubscriptionMultipleSource:          publicMultipleSource,
 		RecentIPOAvgReturn:                        row.RecentIPOAvgReturn,
 		RecentIPOWinRate:                          row.RecentIPOWinRate,
 		RecentIPOBreakRate:                        row.RecentIPOBreakRate,
@@ -1902,6 +2450,7 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 	return hkipo.CandidateSnapshot{
 		StockCode: row.StockCode,
 		Name:      row.Name,
+		NameZH:    row.NameZH,
 		Industry:  row.Industry,
 		Stage:     row.Stage,
 		Sponsors:  row.Sponsors,
@@ -1983,6 +2532,10 @@ func rowsToBatchesWithActualAllocationRates(rows []store.HKIPOEvent, actualAlloc
 			candidate = enriched
 			candidate = sanitizeDecisionTimeAllocationFields(candidate)
 		}
+		candidate = withOfficialApplicationLotTiers(
+			candidate,
+			actualAllocationRatesByStockLots[normalizeStockCode(row.StockCode)],
+		)
 		actualAllocationRatesByLots := alignActualAllocationRatesToApplicationTiers(
 			actualAllocationRatesByStockLots[normalizeStockCode(row.StockCode)],
 			candidate.ApplicationLotTiers,
@@ -2025,6 +2578,58 @@ func buildActualAllocationRatesByStockLots(results []hkipo.AllocationLadderResul
 		out[code][result.ApplicationLots] = result.ActualAllocationRate
 	}
 	return out
+}
+
+func withOfficialApplicationLotTiers(candidate hkipo.CandidateSnapshot, ratesByResultLots map[int]float64) hkipo.CandidateSnapshot {
+	if !shouldUseOfficialApplicationLotTiers(candidate) || len(ratesByResultLots) == 0 {
+		return candidate
+	}
+	tiers := make([]int, 0, len(ratesByResultLots))
+	for lots, rate := range ratesByResultLots {
+		if lots > 0 && rate > 0 {
+			tiers = append(tiers, lots)
+		}
+	}
+	tiers = hkipo.NormalizeApplicationLotTiersWithSource(tiers, hkipo.ApplicationLotTiersSourceOfficialAllotment)
+	if len(tiers) == 0 {
+		return candidate
+	}
+	candidate.ApplicationLotTiers = tiers
+	candidate.ApplicationLotTiersSource = hkipo.ApplicationLotTiersSourceOfficialAllotment
+	return candidate
+}
+
+func shouldUseOfficialApplicationLotTiers(candidate hkipo.CandidateSnapshot) bool {
+	if len(candidate.ApplicationLotTiers) == 0 {
+		return true
+	}
+	switch strings.TrimSpace(candidate.ApplicationLotTiersSource) {
+	case "", hkipo.ApplicationLotTiersSourceDerivedPublicOfferCap:
+		return true
+	default:
+		return false
+	}
+}
+
+func applyHKIPOResearchCashCap(params hkipo.Params, cashHKD float64) hkipo.Params {
+	if cashHKD <= 0 {
+		return params
+	}
+	if params.Config.MaxCashPctPerIPO > 1 {
+		params.Config.MaxCashPctPerIPO = 1
+	}
+	leverage := params.Config.FinancingLeverage
+	if leverage <= 0 {
+		leverage = hkipo.DefaultParams().Config.FinancingLeverage
+	}
+	capHKD := cashHKD * leverage
+	if capHKD <= 0 {
+		return params
+	}
+	if params.Config.MaxApplicationHKD <= 0 || params.Config.MaxApplicationHKD > capHKD {
+		params.Config.MaxApplicationHKD = capHKD
+	}
+	return params
 }
 
 func alignActualAllocationRatesToApplicationTiers(ratesByResultLots map[int]float64, applicationLotTiers []int, applicationLotTiersSource string) map[int]float64 {
@@ -2378,14 +2983,14 @@ func (h *HKIPOResearchHandler) resolveModelComponent(c *gin.Context, modelType, 
 			Order("activated_at DESC, id DESC").
 			First(&gene).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
-				return hkipoModelComponent{ModelType: modelType, Params: hkipo.DefaultParams()}, nil
+				return hkipoModelComponent{ModelType: modelType, Params: baselineHKIPOComponentParams(modelType)}, nil
 			}
 			return hkipoModelComponent{}, fmt.Errorf("load hk ipo %s champion: %w", modelType, err)
 		}
 		return h.componentFromGene(gene, modelType)
 	}
 	if modelID == "baseline" {
-		return hkipoModelComponent{ModelType: modelType, Params: hkipo.DefaultParams()}, nil
+		return hkipoModelComponent{ModelType: modelType, Params: baselineHKIPOComponentParams(modelType)}, nil
 	}
 	id, err := parseHKIPOGeneModelID(modelID)
 	if err != nil {
@@ -2419,6 +3024,19 @@ func (h *HKIPOResearchHandler) componentFromGene(gene store.GeneRecord, modelTyp
 		return hkipoModelComponent{}, fmt.Errorf("decode hk ipo %s model: %w", modelType, err)
 	}
 	return hkipoModelComponent{ModelType: modelType, Gene: &gene, Params: params}, nil
+}
+
+func baselineHKIPOComponentParams(modelType string) hkipo.Params {
+	params := hkipo.DefaultParams()
+	if modelType == hkipoModelTypeDecision {
+		params.Config.ApplicationPolicy = hkipo.ApplicationPolicyAll
+		params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+		params.Config.FinancingLeverage = 10
+		params.Config.MaxCashPctPerIPO = 1
+		params.Config.MaxLossProbability = 1
+		params.Config.MinExpectedNetPct = -1
+	}
+	return params
 }
 
 func (h *HKIPOResearchHandler) bundleWithComponentOverride(base hkipoModelBundle, gene store.GeneRecord) (hkipoModelBundle, error) {
@@ -2595,6 +3213,8 @@ func (h *HKIPOResearchHandler) promoteHKIPOModelComponent(ctx context.Context, i
 }
 
 func (h *HKIPOResearchHandler) ensureHKIPOModelComponents(ctx context.Context) error {
+	hkipoModelComponentsEnsureMu.Lock()
+	defer hkipoModelComponentsEnsureMu.Unlock()
 	return h.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		return ensureHKIPOModelComponentsTx(tx)
 	})
@@ -2643,6 +3263,18 @@ func (h *HKIPOResearchHandler) buildHKIPOModelBundleView(ctx context.Context, bu
 		decisionView = viewsByID[bundle.Decision.Gene.ID]
 	}
 	components := []hkipoModelView{allocationView, subscriptionView, returnView, decisionView}
+	var allGenes []store.GeneRecord
+	if err := h.db.WithContext(ctx).
+		Where("strategy_id = ?", hkipo.StrategyID).
+		Where("(id > ? OR role IN ?)", hkipoRetiredModelCutoffID, []string{store.GeneRoleChampion, store.GeneRoleChallenger}).
+		Order("CASE WHEN role = 'champion' THEN 0 WHEN role = 'challenger' THEN 1 ELSE 2 END, model_type ASC, activated_at DESC, id DESC").
+		Find(&allGenes).Error; err == nil {
+		components = make([]hkipoModelView, 0, len(allGenes)+len(hkipoModelTypes))
+		for _, modelType := range hkipoModelTypes {
+			components = append(components, baselineHKIPOModelView(modelType))
+		}
+		components = append(components, h.buildHKIPOModelViews(ctx, allGenes)...)
+	}
 	return hkipoModelBundleView{
 		AllocationModelID:   allocationView.ID,
 		SubscriptionModelID: subscriptionView.ID,
@@ -2819,6 +3451,15 @@ func readHKIPODataFile(name string) ([]byte, error) {
 		lastErr = os.ErrNotExist
 	}
 	return nil, lastErr
+}
+
+func firstNonEmptyString(values ...string) string {
+	for _, value := range values {
+		if trimmed := strings.TrimSpace(value); trimmed != "" {
+			return trimmed
+		}
+	}
+	return ""
 }
 
 func ensureHKIPOModelComponentsTx(tx *gorm.DB) error {

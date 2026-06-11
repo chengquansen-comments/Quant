@@ -16,6 +16,7 @@ export function getInstances() {
 
 export function createInstance(payload: {
   template_id: number
+  active_gene_id?: number
   name: string
   symbol: string
   capital_quota_usdt: number
@@ -38,6 +39,13 @@ export function stopInstance(id: number) {
 
 export function deleteInstance(id: number) {
   return apiFetch<{ status: string }>(`/api/v1/instances/${id}`, { method: 'DELETE' })
+}
+
+export function bindInstanceActiveGene(id: number, geneID?: number) {
+  return apiFetch<Instance>(`/api/v1/instances/${id}/active-gene`, {
+    method: 'POST',
+    body: JSON.stringify(geneID ? { gene_id: geneID } : {}),
+  })
 }
 
 export function getLots(id: number) {

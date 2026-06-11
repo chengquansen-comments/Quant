@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import http.client
 import io
 import json
@@ -33,8 +34,18 @@ HKEX_NLR_URLS = {
     2025: "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
     2026: "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
 }
+HKEX_ACTIVE_STOCK_ZH_URL = "https://www.hkexnews.hk/ncms/script/eds/activestock_sehk_c.json"
 
 AASTOCKS_LISTED_IPO_URL = "https://www.aastocks.com/en/stocks/market/ipo/listedipo.aspx?s=3&o=0&page={page}"
+AASTOCKS_COMPANY_SUMMARY_URL = "https://www.aastocks.com/en/stocks/market/ipo/upcomingipo/company-summary?symbol={code}"
+AASTOCKS_INDUSTRY_CACHE = Path("data/hkipo/aastocks_industry_cache.json")
+INVALID_INDUSTRIES = {"n/a", "na", "--", "data is not available"}
+MANUAL_INDUSTRY_OVERRIDES = {
+    "01081": "Offshore wind power equipment",
+    "01779": "Biotechnology - Biopharmaceuticals",
+    "02290": "Beauty & Toiletries Products Retail",
+    "02553": "CCUS / Low-carbon products",
+}
 
 
 def main() -> int:
@@ -86,6 +97,7 @@ def build_events(
 ) -> list[dict[str, Any]]:
     rows: dict[str, dict[str, Any]] = {}
     listing_cutoff = as_of + dt.timedelta(days=future_days)
+    chinese_name_by_code = fetch_hkex_chinese_stock_names()
     for year, url in HKEX_NLR_URLS.items():
         if year < since.year or year > listing_cutoff.year:
             continue
@@ -99,6 +111,13 @@ def build_events(
     listing_stats = {}
     if should_enrich_aastocks:
         listing_stats = fetch_aastocks_listed_ipos(since, as_of, aastocks_pages)
+        for row in fetch_aastocks_open_ipos(as_of, listing_cutoff):
+            existing = rows.setdefault(row["stock_code"], row)
+            existing.update({key: value for key, value in row.items() if value not in ("", 0, None)})
+        industry_by_code = fetch_aastocks_industries(rows.keys())
+        for code, industry in industry_by_code.items():
+            if industry and code in rows:
+                rows[code]["industry"] = industry
 
     events: list[dict[str, Any]] = []
     for row in sorted(rows.values(), key=lambda item: (item["listing_date"], item["stock_code"])):
@@ -118,12 +137,14 @@ def build_events(
             day1_return = listed_info["debut_return"]
 
         sponsor_score = sponsor_score_from_text(row.get("sponsors", ""))
-        board_lot_size = int(listed_info.get("board_lot_size") or 1)
+        board_lot_size = int(listed_info.get("board_lot_size") or row.get("board_lot_size") or 1)
         offer_to_market_cap_pct = safe_ratio(row.get("offer_size_hkd", 0), listed_info.get("market_cap_hkd", 0))
         stage = hkipo_stage(listed_info)
         candidate = {
             "stock_code": row["stock_code"],
             "name": row["name"],
+            "name_zh": chinese_name_by_code.get(row["stock_code"], ""),
+            "industry": row.get("industry", ""),
             "stage": stage,
             "offer_price_hkd": row["offer_price_hkd"],
             "board_lot_size": board_lot_size,
@@ -184,6 +205,25 @@ def parse_hkex_new_listing_report(url: str) -> list[dict[str, Any]]:
     return out
 
 
+def fetch_hkex_chinese_stock_names() -> dict[str, str]:
+    try:
+        with open_url(HKEX_ACTIVE_STOCK_ZH_URL, timeout=30) as response:
+            records = json.loads(response.read().decode("utf-8"))
+    except (OSError, json.JSONDecodeError, http.client.RemoteDisconnected, urllib.error.URLError, TimeoutError):
+        return {}
+    out: dict[str, str] = {}
+    if not isinstance(records, list):
+        return out
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        code = str(record.get("c", "")).strip().zfill(5)
+        name = clean_text(record.get("n", ""))
+        if code and name:
+            out[code] = name
+    return out
+
+
 def fetch_aastocks_listed_ipos(since: dt.date, as_of: dt.date, pages: int) -> dict[str, dict[str, Any]]:
     try:
         import pandas as pd
@@ -232,6 +272,120 @@ def fetch_aastocks_listed_ipos(since: dt.date, as_of: dt.date, pages: int) -> di
             break
         time.sleep(0.1)
     return out
+
+
+def fetch_aastocks_open_ipos(as_of: dt.date, listing_cutoff: dt.date) -> list[dict[str, Any]]:
+    try:
+        import pandas as pd
+    except ImportError:
+        return []
+
+    try:
+        with open_url("https://www.aastocks.com/en/stocks/market/ipo/mainpage.aspx", timeout=30, referer="https://www.aastocks.com/") as response:
+            tables = pd.read_html(io.BytesIO(response.read()))
+    except (ValueError, OSError, http.client.RemoteDisconnected, urllib.error.URLError, TimeoutError):
+        return []
+
+    table = next((item for item in tables if {"Closing Date", "Listing Date", "Offer Price4"}.issubset({str(col) for col in item.columns})), None)
+    if table is None:
+        return []
+
+    rows: list[dict[str, Any]] = []
+    for _, record in table.iterrows():
+        raw_name = clean_text(record.get("Name/Code", ""))
+        code = extract_stock_code(raw_name)
+        closing_date = parse_date(str(record.get("Closing Date", "")))
+        listing_date = parse_date(str(record.get("Listing Date", "")))
+        if not code or closing_date is None or listing_date is None:
+            continue
+        if listing_date < as_of or listing_date > listing_cutoff:
+            continue
+        rows.append({
+            "stock_code": code,
+            "name": clean_open_ipo_name(raw_name, code),
+            "industry": clean_text(record.get("Industry", "")),
+            "prospectus_date": closing_date,
+            "listing_date": listing_date,
+            "sponsors": "",
+            "offer_size_hkd": 0,
+            "offer_price_hkd": numeric(record.get("Offer Price4", 0)),
+            "board_lot_size": int(numeric(record.get("Lot Size", 0)) or 1),
+        })
+    return rows
+
+
+def clean_open_ipo_name(value: str, code: str) -> str:
+    text = re.sub(rf"\s*{re.escape(code)}\.HK.*$", "", value).strip()
+    return text or code
+
+
+def fetch_aastocks_industries(stock_codes: Any) -> dict[str, str]:
+    cache = load_industry_cache()
+    out: dict[str, str] = {}
+    changed = False
+    for code in sorted({str(item).zfill(5) for item in stock_codes if item}):
+        override = MANUAL_INDUSTRY_OVERRIDES.get(code, "")
+        if override:
+            if cache.get(code) != override:
+                cache[code] = override
+                changed = True
+            out[code] = override
+            continue
+        cached = cache.get(code, "")
+        if cached:
+            out[code] = cached
+            continue
+        industry = fetch_aastocks_industry(code)
+        if industry:
+            cache[code] = industry
+            out[code] = industry
+            changed = True
+        time.sleep(0.03)
+    if changed:
+        AASTOCKS_INDUSTRY_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        AASTOCKS_INDUSTRY_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    return out
+
+
+def load_industry_cache() -> dict[str, str]:
+    if not AASTOCKS_INDUSTRY_CACHE.exists():
+        return {}
+    try:
+        raw = json.loads(AASTOCKS_INDUSTRY_CACHE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    return {
+        str(code).zfill(5): industry
+        for code, value in raw.items()
+        if (industry := valid_industry(value))
+    }
+
+
+def fetch_aastocks_industry(stock_code: str) -> str:
+    url = AASTOCKS_COMPANY_SUMMARY_URL.format(code=stock_code)
+    try:
+        with open_url(url, timeout=20, referer="https://www.aastocks.com/") as response:
+            text = response.read().decode("utf-8", errors="ignore")
+    except (OSError, http.client.RemoteDisconnected, urllib.error.URLError, TimeoutError):
+        return ""
+
+    match = re.search(r"<td>\s*Industry\s*</td>\s*<td[^>]*>(.*?)</td>", text, re.I | re.S)
+    if not match:
+        return ""
+    industry = clean_html_text(match.group(1))
+    return valid_industry(industry)
+
+
+def valid_industry(value: Any) -> str:
+    industry = clean_text(value)
+    if not industry or industry.lower() in INVALID_INDUSTRIES:
+        return ""
+    return industry
+
+
+def clean_html_text(value: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", value)
+    return clean_text(html.unescape(text))
 
 
 def add_recent_ipo_features(events: list[dict[str, Any]]) -> None:

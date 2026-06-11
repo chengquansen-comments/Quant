@@ -42,6 +42,7 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 
 	var instances []store.StrategyInstance
 	if err := h.db.WithContext(c.Request.Context()).
+		Preload("Template").
 		Where("user_id = ?", userID).
 		Order("id ASC").
 		Find(&instances).Error; err != nil {
@@ -67,10 +68,19 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 	if err := h.db.WithContext(c.Request.Context()).
 		Joins("JOIN strategy_instances ON strategy_instances.id = trade_records.instance_id").
 		Where("strategy_instances.user_id = ?", userID).
-		Order("executed_at_ms DESC, id DESC").
+		Order("trade_records.executed_at_ms DESC, trade_records.id DESC").
 		Limit(20).
 		Find(&recentTrades).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load trades: %v", err)})
+		return
+	}
+
+	var accountBalances []store.AccountBalance
+	if err := h.db.WithContext(c.Request.Context()).
+		Where("user_id = ?", userID).
+		Order("asset ASC").
+		Find(&accountBalances).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load account balances: %v", err)})
 		return
 	}
 
@@ -80,11 +90,12 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"total_equity":    totalEquity,
-		"instances":       instances,
-		"portfolios":      portfolios,
-		"recent_trades":   recentTrades,
-		"agent_connected": connected,
+		"total_equity":     totalEquity,
+		"instances":        instanceViews(instances),
+		"portfolios":       portfolioViews(portfolios),
+		"account_balances": accountBalanceViews(accountBalances),
+		"recent_trades":    tradeRecordViews(recentTrades),
+		"agent_connected":  connected,
 	})
 }
 

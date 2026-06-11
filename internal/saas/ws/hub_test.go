@@ -1,6 +1,7 @@
 package ws
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http/httptest"
@@ -83,6 +84,7 @@ func TestDeltaReportUpdatesPortfolioState(t *testing.T) {
 		Balances: []protocol.Balance{
 			{Asset: "USDT", Available: 500},
 			{Asset: "BTC", Available: 0.2},
+			{Asset: "BGB", Available: 12.5, Frozen: 0.25},
 		},
 	})
 
@@ -120,13 +122,64 @@ func TestDeltaReportUpdatesPortfolioState(t *testing.T) {
 	if len(lots) != 1 || lots[0].LotType != store.SpotLotTypeFloating || lots[0].Amount != 0.2 {
 		t.Fatalf("expected one floating lot of 0.2 BTC, got %+v", lots)
 	}
+
+	var balances []store.AccountBalance
+	if err := db.Where("user_id = ?", userID).Order("asset ASC").Find(&balances).Error; err != nil {
+		t.Fatalf("load account balances: %v", err)
+	}
+	if len(balances) != 3 {
+		t.Fatalf("expected three account balances, got %+v", balances)
+	}
+	bgb := findAccountBalance(balances, "BGB")
+	if bgb == nil || bgb.Available != 12.5 || bgb.Frozen != 0.25 || bgb.LastSyncedAtMS == 0 {
+		t.Fatalf("expected BGB account balance to be synced, got %+v", bgb)
+	}
+}
+
+func TestInitialDeltaReportSyncsAllAccountBalances(t *testing.T) {
+	db := newWSTestDB(t)
+	userID, _, instanceID := seedDeltaReportFixture(t, db)
+	hub := NewHub(db, nil, nil)
+	defer hub.Close()
+
+	if err := hub.processDeltaReport(context.Background(), userID, protocol.DeltaReport{
+		Balances: []protocol.Balance{
+			{Asset: "BGB", Available: 219.61685169},
+			{Asset: "USDT", Available: 88.25, Frozen: 1.75},
+		},
+	}); err != nil {
+		t.Fatalf("process initial delta report: %v", err)
+	}
+
+	var portfolio store.PortfolioState
+	if err := db.Where("instance_id = ?", instanceID).First(&portfolio).Error; err != nil {
+		t.Fatalf("load portfolio: %v", err)
+	}
+	if portfolio.USDTBalance != 90 {
+		t.Fatalf("expected initial snapshot to update USDT balance to 90, got %.2f", portfolio.USDTBalance)
+	}
+	if portfolio.LastBalanceSyncedTime == 0 {
+		t.Fatal("expected portfolio balance sync timestamp to be set")
+	}
+
+	var balances []store.AccountBalance
+	if err := db.Where("user_id = ?", userID).Order("asset ASC").Find(&balances).Error; err != nil {
+		t.Fatalf("load account balances: %v", err)
+	}
+	if len(balances) != 2 {
+		t.Fatalf("expected two account balances, got %+v", balances)
+	}
+	bgb := findAccountBalance(balances, "BGB")
+	if bgb == nil || bgb.Available != 219.61685169 || bgb.Frozen != 0 || bgb.LastSyncedAtMS == 0 {
+		t.Fatalf("expected BGB account balance to be synced, got %+v", bgb)
+	}
 }
 
 func newWSTestDB(t *testing.T) *store.DB {
 	t.Helper()
 
 	dsn := fmt.Sprintf("file:%s?mode=memory&cache=shared", strings.ReplaceAll(t.Name(), "/", "_"))
-	gormDB, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{})
+	gormDB, err := gorm.Open(sqlite.Dialector{DriverName: "sqlite", DSN: dsn}, &gorm.Config{})
 	if err != nil {
 		t.Fatalf("open sqlite db: %v", err)
 	}
@@ -184,6 +237,18 @@ func newWSTestDB(t *testing.T) *store.DB {
 			total_equity REAL,
 			last_processed_bar_time INTEGER,
 			last_balance_synced_time INTEGER
+		)`,
+		`CREATE TABLE account_balances (
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
+			created_at DATETIME,
+			updated_at DATETIME,
+			deleted_at DATETIME,
+			user_id INTEGER NOT NULL,
+			asset TEXT NOT NULL,
+			available REAL,
+			frozen REAL,
+			last_synced_at_ms INTEGER,
+			UNIQUE(user_id, asset)
 		)`,
 		`CREATE TABLE spot_executions (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -351,6 +416,15 @@ func seedDeltaReportFixture(t *testing.T, db *store.DB) (userID uint, clientOrde
 		1, now, now, instanceID, clientOrderID, "BUY", "micro", "BTCUSDT", store.SpotLotTypeFloating, 5000, 0, store.ExecutionStatusPending, time.Now().Add(-2*time.Second).UnixMilli(), 0, []byte(`{}`))
 
 	return userID, clientOrderID, instanceID
+}
+
+func findAccountBalance(balances []store.AccountBalance, asset string) *store.AccountBalance {
+	for i := range balances {
+		if balances[i].Asset == asset {
+			return &balances[i]
+		}
+	}
+	return nil
 }
 
 func mustExecFixture(t *testing.T, db *store.DB, query string, args ...any) {

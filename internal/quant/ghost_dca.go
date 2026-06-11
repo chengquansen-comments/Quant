@@ -8,10 +8,11 @@ type GhostDCAConfig struct {
 }
 
 type GhostDCAResult struct {
-	FinalEquity   float64 `json:"final_equity"`
-	TotalInjected float64 `json:"total_injected"`
-	MaxDrawdown   float64 `json:"max_drawdown"`
-	ROI           float64 `json:"roi"`
+	FinalEquity   float64   `json:"final_equity"`
+	TotalInjected float64   `json:"total_injected"`
+	MaxDrawdown   float64   `json:"max_drawdown"`
+	ROI           float64   `json:"roi"`
+	EquityCurve   []float64 `json:"equity_curve,omitempty"`
 }
 
 type cashFlow struct {
@@ -61,6 +62,7 @@ func SimulateGhostDCA(bars []Bar, cfg GhostDCAConfig) GhostDCAResult {
 		TotalInjected: totalInjected,
 		MaxDrawdown:   MaxDrawdown(nav),
 		ROI:           roi,
+		EquityCurve:   nav,
 	}
 }
 

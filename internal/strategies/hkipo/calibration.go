@@ -152,6 +152,10 @@ var ridgeV1ReturnFeatureNames = []string{
 	"top_head_to_offer_size_pct",
 	"cornerstone_x_public_final_pct",
 	"old_share_x_public_final_pct",
+	"float_pressure",
+	"scarcity_adjusted_float",
+	"old_share_pressure",
+	"quality_x_demand",
 	"a_share_listed",
 	"h_a_premium_pct",
 }
@@ -572,6 +576,24 @@ func ridgeV1ReturnFeatureByName(candidate CandidateSnapshot, name string) float6
 		return quant.ClipFloat64(candidate.CornerstonePct*candidate.EstimatedFinalPublicOfferPct/0.20, 0, 2)
 	case "old_share_x_public_final_pct":
 		return quant.ClipFloat64(candidate.OldSharePct*candidate.EstimatedFinalPublicOfferPct/0.20, 0, 2)
+	case "float_pressure":
+		if offerRatio <= 0 || candidate.EstimatedFinalPublicOfferPct <= 0 {
+			return 0
+		}
+		return quant.ClipFloat64(offerRatio*candidate.EstimatedFinalPublicOfferPct/0.20, 0, 2)
+	case "scarcity_adjusted_float":
+		if offerRatio <= 0 || candidate.EstimatedFinalPublicOfferPct <= 0 || candidate.PublicSubscriptionMultiple <= 0 {
+			return 0
+		}
+		adjusted := offerRatio * candidate.EstimatedFinalPublicOfferPct / math.Log1p(candidate.PublicSubscriptionMultiple)
+		return quant.ClipFloat64(adjusted/0.05, 0, 2)
+	case "old_share_pressure":
+		if offerRatio <= 0 || candidate.OldSharePct <= 0 {
+			return 0
+		}
+		return quant.ClipFloat64(candidate.OldSharePct*offerRatio/0.10, 0, 2)
+	case "quality_x_demand":
+		return quant.ClipFloat64(qualityScore(candidate)*publicLog, -3, 3)
 	case "a_share_listed":
 		if candidate.AShareListed {
 			return 1

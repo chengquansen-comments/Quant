@@ -32,6 +32,7 @@ type Input struct {
 type CandidateSnapshot struct {
 	StockCode string `json:"stock_code"`
 	Name      string `json:"name,omitempty"`
+	NameZH    string `json:"name_zh,omitempty"`
 	Industry  string `json:"industry,omitempty"`
 	Stage     string `json:"stage,omitempty"`
 	Sponsors  string `json:"sponsors,omitempty"`

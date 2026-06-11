@@ -12,8 +12,8 @@ export function formatAsset(value: number) {
   }).format(value ?? 0)
 }
 
-export function formatPercent(value: number) {
-  return `${((value ?? 0) * 100).toFixed(2)}%`
+export function formatPercent(value: number, fractionDigits = 2) {
+  return `${((value ?? 0) * 100).toFixed(fractionDigits)}%`
 }
 
 export function formatDateTime(value?: string | number | null) {

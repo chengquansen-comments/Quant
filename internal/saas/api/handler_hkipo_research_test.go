@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 	"time"
 
@@ -30,9 +31,9 @@ func TestHKIPOResearchHandlerUpsertListAndBacktest(t *testing.T) {
 	candidate.HAPremiumPct = 0.22
 	payload := upsertHKIPOEventsRequest{
 		Events: []hkipoEventPayload{{
-			DecisionMS:           testMS(2024, time.January, 8),
-			ListingMS:            testMS(2024, time.January, 15),
-			DataAsOfMS:           testMS(2024, time.January, 7),
+			DecisionMS:           testMS(2025, time.June, 8),
+			ListingMS:            testMS(2025, time.June, 15),
+			DataAsOfMS:           testMS(2025, time.June, 7),
 			Source:               "unit-test",
 			Sponsors:             "China International Capital Corporation Hong Kong Securities Limited",
 			Candidate:            candidate,
@@ -187,8 +188,8 @@ func TestHKIPOResearchHandlerCalibratePersistsChallengerWithoutRetiringChampion(
 			day1Return = -0.18
 		}
 		events = append(events, hkipoEventPayload{
-			DecisionMS:          testMS(2024, time.January, 1+i),
-			ListingMS:           testMS(2024, time.January, 8+i),
+			DecisionMS:          testMS(2025, time.May, 1+i),
+			ListingMS:           testMS(2025, time.May, 8+i),
 			Candidate:           candidate,
 			ActualExitReturnPct: day1Return,
 		})
@@ -544,8 +545,8 @@ func TestHKIPOResearchHandlerLiveComparison(t *testing.T) {
 			day1Return = -0.20
 		}
 		historical = append(historical, hkipoEventPayload{
-			DecisionMS:          testMS(2024, time.February, 1+i),
-			ListingMS:           testMS(2024, time.February, 8+i),
+			DecisionMS:          testMS(2025, time.May, 1+i),
+			ListingMS:           testMS(2025, time.May, 8+i),
 			Candidate:           candidate,
 			ActualExitReturnPct: day1Return,
 		})
@@ -877,6 +878,79 @@ func TestRowsToBatchesAlignsAllotmentResultsToApplicationTiersForBacktestDecisio
 	}
 }
 
+func TestRowsToBatchesDerivesApplicationTiersFromAllotmentResults(t *testing.T) {
+	rows := []store.HKIPOEvent{{
+		DecisionMS:                 testMS(2025, time.June, 2),
+		StockCode:                  "09999",
+		Stage:                      hkipo.StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		PublicSubscriptionMultiple: 100,
+		ActualExitReturnPct:        0.20,
+	}}
+	batches := rowsToBatchesWithActualAllocationRates(rows, map[string]map[int]float64{
+		"09999": {10: 0.30, 20: 0.20, 40: 0.05},
+	})
+
+	if len(batches) != 1 || len(batches[0].Events) != 1 {
+		t.Fatalf("expected one backtest event, got %+v", batches)
+	}
+	candidate := batches[0].Events[0].Candidate
+	if candidate.ApplicationLotTiersSource != hkipo.ApplicationLotTiersSourceOfficialAllotment {
+		t.Fatalf("expected official allotment tiers to be injected, got %+v", candidate)
+	}
+	if !reflect.DeepEqual(candidate.ApplicationLotTiers, []int{10, 20, 40}) {
+		t.Fatalf("expected official result lots to become application tiers, got %+v", candidate.ApplicationLotTiers)
+	}
+}
+
+func TestResearchCashCapKeeps07630BelowTenTimesStartingCash(t *testing.T) {
+	rows := []store.HKIPOEvent{{
+		DecisionMS:                 testMS(2026, time.May, 5),
+		StockCode:                  "07630",
+		Stage:                      hkipo.StagePreSubscription,
+		OfferPriceHKD:              20.1,
+		BoardLotSize:               200,
+		PublicSubscriptionMultiple: 2281.4,
+		RecentIPOAvgReturn:         1.08,
+		RecentIPOWinRate:           0.93,
+		ActualExitReturnPct:        1.08,
+	}}
+	batches := rowsToBatchesWithActualAllocationRates(rows, map[string]map[int]float64{
+		"07630": {2000: 0.0003739863, 2500: 0.000344629, 3000: 0.0003333333},
+	})
+	if len(batches) != 1 || len(batches[0].Events) != 1 {
+		t.Fatalf("expected one backtest event, got %+v", batches)
+	}
+
+	params := hkipo.DefaultParams()
+	params.Config.MaxCashPctPerIPO = 2
+	params.Config.FinancingLeverage = 10
+	params.Config.FixedApplicationFee = 0
+	params.Config.MaxLossProbability = 1
+	params.Config.MinExpectedNetPct = -1
+	params = applyHKIPOResearchCashCap(params, 1_000_000)
+
+	output := hkipo.Step(hkipo.Input{
+		NowMS:            rows[0].DecisionMS,
+		AvailableCashHKD: 1_000_000,
+		Candidates:       []hkipo.CandidateSnapshot{batches[0].Events[0].Candidate},
+	}, params)
+	if len(output.Subscriptions) != 1 {
+		t.Fatalf("expected one prediction, got %+v", output.Subscriptions)
+	}
+	intent := output.Subscriptions[0]
+	if intent.ApplicationAmountHKD > 10_000_000 {
+		t.Fatalf("07630 application amount must not exceed 10x starting cash, got %.2f", intent.ApplicationAmountHKD)
+	}
+	if intent.ApplicationAmountHKD != 8_040_000 {
+		t.Fatalf("expected 07630 to choose 2000 lots under 10m cap, got %+v", intent)
+	}
+	if intent.Metadata["application_lots"] != 2000 {
+		t.Fatalf("expected selected official tier to be 2000 lots, got %+v", intent.Metadata)
+	}
+}
+
 func newHKIPOResearchTestRouter(t *testing.T) *gin.Engine {
 	router, _ := newHKIPOResearchTestRouterWithDB(t)
 	return router
@@ -886,11 +960,18 @@ func newHKIPOResearchTestRouterWithDB(t *testing.T) (*gin.Engine, *gorm.DB) {
 	t.Helper()
 	gin.SetMode(gin.TestMode)
 
-	gormDB, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "hkipo.db")), &gorm.Config{})
+	gormDB, err := gorm.Open(sqlite.Dialector{DriverName: "sqlite", DSN: t.TempDir() + "/hkipo.db"}, &gorm.Config{})
 	if err != nil {
 		t.Fatalf("open sqlite db: %v", err)
 	}
-	if err := gormDB.AutoMigrate(&store.HKIPOEvent{}, &store.GeneRecord{}); err != nil {
+	sqlDB, err := gormDB.DB()
+	if err != nil {
+		t.Fatalf("unwrap sqlite db: %v", err)
+	}
+	t.Cleanup(func() {
+		_ = sqlDB.Close()
+	})
+	if err := gormDB.AutoMigrate(&store.HKIPOEvent{}, &store.HKIPOUnlistedSubscription{}, &store.GeneRecord{}); err != nil {
 		t.Fatalf("auto migrate sqlite db: %v", err)
 	}
 

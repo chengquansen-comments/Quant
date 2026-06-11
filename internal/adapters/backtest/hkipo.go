@@ -23,28 +23,35 @@ type HKIPOBatch struct {
 }
 
 type HKIPOMetrics struct {
-	StartingCashHKD     float64             `json:"starting_cash_hkd"`
-	FinalCashHKD        float64             `json:"final_cash_hkd"`
-	NetProfitHKD        float64             `json:"net_profit_hkd"`
-	ROI                 float64             `json:"roi"`
-	MaxDrawdown         float64             `json:"max_drawdown"`
-	EquityCurve         []float64           `json:"equity_curve"`
-	DecisionCount       int                 `json:"decision_count"`
-	SubscribeCount      int                 `json:"subscribe_count"`
-	SettledCount        int                 `json:"settled_count"`
-	MissingActualCount  int                 `json:"missing_actual_allocation_count"`
-	SkipCount           int                 `json:"skip_count"`
-	WinCount            int                 `json:"win_count"`
-	LossCount           int                 `json:"loss_count"`
-	TotalApplicationHKD float64             `json:"total_application_hkd"`
-	TotalAllocatedHKD   float64             `json:"total_allocated_hkd"`
-	TotalCostHKD        float64             `json:"total_cost_hkd"`
-	Trades              []HKIPOTradeOutcome `json:"trades"`
+	StartingCashHKD      float64             `json:"starting_cash_hkd"`
+	FinalCashHKD         float64             `json:"final_cash_hkd"`
+	NetProfitHKD         float64             `json:"net_profit_hkd"`
+	ROI                  float64             `json:"roi"`
+	MaxDrawdown          float64             `json:"max_drawdown"`
+	EquityCurve          []float64           `json:"equity_curve"`
+	DecisionCount        int                 `json:"decision_count"`
+	SubscribeCount       int                 `json:"subscribe_count"`
+	SettledCount         int                 `json:"settled_count"`
+	MissingActualCount   int                 `json:"missing_actual_allocation_count"`
+	SkipCount            int                 `json:"skip_count"`
+	WinCount             int                 `json:"win_count"`
+	LossCount            int                 `json:"loss_count"`
+	Day1UpCount          int                 `json:"day1_up_count"`
+	Day1DownCount        int                 `json:"day1_down_count"`
+	Day1FlatCount        int                 `json:"day1_flat_count"`
+	Day1UpRate           float64             `json:"day1_up_rate"`
+	AverageDay1ReturnPct float64             `json:"average_day1_return_pct"`
+	TotalApplicationHKD  float64             `json:"total_application_hkd"`
+	TotalAllocatedHKD    float64             `json:"total_allocated_hkd"`
+	TotalCostHKD         float64             `json:"total_cost_hkd"`
+	Trades               []HKIPOTradeOutcome `json:"trades"`
 }
 
 type HKIPOTradeOutcome struct {
 	DecisionMS                        int64   `json:"decision_ms"`
 	StockCode                         string  `json:"stock_code"`
+	Name                              string  `json:"name,omitempty"`
+	NameZH                            string  `json:"name_zh,omitempty"`
 	Action                            string  `json:"action"`
 	PublicSubscriptionMultiple        float64 `json:"public_subscription_multiple,omitempty"`
 	MarginSubscriptionMultiple        float64 `json:"margin_subscription_multiple,omitempty"`
@@ -86,6 +93,8 @@ func RunHKIPOBacktest(
 	runtimeState := map[string]any{}
 	equityCurve := []float64{cash}
 	trades := make([]HKIPOTradeOutcome, 0)
+	day1ReturnSum := 0.0
+	day1ReturnCount := 0
 	metrics := HKIPOMetrics{
 		StartingCashHKD: startingCashHKD,
 	}
@@ -128,6 +137,8 @@ func RunHKIPOBacktest(
 				trades = append(trades, HKIPOTradeOutcome{
 					DecisionMS:                        batch.DecisionMS,
 					StockCode:                         intent.StockCode,
+					Name:                              event.Candidate.Name,
+					NameZH:                            event.Candidate.NameZH,
 					Action:                            intent.Action,
 					PublicSubscriptionMultiple:        event.Candidate.PublicSubscriptionMultiple,
 					MarginSubscriptionMultiple:        event.Candidate.MarginSubscriptionMultiple,
@@ -178,10 +189,22 @@ func RunHKIPOBacktest(
 			} else {
 				metrics.LossCount++
 			}
+			switch {
+			case event.ActualExitReturnPct > 0:
+				metrics.Day1UpCount++
+			case event.ActualExitReturnPct < 0:
+				metrics.Day1DownCount++
+			default:
+				metrics.Day1FlatCount++
+			}
+			day1ReturnSum += event.ActualExitReturnPct
+			day1ReturnCount++
 
 			trades = append(trades, HKIPOTradeOutcome{
 				DecisionMS:                        batch.DecisionMS,
 				StockCode:                         intent.StockCode,
+				Name:                              event.Candidate.Name,
+				NameZH:                            event.Candidate.NameZH,
 				Action:                            intent.Action,
 				PublicSubscriptionMultiple:        event.Candidate.PublicSubscriptionMultiple,
 				MarginSubscriptionMultiple:        event.Candidate.MarginSubscriptionMultiple,
@@ -214,6 +237,10 @@ func RunHKIPOBacktest(
 	metrics.ROI = roi(startingCashHKD, cash)
 	metrics.MaxDrawdown = quant.MaxDrawdown(equityCurve)
 	metrics.EquityCurve = roundCurve(equityCurve)
+	if day1ReturnCount > 0 {
+		metrics.Day1UpRate = float64(metrics.Day1UpCount) / float64(day1ReturnCount)
+		metrics.AverageDay1ReturnPct = day1ReturnSum / float64(day1ReturnCount)
+	}
 	metrics.TotalApplicationHKD = roundHKD(metrics.TotalApplicationHKD)
 	metrics.TotalAllocatedHKD = roundHKD(metrics.TotalAllocatedHKD)
 	metrics.TotalCostHKD = roundHKD(metrics.TotalCostHKD)

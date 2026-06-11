@@ -19,11 +19,16 @@ type InstanceHandler struct {
 
 type createInstanceRequest struct {
 	TemplateID        uint    `json:"template_id" binding:"required"`
+	ActiveGeneID      *uint   `json:"active_gene_id,omitempty"`
 	Name              string  `json:"name"`
 	Symbol            string  `json:"symbol" binding:"required"`
 	CapitalQuotaUSDT  float64 `json:"capital_quota_usdt"`
 	MonthlyInjectUSDT float64 `json:"monthly_inject_usdt"`
 	ColdSealedBTC     float64 `json:"cold_sealed_btc"`
+}
+
+type bindActiveGeneRequest struct {
+	GeneID *uint `json:"gene_id,omitempty"`
 }
 
 func NewInstanceHandler(db *store.DB, manager *instance.Manager) *InstanceHandler {
@@ -43,7 +48,7 @@ func (h *InstanceHandler) List(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, rows)
+	c.JSON(http.StatusOK, instanceViews(rows))
 }
 
 func (h *InstanceHandler) Create(c *gin.Context) {
@@ -76,6 +81,7 @@ func (h *InstanceHandler) Create(c *gin.Context) {
 	inst, err := h.manager.CreateInstance(c.Request.Context(), instance.CreateInstanceRequest{
 		UserID:            userID,
 		TemplateID:        req.TemplateID,
+		ActiveGeneID:      req.ActiveGeneID,
 		Name:              req.Name,
 		Symbol:            req.Symbol,
 		CapitalQuotaUSDT:  req.CapitalQuotaUSDT,
@@ -83,10 +89,17 @@ func (h *InstanceHandler) Create(c *gin.Context) {
 		ColdSealedBTC:     req.ColdSealedBTC,
 	})
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		switch {
+		case errors.Is(err, gorm.ErrRecordNotFound):
+			c.JSON(http.StatusNotFound, gin.H{"error": "strategy template not found"})
+		case errors.Is(err, instance.ErrUnsupportedStrategy):
+			c.JSON(http.StatusBadRequest, gin.H{"error": "strategy template does not support live spot instances"})
+		default:
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		}
 		return
 	}
-	c.JSON(http.StatusCreated, inst)
+	c.JSON(http.StatusCreated, instanceToView(*inst))
 }
 
 func (h *InstanceHandler) Start(c *gin.Context) {
@@ -113,6 +126,51 @@ func (h *InstanceHandler) Stop(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"status": "stopped"})
+}
+
+func (h *InstanceHandler) BindActiveGene(c *gin.Context) {
+	inst, err := h.requireOwnedInstance(c)
+	if err != nil {
+		handleOwnedInstanceError(c, err)
+		return
+	}
+
+	var req bindActiveGeneRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("invalid request body: %v", err)})
+		return
+	}
+
+	var gene store.GeneRecord
+	query := h.db.WithContext(c.Request.Context()).
+		Where("strategy_id = ?", inst.Template.StrategyID)
+	if req.GeneID != nil {
+		query = query.Where("id = ?", *req.GeneID)
+	} else {
+		query = query.Where("role = ?", store.GeneRoleChampion).Order("activated_at DESC, id DESC")
+	}
+	if err := query.First(&gene).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			c.JSON(http.StatusNotFound, gin.H{"error": "gene not found"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load gene: %v", err)})
+		return
+	}
+	if gene.Role != store.GeneRoleChampion && gene.Role != store.GeneRoleRetired {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "only approved genes can be bound to live instances"})
+		return
+	}
+
+	if err := h.db.WithContext(c.Request.Context()).
+		Model(&store.StrategyInstance{}).
+		Where("id = ?", inst.ID).
+		Update("active_gene_id", gene.ID).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("bind active gene: %v", err)})
+		return
+	}
+	inst.ActiveGeneID = &gene.ID
+	c.JSON(http.StatusOK, instanceToView(*inst))
 }
 
 func (h *InstanceHandler) Delete(c *gin.Context) {
@@ -143,7 +201,7 @@ func (h *InstanceHandler) GetLots(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load lots: %v", err)})
 		return
 	}
-	c.JSON(http.StatusOK, lots)
+	c.JSON(http.StatusOK, spotLotViews(lots))
 }
 
 func (h *InstanceHandler) GetTrades(c *gin.Context) {
@@ -162,12 +220,13 @@ func (h *InstanceHandler) GetTrades(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load trades: %v", err)})
 		return
 	}
-	c.JSON(http.StatusOK, trades)
+	c.JSON(http.StatusOK, tradeRecordViews(trades))
 }
 
 func (h *InstanceHandler) requireOwnedInstance(c *gin.Context) (*store.StrategyInstance, error) {
 	var inst store.StrategyInstance
 	err := h.db.WithContext(c.Request.Context()).
+		Preload("Template").
 		Where("id = ? AND user_id = ?", c.Param("id"), currentUserID(c)).
 		First(&inst).Error
 	if err != nil {

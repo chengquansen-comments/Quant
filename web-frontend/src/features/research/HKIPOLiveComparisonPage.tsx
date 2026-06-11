@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Calculator, RefreshCw } from 'lucide-react'
 
 import { formatDateTime, formatMoney, formatPercent } from '../../shared/lib/format'
 import {
   formatHKIPOModelDisplayID,
-  getHKIPOModelComponents,
   getHKIPOLiveComparison,
+  getHKIPOModelComponents,
+  updateHKIPOUnlistedPublicSubscriptionMultiples,
   type HKIPOModel,
   type HKIPOModelBundle,
   type HKIPOModelType,
@@ -23,6 +24,7 @@ const defaultStartingCashHKD = 1_000_000
 const financingLeverage = 10
 
 export function HKIPOLiveComparisonPage() {
+  const queryClient = useQueryClient()
   const [cashInput, setCashInput] = useState(String(defaultStartingCashHKD))
   const [startingCashHKD, setStartingCashHKD] = useState(defaultStartingCashHKD)
   const [selectedBatchID, setSelectedBatchID] = useState('')
@@ -40,12 +42,22 @@ export function HKIPOLiveComparisonPage() {
     queryKey: ['hkipo-model-components'],
     queryFn: getHKIPOModelComponents,
   })
-  const comparisonQuery = useQuery({
-    queryKey: ['hkipo-live-comparison', startingCashHKD, financingLeverage, publicMultipleOverrideKey, selectedAllocationModelID, selectedSubscriptionModelID, selectedReturnModelID, selectedDecisionModelID],
+  const liveComparisonQuery = useQuery({
+    queryKey: [
+      'hkipo-live-comparison',
+      startingCashHKD,
+      financingLeverage,
+      publicMultipleOverrideKey,
+      selectedAllocationModelID,
+      selectedSubscriptionModelID,
+      selectedReturnModelID,
+      selectedDecisionModelID,
+    ],
     queryFn: () => getHKIPOLiveComparison({
       starting_cash_hkd: startingCashHKD,
       financing_leverage: financingLeverage,
-      limit: 20,
+      limit: 3,
+      plan_scope: 'essential',
       public_subscription_multiples: appliedPublicMultipleOverrides,
       allocation_model_id: selectedAllocationModelID || undefined,
       subscription_model_id: selectedSubscriptionModelID || undefined,
@@ -53,9 +65,16 @@ export function HKIPOLiveComparisonPage() {
       decision_model_id: selectedDecisionModelID || undefined,
     }),
   })
+  const publicMultipleMutation = useMutation({
+    mutationFn: updateHKIPOUnlistedPublicSubscriptionMultiples,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['hkipo-live-comparison'] })
+      await queryClient.invalidateQueries({ queryKey: ['hkipo-unlisted-subscriptions'] })
+    },
+  })
 
   const batches = useMemo(() => {
-    const data = comparisonQuery.data
+    const data = liveComparisonQuery.data
     if (!data) {
       return []
     }
@@ -68,7 +87,7 @@ export function HKIPOLiveComparisonPage() {
       candidates: data.candidates ?? [],
       plans: data.plans ?? [],
     }]
-  }, [comparisonQuery.data])
+  }, [liveComparisonQuery.data])
   useEffect(() => {
     if (batches.length === 0) {
       if (selectedBatchID !== '') {
@@ -82,6 +101,20 @@ export function HKIPOLiveComparisonPage() {
   }, [batches, selectedBatchID])
 
   const selectedBatch = batches.find((batch) => batch.id === selectedBatchID) ?? batches[0]
+  useEffect(() => {
+    if (!selectedBatch) {
+      return
+    }
+    setPublicMultipleInputs((previous) => {
+      const next = { ...previous }
+      for (const candidate of selectedBatch.candidates) {
+        if (next[candidate.stock_code] === undefined && candidate.manual_public_subscription_multiple && candidate.manual_public_subscription_multiple > 0) {
+          next[candidate.stock_code] = String(candidate.manual_public_subscription_multiple)
+        }
+      }
+      return next
+    })
+  }, [selectedBatch])
   const selectedBatchIndex = selectedBatch ? batches.findIndex((batch) => batch.id === selectedBatch.id) : -1
   const selectedPlans = useMemo(
     () => (selectedBatch?.plans ?? []).filter((plan) => plan.kind !== 'model'),
@@ -90,13 +123,13 @@ export function HKIPOLiveComparisonPage() {
   const candidateCount = selectedBatch?.candidates.length ?? 0
   const bestNetPlan = bestBy(selectedPlans, (plan) => plan.summary.expected_net_hkd)
   const bestROIPlan = bestBy(selectedPlans.filter((plan) => plan.summary.subscribe_count > 0), (plan) => plan.summary.expected_cash_roi)
-  const loading = comparisonQuery.isLoading || comparisonQuery.isFetching || modelComponentsQuery.isLoading
-  const errorMessage = comparisonQuery.error instanceof Error
-    ? comparisonQuery.error.message
+  const loading = liveComparisonQuery.isLoading || liveComparisonQuery.isFetching || modelComponentsQuery.isLoading || publicMultipleMutation.isPending
+  const errorMessage = liveComparisonQuery.error instanceof Error
+    ? liveComparisonQuery.error.message
     : modelComponentsQuery.error instanceof Error
       ? modelComponentsQuery.error.message
       : ''
-  const displayedStartingCashHKD = comparisonQuery.data?.starting_cash_hkd ?? startingCashHKD
+  const displayedStartingCashHKD = liveComparisonQuery.data?.starting_cash_hkd ?? startingCashHKD
   const currentBundle = selectedPlans.find((plan) => plan.kind === 'model_bundle')?.model_bundle ?? modelComponentsQuery.data?.bundle
 
   function handleCapitalSubmit(event: FormEvent<HTMLFormElement>) {
@@ -112,7 +145,9 @@ export function HKIPOLiveComparisonPage() {
     if (!selectedBatch || !publicMultipleInputsValid(selectedBatch.candidates, publicMultipleInputs)) {
       return
     }
-    setAppliedPublicMultipleOverrides(collectPublicMultipleOverrides(selectedBatch.candidates, publicMultipleInputs))
+    const overrides = collectPublicMultipleOverrides(selectedBatch.candidates, publicMultipleInputs)
+    setAppliedPublicMultipleOverrides(overrides)
+    publicMultipleMutation.mutate(collectPublicMultipleUpdates(selectedBatch.candidates, publicMultipleInputs))
   }
 
   return (
@@ -122,13 +157,13 @@ export function HKIPOLiveComparisonPage() {
         <div>
           <h1 className="text-2xl font-semibold text-slate-100">未上市打新预测</h1>
           <div className="mt-2 text-sm text-slate-500">
-            {comparisonQuery.data?.as_of_ms ? formatDateTime(comparisonQuery.data.as_of_ms) : '—'}
+            {liveComparisonQuery.data?.as_of_ms ? formatDateTime(liveComparisonQuery.data.as_of_ms) : '—'}
           </div>
         </div>
         <button
           className="inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-[#2dd4bf]/20 hover:text-[#2dd4bf]"
           disabled={loading}
-          onClick={() => comparisonQuery.refetch()}
+          onClick={() => liveComparisonQuery.refetch()}
           type="button"
         >
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
@@ -383,7 +418,7 @@ function PublicMultipleOverrideForm({
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-slate-100">申购倍数手动输入</h2>
-            <div className="mt-1 text-sm text-slate-500">留空则使用当前数据或预测值；填写后会覆盖公开申购倍数并重新演算本页方案。</div>
+            <div className="mt-1 text-sm text-slate-500">模型推算倍数和手动倍数会同时保存；有手动值时，后续预测和方案优先使用手动值。</div>
           </div>
           <button
             className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-4 text-sm font-medium text-[#2dd4bf] transition hover:bg-[#2dd4bf]/15 disabled:cursor-not-allowed disabled:border-white/8 disabled:bg-white/[0.03] disabled:text-slate-500"
@@ -396,11 +431,13 @@ function PublicMultipleOverrideForm({
         </div>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {candidates.map((candidate) => {
-            const applied = appliedOverrides[candidate.stock_code]
+            const applied = appliedOverrides[candidate.stock_code] ?? candidate.manual_public_subscription_multiple
             const placeholder = candidate.public_subscription_multiple && candidate.public_subscription_multiple > 0
               ? String(candidate.public_subscription_multiple)
-              : candidate.forecast_public_subscription_multiple && candidate.forecast_public_subscription_multiple > 0
-                ? String(candidate.forecast_public_subscription_multiple)
+              : candidate.model_public_subscription_multiple && candidate.model_public_subscription_multiple > 0
+                ? String(candidate.model_public_subscription_multiple)
+                : candidate.forecast_public_subscription_multiple && candidate.forecast_public_subscription_multiple > 0
+                  ? String(candidate.forecast_public_subscription_multiple)
                 : ''
             const raw = inputs[candidate.stock_code] ?? ''
             const invalid = raw.trim() !== '' && parseMultipleInput(raw) <= 0
@@ -408,7 +445,7 @@ function PublicMultipleOverrideForm({
               <label className="block rounded-lg border border-white/8 bg-white/[0.02] px-3 py-3" key={candidate.stock_code}>
                 <span className="flex items-center justify-between gap-3 text-sm font-medium text-slate-200">
                   <span>{candidate.stock_code}</span>
-                  <span className="truncate text-xs font-normal text-slate-500">{candidate.name || '—'}</span>
+                  <span className="truncate text-xs font-normal text-slate-500">{stockDisplayName(candidate)}</span>
                 </span>
                 <div className={`mt-2 flex items-center gap-2 rounded-lg border bg-black/20 px-3 py-2 ${invalid ? 'border-rose-500/40' : 'border-white/8 focus-within:border-[#2dd4bf]/40'}`}>
                   <input
@@ -425,8 +462,8 @@ function PublicMultipleOverrideForm({
                   <span className="text-sm text-slate-500">倍</span>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2 text-xs text-slate-500">
-                  <span>当前 <ForecastMultiple actual={candidate.public_subscription_multiple} forecast={candidate.forecast_public_subscription_multiple} /></span>
-                  {applied ? <span className="text-[#2dd4bf]">已应用 {formatMoney(applied)}x</span> : null}
+                  <span>模型 <ForecastMultiple forecast={candidate.model_public_subscription_multiple ?? candidate.forecast_public_subscription_multiple} /></span>
+                  {applied ? <span className="text-[#2dd4bf]">手动 {formatMoney(applied)}x</span> : null}
                 </div>
                 {invalid ? <div className="mt-1 text-xs text-rose-300">请输入大于 0 的倍数。</div> : null}
               </label>
@@ -442,6 +479,7 @@ function LiveBatchSection({ batch, index, loading, modelKey }: { batch: HKIPOLiv
   const visiblePlans = batch.plans.filter((plan) => plan.kind !== 'model')
   const bestNetPlan = bestBy(visiblePlans, (plan) => plan.summary.expected_net_hkd)
   const bestROIPlan = bestBy(visiblePlans.filter((plan) => plan.summary.subscribe_count > 0), (plan) => plan.summary.expected_cash_roi)
+  const modelPlan = visiblePlans.find((plan) => plan.kind === 'model_bundle') ?? visiblePlans[0]
   return (
     <section className="space-y-4">
       <div className="flex flex-col gap-1 border-t border-white/6 pt-5">
@@ -450,10 +488,82 @@ function LiveBatchSection({ batch, index, loading, modelKey }: { batch: HKIPOLiv
           申购日 {formatDateTime(batch.decision_ms).split(' ')[0]}，上市 {formatBatchListingRange(batch)}
         </div>
       </div>
+      <SectionHeader title="预测输入" description="模型推算和手动倍数在这里外显；有手动倍数时，方案推演优先使用手动值。" />
       <CandidateTable candidates={batch.candidates} loading={loading} />
+      <SectionHeader title="打新方案" description="这里只展示 baseline 与当前模型组合，隐藏的 challenger 对比不再拖慢未上市页。" />
       <PlanSummaryTable plans={visiblePlans} bestNetPlanID={bestNetPlan?.id} bestROIPlanID={bestROIPlan?.id} loading={loading} />
       <PlanLegTabs key={`${batch.id}-${modelKey}`} plans={visiblePlans} />
+      <SectionHeader title="上市后对比" description="新股上市或结果回填后，对照预测首日、预期配售和实际表现。" />
+      <PredictionActualComparison candidates={batch.candidates} plan={modelPlan} loading={loading} />
     </section>
+  )
+}
+
+function SectionHeader({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="border-t border-white/6 pt-4">
+      <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+      <div className="mt-1 text-sm text-slate-500">{description}</div>
+    </div>
+  )
+}
+
+function PredictionActualComparison({ candidates, plan, loading }: { candidates: HKIPOLiveCandidate[]; plan?: HKIPOLiveComparisonPlan; loading: boolean }) {
+  const legByCode = useMemo(() => {
+    const out = new Map<string, HKIPOLivePlanLeg>()
+    for (const leg of plan?.legs ?? []) {
+      out.set(leg.stock_code, leg)
+    }
+    return out
+  }, [plan])
+  return (
+    <Card className="overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="min-w-[1120px] table-fixed divide-y divide-white/6">
+          <thead className="bg-white/[0.02]">
+            <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
+              <th className="w-64 px-5 py-3 font-medium">股票</th>
+              <th className="px-5 py-3 text-right font-medium">预测动作</th>
+              <th className="px-5 py-3 text-right font-medium">预测首日</th>
+              <th className="px-5 py-3 text-right font-medium">实际首日</th>
+              <th className="px-5 py-3 text-right font-medium">预测配售率</th>
+              <th className="px-5 py-3 text-right font-medium">实际配售率</th>
+              <th className="px-5 py-3 text-right font-medium">实际一周</th>
+              <th className="px-5 py-3 text-right font-medium">状态</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/6">
+            {candidates.map((candidate) => {
+              const leg = legByCode.get(candidate.stock_code)
+              const hasActual = hasActualResult(candidate)
+              return (
+                <tr className="text-sm text-slate-300" key={`${candidate.stock_code}-${candidate.decision_ms}-actual`}>
+                  <td className="whitespace-normal break-words px-5 py-3 font-semibold leading-snug text-slate-100">
+                    <div>{stockDisplayName(candidate)}</div>
+                    <div className="mt-1 text-xs font-normal text-slate-500">{stockSecondaryName(candidate)}</div>
+                    <div className="mt-1 font-mono text-xs font-normal text-slate-600">{candidate.stock_code}</div>
+                  </td>
+                  <td className="px-5 py-3 text-right">{leg?.action === 'SUBSCRIBE' ? '申购' : leg ? '跳过' : '-'}</td>
+                  <td className="px-5 py-3 text-right">{leg ? formatPercent(leg.expected_day1_return_pct) : '-'}</td>
+                  <td className={`px-5 py-3 text-right ${toneForOptional(candidate.actual_day1_return_pct)}`}>{formatOptionalSignedPercent(candidate.actual_day1_return_pct)}</td>
+                  <td className="px-5 py-3 text-right">{leg ? formatPercent(leg.allocation_rate) : '-'}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.actual_allocation_rate)}</td>
+                  <td className={`px-5 py-3 text-right ${toneForOptional(candidate.actual_week1_return_pct)}`}>{formatOptionalSignedPercent(candidate.actual_week1_return_pct)}</td>
+                  <td className="px-5 py-3 text-right">{hasActual ? '已回填' : '等待上市/结果'}</td>
+                </tr>
+              )
+            })}
+            {!loading && candidates.length === 0 ? (
+              <tr>
+                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={8}>
+                  暂无可对比记录
+                </td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   )
 }
 
@@ -464,7 +574,7 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
         <h2 className="text-lg font-semibold text-slate-100">候选股</h2>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-[4080px] table-fixed divide-y divide-white/6">
+        <table className="min-w-[4480px] table-fixed divide-y divide-white/6">
           <thead className="bg-white/[0.02]">
             <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
               <th className="w-24 px-5 py-3 font-medium">代码</th>
@@ -482,6 +592,9 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
               <th className="w-72 px-5 py-3 text-right font-medium">申购阶梯</th>
               <th className="px-5 py-3 text-right font-medium">一手率</th>
               <th className="px-5 py-3 text-right font-medium">公开倍数</th>
+              <th className="px-5 py-3 text-right font-medium">模型倍数</th>
+              <th className="px-5 py-3 text-right font-medium">手动倍数</th>
+              <th className="px-5 py-3 text-right font-medium">有效来源</th>
               <th className="px-5 py-3 text-right font-medium">孖展倍数</th>
               <th className="px-5 py-3 text-right font-medium">国际倍数</th>
               <th className="px-5 py-3 text-right font-medium">近期均值</th>
@@ -506,7 +619,10 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
             {candidates.map((candidate) => (
               <tr className="text-sm text-slate-300" key={`${candidate.stock_code}-${candidate.decision_ms}`}>
                 <td className="px-5 py-3 font-semibold text-slate-100">{candidate.stock_code}</td>
-                <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-200">{candidate.name || '—'}</td>
+                <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-200">
+                  <div>{stockDisplayName(candidate)}</div>
+                  <div className="mt-1 text-xs text-slate-500">{stockSecondaryName(candidate)}</div>
+                </td>
                 <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-400">{candidate.industry || '—'}</td>
                 <td className="px-5 py-3 text-slate-400">{candidate.listing_ms ? formatDateTime(candidate.listing_ms).split(' ')[0] : '—'}</td>
                 <td className="px-5 py-3 text-right">HK$ {formatMoney(candidate.offer_price_hkd)}</td>
@@ -524,6 +640,9 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
                 </td>
                 <td className="px-5 py-3 text-right"><ForecastPercent actual={candidate.one_lot_success_rate} forecast={candidate.forecast_one_lot_success_rate} /></td>
                 <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.public_subscription_multiple} forecast={candidate.forecast_public_subscription_multiple} /></td>
+                <td className="px-5 py-3 text-right"><ForecastMultiple forecast={candidate.model_public_subscription_multiple ?? candidate.forecast_public_subscription_multiple} /></td>
+                <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.manual_public_subscription_multiple} /></td>
+                <td className="px-5 py-3 text-right">{publicMultipleSourceLabel(candidate.public_subscription_multiple_source)}</td>
                 <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.margin_subscription_multiple} forecast={candidate.forecast_margin_subscription_multiple} /></td>
                 <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.international_subscription_multiple} forecast={candidate.forecast_international_subscription_multiple} /></td>
                 <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.recent_ipo_avg_return)}</td>
@@ -559,7 +678,7 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
             ))}
             {!loading && candidates.length === 0 ? (
               <tr>
-                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={33}>
+                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={36}>
                   暂无未上市候选
                 </td>
               </tr>
@@ -804,7 +923,8 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-slate-100">{leg.stock_code}</span>
-            <span className="min-w-0 whitespace-normal break-words text-slate-400">{leg.name || '—'}</span>
+            <span className="min-w-0 whitespace-normal break-words text-slate-400">{stockDisplayName(leg)}</span>
+            <span className="min-w-0 whitespace-normal break-words text-xs text-slate-500">{stockSecondaryName(leg)}</span>
             <span className={`rounded-full border px-2.5 py-1 text-xs ${subscribed ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300' : 'border-white/8 bg-white/[0.03] text-slate-400'}`}>
               {subscribed ? '申购' : '跳过'}
             </span>
@@ -1191,6 +1311,19 @@ function formatOptionalPercent(value?: number) {
   return value === undefined || value === 0 ? '—' : formatPercent(value)
 }
 
+function stockDisplayName(item: { stock_code: string; name?: string; name_zh?: string }) {
+  return item.name_zh?.trim() || item.name?.trim() || item.stock_code
+}
+
+function stockSecondaryName(item: { stock_code: string; name?: string; name_zh?: string }) {
+  const nameZH = item.name_zh?.trim()
+  const name = item.name?.trim()
+  if (nameZH && name && nameZH !== name) {
+    return name
+  }
+  return item.stock_code
+}
+
 function formatOptionalRate(value?: number) {
   return value === undefined || value === 0 ? '—' : formatPercent(value)
 }
@@ -1276,8 +1409,37 @@ function formatSignedPercent(value?: number) {
   return <span className={value >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{formatPercent(value)}</span>
 }
 
+function formatOptionalSignedPercent(value?: number) {
+  return value === undefined || value === 0 ? '-' : formatPercent(value)
+}
+
+function toneForOptional(value?: number) {
+  if (value === undefined || value === 0) {
+    return 'text-slate-400'
+  }
+  return value >= 0 ? 'text-emerald-300' : 'text-rose-300'
+}
+
+function hasActualResult(candidate: HKIPOLiveCandidate) {
+  return Boolean(
+    candidate.actual_allocation_rate ||
+    candidate.actual_day1_return_pct ||
+    candidate.actual_week1_return_pct ||
+    candidate.actual_cost_pct,
+  )
+}
+
 function formatOptionalNumber(value?: number) {
   return value === undefined || value === 0 ? '—' : formatMoney(value)
+}
+
+function publicMultipleSourceLabel(source?: string) {
+  const labelMap: Record<string, string> = {
+    actual: '实际',
+    model_forecast: '模型',
+    manual: '手动',
+  }
+  return source ? labelMap[source] ?? source : '-'
 }
 
 function moneyTone(value: number) {
@@ -1310,6 +1472,14 @@ function collectPublicMultipleOverrides(candidates: HKIPOLiveCandidate[], inputs
     }
   }
   return overrides
+}
+
+function collectPublicMultipleUpdates(candidates: HKIPOLiveCandidate[], inputs: Record<string, string>) {
+  return candidates.map((candidate) => ({
+    stock_code: candidate.stock_code,
+    decision_ms: candidate.decision_ms,
+    manual_public_subscription_multiple: parseMultipleInput(inputs[candidate.stock_code] ?? ''),
+  }))
 }
 
 function serializePublicMultipleOverrides(overrides: Record<string, number>) {

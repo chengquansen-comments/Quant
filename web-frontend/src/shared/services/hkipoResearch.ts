@@ -1,8 +1,9 @@
-import { ApiRequestError, apiFetch } from './http'
+import { apiFetch } from './http'
 
 export type HKIPOCandidateSnapshot = {
   stock_code: string
   name?: string
+  name_zh?: string
   industry?: string
   stage?: string
   sponsors?: string
@@ -249,6 +250,8 @@ export type HKIPOModelBundle = {
 export type HKIPOTradeOutcome = {
   decision_ms: number
   stock_code: string
+  name?: string
+  name_zh?: string
   action: string
   public_subscription_multiple?: number
   margin_subscription_multiple?: number
@@ -287,10 +290,39 @@ export type HKIPOBacktestMetrics = {
   skip_count: number
   win_count: number
   loss_count: number
+  day1_up_count?: number
+  day1_down_count?: number
+  day1_flat_count?: number
+  day1_up_rate?: number
+  average_day1_return_pct?: number
   total_application_hkd: number
   total_allocated_hkd: number
   total_cost_hkd: number
   trades: HKIPOTradeOutcome[]
+  model?: HKIPOBacktestRun
+  baseline?: HKIPOBacktestRun
+  delta?: HKIPOBacktestDelta
+}
+
+export type HKIPOBacktestRun = {
+  id: string
+  display_id?: string
+  name: string
+  metrics: HKIPOBacktestMetrics
+}
+
+export type HKIPOBacktestDelta = {
+  net_profit_hkd: number
+  roi: number
+  subscribe_count: number
+  win_count: number
+  loss_count: number
+  day1_up_count?: number
+  day1_up_rate?: number
+  average_day1_return_pct?: number
+  total_application_hkd?: number
+  total_allocated_hkd?: number
+  total_cost_hkd?: number
 }
 
 export type HKIPOPrediction = {
@@ -298,6 +330,7 @@ export type HKIPOPrediction = {
   listing_ms?: number
   stock_code: string
   name?: string
+  name_zh?: string
   industry?: string
   sponsors?: string
   offer_price_hkd: number
@@ -336,6 +369,10 @@ export type HKIPOPrediction = {
   forecast_public_subscription_multiple?: number
   forecast_international_subscription_multiple?: number
   forecast_one_lot_success_rate?: number
+  model_public_subscription_multiple?: number
+  manual_public_subscription_multiple?: number
+  effective_public_subscription_multiple?: number
+  public_subscription_multiple_source?: string
   recent_ipo_avg_return?: number
   recent_ipo_win_rate?: number
   recent_ipo_break_rate?: number
@@ -352,6 +389,8 @@ export type HKIPOPrediction = {
   application_lots?: number
   has_lot_tiers: boolean
   application_tier_count?: number
+  application_lot_tiers?: number[]
+  application_lot_tiers_source?: string
   allocation_rate: number
   expected_cash_roi: number
   expected_net_hkd: number
@@ -378,6 +417,46 @@ export type HKIPOPrediction = {
   actual_cost_pct?: number
 }
 
+export type HKIPOUnlistedSubscription = {
+  id: number
+  stock_code: string
+  name?: string
+  name_zh?: string
+  industry?: string
+  stage: string
+  status: 'pending_listing' | 'listed' | 'resulted' | string
+  decision_ms: number
+  listing_ms?: number
+  data_as_of_ms?: number
+  source?: string
+  sponsors?: string
+  offer_price_hkd: number
+  board_lot_size: number
+  candidate: HKIPOCandidateSnapshot
+  prediction: HKIPOPrediction
+  model_bundle: HKIPOModelBundle
+  predicted_action?: string
+  predicted_application_hkd?: number
+  predicted_application_lots?: number
+  predicted_expected_net_hkd?: number
+  predicted_day1_return_pct?: number
+  predicted_score?: number
+  model_public_subscription_multiple?: number
+  manual_public_subscription_multiple?: number
+  effective_public_subscription_multiple?: number
+  public_subscription_multiple_source?: string
+  actual_allocation_rate?: number
+  actual_exit_return_pct?: number
+  actual_week1_return_pct?: number
+  actual_cost_pct?: number
+  created_at: string
+  updated_at: string
+  first_predicted_at?: string
+  last_predicted_at?: string
+  listed_at?: string
+  result_updated_at?: string
+}
+
 export type HKIPODatasetSummary = {
   count: number
   from_decision_ms?: number
@@ -402,6 +481,7 @@ export type HKIPOLiveCandidate = {
   listing_ms?: number
   stock_code: string
   name?: string
+  name_zh?: string
   industry?: string
   sponsors?: string
   offer_price_hkd: number
@@ -440,6 +520,10 @@ export type HKIPOLiveCandidate = {
   forecast_public_subscription_multiple?: number
   forecast_international_subscription_multiple?: number
   forecast_one_lot_success_rate?: number
+  model_public_subscription_multiple?: number
+  manual_public_subscription_multiple?: number
+  effective_public_subscription_multiple?: number
+  public_subscription_multiple_source?: string
   recent_ipo_avg_return?: number
   recent_ipo_win_rate?: number
   recent_ipo_break_rate?: number
@@ -466,6 +550,10 @@ export type HKIPOLiveCandidate = {
   top_head_application_lots?: number
   top_head_application_amount_hkd?: number
   top_head_to_offer_size_pct?: number
+  actual_allocation_rate?: number
+  actual_day1_return_pct?: number
+  actual_week1_return_pct?: number
+  actual_cost_pct?: number
 }
 
 export type HKIPOLivePlanSummary = {
@@ -482,6 +570,7 @@ export type HKIPOLivePlanSummary = {
 export type HKIPOLivePlanLeg = {
   stock_code: string
   name?: string
+  name_zh?: string
   action: string
   reason?: string
   execution_mode?: string
@@ -656,13 +745,7 @@ export function getHKIPOModels() {
 }
 
 export function getHKIPOModelComponents() {
-  return apiFetch<{ components: HKIPOModel[]; bundle: HKIPOModelBundle }>('/api/v1/research/hkipo/model-components').catch(async (error) => {
-    if (!isMissingModelComponentsAPI(error)) {
-      throw error
-    }
-    const legacy = await getHKIPOModels()
-    return buildLegacyModelComponents(legacy.models)
-  })
+  return apiFetch<{ components: HKIPOModel[]; bundle: HKIPOModelBundle }>('/api/v1/research/hkipo/model-components')
 }
 
 export function promoteHKIPOModelComponent(id: string) {
@@ -679,13 +762,7 @@ export function getHKIPOModelBundle(params: { allocation_model_id?: string; subs
     }
   })
   const suffix = query.toString() ? `?${query.toString()}` : ''
-  return apiFetch<HKIPOModelBundle>(`/api/v1/research/hkipo/model-bundle${suffix}`).catch(async (error) => {
-    if (!isMissingModelComponentsAPI(error)) {
-      throw error
-    }
-    const legacy = await getHKIPOModels()
-    return buildLegacyModelComponents(legacy.models).bundle
-  })
+  return apiFetch<HKIPOModelBundle>(`/api/v1/research/hkipo/model-bundle${suffix}`)
 }
 
 export function runHKIPOBacktest(request: HKIPOBacktestRequest) {
@@ -717,7 +794,7 @@ export function getHKIPODatasetSummary(params: { from_ms?: number; to_ms?: numbe
   return apiFetch<HKIPODatasetSummary>(`/api/v1/research/hkipo/summary${suffix}`)
 }
 
-export function getHKIPOLiveComparison(params: { starting_cash_hkd?: number; financing_leverage?: number; limit?: number; public_subscription_multiples?: Record<string, number>; allocation_model_id?: string; subscription_model_id?: string; return_model_id?: string; decision_model_id?: string } = {}) {
+export function getHKIPOLiveComparison(params: { starting_cash_hkd?: number; financing_leverage?: number; limit?: number; plan_scope?: string; public_subscription_multiples?: Record<string, number>; allocation_model_id?: string; subscription_model_id?: string; return_model_id?: string; decision_model_id?: string } = {}) {
   const query = new URLSearchParams()
   const { public_subscription_multiples, ...scalarParams } = params
   Object.entries(scalarParams).forEach(([key, value]) => {
@@ -753,6 +830,24 @@ export function getHKIPOPredictions(params: { from_ms?: number; to_ms?: number; 
   })
   const suffix = query.toString() ? `?${query.toString()}` : ''
   return apiFetch<{ predictions: HKIPOPrediction[]; note: string }>(`/api/v1/research/hkipo/predictions${suffix}`)
+}
+
+export function getHKIPOUnlistedSubscriptions(params: { status?: string; stock_code?: string; limit?: number } = {}) {
+  const query = new URLSearchParams()
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== '') {
+      query.set(key, String(value))
+    }
+  })
+  const suffix = query.toString() ? `?${query.toString()}` : ''
+  return apiFetch<{ records: HKIPOUnlistedSubscription[] }>(`/api/v1/research/hkipo/unlisted-subscriptions${suffix}`)
+}
+
+export function updateHKIPOUnlistedPublicSubscriptionMultiples(updates: Array<{ stock_code: string; decision_ms: number; manual_public_subscription_multiple: number }>) {
+  return apiFetch<{ records: HKIPOUnlistedSubscription[] }>('/api/v1/research/hkipo/unlisted-subscriptions/public-subscription-multiples', {
+    method: 'PATCH',
+    body: JSON.stringify({ updates }),
+  })
 }
 
 export function formatHKIPOModelDisplayID(modelType: HKIPOModelType | undefined, id: string | undefined, displayID?: string) {
@@ -792,67 +887,3 @@ function modelTypeToDisplayPrefix(modelType: HKIPOModelType | undefined) {
   }
 }
 
-function isMissingModelComponentsAPI(error: unknown) {
-  return error instanceof ApiRequestError && error.status === 404
-}
-
-function buildLegacyModelComponents(models: HKIPOModel[]): { components: HKIPOModel[]; bundle: HKIPOModelBundle } {
-  const normalized = models.map((model) => normalizeLegacyModel(model))
-  const components = modelTypes.flatMap((modelType) => [
-    baselineModel(modelType),
-    ...normalized
-      .filter((model) => !model.is_default)
-      .map((model) => ({
-        ...model,
-        model_type: modelType,
-        is_legacy: true,
-        name: `${model.name} · legacy`,
-      })),
-  ])
-  const allocation = selectLegacyBundleModel(components, 'allocation')
-  const subscription = selectLegacyBundleModel(components, 'subscription')
-  const returnModel = selectLegacyBundleModel(components, 'return')
-  const decision = selectLegacyBundleModel(components, 'decision')
-  return {
-    components,
-    bundle: {
-      allocation_model_id: allocation.id,
-      subscription_model_id: subscription.id,
-      return_model_id: returnModel.id,
-      decision_model_id: decision.id,
-      allocation,
-      subscription,
-      return: returnModel,
-      decision,
-      components: [allocation, subscription, returnModel, decision],
-      param_pack: { config: {} as HKIPOModelConfig },
-    },
-  }
-}
-
-const modelTypes: HKIPOModelType[] = ['allocation', 'subscription', 'return', 'decision']
-
-function normalizeLegacyModel(model: HKIPOModel): HKIPOModel {
-  return {
-    ...model,
-    model_type: model.model_type ?? 'decision',
-  }
-}
-
-function baselineModel(modelType: HKIPOModelType): HKIPOModel {
-  return {
-    id: 'baseline',
-    name: `Baseline ${modelType}`,
-    model_type: modelType,
-    role: 'builtin',
-    is_default: true,
-    is_champion: false,
-    is_legacy: true,
-  }
-}
-
-function selectLegacyBundleModel(components: HKIPOModel[], modelType: HKIPOModelType) {
-  return components.find((model) => model.model_type === modelType && model.is_champion)
-    ?? components.find((model) => model.model_type === modelType && !model.is_default)
-    ?? baselineModel(modelType)
-}

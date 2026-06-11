@@ -33,7 +33,7 @@ export function TemplatesPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h1 className="text-2xl font-semibold text-slate-100">{catalog?.title ?? template.name}</h1>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">{catalog?.description ?? '面向数字资产管理的可审计策略模板。'}</p>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">{template.manifest?.description ?? catalog?.description ?? '面向数字资产管理的可审计策略模板。'}</p>
                 </div>
                 {catalog?.supportsEvolution ? (
                   <div className="inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-3 py-1 text-xs text-[#2dd4bf]">

@@ -5,12 +5,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"quantsaas/internal/protocol"
 	"quantsaas/internal/saas/store"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 func (h *Hub) processDeltaReport(ctx context.Context, userID uint, report protocol.DeltaReport) error {
@@ -47,6 +49,9 @@ func (h *Hub) processDeltaReport(ctx context.Context, userID uint, report protoc
 		}
 
 		nowMS := time.Now().UnixMilli()
+		if err := upsertAccountBalances(tx, userID, report.Balances, nowMS); err != nil {
+			return err
+		}
 		usdtBalance, btcBalance := extractBalances(report.Balances)
 		executionQty, executionPrice, executionFee, executionFeeAsset, executedAtMS := resolveExecutionFields(report.Execution, execution, nowMS)
 		if executionQty <= 0 {
@@ -140,6 +145,10 @@ func (h *Hub) applyInitialBalanceSnapshot(ctx context.Context, userID uint, repo
 	nowMS := time.Now().UnixMilli()
 
 	return h.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := upsertAccountBalances(tx, userID, report.Balances, nowMS); err != nil {
+			return err
+		}
+
 		var instances []store.StrategyInstance
 		if err := tx.Where("user_id = ?", userID).Find(&instances).Error; err != nil {
 			return fmt.Errorf("load user instances: %w", err)
@@ -162,6 +171,34 @@ func (h *Hub) applyInitialBalanceSnapshot(ctx context.Context, userID uint, repo
 		}
 		return tx.Create(&logRow).Error
 	})
+}
+
+func upsertAccountBalances(tx *gorm.DB, userID uint, balances []protocol.Balance, syncedAtMS int64) error {
+	for _, balance := range balances {
+		asset := strings.ToUpper(strings.TrimSpace(balance.Asset))
+		if asset == "" {
+			continue
+		}
+		row := store.AccountBalance{
+			UserID:         userID,
+			Asset:          asset,
+			Available:      balance.Available,
+			Frozen:         balance.Frozen,
+			LastSyncedAtMS: syncedAtMS,
+		}
+		if err := tx.Clauses(clause.OnConflict{
+			Columns: []clause.Column{{Name: "user_id"}, {Name: "asset"}},
+			DoUpdates: clause.AssignmentColumns([]string{
+				"available",
+				"frozen",
+				"last_synced_at_ms",
+				"updated_at",
+			}),
+		}).Create(&row).Error; err != nil {
+			return fmt.Errorf("upsert account balance %s: %w", asset, err)
+		}
+	}
+	return nil
 }
 
 func applyFilledExecutionLots(tx *gorm.DB, execution store.SpotExecution, lots []store.SpotLot, qty, price float64, executedAtMS int64) ([]store.SpotLot, error) {

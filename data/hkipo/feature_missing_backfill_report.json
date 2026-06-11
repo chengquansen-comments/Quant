@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-06-10T06:37:22.451329+00:00",
+  "csv_rows": 163,
+  "csv_missing_fields": [
+    {
+      "field": "sponsors",
+      "missing": 2
+    },
+    {
+      "field": "walk_forward_ridge_fallback_reason",
+      "missing": 142
+    },
+    {
+      "field": "application_lot_tiers",
+      "missing": 1
+    },
+    {
+      "field": "application_lot_tiers_source",
+      "missing": 1
+    },
+    {
+      "field": "allocation_mechanism",
+      "missing": 163
+    }
+  ],
+  "event_json_missing": {
+    "application_lot_tiers": [
+      "00638"
+    ],
+    "application_lot_tiers_source": [
+      "00638"
+    ],
+    "application_lot_tiers_source_url": [
+      "00638"
+    ],
+    "one_lot_success_rate": [
+      "02553",
+      "01081",
+      "01779",
+      "02290"
+    ]
+  },
+  "actions": [
+    "\u5f9e\u672c\u5730 HKEX \u62db\u80a1\u7ae0\u7a0b PDF \u88dc\u5165 14 \u53ea application_lot_tiers\u3002",
+    "\u5f9e allocation_ladder_results.tsv \u4e00\u624b\u5b98\u65b9\u7372\u914d\u884c\u88dc\u5165 4 \u53ea one_lot_success_rate\u3002",
+    "\u88dc\u5165 07666 \u7684\u53ef\u9084\u539f HKEX source_url\u3002",
+    "\u91cd\u8dd1 return_model_training_dataset.csv \u8207 return_model_evaluation_report.md\u3002"
+  ],
+  "not_filled_notes": {
+    "00638": "\u672c\u5730 manifest \u7684\u62db\u80a1\u7ae0\u7a0b\u6587\u4ef6\u65e5\u671f/\u4f86\u6e90\u8207 2025-10-22 \u4e0a\u5e02\u4e8b\u4ef6\u4e0d\u4e00\u81f4\uff0c\u672a\u7528\u65bc\u88dc\u6a94\u4f4d\u3002",
+    "02553_01081_01779_02290_one_lot_success_rate": "\u914d\u767c\u7d50\u679c PDF \u6587\u672c\u62bd\u53d6\u4e0d\u5230\u5206\u914d\u6e96\u5247\u6bb5\uff0c\u672a\u731c\u586b\u3002",
+    "06658_06675_sponsors": "\u62db\u80a1\u7ae0\u7a0b\u6587\u672c\u62bd\u53d6\u672a\u7a69\u5b9a\u53d6\u5f97\u4fdd\u85a6\u4eba\u6b04\u4f4d\uff0c\u672a\u731c\u586b\u3002",
+    "allocation_mechanism": "\u76ee\u524d\u70ba\u6a21\u578b\u4fdd\u7559/\u6d3e\u751f\u6b04\u4f4d\uff0cHKEX \u539f\u59cb\u6587\u4ef6\u6c92\u6709\u76f4\u63a5\u5b57\u6bb5\uff0c\u672a\u586b\u3002"
+  }
+}
