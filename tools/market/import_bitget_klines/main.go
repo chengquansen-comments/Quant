@@ -18,7 +18,10 @@ import (
 	"gorm.io/gorm/clause"
 )
 
-const bitgetHistoryCandlesURL = "https://api.bitget.com/api/v2/spot/market/history-candles"
+const (
+	bitgetHistoryCandlesURL = "https://api.bitget.com/api/v2/spot/market/history-candles"
+	defaultImportYears      = 12
+)
 
 type bitgetCandlesEnvelope struct {
 	Code string     `json:"code"`
@@ -32,7 +35,7 @@ func main() {
 		symbol      = flag.String("symbol", "BTCUSDT", "spot trading pair")
 		granularity = flag.String("granularity", "1day", "Bitget candle granularity")
 		interval    = flag.String("interval", "1d", "local kline interval label")
-		years       = flag.Int("years", 6, "number of years to import")
+		years       = flag.Int("years", defaultImportYears, "number of years to import")
 		limit       = flag.Int("limit", 200, "Bitget page size, max 200")
 	)
 	flag.Parse()

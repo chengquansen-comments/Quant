@@ -9,6 +9,10 @@ export type BacktestMetrics = {
   alpha_roi: number
   drawdown_delta: number
   equity_curve: number[]
+  equity_timestamps?: number[]
+  btc_price_curve?: number[]
+  total_budget_curve?: number[]
+  btc_all_in_curve?: number[]
   decision_count: number
   monthly_returns: MonthlyReturn[]
   month_count: number
@@ -20,6 +24,8 @@ export type BacktestMetrics = {
   worst_monthly_roi: number
   losing_month_count: number
   max_consecutive_losing_months: number
+  rebalance_events?: RebalanceEvent[]
+  capital_flows?: CapitalFlow[]
 }
 
 export type MonthlyReturn = {
@@ -40,6 +46,47 @@ export type DCABaseline = {
   equity_curve?: number[]
 }
 
+export type RebalanceEvent = {
+  timestamp_ms: number
+  price: number
+  orders?: TradeIntent[]
+  lot_transitions?: LotTransitionIntent[]
+  portfolio_before: PortfolioSnapshot
+  portfolio_after: PortfolioSnapshot
+  diagnostics?: Record<string, unknown>
+}
+
+export type CapitalFlow = {
+  timestamp_ms: number
+  kind: 'initial' | 'monthly_inject' | string
+  amount: number
+  total_injected: number
+  usdt_balance_after: number
+}
+
+export type TradeIntent = {
+  engine: string
+  action: 'BUY' | 'SELL' | string
+  lot_type: string
+  amount_usdt?: number
+  qty_asset?: number
+  reason?: string
+}
+
+export type LotTransitionIntent = {
+  from_lot_type: string
+  to_lot_type: string
+  qty_btc: number
+  reason?: string
+}
+
+export type PortfolioSnapshot = {
+  usdt_balance: number
+  dead_btc: number
+  float_btc: number
+  cold_sealed_btc: number
+}
+
 export type BacktestRun = {
   id: string
   status: string
@@ -55,6 +102,9 @@ export function createBacktest(payload: {
   instance_id?: number
   strategy_id?: string
   symbol?: string
+  months?: number
+  from_ms?: number
+  to_ms?: number
   use_champion?: boolean
   genome_id?: number
   param_pack?: unknown

@@ -1,0 +1,6 @@
+stock_code	market_cap_hkd	cornerstone_pct	old_share_pct	price_to_sales	price_to_earnings	revenue_growth	gross_margin	net_margin	operating_cash_flow_margin	use_of_proceeds_growth_pct	source_note
+02589	11860000000	0.2597	0	3.345060	33.384596	-0.019003	0.313000	0.100000	0.128041	0.800000	prospectus pages 24,26,28,30,31,34,345,357; RMB/HKD fx 0.9264 from 02565 prospectus note
+09606	7868400000	0.3249	0	3.754931	0	0.086601	0.404206	-0.541110	0.147219	0.900000	prospectus pages 31,32,37,518,533; loss-making issuer PE set 0
+01333	6833700000	0.2697	0	9.962499	0	0.370293	0.058000	-0.432047	-0.424891	0.900000	prospectus pages 24,29,36,37,353,407; loss-making issuer PE set 0
+06831	4842100000	0	0.3000	1.168704	12.801055	0.069382		0.091232	0.191226	0.950000	prospectus pages 2,19,20,21,23,28,29,324,503; gross margin not explicitly reported as gross profit margin
+02565	6020910000	0.6582	0	0	0	0	0	0	0	0.910000	prospectus pages 29,31,32,33,432; prerevenue biotech, valuation ratios set 0 where denominator unavailable

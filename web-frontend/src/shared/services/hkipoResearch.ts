@@ -618,6 +618,7 @@ export type HKIPOLivePlanLeg = {
   empirical_allocation_rate?: number
   rule_allocation_rate?: number
   expected_day1_return_pct: number
+  expected_week1_return_pct?: number
   return_ranking_return_pct?: number
   return_model_version?: string
   return_alpha_components?: string

@@ -2,7 +2,9 @@ package api
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -114,6 +116,79 @@ func TestBacktestCreateUsesInstanceContext(t *testing.T) {
 	if payload.Result == nil || payload.Result.TotalInjected != inst.CapitalQuotaUSDT {
 		t.Fatalf("expected instance capital %.2f to drive backtest, got %+v", inst.CapitalQuotaUSDT, payload.Result)
 	}
+
+	var summary store.InstanceBacktestSummary
+	if err := db.Where("instance_id = ?", inst.ID).First(&summary).Error; err != nil {
+		t.Fatalf("load persisted backtest summary: %v", err)
+	}
+	if summary.StrategyID != sigbalance.StrategyID || summary.Symbol != inst.Symbol || summary.RunID != payload.ID {
+		t.Fatalf("unexpected persisted summary identity: %+v", summary)
+	}
+	if summary.TotalInjected != inst.CapitalQuotaUSDT || summary.ROI != payload.Result.ROI || summary.MaxDrawdown != payload.Result.MaxDrawdown {
+		t.Fatalf("persisted summary does not match metrics: summary=%+v metrics=%+v", summary, payload.Result)
+	}
+	if summary.EvaluatedFromMS == 0 || summary.EvaluatedToMS <= summary.EvaluatedFromMS {
+		t.Fatalf("expected persisted evaluation bounds, got %+v", summary)
+	}
+}
+
+func TestBacktestLoadBarsAppliesDateRange(t *testing.T) {
+	db := newSystemStatusTestDB(t)
+	symbol := "RANGEUSDT"
+	rows := []store.KLine{
+		testKLine(symbol, time.Date(2025, time.January, 1, 0, 0, 0, 0, time.UTC), 100),
+		testKLine(symbol, time.Date(2025, time.February, 1, 0, 0, 0, 0, time.UTC), 110),
+		testKLine(symbol, time.Date(2025, time.March, 1, 0, 0, 0, 0, time.UTC), 120),
+		testKLine(symbol, time.Date(2025, time.April, 1, 0, 0, 0, 0, time.UTC), 130),
+	}
+	if err := db.Create(&rows).Error; err != nil {
+		t.Fatalf("seed klines: %v", err)
+	}
+
+	window := backtestBarWindow{
+		FromMS: rows[1].OpenTime,
+		ToMS:   rows[2].OpenTime,
+	}
+	window.WarmupDays = defaultBacktestWarmupDays
+	bars, err := NewBacktestHandler(db).loadBars(context.Background(), symbol, window)
+	if err != nil {
+		t.Fatalf("load bars: %v", err)
+	}
+	if len(bars) != 3 {
+		t.Fatalf("expected warmup plus 2 bars in date range, got %d", len(bars))
+	}
+	if got, want := bars[0].OpenTime, rows[0].OpenTime; got != want {
+		t.Fatalf("expected warmup bar before range start %d, got %d", want, got)
+	}
+	if got, want := bars[1].OpenTime, rows[1].OpenTime; got != want {
+		t.Fatalf("expected first eval bar at range start %d, got %d", want, got)
+	}
+	if got, want := bars[2].OpenTime, rows[2].OpenTime; got != want {
+		t.Fatalf("expected last bar at range end %d, got %d", want, got)
+	}
+	if got, want := backtestEvalStartMS(bars, backtestBarWindow{FromMS: rows[1].OpenTime}), rows[1].OpenTime; got != want {
+		t.Fatalf("expected eval start to stay at requested range start %d, got %d", want, got)
+	}
+}
+
+func TestBacktestLoadBarsRejectsUncoveredDateRange(t *testing.T) {
+	db := newSystemStatusTestDB(t)
+	symbol := "SHORTUSDT"
+	rows := []store.KLine{
+		testKLine(symbol, time.Date(2020, time.January, 1, 0, 0, 0, 0, time.UTC), 100),
+		testKLine(symbol, time.Date(2020, time.January, 2, 0, 0, 0, 0, time.UTC), 101),
+	}
+	if err := db.Create(&rows).Error; err != nil {
+		t.Fatalf("seed klines: %v", err)
+	}
+
+	_, err := NewBacktestHandler(db).loadBars(context.Background(), symbol, backtestBarWindow{
+		FromMS: time.Date(2014, time.June, 12, 0, 0, 0, 0, time.UTC).UnixMilli(),
+		ToMS:   rows[1].OpenTime,
+	})
+	if !errors.Is(err, errInsufficientBacktestData) {
+		t.Fatalf("expected insufficient coverage error, got %v", err)
+	}
 }
 
 func seedBacktestKLines(t *testing.T, db *store.DB, symbol string, count int) {
@@ -139,5 +214,20 @@ func seedBacktestKLines(t *testing.T, db *store.DB, symbol string, count int) {
 	}
 	if err := db.Create(&rows).Error; err != nil {
 		t.Fatalf("seed klines: %v", err)
+	}
+}
+
+func testKLine(symbol string, openAt time.Time, close float64) store.KLine {
+	openTime := openAt.UnixMilli()
+	return store.KLine{
+		Symbol:    symbol,
+		Interval:  "1d",
+		OpenTime:  openTime,
+		Open:      close,
+		High:      close * 1.01,
+		Low:       close * 0.99,
+		Close:     close,
+		Volume:    100,
+		CloseTime: openTime + int64((24*time.Hour)/time.Millisecond) - 1,
 	}
 }

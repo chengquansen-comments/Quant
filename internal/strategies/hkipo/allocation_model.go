@@ -39,6 +39,7 @@ type AllocationInput struct {
 	MarginSubscriptionMultiple float64                          `json:"margin_subscription_multiple"`
 	PublicOfferRatio           float64                          `json:"public_offer_ratio"`
 	ClawbackRatio              float64                          `json:"clawback_ratio"`
+	PoolPublicOfferShares      float64                          `json:"pool_public_offer_shares,omitempty"`
 	OneLotSuccessRate          float64                          `json:"one_lot_success_rate"`
 	HasRealLadder              bool                             `json:"has_real_ladder"`
 	ListingDate                time.Time                        `json:"listing_date,omitempty"`
@@ -54,6 +55,11 @@ type AllocationInput struct {
 	DemandBucketThresholds     AllocationDemandBucketThresholds `json:"-"`
 	ProductionModel            string                           `json:"-"`
 	PrimaryMetric              string                           `json:"-"`
+	SameBatchStatsAvailable    bool                             `json:"-"`
+	SameBatchSize              int                              `json:"-"`
+	SameBatchHeatRankPct       float64                          `json:"-"`
+	SameBatchCapitalRankPct    float64                          `json:"-"`
+	SameBatchPoolPressure      float64                          `json:"-"`
 }
 
 type AllocationResult struct {
@@ -241,6 +247,7 @@ func allocationInputFromCandidateWithConfig(candidate CandidateSnapshot, applica
 		MarginSubscriptionMultiple: candidate.MarginSubscriptionMultiple,
 		PublicOfferRatio:           candidate.PublicOfferPct,
 		OneLotSuccessRate:          candidate.OneLotSuccessRate,
+		PoolPublicOfferShares:      candidate.PoolPublicOfferShares,
 		HasRealLadder:              len(candidate.ApplicationLotTiers) > 0,
 		ListingDate:                candidate.AllocationCalibrationListingDate,
 		Mechanism:                  candidate.AllocationMechanism,
@@ -248,6 +255,8 @@ func allocationInputFromCandidateWithConfig(candidate CandidateSnapshot, applica
 		CalibrationSamples:         candidate.AllocationCalibrationSamples,
 		ProductionModel:            config.AllocationProductionModel,
 		PrimaryMetric:              config.AllocationPrimaryMetric,
+		SameBatchSize:              int(candidate.SameBatchIPOCount),
+		SameBatchHeatRankPct:       candidate.SameBatchPublicSubscriptionRankPct,
 	}
 }
 

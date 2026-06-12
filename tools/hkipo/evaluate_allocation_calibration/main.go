@@ -74,6 +74,7 @@ func runEvaluation(inputPath, eventsPath, mdPath, jsonPath, mode string, failOnG
 		hkipo.AllocationEvaluationModelWeightedHistory,
 		hkipo.AllocationEvaluationModelSelectorManaged,
 		hkipo.AllocationEvaluationModelResidualProduction,
+		hkipo.AllocationEvaluationModelHighCapitalV14,
 		hkipo.AllocationEvaluationModelResidualSurface,
 		hkipo.AllocationEvaluationModelExposureRouter,
 		hkipo.AllocationEvaluationModelBCurveExpert,

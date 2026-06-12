@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-06-11T08:28:43.1992151Z",
+  "dry_run": false,
+  "promoted": true,
+  "created": true,
+  "updated": false,
+  "gene_id": 55,
+  "display_id": "A55",
+  "model_type": "allocation",
+  "role": "champion",
+  "retired_champion_ids": [
+    46
+  ],
+  "backup_path": "H:/Quant/data/local/quantsaas.db.pre-hkipo-promotion-20260611-082843",
+  "source_models": "source:allocation_aligned_alpha,runtime_high_capital_structural_router_v14,guard:pass",
+  "allocation_production_model": "allocation_high_capital_structural_router_v14",
+  "allocation_model_version": "HKIPO_ALLOCATION_HIGH_CAPITAL_STRUCTURAL_ROUTER_V14",
+  "allocation_primary_metric": "high_tier_lots_mae",
+  "promotion_reason": "aligned_alpha_guard_pass",
+  "promotion_guard_reason": "runtime_aligned_alpha_guard_pass",
+  "lots_mae": 20.531563179254345,
+  "high_tier_lots_mae": 87.93047540185798,
+  "amount_error_hkd": 104295.92353707325,
+  "high_tier_amount_error_hkd": 451186.510167359,
+  "over_prediction_rate": 0.05746102449888642,
+  "high_tier_over_prediction_rate": 0.0910010111223458,
+  "severe_under_prediction_rate": 0.4398382204246714
+}

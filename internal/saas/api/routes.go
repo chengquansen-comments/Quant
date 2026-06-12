@@ -36,7 +36,8 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 
 	authHandler := NewAuthHandler(deps.DB)
 	strategyHandler := NewStrategyHandler(deps.DB)
-	instanceHandler := NewInstanceHandler(deps.DB, deps.InstanceManager)
+	instanceHandler := NewInstanceHandler(deps.DB, deps.InstanceManager, deps.AppRole)
+	trashHandler := NewTrashHandler(deps.DB)
 	dashboardHandler := NewDashboardHandler(deps.DB, deps.WebSocketHub)
 	agentsHandler := NewAgentsHandler(deps.WebSocketHub)
 	evolutionHandler := NewEvolutionHandler(deps.DB, deps.Redis, deps.EpochService, deps.AppRole)
@@ -60,6 +61,7 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 		authed.GET("/auth/me", authHandler.Me)
 		authed.GET("/strategies", strategyHandler.List)
 		authed.GET("/strategies/:id", strategyHandler.Get)
+		authed.DELETE("/strategies/:id", strategyHandler.Delete)
 
 		authed.GET("/instances", instanceHandler.List)
 		authed.POST("/instances", instanceHandler.Create)
@@ -69,6 +71,12 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 		authed.DELETE("/instances/:id", instanceHandler.Delete)
 		authed.GET("/instances/:id/lots", instanceHandler.GetLots)
 		authed.GET("/instances/:id/trades", instanceHandler.GetTrades)
+
+		authed.GET("/trash", trashHandler.List)
+		authed.POST("/trash/instances/:id/restore", instanceHandler.Restore)
+		authed.DELETE("/trash/instances/:id", instanceHandler.PermanentDelete)
+		authed.POST("/trash/strategies/:id/restore", strategyHandler.Restore)
+		authed.DELETE("/trash/strategies/:id", strategyHandler.PermanentDelete)
 
 		authed.GET("/dashboard", dashboardHandler.Get)
 		authed.GET("/dashboard/equity-snapshots", dashboardHandler.GetEquitySnapshots)
@@ -81,6 +89,7 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 	{
 		lab.POST("/evolution/tasks", evolutionHandler.CreateTask)
 		lab.GET("/evolution/tasks", evolutionHandler.ListTasks)
+		lab.POST("/evolution/tasks/:taskID/stop", evolutionHandler.StopTask)
 		lab.POST("/evolution/tasks/:taskID/promote", evolutionHandler.PromoteTask)
 		lab.GET("/evolution/genomes", evolutionHandler.ListGenomes)
 		lab.GET("/genome/champion", evolutionHandler.GetChampion)

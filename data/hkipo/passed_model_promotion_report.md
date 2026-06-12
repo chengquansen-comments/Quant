@@ -1,0 +1,23 @@
+# HKIPO Passed Model Promotion
+
+- generated_at: `2026-06-11T08:28:43Z`
+- dry_run: `false`
+- promoted: `true`
+- model: `A55`
+- model_type: `allocation`
+- role: `champion`
+- source_models: `source:allocation_aligned_alpha,runtime_high_capital_structural_router_v14,guard:pass`
+- allocation_production_model: `allocation_high_capital_structural_router_v14`
+- allocation_model_version: `HKIPO_ALLOCATION_HIGH_CAPITAL_STRUCTURAL_ROUTER_V14`
+- allocation_primary_metric: `high_tier_lots_mae`
+- promotion_reason: `aligned_alpha_guard_pass`
+- promotion_guard_reason: `runtime_aligned_alpha_guard_pass`
+- lots_mae: `20.531563`
+- high_tier_lots_mae: `87.930475`
+- amount_error_hkd: `104295.92`
+- high_tier_amount_error_hkd: `451186.51`
+- over_prediction_rate: `5.75%`
+- high_tier_over_prediction_rate: `9.10%`
+- high_tier_severe_under_prediction_rate: `43.98%`
+- retired_champion_ids: `46`
+- backup_path: `H:/Quant/data/local/quantsaas.db.pre-hkipo-promotion-20260611-082843`

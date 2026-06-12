@@ -5,7 +5,12 @@ import (
 	"time"
 
 	"quantsaas/internal/quant"
+	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclesig"
+	"quantsaas/internal/strategies/cyclesigdonchian"
+	"quantsaas/internal/strategies/donchian"
 	"quantsaas/internal/strategies/sigbalance"
+	"quantsaas/internal/strategies/trendvol"
 )
 
 type Metrics struct {
@@ -17,6 +22,10 @@ type Metrics struct {
 	AlphaROI                   float64              `json:"alpha_roi"`
 	DrawdownDelta              float64              `json:"drawdown_delta"`
 	EquityCurve                []float64            `json:"equity_curve"`
+	EquityTimestamps           []int64              `json:"equity_timestamps"`
+	BTCPriceCurve              []float64            `json:"btc_price_curve"`
+	TotalBudgetCurve           []float64            `json:"total_budget_curve"`
+	BTCAllInCurve              []float64            `json:"btc_all_in_curve"`
 	DecisionCount              int                  `json:"decision_count"`
 	MonthlyReturns             []MonthlyReturn      `json:"monthly_returns"`
 	MonthCount                 int                  `json:"month_count"`
@@ -28,11 +37,31 @@ type Metrics struct {
 	WorstMonthlyROI            float64              `json:"worst_monthly_roi"`
 	LosingMonthCount           int                  `json:"losing_month_count"`
 	MaxConsecutiveLosingMonths int                  `json:"max_consecutive_losing_months"`
+	RebalanceEvents            []RebalanceEvent     `json:"rebalance_events,omitempty"`
+	CapitalFlows               []CapitalFlow        `json:"capital_flows,omitempty"`
+}
+
+type RebalanceEvent struct {
+	TimestampMS     int64                       `json:"timestamp_ms"`
+	Price           float64                     `json:"price"`
+	Orders          []quant.TradeIntent         `json:"orders,omitempty"`
+	LotTransitions  []quant.LotTransitionIntent `json:"lot_transitions,omitempty"`
+	PortfolioBefore quant.PortfolioSnapshot     `json:"portfolio_before"`
+	PortfolioAfter  quant.PortfolioSnapshot     `json:"portfolio_after"`
+	Diagnostics     map[string]any              `json:"diagnostics,omitempty"`
 }
 
 type cashFlow struct {
 	At     time.Time
 	Amount float64
+}
+
+type CapitalFlow struct {
+	TimestampMS      int64   `json:"timestamp_ms"`
+	Kind             string  `json:"kind"`
+	Amount           float64 `json:"amount"`
+	TotalInjected    float64 `json:"total_injected"`
+	USDTBalanceAfter float64 `json:"usdt_balance_after"`
 }
 
 const monthlyTargetROI = 0.10
@@ -52,6 +81,40 @@ type equityPoint struct {
 	Equity float64
 }
 
+type stepFunc func(quant.StrategyInput) quant.StrategyOutput
+
+type Scratch struct {
+	lots             []quant.SpotLot
+	cashFlows        []cashFlow
+	equityCurve      []float64
+	equityTimestamps []int64
+	btcPriceCurve    []float64
+	injectedCurve    []float64
+	totalBudgetCurve []float64
+	btcAllInCurve    []float64
+	equityPoints     []equityPoint
+	rebalanceEvents  []RebalanceEvent
+	capitalFlows     []CapitalFlow
+}
+
+type preparedWindow struct {
+	bars         []quant.Bar
+	closes       []float64
+	timestamps   []int64
+	evalStartMS  int64
+	evalStartIdx int
+}
+
+type backtestOptions struct {
+	scratch                *Scratch
+	skipDCABaseline        bool
+	captureRebalanceEvents bool
+}
+
+func NewScratch() *Scratch {
+	return &Scratch{}
+}
+
 func RunSigbalanceBacktest(
 	ctx context.Context,
 	bars []quant.Bar,
@@ -60,114 +123,503 @@ func RunSigbalanceBacktest(
 	lotStep float64,
 	lotMin float64,
 ) (Metrics, error) {
-	if len(bars) == 0 {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return sigbalance.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunSigbalanceWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params sigbalance.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return sigbalance.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCycleSigBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclesig.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclesig.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCycleSigWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclesig.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclesig.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCycleSigDonchianBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclesigdonchian.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclesigdonchian.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCycleSigDonchianWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclesigdonchian.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclesigdonchian.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclebreakBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclebreak.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclebreak.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclebreakWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclebreak.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclebreak.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunTrendvolBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params trendvol.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return trendvol.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunTrendvolWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params trendvol.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return trendvol.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunDonchianBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params donchian.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return donchian.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunDonchianWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params donchian.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return donchian.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func runSpotBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	spawn quant.SpawnPoint,
+	step stepFunc,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	window := preparedFromBars(bars, evalStartMS)
+	return runSpotBacktestPrepared(ctx, window, spawn, step, lotStep, lotMin, backtestOptions{captureRebalanceEvents: true})
+}
+
+func runSpotBacktestPrepared(
+	ctx context.Context,
+	window preparedWindow,
+	spawn quant.SpawnPoint,
+	step stepFunc,
+	lotStep float64,
+	lotMin float64,
+	options backtestOptions,
+) (Metrics, error) {
+	if len(window.bars) == 0 {
 		return Metrics{}, nil
 	}
 
-	evalStartIdx := firstBarIndexAtOrAfter(bars, evalStartMS)
-	if evalStartIdx == -1 {
+	if window.evalStartIdx < 0 || window.evalStartIdx >= len(window.bars) {
 		return Metrics{}, nil
+	}
+
+	if len(window.closes) != len(window.bars) || len(window.timestamps) != len(window.bars) {
+		window.closes = quant.ExtractCloses(window.bars)
+		window.timestamps = quant.ExtractTimestamps(window.bars)
+	}
+
+	scratch := options.scratch
+	if scratch == nil {
+		scratch = NewScratch()
 	}
 
 	portfolio := quant.PortfolioSnapshot{}
-	lots := make([]quant.SpotLot, 0, 16)
+	lots := resetLots(scratch)
 	runtimeState := map[string]any{}
-	totalInjected := params.SpawnPoint.Policy.InitialCapitalUSDT
-	cashFlows := make([]cashFlow, 0)
-	equityCurve := make([]float64, 0, len(bars)-evalStartIdx)
-	equityPoints := make([]equityPoint, 0, len(bars)-evalStartIdx)
+	totalInjected := spawn.Policy.InitialCapitalUSDT
+	cashFlows := resetCashFlows(scratch)
+	capitalFlows := resetCapitalFlows(scratch, 16)
+	equityCurve := resetFloat64s(&scratch.equityCurve, len(window.bars)-window.evalStartIdx)
+	equityTimestamps := resetInt64s(&scratch.equityTimestamps, len(window.bars)-window.evalStartIdx)
+	btcPriceCurve := resetFloat64s(&scratch.btcPriceCurve, len(window.bars)-window.evalStartIdx)
+	injectedCurve := resetFloat64s(&scratch.injectedCurve, len(window.bars)-window.evalStartIdx)
+	equityPoints := resetEquityPoints(scratch, len(window.bars)-window.evalStartIdx)
+	var rebalanceEvents []RebalanceEvent
+	if options.captureRebalanceEvents {
+		rebalanceEvents = resetRebalanceEvents(scratch, 128)
+	}
 	decisionCount := 0
 
-	startTime := time.UnixMilli(bars[evalStartIdx].OpenTime).UTC()
+	startTime := time.UnixMilli(window.bars[window.evalStartIdx].OpenTime).UTC()
 	lastInjectionYear, lastInjectionMonth := startTime.Year(), startTime.Month()
+	startPrice := window.bars[window.evalStartIdx].Close
+	beginningEquity := spawn.Policy.InitialCapitalUSDT + spawn.Policy.ColdSealedBTC*startPrice
+	btcCurveBaseEquity := 0.0
+	btcCurveBaseSet := false
 
-	for i := range bars {
+	for i := range window.bars {
 		select {
 		case <-ctx.Done():
 			return Metrics{}, ctx.Err()
 		default:
 		}
 
-		bar := bars[i]
+		bar := window.bars[i]
 		barTime := time.UnixMilli(bar.OpenTime).UTC()
-		if i == evalStartIdx {
-			portfolio.USDTBalance = params.SpawnPoint.Policy.InitialCapitalUSDT
-			portfolio.ColdSealedBTC = params.SpawnPoint.Policy.ColdSealedBTC
-			if params.SpawnPoint.Policy.ColdSealedBTC > 0 {
+		if i == window.evalStartIdx {
+			portfolio.USDTBalance = spawn.Policy.InitialCapitalUSDT
+			portfolio.ColdSealedBTC = spawn.Policy.ColdSealedBTC
+			if spawn.Policy.InitialCapitalUSDT > 0 {
+				capitalFlows = append(capitalFlows, CapitalFlow{
+					TimestampMS:      bar.OpenTime,
+					Kind:             "initial",
+					Amount:           spawn.Policy.InitialCapitalUSDT,
+					TotalInjected:    totalInjected,
+					USDTBalanceAfter: portfolio.USDTBalance,
+				})
+			}
+			if spawn.Policy.ColdSealedBTC > 0 {
 				lots = append(lots, quant.SpotLot{
 					LotType:      quant.SpotLotTypeColdSealed,
-					Amount:       params.SpawnPoint.Policy.ColdSealedBTC,
+					Amount:       spawn.Policy.ColdSealedBTC,
 					CostPrice:    bar.Close,
 					CreatedAt:    barTime,
 					IsColdSealed: true,
 				})
 			}
 		}
-		if params.SpawnPoint.Policy.MonthlyInjectUSDT > 0 && bar.OpenTime >= evalStartMS &&
+		if spawn.Policy.MonthlyInjectUSDT > 0 && bar.OpenTime >= window.evalStartMS &&
 			(barTime.Year() != lastInjectionYear || barTime.Month() != lastInjectionMonth) {
-			portfolio.USDTBalance += params.SpawnPoint.Policy.MonthlyInjectUSDT
-			totalInjected += params.SpawnPoint.Policy.MonthlyInjectUSDT
-			cashFlows = append(cashFlows, cashFlow{At: barTime, Amount: params.SpawnPoint.Policy.MonthlyInjectUSDT})
+			portfolio.USDTBalance += spawn.Policy.MonthlyInjectUSDT
+			totalInjected += spawn.Policy.MonthlyInjectUSDT
+			cashFlows = append(cashFlows, cashFlow{At: barTime, Amount: spawn.Policy.MonthlyInjectUSDT})
+			capitalFlows = append(capitalFlows, CapitalFlow{
+				TimestampMS:      bar.OpenTime,
+				Kind:             "monthly_inject",
+				Amount:           spawn.Policy.MonthlyInjectUSDT,
+				TotalInjected:    totalInjected,
+				USDTBalanceAfter: portfolio.USDTBalance,
+			})
 			lastInjectionYear, lastInjectionMonth = barTime.Year(), barTime.Month()
 		}
 
 		portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 		portfolio.FloatBTC = quant.FloatBTCTotal(lots)
 
-		if bar.OpenTime >= evalStartMS {
-			output := sigbalance.Step(quant.StrategyInput{
+		if bar.OpenTime >= window.evalStartMS {
+			portfolioBefore := portfolio
+			output := step(quant.StrategyInput{
 				InstanceID:   0,
 				Symbol:       "BTCUSDT",
-				Closes:       quant.ExtractCloses(bars[:i+1]),
-				Timestamps:   quant.ExtractTimestamps(bars[:i+1]),
+				Closes:       window.closes[:i+1],
+				Timestamps:   window.timestamps[:i+1],
 				Portfolio:    portfolio,
 				Lots:         lots,
 				RuntimeState: runtimeState,
 				NowMS:        bar.OpenTime,
-			}, params)
+			})
 
 			lots = applyLotTransitions(lots, output.LotTransitions)
 			portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 			portfolio.FloatBTC = quant.FloatBTCTotal(lots)
-			portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, output.Orders, bar.Close, barTime, lotStep, lotMin, params.SpawnPoint.Risk.TakerFeeRate)
+			portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, output.Orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
 			runtimeState = output.RuntimeStateNext
+			portfolio.DeadBTC = quant.DeadBTCTotal(lots)
+			portfolio.FloatBTC = quant.FloatBTCTotal(lots)
+			if options.captureRebalanceEvents && (len(output.Orders) > 0 || len(output.LotTransitions) > 0) {
+				rebalanceEvents = append(rebalanceEvents, RebalanceEvent{
+					TimestampMS:     bar.OpenTime,
+					Price:           bar.Close,
+					Orders:          cloneTradeIntents(output.Orders),
+					LotTransitions:  cloneLotTransitionIntents(output.LotTransitions),
+					PortfolioBefore: portfolioBefore,
+					PortfolioAfter:  portfolio,
+					Diagnostics:     cloneDiagnostics(output.Diagnostics),
+				})
+			}
 			decisionCount++
 		}
 
 		portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 		portfolio.FloatBTC = quant.FloatBTCTotal(lots)
-		if bar.OpenTime >= evalStartMS {
+		if bar.OpenTime >= window.evalStartMS {
 			totalEquity := portfolio.USDTBalance + (portfolio.DeadBTC+portfolio.FloatBTC+portfolio.ColdSealedBTC)*bar.Close
 			equityCurve = append(equityCurve, totalEquity)
+			equityTimestamps = append(equityTimestamps, bar.OpenTime)
+			injectedCurve = append(injectedCurve, totalInjected)
+			if !btcCurveBaseSet {
+				btcCurveBaseEquity = totalEquity
+				btcCurveBaseSet = true
+			}
+			if startPrice > 0 {
+				btcPriceCurve = append(btcPriceCurve, btcCurveBaseEquity*bar.Close/startPrice)
+			} else {
+				btcPriceCurve = append(btcPriceCurve, btcCurveBaseEquity)
+			}
 			equityPoints = append(equityPoints, equityPoint{At: barTime, Equity: totalEquity})
 		}
+	}
+	scratch.lots = lots
+	scratch.cashFlows = cashFlows
+	scratch.capitalFlows = capitalFlows
+	scratch.equityCurve = equityCurve
+	scratch.equityTimestamps = equityTimestamps
+	scratch.btcPriceCurve = btcPriceCurve
+	scratch.injectedCurve = injectedCurve
+	scratch.equityPoints = equityPoints
+	if options.captureRebalanceEvents {
+		scratch.rebalanceEvents = rebalanceEvents
 	}
 
 	if len(equityCurve) == 0 {
 		return Metrics{}, nil
 	}
 
-	endTime := time.UnixMilli(bars[len(bars)-1].OpenTime).UTC()
-	beginningEquity := params.SpawnPoint.Policy.InitialCapitalUSDT + params.SpawnPoint.Policy.ColdSealedBTC*bars[evalStartIdx].Close
-	dcaBaseline := quant.SimulateGhostDCA(bars[evalStartIdx:], quant.GhostDCAConfig{
-		InitialCapitalUSDT: beginningEquity,
-		MonthlyInjectUSDT:  params.SpawnPoint.Policy.MonthlyInjectUSDT,
-	})
+	totalBudgetCurve := resetFloat64s(&scratch.totalBudgetCurve, len(equityCurve))
+	btcAllInCurve := resetFloat64s(&scratch.btcAllInCurve, len(equityCurve))
+	for i, equity := range equityCurve {
+		remainingPlannedCash := totalInjected - injectedCurve[i]
+		if remainingPlannedCash < 0 {
+			remainingPlannedCash = 0
+		}
+		totalBudgetEquity := equity + remainingPlannedCash
+		totalBudgetCurve = append(totalBudgetCurve, totalBudgetEquity)
+		if startPrice > 0 {
+			btcAllInCurve = append(btcAllInCurve, totalBudgetCurve[0]*window.bars[window.evalStartIdx+i].Close/startPrice)
+		} else {
+			btcAllInCurve = append(btcAllInCurve, totalBudgetCurve[0])
+		}
+	}
+	scratch.totalBudgetCurve = totalBudgetCurve
+	scratch.btcAllInCurve = btcAllInCurve
+
+	endTime := time.UnixMilli(window.bars[len(window.bars)-1].OpenTime).UTC()
+	dcaBaseline := quant.GhostDCAResult{}
+	if !options.skipDCABaseline {
+		dcaBaseline = quant.SimulateGhostDCA(window.bars[window.evalStartIdx:], quant.GhostDCAConfig{
+			InitialCapitalUSDT: beginningEquity,
+			MonthlyInjectUSDT:  spawn.Policy.MonthlyInjectUSDT,
+		})
+	}
 	roi := modifiedDietzROI(beginningEquity, equityCurve[len(equityCurve)-1], cashFlows, startTime, endTime)
 	maxDrawdown := quant.MaxDrawdown(equityCurve)
 	metrics := Metrics{
-		FinalEquity:   equityCurve[len(equityCurve)-1],
-		TotalInjected: totalInjected,
-		MaxDrawdown:   maxDrawdown,
-		ROI:           roi,
-		DCABaseline:   dcaBaseline,
-		AlphaROI:      roi - dcaBaseline.ROI,
-		DrawdownDelta: maxDrawdown - dcaBaseline.MaxDrawdown,
-		EquityCurve:   equityCurve,
-		DecisionCount: decisionCount,
+		FinalEquity:      equityCurve[len(equityCurve)-1],
+		TotalInjected:    totalInjected,
+		MaxDrawdown:      maxDrawdown,
+		ROI:              roi,
+		DCABaseline:      dcaBaseline,
+		AlphaROI:         roi - dcaBaseline.ROI,
+		DrawdownDelta:    maxDrawdown - dcaBaseline.MaxDrawdown,
+		EquityCurve:      equityCurve,
+		EquityTimestamps: equityTimestamps,
+		BTCPriceCurve:    btcPriceCurve,
+		TotalBudgetCurve: totalBudgetCurve,
+		BTCAllInCurve:    btcAllInCurve,
+		DecisionCount:    decisionCount,
+		RebalanceEvents:  rebalanceEvents,
+		CapitalFlows:     capitalFlows,
 	}
 	attachMonthlyMetrics(&metrics, equityPoints, beginningEquity, cashFlows)
 	return metrics, nil
+}
+
+func preparedFromBars(bars []quant.Bar, evalStartMS int64) preparedWindow {
+	return preparedWindow{
+		bars:         bars,
+		evalStartMS:  evalStartMS,
+		evalStartIdx: firstBarIndexAtOrAfter(bars, evalStartMS),
+	}
+}
+
+func preparedFromCrucibleWindow(window quant.CrucibleWindow) preparedWindow {
+	evalStartIdx := window.EvalStartIdx
+	if evalStartIdx < 0 || evalStartIdx >= len(window.Bars) {
+		evalStartIdx = firstBarIndexAtOrAfter(window.Bars, window.EvalStartMS)
+	}
+	return preparedWindow{
+		bars:         window.Bars,
+		closes:       window.Closes,
+		timestamps:   window.Timestamps,
+		evalStartMS:  window.EvalStartMS,
+		evalStartIdx: evalStartIdx,
+	}
+}
+
+func resetLots(scratch *Scratch) []quant.SpotLot {
+	if cap(scratch.lots) < 16 {
+		scratch.lots = make([]quant.SpotLot, 0, 16)
+		return scratch.lots
+	}
+	scratch.lots = scratch.lots[:0]
+	return scratch.lots
+}
+
+func resetCashFlows(scratch *Scratch) []cashFlow {
+	scratch.cashFlows = scratch.cashFlows[:0]
+	return scratch.cashFlows
+}
+
+func resetCapitalFlows(scratch *Scratch, capacity int) []CapitalFlow {
+	if cap(scratch.capitalFlows) < capacity {
+		scratch.capitalFlows = make([]CapitalFlow, 0, capacity)
+		return scratch.capitalFlows
+	}
+	scratch.capitalFlows = scratch.capitalFlows[:0]
+	return scratch.capitalFlows
+}
+
+func resetFloat64s(values *[]float64, capacity int) []float64 {
+	if cap(*values) < capacity {
+		*values = make([]float64, 0, capacity)
+		return *values
+	}
+	*values = (*values)[:0]
+	return *values
+}
+
+func resetInt64s(values *[]int64, capacity int) []int64 {
+	if cap(*values) < capacity {
+		*values = make([]int64, 0, capacity)
+		return *values
+	}
+	*values = (*values)[:0]
+	return *values
+}
+
+func resetEquityPoints(scratch *Scratch, capacity int) []equityPoint {
+	if cap(scratch.equityPoints) < capacity {
+		scratch.equityPoints = make([]equityPoint, 0, capacity)
+		return scratch.equityPoints
+	}
+	scratch.equityPoints = scratch.equityPoints[:0]
+	return scratch.equityPoints
+}
+
+func resetRebalanceEvents(scratch *Scratch, capacity int) []RebalanceEvent {
+	if cap(scratch.rebalanceEvents) < capacity {
+		scratch.rebalanceEvents = make([]RebalanceEvent, 0, capacity)
+		return scratch.rebalanceEvents
+	}
+	scratch.rebalanceEvents = scratch.rebalanceEvents[:0]
+	return scratch.rebalanceEvents
+}
+
+func cloneTradeIntents(values []quant.TradeIntent) []quant.TradeIntent {
+	if len(values) == 0 {
+		return nil
+	}
+	out := make([]quant.TradeIntent, 0, len(values))
+	for _, value := range values {
+		if len(value.Metadata) > 0 {
+			value.Metadata = cloneDiagnostics(value.Metadata)
+		}
+		out = append(out, value)
+	}
+	return out
+}
+
+func cloneLotTransitionIntents(values []quant.LotTransitionIntent) []quant.LotTransitionIntent {
+	if len(values) == 0 {
+		return nil
+	}
+	out := make([]quant.LotTransitionIntent, 0, len(values))
+	for _, value := range values {
+		if len(value.Metadata) > 0 {
+			value.Metadata = cloneDiagnostics(value.Metadata)
+		}
+		out = append(out, value)
+	}
+	return out
+}
+
+func cloneDiagnostics(values map[string]any) map[string]any {
+	if len(values) == 0 {
+		return nil
+	}
+	out := make(map[string]any, len(values))
+	for key, value := range values {
+		out[key] = value
+	}
+	return out
 }
 
 func attachMonthlyMetrics(metrics *Metrics, points []equityPoint, beginningEquity float64, flows []cashFlow) {

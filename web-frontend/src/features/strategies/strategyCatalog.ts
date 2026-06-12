@@ -11,17 +11,129 @@ export type StrategyCatalogItem = {
 export const strategyCatalog: Record<string, StrategyCatalogItem> = {
   'sigbalance-btc-spot': {
     strategyID: 'sigbalance-btc-spot',
-    title: '动态均衡策略',
-    description: '围绕长期积累与活跃仓位调节构建，目标是在长期持有基础上提升资金利用效率。',
+    title: '\u52a8\u6001\u5747\u8861\u7b56\u7565',
+    description:
+      'Long-term accumulation with active floating-position rebalancing to improve capital efficiency.',
     color: '#2dd4bf',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'cyclesig-btc-spot': {
+    strategyID: 'cyclesig-btc-spot',
+    title: '\u56db\u5e74\u5468\u671f\u5747\u8861',
+    description:
+      'Adds four-year cycle phase controls to SigBalance accumulation, defense, and release behavior.',
+    color: '#a3e635',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'cyclesig-donchian-btc-spot': {
+    strategyID: 'cyclesig-donchian-btc-spot',
+    title: '\u5468\u671f\u7a81\u7834\u5747\u8861',
+    description:
+      'Combines cycle-aware SigBalance accumulation with cycle-adjusted Donchian breakout participation.',
+    color: '#f43f5e',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'cyclebreak-btc-spot': {
+    strategyID: 'cyclebreak-btc-spot',
+    title: '\u56db\u5e74\u5468\u671f\u7a81\u7834',
+    description:
+      'Strong timing BTC spot template with wide cycle windows, breakout adds, runner locks, and hard breakdown exits.',
+    color: '#eab308',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'trendvol-btc-spot': {
+    strategyID: 'trendvol-btc-spot',
+    title: '\u8d8b\u52bf\u6ce2\u52a8\u7b56\u7565',
+    description:
+      'Maps medium-term trend strength and volatility budget into a BTC spot target weight.',
+    color: '#38bdf8',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'cppi-tipp-btc-spot': {
+    strategyID: 'cppi-tipp-btc-spot',
+    title: 'CPPI/TIPP \u5730\u677f\u9884\u7b97',
+    description:
+      'Uses a floor-budget profile to control BTC exposure with a defensive cash buffer.',
+    color: '#22c55e',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'donchian-vol-btc-spot': {
+    strategyID: 'donchian-vol-btc-spot',
+    title: 'Donchian \u7a81\u7834\u8282\u6d41',
+    description:
+      'Targets breakout participation while throttling exposure in high-volatility regimes.',
+    color: '#0ea5e9',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'ema-regime-btc-spot': {
+    strategyID: 'ema-regime-btc-spot',
+    title: '\u53cc\u901f EMA \u4e09\u72b6\u6001',
+    description:
+      'Uses fast and slow EMA conditions to separate bullish, neutral, and defensive profiles.',
+    color: '#6366f1',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'inventory-rebalance-btc-spot': {
+    strategyID: 'inventory-rebalance-btc-spot',
+    title: '\u5e93\u5b58\u504f\u7f6e\u518d\u5e73\u8861',
+    description:
+      'Anchors on a core BTC allocation and adjusts around inventory and price deviation.',
+    color: '#14b8a6',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'dynamic-dca-va-btc-spot': {
+    strategyID: 'dynamic-dca-va-btc-spot',
+    title: '\u52a8\u6001 DCA/VA',
+    description:
+      'Adjusts capital deployment speed across cold, warm, and drawdown-sensitive conditions.',
+    color: '#84cc16',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'drawdown-accum-btc-spot': {
+    strategyID: 'drawdown-accum-btc-spot',
+    title: '\u56de\u64a4\u654f\u611f\u52a0\u4ed3',
+    description:
+      'Raises target exposure in conservative layers when drawdown and oversold filters align.',
+    color: '#f97316',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
+  'kelly-lite-btc-spot': {
+    strategyID: 'kelly-lite-btc-spot',
+    title: '\u4fdd\u5b88 Kelly-Lite',
+    description:
+      'Applies conservative fractional-Kelly style sizing with strong caps and shrinkage.',
+    color: '#ec4899',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
     supportsEvolution: true,
   },
   'hkipo-subscription': {
     strategyID: 'hkipo-subscription',
-    title: '港股打新模型',
-    description: '基于获配率、首日收益、融资成本与破发尾部风险的打新期望值评分模型。',
+    title: '\u6e2f\u80a1\u6253\u65b0\u6a21\u578b',
+    description:
+      'Scores IPO subscription expected value using allocation, first-day return, cost, and tail risk.',
     color: '#f59e0b',
     exchange: 'HKEX IPO',
     pairs: ['HKD IPO'],

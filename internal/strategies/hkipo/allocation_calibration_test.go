@@ -142,6 +142,7 @@ func TestBGroupFallbackUsesHotnessMultiplierAndHaircut(t *testing.T) {
 		PublicSubscriptionMultiple: 200,
 		ListingDate:                time.Date(2025, 8, 4, 0, 0, 0, 0, time.UTC),
 		Mechanism:                  allocationMechanismA,
+		ProductionModel:            AllocationEvaluationModelResidualProduction,
 	}
 	result := EstimateAllocation(input)
 	want := 0.35 / (200 * 1.3) * 0.9
@@ -710,7 +711,7 @@ func TestAllocationReasonContainsStandardFields(t *testing.T) {
 		"guaranteed_one_lot_lots=",
 		"selector_policy_version=HKIPO_ALLOCATION_SELECTOR_V0_3",
 		"actual_selected_model=rule_only",
-		"actual_production_model=residual_surface_production",
+		"actual_production_model=allocation_high_capital_structural_router_v14",
 	}
 	for _, token := range wantTokens {
 		if !strings.Contains(result.AllocationReason, token) {
@@ -730,8 +731,8 @@ func TestSelectorProductionFreezeReportMetadata(t *testing.T) {
 	if report.ExternalModelName != AllocationEvaluationModelWeightedHistory {
 		t.Fatalf("expected external compatible model name, got %+v", report)
 	}
-	if report.ActualProductionModel != AllocationEvaluationModelResidualProduction {
-		t.Fatalf("expected residual production actual production model, got %+v", report)
+	if report.ActualProductionModel != AllocationEvaluationModelHighCapitalV14 {
+		t.Fatalf("expected high-capital structural router actual production model, got %+v", report)
 	}
 	if !report.SelectorEnabled || report.SelectorPolicyVersion != AllocationSelectorPolicyVersion {
 		t.Fatalf("expected selector policy metadata, got %+v", report)
@@ -742,11 +743,11 @@ func TestSelectorProductionFreezeReportMetadata(t *testing.T) {
 }
 
 func TestProductionGuardPassesWithinCurrentThresholds(t *testing.T) {
-	report := AllocationCalibrationEvaluationReport{Models: map[string]AllocationCalibrationEvaluationMetrics{
-		AllocationEvaluationModelRuleOnly:           {Count: 10, ProfitErrorHKD: 100},
-		AllocationEvaluationModelSelectorManaged:    {Count: 10, ProfitErrorHKD: 100.5},
-		AllocationEvaluationModelResidualProduction: {Count: 10, ProfitErrorHKD: 94},
-		AllocationEvaluationModelWeightedHistory:    {Count: 10, ProfitErrorHKD: 200},
+	report := AllocationCalibrationEvaluationReport{ProductionModel: AllocationEvaluationModelHighCapitalV14, Models: map[string]AllocationCalibrationEvaluationMetrics{
+		AllocationEvaluationModelRuleOnly:        {Count: 10, ProfitErrorHKD: 100},
+		AllocationEvaluationModelSelectorManaged: {Count: 10, ProfitErrorHKD: 100.5},
+		AllocationEvaluationModelHighCapitalV14:  {Count: 10, ProfitErrorHKD: 94},
+		AllocationEvaluationModelWeightedHistory: {Count: 10, ProfitErrorHKD: 200},
 	}}
 	report.applyProductionGuard()
 	if !report.ProductionGuardPass {
@@ -755,11 +756,11 @@ func TestProductionGuardPassesWithinCurrentThresholds(t *testing.T) {
 }
 
 func TestProductionGuardFailsWhenSelectorExceedsRuleTolerance(t *testing.T) {
-	report := AllocationCalibrationEvaluationReport{Models: map[string]AllocationCalibrationEvaluationMetrics{
-		AllocationEvaluationModelRuleOnly:           {Count: 10, ProfitErrorHKD: 100},
-		AllocationEvaluationModelSelectorManaged:    {Count: 10, ProfitErrorHKD: 102},
-		AllocationEvaluationModelResidualProduction: {Count: 10, ProfitErrorHKD: 98},
-		AllocationEvaluationModelWeightedHistory:    {Count: 10, ProfitErrorHKD: 200},
+	report := AllocationCalibrationEvaluationReport{ProductionModel: AllocationEvaluationModelHighCapitalV14, Models: map[string]AllocationCalibrationEvaluationMetrics{
+		AllocationEvaluationModelRuleOnly:        {Count: 10, ProfitErrorHKD: 100},
+		AllocationEvaluationModelSelectorManaged: {Count: 10, ProfitErrorHKD: 102},
+		AllocationEvaluationModelHighCapitalV14:  {Count: 10, ProfitErrorHKD: 98},
+		AllocationEvaluationModelWeightedHistory: {Count: 10, ProfitErrorHKD: 200},
 	}}
 	report.applyProductionGuard()
 	if report.ProductionGuardPass || !strings.Contains(report.ProductionGuardReason, "better than rule_only") {

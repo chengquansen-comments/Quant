@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react'
 
 import { Card } from '../../shared/ui/Card'
 import { getStrategies } from '../../shared/services/strategies'
@@ -23,6 +23,16 @@ export function InstanceCreatePage() {
     queryFn: getStrategies,
   })
 
+  const liveTemplates = useMemo(
+    () => (templatesQuery.data ?? []).filter((template) => template.is_spot),
+    [templatesQuery.data],
+  )
+
+  const selectedTemplate = useMemo(
+    () => liveTemplates.find((template) => template.id === selectedTemplateID) ?? null,
+    [selectedTemplateID, liveTemplates],
+  )
+
   const createMutation = useMutation({
     mutationFn: createInstance,
     onSuccess: (instance) => {
@@ -33,18 +43,16 @@ export function InstanceCreatePage() {
     },
   })
 
-  const selectedTemplate = useMemo(
-    () => templatesQuery.data?.find((template) => template.id === selectedTemplateID) ?? null,
-    [selectedTemplateID, templatesQuery.data],
-  )
+  const errorMessage = createMutation.error instanceof Error ? createMutation.error.message : ''
+  const canCreate = Boolean(selectedTemplateID && selectedTemplate && capitalQuota >= 0 && monthlyInject >= 0 && coldSealedBTC >= 0)
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">
       <Card className="p-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold text-slate-100">创建实例</h1>
-            <p className="mt-2 text-sm text-slate-500">选择策略模板并配置资金参数，创建新的运行实例。</p>
+            <p className="mt-2 text-sm text-slate-500">选择现货策略模板，配置资金参数后创建新的运行实例。</p>
           </div>
           <div className="rounded-full border border-white/8 px-4 py-2 text-sm text-slate-400">Step {step} / 2</div>
         </div>
@@ -54,7 +62,7 @@ export function InstanceCreatePage() {
         <Card className="p-6">
           <h2 className="text-lg font-semibold text-slate-100">选择策略模板</h2>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {(templatesQuery.data ?? []).map((template) => {
+            {liveTemplates.map((template) => {
               const catalog = getCatalogItem(template.strategy_id)
               const active = selectedTemplateID === template.id
               return (
@@ -72,7 +80,7 @@ export function InstanceCreatePage() {
           </div>
           <div className="mt-6 flex justify-end">
             <button
-              className="inline-flex items-center gap-2 rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-60"
               disabled={!selectedTemplateID}
               onClick={() => setStep(2)}
               type="button"
@@ -84,13 +92,10 @@ export function InstanceCreatePage() {
         </Card>
       ) : (
         <Card className="p-6">
-          <div className="mb-6 flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-slate-100">填写实例配置</h2>
               <p className="mt-2 text-sm text-slate-500">{getCatalogItem(selectedTemplate?.strategy_id ?? '')?.title ?? selectedTemplate?.name}</p>
-              {selectedTemplate && !selectedTemplate.is_spot ? (
-                <p className="mt-2 text-sm text-amber-300">该模板当前仅支持研究与回测，暂不创建实盘实例。</p>
-              ) : null}
             </div>
             <button
               className="inline-flex items-center gap-2 rounded-full border border-white/8 px-4 py-2 text-sm text-slate-300 hover:text-[#2dd4bf]"
@@ -105,15 +110,17 @@ export function InstanceCreatePage() {
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="实例名称" value={name} onChange={setName} />
             <Field label="交易对" value="BTCUSDT" onChange={() => undefined} disabled />
-            <Field label="初始资金配额 (USDT)" type="number" value={String(capitalQuota)} onChange={(value) => setCapitalQuota(Number(value))} />
-            <Field label="月度注资金额 (USDT)" type="number" value={String(monthlyInject)} onChange={(value) => setMonthlyInject(Number(value))} />
-            <Field label="封存资产量 (BTC)" type="number" value={String(coldSealedBTC)} onChange={(value) => setColdSealedBTC(Number(value))} />
+            <Field label="初始资金配额 (USDT)" type="number" value={String(capitalQuota)} onChange={(value) => setCapitalQuota(toNumber(value))} />
+            <Field label="月度注资金额 (USDT)" type="number" value={String(monthlyInject)} onChange={(value) => setMonthlyInject(toNumber(value))} />
+            <Field label="封存资产数量 (BTC)" type="number" value={String(coldSealedBTC)} onChange={(value) => setColdSealedBTC(toNumber(value))} />
           </div>
+
+          {errorMessage ? <p className="mt-4 rounded-lg border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{errorMessage}</p> : null}
 
           <div className="mt-6 flex justify-end">
             <button
-              className="rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-60"
-              disabled={createMutation.isPending || !selectedTemplateID || !selectedTemplate?.is_spot}
+              className="inline-flex items-center gap-2 rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={createMutation.isPending || !canCreate}
               onClick={() =>
                 createMutation.mutate({
                   template_id: selectedTemplateID,
@@ -126,6 +133,7 @@ export function InstanceCreatePage() {
               }
               type="button"
             >
+              {createMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
               创建实例
             </button>
           </div>
@@ -152,7 +160,7 @@ function Field({
     <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
       <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</div>
       <input
-        className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"
+        className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none disabled:text-slate-400"
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         type={type}
@@ -160,4 +168,9 @@ function Field({
       />
     </label>
   )
+}
+
+function toNumber(value: string) {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : 0
 }

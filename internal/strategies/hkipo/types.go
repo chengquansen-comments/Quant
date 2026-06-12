@@ -45,16 +45,19 @@ type CandidateSnapshot struct {
 	ApplicationLotTiers       []int  `json:"application_lot_tiers,omitempty"`
 	ApplicationLotTiersSource string `json:"application_lot_tiers_source,omitempty"`
 
-	OfferSizeHKD        float64 `json:"offer_size_hkd,omitempty"`
-	MarketCapHKD        float64 `json:"market_cap_hkd,omitempty"`
-	OfferToMarketCapPct float64 `json:"offer_to_market_cap_pct,omitempty"`
-	PublicOfferPct      float64 `json:"public_offer_pct,omitempty"`
-	CornerstonePct      float64 `json:"cornerstone_pct,omitempty"`
-	OldSharePct         float64 `json:"old_share_pct,omitempty"`
-	AShareListed        bool    `json:"a_share_listed,omitempty"`
-	AShareCode          string  `json:"a_share_code,omitempty"`
-	ASharePriceCNY      float64 `json:"a_share_price_cny,omitempty"`
-	HAPremiumPct        float64 `json:"h_a_premium_pct,omitempty"`
+	OfferSizeHKD             float64 `json:"offer_size_hkd,omitempty"`
+	MarketCapHKD             float64 `json:"market_cap_hkd,omitempty"`
+	OfferToMarketCapPct      float64 `json:"offer_to_market_cap_pct,omitempty"`
+	PublicOfferPct           float64 `json:"public_offer_pct,omitempty"`
+	InitialPublicOfferShares float64 `json:"initial_public_offer_shares,omitempty"`
+	FinalPublicOfferShares   float64 `json:"final_public_offer_shares,omitempty"`
+	PoolPublicOfferShares    float64 `json:"pool_public_offer_shares,omitempty"`
+	CornerstonePct           float64 `json:"cornerstone_pct,omitempty"`
+	OldSharePct              float64 `json:"old_share_pct,omitempty"`
+	AShareListed             bool    `json:"a_share_listed,omitempty"`
+	AShareCode               string  `json:"a_share_code,omitempty"`
+	ASharePriceCNY           float64 `json:"a_share_price_cny,omitempty"`
+	HAPremiumPct             float64 `json:"h_a_premium_pct,omitempty"`
 
 	PriceToSales            float64 `json:"price_to_sales,omitempty"`
 	PriceToEarnings         float64 `json:"price_to_earnings,omitempty"`

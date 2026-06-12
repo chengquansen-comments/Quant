@@ -87,6 +87,7 @@ func newSystemStatusTestDB(t *testing.T) *store.DB {
 		&store.GeneRecord{},
 		&store.StrategyInstance{},
 		&store.PortfolioState{},
+		&store.InstanceBacktestSummary{},
 		&store.TradeRecord{},
 		&store.AccountBalance{},
 		&store.KLine{},

@@ -521,6 +521,7 @@ type hkipoLivePlanLegView struct {
 	TopHeadAmountHKD                  float64                         `json:"top_head_amount_hkd,omitempty"`
 	AllocationLadderStructure         hkipo.AllocationLadderStructure `json:"allocation_ladder_structure,omitempty"`
 	ExpectedDay1ReturnPct             float64                         `json:"expected_day1_return_pct"`
+	ExpectedWeek1ReturnPct            *float64                        `json:"expected_week1_return_pct,omitempty"`
 	ReturnRankingReturnPct            float64                         `json:"return_ranking_return_pct,omitempty"`
 	ReturnModelVersion                string                          `json:"return_model_version,omitempty"`
 	ReturnAlphaComponents             string                          `json:"return_alpha_components,omitempty"`
@@ -2043,6 +2044,8 @@ func (h *HKIPOResearchHandler) buildLiveComparisonPlan(id, name, kind, modelID s
 				leg.Week1ContinuationProbability = prediction.Probability
 				leg.Week1ContinuationDeltaPct = prediction.PredictedWeek1DeltaPct
 				leg.Week1ContinuationReturnPct = prediction.PredictedWeek1ReturnPct
+				expectedWeek1ReturnPct := prediction.PredictedWeek1ReturnPct
+				leg.ExpectedWeek1ReturnPct = &expectedWeek1ReturnPct
 				leg.Week1ContinuationConfidence = prediction.Confidence
 				leg.Week1ContinuationModelVersion = prediction.ModelVersion
 				leg.Week1ContinuationReason = prediction.Reason

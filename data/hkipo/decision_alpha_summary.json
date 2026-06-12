@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-25T14:53:54.252367Z",
+  "generated_at": "2026-06-11T06:59:47.7228764Z",
   "input_path": "data/hkipo_recent_events.json",
   "aligned_path": "data/hkipo/allocation_tier_alignment_records.tsv",
   "mode": "walk_forward_static_champions",
@@ -12,24 +12,24 @@
   },
   "return_champion": {
     "model_type": "return",
-    "gene_id": 48,
+    "gene_id": 39,
     "role": "champion",
-    "label": "return champion #48"
+    "label": "return champion #39"
   },
   "decision_champion": {
     "model_type": "decision",
-    "gene_id": 19,
+    "gene_id": 49,
     "role": "champion",
-    "label": "decision champion #19"
+    "label": "decision champion #49"
   },
-  "sample_count": 143,
+  "sample_count": 156,
   "evaluated_option_count": 4349,
-  "batch_count": 84,
+  "batch_count": 93,
   "baseline_metrics": {
     "count": 131,
     "selected_count": 81,
-    "realized_net_profit_hkd": -195695.07781979695,
-    "expected_net_profit_error_hkd": 363431.21816422354,
+    "realized_net_profit_hkd": -195695.07781979966,
+    "expected_net_profit_error_hkd": 363240.309570333,
     "ev_rank_correlation": 0.02531645569620253,
     "top_k_ev_hit_rate": 0.8148148148148148,
     "loss_ipo_avoidance_rate": 0.3870967741935484,
@@ -37,9 +37,9 @@
     "missed_winner_count": 15,
     "false_positive_count": 15,
     "same_batch_top1_hit_rate": 0.8227848101265823,
-    "capital_efficiency_hkd_per_1m": -207.1220542443059,
-    "mean_selected_expected_net_hkd": 281317.328611102,
-    "mean_selected_actual_net_hkd": -2415.9886150592215
+    "capital_efficiency_hkd_per_1m": -207.12205424430877,
+    "mean_selected_expected_net_hkd": 281831.33471144986,
+    "mean_selected_actual_net_hkd": -2415.988615059255
   },
   "models": [
     {
@@ -48,18 +48,18 @@
       "metrics": {
         "count": 131,
         "selected_count": 81,
-        "realized_net_profit_hkd": -195695.07781979808,
-        "expected_net_profit_error_hkd": 363431.21816422354,
-        "ev_rank_correlation": 0.025316455696202524,
+        "realized_net_profit_hkd": -195695.07781979922,
+        "expected_net_profit_error_hkd": 363240.3095703329,
+        "ev_rank_correlation": 0.02531645569620253,
         "top_k_ev_hit_rate": 0.8148148148148148,
         "loss_ipo_avoidance_rate": 0.3870967741935484,
         "selected_negative_ipo_count": 19,
         "missed_winner_count": 15,
         "false_positive_count": 15,
         "same_batch_top1_hit_rate": 0.8227848101265823,
-        "capital_efficiency_hkd_per_1m": -207.12205424430712,
-        "mean_selected_expected_net_hkd": 281317.3286111021,
-        "mean_selected_actual_net_hkd": -2415.9886150592356
+        "capital_efficiency_hkd_per_1m": -207.12205424430832,
+        "mean_selected_expected_net_hkd": 281831.33471144986,
+        "mean_selected_actual_net_hkd": -2415.9886150592497
       },
       "active_rows": 0,
       "boundary_rows": 6,
@@ -75,18 +75,18 @@
       "metrics": {
         "count": 131,
         "selected_count": 81,
-        "realized_net_profit_hkd": -195695.07781979698,
-        "expected_net_profit_error_hkd": 363431.21816422365,
-        "ev_rank_correlation": 0.02531645569620254,
+        "realized_net_profit_hkd": -195695.0778197984,
+        "expected_net_profit_error_hkd": 363240.30957033293,
+        "ev_rank_correlation": 0.02531645569620253,
         "top_k_ev_hit_rate": 0.8148148148148148,
         "loss_ipo_avoidance_rate": 0.3870967741935484,
         "selected_negative_ipo_count": 19,
         "missed_winner_count": 15,
         "false_positive_count": 15,
         "same_batch_top1_hit_rate": 0.8227848101265823,
-        "capital_efficiency_hkd_per_1m": -207.12205424430593,
-        "mean_selected_expected_net_hkd": 281317.3286111021,
-        "mean_selected_actual_net_hkd": -2415.988615059222
+        "capital_efficiency_hkd_per_1m": -207.12205424430744,
+        "mean_selected_expected_net_hkd": 281831.3347114499,
+        "mean_selected_actual_net_hkd": -2415.9886150592397
       },
       "active_rows": 6,
       "boundary_rows": 6,
@@ -102,20 +102,20 @@
       "metrics": {
         "count": 131,
         "selected_count": 81,
-        "realized_net_profit_hkd": -195695.07781979896,
-        "expected_net_profit_error_hkd": 363431.21816422365,
-        "ev_rank_correlation": 0.02531645569620253,
+        "realized_net_profit_hkd": -195695.0778197994,
+        "expected_net_profit_error_hkd": 363240.30957033293,
+        "ev_rank_correlation": 0.025316455696202538,
         "top_k_ev_hit_rate": 0.8148148148148148,
         "loss_ipo_avoidance_rate": 0.3870967741935484,
         "selected_negative_ipo_count": 19,
         "missed_winner_count": 15,
         "false_positive_count": 15,
         "same_batch_top1_hit_rate": 0.8227848101265823,
-        "capital_efficiency_hkd_per_1m": -207.12205424430803,
-        "mean_selected_expected_net_hkd": 281317.3286111021,
-        "mean_selected_actual_net_hkd": -2415.9886150592465
+        "capital_efficiency_hkd_per_1m": -207.1220542443085,
+        "mean_selected_expected_net_hkd": 281831.33471144986,
+        "mean_selected_actual_net_hkd": -2415.988615059252
       },
-      "active_rows": 96,
+      "active_rows": 103,
       "boundary_rows": 6,
       "break_veto_rows": 0,
       "same_batch_rows": 7,
@@ -129,18 +129,18 @@
       "metrics": {
         "count": 131,
         "selected_count": 81,
-        "realized_net_profit_hkd": -195695.07781979884,
-        "expected_net_profit_error_hkd": 363431.21816422354,
-        "ev_rank_correlation": 0.026039783001808314,
+        "realized_net_profit_hkd": -195695.07781979858,
+        "expected_net_profit_error_hkd": 363240.309570333,
+        "ev_rank_correlation": 0.026039783001808328,
         "top_k_ev_hit_rate": 0.8148148148148148,
         "loss_ipo_avoidance_rate": 0.3870967741935484,
         "selected_negative_ipo_count": 19,
         "missed_winner_count": 15,
         "false_positive_count": 15,
         "same_batch_top1_hit_rate": 0.8227848101265823,
-        "capital_efficiency_hkd_per_1m": -207.1220542443079,
-        "mean_selected_expected_net_hkd": 281317.3286111021,
-        "mean_selected_actual_net_hkd": -2415.988615059245
+        "capital_efficiency_hkd_per_1m": -207.12205424430763,
+        "mean_selected_expected_net_hkd": 281831.3347114499,
+        "mean_selected_actual_net_hkd": -2415.9886150592415
       },
       "active_rows": 86,
       "boundary_rows": 6,
@@ -157,8 +157,8 @@
         "count": 131,
         "selected_count": 81,
         "realized_net_profit_hkd": -742809.689025298,
-        "expected_net_profit_error_hkd": 353506.92185955297,
-        "ev_rank_correlation": -0.01699819168173599,
+        "expected_net_profit_error_hkd": 353280.6937109674,
+        "ev_rank_correlation": -0.016998191681735983,
         "top_k_ev_hit_rate": 0.7901234567901234,
         "loss_ipo_avoidance_rate": 0.375,
         "selected_negative_ipo_count": 25,
@@ -166,7 +166,7 @@
         "false_positive_count": 17,
         "same_batch_top1_hit_rate": 0.7974683544303798,
         "capital_efficiency_hkd_per_1m": -821.9524840081276,
-        "mean_selected_expected_net_hkd": 277529.7408061391,
+        "mean_selected_expected_net_hkd": 278042.77986892377,
         "mean_selected_actual_net_hkd": -9170.489987966643
       },
       "active_rows": 131,
@@ -183,8 +183,8 @@
       "metrics": {
         "count": 131,
         "selected_count": 81,
-        "realized_net_profit_hkd": -740951.9389272998,
-        "expected_net_profit_error_hkd": 355523.89168345346,
+        "realized_net_profit_hkd": -732455.3618592997,
+        "expected_net_profit_error_hkd": 355164.9456818199,
         "ev_rank_correlation": 0.0032549728752260393,
         "top_k_ev_hit_rate": 0.8024691358024691,
         "loss_ipo_avoidance_rate": 0.3611111111111111,
@@ -192,12 +192,12 @@
         "missed_winner_count": 16,
         "false_positive_count": 16,
         "same_batch_top1_hit_rate": 0.810126582278481,
-        "capital_efficiency_hkd_per_1m": -811.9113665520314,
-        "mean_selected_expected_net_hkd": 279569.6458164347,
-        "mean_selected_actual_net_hkd": -9147.554801571603
+        "capital_efficiency_hkd_per_1m": -803.4544408627436,
+        "mean_selected_expected_net_hkd": 280054.8630393568,
+        "mean_selected_actual_net_hkd": -9042.658788386416
       },
       "active_rows": 131,
-      "boundary_rows": 24,
+      "boundary_rows": 25,
       "break_veto_rows": 0,
       "same_batch_rows": 7,
       "allocation_uncertainty_rows": 0,
@@ -209,18 +209,18 @@
   "best_metrics": {
     "count": 131,
     "selected_count": 81,
-    "realized_net_profit_hkd": -195695.07781979884,
-    "expected_net_profit_error_hkd": 363431.21816422354,
-    "ev_rank_correlation": 0.026039783001808314,
+    "realized_net_profit_hkd": -195695.07781979858,
+    "expected_net_profit_error_hkd": 363240.309570333,
+    "ev_rank_correlation": 0.026039783001808328,
     "top_k_ev_hit_rate": 0.8148148148148148,
     "loss_ipo_avoidance_rate": 0.3870967741935484,
     "selected_negative_ipo_count": 19,
     "missed_winner_count": 15,
     "false_positive_count": 15,
     "same_batch_top1_hit_rate": 0.8227848101265823,
-    "capital_efficiency_hkd_per_1m": -207.1220542443079,
-    "mean_selected_expected_net_hkd": 281317.3286111021,
-    "mean_selected_actual_net_hkd": -2415.988615059245
+    "capital_efficiency_hkd_per_1m": -207.12205424430763,
+    "mean_selected_expected_net_hkd": 281831.3347114499,
+    "mean_selected_actual_net_hkd": -2415.9886150592415
   },
   "promotion_candidate": false,
   "promotion_reason": "top_k_hit_not_improved_5pp;ev_rank_not_improved_20pct",
@@ -231,6 +231,7 @@
     "best_missed_winner_count": 15,
     "key_failure_modes": [
       "top_k_not_improved",
+      "net_error_worse",
       "ev_rank_lift_insufficient"
     ]
   },

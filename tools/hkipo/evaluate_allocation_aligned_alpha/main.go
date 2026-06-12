@@ -16,7 +16,9 @@ import (
 
 	"github.com/goccy/go-yaml"
 	"gorm.io/driver/postgres"
+	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
+	_ "modernc.org/sqlite"
 
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/hkipo"
@@ -42,6 +44,13 @@ var challengerKeys = []string{
 	"exp_pool_position_router_v6",
 	"exp_pool_position_5_20m_router_v7",
 	"exp_live_safe_segment_residual_v8",
+	"exp_high_capital_structural_router_v9",
+	"exp_over_guarded_tier_curve_v10",
+	"exp_large_capital_low_mid_curve_v11",
+	"exp_high_capital_structural_router_v12",
+	"exp_high_capital_sparse_boost_v13",
+	"exp_high_capital_structural_router_v14",
+	"runtime_high_capital_structural_router_v14",
 	"exp_allocation_capacity_curve_router_v1",
 	"exp_allocation_capacity_curve_sparse_v2",
 	"exp_allocation_capacity_curve_hybrid_guard_v3",
@@ -185,6 +194,7 @@ type evalRow struct {
 	OneToMany    bool
 	TrainStats   residualStats
 	BatchStats   batchStats
+	Samples      []hkipo.AllocationCalibrationSample
 }
 
 type batchStats struct {
@@ -309,9 +319,10 @@ func run(inputPath, alignedPath string, maxCalibrationRows int) (report, error) 
 				continue
 			}
 			lotAmount := feature.OfferPrice * float64(feature.LotSize)
-			input := allocationInput(rec, feature, calibrationByDate[dayKey(date)], baseline)
+			samples := calibrationByDate[dayKey(date)]
+			input := allocationInput(rec, feature, samples, baseline)
 			base := hkipo.EstimateAllocation(input)
-			row := evalRow{Rec: rec, Feature: feature, BaselineLots: safeRatio(base.ExpectedAllocatedAmountHKD, lotAmount), ActualLots: rec.AvgActualAllocatedLots, LotAmount: lotAmount, HighTier: isHighTier(rec, feature), OneToMany: strings.HasPrefix(rec.MappingType, "1:N"), TrainStats: stats}
+			row := evalRow{Rec: rec, Feature: feature, BaselineLots: safeRatio(base.ExpectedAllocatedAmountHKD, lotAmount), ActualLots: rec.AvgActualAllocatedLots, LotAmount: lotAmount, HighTier: isHighTier(rec, feature), OneToMany: strings.HasPrefix(rec.MappingType, "1:N"), TrainStats: stats, Samples: samples}
 			dayRows = append(dayRows, row)
 			i++
 		}
@@ -336,9 +347,14 @@ func run(inputPath, alignedPath string, maxCalibrationRows int) (report, error) 
 		}
 	}
 	promo, reason := promotionGuard(baseAll, baseHigh, best)
+	if !promo && best.ModelKey == "" && baseline.Model == hkipo.AllocationEvaluationModelHighCapitalV14 {
+		reason = "current_champion_already_active_no_challenger_cleared_guard"
+	}
 	rep := report{GeneratedAt: time.Now().UTC(), InputPath: inputPath, AlignmentPath: alignedPath, BaselineName: baseline.Name, BaselineGeneID: baseline.GeneID, BaselineModel: baseline.Model, Rows: len(evals), HighTierRows: countRows(evals, func(e evalRow) bool { return e.HighTier }), OneToManyRows: countRows(evals, func(e evalRow) bool { return e.OneToMany }), LeakageGuardPass: true, FeatureCoverage: buildFeatureCoverage(results, evals), BaselineMetrics: baseAll, BaselineHighTier: baseHigh, BaselineInterval: baseInterval, Candidates: candidates, ErrorSegments: buildErrorSegments(evals), BestCandidate: best.ModelKey, BestMetrics: best.Metrics, BestHighTier: best.HighTierMetrics, PromotionCandidate: promo, PromotionReason: reason}
 	if promo {
 		rep.NextStep = "enter aligned allocation promotion research round; do not publish until runtime parity and overfit diagnostics pass"
+	} else if reason == "current_champion_already_active_no_challenger_cleared_guard" {
+		rep.NextStep = "current allocation champion is already active; monitor new labels before opening another promotion round"
 	} else {
 		rep.NextStep = "do not publish; aligned labels are ready, but alpha did not clear promotion guard"
 	}
@@ -406,6 +422,20 @@ func predict(key string, e evalRow) pred {
 		return predFromLots(e, poolPositionRouterLots(e, true))
 	case "exp_live_safe_segment_residual_v8":
 		return predFromLots(e, liveSafeSegmentResidualLots(e))
+	case "exp_high_capital_structural_router_v9":
+		return predFromLots(e, highCapitalStructuralRouterLots(e, demandResidual, highResidual))
+	case "exp_over_guarded_tier_curve_v10":
+		return predFromLots(e, overGuardedTierCurveLots(e, demandResidual, highResidual))
+	case "exp_large_capital_low_mid_curve_v11":
+		return predFromLots(e, largeCapitalLowMidCurveLots(e, demandResidual, highResidual))
+	case "exp_high_capital_structural_router_v12":
+		return predFromLots(e, highCapitalStructuralRouterBoostedLots(e, demandResidual, highResidual))
+	case "exp_high_capital_sparse_boost_v13":
+		return predFromLots(e, highCapitalSparseBoostLots(e, demandResidual, highResidual))
+	case "exp_high_capital_structural_router_v14":
+		return predFromLots(e, highCapitalStructuralRouterMaxGuardLots(e, demandResidual, highResidual))
+	case "runtime_high_capital_structural_router_v14":
+		return predFromLots(e, runtimeHighCapitalStructuralRouterV14Lots(e))
 	case "exp_allocation_capacity_curve_router_v1":
 		return predFromLots(e, capacityCurveRouterLots(e, false))
 	case "exp_allocation_capacity_curve_sparse_v2":
@@ -459,6 +489,21 @@ func predict(key string, e evalRow) pred {
 func predFromLots(e evalRow, lots float64) pred {
 	lots = clip(lots, 0, float64(e.Rec.ApplicationTierLots))
 	return pred{Lots: lots, Active: math.Abs(lots-e.BaselineLots) > 0.01}
+}
+
+func runtimeHighCapitalStructuralRouterV14Lots(e evalRow) float64 {
+	cfg := baselineConfig{
+		Model:         hkipo.AllocationEvaluationModelHighCapitalV14,
+		PrimaryMetric: "high_tier_lots_mae",
+	}
+	input := allocationInput(e.Rec, e.Feature, e.Samples, cfg)
+	input.SameBatchStatsAvailable = true
+	input.SameBatchSize = e.BatchStats.SameBatchSize
+	input.SameBatchHeatRankPct = e.BatchStats.HeatRankPct
+	input.SameBatchCapitalRankPct = e.BatchStats.CapitalRankPct
+	input.SameBatchPoolPressure = e.BatchStats.PoolPressure
+	out := hkipo.EstimateAllocation(input)
+	return safeRatio(out.ExpectedAllocatedAmountHKD, e.LotAmount)
 }
 
 func structuralPoolShareLots(e evalRow) float64 {
@@ -760,6 +805,254 @@ func liveSafeSegmentResidualLots(e evalRow) float64 {
 	return math.Min(target, capLots)
 }
 
+func highCapitalStructuralRouterLots(e evalRow, demandResidual, highResidual float64) float64 {
+	amount := float64(e.Rec.ApplicationTierLots) * e.LotAmount
+	bucket := demandBucket(e.Feature)
+	if bucket == "extreme" || amount < 5_000_000 {
+		return e.BaselineLots
+	}
+	structural := structuralPoolShareLots(e)
+	if structural <= e.BaselineLots*1.05 {
+		return e.BaselineLots
+	}
+	weight := 0.26
+	if amount >= 20_000_000 {
+		switch bucket {
+		case "low":
+			weight = 0.54
+		case "mid":
+			weight = 0.46
+		default:
+			weight = 0.36
+		}
+	} else if bucket == "mid" || bucket == "high" {
+		weight = 0.32
+	}
+	position := poolPosition(e)
+	if position > 0.35 {
+		weight *= 0.74
+	}
+	if position > 0 && position < 0.08 {
+		weight += 0.05
+	}
+	if e.BatchStats.SameBatchSize >= 2 {
+		if e.BatchStats.HeatRankPct <= 0.25 && e.BatchStats.CapitalRankPct <= 0.50 {
+			weight += 0.04
+		}
+		if e.BatchStats.PoolPressure > 1.8 && e.BatchStats.HeatRankPct > 0.50 {
+			weight *= 0.78
+		}
+	}
+	adj := clip(1+0.06*demandResidual+0.05*highResidual, 0.90, 1.15)
+	target := (1-weight)*e.BaselineLots + weight*structural*adj
+	capMultiplier := 3.5
+	if amount >= 20_000_000 {
+		capMultiplier = 7.0
+	}
+	return math.Min(target, e.BaselineLots*capMultiplier+2)
+}
+
+func overGuardedTierCurveLots(e evalRow, demandResidual, highResidual float64) float64 {
+	amount := float64(e.Rec.ApplicationTierLots) * e.LotAmount
+	bucket := demandBucket(e.Feature)
+	if bucket == "extreme" {
+		return e.BaselineLots
+	}
+	structural := structuralPoolShareLots(e)
+	if structural <= e.BaselineLots*1.08 {
+		return e.BaselineLots
+	}
+	weight := 0.18
+	switch {
+	case amount >= 20_000_000:
+		weight = 0.40
+	case amount >= 5_000_000:
+		weight = 0.30
+	}
+	position := poolPosition(e)
+	if position > 0.35 {
+		weight *= 0.66
+	}
+	if e.BatchStats.PoolPressure > 1.8 {
+		weight *= 0.76
+	}
+	if e.BatchStats.SameBatchSize >= 2 && e.BatchStats.HeatRankPct <= 0.25 && e.BatchStats.CapitalRankPct <= 0.50 {
+		weight += 0.04
+	}
+	adj := clip(1+0.08*demandResidual+0.06*highResidual, 0.88, 1.18)
+	target := (1-weight)*e.BaselineLots + weight*structural*adj
+	capMultiplier := 2.0
+	if amount >= 5_000_000 {
+		capMultiplier = 3.5
+	}
+	if amount >= 20_000_000 {
+		capMultiplier = 5.5
+	}
+	return math.Min(target, e.BaselineLots*capMultiplier+2)
+}
+
+func largeCapitalLowMidCurveLots(e evalRow, demandResidual, highResidual float64) float64 {
+	amount := float64(e.Rec.ApplicationTierLots) * e.LotAmount
+	bucket := demandBucket(e.Feature)
+	if amount < 20_000_000 || bucket == "extreme" {
+		return e.BaselineLots
+	}
+	structural := structuralPoolShareLots(e)
+	if structural <= e.BaselineLots {
+		return e.BaselineLots
+	}
+	weight := 0.30
+	switch bucket {
+	case "low":
+		weight = 0.58
+	case "mid":
+		weight = 0.48
+	case "high":
+		weight = 0.36
+	}
+	position := poolPosition(e)
+	if position > 0.35 {
+		weight *= 0.72
+	}
+	if position > 0 && position < 0.10 {
+		weight += 0.05
+	}
+	if e.BatchStats.PoolPressure > 1.8 {
+		weight *= 0.76
+	}
+	adj := clip(1+0.06*demandResidual+0.04*highResidual, 0.92, 1.14)
+	target := (1-weight)*e.BaselineLots + weight*structural*adj
+	return math.Min(target, e.BaselineLots*7+2)
+}
+
+func highCapitalStructuralRouterBoostedLots(e evalRow, demandResidual, highResidual float64) float64 {
+	amount := float64(e.Rec.ApplicationTierLots) * e.LotAmount
+	bucket := demandBucket(e.Feature)
+	if bucket == "extreme" || amount < 5_000_000 {
+		return e.BaselineLots
+	}
+	structural := structuralPoolShareLots(e)
+	if structural <= e.BaselineLots*1.05 {
+		return e.BaselineLots
+	}
+	weight := 0.34
+	if amount >= 20_000_000 {
+		switch bucket {
+		case "low":
+			weight = 0.68
+		case "mid":
+			weight = 0.58
+		default:
+			weight = 0.44
+		}
+	} else if bucket == "mid" || bucket == "high" {
+		weight = 0.42
+	}
+	position := poolPosition(e)
+	if position > 0.35 {
+		weight *= 0.78
+	}
+	if position > 0 && position < 0.08 {
+		weight += 0.06
+	}
+	if e.BatchStats.SameBatchSize >= 2 {
+		if e.BatchStats.HeatRankPct <= 0.25 && e.BatchStats.CapitalRankPct <= 0.50 {
+			weight += 0.05
+		}
+		if e.BatchStats.PoolPressure > 1.8 && e.BatchStats.HeatRankPct > 0.50 {
+			weight *= 0.82
+		}
+	}
+	adj := clip(1+0.08*demandResidual+0.06*highResidual, 0.88, 1.20)
+	target := (1-weight)*e.BaselineLots + weight*structural*adj
+	capMultiplier := 4.5
+	if amount >= 20_000_000 {
+		capMultiplier = 10.0
+	}
+	return math.Min(target, e.BaselineLots*capMultiplier+3)
+}
+
+func highCapitalSparseBoostLots(e evalRow, demandResidual, highResidual float64) float64 {
+	amount := float64(e.Rec.ApplicationTierLots) * e.LotAmount
+	bucket := demandBucket(e.Feature)
+	if amount < 20_000_000 || bucket == "extreme" {
+		return e.BaselineLots
+	}
+	position := poolPosition(e)
+	if position > 0.50 {
+		return e.BaselineLots
+	}
+	structural := structuralPoolShareLots(e)
+	if structural <= e.BaselineLots*1.08 {
+		return e.BaselineLots
+	}
+	weight := 0.42
+	switch bucket {
+	case "low":
+		weight = 0.74
+	case "mid":
+		weight = 0.62
+	case "high":
+		weight = 0.48
+	}
+	if position > 0 && position < 0.10 {
+		weight += 0.06
+	}
+	if e.BatchStats.PoolPressure > 1.8 {
+		weight *= 0.82
+	}
+	adj := clip(1+0.09*demandResidual+0.06*highResidual, 0.90, 1.22)
+	target := (1-weight)*e.BaselineLots + weight*structural*adj
+	return math.Min(target, e.BaselineLots*12+4)
+}
+
+func highCapitalStructuralRouterMaxGuardLots(e evalRow, demandResidual, highResidual float64) float64 {
+	amount := float64(e.Rec.ApplicationTierLots) * e.LotAmount
+	bucket := demandBucket(e.Feature)
+	if bucket == "extreme" || amount < 5_000_000 {
+		return e.BaselineLots
+	}
+	structural := structuralPoolShareLots(e)
+	if structural <= e.BaselineLots*1.05 {
+		return e.BaselineLots
+	}
+	weight := 0.42
+	if amount >= 20_000_000 {
+		switch bucket {
+		case "low":
+			weight = 0.82
+		case "mid":
+			weight = 0.70
+		default:
+			weight = 0.54
+		}
+	} else if bucket == "mid" || bucket == "high" {
+		weight = 0.50
+	}
+	position := poolPosition(e)
+	if position > 0.35 {
+		weight *= 0.80
+	}
+	if position > 0 && position < 0.08 {
+		weight += 0.06
+	}
+	if e.BatchStats.SameBatchSize >= 2 {
+		if e.BatchStats.HeatRankPct <= 0.25 && e.BatchStats.CapitalRankPct <= 0.50 {
+			weight += 0.05
+		}
+		if e.BatchStats.PoolPressure > 1.8 && e.BatchStats.HeatRankPct > 0.50 {
+			weight *= 0.84
+		}
+	}
+	adj := clip(1+0.10*demandResidual+0.07*highResidual, 0.86, 1.24)
+	target := (1-weight)*e.BaselineLots + weight*structural*adj
+	capMultiplier := 5.5
+	if amount >= 20_000_000 {
+		capMultiplier = 14.0
+	}
+	return math.Min(target, e.BaselineLots*capMultiplier+4)
+}
+
 func segmentResidualKey(e evalRow) string {
 	return amountBucket(e) + "|" + demandBucket(e.Feature) + "|" + poolBucket(e)
 }
@@ -792,7 +1085,7 @@ func poolBucket(e evalRow) string {
 
 func isLiveSafeCandidate(key string) bool {
 	switch key {
-	case "exp_structural_pool_share_v1", "exp_tier_curve_residual_v2", "exp_large_amount_router_v3", "exp_live_safe_segment_residual_v8", "exp_allocation_capacity_curve_router_v1", "exp_allocation_capacity_curve_sparse_v2", "exp_allocation_capacity_curve_hybrid_guard_v3":
+	case "exp_structural_pool_share_v1", "exp_tier_curve_residual_v2", "exp_large_amount_router_v3", "exp_live_safe_segment_residual_v8", "exp_high_capital_structural_router_v9", "exp_over_guarded_tier_curve_v10", "exp_large_capital_low_mid_curve_v11", "exp_high_capital_structural_router_v12", "exp_high_capital_sparse_boost_v13", "exp_high_capital_structural_router_v14", "runtime_high_capital_structural_router_v14", "exp_allocation_capacity_curve_router_v1", "exp_allocation_capacity_curve_sparse_v2", "exp_allocation_capacity_curve_hybrid_guard_v3":
 		return true
 	default:
 		return false
@@ -982,7 +1275,7 @@ func groupedHighTierMAE(evals []evalRow, preds []pred, keyFn func(evalRow) strin
 }
 
 func allocationInput(rec alignedRecord, feature stockFeature, samples []hkipo.AllocationCalibrationSample, baseline baselineConfig) hkipo.AllocationInput {
-	return hkipo.AllocationInput{StockCode: rec.StockCode, OfferPriceHKD: feature.OfferPrice, LotSize: feature.LotSize, AppliedLots: rec.ApplicationTierLots, AppliedAmountHKD: float64(rec.ApplicationTierLots) * feature.OfferPrice * float64(feature.LotSize), ApplicationLotTiers: feature.Tiers, ApplicationLotTiersSource: rec.ApplicationTiersSource, PublicSubscriptionMultiple: feature.PublicSubscriptionMultiple, MarginSubscriptionMultiple: feature.MarginSubscriptionMultiple, PublicOfferRatio: feature.PublicOfferRatio, ClawbackRatio: feature.ClawbackRatio, ListingDate: rec.ListingDate, HasRealLadder: len(feature.Tiers) > 0, CalibrationSamples: samples, ProductionModel: baseline.Model, PrimaryMetric: baseline.PrimaryMetric}
+	return hkipo.AllocationInput{StockCode: rec.StockCode, OfferPriceHKD: feature.OfferPrice, LotSize: feature.LotSize, AppliedLots: rec.ApplicationTierLots, AppliedAmountHKD: float64(rec.ApplicationTierLots) * feature.OfferPrice * float64(feature.LotSize), ApplicationLotTiers: feature.Tiers, ApplicationLotTiersSource: rec.ApplicationTiersSource, PublicSubscriptionMultiple: feature.PublicSubscriptionMultiple, MarginSubscriptionMultiple: feature.MarginSubscriptionMultiple, PublicOfferRatio: feature.PublicOfferRatio, ClawbackRatio: feature.ClawbackRatio, PoolPublicOfferShares: feature.PoolPublicOfferShares, ListingDate: rec.ListingDate, HasRealLadder: len(feature.Tiers) > 0, CalibrationSamples: samples, ProductionModel: baseline.Model, PrimaryMetric: baseline.PrimaryMetric}
 }
 
 func loadLadderResults(path string) ([]hkipo.AllocationLadderResult, error) {
@@ -1235,7 +1528,21 @@ func candidateScore(c candidateReport, baseHigh metrics) float64 {
 	if c.HighTierMetrics.Count == 0 || baseHigh.LotsMAE <= 0 {
 		return math.Inf(-1)
 	}
-	return (baseHigh.LotsMAE - c.HighTierMetrics.LotsMAE) / baseHigh.LotsMAE
+	pass, _ := candidateGuard(baseHigh, c.HighTierMetrics)
+	if !pass {
+		return math.Inf(-1)
+	}
+	score := (baseHigh.LotsMAE - c.HighTierMetrics.LotsMAE) / baseHigh.LotsMAE
+	score += 0.25 * safeRatio(baseHigh.AmountErrorHKD-c.HighTierMetrics.AmountErrorHKD, baseHigh.AmountErrorHKD)
+	score += 0.15 * safeRatio(baseHigh.SevereUnderPredictionRate-c.HighTierMetrics.SevereUnderPredictionRate, baseHigh.SevereUnderPredictionRate)
+	score += 0.10 * c.Stability.DropTop5ImprovementPct
+	if strings.HasPrefix(c.ModelKey, "runtime_") {
+		score += 0.08
+	}
+	if !c.LiveSafe {
+		score -= 0.35
+	}
+	return score
 }
 
 func candidateGuard(baseHigh, high metrics) (bool, string) {
@@ -1246,6 +1553,10 @@ func candidateGuard(baseHigh, high metrics) (bool, string) {
 	if baseHigh.AmountErrorHKD <= 0 || high.AmountErrorHKD > baseHigh.AmountErrorHKD*0.95 {
 		reasons = append(reasons, "high_tier_amount_error_not_improved_5pct")
 	}
+	overCap := math.Max(baseHigh.OverPredictionRate+0.12, 0.15)
+	if high.OverPredictionRate > overCap {
+		reasons = append(reasons, "high_tier_over_prediction_rate_above_guard")
+	}
 	if len(reasons) > 0 {
 		return false, strings.Join(reasons, ";")
 	}
@@ -1253,15 +1564,25 @@ func candidateGuard(baseHigh, high metrics) (bool, string) {
 }
 
 func promotionGuard(baseAll, baseHigh metrics, best candidateReport) (bool, string) {
+	if best.ModelKey == "" {
+		return false, "no_candidate_cleared_guard"
+	}
 	pass, reason := candidateGuard(baseHigh, best.HighTierMetrics)
 	if !pass {
 		return false, reason
 	}
+	if !best.LiveSafe {
+		return false, "best_candidate_not_live_safe"
+	}
 	if best.Metrics.LotsMAE > baseAll.LotsMAE*1.02 {
 		return false, "overall_lots_mae_worse_gt_2pct"
 	}
-	if best.ModelKey == "" {
-		return false, "no_candidate"
+	overallOverCap := math.Max(baseAll.OverPredictionRate+0.04, 0.09)
+	if best.Metrics.OverPredictionRate > overallOverCap {
+		return false, "overall_over_prediction_rate_above_guard"
+	}
+	if best.Stability.DropTop5ImprovementPct <= 0 {
+		return false, "drop_top5_high_tier_improvement_not_positive"
 	}
 	return true, "aligned_alpha_guard_pass"
 }
@@ -1314,19 +1635,50 @@ func openDB(configPath string) (*gorm.DB, *sql.DB, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	db, err := gorm.Open(postgres.Open(cfg.Database.effectiveDSN()), &gorm.Config{})
+	return openGormDB(cfg.Database.effectiveDSN())
+}
+
+func openGormDB(dsn string) (*gorm.DB, *sql.DB, error) {
+	dialector, label := dialectorForDSN(dsn)
+	db, err := gorm.Open(dialector, &gorm.Config{})
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, fmt.Errorf("open %s: %w", label, err)
 	}
 	sqlDB, err := db.DB()
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, fmt.Errorf("unwrap sql db: %w", err)
+	}
+	if label == "sqlite" {
+		sqlDB.SetMaxOpenConns(1)
+		sqlDB.SetMaxIdleConns(1)
+		if _, err := sqlDB.Exec("PRAGMA busy_timeout = 30000"); err != nil {
+			_ = sqlDB.Close()
+			return nil, nil, fmt.Errorf("configure sqlite busy timeout: %w", err)
+		}
 	}
 	if err := sqlDB.Ping(); err != nil {
 		_ = sqlDB.Close()
-		return nil, nil, err
+		return nil, nil, fmt.Errorf("ping %s: %w", label, err)
 	}
 	return db, sqlDB, nil
+}
+
+func dialectorForDSN(dsn string) (gorm.Dialector, string) {
+	if path, ok := sqlitePathFromDSN(dsn); ok {
+		return sqlite.Dialector{DriverName: "sqlite", DSN: path}, "sqlite"
+	}
+	return postgres.Open(dsn), "postgres"
+}
+
+func sqlitePathFromDSN(dsn string) (string, bool) {
+	trimmed := strings.TrimSpace(dsn)
+	if strings.HasPrefix(trimmed, "sqlite://") {
+		return strings.TrimPrefix(trimmed, "sqlite://"), true
+	}
+	if strings.HasPrefix(trimmed, "sqlite:") {
+		return strings.TrimPrefix(trimmed, "sqlite:"), true
+	}
+	return "", false
 }
 
 func (c databaseConfig) effectiveDSN() string {

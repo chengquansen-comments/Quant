@@ -141,49 +141,10 @@ func (SigbalanceEvolvable) Evaluate(ctx context.Context, gene Gene, plan Evaluab
 		Chromosome: quant.ClampChromosome(c),
 		SpawnPoint: plan.Spawn,
 	}
-
-	results := make([]quant.CrucibleResult, 0, len(plan.Windows))
-	scoreTotal := 0.0
-	maxDrawdown := 0.0
-
-	for i, window := range plan.Windows {
-		metrics, err := backtest.RunSigbalanceBacktest(ctx, window.Bars, window.EvalStartMS, params, plan.LotStep, plan.LotMin)
-		if err != nil {
-			return FitnessResult{}, err
-		}
-		baseline := plan.DCABaselines[i]
-		alpha := metrics.ROI - baseline.ROI
-		score := alpha - 1.5*math.Max(0, metrics.MaxDrawdown-baseline.MaxDrawdown)
-
-		result := quant.CrucibleResult{
-			Window: window.Label,
-			Score:  score,
-			ROI:    metrics.ROI,
-			MaxDD:  metrics.MaxDrawdown,
-			Alpha:  alpha,
-		}
-		results = append(results, result)
-		if metrics.MaxDrawdown > maxDrawdown {
-			maxDrawdown = metrics.MaxDrawdown
-		}
-		if metrics.MaxDrawdown >= fatalMaxDrawdown {
-			result.Score = FatalScore
-			results[len(results)-1] = result
-			return FitnessResult{
-				ScoreTotal:  FatalScore,
-				MaxDrawdown: maxDrawdown,
-				Windows:     results,
-			}, nil
-		}
-
-		scoreTotal += window.Weight * score
-	}
-
-	return FitnessResult{
-		ScoreTotal:  scoreTotal,
-		MaxDrawdown: maxDrawdown,
-		Windows:     results,
-	}, nil
+	fingerprint := SigbalanceEvolvable{}.Fingerprint(gene)
+	return evaluatePlanWindows(ctx, SigbalanceEvolvable{}.StrategyID(), fingerprint, plan, func(ctx context.Context, window quant.CrucibleWindow, scratch *backtest.Scratch) (backtest.Metrics, error) {
+		return backtest.RunSigbalanceWindowBacktest(ctx, window, params, plan.LotStep, plan.LotMin, scratch)
+	})
 }
 
 func (SigbalanceEvolvable) DecodeElite(raw []byte) Gene {

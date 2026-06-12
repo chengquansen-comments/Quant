@@ -1,33 +1,134 @@
-import { useMemo, useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { Card } from '../../shared/ui/Card'
 import { formatPercent } from '../../shared/lib/format'
 import { getStrategies } from '../../shared/services/strategies'
-import { createEvolutionTask, getChampion, getEvolutionTasks, getGenomes, promoteGenome } from '../../shared/services/evolution'
+import {
+  createEvolutionTask,
+  getChampion,
+  getEvolutionTasks,
+  getGenomes,
+  promoteGenome,
+  stopEvolutionTask,
+  type EvolutionDiagnostics,
+  type EvolutionTask,
+  type EvolutionTasksResponse,
+  type Genome,
+  type WindowScore,
+} from '../../shared/services/evolution'
 import { getCatalogItem } from './strategyCatalog'
+
+const DEFAULT_EVOLUTION_STRATEGY_ID = 'donchian-vol-btc-spot'
 
 export function EvolutionPage() {
   const queryClient = useQueryClient()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedStrategyID = searchParams.get('strategy')?.trim() ?? ''
+  const hasRequestedStrategy = requestedStrategyID.length > 0
   const [tab, setTab] = useState<'optimize' | 'library'>('optimize')
+  const [selectedStrategyID, setSelectedStrategyID] = useState(requestedStrategyID || DEFAULT_EVOLUTION_STRATEGY_ID)
   const [popSize, setPopSize] = useState(300)
   const [maxGenerations, setMaxGenerations] = useState(25)
+  const [optimizationMode, setOptimizationMode] = useState<'quick' | 'full'>('quick')
+  const [screeningTopN, setScreeningTopN] = useState(20)
   const [spawnMode, setSpawnMode] = useState('inherit')
 
   const strategiesQuery = useQuery({ queryKey: ['strategies'], queryFn: getStrategies })
-  const tasksQuery = useQuery({
-    queryKey: ['evolution-tasks'],
-    queryFn: getEvolutionTasks,
-    refetchInterval: 5000,
+  const evolvableTemplates = useMemo(
+    () => (strategiesQuery.data ?? []).filter((template) => getCatalogItem(template.strategy_id)?.supportsEvolution),
+    [strategiesQuery.data],
+  )
+
+  useEffect(() => {
+    if (!evolvableTemplates.length || evolvableTemplates.some((template) => template.strategy_id === selectedStrategyID)) {
+      return
+    }
+    const fallback = evolvableTemplates.find((template) => template.strategy_id === DEFAULT_EVOLUTION_STRATEGY_ID) ?? evolvableTemplates[0]
+    setSelectedStrategyID(fallback.strategy_id)
+    if (hasRequestedStrategy) {
+      setSearchParams({ strategy: fallback.strategy_id }, { replace: true })
+    }
+  }, [evolvableTemplates, hasRequestedStrategy, selectedStrategyID, setSearchParams])
+
+  const taskDiscoveryQueries = useQueries({
+    queries: evolvableTemplates.map((template) => ({
+      queryKey: ['evolution-tasks', template.strategy_id],
+      queryFn: () => getEvolutionTasks(template.strategy_id),
+      refetchInterval: (query: { state: { data?: EvolutionTasksResponse } }) =>
+        isEvolutionTaskInProgress(query.state.data?.current_task) ? 3000 : false,
+      refetchOnMount: 'always' as const,
+    })),
   })
-  const genomesQuery = useQuery({ queryKey: ['evolution-genomes'], queryFn: getGenomes })
-  const championQuery = useQuery({ queryKey: ['evolution-champion'], queryFn: getChampion })
+  const runningTask = useMemo(() => {
+    return taskDiscoveryQueries
+      .map((query) => query.data?.current_task ?? null)
+      .filter((task): task is EvolutionTask => Boolean(task && isEvolutionTaskInProgress(task)))
+      .sort((a, b) => b.id - a.id)[0] ?? null
+  }, [taskDiscoveryQueries])
+
+  useEffect(() => {
+    if (hasRequestedStrategy || !runningTask || runningTask.strategy_id === selectedStrategyID) {
+      return
+    }
+    setSelectedStrategyID(runningTask.strategy_id)
+    setSearchParams({ strategy: runningTask.strategy_id }, { replace: true })
+  }, [hasRequestedStrategy, runningTask, selectedStrategyID, setSearchParams])
+
+  const tasksQuery = useQuery({
+    queryKey: ['evolution-tasks', selectedStrategyID],
+    queryFn: () => getEvolutionTasks(selectedStrategyID),
+    refetchInterval: (query) => (isEvolutionTaskInProgress(query.state.data?.current_task) ? 3000 : false),
+    refetchOnMount: 'always',
+  })
+  const genomesQuery = useQuery({
+    queryKey: ['evolution-genomes', selectedStrategyID],
+    queryFn: () => getGenomes(selectedStrategyID),
+  })
+  const championQuery = useQuery({
+    queryKey: ['evolution-champion', selectedStrategyID],
+    queryFn: () => getChampion(selectedStrategyID),
+  })
 
   const startMutation = useMutation({
     mutationFn: createEvolutionTask,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['evolution-tasks'] })
+    onMutate: async (payload) => {
+      const taskStrategyID = payload.strategy_id || selectedStrategyID
+      const queryKey = ['evolution-tasks', taskStrategyID]
+      await queryClient.cancelQueries({ queryKey })
+      const previous = queryClient.getQueryData<EvolutionTasksResponse>(queryKey)
+      const now = new Date().toISOString()
+      queryClient.setQueryData<EvolutionTasksResponse>(queryKey, {
+        current_task: {
+          id: 0,
+          strategy_id: taskStrategyID,
+          status: 'pending',
+          progress: 0,
+          created_at: now,
+          started_at: now,
+        },
+        challengers: previous?.challengers ?? [],
+      })
+      return { previous, taskStrategyID }
+    },
+    onError: (_error, _payload, context) => {
+      if (!context) {
+        return
+      }
+      queryClient.setQueryData(['evolution-tasks', context.taskStrategyID], context.previous)
+    },
+    onSuccess: async (task) => {
+      const taskStrategyID = task.strategy_id || selectedStrategyID
+      const queryKey = ['evolution-tasks', taskStrategyID]
+      queryClient.setQueryData<EvolutionTasksResponse>(queryKey, (previous) => ({
+        current_task: task,
+        challengers: previous?.challengers ?? [],
+      }))
+      await queryClient.invalidateQueries({ queryKey })
+      await queryClient.refetchQueries({ queryKey, type: 'active' })
       await queryClient.invalidateQueries({ queryKey: ['evolution-genomes'] })
+      await queryClient.invalidateQueries({ queryKey: ['evolution-champion'] })
     },
   })
 
@@ -39,17 +140,37 @@ export function EvolutionPage() {
     },
   })
 
-  const currentTemplate =
-    strategiesQuery.data?.find((template) => template.strategy_id === (championQuery.data?.strategy_id ?? 'sigbalance-btc-spot')) ??
-    strategiesQuery.data?.find((template) => template.strategy_id === 'sigbalance-btc-spot') ??
-    null
-  const catalog = getCatalogItem(currentTemplate?.strategy_id)
+  const stopMutation = useMutation({
+    mutationFn: ({ taskID }: { taskID: number; strategyID: string }) => stopEvolutionTask(taskID),
+    onSuccess: async (_data, variables) => {
+      const queryKey = ['evolution-tasks', variables.strategyID]
+      await queryClient.invalidateQueries({ queryKey })
+      await queryClient.refetchQueries({ queryKey, type: 'active' })
+    },
+  })
+
+  const currentTemplate = strategiesQuery.data?.find((template) => template.strategy_id === selectedStrategyID) ?? null
+  const catalog = getCatalogItem(selectedStrategyID)
+  const strategyOptions = evolvableTemplates.length ? evolvableTemplates : currentTemplate ? [currentTemplate] : []
+  const currentTask = tasksQuery.data?.current_task ?? null
+  const taskDiagnostics = currentTask?.config?.diagnostics
+  const challengers = tasksQuery.data?.challengers ?? []
+  const genomes = genomesQuery.data?.genomes ?? []
+  const bestChallenger = challengers[0] ?? genomes.find((genome) => genome.role === 'challenger') ?? null
+  const latestResultGenome = currentTask?.result_gene_id ? genomes.find((genome) => genome.id === currentTask.result_gene_id) ?? null : null
+  const taskInProgress = isEvolutionTaskInProgress(currentTask)
+  const isRestoringTask = tasksQuery.isFetching && !taskInProgress && !startMutation.isPending
+
+  useEffect(() => {
+    if (currentTask?.status !== 'succeeded' || !currentTask.result_gene_id) {
+      return
+    }
+    void queryClient.invalidateQueries({ queryKey: ['evolution-genomes', selectedStrategyID] })
+    void queryClient.invalidateQueries({ queryKey: ['evolution-champion', selectedStrategyID] })
+  }, [currentTask?.result_gene_id, currentTask?.status, queryClient, selectedStrategyID])
 
   const championScores = useMemo(
-    () => championQuery.data?.window_scores?.reduce<Record<string, number>>((acc, item) => {
-      acc[item.window] = item.score
-      return acc
-    }, {}) ?? {},
+    () => windowScoresByName(championQuery.data?.window_scores),
     [championQuery.data?.window_scores],
   )
 
@@ -61,12 +182,38 @@ export function EvolutionPage() {
             <h1 className="text-2xl font-semibold text-slate-100">进化实验室</h1>
             <p className="mt-2 text-sm text-slate-500">启动参数优化、观察任务进度，并管理历史候选参数。</p>
           </div>
-          <div className="rounded-lg border border-white/8 bg-white/[0.03] px-4 py-3 text-right">
-            <div className="text-xs uppercase tracking-[0.18em] text-slate-500">策略模板</div>
-            <div className="mt-1 text-sm font-medium text-slate-100">{catalog?.title ?? currentTemplate?.name ?? 'SigBalance BTC Spot'}</div>
-            <div className="mt-1 text-xs text-slate-500">v{currentTemplate?.version ?? '0.1.0'} · {currentTemplate?.strategy_id ?? 'sigbalance-btc-spot'}</div>
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="min-w-[280px] rounded-lg border border-white/8 bg-white/[0.03] px-4 py-3">
+              <div className="text-xs uppercase tracking-[0.18em] text-slate-500">策略模板</div>
+              <select
+                className="mt-2 w-full bg-transparent text-sm font-medium text-slate-100 outline-none"
+                onChange={(event) => {
+                  const nextStrategyID = event.target.value
+                  setSelectedStrategyID(nextStrategyID)
+                  setSearchParams({ strategy: nextStrategyID }, { replace: true })
+                }}
+                value={selectedStrategyID}
+              >
+                {strategyOptions.length ? (
+                  strategyOptions.map((template) => (
+                    <option key={template.strategy_id} value={template.strategy_id}>
+                      {getCatalogItem(template.strategy_id)?.title ?? template.name}
+                    </option>
+                  ))
+                ) : (
+                  <option value={selectedStrategyID}>{selectedStrategyID}</option>
+                )}
+              </select>
+              <div className="mt-1 text-xs text-slate-500">v{currentTemplate?.version ?? '0.1.0'} · {selectedStrategyID}</div>
+            </label>
+            <div className="rounded-lg border border-white/8 bg-white/[0.03] px-4 py-3 text-right">
+              <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Champion</div>
+              <div className="mt-1 font-mono text-sm text-slate-100">{formatScore(championQuery.data?.score_total)}</div>
+              <div className="mt-1 text-xs text-slate-500">{championQuery.data ? `#${championQuery.data.id}` : '未晋升'}</div>
+            </div>
           </div>
         </div>
+        <div className="mt-4 text-sm text-slate-500">{catalog?.description ?? currentTemplate?.manifest?.description ?? '可进化策略参数库'}</div>
       </Card>
 
       <div className="inline-flex rounded-full border border-white/8 bg-white/[0.03] p-1">
@@ -86,10 +233,24 @@ export function EvolutionPage() {
         <div className="space-y-4">
           <Card className="p-6">
             <h2 className="text-lg font-semibold text-slate-100">进化控制面板</h2>
-            {!tasksQuery.data?.current_task || tasksQuery.data.current_task.status !== 'running' ? (
+            {!taskInProgress && !startMutation.isPending && !isRestoringTask ? (
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 <Field label="种群大小" type="number" value={String(popSize)} onChange={(value) => setPopSize(Number(value))} />
                 <Field label="最大代数" type="number" value={String(maxGenerations)} onChange={(value) => setMaxGenerations(Number(value))} />
+                <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
+                  <div className="text-xs uppercase tracking-[0.22em] text-slate-500">Optimization</div>
+                  <select
+                    className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"
+                    onChange={(event) => setOptimizationMode(event.target.value === 'full' ? 'full' : 'quick')}
+                    value={optimizationMode}
+                  >
+                    <option value="quick">quick</option>
+                    <option value="full">full</option>
+                  </select>
+                </label>
+                {optimizationMode === 'quick' ? (
+                  <Field label="Top N" type="number" value={String(screeningTopN)} onChange={(value) => setScreeningTopN(Number(value))} />
+                ) : null}
                 <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
                   <div className="text-xs uppercase tracking-[0.22em] text-slate-500">继承方式</div>
                   <select
@@ -103,8 +264,18 @@ export function EvolutionPage() {
                 </label>
                 <div className="md:col-span-3">
                   <button
-                    className="rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950"
-                    onClick={() => startMutation.mutate({ pop_size: popSize, max_generations: maxGenerations, spawn_mode: spawnMode })}
+                    className="rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-60"
+                    disabled={startMutation.isPending}
+                    onClick={() =>
+                      startMutation.mutate({
+                        strategy_id: selectedStrategyID,
+                        pop_size: popSize,
+                        max_generations: maxGenerations,
+                        optimization_mode: optimizationMode,
+                        screening_top_n: screeningTopN,
+                        spawn_mode: spawnMode,
+                      })
+                    }
                     type="button"
                   >
                     启动新一轮优化
@@ -113,43 +284,88 @@ export function EvolutionPage() {
               </div>
             ) : (
               <div className="mt-4 space-y-4">
-                <div className="text-sm text-slate-400">任务正在运行，进度会每 5 秒自动刷新。</div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-sm text-slate-400">
+                    {stopMutation.isPending ? '正在停止任务。' : taskStatusMessage(currentTask, startMutation.isPending || isRestoringTask)}
+                  </div>
+                  {currentTask?.id && currentTask.id > 0 && taskInProgress ? (
+                    <button
+                      className="rounded-full border border-rose-400/30 px-4 py-2 text-sm font-semibold text-rose-200 disabled:opacity-60"
+                      disabled={stopMutation.isPending}
+                      onClick={() => stopMutation.mutate({ taskID: currentTask.id, strategyID: currentTask.strategy_id || selectedStrategyID })}
+                      type="button"
+                    >
+                      {stopMutation.isPending ? '停止中' : '停止优化'}
+                    </button>
+                  ) : null}
+                </div>
                 <div className="rounded-full bg-slate-800/60">
-                  <div
-                    className="h-3 rounded-full bg-[#2dd4bf]"
-                    style={{ width: `${Math.round((tasksQuery.data.current_task.progress ?? 0) * 100)}%` }}
-                  />
+                  <div className="h-3 rounded-full bg-[#2dd4bf]" style={{ width: `${formatProgressPercent(currentTask?.progress)}%` }} />
                 </div>
                 <div className="grid gap-4 md:grid-cols-3">
-                  <Stat label="当前状态" value={tasksQuery.data.current_task.status} />
-                  <Stat label="任务进度" value={`${Math.round((tasksQuery.data.current_task.progress ?? 0) * 100)}%`} />
-                  <Stat label="当前最优评分" value={String(championQuery.data?.score_total ?? '—')} />
+                  <Stat label="当前状态" value={formatTaskStatus(currentTask?.status, startMutation.isPending || isRestoringTask)} />
+                  <Stat label="任务进度" value={`${formatProgressPercent(currentTask?.progress)}%`} />
+                  <Stat label="最佳候选评分" value={formatScore(bestChallenger?.score_total)} />
+                  <Stat label="Mode" value={currentTask?.config?.optimization_mode ?? optimizationMode} />
+                  <Stat label="Cache" value={formatCacheStats(taskDiagnostics)} />
+                  <Stat label="Windows" value={formatWindowCounts(taskDiagnostics?.per_window_evaluation_count)} />
                 </div>
               </div>
             )}
           </Card>
 
+          <Card className="border-[#2dd4bf]/20 p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold text-slate-100">最近优化结果</h2>
+                <div className="mt-1 text-sm text-slate-500">{formatTaskTitle(currentTask)}</div>
+              </div>
+              <div className="rounded-lg border border-white/8 px-3 py-2 text-xs text-slate-400">{formatTaskStatus(currentTask?.status, isRestoringTask)}</div>
+            </div>
+            <div className="mt-4 grid gap-4 md:grid-cols-4">
+              <Stat label="结果基因" value={currentTask?.result_gene_id ? `#${currentTask.result_gene_id}` : '—'} />
+              <Stat label="角色" value={formatRole(latestResultGenome?.role)} />
+              <Stat label="综合评分" value={formatScore(latestResultGenome?.score_total)} />
+              <Stat label="最大回撤" value={latestResultGenome ? formatPercent(latestResultGenome.max_drawdown) : '—'} />
+            </div>
+            <div className="mt-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 text-xs text-slate-400">
+              {latestResultGenome
+                ? `参数 ${formatParamSummary(latestResultGenome.param_pack)}`
+                : currentTask?.result_gene_id
+                  ? '结果基因已生成，正在刷新基因库数据。'
+                  : '启动优化后，这里会显示最新一轮产出的基因编号和参数。'}
+            </div>
+          </Card>
+
           <Card className="p-6">
-            <h2 className="text-lg font-semibold text-slate-100">任务队列</h2>
+            <h2 className="text-lg font-semibold text-slate-100">候选队列</h2>
             <div className="mt-4 space-y-3">
-              {(tasksQuery.data?.challengers ?? []).slice(0, 8).map((item) => (
-                <div key={item.id} className="grid gap-4 rounded-2xl border border-white/6 bg-white/[0.02] p-4 md:grid-cols-4">
-                  <Stat label="候选参数" value={`#${item.id}`} />
-                  <Stat label="综合评分" value={item.score_total.toFixed(4)} />
-                  <Stat label="最大回撤" value={formatPercent(item.max_drawdown)} />
-                  <Stat label="角色" value={item.role} />
-                </div>
-              ))}
+              {challengers.length ? (
+                challengers.slice(0, 8).map((item) => (
+                  <div key={item.id} className="grid gap-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 md:grid-cols-4">
+                    <Stat label="候选参数" value={`#${item.id}`} />
+                    <Stat label="综合评分" value={formatScore(item.score_total)} />
+                    <Stat label="最大回撤" value={formatPercent(item.max_drawdown)} />
+                    <Stat label="角色" value={item.role} />
+                    <div className="md:col-span-4 text-xs text-slate-500">参数 {formatParamSummary(item.param_pack)}</div>
+                  </div>
+                ))
+              ) : (
+                <div className="rounded-lg border border-white/6 bg-white/[0.02] p-4 text-sm text-slate-500">当前策略还没有候选基因。</div>
+              )}
             </div>
           </Card>
 
           <Card className="border-[#2dd4bf]/20 p-6">
             <h2 className="text-lg font-semibold text-slate-100">当前最优参数</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-4">
-              <Stat label="综合评分" value={String(championQuery.data?.score_total ?? '—')} />
-              <Stat label="6m" value={String(championScores['6m'] ?? '—')} />
-              <Stat label="2y" value={String(championScores['2y'] ?? '—')} />
-              <Stat label="5y" value={String(championScores['5y'] ?? '—')} />
+              <Stat label="综合评分" value={formatScore(championQuery.data?.score_total)} />
+              <Stat label="6m" value={formatScore(championScores['6m'])} />
+              <Stat label="2y" value={formatScore(championScores['2y'])} />
+              <Stat label="5y" value={formatScore(championScores['5y'])} />
+            </div>
+            <div className="mt-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 text-xs text-slate-400">
+              {formatParamSummary(championQuery.data?.param_pack)}
             </div>
           </Card>
         </div>
@@ -157,37 +373,57 @@ export function EvolutionPage() {
         <Card className="p-6">
           <h2 className="text-lg font-semibold text-slate-100">基因库</h2>
           <div className="mt-4 space-y-3">
-            {(genomesQuery.data?.genomes ?? []).map((genome) => (
-              <div
-                key={genome.id}
-                className={`rounded-lg border p-4 ${genome.role === 'champion' ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}
-              >
-                <div className="grid gap-4 md:grid-cols-[1.4fr_1fr_1fr_1fr_auto] md:items-center">
-                  <div>
-                    <div className="text-base font-semibold text-slate-100">#{genome.id}</div>
-                    <div className="mt-1 text-sm text-slate-500">{genome.role}</div>
-                  </div>
-                  <Stat label="综合评分" value={genome.score_total.toFixed(4)} />
-                  <Stat label="最大回撤" value={formatPercent(genome.max_drawdown)} />
-                  <Stat
-                    label="窗口分数"
-                    value={genome.window_scores.map((item) => `${item.window}:${item.score.toFixed(2)}`).join(' · ') || '—'}
-                  />
-                  {genome.role === 'challenger' && genome.promote_task_id ? (
-                    <button
-                      className="rounded-full border border-[#2dd4bf]/20 px-4 py-2 text-sm text-[#2dd4bf]"
-                      onClick={() => promoteMutation.mutate(genome.promote_task_id!)}
-                      type="button"
-                    >
-                      晋升为最优
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-            ))}
+            {genomes.length ? (
+              genomes.map((genome) => (
+                <GenomeRow
+                  genome={genome}
+                  isPromoting={promoteMutation.isPending}
+                  key={genome.id}
+                  onPromote={(taskID) => promoteMutation.mutate(taskID)}
+                />
+              ))
+            ) : (
+              <div className="rounded-lg border border-white/6 bg-white/[0.02] p-4 text-sm text-slate-500">当前策略还没有基因记录。</div>
+            )}
           </div>
         </Card>
       )}
+    </div>
+  )
+}
+
+function GenomeRow({
+  genome,
+  isPromoting,
+  onPromote,
+}: {
+  genome: Genome
+  isPromoting: boolean
+  onPromote: (taskID: number) => void
+}) {
+  return (
+    <div className={`rounded-lg border p-4 ${genome.role === 'champion' ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}>
+      <div className="grid gap-4 md:grid-cols-[0.8fr_0.9fr_0.9fr_1.5fr_auto] md:items-center">
+        <div>
+          <div className="text-base font-semibold text-slate-100">#{genome.id}</div>
+          <div className="mt-1 text-sm text-slate-500">{genome.role}</div>
+        </div>
+        <Stat label="综合评分" value={formatScore(genome.score_total)} />
+        <Stat label="最大回撤" value={formatPercent(genome.max_drawdown)} />
+        <Stat label="窗口分数" value={formatWindowScores(genome.window_scores)} />
+        {genome.role === 'challenger' && genome.promote_task_id ? (
+          <button
+            className="rounded-full border border-[#2dd4bf]/20 px-4 py-2 text-sm text-[#2dd4bf] disabled:opacity-60"
+            disabled={isPromoting}
+            onClick={() => onPromote(genome.promote_task_id!)}
+            type="button"
+          >
+            晋升为最优
+          </button>
+        ) : null}
+      </div>
+      <div className="mt-3 rounded-lg border border-white/6 bg-black/10 p-3 text-xs text-slate-400">参数 {formatParamSummary(genome.param_pack)}</div>
+      <div className="mt-2 text-xs text-slate-500">{formatWindowMetrics(genome.window_scores)}</div>
     </div>
   )
 }
@@ -206,21 +442,210 @@ function Field({
   return (
     <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
       <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</div>
-      <input
-        className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"
-        onChange={(event) => onChange(event.target.value)}
-        type={type}
-        value={value}
-      />
+      <input className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none" onChange={(event) => onChange(event.target.value)} type={type} value={value} />
     </label>
   )
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/6 bg-white/[0.02] p-4">
+    <div className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
       <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</div>
       <div className="mt-2 font-mono text-sm text-slate-100">{value}</div>
     </div>
   )
+}
+
+function windowScoresByName(scores?: WindowScore[] | null) {
+  return (
+    scores?.reduce<Record<string, number>>((acc, item) => {
+      acc[item.window] = item.score
+      return acc
+    }, {}) ?? {}
+  )
+}
+
+function formatScore(value?: number | null) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return '—'
+  }
+  return value.toFixed(4)
+}
+
+function formatRole(value?: string | null) {
+  if (!value) {
+    return '—'
+  }
+  const labels: Record<string, string> = {
+    champion: 'champion',
+    challenger: 'challenger',
+    retired: 'retired',
+  }
+  return labels[value] ?? value
+}
+
+function isEvolutionTaskInProgress(task?: Pick<EvolutionTask, 'status'> | null) {
+  return task?.status === 'pending' || task?.status === 'running'
+}
+
+function formatProgressPercent(value?: number | null) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return 0
+  }
+  return Math.round(Math.max(0, Math.min(1, value)) * 100)
+}
+
+function formatCacheStats(diagnostics?: EvolutionDiagnostics | null) {
+  if (!diagnostics) {
+    return '—'
+  }
+  const hits = (diagnostics.fitness_cache_hits ?? 0) + (diagnostics.window_cache_hits ?? 0)
+  const misses = (diagnostics.fitness_cache_misses ?? 0) + (diagnostics.window_cache_misses ?? 0)
+  return `${hits}/${hits + misses}`
+}
+
+function formatWindowCounts(counts?: Record<string, number> | null) {
+  if (!counts) {
+    return '—'
+  }
+  const labels = ['6m', '2y', '5y', 'full']
+  return labels.map((label) => `${label}:${counts[label] ?? 0}`).join(' · ')
+}
+
+function formatTaskStatus(value?: string | null, syncing = false) {
+  if (syncing && !isEvolutionTaskInProgress(value ? { status: value } : null)) {
+    return '同步中'
+  }
+  if (!value) {
+    return '—'
+  }
+  const labels: Record<string, string> = {
+    pending: '等待中',
+    running: '运行中',
+    succeeded: '已完成',
+    failed: '失败',
+  }
+  return labels[value] ?? value
+}
+
+function taskStatusMessage(task: EvolutionTask | null, syncing: boolean) {
+  if (syncing && !isEvolutionTaskInProgress(task)) {
+    return '正在同步最新优化任务状态。'
+  }
+  if (task?.status === 'pending') {
+    return '任务已提交，等待计算开始。'
+  }
+  return '任务正在运行，进度会自动刷新。'
+}
+
+function formatTaskTitle(task: EvolutionTask | null) {
+  if (!task) {
+    return '当前策略还没有优化任务'
+  }
+  if (task.id <= 0) {
+    return `任务创建中 · ${task.strategy_id}`
+  }
+  return `任务 #${task.id} · ${task.strategy_id}`
+}
+
+function formatWindowScores(scores?: WindowScore[] | null) {
+  const items = scores ?? []
+  return items.map((item) => `${item.window}:${item.score.toFixed(2)}`).join(' · ') || '—'
+}
+
+function formatWindowMetrics(scores?: WindowScore[] | null) {
+  const items = scores ?? []
+  return (
+    items
+      .map((item) => `${item.window} ROI ${formatPercent(item.roi, 1)} / DD ${formatPercent(item.max_dd, 1)} / Alpha ${formatPercent(item.alpha, 1)}`)
+      .join(' · ') || '—'
+  )
+}
+
+function formatParamSummary(paramPack: unknown) {
+  const config = extractParamConfig(paramPack)
+  if (!config) {
+    return '—'
+  }
+
+  const keys = [
+    'reversal_n',
+    'entry_n',
+    'exit_n',
+    'hard_exit_n',
+    'vol_n',
+    'cooldown_bars',
+    'runner_profit_pct',
+    'runner_trailing_stop_pct',
+    'min_runner_weight',
+    'sigma_target',
+    'base_weight',
+    'cash_weight',
+    'max_weight_cap',
+    'rebalance_band',
+    'max_weight_step',
+  ]
+
+  return keys
+    .filter((key) => key in config)
+    .slice(0, 8)
+    .map((key) => `${paramLabel(key)} ${formatParamValue(config[key])}`)
+    .join(' · ') || '—'
+}
+
+function extractParamConfig(paramPack: unknown): Record<string, unknown> | null {
+  if (!isRecord(paramPack)) {
+    return null
+  }
+
+  const composite = paramPack['cyclesig_donchian_btc_spot_config']
+  if (isRecord(composite)) {
+    return {
+      ...(isRecord(composite.chromosome) ? composite.chromosome : {}),
+      ...(isRecord(composite.donchian_config) ? composite.donchian_config : {}),
+    }
+  }
+
+  const configKeys = ['cyclebreak_btc_spot_config', 'donchian_btc_spot_config', 'trendvol_btc_spot_config', 'sigbalance_btc_spot_config', 'chromosome']
+  for (const key of configKeys) {
+    if (isRecord(paramPack[key])) {
+      return paramPack[key]
+    }
+  }
+  return paramPack
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function formatParamValue(value: unknown) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return String(value)
+  }
+  if (Number.isInteger(value)) {
+    return String(value)
+  }
+  return String(Number(value.toFixed(Math.abs(value) < 1 ? 4 : 3)))
+}
+
+function paramLabel(key: string) {
+  const labels: Record<string, string> = {
+    entry_n: 'entry',
+    exit_n: 'exit',
+    hard_exit_n: 'hardExit',
+    vol_n: 'vol',
+    cooldown_bars: 'cooldown',
+    runner_profit_pct: 'runner+',
+    runner_trailing_stop_pct: 'runnerStop',
+    min_runner_weight: 'runnerMin',
+    sigma_target: 'sigma',
+    base_weight: 'base',
+    cash_weight: 'cash',
+    max_weight_cap: 'cap',
+    rebalance_band: 'band',
+    max_weight_step: 'step',
+    reversal_n: 'reversal',
+  }
+  return labels[key] ?? key
 }

@@ -1,15 +1,48 @@
-import { apiFetch } from './http'
+import { ApiRequestError, apiFetch } from './http'
 
 export type EvolutionTask = {
   id: number
   strategy_id: string
   status: string
   progress: number
+  config?: EvolutionTaskConfig
   result_gene_id?: number | null
   created_at: string
   started_at?: string | null
   finished_at?: string | null
   error_message?: string
+}
+
+export type EvolutionDiagnostics = {
+  total_duration_ms?: number
+  generations_completed?: number
+  population_size?: number
+  evaluated_individuals?: number
+  fitness_cache_hits?: number
+  fitness_cache_misses?: number
+  fitness_singleflight_waits?: number
+  window_cache_hits?: number
+  window_cache_misses?: number
+  window_singleflight_waits?: number
+  fatal_shortcut_count?: number
+  per_window_evaluation_count?: Record<string, number>
+  average_evaluation_ms?: number
+  p95_evaluation_ms?: number
+  duplicates_removed?: number
+  screening_mode?: string
+  full_review_count?: number
+}
+
+export type EvolutionTaskConfig = {
+  strategy_id?: string
+  pop_size?: number
+  max_generations?: number
+  optimization_mode?: 'quick' | 'full' | string
+  screening_pop_size?: number
+  screening_generations?: number
+  screening_top_n?: number
+  spawn_mode?: string
+  diagnostics?: EvolutionDiagnostics
 }
 
 export type WindowScore = {
@@ -24,6 +57,7 @@ export type Genome = {
   id: number
   strategy_id: string
   role: string
+  param_pack?: unknown
   score_total: number
   max_drawdown: number
   window_scores: WindowScore[]
@@ -32,13 +66,29 @@ export type Genome = {
   promote_task_id?: number
 }
 
-export function getEvolutionTasks() {
-  return apiFetch<{ current_task: EvolutionTask | null; challengers: Genome[] }>('/api/v1/evolution/tasks')
+export type EvolutionTasksResponse = {
+  current_task: EvolutionTask | null
+  challengers: Genome[]
+}
+
+function withStrategy(path: string, strategyID?: string) {
+  const normalized = strategyID?.trim()
+  if (!normalized) {
+    return path
+  }
+  return `${path}?strategy_id=${encodeURIComponent(normalized)}`
+}
+
+export function getEvolutionTasks(strategyID?: string) {
+  return apiFetch<EvolutionTasksResponse>(withStrategy('/api/v1/evolution/tasks', strategyID))
 }
 
 export function createEvolutionTask(payload: {
+  strategy_id: string
   pop_size: number
   max_generations: number
+  optimization_mode?: string
+  screening_top_n?: number
   spawn_mode: string
 }) {
   return apiFetch<EvolutionTask>('/api/v1/evolution/tasks', {
@@ -47,16 +97,29 @@ export function createEvolutionTask(payload: {
   })
 }
 
-export function getGenomes() {
-  return apiFetch<{ genomes: Genome[] }>('/api/v1/evolution/genomes')
+export function getGenomes(strategyID?: string) {
+  return apiFetch<{ genomes: Genome[] }>(withStrategy('/api/v1/evolution/genomes', strategyID))
 }
 
-export function getChampion() {
-  return apiFetch<Genome & { param_pack?: unknown }>('/api/v1/genome/champion')
+export async function getChampion(strategyID?: string) {
+  try {
+    return await apiFetch<(Genome & { param_pack?: unknown }) | null>(withStrategy('/api/v1/genome/champion', strategyID))
+  } catch (error) {
+    if (error instanceof ApiRequestError && error.status === 404) {
+      return null
+    }
+    throw error
+  }
 }
 
 export function promoteGenome(taskID: number) {
   return apiFetch<{ status: string }>(`/api/v1/evolution/tasks/${taskID}/promote`, {
+    method: 'POST',
+  })
+}
+
+export function stopEvolutionTask(taskID: number) {
+  return apiFetch<{ status: string }>(`/api/v1/evolution/tasks/${taskID}/stop`, {
     method: 'POST',
   })
 }

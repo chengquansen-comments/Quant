@@ -13,7 +13,13 @@ import (
 	"quantsaas/internal/protocol"
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
+	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclesig"
+	"quantsaas/internal/strategies/cyclesigdonchian"
+	"quantsaas/internal/strategies/donchian"
+	"quantsaas/internal/strategies/researchspot"
 	"quantsaas/internal/strategies/sigbalance"
+	"quantsaas/internal/strategies/trendvol"
 
 	"github.com/redis/go-redis/v9"
 	"go.uber.org/zap"
@@ -29,6 +35,7 @@ const (
 var (
 	ErrAgentNotConnected   = errors.New("agent not connected")
 	ErrUnsupportedStrategy = errors.New("unsupported strategy template")
+	ErrTemplateInTrash     = errors.New("strategy template is in trash")
 )
 
 type CommandDispatcher interface {
@@ -127,7 +134,7 @@ func (m *Manager) CreateInstance(ctx context.Context, req CreateInstanceRequest)
 	if err := m.db.WithContext(ctx).First(&template, req.TemplateID).Error; err != nil {
 		return nil, fmt.Errorf("load strategy template: %w", err)
 	}
-	if !template.IsSpot || template.StrategyID != sigbalance.StrategyID {
+	if !template.IsSpot || !isSupportedSpotStrategy(template.StrategyID) {
 		return nil, ErrUnsupportedStrategy
 	}
 
@@ -196,10 +203,50 @@ func (m *Manager) Start(ctx context.Context, instanceID uint) error {
 			return err
 		}
 
-		if err := tx.FirstOrCreate(&store.PortfolioState{}, store.PortfolioState{InstanceID: instanceID}).Error; err != nil {
+		var portfolio store.PortfolioState
+		if err := tx.Unscoped().Where("instance_id = ?", instanceID).First(&portfolio).Error; err != nil {
+			if !errors.Is(err, gorm.ErrRecordNotFound) {
+				return err
+			}
+			if err := tx.Create(&store.PortfolioState{InstanceID: instanceID}).Error; err != nil {
+				return err
+			}
+		} else if portfolio.DeletedAt.Valid {
+			if err := tx.Unscoped().
+				Model(&store.PortfolioState{}).
+				Where("id = ?", portfolio.ID).
+				Update("deleted_at", nil).Error; err != nil {
+				return err
+			}
+		}
+
+		var runtimeState store.RuntimeState
+		if err := tx.Unscoped().Where("instance_id = ?", instanceID).First(&runtimeState).Error; err != nil {
+			if !errors.Is(err, gorm.ErrRecordNotFound) {
+				return err
+			}
+			if err := tx.Create(&store.RuntimeState{InstanceID: instanceID, Snapshot: []byte(`{}`)}).Error; err != nil {
+				return err
+			}
+		} else if runtimeState.DeletedAt.Valid {
+			if err := tx.Unscoped().
+				Model(&store.RuntimeState{}).
+				Where("id = ?", runtimeState.ID).
+				Update("deleted_at", nil).Error; err != nil {
+				return err
+			}
+		}
+
+		if err := tx.Unscoped().
+			Model(&store.SpotLot{}).
+			Where("instance_id = ? AND deleted_at IS NOT NULL", instanceID).
+			Update("deleted_at", nil).Error; err != nil {
 			return err
 		}
-		if err := tx.FirstOrCreate(&store.RuntimeState{}, store.RuntimeState{InstanceID: instanceID, Snapshot: []byte(`{}`)}).Error; err != nil {
+		if err := tx.Unscoped().
+			Model(&store.InstanceBacktestSummary{}).
+			Where("instance_id = ? AND deleted_at IS NOT NULL", instanceID).
+			Update("deleted_at", nil).Error; err != nil {
 			return err
 		}
 		return nil
@@ -237,18 +284,90 @@ func (m *Manager) Delete(ctx context.Context, instanceID uint) error {
 			}).Error; err != nil {
 			return err
 		}
-		if err := tx.Delete(&store.PortfolioState{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Delete(&store.RuntimeState{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Delete(&store.SpotLot{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
 		return tx.Delete(&store.StrategyInstance{}, instanceID).Error
 	}); err != nil {
 		return fmt.Errorf("delete instance: %w", err)
+	}
+
+	m.active.Delete(instanceID)
+	return nil
+}
+
+func (m *Manager) Restore(ctx context.Context, instanceID uint) error {
+	if err := m.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var inst store.StrategyInstance
+		if err := tx.Unscoped().Preload("Template").First(&inst, instanceID).Error; err != nil {
+			return err
+		}
+		if !inst.DeletedAt.Valid {
+			return nil
+		}
+		if inst.Template.ID == 0 || inst.Template.DeletedAt.Valid {
+			return ErrTemplateInTrash
+		}
+
+		now := time.Now().UTC()
+		if err := tx.Unscoped().
+			Model(&store.StrategyInstance{}).
+			Where("id = ?", instanceID).
+			Updates(map[string]any{
+				"deleted_at": nil,
+				"status":     store.InstanceStatusStopped,
+				"stopped_at": &now,
+				"last_error": "",
+			}).Error; err != nil {
+			return err
+		}
+		if err := tx.FirstOrCreate(&store.PortfolioState{}, store.PortfolioState{InstanceID: instanceID}).Error; err != nil {
+			return err
+		}
+		if err := tx.FirstOrCreate(&store.RuntimeState{}, store.RuntimeState{InstanceID: instanceID, Snapshot: []byte(`{}`)}).Error; err != nil {
+			return err
+		}
+		return nil
+	}); err != nil {
+		return fmt.Errorf("restore instance: %w", err)
+	}
+
+	m.active.Delete(instanceID)
+	return nil
+}
+
+func (m *Manager) PermanentDelete(ctx context.Context, instanceID uint) error {
+	if err := m.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var inst store.StrategyInstance
+		if err := tx.Unscoped().First(&inst, instanceID).Error; err != nil {
+			return err
+		}
+		if !inst.DeletedAt.Valid {
+			return errors.New("instance must be moved to trash before permanent deletion")
+		}
+		if err := tx.Unscoped().Delete(&store.PortfolioState{}, "instance_id = ?", instanceID).Error; err != nil {
+			return err
+		}
+		if err := tx.Unscoped().Delete(&store.RuntimeState{}, "instance_id = ?", instanceID).Error; err != nil {
+			return err
+		}
+		if err := tx.Unscoped().Delete(&store.SpotLot{}, "instance_id = ?", instanceID).Error; err != nil {
+			return err
+		}
+		if err := tx.Unscoped().Delete(&store.SpotExecution{}, "instance_id = ?", instanceID).Error; err != nil {
+			return err
+		}
+		if err := tx.Unscoped().Delete(&store.TradeRecord{}, "instance_id = ?", instanceID).Error; err != nil {
+			return err
+		}
+		if err := tx.Unscoped().Delete(&store.InstanceBacktestSummary{}, "instance_id = ?", instanceID).Error; err != nil {
+			return err
+		}
+		if err := tx.Model(&store.AuditLog{}).
+			Where("instance_id = ?", instanceID).
+			Update("instance_id", nil).Error; err != nil {
+			return err
+		}
+		return tx.Unscoped().Delete(&store.StrategyInstance{}, instanceID).Error
+	}); err != nil {
+		return fmt.Errorf("permanent delete instance: %w", err)
 	}
 
 	m.active.Delete(instanceID)
@@ -273,7 +392,7 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 	if inst.Status != store.InstanceStatusRunning {
 		return nil
 	}
-	if inst.Template.StrategyID != sigbalance.StrategyID {
+	if !isSupportedSpotStrategy(inst.Template.StrategyID) {
 		return ErrUnsupportedStrategy
 	}
 
@@ -303,11 +422,9 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 	if err != nil {
 		return err
 	}
-	params.SpawnPoint.Policy.InitialCapitalUSDT = inst.CapitalQuotaUSDT
-	params.SpawnPoint.Policy.MonthlyInjectUSDT = inst.MonthlyInjectUSDT
-	params.SpawnPoint.Policy.ColdSealedBTC = inst.ColdSealedBTC
-	if params.SpawnPoint.Risk.MinOrderUSDT <= 0 {
-		params.SpawnPoint.Risk.MinOrderUSDT = quant.DefaultMinOrderUSDT
+	params, err = applyInstanceSpawnPointToParams(params, inst)
+	if err != nil {
+		return err
 	}
 
 	bars, err := m.marketData.LoadRecentBars(ctx, inst.Symbol, m.barInterval, m.barLimit)
@@ -327,7 +444,7 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 	}
 
 	runtimeSnapshot := decodeRuntimeSnapshot(runtimeRow.Snapshot)
-	output := sigbalance.Step(quant.StrategyInput{
+	output, err := runSpotStrategyStep(inst.Template.StrategyID, quant.StrategyInput{
 		InstanceID: inst.ID,
 		Symbol:     inst.Symbol,
 		Closes:     quant.ExtractCloses(bars),
@@ -342,6 +459,9 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 		RuntimeState: runtimeSnapshot,
 		NowMS:        latestBarMS,
 	}, params)
+	if err != nil {
+		return err
+	}
 
 	commands := make([]protocol.TradeCommand, 0, len(output.Orders))
 	if err := m.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
@@ -483,12 +603,12 @@ func (m *Manager) resolveInitialActiveGeneID(ctx context.Context, strategyID str
 	return &id, nil
 }
 
-func (m *Manager) loadInstanceParams(ctx context.Context, inst store.StrategyInstance) (sigbalance.Params, error) {
+func (m *Manager) loadInstanceParams(ctx context.Context, inst store.StrategyInstance) (any, error) {
 	if inst.ActiveGeneID == nil {
 		return m.loadChampionParams(ctx, inst.Template.StrategyID)
 	}
-	if inst.Template.StrategyID != sigbalance.StrategyID {
-		return sigbalance.Params{}, ErrUnsupportedStrategy
+	if !isSupportedSpotStrategy(inst.Template.StrategyID) {
+		return nil, ErrUnsupportedStrategy
 	}
 
 	var gene store.GeneRecord
@@ -496,27 +616,27 @@ func (m *Manager) loadInstanceParams(ctx context.Context, inst store.StrategyIns
 		Where("id = ? AND strategy_id = ?", *inst.ActiveGeneID, inst.Template.StrategyID).
 		First(&gene).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return sigbalance.Params{}, errors.New("bound active gene not found")
+			return nil, errors.New("bound active gene not found")
 		}
-		return sigbalance.Params{}, fmt.Errorf("load bound active gene: %w", err)
+		return nil, fmt.Errorf("load bound active gene: %w", err)
 	}
-	params, err := sigbalance.DecodeParams(gene.ParamPack)
+	params, err := decodeStrategyParams(inst.Template.StrategyID, gene.ParamPack)
 	if err != nil {
-		return sigbalance.Params{}, fmt.Errorf("decode bound active gene: %w", err)
+		return nil, fmt.Errorf("decode bound active gene: %w", err)
 	}
 	return params, nil
 }
 
-func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (sigbalance.Params, error) {
-	if strategyID != sigbalance.StrategyID {
-		return sigbalance.Params{}, ErrUnsupportedStrategy
+func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (any, error) {
+	if !isSupportedSpotStrategy(strategyID) {
+		return nil, ErrUnsupportedStrategy
 	}
 
 	cacheKey := "champion:" + strategyID
 	if m.redis != nil {
 		payload, err := m.redis.Get(ctx, cacheKey)
 		if err == nil && payload != "" {
-			params, decodeErr := decodeChampionCache([]byte(payload))
+			params, decodeErr := decodeChampionCache(strategyID, []byte(payload))
 			if decodeErr == nil {
 				return params, nil
 			}
@@ -532,14 +652,14 @@ func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (si
 		Order("activated_at DESC, id DESC").
 		First(&gene).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return sigbalance.DefaultParams(), nil
+			return defaultStrategyParams(strategyID), nil
 		}
-		return sigbalance.Params{}, fmt.Errorf("load champion gene: %w", err)
+		return nil, fmt.Errorf("load champion gene: %w", err)
 	}
 
-	params, err := sigbalance.DecodeParams(gene.ParamPack)
+	params, err := decodeStrategyParams(strategyID, gene.ParamPack)
 	if err != nil {
-		return sigbalance.DefaultParams(), nil
+		return defaultStrategyParams(strategyID), nil
 	}
 
 	if m.redis != nil {
@@ -559,6 +679,141 @@ func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (si
 	}
 
 	return params, nil
+}
+
+func isSupportedSpotStrategy(strategyID string) bool {
+	switch strategyID {
+	case sigbalance.StrategyID, cyclesig.StrategyID, cyclesigdonchian.StrategyID, cyclebreak.StrategyID, trendvol.StrategyID, donchian.StrategyID:
+		return true
+	default:
+		return researchspot.IsStrategyID(strategyID)
+	}
+}
+
+func defaultStrategyParams(strategyID string) any {
+	switch strategyID {
+	case cyclesig.StrategyID:
+		return cyclesig.DefaultParams()
+	case cyclesigdonchian.StrategyID:
+		return cyclesigdonchian.DefaultParams()
+	case cyclebreak.StrategyID:
+		return cyclebreak.DefaultParams()
+	case donchian.StrategyID:
+		return donchian.DefaultParams()
+	case trendvol.StrategyID:
+		return trendvol.DefaultParams()
+	default:
+		if researchspot.IsStrategyID(strategyID) {
+			return researchspot.DefaultTrendvolParams(strategyID)
+		}
+		return sigbalance.DefaultParams()
+	}
+}
+
+func decodeStrategyParams(strategyID string, raw []byte) (any, error) {
+	switch strategyID {
+	case sigbalance.StrategyID:
+		return sigbalance.DecodeParams(raw)
+	case cyclesig.StrategyID:
+		return cyclesig.DecodeParams(raw)
+	case cyclesigdonchian.StrategyID:
+		return cyclesigdonchian.DecodeParams(raw)
+	case cyclebreak.StrategyID:
+		return cyclebreak.DecodeParams(raw)
+	case donchian.StrategyID:
+		return donchian.DecodeParams(raw)
+	case trendvol.StrategyID:
+		return trendvol.DecodeParams(raw)
+	default:
+		if researchspot.IsStrategyID(strategyID) {
+			return researchspot.DecodeTrendvolParams(strategyID, raw)
+		}
+		return nil, ErrUnsupportedStrategy
+	}
+}
+
+func applyInstanceSpawnPointToParams(params any, inst store.StrategyInstance) (any, error) {
+	apply := func(point *quant.SpawnPoint) {
+		point.Policy.InitialCapitalUSDT = inst.CapitalQuotaUSDT
+		point.Policy.MonthlyInjectUSDT = inst.MonthlyInjectUSDT
+		point.Policy.ColdSealedBTC = inst.ColdSealedBTC
+		if point.Risk.MinOrderUSDT <= 0 {
+			point.Risk.MinOrderUSDT = quant.DefaultMinOrderUSDT
+		}
+	}
+
+	switch typed := params.(type) {
+	case sigbalance.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	case cyclesig.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	case cyclesigdonchian.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	case cyclebreak.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	case donchian.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	case trendvol.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	default:
+		return nil, ErrUnsupportedStrategy
+	}
+}
+
+func runSpotStrategyStep(strategyID string, input quant.StrategyInput, params any) (quant.StrategyOutput, error) {
+	switch strategyID {
+	case sigbalance.StrategyID:
+		typed, ok := params.(sigbalance.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return sigbalance.Step(input, typed), nil
+	case cyclesig.StrategyID:
+		typed, ok := params.(cyclesig.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return cyclesig.Step(input, typed), nil
+	case cyclesigdonchian.StrategyID:
+		typed, ok := params.(cyclesigdonchian.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return cyclesigdonchian.Step(input, typed), nil
+	case cyclebreak.StrategyID:
+		typed, ok := params.(cyclebreak.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return cyclebreak.Step(input, typed), nil
+	case donchian.StrategyID:
+		typed, ok := params.(donchian.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return donchian.Step(input, typed), nil
+	case trendvol.StrategyID:
+		typed, ok := params.(trendvol.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return trendvol.Step(input, typed), nil
+	default:
+		if researchspot.IsStrategyID(strategyID) {
+			typed, ok := params.(trendvol.Params)
+			if !ok {
+				return quant.StrategyOutput{}, ErrUnsupportedStrategy
+			}
+			return trendvol.Step(input, typed), nil
+		}
+		return quant.StrategyOutput{}, ErrUnsupportedStrategy
+	}
 }
 
 func (m *Manager) markInstanceError(ctx context.Context, instanceID uint, cause error) error {
@@ -643,15 +898,15 @@ func toQuantLots(rows []store.SpotLot) []quant.SpotLot {
 	return lots
 }
 
-func decodeChampionCache(raw []byte) (sigbalance.Params, error) {
+func decodeChampionCache(strategyID string, raw []byte) (any, error) {
 	type envelope struct {
 		ParamPack json.RawMessage `json:"param_pack"`
 	}
 	var env envelope
 	if err := json.Unmarshal(raw, &env); err == nil && len(env.ParamPack) > 0 {
-		return sigbalance.DecodeParams(env.ParamPack)
+		return decodeStrategyParams(strategyID, env.ParamPack)
 	}
-	return sigbalance.DecodeParams(raw)
+	return decodeStrategyParams(strategyID, raw)
 }
 
 func applyLotTransitions(tx *gorm.DB, inst store.StrategyInstance, lots []store.SpotLot, transitions []quant.LotTransitionIntent, atMS int64) ([]store.SpotLot, []store.AuditLog, error) {

@@ -16,7 +16,9 @@ import (
 
 	"github.com/goccy/go-yaml"
 	"gorm.io/driver/postgres"
+	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
+	_ "modernc.org/sqlite"
 
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/hkipo"
@@ -1957,20 +1959,34 @@ func openDB(configPath string) (*gorm.DB, *sql.DB, error) {
 	if strings.TrimSpace(cfg.Database.DSN) == "" {
 		cfg.Database.DSN = os.Getenv("DATABASE_DSN")
 	}
-	db, err := gorm.Open(postgres.Open(cfg.Database.effectiveDSN()), &gorm.Config{})
+	return openGormDB(cfg.Database.effectiveDSN())
+}
+
+func openGormDB(dsn string) (*gorm.DB, *sql.DB, error) {
+	dialector, label := dialectorForDSN(dsn)
+	db, err := gorm.Open(dialector, &gorm.Config{})
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, fmt.Errorf("open %s: %w", label, err)
 	}
 	sqlDB, err := db.DB()
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, fmt.Errorf("unwrap sql db: %w", err)
+	}
+	if label == "sqlite" {
+		sqlDB.SetMaxOpenConns(1)
+		sqlDB.SetMaxIdleConns(1)
+		if _, err := sqlDB.Exec("PRAGMA busy_timeout = 30000"); err != nil {
+			_ = sqlDB.Close()
+			return nil, nil, fmt.Errorf("configure sqlite busy timeout: %w", err)
+		}
 	}
 	if err := sqlDB.Ping(); err != nil {
 		_ = sqlDB.Close()
-		return nil, nil, err
+		return nil, nil, fmt.Errorf("ping %s: %w", label, err)
 	}
 	return db, sqlDB, nil
 }
+
 func (c databaseConfig) effectiveDSN() string {
 	if strings.TrimSpace(c.DSN) != "" {
 		return c.DSN
@@ -2004,6 +2020,24 @@ func (c databaseConfig) effectiveDSN() string {
 		parts = append(parts, fmt.Sprintf("password=%s", pass))
 	}
 	return strings.Join(parts, " ")
+}
+
+func dialectorForDSN(dsn string) (gorm.Dialector, string) {
+	if path, ok := sqlitePathFromDSN(dsn); ok {
+		return sqlite.Dialector{DriverName: "sqlite", DSN: path}, "sqlite"
+	}
+	return postgres.Open(dsn), "postgres"
+}
+
+func sqlitePathFromDSN(dsn string) (string, bool) {
+	trimmed := strings.TrimSpace(dsn)
+	if strings.HasPrefix(trimmed, "sqlite://") {
+		return strings.TrimPrefix(trimmed, "sqlite://"), true
+	}
+	if strings.HasPrefix(trimmed, "sqlite:") {
+		return strings.TrimPrefix(trimmed, "sqlite:"), true
+	}
+	return "", false
 }
 func improves(base, challenger, pct float64) bool { return base > 0 && challenger <= base*(1-pct) }
 func dayKey(t time.Time) string                   { return t.Format("2006-01-02") }

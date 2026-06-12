@@ -16,24 +16,52 @@ type templateView struct {
 	Manifest   json.RawMessage `json:"manifest"`
 	CreatedAt  time.Time       `json:"created_at"`
 	UpdatedAt  time.Time       `json:"updated_at"`
+	DeletedAt  *time.Time      `json:"deleted_at,omitempty"`
 }
 
 type instanceView struct {
-	ID                uint          `json:"id"`
-	TemplateID        uint          `json:"template_id"`
-	ActiveGeneID      *uint         `json:"active_gene_id,omitempty"`
-	Name              string        `json:"name"`
-	Symbol            string        `json:"symbol"`
-	Status            string        `json:"status"`
-	CapitalQuotaUSDT  float64       `json:"capital_quota_usdt"`
-	MonthlyInjectUSDT float64       `json:"monthly_inject_usdt"`
-	ColdSealedBTC     float64       `json:"cold_sealed_btc"`
-	LastError         string        `json:"last_error,omitempty"`
-	CreatedAt         time.Time     `json:"created_at"`
-	UpdatedAt         time.Time     `json:"updated_at"`
-	StartedAt         *time.Time    `json:"started_at,omitempty"`
-	StoppedAt         *time.Time    `json:"stopped_at,omitempty"`
-	Template          *templateView `json:"template,omitempty"`
+	ID                uint                 `json:"id"`
+	TemplateID        uint                 `json:"template_id"`
+	ActiveGeneID      *uint                `json:"active_gene_id,omitempty"`
+	Name              string               `json:"name"`
+	Symbol            string               `json:"symbol"`
+	Status            string               `json:"status"`
+	CapitalQuotaUSDT  float64              `json:"capital_quota_usdt"`
+	MonthlyInjectUSDT float64              `json:"monthly_inject_usdt"`
+	ColdSealedBTC     float64              `json:"cold_sealed_btc"`
+	LastError         string               `json:"last_error,omitempty"`
+	CreatedAt         time.Time            `json:"created_at"`
+	UpdatedAt         time.Time            `json:"updated_at"`
+	DeletedAt         *time.Time           `json:"deleted_at,omitempty"`
+	StartedAt         *time.Time           `json:"started_at,omitempty"`
+	StoppedAt         *time.Time           `json:"stopped_at,omitempty"`
+	Template          *templateView        `json:"template,omitempty"`
+	BacktestSummary   *backtestSummaryView `json:"backtest_summary,omitempty"`
+}
+
+type backtestSummaryView struct {
+	Source               string    `json:"source"`
+	StrategyID           string    `json:"strategy_id"`
+	Symbol               string    `json:"symbol,omitempty"`
+	GeneID               *uint     `json:"gene_id,omitempty"`
+	RunID                string    `json:"run_id,omitempty"`
+	Window               string    `json:"window,omitempty"`
+	FinalEquity          float64   `json:"final_equity"`
+	TotalInjected        float64   `json:"total_injected"`
+	ROI                  float64   `json:"roi"`
+	AnnualizedROI        float64   `json:"annualized_roi"`
+	MaxDrawdown          float64   `json:"max_drawdown"`
+	AlphaROI             float64   `json:"alpha_roi"`
+	DCAROI               float64   `json:"dca_roi"`
+	DCAMaxDrawdown       float64   `json:"dca_max_drawdown"`
+	AverageMonthlyROI    float64   `json:"average_monthly_roi"`
+	WorstMonthlyROI      float64   `json:"worst_monthly_roi"`
+	MonthlyTargetHitRate float64   `json:"monthly_target_hit_rate"`
+	DecisionCount        int       `json:"decision_count"`
+	MonthCount           int       `json:"month_count"`
+	EvaluatedFromMS      int64     `json:"evaluated_from_ms"`
+	EvaluatedToMS        int64     `json:"evaluated_to_ms"`
+	UpdatedAt            time.Time `json:"updated_at"`
 }
 
 type portfolioView struct {
@@ -105,7 +133,7 @@ func templateViews(rows []store.StrategyTemplate) []templateView {
 }
 
 func templateToView(row store.StrategyTemplate) templateView {
-	return templateView{
+	view := templateView{
 		ID:         row.ID,
 		StrategyID: row.StrategyID,
 		Name:       row.Name,
@@ -115,6 +143,11 @@ func templateToView(row store.StrategyTemplate) templateView {
 		CreatedAt:  row.CreatedAt,
 		UpdatedAt:  row.UpdatedAt,
 	}
+	if row.DeletedAt.Valid {
+		deletedAt := row.DeletedAt.Time
+		view.DeletedAt = &deletedAt
+	}
+	return view
 }
 
 func instanceViews(rows []store.StrategyInstance) []instanceView {
@@ -142,9 +175,17 @@ func instanceToView(row store.StrategyInstance) instanceView {
 		StartedAt:         row.StartedAt,
 		StoppedAt:         row.StoppedAt,
 	}
+	if row.DeletedAt.Valid {
+		deletedAt := row.DeletedAt.Time
+		view.DeletedAt = &deletedAt
+	}
 	if row.TemplateID != 0 && row.Template.ID != 0 {
 		template := templateToView(row.Template)
 		view.Template = &template
+	}
+	if row.BacktestSummary != nil && row.BacktestSummary.ID != 0 {
+		summary := instanceBacktestSummaryToView(*row.BacktestSummary)
+		view.BacktestSummary = &summary
 	}
 	return view
 }

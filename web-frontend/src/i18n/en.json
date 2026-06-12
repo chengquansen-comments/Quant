@@ -25,6 +25,7 @@
   "nav.dashboard": "Dashboard",
   "nav.templates": "Templates",
   "nav.instances": "Instances",
+  "nav.trash": "Trash",
   "nav.evolution": "Evolution",
   "nav.agents": "Agents",
   "nav.backtesting": "Backtesting",

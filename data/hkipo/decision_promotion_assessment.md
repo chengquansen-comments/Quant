@@ -12,8 +12,8 @@ Best candidate: `exp_decision_same_batch_priority_v3`
 - best ev_rank_correlation: `0.0260`
 - baseline loss_ipo_avoidance_rate: `0.3871`
 - best loss_ipo_avoidance_rate: `0.3871`
-- baseline expected_net_profit_error_hkd: `363431.22`
-- best expected_net_profit_error_hkd: `363431.22`
+- baseline expected_net_profit_error_hkd: `363240.31`
+- best expected_net_profit_error_hkd: `363240.31`
 - baseline selected_negative_ipo_count: `19`
 - best selected_negative_ipo_count: `19`
 

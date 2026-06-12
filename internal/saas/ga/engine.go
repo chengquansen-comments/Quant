@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"hash/fnv"
 	"math"
 	"math/rand"
 	"runtime"
@@ -25,6 +26,9 @@ const (
 	defaultWarmupDays        = 1200
 	defaultLotStep           = 0.000001
 	defaultLotMinQty         = 0.000001
+
+	OptimizationModeFull  = "full"
+	OptimizationModeQuick = "quick"
 )
 
 type EvolutionEngine struct {
@@ -46,29 +50,95 @@ type EvolutionEngine struct {
 }
 
 type ProgressUpdate struct {
-	Generation          int     `json:"generation"`
-	BestScore           float64 `json:"best_score"`
-	MutationProbability float64 `json:"mutation_probability"`
-	MutationScale       float64 `json:"mutation_scale"`
+	Generation          int              `json:"generation"`
+	Stage               string           `json:"stage"`
+	BestScore           float64          `json:"best_score"`
+	MutationProbability float64          `json:"mutation_probability"`
+	MutationScale       float64          `json:"mutation_scale"`
+	Diagnostics         EpochDiagnostics `json:"diagnostics"`
 }
 
 type EpochConfig struct {
-	PopSize            int
-	MaxGenerations     int
-	LotStepSize        float64
-	LotMinQty          float64
-	OnProgress         func(ProgressUpdate)
-	SpawnPointOverride *quant.SpawnPoint
+	PopSize              int
+	MaxGenerations       int
+	OptimizationMode     string
+	ScreeningPopSize     int
+	ScreeningGenerations int
+	ScreeningTopN        int
+	LotStepSize          float64
+	LotMinQty            float64
+	OnProgress           func(ProgressUpdate)
+	SpawnPointOverride   *quant.SpawnPoint
 }
 
 type EpochResult struct {
-	ChallengerID uint          `json:"challenger_id"`
-	BestFitness  FitnessResult `json:"best_fitness"`
+	ChallengerID uint             `json:"challenger_id"`
+	BestFitness  FitnessResult    `json:"best_fitness"`
+	Diagnostics  EpochDiagnostics `json:"diagnostics"`
 }
 
 type candidate struct {
 	Gene    Gene
 	Fitness FitnessResult
+}
+
+type fitnessCache struct {
+	entries sync.Map
+	stats   *EpochStats
+}
+
+type fitnessCacheEntry struct {
+	result FitnessResult
+	err    error
+	ready  chan struct{}
+}
+
+func newFitnessCache(stats ...*EpochStats) *fitnessCache {
+	cache := &fitnessCache{}
+	if len(stats) > 0 {
+		cache.stats = stats[0]
+	}
+	return cache
+}
+
+func (c *fitnessCache) getOrEvaluate(ctx context.Context, fingerprint string, evaluate func() (FitnessResult, error)) (FitnessResult, error) {
+	if c == nil {
+		return evaluate()
+	}
+
+	entry := &fitnessCacheEntry{ready: make(chan struct{})}
+	actual, loaded := c.entries.LoadOrStore(fingerprint, entry)
+	cached := actual.(*fitnessCacheEntry)
+	if loaded {
+		waited := false
+		select {
+		case <-cached.ready:
+		default:
+			waited = true
+		}
+		select {
+		case <-cached.ready:
+			if c.stats != nil {
+				c.stats.recordFitnessHit(waited)
+			}
+			return cached.result, cached.err
+		case <-ctx.Done():
+			return FitnessResult{}, ctx.Err()
+		}
+	}
+
+	if c.stats != nil {
+		c.stats.recordFitnessMiss()
+	}
+	start := time.Now()
+	fitness, err := evaluate()
+	if c.stats != nil {
+		c.stats.recordAggregateEvaluation(time.Since(start))
+	}
+	entry.result = fitness
+	entry.err = err
+	close(entry.ready)
+	return fitness, err
 }
 
 func NewEvolutionEngine(db *store.DB, evolvable EvolvableStrategy) *EvolutionEngine {
@@ -98,20 +168,104 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 	}
 
 	cfg = e.normalizeConfig(cfg)
+	stats := NewEpochStats(cfg.PopSize, cfg.OptimizationMode)
 	plan, err := e.buildPlan(ctx, cfg)
 	if err != nil {
 		return EpochResult{}, err
 	}
+	plan.WindowCache = newWindowFitnessCache(stats)
+	plan.Stats = stats
 
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-	population, err := e.initializePopulation(ctx, cfg.PopSize, rng)
+	fitnessCache := newFitnessCache(stats)
+	var bestGene Gene
+	var bestFitness FitnessResult
+
+	if cfg.OptimizationMode == OptimizationModeQuick {
+		bestGene, bestFitness, err = e.runScreenedSearch(ctx, cfg, plan, fitnessCache, stats, rng)
+	} else {
+		population, initErr := e.initializePopulation(ctx, cfg.PopSize, rng)
+		if initErr != nil {
+			return EpochResult{}, initErr
+		}
+		population = e.dedupeAndFillPopulation(population, cfg.PopSize, rng, stats)
+		searchResult, searchErr := e.runSearch(ctx, cfg, plan, population, fitnessCache, stats, rng, "full")
+		if searchErr != nil {
+			return EpochResult{}, searchErr
+		}
+		bestGene = searchResult.bestGene
+		bestFitness = searchResult.bestFitness
+	}
 	if err != nil {
 		return EpochResult{}, err
 	}
 
-	fitnesses, err := e.evaluatePopulation(ctx, population, plan)
+	record, err := e.persistChallenger(ctx, bestGene, bestFitness, plan.Spawn)
 	if err != nil {
 		return EpochResult{}, err
+	}
+
+	return EpochResult{
+		ChallengerID: record.ID,
+		BestFitness:  bestFitness,
+		Diagnostics:  stats.Snapshot(),
+	}, nil
+}
+
+type searchResult struct {
+	population  []Gene
+	fitnesses   []FitnessResult
+	bestGene    Gene
+	bestFitness FitnessResult
+}
+
+func (e *EvolutionEngine) runScreenedSearch(ctx context.Context, cfg EpochConfig, plan EvaluablePlan, cache *fitnessCache, stats *EpochStats, rng *rand.Rand) (Gene, FitnessResult, error) {
+	screenPlan, err := planForWindowLabels(plan, "6m", "2y")
+	if err != nil {
+		return nil, FitnessResult{}, err
+	}
+
+	population, err := e.initializePopulation(ctx, cfg.ScreeningPopSize, rng)
+	if err != nil {
+		return nil, FitnessResult{}, err
+	}
+	population = e.dedupeAndFillPopulation(population, cfg.ScreeningPopSize, rng, stats)
+
+	screenCfg := cfg
+	screenCfg.PopSize = cfg.ScreeningPopSize
+	screenCfg.MaxGenerations = cfg.ScreeningGenerations
+	searchResult, err := e.runSearch(ctx, screenCfg, screenPlan, population, cache, stats, rng, "screening")
+	if err != nil {
+		return nil, FitnessResult{}, err
+	}
+
+	topGenes := topPopulationGenes(searchResult.population, cfg.ScreeningTopN)
+	stats.setFullReviewCount(len(topGenes))
+	fullFitnesses, err := e.evaluatePopulationWithCache(ctx, topGenes, plan, cache)
+	if err != nil {
+		return nil, FitnessResult{}, err
+	}
+	topGenes, fullFitnesses = sortPopulation(topGenes, fullFitnesses)
+	if len(topGenes) == 0 {
+		return nil, FitnessResult{}, errors.New("screening produced no full review candidates")
+	}
+	if cfg.OnProgress != nil {
+		cfg.OnProgress(ProgressUpdate{
+			Generation:          screenCfg.MaxGenerations,
+			Stage:               "full_review",
+			BestScore:           fullFitnesses[0].ScoreTotal,
+			MutationProbability: e.MutationProbability,
+			MutationScale:       e.MutationScale,
+			Diagnostics:         stats.Snapshot(),
+		})
+	}
+	return topGenes[0], fullFitnesses[0], nil
+}
+
+func (e *EvolutionEngine) runSearch(ctx context.Context, cfg EpochConfig, plan EvaluablePlan, population []Gene, cache *fitnessCache, stats *EpochStats, rng *rand.Rand, stage string) (searchResult, error) {
+	fitnesses, err := e.evaluatePopulationWithCache(ctx, population, plan, cache)
+	if err != nil {
+		return searchResult{}, err
 	}
 	population, fitnesses = sortPopulation(population, fitnesses)
 
@@ -120,22 +274,26 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 	mutProb := e.MutationProbability
 	mutScale := e.MutationScale
 	patienceCount := 0
+	stats.setGenerationsCompleted(1)
 
 	if cfg.OnProgress != nil {
 		cfg.OnProgress(ProgressUpdate{
 			Generation:          0,
+			Stage:               stage,
 			BestScore:           bestFitness.ScoreTotal,
 			MutationProbability: mutProb,
 			MutationScale:       mutScale,
+			Diagnostics:         stats.Snapshot(),
 		})
 	}
 
 	for generation := 1; generation < cfg.MaxGenerations; generation++ {
 		nextPopulation := e.buildNextPopulation(population, fitnesses, cfg.PopSize, mutProb, mutScale, rng)
+		nextPopulation = e.dedupeAndFillPopulation(nextPopulation, cfg.PopSize, rng, stats)
 
-		fitnesses, err = e.evaluatePopulation(ctx, nextPopulation, plan)
+		fitnesses, err = e.evaluatePopulationWithCache(ctx, nextPopulation, plan, cache)
 		if err != nil {
-			return EpochResult{}, err
+			return searchResult{}, err
 		}
 		population, fitnesses = sortPopulation(nextPopulation, fitnesses)
 
@@ -152,18 +310,22 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 			nextMutProb := math.Min(e.MutationProbabilityMax, mutProb*e.MutationRampFactor)
 			nextMutScale := math.Min(e.MutationScaleMax, mutScale*e.MutationRampFactor)
 			if nextMutProb == mutProb && nextMutScale == mutScale {
+				stats.setGenerationsCompleted(generation + 1)
 				break
 			}
 			mutProb = nextMutProb
 			mutScale = nextMutScale
 		}
 
+		stats.setGenerationsCompleted(generation + 1)
 		if cfg.OnProgress != nil {
 			cfg.OnProgress(ProgressUpdate{
 				Generation:          generation,
+				Stage:               stage,
 				BestScore:           fitnesses[0].ScoreTotal,
 				MutationProbability: mutProb,
 				MutationScale:       mutScale,
+				Diagnostics:         stats.Snapshot(),
 			})
 		}
 	}
@@ -173,13 +335,22 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 		bestFitness = fitnesses[0]
 	}
 
-	payload, err := e.evolvable.EncodeResult(bestGene, &plan.Spawn)
+	return searchResult{
+		population:  population,
+		fitnesses:   fitnesses,
+		bestGene:    bestGene,
+		bestFitness: bestFitness,
+	}, nil
+}
+
+func (e *EvolutionEngine) persistChallenger(ctx context.Context, bestGene Gene, bestFitness FitnessResult, spawn quant.SpawnPoint) (store.GeneRecord, error) {
+	payload, err := e.evolvable.EncodeResult(bestGene, &spawn)
 	if err != nil {
-		return EpochResult{}, fmt.Errorf("encode epoch result: %w", err)
+		return store.GeneRecord{}, fmt.Errorf("encode epoch result: %w", err)
 	}
 	windowScores, err := json.Marshal(bestFitness.Windows)
 	if err != nil {
-		return EpochResult{}, fmt.Errorf("marshal window scores: %w", err)
+		return store.GeneRecord{}, fmt.Errorf("marshal window scores: %w", err)
 	}
 
 	record := store.GeneRecord{
@@ -191,16 +362,16 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 		WindowScores: windowScores,
 	}
 	if err := e.db.WithContext(ctx).Create(&record).Error; err != nil {
-		return EpochResult{}, fmt.Errorf("persist challenger gene: %w", err)
+		return store.GeneRecord{}, fmt.Errorf("persist challenger gene: %w", err)
 	}
-
-	return EpochResult{
-		ChallengerID: record.ID,
-		BestFitness:  bestFitness,
-	}, nil
+	return record, nil
 }
 
 func (e *EvolutionEngine) evaluatePopulation(ctx context.Context, population []Gene, plan EvaluablePlan) ([]FitnessResult, error) {
+	return e.evaluatePopulationWithCache(ctx, population, plan, newFitnessCache())
+}
+
+func (e *EvolutionEngine) evaluatePopulationWithCache(ctx context.Context, population []Gene, plan EvaluablePlan, cache *fitnessCache) ([]FitnessResult, error) {
 	if len(population) == 0 {
 		return nil, nil
 	}
@@ -212,7 +383,6 @@ func (e *EvolutionEngine) evaluatePopulation(ctx context.Context, population []G
 	results := make([]FitnessResult, len(population))
 	jobs := make(chan job, len(population))
 	errCh := make(chan error, 1)
-	cache := sync.Map{}
 	workers := minInt(runtime.NumCPU(), len(population))
 	var wg sync.WaitGroup
 
@@ -229,13 +399,12 @@ func (e *EvolutionEngine) evaluatePopulation(ctx context.Context, population []G
 			default:
 			}
 
-			fingerprint := e.evolvable.Fingerprint(population[task.index])
-			if cached, ok := cache.Load(fingerprint); ok {
-				results[task.index] = cached.(FitnessResult)
-				continue
-			}
-
-			fitness, err := e.evolvable.Evaluate(ctx, population[task.index], plan)
+			gene := population[task.index]
+			fingerprint := e.evolvable.Fingerprint(gene)
+			fitnessKey := aggregateCacheKey(fingerprint, plan)
+			fitness, err := cache.getOrEvaluate(ctx, fitnessKey, func() (FitnessResult, error) {
+				return e.evolvable.Evaluate(ctx, gene, plan)
+			})
 			if err != nil {
 				select {
 				case errCh <- err:
@@ -243,7 +412,6 @@ func (e *EvolutionEngine) evaluatePopulation(ctx context.Context, population []G
 				}
 				return
 			}
-			cache.Store(fingerprint, fitness)
 			results[task.index] = fitness
 		}
 	}
@@ -311,6 +479,46 @@ func (e *EvolutionEngine) buildNextPopulation(population []Gene, fitnesses []Fit
 	return nextPopulation
 }
 
+func (e *EvolutionEngine) dedupeAndFillPopulation(population []Gene, popSize int, rng *rand.Rand, stats *EpochStats) []Gene {
+	if popSize <= 0 || len(population) == 0 {
+		return population
+	}
+	out := make([]Gene, 0, popSize)
+	seen := make(map[string]struct{}, popSize)
+	duplicates := 0
+	for _, gene := range population {
+		if len(out) >= popSize {
+			break
+		}
+		fingerprint := e.evolvable.Fingerprint(gene)
+		if _, exists := seen[fingerprint]; exists {
+			duplicates++
+			continue
+		}
+		seen[fingerprint] = struct{}{}
+		out = append(out, gene)
+	}
+
+	attemptLimit := popSize * 20
+	for attempts := 0; len(out) < popSize && attempts < attemptLimit; attempts++ {
+		gene := e.evolvable.Sample(rng)
+		fingerprint := e.evolvable.Fingerprint(gene)
+		if _, exists := seen[fingerprint]; exists {
+			duplicates++
+			continue
+		}
+		seen[fingerprint] = struct{}{}
+		out = append(out, gene)
+	}
+	for len(out) < popSize {
+		out = append(out, e.evolvable.Sample(rng))
+	}
+	if stats != nil {
+		stats.addDuplicatesRemoved(duplicates)
+	}
+	return out
+}
+
 func (e *EvolutionEngine) buildPlan(ctx context.Context, cfg EpochConfig) (EvaluablePlan, error) {
 	var rows []store.KLine
 	if err := e.db.WithContext(ctx).
@@ -364,13 +572,14 @@ func (e *EvolutionEngine) buildPlan(ctx context.Context, cfg EpochConfig) (Evalu
 	}
 
 	return EvaluablePlan{
-		Pair:         defaultEvolutionSymbol,
-		TemplateName: e.evolvable.StrategyID(),
-		Spawn:        spawn,
-		LotStep:      cfg.LotStepSize,
-		LotMin:       cfg.LotMinQty,
-		Windows:      windows,
-		DCABaselines: baselines,
+		Pair:             defaultEvolutionSymbol,
+		TemplateName:     e.evolvable.StrategyID(),
+		Spawn:            spawn,
+		LotStep:          cfg.LotStepSize,
+		LotMin:           cfg.LotMinQty,
+		Windows:          windows,
+		DCABaselines:     baselines,
+		SpawnFingerprint: fingerprintSpawn(spawn, cfg.LotStepSize, cfg.LotMinQty),
 		AggregateCache: map[string]any{
 			"total_bars": len(bars),
 		},
@@ -443,11 +652,41 @@ func (e *EvolutionEngine) loadEliteGenes(ctx context.Context) (Gene, []Gene, err
 }
 
 func (e *EvolutionEngine) normalizeConfig(cfg EpochConfig) EpochConfig {
+	if cfg.OptimizationMode == "" {
+		cfg.OptimizationMode = OptimizationModeQuick
+	}
+	if cfg.OptimizationMode != OptimizationModeQuick && cfg.OptimizationMode != OptimizationModeFull {
+		cfg.OptimizationMode = OptimizationModeQuick
+	}
 	if cfg.PopSize <= 0 {
 		cfg.PopSize = e.PopSize
 	}
 	if cfg.MaxGenerations <= 0 {
 		cfg.MaxGenerations = e.MaxGenerations
+	}
+	if cfg.ScreeningPopSize <= 0 {
+		cfg.ScreeningPopSize = minInt(cfg.PopSize, 100)
+	}
+	if cfg.ScreeningPopSize < 10 {
+		cfg.ScreeningPopSize = 10
+	}
+	if cfg.ScreeningPopSize > cfg.PopSize {
+		cfg.ScreeningPopSize = cfg.PopSize
+	}
+	if cfg.ScreeningGenerations <= 0 {
+		cfg.ScreeningGenerations = minInt(cfg.MaxGenerations, 8)
+	}
+	if cfg.ScreeningGenerations < 1 {
+		cfg.ScreeningGenerations = 1
+	}
+	if cfg.ScreeningGenerations > cfg.MaxGenerations {
+		cfg.ScreeningGenerations = cfg.MaxGenerations
+	}
+	if cfg.ScreeningTopN <= 0 {
+		cfg.ScreeningTopN = minInt(cfg.ScreeningPopSize, 20)
+	}
+	if cfg.ScreeningTopN > cfg.ScreeningPopSize {
+		cfg.ScreeningTopN = cfg.ScreeningPopSize
 	}
 	if cfg.LotStepSize <= 0 {
 		cfg.LotStepSize = defaultLotStep
@@ -474,6 +713,65 @@ func sortPopulation(population []Gene, fitnesses []FitnessResult) ([]Gene, []Fit
 		sortedFitnesses[i] = item.Fitness
 	}
 	return sortedPopulation, sortedFitnesses
+}
+
+func topPopulationGenes(population []Gene, limit int) []Gene {
+	if limit <= 0 || limit > len(population) {
+		limit = len(population)
+	}
+	out := make([]Gene, limit)
+	copy(out, population[:limit])
+	return out
+}
+
+func planForWindowLabels(plan EvaluablePlan, labels ...string) (EvaluablePlan, error) {
+	labelSet := make(map[string]struct{}, len(labels))
+	for _, label := range labels {
+		labelSet[label] = struct{}{}
+	}
+	out := plan
+	out.Windows = make([]quant.CrucibleWindow, 0, len(labels))
+	out.DCABaselines = make([]DCABaseline, 0, len(labels))
+	for i, window := range plan.Windows {
+		if _, ok := labelSet[window.Label]; !ok {
+			continue
+		}
+		if i >= len(plan.DCABaselines) {
+			return EvaluablePlan{}, fmt.Errorf("missing DCA baseline for window %s", window.Label)
+		}
+		out.Windows = append(out.Windows, window)
+		out.DCABaselines = append(out.DCABaselines, plan.DCABaselines[i])
+	}
+	if len(out.Windows) != len(labels) {
+		return EvaluablePlan{}, fmt.Errorf("cannot build screening plan: wanted %v, got %d windows", labels, len(out.Windows))
+	}
+	return out, nil
+}
+
+func fingerprintSpawn(spawn quant.SpawnPoint, lotStep, lotMin float64) string {
+	payload, err := json.Marshal(struct {
+		Spawn   quant.SpawnPoint `json:"spawn"`
+		LotStep float64          `json:"lot_step"`
+		LotMin  float64          `json:"lot_min"`
+	}{
+		Spawn:   spawn,
+		LotStep: lotStep,
+		LotMin:  lotMin,
+	})
+	if err != nil {
+		return ""
+	}
+	hasher := fnv.New64a()
+	_, _ = hasher.Write(payload)
+	return hashString(hasher.Sum64())
+}
+
+func aggregateCacheKey(fingerprint string, plan EvaluablePlan) string {
+	key := fingerprint + "\x00" + plan.SpawnFingerprint
+	for _, window := range plan.Windows {
+		key += "\x00" + window.Label
+	}
+	return key
 }
 
 func sliceEvalBars(window quant.CrucibleWindow) []quant.Bar {

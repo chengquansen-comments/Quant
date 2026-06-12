@@ -78,6 +78,25 @@ select {
   font: inherit;
 }
 
+select {
+  color-scheme: dark;
+}
+
+select option,
+select optgroup {
+  background-color: #020617;
+  color: #e2e8f0;
+}
+
+select option:checked {
+  background-color: #0f766e;
+  color: #f8fafc;
+}
+
+select option:disabled {
+  color: #64748b;
+}
+
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #334155 transparent;

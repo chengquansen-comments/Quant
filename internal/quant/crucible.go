@@ -2,15 +2,17 @@ package quant
 
 import (
 	"errors"
-	"sort"
 	"time"
 )
 
 type CrucibleWindow struct {
-	Label       string  `json:"label"`
-	Weight      float64 `json:"weight"`
-	Bars        []Bar   `json:"bars"`
-	EvalStartMS int64   `json:"eval_start_ms"`
+	Label        string    `json:"label"`
+	Weight       float64   `json:"weight"`
+	Bars         []Bar     `json:"bars"`
+	EvalStartMS  int64     `json:"eval_start_ms"`
+	EvalStartIdx int       `json:"eval_start_idx"`
+	Closes       []float64 `json:"closes,omitempty"`
+	Timestamps   []int64   `json:"timestamps,omitempty"`
 }
 
 type CrucibleResult struct {
@@ -43,10 +45,11 @@ func BuildCrucibleWindows(bars []Bar, warmupDays int) ([]CrucibleWindow, error) 
 	for _, spec := range specs {
 		if spec.full {
 			windows = append(windows, CrucibleWindow{
-				Label:       spec.label,
-				Weight:      spec.weight,
-				Bars:        cloneBars(bars),
-				EvalStartMS: bars[0].OpenTime,
+				Label:        spec.label,
+				Weight:       spec.weight,
+				Bars:         cloneBars(bars),
+				EvalStartMS:  bars[0].OpenTime,
+				EvalStartIdx: 0,
 			})
 			continue
 		}
@@ -68,16 +71,17 @@ func BuildCrucibleWindows(bars []Bar, warmupDays int) ([]CrucibleWindow, error) 
 			continue
 		}
 		windows = append(windows, CrucibleWindow{
-			Label:       spec.label,
-			Weight:      spec.weight,
-			Bars:        windowBars,
-			EvalStartMS: bars[startIdx].OpenTime,
+			Label:        spec.label,
+			Weight:       spec.weight,
+			Bars:         windowBars,
+			EvalStartMS:  bars[startIdx].OpenTime,
+			EvalStartIdx: startIdx - warmupIdx,
 		})
 	}
 
-	sort.Slice(windows, func(i, j int) bool {
-		return len(windows[i].Bars) < len(windows[j].Bars)
-	})
+	for i := range windows {
+		windows[i].prepareSeries()
+	}
 
 	return windows, nil
 }
@@ -95,4 +99,15 @@ func cloneBars(bars []Bar) []Bar {
 	out := make([]Bar, len(bars))
 	copy(out, bars)
 	return out
+}
+
+func (w *CrucibleWindow) prepareSeries() {
+	if w == nil {
+		return
+	}
+	if w.EvalStartIdx < 0 || w.EvalStartIdx >= len(w.Bars) {
+		w.EvalStartIdx = firstBarIndexAtOrAfter(w.Bars, w.EvalStartMS)
+	}
+	w.Closes = ExtractCloses(w.Bars)
+	w.Timestamps = ExtractTimestamps(w.Bars)
 }

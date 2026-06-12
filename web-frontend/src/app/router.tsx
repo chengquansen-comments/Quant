@@ -32,6 +32,7 @@ const HKIPOResearchPage = lazy(() => import('../features/research/HKIPOResearchP
 const InstanceCreatePage = lazy(() => import('../features/strategies/InstanceCreatePage').then((module) => ({ default: module.InstanceCreatePage })))
 const InstanceListPage = lazy(() => import('../features/strategies/InstanceListPage').then((module) => ({ default: module.InstanceListPage })))
 const TemplatesPage = lazy(() => import('../features/strategies/TemplatesPage').then((module) => ({ default: module.TemplatesPage })))
+const TrashPage = lazy(() => import('../features/strategies/TrashPage').then((module) => ({ default: module.TrashPage })))
 
 export function AppRouter() {
   return (
@@ -46,6 +47,7 @@ export function AppRouter() {
           <Route path="/templates" element={<FeatureRoute feature="strategies"><RouteFallback><TemplatesPage /></RouteFallback></FeatureRoute>} />
           <Route path="/instances" element={<FeatureRoute feature="strategies"><RouteFallback><InstanceListPage /></RouteFallback></FeatureRoute>} />
           <Route path="/instances/new" element={<FeatureRoute feature="strategies"><RouteFallback><InstanceCreatePage /></RouteFallback></FeatureRoute>} />
+          <Route path="/trash" element={<FeatureRoute feature="strategies"><RouteFallback><TrashPage /></RouteFallback></FeatureRoute>} />
           <Route path="/evolution" element={<FeatureRoute feature="evolution"><RouteFallback><EvolutionPage /></RouteFallback></FeatureRoute>} />
           <Route path="/agents" element={<FeatureRoute feature="agents"><RouteFallback><AgentsPage /></RouteFallback></FeatureRoute>} />
           <Route path="/backtesting" element={<FeatureRoute feature="backtesting"><RouteFallback><BacktestingPage /></RouteFallback></FeatureRoute>} />

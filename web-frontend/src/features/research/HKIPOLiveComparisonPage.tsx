@@ -707,7 +707,7 @@ function PlanSummaryTable({
         <h2 className="text-lg font-semibold text-slate-100">方案比较</h2>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-[1120px] table-fixed divide-y divide-white/6">
+        <table className="min-w-[1240px] table-fixed divide-y divide-white/6">
           <thead className="bg-white/[0.02]">
             <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
               <th className="w-72 px-5 py-3 font-medium">方案</th>
@@ -718,6 +718,7 @@ function PlanSummaryTable({
               <th className="px-5 py-3 text-right font-medium">预期净额</th>
               <th className="px-5 py-3 text-right font-medium">资金 ROI</th>
               <th className="px-5 py-3 text-right font-medium">首日预期</th>
+              <th className="px-5 py-3 text-right font-medium">独立首周</th>
               <th className="px-5 py-3 text-right font-medium">亏损概率</th>
               <th className="px-5 py-3 text-right font-medium">标记</th>
             </tr>
@@ -733,7 +734,7 @@ function PlanSummaryTable({
             ))}
             {!loading && plans.length === 0 ? (
               <tr>
-                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={10}>
+                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={11}>
                   暂无方案
                 </td>
               </tr>
@@ -755,6 +756,7 @@ function PlanSummaryRow({
   bestROIPlanID?: string
 }) {
   const hasSubscriptions = plan.summary.subscribe_count > 0
+  const week1ReturnPct = weightedExpectedWeek1ReturnPct(plan)
   return (
     <tr className="text-sm text-slate-300">
       <td className="whitespace-normal break-words px-5 py-3 font-semibold leading-snug text-slate-100">{plan.name}</td>
@@ -774,6 +776,9 @@ function PlanSummaryRow({
       </td>
       <td className={`px-5 py-3 text-right ${plan.summary.average_day1_return_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
         {hasSubscriptions ? formatPercent(plan.summary.average_day1_return_pct) : '—'}
+      </td>
+      <td className={`px-5 py-3 text-right ${week1ReturnPct === undefined ? 'text-slate-400' : week1ReturnPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+        {hasSubscriptions && week1ReturnPct !== undefined ? formatPercent(week1ReturnPct) : '—'}
       </td>
       <td className="px-5 py-3 text-right">{hasSubscriptions ? formatPercent(plan.summary.average_loss_probability) : '—'}</td>
       <td className="px-5 py-3 text-right">
@@ -911,6 +916,7 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
 	const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
 	const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
 	const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
+  const week1ReturnPct = expectedWeek1ReturnPct(leg)
 	const rankingReturn = typeof leg.return_ranking_return_pct === 'number' ? leg.return_ranking_return_pct : undefined
 	const netP05 = leg.expected_net_profit_p05 ?? leg.expected_net_hkd
   const netP50 = leg.expected_net_profit_p50 ?? leg.expected_net_hkd
@@ -972,6 +978,7 @@ function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
         {subscribed ? (
           <>
 	            <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
+	            {week1ReturnPct !== undefined ? <Metric label="独立首周预测" value={formatPercent(week1ReturnPct)} tone={week1ReturnPct >= 0 ? 'up' : 'down'} /> : null}
 	            {rankingReturn !== undefined ? <Metric label="排序涨幅分" value={formatPercent(rankingReturn)} tone={rankingReturn >= 0 ? 'up' : 'down'} /> : null}
 	            <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
             <Metric label="中性首日" value={formatPercent(returnP50)} tone={returnP50 >= 0 ? 'up' : 'down'} />
@@ -1374,6 +1381,37 @@ function formatWeek1ContinuationSignal(item: {
   const delta = item.week1_continuation_delta_pct ? `，首周-首日 ${formatPercent(item.week1_continuation_delta_pct)}` : ''
   const week1 = item.week1_continuation_return_pct ? `，首周 ${formatPercent(item.week1_continuation_return_pct)}` : ''
   return `${item.week1_continuation_signal}${probability}${delta}${week1}`
+}
+
+function weightedExpectedWeek1ReturnPct(plan: HKIPOLiveComparisonPlan) {
+  let weightedReturn = 0
+  let totalWeight = 0
+  for (const leg of plan.legs) {
+    if (leg.action !== 'SUBSCRIBE') {
+      continue
+    }
+    const weight = leg.application_amount_hkd ?? 0
+    if (weight <= 0) {
+      continue
+    }
+    const week1ReturnPct = expectedWeek1ReturnPct(leg)
+    if (week1ReturnPct === undefined) {
+      continue
+    }
+    weightedReturn += week1ReturnPct * weight
+    totalWeight += weight
+  }
+  return totalWeight > 0 ? weightedReturn / totalWeight : undefined
+}
+
+function expectedWeek1ReturnPct(leg: HKIPOLivePlanLeg) {
+  if (typeof leg.expected_week1_return_pct === 'number') {
+    return leg.expected_week1_return_pct
+  }
+  if (typeof leg.week1_continuation_return_pct === 'number') {
+    return leg.week1_continuation_return_pct
+  }
+  return undefined
 }
 
 function ForecastPercent({ actual, forecast }: { actual?: number; forecast?: number }) {

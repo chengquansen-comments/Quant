@@ -47,16 +47,16 @@
 
 | model | mae | rmse | direction | positive_precision | negative_precision | tail_loss_capture | ev_rank_corr | top_k_ev_hit_rate | loss_avoid |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| current_production_return_model | 0.5946 | 0.8406 | 0.6994 | 0.8390 | 0.3333 | 0.4118 | 0.1673 | 0.5857 | 0.4412 |
-| heuristic_rule_baseline | 0.5183 | 0.8338 | 0.7853 | 0.7901 | 0.0000 | 0.0000 | 0.1600 | 0.5429 | 0.0000 |
+| current_production_return_model | 0.6009 | 0.8579 | 0.7239 | 0.8443 | 0.3659 | 0.4118 | 0.1690 | 0.5857 | 0.4412 |
+| heuristic_rule_baseline | 0.5182 | 0.8337 | 0.7853 | 0.7901 | 0.0000 | 0.0000 | 0.1600 | 0.5429 | 0.0000 |
 | market_bucket_baseline | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
 | market_regime_prior_v2 | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
 | alpha_overlay_challenger | 0.4597 | 0.6817 | 0.7301 | 0.7972 | 0.2500 | 0.1765 | 0.2886 | 0.6000 | 0.1471 |
 | batch_rank_challenger | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
 | break_tail_guard_challenger | 0.4721 | 0.6947 | 0.7423 | 0.8129 | 0.3333 | 0.2353 | 0.2829 | 0.6000 | 0.2353 |
 | market_regime_alpha_rank_tail_challenger | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
-| return_residual_challenger | 0.5026 | 0.8104 | 0.7853 | 0.7901 | 0.0000 | 0.0000 | 0.1641 | 0.5286 | 0.0000 |
-| market_bucket_challenger | 0.4580 | 0.7087 | 0.7975 | 0.8243 | 0.5333 | 0.2353 | 0.2604 | 0.5857 | 0.2353 |
+| return_residual_challenger | 0.5025 | 0.8103 | 0.7853 | 0.7901 | 0.0000 | 0.0000 | 0.1641 | 0.5286 | 0.0000 |
+| market_bucket_challenger | 0.4580 | 0.7086 | 0.7975 | 0.8243 | 0.5333 | 0.2353 | 0.2604 | 0.5857 | 0.2353 |
 
 ## Alpha Search Summary
 
@@ -79,8 +79,8 @@
 
 - model: walk-forward-safe hierarchical market bucket center
 - robust_center: median + trimmed mean blend by demand/market state
-- challenger_vs_current_improvement_pct: 22.98%
-- challenger_vs_baseline_improvement_pct: 0.86%
+- challenger_vs_current_improvement_pct: 23.78%
+- challenger_vs_baseline_improvement_pct: 0.85%
 - challenger_active_count: 124
 - challenger_fallback_count: 39
 - challenger_fallback[heuristic_rule_baseline]: 39
@@ -159,7 +159,7 @@
 - production_guard_pass: false
 - production_guard_reason: selected_top_k_lift_vs_current_below_5pct;selected_loss_avoidance_not_better_than_current
 - vs_current_top_k_delta: 0.0143
-- vs_current_ev_rank_delta: 0.1212
+- vs_current_ev_rank_delta: 0.1196
 - vs_current_loss_avoidance_delta: -0.2059
 - vs_prior_top_k_delta: 0.0000
 - vs_prior_ev_rank_delta: 0.0000
@@ -167,7 +167,7 @@
 
 ## EV Ranking Diagnostics
 
-- current_ev_rank_correlation: 0.1673
+- current_ev_rank_correlation: 0.1690
 - residual_ev_rank_correlation: 0.1641
 - market_bucket_baseline_ev_rank_correlation: 0.2886
 - market_regime_prior_v2_ev_rank_correlation: 0.2886

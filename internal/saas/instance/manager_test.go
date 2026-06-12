@@ -175,6 +175,115 @@ func TestManagerTickRunsSigbalanceStepAndQueuesSpotExecution(t *testing.T) {
 	}
 }
 
+func TestManagerDeleteRestoreAndPermanentDeleteInstance(t *testing.T) {
+	ctx := context.Background()
+	db := newInstanceTestDB(t)
+	manager := NewManager(db, nil, zap.NewNop(), nil, nil)
+
+	user := store.User{
+		Email:        "trash-instance@example.com",
+		PasswordHash: "hash",
+		Role:         "user",
+		IsActive:     true,
+	}
+	if err := db.Create(&user).Error; err != nil {
+		t.Fatalf("seed user: %v", err)
+	}
+	template := store.StrategyTemplate{
+		StrategyID: sigbalance.StrategyID,
+		Name:       sigbalance.StrategyName,
+		Version:    sigbalance.Version,
+		IsSpot:     true,
+		Manifest:   []byte(`{}`),
+	}
+	if err := db.Create(&template).Error; err != nil {
+		t.Fatalf("seed template: %v", err)
+	}
+
+	inst, err := manager.CreateInstance(ctx, CreateInstanceRequest{
+		UserID:     user.ID,
+		TemplateID: template.ID,
+		Name:       "Trash me",
+		Symbol:     "BTCUSDT",
+	})
+	if err != nil {
+		t.Fatalf("create instance: %v", err)
+	}
+	if err := db.Create(&store.SpotLot{
+		InstanceID: inst.ID,
+		LotType:    store.SpotLotTypeFloating,
+		Amount:     0.25,
+		CostPrice:  100,
+	}).Error; err != nil {
+		t.Fatalf("seed lot: %v", err)
+	}
+
+	if err := manager.Start(ctx, inst.ID); err != nil {
+		t.Fatalf("start instance: %v", err)
+	}
+	if err := manager.Delete(ctx, inst.ID); err != nil {
+		t.Fatalf("delete instance: %v", err)
+	}
+	if _, ok := manager.active.Load(inst.ID); ok {
+		t.Fatalf("expected trashed instance to be removed from active map")
+	}
+
+	var visibleCount int64
+	if err := db.Model(&store.StrategyInstance{}).Where("id = ?", inst.ID).Count(&visibleCount).Error; err != nil {
+		t.Fatalf("count visible instance: %v", err)
+	}
+	if visibleCount != 0 {
+		t.Fatalf("expected trashed instance hidden from normal queries, got %d", visibleCount)
+	}
+
+	var trashed store.StrategyInstance
+	if err := db.Unscoped().First(&trashed, inst.ID).Error; err != nil {
+		t.Fatalf("load trashed instance: %v", err)
+	}
+	if !trashed.DeletedAt.Valid || trashed.Status != store.InstanceStatusStopped || trashed.StoppedAt == nil {
+		t.Fatalf("unexpected trashed instance state: %+v", trashed)
+	}
+
+	var portfolioCount, runtimeCount, lotCount int64
+	if err := db.Model(&store.PortfolioState{}).Where("instance_id = ?", inst.ID).Count(&portfolioCount).Error; err != nil {
+		t.Fatalf("count portfolio: %v", err)
+	}
+	if err := db.Model(&store.RuntimeState{}).Where("instance_id = ?", inst.ID).Count(&runtimeCount).Error; err != nil {
+		t.Fatalf("count runtime: %v", err)
+	}
+	if err := db.Model(&store.SpotLot{}).Where("instance_id = ?", inst.ID).Count(&lotCount).Error; err != nil {
+		t.Fatalf("count lots: %v", err)
+	}
+	if portfolioCount != 1 || runtimeCount != 1 || lotCount != 1 {
+		t.Fatalf("expected child state to remain visible while instance is trashed, portfolio=%d runtime=%d lots=%d", portfolioCount, runtimeCount, lotCount)
+	}
+
+	if err := manager.Restore(ctx, inst.ID); err != nil {
+		t.Fatalf("restore instance: %v", err)
+	}
+	var restored store.StrategyInstance
+	if err := db.First(&restored, inst.ID).Error; err != nil {
+		t.Fatalf("load restored instance: %v", err)
+	}
+	if restored.DeletedAt.Valid || restored.Status != store.InstanceStatusStopped {
+		t.Fatalf("unexpected restored state: %+v", restored)
+	}
+
+	if err := manager.Delete(ctx, inst.ID); err != nil {
+		t.Fatalf("delete restored instance: %v", err)
+	}
+	if err := manager.PermanentDelete(ctx, inst.ID); err != nil {
+		t.Fatalf("permanent delete instance: %v", err)
+	}
+	var remaining int64
+	if err := db.Unscoped().Model(&store.StrategyInstance{}).Where("id = ?", inst.ID).Count(&remaining).Error; err != nil {
+		t.Fatalf("count purged instance: %v", err)
+	}
+	if remaining != 0 {
+		t.Fatalf("expected instance to be purged, got %d rows", remaining)
+	}
+}
+
 type recordingDispatcher struct {
 	commands []protocol.TradeCommand
 }

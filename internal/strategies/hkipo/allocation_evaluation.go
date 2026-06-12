@@ -22,6 +22,8 @@ const (
 	AllocationEvaluationModelExposureRouter     = "allocation_exposure_router"
 	AllocationEvaluationModelBCurveExpert       = "allocation_b_curve_expert"
 	AllocationEvaluationModelLotInterval        = "allocation_lot_interval_model_v0"
+	AllocationEvaluationModelHighCapitalV14     = "allocation_high_capital_structural_router_v14"
+	AllocationModelVersionHighCapitalV14        = "HKIPO_ALLOCATION_HIGH_CAPITAL_STRUCTURAL_ROUTER_V14"
 
 	AllocationProductionGuardRuleTolerance  = 1.01
 	AllocationProductionGuardOldWeightedMax = 0.95
@@ -299,7 +301,7 @@ func EvaluateAllocationModelReport(results []AllocationLadderResult, returns []A
 		modelKind = report.ProductionModel
 	}
 	if strings.TrimSpace(modelKind) == "" {
-		modelKind = AllocationEvaluationModelResidualProduction
+		modelKind = AllocationEvaluationModelHighCapitalV14
 	}
 	return CalibrationReport{
 		ModelKind:                   modelKind,
@@ -341,7 +343,7 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 		TotalRows:                  len(results),
 		Mode:                       mode,
 		ExternalModelName:          AllocationEvaluationModelWeightedHistory,
-		ActualProductionModel:      AllocationEvaluationModelResidualProduction,
+		ActualProductionModel:      AllocationEvaluationModelHighCapitalV14,
 		SelectorEnabled:            true,
 		SelectorPolicyVersion:      AllocationSelectorPolicyVersion,
 		RecommendedCICommand:       "go run ./tools/hkipo/evaluate_allocation_calibration --mode walk_forward --fail-on-guard",
@@ -383,6 +385,7 @@ func EvaluateAllocationCalibrationWithOptions(results []AllocationLadderResult, 
 			allocationEvaluationResidualSurfaceChallengerFromContext(rowContext),
 			allocationEvaluationExposureRouterFromContext(rowContext),
 			allocationEvaluationBCurveExpertFromContext(rowContext),
+			allocationEvaluationHighCapitalV14FromContext(rowContext),
 			allocationEvaluationWeightedHistoryV2(input, historyProvider),
 			allocationEvaluationWeightedHistoryV3(input, historyProvider),
 		}
@@ -890,7 +893,7 @@ func (report *AllocationCalibrationEvaluationReport) applyProductionGuard() {
 	rule := report.Models[AllocationEvaluationModelRuleOnly]
 	selector := report.Models[AllocationEvaluationModelSelectorManaged]
 	oldWeighted := report.Models[AllocationEvaluationModelWeightedHistory]
-	production := report.Models[AllocationEvaluationModelResidualProduction]
+	production := report.Models[report.ProductionModel]
 	if rule.Count == 0 || selector.Count == 0 || oldWeighted.Count == 0 || production.Count == 0 {
 		report.ProductionGuardPass = false
 		report.ProductionGuardReason = "missing_required_model_metrics"
@@ -1101,6 +1104,23 @@ func allocationEvaluationBCurveExpertFromContext(ctx allocationEvaluationRowCont
 	}
 }
 
+func allocationEvaluationHighCapitalV14FromContext(ctx allocationEvaluationRowContext) allocationEvaluationPrediction {
+	result := chooseAllocationHighCapitalV14(ctx.Input, ctx.RuleRate, ctx.Selector, ctx.Residual)
+	return allocationEvaluationPrediction{
+		Model:                             AllocationEvaluationModelHighCapitalV14,
+		Rate:                              result.FinalRate,
+		Source:                            result.Source,
+		SampleCount:                       result.SampleCount,
+		SelectedModel:                     result.SelectedModel,
+		ResidualSurfaceActive:             result.ResidualSurfaceEnabled,
+		ResidualSurfaceNeighbors:          result.ResidualSurfaceNeighbors,
+		ResidualSurfaceEffectiveNeighbors: float64(result.ResidualSurfaceNeighbors),
+		ResidualSurfaceShrink:             result.ResidualSurfaceShrink,
+		ResidualSurfaceClipped:            result.ResidualSurfaceClipped,
+		ResidualSurfaceFallback:           result.ResidualSurfaceFallbackReason,
+	}
+}
+
 func residualSurfaceComparableSample(input AllocationInput, targetBucket AllocationCalibrationBucket, targetGroup string, sample AllocationCalibrationSample) bool {
 	rate, ok := sampleAllocationRate(sample)
 	if !ok || rate <= 0 {
@@ -1136,6 +1156,7 @@ func residualSurfaceSampleInput(target AllocationInput, sample AllocationCalibra
 		MarginSubscriptionMultiple: sample.MarginSubscriptionMultiple,
 		PublicOfferRatio:           sample.PublicOfferRatio,
 		ClawbackRatio:              sample.ClawbackRatio,
+		PoolPublicOfferShares:      sample.PoolPublicOfferShares,
 		ListingDate:                sample.ListingDate,
 		DemandBucketThresholds:     target.DemandBucketThresholds,
 	}
@@ -1198,7 +1219,7 @@ func residualSurfaceBPositionWeight(targetBucket AllocationCalibrationBucket, ta
 }
 
 func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
-	report.ProductionModel = AllocationEvaluationModelResidualProduction
+	report.ProductionModel = AllocationEvaluationModelHighCapitalV14
 	bestModel := ""
 	bestMetrics := AllocationCalibrationEvaluationMetrics{}
 	bestProfitModel := ""
@@ -1232,11 +1253,7 @@ func (report *AllocationCalibrationEvaluationReport) applyBestModelSummary() {
 	report.ProductionModelStillBest = bestModel == report.ProductionModel
 	report.RuleOnlyMetrics = report.Models[AllocationEvaluationModelRuleOnly]
 	report.SelectorManagedProductionMetrics = report.Models[AllocationEvaluationModelSelectorManaged]
-	if production := report.Models[AllocationEvaluationModelResidualProduction]; production.Count > 0 {
-		report.ProductionModelMetrics = production
-	} else {
-		report.ProductionModelMetrics = report.Models[report.ProductionModel]
-	}
+	report.ProductionModelMetrics = report.Models[report.ProductionModel]
 	if rule := report.Models[AllocationEvaluationModelRuleOnly]; rule.ClippedMAPE > 0 && bestMetrics.ClippedMAPE > 0 {
 		report.BestVsRuleImprovementPct = (rule.ClippedMAPE - bestMetrics.ClippedMAPE) / rule.ClippedMAPE * 100
 	}
@@ -1352,6 +1369,7 @@ func allocationEvaluationInput(result AllocationLadderResult, tiers []int) (Allo
 		MarginSubscriptionMultiple: result.MarginSubscriptionMultiple,
 		PublicOfferRatio:           result.PublicOfferRatio,
 		ClawbackRatio:              result.ClawbackRatio,
+		PoolPublicOfferShares:      result.PoolPublicOfferShares,
 		HasRealLadder:              len(tiers) > 0,
 		ListingDate:                result.ListingDate,
 	}, true
@@ -1925,6 +1943,7 @@ func sortedEvaluationModels(values map[string]AllocationCalibrationEvaluationMet
 		AllocationEvaluationModelWeightedHistory,
 		AllocationEvaluationModelSelectorManaged,
 		AllocationEvaluationModelResidualProduction,
+		AllocationEvaluationModelHighCapitalV14,
 		AllocationEvaluationModelResidualSurface,
 		AllocationEvaluationModelExposureRouter,
 		AllocationEvaluationModelWeightedV2,

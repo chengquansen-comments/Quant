@@ -43,6 +43,7 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 	var instances []store.StrategyInstance
 	if err := h.db.WithContext(c.Request.Context()).
 		Preload("Template").
+		Preload("BacktestSummary").
 		Where("user_id = ?", userID).
 		Order("id ASC").
 		Find(&instances).Error; err != nil {

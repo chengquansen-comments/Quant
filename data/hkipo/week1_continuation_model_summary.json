@@ -36,7 +36,7 @@
     "accuracy": 0.5217391304347826,
     "negative_precision": 0.5217391304347826,
     "week1_delta_mae": 0.23072692187710606,
-    "week1_return_mae": 0.6357523174519554,
+    "week1_return_mae": 0.6356923087529809,
     "top_decile_continuation_capture": 0,
     "day1_peak_avoidance_rate": 1,
     "mean_predicted_probability": 0,
@@ -56,12 +56,12 @@
     "f1": 0,
     "accuracy": 0.515527950310559,
     "negative_precision": 0.51875,
-    "week1_delta_mae": 0.2380147265315512,
-    "week1_return_mae": 0.629711463676367,
+    "week1_delta_mae": 0.23839760304908797,
+    "week1_return_mae": 0.6300343314949292,
     "top_decile_continuation_capture": 0,
     "day1_peak_avoidance_rate": 0.9880952380952381,
-    "mean_predicted_probability": 0.4212399172227969,
-    "mean_predicted_delta_pct": 0.0004146622481742759,
+    "mean_predicted_probability": 0.4207963258856981,
+    "mean_predicted_delta_pct": 0.00047903739734843576,
     "mean_actual_delta_pct": 0.08373491782332448,
     "active_count": 146,
     "fallback_count": 15,
@@ -79,12 +79,12 @@
     "f1": 0.4684684684684685,
     "accuracy": 0.6335403726708074,
     "negative_precision": 0.5984251968503937,
-    "week1_delta_mae": 0.24147603687327351,
-    "week1_return_mae": 0.6163597798334967,
+    "week1_delta_mae": 0.24053822918815101,
+    "week1_return_mae": 0.6160738993740479,
     "top_decile_continuation_capture": 0.35294117647058826,
     "day1_peak_avoidance_rate": 0.9047619047619048,
-    "mean_predicted_probability": 0.49892188792080955,
-    "mean_predicted_delta_pct": 0.03085284014684959,
+    "mean_predicted_probability": 0.498375007915244,
+    "mean_predicted_delta_pct": 0.03012100129952478,
     "mean_actual_delta_pct": 0.08373491782332448,
     "active_count": 140,
     "fallback_count": 21,
@@ -96,21 +96,21 @@
   },
   "continuation_vs_prior_delta": {
     "day1_peak_avoidance_rate_delta": -0.08333333333333337,
-    "delta_mae_delta": 0.0034613103417223123,
+    "delta_mae_delta": 0.0021406261390630454,
     "f1_delta": 0.4684684684684685,
     "precision_delta": 0.7647058823529411,
     "recall_delta": 0.33766233766233766,
     "top_decile_capture_delta": 0.35294117647058826,
-    "week1_return_mae_delta": -0.013351683842870332
+    "week1_return_mae_delta": -0.013960432120881272
   },
   "continuation_vs_always_false_delta": {
     "day1_peak_avoidance_rate_delta": -0.09523809523809523,
-    "delta_mae_delta": 0.010749114996167458,
+    "delta_mae_delta": 0.009811307311044959,
     "f1_delta": 0.4684684684684685,
     "precision_delta": 0.7647058823529411,
     "recall_delta": 0.33766233766233766,
     "top_decile_capture_delta": 0.35294117647058826,
-    "week1_return_mae_delta": -0.019392537618458716
+    "week1_return_mae_delta": -0.019618409378933
   },
   "promotion_candidate": true,
   "promotion_reason": "high_precision_continuation_guard_pass",
@@ -122,7 +122,7 @@
     },
     {
       "bucket": "hot:high:unknown:modest_positive_day1:medium:unknown",
-      "count": 20
+      "count": 21
     },
     {
       "bucket": "hot:low:unknown:flat_day1:medium:unknown",
@@ -138,7 +138,7 @@
     },
     {
       "bucket": "hot:mid:unknown:modest_positive_day1:medium:unknown",
-      "count": 8
+      "count": 9
     },
     {
       "bucket": "hot:low:unknown:flat_day1:large:unknown",
@@ -173,10 +173,6 @@
       "count": 3
     },
     {
-      "bucket": "hot:unknown:unknown:modest_positive_day1:medium:unknown",
-      "count": 3
-    },
-    {
       "bucket": "cold:low:unknown:flat_day1:large:unknown",
       "count": 2
     },
@@ -194,6 +190,10 @@
     },
     {
       "bucket": "neutral:low:unknown:flat_day1:medium:unknown",
+      "count": 2
+    },
+    {
+      "bucket": "neutral:mid:unknown:flat_day1:small:unknown",
       "count": 2
     }
   ]

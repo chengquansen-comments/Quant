@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	saasconfig "quantsaas/internal/saas/config"
 	"quantsaas/internal/saas/instance"
 	"quantsaas/internal/saas/store"
 
@@ -15,6 +16,7 @@ import (
 type InstanceHandler struct {
 	db      *store.DB
 	manager *instance.Manager
+	appRole saasconfig.AppRole
 }
 
 type createInstanceRequest struct {
@@ -31,8 +33,8 @@ type bindActiveGeneRequest struct {
 	GeneID *uint `json:"gene_id,omitempty"`
 }
 
-func NewInstanceHandler(db *store.DB, manager *instance.Manager) *InstanceHandler {
-	return &InstanceHandler{db: db, manager: manager}
+func NewInstanceHandler(db *store.DB, manager *instance.Manager, appRole saasconfig.AppRole) *InstanceHandler {
+	return &InstanceHandler{db: db, manager: manager, appRole: appRole}
 }
 
 func (h *InstanceHandler) List(c *gin.Context) {
@@ -41,6 +43,7 @@ func (h *InstanceHandler) List(c *gin.Context) {
 	var rows []store.StrategyInstance
 	if err := h.db.WithContext(c.Request.Context()).
 		Preload("Template").
+		Preload("BacktestSummary").
 		Where("user_id = ?", userID).
 		Order("id ASC").
 		Find(&rows).Error; err != nil {
@@ -73,7 +76,7 @@ func (h *InstanceHandler) Create(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to count instances"})
 		return
 	}
-	if count >= int64(user.InstanceQuota) {
+	if count >= int64(h.effectiveInstanceQuota(user)) {
 		c.JSON(http.StatusForbidden, gin.H{"error": "instance quota exceeded"})
 		return
 	}
@@ -100,6 +103,14 @@ func (h *InstanceHandler) Create(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusCreated, instanceToView(*inst))
+}
+
+func (h *InstanceHandler) effectiveInstanceQuota(user store.User) int {
+	quota := user.InstanceQuota
+	if h.appRole == saasconfig.AppRoleDev && quota < 64 {
+		return 64
+	}
+	return quota
 }
 
 func (h *InstanceHandler) Start(c *gin.Context) {
@@ -186,6 +197,42 @@ func (h *InstanceHandler) Delete(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"status": "deleted"})
 }
 
+func (h *InstanceHandler) Restore(c *gin.Context) {
+	inst, err := h.requireOwnedTrashedInstance(c)
+	if err != nil {
+		handleOwnedInstanceError(c, err)
+		return
+	}
+	if err := h.manager.Restore(c.Request.Context(), inst.ID); err != nil {
+		if errors.Is(err, instance.ErrTemplateInTrash) {
+			c.JSON(http.StatusConflict, gin.H{"error": "strategy template must be restored before restoring the instance"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	restored, err := h.requireOwnedInstance(c)
+	if err != nil {
+		handleOwnedInstanceError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, instanceToView(*restored))
+}
+
+func (h *InstanceHandler) PermanentDelete(c *gin.Context) {
+	inst, err := h.requireOwnedTrashedInstance(c)
+	if err != nil {
+		handleOwnedInstanceError(c, err)
+		return
+	}
+	if err := h.manager.PermanentDelete(c.Request.Context(), inst.ID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"status": "purged"})
+}
+
 func (h *InstanceHandler) GetLots(c *gin.Context) {
 	inst, err := h.requireOwnedInstance(c)
 	if err != nil {
@@ -231,6 +278,21 @@ func (h *InstanceHandler) requireOwnedInstance(c *gin.Context) (*store.StrategyI
 		First(&inst).Error
 	if err != nil {
 		return nil, err
+	}
+	return &inst, nil
+}
+
+func (h *InstanceHandler) requireOwnedTrashedInstance(c *gin.Context) (*store.StrategyInstance, error) {
+	var inst store.StrategyInstance
+	err := h.db.WithContext(c.Request.Context()).
+		Unscoped().
+		Where("id = ? AND user_id = ?", c.Param("id"), currentUserID(c)).
+		First(&inst).Error
+	if err != nil {
+		return nil, err
+	}
+	if !inst.DeletedAt.Valid {
+		return nil, gorm.ErrRecordNotFound
 	}
 	return &inst, nil
 }

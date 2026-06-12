@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"quantsaas/internal/quant"
@@ -33,12 +34,26 @@ type challengerView struct {
 	ID            uint                   `json:"id"`
 	StrategyID    string                 `json:"strategy_id"`
 	Role          string                 `json:"role"`
+	ParamPack     json.RawMessage        `json:"param_pack,omitempty"`
 	ScoreTotal    float64                `json:"score_total"`
 	MaxDrawdown   float64                `json:"max_drawdown"`
 	WindowScores  []quant.CrucibleResult `json:"window_scores"`
 	CreatedAt     time.Time              `json:"created_at"`
 	ActivatedAt   *time.Time             `json:"activated_at,omitempty"`
 	PromoteTaskID *uint                  `json:"promote_task_id,omitempty"`
+}
+
+type evolutionTaskView struct {
+	ID           uint            `json:"id"`
+	StrategyID   string          `json:"strategy_id"`
+	Status       string          `json:"status"`
+	Progress     float64         `json:"progress"`
+	Config       json.RawMessage `json:"config,omitempty"`
+	ResultGeneID *uint           `json:"result_gene_id,omitempty"`
+	CreatedAt    time.Time       `json:"created_at"`
+	StartedAt    *time.Time      `json:"started_at,omitempty"`
+	FinishedAt   *time.Time      `json:"finished_at,omitempty"`
+	ErrorMessage string          `json:"error_message,omitempty"`
 }
 
 func NewEvolutionHandler(db *store.DB, redis *store.Redis, service *epoch.Service, appRole saasconfig.AppRole) *EvolutionHandler {
@@ -68,11 +83,32 @@ func (h *EvolutionHandler) CreateTask(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusAccepted, task)
+	c.JSON(http.StatusAccepted, taskToView(task))
+}
+
+func (h *EvolutionHandler) StopTask(c *gin.Context) {
+	if !epoch.CanMutateEvolution(h.appRole) {
+		c.JSON(http.StatusForbidden, gin.H{"error": "evolution task stop is only available in lab/dev mode"})
+		return
+	}
+
+	taskID, err := strconv.ParseUint(c.Param("taskID"), 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid task id"})
+		return
+	}
+
+	if err := h.service.StopTask(c.Request.Context(), uint(taskID)); err != nil {
+		c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"status": "ok"})
 }
 
 func (h *EvolutionHandler) ListTasks(c *gin.Context) {
-	currentTask, err := h.latestTask(c.Request.Context())
+	strategyID := requestedStrategyID(c)
+	currentTask, err := h.latestTask(c.Request.Context(), strategyID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -80,7 +116,7 @@ func (h *EvolutionHandler) ListTasks(c *gin.Context) {
 
 	var challengers []store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
-		Where("strategy_id = ? AND role = ?", sigbalance.StrategyID, store.GeneRoleChallenger).
+		Where("strategy_id = ? AND role = ?", strategyID, store.GeneRoleChallenger).
 		Order("score_total DESC, id DESC").
 		Find(&challengers).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load challenger records: %v", err)})
@@ -93,15 +129,16 @@ func (h *EvolutionHandler) ListTasks(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"current_task": currentTask,
+		"current_task": taskToView(currentTask),
 		"challengers":  items,
 	})
 }
 
 func (h *EvolutionHandler) ListChallengers(c *gin.Context) {
+	strategyID := requestedStrategyID(c)
 	var challengers []store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
-		Where("strategy_id = ? AND role = ?", sigbalance.StrategyID, store.GeneRoleChallenger).
+		Where("strategy_id = ? AND role = ?", strategyID, store.GeneRoleChallenger).
 		Order("score_total DESC, id DESC").
 		Find(&challengers).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load challenger records: %v", err)})
@@ -116,9 +153,10 @@ func (h *EvolutionHandler) ListChallengers(c *gin.Context) {
 }
 
 func (h *EvolutionHandler) ListGenomes(c *gin.Context) {
+	strategyID := requestedStrategyID(c)
 	var genes []store.GeneRecord
 	if err := h.db.WithContext(c.Request.Context()).
-		Where("strategy_id = ?", sigbalance.StrategyID).
+		Where("strategy_id = ?", strategyID).
 		Order("created_at DESC, id DESC").
 		Find(&genes).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load genome records: %v", err)})
@@ -127,7 +165,7 @@ func (h *EvolutionHandler) ListGenomes(c *gin.Context) {
 
 	var tasks []store.EvolutionTask
 	if err := h.db.WithContext(c.Request.Context()).
-		Where("result_gene_id IS NOT NULL").
+		Where("strategy_id = ? AND result_gene_id IS NOT NULL", strategyID).
 		Find(&tasks).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("load evolution tasks: %v", err)})
 		return
@@ -164,11 +202,13 @@ func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 		return
 	}
 
+	promotedStrategyID := ""
 	err = h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
 		var task store.EvolutionTask
 		if err := tx.First(&task, uint(taskID)).Error; err != nil {
 			return err
 		}
+		promotedStrategyID = task.StrategyID
 		if task.ResultGeneID == nil {
 			return errors.New("task has no challenger result to promote")
 		}
@@ -212,17 +252,14 @@ func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 	}
 
 	if h.redis != nil {
-		_ = h.redis.Del(c.Request.Context(), championCacheKey(sigbalance.StrategyID))
+		_ = h.redis.Del(c.Request.Context(), championCacheKey(promotedStrategyID))
 	}
 
 	c.JSON(http.StatusOK, gin.H{"status": "ok"})
 }
 
 func (h *EvolutionHandler) GetChampion(c *gin.Context) {
-	strategyID := c.Query("strategy_id")
-	if strategyID == "" {
-		strategyID = sigbalance.StrategyID
-	}
+	strategyID := requestedStrategyID(c)
 
 	cacheKey := championCacheKey(strategyID)
 	if h.redis != nil {
@@ -251,14 +288,15 @@ func (h *EvolutionHandler) GetChampion(c *gin.Context) {
 	}
 
 	response := gin.H{
-		"id":           gene.ID,
-		"strategy_id":  gene.StrategyID,
-		"role":         gene.Role,
-		"score_total":  gene.ScoreTotal,
-		"max_drawdown": gene.MaxDrawdown,
-		"param_pack":   json.RawMessage(gene.ParamPack),
-		"created_at":   gene.CreatedAt,
-		"activated_at": gene.ActivatedAt,
+		"id":            gene.ID,
+		"strategy_id":   gene.StrategyID,
+		"role":          gene.Role,
+		"score_total":   gene.ScoreTotal,
+		"max_drawdown":  gene.MaxDrawdown,
+		"window_scores": decodeWindowScores(gene.WindowScores),
+		"param_pack":    rawJSON(gene.ParamPack),
+		"created_at":    gene.CreatedAt,
+		"activated_at":  gene.ActivatedAt,
 	}
 	payload, err := json.Marshal(response)
 	if err != nil {
@@ -273,9 +311,10 @@ func (h *EvolutionHandler) GetChampion(c *gin.Context) {
 	c.Data(http.StatusOK, "application/json", payload)
 }
 
-func (h *EvolutionHandler) latestTask(ctx context.Context) (*store.EvolutionTask, error) {
+func (h *EvolutionHandler) latestTask(ctx context.Context, strategyID string) (*store.EvolutionTask, error) {
 	var task store.EvolutionTask
 	err := h.db.WithContext(ctx).
+		Where("strategy_id = ?", strategyID).
 		Order("id DESC").
 		First(&task).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -287,19 +326,62 @@ func (h *EvolutionHandler) latestTask(ctx context.Context) (*store.EvolutionTask
 	return &task, nil
 }
 
+func requestedStrategyID(c *gin.Context) string {
+	strategyID := strings.TrimSpace(c.Query("strategy_id"))
+	if strategyID == "" {
+		return sigbalance.StrategyID
+	}
+	return strategyID
+}
+
 func challengerToView(row store.GeneRecord) challengerView {
-	var windowScores []quant.CrucibleResult
-	_ = json.Unmarshal(row.WindowScores, &windowScores)
 	return challengerView{
 		ID:           row.ID,
 		StrategyID:   row.StrategyID,
 		Role:         row.Role,
+		ParamPack:    rawJSON(row.ParamPack),
 		ScoreTotal:   row.ScoreTotal,
 		MaxDrawdown:  row.MaxDrawdown,
-		WindowScores: windowScores,
+		WindowScores: decodeWindowScores(row.WindowScores),
 		CreatedAt:    row.CreatedAt,
 		ActivatedAt:  row.ActivatedAt,
 	}
+}
+
+func taskToView(task *store.EvolutionTask) *evolutionTaskView {
+	if task == nil {
+		return nil
+	}
+	return &evolutionTaskView{
+		ID:           task.ID,
+		StrategyID:   task.StrategyID,
+		Status:       task.Status,
+		Progress:     task.Progress,
+		Config:       rawJSON(task.Config),
+		ResultGeneID: task.ResultGeneID,
+		CreatedAt:    task.CreatedAt,
+		StartedAt:    task.StartedAt,
+		FinishedAt:   task.FinishedAt,
+		ErrorMessage: task.ErrorMessage,
+	}
+}
+
+func decodeWindowScores(payload []byte) []quant.CrucibleResult {
+	var windowScores []quant.CrucibleResult
+	_ = json.Unmarshal(payload, &windowScores)
+	if windowScores == nil {
+		return []quant.CrucibleResult{}
+	}
+	return windowScores
+}
+
+func rawJSON(payload []byte) json.RawMessage {
+	if len(payload) == 0 {
+		return nil
+	}
+	clone := make([]byte, len(payload))
+	copy(clone, payload)
+	return json.RawMessage(clone)
 }
 
 func championCacheKey(strategyID string) string {

@@ -39,6 +39,7 @@ const (
 	AllocationSourceResidualFallbackSelector = "residual_surface_fallback_selector"
 	AllocationSourceResidualFallbackRule     = "residual_surface_fallback_rule"
 	AllocationSourceLotInterval              = "allocation_lot_interval_model_v0"
+	AllocationSourceHighCapitalV14           = "allocation_high_capital_structural_router_v14"
 
 	AllocationSelectorPolicyVersion = "HKIPO_ALLOCATION_SELECTOR_V0_3"
 )
@@ -320,7 +321,11 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 	selector.RuleOnlyRate = ruleRate
 
 	residual := estimateAllocationResidualSurface(input, ruleRate)
-	switch input.ProductionModel {
+	productionModel := strings.TrimSpace(input.ProductionModel)
+	if productionModel == "" {
+		productionModel = DefaultParams().Config.AllocationProductionModel
+	}
+	switch productionModel {
 	case AllocationEvaluationModelLotInterval:
 		return chooseAllocationLotInterval(input, ruleRate, selector)
 	case AllocationEvaluationModelBCurveExpert:
@@ -329,6 +334,8 @@ func CalibrateAllocationRate(input AllocationInput, ruleRate float64) Allocation
 		return chooseAllocationExposureRouter(input, ruleRate, selector, residual)
 	case AllocationEvaluationModelResidualSurface:
 		return chooseResidualSurfaceChallenger(input, ruleRate, selector, residual)
+	case AllocationEvaluationModelHighCapitalV14:
+		return chooseAllocationHighCapitalV14(input, ruleRate, selector, residual)
 	}
 	return chooseResidualSurfaceProduction(input, ruleRate, selector, residual)
 }
@@ -600,6 +607,219 @@ func chooseResidualSurfaceProduction(input AllocationInput, ruleRate float64, se
 	result.Reason = fmt.Sprintf("%s actual_production_model=residual_surface_production residual_surface_enabled=true residual_surface_fallback_reason= residual_surface_neighbors=%d residual_surface_shrink=%.6f residual_surface_clipped=%t residual_surface_rate=%.6f selector_rate=%.6f rule_only_rate=%.6f residual_holdout_reason=",
 		result.Reason, residual.Neighbors, residual.Shrink, residual.Clipped, residual.Rate, selector.FinalRate, ruleRate)
 	return result
+}
+
+type allocationHighCapitalEstimate struct {
+	Lots           float64
+	BaselineLots   float64
+	StructuralLots float64
+	Weight         float64
+	Adjustment     float64
+	DemandResidual float64
+	HighResidual   float64
+	PoolPosition   float64
+	Enabled        bool
+	FallbackReason string
+}
+
+func chooseAllocationHighCapitalV14(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult, residual allocationResidualSurfaceEstimate) AllocationCalibrationResult {
+	baseline := chooseResidualSurfaceProduction(input, ruleRate, selector, residual)
+	baseline.ActualProductionModel = AllocationEvaluationModelHighCapitalV14
+	baseline.RuleOnlyRate = ruleRate
+	baseline.SelectorRate = selector.FinalRate
+	baseline.ResidualSurfaceRate = residual.Rate
+	baseline.ResidualSurfaceNeighbors = residual.Neighbors
+	baseline.ResidualSurfaceShrink = residual.Shrink
+	baseline.ResidualSurfaceClipped = residual.Clipped
+
+	estimate := estimateAllocationHighCapitalV14(input, baseline.FinalRate)
+	if !estimate.Enabled {
+		baseline.Reason = fmt.Sprintf("%s actual_production_model=%s high_capital_router_enabled=false high_capital_router_fallback_reason=%s high_capital_baseline_lots=%.6f high_capital_structural_lots=%.6f high_capital_pool_position=%.6f",
+			baseline.Reason, AllocationEvaluationModelHighCapitalV14, estimate.FallbackReason, estimate.BaselineLots, estimate.StructuralLots, estimate.PoolPosition)
+		return baseline
+	}
+
+	finalRate := quant.ClipFloat64(estimate.Lots/float64(input.AppliedLots), allocationRateFloor, 1)
+	result := baseline
+	result.Source = AllocationSourceHighCapitalV14
+	result.FinalRate = finalRate
+	result.CalibratedAllocationRate = finalRate
+	result.SelectedModel = AllocationEvaluationModelHighCapitalV14
+	result.Reason = fmt.Sprintf("%s actual_production_model=%s high_capital_router_enabled=true high_capital_baseline_lots=%.6f high_capital_structural_lots=%.6f high_capital_final_lots=%.6f high_capital_weight=%.6f high_capital_adjustment=%.6f high_capital_demand_residual=%.6f high_capital_high_residual=%.6f high_capital_pool_position=%.6f",
+		result.Reason, AllocationEvaluationModelHighCapitalV14, estimate.BaselineLots, estimate.StructuralLots, estimate.Lots, estimate.Weight, estimate.Adjustment, estimate.DemandResidual, estimate.HighResidual, estimate.PoolPosition)
+	return result
+}
+
+func estimateAllocationHighCapitalV14(input AllocationInput, baselineRate float64) allocationHighCapitalEstimate {
+	if input.AppliedLots <= 0 || input.AppliedAmountHKD <= 0 || input.LotSize <= 0 {
+		return allocationHighCapitalEstimate{FallbackReason: "invalid_input"}
+	}
+	baselineLots := quant.ClipFloat64(baselineRate*float64(input.AppliedLots), 0, float64(input.AppliedLots))
+	estimate := allocationHighCapitalEstimate{Lots: baselineLots, BaselineLots: baselineLots}
+	amount := input.AppliedAmountHKD
+	bucket := allocationHighCapitalDemandBucket(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	if bucket == "extreme" {
+		estimate.FallbackReason = "extreme_demand"
+		return estimate
+	}
+	if amount < 5_000_000 {
+		estimate.FallbackReason = "below_high_capital_threshold"
+		return estimate
+	}
+	structural := allocationHighCapitalStructuralLots(input, baselineLots)
+	estimate.StructuralLots = structural
+	estimate.PoolPosition = allocationHighCapitalPoolPosition(input)
+	if structural <= baselineLots*1.05 {
+		estimate.FallbackReason = "structural_not_above_baseline"
+		return estimate
+	}
+
+	weight := 0.42
+	if amount >= 20_000_000 {
+		switch bucket {
+		case "low":
+			weight = 0.82
+		case "mid":
+			weight = 0.70
+		default:
+			weight = 0.54
+		}
+	} else if bucket == "mid" || bucket == "high" {
+		weight = 0.50
+	}
+	if estimate.PoolPosition > 0.35 {
+		weight *= 0.80
+	}
+	if estimate.PoolPosition > 0 && estimate.PoolPosition < 0.08 {
+		weight += 0.06
+	}
+	if input.SameBatchStatsAvailable && input.SameBatchSize >= 2 {
+		if input.SameBatchHeatRankPct <= 0.25 && input.SameBatchCapitalRankPct <= 0.50 {
+			weight += 0.05
+		}
+		if input.SameBatchPoolPressure > 1.8 && input.SameBatchHeatRankPct > 0.50 {
+			weight *= 0.84
+		}
+	}
+	demandResidual, highResidual := allocationHighCapitalResiduals(input)
+	adj := quant.ClipFloat64(1+0.10*demandResidual+0.07*highResidual, 0.86, 1.24)
+	target := (1-weight)*baselineLots + weight*structural*adj
+	capMultiplier := 5.5
+	if amount >= 20_000_000 {
+		capMultiplier = 14.0
+	}
+	estimate.Lots = quant.ClipFloat64(math.Min(target, baselineLots*capMultiplier+4), 0, float64(input.AppliedLots))
+	estimate.Weight = weight
+	estimate.Adjustment = adj
+	estimate.DemandResidual = demandResidual
+	estimate.HighResidual = highResidual
+	estimate.Enabled = true
+	return estimate
+}
+
+func allocationHighCapitalStructuralLots(input AllocationInput, baselineLots float64) float64 {
+	demand := calibrationDemandMultiple(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	if demand < 1 {
+		demand = 1
+	}
+	proRataLots := float64(input.AppliedLots) / demand
+	switch allocationHighCapitalDemandBucket(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple) {
+	case "low":
+		proRataLots *= 1.15
+	case "mid":
+		proRataLots *= 1.05
+	case "extreme":
+		proRataLots *= 0.85
+	}
+	position := allocationHighCapitalPoolPosition(input)
+	if position > 0.25 {
+		proRataLots *= 0.90
+	}
+	if position > 0.50 {
+		proRataLots *= 0.85
+	}
+	return quant.ClipFloat64(proRataLots, 0, math.Max(float64(input.AppliedLots), baselineLots))
+}
+
+func allocationHighCapitalPoolPosition(input AllocationInput) float64 {
+	if input.PoolPublicOfferShares <= 0 || input.LotSize <= 0 || input.AppliedLots <= 0 {
+		return 0
+	}
+	return safeDivide(float64(input.AppliedLots*input.LotSize), input.PoolPublicOfferShares)
+}
+
+func allocationHighCapitalDemandBucket(publicMultiple, marginMultiple float64) string {
+	demand := math.Max(publicMultiple, marginMultiple)
+	switch {
+	case demand < 30:
+		return "low"
+	case demand < 100:
+		return "mid"
+	case demand < 300:
+		return "high"
+	default:
+		return "extreme"
+	}
+}
+
+func allocationHighCapitalResiduals(input AllocationInput) (float64, float64) {
+	samples := input.CalibrationSamples
+	if input.CalibrationProvider != nil {
+		samples = input.CalibrationProvider.SamplesBefore(input.ListingDate)
+	}
+	samples = allocationFilterSamplesForInput(input, samples)
+	if len(samples) == 0 {
+		return 0, 0
+	}
+	targetBucket := allocationHighCapitalDemandBucket(input.PublicSubscriptionMultiple, input.MarginSubscriptionMultiple)
+	demandResiduals := []float64{}
+	highResiduals := []float64{}
+	for _, sample := range samples {
+		actualLots := allocationHighCapitalSampleActualLots(sample)
+		if actualLots <= 0 || sample.AppliedLots <= 0 || sample.AppliedAmountHKD <= 0 {
+			continue
+		}
+		sampleInput := residualSurfaceSampleInput(input, sample)
+		sampleGroup := normalizedAllocationPool(sample.AllocationPool, sample.AppliedAmountHKD)
+		baselineRate := allocationRuleRate(sampleInput, sampleGroup, samplePublicFinalPctWithFallback(sample, input))
+		baselineLots := baselineRate * float64(sample.AppliedLots)
+		if baselineLots <= 0 {
+			continue
+		}
+		residual := actualLots/baselineLots - 1
+		if allocationHighCapitalDemandBucket(sample.PublicSubscriptionMultiple, sample.MarginSubscriptionMultiple) == targetBucket {
+			demandResiduals = append(demandResiduals, residual)
+		}
+		if sample.AppliedAmountHKD >= 4_000_000 {
+			highResiduals = append(highResiduals, residual)
+		}
+	}
+	return allocationMedianClipped(demandResiduals, 0.45), allocationMedianClipped(highResiduals, 0.35)
+}
+
+func allocationHighCapitalSampleActualLots(sample AllocationCalibrationSample) float64 {
+	if sample.ActualAllocatedLots > 0 {
+		return sample.ActualAllocatedLots
+	}
+	rate, ok := sampleAllocationRate(sample)
+	if !ok || sample.AppliedLots <= 0 {
+		return 0
+	}
+	return rate * float64(sample.AppliedLots)
+}
+
+func allocationMedianClipped(values []float64, limit float64) float64 {
+	if len(values) == 0 {
+		return 0
+	}
+	cp := append([]float64(nil), values...)
+	sort.Float64s(cp)
+	mid := len(cp) / 2
+	median := cp[mid]
+	if len(cp)%2 == 0 {
+		median = 0.5 * (cp[mid-1] + cp[mid])
+	}
+	return quant.ClipFloat64(median, -limit, limit)
 }
 
 func chooseResidualSurfaceChallenger(input AllocationInput, ruleRate float64, selector AllocationCalibrationResult, residual allocationResidualSurfaceEstimate) AllocationCalibrationResult {

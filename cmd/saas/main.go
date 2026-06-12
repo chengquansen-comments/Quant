@@ -2,9 +2,7 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"os/signal"
 	"syscall"
@@ -18,14 +16,16 @@ import (
 	"quantsaas/internal/saas/ga"
 	"quantsaas/internal/saas/instance"
 	"quantsaas/internal/saas/store"
+	saastemplates "quantsaas/internal/saas/templates"
 	saasws "quantsaas/internal/saas/ws"
-	"quantsaas/internal/strategies/hkipo"
-	"quantsaas/internal/strategies/sigbalance"
+	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclesig"
+	"quantsaas/internal/strategies/cyclesigdonchian"
+	"quantsaas/internal/strategies/donchian"
+	"quantsaas/internal/strategies/researchspot"
 	"quantsaas/internal/strategies/trendvol"
-	"quantsaas/internal/strategy"
 
 	"go.uber.org/zap"
-	"gorm.io/gorm"
 )
 
 const shutdownTimeout = 30 * time.Second
@@ -55,7 +55,7 @@ func main() {
 	}
 	defer func() { _ = redisClient.Close() }()
 
-	if err := ensureStrategyTemplate(db); err != nil {
+	if err := saastemplates.EnsureBuiltin(context.Background(), db); err != nil {
 		logger.Fatal("ensure strategy template", zap.Error(err))
 	}
 
@@ -67,6 +67,17 @@ func main() {
 
 	evolutionEngine := ga.NewEvolutionEngine(db, ga.NewSigbalanceEvolvable())
 	epochService := epoch.NewService(db, evolutionEngine, logger)
+	epochService.RegisterEngine(cyclesig.StrategyID, ga.NewEvolutionEngine(db, ga.NewCycleSigEvolvable()))
+	epochService.RegisterEngine(cyclesigdonchian.StrategyID, ga.NewEvolutionEngine(db, ga.NewCycleSigDonchianEvolvable()))
+	epochService.RegisterEngine(cyclebreak.StrategyID, ga.NewEvolutionEngine(db, ga.NewCyclebreakEvolvable()))
+	epochService.RegisterEngine(donchian.StrategyID, ga.NewEvolutionEngine(db, ga.NewDonchianEvolvable()))
+	epochService.RegisterEngine(trendvol.StrategyID, ga.NewEvolutionEngine(db, ga.NewTrendvolEvolvable()))
+	for _, manifest := range researchspot.Manifests {
+		epochService.RegisterEngine(manifest.StrategyID, ga.NewEvolutionEngine(db, ga.NewResearchSpotTrendvolEvolvable(manifest.StrategyID)))
+	}
+	if err := epochService.RestoreRunning(context.Background()); err != nil {
+		logger.Fatal("restore running evolution tasks", zap.Error(err))
+	}
 	router := api.NewRouter(api.RouterDeps{
 		DB:              db,
 		Redis:           redisClient,
@@ -120,46 +131,4 @@ func main() {
 	scheduler.Wait()
 	hub.Close()
 	logger.Info("shutdown complete")
-}
-
-func ensureStrategyTemplate(db *store.DB) error {
-	for _, manifest := range []strategy.Manifest{
-		sigbalance.Manifest,
-		trendvol.Manifest,
-		hkipo.Manifest,
-	} {
-		if err := ensureOneStrategyTemplate(db, manifest); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func ensureOneStrategyTemplate(db *store.DB, manifest strategy.Manifest) error {
-	manifestBytes, err := json.Marshal(manifest)
-	if err != nil {
-		return fmt.Errorf("marshal strategy manifest: %w", err)
-	}
-
-	template := store.StrategyTemplate{
-		StrategyID: manifest.StrategyID,
-		Name:       manifest.Name,
-		Version:    manifest.Version,
-		IsSpot:     manifest.IsSpot,
-		Manifest:   manifestBytes,
-	}
-
-	var existing store.StrategyTemplate
-	tx := db.Where("strategy_id = ? AND version = ?", template.StrategyID, template.Version).First(&existing)
-	if tx.Error == nil {
-		return db.Model(&existing).Updates(map[string]any{
-			"name":     template.Name,
-			"is_spot":  template.IsSpot,
-			"manifest": template.Manifest,
-		}).Error
-	}
-	if !errors.Is(tx.Error, gorm.ErrRecordNotFound) {
-		return tx.Error
-	}
-	return db.Create(&template).Error
 }

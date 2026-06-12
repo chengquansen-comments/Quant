@@ -7,6 +7,7 @@ export type Template = {
   version: string
   is_spot: boolean
   manifest?: StrategyManifest
+  deleted_at?: string | null
 }
 
 export type StrategyManifest = {
@@ -29,9 +30,36 @@ export type Instance = {
   cold_sealed_btc: number
   created_at: string
   updated_at: string
+  deleted_at?: string | null
   started_at?: string | null
   stopped_at?: string | null
   template?: Template
+  backtest_summary?: InstanceBacktestSummary | null
+}
+
+export type InstanceBacktestSummary = {
+  source: 'instance_backtest' | 'active_gene' | string
+  strategy_id: string
+  symbol?: string
+  gene_id?: number
+  run_id?: string
+  window?: string
+  final_equity: number
+  total_injected: number
+  roi: number
+  annualized_roi: number
+  max_drawdown: number
+  alpha_roi: number
+  dca_roi: number
+  dca_max_drawdown: number
+  average_monthly_roi: number
+  worst_monthly_roi: number
+  monthly_target_hit_rate: number
+  decision_count: number
+  month_count: number
+  evaluated_from_ms: number
+  evaluated_to_ms: number
+  updated_at: string
 }
 
 export type Portfolio = {

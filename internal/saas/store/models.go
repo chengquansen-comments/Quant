@@ -73,6 +73,7 @@ type StrategyInstance struct {
 	LastError         string           `gorm:"type:text"`
 	StartedAt         *time.Time
 	StoppedAt         *time.Time
+	BacktestSummary   *InstanceBacktestSummary `gorm:"foreignKey:InstanceID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 }
 
 type PortfolioState struct {
@@ -86,6 +87,31 @@ type PortfolioState struct {
 	TotalEquity           float64          `gorm:"not null;default:0"`
 	LastProcessedBarTime  int64            `gorm:"not null;default:0"`
 	LastBalanceSyncedTime int64            `gorm:"not null;default:0"`
+}
+
+type InstanceBacktestSummary struct {
+	BaseModel
+	InstanceID           uint             `gorm:"not null;uniqueIndex"`
+	Instance             StrategyInstance `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+	StrategyID           string           `gorm:"size:128;not null;index"`
+	Symbol               string           `gorm:"size:64;not null;index"`
+	Source               string           `gorm:"size:32;not null;default:'instance_backtest'"`
+	RunID                string           `gorm:"size:64;not null;default:''"`
+	FinalEquity          float64          `gorm:"not null;default:0"`
+	TotalInjected        float64          `gorm:"not null;default:0"`
+	ROI                  float64          `gorm:"not null;default:0"`
+	AnnualizedROI        float64          `gorm:"not null;default:0"`
+	MaxDrawdown          float64          `gorm:"not null;default:0"`
+	AlphaROI             float64          `gorm:"not null;default:0"`
+	DCAROI               float64          `gorm:"not null;default:0"`
+	DCAMaxDrawdown       float64          `gorm:"not null;default:0"`
+	AverageMonthlyROI    float64          `gorm:"not null;default:0"`
+	WorstMonthlyROI      float64          `gorm:"not null;default:0"`
+	MonthlyTargetHitRate float64          `gorm:"not null;default:0"`
+	DecisionCount        int              `gorm:"not null;default:0"`
+	MonthCount           int              `gorm:"not null;default:0"`
+	EvaluatedFromMS      int64            `gorm:"not null;default:0"`
+	EvaluatedToMS        int64            `gorm:"not null;default:0"`
 }
 
 type AccountBalance struct {
@@ -319,6 +345,7 @@ func allModels() []any {
 		&GeneRecord{},
 		&StrategyInstance{},
 		&PortfolioState{},
+		&InstanceBacktestSummary{},
 		&AccountBalance{},
 		&RuntimeState{},
 		&SpotLot{},

@@ -25,14 +25,17 @@ type FitnessResult struct {
 }
 
 type EvaluablePlan struct {
-	Pair           string                 `json:"pair"`
-	TemplateName   string                 `json:"template_name"`
-	Spawn          quant.SpawnPoint       `json:"spawn"`
-	LotStep        float64                `json:"lot_step"`
-	LotMin         float64                `json:"lot_min"`
-	Windows        []quant.CrucibleWindow `json:"windows"`
-	DCABaselines   []DCABaseline          `json:"dca_baselines"`
-	AggregateCache map[string]any         `json:"aggregate_cache,omitempty"`
+	Pair             string                 `json:"pair"`
+	TemplateName     string                 `json:"template_name"`
+	Spawn            quant.SpawnPoint       `json:"spawn"`
+	LotStep          float64                `json:"lot_step"`
+	LotMin           float64                `json:"lot_min"`
+	Windows          []quant.CrucibleWindow `json:"windows"`
+	DCABaselines     []DCABaseline          `json:"dca_baselines"`
+	AggregateCache   map[string]any         `json:"aggregate_cache,omitempty"`
+	SpawnFingerprint string                 `json:"spawn_fingerprint,omitempty"`
+	WindowCache      *windowFitnessCache    `json:"-"`
+	Stats            *EpochStats            `json:"-"`
 }
 
 type EvolvableStrategy interface {

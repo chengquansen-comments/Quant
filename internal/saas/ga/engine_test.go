@@ -6,20 +6,28 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"sync"
 	"testing"
 	"time"
 
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
+	"quantsaas/internal/strategies/donchian"
+	"quantsaas/internal/strategies/researchspot"
+	"quantsaas/internal/strategies/trendvol"
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
 type stubEvolvable struct {
-	sampleGenes   []int
-	sampleIndex   int
-	constantScore *float64
+	sampleGenes        []int
+	sampleIndex        int
+	constantScore      *float64
+	scoreByWindowCount bool
+	evaluateDelay      time.Duration
+	mu                 sync.Mutex
+	evaluateCount      int
 }
 
 func (s *stubEvolvable) StrategyID() string { return "stub-strategy" }
@@ -45,9 +53,22 @@ func (s *stubEvolvable) Fingerprint(gene Gene) string {
 	return fmt.Sprintf("%v", gene)
 }
 
-func (s *stubEvolvable) Evaluate(_ context.Context, gene Gene, _ EvaluablePlan) (FitnessResult, error) {
+func (s *stubEvolvable) Evaluate(_ context.Context, gene Gene, plan EvaluablePlan) (FitnessResult, error) {
+	s.mu.Lock()
+	s.evaluateCount++
+	s.mu.Unlock()
+	if s.evaluateDelay > 0 {
+		time.Sleep(s.evaluateDelay)
+	}
 	if s.constantScore != nil {
 		return FitnessResult{ScoreTotal: *s.constantScore}, nil
+	}
+	if s.scoreByWindowCount {
+		windows := make([]quant.CrucibleResult, 0, len(plan.Windows))
+		for _, window := range plan.Windows {
+			windows = append(windows, quant.CrucibleResult{Window: window.Label, Score: float64(gene.(int))})
+		}
+		return FitnessResult{ScoreTotal: float64(gene.(int) * len(plan.Windows)), Windows: windows}, nil
 	}
 	return FitnessResult{ScoreTotal: float64(gene.(int))}, nil
 }
@@ -58,6 +79,52 @@ func (s *stubEvolvable) DecodeElite(_ []byte) Gene {
 
 func (s *stubEvolvable) EncodeResult(gene Gene, _ *quant.SpawnPoint) ([]byte, error) {
 	return json.Marshal(gene)
+}
+
+func TestEvaluatePopulationDeduplicatesConcurrentFingerprints(t *testing.T) {
+	evolvable := &stubEvolvable{evaluateDelay: 20 * time.Millisecond}
+	engine := &EvolutionEngine{evolvable: evolvable}
+	population := []Gene{7, 7, 7, 8, 8, 9}
+
+	fitnesses, err := engine.evaluatePopulation(context.Background(), population, EvaluablePlan{})
+	if err != nil {
+		t.Fatalf("evaluate population: %v", err)
+	}
+	if len(fitnesses) != len(population) {
+		t.Fatalf("expected %d fitness results, got %d", len(population), len(fitnesses))
+	}
+	for i, fitness := range fitnesses {
+		if fitness.ScoreTotal != float64(population[i].(int)) {
+			t.Fatalf("fitness[%d]=%f, want %d", i, fitness.ScoreTotal, population[i].(int))
+		}
+	}
+
+	evolvable.mu.Lock()
+	evaluateCount := evolvable.evaluateCount
+	evolvable.mu.Unlock()
+	if evaluateCount != 3 {
+		t.Fatalf("expected one evaluation per unique fingerprint, got %d", evaluateCount)
+	}
+}
+
+func TestEvaluatePopulationReusesFitnessCacheAcrossCalls(t *testing.T) {
+	evolvable := &stubEvolvable{}
+	engine := &EvolutionEngine{evolvable: evolvable}
+	cache := newFitnessCache()
+
+	if _, err := engine.evaluatePopulationWithCache(context.Background(), []Gene{1, 2, 2}, EvaluablePlan{}, cache); err != nil {
+		t.Fatalf("first evaluate population: %v", err)
+	}
+	if _, err := engine.evaluatePopulationWithCache(context.Background(), []Gene{1, 2, 3}, EvaluablePlan{}, cache); err != nil {
+		t.Fatalf("second evaluate population: %v", err)
+	}
+
+	evolvable.mu.Lock()
+	evaluateCount := evolvable.evaluateCount
+	evolvable.mu.Unlock()
+	if evaluateCount != 3 {
+		t.Fatalf("expected cache reuse across calls, got %d evaluations", evaluateCount)
+	}
 }
 
 func TestBuildNextPopulationPreservesElites(t *testing.T) {
@@ -126,6 +193,50 @@ func TestRunEpochMutationRampAfterPatience(t *testing.T) {
 	}
 }
 
+func TestRunEpochQuickModePersistsFullReviewFitness(t *testing.T) {
+	db := newGATestDB(t)
+	seedEvolutionKLines(t, db, 2200)
+
+	engine := NewEvolutionEngine(db, &stubEvolvable{
+		sampleGenes:        []int{90, 80, 70, 60, 50, 40},
+		scoreByWindowCount: true,
+	})
+	engine.PopSize = 12
+	engine.MaxGenerations = 5
+	engine.EliteCount = 2
+	engine.TournamentSize = 2
+
+	result, err := engine.RunEpoch(context.Background(), EpochConfig{
+		PopSize:              12,
+		MaxGenerations:       5,
+		OptimizationMode:     OptimizationModeQuick,
+		ScreeningPopSize:     10,
+		ScreeningGenerations: 2,
+		ScreeningTopN:        4,
+	})
+	if err != nil {
+		t.Fatalf("run quick epoch failed: %v", err)
+	}
+	if len(result.BestFitness.Windows) != 4 {
+		t.Fatalf("expected full review to persist four windows, got %+v", result.BestFitness.Windows)
+	}
+	if result.Diagnostics.FullReviewCount != 4 {
+		t.Fatalf("expected diagnostics to record four full review candidates, got %+v", result.Diagnostics)
+	}
+
+	var record store.GeneRecord
+	if err := db.First(&record, result.ChallengerID).Error; err != nil {
+		t.Fatalf("load challenger: %v", err)
+	}
+	var windows []quant.CrucibleResult
+	if err := json.Unmarshal(record.WindowScores, &windows); err != nil {
+		t.Fatalf("decode persisted windows: %v", err)
+	}
+	if len(windows) != 4 {
+		t.Fatalf("expected persisted full review windows, got %+v", windows)
+	}
+}
+
 func TestTournamentSelectRarelyChoosesFatalIndividual(t *testing.T) {
 	engine := &EvolutionEngine{
 		evolvable:      &stubEvolvable{},
@@ -151,6 +262,79 @@ func TestTournamentSelectRarelyChoosesFatalIndividual(t *testing.T) {
 
 	if selectedFatal >= 50 {
 		t.Fatalf("expected fatal individual to be selected in <5%% of tournaments, got %d/1000", selectedFatal)
+	}
+}
+
+func TestTrendvolEvolvableEncodeDecodeRoundTrip(t *testing.T) {
+	evolvable := NewTrendvolEvolvable()
+	gene := evolvable.Sample(rand.New(rand.NewSource(9)))
+	raw, err := evolvable.EncodeResult(gene, nil)
+	if err != nil {
+		t.Fatalf("encode trendvol result: %v", err)
+	}
+
+	params, err := trendvol.DecodeParams(raw)
+	if err != nil {
+		t.Fatalf("decode trendvol params: %v", err)
+	}
+	decodedGene := evolvable.DecodeElite(raw)
+
+	if params.Config != decodedGene {
+		t.Fatalf("expected decoded elite to match param config, config=%+v elite=%+v", params.Config, decodedGene)
+	}
+	if evolvable.Fingerprint(gene) != evolvable.Fingerprint(decodedGene) {
+		t.Fatalf("expected fingerprint to survive encode/decode")
+	}
+}
+
+func TestResearchSpotTrendvolEvolvableUsesTemplateStrategyID(t *testing.T) {
+	strategyID := researchspot.CPPITIPPStrategyID
+	evolvable := NewResearchSpotTrendvolEvolvable(strategyID)
+	if evolvable.StrategyID() != strategyID {
+		t.Fatalf("expected research spot strategy id %q, got %q", strategyID, evolvable.StrategyID())
+	}
+
+	defaultConfig := researchspot.DefaultTrendvolParams(strategyID).Config
+	seed, ok := evolvable.DecodeElite(nil).(trendvol.Config)
+	if !ok {
+		t.Fatalf("expected trendvol config seed, got %T", seed)
+	}
+	if seed != defaultConfig {
+		t.Fatalf("expected template default seed, got %+v want %+v", seed, defaultConfig)
+	}
+
+	raw, err := evolvable.EncodeResult(seed, nil)
+	if err != nil {
+		t.Fatalf("encode research spot trendvol result: %v", err)
+	}
+	params, err := researchspot.DecodeTrendvolParams(strategyID, raw)
+	if err != nil {
+		t.Fatalf("decode research spot trendvol params: %v", err)
+	}
+	if params.Config != seed {
+		t.Fatalf("expected decoded config to match seed, got %+v want %+v", params.Config, seed)
+	}
+}
+
+func TestDonchianEvolvableEncodeDecodeRoundTrip(t *testing.T) {
+	evolvable := NewDonchianEvolvable()
+	gene := evolvable.Sample(rand.New(rand.NewSource(10)))
+	raw, err := evolvable.EncodeResult(gene, nil)
+	if err != nil {
+		t.Fatalf("encode donchian result: %v", err)
+	}
+
+	params, err := donchian.DecodeParams(raw)
+	if err != nil {
+		t.Fatalf("decode donchian params: %v", err)
+	}
+	decodedGene := evolvable.DecodeElite(raw)
+
+	if params.Config != decodedGene {
+		t.Fatalf("expected decoded elite to match param config, config=%+v elite=%+v", params.Config, decodedGene)
+	}
+	if evolvable.Fingerprint(gene) != evolvable.Fingerprint(decodedGene) {
+		t.Fatalf("expected fingerprint to survive encode/decode")
 	}
 }
 

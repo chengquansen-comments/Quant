@@ -15,8 +15,8 @@
         "board_lot_size": 300,
         "days_locked": 11,
         "offer_size_hkd": 2010001998.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 20745300000.0,
+        "offer_to_market_cap_pct": 0.09688951,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2.5,
         "one_lot_success_rate": 1.0,
@@ -65,7 +65,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0411/2025041101646_c.pdf",
-        "name_zh": "正力新能"
+        "name_zh": "正力新能",
+        "cornerstone_pct": 0.30895492,
+        "gross_margin": 0.1458865,
+        "float_pressure": 0.00968898,
+        "scarcity_adjusted_float": 0.00773409,
+        "quality_x_demand": 0.1827612
       },
       "actual_exit_return_pct": 0.0145102781136639,
       "actual_week1_return_pct": 0.0
@@ -85,8 +90,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 3771153320.0,
-        "market_cap_hkd": 8710000000.0,
-        "offer_to_market_cap_pct": 0.43296823421354763,
+        "market_cap_hkd": 7868400000.0,
+        "offer_to_market_cap_pct": 0.47927829,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 114.1,
         "one_lot_success_rate": 0.8,
@@ -145,7 +150,20 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0414/2025041401385_c.pdf",
-        "name_zh": "映恩生物－Ｂ"
+        "name_zh": "映恩生物－Ｂ",
+        "cornerstone_pct": 0.3249,
+        "price_to_sales": 3.754931,
+        "revenue_growth": 0.086601,
+        "gross_margin": 0.404206,
+        "net_margin": -0.54111,
+        "operating_cash_flow_margin": 0.147219,
+        "old_share_pct": 0.0,
+        "price_to_earnings": 0.0,
+        "float_pressure": 0.04792783,
+        "scarcity_adjusted_float": 0.010099,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.9,
+        "quality_x_demand": 0.45994408
       },
       "actual_exit_return_pct": 1.167019027484144,
       "actual_week1_return_pct": 1.3107822410147993
@@ -165,8 +183,8 @@
         "board_lot_size": 200,
         "days_locked": 12,
         "offer_size_hkd": 468000000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6833700000.0,
+        "offer_to_market_cap_pct": 0.06848413,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 197.7,
         "one_lot_success_rate": 0.02,
@@ -215,7 +233,19 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0506/2025050602876_c.pdf",
-        "name_zh": "博雷頓"
+        "name_zh": "博雷頓",
+        "cornerstone_pct": 0.2697,
+        "price_to_sales": 9.962499,
+        "revenue_growth": 0.370293,
+        "gross_margin": 0.058,
+        "net_margin": -0.432047,
+        "operating_cash_flow_margin": -0.424891,
+        "old_share_pct": 0.0,
+        "price_to_earnings": 0.0,
+        "float_pressure": 0.00684841,
+        "scarcity_adjusted_float": 0.00129416,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.9
       },
       "actual_exit_return_pct": 0.3833333333333333,
       "actual_week1_return_pct": 0.3472222222222223
@@ -235,8 +265,8 @@
         "board_lot_size": 30,
         "days_locked": 10,
         "offer_size_hkd": 627368044.8,
-        "market_cap_hkd": 10975000000.000002,
-        "offer_to_market_cap_pct": 0.05716337538041001,
+        "market_cap_hkd": 11860000000.0,
+        "offer_to_market_cap_pct": 0.05289781,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3615.8,
         "one_lot_success_rate": 0.1,
@@ -294,7 +324,20 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0507/2025050702205_c.pdf",
-        "name_zh": "滬上阿姨"
+        "name_zh": "滬上阿姨",
+        "cornerstone_pct": 0.2597,
+        "price_to_sales": 3.34506,
+        "price_to_earnings": 33.384596,
+        "revenue_growth": -0.019003,
+        "gross_margin": 0.313,
+        "net_margin": 0.1,
+        "operating_cash_flow_margin": 0.128041,
+        "old_share_pct": 0.0,
+        "float_pressure": 0.00528978,
+        "scarcity_adjusted_float": 0.00064562,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.8,
+        "quality_x_demand": 4.2772374
       },
       "actual_exit_return_pct": 0.4002828854314002,
       "actual_week1_return_pct": 0.1669024045261669
@@ -368,7 +411,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0507/2025050702203_c.pdf",
-        "name_zh": "鈞達股份"
+        "name_zh": "鈞達股份",
+        "cornerstone_pct": 0.17547369,
+        "gross_margin": -0.009,
+        "float_pressure": 0.03919178,
+        "scarcity_adjusted_float": 0.03128428
       },
       "actual_exit_return_pct": 0.20090293453724617,
       "actual_week1_return_pct": 0.09255079006772005
@@ -388,8 +435,8 @@
         "board_lot_size": 400,
         "days_locked": 8,
         "offer_size_hkd": 2421074320.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4842100000.0,
+        "offer_to_market_cap_pct": 0.50000502,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 316.5,
         "one_lot_success_rate": 0.4,
@@ -441,7 +488,19 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0515/2025051501490_c.pdf",
-        "name_zh": "綠茶集團"
+        "name_zh": "綠茶集團",
+        "old_share_pct": 0.3,
+        "price_to_sales": 1.168704,
+        "price_to_earnings": 12.801055,
+        "revenue_growth": 0.069382,
+        "net_margin": 0.091232,
+        "operating_cash_flow_margin": 0.191226,
+        "cornerstone_pct": 0.0,
+        "float_pressure": 0.0500005,
+        "scarcity_adjusted_float": 0.00867992,
+        "old_share_pressure": 0.15000151,
+        "use_of_proceeds_growth_pct": 0.95,
+        "quality_x_demand": 2.02676652
       },
       "actual_exit_return_pct": -0.12517385257301816,
       "actual_week1_return_pct": -0.15438108484005564
@@ -511,7 +570,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0519/2025051901258_c.pdf",
-        "name_zh": "寧德時代"
+        "name_zh": "寧德時代",
+        "cornerstone_pct": 0.24838935,
+        "gross_margin": 0.244,
+        "quality_x_demand": 1.22453925
       },
       "actual_exit_return_pct": 0.16425855513307974,
       "actual_week1_return_pct": 0.19391634980988592
@@ -589,7 +651,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0515/2025051500020_c.pdf",
-        "name_zh": "恒瑞醫藥"
+        "name_zh": "恒瑞醫藥",
+        "cornerstone_pct": 0.1816047,
+        "gross_margin": 0.862,
+        "float_pressure": 0.00801692,
+        "scarcity_adjusted_float": 0.00130994,
+        "quality_x_demand": 5.2755069
       },
       "actual_exit_return_pct": 0.2519863791146426,
       "actual_week1_return_pct": 0.30533484676503986
@@ -609,8 +676,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2172492000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6438800000.0,
+        "offer_to_market_cap_pct": 0.33740635,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 24.5,
         "one_lot_success_rate": 0.95,
@@ -636,7 +703,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0522/2025052201536_c.pdf",
-        "name_zh": "MIRXES-B"
+        "name_zh": "MIRXES-B",
+        "cornerstone_pct": 0.20685462,
+        "gross_margin": 0.438,
+        "float_pressure": 0.0425132,
+        "scarcity_adjusted_float": 0.01312671,
+        "quality_x_demand": 1.41854116
       },
       "actual_exit_return_pct": 0.28755364806866957,
       "actual_week1_return_pct": 0.27467811158798283
@@ -656,8 +728,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 601645200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6020910000.0,
+        "offer_to_market_cap_pct": 0.09992596,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 742.8,
         "one_lot_success_rate": 0.08,
@@ -717,7 +789,19 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0526/2025052601320_c.pdf",
-        "name_zh": "派格生物醫藥－Ｂ"
+        "name_zh": "派格生物醫藥－Ｂ",
+        "cornerstone_pct": 0.6582,
+        "old_share_pct": 0.0,
+        "price_to_sales": 0.0,
+        "price_to_earnings": 0.0,
+        "revenue_growth": 0.0,
+        "gross_margin": 0.0,
+        "net_margin": 0.0,
+        "operating_cash_flow_margin": 0.0,
+        "float_pressure": 0.0099926,
+        "scarcity_adjusted_float": 0.00151133,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.91
       },
       "actual_exit_return_pct": -0.25897435897435894,
       "actual_week1_return_pct": -0.37948717948717947
@@ -796,7 +880,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0519/2025051900012_c.pdf",
-        "name_zh": "吉宏股份"
+        "name_zh": "吉宏股份",
+        "cornerstone_pct": 0.14902153,
+        "gross_margin": 0.438,
+        "float_pressure": 0.0253795,
+        "scarcity_adjusted_float": 0.00650765,
+        "quality_x_demand": 1.70817829
       },
       "actual_exit_return_pct": 0.390625,
       "actual_week1_return_pct": 0.33854166666666674
@@ -870,7 +959,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0529/2025052902299_c.pdf",
-        "name_zh": "手回集團"
+        "name_zh": "手回集團",
+        "cornerstone_pct": 0.12590448,
+        "gross_margin": 0.381,
+        "float_pressure": 0.02385647,
+        "scarcity_adjusted_float": 0.00345861,
+        "quality_x_demand": 2.62802558
       },
       "actual_exit_return_pct": -0.18193069306930687,
       "actual_week1_return_pct": -0.2846534653465347
@@ -946,7 +1040,9 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0609/2025060901157_c.pdf",
-        "name_zh": "新琪安"
+        "name_zh": "新琪安",
+        "float_pressure": 0.03280424,
+        "scarcity_adjusted_float": 0.00655216
       },
       "actual_exit_return_pct": 0.2142857142857144,
       "actual_week1_return_pct": -0.1513227513227513
@@ -966,8 +1062,8 @@
         "board_lot_size": 400,
         "days_locked": 8,
         "offer_size_hkd": 484692000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1504196236.0,
+        "offer_to_market_cap_pct": 0.32222657,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 273.4,
         "one_lot_success_rate": 0.45,
@@ -1024,7 +1120,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0609/2025060901377_c.pdf",
-        "name_zh": "METALIGHT"
+        "name_zh": "METALIGHT",
+        "gross_margin": 0.764,
+        "float_pressure": 0.03222266,
+        "scarcity_adjusted_float": 0.0057391,
+        "quality_x_demand": 4.28954439
       },
       "actual_exit_return_pct": -0.3025641025641026,
       "actual_week1_return_pct": -0.28
@@ -1097,7 +1197,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0609/2025060900997_c.pdf",
-        "name_zh": "容大科技"
+        "name_zh": "容大科技",
+        "cornerstone_pct": 0.21820652,
+        "gross_margin": 0.28384972,
+        "float_pressure": 0.04648421,
+        "scarcity_adjusted_float": 0.00827062,
+        "quality_x_demand": 1.59534921
       },
       "actual_exit_return_pct": 0.41999999999999993,
       "actual_week1_return_pct": 0.1160000000000001
@@ -1182,7 +1287,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0611/2025061100018_c.pdf",
-        "name_zh": "海天味業"
+        "name_zh": "海天味業",
+        "cornerstone_pct": 0.22075978,
+        "gross_margin": 0.36151385,
+        "float_pressure": 0.01013489,
+        "scarcity_adjusted_float": 0.00148553,
+        "quality_x_demand": 2.4663976
       },
       "actual_exit_return_pct": 0.005509641873278293,
       "actual_week1_return_pct": 0.0
@@ -1263,7 +1373,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062002237_c.pdf",
-        "name_zh": "三花智控"
+        "name_zh": "三花智控",
+        "gross_margin": 0.273,
+        "float_pressure": 0.02332725,
+        "scarcity_adjusted_float": 0.00352521,
+        "quality_x_demand": 1.80651451
       },
       "actual_exit_return_pct": -0.0013315579227697327,
       "actual_week1_return_pct": 0.07856191744340868
@@ -1338,7 +1452,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062001891_c.pdf",
-        "name_zh": "佰澤醫療"
+        "name_zh": "佰澤醫療",
+        "gross_margin": 0.175,
+        "float_pressure": 0.01553822,
+        "scarcity_adjusted_float": 0.00477476,
+        "quality_x_demand": 0.56949252
       },
       "actual_exit_return_pct": 0.4218009478672986,
       "actual_week1_return_pct": 0.45971563981042673
@@ -1358,8 +1476,8 @@
         "board_lot_size": 500,
         "days_locked": 10,
         "offer_size_hkd": 401890300.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5219200000.0,
+        "offer_to_market_cap_pct": 0.07700228,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3418.9,
         "one_lot_success_rate": 0.008,
@@ -1414,7 +1532,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062002275_c.pdf",
-        "name_zh": "藥捷安康－Ｂ"
+        "name_zh": "藥捷安康－Ｂ",
+        "cornerstone_pct": 0.02488241,
+        "float_pressure": 0.01540046,
+        "scarcity_adjusted_float": 0.00189256
       },
       "actual_exit_return_pct": 0.7870722433460076,
       "actual_week1_return_pct": 1.1102661596958172
@@ -1488,7 +1609,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0624/2025062401169_c.pdf",
-        "name_zh": "香江電器"
+        "name_zh": "香江電器",
+        "gross_margin": 0.21879575,
+        "float_pressure": 0.23089846,
+        "scarcity_adjusted_float": 0.03421703,
+        "quality_x_demand": 1.47644595
       },
       "actual_exit_return_pct": -0.11888111888111885,
       "actual_week1_return_pct": -0.1503496503496503
@@ -1508,8 +1633,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 3705700968.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 22822900000.0,
+        "offer_to_market_cap_pct": 0.16236766,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 20.1,
         "one_lot_success_rate": 0.5,
@@ -1563,7 +1688,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0624/2025062401323_c.pdf",
-        "name_zh": "曹操出行"
+        "name_zh": "曹操出行",
+        "cornerstone_pct": 0.25679352,
+        "gross_margin": 0.081,
+        "float_pressure": 0.0487103,
+        "scarcity_adjusted_float": 0.0159744,
+        "quality_x_demand": 0.24699112
       },
       "actual_exit_return_pct": -0.14163090128755362,
       "actual_week1_return_pct": -0.16547448736289938
@@ -1583,8 +1713,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 1608105940.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 3917900000.0,
+        "offer_to_market_cap_pct": 0.41045099,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 192.0,
         "one_lot_success_rate": 0.025,
@@ -1640,7 +1770,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0625/2025062502267_c.pdf",
-        "name_zh": "聖貝拉集團"
+        "name_zh": "聖貝拉集團",
+        "cornerstone_pct": 0.20228767,
+        "gross_margin": 0.33855704,
+        "float_pressure": 0.17846409,
+        "scarcity_adjusted_float": 0.03391119,
+        "quality_x_demand": 1.78172081
       },
       "actual_exit_return_pct": 0.33738601823708225,
       "actual_week1_return_pct": -0.05167173252279633
@@ -1660,8 +1795,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2971368000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 10212500000.0,
+        "offer_to_market_cap_pct": 0.29095403,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 710.1,
         "one_lot_success_rate": 0.008,
@@ -1720,7 +1855,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0625/2025062502269_c.pdf",
-        "name_zh": "周六福"
+        "name_zh": "周六福",
+        "cornerstone_pct": 0.19284047,
+        "gross_margin": 0.259,
+        "float_pressure": 0.0290954,
+        "scarcity_adjusted_float": 0.00443067,
+        "quality_x_demand": 1.70080458
       },
       "actual_exit_return_pct": 0.25,
       "actual_week1_return_pct": 0.6666666666666667
@@ -1797,7 +1937,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062600006_c.pdf",
-        "name_zh": "穎通控股"
+        "name_zh": "穎通控股",
+        "gross_margin": 0.628,
+        "float_pressure": 0.04661126,
+        "scarcity_adjusted_float": 0.01302737,
+        "quality_x_demand": 2.24695128
       },
       "actual_exit_return_pct": -0.16666666666666663,
       "actual_week1_return_pct": -0.21875
@@ -1877,7 +2021,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0627/2025062703093_c.pdf",
-        "name_zh": "泰德醫藥"
+        "name_zh": "泰德醫藥",
+        "cornerstone_pct": 0.07634026,
+        "gross_margin": 0.565,
+        "float_pressure": 0.12283871,
+        "scarcity_adjusted_float": 0.0215213,
+        "quality_x_demand": 3.22489259
       },
       "actual_exit_return_pct": 0.006535947712418277,
       "actual_week1_return_pct": 0.02941176470588225
@@ -1942,7 +2091,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0627/2025062703891_c.pdf",
-        "name_zh": "IFBH"
+        "name_zh": "IFBH",
+        "cornerstone_pct": 0.11635876,
+        "gross_margin": 0.367,
+        "float_pressure": 0.03762958,
+        "scarcity_adjusted_float": 0.0047666,
+        "quality_x_demand": 2.89725578
       },
       "actual_exit_return_pct": 0.42086330935251803,
       "actual_week1_return_pct": 0.489208633093525
@@ -2015,7 +2169,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0627/2025062702975_c.pdf",
-        "name_zh": "雲知聲"
+        "name_zh": "雲知聲",
+        "cornerstone_pct": 0.12975558,
+        "gross_margin": 0.38815059,
+        "float_pressure": 0.00558845,
+        "scarcity_adjusted_float": 0.00123679,
+        "quality_x_demand": 1.75386713
       },
       "actual_exit_return_pct": 0.4458536585365853,
       "actual_week1_return_pct": 0.886829268292683
@@ -2035,8 +2194,8 @@
         "board_lot_size": 500,
         "days_locked": 9,
         "offer_size_hkd": 1223756400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8472799999.999999,
+        "offer_to_market_cap_pct": 0.14443353,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 77.8,
         "one_lot_success_rate": 0.05,
@@ -2091,7 +2250,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0702/2025070203784_c.pdf",
-        "name_zh": "撥康視雲－Ｂ"
+        "name_zh": "撥康視雲－Ｂ",
+        "cornerstone_pct": 0.1462546,
+        "float_pressure": 0.02888671,
+        "scarcity_adjusted_float": 0.0066149
       },
       "actual_exit_return_pct": -0.38613861386138615,
       "actual_week1_return_pct": -0.41683168316831687
@@ -2111,8 +2273,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 4799364000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 27945400000.0,
+        "offer_to_market_cap_pct": 0.17174075,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 43.2,
         "one_lot_success_rate": 0.7,
@@ -2172,7 +2334,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0703/2025070302242_c.pdf",
-        "name_zh": "安井食品"
+        "name_zh": "安井食品",
+        "cornerstone_pct": 0.14719659,
+        "gross_margin": 0.22677149,
+        "float_pressure": 0.01717408,
+        "scarcity_adjusted_float": 0.00453294,
+        "quality_x_demand": 0.85917477
       },
       "actual_exit_return_pct": -0.050000000000000044,
       "actual_week1_return_pct": -0.025000000000000022
@@ -2192,8 +2359,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 7322106000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 48298000000.0,
+        "offer_to_market_cap_pct": 0.15160268,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 36.1,
         "one_lot_success_rate": 0.2,
@@ -2230,7 +2397,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0704/2025070402161_c.pdf",
-        "name_zh": "富衛集團"
+        "name_zh": "富衛集團",
+        "cornerstone_pct": 0.26631682,
+        "float_pressure": 0.0454808,
+        "scarcity_adjusted_float": 0.01258595
       },
       "actual_exit_return_pct": 0.010526315789473717,
       "actual_week1_return_pct": 0.014473684210526194
@@ -2250,8 +2420,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 5194996000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1964100000.0,
+        "offer_to_market_cap_pct": 2.64497531,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 137.3,
         "one_lot_success_rate": 0.2,
@@ -2306,7 +2476,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000016_c.pdf",
-        "name_zh": "FORTIOR"
+        "name_zh": "FORTIOR",
+        "cornerstone_pct": 0.16923978,
+        "gross_margin": 0.526,
+        "float_pressure": 0.26449753,
+        "scarcity_adjusted_float": 0.05365687,
+        "quality_x_demand": 2.59287768
       },
       "actual_exit_return_pct": 0.16016597510373454,
       "actual_week1_return_pct": 0.1933609958506226
@@ -2326,8 +2501,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 5983340160.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 21832700000.0,
+        "offer_to_market_cap_pct": 0.27405406,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 132.6,
         "one_lot_success_rate": 0.043,
@@ -2387,7 +2562,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0708/2025070801127_c.pdf",
-        "name_zh": "極智嘉－Ｗ"
+        "name_zh": "極智嘉－Ｗ",
+        "cornerstone_pct": 0.11978259,
+        "gross_margin": 0.348,
+        "float_pressure": 0.11915871,
+        "scarcity_adjusted_float": 0.02434369,
+        "quality_x_demand": 1.70340789
       },
       "actual_exit_return_pct": 0.05357142857142838,
       "actual_week1_return_pct": 0.1869047619047619
@@ -2467,7 +2647,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000024_c.pdf",
-        "name_zh": "訊眾通信"
+        "name_zh": "訊眾通信",
+        "cornerstone_pct": 0.1592874,
+        "gross_margin": 0.221,
+        "float_pressure": 0.04727358,
+        "scarcity_adjusted_float": 0.01854269,
+        "quality_x_demand": 0.56342738
       },
       "actual_exit_return_pct": 0.0022140221402213722,
       "actual_week1_return_pct": -0.00811808118081192
@@ -2545,7 +2730,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0708/2025070801105_c.pdf",
-        "name_zh": "大眾口腔"
+        "name_zh": "大眾口腔",
+        "gross_margin": 0.374,
+        "float_pressure": 0.04238751,
+        "scarcity_adjusted_float": 0.00904768,
+        "quality_x_demand": 1.75215453
       },
       "actual_exit_return_pct": 0.03499999999999992,
       "actual_week1_return_pct": -0.132
@@ -2622,7 +2811,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0708/2025070801181_c.pdf",
-        "name_zh": "藍思科技"
+        "name_zh": "藍思科技",
+        "cornerstone_pct": 0.13669522,
+        "gross_margin": 0.146,
+        "float_pressure": 0.01167155,
+        "scarcity_adjusted_float": 0.00190174,
+        "quality_x_demand": 0.89604507
       },
       "actual_exit_return_pct": 0.09130913091309134,
       "actual_week1_return_pct": 0.06930693069306937
@@ -2702,7 +2896,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0724/2025072401813_c.pdf",
-        "name_zh": "維立志博－Ｂ"
+        "name_zh": "維立志博－Ｂ",
+        "cornerstone_pct": 0.18251508,
+        "float_pressure": 0.19489235,
+        "scarcity_adjusted_float": 0.0238867
       },
       "actual_exit_return_pct": 0.917142857142857,
       "actual_week1_return_pct": 1.0614285714285714
@@ -2773,7 +2970,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0808/2025080801369_c.pdf",
-        "name_zh": "中慧生物－Ｂ"
+        "name_zh": "中慧生物－Ｂ",
+        "cornerstone_pct": 0.11821714,
+        "float_pressure": 0.01844488,
+        "scarcity_adjusted_float": 0.00222336
       },
       "actual_exit_return_pct": 1.57984496124031,
       "actual_week1_return_pct": 2.657364341085271
@@ -2793,8 +2993,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1365747104.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8533400000.0,
+        "offer_to_market_cap_pct": 0.16004724,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5340.7,
         "one_lot_success_rate": 0.005,
@@ -2850,7 +3050,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0814/2025081401623_c.pdf",
-        "name_zh": "銀諾醫藥－Ｂ"
+        "name_zh": "銀諾醫藥－Ｂ",
+        "cornerstone_pct": 0.0574777,
+        "float_pressure": 0.01600472,
+        "scarcity_adjusted_float": 0.00186464
       },
       "actual_exit_return_pct": 2.064775160599572,
       "actual_week1_return_pct": 1.8372591006423984
@@ -2947,8 +3150,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 1954221310.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6048100000.0,
+        "offer_to_market_cap_pct": 0.32311326,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3875.3,
         "one_lot_success_rate": 0.001,
@@ -3004,7 +3207,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0825/2025082502152_c.pdf",
-        "name_zh": "雙登股份"
+        "name_zh": "雙登股份",
+        "cornerstone_pct": 0.12379867,
+        "gross_margin": 0.149,
+        "float_pressure": 0.03231133,
+        "scarcity_adjusted_float": 0.00391053,
+        "quality_x_demand": 1.23113282
       },
       "actual_exit_return_pct": 0.3128876636802207,
       "actual_week1_return_pct": 0.33700895933838715
@@ -3024,8 +3232,8 @@
         "board_lot_size": 400,
         "days_locked": 8,
         "offer_size_hkd": 2757955200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4796400000.0,
+        "offer_to_market_cap_pct": 0.57500525,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2040.6,
         "one_lot_success_rate": 0.01,
@@ -3078,7 +3286,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082702294_c.pdf",
-        "name_zh": "佳鑫國際資源"
+        "name_zh": "佳鑫國際資源",
+        "cornerstone_pct": 0.18129374,
+        "float_pressure": 0.05750053,
+        "scarcity_adjusted_float": 0.00754453
       },
       "actual_exit_return_pct": 1.7783882783882783,
       "actual_week1_return_pct": 1.749084249084249
@@ -3145,7 +3356,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0901/2025090103684_c.pdf",
-        "name_zh": "奧克斯電氣"
+        "name_zh": "奧克斯電氣",
+        "cornerstone_pct": 0.11737188,
+        "gross_margin": 0.211,
+        "float_pressure": 0.03127398,
+        "scarcity_adjusted_float": 0.00494613,
+        "quality_x_demand": 1.33413702
       },
       "actual_exit_return_pct": -0.053960964408725665,
       "actual_week1_return_pct": -0.07060849598163033
@@ -3165,8 +3381,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 895059000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1567600000.0,
+        "offer_to_market_cap_pct": 0.5709741,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 7557.4,
         "one_lot_success_rate": 0.0001986216,
@@ -3223,7 +3439,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0908/2025090801335_c.pdf",
-        "name_zh": "大行科工"
+        "name_zh": "大行科工",
+        "cornerstone_pct": 0.67034687,
+        "gross_margin": 0.33009998,
+        "float_pressure": 0.05709741,
+        "scarcity_adjusted_float": 0.00639359,
+        "quality_x_demand": 2.94792975
       },
       "actual_exit_return_pct": 0.14949494949494957,
       "actual_week1_return_pct": 0.26666666666666683
@@ -3243,8 +3464,8 @@
         "board_lot_size": 20,
         "days_locked": 8,
         "offer_size_hkd": 9568552000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 34350400000.0,
+        "offer_to_market_cap_pct": 0.27855722,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 167.7,
         "one_lot_success_rate": 0.3,
@@ -3303,7 +3524,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0915/2025091501459_c.pdf",
-        "name_zh": "禾賽－Ｗ"
+        "name_zh": "禾賽－Ｗ",
+        "cornerstone_pct": 0.12057206,
+        "gross_margin": 0.417,
+        "float_pressure": 0.02785572,
+        "scarcity_adjusted_float": 0.00543195,
+        "quality_x_demand": 2.13842687
       },
       "actual_exit_return_pct": 0.09962406015037595,
       "actual_week1_return_pct": 0.08552631578947367
@@ -3380,7 +3606,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0916/2025091601473_c.pdf",
-        "name_zh": "健康１６０"
+        "name_zh": "健康１６０",
+        "gross_margin": 0.27735258,
+        "float_pressure": 0.01777978,
+        "scarcity_adjusted_float": 0.00268477,
+        "quality_x_demand": 1.83675923
       },
       "actual_exit_return_pct": 1.373423044575273,
       "actual_week1_return_pct": 1.3280067283431451
@@ -3400,8 +3630,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 4185088280.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 7041500000.0,
+        "offer_to_market_cap_pct": 0.59434613,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2661.8,
         "one_lot_success_rate": 0.001,
@@ -3462,7 +3692,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0918/2025091801758_c.pdf",
-        "name_zh": "勁方醫藥－Ｂ"
+        "name_zh": "勁方醫藥－Ｂ",
+        "cornerstone_pct": 0.18628759,
+        "float_pressure": 0.05170811,
+        "scarcity_adjusted_float": 0.00655601
       },
       "actual_exit_return_pct": 1.064737616478666,
       "actual_week1_return_pct": 0.9627268268759197
@@ -3539,7 +3772,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092201985_c.pdf",
-        "name_zh": "不同集團"
+        "name_zh": "不同集團",
+        "cornerstone_pct": 0.07482349,
+        "gross_margin": 0.494,
+        "float_pressure": 0.02586733,
+        "scarcity_adjusted_float": 0.00319075,
+        "quality_x_demand": 4.00484158
       },
       "actual_exit_return_pct": 0.4396067415730336,
       "actual_week1_return_pct": 0.3974719101123596
@@ -3619,7 +3857,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0924/2025092401263_c.pdf",
-        "name_zh": "奇瑞汽車"
+        "name_zh": "奇瑞汽車",
+        "cornerstone_pct": 0.21946736,
+        "gross_margin": 0.12396113,
+        "float_pressure": 0.01226282,
+        "scarcity_adjusted_float": 0.00213983,
+        "quality_x_demand": 0.71039011
       },
       "actual_exit_return_pct": 0.03804878048780491,
       "actual_week1_return_pct": 0.044552845528455176
@@ -3639,8 +3882,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 57463760974.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 187900000000.0,
+        "offer_to_market_cap_pct": 0.30582097,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 239.7,
         "one_lot_success_rate": 0.5,
@@ -3701,7 +3944,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0929/2025092903789_c.pdf",
-        "name_zh": "紫金黃金國際"
+        "name_zh": "紫金黃金國際",
+        "cornerstone_pct": 0.21697153,
+        "gross_margin": 0.465,
+        "float_pressure": 0.0305821,
+        "scarcity_adjusted_float": 0.00557706,
+        "quality_x_demand": 2.54985138
       },
       "actual_exit_return_pct": 0.6845928202262885,
       "actual_week1_return_pct": 1.046375192065931
@@ -3774,7 +4022,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1110/2025111000831_c.pdf",
-        "name_zh": "西普尼"
+        "name_zh": "西普尼",
+        "gross_margin": 0.31,
+        "float_pressure": 0.03768889,
+        "scarcity_adjusted_float": 0.00481561,
+        "quality_x_demand": 2.426185
       },
       "actual_exit_return_pct": 2.5810810810810807,
       "actual_week1_return_pct": 4.638513513513513
@@ -3794,8 +4046,8 @@
         "board_lot_size": 20,
         "days_locked": 8,
         "offer_size_hkd": 2133928574.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 15333600000.0,
+        "offer_to_market_cap_pct": 0.13916683,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 528.8,
         "one_lot_success_rate": 0.003,
@@ -3851,7 +4103,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0929/2025092903623_c.pdf",
-        "name_zh": "博泰車聯"
+        "name_zh": "博泰車聯",
+        "cornerstone_pct": 0.21832971,
+        "gross_margin": 0.131,
+        "float_pressure": 0.01391668,
+        "scarcity_adjusted_float": 0.00221868,
+        "quality_x_demand": 0.82169744
       },
       "actual_exit_return_pct": 0.5357527144673775,
       "actual_week1_return_pct": 1.1031008510222047
@@ -3871,8 +4128,8 @@
         "board_lot_size": 500,
         "days_locked": 12,
         "offer_size_hkd": 1215341000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6076700000.0,
+        "offer_to_market_cap_pct": 0.20000016,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 6696.8,
         "one_lot_success_rate": 0.01,
@@ -3927,7 +4184,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1006/2025100601431_c.pdf",
-        "name_zh": "長風藥業"
+        "name_zh": "長風藥業",
+        "gross_margin": 0.794,
+        "float_pressure": 0.02000002,
+        "scarcity_adjusted_float": 0.00227027,
+        "quality_x_demand": 6.99477031
       },
       "actual_exit_return_pct": 1.6101694915254239,
       "actual_week1_return_pct": 0.8752542372881356
@@ -4008,7 +4269,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1009/2025100901253_c.pdf",
-        "name_zh": "摯達科技"
+        "name_zh": "摯達科技",
+        "gross_margin": 0.165,
+        "float_pressure": 0.01778258,
+        "scarcity_adjusted_float": 0.00206734,
+        "quality_x_demand": 1.41927743
       },
       "actual_exit_return_pct": 1.9213986849970115,
       "actual_week1_return_pct": 1.7988643156007176
@@ -4028,8 +4293,8 @@
         "board_lot_size": 500,
         "days_locked": 9,
         "offer_size_hkd": 1562137200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6008200000.0,
+        "offer_to_market_cap_pct": 0.26000087,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4907.3,
         "one_lot_success_rate": 0.01,
@@ -4085,7 +4350,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1014/2025101401223_c.pdf",
-        "name_zh": "軒竹生物－Ｂ"
+        "name_zh": "軒竹生物－Ｂ",
+        "cornerstone_pct": 0.04903379,
+        "float_pressure": 0.02600067,
+        "scarcity_adjusted_float": 0.00305938
       },
       "actual_exit_return_pct": 1.2672413793103448,
       "actual_week1_return_pct": 2.9224137931034484
@@ -4105,8 +4373,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 1517172000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5886000000.0,
+        "offer_to_market_cap_pct": 0.25775943,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5656.2,
         "one_lot_success_rate": 0.03,
@@ -4162,7 +4430,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1015/2025101501399_c.pdf",
-        "name_zh": "雲迹"
+        "name_zh": "雲迹",
+        "gross_margin": 0.395,
+        "float_pressure": 0.05155189,
+        "scarcity_adjusted_float": 0.00596618,
+        "quality_x_demand": 3.41307032
       },
       "actual_exit_return_pct": 0.2604602510460252,
       "actual_week1_return_pct": 0.2667364016736402
@@ -4241,7 +4513,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1017/2025101701655_c.pdf",
-        "name_zh": "海西新藥"
+        "name_zh": "海西新藥",
+        "gross_margin": 0.84,
+        "float_pressure": 0.0323122,
+        "scarcity_adjusted_float": 0.00400899,
+        "quality_x_demand": 6.77034954
       },
       "actual_exit_return_pct": 0.20601851851851838,
       "actual_week1_return_pct": 0.26736111111111094
@@ -4261,8 +4537,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 4797535320.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 13000000000.0,
+        "offer_to_market_cap_pct": 0.36904118,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1952.0,
         "one_lot_success_rate": 0.001,
@@ -4318,7 +4594,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102001625_c.pdf",
-        "name_zh": "聚水潭"
+        "name_zh": "聚水潭",
+        "cornerstone_pct": 0.21089162,
+        "gross_margin": 0.718,
+        "float_pressure": 0.03690412,
+        "scarcity_adjusted_float": 0.00487047,
+        "quality_x_demand": 5.44037355
       },
       "actual_exit_return_pct": 0.2385620915032678,
       "actual_week1_return_pct": 0.1424836601307189
@@ -4351,7 +4632,9 @@
         "recent_ipo_momentum": 0.6022321702493526,
         "recent_ipo_return_volatility": 0.8026183363428193,
         "recent_ipo_count_30d": 10,
-        "name_zh": "廣和通"
+        "name_zh": "廣和通",
+        "float_pressure": 0.03117793,
+        "scarcity_adjusted_float": 0.00493968
       },
       "actual_exit_return_pct": -0.11720930232558135,
       "actual_week1_return_pct": -0.11348837209302332
@@ -4424,7 +4707,9 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1027/2025102701435_c.pdf",
-        "name_zh": "滴普科技"
+        "name_zh": "滴普科技",
+        "gross_margin": 0.55,
+        "quality_x_demand": 4.91255706
       },
       "actual_exit_return_pct": 1.5056264066016505,
       "actual_week1_return_pct": 2.9009752438109526
@@ -4508,7 +4793,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1027/2025102701587_c.pdf",
-        "name_zh": "三一重工"
+        "name_zh": "三一重工",
+        "cornerstone_pct": 0.19217202,
+        "gross_margin": 0.271,
+        "float_pressure": 0.01605091,
+        "scarcity_adjusted_float": 0.00404468,
+        "quality_x_demand": 1.0754373
       },
       "actual_exit_return_pct": 0.028169014084507005,
       "actual_week1_return_pct": 0.05446009389671369
@@ -4528,8 +4818,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 10616061120.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 41780300000.0,
+        "offer_to_market_cap_pct": 0.25409251,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 337.7,
         "one_lot_success_rate": 0.05,
@@ -4593,7 +4883,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000020_c.pdf",
-        "name_zh": "劍橋科技"
+        "name_zh": "劍橋科技",
+        "cornerstone_pct": 0.21257602,
+        "gross_margin": 0.219,
+        "float_pressure": 0.02540925,
+        "scarcity_adjusted_float": 0.00436202,
+        "quality_x_demand": 1.27570013
       },
       "actual_exit_return_pct": 0.3385598141695705,
       "actual_week1_return_pct": 0.11207897793263655
@@ -4668,7 +4963,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1027/2025102701733_c.pdf",
-        "name_zh": "八馬茶業"
+        "name_zh": "八馬茶業",
+        "gross_margin": 0.55269687,
+        "float_pressure": 0.02227723,
+        "scarcity_adjusted_float": 0.0028222,
+        "quality_x_demand": 4.36275258
       },
       "actual_exit_return_pct": 0.867,
       "actual_week1_return_pct": 0.5800000000000001
@@ -4688,8 +4987,8 @@
         "board_lot_size": 40,
         "days_locked": 11,
         "offer_size_hkd": 2341107600.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 20357300000.0,
+        "offer_to_market_cap_pct": 0.11500089,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4451.9,
         "one_lot_success_rate": 0.01,
@@ -4745,7 +5044,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1031/2025103103043_c.pdf",
-        "name_zh": "明略科技－Ｗ"
+        "name_zh": "明略科技－Ｗ",
+        "cornerstone_pct": 0.64072237,
+        "gross_margin": 0.559,
+        "float_pressure": 0.01150009,
+        "scarcity_adjusted_float": 0.00136884,
+        "quality_x_demand": 4.69633276
       },
       "actual_exit_return_pct": 1.0609929078014186,
       "actual_week1_return_pct": 0.4751773049645389
@@ -4765,8 +5069,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 28566797000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 302853780000.0,
+        "offer_to_market_cap_pct": 0.09432538,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 131.7,
         "one_lot_success_rate": 0.1,
@@ -4827,7 +5131,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1104/2025110402283_c.pdf",
-        "name_zh": "賽力斯"
+        "name_zh": "賽力斯",
+        "cornerstone_pct": 0.22477564,
+        "gross_margin": 0.265,
+        "float_pressure": 0.00943254,
+        "scarcity_adjusted_float": 0.0019297,
+        "quality_x_demand": 1.2953441
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.16349809885931554
@@ -4847,8 +5156,8 @@
         "board_lot_size": 500,
         "days_locked": 9,
         "offer_size_hkd": 6824400000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 50131000000.0,
+        "offer_to_market_cap_pct": 0.13613134,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 146.7,
         "one_lot_success_rate": 0.16,
@@ -4893,7 +5202,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1105/2025110502029_c.pdf",
-        "name_zh": "均勝電子"
+        "name_zh": "均勝電子",
+        "cornerstone_pct": 0.12191401,
+        "gross_margin": 0.178,
+        "float_pressure": 0.01361313,
+        "scarcity_adjusted_float": 0.00272525,
+        "quality_x_demand": 0.88914261
       },
       "actual_exit_return_pct": -0.08000000000000007,
       "actual_week1_return_pct": -0.20727272727272716
@@ -4913,8 +5227,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 4783150000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 35931600000.0,
+        "offer_to_market_cap_pct": 0.1331182,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 72.4,
         "one_lot_success_rate": 0.066,
@@ -4970,7 +5284,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1105/2025110502015_c.pdf",
-        "name_zh": "文遠知行－Ｗ"
+        "name_zh": "文遠知行－Ｗ",
+        "gross_margin": 0.306,
+        "float_pressure": 0.02662364,
+        "scarcity_adjusted_float": 0.00619742,
+        "quality_x_demand": 1.31455272
       },
       "actual_exit_return_pct": -0.0996309963099632,
       "actual_week1_return_pct": -0.21771217712177127
@@ -4990,8 +5308,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 13413222000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 76904700000.0,
+        "offer_to_market_cap_pct": 0.17441355,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 14.9,
         "one_lot_success_rate": 0.55,
@@ -5048,7 +5366,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1105/2025110502019_c.pdf",
-        "name_zh": "小馬智行－Ｗ"
+        "name_zh": "小馬智行－Ｗ",
+        "cornerstone_pct": 0.06950679,
+        "gross_margin": 0.163,
+        "float_pressure": 0.01517398,
+        "scarcity_adjusted_float": 0.00548526,
+        "quality_x_demand": 0.45091001
       },
       "actual_exit_return_pct": -0.09280575539568348,
       "actual_week1_return_pct": -0.19136690647482013
@@ -5131,7 +5454,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1105/2025110502007_c.pdf",
-        "name_zh": "旺山旺水－Ｂ"
+        "name_zh": "旺山旺水－Ｂ",
+        "gross_margin": 0.76169162,
+        "float_pressure": 0.02123829,
+        "scarcity_adjusted_float": 0.00243043,
+        "quality_x_demand": 6.65602624
       },
       "actual_exit_return_pct": 1.457296973329338,
       "actual_week1_return_pct": 0.5837578663470184
@@ -5202,7 +5529,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1107/2025110701709_c.pdf",
-        "name_zh": "樂舒適"
+        "name_zh": "樂舒適",
+        "cornerstone_pct": 0.19720013,
+        "gross_margin": 0.336,
+        "float_pressure": 0.03508437,
+        "scarcity_adjusted_float": 0.00467593,
+        "quality_x_demand": 2.52106827
       },
       "actual_exit_return_pct": 0.2595419847328244,
       "actual_week1_return_pct": 0.1778625954198474
@@ -5278,7 +5610,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1116/2025111600004_c.pdf",
-        "name_zh": "中偉新材"
+        "name_zh": "中偉新材",
+        "cornerstone_pct": 0.23400923,
+        "gross_margin": 0.119,
+        "float_pressure": 0.01893994,
+        "scarcity_adjusted_float": 0.00569002,
+        "quality_x_demand": 0.39610658
       },
       "actual_exit_return_pct": -0.0011764705882352233,
       "actual_week1_return_pct": -0.16000000000000003
@@ -5353,7 +5690,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1121/2025112101422_c.pdf",
-        "name_zh": "創新實業"
+        "name_zh": "創新實業",
+        "cornerstone_pct": 0.20668592,
+        "gross_margin": 0.199,
+        "float_pressure": 0.05755237,
+        "scarcity_adjusted_float": 0.00943017,
+        "quality_x_demand": 1.21449818
       },
       "actual_exit_return_pct": 0.3275705186533211,
       "actual_week1_return_pct": 0.36487716105550505
@@ -5430,7 +5772,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1126/2025112601523_c.pdf",
-        "name_zh": "量化派"
+        "name_zh": "量化派",
+        "gross_margin": 0.967,
+        "float_pressure": 0.00617768,
+        "scarcity_adjusted_float": 0.00067554,
+        "quality_x_demand": 8.8430926
       },
       "actual_exit_return_pct": 0.8877551020408161,
       "actual_week1_return_pct": 1.9081632653061225
@@ -5450,8 +5796,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1062848976.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 2206900000.0,
+        "offer_to_market_cap_pct": 0.48160269,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5425.3,
         "one_lot_success_rate": 0.01,
@@ -5505,7 +5851,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1127/2025112701631_c.pdf",
-        "name_zh": "海偉股份"
+        "name_zh": "海偉股份",
+        "cornerstone_pct": 0.20531609,
+        "gross_margin": 0.355,
+        "float_pressure": 0.04816027,
+        "scarcity_adjusted_float": 0.00560067,
+        "quality_x_demand": 3.05264954
       },
       "actual_exit_return_pct": -0.22969187675070024,
       "actual_week1_return_pct": -0.19047619047619035
@@ -5582,7 +5933,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1202/2025120202455_c.pdf",
-        "name_zh": "樂摩科技"
+        "name_zh": "樂摩科技",
+        "gross_margin": 0.36581623,
+        "float_pressure": 0.02389505,
+        "scarcity_adjusted_float": 0.00268515,
+        "quality_x_demand": 3.25538139
       },
       "actual_exit_return_pct": 0.36250000000000004,
       "actual_week1_return_pct": 0.7
@@ -5602,8 +5957,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 354780000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 709500000.0,
+        "offer_to_market_cap_pct": 0.50004228,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 8284.3,
         "one_lot_success_rate": 0.0003,
@@ -5658,7 +6013,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1202/2025120202633_c.pdf",
-        "name_zh": "金岩高嶺新材"
+        "name_zh": "金岩高嶺新材",
+        "cornerstone_pct": 0.21478099,
+        "gross_margin": 0.35533227,
+        "float_pressure": 0.05000423,
+        "scarcity_adjusted_float": 0.00554233,
+        "quality_x_demand": 3.20589236
       },
       "actual_exit_return_pct": 0.021917808219177992,
       "actual_week1_return_pct": -0.05479452054794509
@@ -5736,7 +6096,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1204/2025120402157_c.pdf",
-        "name_zh": "遇見小麵"
+        "name_zh": "遇見小麵",
+        "cornerstone_pct": 0.12473629,
+        "float_pressure": 0.03043046,
+        "scarcity_adjusted_float": 0.00502614
       },
       "actual_exit_return_pct": -0.27840909090909094,
       "actual_week1_return_pct": -0.2897727272727273
@@ -5756,8 +6119,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 3488178000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 22810000000.0,
+        "offer_to_market_cap_pct": 0.15292319,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 59.6,
         "one_lot_success_rate": 0.1,
@@ -5820,7 +6183,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1204/2025120402599_c.pdf",
-        "name_zh": "天域半導體"
+        "name_zh": "天域半導體",
+        "cornerstone_pct": 0.04629924,
+        "gross_margin": 0.225,
+        "float_pressure": 0.01529232,
+        "scarcity_adjusted_float": 0.00372593,
+        "quality_x_demand": 0.92346635
       },
       "actual_exit_return_pct": -0.3017241379310345,
       "actual_week1_return_pct": -0.2110344827586207
@@ -5840,8 +6208,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 4662040000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 2211900000.0,
+        "offer_to_market_cap_pct": 2.10770831,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 24.3,
         "one_lot_success_rate": 0.043,
@@ -5897,7 +6265,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1205/2025120501748_c.pdf",
-        "name_zh": "納芯微"
+        "name_zh": "納芯微",
+        "cornerstone_pct": 0.23361018,
+        "gross_margin": 0.329,
+        "float_pressure": 0.21077083,
+        "scarcity_adjusted_float": 0.06523788,
+        "quality_x_demand": 1.06293465
       },
       "actual_exit_return_pct": -0.0431034482758621,
       "actual_week1_return_pct": -0.0431034482758621
@@ -5974,7 +6347,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1205/2025120501788_c.pdf",
-        "name_zh": "卓越睿新"
+        "name_zh": "卓越睿新",
+        "gross_margin": 0.469,
+        "float_pressure": 0.01952287,
+        "scarcity_adjusted_float": 0.00230245,
+        "quality_x_demand": 3.97672556
       },
       "actual_exit_return_pct": 0.8725925925925926,
       "actual_week1_return_pct": 1.3288888888888888
@@ -5994,8 +6371,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2000221292.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8599000000.0,
+        "offer_to_market_cap_pct": 0.23261092,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3525.3,
         "one_lot_success_rate": 0.07,
@@ -6055,7 +6432,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1209/2025120901445_c.pdf",
-        "name_zh": "寶濟藥業－Ｂ"
+        "name_zh": "寶濟藥業－Ｂ",
+        "cornerstone_pct": 0.02499723,
+        "gross_margin": 0.99368897,
+        "float_pressure": 0.02326109,
+        "scarcity_adjusted_float": 0.00284783,
+        "quality_x_demand": 8.11645592
       },
       "actual_exit_return_pct": 1.388172858225929,
       "actual_week1_return_pct": 1.539802880970432
@@ -6137,7 +6519,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1210/2025121001475_c.pdf",
-        "name_zh": "京東工業"
+        "name_zh": "京東工業",
+        "cornerstone_pct": 0.00824037,
+        "gross_margin": 0.186,
+        "float_pressure": 0.01598863,
+        "scarcity_adjusted_float": 0.00389715,
+        "quality_x_demand": 0.76309167
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.013475177304964503
@@ -6157,8 +6544,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 1799770080.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 10187000000.0,
+        "offer_to_market_cap_pct": 0.17667322,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1889.7,
         "one_lot_success_rate": 0.1,
@@ -6218,7 +6605,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1215/2025121501609_c.pdf",
-        "name_zh": "果下科技"
+        "name_zh": "果下科技",
+        "cornerstone_pct": 0.04125527,
+        "gross_margin": 0.125,
+        "float_pressure": 0.01766732,
+        "scarcity_adjusted_float": 0.00234169,
+        "quality_x_demand": 0.9430878
       },
       "actual_exit_return_pct": 1.17910447761194,
       "actual_week1_return_pct": 1.1094527363184077
@@ -6288,7 +6680,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1216/2025121601391_c.pdf",
-        "name_zh": "HASHKEY HLDGS"
+        "name_zh": "HASHKEY HLDGS",
+        "cornerstone_pct": 0.18103264,
+        "gross_margin": 0.65,
+        "float_pressure": 0.01808261,
+        "scarcity_adjusted_float": 0.00302608,
+        "quality_x_demand": 3.88413298
       },
       "actual_exit_return_pct": -0.0014970059880239361,
       "actual_week1_return_pct": -0.17664670658682635
@@ -6365,7 +6762,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121801567_c.pdf",
-        "name_zh": "智匯礦業"
+        "name_zh": "智匯礦業",
+        "cornerstone_pct": 0.20392597,
+        "gross_margin": 0.334,
+        "float_pressure": 0.05238472,
+        "scarcity_adjusted_float": 0.00611568,
+        "quality_x_demand": 2.86092391
       },
       "actual_exit_return_pct": 0.9068736141906875,
       "actual_week1_return_pct": 1.113082039911308
@@ -6385,8 +6787,8 @@
         "board_lot_size": 10,
         "days_locked": 8,
         "offer_size_hkd": 2844597480.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 11516590000.0,
+        "offer_to_market_cap_pct": 0.24699998,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 21.6,
         "one_lot_success_rate": 0.5,
@@ -6444,7 +6846,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121801905_c.pdf",
-        "name_zh": "希迪智駕"
+        "name_zh": "希迪智駕",
+        "cornerstone_pct": 0.19197795,
+        "gross_margin": 0.171,
+        "float_pressure": 0.0247,
+        "scarcity_adjusted_float": 0.00792187,
+        "quality_x_demand": 0.53316943
       },
       "actual_exit_return_pct": -0.1368821292775665,
       "actual_week1_return_pct": -0.11026615969581754
@@ -6519,7 +6926,9 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1219/2025121901578_c.pdf",
-        "name_zh": "華芢生物－Ｂ"
+        "name_zh": "華芢生物－Ｂ",
+        "float_pressure": 0.02570769,
+        "scarcity_adjusted_float": 0.00385159
       },
       "actual_exit_return_pct": -0.293193717277487,
       "actual_week1_return_pct": -0.5311518324607329
@@ -6594,7 +7003,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1219/2025121901604_c.pdf",
-        "name_zh": "明基醫院"
+        "name_zh": "明基醫院",
+        "cornerstone_pct": 0.2481543,
+        "gross_margin": 0.159,
+        "float_pressure": 0.03821557,
+        "scarcity_adjusted_float": 0.02076313,
+        "quality_x_demand": 0.29264739
       },
       "actual_exit_return_pct": -0.4946466809421842,
       "actual_week1_return_pct": -0.5513918629550321
@@ -6665,7 +7079,9 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1219/2025121902018_c.pdf",
-        "name_zh": "南華期貨股份"
+        "name_zh": "南華期貨股份",
+        "float_pressure": 0.03858361,
+        "scarcity_adjusted_float": 0.06011277
       },
       "actual_exit_return_pct": -0.2416666666666667,
       "actual_week1_return_pct": -0.1791666666666667
@@ -6738,7 +7154,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1219/2025121901142_c.pdf",
-        "name_zh": "印象大紅袍"
+        "name_zh": "印象大紅袍",
+        "gross_margin": 0.425,
+        "float_pressure": 0.04769174,
+        "scarcity_adjusted_float": 0.00586557,
+        "quality_x_demand": 3.45558794
       },
       "actual_exit_return_pct": -0.35277777777777775,
       "actual_week1_return_pct": -0.4444444444444444
@@ -6816,7 +7236,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122201579_c.pdf",
-        "name_zh": "諾比侃"
+        "name_zh": "諾比侃",
+        "gross_margin": 0.392,
+        "float_pressure": 0.01721182,
+        "scarcity_adjusted_float": 0.0032846,
+        "quality_x_demand": 2.05414211
       },
       "actual_exit_return_pct": 3.6375,
       "actual_week1_return_pct": 3.675
@@ -6836,8 +7260,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1203854400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4680600000.0,
+        "offer_to_market_cap_pct": 0.25720087,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1420.5,
         "one_lot_success_rate": 0.06,
@@ -6893,7 +7317,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122201717_c.pdf",
-        "name_zh": "輕鬆健康"
+        "name_zh": "輕鬆健康",
+        "cornerstone_pct": 0.09137318,
+        "gross_margin": 0.325,
+        "float_pressure": 0.02572009,
+        "scarcity_adjusted_float": 0.00354297,
+        "quality_x_demand": 2.35932708
       },
       "actual_exit_return_pct": 1.5881834215167552,
       "actual_week1_return_pct": 2.0224867724867726
@@ -6970,7 +7399,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122201727_c.pdf",
-        "name_zh": "翰思艾泰－Ｂ"
+        "name_zh": "翰思艾泰－Ｂ",
+        "cornerstone_pct": 0.03319278,
+        "float_pressure": 0.02870365,
+        "scarcity_adjusted_float": 0.00357421
       },
       "actual_exit_return_pct": -0.4625,
       "actual_week1_return_pct": -0.500625
@@ -6990,8 +7422,8 @@
         "board_lot_size": 50,
         "days_locked": 12,
         "offer_size_hkd": 2498190156.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8250900000.0,
+        "offer_to_market_cap_pct": 0.3027779,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1234.8,
         "one_lot_success_rate": 0.02,
@@ -7050,7 +7482,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1229/2025122902128_c.pdf",
-        "name_zh": "林清軒"
+        "name_zh": "林清軒",
+        "cornerstone_pct": 0.19316384,
+        "gross_margin": 0.824,
+        "float_pressure": 0.03027779,
+        "scarcity_adjusted_float": 0.00425281,
+        "quality_x_demand": 5.86644642
       },
       "actual_exit_return_pct": 0.09296643950109296,
       "actual_week1_return_pct": 0.11546868972611546
@@ -7110,7 +7547,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1229/2025122902216_c.pdf",
-        "name_zh": "美聯股份"
+        "name_zh": "美聯股份",
+        "cornerstone_pct": 0.14742929,
+        "gross_margin": 0.102,
+        "float_pressure": 0.0356449,
+        "scarcity_adjusted_float": 0.00714949,
+        "quality_x_demand": 0.50853725
       },
       "actual_exit_return_pct": 0.07605633802816891,
       "actual_week1_return_pct": 0.14647887323943665
@@ -7184,7 +7626,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1229/2025122902058_c.pdf",
-        "name_zh": "迅策"
+        "name_zh": "迅策",
+        "cornerstone_pct": 0.14128853,
+        "gross_margin": 0.66659253,
+        "float_pressure": 0.01310868,
+        "scarcity_adjusted_float": 0.0066404,
+        "quality_x_demand": 1.31590767
       },
       "actual_exit_return_pct": 0.01041666666666674,
       "actual_week1_return_pct": 0.0024999999999999467
@@ -7204,8 +7651,8 @@
         "board_lot_size": 500,
         "days_locked": 12,
         "offer_size_hkd": 5237801400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 13406000000.0,
+        "offer_to_market_cap_pct": 0.39070576,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1426.4,
         "one_lot_success_rate": 0.01,
@@ -7261,7 +7708,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1229/2025122902396_c.pdf",
-        "name_zh": "英矽智能"
+        "name_zh": "英矽智能",
+        "cornerstone_pct": 0.17084267,
+        "gross_margin": 0.83839598,
+        "float_pressure": 0.03907243,
+        "scarcity_adjusted_float": 0.0053792,
+        "quality_x_demand": 6.08978133
       },
       "actual_exit_return_pct": 0.24656964656964653,
       "actual_week1_return_pct": 0.5858627858627858
@@ -7340,7 +7792,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1229/2025122902400_c.pdf",
-        "name_zh": "臥安機器人"
+        "name_zh": "臥安機器人",
+        "cornerstone_pct": 0.18703773,
+        "gross_margin": 0.542,
+        "float_pressure": 0.02306663,
+        "scarcity_adjusted_float": 0.00416418,
+        "quality_x_demand": 3.00230105
       },
       "actual_exit_return_pct": 0.0006775067750677266,
       "actual_week1_return_pct": 0.4092140921409215
@@ -7360,8 +7817,8 @@
         "board_lot_size": 200,
         "days_locked": 12,
         "offer_size_hkd": 1462487200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 12393900000.0,
+        "offer_to_market_cap_pct": 0.11800056,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 255.0,
         "one_lot_success_rate": 0.1,
@@ -7417,7 +7874,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1229/2025122902394_c.pdf",
-        "name_zh": "五一視界"
+        "name_zh": "五一視界",
+        "gross_margin": 0.411,
+        "float_pressure": 0.02360011,
+        "scarcity_adjusted_float": 0.00425597,
+        "quality_x_demand": 2.27906793
       },
       "actual_exit_return_pct": 0.2990163934426229,
       "actual_week1_return_pct": 0.42885245901639335
@@ -7466,7 +7927,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123102784_c.pdf",
-        "name_zh": "壁仞科技"
+        "name_zh": "壁仞科技",
+        "cornerstone_pct": 0.22578675,
+        "gross_margin": 0.312,
+        "float_pressure": 0.02877185,
+        "scarcity_adjusted_float": 0.00370718,
+        "quality_x_demand": 2.42146514
       },
       "actual_exit_return_pct": 0.7581632653061223,
       "actual_week1_return_pct": 0.7153061224489794
@@ -7486,8 +7952,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 10000729760.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 51155000000.0,
+        "offer_to_market_cap_pct": 0.19549858,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1158.5,
         "one_lot_success_rate": 0.05,
@@ -7543,7 +8009,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701799_c.pdf",
-        "name_zh": "智譜"
+        "name_zh": "智譜",
+        "cornerstone_pct": 0.29839822,
+        "gross_margin": 0.5,
+        "float_pressure": 0.01954986,
+        "scarcity_adjusted_float": 0.00277077,
+        "quality_x_demand": 3.52787208
       },
       "actual_exit_return_pct": 0.13166953528399317,
       "actual_week1_return_pct": 0.8588640275387263
@@ -7563,8 +8034,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 2757025640.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 16765000000.0,
+        "offer_to_market_cap_pct": 0.16445128,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1090.9,
         "one_lot_success_rate": 0.005,
@@ -7622,7 +8093,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701901_c.pdf",
-        "name_zh": "精鋒醫療－Ｂ"
+        "name_zh": "精鋒醫療－Ｂ",
+        "cornerstone_pct": 0.21164112,
+        "gross_margin": 0.62825087,
+        "float_pressure": 0.01644513,
+        "scarcity_adjusted_float": 0.00235076,
+        "quality_x_demand": 4.39503864
       },
       "actual_exit_return_pct": 0.3089731729879741,
       "actual_week1_return_pct": 0.6154024051803884
@@ -7642,8 +8118,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 7354876560.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 36774340000.0,
+        "offer_to_market_cap_pct": 0.20000023,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 413.2,
         "one_lot_success_rate": 0.07,
@@ -7702,7 +8178,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701803_c.pdf",
-        "name_zh": "天數智芯"
+        "name_zh": "天數智芯",
+        "gross_margin": 0.501,
+        "float_pressure": 0.02000018,
+        "scarcity_adjusted_float": 0.00331879,
+        "quality_x_demand": 3.01920082
       },
       "actual_exit_return_pct": 0.08437067773167373,
       "actual_week1_return_pct": 0.18257261410788383
@@ -7779,7 +8259,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801343_c.pdf",
-        "name_zh": "MINIMAX-W"
+        "name_zh": "MINIMAX-W",
+        "cornerstone_pct": 0.24574727,
+        "float_pressure": 0.02235998,
+        "scarcity_adjusted_float": 0.00297499
       },
       "actual_exit_return_pct": 1.0909090909090908,
       "actual_week1_return_pct": 1.16969696969697
@@ -7799,8 +8282,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 2536824000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4412000000.0,
+        "offer_to_market_cap_pct": 0.57498277,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 142.5,
         "one_lot_success_rate": 0.07,
@@ -7856,7 +8339,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801369_c.pdf",
-        "name_zh": "金潯資源"
+        "name_zh": "金潯資源",
+        "cornerstone_pct": 0.18481377,
+        "gross_margin": 0.231,
+        "float_pressure": 0.05749828,
+        "scarcity_adjusted_float": 0.01157761,
+        "quality_x_demand": 1.14722339
       },
       "actual_exit_return_pct": 0.26,
       "actual_week1_return_pct": 0.33266666666666667
@@ -7876,8 +8364,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 4214627692.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 9373200000.0,
+        "offer_to_market_cap_pct": 0.44964662,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 100.1,
         "one_lot_success_rate": 0.017,
@@ -7933,7 +8421,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801353_c.pdf",
-        "name_zh": "瑞博生物－Ｂ"
+        "name_zh": "瑞博生物－Ｂ",
+        "cornerstone_pct": 0.35590332,
+        "gross_margin": 0.2,
+        "float_pressure": 0.03911926,
+        "scarcity_adjusted_float": 0.00847451,
+        "quality_x_demand": 0.92322203
       },
       "actual_exit_return_pct": 0.4162497843712265,
       "actual_week1_return_pct": 0.3118854579955148
@@ -7953,8 +8446,8 @@
         "board_lot_size": 100,
         "days_locked": 12,
         "offer_size_hkd": 10635334560.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 170300000000.0,
+        "offer_to_market_cap_pct": 0.06245058,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 8.3,
         "one_lot_success_rate": 1.0,
@@ -8011,7 +8504,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/2026010901582_c.pdf",
-        "name_zh": "豪威集團"
+        "name_zh": "豪威集團",
+        "cornerstone_pct": 0.20437533,
+        "gross_margin": 0.296,
+        "float_pressure": 0.00624506,
+        "scarcity_adjusted_float": 0.00280046,
+        "quality_x_demand": 0.66008426
       },
       "actual_exit_return_pct": 0.1622137404580153,
       "actual_week1_return_pct": 0.08015267175572527
@@ -8031,8 +8529,8 @@
         "board_lot_size": 500,
         "days_locked": 13,
         "offer_size_hkd": 570408760.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1204700000.0,
+        "offer_to_market_cap_pct": 0.47348615,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2308.3,
         "one_lot_success_rate": 0.01,
@@ -8086,7 +8584,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0112/2026011201302_c.pdf",
-        "name_zh": "紅星冷鏈"
+        "name_zh": "紅星冷鏈",
+        "cornerstone_pct": 0.03867402,
+        "gross_margin": 0.533,
+        "float_pressure": 0.04734861,
+        "scarcity_adjusted_float": 0.00611368,
+        "quality_x_demand": 4.12792495
       },
       "actual_exit_return_pct": 0.0032626427406199365,
       "actual_week1_return_pct": -0.1394779771615008
@@ -8164,7 +8667,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0112/2026011201540_c.pdf",
-        "name_zh": "兆易創新"
+        "name_zh": "兆易創新",
+        "cornerstone_pct": 0.21644134,
+        "gross_margin": 0.369,
+        "float_pressure": 0.0104536,
+        "scarcity_adjusted_float": 0.00166045,
+        "quality_x_demand": 2.32308929
       },
       "actual_exit_return_pct": 0.37530864197530867,
       "actual_week1_return_pct": 0.7901234567901234
@@ -8184,8 +8692,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 3240064200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 25813800000.0,
+        "offer_to_market_cap_pct": 0.12551675,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1148.8,
         "one_lot_success_rate": 0.002,
@@ -8241,7 +8749,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0121/2026012101146_c.pdf",
-        "name_zh": "龍旗科技"
+        "name_zh": "龍旗科技",
+        "cornerstone_pct": 0.13586151,
+        "gross_margin": 0.083,
+        "float_pressure": 0.01255167,
+        "scarcity_adjusted_float": 0.00178105,
+        "quality_x_demand": 0.58492949
       },
       "actual_exit_return_pct": 0.03548387096774208,
       "actual_week1_return_pct": 0.0
@@ -8318,7 +8831,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012701714_c.pdf",
-        "name_zh": "鳴鳴很忙"
+        "name_zh": "鳴鳴很忙",
+        "cornerstone_pct": 0.18006487,
+        "gross_margin": 0.097,
+        "float_pressure": 0.01512637,
+        "scarcity_adjusted_float": 0.00200367,
+        "quality_x_demand": 0.73228656
       },
       "actual_exit_return_pct": 0.6906170752324599,
       "actual_week1_return_pct": 0.7227387996618768
@@ -8338,8 +8856,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 22198827200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 166393000000.0,
+        "offer_to_market_cap_pct": 0.13341203,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 56.5,
         "one_lot_success_rate": 0.15,
@@ -8395,7 +8913,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0202/2026020203213_c.pdf",
-        "name_zh": "東鵬飲料"
+        "name_zh": "東鵬飲料",
+        "cornerstone_pct": 0.22479296,
+        "gross_margin": 0.444,
+        "float_pressure": 0.0133412,
+        "scarcity_adjusted_float": 0.00329267,
+        "quality_x_demand": 1.79899252
       },
       "actual_exit_return_pct": 0.015322580645161343,
       "actual_week1_return_pct": 0.040322580645161255
@@ -8473,7 +8996,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302603_c.pdf",
-        "name_zh": "國恩科技"
+        "name_zh": "國恩科技",
+        "cornerstone_pct": 0.14801852,
+        "gross_margin": 0.10381994,
+        "float_pressure": 0.01887287,
+        "scarcity_adjusted_float": 0.00244482,
+        "quality_x_demand": 0.8014411
       },
       "actual_exit_return_pct": 0.11555555555555541,
       "actual_week1_return_pct": 0.23444444444444446
@@ -8549,7 +9077,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020501801_c.pdf",
-        "name_zh": "卓正醫療"
+        "name_zh": "卓正醫療",
+        "cornerstone_pct": 0.153221,
+        "gross_margin": 0.24,
+        "float_pressure": 0.01475823,
+        "scarcity_adjusted_float": 0.00186522,
+        "quality_x_demand": 1.89895518
       },
       "actual_exit_return_pct": 0.13355592654424053,
       "actual_week1_return_pct": -0.023372287145242088
@@ -8569,8 +9102,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 24197401800.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 296686000000.0,
+        "offer_to_market_cap_pct": 0.08155896,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4.9,
         "one_lot_success_rate": 1.0,
@@ -8629,7 +9162,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502403_c.pdf",
-        "name_zh": "牧原股份"
+        "name_zh": "牧原股份",
+        "cornerstone_pct": 0.22076337,
+        "gross_margin": 0.187,
+        "float_pressure": 0.00815591,
+        "scarcity_adjusted_float": 0.004595,
+        "quality_x_demand": 0.33191609
       },
       "actual_exit_return_pct": 0.03897435897435897,
       "actual_week1_return_pct": 0.00512820512820511
@@ -8649,8 +9187,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 11116536200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 72755310000.0,
+        "offer_to_market_cap_pct": 0.15279347,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 445.4,
         "one_lot_success_rate": 0.1,
@@ -8710,7 +9248,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502291_c.pdf",
-        "name_zh": "大族數控"
+        "name_zh": "大族數控",
+        "cornerstone_pct": 0.21733388,
+        "gross_margin": 0.311,
+        "float_pressure": 0.01527935,
+        "scarcity_adjusted_float": 0.00250431,
+        "quality_x_demand": 1.89747799
       },
       "actual_exit_return_pct": 0.14822546972860118,
       "actual_week1_return_pct": 0.24008350730688943
@@ -8730,8 +9273,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 16198858830.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 180367600000.0,
+        "offer_to_market_cap_pct": 0.08981025,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 706.3,
         "one_lot_success_rate": 0.05,
@@ -8792,7 +9335,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0206/2026020601351_c.pdf",
-        "name_zh": "瀾起科技"
+        "name_zh": "瀾起科技",
+        "cornerstone_pct": 0.2166202,
+        "gross_margin": 0.615,
+        "float_pressure": 0.00898102,
+        "scarcity_adjusted_float": 0.00136876,
+        "quality_x_demand": 4.03529477
       },
       "actual_exit_return_pct": 0.6371971185330714,
       "actual_week1_return_pct": 0.7307512395921041
@@ -8812,8 +9360,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 5983549320.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 16574800000.0,
+        "offer_to_market_cap_pct": 0.36100281,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 103.8,
         "one_lot_success_rate": 0.18,
@@ -8869,7 +9417,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901279_c.pdf",
-        "name_zh": "愛芯元智"
+        "name_zh": "愛芯元智",
+        "cornerstone_pct": 0.24109937,
+        "gross_margin": 0.212,
+        "float_pressure": 0.03610028,
+        "scarcity_adjusted_float": 0.00776007,
+        "quality_x_demand": 0.9862354
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0021276595744681437
@@ -8945,7 +9498,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901097_c.pdf",
-        "name_zh": "樂欣戶外"
+        "name_zh": "樂欣戶外",
+        "cornerstone_pct": 0.18812701,
+        "gross_margin": 0.277,
+        "float_pressure": 0.04591512,
+        "scarcity_adjusted_float": 0.00559693,
+        "quality_x_demand": 2.27240619
       },
       "actual_exit_return_pct": 1.0228571428571431,
       "actual_week1_return_pct": 1.4522448979591838
@@ -8965,8 +9523,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 9898149440.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 108280100000.0,
+        "offer_to_market_cap_pct": 0.09141245,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 78.5,
         "one_lot_success_rate": 0.18,
@@ -9006,7 +9564,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0210/2026021001339_c.pdf",
-        "name_zh": "先導智能"
+        "name_zh": "先導智能",
+        "cornerstone_pct": 0.2165819,
+        "gross_margin": 0.309,
+        "float_pressure": 0.00794891,
+        "scarcity_adjusted_float": 0.00181658,
+        "quality_x_demand": 1.35210892
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.006113537117903856
@@ -9083,7 +9646,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201325_c.pdf",
-        "name_zh": "海致科技集團"
+        "name_zh": "海致科技集團",
+        "gross_margin": 0.397,
+        "float_pressure": 0.01413788,
+        "scarcity_adjusted_float": 0.00165741,
+        "quality_x_demand": 3.38646128
       },
       "actual_exit_return_pct": 2.4220251293422024,
       "actual_week1_return_pct": 3.512195121951219
@@ -9103,8 +9670,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 5624749984.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 47186200000.0,
+        "offer_to_market_cap_pct": 0.11920328,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 568.6,
         "one_lot_success_rate": 0.003,
@@ -9162,7 +9729,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201493_c.pdf",
-        "name_zh": "沃爾核材"
+        "name_zh": "沃爾核材",
+        "cornerstone_pct": 0.17225655,
+        "gross_margin": 0.309,
+        "float_pressure": 0.01192033,
+        "scarcity_adjusted_float": 0.00187872,
+        "quality_x_demand": 1.96058472
       },
       "actual_exit_return_pct": 0.029367844698855228,
       "actual_week1_return_pct": 0.04529616724738683
@@ -9240,7 +9812,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601406_c.pdf",
-        "name_zh": "優樂賽共享"
+        "name_zh": "優樂賽共享",
+        "gross_margin": 0.208,
+        "float_pressure": 0.03976818,
+        "scarcity_adjusted_float": 0.00463772,
+        "quality_x_demand": 1.7835862
       },
       "actual_exit_return_pct": -0.4363636363636364,
       "actual_week1_return_pct": -0.5472727272727272
@@ -9260,8 +9836,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 3813237648.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 35698600000.0,
+        "offer_to_market_cap_pct": 0.10681757,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1535.8,
         "one_lot_success_rate": 0.04,
@@ -9321,7 +9897,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601576_c.pdf",
-        "name_zh": "兆威機電"
+        "name_zh": "兆威機電",
+        "cornerstone_pct": 0.17087841,
+        "gross_margin": 0.327,
+        "float_pressure": 0.01068176,
+        "scarcity_adjusted_float": 0.00145578,
+        "quality_x_demand": 2.39934864
       },
       "actual_exit_return_pct": 0.02413019079685741,
       "actual_week1_return_pct": 0.07814253647586966
@@ -9398,7 +9979,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601392_c.pdf",
-        "name_zh": "埃斯頓"
+        "name_zh": "埃斯頓",
+        "cornerstone_pct": 0.17591175,
+        "gross_margin": 0.28150264,
+        "float_pressure": 0.0189852,
+        "scarcity_adjusted_float": 0.00636955,
+        "quality_x_demand": 0.83905201
       },
       "actual_exit_return_pct": -0.16015625,
       "actual_week1_return_pct": -0.16015625
@@ -9418,8 +10004,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 2323230000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 15052100000.0,
+        "offer_to_market_cap_pct": 0.15434591,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 173.1,
         "one_lot_success_rate": 0.05,
@@ -9479,7 +10065,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0309/2026030901427_c.pdf",
-        "name_zh": "美格智能"
+        "name_zh": "美格智能",
+        "cornerstone_pct": 0.19736315,
+        "gross_margin": 0.126,
+        "float_pressure": 0.01342809,
+        "scarcity_adjusted_float": 0.00260253,
+        "quality_x_demand": 0.65011336
       },
       "actual_exit_return_pct": 0.01524601524601521,
       "actual_week1_return_pct": -0.0644490644490644
@@ -9499,8 +10090,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 6612960000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 57790900000.0,
+        "offer_to_market_cap_pct": 0.11442909,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1069.7,
         "one_lot_success_rate": 0.05,
@@ -9560,7 +10151,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031901557_c.pdf",
-        "name_zh": "廣合科技"
+        "name_zh": "廣合科技",
+        "cornerstone_pct": 0.22473295,
+        "gross_margin": 0.348,
+        "float_pressure": 0.01144291,
+        "scarcity_adjusted_float": 0.00164031,
+        "quality_x_demand": 2.42767164
       },
       "actual_exit_return_pct": 0.335559265442404,
       "actual_week1_return_pct": 0.40511964385086263
@@ -9580,8 +10176,8 @@
         "board_lot_size": 200,
         "days_locked": 10,
         "offer_size_hkd": 2052000000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 583126700.0,
+        "offer_to_market_cap_pct": 3.5189608,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 130.8,
         "one_lot_success_rate": 0.3,
@@ -9636,7 +10232,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001595_c.pdf",
-        "name_zh": "國民技術"
+        "name_zh": "國民技術",
+        "cornerstone_pct": 0.06822612,
+        "gross_margin": 0.191,
+        "float_pressure": 0.35189608,
+        "scarcity_adjusted_float": 0.07209086,
+        "quality_x_demand": 0.93232555
       },
       "actual_exit_return_pct": 0.04166666666666652,
       "actual_week1_return_pct": 0.19166666666666643
@@ -9715,7 +10316,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001751_c.pdf",
-        "name_zh": "飛速創新"
+        "name_zh": "飛速創新",
+        "cornerstone_pct": 0.18525778,
+        "gross_margin": 0.526,
+        "float_pressure": 0.02439164,
+        "scarcity_adjusted_float": 0.00331184,
+        "quality_x_demand": 3.87398486
       },
       "actual_exit_return_pct": 0.13461538461538458,
       "actual_week1_return_pct": 0.10576923076923084
@@ -9796,7 +10402,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301631_c.pdf",
-        "name_zh": "澤景股份"
+        "name_zh": "澤景股份",
+        "gross_margin": 0.239,
+        "float_pressure": 0.02584545,
+        "scarcity_adjusted_float": 0.0061062,
+        "quality_x_demand": 1.01160483
       },
       "actual_exit_return_pct": -0.36923076923076925,
       "actual_week1_return_pct": 0.06334841628959276
@@ -9873,7 +10483,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301409_c.pdf",
-        "name_zh": "凱樂士科技"
+        "name_zh": "凱樂士科技",
+        "gross_margin": 0.16571042,
+        "float_pressure": 0.01556964,
+        "scarcity_adjusted_float": 0.00202868,
+        "quality_x_demand": 1.27178718
       },
       "actual_exit_return_pct": 0.8427370948379351,
       "actual_week1_return_pct": 0.7430972388955581
@@ -9893,8 +10507,8 @@
         "board_lot_size": 200,
         "days_locked": 10,
         "offer_size_hkd": 3616634400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 9035200000.0,
+        "offer_to_market_cap_pct": 0.40028272,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5058.4,
         "one_lot_success_rate": 0.05,
@@ -9948,7 +10562,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703805_c.pdf",
-        "name_zh": "華沿機器人"
+        "name_zh": "華沿機器人",
+        "cornerstone_pct": 0.21276688,
+        "gross_margin": 0.376,
+        "float_pressure": 0.04002827,
+        "scarcity_adjusted_float": 0.00469319,
+        "quality_x_demand": 3.20690519
       },
       "actual_exit_return_pct": 0.08235294117647052,
       "actual_week1_return_pct": 0.03941176470588248
@@ -10021,7 +10640,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702331_c.pdf",
-        "name_zh": "德適－Ｂ"
+        "name_zh": "德適－Ｂ",
+        "gross_margin": 0.759,
+        "float_pressure": 0.01712261,
+        "scarcity_adjusted_float": 0.00245359,
+        "quality_x_demand": 5.29674712
       },
       "actual_exit_return_pct": 1.117171717171717,
       "actual_week1_return_pct": 1.7575757575757578
@@ -10041,8 +10664,8 @@
         "board_lot_size": 50,
         "days_locked": 10,
         "offer_size_hkd": 3277967466.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 32455100000.0,
+        "offer_to_market_cap_pct": 0.10100007,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 49.7,
         "one_lot_success_rate": 0.2,
@@ -10100,7 +10723,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702129_c.pdf",
-        "name_zh": "瀚天天成"
+        "name_zh": "瀚天天成",
+        "cornerstone_pct": 0.23636598,
+        "gross_margin": 0.256,
+        "float_pressure": 0.01010001,
+        "scarcity_adjusted_float": 0.00257264,
+        "quality_x_demand": 1.00503703
       },
       "actual_exit_return_pct": 0.3506425386834513,
       "actual_week1_return_pct": 0.45554681353265125
@@ -10120,8 +10748,8 @@
         "board_lot_size": 50,
         "days_locked": 10,
         "offer_size_hkd": 998400000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4517000000.0,
+        "offer_to_market_cap_pct": 0.22103166,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4590.4,
         "one_lot_success_rate": 0.1,
@@ -10178,7 +10806,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703233_c.pdf",
-        "name_zh": "極視角"
+        "name_zh": "極視角",
+        "cornerstone_pct": 0.04727564,
+        "gross_margin": 0.449,
+        "float_pressure": 0.04420633,
+        "scarcity_adjusted_float": 0.00524272,
+        "quality_x_demand": 3.78594118
       },
       "actual_exit_return_pct": 1.5,
       "actual_week1_return_pct": 1.525
@@ -10255,7 +10888,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003121_c.pdf",
-        "name_zh": "銅師傅"
+        "name_zh": "銅師傅",
+        "cornerstone_pct": 0.03375277,
+        "gross_margin": 0.343,
+        "float_pressure": 0.03235981,
+        "scarcity_adjusted_float": 0.00791647,
+        "quality_x_demand": 1.40206586
       },
       "actual_exit_return_pct": -0.4916666666666667,
       "actual_week1_return_pct": -0.5566666666666666
@@ -10332,7 +10970,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003565_c.pdf",
-        "name_zh": "傅里葉"
+        "name_zh": "傅里葉",
+        "gross_margin": 0.31,
+        "float_pressure": 0.01904762,
+        "scarcity_adjusted_float": 0.00236761,
+        "quality_x_demand": 2.49397335
       },
       "actual_exit_return_pct": 1.0,
       "actual_week1_return_pct": 1.8225000000000002
@@ -10352,8 +10994,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 10121459160.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 80011560000.0,
+        "offer_to_market_cap_pct": 0.12649996,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1101.1,
         "one_lot_success_rate": 0.02,
@@ -10407,7 +11049,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041501575_c.pdf",
-        "name_zh": "思格新能"
+        "name_zh": "思格新能",
+        "cornerstone_pct": 0.2165419,
+        "gross_margin": 0.501,
+        "float_pressure": 0.01265,
+        "scarcity_adjusted_float": 0.00180586,
+        "quality_x_demand": 3.50949134
       },
       "actual_exit_return_pct": 1.0342381246144354,
       "actual_week1_return_pct": 0.7504626773596546
@@ -10484,7 +11131,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601685_c.pdf",
-        "name_zh": "MANYCORE TECH"
+        "name_zh": "MANYCORE TECH",
+        "cornerstone_pct": 0.1614563,
+        "gross_margin": -0.02,
+        "float_pressure": 0.02274764,
+        "scarcity_adjusted_float": 0.00308574
       },
       "actual_exit_return_pct": 1.4409448818897639,
       "actual_week1_return_pct": 2.9868766404199474
@@ -10504,8 +11155,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 5989042808.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 17359530000.0,
+        "offer_to_market_cap_pct": 0.34500029,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1137.2,
         "one_lot_success_rate": 0.01,
@@ -10564,7 +11215,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602159_c.pdf",
-        "name_zh": "長光辰芯"
+        "name_zh": "長光辰芯",
+        "cornerstone_pct": 0.21723004,
+        "gross_margin": 0.669,
+        "float_pressure": 0.03450003,
+        "scarcity_adjusted_float": 0.00490252,
+        "quality_x_demand": 4.70788904
       },
       "actual_exit_return_pct": 0.7552657973921764,
       "actual_week1_return_pct": 1.0248244734202605
@@ -10584,8 +11240,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 46269095400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 272653000000.0,
+        "offer_to_market_cap_pct": 0.16969956,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 387.0,
         "one_lot_success_rate": 0.006999999999999999,
@@ -10641,7 +11297,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042001651_c.pdf",
-        "name_zh": "勝宏科技"
+        "name_zh": "勝宏科技",
+        "cornerstone_pct": 0.16884359,
+        "gross_margin": 0.352,
+        "float_pressure": 0.01696996,
+        "scarcity_adjusted_float": 0.00284683,
+        "quality_x_demand": 2.09827388
       },
       "actual_exit_return_pct": 0.5008576329331047,
       "actual_week1_return_pct": 0.46274061368401
@@ -10661,8 +11322,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 10463144160.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4549200000.0,
+        "offer_to_market_cap_pct": 2.29999652,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 530.3,
         "one_lot_success_rate": 0.12,
@@ -10723,7 +11384,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202073_c.pdf",
-        "name_zh": "華勤技術"
+        "name_zh": "華勤技術",
+        "cornerstone_pct": 0.21721291,
+        "gross_margin": 0.07717413,
+        "float_pressure": 0.2300028,
+        "scarcity_adjusted_float": 0.03665192,
+        "quality_x_demand": 0.48429289
       },
       "actual_exit_return_pct": 0.13256113256113244,
       "actual_week1_return_pct": 0.1299871299871298
@@ -10799,7 +11465,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703527_c.pdf",
-        "name_zh": "曦智科技－Ｐ"
+        "name_zh": "曦智科技－Ｐ",
+        "cornerstone_pct": 0.28286091,
+        "gross_margin": 0.39,
+        "float_pressure": 0.07067174,
+        "scarcity_adjusted_float": 0.00815791,
+        "quality_x_demand": 3.37855899
       },
       "actual_exit_return_pct": 3.8362445414847164,
       "actual_week1_return_pct": 4.122816593886463
@@ -10874,7 +11545,9 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703129_c.pdf",
-        "name_zh": "邁威生物－Ｂ"
+        "name_zh": "邁威生物－Ｂ",
+        "float_pressure": 0.0199874,
+        "scarcity_adjusted_float": 0.00323561
       },
       "actual_exit_return_pct": 0.005788712011577379,
       "actual_week1_return_pct": -0.01447178002894367
@@ -10894,8 +11567,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2119404496.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 10009000000.0,
+        "offer_to_market_cap_pct": 0.21174987,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2002.2,
         "one_lot_success_rate": 0.05,
@@ -10943,7 +11616,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042804738_c.pdf",
-        "name_zh": "商米科技－Ｗ"
+        "name_zh": "商米科技－Ｗ",
+        "cornerstone_pct": 0.13513702,
+        "gross_margin": 0.313,
+        "float_pressure": 0.02117499,
+        "scarcity_adjusted_float": 0.00278527,
+        "quality_x_demand": 2.37958287
       },
       "actual_exit_return_pct": 2.411102172164119,
       "actual_week1_return_pct": 2.109412711182623
@@ -10963,8 +11641,8 @@
         "board_lot_size": 50,
         "days_locked": 11,
         "offer_size_hkd": 1659104450.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5400900000.0,
+        "offer_to_market_cap_pct": 0.30719037,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 7822.1,
         "one_lot_success_rate": 0.015,
@@ -11023,7 +11701,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0504/2026050403729_c.pdf",
-        "name_zh": "天星醫療"
+        "name_zh": "天星醫療",
+        "cornerstone_pct": 0.17473282,
+        "gross_margin": 0.771,
+        "float_pressure": 0.03071904,
+        "scarcity_adjusted_float": 0.00342661,
+        "quality_x_demand": 6.91188869
       },
       "actual_exit_return_pct": 1.1827411167512691,
       "actual_week1_return_pct": 1.0406091370558377
@@ -11043,8 +11726,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 2123820000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 14078000000.0,
+        "offer_to_market_cap_pct": 0.15086092,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 398.1,
         "one_lot_success_rate": 0.05,
@@ -11102,7 +11785,12 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700014_c.pdf",
-        "name_zh": "可孚醫療"
+        "name_zh": "可孚醫療",
+        "cornerstone_pct": 0.17878163,
+        "gross_margin": 0.51707912,
+        "float_pressure": 0.01508609,
+        "scarcity_adjusted_float": 0.00251888,
+        "quality_x_demand": 3.09689648
       },
       "actual_exit_return_pct": -0.01093312992626494,
       "actual_week1_return_pct": -0.04907195525044494
@@ -11178,7 +11866,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0508/2026050801855_c.pdf",
-        "name_zh": "樂動機器人"
+        "name_zh": "樂動機器人",
+        "cornerstone_pct": 0.15762487,
+        "gross_margin": 0.257,
+        "float_pressure": 0.01952596,
+        "scarcity_adjusted_float": 0.00221609,
+        "quality_x_demand": 2.26442993
       },
       "actual_exit_return_pct": 1.276176024279211,
       "actual_week1_return_pct": 0.748103186646434
@@ -11255,7 +11948,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201407_c.pdf",
-        "name_zh": "英派藥業－Ｂ"
+        "name_zh": "英派藥業－Ｂ",
+        "cornerstone_pct": 0.16650909,
+        "gross_margin": 0.95892918,
+        "float_pressure": 0.02879651,
+        "scarcity_adjusted_float": 0.00372386,
+        "quality_x_demand": 7.41538286
       },
       "actual_exit_return_pct": 1.0825870646766167,
       "actual_week1_return_pct": 0.9303482587064673
@@ -11275,8 +11973,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 4225809000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8000000000.0,
+        "offer_to_market_cap_pct": 0.52822612,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 6910.0,
         "one_lot_success_rate": 0.001,
@@ -11332,7 +12030,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201483_c.pdf",
-        "name_zh": "劑泰科技－Ｐ"
+        "name_zh": "劑泰科技－Ｐ",
+        "cornerstone_pct": 0.27426701,
+        "gross_margin": 0.98178095,
+        "float_pressure": 0.10564522,
+        "scarcity_adjusted_float": 0.01194964,
+        "quality_x_demand": 8.67979738
       },
       "actual_exit_return_pct": 1.2666666666666666,
       "actual_week1_return_pct": 0.9104761904761904
@@ -11352,8 +12055,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 1500600000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 7471100000.0,
+        "offer_to_market_cap_pct": 0.20085396,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 14854.4,
         "one_lot_success_rate": 0.03,
@@ -11406,7 +12109,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0515/2026051502142_c.pdf",
-        "name_zh": "翼菲科技"
+        "name_zh": "翼菲科技",
+        "gross_margin": 0.31,
+        "float_pressure": 0.04017079,
+        "scarcity_adjusted_float": 0.00418179,
+        "quality_x_demand": 2.9778968
       },
       "actual_exit_return_pct": 0.7622950819672132,
       "actual_week1_return_pct": 0.05573770491803298
@@ -11426,8 +12133,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 1744020720.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4000000000.0,
+        "offer_to_market_cap_pct": 0.43600518,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 6776.3,
         "one_lot_success_rate": 0.05,
@@ -11483,7 +12190,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901258_c.pdf",
-        "name_zh": "馭勢科技"
+        "name_zh": "馭勢科技",
+        "cornerstone_pct": 0.14976886,
+        "gross_margin": 0.511,
+        "float_pressure": 0.04360052,
+        "scarcity_adjusted_float": 0.00494262,
+        "quality_x_demand": 4.50770171
       },
       "actual_exit_return_pct": -0.046434494195688125,
       "actual_week1_return_pct": 0.27611940298507465
@@ -11563,7 +12275,10 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200018_c.pdf",
-        "name_zh": "拓璞數控"
+        "name_zh": "拓璞數控",
+        "cornerstone_pct": 0.25002049,
+        "gross_margin": 0.35357401,
+        "quality_x_demand": 2.91111516
       },
       "actual_exit_return_pct": 0.799924213717317,
       "actual_week1_return_pct": 0.4126563092080333
@@ -11583,8 +12298,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 1340798400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 3917700000.0,
+        "offer_to_market_cap_pct": 0.34224121,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 9014.1,
         "one_lot_success_rate": 0.008,
@@ -11640,7 +12355,10 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0521/2026052101299_c.pdf",
-        "name_zh": "丹諾醫藥－B"
+        "name_zh": "丹諾醫藥－B",
+        "cornerstone_pct": 0.17414997,
+        "float_pressure": 0.03200203,
+        "scarcity_adjusted_float": 0.00351414
       },
       "actual_exit_return_pct": 1.7873183619550859,
       "actual_week1_return_pct": 1.689564068692206
@@ -11717,7 +12435,9 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0526/2026052602393_c.pdf",
-        "name_zh": "華曦達"
+        "name_zh": "華曦達",
+        "gross_margin": 0.195,
+        "quality_x_demand": 1.47942669
       },
       "actual_exit_return_pct": 0.8658536585365857,
       "actual_week1_return_pct": 0.9939024390243907
@@ -11797,7 +12517,11 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0526/2026052602299_c.pdf",
-        "name_zh": "深演智能"
+        "name_zh": "深演智能",
+        "gross_margin": 0.255,
+        "float_pressure": 0.02244254,
+        "scarcity_adjusted_float": 0.0026069,
+        "quality_x_demand": 2.1952687
       },
       "actual_exit_return_pct": 2.6576576576576576,
       "actual_week1_return_pct": 5.414414414414415
@@ -11817,8 +12541,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 2199999904.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8902100000.0,
+        "offer_to_market_cap_pct": 0.24713269,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3558.7,
         "one_lot_success_rate": 0.03,
@@ -11874,7 +12598,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0526/2026052601909_c.pdf",
-        "name_zh": "雲英谷科技"
+        "name_zh": "雲英谷科技",
+        "cornerstone_pct": 0.17681819,
+        "gross_margin": 0.129,
+        "float_pressure": 0.02471364,
+        "scarcity_adjusted_float": 0.00302218,
+        "quality_x_demand": 1.05488867
       },
       "actual_exit_return_pct": 0.9173474291206152,
       "actual_week1_return_pct": 0.46852474771744346
@@ -11894,8 +12623,8 @@
         "board_lot_size": 150,
         "days_locked": 9,
         "offer_size_hkd": 2760875880.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8776600000.0,
+        "offer_to_market_cap_pct": 0.31457237,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3828.4,
         "one_lot_success_rate": 0.03,
@@ -11950,7 +12679,12 @@
         ],
         "application_lot_tiers_source": "official_allotment_result",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052802544_c.pdf",
-        "name_zh": "創想三維"
+        "name_zh": "創想三維",
+        "cornerstone_pct": 0.24950053,
+        "gross_margin": 0.312,
+        "float_pressure": 0.03145743,
+        "scarcity_adjusted_float": 0.00381281,
+        "quality_x_demand": 2.57414458
       },
       "actual_exit_return_pct": 0.2127659574468086,
       "actual_week1_return_pct": 0.22659574468085086
@@ -11970,8 +12704,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1168000000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5840000000.0,
+        "offer_to_market_cap_pct": 0.2,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1421.54,
         "one_lot_success_rate": null,
@@ -12024,7 +12758,11 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0526/2026052600048_c.pdf",
-        "name_zh": "首鋼朗澤"
+        "name_zh": "首鋼朗澤",
+        "gross_margin": 0.06,
+        "float_pressure": 0.02,
+        "scarcity_adjusted_float": 0.00275475,
+        "quality_x_demand": 0.43561196
       },
       "actual_exit_return_pct": 0.44246575342465744,
       "actual_week1_return_pct": 1.3246575342465752
@@ -12044,8 +12782,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 13281407680.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 64686600000.0,
+        "offer_to_market_cap_pct": 0.2053193,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 0.0,
         "one_lot_success_rate": null,
@@ -12105,7 +12843,10 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800020_c.pdf",
-        "name_zh": "大金重工"
+        "name_zh": "大金重工",
+        "cornerstone_pct": 0.21106724,
+        "gross_margin": 0.311,
+        "float_pressure": 0.02053193
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.051204819277108515
@@ -12125,8 +12866,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 2726787978.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 7127000000.0,
+        "offer_to_market_cap_pct": 0.38259969,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 0.0,
         "one_lot_success_rate": null,
@@ -12185,7 +12926,9 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800024_c.pdf",
-        "name_zh": "天辰生物－Ｂ"
+        "name_zh": "天辰生物－Ｂ",
+        "cornerstone_pct": 0.24978106,
+        "float_pressure": 0.03825997
       },
       "actual_exit_return_pct": 0.37205912971059774,
       "actual_week1_return_pct": 0.2908598792421404
@@ -12205,8 +12948,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 1295000000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 2590000000.0,
+        "offer_to_market_cap_pct": 0.5,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 664.92,
         "one_lot_success_rate": null,
@@ -12264,7 +13007,11 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800032_c.pdf",
-        "name_zh": "龍豐集團"
+        "name_zh": "龍豐集團",
+        "gross_margin": 0.309,
+        "float_pressure": 0.05,
+        "scarcity_adjusted_float": 0.00769092,
+        "quality_x_demand": 2.00886139
       },
       "actual_exit_return_pct": -0.4575289575289575,
       "actual_week1_return_pct": -0.5308880308880308
@@ -12284,7 +13031,7 @@
         "board_lot_size": 100,
         "days_locked": 5,
         "offer_size_hkd": 0,
-        "market_cap_hkd": 0,
+        "market_cap_hkd": 3434590000.0,
         "offer_to_market_cap_pct": 0.0,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 0,
@@ -12341,7 +13088,8 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0605/2026060500024_c.pdf",
-        "name_zh": "溜溜梅"
+        "name_zh": "溜溜梅",
+        "gross_margin": 0.35581281
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0
@@ -12361,7 +13109,7 @@
         "board_lot_size": 200,
         "days_locked": 5,
         "offer_size_hkd": 0,
-        "market_cap_hkd": 0,
+        "market_cap_hkd": 6959200000.0,
         "offer_to_market_cap_pct": 0.0,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 0,
@@ -12417,7 +13165,8 @@
         ],
         "application_lot_tiers_source": "hkex_prospectus",
         "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900030_c.pdf",
-        "name_zh": "SENASIC"
+        "name_zh": "SENASIC",
+        "gross_margin": 0.28
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0
