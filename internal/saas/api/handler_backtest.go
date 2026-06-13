@@ -16,6 +16,7 @@ import (
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -247,7 +248,7 @@ func (h *BacktestHandler) loadBacktestInstance(ctx context.Context, userID uint,
 	}
 	var inst store.StrategyInstance
 	err := h.db.WithContext(ctx).
-		Preload("Template").
+		Preload("Template", func(db *gorm.DB) *gorm.DB { return db.Unscoped() }).
 		Where("id = ? AND user_id = ?", instanceID, userID).
 		First(&inst).Error
 	if err != nil {
@@ -280,6 +281,8 @@ func decodeBacktestParams(strategyID string, raw []byte) (any, error) {
 		return cyclesigdonchian.DecodeParams(raw)
 	case cyclebreak.StrategyID:
 		return cyclebreak.DecodeParams(raw)
+	case cyclepivot.StrategyID:
+		return cyclepivot.DecodeParams(raw)
 	case donchian.StrategyID:
 		return donchian.DecodeParams(raw)
 	case trendvol.StrategyID:
@@ -302,6 +305,8 @@ func defaultBacktestParams(strategyID string) (any, error) {
 		return cyclesigdonchian.DefaultParams(), nil
 	case cyclebreak.StrategyID:
 		return cyclebreak.DefaultParams(), nil
+	case cyclepivot.StrategyID:
+		return cyclepivot.DefaultParams(), nil
 	case donchian.StrategyID:
 		return donchian.DefaultParams(), nil
 	case trendvol.StrategyID:
@@ -329,6 +334,9 @@ func withBacktestSpawnPoint(params any, spawn *quant.SpawnPoint) (any, error) {
 		typed.SpawnPoint = *spawn
 		return typed, nil
 	case cyclebreak.Params:
+		typed.SpawnPoint = *spawn
+		return typed, nil
+	case cyclepivot.Params:
 		typed.SpawnPoint = *spawn
 		return typed, nil
 	case donchian.Params:
@@ -362,6 +370,9 @@ func applyBacktestInstanceSpawnPoint(params any, inst store.StrategyInstance) (a
 		spawn(&typed.SpawnPoint)
 		return typed, nil
 	case cyclebreak.Params:
+		spawn(&typed.SpawnPoint)
+		return typed, nil
+	case cyclepivot.Params:
 		spawn(&typed.SpawnPoint)
 		return typed, nil
 	case donchian.Params:
@@ -401,6 +412,12 @@ func runBacktestForStrategy(ctx context.Context, strategyID string, bars []quant
 			return backtest.Metrics{}, errors.New("invalid cyclebreak params")
 		}
 		return backtest.RunCyclebreakBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
+	case cyclepivot.StrategyID:
+		typed, ok := params.(cyclepivot.Params)
+		if !ok {
+			return backtest.Metrics{}, errors.New("invalid cyclepivot params")
+		}
+		return backtest.RunCyclePivotBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
 	case donchian.StrategyID:
 		typed, ok := params.(donchian.Params)
 		if !ok {

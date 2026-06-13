@@ -25,6 +25,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 from openpyxl import load_workbook
@@ -105,6 +106,7 @@ def build_events(
             listing_date = row["listing_date"]
             if listing_date < since or listing_date > listing_cutoff:
                 continue
+            row["sources"] = ["hkex_new_listing_report"]
             existing = rows.setdefault(row["stock_code"], row)
             existing["offer_size_hkd"] = existing.get("offer_size_hkd", 0) + row.get("offer_size_hkd", 0)
 
@@ -112,8 +114,10 @@ def build_events(
     if should_enrich_aastocks:
         listing_stats = fetch_aastocks_listed_ipos(since, as_of, aastocks_pages)
         for row in fetch_aastocks_open_ipos(as_of, listing_cutoff):
+            row["sources"] = ["aastocks_open_ipo"]
             existing = rows.setdefault(row["stock_code"], row)
-            existing.update({key: value for key, value in row.items() if value not in ("", 0, None)})
+            merge_sources(existing, row.get("sources", []))
+            existing.update({key: value for key, value in row.items() if key != "sources" and value not in ("", 0, None)})
         industry_by_code = fetch_aastocks_industries(rows.keys())
         for code, industry in industry_by_code.items():
             if industry and code in rows:
@@ -158,7 +162,7 @@ def build_events(
             "sponsor_score": sponsor_score,
             "underwriter_score": sponsor_score,
         }
-        sources = ["hkex_new_listing_report"]
+        sources = list(dict.fromkeys(row.get("sources") or ["unknown"]))
         if listed_info:
             sources.append("aastocks_listed_ipo")
         if price_labels_found:
@@ -177,6 +181,15 @@ def build_events(
 
     add_recent_ipo_features(events)
     return events
+
+
+def merge_sources(row: dict[str, Any], sources: list[str]) -> None:
+    merged = list(row.get("sources") or [])
+    for source in sources:
+        if source and source not in merged:
+            merged.append(source)
+    if merged:
+        row["sources"] = merged
 
 
 def parse_hkex_new_listing_report(url: str) -> list[dict[str, Any]]:
@@ -290,6 +303,15 @@ def fetch_aastocks_open_ipos(as_of: dt.date, listing_cutoff: dt.date) -> list[di
     if table is None:
         return []
 
+    fee_factors: list[float] = []
+    for _, record in table.iterrows():
+        offer_price_hkd = numeric(record.get("Offer Price4", 0))
+        lot_size = numeric(record.get("Lot Size", 0))
+        entry_fee = numeric(record.get("Entry Fee", 0))
+        if offer_price_hkd > 0 and lot_size > 0 and entry_fee > 0:
+            fee_factors.append(entry_fee / (offer_price_hkd * lot_size))
+    fee_factor = median(fee_factors) if fee_factors else 0.0
+
     rows: list[dict[str, Any]] = []
     for _, record in table.iterrows():
         raw_name = clean_text(record.get("Name/Code", ""))
@@ -300,6 +322,9 @@ def fetch_aastocks_open_ipos(as_of: dt.date, listing_cutoff: dt.date) -> list[di
             continue
         if listing_date < as_of or listing_date > listing_cutoff:
             continue
+        offer_price_hkd = open_ipo_offer_price(record, fee_factor)
+        if offer_price_hkd <= 0:
+            continue
         rows.append({
             "stock_code": code,
             "name": clean_open_ipo_name(raw_name, code),
@@ -308,10 +333,22 @@ def fetch_aastocks_open_ipos(as_of: dt.date, listing_cutoff: dt.date) -> list[di
             "listing_date": listing_date,
             "sponsors": "",
             "offer_size_hkd": 0,
-            "offer_price_hkd": numeric(record.get("Offer Price4", 0)),
+            "offer_price_hkd": offer_price_hkd,
             "board_lot_size": int(numeric(record.get("Lot Size", 0)) or 1),
         })
     return rows
+
+
+def open_ipo_offer_price(record: Any, fee_factor: float) -> float:
+    offer_price_hkd = numeric(record.get("Offer Price4", 0))
+    if offer_price_hkd > 0:
+        return offer_price_hkd
+
+    lot_size = numeric(record.get("Lot Size", 0))
+    entry_fee = numeric(record.get("Entry Fee", 0))
+    if fee_factor <= 0 or lot_size <= 0 or entry_fee <= 0:
+        return 0.0
+    return round(entry_fee / lot_size / fee_factor, 3)
 
 
 def clean_open_ipo_name(value: str, code: str) -> str:

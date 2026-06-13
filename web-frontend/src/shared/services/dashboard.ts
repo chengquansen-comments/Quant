@@ -8,6 +8,8 @@ export type Template = {
   is_spot: boolean
   manifest?: StrategyManifest
   deleted_at?: string | null
+  instance_count?: number
+  trashed_instance_count?: number
 }
 
 export type StrategyManifest = {

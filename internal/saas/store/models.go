@@ -56,6 +56,13 @@ type StrategyTemplate struct {
 	Instances  []StrategyInstance `gorm:"foreignKey:TemplateID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;"`
 }
 
+type StrategyTemplateTombstone struct {
+	BaseModel
+	StrategyID string `gorm:"size:128;not null;uniqueIndex:ux_strategy_template_tombstone_strategy_version"`
+	Version    string `gorm:"size:64;not null;uniqueIndex:ux_strategy_template_tombstone_strategy_version"`
+	Reason     string `gorm:"size:255;not null;default:'permanent_delete'"`
+}
+
 type StrategyInstance struct {
 	BaseModel
 	UserID            uint             `gorm:"not null;index"`
@@ -342,6 +349,7 @@ func allModels() []any {
 	return []any{
 		&User{},
 		&StrategyTemplate{},
+		&StrategyTemplateTombstone{},
 		&GeneRecord{},
 		&StrategyInstance{},
 		&PortfolioState{},

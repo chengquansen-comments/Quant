@@ -42,7 +42,7 @@ func (h *InstanceHandler) List(c *gin.Context) {
 
 	var rows []store.StrategyInstance
 	if err := h.db.WithContext(c.Request.Context()).
-		Preload("Template").
+		Preload("Template", func(db *gorm.DB) *gorm.DB { return db.Unscoped() }).
 		Preload("BacktestSummary").
 		Where("user_id = ?", userID).
 		Order("id ASC").
@@ -273,7 +273,7 @@ func (h *InstanceHandler) GetTrades(c *gin.Context) {
 func (h *InstanceHandler) requireOwnedInstance(c *gin.Context) (*store.StrategyInstance, error) {
 	var inst store.StrategyInstance
 	err := h.db.WithContext(c.Request.Context()).
-		Preload("Template").
+		Preload("Template", func(db *gorm.DB) *gorm.DB { return db.Unscoped() }).
 		Where("id = ? AND user_id = ?", c.Param("id"), currentUserID(c)).
 		First(&inst).Error
 	if err != nil {

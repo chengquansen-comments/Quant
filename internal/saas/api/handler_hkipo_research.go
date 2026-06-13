@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -30,6 +31,7 @@ type HKIPOResearchHandler struct {
 const (
 	hkipoRetiredModelCutoffID         uint  = 16
 	hkipoResearchDefaultListingFromMS int64 = 1743465600000 // 2025-04-01 UTC
+	hkipoLiveComparisonBatchWindowMS  int64 = int64(24 * time.Hour / time.Millisecond)
 
 	hkipoModelTypeAllocation   = "allocation"
 	hkipoModelTypeSubscription = "subscription"
@@ -1652,12 +1654,19 @@ func (h *HKIPOResearchHandler) loadResultRowsWithRangeContext(ctx context.Contex
 
 func (h *HKIPOResearchHandler) loadLiveComparisonRows(c *gin.Context, limit int) ([]store.HKIPOEvent, error) {
 	var decisionMS []int64
+	decisionLimit := limit * 8
+	if decisionLimit < limit {
+		decisionLimit = limit
+	}
+	if decisionLimit > 100 {
+		decisionLimit = 100
+	}
 	if err := h.db.WithContext(c.Request.Context()).
 		Model(&store.HKIPOEvent{}).
 		Where("decision_ms > 0").
 		Group("decision_ms").
 		Order("decision_ms DESC").
-		Limit(limit).
+		Limit(decisionLimit).
 		Pluck("decision_ms", &decisionMS).Error; err != nil {
 		return nil, fmt.Errorf("load hk ipo live comparison batches: %w", err)
 	}
@@ -1673,7 +1682,15 @@ func (h *HKIPOResearchHandler) loadLiveComparisonRows(c *gin.Context, limit int)
 		Find(&rows).Error; err != nil {
 		return nil, fmt.Errorf("load hk ipo live comparison rows: %w", err)
 	}
-	return rows, nil
+	rowBatches := groupLiveComparisonRows(rows)
+	if len(rowBatches) <= limit {
+		return rows, nil
+	}
+	limited := make([]store.HKIPOEvent, 0)
+	for _, batch := range rowBatches[:limit] {
+		limited = append(limited, batch...)
+	}
+	return limited, nil
 }
 
 func (h *HKIPOResearchHandler) loadUnlistedPublicMultipleInputs(ctx context.Context, rows []store.HKIPOEvent) (map[string]store.HKIPOUnlistedSubscription, error) {
@@ -1766,23 +1783,18 @@ func loadAllocationLadderResultsFromFile(path string) ([]hkipo.AllocationLadderR
 
 func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEvent, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, calibrationSamples []hkipo.AllocationCalibrationSample, sponsorSamples []hkipo.CalibrationSample, subscriptionSamples []hkipo.CalibrationSample, publicMultipleOverrides map[string]float64, persistedPublicMultiples map[string]store.HKIPOUnlistedSubscription, aTailHistory []hkipo.ATailAdvantageObservation, includeModelPlans bool) []hkipoLiveComparisonBatchView {
 	displayParams := bundle.Params
-	rowsByDecision := make(map[int64][]store.HKIPOEvent)
-	decisionOrder := make([]int64, 0)
-	for _, row := range rows {
-		if _, ok := rowsByDecision[row.DecisionMS]; !ok {
-			decisionOrder = append(decisionOrder, row.DecisionMS)
-		}
-		rowsByDecision[row.DecisionMS] = append(rowsByDecision[row.DecisionMS], row)
-	}
-
-	batches := make([]hkipoLiveComparisonBatchView, 0, len(decisionOrder))
-	for _, decisionMS := range decisionOrder {
-		batchRows := rowsByDecision[decisionMS]
+	rowBatches := groupLiveComparisonRows(rows)
+	batches := make([]hkipoLiveComparisonBatchView, 0, len(rowBatches))
+	for _, batchRows := range rowBatches {
 		candidates := make([]hkipo.CandidateSnapshot, 0, len(batchRows))
 		candidateViews := make([]hkipoLiveCandidateView, 0, len(batchRows))
+		var decisionMS int64
 		var listingFromMS int64
 		var listingToMS int64
 		for _, row := range batchRows {
+			if row.DecisionMS > decisionMS {
+				decisionMS = row.DecisionMS
+			}
 			candidate := decisionTimeCandidate(row)
 			candidate.AllocationCalibrationSamples = calibrationSamples
 			candidates = append(candidates, candidate)
@@ -1813,7 +1825,7 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 			candidateViews = append(candidateViews, rowToLiveCandidateView(row, candidates[i], modelForecasts[i], persistedPublicMultiples[normalizeStockCode(row.StockCode)]))
 		}
 		batches = append(batches, hkipoLiveComparisonBatchView{
-			ID:            fmt.Sprintf("%d", decisionMS),
+			ID:            liveComparisonBatchID(decisionMS, listingFromMS, listingToMS),
 			DecisionMS:    decisionMS,
 			ListingFromMS: listingFromMS,
 			ListingToMS:   listingToMS,
@@ -1822,6 +1834,63 @@ func (h *HKIPOResearchHandler) buildLiveComparisonBatches(rows []store.HKIPOEven
 		})
 	}
 	return batches
+}
+
+func groupLiveComparisonRows(rows []store.HKIPOEvent) [][]store.HKIPOEvent {
+	if len(rows) == 0 {
+		return nil
+	}
+	sortedRows := append([]store.HKIPOEvent(nil), rows...)
+	sort.SliceStable(sortedRows, func(i, j int) bool {
+		leftKey := liveComparisonBatchSortMS(sortedRows[i])
+		rightKey := liveComparisonBatchSortMS(sortedRows[j])
+		if leftKey != rightKey {
+			return leftKey < rightKey
+		}
+		if sortedRows[i].ListingMS != sortedRows[j].ListingMS {
+			return sortedRows[i].ListingMS < sortedRows[j].ListingMS
+		}
+		if sortedRows[i].DecisionMS != sortedRows[j].DecisionMS {
+			return sortedRows[i].DecisionMS < sortedRows[j].DecisionMS
+		}
+		return normalizeStockCode(sortedRows[i].StockCode) < normalizeStockCode(sortedRows[j].StockCode)
+	})
+
+	ascendingBatches := make([][]store.HKIPOEvent, 0)
+	var current []store.HKIPOEvent
+	var previousKey int64
+	for _, row := range sortedRows {
+		key := liveComparisonBatchSortMS(row)
+		if len(current) > 0 && key-previousKey > hkipoLiveComparisonBatchWindowMS {
+			ascendingBatches = append(ascendingBatches, current)
+			current = nil
+		}
+		current = append(current, row)
+		previousKey = key
+	}
+	if len(current) > 0 {
+		ascendingBatches = append(ascendingBatches, current)
+	}
+
+	out := make([][]store.HKIPOEvent, 0, len(ascendingBatches))
+	for i := len(ascendingBatches) - 1; i >= 0; i-- {
+		out = append(out, ascendingBatches[i])
+	}
+	return out
+}
+
+func liveComparisonBatchSortMS(row store.HKIPOEvent) int64 {
+	if row.ListingMS > 0 {
+		return row.ListingMS
+	}
+	return row.DecisionMS
+}
+
+func liveComparisonBatchID(decisionMS, listingFromMS, listingToMS int64) string {
+	if listingFromMS > 0 && listingToMS > 0 {
+		return fmt.Sprintf("%d-%d-%d", listingFromMS, listingToMS, decisionMS)
+	}
+	return fmt.Sprintf("%d", decisionMS)
 }
 
 func (h *HKIPOResearchHandler) buildLiveComparisonPlans(candidates []hkipo.CandidateSnapshot, genes []store.GeneRecord, bundle hkipoModelBundle, startingCashHKD, financingLeverage float64, aTailHistory []hkipo.ATailAdvantageObservation, includeModelPlans bool) []hkipoLiveComparisonPlanView {

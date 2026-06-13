@@ -650,6 +650,13 @@ func TestHKIPOResearchHandlerLiveComparison(t *testing.T) {
 			Candidate:  candidate,
 		})
 	}
+	adjacentListingCandidate := attractiveResearchCandidate("09998")
+	adjacentListingCandidate.ApplicationLotTiers = []int{1, 5, 10, 20, 50, 100}
+	liveEvents = append(liveEvents, hkipoEventPayload{
+		DecisionMS: testMS(2030, time.May, 21),
+		ListingMS:  testMS(2030, time.June, 2),
+		Candidate:  adjacentListingCandidate,
+	})
 	secondBatchCandidate := attractiveResearchCandidate("03388")
 	secondBatchCandidate.ApplicationLotTiers = []int{1, 5, 10, 20, 50, 100}
 	liveEvents = append(liveEvents, hkipoEventPayload{
@@ -686,17 +693,20 @@ func TestHKIPOResearchHandlerLiveComparison(t *testing.T) {
 	if err := json.Unmarshal(comparisonResp.Body.Bytes(), &comparison); err != nil {
 		t.Fatalf("decode live comparison response: %v", err)
 	}
-	if len(comparison.Candidates) != 6 {
-		t.Fatalf("expected 6 live candidates, got %+v", comparison.Candidates)
+	if len(comparison.Candidates) != 7 {
+		t.Fatalf("expected 7 live candidates, got %+v", comparison.Candidates)
 	}
 	if len(comparison.Batches) != 3 {
 		t.Fatalf("expected 3 live batches, got %+v", comparison.Batches)
 	}
-	if comparison.Batches[0].DecisionMS != testMS(2030, time.May, 28) || comparison.Batches[1].DecisionMS != testMS(2030, time.May, 20) || comparison.Batches[2].DecisionMS != testMS(2030, time.May, 15) {
+	if comparison.Batches[0].DecisionMS != testMS(2030, time.May, 28) || comparison.Batches[1].DecisionMS != testMS(2030, time.May, 21) || comparison.Batches[2].DecisionMS != testMS(2030, time.May, 15) {
 		t.Fatalf("expected newest live batches first, got %+v", comparison.Batches)
 	}
-	if len(comparison.Batches[0].Candidates) != 2 || len(comparison.Batches[1].Candidates) != 3 || len(comparison.Batches[2].Candidates) != 1 {
-		t.Fatalf("expected 2+3+1 live batch split, got %+v", comparison.Batches)
+	if len(comparison.Batches[0].Candidates) != 2 || len(comparison.Batches[1].Candidates) != 4 || len(comparison.Batches[2].Candidates) != 1 {
+		t.Fatalf("expected 2+4+1 live batch split, got %+v", comparison.Batches)
+	}
+	if comparison.Batches[1].ListingFromMS != testMS(2030, time.June, 1) || comparison.Batches[1].ListingToMS != testMS(2030, time.June, 2) {
+		t.Fatalf("expected adjacent listing dates to share one funding batch, got %+v", comparison.Batches[1])
 	}
 	if comparison.Batches[2].Candidates[0].StockCode != "05555" {
 		t.Fatalf("expected completed historical batch to stay available, got %+v", comparison.Batches[2])

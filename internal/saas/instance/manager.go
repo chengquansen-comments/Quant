@@ -14,6 +14,7 @@ import (
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -342,30 +343,7 @@ func (m *Manager) PermanentDelete(ctx context.Context, instanceID uint) error {
 		if !inst.DeletedAt.Valid {
 			return errors.New("instance must be moved to trash before permanent deletion")
 		}
-		if err := tx.Unscoped().Delete(&store.PortfolioState{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Unscoped().Delete(&store.RuntimeState{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Unscoped().Delete(&store.SpotLot{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Unscoped().Delete(&store.SpotExecution{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Unscoped().Delete(&store.TradeRecord{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Unscoped().Delete(&store.InstanceBacktestSummary{}, "instance_id = ?", instanceID).Error; err != nil {
-			return err
-		}
-		if err := tx.Model(&store.AuditLog{}).
-			Where("instance_id = ?", instanceID).
-			Update("instance_id", nil).Error; err != nil {
-			return err
-		}
-		return tx.Unscoped().Delete(&store.StrategyInstance{}, instanceID).Error
+		return purgeInstanceRows(tx, instanceID)
 	}); err != nil {
 		return fmt.Errorf("permanent delete instance: %w", err)
 	}
@@ -385,11 +363,12 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 
 	var inst store.StrategyInstance
 	if err := m.db.WithContext(ctx).
-		Preload("Template").
+		Preload("Template", func(db *gorm.DB) *gorm.DB { return db.Unscoped() }).
 		First(&inst, instanceID).Error; err != nil {
 		return fmt.Errorf("load instance: %w", err)
 	}
 	if inst.Status != store.InstanceStatusRunning {
+		m.active.Delete(instanceID)
 		return nil
 	}
 	if !isSupportedSpotStrategy(inst.Template.StrategyID) {
@@ -683,7 +662,7 @@ func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (an
 
 func isSupportedSpotStrategy(strategyID string) bool {
 	switch strategyID {
-	case sigbalance.StrategyID, cyclesig.StrategyID, cyclesigdonchian.StrategyID, cyclebreak.StrategyID, trendvol.StrategyID, donchian.StrategyID:
+	case sigbalance.StrategyID, cyclesig.StrategyID, cyclesigdonchian.StrategyID, cyclebreak.StrategyID, cyclepivot.StrategyID, trendvol.StrategyID, donchian.StrategyID:
 		return true
 	default:
 		return researchspot.IsStrategyID(strategyID)
@@ -698,6 +677,8 @@ func defaultStrategyParams(strategyID string) any {
 		return cyclesigdonchian.DefaultParams()
 	case cyclebreak.StrategyID:
 		return cyclebreak.DefaultParams()
+	case cyclepivot.StrategyID:
+		return cyclepivot.DefaultParams()
 	case donchian.StrategyID:
 		return donchian.DefaultParams()
 	case trendvol.StrategyID:
@@ -720,6 +701,8 @@ func decodeStrategyParams(strategyID string, raw []byte) (any, error) {
 		return cyclesigdonchian.DecodeParams(raw)
 	case cyclebreak.StrategyID:
 		return cyclebreak.DecodeParams(raw)
+	case cyclepivot.StrategyID:
+		return cyclepivot.DecodeParams(raw)
 	case donchian.StrategyID:
 		return donchian.DecodeParams(raw)
 	case trendvol.StrategyID:
@@ -753,6 +736,9 @@ func applyInstanceSpawnPointToParams(params any, inst store.StrategyInstance) (a
 		apply(&typed.SpawnPoint)
 		return typed, nil
 	case cyclebreak.Params:
+		apply(&typed.SpawnPoint)
+		return typed, nil
+	case cyclepivot.Params:
 		apply(&typed.SpawnPoint)
 		return typed, nil
 	case donchian.Params:
@@ -792,6 +778,12 @@ func runSpotStrategyStep(strategyID string, input quant.StrategyInput, params an
 			return quant.StrategyOutput{}, ErrUnsupportedStrategy
 		}
 		return cyclebreak.Step(input, typed), nil
+	case cyclepivot.StrategyID:
+		typed, ok := params.(cyclepivot.Params)
+		if !ok {
+			return quant.StrategyOutput{}, ErrUnsupportedStrategy
+		}
+		return cyclepivot.Step(input, typed), nil
 	case donchian.StrategyID:
 		typed, ok := params.(donchian.Params)
 		if !ok {
@@ -1030,4 +1022,31 @@ func minFloat(a, b float64) float64 {
 		return a
 	}
 	return b
+}
+
+func purgeInstanceRows(tx *gorm.DB, instanceID uint) error {
+	if err := tx.Unscoped().Delete(&store.PortfolioState{}, "instance_id = ?", instanceID).Error; err != nil {
+		return err
+	}
+	if err := tx.Unscoped().Delete(&store.RuntimeState{}, "instance_id = ?", instanceID).Error; err != nil {
+		return err
+	}
+	if err := tx.Unscoped().Delete(&store.SpotLot{}, "instance_id = ?", instanceID).Error; err != nil {
+		return err
+	}
+	if err := tx.Unscoped().Delete(&store.SpotExecution{}, "instance_id = ?", instanceID).Error; err != nil {
+		return err
+	}
+	if err := tx.Unscoped().Delete(&store.TradeRecord{}, "instance_id = ?", instanceID).Error; err != nil {
+		return err
+	}
+	if err := tx.Unscoped().Delete(&store.InstanceBacktestSummary{}, "instance_id = ?", instanceID).Error; err != nil {
+		return err
+	}
+	if err := tx.Model(&store.AuditLog{}).
+		Where("instance_id = ?", instanceID).
+		Update("instance_id", nil).Error; err != nil {
+		return err
+	}
+	return tx.Unscoped().Delete(&store.StrategyInstance{}, instanceID).Error
 }

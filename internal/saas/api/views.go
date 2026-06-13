@@ -8,15 +8,17 @@ import (
 )
 
 type templateView struct {
-	ID         uint            `json:"id"`
-	StrategyID string          `json:"strategy_id"`
-	Name       string          `json:"name"`
-	Version    string          `json:"version"`
-	IsSpot     bool            `json:"is_spot"`
-	Manifest   json.RawMessage `json:"manifest"`
-	CreatedAt  time.Time       `json:"created_at"`
-	UpdatedAt  time.Time       `json:"updated_at"`
-	DeletedAt  *time.Time      `json:"deleted_at,omitempty"`
+	ID                   uint            `json:"id"`
+	StrategyID           string          `json:"strategy_id"`
+	Name                 string          `json:"name"`
+	Version              string          `json:"version"`
+	IsSpot               bool            `json:"is_spot"`
+	Manifest             json.RawMessage `json:"manifest"`
+	CreatedAt            time.Time       `json:"created_at"`
+	UpdatedAt            time.Time       `json:"updated_at"`
+	DeletedAt            *time.Time      `json:"deleted_at,omitempty"`
+	InstanceCount        int64           `json:"instance_count,omitempty"`
+	TrashedInstanceCount int64           `json:"trashed_instance_count,omitempty"`
 }
 
 type instanceView struct {

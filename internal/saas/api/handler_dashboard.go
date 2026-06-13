@@ -9,6 +9,7 @@ import (
 	"quantsaas/internal/saas/store"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 type AgentStatusProvider interface {
@@ -42,7 +43,7 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 
 	var instances []store.StrategyInstance
 	if err := h.db.WithContext(c.Request.Context()).
-		Preload("Template").
+		Preload("Template", func(db *gorm.DB) *gorm.DB { return db.Unscoped() }).
 		Preload("BacktestSummary").
 		Where("user_id = ?", userID).
 		Order("id ASC").

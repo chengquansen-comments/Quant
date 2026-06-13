@@ -49,6 +49,16 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     pairs: ['BTCUSDT'],
     supportsEvolution: true,
   },
+  'cyclepivot-btc-spot': {
+    strategyID: 'cyclepivot-btc-spot',
+    title: '\u56db\u5e74\u9876\u5e95\u8f6e\u52a8',
+    description:
+      'Four-year cycle pivot template focused on bottom retries, top escape retries, core holding, and FloatBTC overlays.',
+    color: '#facc15',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
   'trendvol-btc-spot': {
     strategyID: 'trendvol-btc-spot',
     title: '\u8d8b\u52bf\u6ce2\u52a8\u7b56\u7565',

@@ -15,6 +15,7 @@ import (
 	"quantsaas/internal/saas/ga"
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -445,6 +446,8 @@ func defaultSpawnPoint(strategyID string) quant.SpawnPoint {
 	switch strategyID {
 	case cyclebreak.StrategyID:
 		return cyclebreak.DefaultSpawnPoint
+	case cyclepivot.StrategyID:
+		return cyclepivot.DefaultSpawnPoint
 	case cyclesig.StrategyID, cyclesigdonchian.StrategyID:
 		return cyclesig.DefaultSpawnPoint
 	case donchian.StrategyID:
@@ -463,6 +466,9 @@ func decodeSpawnPoint(strategyID string, raw []byte) (quant.SpawnPoint, error) {
 	switch strategyID {
 	case cyclebreak.StrategyID:
 		params, err := cyclebreak.DecodeParams(raw)
+		return params.SpawnPoint, err
+	case cyclepivot.StrategyID:
+		params, err := cyclepivot.DecodeParams(raw)
 		return params.SpawnPoint, err
 	case cyclesig.StrategyID:
 		params, err := cyclesig.DecodeParams(raw)

@@ -43,6 +43,11 @@ HKEX_LINK_RE = re.compile(r'href=["\']([^"\']+\.pdf[^"\']*)["\']', re.IGNORECASE
 APPLICATION_PAIR_RE = re.compile(
     r"(?<![\d.])(\d{1,3}(?:,\d{3})*|\d+)\s*(?:\(\d+\))?\s+(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})"
 )
+HKEX_PROSPECTUS_URL_OVERRIDES = {
+    "01392": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100016_c.pdf",
+    "06067": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf",
+    "06132": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200084_c.pdf",
+}
 
 SOURCE_HKEX_PROSPECTUS = "hkex_prospectus"
 SOURCE_DUETOPIA = "duetopia"
@@ -107,6 +112,8 @@ def main() -> int:
             inferred_board_lot = 0
             if not args.skip_hkex:
                 prospectus_url = (hkex_docs.get(code) or {}).get("prospectus_url", "")
+                if not prospectus_url:
+                    prospectus_url = HKEX_PROSPECTUS_URL_OVERRIDES.get(code, "")
                 if prospectus_url:
                     inferred_board_lot, tiers = fetch_hkex_prospectus_ladder(
                         prospectus_url,
@@ -136,7 +143,7 @@ def main() -> int:
             candidate["application_lot_tiers"] = tiers
             candidate["application_lot_tiers_source"] = source
             if source == SOURCE_HKEX_PROSPECTUS:
-                prospectus_url = (hkex_docs.get(code) or {}).get("prospectus_url", "")
+                prospectus_url = (hkex_docs.get(code) or {}).get("prospectus_url", "") or HKEX_PROSPECTUS_URL_OVERRIDES.get(code, "")
                 if prospectus_url:
                     candidate["application_lot_tiers_source_url"] = prospectus_url
             source_counts[source] = source_counts.get(source, 0) + 1

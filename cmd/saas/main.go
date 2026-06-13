@@ -19,6 +19,7 @@ import (
 	saastemplates "quantsaas/internal/saas/templates"
 	saasws "quantsaas/internal/saas/ws"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -70,6 +71,7 @@ func main() {
 	epochService.RegisterEngine(cyclesig.StrategyID, ga.NewEvolutionEngine(db, ga.NewCycleSigEvolvable()))
 	epochService.RegisterEngine(cyclesigdonchian.StrategyID, ga.NewEvolutionEngine(db, ga.NewCycleSigDonchianEvolvable()))
 	epochService.RegisterEngine(cyclebreak.StrategyID, ga.NewEvolutionEngine(db, ga.NewCyclebreakEvolvable()))
+	epochService.RegisterEngine(cyclepivot.StrategyID, ga.NewEvolutionEngine(db, ga.NewCyclePivotEvolvable()))
 	epochService.RegisterEngine(donchian.StrategyID, ga.NewEvolutionEngine(db, ga.NewDonchianEvolvable()))
 	epochService.RegisterEngine(trendvol.StrategyID, ga.NewEvolutionEngine(db, ga.NewTrendvolEvolvable()))
 	for _, manifest := range researchspot.Manifests {

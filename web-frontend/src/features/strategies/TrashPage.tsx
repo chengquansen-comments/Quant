@@ -57,6 +57,12 @@ export function TrashPage() {
 
   const instances = trashQuery.data?.instances ?? []
   const templates = trashQuery.data?.templates ?? []
+  const mutationError = [
+    restoreInstanceMutation.error,
+    restoreTemplateMutation.error,
+    purgeInstanceMutation.error,
+    purgeTemplateMutation.error,
+  ].find((error): error is Error => error instanceof Error)
 
   return (
     <div className="space-y-6">
@@ -64,6 +70,9 @@ export function TrashPage() {
         <h1 className="text-2xl font-semibold text-slate-100">回收站</h1>
         <p className="mt-2 text-sm text-slate-500">恢复误删的策略模板和实例，或彻底清理不再需要的记录。</p>
       </div>
+      {mutationError ? (
+        <div className="rounded-lg border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{mutationError.message}</div>
+      ) : null}
       <TrashSection title="策略实例" empty="暂无已删除实例">
         {instances.map((instance) => (
           <InstanceTrashRow
@@ -172,6 +181,11 @@ function TemplateTrashRow({
       onPurge={() => onPurge(template.id)}
       onRestore={() => onRestore(template.id)}
       pending={pending}
+      warning={
+        (template.instance_count ?? 0) > 0
+          ? `仍有 ${template.instance_count} 个实例引用该模板，彻底删除后这些实例会失效。`
+          : undefined
+      }
     />
   )
 }
@@ -186,6 +200,7 @@ function TrashRow({
   onPurge,
   onRestore,
   pending,
+  warning,
 }: {
   confirmKey: NonNullable<ConfirmTarget>
   confirmTarget: ConfirmTarget
@@ -196,6 +211,7 @@ function TrashRow({
   onPurge: () => void
   onRestore: () => void
   pending: boolean
+  warning?: string
 }) {
   const confirming = confirmTarget === confirmKey
   return (
@@ -216,14 +232,17 @@ function TrashRow({
           恢复
         </button>
         {confirming ? (
-          <button
-            className="rounded-full border border-rose-500/20 px-3 py-2 text-sm text-rose-300 disabled:opacity-60"
-            disabled={pending}
-            onClick={onPurge}
-            type="button"
-          >
-            彻底删除
-          </button>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {warning ? <span className="max-w-[260px] text-xs leading-5 text-amber-300">{warning}</span> : null}
+            <button
+              className="rounded-full border border-rose-500/20 px-3 py-2 text-sm text-rose-300 disabled:opacity-60"
+              disabled={pending}
+              onClick={onPurge}
+              type="button"
+            >
+              {warning ? '仍要彻底删除' : '彻底删除'}
+            </button>
+          </div>
         ) : (
           <button
             className="rounded-full border border-white/8 p-2 text-slate-400 hover:text-rose-300"

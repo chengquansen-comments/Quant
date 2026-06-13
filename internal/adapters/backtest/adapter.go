@@ -6,6 +6,7 @@ import (
 
 	"quantsaas/internal/quant"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -216,6 +217,32 @@ func RunCyclebreakWindowBacktest(
 ) (Metrics, error) {
 	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
 		return cyclebreak.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclePivotBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclepivot.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivot.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclePivotWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclepivot.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivot.Step(input, params)
 	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
 }
 

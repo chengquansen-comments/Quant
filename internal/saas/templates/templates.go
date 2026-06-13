@@ -8,6 +8,7 @@ import (
 
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -26,6 +27,7 @@ func BuiltinManifests() []strategy.Manifest {
 		cyclesig.Manifest,
 		cyclesigdonchian.Manifest,
 		cyclebreak.Manifest,
+		cyclepivot.Manifest,
 		donchian.Manifest,
 		trendvol.Manifest,
 		hkipo.Manifest,
@@ -58,6 +60,15 @@ func ensureOne(ctx context.Context, db *store.DB, manifest strategy.Manifest) er
 	}
 
 	tx := db.WithContext(ctx)
+
+	var tombstone store.StrategyTemplateTombstone
+	tombstoneResult := tx.Where("strategy_id = ? AND version = ?", template.StrategyID, template.Version).First(&tombstone)
+	if tombstoneResult.Error == nil {
+		return nil
+	}
+	if !errors.Is(tombstoneResult.Error, gorm.ErrRecordNotFound) {
+		return tombstoneResult.Error
+	}
 
 	var existing store.StrategyTemplate
 	result := tx.Unscoped().Where("strategy_id = ? AND version = ?", template.StrategyID, template.Version).First(&existing)

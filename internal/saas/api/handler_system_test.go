@@ -84,11 +84,16 @@ func newSystemStatusTestDB(t *testing.T) *store.DB {
 	if err := gormDB.AutoMigrate(
 		&store.User{},
 		&store.StrategyTemplate{},
+		&store.StrategyTemplateTombstone{},
 		&store.GeneRecord{},
 		&store.StrategyInstance{},
 		&store.PortfolioState{},
 		&store.InstanceBacktestSummary{},
+		&store.RuntimeState{},
+		&store.SpotLot{},
+		&store.SpotExecution{},
 		&store.TradeRecord{},
+		&store.AuditLog{},
 		&store.AccountBalance{},
 		&store.KLine{},
 	); err != nil {

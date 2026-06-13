@@ -570,11 +570,17 @@ function formatParamSummary(paramPack: unknown) {
 
   const keys = [
     'reversal_n',
+    'bottom_lookback_n',
+    'top_exit_n',
     'entry_n',
     'exit_n',
     'hard_exit_n',
     'vol_n',
     'cooldown_bars',
+    'hold_weight',
+    'bottom_probe_weight',
+    'top_escape_weight',
+    'float_overlay_weight',
     'runner_profit_pct',
     'runner_trailing_stop_pct',
     'min_runner_weight',
@@ -606,7 +612,7 @@ function extractParamConfig(paramPack: unknown): Record<string, unknown> | null 
     }
   }
 
-  const configKeys = ['cyclebreak_btc_spot_config', 'donchian_btc_spot_config', 'trendvol_btc_spot_config', 'sigbalance_btc_spot_config', 'chromosome']
+  const configKeys = ['cyclepivot_btc_spot_config', 'cyclebreak_btc_spot_config', 'donchian_btc_spot_config', 'trendvol_btc_spot_config', 'sigbalance_btc_spot_config', 'chromosome']
   for (const key of configKeys) {
     if (isRecord(paramPack[key])) {
       return paramPack[key]
@@ -632,10 +638,16 @@ function formatParamValue(value: unknown) {
 function paramLabel(key: string) {
   const labels: Record<string, string> = {
     entry_n: 'entry',
+    bottom_lookback_n: 'bottom',
+    top_exit_n: 'topExit',
     exit_n: 'exit',
     hard_exit_n: 'hardExit',
     vol_n: 'vol',
     cooldown_bars: 'cooldown',
+    hold_weight: 'hold',
+    bottom_probe_weight: 'probe',
+    top_escape_weight: 'escape',
+    float_overlay_weight: 'float',
     runner_profit_pct: 'runner+',
     runner_trailing_stop_pct: 'runnerStop',
     min_runner_weight: 'runnerMin',
