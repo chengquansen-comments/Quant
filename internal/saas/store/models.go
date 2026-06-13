@@ -194,15 +194,16 @@ type AuditLog struct {
 
 type GeneRecord struct {
 	BaseModel
-	StrategyID   string  `gorm:"size:128;not null;index"`
-	ModelType    string  `gorm:"size:32;not null;default:'';index"`
-	SourceModels string  `gorm:"size:128;not null;default:''"`
-	Role         string  `gorm:"size:32;not null;index"`
-	ParamPack    []byte  `gorm:"type:jsonb;not null;default:'{}'"`
-	ScoreTotal   float64 `gorm:"not null;default:0"`
-	MaxDrawdown  float64 `gorm:"not null;default:0"`
-	WindowScores []byte  `gorm:"type:jsonb;not null;default:'{}'"`
-	ActivatedAt  *time.Time
+	StrategyID    string  `gorm:"size:128;not null;index"`
+	ModelType     string  `gorm:"size:32;not null;default:'';index"`
+	SourceModels  string  `gorm:"size:128;not null;default:''"`
+	Role          string  `gorm:"size:32;not null;index"`
+	ParamPack     []byte  `gorm:"type:jsonb;not null;default:'{}'"`
+	ScoreTotal    float64 `gorm:"not null;default:0"`
+	MaxDrawdown   float64 `gorm:"not null;default:0"`
+	WindowScores  []byte  `gorm:"type:jsonb;not null;default:'{}'"`
+	OverfitReport []byte  `gorm:"type:jsonb;not null;default:'{}'"`
+	ActivatedAt   *time.Time
 }
 
 type EvolutionTask struct {

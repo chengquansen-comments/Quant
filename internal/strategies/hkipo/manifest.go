@@ -14,4 +14,8 @@ var Manifest = strategy.Manifest{
 	Version:     Version,
 	IsSpot:      false,
 	Description: "Pure expected-value scoring for Hong Kong IPO subscription decisions.",
+	Title:       "\u6e2f\u80a1\u6253\u65b0\u6a21\u578b",
+	Color:       "#f59e0b",
+	Exchange:    "HKEX IPO",
+	Pairs:       []string{"HKD IPO"},
 }

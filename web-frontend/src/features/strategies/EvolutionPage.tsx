@@ -4,6 +4,7 @@ import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/rea
 
 import { Card } from '../../shared/ui/Card'
 import { formatPercent } from '../../shared/lib/format'
+import { loadPreference, savePreference } from '../../shared/lib/preferences'
 import { getStrategies } from '../../shared/services/strategies'
 import {
   createEvolutionTask,
@@ -16,28 +17,45 @@ import {
   type EvolutionTask,
   type EvolutionTasksResponse,
   type Genome,
+  type OverfitReport,
   type WindowScore,
 } from '../../shared/services/evolution'
-import { getCatalogItem } from './strategyCatalog'
+import { getCatalogItem, getTemplateCatalog } from './strategyCatalog'
 
 const DEFAULT_EVOLUTION_STRATEGY_ID = 'donchian-vol-btc-spot'
+const EVOLUTION_PREFERENCES_KEY = 'evolution-page'
+
+type EvolutionOptimizationMode = 'quick' | 'full'
+type EvolutionSpawnMode = 'inherit' | 'random_once'
+type EvolutionTab = 'optimize' | 'library'
+
+type EvolutionPreferences = {
+  maxGenerations: number
+  optimizationMode: EvolutionOptimizationMode
+  popSize: number
+  screeningTopN: number
+  spawnMode: EvolutionSpawnMode
+  strategyID: string
+  tab: EvolutionTab
+}
 
 export function EvolutionPage() {
   const queryClient = useQueryClient()
   const [searchParams, setSearchParams] = useSearchParams()
   const requestedStrategyID = searchParams.get('strategy')?.trim() ?? ''
   const hasRequestedStrategy = requestedStrategyID.length > 0
-  const [tab, setTab] = useState<'optimize' | 'library'>('optimize')
-  const [selectedStrategyID, setSelectedStrategyID] = useState(requestedStrategyID || DEFAULT_EVOLUTION_STRATEGY_ID)
-  const [popSize, setPopSize] = useState(300)
-  const [maxGenerations, setMaxGenerations] = useState(25)
-  const [optimizationMode, setOptimizationMode] = useState<'quick' | 'full'>('quick')
-  const [screeningTopN, setScreeningTopN] = useState(20)
-  const [spawnMode, setSpawnMode] = useState('inherit')
+  const [initialPreferences] = useState(() => loadPreference(EVOLUTION_PREFERENCES_KEY, defaultEvolutionPreferences(), normalizeEvolutionPreferences))
+  const [tab, setTab] = useState<EvolutionTab>(initialPreferences.tab)
+  const [selectedStrategyID, setSelectedStrategyID] = useState(requestedStrategyID || initialPreferences.strategyID || DEFAULT_EVOLUTION_STRATEGY_ID)
+  const [popSize, setPopSize] = useState(initialPreferences.popSize)
+  const [maxGenerations, setMaxGenerations] = useState(initialPreferences.maxGenerations)
+  const [optimizationMode, setOptimizationMode] = useState<EvolutionOptimizationMode>(initialPreferences.optimizationMode)
+  const [screeningTopN, setScreeningTopN] = useState(initialPreferences.screeningTopN)
+  const [spawnMode, setSpawnMode] = useState<EvolutionSpawnMode>(initialPreferences.spawnMode)
 
   const strategiesQuery = useQuery({ queryKey: ['strategies'], queryFn: getStrategies })
   const evolvableTemplates = useMemo(
-    () => (strategiesQuery.data ?? []).filter((template) => getCatalogItem(template.strategy_id)?.supportsEvolution),
+    () => (strategiesQuery.data ?? []).filter((template) => getTemplateCatalog(template)?.supportsEvolution),
     [strategiesQuery.data],
   )
 
@@ -75,6 +93,18 @@ export function EvolutionPage() {
     setSelectedStrategyID(runningTask.strategy_id)
     setSearchParams({ strategy: runningTask.strategy_id }, { replace: true })
   }, [hasRequestedStrategy, runningTask, selectedStrategyID, setSearchParams])
+
+  useEffect(() => {
+    savePreference(EVOLUTION_PREFERENCES_KEY, {
+      maxGenerations,
+      optimizationMode,
+      popSize,
+      screeningTopN,
+      spawnMode,
+      strategyID: selectedStrategyID,
+      tab,
+    })
+  }, [maxGenerations, optimizationMode, popSize, screeningTopN, selectedStrategyID, spawnMode, tab])
 
   const tasksQuery = useQuery({
     queryKey: ['evolution-tasks', selectedStrategyID],
@@ -150,7 +180,8 @@ export function EvolutionPage() {
   })
 
   const currentTemplate = strategiesQuery.data?.find((template) => template.strategy_id === selectedStrategyID) ?? null
-  const catalog = getCatalogItem(selectedStrategyID)
+  const catalog = getTemplateCatalog(currentTemplate) ?? getCatalogItem(selectedStrategyID)
+  const selectedConfigKey = catalog?.configKey
   const strategyOptions = evolvableTemplates.length ? evolvableTemplates : currentTemplate ? [currentTemplate] : []
   const currentTask = tasksQuery.data?.current_task ?? null
   const taskDiagnostics = currentTask?.config?.diagnostics
@@ -197,7 +228,7 @@ export function EvolutionPage() {
                 {strategyOptions.length ? (
                   strategyOptions.map((template) => (
                     <option key={template.strategy_id} value={template.strategy_id}>
-                      {getCatalogItem(template.strategy_id)?.title ?? template.name}
+                      {getTemplateCatalog(template)?.title ?? template.name}
                     </option>
                   ))
                 ) : (
@@ -241,7 +272,7 @@ export function EvolutionPage() {
                   <div className="text-xs uppercase tracking-[0.22em] text-slate-500">Optimization</div>
                   <select
                     className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"
-                    onChange={(event) => setOptimizationMode(event.target.value === 'full' ? 'full' : 'quick')}
+                    onChange={(event) => setOptimizationMode(normalizeEvolutionOptimizationMode(event.target.value, optimizationMode))}
                     value={optimizationMode}
                   >
                     <option value="quick">quick</option>
@@ -255,7 +286,7 @@ export function EvolutionPage() {
                   <div className="text-xs uppercase tracking-[0.22em] text-slate-500">继承方式</div>
                   <select
                     className="mt-3 w-full bg-transparent text-lg text-slate-100 outline-none"
-                    onChange={(event) => setSpawnMode(event.target.value)}
+                    onChange={(event) => setSpawnMode(normalizeEvolutionSpawnMode(event.target.value, spawnMode))}
                     value={spawnMode}
                   >
                     <option value="inherit">继承当前最优</option>
@@ -322,15 +353,16 @@ export function EvolutionPage() {
               </div>
               <div className="rounded-lg border border-white/8 px-3 py-2 text-xs text-slate-400">{formatTaskStatus(currentTask?.status, isRestoringTask)}</div>
             </div>
-            <div className="mt-4 grid gap-4 md:grid-cols-4">
+            <div className="mt-4 grid gap-4 md:grid-cols-5">
               <Stat label="结果基因" value={currentTask?.result_gene_id ? `#${currentTask.result_gene_id}` : '—'} />
               <Stat label="角色" value={formatRole(latestResultGenome?.role)} />
               <Stat label="综合评分" value={formatScore(latestResultGenome?.score_total)} />
               <Stat label="最大回撤" value={latestResultGenome ? formatPercent(latestResultGenome.max_drawdown) : '—'} />
+              <Stat label="防拟合" value={formatOverfitStatus(latestResultGenome?.overfit_report)} />
             </div>
             <div className="mt-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 text-xs text-slate-400">
               {latestResultGenome
-                ? `参数 ${formatParamSummary(latestResultGenome.param_pack)}`
+                ? `参数 ${formatParamSummary(latestResultGenome.param_pack, selectedConfigKey)}`
                 : currentTask?.result_gene_id
                   ? '结果基因已生成，正在刷新基因库数据。'
                   : '启动优化后，这里会显示最新一轮产出的基因编号和参数。'}
@@ -342,12 +374,13 @@ export function EvolutionPage() {
             <div className="mt-4 space-y-3">
               {challengers.length ? (
                 challengers.slice(0, 8).map((item) => (
-                  <div key={item.id} className="grid gap-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 md:grid-cols-4">
+                  <div key={item.id} className="grid gap-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 md:grid-cols-5">
                     <Stat label="候选参数" value={`#${item.id}`} />
                     <Stat label="综合评分" value={formatScore(item.score_total)} />
                     <Stat label="最大回撤" value={formatPercent(item.max_drawdown)} />
+                    <Stat label="防拟合" value={formatOverfitStatus(item.overfit_report)} />
                     <Stat label="角色" value={item.role} />
-                    <div className="md:col-span-4 text-xs text-slate-500">参数 {formatParamSummary(item.param_pack)}</div>
+                    <div className="md:col-span-5 text-xs text-slate-500">参数 {formatParamSummary(item.param_pack, selectedConfigKey)}</div>
                   </div>
                 ))
               ) : (
@@ -365,7 +398,7 @@ export function EvolutionPage() {
               <Stat label="5y" value={formatScore(championScores['5y'])} />
             </div>
             <div className="mt-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 text-xs text-slate-400">
-              {formatParamSummary(championQuery.data?.param_pack)}
+              {formatParamSummary(championQuery.data?.param_pack, selectedConfigKey)}
             </div>
           </Card>
         </div>
@@ -380,6 +413,7 @@ export function EvolutionPage() {
                   isPromoting={promoteMutation.isPending}
                   key={genome.id}
                   onPromote={(taskID) => promoteMutation.mutate(taskID)}
+                  strategyConfigKey={selectedConfigKey}
                 />
               ))
             ) : (
@@ -392,24 +426,72 @@ export function EvolutionPage() {
   )
 }
 
+function defaultEvolutionPreferences(): EvolutionPreferences {
+  return {
+    maxGenerations: 25,
+    optimizationMode: 'quick',
+    popSize: 300,
+    screeningTopN: 20,
+    spawnMode: 'inherit',
+    strategyID: DEFAULT_EVOLUTION_STRATEGY_ID,
+    tab: 'optimize',
+  }
+}
+
+function normalizeEvolutionPreferences(value: unknown, fallback: EvolutionPreferences): EvolutionPreferences {
+  if (!isRecord(value)) {
+    return fallback
+  }
+
+  return {
+    maxGenerations: normalizePositiveInteger(value.maxGenerations, fallback.maxGenerations),
+    optimizationMode: normalizeEvolutionOptimizationMode(value.optimizationMode, fallback.optimizationMode),
+    popSize: normalizePositiveInteger(value.popSize, fallback.popSize),
+    screeningTopN: normalizePositiveInteger(value.screeningTopN, fallback.screeningTopN),
+    spawnMode: normalizeEvolutionSpawnMode(value.spawnMode, fallback.spawnMode),
+    strategyID: typeof value.strategyID === 'string' && value.strategyID.trim() ? value.strategyID.trim() : fallback.strategyID,
+    tab: normalizeEvolutionTab(value.tab, fallback.tab),
+  }
+}
+
+function normalizeEvolutionOptimizationMode(value: unknown, fallback: EvolutionOptimizationMode): EvolutionOptimizationMode {
+  return value === 'full' || value === 'quick' ? value : fallback
+}
+
+function normalizeEvolutionSpawnMode(value: unknown, fallback: EvolutionSpawnMode): EvolutionSpawnMode {
+  return value === 'inherit' || value === 'random_once' ? value : fallback
+}
+
+function normalizeEvolutionTab(value: unknown, fallback: EvolutionTab): EvolutionTab {
+  return value === 'optimize' || value === 'library' ? value : fallback
+}
+
+function normalizePositiveInteger(value: unknown, fallback: number) {
+  const number = typeof value === 'number' ? value : Number(value)
+  return Number.isFinite(number) && number > 0 ? Math.trunc(number) : fallback
+}
+
 function GenomeRow({
   genome,
   isPromoting,
   onPromote,
+  strategyConfigKey,
 }: {
   genome: Genome
   isPromoting: boolean
   onPromote: (taskID: number) => void
+  strategyConfigKey?: string
 }) {
   return (
     <div className={`rounded-lg border p-4 ${genome.role === 'champion' ? 'border-[#2dd4bf]/20 bg-[#2dd4bf]/[0.06]' : 'border-white/6 bg-white/[0.02]'}`}>
-      <div className="grid gap-4 md:grid-cols-[0.8fr_0.9fr_0.9fr_1.5fr_auto] md:items-center">
+      <div className="grid gap-4 md:grid-cols-[0.7fr_0.8fr_0.8fr_0.8fr_1.4fr_auto] md:items-center">
         <div>
           <div className="text-base font-semibold text-slate-100">#{genome.id}</div>
           <div className="mt-1 text-sm text-slate-500">{genome.role}</div>
         </div>
         <Stat label="综合评分" value={formatScore(genome.score_total)} />
         <Stat label="最大回撤" value={formatPercent(genome.max_drawdown)} />
+        <Stat label="防拟合" value={formatOverfitStatus(genome.overfit_report)} />
         <Stat label="窗口分数" value={formatWindowScores(genome.window_scores)} />
         {genome.role === 'challenger' && genome.promote_task_id ? (
           <button
@@ -422,8 +504,9 @@ function GenomeRow({
           </button>
         ) : null}
       </div>
-      <div className="mt-3 rounded-lg border border-white/6 bg-black/10 p-3 text-xs text-slate-400">参数 {formatParamSummary(genome.param_pack)}</div>
+      <div className="mt-3 rounded-lg border border-white/6 bg-black/10 p-3 text-xs text-slate-400">参数 {formatParamSummary(genome.param_pack, strategyConfigKey)}</div>
       <div className="mt-2 text-xs text-slate-500">{formatWindowMetrics(genome.window_scores)}</div>
+      <div className="mt-2 text-xs text-slate-500">{formatOverfitSummary(genome.overfit_report)}</div>
     </div>
   )
 }
@@ -562,8 +645,25 @@ function formatWindowMetrics(scores?: WindowScore[] | null) {
   )
 }
 
-function formatParamSummary(paramPack: unknown) {
-  const config = extractParamConfig(paramPack)
+function formatOverfitStatus(report?: OverfitReport | null) {
+  if (!report) {
+    return '—'
+  }
+  const suffix = report.can_promote ? 'manual' : 'blocked'
+  return `${report.status} · ${suffix}`
+}
+
+function formatOverfitSummary(report?: OverfitReport | null) {
+  if (!report) {
+    return '防拟合审查：—'
+  }
+  const worst = report.worst_window ? `${report.worst_window} ${formatScore(report.worst_slice_score)}` : '—'
+  const warnings = report.warnings?.length ? ` · ${report.warnings.join(', ')}` : ''
+  return `防拟合审查：最弱窗口 ${worst} · 负窗口 ${report.negative_window_count}/${report.window_count} · 超额回撤 ${formatPercent(report.max_excess_drawdown, 1)}${warnings}`
+}
+
+function formatParamSummary(paramPack: unknown, preferredConfigKey?: string) {
+  const config = extractParamConfig(paramPack, preferredConfigKey)
   if (!config) {
     return '—'
   }
@@ -599,9 +699,13 @@ function formatParamSummary(paramPack: unknown) {
     .join(' · ') || '—'
 }
 
-function extractParamConfig(paramPack: unknown): Record<string, unknown> | null {
+function extractParamConfig(paramPack: unknown, preferredConfigKey?: string): Record<string, unknown> | null {
   if (!isRecord(paramPack)) {
     return null
+  }
+
+  if (preferredConfigKey && isRecord(paramPack[preferredConfigKey])) {
+    return paramPack[preferredConfigKey]
   }
 
   const composite = paramPack['cyclesig_donchian_btc_spot_config']
@@ -612,7 +716,16 @@ function extractParamConfig(paramPack: unknown): Record<string, unknown> | null 
     }
   }
 
-  const configKeys = ['cyclepivot_btc_spot_config', 'cyclebreak_btc_spot_config', 'donchian_btc_spot_config', 'trendvol_btc_spot_config', 'sigbalance_btc_spot_config', 'chromosome']
+  const configKeys = [
+    'cycleguard_btc_spot_config',
+    'cyclepivot_btc_spot_config',
+    'cyclebreak_btc_spot_config',
+    'cyclesig_btc_spot_config',
+    'donchian_btc_spot_config',
+    'trendvol_btc_spot_config',
+    'sigbalance_btc_spot_config',
+    'chromosome',
+  ]
   for (const key of configKeys) {
     if (isRecord(paramPack[key])) {
       return paramPack[key]

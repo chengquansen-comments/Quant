@@ -7,33 +7,14 @@ import (
 	"fmt"
 
 	"quantsaas/internal/saas/store"
-	"quantsaas/internal/strategies/cyclebreak"
-	"quantsaas/internal/strategies/cyclepivot"
-	"quantsaas/internal/strategies/cyclesig"
-	"quantsaas/internal/strategies/cyclesigdonchian"
-	"quantsaas/internal/strategies/donchian"
-	"quantsaas/internal/strategies/hkipo"
-	"quantsaas/internal/strategies/researchspot"
-	"quantsaas/internal/strategies/sigbalance"
-	"quantsaas/internal/strategies/trendvol"
+	"quantsaas/internal/saas/strategyregistry"
 	"quantsaas/internal/strategy"
 
 	"gorm.io/gorm"
 )
 
 func BuiltinManifests() []strategy.Manifest {
-	manifests := []strategy.Manifest{
-		sigbalance.Manifest,
-		cyclesig.Manifest,
-		cyclesigdonchian.Manifest,
-		cyclebreak.Manifest,
-		cyclepivot.Manifest,
-		donchian.Manifest,
-		trendvol.Manifest,
-		hkipo.Manifest,
-	}
-	manifests = append(manifests, researchspot.Manifests...)
-	return manifests
+	return strategyregistry.Manifests()
 }
 
 func EnsureBuiltin(ctx context.Context, db *store.DB) error {

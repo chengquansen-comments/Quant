@@ -51,6 +51,40 @@ export type WindowScore = {
   roi: number
   max_dd: number
   alpha: number
+  dca_roi?: number
+  dca_max_dd?: number
+  excess_drawdown?: number
+  drawdown_penalty?: number
+  fatal?: boolean
+}
+
+export type OverfitValidationStage = {
+  name: string
+  status: string
+  reason: string
+}
+
+export type OverfitReport = {
+  status: string
+  can_promote: boolean
+  manual_review_required: boolean
+  auto_promote_level: string
+  summary: string
+  window_count: number
+  worst_window?: string
+  worst_slice_score: number
+  best_window?: string
+  best_slice_score: number
+  score_mean: number
+  score_std_dev: number
+  score_range: number
+  negative_window_count: number
+  fatal_window_count: number
+  dca_underperform_window_count: number
+  max_excess_drawdown: number
+  average_excess_drawdown: number
+  warnings?: string[]
+  validation_stages: OverfitValidationStage[]
 }
 
 export type Genome = {
@@ -61,6 +95,7 @@ export type Genome = {
   score_total: number
   max_drawdown: number
   window_scores: WindowScore[]
+  overfit_report?: OverfitReport | null
   created_at: string
   activated_at?: string | null
   promote_task_id?: number

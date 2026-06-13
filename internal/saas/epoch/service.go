@@ -14,14 +14,7 @@ import (
 	saasconfig "quantsaas/internal/saas/config"
 	"quantsaas/internal/saas/ga"
 	"quantsaas/internal/saas/store"
-	"quantsaas/internal/strategies/cyclebreak"
-	"quantsaas/internal/strategies/cyclepivot"
-	"quantsaas/internal/strategies/cyclesig"
-	"quantsaas/internal/strategies/cyclesigdonchian"
-	"quantsaas/internal/strategies/donchian"
-	"quantsaas/internal/strategies/researchspot"
-	"quantsaas/internal/strategies/sigbalance"
-	"quantsaas/internal/strategies/trendvol"
+	"quantsaas/internal/saas/strategyregistry"
 
 	"go.uber.org/zap"
 	"gorm.io/gorm"
@@ -68,11 +61,11 @@ func NewService(db *store.DB, engine *ga.EvolutionEngine, logger *zap.Logger) *S
 	service := &Service{
 		db:                db,
 		engines:           make(map[string]*ga.EvolutionEngine),
-		defaultStrategyID: sigbalance.StrategyID,
+		defaultStrategyID: strategyregistry.DefaultStrategyID,
 		logger:            logger,
 	}
 	if engine != nil {
-		service.engines[sigbalance.StrategyID] = engine
+		service.engines[strategyregistry.DefaultStrategyID] = engine
 	}
 	return service
 }
@@ -340,7 +333,7 @@ func (s *Service) resolveSpawnPoint(ctx context.Context, req CreateTaskRequest) 
 func normalizeRequest(req CreateTaskRequest) CreateTaskRequest {
 	req.StrategyID = strings.TrimSpace(req.StrategyID)
 	if req.StrategyID == "" {
-		req.StrategyID = sigbalance.StrategyID
+		req.StrategyID = strategyregistry.DefaultStrategyID
 	}
 	if req.SpawnMode == "" {
 		req.SpawnMode = SpawnModeInherit
@@ -443,53 +436,23 @@ func (s *Service) engineFor(strategyID string) (*ga.EvolutionEngine, error) {
 }
 
 func defaultSpawnPoint(strategyID string) quant.SpawnPoint {
-	switch strategyID {
-	case cyclebreak.StrategyID:
-		return cyclebreak.DefaultSpawnPoint
-	case cyclepivot.StrategyID:
-		return cyclepivot.DefaultSpawnPoint
-	case cyclesig.StrategyID, cyclesigdonchian.StrategyID:
-		return cyclesig.DefaultSpawnPoint
-	case donchian.StrategyID:
-		return donchian.DefaultSpawnPoint
-	case trendvol.StrategyID:
-		return trendvol.DefaultSpawnPoint
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			return trendvol.DefaultSpawnPoint
+	spawn, err := strategyregistry.DefaultSpawnPoint(strategyID)
+	if err != nil {
+		fallback, fallbackErr := strategyregistry.DefaultSpawnPoint(strategyregistry.DefaultStrategyID)
+		if fallbackErr != nil {
+			return quant.SpawnPoint{}
 		}
-		return sigbalance.DefaultSpawnPoint
+		return fallback
 	}
+	return spawn
 }
 
 func decodeSpawnPoint(strategyID string, raw []byte) (quant.SpawnPoint, error) {
-	switch strategyID {
-	case cyclebreak.StrategyID:
-		params, err := cyclebreak.DecodeParams(raw)
-		return params.SpawnPoint, err
-	case cyclepivot.StrategyID:
-		params, err := cyclepivot.DecodeParams(raw)
-		return params.SpawnPoint, err
-	case cyclesig.StrategyID:
-		params, err := cyclesig.DecodeParams(raw)
-		return params.SpawnPoint, err
-	case cyclesigdonchian.StrategyID:
-		params, err := cyclesigdonchian.DecodeParams(raw)
-		return params.SpawnPoint, err
-	case donchian.StrategyID:
-		params, err := donchian.DecodeParams(raw)
-		return params.SpawnPoint, err
-	case trendvol.StrategyID:
-		params, err := trendvol.DecodeParams(raw)
-		return params.SpawnPoint, err
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			params, err := researchspot.DecodeTrendvolParams(strategyID, raw)
-			return params.SpawnPoint, err
-		}
-		params, err := sigbalance.DecodeParams(raw)
-		return params.SpawnPoint, err
+	params, err := strategyregistry.DecodeParams(strategyID, raw)
+	if err != nil {
+		return quant.SpawnPoint{}, err
 	}
+	return strategyregistry.SpawnPointFromParams(strategyID, params)
 }
 
 func randomSpawnPoint(strategyID string, rng *rand.Rand) quant.SpawnPoint {

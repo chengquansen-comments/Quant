@@ -1,0 +1,391 @@
+package cyclepivotma
+
+import (
+	"encoding/json"
+	"time"
+
+	"quantsaas/internal/quant"
+)
+
+const strategyConfigKey = "cyclepivot_ma_btc_spot_config"
+
+type Params struct {
+	Config     Config           `json:"config"`
+	SpawnPoint quant.SpawnPoint `json:"spawn_point"`
+}
+
+type Config struct {
+	CycleAnchorBottomMS  int64   `json:"cycle_anchor_bottom_ms"`
+	CycleLengthDays      int     `json:"cycle_length_days"`
+	TopCenterDay         int     `json:"top_center_day"`
+	BottomCenterDay      int     `json:"bottom_center_day"`
+	TopBandDays          int     `json:"top_band_days"`
+	BottomBandDays       int     `json:"bottom_band_days"`
+	BottomLookbackN      int     `json:"bottom_lookback_n"`
+	BottomReversalN      int     `json:"bottom_reversal_n"`
+	TopExitN             int     `json:"top_exit_n"`
+	FloatBreakoutN       int     `json:"float_breakout_n"`
+	TrendMAN             int     `json:"trend_ma_n"`
+	ExitMAN              int     `json:"exit_ma_n"`
+	ValueMAWeeks         int     `json:"value_ma_weeks"`
+	VolN                 int     `json:"vol_n"`
+	FastEMAN             int     `json:"fast_ema_n"`
+	SlowEMAN             int     `json:"slow_ema_n"`
+	ConfirmBars          int     `json:"confirm_bars"`
+	BottomCooldownBars   int     `json:"bottom_cooldown_bars"`
+	TopCooldownBars      int     `json:"top_cooldown_bars"`
+	SigmaFloor           float64 `json:"sigma_floor"`
+	BottomScoreThreshold float64 `json:"bottom_score_threshold"`
+	TopScoreThreshold    float64 `json:"top_score_threshold"`
+	BottomDiscountZ      float64 `json:"bottom_discount_z"`
+	BottomReversalZ      float64 `json:"bottom_reversal_z"`
+	BottomFailPct        float64 `json:"bottom_fail_pct"`
+	TopDrawdownPct       float64 `json:"top_drawdown_pct"`
+	TopReentryPct        float64 `json:"top_reentry_pct"`
+	FloatBreakoutZ       float64 `json:"float_breakout_z"`
+	FloatWeaknessZ       float64 `json:"float_weakness_z"`
+	MABottomDiscountZ    float64 `json:"ma_bottom_discount_z"`
+	MARecoveryZ          float64 `json:"ma_recovery_z"`
+	MATopBreakZ          float64 `json:"ma_top_break_z"`
+	HoldWeight           float64 `json:"hold_weight"`
+	BottomProbeWeight    float64 `json:"bottom_probe_weight"`
+	BottomConfirmWeight  float64 `json:"bottom_confirm_weight"`
+	BottomRetryWeight    float64 `json:"bottom_retry_weight"`
+	TopEscapeWeight      float64 `json:"top_escape_weight"`
+	TopReentryWeight     float64 `json:"top_reentry_weight"`
+	FloatOverlayWeight   float64 `json:"float_overlay_weight"`
+	MaxWeightCap         float64 `json:"max_weight_cap"`
+	RebalanceBand        float64 `json:"rebalance_band"`
+	MaxWeightStep        float64 `json:"max_weight_step"`
+}
+
+type paramPack struct {
+	SpawnPoint     quant.SpawnPoint `json:"spawn_point"`
+	StrategyConfig Config           `json:"cyclepivot_ma_btc_spot_config"`
+	Config         Config           `json:"config"`
+}
+
+type intBounds struct {
+	Min int
+	Max int
+}
+
+type floatBounds struct {
+	Min float64
+	Max float64
+}
+
+var DefaultSpawnPoint = quant.SpawnPoint{
+	Policy: quant.CapitalPolicy{
+		InitialCapitalUSDT: 1000,
+		MonthlyInjectUSDT:  0,
+		ForceDeployPct:     0,
+		ColdSealedBTC:      0,
+	},
+	Risk: quant.RiskBounds{
+		TakerFeeRate:       0.001,
+		GlobalStopDrawdown: 0.88,
+		MinOrderUSDT:       quant.DefaultMinOrderUSDT,
+	},
+}
+
+var configIntBounds = struct {
+	CycleLengthDays    intBounds
+	TopCenterDay       intBounds
+	BottomCenterDay    intBounds
+	TopBandDays        intBounds
+	BottomBandDays     intBounds
+	BottomLookbackN    intBounds
+	BottomReversalN    intBounds
+	TopExitN           intBounds
+	FloatBreakoutN     intBounds
+	TrendMAN           intBounds
+	ExitMAN            intBounds
+	ValueMAWeeks       intBounds
+	VolN               intBounds
+	FastEMAN           intBounds
+	SlowEMAN           intBounds
+	ConfirmBars        intBounds
+	BottomCooldownBars intBounds
+	TopCooldownBars    intBounds
+}{
+	CycleLengthDays:    intBounds{Min: 1000, Max: 1800},
+	TopCenterDay:       intBounds{Min: 700, Max: 1300},
+	BottomCenterDay:    intBounds{Min: 0, Max: 1799},
+	TopBandDays:        intBounds{Min: 90, Max: 360},
+	BottomBandDays:     intBounds{Min: 90, Max: 360},
+	BottomLookbackN:    intBounds{Min: 20, Max: 220},
+	BottomReversalN:    intBounds{Min: 8, Max: 90},
+	TopExitN:           intBounds{Min: 10, Max: 180},
+	FloatBreakoutN:     intBounds{Min: 20, Max: 220},
+	TrendMAN:           intBounds{Min: 80, Max: 420},
+	ExitMAN:            intBounds{Min: 60, Max: 320},
+	ValueMAWeeks:       intBounds{Min: 80, Max: 260},
+	VolN:               intBounds{Min: 10, Max: 90},
+	FastEMAN:           intBounds{Min: 20, Max: 120},
+	SlowEMAN:           intBounds{Min: 80, Max: 320},
+	ConfirmBars:        intBounds{Min: 1, Max: 5},
+	BottomCooldownBars: intBounds{Min: 0, Max: 60},
+	TopCooldownBars:    intBounds{Min: 0, Max: 60},
+}
+
+var configFloatBounds = struct {
+	SigmaFloor           floatBounds
+	BottomScoreThreshold floatBounds
+	TopScoreThreshold    floatBounds
+	BottomDiscountZ      floatBounds
+	BottomReversalZ      floatBounds
+	BottomFailPct        floatBounds
+	TopDrawdownPct       floatBounds
+	TopReentryPct        floatBounds
+	FloatBreakoutZ       floatBounds
+	FloatWeaknessZ       floatBounds
+	MABottomDiscountZ    floatBounds
+	MARecoveryZ          floatBounds
+	MATopBreakZ          floatBounds
+	HoldWeight           floatBounds
+	BottomProbeWeight    floatBounds
+	BottomConfirmWeight  floatBounds
+	BottomRetryWeight    floatBounds
+	TopEscapeWeight      floatBounds
+	TopReentryWeight     floatBounds
+	FloatOverlayWeight   floatBounds
+	MaxWeightCap         floatBounds
+	RebalanceBand        floatBounds
+	MaxWeightStep        floatBounds
+}{
+	SigmaFloor:           floatBounds{Min: 0.001, Max: 0.150},
+	BottomScoreThreshold: floatBounds{Min: 0.100, Max: 0.800},
+	TopScoreThreshold:    floatBounds{Min: 0.100, Max: 0.800},
+	BottomDiscountZ:      floatBounds{Min: 0.000, Max: 3.000},
+	BottomReversalZ:      floatBounds{Min: 0.000, Max: 2.500},
+	BottomFailPct:        floatBounds{Min: 0.050, Max: 0.500},
+	TopDrawdownPct:       floatBounds{Min: 0.080, Max: 0.550},
+	TopReentryPct:        floatBounds{Min: 0.030, Max: 0.350},
+	FloatBreakoutZ:       floatBounds{Min: 0.000, Max: 2.000},
+	FloatWeaknessZ:       floatBounds{Min: 0.000, Max: 2.000},
+	MABottomDiscountZ:    floatBounds{Min: 0.000, Max: 3.000},
+	MARecoveryZ:          floatBounds{Min: 0.000, Max: 1.500},
+	MATopBreakZ:          floatBounds{Min: 0.000, Max: 2.000},
+	HoldWeight:           floatBounds{Min: 0.200, Max: 1.000},
+	BottomProbeWeight:    floatBounds{Min: 0.050, Max: 0.800},
+	BottomConfirmWeight:  floatBounds{Min: 0.300, Max: 1.000},
+	BottomRetryWeight:    floatBounds{Min: 0.000, Max: 0.500},
+	TopEscapeWeight:      floatBounds{Min: 0.000, Max: 0.500},
+	TopReentryWeight:     floatBounds{Min: 0.200, Max: 1.000},
+	FloatOverlayWeight:   floatBounds{Min: 0.000, Max: 0.300},
+	MaxWeightCap:         floatBounds{Min: 0.300, Max: 1.000},
+	RebalanceBand:        floatBounds{Min: 0.005, Max: 0.200},
+	MaxWeightStep:        floatBounds{Min: 0.050, Max: 1.000},
+}
+
+func DefaultConfig() Config {
+	return Config{
+		CycleAnchorBottomMS:  time.Date(2015, 1, 14, 0, 0, 0, 0, time.UTC).UnixMilli(),
+		CycleLengthDays:      1434,
+		TopCenterDay:         1060,
+		BottomCenterDay:      9,
+		TopBandDays:          260,
+		BottomBandDays:       260,
+		BottomLookbackN:      90,
+		BottomReversalN:      21,
+		TopExitN:             55,
+		FloatBreakoutN:       80,
+		TrendMAN:             120,
+		ExitMAN:              320,
+		ValueMAWeeks:         100,
+		VolN:                 21,
+		FastEMAN:             50,
+		SlowEMAN:             200,
+		ConfirmBars:          2,
+		BottomCooldownBars:   10,
+		TopCooldownBars:      5,
+		SigmaFloor:           0.010,
+		BottomScoreThreshold: 0.25,
+		TopScoreThreshold:    0.25,
+		BottomDiscountZ:      0.80,
+		BottomReversalZ:      0.20,
+		BottomFailPct:        0.16,
+		TopDrawdownPct:       0.29,
+		TopReentryPct:        0.12,
+		FloatBreakoutZ:       0.25,
+		FloatWeaknessZ:       0.50,
+		MABottomDiscountZ:    0.01,
+		MARecoveryZ:          1.50,
+		MATopBreakZ:          2.00,
+		HoldWeight:           0.84,
+		BottomProbeWeight:    0.38,
+		BottomConfirmWeight:  0.97,
+		BottomRetryWeight:    0.10,
+		TopEscapeWeight:      0.12,
+		TopReentryWeight:     0.70,
+		FloatOverlayWeight:   0.10,
+		MaxWeightCap:         1.00,
+		RebalanceBand:        0.020,
+		MaxWeightStep:        0.50,
+	}
+}
+
+func DefaultParams() Params {
+	return Params{
+		Config:     DefaultConfig(),
+		SpawnPoint: DefaultSpawnPoint,
+	}
+}
+
+func DecodeParams(raw []byte) (Params, error) {
+	params := DefaultParams()
+	if len(raw) == 0 {
+		return params, nil
+	}
+
+	var pack paramPack
+	if err := json.Unmarshal(raw, &pack); err != nil {
+		return params, err
+	}
+	if pack.StrategyConfig != (Config{}) {
+		params.Config = ClampConfig(pack.StrategyConfig)
+	} else if pack.Config != (Config{}) {
+		params.Config = ClampConfig(pack.Config)
+	}
+	if pack.SpawnPoint != (quant.SpawnPoint{}) {
+		params.SpawnPoint = pack.SpawnPoint
+	}
+	if params.SpawnPoint.Risk.MinOrderUSDT <= 0 {
+		params.SpawnPoint.Risk.MinOrderUSDT = quant.DefaultMinOrderUSDT
+	}
+	return params, nil
+}
+
+func EncodeParams(params Params) ([]byte, error) {
+	pack := paramPack{
+		SpawnPoint:     params.SpawnPoint,
+		StrategyConfig: ClampConfig(params.Config),
+	}
+	return json.Marshal(pack)
+}
+
+func ClampConfig(config Config) Config {
+	defaults := DefaultConfig()
+	if config == (Config{}) {
+		config = defaults
+	}
+	if config.CycleAnchorBottomMS == 0 {
+		config.CycleAnchorBottomMS = defaults.CycleAnchorBottomMS
+	}
+	config.CycleLengthDays = clampInt(defaultIfZeroInt(config.CycleLengthDays, defaults.CycleLengthDays), configIntBounds.CycleLengthDays)
+	config.TopCenterDay = clampInt(defaultIfZeroInt(config.TopCenterDay, defaults.TopCenterDay), configIntBounds.TopCenterDay)
+	config.BottomCenterDay = clampInt(defaultIfZeroInt(config.BottomCenterDay, defaults.BottomCenterDay), configIntBounds.BottomCenterDay)
+	config.TopBandDays = clampInt(defaultIfZeroInt(config.TopBandDays, defaults.TopBandDays), configIntBounds.TopBandDays)
+	config.BottomBandDays = clampInt(defaultIfZeroInt(config.BottomBandDays, defaults.BottomBandDays), configIntBounds.BottomBandDays)
+	config.BottomLookbackN = clampInt(defaultIfZeroInt(config.BottomLookbackN, defaults.BottomLookbackN), configIntBounds.BottomLookbackN)
+	config.BottomReversalN = clampInt(defaultIfZeroInt(config.BottomReversalN, defaults.BottomReversalN), configIntBounds.BottomReversalN)
+	config.TopExitN = clampInt(defaultIfZeroInt(config.TopExitN, defaults.TopExitN), configIntBounds.TopExitN)
+	config.FloatBreakoutN = clampInt(defaultIfZeroInt(config.FloatBreakoutN, defaults.FloatBreakoutN), configIntBounds.FloatBreakoutN)
+	config.TrendMAN = clampInt(defaultIfZeroInt(config.TrendMAN, defaults.TrendMAN), configIntBounds.TrendMAN)
+	config.ExitMAN = clampInt(defaultIfZeroInt(config.ExitMAN, defaults.ExitMAN), configIntBounds.ExitMAN)
+	config.ValueMAWeeks = clampInt(defaultIfZeroInt(config.ValueMAWeeks, defaults.ValueMAWeeks), configIntBounds.ValueMAWeeks)
+	config.VolN = clampInt(defaultIfZeroInt(config.VolN, defaults.VolN), configIntBounds.VolN)
+	config.FastEMAN = clampInt(defaultIfZeroInt(config.FastEMAN, defaults.FastEMAN), configIntBounds.FastEMAN)
+	config.SlowEMAN = clampInt(defaultIfZeroInt(config.SlowEMAN, defaults.SlowEMAN), configIntBounds.SlowEMAN)
+	config.ConfirmBars = clampInt(defaultIfZeroInt(config.ConfirmBars, defaults.ConfirmBars), configIntBounds.ConfirmBars)
+	config.BottomCooldownBars = clampInt(config.BottomCooldownBars, configIntBounds.BottomCooldownBars)
+	config.TopCooldownBars = clampInt(config.TopCooldownBars, configIntBounds.TopCooldownBars)
+
+	config.SigmaFloor = clampFloat(defaultIfZeroFloat(config.SigmaFloor, defaults.SigmaFloor), configFloatBounds.SigmaFloor)
+	config.BottomScoreThreshold = clampFloat(defaultIfZeroFloat(config.BottomScoreThreshold, defaults.BottomScoreThreshold), configFloatBounds.BottomScoreThreshold)
+	config.TopScoreThreshold = clampFloat(defaultIfZeroFloat(config.TopScoreThreshold, defaults.TopScoreThreshold), configFloatBounds.TopScoreThreshold)
+	config.BottomDiscountZ = clampFloat(defaultIfZeroFloat(config.BottomDiscountZ, defaults.BottomDiscountZ), configFloatBounds.BottomDiscountZ)
+	config.BottomReversalZ = clampFloat(defaultIfZeroFloat(config.BottomReversalZ, defaults.BottomReversalZ), configFloatBounds.BottomReversalZ)
+	config.BottomFailPct = clampFloat(defaultIfZeroFloat(config.BottomFailPct, defaults.BottomFailPct), configFloatBounds.BottomFailPct)
+	config.TopDrawdownPct = clampFloat(defaultIfZeroFloat(config.TopDrawdownPct, defaults.TopDrawdownPct), configFloatBounds.TopDrawdownPct)
+	config.TopReentryPct = clampFloat(defaultIfZeroFloat(config.TopReentryPct, defaults.TopReentryPct), configFloatBounds.TopReentryPct)
+	config.FloatBreakoutZ = clampFloat(defaultIfZeroFloat(config.FloatBreakoutZ, defaults.FloatBreakoutZ), configFloatBounds.FloatBreakoutZ)
+	config.FloatWeaknessZ = clampFloat(defaultIfZeroFloat(config.FloatWeaknessZ, defaults.FloatWeaknessZ), configFloatBounds.FloatWeaknessZ)
+	config.MABottomDiscountZ = clampFloat(defaultIfZeroFloat(config.MABottomDiscountZ, defaults.MABottomDiscountZ), configFloatBounds.MABottomDiscountZ)
+	config.MARecoveryZ = clampFloat(defaultIfZeroFloat(config.MARecoveryZ, defaults.MARecoveryZ), configFloatBounds.MARecoveryZ)
+	config.MATopBreakZ = clampFloat(defaultIfZeroFloat(config.MATopBreakZ, defaults.MATopBreakZ), configFloatBounds.MATopBreakZ)
+	config.HoldWeight = clampFloat(defaultIfZeroFloat(config.HoldWeight, defaults.HoldWeight), configFloatBounds.HoldWeight)
+	config.BottomProbeWeight = clampFloat(defaultIfZeroFloat(config.BottomProbeWeight, defaults.BottomProbeWeight), configFloatBounds.BottomProbeWeight)
+	config.BottomConfirmWeight = clampFloat(defaultIfZeroFloat(config.BottomConfirmWeight, defaults.BottomConfirmWeight), configFloatBounds.BottomConfirmWeight)
+	config.BottomRetryWeight = clampFloat(config.BottomRetryWeight, configFloatBounds.BottomRetryWeight)
+	config.TopEscapeWeight = clampFloat(defaultIfZeroFloat(config.TopEscapeWeight, defaults.TopEscapeWeight), configFloatBounds.TopEscapeWeight)
+	config.TopReentryWeight = clampFloat(defaultIfZeroFloat(config.TopReentryWeight, defaults.TopReentryWeight), configFloatBounds.TopReentryWeight)
+	config.FloatOverlayWeight = clampFloat(config.FloatOverlayWeight, configFloatBounds.FloatOverlayWeight)
+	config.MaxWeightCap = clampFloat(defaultIfZeroFloat(config.MaxWeightCap, defaults.MaxWeightCap), configFloatBounds.MaxWeightCap)
+	config.RebalanceBand = clampFloat(defaultIfZeroFloat(config.RebalanceBand, defaults.RebalanceBand), configFloatBounds.RebalanceBand)
+	config.MaxWeightStep = clampFloat(defaultIfZeroFloat(config.MaxWeightStep, defaults.MaxWeightStep), configFloatBounds.MaxWeightStep)
+
+	if config.TopCenterDay >= config.CycleLengthDays {
+		config.TopCenterDay = config.CycleLengthDays - 1
+	}
+	if config.BottomCenterDay >= config.CycleLengthDays {
+		config.BottomCenterDay = defaults.BottomCenterDay
+	}
+	if config.FastEMAN >= config.SlowEMAN {
+		config.SlowEMAN = minInt(configIntBounds.SlowEMAN.Max, config.FastEMAN+1)
+	}
+	if config.BottomReversalN > config.BottomLookbackN {
+		config.BottomReversalN = config.BottomLookbackN
+	}
+	if config.BottomRetryWeight > config.BottomProbeWeight {
+		config.BottomRetryWeight = config.BottomProbeWeight
+	}
+	if config.BottomProbeWeight > config.BottomConfirmWeight {
+		config.BottomConfirmWeight = config.BottomProbeWeight
+	}
+	if config.TopEscapeWeight > config.HoldWeight {
+		config.TopEscapeWeight = config.HoldWeight
+	}
+	if config.TopReentryWeight < config.TopEscapeWeight {
+		config.TopReentryWeight = config.TopEscapeWeight
+	}
+	if config.HoldWeight > config.MaxWeightCap {
+		config.HoldWeight = config.MaxWeightCap
+	}
+	if config.BottomConfirmWeight > config.MaxWeightCap {
+		config.BottomConfirmWeight = config.MaxWeightCap
+	}
+	if config.TopReentryWeight > config.MaxWeightCap {
+		config.TopReentryWeight = config.MaxWeightCap
+	}
+	if config.RebalanceBand > config.MaxWeightStep {
+		config.RebalanceBand = config.MaxWeightStep
+	}
+	return config
+}
+
+func clampInt(v int, bounds intBounds) int {
+	if v < bounds.Min {
+		return bounds.Min
+	}
+	if v > bounds.Max {
+		return bounds.Max
+	}
+	return v
+}
+
+func clampFloat(v float64, bounds floatBounds) float64 {
+	return quant.ClipFloat64(v, bounds.Min, bounds.Max)
+}
+
+func defaultIfZeroInt(v, fallback int) int {
+	if v == 0 {
+		return fallback
+	}
+	return v
+}
+
+func defaultIfZeroFloat(v, fallback float64) float64 {
+	if v == 0 {
+		return fallback
+	}
+	return v
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}

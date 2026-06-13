@@ -132,6 +132,120 @@ func TestBacktestCreateUsesInstanceContext(t *testing.T) {
 	}
 }
 
+func TestBacktestCreateUsesInstanceContextWithCapitalPolicyOverride(t *testing.T) {
+	db := newSystemStatusTestDB(t)
+	now := time.Now().UTC()
+
+	user := store.User{
+		BaseModel:        store.BaseModel{CreatedAt: now, UpdatedAt: now},
+		Email:            "backtest-instance-override@example.com",
+		PasswordHash:     "not-used",
+		Role:             "user",
+		SubscriptionPlan: "free",
+		InstanceQuota:    1,
+		IsActive:         true,
+	}
+	if err := db.Create(&user).Error; err != nil {
+		t.Fatalf("create user: %v", err)
+	}
+
+	template := store.StrategyTemplate{
+		BaseModel:  store.BaseModel{CreatedAt: now, UpdatedAt: now},
+		StrategyID: sigbalance.StrategyID,
+		Name:       sigbalance.StrategyName,
+		Version:    sigbalance.Version,
+		IsSpot:     true,
+		Manifest:   []byte(`{}`),
+	}
+	if err := db.Create(&template).Error; err != nil {
+		t.Fatalf("create template: %v", err)
+	}
+
+	params := sigbalance.DefaultParams()
+	params.SpawnPoint.Policy.InitialCapitalUSDT = 777
+	params.SpawnPoint.Policy.MonthlyInjectUSDT = 200
+	rawParams, err := sigbalance.EncodeParams(params)
+	if err != nil {
+		t.Fatalf("encode params: %v", err)
+	}
+	activatedAt := now.Add(-time.Hour)
+	champion := store.GeneRecord{
+		BaseModel:   store.BaseModel{CreatedAt: now, UpdatedAt: now},
+		StrategyID:  sigbalance.StrategyID,
+		Role:        store.GeneRoleChampion,
+		ParamPack:   rawParams,
+		ActivatedAt: &activatedAt,
+	}
+	if err := db.Create(&champion).Error; err != nil {
+		t.Fatalf("create champion: %v", err)
+	}
+
+	inst := store.StrategyInstance{
+		BaseModel:         store.BaseModel{CreatedAt: now, UpdatedAt: now},
+		UserID:            user.ID,
+		TemplateID:        template.ID,
+		ActiveGeneID:      &champion.ID,
+		Name:              "Override instance",
+		Symbol:            "OVERRIDEUSDT",
+		Status:            store.InstanceStatusStopped,
+		CapitalQuotaUSDT:  2500,
+		MonthlyInjectUSDT: 500,
+		ColdSealedBTC:     0,
+	}
+	if err := db.Create(&inst).Error; err != nil {
+		t.Fatalf("create instance: %v", err)
+	}
+	seedBacktestKLines(t, db, inst.Symbol, 320)
+
+	reqBody, err := json.Marshal(map[string]any{
+		"instance_id":  inst.ID,
+		"use_champion": true,
+		"capital_policy": map[string]any{
+			"initial_capital_usdt": 10000,
+			"monthly_inject_usdt":  0,
+			"cold_sealed_btc":      0,
+		},
+	})
+	if err != nil {
+		t.Fatalf("marshal request: %v", err)
+	}
+
+	gin.SetMode(gin.TestMode)
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+	c.Request = httptest.NewRequest(http.MethodPost, "/api/v1/backtests", bytes.NewReader(reqBody))
+	c.Request.Header.Set("Content-Type", "application/json")
+	c.Set(claimsContextKey, &auth.Claims{UserID: user.ID, Role: "user"})
+
+	NewBacktestHandler(db).Create(c)
+
+	if recorder.Code != http.StatusAccepted {
+		t.Fatalf("expected status 202, got %d body=%s", recorder.Code, recorder.Body.String())
+	}
+
+	var payload backtestRun
+	if err := json.Unmarshal(recorder.Body.Bytes(), &payload); err != nil {
+		t.Fatalf("decode response: %v", err)
+	}
+	if payload.InstanceID == nil || *payload.InstanceID != inst.ID {
+		t.Fatalf("expected instance id %d, got %+v", inst.ID, payload.InstanceID)
+	}
+	if payload.StrategyID != sigbalance.StrategyID || payload.Symbol != inst.Symbol {
+		t.Fatalf("expected instance strategy and symbol, got %+v", payload)
+	}
+	if payload.Result == nil || payload.Result.TotalInjected != 10000 {
+		t.Fatalf("expected capital override to drive total injected 10000, got %+v", payload.Result)
+	}
+
+	var summaryCount int64
+	if err := db.Model(&store.InstanceBacktestSummary{}).Where("instance_id = ?", inst.ID).Count(&summaryCount).Error; err != nil {
+		t.Fatalf("count summaries: %v", err)
+	}
+	if summaryCount != 0 {
+		t.Fatalf("expected comparison backtest not to persist instance summary, got %d", summaryCount)
+	}
+}
+
 func TestBacktestLoadBarsAppliesDateRange(t *testing.T) {
 	db := newSystemStatusTestDB(t)
 	symbol := "RANGEUSDT"

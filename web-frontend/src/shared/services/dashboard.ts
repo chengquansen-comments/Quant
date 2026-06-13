@@ -18,6 +18,12 @@ export type StrategyManifest = {
   version?: string
   is_spot?: boolean
   description?: string
+  title?: string
+  color?: string
+  exchange?: string
+  pairs?: string[]
+  supports_evolution?: boolean
+  config_key?: string
 }
 
 export type Instance = {

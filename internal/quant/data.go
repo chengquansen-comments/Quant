@@ -11,6 +11,14 @@ type Bar struct {
 	Volume   float64 `json:"volume"`
 }
 
+type PriceBar struct {
+	OpenTime int64   `json:"open_time"`
+	Open     float64 `json:"open"`
+	High     float64 `json:"high"`
+	Low      float64 `json:"low"`
+	Close    float64 `json:"close"`
+}
+
 type PortfolioSnapshot struct {
 	USDTBalance   float64 `json:"usdt_balance"`
 	DeadBTC       float64 `json:"dead_btc"`
@@ -23,6 +31,7 @@ type StrategyInput struct {
 	Symbol       string            `json:"symbol"`
 	Closes       []float64         `json:"closes"`
 	Timestamps   []int64           `json:"timestamps"`
+	PriceBars    []PriceBar        `json:"price_bars,omitempty"`
 	Portfolio    PortfolioSnapshot `json:"portfolio"`
 	Lots         []SpotLot         `json:"lots"`
 	RuntimeState map[string]any    `json:"runtime_state"`

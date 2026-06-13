@@ -15,3 +15,17 @@ func ExtractTimestamps(bars []Bar) []int64 {
 	}
 	return timestamps
 }
+
+func ExtractPriceBars(bars []Bar) []PriceBar {
+	priceBars := make([]PriceBar, 0, len(bars))
+	for _, bar := range bars {
+		priceBars = append(priceBars, PriceBar{
+			OpenTime: bar.OpenTime,
+			Open:     bar.Open,
+			High:     bar.High,
+			Low:      bar.Low,
+			Close:    bar.Close,
+		})
+	}
+	return priceBars
+}

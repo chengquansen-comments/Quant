@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react'
 import { Card } from '../../shared/ui/Card'
 import { getStrategies } from '../../shared/services/strategies'
 import { createInstance } from '../../shared/services/instances'
-import { getCatalogItem } from './strategyCatalog'
+import { getTemplateCatalog } from './strategyCatalog'
 
 export function InstanceCreatePage() {
   const navigate = useNavigate()
@@ -63,7 +63,7 @@ export function InstanceCreatePage() {
           <h2 className="text-lg font-semibold text-slate-100">选择策略模板</h2>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             {liveTemplates.map((template) => {
-              const catalog = getCatalogItem(template.strategy_id)
+              const catalog = getTemplateCatalog(template)
               const active = selectedTemplateID === template.id
               return (
                 <button
@@ -95,7 +95,7 @@ export function InstanceCreatePage() {
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-slate-100">填写实例配置</h2>
-              <p className="mt-2 text-sm text-slate-500">{getCatalogItem(selectedTemplate?.strategy_id ?? '')?.title ?? selectedTemplate?.name}</p>
+              <p className="mt-2 text-sm text-slate-500">{getTemplateCatalog(selectedTemplate)?.title ?? selectedTemplate?.name}</p>
             </div>
             <button
               className="inline-flex items-center gap-2 rounded-full border border-white/8 px-4 py-2 text-sm text-slate-300 hover:text-[#2dd4bf]"
@@ -124,7 +124,7 @@ export function InstanceCreatePage() {
               onClick={() =>
                 createMutation.mutate({
                   template_id: selectedTemplateID,
-                  name: name || (getCatalogItem(selectedTemplate?.strategy_id ?? '')?.title ?? 'BTC Instance'),
+                  name: name || (getTemplateCatalog(selectedTemplate)?.title ?? 'BTC Instance'),
                   symbol: 'BTCUSDT',
                   capital_quota_usdt: capitalQuota,
                   monthly_inject_usdt: monthlyInject,

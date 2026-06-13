@@ -98,6 +98,26 @@ export type BacktestRun = {
   result?: BacktestMetrics
 }
 
+export type BacktestSpawnPoint = {
+  policy: {
+    initial_capital_usdt: number
+    monthly_inject_usdt: number
+    force_deploy_pct: number
+    cold_sealed_btc: number
+  }
+  risk: {
+    taker_fee_rate: number
+    global_stop_drawdown: number
+    min_order_usdt: number
+  }
+}
+
+export type BacktestCapitalPolicy = {
+  initial_capital_usdt?: number
+  monthly_inject_usdt?: number
+  cold_sealed_btc?: number
+}
+
 export function createBacktest(payload: {
   instance_id?: number
   strategy_id?: string
@@ -108,6 +128,8 @@ export function createBacktest(payload: {
   use_champion?: boolean
   genome_id?: number
   param_pack?: unknown
+  spawn_point?: BacktestSpawnPoint
+  capital_policy?: BacktestCapitalPolicy
 }) {
   return apiFetch<BacktestRun>('/api/v1/backtests', {
     method: 'POST',

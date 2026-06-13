@@ -6,7 +6,13 @@ import (
 
 	"quantsaas/internal/quant"
 	"quantsaas/internal/strategies/cyclebreak"
+	"quantsaas/internal/strategies/cycleguard"
 	"quantsaas/internal/strategies/cyclepivot"
+	"quantsaas/internal/strategies/cyclepivotalpha"
+	"quantsaas/internal/strategies/cyclepivotflex"
+	"quantsaas/internal/strategies/cyclepivotflexv2"
+	"quantsaas/internal/strategies/cyclepivotma"
+	"quantsaas/internal/strategies/cyclepivotplus"
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
@@ -102,6 +108,7 @@ type preparedWindow struct {
 	bars         []quant.Bar
 	closes       []float64
 	timestamps   []int64
+	priceBars    []quant.PriceBar
 	evalStartMS  int64
 	evalStartIdx int
 }
@@ -114,6 +121,18 @@ type backtestOptions struct {
 
 func NewScratch() *Scratch {
 	return &Scratch{}
+}
+
+func RunSpotStrategyBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	spawn quant.SpawnPoint,
+	step func(quant.StrategyInput) quant.StrategyOutput,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, spawn, step, lotStep, lotMin)
 }
 
 func RunSigbalanceBacktest(
@@ -220,6 +239,32 @@ func RunCyclebreakWindowBacktest(
 	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
 }
 
+func RunCycleGuardBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cycleguard.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cycleguard.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCycleGuardWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cycleguard.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cycleguard.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
 func RunCyclePivotBacktest(
 	ctx context.Context,
 	bars []quant.Bar,
@@ -243,6 +288,136 @@ func RunCyclePivotWindowBacktest(
 ) (Metrics, error) {
 	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
 		return cyclepivot.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclePivotPlusBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclepivotplus.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotplus.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclePivotPlusWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclepivotplus.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotplus.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclePivotAlphaBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclepivotalpha.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotalpha.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclePivotAlphaWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclepivotalpha.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotalpha.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclePivotMABacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclepivotma.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotma.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclePivotMAWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclepivotma.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotma.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclePivotFlexBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclepivotflex.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotflex.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclePivotFlexWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclepivotflex.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotflex.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
+func RunCyclePivotFlexV2Backtest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params cyclepivotflexv2.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotflexv2.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunCyclePivotFlexV2WindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params cyclepivotflexv2.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return cyclepivotflexv2.Step(input, params)
 	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
 }
 
@@ -332,6 +507,9 @@ func runSpotBacktestPrepared(
 		window.closes = quant.ExtractCloses(window.bars)
 		window.timestamps = quant.ExtractTimestamps(window.bars)
 	}
+	if len(window.priceBars) != len(window.bars) {
+		window.priceBars = quant.ExtractPriceBars(window.bars)
+	}
 
 	scratch := options.scratch
 	if scratch == nil {
@@ -418,6 +596,7 @@ func runSpotBacktestPrepared(
 				Symbol:       "BTCUSDT",
 				Closes:       window.closes[:i+1],
 				Timestamps:   window.timestamps[:i+1],
+				PriceBars:    window.priceBars[:i+1],
 				Portfolio:    portfolio,
 				Lots:         lots,
 				RuntimeState: runtimeState,
@@ -546,6 +725,7 @@ func preparedFromCrucibleWindow(window quant.CrucibleWindow) preparedWindow {
 		bars:         window.Bars,
 		closes:       window.Closes,
 		timestamps:   window.Timestamps,
+		priceBars:    quant.ExtractPriceBars(window.Bars),
 		evalStartMS:  window.EvalStartMS,
 		evalStartIdx: evalStartIdx,
 	}

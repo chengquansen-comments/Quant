@@ -13,8 +13,9 @@ import (
 	"quantsaas/internal/quant"
 	saasconfig "quantsaas/internal/saas/config"
 	"quantsaas/internal/saas/epoch"
+	"quantsaas/internal/saas/ga"
 	"quantsaas/internal/saas/store"
-	"quantsaas/internal/strategies/sigbalance"
+	"quantsaas/internal/saas/strategyregistry"
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
@@ -38,6 +39,7 @@ type challengerView struct {
 	ScoreTotal    float64                `json:"score_total"`
 	MaxDrawdown   float64                `json:"max_drawdown"`
 	WindowScores  []quant.CrucibleResult `json:"window_scores"`
+	OverfitReport *ga.OverfitReport      `json:"overfit_report,omitempty"`
 	CreatedAt     time.Time              `json:"created_at"`
 	ActivatedAt   *time.Time             `json:"activated_at,omitempty"`
 	PromoteTaskID *uint                  `json:"promote_task_id,omitempty"`
@@ -220,6 +222,9 @@ func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 		if challenger.Role != store.GeneRoleChallenger {
 			return errors.New("target gene is not a challenger")
 		}
+		if report := decodeOverfitReport(challenger.OverfitReport); report != nil && !report.CanPromote {
+			return fmt.Errorf("overfit guard rejected this challenger: %s", report.Summary)
+		}
 
 		now := time.Now().UTC()
 		if err := tx.Model(&store.GeneRecord{}).
@@ -288,15 +293,16 @@ func (h *EvolutionHandler) GetChampion(c *gin.Context) {
 	}
 
 	response := gin.H{
-		"id":            gene.ID,
-		"strategy_id":   gene.StrategyID,
-		"role":          gene.Role,
-		"score_total":   gene.ScoreTotal,
-		"max_drawdown":  gene.MaxDrawdown,
-		"window_scores": decodeWindowScores(gene.WindowScores),
-		"param_pack":    rawJSON(gene.ParamPack),
-		"created_at":    gene.CreatedAt,
-		"activated_at":  gene.ActivatedAt,
+		"id":             gene.ID,
+		"strategy_id":    gene.StrategyID,
+		"role":           gene.Role,
+		"score_total":    gene.ScoreTotal,
+		"max_drawdown":   gene.MaxDrawdown,
+		"window_scores":  decodeWindowScores(gene.WindowScores),
+		"overfit_report": decodeOverfitReport(gene.OverfitReport),
+		"param_pack":     rawJSON(gene.ParamPack),
+		"created_at":     gene.CreatedAt,
+		"activated_at":   gene.ActivatedAt,
 	}
 	payload, err := json.Marshal(response)
 	if err != nil {
@@ -329,22 +335,23 @@ func (h *EvolutionHandler) latestTask(ctx context.Context, strategyID string) (*
 func requestedStrategyID(c *gin.Context) string {
 	strategyID := strings.TrimSpace(c.Query("strategy_id"))
 	if strategyID == "" {
-		return sigbalance.StrategyID
+		return strategyregistry.DefaultStrategyID
 	}
 	return strategyID
 }
 
 func challengerToView(row store.GeneRecord) challengerView {
 	return challengerView{
-		ID:           row.ID,
-		StrategyID:   row.StrategyID,
-		Role:         row.Role,
-		ParamPack:    rawJSON(row.ParamPack),
-		ScoreTotal:   row.ScoreTotal,
-		MaxDrawdown:  row.MaxDrawdown,
-		WindowScores: decodeWindowScores(row.WindowScores),
-		CreatedAt:    row.CreatedAt,
-		ActivatedAt:  row.ActivatedAt,
+		ID:            row.ID,
+		StrategyID:    row.StrategyID,
+		Role:          row.Role,
+		ParamPack:     rawJSON(row.ParamPack),
+		ScoreTotal:    row.ScoreTotal,
+		MaxDrawdown:   row.MaxDrawdown,
+		WindowScores:  decodeWindowScores(row.WindowScores),
+		OverfitReport: decodeOverfitReport(row.OverfitReport),
+		CreatedAt:     row.CreatedAt,
+		ActivatedAt:   row.ActivatedAt,
 	}
 }
 
@@ -373,6 +380,20 @@ func decodeWindowScores(payload []byte) []quant.CrucibleResult {
 		return []quant.CrucibleResult{}
 	}
 	return windowScores
+}
+
+func decodeOverfitReport(payload []byte) *ga.OverfitReport {
+	if len(payload) == 0 {
+		return nil
+	}
+	var report ga.OverfitReport
+	if err := json.Unmarshal(payload, &report); err != nil {
+		return nil
+	}
+	if report.Status == "" && report.Summary == "" {
+		return nil
+	}
+	return &report
 }
 
 func rawJSON(payload []byte) json.RawMessage {

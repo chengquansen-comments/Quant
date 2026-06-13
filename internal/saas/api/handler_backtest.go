@@ -15,14 +15,7 @@ import (
 	"quantsaas/internal/adapters/backtest"
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
-	"quantsaas/internal/strategies/cyclebreak"
-	"quantsaas/internal/strategies/cyclepivot"
-	"quantsaas/internal/strategies/cyclesig"
-	"quantsaas/internal/strategies/cyclesigdonchian"
-	"quantsaas/internal/strategies/donchian"
-	"quantsaas/internal/strategies/researchspot"
-	"quantsaas/internal/strategies/sigbalance"
-	"quantsaas/internal/strategies/trendvol"
+	"quantsaas/internal/saas/strategyregistry"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -46,16 +39,23 @@ type backtestRun struct {
 }
 
 type createBacktestRequest struct {
-	InstanceID  uint              `json:"instance_id,omitempty"`
-	StrategyID  string            `json:"strategy_id"`
-	Symbol      string            `json:"symbol"`
-	Months      int               `json:"months,omitempty"`
-	FromMS      int64             `json:"from_ms,omitempty"`
-	ToMS        int64             `json:"to_ms,omitempty"`
-	ParamPack   json.RawMessage   `json:"param_pack"`
-	GenomeID    *uint             `json:"genome_id,omitempty"`
-	SpawnPoint  *quant.SpawnPoint `json:"spawn_point,omitempty"`
-	UseChampion bool              `json:"use_champion,omitempty"`
+	InstanceID    uint                           `json:"instance_id,omitempty"`
+	StrategyID    string                         `json:"strategy_id"`
+	Symbol        string                         `json:"symbol"`
+	Months        int                            `json:"months,omitempty"`
+	FromMS        int64                          `json:"from_ms,omitempty"`
+	ToMS          int64                          `json:"to_ms,omitempty"`
+	ParamPack     json.RawMessage                `json:"param_pack"`
+	GenomeID      *uint                          `json:"genome_id,omitempty"`
+	SpawnPoint    *quant.SpawnPoint              `json:"spawn_point,omitempty"`
+	CapitalPolicy *backtestCapitalPolicyOverride `json:"capital_policy,omitempty"`
+	UseChampion   bool                           `json:"use_champion,omitempty"`
+}
+
+type backtestCapitalPolicyOverride struct {
+	InitialCapitalUSDT *float64 `json:"initial_capital_usdt,omitempty"`
+	MonthlyInjectUSDT  *float64 `json:"monthly_inject_usdt,omitempty"`
+	ColdSealedBTC      *float64 `json:"cold_sealed_btc,omitempty"`
 }
 
 type backtestBarWindow struct {
@@ -98,7 +98,7 @@ func (h *BacktestHandler) Create(c *gin.Context) {
 	}
 	req.StrategyID = strings.TrimSpace(req.StrategyID)
 	if req.StrategyID == "" {
-		req.StrategyID = sigbalance.StrategyID
+		req.StrategyID = strategyregistry.DefaultStrategyID
 	}
 	if req.Symbol == "" {
 		req.Symbol = "BTCUSDT"
@@ -123,7 +123,7 @@ func (h *BacktestHandler) Create(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, run)
 		return
 	}
-	if inst != nil {
+	if inst != nil && req.SpawnPoint == nil && req.CapitalPolicy == nil {
 		params, err = applyBacktestInstanceSpawnPoint(params, *inst)
 		if err != nil {
 			run.Status = "failed"
@@ -132,6 +132,14 @@ func (h *BacktestHandler) Create(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, run)
 			return
 		}
+	}
+	params, err = applyBacktestCapitalPolicy(req.StrategyID, params, req.CapitalPolicy)
+	if err != nil {
+		run.Status = "failed"
+		run.Error = err.Error()
+		h.runs.Store(runID, run)
+		c.JSON(http.StatusBadRequest, run)
+		return
 	}
 
 	window, err := normalizeBacktestBarWindow(req)
@@ -171,7 +179,7 @@ func (h *BacktestHandler) Create(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, run)
 		return
 	}
-	if inst != nil {
+	if shouldPersistInstanceBacktest(req, inst) {
 		if err := h.saveInstanceBacktestSummary(c.Request.Context(), *inst, runID, metrics); err != nil {
 			run.Status = "failed"
 			run.Error = err.Error()
@@ -202,7 +210,7 @@ func (h *BacktestHandler) resolveParams(ctx context.Context, req createBacktestR
 		if err != nil {
 			return nil, err
 		}
-		return withBacktestSpawnPoint(params, req.SpawnPoint)
+		return withBacktestSpawnPoint(req.StrategyID, params, req.SpawnPoint)
 	}
 
 	if len(req.ParamPack) > 0 && string(req.ParamPack) != "null" {
@@ -210,7 +218,7 @@ func (h *BacktestHandler) resolveParams(ctx context.Context, req createBacktestR
 		if err != nil {
 			return nil, err
 		}
-		return withBacktestSpawnPoint(params, req.SpawnPoint)
+		return withBacktestSpawnPoint(req.StrategyID, params, req.SpawnPoint)
 	}
 
 	if req.UseChampion {
@@ -219,7 +227,7 @@ func (h *BacktestHandler) resolveParams(ctx context.Context, req createBacktestR
 			if err != nil {
 				return nil, err
 			}
-			return withBacktestSpawnPoint(params, req.SpawnPoint)
+			return withBacktestSpawnPoint(req.StrategyID, params, req.SpawnPoint)
 		}
 
 		var champion store.GeneRecord
@@ -230,7 +238,7 @@ func (h *BacktestHandler) resolveParams(ctx context.Context, req createBacktestR
 		if err == nil {
 			params, decodeErr := decodeBacktestParams(req.StrategyID, champion.ParamPack)
 			if decodeErr == nil {
-				return withBacktestSpawnPoint(params, req.SpawnPoint)
+				return withBacktestSpawnPoint(req.StrategyID, params, req.SpawnPoint)
 			}
 		}
 	}
@@ -239,7 +247,7 @@ func (h *BacktestHandler) resolveParams(ctx context.Context, req createBacktestR
 	if err != nil {
 		return nil, err
 	}
-	return withBacktestSpawnPoint(params, req.SpawnPoint)
+	return withBacktestSpawnPoint(req.StrategyID, params, req.SpawnPoint)
 }
 
 func (h *BacktestHandler) loadBacktestInstance(ctx context.Context, userID uint, instanceID uint) (*store.StrategyInstance, error) {
@@ -272,174 +280,55 @@ func (h *BacktestHandler) loadGeneParams(ctx context.Context, geneID uint, strat
 }
 
 func decodeBacktestParams(strategyID string, raw []byte) (any, error) {
-	switch strategyID {
-	case sigbalance.StrategyID:
-		return sigbalance.DecodeParams(raw)
-	case cyclesig.StrategyID:
-		return cyclesig.DecodeParams(raw)
-	case cyclesigdonchian.StrategyID:
-		return cyclesigdonchian.DecodeParams(raw)
-	case cyclebreak.StrategyID:
-		return cyclebreak.DecodeParams(raw)
-	case cyclepivot.StrategyID:
-		return cyclepivot.DecodeParams(raw)
-	case donchian.StrategyID:
-		return donchian.DecodeParams(raw)
-	case trendvol.StrategyID:
-		return trendvol.DecodeParams(raw)
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			return researchspot.DecodeTrendvolParams(strategyID, raw)
-		}
-		return nil, fmt.Errorf("unsupported strategy %q", strategyID)
-	}
+	return strategyregistry.DecodeParams(strategyID, raw)
 }
 
 func defaultBacktestParams(strategyID string) (any, error) {
-	switch strategyID {
-	case sigbalance.StrategyID:
-		return sigbalance.DefaultParams(), nil
-	case cyclesig.StrategyID:
-		return cyclesig.DefaultParams(), nil
-	case cyclesigdonchian.StrategyID:
-		return cyclesigdonchian.DefaultParams(), nil
-	case cyclebreak.StrategyID:
-		return cyclebreak.DefaultParams(), nil
-	case cyclepivot.StrategyID:
-		return cyclepivot.DefaultParams(), nil
-	case donchian.StrategyID:
-		return donchian.DefaultParams(), nil
-	case trendvol.StrategyID:
-		return trendvol.DefaultParams(), nil
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			return researchspot.DefaultTrendvolParams(strategyID), nil
-		}
-		return nil, fmt.Errorf("unsupported strategy %q", strategyID)
-	}
+	return strategyregistry.DefaultParams(strategyID)
 }
 
-func withBacktestSpawnPoint(params any, spawn *quant.SpawnPoint) (any, error) {
+func withBacktestSpawnPoint(strategyID string, params any, spawn *quant.SpawnPoint) (any, error) {
 	if spawn == nil {
 		return params, nil
 	}
-	switch typed := params.(type) {
-	case sigbalance.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	case cyclesig.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	case cyclesigdonchian.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	case cyclebreak.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	case cyclepivot.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	case donchian.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	case trendvol.Params:
-		typed.SpawnPoint = *spawn
-		return typed, nil
-	default:
-		return nil, errors.New("unsupported strategy params")
+	return strategyregistry.MutateSpawnPoint(strategyID, params, func(point *quant.SpawnPoint) {
+		*point = *spawn
+	})
+}
+
+func applyBacktestCapitalPolicy(strategyID string, params any, override *backtestCapitalPolicyOverride) (any, error) {
+	if override == nil {
+		return params, nil
 	}
+	return strategyregistry.MutateSpawnPoint(strategyID, params, func(point *quant.SpawnPoint) {
+		if override.InitialCapitalUSDT != nil {
+			point.Policy.InitialCapitalUSDT = *override.InitialCapitalUSDT
+		}
+		if override.MonthlyInjectUSDT != nil {
+			point.Policy.MonthlyInjectUSDT = *override.MonthlyInjectUSDT
+		}
+		if override.ColdSealedBTC != nil {
+			point.Policy.ColdSealedBTC = *override.ColdSealedBTC
+		}
+		if point.Risk.MinOrderUSDT <= 0 {
+			point.Risk.MinOrderUSDT = quant.DefaultMinOrderUSDT
+		}
+	})
 }
 
 func applyBacktestInstanceSpawnPoint(params any, inst store.StrategyInstance) (any, error) {
-	spawn := func(point *quant.SpawnPoint) {
+	return strategyregistry.MutateSpawnPoint(inst.Template.StrategyID, params, func(point *quant.SpawnPoint) {
 		point.Policy.InitialCapitalUSDT = inst.CapitalQuotaUSDT
 		point.Policy.MonthlyInjectUSDT = inst.MonthlyInjectUSDT
 		point.Policy.ColdSealedBTC = inst.ColdSealedBTC
 		if point.Risk.MinOrderUSDT <= 0 {
 			point.Risk.MinOrderUSDT = quant.DefaultMinOrderUSDT
 		}
-	}
-	switch typed := params.(type) {
-	case sigbalance.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	case cyclesig.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	case cyclesigdonchian.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	case cyclebreak.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	case cyclepivot.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	case donchian.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	case trendvol.Params:
-		spawn(&typed.SpawnPoint)
-		return typed, nil
-	default:
-		return nil, errors.New("unsupported strategy params")
-	}
+	})
 }
 
 func runBacktestForStrategy(ctx context.Context, strategyID string, bars []quant.Bar, evalStartMS int64, params any) (backtest.Metrics, error) {
-	switch strategyID {
-	case sigbalance.StrategyID:
-		typed, ok := params.(sigbalance.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid sigbalance params")
-		}
-		return backtest.RunSigbalanceBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	case cyclesig.StrategyID:
-		typed, ok := params.(cyclesig.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid cyclesig params")
-		}
-		return backtest.RunCycleSigBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	case cyclesigdonchian.StrategyID:
-		typed, ok := params.(cyclesigdonchian.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid cyclesig donchian params")
-		}
-		return backtest.RunCycleSigDonchianBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	case cyclebreak.StrategyID:
-		typed, ok := params.(cyclebreak.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid cyclebreak params")
-		}
-		return backtest.RunCyclebreakBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	case cyclepivot.StrategyID:
-		typed, ok := params.(cyclepivot.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid cyclepivot params")
-		}
-		return backtest.RunCyclePivotBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	case donchian.StrategyID:
-		typed, ok := params.(donchian.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid donchian params")
-		}
-		return backtest.RunDonchianBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	case trendvol.StrategyID:
-		typed, ok := params.(trendvol.Params)
-		if !ok {
-			return backtest.Metrics{}, errors.New("invalid trendvol params")
-		}
-		return backtest.RunTrendvolBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			typed, ok := params.(trendvol.Params)
-			if !ok {
-				return backtest.Metrics{}, errors.New("invalid research spot params")
-			}
-			return backtest.RunTrendvolBacktest(ctx, bars, evalStartMS, typed, 0.000001, 0.000001)
-		}
-		return backtest.Metrics{}, fmt.Errorf("unsupported strategy %q", strategyID)
-	}
+	return strategyregistry.RunBacktest(ctx, strategyID, bars, evalStartMS, params)
 }
 
 func instanceIDPointer(inst *store.StrategyInstance) *uint {
@@ -448,6 +337,10 @@ func instanceIDPointer(inst *store.StrategyInstance) *uint {
 	}
 	id := inst.ID
 	return &id
+}
+
+func shouldPersistInstanceBacktest(req createBacktestRequest, inst *store.StrategyInstance) bool {
+	return inst != nil && req.SpawnPoint == nil && req.CapitalPolicy == nil
 }
 
 func normalizeBacktestBarWindow(req createBacktestRequest) (backtestBarWindow, error) {

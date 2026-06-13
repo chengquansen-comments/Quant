@@ -16,11 +16,16 @@ type CrucibleWindow struct {
 }
 
 type CrucibleResult struct {
-	Window string  `json:"window"`
-	Score  float64 `json:"score"`
-	ROI    float64 `json:"roi"`
-	MaxDD  float64 `json:"max_dd"`
-	Alpha  float64 `json:"alpha"`
+	Window          string  `json:"window"`
+	Score           float64 `json:"score"`
+	ROI             float64 `json:"roi"`
+	MaxDD           float64 `json:"max_dd"`
+	Alpha           float64 `json:"alpha"`
+	DCAROI          float64 `json:"dca_roi,omitempty"`
+	DCAMaxDD        float64 `json:"dca_max_dd,omitempty"`
+	ExcessDrawdown  float64 `json:"excess_drawdown,omitempty"`
+	DrawdownPenalty float64 `json:"drawdown_penalty,omitempty"`
+	Fatal           bool    `json:"fatal,omitempty"`
 }
 
 func BuildCrucibleWindows(bars []Bar, warmupDays int) ([]CrucibleWindow, error) {

@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Area, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { Card } from '../../shared/ui/Card'
 import { formatMoney, formatPercent } from '../../shared/lib/format'
+import { isPreferenceRecord, loadPreference, savePreference } from '../../shared/lib/preferences'
 import { createBacktest, getBacktest } from '../../shared/services/backtests'
 import type { BacktestMetrics, CapitalFlow, RebalanceEvent, TradeIntent } from '../../shared/services/backtests'
+import { getDashboard } from '../../shared/services/dashboard'
 import { getGenomes } from '../../shared/services/evolution'
 import { getInstances } from '../../shared/services/instances'
 
 const DEFAULT_BACKTEST_YEARS = 4
 const BACKTEST_YEAR_OPTIONS = [1, 4, 8, 12] as const
+const BACKTEST_PREFERENCES_KEY = 'backtesting-page'
+const INSTANCE_COMPARISON_INITIAL_CAPITAL_USDT = 10000
+const INSTANCE_COMPARISON_COLORS = ['#38bdf8', '#a3e635', '#f97316', '#c084fc', '#f43f5e', '#22c55e', '#eab308', '#60a5fa']
 
 type BacktestDateRange = {
   from: string
@@ -19,30 +24,54 @@ type BacktestDateRange = {
 }
 
 type ChartView = 'account' | 'budget'
+type BacktestMode = 'champion' | 'challenger' | 'json'
+
+type BacktestPreferences = {
+  chartView: ChartView
+  customJSON: string
+  genomeID: number
+  instanceID: number
+  mode: BacktestMode
+  range: BacktestDateRange
+}
 
 type ChartPoint = {
   btc: number | null
   dca: number | null
   index: number
-  strategy: number
+  strategy: number | null
   totalBtc: number | null
   totalStrategy: number | null
   x: number
+  [key: string]: number | null
+}
+
+type InstanceComparisonSeries = {
+  color: string
+  key: string
+  name: string
+  points: ChartPoint[]
 }
 
 export function BacktestingPage() {
   const queryClient = useQueryClient()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [instanceID, setInstanceID] = useState<number>(Number(searchParams.get('instance') ?? 0))
-  const [backtestRange, setBacktestRange] = useState<BacktestDateRange>(() => parseBacktestDateRange(searchParams))
-  const [mode, setMode] = useState<'champion' | 'challenger' | 'json'>('champion')
-  const [genomeID, setGenomeID] = useState<number>(0)
-  const [customJSON, setCustomJSON] = useState('{}')
+  const [initialPreferences] = useState(() => loadPreference(BACKTEST_PREFERENCES_KEY, defaultBacktestPreferences(), normalizeBacktestPreferences))
+  const [instanceID, setInstanceID] = useState<number>(() => Number(searchParams.get('instance') ?? 0) || initialPreferences.instanceID)
+  const [backtestRange, setBacktestRange] = useState<BacktestDateRange>(() => parseBacktestDateRange(searchParams, initialPreferences.range))
+  const [mode, setMode] = useState<BacktestMode>(initialPreferences.mode)
+  const [genomeID, setGenomeID] = useState<number>(initialPreferences.genomeID)
+  const [customJSON, setCustomJSON] = useState(initialPreferences.customJSON)
   const [activeRunID, setActiveRunID] = useState<string | null>(null)
-  const [chartView, setChartView] = useState<ChartView>('account')
+  const [chartView, setChartView] = useState<ChartView>(initialPreferences.chartView)
 
+  const dashboardQuery = useQuery({ queryKey: ['dashboard'], queryFn: getDashboard, refetchInterval: 60000 })
   const instancesQuery = useQuery({ queryKey: ['instances'], queryFn: getInstances })
-  const selectedInstance = instancesQuery.data?.find((instance) => instance.id === instanceID) ?? null
+  const currentInstances = useMemo(
+    () => dashboardQuery.data?.instances ?? instancesQuery.data ?? [],
+    [dashboardQuery.data?.instances, instancesQuery.data],
+  )
+  const selectedInstance = currentInstances.find((instance) => instance.id === instanceID) ?? null
   const selectedStrategyID = selectedInstance?.template?.strategy_id
   const genomesQuery = useQuery({
     queryKey: ['evolution-genomes', selectedStrategyID],
@@ -67,12 +96,24 @@ export function BacktestingPage() {
   })
 
   useEffect(() => {
-    if (!instanceID && instancesQuery.data?.length) {
-      const firstID = instancesQuery.data[0].id
-      setInstanceID(firstID)
-      setSearchParams(buildBacktestSearchParams(firstID, backtestRange), { replace: true })
+    if (!currentInstances.length || currentInstances.some((instance) => instance.id === instanceID)) {
+      return
     }
-  }, [backtestRange, instanceID, instancesQuery.data, setSearchParams])
+    const firstID = currentInstances[0].id
+    setInstanceID(firstID)
+    setSearchParams(buildBacktestSearchParams(firstID, backtestRange), { replace: true })
+  }, [backtestRange, currentInstances, instanceID, setSearchParams])
+
+  useEffect(() => {
+    savePreference(BACKTEST_PREFERENCES_KEY, {
+      chartView,
+      customJSON,
+      genomeID,
+      instanceID,
+      mode,
+      range: backtestRange,
+    })
+  }, [backtestRange, chartView, customJSON, genomeID, instanceID, mode])
 
   const selectableGenomes = useMemo(
     () =>
@@ -83,6 +124,35 @@ export function BacktestingPage() {
   )
   const selectedGenome = selectableGenomes.find((genome) => genome.id === genomeID) ?? null
   const isBacktestRangeValid = isValidBacktestDateRange(backtestRange)
+  const comparisonQueries = useQueries({
+    queries: currentInstances.map((instance) => {
+      const strategyID = instance.template?.strategy_id
+      return {
+        queryKey: [
+          'backtest-instance-comparison',
+          instance.id,
+          strategyID,
+          instance.symbol,
+          instance.active_gene_id ?? 0,
+          backtestRange.from,
+          backtestRange.to,
+          INSTANCE_COMPARISON_INITIAL_CAPITAL_USDT,
+        ],
+        queryFn: () =>
+          createBacktest({
+            instance_id: instance.id,
+            from_ms: dateInputToStartMS(backtestRange.from),
+            to_ms: dateInputToEndMS(backtestRange.to),
+            use_champion: true,
+            capital_policy: standardComparisonCapitalPolicy(),
+          }),
+        enabled: Boolean(strategyID && instance.symbol && isBacktestRangeValid),
+        refetchOnWindowFocus: false,
+        retry: false,
+        staleTime: 5 * 60 * 1000,
+      }
+    }),
+  })
   const metrics = runQuery.data?.result
   const hasTimeAxis = Boolean(metrics?.equity_timestamps?.length && metrics.equity_timestamps.length === metrics.equity_curve.length)
   const curveData = useMemo<ChartPoint[]>(() => {
@@ -104,6 +174,31 @@ export function BacktestingPage() {
         }
       })
   }, [hasTimeAxis, metrics])
+  const instanceComparisonSeries = useMemo<InstanceComparisonSeries[]>(
+    () =>
+      currentInstances
+        .map((instance, index) => {
+          const comparisonMetrics = comparisonQueries[index]?.data?.result
+          const points = comparisonMetricsToChartPoints(comparisonMetrics, instanceComparisonSeriesKey(instance.id))
+          if (!points.length) {
+            return null
+          }
+          return {
+            color: INSTANCE_COMPARISON_COLORS[index % INSTANCE_COMPARISON_COLORS.length],
+            key: instanceComparisonSeriesKey(instance.id),
+            name: instance.name,
+            points,
+          }
+        })
+        .filter((series): series is InstanceComparisonSeries => Boolean(series)),
+    [currentInstances, comparisonQueries],
+  )
+  const instanceComparisonCurveData = useMemo(
+    () => mergeInstanceComparisonChartData(instanceComparisonSeries),
+    [instanceComparisonSeries],
+  )
+  const comparisonPendingCount = comparisonQueries.filter((query) => query.isPending).length
+  const hasChartData = curveData.length > 0 || instanceComparisonCurveData.length > 0 || comparisonPendingCount > 0
 
   const monthlyReturns = useMemo(
     () => metrics?.monthly_returns ?? [],
@@ -146,7 +241,7 @@ export function BacktestingPage() {
                 setSearchParams(buildBacktestSearchParams(nextID, backtestRange))
               }
             }}
-            options={(instancesQuery.data ?? []).map((instance) => ({ label: instance.name, value: String(instance.id) }))}
+            options={currentInstances.map((instance) => ({ label: instance.name, value: String(instance.id) }))}
             value={instanceID ? String(instanceID) : ''}
           />
           <DateRangeInput
@@ -160,7 +255,7 @@ export function BacktestingPage() {
           />
           <SelectCard
             label="参数来源"
-            onChange={(value) => setMode(value as 'champion' | 'challenger' | 'json')}
+            onChange={(value) => setMode(normalizeBacktestMode(value, mode))}
             options={[
               { label: '使用当前最优参数', value: 'champion' },
               { label: '使用指定基因参数', value: 'challenger' },
@@ -234,7 +329,23 @@ export function BacktestingPage() {
             <Stat label="最差月收益" value={formatPercent(metrics.worst_monthly_roi)} />
             <Stat label="连续亏损月" value={String(metrics.max_consecutive_losing_months)} />
           </div>
-          <BacktestChart chartView={chartView} curveData={curveData} hasTimeAxis={hasTimeAxis} setChartView={setChartView} />
+        </>
+      ) : null}
+
+      {hasChartData ? (
+        <BacktestChart
+          chartView={chartView}
+          curveData={curveData}
+          hasTimeAxis={hasTimeAxis}
+          instanceComparisonCurveData={instanceComparisonCurveData}
+          instanceComparisonPendingCount={comparisonPendingCount}
+          instanceComparisonSeries={instanceComparisonSeries}
+          setChartView={setChartView}
+        />
+      ) : null}
+
+      {metrics ? (
+        <>
           <Card className="p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -358,13 +469,20 @@ function BacktestChart({
   chartView,
   curveData,
   hasTimeAxis,
+  instanceComparisonCurveData,
+  instanceComparisonPendingCount,
+  instanceComparisonSeries,
   setChartView,
 }: {
   chartView: ChartView
   curveData: ChartPoint[]
   hasTimeAxis: boolean
+  instanceComparisonCurveData: ChartPoint[]
+  instanceComparisonPendingCount: number
+  instanceComparisonSeries: InstanceComparisonSeries[]
   setChartView: (view: ChartView) => void
 }) {
+  const instanceComparisonKeys = useMemo(() => instanceComparisonSeries.map((series) => series.key), [instanceComparisonSeries])
   const yDomain = useMemo(
     () =>
       chartView === 'account'
@@ -372,95 +490,225 @@ function BacktestChart({
         : chartValueDomain(curveData, ['totalStrategy', 'totalBtc']),
     [chartView, curveData],
   )
+  const instanceComparisonYDomain = useMemo(
+    () => chartValueDomain(instanceComparisonCurveData, instanceComparisonKeys),
+    [instanceComparisonCurveData, instanceComparisonKeys],
+  )
+  const hasBacktestCurve = curveData.length > 0
+  const hasInstanceComparisonCurve = instanceComparisonCurveData.length > 0 && instanceComparisonSeries.length > 0
 
   return (
     <Card className="p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <h3 className="text-lg font-semibold text-slate-100">资金走势</h3>
-        <div className="inline-flex rounded-lg border border-white/10 bg-slate-950/60 p-1">
-          {(['account', 'budget'] as const).map((view) => (
-            <button
-              className={[
-                'min-w-24 rounded-md px-4 py-2 text-sm font-semibold transition',
-                chartView === view ? 'bg-[#2dd4bf] text-slate-950 shadow-sm' : 'text-slate-300 hover:bg-white/[0.06] hover:text-slate-100',
-              ].join(' ')}
-              key={view}
-              onClick={() => setChartView(view)}
-              type="button"
-            >
-              {chartViewLabel(view)}
-            </button>
-          ))}
+        <div>
+          <h3 className="text-lg font-semibold text-slate-100">资金走势</h3>
+          <div className="mt-1 text-sm text-slate-500">
+            {hasInstanceComparisonCurve
+              ? `所有实例按 ${formatMoney(INSTANCE_COMPARISON_INITIAL_CAPITAL_USDT)} USDT 初始资金、不注资回测`
+              : instanceComparisonPendingCount
+                ? `正在生成 ${instanceComparisonPendingCount} 个实例的标准回测`
+                : '等待实例标准回测'}
+          </div>
         </div>
+        {hasBacktestCurve ? (
+          <div className="inline-flex rounded-lg border border-white/10 bg-slate-950/60 p-1">
+            {(['account', 'budget'] as const).map((view) => (
+              <button
+                className={[
+                  'min-w-24 rounded-md px-4 py-2 text-sm font-semibold transition',
+                  chartView === view ? 'bg-[#2dd4bf] text-slate-950 shadow-sm' : 'text-slate-300 hover:bg-white/[0.06] hover:text-slate-100',
+                ].join(' ')}
+                key={view}
+                onClick={() => setChartView(view)}
+                type="button"
+              >
+                {chartViewLabel(view)}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
-      <div className="h-96">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={curveData}>
-            <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />
-            <XAxis
-              axisLine={false}
-              dataKey="x"
-              domain={['dataMin', 'dataMax']}
-              minTickGap={36}
-              stroke="#64748b"
-              tickFormatter={(value) => formatChartTick(Number(value), hasTimeAxis)}
-              tickLine={false}
-              type="number"
-            />
-            <YAxis stroke="#64748b" tickLine={false} axisLine={false} width={80} domain={yDomain} />
-            <Legend
-              align="right"
-              formatter={(value) => formatSeriesName(String(value))}
-              height={32}
-              iconType="line"
-              verticalAlign="top"
-              wrapperStyle={{ color: '#cbd5e1', fontSize: 12, paddingBottom: 8 }}
-            />
-            <Tooltip
-              contentStyle={{ background: '#020617', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 }}
-              formatter={(value, name) => [`${formatMoney(Number(value))} USDT`, formatSeriesName(String(name))]}
-              labelFormatter={(value) => formatChartLabel(Number(value), hasTimeAxis)}
-            />
-            {chartView === 'account' ? (
-              <>
-                <Area dataKey="strategy" name="strategy" stroke="#2dd4bf" fill="rgba(45,212,191,0.16)" strokeWidth={2.4} />
-                <Area dataKey="dca" name="dca" stroke="#64748b" fill="rgba(100,116,139,0.02)" strokeDasharray="6 6" strokeWidth={1.6} />
-                <Line
-                  activeDot={false}
-                  connectNulls
-                  dataKey="btc"
-                  dot={false}
-                  isAnimationActive={false}
-                  name="btc"
-                  stroke="#f59e0b"
-                  strokeWidth={2.4}
-                  type="monotone"
+      {hasBacktestCurve ? (
+        <div className="h-96">
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart data={curveData}>
+              <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />
+              <XAxis
+                axisLine={false}
+                dataKey="x"
+                domain={['dataMin', 'dataMax']}
+                minTickGap={36}
+                stroke="#64748b"
+                tickFormatter={(value) => formatChartTick(Number(value), hasTimeAxis)}
+                tickLine={false}
+                type="number"
+              />
+              <YAxis stroke="#64748b" tickLine={false} axisLine={false} width={80} domain={yDomain} />
+              <Legend
+                align="right"
+                formatter={(value) => formatSeriesName(String(value))}
+                height={32}
+                iconType="line"
+                verticalAlign="top"
+                wrapperStyle={{ color: '#cbd5e1', fontSize: 12, paddingBottom: 8 }}
+              />
+              <Tooltip
+                contentStyle={{ background: '#020617', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 }}
+                formatter={(value, name) => [`${formatMoney(Number(value))} USDT`, formatSeriesName(String(name))]}
+                labelFormatter={(value) => formatChartLabel(Number(value), hasTimeAxis)}
+              />
+              {chartView === 'account' ? (
+                <>
+                  <Area dataKey="strategy" name="strategy" stroke="#2dd4bf" fill="rgba(45,212,191,0.16)" strokeWidth={2.4} />
+                  <Area dataKey="dca" name="dca" stroke="#64748b" fill="rgba(100,116,139,0.02)" strokeDasharray="6 6" strokeWidth={1.6} />
+                  <Line
+                    activeDot={false}
+                    connectNulls
+                    dataKey="btc"
+                    dot={false}
+                    isAnimationActive={false}
+                    name="btc"
+                    stroke="#f59e0b"
+                    strokeWidth={2.4}
+                    type="monotone"
+                  />
+                </>
+              ) : (
+                <>
+                  <Area dataKey="totalStrategy" name="totalStrategy" stroke="#2dd4bf" fill="rgba(45,212,191,0.16)" strokeWidth={2.4} />
+                  <Line
+                    activeDot={false}
+                    connectNulls
+                    dataKey="totalBtc"
+                    dot={false}
+                    isAnimationActive={false}
+                    name="totalBtc"
+                    stroke="#f59e0b"
+                    strokeWidth={2.4}
+                    type="monotone"
+                  />
+                </>
+              )}
+            </ComposedChart>
+          </ResponsiveContainer>
+        </div>
+      ) : null}
+      {hasInstanceComparisonCurve ? (
+        <div className={hasBacktestCurve ? 'mt-8 border-t border-white/10 pt-6' : ''}>
+          <div className="mb-3 text-sm font-semibold text-slate-300">所有实例标准回测走势</div>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={instanceComparisonCurveData}>
+                <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />
+                <XAxis
+                  axisLine={false}
+                  dataKey="x"
+                  domain={['dataMin', 'dataMax']}
+                  minTickGap={36}
+                  stroke="#64748b"
+                  tickFormatter={(value) => formatChartTick(Number(value), true)}
+                  tickLine={false}
+                  type="number"
                 />
-              </>
-            ) : (
-              <>
-                <Area dataKey="totalStrategy" name="totalStrategy" stroke="#2dd4bf" fill="rgba(45,212,191,0.16)" strokeWidth={2.4} />
-                <Line
-                  activeDot={false}
-                  connectNulls
-                  dataKey="totalBtc"
-                  dot={false}
-                  isAnimationActive={false}
-                  name="totalBtc"
-                  stroke="#f59e0b"
-                  strokeWidth={2.4}
-                  type="monotone"
+                <YAxis stroke="#64748b" tickLine={false} axisLine={false} width={80} domain={instanceComparisonYDomain} />
+                <Legend
+                  align="right"
+                  formatter={(value) => formatSeriesName(String(value))}
+                  height={32}
+                  iconType="line"
+                  verticalAlign="top"
+                  wrapperStyle={{ color: '#cbd5e1', fontSize: 12, paddingBottom: 8 }}
                 />
-              </>
-            )}
-          </ComposedChart>
-        </ResponsiveContainer>
-      </div>
+                <Tooltip
+                  contentStyle={{ background: '#020617', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 }}
+                  formatter={(value, name) => [`${formatMoney(Number(value))} USDT`, formatSeriesName(String(name))]}
+                  labelFormatter={(value) => formatChartLabel(Number(value), true)}
+                />
+                {instanceComparisonSeries.map((series) => (
+                  <Line
+                    activeDot={false}
+                    connectNulls
+                    dataKey={series.key}
+                    dot={false}
+                    isAnimationActive={false}
+                    key={series.key}
+                    name={series.name}
+                    stroke={series.color}
+                    strokeWidth={1.8}
+                    type="monotone"
+                  />
+                ))}
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      ) : null}
     </Card>
   )
 }
 
-type ChartValueKey = 'strategy' | 'dca' | 'btc' | 'totalStrategy' | 'totalBtc'
+type ChartValueKey = string
+
+function instanceComparisonSeriesKey(instanceID: number) {
+  return `instance_${instanceID}`
+}
+
+function standardComparisonCapitalPolicy() {
+  return {
+    initial_capital_usdt: INSTANCE_COMPARISON_INITIAL_CAPITAL_USDT,
+    monthly_inject_usdt: 0,
+    cold_sealed_btc: 0,
+  }
+}
+
+function comparisonMetricsToChartPoints(metrics: BacktestMetrics | undefined, key: string): ChartPoint[] {
+  const timestamps = metrics?.equity_timestamps
+  if (!metrics || !timestamps || timestamps.length !== metrics.equity_curve.length) {
+    return []
+  }
+  const points: ChartPoint[] = []
+  metrics.equity_curve.forEach((value, index) => {
+    const timestamp = timestamps[index]
+    if (!Number.isFinite(value) || !Number.isFinite(timestamp)) {
+      return
+    }
+    points.push({
+      btc: null,
+      dca: null,
+      index,
+      strategy: null,
+      totalBtc: null,
+      totalStrategy: null,
+      x: timestamp,
+      [key]: value,
+    })
+  })
+  return points
+}
+
+function mergeInstanceComparisonChartData(instanceComparisonSeries: InstanceComparisonSeries[]) {
+  const points = new Map<number, ChartPoint>()
+
+  for (const series of instanceComparisonSeries) {
+    for (const seriesPoint of series.points) {
+      const x = seriesPoint.x
+      const existing = points.get(x)
+      const point = existing ?? {
+        btc: null,
+        dca: null,
+        index: -1,
+        strategy: null,
+        totalBtc: null,
+        totalStrategy: null,
+        x,
+      }
+      point[series.key] = seriesPoint[series.key]
+      points.set(x, point)
+    }
+  }
+
+  return Array.from(points.values()).sort((left, right) => left.x - right.x)
+}
 
 function normalizedCurve(curve: number[] | undefined, expectedLength: number) {
   if (!Array.isArray(curve) || curve.length !== expectedLength) {
@@ -631,8 +879,59 @@ function Stat({ label, value }: { label: string; value: string }) {
   )
 }
 
-function parseBacktestDateRange(searchParams: URLSearchParams): BacktestDateRange {
-  const fallback = defaultBacktestDateRange()
+function defaultBacktestPreferences(): BacktestPreferences {
+  return {
+    chartView: 'account',
+    customJSON: '{}',
+    genomeID: 0,
+    instanceID: 0,
+    mode: 'champion',
+    range: defaultBacktestDateRange(),
+  }
+}
+
+function normalizeBacktestPreferences(value: unknown, fallback: BacktestPreferences): BacktestPreferences {
+  if (!isPreferenceRecord(value)) {
+    return fallback
+  }
+
+  const range = normalizeStoredBacktestRange(value.range) ?? fallback.range
+  return {
+    chartView: normalizeChartView(value.chartView, fallback.chartView),
+    customJSON: typeof value.customJSON === 'string' ? value.customJSON : fallback.customJSON,
+    genomeID: normalizePositiveInteger(value.genomeID, fallback.genomeID),
+    instanceID: normalizePositiveInteger(value.instanceID, fallback.instanceID),
+    mode: normalizeBacktestMode(value.mode, fallback.mode),
+    range,
+  }
+}
+
+function normalizeStoredBacktestRange(value: unknown) {
+  if (!isPreferenceRecord(value)) {
+    return null
+  }
+  const range = {
+    from: normalizeDateInput(typeof value.from === 'string' ? value.from : null) ?? '',
+    to: normalizeDateInput(typeof value.to === 'string' ? value.to : null) ?? '',
+  }
+  return isValidBacktestDateRange(range) ? range : null
+}
+
+function normalizeBacktestMode(value: unknown, fallback: BacktestMode): BacktestMode {
+  return value === 'champion' || value === 'challenger' || value === 'json' ? value : fallback
+}
+
+function normalizeChartView(value: unknown, fallback: ChartView): ChartView {
+  return value === 'account' || value === 'budget' ? value : fallback
+}
+
+function normalizePositiveInteger(value: unknown, fallback: number) {
+  const number = typeof value === 'number' ? value : Number(value)
+  return Number.isFinite(number) && number > 0 ? Math.trunc(number) : fallback
+}
+
+function parseBacktestDateRange(searchParams: URLSearchParams, preferredRange?: BacktestDateRange): BacktestDateRange {
+  const fallback = preferredRange && isValidBacktestDateRange(preferredRange) ? preferredRange : defaultBacktestDateRange()
   const from = normalizeDateInput(searchParams.get('from')) ?? fallback.from
   const to = normalizeDateInput(searchParams.get('to')) ?? fallback.to
   return { from, to }

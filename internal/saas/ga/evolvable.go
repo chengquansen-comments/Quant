@@ -19,9 +19,39 @@ type DCABaseline struct {
 }
 
 type FitnessResult struct {
-	ScoreTotal  float64                `json:"score_total"`
-	MaxDrawdown float64                `json:"max_drawdown"`
-	Windows     []quant.CrucibleResult `json:"windows"`
+	ScoreTotal    float64                `json:"score_total"`
+	MaxDrawdown   float64                `json:"max_drawdown"`
+	Windows       []quant.CrucibleResult `json:"windows"`
+	OverfitReport *OverfitReport         `json:"overfit_report,omitempty"`
+}
+
+type OverfitReport struct {
+	Status                     string                   `json:"status"`
+	CanPromote                 bool                     `json:"can_promote"`
+	ManualReviewRequired       bool                     `json:"manual_review_required"`
+	AutoPromoteLevel           string                   `json:"auto_promote_level"`
+	Summary                    string                   `json:"summary"`
+	WindowCount                int                      `json:"window_count"`
+	WorstWindow                string                   `json:"worst_window,omitempty"`
+	WorstSliceScore            float64                  `json:"worst_slice_score"`
+	BestWindow                 string                   `json:"best_window,omitempty"`
+	BestSliceScore             float64                  `json:"best_slice_score"`
+	ScoreMean                  float64                  `json:"score_mean"`
+	ScoreStdDev                float64                  `json:"score_std_dev"`
+	ScoreRange                 float64                  `json:"score_range"`
+	NegativeWindowCount        int                      `json:"negative_window_count"`
+	FatalWindowCount           int                      `json:"fatal_window_count"`
+	DCAUnderperformWindowCount int                      `json:"dca_underperform_window_count"`
+	MaxExcessDrawdown          float64                  `json:"max_excess_drawdown"`
+	AverageExcessDrawdown      float64                  `json:"average_excess_drawdown"`
+	Warnings                   []string                 `json:"warnings,omitempty"`
+	ValidationStages           []OverfitValidationStage `json:"validation_stages"`
+}
+
+type OverfitValidationStage struct {
+	Name   string `json:"name"`
+	Status string `json:"status"`
+	Reason string `json:"reason"`
 }
 
 type EvaluablePlan struct {

@@ -235,6 +235,13 @@ func TestRunEpochQuickModePersistsFullReviewFitness(t *testing.T) {
 	if len(windows) != 4 {
 		t.Fatalf("expected persisted full review windows, got %+v", windows)
 	}
+	var overfitReport OverfitReport
+	if err := json.Unmarshal(record.OverfitReport, &overfitReport); err != nil {
+		t.Fatalf("decode overfit report: %v", err)
+	}
+	if overfitReport.WindowCount != 4 || overfitReport.Status == "" {
+		t.Fatalf("expected persisted overfit report for four windows, got %+v", overfitReport)
+	}
 }
 
 func TestTournamentSelectRarelyChoosesFatalIndividual(t *testing.T) {
@@ -262,6 +269,26 @@ func TestTournamentSelectRarelyChoosesFatalIndividual(t *testing.T) {
 
 	if selectedFatal >= 50 {
 		t.Fatalf("expected fatal individual to be selected in <5%% of tournaments, got %d/1000", selectedFatal)
+	}
+}
+
+func TestBuildOverfitReportRejectsFatalWindows(t *testing.T) {
+	report := BuildOverfitReport(FitnessResult{
+		ScoreTotal:  FatalScore,
+		MaxDrawdown: 0.91,
+		Windows: []quant.CrucibleResult{
+			{Window: "6m", Score: FatalScore, MaxDD: 0.91, Fatal: true},
+		},
+	})
+
+	if report.Status != OverfitStatusReject {
+		t.Fatalf("expected reject status, got %+v", report)
+	}
+	if report.CanPromote {
+		t.Fatalf("expected fatal report to block promotion")
+	}
+	if report.FatalWindowCount != 1 {
+		t.Fatalf("expected one fatal window, got %+v", report)
 	}
 }
 

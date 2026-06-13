@@ -35,17 +35,24 @@ func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, pl
 			}
 
 			alpha := metrics.ROI - baseline.ROI
-			score := alpha - 1.5*math.Max(0, metrics.MaxDrawdown-baseline.MaxDrawdown)
+			excessDrawdown := metrics.MaxDrawdown - baseline.MaxDrawdown
+			drawdownPenalty := 1.5 * math.Max(0, excessDrawdown)
+			score := alpha - drawdownPenalty
 			result := quant.CrucibleResult{
-				Window: window.Label,
-				Score:  score,
-				ROI:    metrics.ROI,
-				MaxDD:  metrics.MaxDrawdown,
-				Alpha:  alpha,
+				Window:          window.Label,
+				Score:           score,
+				ROI:             metrics.ROI,
+				MaxDD:           metrics.MaxDrawdown,
+				Alpha:           alpha,
+				DCAROI:          baseline.ROI,
+				DCAMaxDD:        baseline.MaxDrawdown,
+				ExcessDrawdown:  excessDrawdown,
+				DrawdownPenalty: drawdownPenalty,
 			}
 			fatal := metrics.MaxDrawdown >= fatalMaxDrawdown
 			if fatal {
 				result.Score = FatalScore
+				result.Fatal = true
 			}
 			return windowFitness{
 				result:      result,
@@ -65,21 +72,21 @@ func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, pl
 			if plan.Stats != nil {
 				plan.Stats.recordFatalShortcut()
 			}
-			return FitnessResult{
+			return finalizeFitness(FitnessResult{
 				ScoreTotal:  FatalScore,
 				MaxDrawdown: maxDrawdown,
 				Windows:     results,
-			}, nil
+			}), nil
 		}
 
 		scoreTotal += window.Weight * fitness.result.Score
 	}
 
-	return FitnessResult{
+	return finalizeFitness(FitnessResult{
 		ScoreTotal:  scoreTotal,
 		MaxDrawdown: maxDrawdown,
 		Windows:     results,
-	}, nil
+	}), nil
 }
 
 func windowCacheKey(strategyID, fingerprint, windowLabel, spawnFingerprint string) string {

@@ -5,7 +5,7 @@ import { RotateCcw, Trash2 } from 'lucide-react'
 
 import { formatRelative } from '../../shared/lib/format'
 import type { Instance, Template } from '../../shared/services/dashboard'
-import { getCatalogItem } from './strategyCatalog'
+import { getTemplateCatalog } from './strategyCatalog'
 import {
   getTrash,
   purgeInstance,
@@ -138,7 +138,7 @@ function InstanceTrashRow({
   onRestore: (id: number) => void
   pending: boolean
 }) {
-  const catalog = getCatalogItem(instance.template?.strategy_id ?? '')
+  const catalog = getTemplateCatalog(instance.template)
   return (
     <TrashRow
       confirmKey={`instance:${instance.id}`}
@@ -169,7 +169,7 @@ function TemplateTrashRow({
   pending: boolean
   template: Template
 }) {
-  const catalog = getCatalogItem(template.strategy_id)
+  const catalog = getTemplateCatalog(template)
   return (
     <TrashRow
       confirmKey={`template:${template.id}`}

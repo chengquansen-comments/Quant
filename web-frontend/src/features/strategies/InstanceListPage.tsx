@@ -10,7 +10,7 @@ import type { InstanceBacktestSummary } from '../../shared/services/dashboard'
 import { getDashboard } from '../../shared/services/dashboard'
 import { bindInstanceActiveGene, deleteInstance } from '../../shared/services/instances'
 import { StatusBadge } from '../../shared/ui/StatusBadge'
-import { getCatalogItem } from './strategyCatalog'
+import { getTemplateCatalog } from './strategyCatalog'
 
 export function InstanceListPage() {
   const queryClient = useQueryClient()
@@ -60,7 +60,7 @@ export function InstanceListPage() {
       <div className="space-y-3">
         {instances.map((instance) => {
           const portfolio = portfolios.find((row) => row.instance_id === instance.id)
-          const catalog = getCatalogItem(instance.template?.strategy_id ?? 'sigbalance-btc-spot')
+          const catalog = getTemplateCatalog(instance.template)
           const summary = instance.backtest_summary ?? null
           return (
             <div key={instance.id} className="grid gap-4 rounded-lg border border-white/6 bg-white/[0.02] p-4 xl:grid-cols-[minmax(0,1.5fr)_140px_minmax(340px,1.4fr)_120px_auto] xl:items-center">

@@ -13,14 +13,7 @@ import (
 	"quantsaas/internal/protocol"
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
-	"quantsaas/internal/strategies/cyclebreak"
-	"quantsaas/internal/strategies/cyclepivot"
-	"quantsaas/internal/strategies/cyclesig"
-	"quantsaas/internal/strategies/cyclesigdonchian"
-	"quantsaas/internal/strategies/donchian"
-	"quantsaas/internal/strategies/researchspot"
-	"quantsaas/internal/strategies/sigbalance"
-	"quantsaas/internal/strategies/trendvol"
+	"quantsaas/internal/saas/strategyregistry"
 
 	"github.com/redis/go-redis/v9"
 	"go.uber.org/zap"
@@ -428,6 +421,7 @@ func (m *Manager) Tick(ctx context.Context, instanceID uint) error {
 		Symbol:     inst.Symbol,
 		Closes:     quant.ExtractCloses(bars),
 		Timestamps: quant.ExtractTimestamps(bars),
+		PriceBars:  quant.ExtractPriceBars(bars),
 		Portfolio: quant.PortfolioSnapshot{
 			USDTBalance:   portfolio.USDTBalance,
 			DeadBTC:       portfolio.DeadBTC,
@@ -661,151 +655,46 @@ func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (an
 }
 
 func isSupportedSpotStrategy(strategyID string) bool {
-	switch strategyID {
-	case sigbalance.StrategyID, cyclesig.StrategyID, cyclesigdonchian.StrategyID, cyclebreak.StrategyID, cyclepivot.StrategyID, trendvol.StrategyID, donchian.StrategyID:
-		return true
-	default:
-		return researchspot.IsStrategyID(strategyID)
-	}
+	return strategyregistry.SpotSupported(strategyID)
 }
 
 func defaultStrategyParams(strategyID string) any {
-	switch strategyID {
-	case cyclesig.StrategyID:
-		return cyclesig.DefaultParams()
-	case cyclesigdonchian.StrategyID:
-		return cyclesigdonchian.DefaultParams()
-	case cyclebreak.StrategyID:
-		return cyclebreak.DefaultParams()
-	case cyclepivot.StrategyID:
-		return cyclepivot.DefaultParams()
-	case donchian.StrategyID:
-		return donchian.DefaultParams()
-	case trendvol.StrategyID:
-		return trendvol.DefaultParams()
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			return researchspot.DefaultTrendvolParams(strategyID)
-		}
-		return sigbalance.DefaultParams()
+	params, err := strategyregistry.DefaultParams(strategyID)
+	if err != nil {
+		return nil
 	}
+	return params
 }
 
 func decodeStrategyParams(strategyID string, raw []byte) (any, error) {
-	switch strategyID {
-	case sigbalance.StrategyID:
-		return sigbalance.DecodeParams(raw)
-	case cyclesig.StrategyID:
-		return cyclesig.DecodeParams(raw)
-	case cyclesigdonchian.StrategyID:
-		return cyclesigdonchian.DecodeParams(raw)
-	case cyclebreak.StrategyID:
-		return cyclebreak.DecodeParams(raw)
-	case cyclepivot.StrategyID:
-		return cyclepivot.DecodeParams(raw)
-	case donchian.StrategyID:
-		return donchian.DecodeParams(raw)
-	case trendvol.StrategyID:
-		return trendvol.DecodeParams(raw)
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			return researchspot.DecodeTrendvolParams(strategyID, raw)
-		}
+	params, err := strategyregistry.DecodeParams(strategyID, raw)
+	if err != nil {
 		return nil, ErrUnsupportedStrategy
 	}
+	return params, nil
 }
 
 func applyInstanceSpawnPointToParams(params any, inst store.StrategyInstance) (any, error) {
-	apply := func(point *quant.SpawnPoint) {
+	strategyID := inst.Template.StrategyID
+	if strategyID == "" {
+		return nil, ErrUnsupportedStrategy
+	}
+	return strategyregistry.MutateSpawnPoint(strategyID, params, func(point *quant.SpawnPoint) {
 		point.Policy.InitialCapitalUSDT = inst.CapitalQuotaUSDT
 		point.Policy.MonthlyInjectUSDT = inst.MonthlyInjectUSDT
 		point.Policy.ColdSealedBTC = inst.ColdSealedBTC
 		if point.Risk.MinOrderUSDT <= 0 {
 			point.Risk.MinOrderUSDT = quant.DefaultMinOrderUSDT
 		}
-	}
-
-	switch typed := params.(type) {
-	case sigbalance.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	case cyclesig.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	case cyclesigdonchian.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	case cyclebreak.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	case cyclepivot.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	case donchian.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	case trendvol.Params:
-		apply(&typed.SpawnPoint)
-		return typed, nil
-	default:
-		return nil, ErrUnsupportedStrategy
-	}
+	})
 }
 
 func runSpotStrategyStep(strategyID string, input quant.StrategyInput, params any) (quant.StrategyOutput, error) {
-	switch strategyID {
-	case sigbalance.StrategyID:
-		typed, ok := params.(sigbalance.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return sigbalance.Step(input, typed), nil
-	case cyclesig.StrategyID:
-		typed, ok := params.(cyclesig.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return cyclesig.Step(input, typed), nil
-	case cyclesigdonchian.StrategyID:
-		typed, ok := params.(cyclesigdonchian.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return cyclesigdonchian.Step(input, typed), nil
-	case cyclebreak.StrategyID:
-		typed, ok := params.(cyclebreak.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return cyclebreak.Step(input, typed), nil
-	case cyclepivot.StrategyID:
-		typed, ok := params.(cyclepivot.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return cyclepivot.Step(input, typed), nil
-	case donchian.StrategyID:
-		typed, ok := params.(donchian.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return donchian.Step(input, typed), nil
-	case trendvol.StrategyID:
-		typed, ok := params.(trendvol.Params)
-		if !ok {
-			return quant.StrategyOutput{}, ErrUnsupportedStrategy
-		}
-		return trendvol.Step(input, typed), nil
-	default:
-		if researchspot.IsStrategyID(strategyID) {
-			typed, ok := params.(trendvol.Params)
-			if !ok {
-				return quant.StrategyOutput{}, ErrUnsupportedStrategy
-			}
-			return trendvol.Step(input, typed), nil
-		}
+	output, err := strategyregistry.RunStep(strategyID, input, params)
+	if err != nil {
 		return quant.StrategyOutput{}, ErrUnsupportedStrategy
 	}
+	return output, nil
 }
 
 func (m *Manager) markInstanceError(ctx context.Context, instanceID uint, cause error) error {

@@ -1,3 +1,5 @@
+import type { Template } from '../../shared/services/dashboard'
+
 export type StrategyCatalogItem = {
   strategyID: string
   title: string
@@ -6,6 +8,7 @@ export type StrategyCatalogItem = {
   exchange: string
   pairs: string[]
   supportsEvolution: boolean
+  configKey?: string
 }
 
 export const strategyCatalog: Record<string, StrategyCatalogItem> = {
@@ -49,6 +52,16 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     pairs: ['BTCUSDT'],
     supportsEvolution: true,
   },
+  'cycleguard-btc-spot': {
+    strategyID: 'cycleguard-btc-spot',
+    title: '\u56db\u5e74\u9876\u5e95\u5b88\u536b',
+    description:
+      'Four-year cycle top/bottom template with staged bottom attempts, staged top escapes, breakout adds, and cycle-failure dampening.',
+    color: '#f59e0b',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: true,
+  },
   'cyclepivot-btc-spot': {
     strategyID: 'cyclepivot-btc-spot',
     title: '\u56db\u5e74\u9876\u5e95\u8f6e\u52a8',
@@ -58,6 +71,17 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
     supportsEvolution: true,
+  },
+  'pricecycleml-btc-spot': {
+    strategyID: 'pricecycleml-btc-spot',
+    title: '\u4ef7\u683c\u5468\u671f ML',
+    description:
+      'BTC spot price-cycle template with rule-only fallback and optional external TCN/PatchTST score inputs.',
+    color: '#06b6d4',
+    exchange: 'Bitget Spot',
+    pairs: ['BTCUSDT'],
+    supportsEvolution: false,
+    configKey: 'pricecycleml_btc_spot_config',
   },
   'trendvol-btc-spot': {
     strategyID: 'trendvol-btc-spot',
@@ -156,4 +180,22 @@ export function getCatalogItem(strategyID?: string) {
     return null
   }
   return strategyCatalog[strategyID] ?? null
+}
+
+export function getTemplateCatalog(template?: Template | null): StrategyCatalogItem | null {
+  if (!template) {
+    return null
+  }
+  const fallback = getCatalogItem(template.strategy_id)
+  const manifest = template.manifest
+  return {
+    strategyID: template.strategy_id,
+    title: manifest?.title ?? fallback?.title ?? template.name,
+    description: manifest?.description ?? fallback?.description ?? '',
+    color: manifest?.color ?? fallback?.color ?? '#2dd4bf',
+    exchange: manifest?.exchange ?? fallback?.exchange ?? (template.is_spot ? 'Spot' : 'Model'),
+    pairs: manifest?.pairs?.length ? manifest.pairs : fallback?.pairs ?? (template.is_spot ? ['BTCUSDT'] : []),
+    supportsEvolution: Boolean(manifest?.supports_evolution ?? fallback?.supportsEvolution),
+    configKey: manifest?.config_key ?? fallback?.configKey,
+  }
 }

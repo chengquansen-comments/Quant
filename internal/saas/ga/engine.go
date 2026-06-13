@@ -200,6 +200,7 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 		return EpochResult{}, err
 	}
 
+	bestFitness = finalizeFitness(bestFitness)
 	record, err := e.persistChallenger(ctx, bestGene, bestFitness, plan.Spawn)
 	if err != nil {
 		return EpochResult{}, err
@@ -352,14 +353,20 @@ func (e *EvolutionEngine) persistChallenger(ctx context.Context, bestGene Gene, 
 	if err != nil {
 		return store.GeneRecord{}, fmt.Errorf("marshal window scores: %w", err)
 	}
+	bestFitness = finalizeFitness(bestFitness)
+	overfitReport, err := json.Marshal(bestFitness.OverfitReport)
+	if err != nil {
+		return store.GeneRecord{}, fmt.Errorf("marshal overfit report: %w", err)
+	}
 
 	record := store.GeneRecord{
-		StrategyID:   e.evolvable.StrategyID(),
-		Role:         store.GeneRoleChallenger,
-		ParamPack:    payload,
-		ScoreTotal:   bestFitness.ScoreTotal,
-		MaxDrawdown:  bestFitness.MaxDrawdown,
-		WindowScores: windowScores,
+		StrategyID:    e.evolvable.StrategyID(),
+		Role:          store.GeneRoleChallenger,
+		ParamPack:     payload,
+		ScoreTotal:    bestFitness.ScoreTotal,
+		MaxDrawdown:   bestFitness.MaxDrawdown,
+		WindowScores:  windowScores,
+		OverfitReport: overfitReport,
 	}
 	if err := e.db.WithContext(ctx).Create(&record).Error; err != nil {
 		return store.GeneRecord{}, fmt.Errorf("persist challenger gene: %w", err)

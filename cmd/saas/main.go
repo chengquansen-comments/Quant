@@ -16,15 +16,9 @@ import (
 	"quantsaas/internal/saas/ga"
 	"quantsaas/internal/saas/instance"
 	"quantsaas/internal/saas/store"
+	"quantsaas/internal/saas/strategyregistry"
 	saastemplates "quantsaas/internal/saas/templates"
 	saasws "quantsaas/internal/saas/ws"
-	"quantsaas/internal/strategies/cyclebreak"
-	"quantsaas/internal/strategies/cyclepivot"
-	"quantsaas/internal/strategies/cyclesig"
-	"quantsaas/internal/strategies/cyclesigdonchian"
-	"quantsaas/internal/strategies/donchian"
-	"quantsaas/internal/strategies/researchspot"
-	"quantsaas/internal/strategies/trendvol"
 
 	"go.uber.org/zap"
 )
@@ -66,16 +60,17 @@ func main() {
 		logger.Fatal("restore running instances", zap.Error(err))
 	}
 
-	evolutionEngine := ga.NewEvolutionEngine(db, ga.NewSigbalanceEvolvable())
+	defaultEntry, ok := strategyregistry.Lookup(strategyregistry.DefaultStrategyID)
+	if !ok || defaultEntry.NewEvolvable == nil {
+		logger.Fatal("default evolution strategy is not registered", zap.String("strategy_id", strategyregistry.DefaultStrategyID))
+	}
+	evolutionEngine := ga.NewEvolutionEngine(db, defaultEntry.NewEvolvable())
 	epochService := epoch.NewService(db, evolutionEngine, logger)
-	epochService.RegisterEngine(cyclesig.StrategyID, ga.NewEvolutionEngine(db, ga.NewCycleSigEvolvable()))
-	epochService.RegisterEngine(cyclesigdonchian.StrategyID, ga.NewEvolutionEngine(db, ga.NewCycleSigDonchianEvolvable()))
-	epochService.RegisterEngine(cyclebreak.StrategyID, ga.NewEvolutionEngine(db, ga.NewCyclebreakEvolvable()))
-	epochService.RegisterEngine(cyclepivot.StrategyID, ga.NewEvolutionEngine(db, ga.NewCyclePivotEvolvable()))
-	epochService.RegisterEngine(donchian.StrategyID, ga.NewEvolutionEngine(db, ga.NewDonchianEvolvable()))
-	epochService.RegisterEngine(trendvol.StrategyID, ga.NewEvolutionEngine(db, ga.NewTrendvolEvolvable()))
-	for _, manifest := range researchspot.Manifests {
-		epochService.RegisterEngine(manifest.StrategyID, ga.NewEvolutionEngine(db, ga.NewResearchSpotTrendvolEvolvable(manifest.StrategyID)))
+	for _, entry := range strategyregistry.EvolvableEntries() {
+		if entry.Manifest.StrategyID == strategyregistry.DefaultStrategyID {
+			continue
+		}
+		epochService.RegisterEngine(entry.Manifest.StrategyID, ga.NewEvolutionEngine(db, entry.NewEvolvable()))
 	}
 	if err := epochService.RestoreRunning(context.Background()); err != nil {
 		logger.Fatal("restore running evolution tasks", zap.Error(err))

@@ -5,7 +5,7 @@ import { Sparkles, Trash2 } from 'lucide-react'
 import { Card } from '../../shared/ui/Card'
 import { CardSkeleton } from '../../shared/ui/skeletons/CardSkeleton'
 import { deleteStrategy, getStrategies } from '../../shared/services/strategies'
-import { getCatalogItem } from './strategyCatalog'
+import { getTemplateCatalog } from './strategyCatalog'
 
 export function TemplatesPage() {
   const queryClient = useQueryClient()
@@ -41,67 +41,91 @@ export function TemplatesPage() {
       {deleteError ? (
         <div className="rounded-lg border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{deleteError}</div>
       ) : null}
-      <div className="grid gap-4 lg:grid-cols-2">
-        {(query.data ?? []).map((template) => {
-          const catalog = getCatalogItem(template.strategy_id)
-          return (
-            <Card key={template.id} className="overflow-hidden p-0">
-              <div className="h-1" style={{ backgroundColor: catalog?.color ?? '#2dd4bf' }} />
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <h1 className="text-2xl font-semibold text-slate-100">{catalog?.title ?? template.name}</h1>
-                    <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
-                      {template.manifest?.description ?? catalog?.description ?? '面向数字资产管理的可审计策略模板。'}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-                    {catalog?.supportsEvolution ? (
-                      <div className="inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-3 py-1 text-xs text-[#2dd4bf]">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        支持参数优化
+      <Card className="overflow-hidden p-0">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[980px] text-left text-sm">
+            <thead className="border-b border-white/8 bg-white/[0.02] text-xs uppercase tracking-[0.16em] text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-medium">策略模板</th>
+                <th className="px-4 py-3 font-medium">市场</th>
+                <th className="px-4 py-3 font-medium">交易对</th>
+                <th className="px-4 py-3 font-medium">版本</th>
+                <th className="px-4 py-3 font-medium">实例</th>
+                <th className="px-4 py-3 font-medium">能力</th>
+                <th className="px-4 py-3 text-right font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/6">
+              {(query.data ?? []).map((template) => {
+                const catalog = getTemplateCatalog(template)
+                const title = catalog?.title ?? template.name
+                const description = template.manifest?.description ?? catalog?.description ?? '面向数字资产管理的可审计策略模板。'
+                const pairLabel = (catalog?.pairs ?? ['BTCUSDT']).join(', ')
+                return (
+                  <tr key={template.id} className="align-middle text-slate-300 hover:bg-white/[0.025]">
+                    <td className="px-4 py-3">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: catalog?.color ?? '#2dd4bf' }} />
+                        <div className="min-w-0">
+                          <div className="font-medium text-slate-100">{title}</div>
+                          <div className="mt-1 max-w-[520px] truncate font-mono text-xs text-slate-500">{template.strategy_id}</div>
+                          <div className="mt-1 max-w-[520px] truncate text-xs text-slate-500">{description}</div>
+                        </div>
                       </div>
-                    ) : null}
-                    {confirmID === template.id ? (
-                      <button
-                        className="rounded-full border border-rose-500/20 px-3 py-1 text-xs text-rose-300 disabled:opacity-60"
-                        disabled={deleteMutation.isPending}
-                        onClick={() => deleteMutation.mutate(template.id)}
-                        type="button"
-                      >
-                        确认删除
-                      </button>
-                    ) : (
-                      <button
-                        className="rounded-full border border-white/8 p-2 text-slate-400 hover:text-rose-300"
-                        onClick={() => setConfirmID(template.id)}
-                        title="移入回收站"
-                        type="button"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-                <div className="mt-6 grid gap-4 md:grid-cols-3">
-                  <Meta label="交易所" value={catalog?.exchange ?? 'Spot'} />
-                  <Meta label="交易对" value={(catalog?.pairs ?? ['BTCUSDT']).join(', ')} />
-                  <Meta label="版本" value={template.version} />
-                </div>
-              </div>
-            </Card>
-          )
-        })}
-      </div>
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap text-slate-400">{catalog?.exchange ?? 'Spot'}</td>
+                    <td className="px-4 py-3 whitespace-nowrap font-mono text-slate-300">{pairLabel}</td>
+                    <td className="px-4 py-3 whitespace-nowrap font-mono text-slate-400">v{template.version}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-slate-400">{formatInstanceCount(template.instance_count, template.trashed_instance_count)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {catalog?.supportsEvolution ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-2.5 py-1 text-xs text-[#2dd4bf]">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          参数优化
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-600">—</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end">
+                        {confirmID === template.id ? (
+                          <button
+                            className="rounded-full border border-rose-500/20 px-3 py-1 text-xs text-rose-300 disabled:opacity-60"
+                            disabled={deleteMutation.isPending}
+                            onClick={() => deleteMutation.mutate(template.id)}
+                            type="button"
+                          >
+                            确认删除
+                          </button>
+                        ) : (
+                          <button
+                            className="rounded-full border border-white/8 p-2 text-slate-400 hover:text-rose-300"
+                            onClick={() => setConfirmID(template.id)}
+                            title="移入回收站"
+                            type="button"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Card>
     </div>
   )
 }
 
-function Meta({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-white/6 bg-white/[0.02] p-4">
-      <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</div>
-      <div className="mt-2 text-sm font-medium text-slate-200">{value}</div>
-    </div>
-  )
+function formatInstanceCount(active?: number, trashed?: number) {
+  const activeCount = active ?? 0
+  const trashedCount = trashed ?? 0
+  if (!trashedCount) {
+    return String(activeCount)
+  }
+  return `${activeCount} / 回收站 ${trashedCount}`
 }
