@@ -2530,6 +2530,8 @@ func rowToCandidate(row store.HKIPOEvent) hkipo.CandidateSnapshot {
 		OfferPriceHKD:             row.OfferPriceHKD,
 		BoardLotSize:              row.BoardLotSize,
 		DaysLocked:                row.DaysLocked,
+		DecisionMS:                row.DecisionMS,
+		ListingMS:                 row.ListingMS,
 		ApplicationLotTiers:       decodeApplicationLotTiers(row.ApplicationLotTiersJSON, row.ApplicationLotTiersSource),
 		ApplicationLotTiersSource: row.ApplicationLotTiersSource,
 
@@ -3180,6 +3182,7 @@ func applyHKIPODecisionConfig(base, decision hkipo.ModelConfig) hkipo.ModelConfi
 	base.LiquidityPenaltyPct = decision.LiquidityPenaltyPct
 	base.DisableLadderEvaluations = decision.DisableLadderEvaluations
 	base.DefaultDaysLocked = decision.DefaultDaysLocked
+	base.FundingWindowMaxGapDays = decision.FundingWindowMaxGapDays
 	return base
 }
 

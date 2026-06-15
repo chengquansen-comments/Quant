@@ -10,10 +10,10 @@
 
 | model | count | mae | dir_acc | ev_rank | top_k | loss_avoid | net_err_hkd |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| r39_baseline | 163 | 0.4137 | 0.7669 | 0.3531 | 0.6143 | 0.3235 | 452.63 |
-| market_regime_prior_v2 | 163 | 0.4619 | 0.7362 | 0.2886 | 0.6000 | 0.2353 | 456.16 |
-| r40_topk_boundary_demand_batch_tail_alpha | 163 | 0.4216 | 0.7423 | 0.5494 | 0.6857 | 0.5882 | 535.78 |
-| r41_sparse_gated_r40_alpha | 163 | 0.4095 | 0.7669 | 0.5506 | 0.7143 | 0.4412 | 453.13 |
+| r39_baseline | 170 | 0.4286 | 0.7706 | 0.3925 | 0.6528 | 0.3143 | 472.33 |
+| market_regime_prior_v2 | 170 | 0.4404 | 0.7000 | 0.2861 | 0.6389 | 0.2571 | 433.29 |
+| r40_topk_boundary_demand_batch_tail_alpha | 170 | 0.4325 | 0.7412 | 0.5869 | 0.7083 | 0.5429 | 518.48 |
+| r41_sparse_gated_r40_alpha | 170 | 0.4225 | 0.7706 | 0.5679 | 0.7361 | 0.4286 | 455.17 |
 
 ## Sparse Gate
 
@@ -31,9 +31,9 @@
 | component | count |
 |---|---:|
 | break_probability_penalty | 16 |
-| same_batch_capital_competition_alpha | 63 |
-| topk_boundary_correction | 46 |
+| same_batch_capital_competition_alpha | 65 |
+| topk_boundary_correction | 44 |
 
 ## Boundary Diagnosis
 
-R39 Top-K 边界共 missed_winners=17 false_positives=17 boundary_k±2=98；R40 重点应纠正同批热度排名与融资额竞争造成的边界错配。
+R39 Top-K 边界共 missed_winners=16 false_positives=16 boundary_k±2=100；R40 重点应纠正同批热度排名与融资额竞争造成的边界错配。

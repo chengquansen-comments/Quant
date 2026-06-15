@@ -16,6 +16,8 @@ from typing import Any
 
 
 SYNC_FIELDS = [
+    "sponsor_score",
+    "underwriter_score",
     "offer_size_hkd",
     "market_cap_hkd",
     "offer_to_market_cap_pct",
@@ -32,6 +34,10 @@ SYNC_FIELDS = [
     "old_share_pressure",
     "use_of_proceeds_growth_pct",
     "quality_x_demand",
+]
+
+STRING_SYNC_FIELDS = [
+    "sponsors",
 ]
 
 POSITIVE_ONLY_FIELDS = {
@@ -69,6 +75,7 @@ def main() -> int:
     backfill = load_backfill(Path(args.backfill))
 
     updates: dict[str, int] = {field: 0 for field in SYNC_FIELDS}
+    updates.update({field: 0 for field in STRING_SYNC_FIELDS})
     touched_codes: set[str] = set()
     for event in data.get("events", []):
         candidate = event.get("candidate") or {}
@@ -76,7 +83,17 @@ def main() -> int:
         row = backfill.get(code)
         if not row:
             continue
+        sponsors = str(row.get("sponsors", "")).strip()
+        if sponsors and (args.overwrite or string_event_value_is_missing(candidate.get("sponsors"))):
+            candidate["sponsors"] = sponsors
+            event["sponsors"] = sponsors
+            updates["sponsors"] += 1
+            touched_codes.add(code)
+        elif sponsors and string_event_value_is_missing(event.get("sponsors")) and not string_event_value_is_missing(candidate.get("sponsors")):
+            event["sponsors"] = str(candidate.get("sponsors", "")).strip()
         for field in SYNC_FIELDS:
+            if field in {"sponsor_score", "underwriter_score"}:
+                ensure_sponsor_score(row, field)
             if not backfill_value_is_usable(row, field):
                 continue
             if not args.overwrite and not event_value_is_missing(candidate.get(field)):
@@ -120,9 +137,24 @@ def backfill_value_is_usable(row: dict[str, str], field: str) -> bool:
     return True
 
 
+def ensure_sponsor_score(row: dict[str, str], field: str) -> None:
+    if str(row.get(field, "")).strip():
+        return
+    sponsors = str(row.get("sponsors", "")).strip()
+    if not sponsors:
+        return
+    score = sponsor_score_from_text(sponsors)
+    if score > 0:
+        row[field] = str(score)
+
+
 def event_value_is_missing(value: Any) -> bool:
     parsed = parse_number(value)
     return parsed is None or parsed == 0
+
+
+def string_event_value_is_missing(value: Any) -> bool:
+    return str(value or "").strip() == ""
 
 
 def parse_number(value: Any) -> float | None:
@@ -137,6 +169,17 @@ def parse_number(value: Any) -> float | None:
 def normalize_code(value: Any) -> str:
     text = str(value or "").strip()
     return text.zfill(5) if text else ""
+
+
+def sponsor_score_from_text(value: str) -> float:
+    text = value.lower()
+    tier1 = ["goldman", "morgan stanley", "j.p. morgan", "jp morgan", "cicc", "china international capital", "citic"]
+    tier2 = ["huatai", "haitong", "boci", "ubs", "clsa", "guotai", "ping an"]
+    if any(token in text for token in tier1):
+        return 0.85
+    if any(token in text for token in tier2):
+        return 0.70
+    return 0.50 if text else 0.0
 
 
 if __name__ == "__main__":

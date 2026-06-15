@@ -3,6 +3,7 @@ package cyclepivot
 import (
 	"encoding/json"
 	"math"
+	"strings"
 	"testing"
 	"time"
 
@@ -227,6 +228,90 @@ func TestCyclePivotLegacyAndOldConfigRemainCompatible(t *testing.T) {
 	if len(params.Config.HalvingDatesMS) == 0 || params.Config.CandidateTopScoreThreshold == 0 {
 		encoded, _ := json.Marshal(params.Config)
 		t.Fatalf("adaptive defaults missing after old config decode: %s", encoded)
+	}
+}
+
+func TestLegacyOverlayUsesLegacyTargetAsBase(t *testing.T) {
+	legacyConfig := adaptiveTestConfig()
+	legacyConfig.Mode = ModeLegacy
+	legacyConfig.MinRebalanceDelta = 0
+	legacyConfig.StateChangeCooldownBars = 0
+	legacyConfig.SameDirectionTradeCooldownBars = 0
+	legacyConfig = ClampConfig(legacyConfig)
+
+	overlayConfig := legacyConfig
+	overlayConfig.Mode = ModeLegacyOverlay
+	overlayConfig.LegacyOverlayMode = LegacyOverlayLowTurnover
+	overlayConfig = ClampConfig(overlayConfig)
+
+	closes := repeatedCloses(requiredAdaptiveBars(overlayConfig), 100)
+	input := adaptiveTestInput(overlayConfig, adaptiveNow(overlayConfig, 100), closes, 0.40, nil)
+	legacy := Step(input, Params{Config: legacyConfig, SpawnPoint: DefaultSpawnPoint})
+	overlay := Step(input, Params{Config: overlayConfig, SpawnPoint: DefaultSpawnPoint})
+
+	if got := overlay.Diagnostics["legacy_overlay_base"]; got != ModeLegacy {
+		t.Fatalf("legacy_overlay_base = %v, want %s", got, ModeLegacy)
+	}
+	legacyTarget := floatDiagnostic(t, legacy, "target_weight")
+	overlayBase := floatDiagnostic(t, overlay, "legacy_target_weight")
+	if math.Abs(legacyTarget-overlayBase) > 1e-12 {
+		t.Fatalf("overlay base target = %.8f, want legacy target %.8f", overlayBase, legacyTarget)
+	}
+	if got := overlay.Diagnostics["legacy_overlay_mode"]; got != LegacyOverlayLowTurnover {
+		t.Fatalf("legacy_overlay_mode = %v, want %s", got, LegacyOverlayLowTurnover)
+	}
+	for key := range overlay.Diagnostics {
+		lower := strings.ToLower(key)
+		if strings.Contains(lower, "volume") || strings.Contains(lower, "funding") || strings.Contains(lower, "sentiment") || strings.Contains(lower, "onchain") {
+			t.Fatalf("overlay diagnostics must not use external/volume fields, found %s", key)
+		}
+	}
+}
+
+func TestLowTurnoverSellBypassOnlyBypassesReductions(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.Mode = ModeLegacyOverlay
+	config.LegacyOverlayMode = LegacyOverlayLowTurnoverSellBypass
+	config = ClampConfig(config)
+
+	sellBypass := legacyLowTurnoverBypass(config, 0.60, 0.50, adaptiveFeatures{}, RuntimeState{}, adaptiveDecision{}, true, false)
+	if !sellBypass.BypassReductionFilters || !sellBypass.SellBypassTriggered {
+		t.Fatalf("sell reduction bypass = %+v, want sell bypass", sellBypass)
+	}
+	buyBypass := legacyLowTurnoverBypass(config, 0.50, 0.60, adaptiveFeatures{}, RuntimeState{}, adaptiveDecision{}, true, false)
+	if buyBypass.BypassReductionFilters || buyBypass.SellBypassTriggered {
+		t.Fatalf("buy bypass = %+v, want no bypass for adds", buyBypass)
+	}
+}
+
+func TestLowTurnoverRiskBypassAllowsRiskReduction(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.Mode = ModeLegacyOverlay
+	config.LegacyOverlayMode = LegacyOverlayLowTurnoverRiskBypass
+	config = ClampConfig(config)
+	features := adaptiveFeatures{Price: 90, SMA20W: 100, SMA50W: 110, SMA200D: 105, DrawdownFromATH: 0.35, Return90D: -0.01}
+	decision := adaptiveDecision{TopConfirmationScore: 70}
+
+	reduction := legacyLowTurnoverBypass(config, 0.60, 0.50, features, RuntimeState{}, decision, true, false)
+	if !reduction.BypassReductionFilters || !reduction.RiskBypassTriggered {
+		t.Fatalf("risk reduction bypass = %+v, want risk bypass", reduction)
+	}
+	add := legacyLowTurnoverBypass(config, 0.50, 0.60, features, RuntimeState{}, decision, true, false)
+	if add.BypassReductionFilters || add.RiskBypassTriggered {
+		t.Fatalf("risk add bypass = %+v, want no bypass for adds", add)
+	}
+}
+
+func TestLowTurnoverDrawdownGuardCapsWithoutCuttingBelowCore(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.Mode = ModeLegacyOverlay
+	config.LegacyOverlayMode = LegacyOverlayLowTurnoverDrawdownGuard
+	config.CorePosition = 0.40
+	config = ClampConfig(config)
+
+	target, _, capWeight := applyLegacyOverlayTarget(0.80, 0.70, config, RuntimeState{}, adaptiveDecision{}, adaptiveFeatures{DrawdownFromATH: 0.50})
+	if math.Abs(capWeight-0.40) > 1e-12 || math.Abs(target-0.40) > 1e-12 {
+		t.Fatalf("target=%.8f cap=%.8f, want both at core 0.40", target, capWeight)
 	}
 }
 

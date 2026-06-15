@@ -137,6 +137,66 @@ func TestRunHKIPOBacktestAllocatesConcurrentCashReserve(t *testing.T) {
 	}
 }
 
+func TestRunHKIPOBacktestFundingWindowMergesAdjacentDeadlines(t *testing.T) {
+	params := hkipo.DefaultParams()
+	params.Config.ModelKind = hkipo.ModelKindRidgeV1
+	params.Config.ApplicationPolicy = hkipo.ApplicationPolicyEVFilter
+	params.Config.ExecutionMode = hkipo.ExecutionModeFinancing
+	params.Config.FundingWindowMaxGapDays = 1
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.MaxCashPctPerIPO = 1
+	params.Config.FixedApplicationFee = 0
+	params.Config.TailRiskPenalty = 0
+	params.Config.LiquidityPenaltyPct = 0
+	params.Config.ReturnFeatureNames = []string{"intercept", "sponsor_score"}
+	params.Config.ReturnCoefficients = []float64{0.12, 0.08}
+
+	base := msDate(2024, time.May, 20)
+	metrics, err := RunHKIPOBacktest(context.Background(), []HKIPOBatch{
+		{
+			DecisionMS: base,
+			Events: []HKIPOEvent{{
+				Candidate:            fundingWindowBacktestCandidate("left", 0.75),
+				ActualAllocationRate: 0.10,
+			}},
+		},
+		{
+			DecisionMS: base + hkipoBacktestDayMS,
+			Events: []HKIPOEvent{{
+				Candidate:            fundingWindowBacktestCandidate("bridge", 1.00),
+				ActualAllocationRate: 0.10,
+			}},
+		},
+		{
+			DecisionMS: base + 2*hkipoBacktestDayMS,
+			Events: []HKIPOEvent{{
+				Candidate:            fundingWindowBacktestCandidate("right", 0.75),
+				ActualAllocationRate: 0.10,
+			}},
+		},
+	}, 100_000, params)
+	if err != nil {
+		t.Fatalf("backtest failed: %v", err)
+	}
+
+	if metrics.SubscribeCount != 2 {
+		t.Fatalf("expected funding-window backtest to subscribe two non-overlapping sides, got %+v", metrics)
+	}
+	selected := map[string]bool{}
+	for _, trade := range metrics.Trades {
+		if trade.Action == hkipo.ActionSubscribe {
+			selected[trade.StockCode] = true
+		}
+	}
+	if !selected["left"] || !selected["right"] || selected["bridge"] {
+		t.Fatalf("expected left/right selected and bridge skipped, trades=%+v", metrics.Trades)
+	}
+	if metrics.FinalCashHKD != metrics.StartingCashHKD {
+		t.Fatalf("expected zero-return funding-window settlements to release principal, got %+v", metrics)
+	}
+}
+
 func TestRunHKIPOBacktestCashModeWaivesFixedFee(t *testing.T) {
 	params := hkipo.DefaultParams()
 	params.Config.FinancingLeverage = 1
@@ -376,6 +436,23 @@ func weakHKIPOCandidate(code string) hkipo.CandidateSnapshot {
 		OneLotSuccessRate:          0.80,
 		FinancingAPR:               0.12,
 		FeePct:                     0.001,
+	}
+}
+
+func fundingWindowBacktestCandidate(code string, sponsorScore float64) hkipo.CandidateSnapshot {
+	return hkipo.CandidateSnapshot{
+		StockCode:                  code,
+		Stage:                      hkipo.StagePreSubscription,
+		OfferPriceHKD:              10,
+		BoardLotSize:               100,
+		DaysLocked:                 1,
+		ApplicationLotTiers:        []int{700},
+		PublicOfferPct:             0.10,
+		PublicSubscriptionMultiple: 1,
+		SponsorScore:               sponsorScore,
+		RecentIPOAvgReturn:         0.20,
+		RecentIPOWinRate:           0.75,
+		RecentIPOBreakRate:         0.10,
 	}
 }
 

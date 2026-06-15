@@ -81,21 +81,30 @@ type RebalanceEvent struct {
 }
 
 type AdaptiveCycleStatePoint struct {
-	Date                    string  `json:"date"`
-	TimestampMS             int64   `json:"timestamp_ms"`
-	TopState                string  `json:"top_state,omitempty"`
-	BottomState             string  `json:"bottom_state,omitempty"`
-	TopTimeScore            float64 `json:"top_time_score,omitempty"`
-	BottomTimeScore         float64 `json:"bottom_time_score,omitempty"`
-	TopConfirmationScore    float64 `json:"top_confirmation_score,omitempty"`
-	BottomConfirmationScore float64 `json:"bottom_confirmation_score,omitempty"`
-	CandidateTop            bool    `json:"candidate_top,omitempty"`
-	ConfirmedTop            bool    `json:"confirmed_top,omitempty"`
-	NewATHReset             bool    `json:"new_ath_reset,omitempty"`
-	ReclaimTriggered        bool    `json:"reclaim_triggered,omitempty"`
-	PositionCap             float64 `json:"position_cap,omitempty"`
-	TargetPosition          float64 `json:"target_position,omitempty"`
-	Action                  string  `json:"action,omitempty"`
+	Date                        string  `json:"date"`
+	TimestampMS                 int64   `json:"timestamp_ms"`
+	TopState                    string  `json:"top_state,omitempty"`
+	BottomState                 string  `json:"bottom_state,omitempty"`
+	TopTimeScore                float64 `json:"top_time_score,omitempty"`
+	BottomTimeScore             float64 `json:"bottom_time_score,omitempty"`
+	TopConfirmationScore        float64 `json:"top_confirmation_score,omitempty"`
+	BottomConfirmationScore     float64 `json:"bottom_confirmation_score,omitempty"`
+	CandidateTop                bool    `json:"candidate_top,omitempty"`
+	ConfirmedTop                bool    `json:"confirmed_top,omitempty"`
+	NewATHReset                 bool    `json:"new_ath_reset,omitempty"`
+	ReclaimTriggered            bool    `json:"reclaim_triggered,omitempty"`
+	PositionCap                 float64 `json:"position_cap,omitempty"`
+	TargetPosition              float64 `json:"target_position,omitempty"`
+	CurrentPosition             float64 `json:"current_position,omitempty"`
+	LegacyTargetPosition        float64 `json:"legacy_target_position,omitempty"`
+	OverlayPositionDelta        float64 `json:"overlay_position_delta,omitempty"`
+	SellBypassTriggered         bool    `json:"sell_bypass_triggered,omitempty"`
+	RiskBypassTriggered         bool    `json:"risk_bypass_triggered,omitempty"`
+	DrawdownCapTriggered        bool    `json:"drawdown_cap_triggered,omitempty"`
+	CooldownBlockedReduction    bool    `json:"cooldown_blocked_reduction,omitempty"`
+	MinDeltaBlockedReduction    bool    `json:"min_delta_blocked_reduction,omitempty"`
+	LowTurnoverReductionBlocked bool    `json:"low_turnover_reduction_blocked,omitempty"`
+	Action                      string  `json:"action,omitempty"`
 }
 
 type cashFlow struct {
@@ -197,6 +206,23 @@ func RunSpotStrategyBacktest(
 	lotMin float64,
 ) (Metrics, error) {
 	return runSpotBacktest(ctx, bars, evalStartMS, spawn, step, lotStep, lotMin)
+}
+
+func RunSpotStrategyBacktestWithExecutionLag(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	spawn quant.SpawnPoint,
+	step func(quant.StrategyInput) quant.StrategyOutput,
+	lotStep float64,
+	lotMin float64,
+	executionLagBars int,
+) (Metrics, error) {
+	window := preparedFromBars(bars, evalStartMS)
+	return runSpotBacktestPrepared(ctx, window, spawn, step, lotStep, lotMin, backtestOptions{
+		captureRebalanceEvents: true,
+		executionLagBars:       executionLagBars,
+	})
 }
 
 func RunSigbalanceBacktest(
@@ -1272,27 +1298,39 @@ func adaptiveCycleStatePointFromDiagnostics(timestampMS int64, diagnostics map[s
 	topConfirmationScore, _ := diagnosticFloat64(diagnostics, "top_confirmation_score")
 	bottomConfirmationScore, _ := diagnosticFloat64(diagnostics, "bottom_confirmation_score")
 	positionCap, _ := diagnosticFloat64(diagnostics, "position_cap")
+	currentPosition, _ := diagnosticFloat64(diagnostics, "current_weight")
+	legacyTargetPosition, _ := diagnosticFloat64(diagnostics, "legacy_target_weight")
+	overlayPositionDelta, _ := diagnosticFloat64(diagnostics, "overlay_position_delta")
 	targetPosition, ok := diagnosticFloat64(diagnostics, "target_position")
 	if !ok {
 		targetPosition, _ = diagnosticFloat64(diagnostics, "target_weight")
 	}
 	action, _ := diagnosticString(diagnostics, "action")
 	return AdaptiveCycleStatePoint{
-		Date:                    time.UnixMilli(timestampMS).UTC().Format("2006-01-02"),
-		TimestampMS:             timestampMS,
-		TopState:                topState,
-		BottomState:             bottomState,
-		TopTimeScore:            topTimeScore,
-		BottomTimeScore:         bottomTimeScore,
-		TopConfirmationScore:    topConfirmationScore,
-		BottomConfirmationScore: bottomConfirmationScore,
-		CandidateTop:            diagnosticBool(diagnostics, "candidate_top"),
-		ConfirmedTop:            diagnosticBool(diagnostics, "confirmed_top"),
-		NewATHReset:             diagnosticBool(diagnostics, "new_ath_reset"),
-		ReclaimTriggered:        diagnosticBool(diagnostics, "reclaim_triggered"),
-		PositionCap:             positionCap,
-		TargetPosition:          targetPosition,
-		Action:                  action,
+		Date:                        time.UnixMilli(timestampMS).UTC().Format("2006-01-02"),
+		TimestampMS:                 timestampMS,
+		TopState:                    topState,
+		BottomState:                 bottomState,
+		TopTimeScore:                topTimeScore,
+		BottomTimeScore:             bottomTimeScore,
+		TopConfirmationScore:        topConfirmationScore,
+		BottomConfirmationScore:     bottomConfirmationScore,
+		CandidateTop:                diagnosticBool(diagnostics, "candidate_top"),
+		ConfirmedTop:                diagnosticBool(diagnostics, "confirmed_top"),
+		NewATHReset:                 diagnosticBool(diagnostics, "new_ath_reset"),
+		ReclaimTriggered:            diagnosticBool(diagnostics, "reclaim_triggered"),
+		PositionCap:                 positionCap,
+		TargetPosition:              targetPosition,
+		CurrentPosition:             currentPosition,
+		LegacyTargetPosition:        legacyTargetPosition,
+		OverlayPositionDelta:        overlayPositionDelta,
+		SellBypassTriggered:         diagnosticBool(diagnostics, "sell_bypass_triggered"),
+		RiskBypassTriggered:         diagnosticBool(diagnostics, "risk_bypass_triggered"),
+		DrawdownCapTriggered:        diagnosticBool(diagnostics, "drawdown_cap_triggered"),
+		CooldownBlockedReduction:    diagnosticBool(diagnostics, "cooldown_blocked_reduction"),
+		MinDeltaBlockedReduction:    diagnosticBool(diagnostics, "min_delta_blocked_reduction"),
+		LowTurnoverReductionBlocked: diagnosticBool(diagnostics, "low_turnover_reduction_blocked"),
+		Action:                      action,
 	}, true
 }
 

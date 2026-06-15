@@ -1,40 +1,49 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/csv"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"math"
+	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
 	"strconv"
+	"strings"
 	"text/tabwriter"
 	"time"
 
 	"quantsaas/internal/adapters/backtest"
 	"quantsaas/internal/quant"
-	saasconfig "quantsaas/internal/saas/config"
-	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/cyclepivot"
 )
 
 const (
-	defaultSymbol   = "BTCUSDT"
-	defaultInterval = "1d"
-	defaultOutDir   = "data/local/cyclepivot/research"
-	defaultLotStep  = 0.000001
-	defaultLotMin   = 0.000001
+	defaultSymbol           = "BTCUSDT"
+	defaultInterval         = "1d"
+	defaultOutDir           = "data/local/cyclepivot/research"
+	defaultServiceURL       = "http://127.0.0.1:8080"
+	defaultExplorerEmail    = "cyclepivot-explorer@example.local"
+	defaultExplorerPassword = "cyclepivot-local-explorer"
+	defaultLotStep          = 0.000001
+	defaultLotMin           = 0.000001
 
 	dataSourceKLineTable  = "kline_table"
 	dataSourceDatasetJSON = "dataset_json"
+
+	legacyRunName     = "cyclepivot_legacy"
+	sellBypassRunName = "legacy_low_turnover_sell_bypass"
 )
 
 var defaultMultiStartDates = []string{
-	"2013-01-01",
+	"2014-06-12",
 	"2015-01-01",
 	"2017-01-01",
 	"2018-12-15",
@@ -45,15 +54,13 @@ var defaultMultiStartDates = []string{
 }
 
 var defaultSegments = []segmentSpec{
-	{Name: "2013_bull_bear", Start: "2013-01-01", End: "2014-12-31"},
 	{Name: "2015_2017_bull", Start: "2015-01-01", End: "2017-12-31"},
 	{Name: "2018_bear", Start: "2018-01-01", End: "2018-12-31"},
 	{Name: "2019_recovery", Start: "2019-01-01", End: "2019-12-31"},
 	{Name: "2020_2021_bull", Start: "2020-01-01", End: "2021-12-31"},
 	{Name: "2022_bear", Start: "2022-01-01", End: "2022-12-31"},
 	{Name: "2023_recovery", Start: "2023-01-01", End: "2023-12-31"},
-	{Name: "2024_2025_post_halving_trend", Start: "2024-01-01", End: "2025-12-31"},
-	{Name: "2026_ytd", Start: "2026-01-01", End: "2026-12-31"},
+	{Name: "2024_2026_current_post_halving", Start: "2024-04-20", End: "2026-12-31"},
 }
 
 type report struct {
@@ -127,6 +134,254 @@ type runReport struct {
 	AdaptiveDiagnostics            *backtest.AdaptiveDiagnostics `json:"adaptive_diagnostics,omitempty"`
 }
 
+type explorationReport struct {
+	DataQuality                  explorationDataQuality         `json:"data_quality"`
+	RankTable                    []runReport                    `json:"rank_table"`
+	KeyDiagnostics               map[string]keyDiagnostics      `json:"key_diagnostics"`
+	OverlayDiagnostics           map[string]overlayDiagnostics  `json:"overlay_diagnostics,omitempty"`
+	DrawdownAttribution          map[string]drawdownAttribution `json:"drawdown_attribution,omitempty"`
+	ExplorationConclusion        explorationConclusion          `json:"exploration_conclusion"`
+	OverlayExplorationConclusion overlayExplorationConclusion   `json:"overlay_exploration_conclusion"`
+	LowTurnoverRepairConclusion  lowTurnoverRepairConclusion    `json:"low_turnover_repair_conclusion"`
+	SellBypassMultiStart         sellBypassMultiStartReport     `json:"sell_bypass_multistart"`
+	SellBypassStageSegments      sellBypassStageSegmentReport   `json:"sell_bypass_stage_segments"`
+	SellBypassSensitivity        sellBypassSensitivityReport    `json:"sell_bypass_sensitivity"`
+	SellBypassCandidateReview    sellBypassCandidateReview      `json:"sell_bypass_candidate_review"`
+	ComboResearch                comboResearchReport            `json:"combo_research"`
+	ComboRefine                  comboRefineReport              `json:"combo_refine"`
+	Artifacts                    map[string]string              `json:"artifacts"`
+	KnownLimits                  []string                       `json:"known_limits"`
+}
+
+type explorationDataQuality struct {
+	DataSource  string   `json:"data_source"`
+	ServiceURL  string   `json:"service_url,omitempty"`
+	Symbol      string   `json:"symbol"`
+	Interval    string   `json:"interval"`
+	DataQuality string   `json:"data_quality"`
+	RowCount    int      `json:"row_count"`
+	StartTime   string   `json:"start_time"`
+	EndTime     string   `json:"end_time"`
+	Warnings    []string `json:"warnings"`
+}
+
+type keyDiagnostics struct {
+	AdaptiveDiagnosticsAvailable bool               `json:"adaptive_diagnostics_available"`
+	CandidateTopCount            int                `json:"candidate_top_count"`
+	ConfirmedTopCount            int                `json:"confirmed_top_count"`
+	FalseTopExitCount            int                `json:"false_top_exit_count"`
+	NewATHResetCount             int                `json:"new_ath_reset_count"`
+	ReclaimReentryCount          int                `json:"reclaim_reentry_count"`
+	MissedRallyAfterSell         float64            `json:"missed_rally_after_sell"`
+	RetainedRunnerBenefit        float64            `json:"retained_runner_benefit"`
+	BottomWatchCount             int                `json:"bottom_watch_count"`
+	BottomReclaimCount           int                `json:"bottom_reclaim_count"`
+	FailedBottomCount            int                `json:"failed_bottom_count"`
+	FalseBottomEntryCount        int                `json:"false_bottom_entry_count"`
+	TurnoverByState              map[string]float64 `json:"turnover_by_state,omitempty"`
+	TradesByState                map[string]int     `json:"trades_by_state,omitempty"`
+}
+
+type explorationConclusion struct {
+	KeepDefaultLegacy      bool     `json:"keep_default_legacy"`
+	BestByMAR              string   `json:"best_by_mar"`
+	BestByROI              string   `json:"best_by_roi"`
+	BestByMaxDD            string   `json:"best_by_maxdd"`
+	BestByTurnover         string   `json:"best_by_turnover"`
+	MostPromisingCandidate string   `json:"most_promising_candidate"`
+	ShouldEnterGASearch    bool     `json:"should_enter_ga_search"`
+	Reason                 string   `json:"reason"`
+	NextParameterFocus     []string `json:"next_parameter_focus"`
+}
+
+type overlayDiagnostics struct {
+	AvgPositionDeltaVsLegacy     float64            `json:"avg_position_delta_vs_legacy"`
+	DaysBelowLegacyPosition      int                `json:"days_below_legacy_position"`
+	DaysAboveLegacyPosition      int                `json:"days_above_legacy_position"`
+	MaxPositionReductionVsLegacy float64            `json:"max_position_reduction_vs_legacy"`
+	MaxPositionIncreaseVsLegacy  float64            `json:"max_position_increase_vs_legacy"`
+	PNLDeltaVsLegacy             float64            `json:"pnl_delta_vs_legacy"`
+	PNLDeltaByState              map[string]float64 `json:"pnl_delta_by_state,omitempty"`
+	TurnoverDeltaVsLegacy        float64            `json:"turnover_delta_vs_legacy"`
+	TradesDeltaVsLegacy          int                `json:"trades_delta_vs_legacy"`
+	AvoidedDrawdownVsLegacy      float64            `json:"avoided_drawdown_vs_legacy"`
+	MissedRallyVsLegacy          float64            `json:"missed_rally_vs_legacy"`
+}
+
+type drawdownAttribution struct {
+	MaxDrawdownStart            string  `json:"max_drawdown_start"`
+	MaxDrawdownEnd              string  `json:"max_drawdown_end"`
+	MaxDrawdownDepth            float64 `json:"max_drawdown_depth"`
+	LegacyPositionDuringMaxDD   float64 `json:"legacy_position_during_maxdd"`
+	OverlayPositionDuringMaxDD  float64 `json:"overlay_position_during_maxdd"`
+	AvgPositionDeltaDuringMaxDD float64 `json:"avg_position_delta_during_maxdd"`
+	MissedDeleveragingEvents    int     `json:"missed_deleveraging_events"`
+	CooldownBlockedReductions   int     `json:"cooldown_blocked_reductions"`
+	MinDeltaBlockedReductions   int     `json:"min_delta_blocked_reductions"`
+	RiskBypassTriggerCount      int     `json:"risk_bypass_trigger_count"`
+	SellBypassTriggerCount      int     `json:"sell_bypass_trigger_count"`
+	DrawdownCapTriggerCount     int     `json:"drawdown_cap_trigger_count"`
+}
+
+type overlayExplorationConclusion struct {
+	BestByMAR                     string   `json:"best_by_mar"`
+	BestByROI                     string   `json:"best_by_roi"`
+	BestByMaxDD                   string   `json:"best_by_maxdd"`
+	BestByTurnover                string   `json:"best_by_turnover"`
+	MostPromisingOverlay          string   `json:"most_promising_overlay"`
+	ShouldContinueOverlayResearch bool     `json:"should_continue_overlay_research"`
+	ShouldEnterGASearch           bool     `json:"should_enter_ga_search"`
+	KeepDefaultLegacy             bool     `json:"keep_default_legacy"`
+	Reason                        string   `json:"reason"`
+	NextParameterFocus            []string `json:"next_parameter_focus"`
+}
+
+type lowTurnoverRepairConclusion struct {
+	BestByMAR                    string   `json:"best_by_mar"`
+	BestByROI                    string   `json:"best_by_roi"`
+	BestByMaxDD                  string   `json:"best_by_maxdd"`
+	BestByTurnover               string   `json:"best_by_turnover"`
+	MostPromisingVariant         string   `json:"most_promising_variant"`
+	KeepDefaultLegacy            bool     `json:"keep_default_legacy"`
+	ShouldContinueRepairResearch bool     `json:"should_continue_repair_research"`
+	ShouldEnterGASearch          bool     `json:"should_enter_ga_search"`
+	Reason                       string   `json:"reason"`
+	NextParameterFocus           []string `json:"next_parameter_focus"`
+}
+
+type sellBypassMultiStartReport struct {
+	Rows        []sellBypassMultiStartRow     `json:"rows"`
+	Skipped     []skipRecord                  `json:"skipped"`
+	Summary     sellBypassMultiStartSummary   `json:"summary"`
+	Comparisons []sellBypassMultiStartSummary `json:"comparisons,omitempty"`
+	Verdict     string                        `json:"sell_bypass_multi_start_verdict"`
+}
+
+type sellBypassMultiStartRow struct {
+	StartDate                 string  `json:"start_date"`
+	Name                      string  `json:"name"`
+	ROI                       float64 `json:"roi"`
+	CAGR                      float64 `json:"cagr"`
+	MaxDD                     float64 `json:"max_dd"`
+	MAR                       float64 `json:"mar"`
+	Sharpe                    float64 `json:"sharpe"`
+	Sortino                   float64 `json:"sortino"`
+	Turnover                  float64 `json:"turnover"`
+	Trades                    int     `json:"trades"`
+	TimeInMarket              float64 `json:"time_in_market"`
+	MaxMissedRally            float64 `json:"max_missed_rally"`
+	ROIRetentionVsLegacy      float64 `json:"roi_retention_vs_legacy"`
+	MaxDDDeltaVsLegacy        float64 `json:"maxdd_delta_vs_legacy"`
+	MARDeltaVsLegacy          float64 `json:"mar_delta_vs_legacy"`
+	TurnoverReductionVsLegacy float64 `json:"turnover_reduction_vs_legacy"`
+	TradesReductionVsLegacy   int     `json:"trades_reduction_vs_legacy"`
+	ValidationGatePassed      bool    `json:"validation_gate_passed"`
+}
+
+type sellBypassMultiStartSummary struct {
+	Name                          string  `json:"name"`
+	EvaluationCount               int     `json:"evaluation_count"`
+	MeanROIRetentionVsLegacy      float64 `json:"mean_roi_retention_vs_legacy"`
+	MedianROIRetentionVsLegacy    float64 `json:"median_roi_retention_vs_legacy"`
+	MeanMaxDDDeltaVsLegacy        float64 `json:"mean_maxdd_delta_vs_legacy"`
+	MedianMaxDDDeltaVsLegacy      float64 `json:"median_maxdd_delta_vs_legacy"`
+	MeanMARDeltaVsLegacy          float64 `json:"mean_mar_delta_vs_legacy"`
+	MedianMARDeltaVsLegacy        float64 `json:"median_mar_delta_vs_legacy"`
+	StartsMARAboveLegacy          int     `json:"starts_with_mar_above_legacy"`
+	StartsMaxDDBelowLegacy        int     `json:"starts_with_maxdd_below_legacy"`
+	StartsROIRetentionAbove85     int     `json:"starts_with_roi_retention_above_85pct"`
+	StartsWithTurnoverReduction   int     `json:"starts_with_turnover_reduction"`
+	StartsPassingValidationGate   int     `json:"starts_passing_validation_gate"`
+	StartsWithTradesReduction     int     `json:"starts_with_trades_reduction"`
+	MeanTurnoverReductionVsLegacy float64 `json:"mean_turnover_reduction_vs_legacy"`
+}
+
+type sellBypassStageSegmentReport struct {
+	Rows                        []sellBypassStageSegmentRow `json:"rows"`
+	Skipped                     []skipRecord                `json:"skipped"`
+	Verdict                     string                      `json:"stage_segment_verdict"`
+	BullRecoverySegmentsChecked int                         `json:"bull_recovery_segments_checked"`
+	BullRecoverySegmentsPassed  int                         `json:"bull_recovery_segments_passed"`
+	BearSegmentsChecked         int                         `json:"bear_segments_checked"`
+	BearSegmentsPassed          int                         `json:"bear_segments_passed"`
+}
+
+type sellBypassStageSegmentRow struct {
+	Segment                   string  `json:"segment"`
+	Name                      string  `json:"name"`
+	StartDate                 string  `json:"start_date"`
+	EndDate                   string  `json:"end_date"`
+	ROI                       float64 `json:"roi"`
+	MaxDD                     float64 `json:"max_dd"`
+	MAR                       float64 `json:"mar"`
+	Turnover                  float64 `json:"turnover"`
+	Trades                    int     `json:"trades"`
+	AveragePosition           float64 `json:"avg_position"`
+	ROIRetentionVsLegacy      float64 `json:"roi_retention_vs_legacy"`
+	PNLDeltaVsLegacy          float64 `json:"pnl_delta_vs_legacy"`
+	DrawdownDeltaVsLegacy     float64 `json:"drawdown_delta_vs_legacy"`
+	TurnoverDeltaVsLegacy     float64 `json:"turnover_delta_vs_legacy"`
+	MissedRallyVsLegacy       float64 `json:"missed_rally_vs_legacy"`
+	SellBypassTriggerCount    int     `json:"sell_bypass_trigger_count"`
+	CooldownBlockedReductions int     `json:"cooldown_blocked_reductions"`
+	MinDeltaBlockedReductions int     `json:"min_delta_blocked_reductions"`
+}
+
+type sellBypassSensitivityReport struct {
+	Rows                     []sellBypassSensitivityRow `json:"rows"`
+	BestSensitivityCandidate string                     `json:"best_sensitivity_candidate"`
+	StableParameterRegion    []string                   `json:"stable_parameter_region"`
+	OverfilteredRegion       []string                   `json:"overfiltered_region"`
+	UnderfilteredRegion      []string                   `json:"underfiltered_region"`
+	Verdict                  string                     `json:"sensitivity_verdict"`
+}
+
+type sellBypassSensitivityRow struct {
+	Name                           string  `json:"name"`
+	MinRebalanceDelta              float64 `json:"min_rebalance_delta"`
+	StateChangeCooldownBars        int     `json:"state_change_cooldown_bars"`
+	SameDirectionTradeCooldownBars int     `json:"same_direction_trade_cooldown_bars"`
+	ROI                            float64 `json:"roi"`
+	CAGR                           float64 `json:"cagr"`
+	MaxDD                          float64 `json:"max_dd"`
+	MAR                            float64 `json:"mar"`
+	Turnover                       float64 `json:"turnover"`
+	Trades                         int     `json:"trades"`
+	ROIRetentionVsLegacy           float64 `json:"roi_retention_vs_legacy"`
+	MaxDDDeltaVsLegacy             float64 `json:"maxdd_delta_vs_legacy"`
+	MARDeltaVsLegacy               float64 `json:"mar_delta_vs_legacy"`
+	TurnoverReductionVsLegacy      float64 `json:"turnover_reduction_vs_legacy"`
+	TradesReductionVsLegacy        int     `json:"trades_reduction_vs_legacy"`
+	BlockedReductions              int     `json:"blocked_reductions"`
+	BypassedReductions             int     `json:"bypassed_reductions"`
+	ValidationGatePassed           bool    `json:"validation_gate_passed"`
+}
+
+type sellBypassCandidateReview struct {
+	CandidateName             string  `json:"candidate_name"`
+	ROIRetentionVsLegacy      float64 `json:"roi_retention_vs_legacy"`
+	MaxDDDeltaVsLegacy        float64 `json:"maxdd_delta_vs_legacy"`
+	MARDeltaVsLegacy          float64 `json:"mar_delta_vs_legacy"`
+	TurnoverReductionVsLegacy float64 `json:"turnover_reduction_vs_legacy"`
+	TradesReductionVsLegacy   int     `json:"trades_reduction_vs_legacy"`
+	FullSamplePassed          bool    `json:"full_sample_passed"`
+	MultiStartPassed          bool    `json:"multi_start_passed"`
+	StageSegmentPassed        bool    `json:"stage_segment_passed"`
+	SensitivityPassed         bool    `json:"sensitivity_passed"`
+	ShouldEnterGASearch       bool    `json:"should_enter_ga_search"`
+	ShouldBeCandidateDefault  string  `json:"should_be_candidate_default"`
+	KeepDefaultLegacy         bool    `json:"keep_default_legacy"`
+	Reason                    string  `json:"reason"`
+	NextAction                string  `json:"next_action"`
+}
+
+type stateFlagCounts struct {
+	SellBypassTriggered         int
+	CooldownBlockedReductions   int
+	MinDeltaBlockedReductions   int
+	LowTurnoverReductionBlocked int
+}
+
 type closeOnlyDataset struct {
 	Symbol   string             `json:"symbol"`
 	Interval string             `json:"interval"`
@@ -139,13 +394,62 @@ type closeOnlyDataRow struct {
 }
 
 type runResult struct {
-	Name    string
-	Metrics backtest.Metrics
+	Name     string
+	Metrics  backtest.Metrics
+	Window   serviceBacktestWindow
+	Response serviceBacktestResponse
 }
 
 type skipRecord struct {
 	StartDate string `json:"start_date"`
 	Reason    string `json:"reason"`
+}
+
+type serviceBacktestWindow struct {
+	FromMS         int64
+	ToMS           int64
+	EvalStartLabel string
+	EndLabel       string
+}
+
+type serviceBacktestRequest struct {
+	StrategyID string          `json:"strategy_id"`
+	Symbol     string          `json:"symbol"`
+	Interval   string          `json:"interval"`
+	FromMS     int64           `json:"from_ms,omitempty"`
+	ToMS       int64           `json:"to_ms,omitempty"`
+	ParamPack  json.RawMessage `json:"param_pack"`
+}
+
+type serviceBacktestResponse struct {
+	Status      string            `json:"status"`
+	StrategyID  string            `json:"strategy_id"`
+	Symbol      string            `json:"symbol"`
+	Interval    string            `json:"interval"`
+	RowCount    int               `json:"row_count"`
+	EvalStartMS int64             `json:"eval_start_ms"`
+	StartTime   string            `json:"start_time"`
+	EndTime     string            `json:"end_time"`
+	Error       string            `json:"error,omitempty"`
+	Result      *backtest.Metrics `json:"result,omitempty"`
+}
+
+type serviceAuthRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type serviceAuthResponse struct {
+	Token string `json:"token"`
+}
+
+type serviceHTTPError struct {
+	StatusCode int
+	Body       string
+}
+
+func (e *serviceHTTPError) Error() string {
+	return fmt.Sprintf("service returned HTTP %d: %s", e.StatusCode, strings.TrimSpace(e.Body))
 }
 
 type multiStartReport struct {
@@ -255,8 +559,12 @@ type adaptiveRecommendation struct {
 func main() {
 	var (
 		configPath   = flag.String("config", "config.yaml", "path to SaaS config")
-		dataSource   = flag.String("data-source", dataSourceKLineTable, "one of kline_table, dataset_json")
-		dataset      = flag.String("dataset", "data/local/pricecycleml/dataset.json", "close-only dataset.json when -data-source=dataset_json")
+		dataSource   = flag.String("data-source", dataSourceKLineTable, "must be kline_table; close-only dataset_json is rejected")
+		dataset      = flag.String("dataset", "data/local/pricecycleml/dataset.json", "deprecated close-only dataset path; rejected in exploration mode")
+		serviceURL   = flag.String("service-url", envDefault("QUANTSAAS_SERVICE_URL", defaultServiceURL), "local SaaS service URL")
+		authToken    = flag.String("auth-token", os.Getenv("QUANTSAAS_TOKEN"), "SaaS bearer token; defaults to QUANTSAAS_TOKEN")
+		authEmail    = flag.String("auth-email", envDefault("QUANTSAAS_EMAIL", defaultExplorerEmail), "local SaaS explorer login email")
+		authPassword = flag.String("auth-password", envDefault("QUANTSAAS_PASSWORD", defaultExplorerPassword), "local SaaS explorer login password")
 		symbol       = flag.String("symbol", defaultSymbol, "spot trading pair")
 		interval     = flag.String("interval", defaultInterval, "kline interval label")
 		start        = flag.String("start", "", "evaluation start date, YYYY-MM-DD; defaults to first loaded bar")
@@ -276,6 +584,10 @@ func main() {
 		ConfigPath:     *configPath,
 		DataSource:     *dataSource,
 		DatasetPath:    *dataset,
+		ServiceURL:     *serviceURL,
+		AuthToken:      *authToken,
+		AuthEmail:      *authEmail,
+		AuthPassword:   *authPassword,
 		Symbol:         *symbol,
 		Interval:       *interval,
 		Start:          *start,
@@ -305,6 +617,10 @@ type runOptions struct {
 	ConfigPath     string
 	DataSource     string
 	DatasetPath    string
+	ServiceURL     string
+	AuthToken      string
+	AuthEmail      string
+	AuthPassword   string
 	Symbol         string
 	Interval       string
 	Start          string
@@ -315,41 +631,26 @@ type runOptions struct {
 	WriteArtifacts bool
 }
 
-func run(ctx context.Context, options runOptions) (report, error) {
+func run(ctx context.Context, options runOptions) (explorationReport, error) {
 	if err := validateModes(options.DataSource, options.ATHMode, options.DrawdownMode); err != nil {
-		return report{}, err
+		return explorationReport{}, err
 	}
-	bars, loadedSymbol, loadedInterval, err := loadBars(ctx, options)
+	if strings.TrimSpace(options.Interval) != defaultInterval {
+		return explorationReport{}, fmt.Errorf("8080 backtest service currently supports cyclepivot exploration on %s only, got %q", defaultInterval, options.Interval)
+	}
+	window, err := serviceBacktestWindowFromOptions(options)
 	if err != nil {
-		return report{}, err
+		return explorationReport{}, err
 	}
-	if loadedSymbol != "" {
-		options.Symbol = loadedSymbol
-	}
-	if loadedInterval != "" {
-		options.Interval = loadedInterval
-	}
-	if len(bars) == 0 {
-		return report{}, fmt.Errorf("no bars for %s %s", options.Symbol, options.Interval)
-	}
-	if options.End != "" {
-		endMS, err := parseEndDate(options.End)
-		if err != nil {
-			return report{}, fmt.Errorf("parse end date: %w", err)
-		}
-		bars = barsThrough(bars, endMS)
-		if len(bars) == 0 {
-			return report{}, fmt.Errorf("no bars before end date %s", options.End)
-		}
-	}
-	evalStartMS, evalStartLabel, err := evaluationStart(bars, options.Start)
+	client := &http.Client{Timeout: 5 * time.Minute}
+	token, err := ensureServiceToken(ctx, client, options)
 	if err != nil {
-		return report{}, err
+		return explorationReport{}, err
 	}
 	presets := presetsWithResearchModes(options.ATHMode, options.DrawdownMode)
-	fullRuns, err := runPresetSet(ctx, bars, evalStartMS, presets)
+	fullRuns, err := runPresetSetViaService(ctx, client, options, token, window, presets)
 	if err != nil {
-		return report{}, err
+		return explorationReport{}, err
 	}
 	runRows := make([]runReport, 0, len(fullRuns))
 	for _, result := range fullRuns {
@@ -358,87 +659,706 @@ func run(ctx context.Context, options runOptions) (report, error) {
 	sort.SliceStable(runRows, func(i, j int) bool {
 		return betterRun(runRows[i], runRows[j])
 	})
-	multiStart, err := evaluateMultiStart(ctx, bars, presets)
+	dataQuality := buildExplorationDataQuality(options, fullRuns, window)
+	if dataQuality.DataQuality != "ohlc" {
+		return explorationReport{}, fmt.Errorf("8080 service did not return valid OHLC data for %s %s: data_quality=%s warnings=%s", options.Symbol, options.Interval, dataQuality.DataQuality, strings.Join(dataQuality.Warnings, "; "))
+	}
+	rep := buildExplorationReport(dataQuality, runRows)
+	rep.OverlayDiagnostics = buildOverlayDiagnostics(fullRuns)
+	rep.DrawdownAttribution = buildDrawdownAttribution(fullRuns)
+	rep.OverlayExplorationConclusion = buildOverlayExplorationConclusion(runRows, rep.OverlayDiagnostics)
+	rep.LowTurnoverRepairConclusion = buildLowTurnoverRepairConclusion(runRows, rep.DrawdownAttribution)
+	rep.ExplorationConclusion = explorationConclusionFromRepair(rep.LowTurnoverRepairConclusion)
+	rep.SellBypassMultiStart, err = evaluateSellBypassMultiStartViaService(ctx, client, options, token, presets)
 	if err != nil {
-		return report{}, err
+		return explorationReport{}, err
 	}
-	segments, err := evaluateSegments(ctx, bars, presets)
+	rep.SellBypassStageSegments, err = evaluateSellBypassStageSegmentsViaService(ctx, client, options, token, sellBypassCorePresets(options.ATHMode, options.DrawdownMode))
 	if err != nil {
-		return report{}, err
+		return explorationReport{}, err
 	}
-	lowTurnover := compareLowTurnover(runRows)
-	rec := buildRecommendation(runRows, multiStart, segments)
-	rep := report{
-		StrategyID:                      cyclepivot.StrategyID,
-		Symbol:                          options.Symbol,
-		Interval:                        options.Interval,
-		EvalStart:                       evalStartLabel,
-		EvalEnd:                         options.End,
-		DataSource:                      options.DataSource,
-		ATHMode:                         options.ATHMode,
-		DrawdownMode:                    options.DrawdownMode,
-		Execution:                       "t_signal_t_plus_1_execution",
-		NoLookaheadPolicy:               "Step receives bars only through the current decision bar; research labels such as false exits are computed after replay and never feed Step.",
-		OutputDir:                       filepath.ToSlash(options.OutDir),
-		Runs:                            runRows,
-		BestByMAR:                       bestBy(runRows, func(a, b runReport) bool { return a.MAR > b.MAR }),
-		BestByROI:                       bestBy(runRows, func(a, b runReport) bool { return a.ROI > b.ROI }),
-		BestByMaxDD:                     bestBy(runRows, func(a, b runReport) bool { return a.MaxDD < b.MaxDD }),
-		BestByTurnover:                  bestBy(runRows, func(a, b runReport) bool { return a.Turnover < b.Turnover }),
-		BestBalancedCandidate:           bestAdaptiveRunName(runRows),
-		RecommendedNextCandidateDefault: rec.RecommendedCandidate,
-		RecommendationReason:            rec.Reason,
-		MultiStart:                      multiStart,
-		StageSegments:                   segments,
-		LowTurnoverComparisons:          lowTurnover,
-		AdaptiveGASpace: adaptiveGASpaceReport{
-			Prepared: true,
-			Enabled:  false,
-			Fields: []string{
-				"candidate_top_score_threshold_range",
-				"confirmed_top_score_threshold_range",
-				"top_watch_sell_pct_range",
-				"candidate_top_sell_pct_range",
-				"runner_position_min_before_confirmed_top_range",
-				"reclaim_buyback_pct_range",
-				"min_rebalance_delta_range",
-				"state_change_cooldown_bars_range",
-				"bottom_reclaim_buy_pct_range",
-				"bottom_watch_max_position_range",
-				"bottom_reclaim_max_position_range",
-			},
-		},
-		AdaptiveRecommendation: rec,
-		KnownLimits: []string{
-			"Research diagnostics that look ahead are labels only and are not available to Step.",
-			"Recommendation does not replace DefaultConfig; default mode remains legacy.",
-		},
+	rep.SellBypassSensitivity, err = evaluateSellBypassSensitivityViaService(ctx, client, options, token, window)
+	if err != nil {
+		return explorationReport{}, err
 	}
-	if len(runRows) > 0 {
-		rep.DataQuality = runRows[0].DataQuality
-		rep.CloseOnlyWarning = runRows[0].CloseOnlyWarning
+	rep.SellBypassCandidateReview = buildSellBypassCandidateReview(runRows, rep.SellBypassMultiStart, rep.SellBypassStageSegments, rep.SellBypassSensitivity)
+	rep.ExplorationConclusion = explorationConclusionFromSellBypassReview(rep.SellBypassCandidateReview, rep.LowTurnoverRepairConclusion)
+	rep.ComboResearch, err = evaluateComboResearch(ctx, options, window, client, token)
+	if err != nil {
+		return explorationReport{}, err
 	}
-	if rep.CloseOnlyWarning {
-		rep.CloseOnlyNotice = "close-only replay: ATH/drawdown fall back to close-only behavior; this is not a formal OHLC research result."
-		rep.RecommendedNextCandidateDefault = "none"
-		rep.AdaptiveRecommendation.RecommendedCandidate = "none"
-		rep.AdaptiveRecommendation.KeepDefaultUnchanged = true
-		rep.AdaptiveRecommendation.OHLCRequiredBeforeDefaultChange = true
+	rep.ComboRefine, err = evaluateComboRefineResearch(ctx, options, window, client, token)
+	if err != nil {
+		return explorationReport{}, err
+	}
+	rep.KnownLimits = []string{
+		"This is an exploration report, not a production recommendation.",
+		"DefaultConfig remains legacy and is not changed by this tool.",
+		"Data source is the local SaaS service on port 8080; the research endpoint selects only KLine OHLC fields and leaves volume unset.",
+		"Step receives bars only through the current decision bar; the cyclepivot research endpoint uses the t+1 backtest adapter.",
+		"Low-turnover repair presets use the legacy target as their base and apply only price/cycle-derived state filters.",
+		"Combo research is isolated in the ablation tool and does not overwrite historical strategy packages.",
+		"No GA search is run by this validation tool; should_enter_ga_search is only a downstream research gate.",
 	}
 	if options.WriteArtifacts {
-		artifacts, err := writeArtifacts(options.OutDir, rep, fullRuns)
+		artifacts, err := writeExplorationArtifacts(options.OutDir, rep)
 		if err != nil {
-			return report{}, err
+			return explorationReport{}, err
 		}
 		rep.Artifacts = artifacts
 		if err := writeJSON(artifacts["report_json"], rep); err != nil {
-			return report{}, err
+			return explorationReport{}, err
 		}
 	}
 	return rep, nil
 }
 
+func buildExplorationDataQuality(options runOptions, runs []runResult, window serviceBacktestWindow) explorationDataQuality {
+	data := explorationDataQuality{
+		DataSource:  options.DataSource,
+		ServiceURL:  strings.TrimRight(options.ServiceURL, "/"),
+		Symbol:      options.Symbol,
+		Interval:    options.Interval,
+		DataQuality: "unknown",
+	}
+	if len(runs) == 0 {
+		data.Warnings = append(data.Warnings, "no service backtest runs returned")
+		return data
+	}
+	first := runs[0]
+	data.Symbol = first.Response.Symbol
+	data.Interval = first.Response.Interval
+	data.RowCount = first.Response.RowCount
+	data.StartTime = first.Response.StartTime
+	data.EndTime = first.Response.EndTime
+	if first.Metrics.DataQuality != "" {
+		data.DataQuality = first.Metrics.DataQuality
+	}
+	if first.Metrics.CloseOnlyWarning {
+		data.Warnings = append(data.Warnings, "service backtest detected close-only data")
+	}
+	if window.EvalStartLabel != "" {
+		data.Warnings = append(data.Warnings, "evaluation starts at "+window.EvalStartLabel+" after service warmup")
+	}
+	if window.EndLabel != "" {
+		data.Warnings = append(data.Warnings, "evaluation ends at "+window.EndLabel)
+	}
+	missingDiagnostics := 0
+	for _, run := range runs {
+		if run.Metrics.DataQuality != "" && run.Metrics.DataQuality != data.DataQuality {
+			data.Warnings = append(data.Warnings, fmt.Sprintf("%s returned data_quality=%s", run.Name, run.Metrics.DataQuality))
+		}
+		if run.Metrics.AdaptiveDiagnostics == nil {
+			missingDiagnostics++
+		}
+	}
+	if missingDiagnostics > 0 {
+		data.Warnings = append(data.Warnings, fmt.Sprintf("%d/%d runs returned no adaptive diagnostics", missingDiagnostics, len(runs)))
+	}
+	return data
+}
+
+func buildExplorationReport(data explorationDataQuality, runRows []runReport) explorationReport {
+	return explorationReport{
+		DataQuality:           data,
+		RankTable:             runRows,
+		KeyDiagnostics:        buildKeyDiagnostics(runRows),
+		ExplorationConclusion: buildExplorationConclusion(runRows),
+	}
+}
+
+func buildKeyDiagnostics(rows []runReport) map[string]keyDiagnostics {
+	out := make(map[string]keyDiagnostics, len(rows))
+	for _, row := range rows {
+		out[row.Name] = keyDiagnostics{
+			AdaptiveDiagnosticsAvailable: row.AdaptiveDiagnostics != nil,
+			CandidateTopCount:            row.CandidateTopCount,
+			ConfirmedTopCount:            row.ConfirmedTopCount,
+			FalseTopExitCount:            row.FalseTopExitCount,
+			NewATHResetCount:             row.NewATHResetCount,
+			ReclaimReentryCount:          row.ReclaimReentryCount,
+			MissedRallyAfterSell:         row.MissedRallyAfterSell,
+			RetainedRunnerBenefit:        row.RetainedRunnerBenefit,
+			BottomWatchCount:             row.BottomWatchCount,
+			BottomReclaimCount:           row.BottomReclaimCount,
+			FailedBottomCount:            row.FailedBottomCount,
+			FalseBottomEntryCount:        row.FalseBottomEntryCount,
+			TurnoverByState:              row.TurnoverByState,
+			TradesByState:                row.TradesByState,
+		}
+	}
+	return out
+}
+
+func buildExplorationConclusion(rows []runReport) explorationConclusion {
+	legacy, hasLegacy := runByName(rows, "cyclepivot_legacy")
+	bestByMAR := bestBy(rows, func(a, b runReport) bool { return a.MAR > b.MAR })
+	bestByROI := bestBy(rows, func(a, b runReport) bool { return a.ROI > b.ROI })
+	bestByMaxDD := bestBy(rows, func(a, b runReport) bool { return a.MaxDD < b.MaxDD })
+	bestByTurnover := bestBy(rows, func(a, b runReport) bool { return a.Turnover < b.Turnover })
+	candidate := mostPromisingAdaptive(rows, legacy, hasLegacy)
+	reason := "legacy default remains unchanged; this run only explores adaptive direction on formal OHLC data"
+	shouldEnterGA := false
+	if hasLegacy && candidate != "none" {
+		candidateRow, _ := runByName(rows, candidate)
+		roiRetention := safeRatio(candidateRow.ROI, legacy.ROI)
+		ddImproved := candidateRow.MaxDD < legacy.MaxDD
+		turnoverReduced := candidateRow.Turnover < legacy.Turnover
+		reason = fmt.Sprintf("%s keeps %.2f%% of legacy ROI, maxDD change %.2fpp, turnover change %.4f", candidate, roiRetention*100, (candidateRow.MaxDD-legacy.MaxDD)*100, candidateRow.Turnover-legacy.Turnover)
+		shouldEnterGA = ddImproved || (turnoverReduced && roiRetention >= 0.50)
+	}
+	return explorationConclusion{
+		KeepDefaultLegacy:      true,
+		BestByMAR:              bestByMAR,
+		BestByROI:              bestByROI,
+		BestByMaxDD:            bestByMaxDD,
+		BestByTurnover:         bestByTurnover,
+		MostPromisingCandidate: candidate,
+		ShouldEnterGASearch:    shouldEnterGA,
+		Reason:                 reason,
+		NextParameterFocus: []string{
+			"min_rebalance_delta",
+			"bottom_reclaim_cooldown",
+			"reclaim_buyback_pct",
+			"runner_position_min_before_confirmed_top",
+			"candidate_top_sell_pct",
+		},
+	}
+}
+
+func explorationConclusionFromOverlay(conclusion overlayExplorationConclusion) explorationConclusion {
+	return explorationConclusion{
+		KeepDefaultLegacy:      conclusion.KeepDefaultLegacy,
+		BestByMAR:              conclusion.BestByMAR,
+		BestByROI:              conclusion.BestByROI,
+		BestByMaxDD:            conclusion.BestByMaxDD,
+		BestByTurnover:         conclusion.BestByTurnover,
+		MostPromisingCandidate: conclusion.MostPromisingOverlay,
+		ShouldEnterGASearch:    conclusion.ShouldEnterGASearch,
+		Reason:                 conclusion.Reason,
+		NextParameterFocus:     conclusion.NextParameterFocus,
+	}
+}
+
+func explorationConclusionFromRepair(conclusion lowTurnoverRepairConclusion) explorationConclusion {
+	return explorationConclusion{
+		KeepDefaultLegacy:      conclusion.KeepDefaultLegacy,
+		BestByMAR:              conclusion.BestByMAR,
+		BestByROI:              conclusion.BestByROI,
+		BestByMaxDD:            conclusion.BestByMaxDD,
+		BestByTurnover:         conclusion.BestByTurnover,
+		MostPromisingCandidate: conclusion.MostPromisingVariant,
+		ShouldEnterGASearch:    conclusion.ShouldEnterGASearch,
+		Reason:                 conclusion.Reason,
+		NextParameterFocus:     conclusion.NextParameterFocus,
+	}
+}
+
+func buildLowTurnoverRepairConclusion(rows []runReport, attribution map[string]drawdownAttribution) lowTurnoverRepairConclusion {
+	legacy, hasLegacy := runByName(rows, "cyclepivot_legacy")
+	out := lowTurnoverRepairConclusion{
+		BestByMAR:            bestBy(rows, func(a, b runReport) bool { return a.MAR > b.MAR }),
+		BestByROI:            bestBy(rows, func(a, b runReport) bool { return a.ROI > b.ROI }),
+		BestByMaxDD:          bestBy(rows, func(a, b runReport) bool { return a.MaxDD < b.MaxDD }),
+		BestByTurnover:       bestBy(rows, func(a, b runReport) bool { return a.Turnover < b.Turnover }),
+		MostPromisingVariant: "none",
+		KeepDefaultLegacy:    true,
+		ShouldEnterGASearch:  false,
+		Reason:               "no comparable legacy baseline; keep legacy default",
+		NextParameterFocus: []string{
+			"sell_bypass_scope",
+			"risk_bypass_thresholds",
+			"drawdown_guard_caps",
+			"min_rebalance_delta",
+			"same_direction_trade_cooldown_bars",
+		},
+	}
+	if !hasLegacy {
+		return out
+	}
+	bestScore := math.Inf(-1)
+	allRepairMaxDDClearlyHigher := true
+	var repairCount int
+	for _, row := range rows {
+		if !isLowTurnoverRepairVariant(row.Name) {
+			continue
+		}
+		repairCount++
+		roiRetention := safeRatio(row.ROI, legacy.ROI)
+		maxDDWithinGate := row.MaxDD <= legacy.MaxDD+0.02
+		strong := row.MAR >= legacy.MAR
+		promising := roiRetention >= 0.90 && maxDDWithinGate
+		if row.MaxDD <= legacy.MaxDD+0.02 {
+			allRepairMaxDDClearlyHigher = false
+		}
+		score := roiRetention + safeRatio(legacy.Turnover-row.Turnover, math.Max(legacy.Turnover, 1e-9))*0.20 - math.Max(0, row.MaxDD-legacy.MaxDD)*2
+		if strong {
+			score += 10
+		}
+		if promising {
+			score += 5
+		}
+		if score > bestScore {
+			bestScore = score
+			if promising || strong {
+				out.MostPromisingVariant = row.Name
+				out.ShouldContinueRepairResearch = true
+			}
+			dd := attribution[row.Name]
+			out.Reason = fmt.Sprintf("%s keeps %.2f%% of legacy ROI, maxDD change %.2fpp, MAR change %.4f, blocked reductions during maxDD=%d",
+				row.Name,
+				roiRetention*100,
+				(row.MaxDD-legacy.MaxDD)*100,
+				row.MAR-legacy.MAR,
+				dd.MissedDeleveragingEvents,
+			)
+		}
+	}
+	if repairCount == 0 {
+		out.Reason = "no low-turnover repair variants were included"
+		return out
+	}
+	if allRepairMaxDDClearlyHigher {
+		out.MostPromisingVariant = "none"
+		out.ShouldContinueRepairResearch = false
+		out.Reason = "all repair variants still have MaxDD above legacy + 2pp; keep legacy and do not enter GA"
+	}
+	return out
+}
+
+func buildOverlayExplorationConclusion(rows []runReport, diagnostics map[string]overlayDiagnostics) overlayExplorationConclusion {
+	legacy, hasLegacy := runByName(rows, "cyclepivot_legacy")
+	bestByMAR := bestBy(rows, func(a, b runReport) bool { return a.MAR > b.MAR })
+	bestByROI := bestBy(rows, func(a, b runReport) bool { return a.ROI > b.ROI })
+	bestByMaxDD := bestBy(rows, func(a, b runReport) bool { return a.MaxDD < b.MaxDD })
+	bestByTurnover := bestBy(rows, func(a, b runReport) bool { return a.Turnover < b.Turnover })
+	out := overlayExplorationConclusion{
+		BestByMAR:            bestByMAR,
+		BestByROI:            bestByROI,
+		BestByMaxDD:          bestByMaxDD,
+		BestByTurnover:       bestByTurnover,
+		MostPromisingOverlay: "none",
+		KeepDefaultLegacy:    true,
+		ShouldEnterGASearch:  false,
+		Reason:               "no comparable legacy baseline; keep legacy default",
+		NextParameterFocus: []string{
+			"confirmed_distribution_top_cap",
+			"confirmed_bear_cap",
+			"failed_bottom_add_cap",
+			"min_rebalance_delta",
+			"state_change_cooldown_bars",
+			"same_direction_trade_cooldown_bars",
+		},
+	}
+	if !hasLegacy {
+		return out
+	}
+
+	bestScore := math.Inf(-1)
+	bestReason := "all overlays are worse than legacy by the configured gates; keep legacy and freeze adaptive"
+	for _, row := range rows {
+		if !isOverlayRun(row.Name) {
+			continue
+		}
+		diag := diagnostics[row.Name]
+		roiRetention := safeRatio(row.ROI, legacy.ROI)
+		maxDDImproved := row.MaxDD < legacy.MaxDD
+		turnoverReduced := row.Turnover < legacy.Turnover
+		marImproved := row.MAR > legacy.MAR
+		watchlist := roiRetention >= 0.80 && (maxDDImproved || turnoverReduced)
+		strong := marImproved
+		rejected := roiRetention < 0.80 && !maxDDImproved
+		score := -10.0
+		if strong {
+			score = 100 + row.MAR
+		} else if watchlist {
+			score = 50 + roiRetention + safeRatio(legacy.MaxDD-row.MaxDD, math.Max(legacy.MaxDD, 1e-9)) + safeRatio(legacy.Turnover-row.Turnover, math.Max(legacy.Turnover, 1e-9))
+		} else if !rejected {
+			score = roiRetention + safeRatio(legacy.MaxDD-row.MaxDD, math.Max(legacy.MaxDD, 1e-9)) + 0.5*safeRatio(legacy.Turnover-row.Turnover, math.Max(legacy.Turnover, 1e-9))
+		}
+		if score > bestScore {
+			bestScore = score
+			out.MostPromisingOverlay = row.Name
+			out.ShouldContinueOverlayResearch = strong || watchlist
+			bestReason = fmt.Sprintf("%s keeps %.2f%% of legacy ROI, maxDD change %.2fpp, turnover change %.4f, avg position delta %.4f",
+				row.Name,
+				roiRetention*100,
+				(row.MaxDD-legacy.MaxDD)*100,
+				row.Turnover-legacy.Turnover,
+				diag.AvgPositionDeltaVsLegacy,
+			)
+		}
+	}
+	if bestScore < 0 {
+		out.MostPromisingOverlay = "none"
+		out.ShouldContinueOverlayResearch = false
+	}
+	out.Reason = bestReason
+	return out
+}
+
+func isOverlayRun(name string) bool {
+	return strings.HasPrefix(name, "legacy_") && name != "cyclepivot_legacy"
+}
+
+func isLowTurnoverRepairVariant(name string) bool {
+	switch name {
+	case "legacy_low_turnover_sell_bypass",
+		"legacy_low_turnover_risk_bypass",
+		"legacy_low_turnover_drawdown_guard",
+		"legacy_low_turnover_hybrid":
+		return true
+	default:
+		return false
+	}
+}
+
+func buildOverlayDiagnostics(runs []runResult) map[string]overlayDiagnostics {
+	legacy, ok := runResultByName(runs, "cyclepivot_legacy")
+	if !ok {
+		return nil
+	}
+	out := map[string]overlayDiagnostics{}
+	for _, run := range runs {
+		if run.Name == "cyclepivot_legacy" {
+			continue
+		}
+		out[run.Name] = overlayDiagnosticsFromMetrics(legacy.Metrics, run.Metrics)
+	}
+	return out
+}
+
+func buildDrawdownAttribution(runs []runResult) map[string]drawdownAttribution {
+	legacy, ok := runResultByName(runs, "cyclepivot_legacy")
+	if !ok {
+		return nil
+	}
+	out := map[string]drawdownAttribution{}
+	for _, run := range runs {
+		if run.Name == "cyclepivot_legacy" {
+			continue
+		}
+		out[run.Name] = drawdownAttributionFromMetrics(legacy.Metrics, run.Metrics)
+	}
+	return out
+}
+
+func drawdownAttributionFromMetrics(legacy, candidate backtest.Metrics) drawdownAttribution {
+	startIdx, endIdx, depth := maxDrawdownRange(candidate)
+	out := drawdownAttribution{MaxDrawdownDepth: depth}
+	if startIdx >= 0 && startIdx < len(candidate.EquityTimestamps) {
+		out.MaxDrawdownStart = time.UnixMilli(candidate.EquityTimestamps[startIdx]).UTC().Format("2006-01-02")
+	}
+	if endIdx >= 0 && endIdx < len(candidate.EquityTimestamps) {
+		out.MaxDrawdownEnd = time.UnixMilli(candidate.EquityTimestamps[endIdx]).UTC().Format("2006-01-02")
+	}
+	out.LegacyPositionDuringMaxDD = avgPositionInRange(legacy.PositionCurve, startIdx, endIdx)
+	out.OverlayPositionDuringMaxDD = avgPositionInRange(candidate.PositionCurve, startIdx, endIdx)
+	out.AvgPositionDeltaDuringMaxDD = out.OverlayPositionDuringMaxDD - out.LegacyPositionDuringMaxDD
+	if startIdx < 0 || endIdx < startIdx || endIdx >= len(candidate.EquityTimestamps) {
+		return out
+	}
+	startMS := candidate.EquityTimestamps[startIdx]
+	endMS := candidate.EquityTimestamps[endIdx]
+	for _, point := range candidate.AdaptiveCycleStateSeries {
+		if point.TimestampMS < startMS || point.TimestampMS > endMS {
+			continue
+		}
+		if point.LowTurnoverReductionBlocked {
+			out.MissedDeleveragingEvents++
+		}
+		if point.CooldownBlockedReduction {
+			out.CooldownBlockedReductions++
+		}
+		if point.MinDeltaBlockedReduction {
+			out.MinDeltaBlockedReductions++
+		}
+		if point.RiskBypassTriggered {
+			out.RiskBypassTriggerCount++
+		}
+		if point.SellBypassTriggered {
+			out.SellBypassTriggerCount++
+		}
+		if point.DrawdownCapTriggered {
+			out.DrawdownCapTriggerCount++
+		}
+	}
+	return out
+}
+
+func maxDrawdownRange(metrics backtest.Metrics) (int, int, float64) {
+	if len(metrics.EquityCurve) == 0 {
+		return -1, -1, 0
+	}
+	peakIdx := 0
+	bestPeakIdx := 0
+	bestTroughIdx := 0
+	peak := metrics.EquityCurve[0]
+	maxDD := 0.0
+	for i, equity := range metrics.EquityCurve {
+		if equity > peak {
+			peak = equity
+			peakIdx = i
+		}
+		if peak <= 0 {
+			continue
+		}
+		dd := 1 - equity/peak
+		if dd > maxDD {
+			maxDD = dd
+			bestPeakIdx = peakIdx
+			bestTroughIdx = i
+		}
+	}
+	return bestPeakIdx, bestTroughIdx, maxDD
+}
+
+func avgPositionInRange(values []float64, startIdx, endIdx int) float64 {
+	if len(values) == 0 || startIdx < 0 || endIdx < startIdx {
+		return 0
+	}
+	if startIdx >= len(values) {
+		return 0
+	}
+	if endIdx >= len(values) {
+		endIdx = len(values) - 1
+	}
+	var sum float64
+	var count int
+	for i := startIdx; i <= endIdx; i++ {
+		sum += values[i]
+		count++
+	}
+	if count == 0 {
+		return 0
+	}
+	return sum / float64(count)
+}
+
+func overlayDiagnosticsFromMetrics(legacy, candidate backtest.Metrics) overlayDiagnostics {
+	out := overlayDiagnostics{
+		PNLDeltaVsLegacy:        candidate.FinalEquity - legacy.FinalEquity,
+		TurnoverDeltaVsLegacy:   candidate.Turnover - legacy.Turnover,
+		TradesDeltaVsLegacy:     candidate.Trades - legacy.Trades,
+		AvoidedDrawdownVsLegacy: legacy.MaxDrawdown - candidate.MaxDrawdown,
+		MissedRallyVsLegacy:     candidate.MaxMissedRally - legacy.MaxMissedRally,
+	}
+	if candidate.AdaptiveDiagnostics != nil {
+		out.PNLDeltaByState = deltaFloatMap(candidate.AdaptiveDiagnostics.PnLByState, nil)
+	}
+	if legacy.AdaptiveDiagnostics != nil && candidate.AdaptiveDiagnostics != nil {
+		out.PNLDeltaByState = deltaFloatMap(candidate.AdaptiveDiagnostics.PnLByState, legacy.AdaptiveDiagnostics.PnLByState)
+	}
+	n := len(legacy.PositionCurve)
+	if len(candidate.PositionCurve) < n {
+		n = len(candidate.PositionCurve)
+	}
+	if n == 0 {
+		return out
+	}
+	for i := 0; i < n; i++ {
+		delta := candidate.PositionCurve[i] - legacy.PositionCurve[i]
+		out.AvgPositionDeltaVsLegacy += delta
+		if delta < -1e-9 {
+			out.DaysBelowLegacyPosition++
+			if -delta > out.MaxPositionReductionVsLegacy {
+				out.MaxPositionReductionVsLegacy = -delta
+			}
+		}
+		if delta > 1e-9 {
+			out.DaysAboveLegacyPosition++
+			if delta > out.MaxPositionIncreaseVsLegacy {
+				out.MaxPositionIncreaseVsLegacy = delta
+			}
+		}
+	}
+	out.AvgPositionDeltaVsLegacy /= float64(n)
+	return out
+}
+
+func runResultByName(runs []runResult, name string) (runResult, bool) {
+	for _, run := range runs {
+		if run.Name == name {
+			return run, true
+		}
+	}
+	return runResult{}, false
+}
+
+func deltaFloatMap(candidate map[string]float64, legacy map[string]float64) map[string]float64 {
+	if len(candidate) == 0 && len(legacy) == 0 {
+		return nil
+	}
+	keys := map[string]struct{}{}
+	for key := range candidate {
+		keys[key] = struct{}{}
+	}
+	for key := range legacy {
+		keys[key] = struct{}{}
+	}
+	out := make(map[string]float64, len(keys))
+	for key := range keys {
+		out[key] = candidate[key] - legacy[key]
+	}
+	return out
+}
+
+func mostPromisingAdaptive(rows []runReport, legacy runReport, hasLegacy bool) string {
+	best := runReport{Name: "none"}
+	bestScore := math.Inf(-1)
+	for _, row := range rows {
+		if row.Name == "cyclepivot_legacy" {
+			continue
+		}
+		score := row.MAR
+		if hasLegacy {
+			score += 0.35 * safeRatio(legacy.MaxDD-row.MaxDD, math.Max(legacy.MaxDD, 1e-9))
+			score += 0.15 * safeRatio(legacy.Turnover-row.Turnover, math.Max(legacy.Turnover, 1e-9))
+			score += 0.20 * safeRatio(row.ROI, math.Max(math.Abs(legacy.ROI), 1e-9))
+		}
+		score -= 0.05 * float64(row.FalseTopExitCount+row.FalseBottomEntryCount)
+		if score > bestScore {
+			bestScore = score
+			best = row
+		}
+	}
+	if best.Name == "" {
+		return "none"
+	}
+	return best.Name
+}
+
+func runByName(rows []runReport, name string) (runReport, bool) {
+	for _, row := range rows {
+		if row.Name == name {
+			return row, true
+		}
+	}
+	return runReport{}, false
+}
+
 func validateModes(dataSource, athMode, drawdownMode string) error {
+	if dataSource != dataSourceKLineTable {
+		return fmt.Errorf("unsupported data-source %q for this exploration run; use kline_table and do not fall back to close-only", dataSource)
+	}
+	if athMode != cyclepivot.ATHModeHigh && athMode != cyclepivot.ATHModeClose {
+		return fmt.Errorf("unsupported ath-mode %q", athMode)
+	}
+	switch drawdownMode {
+	case cyclepivot.DrawdownModeHighToClose, cyclepivot.DrawdownModeHighToLow, cyclepivot.DrawdownModeCloseToClose:
+		return nil
+	default:
+		return fmt.Errorf("unsupported drawdown-mode %q", drawdownMode)
+	}
+}
+
+func presetsWithResearchModes(athMode, drawdownMode string) []cyclepivot.AblationPreset {
+	requested := []string{
+		legacyRunName,
+		"legacy_low_turnover_overlay",
+		sellBypassRunName,
+		"legacy_low_turnover_risk_bypass",
+		"legacy_low_turnover_drawdown_guard",
+	}
+	byName := map[string]cyclepivot.AblationPreset{}
+	for _, preset := range cyclepivot.AblationPresets() {
+		preset.Params.Config.ATHMode = athMode
+		preset.Params.Config.DrawdownMode = drawdownMode
+		preset.Params.Config = cyclepivot.ClampConfig(preset.Params.Config)
+		byName[preset.Name] = preset
+	}
+	out := make([]cyclepivot.AblationPreset, 0, len(requested))
+	for _, name := range requested {
+		if preset, ok := byName[name]; ok {
+			out = append(out, preset)
+		}
+	}
+	return out
+}
+
+func sellBypassCorePresets(athMode, drawdownMode string) []cyclepivot.AblationPreset {
+	requested := map[string]struct{}{
+		legacyRunName:     {},
+		sellBypassRunName: {},
+	}
+	out := make([]cyclepivot.AblationPreset, 0, len(requested))
+	for _, preset := range presetsWithResearchModes(athMode, drawdownMode) {
+		if _, ok := requested[preset.Name]; ok {
+			out = append(out, preset)
+		}
+	}
+	return out
+}
+
+func sellBypassSensitivityPresets(athMode, drawdownMode string) []cyclepivot.AblationPreset {
+	minDeltas := []float64{0.05, 0.07, 0.10}
+	stateCooldowns := []int{5, 7, 10}
+	sameDirectionCooldowns := []int{7, 10, 14}
+	out := make([]cyclepivot.AblationPreset, 0, len(minDeltas)*len(stateCooldowns)*len(sameDirectionCooldowns))
+	for _, minDelta := range minDeltas {
+		for _, stateCooldown := range stateCooldowns {
+			for _, sameCooldown := range sameDirectionCooldowns {
+				params := cyclepivot.DefaultParams()
+				params.Config.Mode = cyclepivot.ModeLegacyOverlay
+				params.Config.LegacyOverlayMode = cyclepivot.LegacyOverlayLowTurnoverSellBypass
+				params.Config.MinRebalanceDelta = minDelta
+				params.Config.StateChangeCooldownBars = stateCooldown
+				params.Config.SameDirectionTradeCooldownBars = sameCooldown
+				params.Config.ATHMode = athMode
+				params.Config.DrawdownMode = drawdownMode
+				params.Config = cyclepivot.ClampConfig(params.Config)
+				out = append(out, cyclepivot.AblationPreset{
+					Name:   fmt.Sprintf("sell_bypass_delta_%s_state_%d_same_%d", sensitivityFloatToken(minDelta), stateCooldown, sameCooldown),
+					Params: params,
+				})
+			}
+		}
+	}
+	return out
+}
+
+func sensitivityFloatToken(value float64) string {
+	return strings.ReplaceAll(strconv.FormatFloat(value, 'f', 2, 64), ".", "_")
+}
+
+func validateOHLCBars(bars []quant.Bar) (string, []string) {
+	warnings := []string{}
+	if len(bars) == 0 {
+		return "empty", []string{"no kline rows loaded"}
+	}
+	hasRange := false
+	seen := map[int64]struct{}{}
+	for i, bar := range bars {
+		if bar.OpenTime <= 0 {
+			warnings = append(warnings, fmt.Sprintf("row %d has empty open_time", i))
+			continue
+		}
+		if _, ok := seen[bar.OpenTime]; ok {
+			warnings = append(warnings, fmt.Sprintf("duplicate open_time %d", bar.OpenTime))
+		}
+		seen[bar.OpenTime] = struct{}{}
+		if bar.Open <= 0 || bar.High <= 0 || bar.Low <= 0 || bar.Close <= 0 {
+			warnings = append(warnings, fmt.Sprintf("row %d has non-positive OHLC", i))
+			continue
+		}
+		if bar.High < math.Max(bar.Open, bar.Close) || bar.Low > math.Min(bar.Open, bar.Close) {
+			warnings = append(warnings, fmt.Sprintf("row %d has inconsistent OHLC range", i))
+			continue
+		}
+		if bar.Open != bar.Close || bar.High != bar.Close || bar.Low != bar.Close {
+			hasRange = true
+		}
+	}
+	if len(warnings) > 0 {
+		return "invalid", warnings
+	}
+	if !hasRange {
+		return "close_only", []string{"all OHLC fields equal close; this is close-only data"}
+	}
+	return "ohlc", nil
+}
+
+func validateModesLegacy(dataSource, athMode, drawdownMode string) error {
 	if dataSource != dataSourceKLineTable && dataSource != dataSourceDatasetJSON {
 		return fmt.Errorf("unsupported data-source %q", dataSource)
 	}
@@ -453,7 +1373,7 @@ func validateModes(dataSource, athMode, drawdownMode string) error {
 	}
 }
 
-func presetsWithResearchModes(athMode, drawdownMode string) []cyclepivot.AblationPreset {
+func presetsWithResearchModesLegacy(athMode, drawdownMode string) []cyclepivot.AblationPreset {
 	presets := cyclepivot.AblationPresets()
 	out := make([]cyclepivot.AblationPreset, 0, len(presets))
 	for _, preset := range presets {
@@ -463,6 +1383,176 @@ func presetsWithResearchModes(athMode, drawdownMode string) []cyclepivot.Ablatio
 		out = append(out, preset)
 	}
 	return out
+}
+
+func legacyReportFromExploration(options runOptions, runRows []runReport) report {
+	return report{
+		StrategyID:     cyclepivot.StrategyID,
+		Symbol:         options.Symbol,
+		Interval:       options.Interval,
+		DataSource:     options.DataSource,
+		ATHMode:        options.ATHMode,
+		DrawdownMode:   options.DrawdownMode,
+		Runs:           runRows,
+		BestByMAR:      bestBy(runRows, func(a, b runReport) bool { return a.MAR > b.MAR }),
+		BestByROI:      bestBy(runRows, func(a, b runReport) bool { return a.ROI > b.ROI }),
+		BestByMaxDD:    bestBy(runRows, func(a, b runReport) bool { return a.MaxDD < b.MaxDD }),
+		BestByTurnover: bestBy(runRows, func(a, b runReport) bool { return a.Turnover < b.Turnover }),
+		KnownLimits: []string{
+			"Research diagnostics that look ahead are labels only and are not available to Step.",
+			"Recommendation does not replace DefaultConfig; default mode remains legacy.",
+		},
+	}
+}
+
+func serviceBacktestWindowFromOptions(options runOptions) (serviceBacktestWindow, error) {
+	var window serviceBacktestWindow
+	if strings.TrimSpace(options.Start) != "" {
+		startMS, err := parseDate(options.Start)
+		if err != nil {
+			return window, fmt.Errorf("parse start date: %w", err)
+		}
+		window.FromMS = startMS
+		window.EvalStartLabel = options.Start
+	}
+	if strings.TrimSpace(options.End) != "" {
+		endMS, err := parseEndDate(options.End)
+		if err != nil {
+			return window, fmt.Errorf("parse end date: %w", err)
+		}
+		window.ToMS = endMS
+		window.EndLabel = options.End
+	}
+	if window.FromMS > 0 && window.ToMS > 0 && window.ToMS < window.FromMS {
+		return window, errors.New("invalid backtest date range")
+	}
+	return window, nil
+}
+
+func runPresetSetViaService(ctx context.Context, client *http.Client, options runOptions, token string, window serviceBacktestWindow, presets []cyclepivot.AblationPreset) ([]runResult, error) {
+	runs := make([]runResult, 0, len(presets))
+	for _, preset := range presets {
+		rawParams, err := cyclepivot.EncodeParams(preset.Params)
+		if err != nil {
+			return nil, fmt.Errorf("%s: encode params: %w", preset.Name, err)
+		}
+		payload := serviceBacktestRequest{
+			StrategyID: cyclepivot.StrategyID,
+			Symbol:     options.Symbol,
+			Interval:   options.Interval,
+			FromMS:     window.FromMS,
+			ToMS:       window.ToMS,
+			ParamPack:  rawParams,
+		}
+		var response serviceBacktestResponse
+		if err := postServiceJSON(ctx, client, options.ServiceURL, "/api/v1/research/cyclepivot/backtests", token, payload, &response); err != nil {
+			return nil, fmt.Errorf("%s: %w", preset.Name, err)
+		}
+		if response.Status != "succeeded" || response.Result == nil {
+			if response.Error == "" {
+				response.Error = "service did not return metrics"
+			}
+			return nil, fmt.Errorf("%s: %s", preset.Name, response.Error)
+		}
+		runs = append(runs, runResult{
+			Name:     preset.Name,
+			Metrics:  *response.Result,
+			Window:   window,
+			Response: response,
+		})
+	}
+	return runs, nil
+}
+
+func ensureServiceToken(ctx context.Context, client *http.Client, options runOptions) (string, error) {
+	if token := strings.TrimSpace(options.AuthToken); token != "" {
+		return token, nil
+	}
+	email := strings.TrimSpace(options.AuthEmail)
+	password := strings.TrimSpace(options.AuthPassword)
+	if email == "" || password == "" {
+		return "", errors.New("QUANTSAAS_TOKEN or auth email/password is required for the 8080 service")
+	}
+	loginToken, err := requestServiceToken(ctx, client, options.ServiceURL, "/api/v1/auth/login", email, password)
+	if err == nil {
+		return loginToken, nil
+	}
+	var httpErr *serviceHTTPError
+	if !errors.As(err, &httpErr) || httpErr.StatusCode != http.StatusUnauthorized {
+		return "", fmt.Errorf("login to 8080 service: %w", err)
+	}
+	registerToken, registerErr := requestServiceToken(ctx, client, options.ServiceURL, "/api/v1/auth/register", email, password)
+	if registerErr == nil {
+		return registerToken, nil
+	}
+	return "", fmt.Errorf("login/register to 8080 service failed: login=%v register=%v", err, registerErr)
+}
+
+func requestServiceToken(ctx context.Context, client *http.Client, serviceURL, path, email, password string) (string, error) {
+	var response serviceAuthResponse
+	if err := postServiceJSON(ctx, client, serviceURL, path, "", serviceAuthRequest{Email: email, Password: password}, &response); err != nil {
+		return "", err
+	}
+	if strings.TrimSpace(response.Token) == "" {
+		return "", errors.New("service returned empty auth token")
+	}
+	return response.Token, nil
+}
+
+func postServiceJSON(ctx context.Context, client *http.Client, serviceURL, path, token string, payload any, target any) error {
+	endpoint, err := serviceEndpoint(serviceURL, path)
+	if err != nil {
+		return err
+	}
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(raw))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Content-Type", "application/json")
+	if strings.TrimSpace(token) != "" {
+		req.Header.Set("Authorization", "Bearer "+strings.TrimSpace(token))
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	body, readErr := io.ReadAll(io.LimitReader(resp.Body, 10<<20))
+	if readErr != nil {
+		return readErr
+	}
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return &serviceHTTPError{StatusCode: resp.StatusCode, Body: string(body)}
+	}
+	if target == nil {
+		return nil
+	}
+	if err := json.Unmarshal(body, target); err != nil {
+		return fmt.Errorf("decode service response: %w", err)
+	}
+	return nil
+}
+
+func serviceEndpoint(serviceURL, path string) (string, error) {
+	base := strings.TrimSpace(serviceURL)
+	if base == "" {
+		base = defaultServiceURL
+	}
+	parsed, err := url.Parse(base)
+	if err != nil {
+		return "", err
+	}
+	if parsed.Scheme == "" || parsed.Host == "" {
+		return "", fmt.Errorf("invalid service URL %q", serviceURL)
+	}
+	parsed.Path = strings.TrimRight(parsed.Path, "/") + path
+	parsed.RawQuery = ""
+	parsed.Fragment = ""
+	return parsed.String(), nil
 }
 
 func runPresetSet(ctx context.Context, bars []quant.Bar, evalStartMS int64, presets []cyclepivot.AblationPreset) ([]runResult, error) {
@@ -901,6 +1991,514 @@ func segmentPasses(candidateName string, segments stageSegmentReport) bool {
 	return compared > 0 && lowerDD*2 >= compared
 }
 
+func evaluateSellBypassMultiStartViaService(ctx context.Context, client *http.Client, options runOptions, token string, presets []cyclepivot.AblationPreset) (sellBypassMultiStartReport, error) {
+	var out sellBypassMultiStartReport
+	baseWindow, err := serviceBacktestWindowFromOptions(options)
+	if err != nil {
+		return out, err
+	}
+	for _, startDate := range defaultMultiStartDates {
+		startMS, err := parseDate(startDate)
+		if err != nil {
+			return out, err
+		}
+		window := serviceBacktestWindow{
+			FromMS:         startMS,
+			ToMS:           baseWindow.ToMS,
+			EvalStartLabel: startDate,
+			EndLabel:       baseWindow.EndLabel,
+		}
+		if window.ToMS > 0 && window.ToMS <= window.FromMS {
+			out.Skipped = append(out.Skipped, skipRecord{StartDate: startDate, Reason: "start is after requested end date"})
+			continue
+		}
+		runs, err := runPresetSetViaService(ctx, client, options, token, window, presets)
+		if err != nil {
+			out.Skipped = append(out.Skipped, skipRecord{StartDate: startDate, Reason: err.Error()})
+			continue
+		}
+		legacy, hasLegacy := runResultByName(runs, legacyRunName)
+		if !hasLegacy {
+			out.Skipped = append(out.Skipped, skipRecord{StartDate: startDate, Reason: "missing legacy baseline"})
+			continue
+		}
+		for _, result := range runs {
+			row := sellBypassMultiStartRowFromMetrics(startDate, result.Name, result.Metrics)
+			row = compareMultiStartRowToLegacy(row, legacy.Metrics)
+			out.Rows = append(out.Rows, row)
+		}
+	}
+	out.Comparisons = summarizeSellBypassMultiStart(out.Rows)
+	for _, summary := range out.Comparisons {
+		if summary.Name == sellBypassRunName {
+			out.Summary = summary
+			break
+		}
+	}
+	out.Verdict = sellBypassMultiStartVerdict(out.Summary)
+	return out, nil
+}
+
+func sellBypassMultiStartRowFromMetrics(startDate, name string, metrics backtest.Metrics) sellBypassMultiStartRow {
+	row := sellBypassMultiStartRow{
+		StartDate:      startDate,
+		Name:           name,
+		ROI:            metrics.ROI,
+		CAGR:           metrics.CAGR,
+		MaxDD:          metrics.MaxDrawdown,
+		MAR:            metrics.MAR,
+		Sharpe:         metrics.Sharpe,
+		Sortino:        metrics.Sortino,
+		Turnover:       metrics.Turnover,
+		Trades:         metrics.Trades,
+		TimeInMarket:   metrics.TimeInMarket,
+		MaxMissedRally: metrics.MaxMissedRally,
+	}
+	if metrics.AdaptiveDiagnostics != nil {
+		row.MaxMissedRally = metrics.AdaptiveDiagnostics.MaxMissedRally
+	}
+	return row
+}
+
+func compareMultiStartRowToLegacy(row sellBypassMultiStartRow, legacy backtest.Metrics) sellBypassMultiStartRow {
+	if row.Name == legacyRunName {
+		row.ROIRetentionVsLegacy = 1
+		row.ValidationGatePassed = true
+		return row
+	}
+	row.ROIRetentionVsLegacy = roiRetentionVsLegacy(row.ROI, legacy.ROI)
+	row.MaxDDDeltaVsLegacy = row.MaxDD - legacy.MaxDrawdown
+	row.MARDeltaVsLegacy = row.MAR - legacy.MAR
+	row.TurnoverReductionVsLegacy = legacy.Turnover - row.Turnover
+	row.TradesReductionVsLegacy = legacy.Trades - row.Trades
+	row.ValidationGatePassed = validationGatePassedValues(row.ROI, row.MaxDD, row.MAR, row.Turnover, legacy.ROI, legacy.MaxDrawdown, legacy.MAR, legacy.Turnover)
+	return row
+}
+
+func summarizeSellBypassMultiStart(rows []sellBypassMultiStartRow) []sellBypassMultiStartSummary {
+	grouped := map[string][]sellBypassMultiStartRow{}
+	for _, row := range rows {
+		if row.Name == legacyRunName {
+			continue
+		}
+		grouped[row.Name] = append(grouped[row.Name], row)
+	}
+	summaries := make([]sellBypassMultiStartSummary, 0, len(grouped))
+	for name, values := range grouped {
+		summary := sellBypassMultiStartSummary{Name: name, EvaluationCount: len(values)}
+		roiRetentions := make([]float64, 0, len(values))
+		maxDDDeltas := make([]float64, 0, len(values))
+		marDeltas := make([]float64, 0, len(values))
+		for _, row := range values {
+			roiRetentions = append(roiRetentions, row.ROIRetentionVsLegacy)
+			maxDDDeltas = append(maxDDDeltas, row.MaxDDDeltaVsLegacy)
+			marDeltas = append(marDeltas, row.MARDeltaVsLegacy)
+			summary.MeanROIRetentionVsLegacy += row.ROIRetentionVsLegacy
+			summary.MeanMaxDDDeltaVsLegacy += row.MaxDDDeltaVsLegacy
+			summary.MeanMARDeltaVsLegacy += row.MARDeltaVsLegacy
+			summary.MeanTurnoverReductionVsLegacy += row.TurnoverReductionVsLegacy
+			if row.MARDeltaVsLegacy >= 0 {
+				summary.StartsMARAboveLegacy++
+			}
+			if row.MaxDDDeltaVsLegacy <= 0 {
+				summary.StartsMaxDDBelowLegacy++
+			}
+			if row.ROIRetentionVsLegacy >= 0.85 {
+				summary.StartsROIRetentionAbove85++
+			}
+			if row.TurnoverReductionVsLegacy > 0 {
+				summary.StartsWithTurnoverReduction++
+			}
+			if row.TradesReductionVsLegacy > 0 {
+				summary.StartsWithTradesReduction++
+			}
+			if row.ValidationGatePassed {
+				summary.StartsPassingValidationGate++
+			}
+		}
+		if summary.EvaluationCount > 0 {
+			n := float64(summary.EvaluationCount)
+			summary.MeanROIRetentionVsLegacy /= n
+			summary.MeanMaxDDDeltaVsLegacy /= n
+			summary.MeanMARDeltaVsLegacy /= n
+			summary.MeanTurnoverReductionVsLegacy /= n
+		}
+		summary.MedianROIRetentionVsLegacy = median(roiRetentions)
+		summary.MedianMaxDDDeltaVsLegacy = median(maxDDDeltas)
+		summary.MedianMARDeltaVsLegacy = median(marDeltas)
+		summaries = append(summaries, summary)
+	}
+	sort.SliceStable(summaries, func(i, j int) bool {
+		if summaries[i].StartsPassingValidationGate != summaries[j].StartsPassingValidationGate {
+			return summaries[i].StartsPassingValidationGate > summaries[j].StartsPassingValidationGate
+		}
+		if math.Abs(summaries[i].MedianMARDeltaVsLegacy-summaries[j].MedianMARDeltaVsLegacy) > 1e-12 {
+			return summaries[i].MedianMARDeltaVsLegacy > summaries[j].MedianMARDeltaVsLegacy
+		}
+		return summaries[i].MedianMaxDDDeltaVsLegacy < summaries[j].MedianMaxDDDeltaVsLegacy
+	})
+	return summaries
+}
+
+func sellBypassMultiStartVerdict(summary sellBypassMultiStartSummary) string {
+	if summary.EvaluationCount == 0 {
+		return "no sell_bypass multi-start evaluations completed"
+	}
+	if summary.StartsPassingValidationGate*2 > summary.EvaluationCount {
+		return fmt.Sprintf("passed majority gate: %d/%d starts satisfy ROI retention, MaxDD, MAR, and turnover gates", summary.StartsPassingValidationGate, summary.EvaluationCount)
+	}
+	return fmt.Sprintf("not passed: %d/%d starts satisfy all validation gates", summary.StartsPassingValidationGate, summary.EvaluationCount)
+}
+
+func evaluateSellBypassStageSegmentsViaService(ctx context.Context, client *http.Client, options runOptions, token string, presets []cyclepivot.AblationPreset) (sellBypassStageSegmentReport, error) {
+	var out sellBypassStageSegmentReport
+	baseWindow, err := serviceBacktestWindowFromOptions(options)
+	if err != nil {
+		return out, err
+	}
+	for _, segment := range defaultSegments {
+		startMS, err := parseDate(segment.Start)
+		if err != nil {
+			return out, err
+		}
+		endMS, err := parseEndDate(segment.End)
+		if err != nil {
+			return out, err
+		}
+		endLabel := segment.End
+		if baseWindow.ToMS > 0 && baseWindow.ToMS < endMS {
+			endMS = baseWindow.ToMS
+			endLabel = baseWindow.EndLabel
+		}
+		if endMS <= startMS {
+			out.Skipped = append(out.Skipped, skipRecord{StartDate: segment.Start, Reason: segment.Name + ": segment outside requested range"})
+			continue
+		}
+		window := serviceBacktestWindow{
+			FromMS:         startMS,
+			ToMS:           endMS,
+			EvalStartLabel: segment.Start,
+			EndLabel:       endLabel,
+		}
+		runs, err := runPresetSetViaService(ctx, client, options, token, window, presets)
+		if err != nil {
+			out.Skipped = append(out.Skipped, skipRecord{StartDate: segment.Start, Reason: segment.Name + ": " + err.Error()})
+			continue
+		}
+		legacy, hasLegacy := runResultByName(runs, legacyRunName)
+		candidate, hasCandidate := runResultByName(runs, sellBypassRunName)
+		if !hasLegacy || !hasCandidate {
+			out.Skipped = append(out.Skipped, skipRecord{StartDate: segment.Start, Reason: segment.Name + ": missing legacy or sell_bypass result"})
+			continue
+		}
+		for _, result := range runs {
+			row := sellBypassStageSegmentRowFromMetrics(segment, result.Name, result.Metrics)
+			row.EndDate = endLabel
+			row = compareStageSegmentRowToLegacy(row, result.Metrics, legacy.Metrics)
+			out.Rows = append(out.Rows, row)
+		}
+		if isBearSegment(segment.Name) {
+			out.BearSegmentsChecked++
+			if candidate.Metrics.MaxDrawdown <= legacy.Metrics.MaxDrawdown+0.01 {
+				out.BearSegmentsPassed++
+			}
+		} else {
+			out.BullRecoverySegmentsChecked++
+			if roiRetentionVsLegacy(candidate.Metrics.ROI, legacy.Metrics.ROI) >= 0.75 {
+				out.BullRecoverySegmentsPassed++
+			}
+		}
+	}
+	out.Verdict = sellBypassStageSegmentVerdict(out)
+	return out, nil
+}
+
+func sellBypassStageSegmentRowFromMetrics(segment segmentSpec, name string, metrics backtest.Metrics) sellBypassStageSegmentRow {
+	flags := stateFlagCountsFromMetrics(metrics)
+	return sellBypassStageSegmentRow{
+		Segment:                   segment.Name,
+		Name:                      name,
+		StartDate:                 segment.Start,
+		EndDate:                   segment.End,
+		ROI:                       metrics.ROI,
+		MaxDD:                     metrics.MaxDrawdown,
+		MAR:                       metrics.MAR,
+		Turnover:                  metrics.Turnover,
+		Trades:                    metrics.Trades,
+		AveragePosition:           avgPosition(metrics.PositionCurve),
+		SellBypassTriggerCount:    flags.SellBypassTriggered,
+		CooldownBlockedReductions: flags.CooldownBlockedReductions,
+		MinDeltaBlockedReductions: flags.MinDeltaBlockedReductions,
+	}
+}
+
+func compareStageSegmentRowToLegacy(row sellBypassStageSegmentRow, metrics, legacy backtest.Metrics) sellBypassStageSegmentRow {
+	if row.Name == legacyRunName {
+		row.ROIRetentionVsLegacy = 1
+		return row
+	}
+	row.ROIRetentionVsLegacy = roiRetentionVsLegacy(row.ROI, legacy.ROI)
+	row.PNLDeltaVsLegacy = metrics.FinalEquity - legacy.FinalEquity
+	row.DrawdownDeltaVsLegacy = row.MaxDD - legacy.MaxDrawdown
+	row.TurnoverDeltaVsLegacy = row.Turnover - legacy.Turnover
+	row.MissedRallyVsLegacy = metricsMaxMissedRally(metrics) - metricsMaxMissedRally(legacy)
+	return row
+}
+
+func metricsMaxMissedRally(metrics backtest.Metrics) float64 {
+	if metrics.AdaptiveDiagnostics != nil {
+		return metrics.AdaptiveDiagnostics.MaxMissedRally
+	}
+	return metrics.MaxMissedRally
+}
+
+func isBearSegment(name string) bool {
+	return strings.Contains(name, "bear")
+}
+
+func sellBypassStageSegmentVerdict(report sellBypassStageSegmentReport) string {
+	if report.BearSegmentsChecked == 0 && report.BullRecoverySegmentsChecked == 0 {
+		return "no stage segments completed"
+	}
+	bearPassed := report.BearSegmentsChecked == 0 || report.BearSegmentsPassed == report.BearSegmentsChecked
+	bullPassed := report.BullRecoverySegmentsChecked == 0 || report.BullRecoverySegmentsPassed*2 >= report.BullRecoverySegmentsChecked
+	if bearPassed && bullPassed {
+		return fmt.Sprintf("passed: bear DD gate %d/%d, bull/recovery ROI-retention gate %d/%d", report.BearSegmentsPassed, report.BearSegmentsChecked, report.BullRecoverySegmentsPassed, report.BullRecoverySegmentsChecked)
+	}
+	return fmt.Sprintf("not passed: bear DD gate %d/%d, bull/recovery ROI-retention gate %d/%d", report.BearSegmentsPassed, report.BearSegmentsChecked, report.BullRecoverySegmentsPassed, report.BullRecoverySegmentsChecked)
+}
+
+func evaluateSellBypassSensitivityViaService(ctx context.Context, client *http.Client, options runOptions, token string, window serviceBacktestWindow) (sellBypassSensitivityReport, error) {
+	var out sellBypassSensitivityReport
+	core := sellBypassCorePresets(options.ATHMode, options.DrawdownMode)
+	if len(core) == 0 {
+		return out, errors.New("sensitivity run missing legacy preset")
+	}
+	presets := append([]cyclepivot.AblationPreset{core[0]}, sellBypassSensitivityPresets(options.ATHMode, options.DrawdownMode)...)
+	runs, err := runPresetSetViaService(ctx, client, options, token, window, presets)
+	if err != nil {
+		return out, err
+	}
+	legacy, hasLegacy := runResultByName(runs, legacyRunName)
+	if !hasLegacy {
+		return out, errors.New("sensitivity run missing legacy baseline")
+	}
+	presetByName := map[string]cyclepivot.AblationPreset{}
+	for _, preset := range presets {
+		presetByName[preset.Name] = preset
+	}
+	for _, result := range runs {
+		if result.Name == legacyRunName {
+			continue
+		}
+		preset := presetByName[result.Name]
+		row := sellBypassSensitivityRowFromMetrics(result.Name, preset.Params.Config, result.Metrics, legacy.Metrics)
+		out.Rows = append(out.Rows, row)
+	}
+	sort.SliceStable(out.Rows, func(i, j int) bool {
+		if math.Abs(out.Rows[i].MAR-out.Rows[j].MAR) > 1e-12 {
+			return out.Rows[i].MAR > out.Rows[j].MAR
+		}
+		if math.Abs(out.Rows[i].MaxDD-out.Rows[j].MaxDD) > 1e-12 {
+			return out.Rows[i].MaxDD < out.Rows[j].MaxDD
+		}
+		if math.Abs(out.Rows[i].ROIRetentionVsLegacy-out.Rows[j].ROIRetentionVsLegacy) > 1e-12 {
+			return out.Rows[i].ROIRetentionVsLegacy > out.Rows[j].ROIRetentionVsLegacy
+		}
+		if math.Abs(out.Rows[i].TurnoverReductionVsLegacy-out.Rows[j].TurnoverReductionVsLegacy) > 1e-12 {
+			return out.Rows[i].TurnoverReductionVsLegacy > out.Rows[j].TurnoverReductionVsLegacy
+		}
+		return out.Rows[i].TradesReductionVsLegacy > out.Rows[j].TradesReductionVsLegacy
+	})
+	if len(out.Rows) > 0 {
+		out.BestSensitivityCandidate = out.Rows[0].Name
+	}
+	out.StableParameterRegion, out.OverfilteredRegion, out.UnderfilteredRegion = classifySensitivityRegions(out.Rows)
+	out.Verdict = sellBypassSensitivityVerdict(out.Rows)
+	return out, nil
+}
+
+func sellBypassSensitivityRowFromMetrics(name string, config cyclepivot.Config, metrics, legacy backtest.Metrics) sellBypassSensitivityRow {
+	flags := stateFlagCountsFromMetrics(metrics)
+	row := sellBypassSensitivityRow{
+		Name:                           name,
+		MinRebalanceDelta:              config.MinRebalanceDelta,
+		StateChangeCooldownBars:        config.StateChangeCooldownBars,
+		SameDirectionTradeCooldownBars: config.SameDirectionTradeCooldownBars,
+		ROI:                            metrics.ROI,
+		CAGR:                           metrics.CAGR,
+		MaxDD:                          metrics.MaxDrawdown,
+		MAR:                            metrics.MAR,
+		Turnover:                       metrics.Turnover,
+		Trades:                         metrics.Trades,
+		ROIRetentionVsLegacy:           roiRetentionVsLegacy(metrics.ROI, legacy.ROI),
+		MaxDDDeltaVsLegacy:             metrics.MaxDrawdown - legacy.MaxDrawdown,
+		MARDeltaVsLegacy:               metrics.MAR - legacy.MAR,
+		TurnoverReductionVsLegacy:      legacy.Turnover - metrics.Turnover,
+		TradesReductionVsLegacy:        legacy.Trades - metrics.Trades,
+		BlockedReductions:              flags.LowTurnoverReductionBlocked,
+		BypassedReductions:             flags.SellBypassTriggered,
+	}
+	row.ValidationGatePassed = validationGatePassedValues(row.ROI, row.MaxDD, row.MAR, row.Turnover, legacy.ROI, legacy.MaxDrawdown, legacy.MAR, legacy.Turnover)
+	return row
+}
+
+func classifySensitivityRegions(rows []sellBypassSensitivityRow) ([]string, []string, []string) {
+	var stable, overfiltered, underfiltered []string
+	for _, row := range rows {
+		if row.ValidationGatePassed {
+			stable = append(stable, row.Name)
+		}
+		if row.ROIRetentionVsLegacy < 0.85 && row.TurnoverReductionVsLegacy > 0 {
+			overfiltered = append(overfiltered, row.Name)
+		}
+		if row.MaxDDDeltaVsLegacy > 0.01 || row.MARDeltaVsLegacy < 0 || row.TurnoverReductionVsLegacy <= 0 {
+			underfiltered = append(underfiltered, row.Name)
+		}
+	}
+	return stable, overfiltered, underfiltered
+}
+
+func sellBypassSensitivityVerdict(rows []sellBypassSensitivityRow) string {
+	coveredDeltas := map[float64]struct{}{}
+	for _, row := range rows {
+		if row.ValidationGatePassed {
+			coveredDeltas[row.MinRebalanceDelta] = struct{}{}
+		}
+	}
+	if len(coveredDeltas) == 3 {
+		return "passed: validation gates have at least one stable combo for each min_rebalance_delta in 0.05, 0.07, 0.10"
+	}
+	return fmt.Sprintf("not passed: stable combos cover %d/3 min_rebalance_delta values", len(coveredDeltas))
+}
+
+func buildSellBypassCandidateReview(rows []runReport, multi sellBypassMultiStartReport, segments sellBypassStageSegmentReport, sensitivity sellBypassSensitivityReport) sellBypassCandidateReview {
+	out := sellBypassCandidateReview{
+		CandidateName:            sellBypassRunName,
+		ShouldBeCandidateDefault: "no",
+		KeepDefaultLegacy:        true,
+		Reason:                   "missing full-sample legacy or sell_bypass comparison",
+		NextAction:               "keep legacy default and inspect missing research inputs",
+	}
+	legacy, hasLegacy := runByName(rows, legacyRunName)
+	candidate, hasCandidate := runByName(rows, sellBypassRunName)
+	if !hasLegacy || !hasCandidate {
+		return out
+	}
+	out.ROIRetentionVsLegacy = roiRetentionVsLegacy(candidate.ROI, legacy.ROI)
+	out.MaxDDDeltaVsLegacy = candidate.MaxDD - legacy.MaxDD
+	out.MARDeltaVsLegacy = candidate.MAR - legacy.MAR
+	out.TurnoverReductionVsLegacy = legacy.Turnover - candidate.Turnover
+	out.TradesReductionVsLegacy = legacy.Trades - candidate.Trades
+	out.FullSamplePassed = validationGatePassedValues(candidate.ROI, candidate.MaxDD, candidate.MAR, candidate.Turnover, legacy.ROI, legacy.MaxDD, legacy.MAR, legacy.Turnover)
+	out.MultiStartPassed = multi.Summary.EvaluationCount > 0 && multi.Summary.StartsPassingValidationGate*2 > multi.Summary.EvaluationCount
+	out.StageSegmentPassed = sellBypassStageSegmentPassed(segments)
+	out.SensitivityPassed = sellBypassSensitivityPassed(sensitivity.Rows)
+	out.ShouldEnterGASearch = out.FullSamplePassed && out.MultiStartPassed && out.StageSegmentPassed && out.SensitivityPassed
+	if out.ShouldEnterGASearch {
+		out.ShouldBeCandidateDefault = "watchlist"
+		out.Reason = fmt.Sprintf("%s passed full-sample, multi-start, stage-segment, and sensitivity gates; this is a research watchlist candidate, not a default replacement", sellBypassRunName)
+		out.NextAction = "allow a downstream GA search or manual review queue while keeping DefaultConfig legacy until explicit approval"
+		return out
+	}
+	out.Reason = fmt.Sprintf("%s full_sample_passed=%t multi_start_passed=%t stage_segment_passed=%t sensitivity_passed=%t; keep legacy as default",
+		sellBypassRunName,
+		out.FullSamplePassed,
+		out.MultiStartPassed,
+		out.StageSegmentPassed,
+		out.SensitivityPassed,
+	)
+	out.NextAction = "use this validation report to decide whether to narrow sell_bypass thresholds or stop the repair branch; do not enter GA in this run"
+	return out
+}
+
+func sellBypassStageSegmentPassed(report sellBypassStageSegmentReport) bool {
+	if report.BearSegmentsChecked == 0 && report.BullRecoverySegmentsChecked == 0 {
+		return false
+	}
+	bearPassed := report.BearSegmentsChecked == 0 || report.BearSegmentsPassed == report.BearSegmentsChecked
+	bullPassed := report.BullRecoverySegmentsChecked == 0 || report.BullRecoverySegmentsPassed*2 >= report.BullRecoverySegmentsChecked
+	return bearPassed && bullPassed
+}
+
+func sellBypassSensitivityPassed(rows []sellBypassSensitivityRow) bool {
+	coveredDeltas := map[float64]struct{}{}
+	for _, row := range rows {
+		if row.ValidationGatePassed {
+			coveredDeltas[row.MinRebalanceDelta] = struct{}{}
+		}
+	}
+	return len(coveredDeltas) == 3
+}
+
+func explorationConclusionFromSellBypassReview(review sellBypassCandidateReview, fallback lowTurnoverRepairConclusion) explorationConclusion {
+	if review.CandidateName == "" {
+		return explorationConclusionFromRepair(fallback)
+	}
+	return explorationConclusion{
+		KeepDefaultLegacy:      true,
+		BestByMAR:              fallback.BestByMAR,
+		BestByROI:              fallback.BestByROI,
+		BestByMaxDD:            fallback.BestByMaxDD,
+		BestByTurnover:         fallback.BestByTurnover,
+		MostPromisingCandidate: review.CandidateName,
+		ShouldEnterGASearch:    review.ShouldEnterGASearch,
+		Reason:                 review.Reason,
+		NextParameterFocus: []string{
+			"min_rebalance_delta",
+			"state_change_cooldown_bars",
+			"same_direction_trade_cooldown_bars",
+			"sell_bypass_scope",
+		},
+	}
+}
+
+func validationGatePassedValues(candidateROI, candidateMaxDD, candidateMAR, candidateTurnover, legacyROI, legacyMaxDD, legacyMAR, legacyTurnover float64) bool {
+	roiOK := roiRetentionVsLegacy(candidateROI, legacyROI) >= 0.85
+	if legacyROI <= 0 {
+		roiOK = candidateROI >= legacyROI
+	}
+	turnoverOK := candidateTurnover <= legacyTurnover*0.80
+	if legacyTurnover <= 0 {
+		turnoverOK = candidateTurnover <= legacyTurnover
+	}
+	return roiOK && candidateMaxDD <= legacyMaxDD+0.01 && candidateMAR >= legacyMAR && turnoverOK
+}
+
+func roiRetentionVsLegacy(candidateROI, legacyROI float64) float64 {
+	return safeRatio(candidateROI, legacyROI)
+}
+
+func avgPosition(values []float64) float64 {
+	if len(values) == 0 {
+		return 0
+	}
+	var sum float64
+	for _, value := range values {
+		sum += value
+	}
+	return sum / float64(len(values))
+}
+
+func stateFlagCountsFromMetrics(metrics backtest.Metrics) stateFlagCounts {
+	var out stateFlagCounts
+	for _, point := range metrics.AdaptiveCycleStateSeries {
+		if point.SellBypassTriggered {
+			out.SellBypassTriggered++
+		}
+		if point.CooldownBlockedReduction {
+			out.CooldownBlockedReductions++
+		}
+		if point.MinDeltaBlockedReduction {
+			out.MinDeltaBlockedReductions++
+		}
+		if point.LowTurnoverReductionBlocked {
+			out.LowTurnoverReductionBlocked++
+		}
+	}
+	return out
+}
+
 func writeArtifacts(outDir string, rep report, runs []runResult) (map[string]string, error) {
 	if err := os.MkdirAll(outDir, 0o755); err != nil {
 		return nil, err
@@ -932,6 +2530,51 @@ func writeArtifacts(outDir string, rep report, runs []runResult) (map[string]str
 	return artifacts, nil
 }
 
+func writeExplorationArtifacts(outDir string, rep explorationReport) (map[string]string, error) {
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
+		return nil, err
+	}
+	artifacts := map[string]string{
+		"report_json":        filepath.Join(outDir, "cyclepivot_sell_bypass_validation_report.json"),
+		"multistart_csv":     filepath.Join(outDir, "cyclepivot_sell_bypass_multistart.csv"),
+		"stage_segments_csv": filepath.Join(outDir, "cyclepivot_sell_bypass_stage_segments.csv"),
+		"sensitivity_csv":    filepath.Join(outDir, "cyclepivot_sell_bypass_sensitivity.csv"),
+	}
+	if err := writeSellBypassMultiStartCSV(artifacts["multistart_csv"], rep.SellBypassMultiStart.Rows); err != nil {
+		return nil, err
+	}
+	if err := writeSellBypassStageSegmentsCSV(artifacts["stage_segments_csv"], rep.SellBypassStageSegments.Rows); err != nil {
+		return nil, err
+	}
+	if err := writeSellBypassSensitivityCSV(artifacts["sensitivity_csv"], rep.SellBypassSensitivity.Rows); err != nil {
+		return nil, err
+	}
+	if len(rep.ComboResearch.FullRows) > 0 {
+		comboArtifacts, err := writeComboResearchArtifacts(outDir, rep.ComboResearch)
+		if err != nil {
+			return nil, err
+		}
+		for key, path := range comboArtifacts {
+			artifacts["combo_"+key] = path
+		}
+		rep.ComboResearch.Artifacts = comboArtifacts
+	}
+	if len(rep.ComboRefine.Rows) > 0 {
+		refineArtifacts, err := writeComboRefineArtifacts(outDir, rep.ComboRefine)
+		if err != nil {
+			return nil, err
+		}
+		for key, path := range refineArtifacts {
+			artifacts["combo_refine_"+key] = path
+		}
+		rep.ComboRefine.Artifacts = refineArtifacts
+	}
+	for key, path := range artifacts {
+		artifacts[key] = filepath.ToSlash(path)
+	}
+	return artifacts, nil
+}
+
 func writeJSON(path string, value any) error {
 	raw, err := json.MarshalIndent(value, "", "  ")
 	if err != nil {
@@ -939,6 +2582,183 @@ func writeJSON(path string, value any) error {
 	}
 	raw = append(raw, '\n')
 	return os.WriteFile(path, raw, 0o644)
+}
+
+func writeExplorationSummaryCSV(path string, rows []runReport, diagnostics map[string]overlayDiagnostics, attribution map[string]drawdownAttribution) error {
+	file, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	w := csv.NewWriter(file)
+	defer w.Flush()
+	header := []string{"strategy", "ROI", "CAGR", "MaxDD", "MAR", "Sharpe", "Sortino", "Turnover", "Trades", "TimeInMarket", "MaxMissedRally", "CandidateTopCount", "ConfirmedTopCount", "FalseTopExitCount", "BottomWatchCount", "BottomReclaimCount", "FailedBottomCount", "FalseBottomEntryCount", "AvgPositionDeltaVsLegacy", "DaysBelowLegacyPosition", "DaysAboveLegacyPosition", "MaxPositionReductionVsLegacy", "MaxPositionIncreaseVsLegacy", "PNLDeltaVsLegacy", "TurnoverDeltaVsLegacy", "TradesDeltaVsLegacy", "AvoidedDrawdownVsLegacy", "MissedRallyVsLegacy", "MaxDrawdownStart", "MaxDrawdownEnd", "AvgPositionDeltaDuringMaxDD", "MissedDeleveragingEvents", "CooldownBlockedReductions", "MinDeltaBlockedReductions", "RiskBypassTriggerCount", "SellBypassTriggerCount", "DrawdownCapTriggerCount"}
+	if err := w.Write(header); err != nil {
+		return err
+	}
+	for _, row := range rows {
+		diag := diagnostics[row.Name]
+		dd := attribution[row.Name]
+		if err := w.Write([]string{
+			row.Name,
+			floatString(row.ROI),
+			floatString(row.CAGR),
+			floatString(row.MaxDD),
+			floatString(row.MAR),
+			floatString(row.Sharpe),
+			floatString(row.Sortino),
+			floatString(row.Turnover),
+			strconv.Itoa(row.Trades),
+			floatString(row.TimeInMarket),
+			floatString(row.MaxMissedRally),
+			strconv.Itoa(row.CandidateTopCount),
+			strconv.Itoa(row.ConfirmedTopCount),
+			strconv.Itoa(row.FalseTopExitCount),
+			strconv.Itoa(row.BottomWatchCount),
+			strconv.Itoa(row.BottomReclaimCount),
+			strconv.Itoa(row.FailedBottomCount),
+			strconv.Itoa(row.FalseBottomEntryCount),
+			floatString(diag.AvgPositionDeltaVsLegacy),
+			strconv.Itoa(diag.DaysBelowLegacyPosition),
+			strconv.Itoa(diag.DaysAboveLegacyPosition),
+			floatString(diag.MaxPositionReductionVsLegacy),
+			floatString(diag.MaxPositionIncreaseVsLegacy),
+			floatString(diag.PNLDeltaVsLegacy),
+			floatString(diag.TurnoverDeltaVsLegacy),
+			strconv.Itoa(diag.TradesDeltaVsLegacy),
+			floatString(diag.AvoidedDrawdownVsLegacy),
+			floatString(diag.MissedRallyVsLegacy),
+			dd.MaxDrawdownStart,
+			dd.MaxDrawdownEnd,
+			floatString(dd.AvgPositionDeltaDuringMaxDD),
+			strconv.Itoa(dd.MissedDeleveragingEvents),
+			strconv.Itoa(dd.CooldownBlockedReductions),
+			strconv.Itoa(dd.MinDeltaBlockedReductions),
+			strconv.Itoa(dd.RiskBypassTriggerCount),
+			strconv.Itoa(dd.SellBypassTriggerCount),
+			strconv.Itoa(dd.DrawdownCapTriggerCount),
+		}); err != nil {
+			return err
+		}
+	}
+	return w.Error()
+}
+
+func writeSellBypassMultiStartCSV(path string, rows []sellBypassMultiStartRow) error {
+	file, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	w := csv.NewWriter(file)
+	defer w.Flush()
+	header := []string{"start_date", "strategy", "ROI", "CAGR", "MaxDD", "MAR", "Sharpe", "Sortino", "Turnover", "Trades", "TimeInMarket", "MaxMissedRally", "ROIRetentionVsLegacy", "MaxDDDeltaVsLegacy", "MARDeltaVsLegacy", "TurnoverReductionVsLegacy", "TradesReductionVsLegacy", "ValidationGatePassed"}
+	if err := w.Write(header); err != nil {
+		return err
+	}
+	for _, row := range rows {
+		if err := w.Write([]string{
+			row.StartDate,
+			row.Name,
+			floatString(row.ROI),
+			floatString(row.CAGR),
+			floatString(row.MaxDD),
+			floatString(row.MAR),
+			floatString(row.Sharpe),
+			floatString(row.Sortino),
+			floatString(row.Turnover),
+			strconv.Itoa(row.Trades),
+			floatString(row.TimeInMarket),
+			floatString(row.MaxMissedRally),
+			floatString(row.ROIRetentionVsLegacy),
+			floatString(row.MaxDDDeltaVsLegacy),
+			floatString(row.MARDeltaVsLegacy),
+			floatString(row.TurnoverReductionVsLegacy),
+			strconv.Itoa(row.TradesReductionVsLegacy),
+			boolString(row.ValidationGatePassed),
+		}); err != nil {
+			return err
+		}
+	}
+	return w.Error()
+}
+
+func writeSellBypassStageSegmentsCSV(path string, rows []sellBypassStageSegmentRow) error {
+	file, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	w := csv.NewWriter(file)
+	defer w.Flush()
+	header := []string{"segment", "strategy", "start_date", "end_date", "ROI", "MaxDD", "MAR", "Turnover", "Trades", "AvgPosition", "ROIRetentionVsLegacy", "PNLDeltaVsLegacy", "DrawdownDeltaVsLegacy", "TurnoverDeltaVsLegacy", "MissedRallyVsLegacy", "SellBypassTriggerCount", "CooldownBlockedReductions", "MinDeltaBlockedReductions"}
+	if err := w.Write(header); err != nil {
+		return err
+	}
+	for _, row := range rows {
+		if err := w.Write([]string{
+			row.Segment,
+			row.Name,
+			row.StartDate,
+			row.EndDate,
+			floatString(row.ROI),
+			floatString(row.MaxDD),
+			floatString(row.MAR),
+			floatString(row.Turnover),
+			strconv.Itoa(row.Trades),
+			floatString(row.AveragePosition),
+			floatString(row.ROIRetentionVsLegacy),
+			floatString(row.PNLDeltaVsLegacy),
+			floatString(row.DrawdownDeltaVsLegacy),
+			floatString(row.TurnoverDeltaVsLegacy),
+			floatString(row.MissedRallyVsLegacy),
+			strconv.Itoa(row.SellBypassTriggerCount),
+			strconv.Itoa(row.CooldownBlockedReductions),
+			strconv.Itoa(row.MinDeltaBlockedReductions),
+		}); err != nil {
+			return err
+		}
+	}
+	return w.Error()
+}
+
+func writeSellBypassSensitivityCSV(path string, rows []sellBypassSensitivityRow) error {
+	file, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	w := csv.NewWriter(file)
+	defer w.Flush()
+	header := []string{"strategy", "min_rebalance_delta", "state_change_cooldown_bars", "same_direction_trade_cooldown_bars", "ROI", "CAGR", "MaxDD", "MAR", "Turnover", "Trades", "ROIRetentionVsLegacy", "MaxDDDeltaVsLegacy", "MARDeltaVsLegacy", "TurnoverReductionVsLegacy", "TradesReductionVsLegacy", "BlockedReductions", "BypassedReductions", "ValidationGatePassed"}
+	if err := w.Write(header); err != nil {
+		return err
+	}
+	for _, row := range rows {
+		if err := w.Write([]string{
+			row.Name,
+			floatString(row.MinRebalanceDelta),
+			strconv.Itoa(row.StateChangeCooldownBars),
+			strconv.Itoa(row.SameDirectionTradeCooldownBars),
+			floatString(row.ROI),
+			floatString(row.CAGR),
+			floatString(row.MaxDD),
+			floatString(row.MAR),
+			floatString(row.Turnover),
+			strconv.Itoa(row.Trades),
+			floatString(row.ROIRetentionVsLegacy),
+			floatString(row.MaxDDDeltaVsLegacy),
+			floatString(row.MARDeltaVsLegacy),
+			floatString(row.TurnoverReductionVsLegacy),
+			strconv.Itoa(row.TradesReductionVsLegacy),
+			strconv.Itoa(row.BlockedReductions),
+			strconv.Itoa(row.BypassedReductions),
+			boolString(row.ValidationGatePassed),
+		}); err != nil {
+			return err
+		}
+	}
+	return w.Error()
 }
 
 func writeSummaryCSV(path string, rows []runReport) error {
@@ -1089,53 +2909,6 @@ func writeTrades(jsonPath, csvPath string, runs []runResult) error {
 	return w.Error()
 }
 
-func loadBars(ctx context.Context, options runOptions) ([]quant.Bar, string, string, error) {
-	switch options.DataSource {
-	case dataSourceDatasetJSON:
-		return loadCloseOnlyDataset(options.DatasetPath)
-	case dataSourceKLineTable:
-		return loadKLineBars(ctx, options.ConfigPath, options.Symbol, options.Interval)
-	default:
-		return nil, "", "", fmt.Errorf("unsupported data-source %q", options.DataSource)
-	}
-}
-
-func loadKLineBars(ctx context.Context, configPath, symbol, interval string) ([]quant.Bar, string, string, error) {
-	if os.Getenv("JWT_SECRET") == "" {
-		if err := os.Setenv("JWT_SECRET", "local-cyclepivot-ablation-not-used"); err != nil {
-			return nil, "", "", err
-		}
-	}
-	cfg, err := saasconfig.Load(configPath)
-	if err != nil {
-		return nil, "", "", err
-	}
-	db, err := store.NewDB(cfg.Database)
-	if err != nil {
-		return nil, "", "", err
-	}
-	defer func() { _ = db.Close() }()
-	var rows []store.KLine
-	if err := db.WithContext(ctx).
-		Select("symbol", "interval", "open_time", "open", "high", "low", "close").
-		Where("symbol = ? AND interval = ?", symbol, interval).
-		Order("open_time asc").
-		Find(&rows).Error; err != nil {
-		return nil, "", "", err
-	}
-	bars := make([]quant.Bar, 0, len(rows))
-	for _, row := range rows {
-		bars = append(bars, quant.Bar{
-			OpenTime: row.OpenTime,
-			Open:     row.Open,
-			High:     row.High,
-			Low:      row.Low,
-			Close:    row.Close,
-		})
-	}
-	return bars, symbol, interval, nil
-}
-
 func loadCloseOnlyDataset(path string) ([]quant.Bar, string, string, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
@@ -1202,16 +2975,23 @@ func barsThrough(bars []quant.Bar, endMS int64) []quant.Bar {
 	return bars[:idx]
 }
 
-func printReport(rep report) {
-	fmt.Printf("strategy=%s symbol=%s interval=%s start=%s data_source=%s data_quality=%s close_only_warning=%t ath_mode=%s drawdown_mode=%s\n",
-		rep.StrategyID, rep.Symbol, rep.Interval, rep.EvalStart, rep.DataSource, rep.DataQuality, rep.CloseOnlyWarning, rep.ATHMode, rep.DrawdownMode)
-	if rep.CloseOnlyNotice != "" {
-		fmt.Println(rep.CloseOnlyNotice)
+func printReport(rep explorationReport) {
+	fmt.Printf("cyclepivot exploration symbol=%s interval=%s data_source=%s data_quality=%s rows=%d start=%s end=%s\n",
+		rep.DataQuality.Symbol,
+		rep.DataQuality.Interval,
+		rep.DataQuality.DataSource,
+		rep.DataQuality.DataQuality,
+		rep.DataQuality.RowCount,
+		rep.DataQuality.StartTime,
+		rep.DataQuality.EndTime,
+	)
+	for _, warning := range rep.DataQuality.Warnings {
+		fmt.Printf("warning=%s\n", warning)
 	}
 	writer := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(writer, "rank\tname\troi\tcagr\tmax_dd\tmar\tsharpe\tsortino\tturnover\ttrades\tmax_missed_rally\tfalse_top\tfalse_bottom\treclaim_success\tretained_runner\tavg_hold_days")
-	for i, row := range rep.Runs {
-		fmt.Fprintf(writer, "%d\t%s\t%.2f%%\t%.2f%%\t%.2f%%\t%.4f\t%.4f\t%.4f\t%.4f\t%d\t%.2f%%\t%d\t%d\t%.2f%%\t%.4f\t%.2f\n",
+	fmt.Fprintln(writer, "rank\tstrategy\troi\tcagr\tmax_dd\tmar\tsharpe\tsortino\tturnover\ttrades\tmax_missed_rally\tcandidate_top\tconfirmed_top\tfalse_top\tbottom_watch\tbottom_reclaim\tfalse_bottom")
+	for i, row := range rep.RankTable {
+		fmt.Fprintf(writer, "%d\t%s\t%.2f%%\t%.2f%%\t%.2f%%\t%.4f\t%.4f\t%.4f\t%.4f\t%d\t%.2f%%\t%d\t%d\t%d\t%d\t%d\t%d\n",
 			i+1,
 			row.Name,
 			row.ROI*100,
@@ -1223,19 +3003,59 @@ func printReport(rep report) {
 			row.Turnover,
 			row.Trades,
 			row.MaxMissedRally*100,
+			row.CandidateTopCount,
+			row.ConfirmedTopCount,
 			row.FalseTopExitCount,
+			row.BottomWatchCount,
+			row.BottomReclaimCount,
 			row.FalseBottomEntryCount,
-			row.ReclaimReentrySuccessRate*100,
-			row.RetainedRunnerBenefit,
-			row.AverageHoldingPeriod,
 		)
 	}
 	_ = writer.Flush()
-	fmt.Printf("best_by_mar=%s best_by_roi=%s best_by_maxdd=%s best_by_turnover=%s best_balanced_candidate=%s recommended_next_candidate_default=%s\n",
-		rep.BestByMAR, rep.BestByROI, rep.BestByMaxDD, rep.BestByTurnover, rep.BestBalancedCandidate, rep.RecommendedNextCandidateDefault)
-	fmt.Printf("recommendation_reason=%s\n", rep.RecommendationReason)
+	review := rep.SellBypassCandidateReview
+	fmt.Printf("candidate=%s full_sample_passed=%t multi_start_passed=%t stage_segment_passed=%t sensitivity_passed=%t should_enter_ga_search=%t should_be_candidate_default=%s keep_default_legacy=%t\n",
+		review.CandidateName,
+		review.FullSamplePassed,
+		review.MultiStartPassed,
+		review.StageSegmentPassed,
+		review.SensitivityPassed,
+		review.ShouldEnterGASearch,
+		review.ShouldBeCandidateDefault,
+		review.KeepDefaultLegacy,
+	)
+	fmt.Printf("reason=%s\n", review.Reason)
+	comboConclusion := rep.ComboResearch.ComboResearchConclusion
+	if comboConclusion.MostPromisingCombo != "" {
+		fmt.Printf("combo_most_promising=%s combo_continue=%t combo_ga=%t combo_reason=%s\n",
+			comboConclusion.MostPromisingCombo,
+			comboConclusion.ShouldContinueComboResearch,
+			comboConclusion.ShouldEnterGASearch,
+			comboConclusion.Reason,
+		)
+	}
+	refineConclusion := rep.ComboRefine.ComboRefineConclusion
+	if refineConclusion.MostPromisingVariant != "" {
+		fmt.Printf("combo_refine_most_promising=%s combo_refine_continue=%t combo_refine_ga=%t combo_refine_reason=%s\n",
+			refineConclusion.MostPromisingVariant,
+			refineConclusion.ShouldContinueRefine,
+			refineConclusion.ShouldEnterGASearch,
+			refineConclusion.Reason,
+		)
+	}
 	if len(rep.Artifacts) > 0 {
 		fmt.Printf("report=%s\n", rep.Artifacts["report_json"])
+		fmt.Printf("multistart=%s\n", rep.Artifacts["multistart_csv"])
+		fmt.Printf("stage_segments=%s\n", rep.Artifacts["stage_segments_csv"])
+		fmt.Printf("sensitivity=%s\n", rep.Artifacts["sensitivity_csv"])
+		if comboReport := rep.Artifacts["combo_report_json"]; comboReport != "" {
+			fmt.Printf("combo_report=%s\n", comboReport)
+			fmt.Printf("combo_summary=%s\n", rep.Artifacts["combo_summary_csv"])
+			fmt.Printf("combo_multistart=%s\n", rep.Artifacts["combo_multistart_csv"])
+		}
+		if refineReport := rep.Artifacts["combo_refine_report_json"]; refineReport != "" {
+			fmt.Printf("combo_refine_report=%s\n", refineReport)
+			fmt.Printf("combo_refine_summary=%s\n", rep.Artifacts["combo_refine_summary_csv"])
+		}
 	}
 }
 
@@ -1257,6 +3077,14 @@ func safeRatio(numerator, denominator float64) float64 {
 		return 0
 	}
 	return numerator / denominator
+}
+
+func envDefault(name, fallback string) string {
+	value := strings.TrimSpace(os.Getenv(name))
+	if value == "" {
+		return fallback
+	}
+	return value
 }
 
 func containsString(values []string, target string) bool {

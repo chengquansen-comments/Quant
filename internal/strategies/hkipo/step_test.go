@@ -597,6 +597,56 @@ func TestRidgeModelOptimizesPublishedLotTiersWithinCashBudget(t *testing.T) {
 	}
 }
 
+func TestFundingWindowOptimizerTreatsThreeAdjacentDeadlinesAsOneBlock(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindRidgeV1
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+	params.Config.ExecutionMode = ExecutionModeFinancing
+	params.Config.FundingWindowMaxGapDays = 1
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.MaxCashPctPerIPO = 1
+	params.Config.FixedApplicationFee = 0
+	params.Config.TailRiskPenalty = 0
+	params.Config.LiquidityPenaltyPct = 0
+	params.Config.ReturnFeatureNames = copyStrings(ridgeV1ReturnFeatureNames)
+	params.Config.ReturnCoefficients = make([]float64, len(ridgeV1ReturnFeatureNames))
+	params.Config.ReturnCoefficients[0] = 0.12
+	params.Config.ReturnCoefficients[mustFeatureIndex(t, ridgeV1ReturnFeatureNames, "sponsor_score")] = 0.08
+
+	baseMS := int64(1_700_000_000_000)
+	left := fundingWindowCandidate("left", 0.75, baseMS)
+	bridge := fundingWindowCandidate("bridge", 1.00, baseMS+millisecondsPerDay)
+	right := fundingWindowCandidate("right", 0.75, baseMS+2*millisecondsPerDay)
+
+	output := Step(Input{
+		NowMS:            baseMS,
+		AvailableCashHKD: 100_000,
+		Candidates:       []CandidateSnapshot{left, bridge, right},
+	}, params)
+
+	selected := map[string]SubscriptionIntent{}
+	for _, intent := range output.Subscriptions {
+		if intent.Action == ActionSubscribe {
+			selected[intent.StockCode] = intent
+		}
+	}
+	if _, ok := selected["left"]; !ok {
+		t.Fatalf("expected left deadline to be selected, got %+v", output.Subscriptions)
+	}
+	if _, ok := selected["right"]; !ok {
+		t.Fatalf("expected right deadline to be selected, got %+v", output.Subscriptions)
+	}
+	if _, ok := selected["bridge"]; ok {
+		t.Fatalf("expected bridge deadline to be skipped because it conflicts with both sides, got %+v", output.Subscriptions)
+	}
+	for _, code := range []string{"left", "right"} {
+		if selected[code].Metadata["allocation_mode"] != "funding_window_optimizer" {
+			t.Fatalf("expected funding-window optimizer metadata for %s, got %+v", code, selected[code].Metadata)
+		}
+	}
+}
+
 func TestOptimizerUsesCoarseCashUnits(t *testing.T) {
 	if got := optimizerBudgetUnits(1_000_000); got != 1000 {
 		t.Fatalf("expected 1m HKD budget to use 1000 optimizer units, got %d", got)
@@ -1028,6 +1078,15 @@ func optimizerTierCandidate(code string, sponsorScore float64, tiers []int) Cand
 		RecentIPOWinRate:           0.75,
 		RecentIPOBreakRate:         0.10,
 	}
+}
+
+func fundingWindowCandidate(code string, sponsorScore float64, decisionMS int64) CandidateSnapshot {
+	candidate := optimizerTierCandidate(code, sponsorScore, []int{700})
+	candidate.DecisionMS = decisionMS
+	candidate.DaysLocked = 1
+	candidate.FeePct = 0
+	candidate.FXCostPct = 0
+	return candidate
 }
 
 func TestNormalizeApplicationLotTiersRemovesSyntheticHalfThousandBSteps(t *testing.T) {

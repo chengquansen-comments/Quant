@@ -12,8 +12,20 @@ import (
 const strategyConfigKey = "cyclepivot_btc_spot_config"
 
 const (
-	ModeLegacy   = "legacy"
-	ModeAdaptive = "adaptive"
+	ModeLegacy        = "legacy"
+	ModeAdaptive      = "adaptive"
+	ModeLegacyOverlay = "legacy_overlay"
+)
+
+const (
+	LegacyOverlayConfirmedRisk            = "confirmed_risk_overlay"
+	LegacyOverlaySoftTop                  = "soft_top_overlay"
+	LegacyOverlayBottomThrottle           = "bottom_throttle_overlay"
+	LegacyOverlayLowTurnover              = "low_turnover_overlay"
+	LegacyOverlayLowTurnoverSellBypass    = "low_turnover_sell_bypass"
+	LegacyOverlayLowTurnoverRiskBypass    = "low_turnover_risk_bypass"
+	LegacyOverlayLowTurnoverDrawdownGuard = "low_turnover_drawdown_guard"
+	LegacyOverlayLowTurnoverHybrid        = "low_turnover_hybrid"
 )
 
 const (
@@ -32,6 +44,7 @@ type Params struct {
 
 type Config struct {
 	Mode                 string  `json:"mode,omitempty"`
+	LegacyOverlayMode    string  `json:"legacy_overlay_mode,omitempty"`
 	CycleAnchorBottomMS  int64   `json:"cycle_anchor_bottom_ms"`
 	CycleLengthDays      int     `json:"cycle_length_days"`
 	TopCenterDay         int     `json:"top_center_day"`
@@ -452,8 +465,26 @@ func ClampConfig(config Config) Config {
 	if config.Mode == "" {
 		config.Mode = defaults.Mode
 	}
-	if config.Mode != ModeAdaptive {
+	switch config.Mode {
+	case ModeAdaptive, ModeLegacyOverlay:
+	default:
 		config.Mode = ModeLegacy
+	}
+	if config.Mode == ModeLegacyOverlay {
+		switch config.LegacyOverlayMode {
+		case LegacyOverlayConfirmedRisk,
+			LegacyOverlaySoftTop,
+			LegacyOverlayBottomThrottle,
+			LegacyOverlayLowTurnover,
+			LegacyOverlayLowTurnoverSellBypass,
+			LegacyOverlayLowTurnoverRiskBypass,
+			LegacyOverlayLowTurnoverDrawdownGuard,
+			LegacyOverlayLowTurnoverHybrid:
+		default:
+			config.LegacyOverlayMode = LegacyOverlayConfirmedRisk
+		}
+	} else {
+		config.LegacyOverlayMode = ""
 	}
 	if config.CycleAnchorBottomMS == 0 {
 		config.CycleAnchorBottomMS = defaults.CycleAnchorBottomMS

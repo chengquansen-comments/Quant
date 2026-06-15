@@ -2,6 +2,7 @@ package cyclepivot
 
 import (
 	"math"
+	"strings"
 
 	"quantsaas/internal/quant"
 )
@@ -141,54 +142,344 @@ func stepLegacy(input quant.StrategyInput, params Params, config Config, runtime
 		targetWeight, reason = targetForPhase(cyclePhase, price, config, &runtimeState, bottomProbeSignal, bottomConfirmSignal, topEscapeSignal, floatStrength, floatWeakness)
 	}
 
-	targetWeight = quant.ClipFloat64(targetWeight, 0, config.MaxWeightCap)
-	orders, orderUSD, actualOrderUSD := buildOrders(input.Portfolio, price, totalEquity, currentWeight, targetWeight, config, params.SpawnPoint, reason)
+	legacyTargetWeight := quant.ClipFloat64(targetWeight, 0, config.MaxWeightCap)
+	legacyReason := reason
+	targetWeight = legacyTargetWeight
+	overlayApplied := config.Mode == ModeLegacyOverlay
+	overlayFeaturesAvailable := false
+	overlayPositionDelta := 0.0
+	overlayPositionCap := 0.0
+	overlayStateChanged := false
+	cooldownApplied := false
+	cooldownReason := ""
+	monthlyLimitApplied := false
+	monthlyLimitReason := ""
+	preFilterTargetWeight := targetWeight
+	sellBypassTriggered := false
+	riskBypassTriggered := false
+	riskBypassReasons := []string(nil)
+	drawdownCapTriggered := false
+	cooldownBlockedReduction := false
+	minDeltaBlockedReduction := false
+	lowTurnoverReductionBlocked := false
+	orderConfig := config
+	features := adaptiveFeatures{}
+	decision := adaptiveDecision{
+		TargetWeight: legacyTargetWeight,
+		Reason:       legacyReason,
+		PositionCap:  config.MaxWeightCap,
+	}
+	if overlayApplied {
+		if len(input.Closes) >= requiredAdaptiveBars(config) {
+			overlayFeaturesAvailable = true
+			features = buildAdaptiveFeatures(input.Closes, input.Timestamps, input.PriceBars, nowMS, config)
+			prevTopState := runtimeState.TopState
+			prevBottomState := runtimeState.BottomState
+			decision = evaluateAdaptiveCycle(features, config, &runtimeState, currentWeight, nowMS)
+			overlayStateChanged = adaptiveStateChanged(prevTopState, prevBottomState, runtimeState.TopState, runtimeState.BottomState)
+			runtimeState.LastRollingLow = features.RollingLow
+		}
+		targetWeight, reason, overlayPositionCap = applyLegacyOverlayTarget(legacyTargetWeight, currentWeight, config, runtimeState, decision, features)
+		targetWeight = quant.ClipFloat64(targetWeight, 0, config.MaxWeightCap)
+		preFilterTargetWeight = targetWeight
+		drawdownCapTriggered = legacyDrawdownGuardTriggered(config, features, overlayFeaturesAvailable)
+		bypass := legacyLowTurnoverBypass(config, currentWeight, targetWeight, features, runtimeState, decision, overlayFeaturesAvailable, drawdownCapTriggered)
+		sellBypassTriggered = bypass.SellBypassTriggered
+		riskBypassTriggered = bypass.RiskBypassTriggered
+		riskBypassReasons = bypass.RiskReasons
+		if bypass.BypassReductionFilters {
+			orderConfig.MinRebalanceDelta = 0
+		} else if legacyOverlayUsesLowTurnoverFilters(config.LegacyOverlayMode) {
+			targetWeight, cooldownApplied, cooldownReason = applyAdaptiveTradeCooldown(targetWeight, currentWeight, config, &runtimeState, nowMS, overlayStateChanged)
+			targetWeight, monthlyLimitApplied, monthlyLimitReason = applyAdaptiveMonthlyLimits(targetWeight, currentWeight, config, &runtimeState, nowMS)
+		}
+		overlayPositionDelta = targetWeight - legacyTargetWeight
+	}
+	orders, orderUSD, actualOrderUSD := buildOrders(input.Portfolio, price, totalEquity, currentWeight, targetWeight, orderConfig, params.SpawnPoint, reason)
+	reductionWantedBeforeFilters := preFilterTargetWeight < currentWeight-1e-12
+	if overlayApplied && reductionWantedBeforeFilters {
+		cooldownBlockedReduction = cooldownApplied
+		rebalanceBand := math.Max(orderConfig.RebalanceBand, orderConfig.MinRebalanceDelta)
+		minDeltaBlockedReduction = !cooldownApplied && len(orders) == 0 && math.Abs(targetWeight-currentWeight) > 1e-12 && math.Abs(targetWeight-currentWeight) < rebalanceBand
+		lowTurnoverReductionBlocked = cooldownBlockedReduction || minDeltaBlockedReduction
+	}
+	if overlayApplied && overlayStateChanged {
+		runtimeState.LastStateChangeBarMS = nowMS
+	}
+	if overlayApplied && legacyOverlayUsesLowTurnoverFilters(config.LegacyOverlayMode) && len(orders) > 0 {
+		runtimeState.LastTradeDirection = tradeDirectionFromOrders(orders)
+		runtimeState.LastTradeBarMS = nowMS
+		recordAdaptiveMonthlyTrade(&runtimeState, nowMS, actualOrderUSD, totalEquity)
+	}
 	runtimeState.LastProcessedBarMS = nowMS
 	runtimeState.LastTargetWeight = targetWeight
 	runtimeState.CyclePhase = cyclePhase
 	runtimeState.DecisionCount++
 
+	diagnostics := map[string]any{
+		"mode":                    config.Mode,
+		"total_equity":            totalEquity,
+		"current_weight":          currentWeight,
+		"target_weight":           targetWeight,
+		"cycle_day":               cycleDay,
+		"cycle_phase":             cyclePhase,
+		"cycle_top_score":         topScore,
+		"cycle_bottom_score":      bottomScore,
+		"bottom_low":              bottomLow,
+		"bottom_reversal_channel": bottomReversalChannel,
+		"top_exit_channel":        topExitChannel,
+		"float_breakout_channel":  floatBreakoutChannel,
+		"sigma":                   sigma,
+		"bottom_discount_z":       bottomDiscountZ,
+		"bottom_reversal_z":       bottomReversalZ,
+		"top_exit_log":            topExitLog,
+		"float_breakout_z":        floatBreakoutZ,
+		"fast_ema":                fastEMA,
+		"slow_ema":                slowEMA,
+		"fast_slope":              fastSlope,
+		"slow_slope":              slowSlope,
+		"price_to_fast_z":         priceToFastZ,
+		"drawdown_from_high":      drawdownFromHigh,
+		"bottom_probe_signal":     bottomProbeSignal,
+		"bottom_confirm_signal":   bottomConfirmSignal,
+		"bottom_failure":          bottomFailure,
+		"top_escape_signal":       topEscapeSignal,
+		"top_escape_failed":       topEscapeFailed,
+		"post_bottom_reentry":     postBottomReentry,
+		"float_strength":          floatStrength,
+		"float_weakness":          floatWeakness,
+		"bottom_retry_count":      runtimeState.BottomRetryCount,
+		"top_retry_count":         runtimeState.TopRetryCount,
+		"order_usd":               quant.RoundToUSDT(orderUSD),
+		"actual_order_usd":        quant.RoundToUSDT(actualOrderUSD),
+		"decision_count":          runtimeState.DecisionCount,
+	}
+	if overlayApplied {
+		diagnostics["legacy_overlay_mode"] = config.LegacyOverlayMode
+		diagnostics["legacy_overlay_base"] = ModeLegacy
+		diagnostics["legacy_target_weight"] = legacyTargetWeight
+		diagnostics["legacy_reason"] = legacyReason
+		diagnostics["overlay_position_delta"] = overlayPositionDelta
+		diagnostics["overlay_features_available"] = overlayFeaturesAvailable
+		diagnostics["pre_filter_target_weight"] = preFilterTargetWeight
+		diagnostics["target_position"] = targetWeight
+		diagnostics["action"] = reason
+		diagnostics["top_state"] = runtimeState.TopState
+		diagnostics["bottom_state"] = runtimeState.BottomState
+		diagnostics["top_time_score"] = decision.TopTimeScore
+		diagnostics["bottom_time_score"] = decision.BottomTimeScore
+		diagnostics["top_confirmation_score"] = decision.TopConfirmationScore
+		diagnostics["bottom_confirmation_score"] = decision.BottomConfirmationScore
+		diagnostics["top_confirmation_signals"] = decision.TopConfirmationSignals
+		diagnostics["candidate_top"] = runtimeState.CandidateTop
+		diagnostics["confirmed_top"] = runtimeState.ConfirmedTop
+		diagnostics["new_ath_reset"] = decision.NewATHReset
+		diagnostics["reclaim_triggered"] = decision.ReclaimTriggered
+		diagnostics["failed_rebound"] = decision.FailedRebound
+		diagnostics["position_cap"] = overlayPositionCap
+		diagnostics["current_ath"] = features.CurrentATH
+		diagnostics["previous_ath"] = features.PreviousATH
+		diagnostics["drawdown_from_current_ath"] = features.DrawdownFromATH
+		diagnostics["rolling_low"] = features.RollingLow
+		diagnostics["rebound_from_rolling_low"] = features.ReboundFromRollingLow
+		diagnostics["days_since_ath"] = features.DaysSinceATH
+		diagnostics["days_since_halving"] = features.DaysSinceHalving
+		diagnostics["estimated_days_to_halving"] = features.EstimatedDaysToHalving
+		diagnostics["candidate_top_count"] = runtimeState.CandidateTopCount
+		diagnostics["confirmed_top_count"] = runtimeState.ConfirmedTopCount
+		diagnostics["new_ath_reset_count"] = runtimeState.NewATHResetCount
+		diagnostics["reclaim_reentry_count"] = runtimeState.ReclaimReentryCount
+		diagnostics["failed_bottom_count"] = runtimeState.FailedBottomCount
+		diagnostics["confirmed_bottom_count"] = runtimeState.ConfirmedBottomCount
+		diagnostics["bottom_watch_count"] = runtimeState.BottomWatchCount
+		diagnostics["bottom_reclaim_count"] = runtimeState.BottomReclaimCount
+		diagnostics["top_sold_weight"] = runtimeState.TopSoldWeight
+		diagnostics["trade_cooldown_applied"] = cooldownApplied
+		diagnostics["trade_cooldown_reason"] = cooldownReason
+		diagnostics["monthly_limit_applied"] = monthlyLimitApplied
+		diagnostics["monthly_limit_reason"] = monthlyLimitReason
+		diagnostics["trade_count_this_month"] = runtimeState.TradeCountThisMonth
+		diagnostics["turnover_this_month"] = runtimeState.TurnoverThisMonth
+		diagnostics["sell_bypass_triggered"] = sellBypassTriggered
+		diagnostics["risk_bypass_triggered"] = riskBypassTriggered
+		diagnostics["risk_bypass_reasons"] = strings.Join(riskBypassReasons, ",")
+		diagnostics["drawdown_cap_triggered"] = drawdownCapTriggered
+		diagnostics["cooldown_blocked_reduction"] = cooldownBlockedReduction
+		diagnostics["min_delta_blocked_reduction"] = minDeltaBlockedReduction
+		diagnostics["low_turnover_reduction_blocked"] = lowTurnoverReductionBlocked
+	}
+
 	return quant.StrategyOutput{
 		Orders:           orders,
 		RuntimeStateNext: runtimeState.ToMap(),
-		Diagnostics: map[string]any{
-			"total_equity":            totalEquity,
-			"current_weight":          currentWeight,
-			"target_weight":           targetWeight,
-			"cycle_day":               cycleDay,
-			"cycle_phase":             cyclePhase,
-			"cycle_top_score":         topScore,
-			"cycle_bottom_score":      bottomScore,
-			"bottom_low":              bottomLow,
-			"bottom_reversal_channel": bottomReversalChannel,
-			"top_exit_channel":        topExitChannel,
-			"float_breakout_channel":  floatBreakoutChannel,
-			"sigma":                   sigma,
-			"bottom_discount_z":       bottomDiscountZ,
-			"bottom_reversal_z":       bottomReversalZ,
-			"top_exit_log":            topExitLog,
-			"float_breakout_z":        floatBreakoutZ,
-			"fast_ema":                fastEMA,
-			"slow_ema":                slowEMA,
-			"fast_slope":              fastSlope,
-			"slow_slope":              slowSlope,
-			"price_to_fast_z":         priceToFastZ,
-			"drawdown_from_high":      drawdownFromHigh,
-			"bottom_probe_signal":     bottomProbeSignal,
-			"bottom_confirm_signal":   bottomConfirmSignal,
-			"bottom_failure":          bottomFailure,
-			"top_escape_signal":       topEscapeSignal,
-			"top_escape_failed":       topEscapeFailed,
-			"post_bottom_reentry":     postBottomReentry,
-			"float_strength":          floatStrength,
-			"float_weakness":          floatWeakness,
-			"bottom_retry_count":      runtimeState.BottomRetryCount,
-			"top_retry_count":         runtimeState.TopRetryCount,
-			"order_usd":               quant.RoundToUSDT(orderUSD),
-			"actual_order_usd":        quant.RoundToUSDT(actualOrderUSD),
-			"decision_count":          runtimeState.DecisionCount,
-		},
+		Diagnostics:      diagnostics,
 	}
+}
+
+type legacyLowTurnoverBypassDecision struct {
+	BypassReductionFilters bool
+	SellBypassTriggered    bool
+	RiskBypassTriggered    bool
+	RiskReasons            []string
+}
+
+func applyLegacyOverlayTarget(legacyTarget, currentWeight float64, config Config, state RuntimeState, decision adaptiveDecision, features adaptiveFeatures) (float64, string, float64) {
+	switch config.LegacyOverlayMode {
+	case LegacyOverlayConfirmedRisk:
+		switch state.TopState {
+		case TopStateConfirmedDistributionTop:
+			return math.Min(legacyTarget, 0.35), "cyclepivot_legacy_overlay_confirmed_distribution_top", 0.35
+		case TopStateConfirmedBear:
+			return math.Min(legacyTarget, 0.25), "cyclepivot_legacy_overlay_confirmed_bear", 0.25
+		}
+		if state.BottomState == BottomStateFailedBottom {
+			return capLegacyAddOnly(legacyTarget, currentWeight, 0.35), "cyclepivot_legacy_overlay_failed_bottom_add_cap", 0.35
+		}
+		return legacyTarget, "cyclepivot_legacy_overlay_confirmed_risk_hold", config.MaxWeightCap
+	case LegacyOverlaySoftTop:
+		delta := 0.0
+		switch state.TopState {
+		case TopStateCandidateTop:
+			delta = -0.05
+		case TopStateTopShakeout:
+			delta = -0.10
+		case TopStateConfirmedDistributionTop:
+			delta = -0.20
+		case TopStateConfirmedBear:
+			delta = -0.30
+		}
+		if decision.NewATHReset {
+			delta = 0
+		}
+		floor := math.Min(config.CorePosition, legacyTarget)
+		return quant.ClipFloat64(legacyTarget+delta, floor, legacyTarget), "cyclepivot_legacy_overlay_soft_top", legacyTarget
+	case LegacyOverlayBottomThrottle:
+		switch state.BottomState {
+		case BottomStateBearDecline:
+			return capLegacyAddOnly(legacyTarget, currentWeight, 0.30), "cyclepivot_legacy_overlay_bear_decline_add_cap", 0.30
+		case BottomStateBottomWatch:
+			return capLegacyAddOnly(legacyTarget, currentWeight, 0.35), "cyclepivot_legacy_overlay_bottom_watch_add_cap", 0.35
+		case BottomStateFailedBottom:
+			return capLegacyAddOnly(legacyTarget, currentWeight, 0.25), "cyclepivot_legacy_overlay_failed_bottom_add_cap", 0.25
+		default:
+			return legacyTarget, "cyclepivot_legacy_overlay_bottom_throttle_hold", config.MaxWeightCap
+		}
+	case LegacyOverlayLowTurnover:
+		return legacyTarget, "cyclepivot_legacy_overlay_low_turnover", config.MaxWeightCap
+	case LegacyOverlayLowTurnoverSellBypass:
+		return legacyTarget, "cyclepivot_legacy_low_turnover_sell_bypass", config.MaxWeightCap
+	case LegacyOverlayLowTurnoverRiskBypass:
+		return legacyTarget, "cyclepivot_legacy_low_turnover_risk_bypass", config.MaxWeightCap
+	case LegacyOverlayLowTurnoverDrawdownGuard:
+		if capWeight, ok := legacyDrawdownGuardCap(features.DrawdownFromATH, config); ok {
+			return math.Min(legacyTarget, capWeight), "cyclepivot_legacy_low_turnover_drawdown_guard", capWeight
+		}
+		return legacyTarget, "cyclepivot_legacy_low_turnover_drawdown_guard_hold", config.MaxWeightCap
+	case LegacyOverlayLowTurnoverHybrid:
+		return legacyTarget, "cyclepivot_legacy_low_turnover_hybrid", config.MaxWeightCap
+	default:
+		return legacyTarget, "cyclepivot_legacy_overlay_hold", config.MaxWeightCap
+	}
+}
+
+func legacyOverlayUsesLowTurnoverFilters(mode string) bool {
+	switch mode {
+	case LegacyOverlayLowTurnover,
+		LegacyOverlayLowTurnoverSellBypass,
+		LegacyOverlayLowTurnoverRiskBypass,
+		LegacyOverlayLowTurnoverDrawdownGuard,
+		LegacyOverlayLowTurnoverHybrid:
+		return true
+	default:
+		return false
+	}
+}
+
+func legacyLowTurnoverBypass(config Config, currentWeight, targetWeight float64, features adaptiveFeatures, state RuntimeState, decision adaptiveDecision, featuresAvailable bool, drawdownCapTriggered bool) legacyLowTurnoverBypassDecision {
+	if !legacyOverlayUsesLowTurnoverFilters(config.LegacyOverlayMode) || targetWeight >= currentWeight-1e-12 {
+		return legacyLowTurnoverBypassDecision{}
+	}
+	out := legacyLowTurnoverBypassDecision{}
+	switch config.LegacyOverlayMode {
+	case LegacyOverlayLowTurnoverSellBypass, LegacyOverlayLowTurnoverHybrid:
+		out.SellBypassTriggered = true
+	}
+	switch config.LegacyOverlayMode {
+	case LegacyOverlayLowTurnoverRiskBypass, LegacyOverlayLowTurnoverHybrid:
+		if featuresAvailable {
+			out.RiskReasons = legacyRiskBypassReasons(features, state, decision)
+			out.RiskBypassTriggered = len(out.RiskReasons) > 0
+		}
+	}
+	if config.LegacyOverlayMode == LegacyOverlayLowTurnoverDrawdownGuard && drawdownCapTriggered {
+		out.RiskBypassTriggered = true
+		out.RiskReasons = append(out.RiskReasons, "drawdown_guard")
+	}
+	out.BypassReductionFilters = out.SellBypassTriggered || out.RiskBypassTriggered
+	return out
+}
+
+func legacyRiskBypassReasons(features adaptiveFeatures, state RuntimeState, decision adaptiveDecision) []string {
+	reasons := []string{}
+	if decision.TopConfirmationScore >= 70 {
+		reasons = append(reasons, "top_confirmation_score")
+	}
+	if state.TopState == TopStateConfirmedDistributionTop {
+		reasons = append(reasons, TopStateConfirmedDistributionTop)
+	}
+	if state.TopState == TopStateConfirmedBear {
+		reasons = append(reasons, TopStateConfirmedBear)
+	}
+	if features.SMA20W > 0 && features.Price < features.SMA20W {
+		reasons = append(reasons, "close_below_20w")
+	}
+	if features.SMA50W > 0 && features.Price < features.SMA50W {
+		reasons = append(reasons, "close_below_50w")
+	}
+	if features.SMA200D > 0 && features.Price < features.SMA200D {
+		reasons = append(reasons, "close_below_200d")
+	}
+	if features.DrawdownFromATH >= 0.30 {
+		reasons = append(reasons, "drawdown_from_ath")
+	}
+	if features.Return90D < 0 {
+		reasons = append(reasons, "momentum_90d_negative")
+	}
+	return reasons
+}
+
+func legacyDrawdownGuardTriggered(config Config, features adaptiveFeatures, featuresAvailable bool) bool {
+	if config.LegacyOverlayMode != LegacyOverlayLowTurnoverDrawdownGuard || !featuresAvailable {
+		return false
+	}
+	_, ok := legacyDrawdownGuardCap(features.DrawdownFromATH, config)
+	return ok
+}
+
+func legacyDrawdownGuardCap(drawdownFromATH float64, config Config) (float64, bool) {
+	capWeight := 0.0
+	switch {
+	case drawdownFromATH >= 0.50:
+		capWeight = 0.25
+	case drawdownFromATH >= 0.40:
+		capWeight = 0.35
+	case drawdownFromATH >= 0.30:
+		capWeight = 0.50
+	default:
+		return 0, false
+	}
+	return math.Max(capWeight, config.CorePosition), true
+}
+
+func capLegacyAddOnly(legacyTarget, currentWeight, capWeight float64) float64 {
+	if legacyTarget <= currentWeight {
+		return legacyTarget
+	}
+	capped := math.Min(legacyTarget, capWeight)
+	if capped < currentWeight {
+		return currentWeight
+	}
+	return capped
 }
 
 func classifyCyclePhase(day int, topScore float64, bottomScore float64, config Config) string {

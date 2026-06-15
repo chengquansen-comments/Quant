@@ -23,7 +23,10 @@
         "one_lot_success_rate": 0.063,
         "sponsor_score": 0.85,
         "underwriter_score": 0.85,
-        "recent_ipo_count_30d": 0
+        "recent_ipo_count_30d": 0,
+        "float_pressure": 0.01912791,
+        "scarcity_adjusted_float": 0.00446396,
+        "sponsors": "Morgan Stanley Asia Limited/ Jefferies Hong Kong Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.20421511627906974
@@ -51,7 +54,10 @@
         "one_lot_success_rate": 1.0,
         "sponsor_score": 0.7,
         "underwriter_score": 0.7,
-        "recent_ipo_count_30d": 0
+        "recent_ipo_count_30d": 0,
+        "float_pressure": 0.02778367,
+        "scarcity_adjusted_float": 0.02041451,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.050751879699248215,
       "actual_week1_return_pct": -0.052631578947368474
@@ -79,7 +85,10 @@
         "one_lot_success_rate": 0.3,
         "sponsor_score": 0.5,
         "underwriter_score": 0.5,
-        "recent_ipo_count_30d": 0
+        "recent_ipo_count_30d": 0,
+        "float_pressure": 0.04636364,
+        "scarcity_adjusted_float": 0.00905789,
+        "sponsors": "Sunny Fortune Capital Limited"
       },
       "actual_exit_return_pct": 0.3137254901960784,
       "actual_week1_return_pct": 0.019607843137254832
@@ -107,7 +116,10 @@
         "one_lot_success_rate": 0.039,
         "sponsor_score": 0.5,
         "underwriter_score": 0.5,
-        "recent_ipo_count_30d": 0
+        "recent_ipo_count_30d": 0,
+        "float_pressure": 0.04539153,
+        "scarcity_adjusted_float": 0.01178955,
+        "sponsors": "Red Solar Capital Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.09199999999999997
@@ -128,8 +140,8 @@
         "board_lot_size": 300,
         "days_locked": 11,
         "offer_size_hkd": 2010001998.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 20745300000.0,
+        "offer_to_market_cap_pct": 0.09688951,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2.5,
         "one_lot_success_rate": 1.0,
@@ -140,7 +152,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.0,
         "recent_ipo_return_volatility": 0.14466396971718806,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.30895492,
+        "gross_margin": 0.1458865,
+        "float_pressure": 0.00968898,
+        "scarcity_adjusted_float": 0.00773409,
+        "quality_x_demand": 0.1827612,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 0.0145102781136639,
       "actual_week1_return_pct": 0.0
@@ -173,7 +191,21 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.0,
         "recent_ipo_return_volatility": 0.14466396971718806,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.3249,
+        "old_share_pct": 0.0,
+        "price_to_sales": 3.754931,
+        "price_to_earnings": 0.0,
+        "revenue_growth": 0.086601,
+        "gross_margin": 0.404206,
+        "net_margin": -0.54111,
+        "operating_cash_flow_margin": 0.147219,
+        "float_pressure": 0.04792783,
+        "scarcity_adjusted_float": 0.010099,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.9,
+        "quality_x_demand": 0.45994408,
+        "sponsors": "Morgan Stanley Asia Limited/ Jefferies Hong Kong Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.167019027484144,
       "actual_week1_return_pct": 1.3107822410147993
@@ -194,8 +226,8 @@
         "board_lot_size": 200,
         "days_locked": 12,
         "offer_size_hkd": 468000000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6833700000.0,
+        "offer_to_market_cap_pct": 0.06848413,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 197.7,
         "one_lot_success_rate": 0.02,
@@ -206,7 +238,20 @@
         "recent_ipo_break_rate": 0.16666666666666666,
         "recent_ipo_momentum": 0.04815009720315458,
         "recent_ipo_return_volatility": 0.43115708971552436,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.2697,
+        "old_share_pct": 0.0,
+        "price_to_sales": 9.962499,
+        "price_to_earnings": 0.0,
+        "revenue_growth": 0.370293,
+        "gross_margin": 0.058,
+        "net_margin": -0.432047,
+        "operating_cash_flow_margin": -0.424891,
+        "float_pressure": 0.00684841,
+        "scarcity_adjusted_float": 0.00129416,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.9,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 0.3833333333333333,
       "actual_week1_return_pct": 0.3472222222222223
@@ -239,7 +284,21 @@
         "recent_ipo_break_rate": 0.16666666666666666,
         "recent_ipo_momentum": 0.04815009720315458,
         "recent_ipo_return_volatility": 0.43115708971552436,
-        "recent_ipo_count_30d": 3
+        "recent_ipo_count_30d": 3,
+        "cornerstone_pct": 0.2597,
+        "old_share_pct": 0.0,
+        "price_to_sales": 3.34506,
+        "price_to_earnings": 33.384596,
+        "revenue_growth": -0.019003,
+        "gross_margin": 0.313,
+        "net_margin": 0.1,
+        "operating_cash_flow_margin": 0.128041,
+        "float_pressure": 0.00528978,
+        "scarcity_adjusted_float": 0.00064562,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.8,
+        "quality_x_demand": 4.2772374,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ Haitong International Capital Limited/ Orient Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.4002828854314002,
       "actual_week1_return_pct": 0.1669024045261669
@@ -272,7 +331,12 @@
         "recent_ipo_break_rate": 0.16666666666666666,
         "recent_ipo_momentum": 0.04815009720315458,
         "recent_ipo_return_volatility": 0.43115708971552436,
-        "recent_ipo_count_30d": 3
+        "recent_ipo_count_30d": 3,
+        "cornerstone_pct": 0.17547369,
+        "gross_margin": -0.009,
+        "float_pressure": 0.03919178,
+        "scarcity_adjusted_float": 0.03128428,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited/ CMB International Capital Limited/ Deutsche Securities Asia Limited"
       },
       "actual_exit_return_pct": 0.20090293453724617,
       "actual_week1_return_pct": 0.09255079006772005
@@ -293,8 +357,8 @@
         "board_lot_size": 400,
         "days_locked": 8,
         "offer_size_hkd": 2421074320.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4842100000.0,
+        "offer_to_market_cap_pct": 0.50000502,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 316.5,
         "one_lot_success_rate": 0.4,
@@ -305,7 +369,20 @@
         "recent_ipo_break_rate": 0.14285714285714285,
         "recent_ipo_momentum": 0.11459816162144798,
         "recent_ipo_return_volatility": 0.40227996958655565,
-        "recent_ipo_count_30d": 3
+        "recent_ipo_count_30d": 3,
+        "cornerstone_pct": 0.0,
+        "old_share_pct": 0.3,
+        "price_to_sales": 1.168704,
+        "price_to_earnings": 12.801055,
+        "revenue_growth": 0.069382,
+        "net_margin": 0.091232,
+        "operating_cash_flow_margin": 0.191226,
+        "float_pressure": 0.0500005,
+        "scarcity_adjusted_float": 0.00867992,
+        "old_share_pressure": 0.15000151,
+        "use_of_proceeds_growth_pct": 0.95,
+        "quality_x_demand": 2.02676652,
+        "sponsors": "Citigroup Global Markets Asia Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": -0.12517385257301816,
       "actual_week1_return_pct": -0.15438108484005564
@@ -338,7 +415,11 @@
         "recent_ipo_break_rate": 0.1111111111111111,
         "recent_ipo_momentum": 0.16331835073588885,
         "recent_ipo_return_volatility": 0.35825257901794294,
-        "recent_ipo_count_30d": 5
+        "recent_ipo_count_30d": 5,
+        "cornerstone_pct": 0.24838935,
+        "gross_margin": 0.244,
+        "quality_x_demand": 1.22453925,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ China Securities (International) Corporate Finance Company Limited/ J.P. Morgan Securities (Far East) Limited/ Merrill Lynch (Asia Pacific) Limited"
       },
       "actual_exit_return_pct": 0.16425855513307974,
       "actual_week1_return_pct": 0.19391634980988592
@@ -371,7 +452,13 @@
         "recent_ipo_break_rate": 0.1111111111111111,
         "recent_ipo_momentum": 0.16331835073588885,
         "recent_ipo_return_volatility": 0.35825257901794294,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.1816047,
+        "gross_margin": 0.862,
+        "float_pressure": 0.00801692,
+        "scarcity_adjusted_float": 0.00130994,
+        "quality_x_demand": 5.2755069,
+        "sponsors": "Morgan Stanley Asia Limited/ Citigroup Global Markets Asia Limited/ Huatai Financial Holdings (Hong Kong)"
       },
       "actual_exit_return_pct": 0.2519863791146426,
       "actual_week1_return_pct": 0.30533484676503986
@@ -392,8 +479,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2172492000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6438800000.0,
+        "offer_to_market_cap_pct": 0.33740635,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 24.5,
         "one_lot_success_rate": 0.95,
@@ -404,7 +491,13 @@
         "recent_ipo_break_rate": 0.1111111111111111,
         "recent_ipo_momentum": 0.16331835073588885,
         "recent_ipo_return_volatility": 0.35825257901794294,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.20685462,
+        "gross_margin": 0.438,
+        "float_pressure": 0.0425132,
+        "scarcity_adjusted_float": 0.01312671,
+        "quality_x_demand": 1.41854116,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ CCB International Capital Limited"
       },
       "actual_exit_return_pct": 0.28755364806866957,
       "actual_week1_return_pct": 0.27467811158798283
@@ -425,8 +518,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 601645200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6020910000.0,
+        "offer_to_market_cap_pct": 0.09992596,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 742.8,
         "one_lot_success_rate": 0.08,
@@ -437,7 +530,20 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.1748880439602611,
         "recent_ipo_return_volatility": 0.3599406964826293,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.6582,
+        "old_share_pct": 0.0,
+        "price_to_sales": 0.0,
+        "price_to_earnings": 0.0,
+        "revenue_growth": 0.0,
+        "gross_margin": 0.0,
+        "net_margin": 0.0,
+        "operating_cash_flow_margin": 0.0,
+        "float_pressure": 0.0099926,
+        "scarcity_adjusted_float": 0.00151133,
+        "old_share_pressure": 0.0,
+        "use_of_proceeds_growth_pct": 0.91,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": -0.25897435897435894,
       "actual_week1_return_pct": -0.37948717948717947
@@ -470,7 +576,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.1748880439602611,
         "recent_ipo_return_volatility": 0.3599406964826293,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.14902153,
+        "gross_margin": 0.438,
+        "float_pressure": 0.0253795,
+        "scarcity_adjusted_float": 0.00650765,
+        "quality_x_demand": 1.70817829,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 0.390625,
       "actual_week1_return_pct": 0.33854166666666674
@@ -503,7 +615,13 @@
         "recent_ipo_break_rate": 0.18181818181818182,
         "recent_ipo_momentum": -0.019652571732744428,
         "recent_ipo_return_volatility": 0.3437160847829568,
-        "recent_ipo_count_30d": 5
+        "recent_ipo_count_30d": 5,
+        "cornerstone_pct": 0.12590448,
+        "gross_margin": 0.381,
+        "float_pressure": 0.02385647,
+        "scarcity_adjusted_float": 0.00345861,
+        "quality_x_demand": 2.62802558,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.18193069306930687,
       "actual_week1_return_pct": -0.2846534653465347
@@ -536,7 +654,10 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": -0.04219665134263559,
         "recent_ipo_return_volatility": 0.3227127584724975,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "float_pressure": 0.03280424,
+        "scarcity_adjusted_float": 0.00655216,
+        "sponsors": "CMBC International Capital Limited"
       },
       "actual_exit_return_pct": 0.2142857142857144,
       "actual_week1_return_pct": -0.1513227513227513
@@ -557,8 +678,8 @@
         "board_lot_size": 400,
         "days_locked": 8,
         "offer_size_hkd": 484692000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1504196236.0,
+        "offer_to_market_cap_pct": 0.32222657,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 273.4,
         "one_lot_success_rate": 0.45,
@@ -569,7 +690,12 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.08698342666559111,
         "recent_ipo_return_volatility": 0.32650019866775737,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.764,
+        "float_pressure": 0.03222266,
+        "scarcity_adjusted_float": 0.0057391,
+        "quality_x_demand": 4.28954439,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": -0.3025641025641026,
       "actual_week1_return_pct": -0.28
@@ -602,7 +728,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": -0.04219665134263559,
         "recent_ipo_return_volatility": 0.3227127584724975,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.21820652,
+        "gross_margin": 0.28384972,
+        "float_pressure": 0.04648421,
+        "scarcity_adjusted_float": 0.00827062,
+        "quality_x_demand": 1.59534921,
+        "sponsors": "Yue Xiu Capital Limited"
       },
       "actual_exit_return_pct": 0.41999999999999993,
       "actual_week1_return_pct": 0.1160000000000001
@@ -635,7 +767,13 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.22075978,
+        "gross_margin": 0.36151385,
+        "float_pressure": 0.01013489,
+        "scarcity_adjusted_float": 0.00148553,
+        "quality_x_demand": 2.4663976,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Goldman Sachs (Asia) L.L.C./ Morgan Stanley Asia Limited"
       },
       "actual_exit_return_pct": 0.005509641873278293,
       "actual_week1_return_pct": 0.0
@@ -668,7 +806,12 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.273,
+        "float_pressure": 0.02332725,
+        "scarcity_adjusted_float": 0.00352521,
+        "quality_x_demand": 1.80651451,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.0013315579227697327,
       "actual_week1_return_pct": 0.07856191744340868
@@ -701,7 +844,12 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.175,
+        "float_pressure": 0.01553822,
+        "scarcity_adjusted_float": 0.00477476,
+        "quality_x_demand": 0.56949252,
+        "sponsors": "CMB International Capital Limited"
       },
       "actual_exit_return_pct": 0.4218009478672986,
       "actual_week1_return_pct": 0.45971563981042673
@@ -722,8 +870,8 @@
         "board_lot_size": 500,
         "days_locked": 10,
         "offer_size_hkd": 401890300.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5219200000.0,
+        "offer_to_market_cap_pct": 0.07700228,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3418.9,
         "one_lot_success_rate": 0.008,
@@ -734,7 +882,11 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.02488241,
+        "float_pressure": 0.01540046,
+        "scarcity_adjusted_float": 0.00189256,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.7870722433460076,
       "actual_week1_return_pct": 1.1102661596958172
@@ -767,7 +919,12 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "gross_margin": 0.21879575,
+        "float_pressure": 0.23089846,
+        "scarcity_adjusted_float": 0.03421703,
+        "quality_x_demand": 1.47644595,
+        "sponsors": "Sinolink Securities (Hong Kong) Company Limited"
       },
       "actual_exit_return_pct": -0.11888111888111885,
       "actual_week1_return_pct": -0.1503496503496503
@@ -788,8 +945,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 3705700968.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 22822900000.0,
+        "offer_to_market_cap_pct": 0.16236766,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 20.1,
         "one_lot_success_rate": 0.5,
@@ -800,7 +957,13 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.25679352,
+        "gross_margin": 0.081,
+        "float_pressure": 0.0487103,
+        "scarcity_adjusted_float": 0.0159744,
+        "quality_x_demand": 0.24699112,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited/ ABCI Capital Limited/ GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.14163090128755362,
       "actual_week1_return_pct": -0.16547448736289938
@@ -821,8 +984,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 1608105940.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 3917900000.0,
+        "offer_to_market_cap_pct": 0.41045099,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 192.0,
         "one_lot_success_rate": 0.025,
@@ -833,7 +996,13 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.20228767,
+        "gross_margin": 0.33855704,
+        "float_pressure": 0.17846409,
+        "scarcity_adjusted_float": 0.03391119,
+        "quality_x_demand": 1.78172081,
+        "sponsors": "UBS Securities Hong Kong Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.33738601823708225,
       "actual_week1_return_pct": -0.05167173252279633
@@ -854,8 +1023,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2971368000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 10212500000.0,
+        "offer_to_market_cap_pct": 0.29095403,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 710.1,
         "one_lot_success_rate": 0.008,
@@ -866,7 +1035,13 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.19284047,
+        "gross_margin": 0.259,
+        "float_pressure": 0.0290954,
+        "scarcity_adjusted_float": 0.00443067,
+        "quality_x_demand": 1.70080458,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ China Securities (International) Corporate Finance Company Limited"
       },
       "actual_exit_return_pct": 0.25,
       "actual_week1_return_pct": 0.6666666666666667
@@ -899,7 +1074,12 @@
         "recent_ipo_break_rate": 0.2631578947368421,
         "recent_ipo_momentum": -0.06502672989153574,
         "recent_ipo_return_volatility": 0.32417943433752666,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "gross_margin": 0.628,
+        "float_pressure": 0.04661126,
+        "scarcity_adjusted_float": 0.01302737,
+        "quality_x_demand": 2.24695128,
+        "sponsors": "BNP Paribas Securities (Asia) Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.16666666666666663,
       "actual_week1_return_pct": -0.21875
@@ -932,7 +1112,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.13366978792944414,
         "recent_ipo_return_volatility": 0.3180753971809442,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.07634026,
+        "gross_margin": 0.565,
+        "float_pressure": 0.12283871,
+        "scarcity_adjusted_float": 0.0215213,
+        "quality_x_demand": 3.22489259,
+        "sponsors": "Morgan Stanley Asia Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.006535947712418277,
       "actual_week1_return_pct": 0.02941176470588225
@@ -965,7 +1151,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.13366978792944414,
         "recent_ipo_return_volatility": 0.3180753971809442,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.11635876,
+        "gross_margin": 0.367,
+        "float_pressure": 0.03762958,
+        "scarcity_adjusted_float": 0.0047666,
+        "quality_x_demand": 2.89725578,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.42086330935251803,
       "actual_week1_return_pct": 0.489208633093525
@@ -998,7 +1190,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.13366978792944414,
         "recent_ipo_return_volatility": 0.3180753971809442,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.12975558,
+        "gross_margin": 0.38815059,
+        "float_pressure": 0.00558845,
+        "scarcity_adjusted_float": 0.00123679,
+        "quality_x_demand": 1.75386713,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Haitong International Capital Limited"
       },
       "actual_exit_return_pct": 0.4458536585365853,
       "actual_week1_return_pct": 0.886829268292683
@@ -1019,8 +1217,8 @@
         "board_lot_size": 500,
         "days_locked": 9,
         "offer_size_hkd": 1223756400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8472799999.999999,
+        "offer_to_market_cap_pct": 0.14443353,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 77.8,
         "one_lot_success_rate": 0.05,
@@ -1031,7 +1229,11 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.11465195385851684,
         "recent_ipo_return_volatility": 0.34380464139049816,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.1462546,
+        "float_pressure": 0.02888671,
+        "scarcity_adjusted_float": 0.0066149,
+        "sponsors": "CCB International Capital Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.38613861386138615,
       "actual_week1_return_pct": -0.41683168316831687
@@ -1052,8 +1254,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 4799364000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 27945400000.0,
+        "offer_to_market_cap_pct": 0.17174075,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 43.2,
         "one_lot_success_rate": 0.7,
@@ -1064,7 +1266,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.11465195385851684,
         "recent_ipo_return_volatility": 0.34380464139049816,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.14719659,
+        "gross_margin": 0.22677149,
+        "float_pressure": 0.01717408,
+        "scarcity_adjusted_float": 0.00453294,
+        "quality_x_demand": 0.85917477,
+        "sponsors": "Goldman Sachs (Asia) L.L.C./ China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": -0.050000000000000044,
       "actual_week1_return_pct": -0.025000000000000022
@@ -1085,8 +1293,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 7322106000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 48298000000.0,
+        "offer_to_market_cap_pct": 0.15160268,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 36.1,
         "one_lot_success_rate": 0.2,
@@ -1097,7 +1305,11 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.008801263635756479,
         "recent_ipo_return_volatility": 0.354317567185025,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.26631682,
+        "float_pressure": 0.0454808,
+        "scarcity_adjusted_float": 0.01258595,
+        "sponsors": "Morgan Stanley Asia Limited/ Goldman Sachs (Asia) L.L.C."
       },
       "actual_exit_return_pct": 0.010526315789473717,
       "actual_week1_return_pct": 0.014473684210526194
@@ -1118,8 +1330,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 5194996000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1964100000.0,
+        "offer_to_market_cap_pct": 2.64497531,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 137.3,
         "one_lot_success_rate": 0.2,
@@ -1130,7 +1342,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.0896699252458576,
         "recent_ipo_return_volatility": 0.27706228047430215,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.16923978,
+        "gross_margin": 0.526,
+        "float_pressure": 0.26449753,
+        "scarcity_adjusted_float": 0.05365687,
+        "quality_x_demand": 2.59287768,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 0.16016597510373454,
       "actual_week1_return_pct": 0.1933609958506226
@@ -1151,8 +1369,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 5983340160.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 21832700000.0,
+        "offer_to_market_cap_pct": 0.27405406,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 132.6,
         "one_lot_success_rate": 0.043,
@@ -1163,7 +1381,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.0896699252458576,
         "recent_ipo_return_volatility": 0.27706228047430215,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.11978259,
+        "gross_margin": 0.348,
+        "float_pressure": 0.11915871,
+        "scarcity_adjusted_float": 0.02434369,
+        "quality_x_demand": 1.70340789,
+        "sponsors": "Morgan Stanley Asia Limited/ China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 0.05357142857142838,
       "actual_week1_return_pct": 0.1869047619047619
@@ -1196,7 +1420,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.0896699252458576,
         "recent_ipo_return_volatility": 0.27706228047430215,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.1592874,
+        "gross_margin": 0.221,
+        "float_pressure": 0.04727358,
+        "scarcity_adjusted_float": 0.01854269,
+        "quality_x_demand": 0.56342738,
+        "sponsors": "DBS Asia Capital Limited"
       },
       "actual_exit_return_pct": 0.0022140221402213722,
       "actual_week1_return_pct": -0.00811808118081192
@@ -1229,7 +1459,12 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.0896699252458576,
         "recent_ipo_return_volatility": 0.27706228047430215,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "gross_margin": 0.374,
+        "float_pressure": 0.04238751,
+        "scarcity_adjusted_float": 0.00904768,
+        "quality_x_demand": 1.75215453,
+        "sponsors": "Haitong International Capital Limited"
       },
       "actual_exit_return_pct": 0.03499999999999992,
       "actual_week1_return_pct": -0.132
@@ -1262,7 +1497,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.0896699252458576,
         "recent_ipo_return_volatility": 0.27706228047430215,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.13669522,
+        "gross_margin": 0.146,
+        "float_pressure": 0.01167155,
+        "scarcity_adjusted_float": 0.00190174,
+        "quality_x_demand": 0.89604507,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.09130913091309134,
       "actual_week1_return_pct": 0.06930693069306937
@@ -1295,7 +1536,11 @@
         "recent_ipo_break_rate": 0.3,
         "recent_ipo_momentum": -0.039705877695487043,
         "recent_ipo_return_volatility": 0.26148855297773105,
-        "recent_ipo_count_30d": 20
+        "recent_ipo_count_30d": 20,
+        "cornerstone_pct": 0.18251508,
+        "float_pressure": 0.19489235,
+        "scarcity_adjusted_float": 0.0238867,
+        "sponsors": "Morgan Stanley Asia Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.917142857142857,
       "actual_week1_return_pct": 1.0614285714285714
@@ -1328,7 +1573,11 @@
         "recent_ipo_break_rate": 0.3,
         "recent_ipo_momentum": 0.06610783794885852,
         "recent_ipo_return_volatility": 0.3138384412759053,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.11821714,
+        "float_pressure": 0.01844488,
+        "scarcity_adjusted_float": 0.00222336,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 1.57984496124031,
       "actual_week1_return_pct": 2.657364341085271
@@ -1349,8 +1598,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1365747104.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8533400000.0,
+        "offer_to_market_cap_pct": 0.16004724,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5340.7,
         "one_lot_success_rate": 0.005,
@@ -1361,7 +1610,11 @@
         "recent_ipo_break_rate": 0.3,
         "recent_ipo_momentum": 0.06610783794885852,
         "recent_ipo_return_volatility": 0.3138384412759053,
-        "recent_ipo_count_30d": 6
+        "recent_ipo_count_30d": 6,
+        "cornerstone_pct": 0.0574777,
+        "float_pressure": 0.01600472,
+        "scarcity_adjusted_float": 0.00186464,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 2.064775160599572,
       "actual_week1_return_pct": 1.8372591006423984
@@ -1394,7 +1647,8 @@
         "recent_ipo_break_rate": 0.3,
         "recent_ipo_momentum": 0.06610783794885852,
         "recent_ipo_return_volatility": 0.3138384412759053,
-        "recent_ipo_count_30d": 1
+        "recent_ipo_count_30d": 1,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.06401869158878504,
       "actual_week1_return_pct": 0.016355140186915973
@@ -1415,8 +1669,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 1954221310.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6048100000.0,
+        "offer_to_market_cap_pct": 0.32311326,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3875.3,
         "one_lot_success_rate": 0.001,
@@ -1427,7 +1681,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.6226672355797372,
         "recent_ipo_return_volatility": 0.5932985374661645,
-        "recent_ipo_count_30d": 3
+        "recent_ipo_count_30d": 3,
+        "cornerstone_pct": 0.12379867,
+        "gross_margin": 0.149,
+        "float_pressure": 0.03231133,
+        "scarcity_adjusted_float": 0.00391053,
+        "quality_x_demand": 1.23113282,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Huatai Financial Holdings (Hong Kong) Limited/ CCB International Capital Limited"
       },
       "actual_exit_return_pct": 0.3128876636802207,
       "actual_week1_return_pct": 0.33700895933838715
@@ -1448,8 +1708,8 @@
         "board_lot_size": 400,
         "days_locked": 8,
         "offer_size_hkd": 2757955200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4796400000.0,
+        "offer_to_market_cap_pct": 0.57500525,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2040.6,
         "one_lot_success_rate": 0.01,
@@ -1460,7 +1720,11 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.6226672355797372,
         "recent_ipo_return_volatility": 0.5932985374661645,
-        "recent_ipo_count_30d": 3
+        "recent_ipo_count_30d": 3,
+        "cornerstone_pct": 0.18129374,
+        "float_pressure": 0.05750053,
+        "scarcity_adjusted_float": 0.00754453,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 1.7783882783882783,
       "actual_week1_return_pct": 1.749084249084249
@@ -1493,7 +1757,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.6646236514853554,
         "recent_ipo_return_volatility": 0.5854052361127924,
-        "recent_ipo_count_30d": 3
+        "recent_ipo_count_30d": 3,
+        "cornerstone_pct": 0.11737188,
+        "gross_margin": 0.211,
+        "float_pressure": 0.03127398,
+        "scarcity_adjusted_float": 0.00494613,
+        "quality_x_demand": 1.33413702,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": -0.053960964408725665,
       "actual_week1_return_pct": -0.07060849598163033
@@ -1514,8 +1784,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 895059000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1567600000.0,
+        "offer_to_market_cap_pct": 0.5709741,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 7557.4,
         "one_lot_success_rate": 0.0,
@@ -1526,7 +1796,13 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.7635990441760071,
         "recent_ipo_return_volatility": 0.6516318310612097,
-        "recent_ipo_count_30d": 5
+        "recent_ipo_count_30d": 5,
+        "cornerstone_pct": 0.67034687,
+        "gross_margin": 0.33009998,
+        "float_pressure": 0.05709741,
+        "scarcity_adjusted_float": 0.00639359,
+        "quality_x_demand": 2.94792975,
+        "sponsors": "China Securities (International) Corporate Finance Company Limited"
       },
       "actual_exit_return_pct": 0.14949494949494957,
       "actual_week1_return_pct": 0.26666666666666683
@@ -1547,8 +1823,8 @@
         "board_lot_size": 20,
         "days_locked": 8,
         "offer_size_hkd": 9568552000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 34350400000.0,
+        "offer_to_market_cap_pct": 0.27855722,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 167.7,
         "one_lot_success_rate": 0.3,
@@ -1559,7 +1835,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.45640520817849034,
         "recent_ipo_return_volatility": 0.6589443449286188,
-        "recent_ipo_count_30d": 6
+        "recent_ipo_count_30d": 6,
+        "cornerstone_pct": 0.12057206,
+        "gross_margin": 0.417,
+        "float_pressure": 0.02785572,
+        "scarcity_adjusted_float": 0.00543195,
+        "quality_x_demand": 2.13842687,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Guotai Junan Capital Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 0.09962406015037595,
       "actual_week1_return_pct": 0.08552631578947367
@@ -1592,7 +1874,12 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.45640520817849034,
         "recent_ipo_return_volatility": 0.6589443449286188,
-        "recent_ipo_count_30d": 6
+        "recent_ipo_count_30d": 6,
+        "gross_margin": 0.27735258,
+        "float_pressure": 0.01777978,
+        "scarcity_adjusted_float": 0.00268477,
+        "quality_x_demand": 1.83675923,
+        "sponsors": "Shenwan Hongyuan Capital (H.K.) Limited/ Zero2IPO Capital Limited"
       },
       "actual_exit_return_pct": 1.373423044575273,
       "actual_week1_return_pct": 1.3280067283431451
@@ -1613,8 +1900,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 4185088280.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 7041500000.0,
+        "offer_to_market_cap_pct": 0.59434613,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2661.8,
         "one_lot_success_rate": 0.001,
@@ -1625,7 +1912,11 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.07837441848281823,
         "recent_ipo_return_volatility": 0.6602742083891227,
-        "recent_ipo_count_30d": 6
+        "recent_ipo_count_30d": 6,
+        "cornerstone_pct": 0.18628759,
+        "float_pressure": 0.05170811,
+        "scarcity_adjusted_float": 0.00655601,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.064737616478666,
       "actual_week1_return_pct": 0.9627268268759197
@@ -1658,7 +1949,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.07837441848281823,
         "recent_ipo_return_volatility": 0.6602742083891227,
-        "recent_ipo_count_30d": 5
+        "recent_ipo_count_30d": 5,
+        "cornerstone_pct": 0.07482349,
+        "gross_margin": 0.494,
+        "float_pressure": 0.02586733,
+        "scarcity_adjusted_float": 0.00319075,
+        "quality_x_demand": 4.00484158,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ Haitong International Capital Limited"
       },
       "actual_exit_return_pct": 0.4396067415730336,
       "actual_week1_return_pct": 0.3974719101123596
@@ -1691,7 +1988,13 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.07218095585428436,
         "recent_ipo_return_volatility": 0.6519138397631338,
-        "recent_ipo_count_30d": 6
+        "recent_ipo_count_30d": 6,
+        "cornerstone_pct": 0.21946736,
+        "gross_margin": 0.12396113,
+        "float_pressure": 0.01226282,
+        "scarcity_adjusted_float": 0.00213983,
+        "quality_x_demand": 0.71039011,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Huatai Financial Holdings (Hong Kong) Limited/ GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.03804878048780491,
       "actual_week1_return_pct": 0.044552845528455176
@@ -1712,8 +2015,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 57463760974.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 187900000000.0,
+        "offer_to_market_cap_pct": 0.30582097,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 239.7,
         "one_lot_success_rate": 0.5,
@@ -1724,7 +2027,13 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.21594367719015206,
         "recent_ipo_return_volatility": 0.6797010299328725,
-        "recent_ipo_count_30d": 7
+        "recent_ipo_count_30d": 7,
+        "cornerstone_pct": 0.21697153,
+        "gross_margin": 0.465,
+        "float_pressure": 0.0305821,
+        "scarcity_adjusted_float": 0.00557706,
+        "quality_x_demand": 2.54985138,
+        "sponsors": "Morgan Stanley Asia Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.6845928202262885,
       "actual_week1_return_pct": 1.046375192065931
@@ -1757,7 +2066,12 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.21594367719015206,
         "recent_ipo_return_volatility": 0.6797010299328725,
-        "recent_ipo_count_30d": 7
+        "recent_ipo_count_30d": 7,
+        "gross_margin": 0.31,
+        "float_pressure": 0.03768889,
+        "scarcity_adjusted_float": 0.00481561,
+        "quality_x_demand": 2.426185,
+        "sponsors": "Ping An of China Capital (Hong Kong) Company Limited"
       },
       "actual_exit_return_pct": 2.5810810810810807,
       "actual_week1_return_pct": 4.638513513513513
@@ -1778,8 +2092,8 @@
         "board_lot_size": 20,
         "days_locked": 8,
         "offer_size_hkd": 2133928574.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 15333600000.0,
+        "offer_to_market_cap_pct": 0.13916683,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 528.8,
         "one_lot_success_rate": 0.003,
@@ -1790,7 +2104,13 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.04101982945192223,
         "recent_ipo_return_volatility": 0.6925226169715344,
-        "recent_ipo_count_30d": 7
+        "recent_ipo_count_30d": 7,
+        "cornerstone_pct": 0.21832971,
+        "gross_margin": 0.131,
+        "float_pressure": 0.01391668,
+        "scarcity_adjusted_float": 0.00221868,
+        "quality_x_demand": 0.82169744,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Guotai Junan Capital Limited/ CMB International Capital Limited/ Huatai Financial Holdings (Hong Kong) Limited/ CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.5357527144673775,
       "actual_week1_return_pct": 1.1031008510222047
@@ -1811,8 +2131,8 @@
         "board_lot_size": 500,
         "days_locked": 12,
         "offer_size_hkd": 1215341000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6076700000.0,
+        "offer_to_market_cap_pct": 0.20000016,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 6696.8,
         "one_lot_success_rate": 0.01,
@@ -1823,7 +2143,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.09654711297756313,
         "recent_ipo_return_volatility": 0.6717101523171505,
-        "recent_ipo_count_30d": 8
+        "recent_ipo_count_30d": 8,
+        "gross_margin": 0.794,
+        "float_pressure": 0.02000002,
+        "scarcity_adjusted_float": 0.00227027,
+        "quality_x_demand": 6.99477031,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 1.6101694915254239,
       "actual_week1_return_pct": 0.8752542372881356
@@ -1856,7 +2181,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.09654711297756313,
         "recent_ipo_return_volatility": 0.6717101523171505,
-        "recent_ipo_count_30d": 7
+        "recent_ipo_count_30d": 7,
+        "gross_margin": 0.165,
+        "float_pressure": 0.01778258,
+        "scarcity_adjusted_float": 0.00206734,
+        "quality_x_demand": 1.41927743,
+        "sponsors": "Shenwan Hongyuan Capital (H.K.) Limited"
       },
       "actual_exit_return_pct": 1.9213986849970115,
       "actual_week1_return_pct": 1.7988643156007176
@@ -1877,8 +2207,8 @@
         "board_lot_size": 500,
         "days_locked": 9,
         "offer_size_hkd": 1562137200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 6008200000.0,
+        "offer_to_market_cap_pct": 0.26000087,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4907.3,
         "one_lot_success_rate": 0.01,
@@ -1889,7 +2219,11 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.1652387756475725,
         "recent_ipo_return_volatility": 0.7748234961259924,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.04903379,
+        "float_pressure": 0.02600067,
+        "scarcity_adjusted_float": 0.00305938,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 1.2672413793103448,
       "actual_week1_return_pct": 2.9224137931034484
@@ -1910,8 +2244,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 1517172000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5886000000.0,
+        "offer_to_market_cap_pct": 0.25775943,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5656.2,
         "one_lot_success_rate": 0.03,
@@ -1922,7 +2256,12 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.1652387756475725,
         "recent_ipo_return_volatility": 0.7748234961259924,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "gross_margin": 0.395,
+        "float_pressure": 0.05155189,
+        "scarcity_adjusted_float": 0.00596618,
+        "quality_x_demand": 3.41307032,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ CCB International Capital Limited"
       },
       "actual_exit_return_pct": 0.2604602510460252,
       "actual_week1_return_pct": 0.2667364016736402
@@ -1955,7 +2294,12 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.32152142249035076,
         "recent_ipo_return_volatility": 0.7850398508796865,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.84,
+        "float_pressure": 0.0323122,
+        "scarcity_adjusted_float": 0.00400899,
+        "quality_x_demand": 6.77034954,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited/ CMB International Capital Limited"
       },
       "actual_exit_return_pct": 0.20601851851851838,
       "actual_week1_return_pct": 0.26736111111111094
@@ -1976,8 +2320,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 4797535320.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 13000000000.0,
+        "offer_to_market_cap_pct": 0.36904118,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1952.0,
         "one_lot_success_rate": 0.001,
@@ -1988,7 +2332,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.6022321702493526,
         "recent_ipo_return_volatility": 0.8026183363428193,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.21089162,
+        "gross_margin": 0.718,
+        "float_pressure": 0.03690412,
+        "scarcity_adjusted_float": 0.00487047,
+        "quality_x_demand": 5.44037355,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ J.P. Morgan Securities (Far East) Limited"
       },
       "actual_exit_return_pct": 0.2385620915032678,
       "actual_week1_return_pct": 0.1424836601307189
@@ -2021,7 +2371,10 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.6022321702493526,
         "recent_ipo_return_volatility": 0.8026183363428193,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "float_pressure": 0.03117793,
+        "scarcity_adjusted_float": 0.00493968,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.11720930232558135,
       "actual_week1_return_pct": -0.11348837209302332
@@ -2054,7 +2407,10 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.18456809108698857,
         "recent_ipo_return_volatility": 0.7754763845756931,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "gross_margin": 0.55,
+        "quality_x_demand": 4.91255706,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ CMBC International Capital Limited/ Guotai Junan Capital Limited/ SPDB International Capital Limited/ BOCOM International (Asia) Limited"
       },
       "actual_exit_return_pct": 1.5056264066016505,
       "actual_week1_return_pct": 2.9009752438109526
@@ -2087,7 +2443,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.18456809108698857,
         "recent_ipo_return_volatility": 0.7754763845756931,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.19217202,
+        "gross_margin": 0.271,
+        "float_pressure": 0.01605091,
+        "scarcity_adjusted_float": 0.00404468,
+        "quality_x_demand": 1.0754373,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.028169014084507005,
       "actual_week1_return_pct": 0.05446009389671369
@@ -2108,8 +2470,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 10616061120.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 41780300000.0,
+        "offer_to_market_cap_pct": 0.25409251,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 337.7,
         "one_lot_success_rate": 0.05,
@@ -2120,7 +2482,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.18456809108698857,
         "recent_ipo_return_volatility": 0.7754763845756931,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.21257602,
+        "gross_margin": 0.219,
+        "float_pressure": 0.02540925,
+        "scarcity_adjusted_float": 0.00436202,
+        "quality_x_demand": 1.27570013,
+        "sponsors": "Guotai Junan Capital Limited"
       },
       "actual_exit_return_pct": 0.3385598141695705,
       "actual_week1_return_pct": 0.11207897793263655
@@ -2153,7 +2521,12 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": 0.18456809108698857,
         "recent_ipo_return_volatility": 0.7754763845756931,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "gross_margin": 0.55269687,
+        "float_pressure": 0.02227723,
+        "scarcity_adjusted_float": 0.0028222,
+        "quality_x_demand": 4.36275258,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited/ ABCI Capital Limited/ TFI Capital Limited"
       },
       "actual_exit_return_pct": 0.867,
       "actual_week1_return_pct": 0.5800000000000001
@@ -2174,8 +2547,8 @@
         "board_lot_size": 40,
         "days_locked": 11,
         "offer_size_hkd": 2341107600.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 20357300000.0,
+        "offer_to_market_cap_pct": 0.11500089,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4451.9,
         "one_lot_success_rate": 0.01,
@@ -2186,7 +2559,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.35170224200740596,
         "recent_ipo_return_volatility": 0.7601659123600372,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.64072237,
+        "gross_margin": 0.559,
+        "float_pressure": 0.01150009,
+        "scarcity_adjusted_float": 0.00136884,
+        "quality_x_demand": 4.69633276,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 1.0609929078014186,
       "actual_week1_return_pct": 0.4751773049645389
@@ -2207,8 +2586,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 28566797000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 302853780000.0,
+        "offer_to_market_cap_pct": 0.09432538,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 131.7,
         "one_lot_success_rate": 0.1,
@@ -2219,7 +2598,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.35170224200740596,
         "recent_ipo_return_volatility": 0.7601659123600372,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.22477564,
+        "gross_margin": 0.265,
+        "float_pressure": 0.00943254,
+        "scarcity_adjusted_float": 0.0019297,
+        "quality_x_demand": 1.2953441,
+        "sponsors": "China International Capital Corporation/ China Galaxy International Securities (Hong Kong) Co., Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.16349809885931554
@@ -2240,8 +2625,8 @@
         "board_lot_size": 500,
         "days_locked": 9,
         "offer_size_hkd": 6824400000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 50131000000.0,
+        "offer_to_market_cap_pct": 0.13613134,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 146.7,
         "one_lot_success_rate": 0.16,
@@ -2252,7 +2637,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.35170224200740596,
         "recent_ipo_return_volatility": 0.7601659123600372,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.12191401,
+        "gross_margin": 0.178,
+        "float_pressure": 0.01361313,
+        "scarcity_adjusted_float": 0.00272525,
+        "quality_x_demand": 0.88914261,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ UBS Securities Hong Kong Limited"
       },
       "actual_exit_return_pct": -0.08000000000000007,
       "actual_week1_return_pct": -0.20727272727272716
@@ -2273,8 +2664,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 4783150000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 35931600000.0,
+        "offer_to_market_cap_pct": 0.1331182,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 72.4,
         "one_lot_success_rate": 0.066,
@@ -2285,7 +2676,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.35170224200740596,
         "recent_ipo_return_volatility": 0.7601659123600372,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.306,
+        "float_pressure": 0.02662364,
+        "scarcity_adjusted_float": 0.00619742,
+        "quality_x_demand": 1.31455272,
+        "sponsors": "China International Capital Corporation/ Morgan Stanley Asia Limited"
       },
       "actual_exit_return_pct": -0.0996309963099632,
       "actual_week1_return_pct": -0.21771217712177127
@@ -2306,8 +2702,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 13413222000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 76904700000.0,
+        "offer_to_market_cap_pct": 0.17441355,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 14.9,
         "one_lot_success_rate": 0.55,
@@ -2318,7 +2714,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.35170224200740596,
         "recent_ipo_return_volatility": 0.7601659123600372,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.06950679,
+        "gross_margin": 0.163,
+        "float_pressure": 0.01517398,
+        "scarcity_adjusted_float": 0.00548526,
+        "quality_x_demand": 0.45091001,
+        "sponsors": "Goldman Sachs (Asia) L.L.C./ Merrill Lynch (Asia Pacific) Limited/ Deutsche Securities Asia Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.09280575539568348,
       "actual_week1_return_pct": -0.19136690647482013
@@ -2351,7 +2753,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.35170224200740596,
         "recent_ipo_return_volatility": 0.7601659123600372,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.76169162,
+        "float_pressure": 0.02123829,
+        "scarcity_adjusted_float": 0.00243043,
+        "quality_x_demand": 6.65602624,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.457296973329338,
       "actual_week1_return_pct": 0.5837578663470184
@@ -2384,7 +2791,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.23018872139225022,
         "recent_ipo_return_volatility": 0.7239100511860532,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.19720013,
+        "gross_margin": 0.336,
+        "float_pressure": 0.03508437,
+        "scarcity_adjusted_float": 0.00467593,
+        "quality_x_demand": 2.52106827,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ CITIC Securities (Hong Kong) Limited/ GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.2595419847328244,
       "actual_week1_return_pct": 0.1778625954198474
@@ -2417,7 +2830,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": -0.47169176040679156,
         "recent_ipo_return_volatility": 0.7698447356725444,
-        "recent_ipo_count_30d": 17
+        "recent_ipo_count_30d": 17,
+        "cornerstone_pct": 0.23400923,
+        "gross_margin": 0.119,
+        "float_pressure": 0.01893994,
+        "scarcity_adjusted_float": 0.00569002,
+        "quality_x_demand": 0.39610658,
+        "sponsors": "Morgan Stanley Asia Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.0011764705882352233,
       "actual_week1_return_pct": -0.16000000000000003
@@ -2450,7 +2869,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": -0.39853082168555337,
         "recent_ipo_return_volatility": 0.77605785632003,
-        "recent_ipo_count_30d": 16
+        "recent_ipo_count_30d": 16,
+        "cornerstone_pct": 0.20668592,
+        "gross_margin": 0.199,
+        "float_pressure": 0.05755237,
+        "scarcity_adjusted_float": 0.00943017,
+        "quality_x_demand": 1.21449818,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.3275705186533211,
       "actual_week1_return_pct": 0.36487716105550505
@@ -2483,7 +2908,12 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.2536532382197344,
         "recent_ipo_return_volatility": 0.6557469371135972,
-        "recent_ipo_count_30d": 15
+        "recent_ipo_count_30d": 15,
+        "gross_margin": 0.967,
+        "float_pressure": 0.00617768,
+        "scarcity_adjusted_float": 0.00067554,
+        "quality_x_demand": 8.8430926,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.8877551020408161,
       "actual_week1_return_pct": 1.9081632653061225
@@ -2504,8 +2934,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1062848976.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 2206900000.0,
+        "offer_to_market_cap_pct": 0.48160269,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5425.3,
         "one_lot_success_rate": 0.01,
@@ -2516,7 +2946,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.2536532382197344,
         "recent_ipo_return_volatility": 0.6557469371135972,
-        "recent_ipo_count_30d": 14
+        "recent_ipo_count_30d": 14,
+        "cornerstone_pct": 0.20531609,
+        "gross_margin": 0.355,
+        "float_pressure": 0.04816027,
+        "scarcity_adjusted_float": 0.00560067,
+        "quality_x_demand": 3.05264954,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": -0.22969187675070024,
       "actual_week1_return_pct": -0.19047619047619035
@@ -2549,7 +2985,12 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.15780382543637494,
         "recent_ipo_return_volatility": 0.6576716871110226,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "gross_margin": 0.36581623,
+        "float_pressure": 0.02389505,
+        "scarcity_adjusted_float": 0.00268515,
+        "quality_x_demand": 3.25538139,
+        "sponsors": "China Securities (International) Corporate Finance Company Limited/ Shenwan Hongyuan Capital (H.K.) Limited"
       },
       "actual_exit_return_pct": 0.36250000000000004,
       "actual_week1_return_pct": 0.7
@@ -2570,8 +3011,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 354780000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 709500000.0,
+        "offer_to_market_cap_pct": 0.50004228,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 8284.3,
         "one_lot_success_rate": 0.0,
@@ -2582,7 +3023,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.15780382543637494,
         "recent_ipo_return_volatility": 0.6576716871110226,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.21478099,
+        "gross_margin": 0.35533227,
+        "float_pressure": 0.05000423,
+        "scarcity_adjusted_float": 0.00554233,
+        "quality_x_demand": 3.20589236,
+        "sponsors": "Guoyuan Capital (Hong Kong) Limited / CMBC International Capital Limited"
       },
       "actual_exit_return_pct": 0.021917808219177992,
       "actual_week1_return_pct": -0.05479452054794509
@@ -2615,7 +3062,11 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.15780382543637494,
         "recent_ipo_return_volatility": 0.6576716871110226,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.12473629,
+        "float_pressure": 0.03043046,
+        "scarcity_adjusted_float": 0.00502614,
+        "sponsors": "CMB International Capital Limited"
       },
       "actual_exit_return_pct": -0.27840909090909094,
       "actual_week1_return_pct": -0.2897727272727273
@@ -2636,8 +3087,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 3488178000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 22810000000.0,
+        "offer_to_market_cap_pct": 0.15292319,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 59.6,
         "one_lot_success_rate": 0.1,
@@ -2648,7 +3099,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": -0.15780382543637494,
         "recent_ipo_return_volatility": 0.6576716871110226,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.04629924,
+        "gross_margin": 0.225,
+        "float_pressure": 0.01529232,
+        "scarcity_adjusted_float": 0.00372593,
+        "quality_x_demand": 0.92346635,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.3017241379310345,
       "actual_week1_return_pct": -0.2110344827586207
@@ -2669,8 +3126,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 4662040000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 2211900000.0,
+        "offer_to_market_cap_pct": 2.10770831,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 24.3,
         "one_lot_success_rate": 0.043,
@@ -2681,7 +3138,13 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.07442906552515538,
         "recent_ipo_return_volatility": 0.6169123258556752,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.23361018,
+        "gross_margin": 0.329,
+        "float_pressure": 0.21077083,
+        "scarcity_adjusted_float": 0.06523788,
+        "quality_x_demand": 1.06293465,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / CITIC Securities (Hong Kong) Limited / CCB International Capital Limited"
       },
       "actual_exit_return_pct": -0.0431034482758621,
       "actual_week1_return_pct": -0.0431034482758621
@@ -2714,7 +3177,12 @@
         "recent_ipo_break_rate": 0.25,
         "recent_ipo_momentum": 0.07442906552515538,
         "recent_ipo_return_volatility": 0.6169123258556752,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.469,
+        "float_pressure": 0.01952287,
+        "scarcity_adjusted_float": 0.00230245,
+        "quality_x_demand": 3.97672556,
+        "sponsors": "ABCI Capital Limited"
       },
       "actual_exit_return_pct": 0.8725925925925926,
       "actual_week1_return_pct": 1.3288888888888888
@@ -2735,8 +3203,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2000221292.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8599000000.0,
+        "offer_to_market_cap_pct": 0.23261092,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3525.3,
         "one_lot_success_rate": 0.07,
@@ -2747,7 +3215,13 @@
         "recent_ipo_break_rate": 0.3,
         "recent_ipo_momentum": -0.1554141764034668,
         "recent_ipo_return_volatility": 0.5451129836481837,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.02499723,
+        "gross_margin": 0.99368897,
+        "float_pressure": 0.02326109,
+        "scarcity_adjusted_float": 0.00284783,
+        "quality_x_demand": 8.11645592,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / Haitong International Capital Limited"
       },
       "actual_exit_return_pct": 1.388172858225929,
       "actual_week1_return_pct": 1.539802880970432
@@ -2780,7 +3254,13 @@
         "recent_ipo_break_rate": 0.3,
         "recent_ipo_momentum": -0.1554141764034668,
         "recent_ipo_return_volatility": 0.5451129836481837,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.00824037,
+        "gross_margin": 0.186,
+        "float_pressure": 0.01598863,
+        "scarcity_adjusted_float": 0.00389715,
+        "quality_x_demand": 0.76309167,
+        "sponsors": "Merrill Lynch (Asia Pacific) Limited / UBS Securities Hong Kong Limited / Haitong International Capital Limited / Goldman Sachs (Asia) L.L.C."
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.013475177304964503
@@ -2801,8 +3281,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 1799770080.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 10187000000.0,
+        "offer_to_market_cap_pct": 0.17667322,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1889.7,
         "one_lot_success_rate": 0.1,
@@ -2813,7 +3293,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.38089560444544623,
         "recent_ipo_return_volatility": 0.5471728566394218,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.04125527,
+        "gross_margin": 0.125,
+        "float_pressure": 0.01766732,
+        "scarcity_adjusted_float": 0.00234169,
+        "quality_x_demand": 0.9430878,
+        "sponsors": "China Everbright Capital Limited"
       },
       "actual_exit_return_pct": 1.17910447761194,
       "actual_week1_return_pct": 1.1094527363184077
@@ -2846,7 +3332,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.21361300223399318,
         "recent_ipo_return_volatility": 0.48916495754920025,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.18103264,
+        "gross_margin": 0.65,
+        "float_pressure": 0.01808261,
+        "scarcity_adjusted_float": 0.00302608,
+        "quality_x_demand": 3.88413298,
+        "sponsors": "J.P. Morgan Securities (Far East) Limited / Guotai Junan Capital Limited"
       },
       "actual_exit_return_pct": -0.0014970059880239361,
       "actual_week1_return_pct": -0.17664670658682635
@@ -2879,7 +3371,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.008362184439714093,
         "recent_ipo_return_volatility": 0.5427151486198319,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.20392597,
+        "gross_margin": 0.334,
+        "float_pressure": 0.05238472,
+        "scarcity_adjusted_float": 0.00611568,
+        "quality_x_demand": 2.86092391,
+        "sponsors": "Sinolink Securities (Hong Kong) Company Limited / Maxa Capital Limited"
       },
       "actual_exit_return_pct": 0.9068736141906875,
       "actual_week1_return_pct": 1.113082039911308
@@ -2900,8 +3398,8 @@
         "board_lot_size": 10,
         "days_locked": 8,
         "offer_size_hkd": 2844597480.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 11516590000.0,
+        "offer_to_market_cap_pct": 0.24699998,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 21.6,
         "one_lot_success_rate": 0.5,
@@ -2912,7 +3410,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": -0.008362184439714093,
         "recent_ipo_return_volatility": 0.5427151486198319,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.19197795,
+        "gross_margin": 0.171,
+        "float_pressure": 0.0247,
+        "scarcity_adjusted_float": 0.00792187,
+        "quality_x_demand": 0.53316943,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ China Securities (International) Corporate Finance Company Limited/ Ping An of China Capital (Hong Kong) Company Limited"
       },
       "actual_exit_return_pct": -0.1368821292775665,
       "actual_week1_return_pct": -0.11026615969581754
@@ -2945,7 +3449,10 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "float_pressure": 0.02570769,
+        "scarcity_adjusted_float": 0.00385159,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited / CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.293193717277487,
       "actual_week1_return_pct": -0.5311518324607329
@@ -2978,7 +3485,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.2481543,
+        "gross_margin": 0.159,
+        "float_pressure": 0.03821557,
+        "scarcity_adjusted_float": 0.02076313,
+        "quality_x_demand": 0.29264739,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Citigroup Global Markets Asia Limited"
       },
       "actual_exit_return_pct": -0.4946466809421842,
       "actual_week1_return_pct": -0.5513918629550321
@@ -3011,7 +3524,10 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "float_pressure": 0.03858361,
+        "scarcity_adjusted_float": 0.06011277,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.2416666666666667,
       "actual_week1_return_pct": -0.1791666666666667
@@ -3044,7 +3560,12 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "gross_margin": 0.425,
+        "float_pressure": 0.04769174,
+        "scarcity_adjusted_float": 0.00586557,
+        "quality_x_demand": 3.45558794,
+        "sponsors": "China Industrial Securities International Capital Limited / Halcyon Capital Limited"
       },
       "actual_exit_return_pct": -0.35277777777777775,
       "actual_week1_return_pct": -0.4444444444444444
@@ -3077,7 +3598,12 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "gross_margin": 0.392,
+        "float_pressure": 0.01721182,
+        "scarcity_adjusted_float": 0.0032846,
+        "quality_x_demand": 2.05414211,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 3.6375,
       "actual_week1_return_pct": 3.675
@@ -3098,8 +3624,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 1203854400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4680600000.0,
+        "offer_to_market_cap_pct": 0.25720087,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1420.5,
         "one_lot_success_rate": 0.06,
@@ -3110,7 +3636,13 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.09137318,
+        "gross_margin": 0.325,
+        "float_pressure": 0.02572009,
+        "scarcity_adjusted_float": 0.00354297,
+        "quality_x_demand": 2.35932708,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / China Merchants Securities (HK) Co., Limited"
       },
       "actual_exit_return_pct": 1.5881834215167552,
       "actual_week1_return_pct": 2.0224867724867726
@@ -3143,7 +3675,11 @@
         "recent_ipo_break_rate": 0.4,
         "recent_ipo_momentum": 0.06424762445058263,
         "recent_ipo_return_volatility": 0.5476250332033137,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.03319278,
+        "float_pressure": 0.02870365,
+        "scarcity_adjusted_float": 0.00357421,
+        "sponsors": "ICBC International Capital Limited"
       },
       "actual_exit_return_pct": -0.4625,
       "actual_week1_return_pct": -0.500625
@@ -3164,8 +3700,8 @@
         "board_lot_size": 50,
         "days_locked": 12,
         "offer_size_hkd": 2498190156.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8250900000.0,
+        "offer_to_market_cap_pct": 0.3027779,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1234.8,
         "one_lot_success_rate": 0.02,
@@ -3176,7 +3712,13 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.40625390782562026,
         "recent_ipo_return_volatility": 0.5459514662092495,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.19316384,
+        "gross_margin": 0.824,
+        "float_pressure": 0.03027779,
+        "scarcity_adjusted_float": 0.00425281,
+        "quality_x_demand": 5.86644642,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.09296643950109296,
       "actual_week1_return_pct": 0.11546868972611546
@@ -3209,7 +3751,13 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.40625390782562026,
         "recent_ipo_return_volatility": 0.5459514662092495,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.14742929,
+        "gross_margin": 0.102,
+        "float_pressure": 0.0356449,
+        "scarcity_adjusted_float": 0.00714949,
+        "quality_x_demand": 0.50853725,
+        "sponsors": "Shenwan Hongyuan Capital (H.K.) Limited"
       },
       "actual_exit_return_pct": 0.07605633802816891,
       "actual_week1_return_pct": 0.14647887323943665
@@ -3242,7 +3790,13 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.40625390782562026,
         "recent_ipo_return_volatility": 0.5459514662092495,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.14128853,
+        "gross_margin": 0.66659253,
+        "float_pressure": 0.01310868,
+        "scarcity_adjusted_float": 0.0066404,
+        "quality_x_demand": 1.31590767,
+        "sponsors": "Guotai Junan Capital Limited"
       },
       "actual_exit_return_pct": 0.01041666666666674,
       "actual_week1_return_pct": 0.0024999999999999467
@@ -3263,8 +3817,8 @@
         "board_lot_size": 500,
         "days_locked": 12,
         "offer_size_hkd": 5237801400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 13406000000.0,
+        "offer_to_market_cap_pct": 0.39070576,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1426.4,
         "one_lot_success_rate": 0.01,
@@ -3275,7 +3829,13 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.40625390782562026,
         "recent_ipo_return_volatility": 0.5459514662092495,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.17084267,
+        "gross_margin": 0.83839598,
+        "float_pressure": 0.03907243,
+        "scarcity_adjusted_float": 0.0053792,
+        "quality_x_demand": 6.08978133,
+        "sponsors": "Morgan Stanley Asia Limited / China International Capital Corporation Hong Kong Securities Limited / GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.24656964656964653,
       "actual_week1_return_pct": 0.5858627858627858
@@ -3308,7 +3868,13 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.40625390782562026,
         "recent_ipo_return_volatility": 0.5459514662092495,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.18703773,
+        "gross_margin": 0.542,
+        "float_pressure": 0.02306663,
+        "scarcity_adjusted_float": 0.00416418,
+        "quality_x_demand": 3.00230105,
+        "sponsors": "Guotai Junan Capital Limited / Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.0006775067750677266,
       "actual_week1_return_pct": 0.4092140921409215
@@ -3329,8 +3895,8 @@
         "board_lot_size": 200,
         "days_locked": 12,
         "offer_size_hkd": 1462487200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 12393900000.0,
+        "offer_to_market_cap_pct": 0.11800056,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 255.0,
         "one_lot_success_rate": 0.1,
@@ -3341,7 +3907,12 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.40625390782562026,
         "recent_ipo_return_volatility": 0.5459514662092495,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "gross_margin": 0.411,
+        "float_pressure": 0.02360011,
+        "scarcity_adjusted_float": 0.00425597,
+        "quality_x_demand": 2.27906793,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.2990163934426229,
       "actual_week1_return_pct": 0.42885245901639335
@@ -3374,7 +3945,13 @@
         "recent_ipo_break_rate": 0.45,
         "recent_ipo_momentum": 0.0655995403988841,
         "recent_ipo_return_volatility": 0.5604231394511799,
-        "recent_ipo_count_30d": 15
+        "recent_ipo_count_30d": 15,
+        "cornerstone_pct": 0.22578675,
+        "gross_margin": 0.312,
+        "float_pressure": 0.02877185,
+        "scarcity_adjusted_float": 0.00370718,
+        "quality_x_demand": 2.42146514,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Ping An of China Capital (Hong Kong) Company Limited / BOCI Asia Limited"
       },
       "actual_exit_return_pct": 0.7581632653061223,
       "actual_week1_return_pct": 0.7153061224489794
@@ -3395,8 +3972,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 10000729760.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 51155000000.0,
+        "offer_to_market_cap_pct": 0.19549858,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1158.5,
         "one_lot_success_rate": 0.05,
@@ -3407,7 +3984,13 @@
         "recent_ipo_break_rate": 0.55,
         "recent_ipo_momentum": 0.4777101833864276,
         "recent_ipo_return_volatility": 0.9803268860326513,
-        "recent_ipo_count_30d": 19
+        "recent_ipo_count_30d": 19,
+        "cornerstone_pct": 0.29839822,
+        "gross_margin": 0.5,
+        "float_pressure": 0.01954986,
+        "scarcity_adjusted_float": 0.00277077,
+        "quality_x_demand": 3.52787208,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 0.13166953528399317,
       "actual_week1_return_pct": 0.8588640275387263
@@ -3428,8 +4011,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 2757025640.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 16765000000.0,
+        "offer_to_market_cap_pct": 0.16445128,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1090.9,
         "one_lot_success_rate": 0.005,
@@ -3440,7 +4023,13 @@
         "recent_ipo_break_rate": 0.55,
         "recent_ipo_momentum": 0.4777101833864276,
         "recent_ipo_return_volatility": 0.9803268860326513,
-        "recent_ipo_count_30d": 19
+        "recent_ipo_count_30d": 19,
+        "cornerstone_pct": 0.21164112,
+        "gross_margin": 0.62825087,
+        "float_pressure": 0.01644513,
+        "scarcity_adjusted_float": 0.00235076,
+        "quality_x_demand": 4.39503864,
+        "sponsors": "Morgan Stanley Asia Limited / GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.3089731729879741,
       "actual_week1_return_pct": 0.6154024051803884
@@ -3461,8 +4050,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 7354876560.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 36774340000.0,
+        "offer_to_market_cap_pct": 0.20000023,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 413.2,
         "one_lot_success_rate": 0.07,
@@ -3473,7 +4062,12 @@
         "recent_ipo_break_rate": 0.55,
         "recent_ipo_momentum": 0.4777101833864276,
         "recent_ipo_return_volatility": 0.9803268860326513,
-        "recent_ipo_count_30d": 19
+        "recent_ipo_count_30d": 19,
+        "gross_margin": 0.501,
+        "float_pressure": 0.02000018,
+        "scarcity_adjusted_float": 0.00331879,
+        "quality_x_demand": 3.01920082,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.08437067773167373,
       "actual_week1_return_pct": 0.18257261410788383
@@ -3506,7 +4100,11 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.2892009885631386,
         "recent_ipo_return_volatility": 0.9515469099174053,
-        "recent_ipo_count_30d": 25
+        "recent_ipo_count_30d": 25,
+        "cornerstone_pct": 0.24574727,
+        "float_pressure": 0.02235998,
+        "scarcity_adjusted_float": 0.00297499,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited/ UBS Securities Hong Kong Limited"
       },
       "actual_exit_return_pct": 1.0909090909090908,
       "actual_week1_return_pct": 1.16969696969697
@@ -3527,8 +4125,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 2536824000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4412000000.0,
+        "offer_to_market_cap_pct": 0.57498277,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 142.5,
         "one_lot_success_rate": 0.07,
@@ -3539,7 +4137,13 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.2892009885631386,
         "recent_ipo_return_volatility": 0.9515469099174053,
-        "recent_ipo_count_30d": 25
+        "recent_ipo_count_30d": 25,
+        "cornerstone_pct": 0.18481377,
+        "gross_margin": 0.231,
+        "float_pressure": 0.05749828,
+        "scarcity_adjusted_float": 0.01157761,
+        "quality_x_demand": 1.14722339,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.26,
       "actual_week1_return_pct": 0.33266666666666667
@@ -3560,8 +4164,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 4214627692.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 9373200000.0,
+        "offer_to_market_cap_pct": 0.44964662,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 100.1,
         "one_lot_success_rate": 0.017,
@@ -3572,7 +4176,13 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.2892009885631386,
         "recent_ipo_return_volatility": 0.9515469099174053,
-        "recent_ipo_count_30d": 25
+        "recent_ipo_count_30d": 25,
+        "cornerstone_pct": 0.35590332,
+        "gross_margin": 0.2,
+        "float_pressure": 0.03911926,
+        "scarcity_adjusted_float": 0.00847451,
+        "quality_x_demand": 0.92322203,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Citigroup Global Markets Asia Limited"
       },
       "actual_exit_return_pct": 0.4162497843712265,
       "actual_week1_return_pct": 0.3118854579955148
@@ -3593,8 +4203,8 @@
         "board_lot_size": 100,
         "days_locked": 12,
         "offer_size_hkd": 10635334560.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 170300000000.0,
+        "offer_to_market_cap_pct": 0.06245058,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 8.3,
         "one_lot_success_rate": 1.0,
@@ -3605,7 +4215,13 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.2892009885631386,
         "recent_ipo_return_volatility": 0.9515469099174053,
-        "recent_ipo_count_30d": 25
+        "recent_ipo_count_30d": 25,
+        "cornerstone_pct": 0.20437533,
+        "gross_margin": 0.296,
+        "float_pressure": 0.00624506,
+        "scarcity_adjusted_float": 0.00280046,
+        "quality_x_demand": 0.66008426,
+        "sponsors": "UBS Securities Hong Kong Limited / China International Capital Corporation Hong Kong Securities Limited / Ping An of China Capital (Hong Kong) Company Limited / GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.1622137404580153,
       "actual_week1_return_pct": 0.08015267175572527
@@ -3626,8 +4242,8 @@
         "board_lot_size": 500,
         "days_locked": 13,
         "offer_size_hkd": 570408760.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 1204700000.0,
+        "offer_to_market_cap_pct": 0.47348615,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2308.3,
         "one_lot_success_rate": 0.01,
@@ -3638,7 +4254,13 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.2892009885631386,
         "recent_ipo_return_volatility": 0.9515469099174053,
-        "recent_ipo_count_30d": 25
+        "recent_ipo_count_30d": 25,
+        "cornerstone_pct": 0.03867402,
+        "gross_margin": 0.533,
+        "float_pressure": 0.04734861,
+        "scarcity_adjusted_float": 0.00611368,
+        "quality_x_demand": 4.12792495,
+        "sponsors": "CCB International Capital Limited / ABCI Capital Limited"
       },
       "actual_exit_return_pct": 0.0032626427406199365,
       "actual_week1_return_pct": -0.1394779771615008
@@ -3671,7 +4293,13 @@
         "recent_ipo_break_rate": 0.35,
         "recent_ipo_momentum": -0.2892009885631386,
         "recent_ipo_return_volatility": 0.9515469099174053,
-        "recent_ipo_count_30d": 25
+        "recent_ipo_count_30d": 25,
+        "cornerstone_pct": 0.21644134,
+        "gross_margin": 0.369,
+        "float_pressure": 0.0104536,
+        "scarcity_adjusted_float": 0.00166045,
+        "quality_x_demand": 2.32308929,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.37530864197530867,
       "actual_week1_return_pct": 0.7901234567901234
@@ -3692,8 +4320,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 3240064200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 25813800000.0,
+        "offer_to_market_cap_pct": 0.12551675,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1148.8,
         "one_lot_success_rate": 0.002,
@@ -3704,7 +4332,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.1929544974152794,
         "recent_ipo_return_volatility": 0.858529753293514,
-        "recent_ipo_count_30d": 27
+        "recent_ipo_count_30d": 27,
+        "cornerstone_pct": 0.13586151,
+        "gross_margin": 0.083,
+        "float_pressure": 0.01255167,
+        "scarcity_adjusted_float": 0.00178105,
+        "quality_x_demand": 0.58492949,
+        "sponsors": "Citigroup Global Markets Asia Limited / Haitong International Capital Limited / Guotai Junan Capital Limited"
       },
       "actual_exit_return_pct": 0.03548387096774208,
       "actual_week1_return_pct": 0.0
@@ -3737,7 +4371,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.1929544974152794,
         "recent_ipo_return_volatility": 0.858529753293514,
-        "recent_ipo_count_30d": 23
+        "recent_ipo_count_30d": 23,
+        "cornerstone_pct": 0.18006487,
+        "gross_margin": 0.097,
+        "float_pressure": 0.01512637,
+        "scarcity_adjusted_float": 0.00200367,
+        "quality_x_demand": 0.73228656,
+        "sponsors": "Goldman Sachs (Asia) L.L.C / Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.6906170752324599,
       "actual_week1_return_pct": 0.7227387996618768
@@ -3758,8 +4398,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 22198827200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 166393000000.0,
+        "offer_to_market_cap_pct": 0.13341203,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 56.5,
         "one_lot_success_rate": 0.15,
@@ -3770,7 +4410,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.25727080565900695,
         "recent_ipo_return_volatility": 0.844745272130085,
-        "recent_ipo_count_30d": 17
+        "recent_ipo_count_30d": 17,
+        "cornerstone_pct": 0.22479296,
+        "gross_margin": 0.444,
+        "float_pressure": 0.0133412,
+        "scarcity_adjusted_float": 0.00329267,
+        "quality_x_demand": 1.79899252,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited / Morgan Stanley Asia Limited / UBS Securities Hong Kong Limited"
       },
       "actual_exit_return_pct": 0.015322580645161343,
       "actual_week1_return_pct": 0.040322580645161255
@@ -3803,7 +4449,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.25727080565900695,
         "recent_ipo_return_volatility": 0.844745272130085,
-        "recent_ipo_count_30d": 17
+        "recent_ipo_count_30d": 17,
+        "cornerstone_pct": 0.14801852,
+        "gross_margin": 0.10381994,
+        "float_pressure": 0.01887287,
+        "scarcity_adjusted_float": 0.00244482,
+        "quality_x_demand": 0.8014411,
+        "sponsors": "China Merchants Securities (HK) Co., Limited"
       },
       "actual_exit_return_pct": 0.11555555555555541,
       "actual_week1_return_pct": 0.23444444444444446
@@ -3836,7 +4488,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 18
+        "recent_ipo_count_30d": 18,
+        "cornerstone_pct": 0.153221,
+        "gross_margin": 0.24,
+        "float_pressure": 0.01475823,
+        "scarcity_adjusted_float": 0.00186522,
+        "quality_x_demand": 1.89895518,
+        "sponsors": "Haitong International Capital Limited / SPDB International Capital Limited"
       },
       "actual_exit_return_pct": 0.13355592654424053,
       "actual_week1_return_pct": -0.023372287145242088
@@ -3857,8 +4515,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 24197401800.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 296686000000.0,
+        "offer_to_market_cap_pct": 0.08155896,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4.9,
         "one_lot_success_rate": 1.0,
@@ -3869,7 +4527,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 18
+        "recent_ipo_count_30d": 18,
+        "cornerstone_pct": 0.22076337,
+        "gross_margin": 0.187,
+        "float_pressure": 0.00815591,
+        "scarcity_adjusted_float": 0.004595,
+        "quality_x_demand": 0.33191609,
+        "sponsors": "Morgan Stanley Asia Limited / CITIC Securities (Hong Kong) Limited / Goldman Sachs (Asia) L.L.C."
       },
       "actual_exit_return_pct": 0.03897435897435897,
       "actual_week1_return_pct": 0.00512820512820511
@@ -3890,8 +4554,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 11116536200.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 72755310000.0,
+        "offer_to_market_cap_pct": 0.15279347,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 445.4,
         "one_lot_success_rate": 0.1,
@@ -3902,7 +4566,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 18
+        "recent_ipo_count_30d": 18,
+        "cornerstone_pct": 0.21733388,
+        "gross_margin": 0.311,
+        "float_pressure": 0.01527935,
+        "scarcity_adjusted_float": 0.00250431,
+        "quality_x_demand": 1.89747799,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 0.14822546972860118,
       "actual_week1_return_pct": 0.24008350730688943
@@ -3923,8 +4593,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 16198858830.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 180367600000.0,
+        "offer_to_market_cap_pct": 0.08981025,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 706.3,
         "one_lot_success_rate": 0.05,
@@ -3935,7 +4605,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.2166202,
+        "gross_margin": 0.615,
+        "float_pressure": 0.00898102,
+        "scarcity_adjusted_float": 0.00136876,
+        "quality_x_demand": 4.03529477,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Morgan Stanley Asia Limited / UBS Securities Hong Kong Limited"
       },
       "actual_exit_return_pct": 0.6371971185330714,
       "actual_week1_return_pct": 0.7307512395921041
@@ -3956,8 +4632,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 5983549320.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 16574800000.0,
+        "offer_to_market_cap_pct": 0.36100281,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 103.8,
         "one_lot_success_rate": 0.18,
@@ -3968,7 +4644,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.24109937,
+        "gross_margin": 0.212,
+        "float_pressure": 0.03610028,
+        "scarcity_adjusted_float": 0.00776007,
+        "quality_x_demand": 0.9862354,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Guotai Junan Capital Limited / BOCOM International (Asia) Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0021276595744681437
@@ -4001,7 +4683,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.18812701,
+        "gross_margin": 0.277,
+        "float_pressure": 0.04591512,
+        "scarcity_adjusted_float": 0.00559693,
+        "quality_x_demand": 2.27240619,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 1.0228571428571431,
       "actual_week1_return_pct": 1.4522448979591838
@@ -4022,8 +4710,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 9898149440.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 108280100000.0,
+        "offer_to_market_cap_pct": 0.09141245,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 78.5,
         "one_lot_success_rate": 0.18,
@@ -4034,7 +4722,13 @@
         "recent_ipo_break_rate": 0.05,
         "recent_ipo_momentum": -0.0550532012483832,
         "recent_ipo_return_volatility": 0.43413475275730273,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.2165819,
+        "gross_margin": 0.309,
+        "float_pressure": 0.00794891,
+        "scarcity_adjusted_float": 0.00181658,
+        "quality_x_demand": 1.35210892,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / J.P. Morgan Securities (Far East) Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.006113537117903856
@@ -4067,7 +4761,12 @@
         "recent_ipo_break_rate": 0.0,
         "recent_ipo_momentum": -0.012232586382165012,
         "recent_ipo_return_volatility": 0.2838123681239227,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "gross_margin": 0.397,
+        "float_pressure": 0.01413788,
+        "scarcity_adjusted_float": 0.00165741,
+        "quality_x_demand": 3.38646128,
+        "sponsors": "CMB International Capital Limited / BOCI Asia Limited / Shenwan Hongyuan Capital (H.K.) Limited"
       },
       "actual_exit_return_pct": 2.4220251293422024,
       "actual_week1_return_pct": 3.512195121951219
@@ -4088,8 +4787,8 @@
         "board_lot_size": 200,
         "days_locked": 8,
         "offer_size_hkd": 5624749984.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 47186200000.0,
+        "offer_to_market_cap_pct": 0.11920328,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 568.6,
         "one_lot_success_rate": 0.003,
@@ -4100,7 +4799,13 @@
         "recent_ipo_break_rate": 0.0,
         "recent_ipo_momentum": -0.012232586382165012,
         "recent_ipo_return_volatility": 0.2838123681239227,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.17225655,
+        "gross_margin": 0.309,
+        "float_pressure": 0.01192033,
+        "scarcity_adjusted_float": 0.00187872,
+        "quality_x_demand": 1.96058472,
+        "sponsors": "China Securities (International) Corporate Finance Company Limited / China Merchants Securities (HK) Co., Limited"
       },
       "actual_exit_return_pct": 0.029367844698855228,
       "actual_week1_return_pct": 0.04529616724738683
@@ -4133,7 +4838,12 @@
         "recent_ipo_break_rate": 0.0,
         "recent_ipo_momentum": 0.31077519081637384,
         "recent_ipo_return_volatility": 0.5704133111856806,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "gross_margin": 0.208,
+        "float_pressure": 0.03976818,
+        "scarcity_adjusted_float": 0.00463772,
+        "quality_x_demand": 1.7835862,
+        "sponsors": "China Securities (International) Corporate Finance Company Limited"
       },
       "actual_exit_return_pct": -0.4363636363636364,
       "actual_week1_return_pct": -0.5472727272727272
@@ -4154,8 +4864,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 3813237648.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 35698600000.0,
+        "offer_to_market_cap_pct": 0.10681757,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1535.8,
         "one_lot_success_rate": 0.04,
@@ -4166,7 +4876,13 @@
         "recent_ipo_break_rate": 0.0,
         "recent_ipo_momentum": 0.31077519081637384,
         "recent_ipo_return_volatility": 0.5704133111856806,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.17087841,
+        "gross_margin": 0.327,
+        "float_pressure": 0.01068176,
+        "scarcity_adjusted_float": 0.00145578,
+        "quality_x_demand": 2.39934864,
+        "sponsors": "China Merchants Securities (HK) Co., Limited / Deutsche Securities Asia Limited"
       },
       "actual_exit_return_pct": 0.02413019079685741,
       "actual_week1_return_pct": 0.07814253647586966
@@ -4199,7 +4915,13 @@
         "recent_ipo_break_rate": 0.0,
         "recent_ipo_momentum": 0.31077519081637384,
         "recent_ipo_return_volatility": 0.5704133111856806,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.17591175,
+        "gross_margin": 0.28150264,
+        "float_pressure": 0.0189852,
+        "scarcity_adjusted_float": 0.00636955,
+        "quality_x_demand": 0.83905201,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.16015625,
       "actual_week1_return_pct": -0.16015625
@@ -4220,8 +4942,8 @@
         "board_lot_size": 100,
         "days_locked": 11,
         "offer_size_hkd": 2323230000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 15052100000.0,
+        "offer_to_market_cap_pct": 0.15434591,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 173.1,
         "one_lot_success_rate": 0.05,
@@ -4232,7 +4954,13 @@
         "recent_ipo_break_rate": 0.0,
         "recent_ipo_momentum": 0.31077519081637384,
         "recent_ipo_return_volatility": 0.5704133111856806,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.19736315,
+        "gross_margin": 0.126,
+        "float_pressure": 0.01342809,
+        "scarcity_adjusted_float": 0.00260253,
+        "quality_x_demand": 0.65011336,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Ltd."
       },
       "actual_exit_return_pct": 0.01524601524601521,
       "actual_week1_return_pct": -0.0644490644490644
@@ -4253,8 +4981,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 6612960000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 57790900000.0,
+        "offer_to_market_cap_pct": 0.11442909,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1069.7,
         "one_lot_success_rate": 0.05,
@@ -4265,7 +4993,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 9
+        "recent_ipo_count_30d": 9,
+        "cornerstone_pct": 0.22473295,
+        "gross_margin": 0.348,
+        "float_pressure": 0.01144291,
+        "scarcity_adjusted_float": 0.00164031,
+        "quality_x_demand": 2.42767164,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / HSBC Corporate Finance (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.335559265442404,
       "actual_week1_return_pct": 0.40511964385086263
@@ -4286,8 +5020,8 @@
         "board_lot_size": 200,
         "days_locked": 10,
         "offer_size_hkd": 2052000000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 583126700.0,
+        "offer_to_market_cap_pct": 3.5189608,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 130.8,
         "one_lot_success_rate": 0.3,
@@ -4298,7 +5032,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 7
+        "recent_ipo_count_30d": 7,
+        "cornerstone_pct": 0.06822612,
+        "gross_margin": 0.191,
+        "float_pressure": 0.35189608,
+        "scarcity_adjusted_float": 0.07209086,
+        "quality_x_demand": 0.93232555,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.04166666666666652,
       "actual_week1_return_pct": 0.19166666666666643
@@ -4331,7 +5071,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 7
+        "recent_ipo_count_30d": 7,
+        "cornerstone_pct": 0.18525778,
+        "gross_margin": 0.526,
+        "float_pressure": 0.02439164,
+        "scarcity_adjusted_float": 0.00331184,
+        "quality_x_demand": 3.87398486,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / China Securities (International) Corporate Finance Company Limited / China Merchants Securities (HK) Co., Limited"
       },
       "actual_exit_return_pct": 0.13461538461538458,
       "actual_week1_return_pct": 0.10576923076923084
@@ -4364,7 +5110,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "gross_margin": 0.239,
+        "float_pressure": 0.02584545,
+        "scarcity_adjusted_float": 0.0061062,
+        "quality_x_demand": 1.01160483,
+        "sponsors": "Haitong International Capital Limited. / CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.36923076923076925,
       "actual_week1_return_pct": 0.06334841628959276
@@ -4397,7 +5148,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "gross_margin": 0.16571042,
+        "float_pressure": 0.01556964,
+        "scarcity_adjusted_float": 0.00202868,
+        "quality_x_demand": 1.27178718,
+        "sponsors": "Guotai Junan Capital Limited / CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.8427370948379351,
       "actual_week1_return_pct": 0.7430972388955581
@@ -4418,8 +5174,8 @@
         "board_lot_size": 200,
         "days_locked": 10,
         "offer_size_hkd": 3616634400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 9035200000.0,
+        "offer_to_market_cap_pct": 0.40028272,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 5058.4,
         "one_lot_success_rate": 0.05,
@@ -4430,7 +5186,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.21276688,
+        "gross_margin": 0.376,
+        "float_pressure": 0.04002827,
+        "scarcity_adjusted_float": 0.00469319,
+        "quality_x_demand": 3.20690519,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Deutsche Securities Asia Limited"
       },
       "actual_exit_return_pct": 0.08235294117647052,
       "actual_week1_return_pct": 0.03941176470588248
@@ -4463,7 +5225,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "gross_margin": 0.759,
+        "float_pressure": 0.01712261,
+        "scarcity_adjusted_float": 0.00245359,
+        "quality_x_demand": 5.29674712,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.117171717171717,
       "actual_week1_return_pct": 1.7575757575757578
@@ -4484,8 +5251,8 @@
         "board_lot_size": 50,
         "days_locked": 10,
         "offer_size_hkd": 3277967466.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 32455100000.0,
+        "offer_to_market_cap_pct": 0.10100007,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 49.7,
         "one_lot_success_rate": 0.2,
@@ -4496,7 +5263,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.23636598,
+        "gross_margin": 0.256,
+        "float_pressure": 0.01010001,
+        "scarcity_adjusted_float": 0.00257264,
+        "quality_x_demand": 1.00503703,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 0.3506425386834513,
       "actual_week1_return_pct": 0.45554681353265125
@@ -4517,8 +5290,8 @@
         "board_lot_size": 50,
         "days_locked": 10,
         "offer_size_hkd": 998400000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4517000000.0,
+        "offer_to_market_cap_pct": 0.22103166,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4590.4,
         "one_lot_success_rate": 0.1,
@@ -4529,7 +5302,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.3691963380210104,
         "recent_ipo_return_volatility": 0.5850801709020994,
-        "recent_ipo_count_30d": 4
+        "recent_ipo_count_30d": 4,
+        "cornerstone_pct": 0.04727564,
+        "gross_margin": 0.449,
+        "float_pressure": 0.04420633,
+        "scarcity_adjusted_float": 0.00524272,
+        "quality_x_demand": 3.78594118,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.5,
       "actual_week1_return_pct": 1.525
@@ -4562,7 +5341,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.31662533012151994,
         "recent_ipo_return_volatility": 0.5847973316792197,
-        "recent_ipo_count_30d": 5
+        "recent_ipo_count_30d": 5,
+        "cornerstone_pct": 0.03375277,
+        "gross_margin": 0.343,
+        "float_pressure": 0.03235981,
+        "scarcity_adjusted_float": 0.00791647,
+        "quality_x_demand": 1.40206586,
+        "sponsors": "CMB International Capital Limited"
       },
       "actual_exit_return_pct": -0.4916666666666667,
       "actual_week1_return_pct": -0.5566666666666666
@@ -4595,7 +5380,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.31662533012151994,
         "recent_ipo_return_volatility": 0.5847973316792197,
-        "recent_ipo_count_30d": 5
+        "recent_ipo_count_30d": 5,
+        "gross_margin": 0.31,
+        "float_pressure": 0.01904762,
+        "scarcity_adjusted_float": 0.00236761,
+        "quality_x_demand": 2.49397335,
+        "sponsors": "Guotai Junan Capital Limited / Orient Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.0,
       "actual_week1_return_pct": 1.8225000000000002
@@ -4616,8 +5406,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 10121459160.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 80011560000.0,
+        "offer_to_market_cap_pct": 0.12649996,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1101.1,
         "one_lot_success_rate": 0.02,
@@ -4628,7 +5418,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.3221817873739989,
         "recent_ipo_return_volatility": 0.7139827120389417,
-        "recent_ipo_count_30d": 15
+        "recent_ipo_count_30d": 15,
+        "cornerstone_pct": 0.2165419,
+        "gross_margin": 0.501,
+        "float_pressure": 0.01265,
+        "scarcity_adjusted_float": 0.00180586,
+        "quality_x_demand": 3.50949134,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / BNP Paribas Securities (Asia) Limited"
       },
       "actual_exit_return_pct": 1.0342381246144354,
       "actual_week1_return_pct": 0.7504626773596546
@@ -4661,7 +5457,12 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.3221817873739989,
         "recent_ipo_return_volatility": 0.7139827120389417,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.1614563,
+        "gross_margin": -0.02,
+        "float_pressure": 0.02274764,
+        "scarcity_adjusted_float": 0.00308574,
+        "sponsors": "J.P. Morgan Securities (Far East) Limited/ CCB International Capital Limited"
       },
       "actual_exit_return_pct": 1.4409448818897639,
       "actual_week1_return_pct": 2.9868766404199474
@@ -4682,8 +5483,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 5989042808.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 17359530000.0,
+        "offer_to_market_cap_pct": 0.34500029,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 1137.2,
         "one_lot_success_rate": 0.01,
@@ -4694,7 +5495,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.3221817873739989,
         "recent_ipo_return_volatility": 0.7139827120389417,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.21723004,
+        "gross_margin": 0.669,
+        "float_pressure": 0.03450003,
+        "scarcity_adjusted_float": 0.00490252,
+        "quality_x_demand": 4.70788904,
+        "sponsors": "CITIC Securities (Hong Kong) Limited/ Guotai Junan Capital Limited"
       },
       "actual_exit_return_pct": 0.7552657973921764,
       "actual_week1_return_pct": 1.0248244734202605
@@ -4715,8 +5522,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 46269095400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 272653000000.0,
+        "offer_to_market_cap_pct": 0.16969956,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 387.0,
         "one_lot_success_rate": 0.006999999999999999,
@@ -4727,7 +5534,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.3221817873739989,
         "recent_ipo_return_volatility": 0.7139827120389417,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.16884359,
+        "gross_margin": 0.352,
+        "float_pressure": 0.01696996,
+        "scarcity_adjusted_float": 0.00284683,
+        "quality_x_demand": 2.09827388,
+        "sponsors": "J.P. Morgan Securities (Far East) Limited / China Securities (International) Corporate Finance Company Limited / GF Capital (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.5008576329331047,
       "actual_week1_return_pct": 0.46274061368401
@@ -4748,8 +5561,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 10463144160.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4549200000.0,
+        "offer_to_market_cap_pct": 2.29999652,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 530.3,
         "one_lot_success_rate": 0.12,
@@ -4760,7 +5573,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.3221817873739989,
         "recent_ipo_return_volatility": 0.7139827120389417,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.21721291,
+        "gross_margin": 0.07717413,
+        "float_pressure": 0.2300028,
+        "scarcity_adjusted_float": 0.03665192,
+        "quality_x_demand": 0.48429289,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Merrill Lynch (Asia Pacific) Limited"
       },
       "actual_exit_return_pct": 0.13256113256113244,
       "actual_week1_return_pct": 0.1299871299871298
@@ -4793,7 +5612,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.2643291139302787,
         "recent_ipo_return_volatility": 0.7407712007732025,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.28286091,
+        "gross_margin": 0.39,
+        "float_pressure": 0.07067174,
+        "scarcity_adjusted_float": 0.00815791,
+        "quality_x_demand": 3.37855899,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Haitong International Capital Limited"
       },
       "actual_exit_return_pct": 3.8362445414847164,
       "actual_week1_return_pct": 4.122816593886463
@@ -4826,7 +5651,10 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.2643291139302787,
         "recent_ipo_return_volatility": 0.7407712007732025,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "float_pressure": 0.0199874,
+        "scarcity_adjusted_float": 0.00323561,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / Haitong International Capital Limited"
       },
       "actual_exit_return_pct": 0.005788712011577379,
       "actual_week1_return_pct": -0.01447178002894367
@@ -4847,8 +5675,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 2119404496.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 10009000000.0,
+        "offer_to_market_cap_pct": 0.21174987,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 2002.2,
         "one_lot_success_rate": 0.05,
@@ -4859,7 +5687,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.2643291139302787,
         "recent_ipo_return_volatility": 0.7407712007732025,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.13513702,
+        "gross_margin": 0.313,
+        "float_pressure": 0.02117499,
+        "scarcity_adjusted_float": 0.00278527,
+        "quality_x_demand": 2.37958287,
+        "sponsors": "Deutsche Securities Asia Limited / CITIC Securities (Hong Kong) Limited / ABCI Capital Limited"
       },
       "actual_exit_return_pct": 2.411102172164119,
       "actual_week1_return_pct": 2.109412711182623
@@ -4880,8 +5714,8 @@
         "board_lot_size": 50,
         "days_locked": 11,
         "offer_size_hkd": 1659104450.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 5400900000.0,
+        "offer_to_market_cap_pct": 0.30719037,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 7822.1,
         "one_lot_success_rate": 0.015,
@@ -4892,7 +5726,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.38024491078980044,
         "recent_ipo_return_volatility": 0.5902824462482072,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.17473282,
+        "gross_margin": 0.771,
+        "float_pressure": 0.03071904,
+        "scarcity_adjusted_float": 0.00342661,
+        "quality_x_demand": 6.91188869,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / CCB International Capital Limited"
       },
       "actual_exit_return_pct": 1.1827411167512691,
       "actual_week1_return_pct": 1.0406091370558377
@@ -4913,8 +5753,8 @@
         "board_lot_size": 100,
         "days_locked": 9,
         "offer_size_hkd": 2123820000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 14078000000.0,
+        "offer_to_market_cap_pct": 0.15086092,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 398.1,
         "one_lot_success_rate": 0.05,
@@ -4925,7 +5765,13 @@
         "recent_ipo_break_rate": 0.2,
         "recent_ipo_momentum": 0.38024491078980044,
         "recent_ipo_return_volatility": 0.5902824462482072,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.17878163,
+        "gross_margin": 0.51707912,
+        "float_pressure": 0.01508609,
+        "scarcity_adjusted_float": 0.00251888,
+        "quality_x_demand": 3.09689648,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited / BNP Paribas Securities (Asia) Limited"
       },
       "actual_exit_return_pct": -0.01093312992626494,
       "actual_week1_return_pct": -0.04907195525044494
@@ -4958,7 +5804,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.6435059790812482,
         "recent_ipo_return_volatility": 0.989808664535757,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.15762487,
+        "gross_margin": 0.257,
+        "float_pressure": 0.01952596,
+        "scarcity_adjusted_float": 0.00221609,
+        "quality_x_demand": 2.26442993,
+        "sponsors": "Haitong International Capital Limited / Guotai Junan Capital Limited"
       },
       "actual_exit_return_pct": 1.276176024279211,
       "actual_week1_return_pct": 0.748103186646434
@@ -4991,7 +5843,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.6435059790812482,
         "recent_ipo_return_volatility": 0.989808664535757,
-        "recent_ipo_count_30d": 8
+        "recent_ipo_count_30d": 8,
+        "cornerstone_pct": 0.14479097,
+        "gross_margin": 0.95892918,
+        "float_pressure": 0.03311588,
+        "scarcity_adjusted_float": 0.00428242,
+        "quality_x_demand": 7.41538286,
+        "sponsors": "Goldman Sachs (Asia) L.L.C. / China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 1.0825870646766167,
       "actual_week1_return_pct": 0.9303482587064673
@@ -5012,8 +5870,8 @@
         "board_lot_size": 500,
         "days_locked": 8,
         "offer_size_hkd": 4859673000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8000000000.0,
+        "offer_to_market_cap_pct": 0.60745912,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 6910.0,
         "one_lot_success_rate": 0.001,
@@ -5024,7 +5882,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.6435059790812482,
         "recent_ipo_return_volatility": 0.989808664535757,
-        "recent_ipo_count_30d": 8
+        "recent_ipo_count_30d": 8,
+        "cornerstone_pct": 0.23849341,
+        "gross_margin": 0.98178095,
+        "float_pressure": 0.12149182,
+        "scarcity_adjusted_float": 0.01374207,
+        "quality_x_demand": 8.67979738,
+        "sponsors": "Jefferies Hong Kong Limited / Deutsche Securities Asia Limited / CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 1.2666666666666666,
       "actual_week1_return_pct": 0.9104761904761904
@@ -5045,8 +5909,8 @@
         "board_lot_size": 100,
         "days_locked": 10,
         "offer_size_hkd": 1500600000.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 7471100000.0,
+        "offer_to_market_cap_pct": 0.20085396,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 14854.4,
         "one_lot_success_rate": 0.03,
@@ -5057,7 +5921,12 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.7101336880405724,
         "recent_ipo_return_volatility": 0.9910089214111487,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.31,
+        "float_pressure": 0.04017079,
+        "scarcity_adjusted_float": 0.00418179,
+        "quality_x_demand": 2.9778968,
+        "sponsors": "ABCI Capital Limited"
       },
       "actual_exit_return_pct": 0.7622950819672132,
       "actual_week1_return_pct": 0.05573770491803298
@@ -5078,8 +5947,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 1744020720.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 4000000000.0,
+        "offer_to_market_cap_pct": 0.43600518,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 6776.3,
         "one_lot_success_rate": 0.05,
@@ -5090,7 +5959,13 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.13639451671884417,
         "recent_ipo_return_volatility": 0.9818230652608276,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.14976886,
+        "gross_margin": 0.511,
+        "float_pressure": 0.04360052,
+        "scarcity_adjusted_float": 0.00494262,
+        "quality_x_demand": 4.50770171,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": -0.046434494195688125,
       "actual_week1_return_pct": 0.27611940298507465
@@ -5123,7 +5998,11 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": 0.13639451671884417,
         "recent_ipo_return_volatility": 0.9818230652608276,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.25002049,
+        "gross_margin": 0.35357401,
+        "quality_x_demand": 2.91111516,
+        "sponsors": "Guotai Junan Capital Limited / CCB International Capital Limited"
       },
       "actual_exit_return_pct": 0.799924213717317,
       "actual_week1_return_pct": 0.4126563092080333
@@ -5144,8 +6023,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 1340798400.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 3917700000.0,
+        "offer_to_market_cap_pct": 0.34224121,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 9014.1,
         "one_lot_success_rate": 0.008,
@@ -5156,7 +6035,11 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.006326369645572094,
         "recent_ipo_return_volatility": 0.9285598888649041,
-        "recent_ipo_count_30d": 13
+        "recent_ipo_count_30d": 13,
+        "cornerstone_pct": 0.17414997,
+        "float_pressure": 0.03200203,
+        "scarcity_adjusted_float": 0.00351414,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / ABCI Capital Limited"
       },
       "actual_exit_return_pct": 1.7873183619550859,
       "actual_week1_return_pct": 1.689564068692206
@@ -5189,7 +6072,10 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.006326369645572094,
         "recent_ipo_return_volatility": 0.9285598888649041,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.195,
+        "quality_x_demand": 1.47942669,
+        "sponsors": "China Securities (International) Corporate Finance Company Limited"
       },
       "actual_exit_return_pct": 0.8658536585365857,
       "actual_week1_return_pct": 0.9939024390243907
@@ -5222,7 +6108,12 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.006326369645572094,
         "recent_ipo_return_volatility": 0.9285598888649041,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "gross_margin": 0.255,
+        "float_pressure": 0.02244254,
+        "scarcity_adjusted_float": 0.0026069,
+        "quality_x_demand": 2.1952687,
+        "sponsors": "ICBC International Capital Limited"
       },
       "actual_exit_return_pct": 2.6576576576576576,
       "actual_week1_return_pct": 5.414414414414415
@@ -5243,8 +6134,8 @@
         "board_lot_size": 200,
         "days_locked": 9,
         "offer_size_hkd": 2199999904.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8902100000.0,
+        "offer_to_market_cap_pct": 0.24713269,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3558.7,
         "one_lot_success_rate": 0.03,
@@ -5255,7 +6146,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.006326369645572094,
         "recent_ipo_return_volatility": 0.9285598888649041,
-        "recent_ipo_count_30d": 10
+        "recent_ipo_count_30d": 10,
+        "cornerstone_pct": 0.17681819,
+        "gross_margin": 0.129,
+        "float_pressure": 0.02471364,
+        "scarcity_adjusted_float": 0.00302218,
+        "quality_x_demand": 1.05488867,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / CITIC Securities (Hong Kong) Limited"
       },
       "actual_exit_return_pct": 0.9173474291206152,
       "actual_week1_return_pct": 0.46852474771744346
@@ -5276,8 +6173,8 @@
         "board_lot_size": 150,
         "days_locked": 9,
         "offer_size_hkd": 2760875880.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 8776600000.0,
+        "offer_to_market_cap_pct": 0.31457237,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 3828.4,
         "one_lot_success_rate": 0.03,
@@ -5288,7 +6185,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": -0.08639347595884717,
         "recent_ipo_return_volatility": 0.9292580743578586,
-        "recent_ipo_count_30d": 11
+        "recent_ipo_count_30d": 11,
+        "cornerstone_pct": 0.24950053,
+        "gross_margin": 0.312,
+        "float_pressure": 0.03145743,
+        "scarcity_adjusted_float": 0.00381281,
+        "quality_x_demand": 2.57414458,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited"
       },
       "actual_exit_return_pct": 0.2127659574468086,
       "actual_week1_return_pct": 0.22659574468085086
@@ -5321,7 +6224,12 @@
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": -0.09732989569167072,
         "recent_ipo_return_volatility": 0.9427242056751526,
-        "recent_ipo_count_30d": 12
+        "recent_ipo_count_30d": 12,
+        "gross_margin": 0.06,
+        "float_pressure": 0.01842271,
+        "scarcity_adjusted_float": 0.00253775,
+        "quality_x_demand": 0.43556808,
+        "sponsors": "Yue Xiu Capital Limited"
       },
       "actual_exit_return_pct": 0.44246575342465744,
       "actual_week1_return_pct": 1.2602739726027399
@@ -5342,8 +6250,8 @@
         "board_lot_size": 100,
         "days_locked": 8,
         "offer_size_hkd": 13281407680.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 64686600000.0,
+        "offer_to_market_cap_pct": 0.2053193,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 133.4,
         "one_lot_success_rate": 0.03,
@@ -5354,7 +6262,13 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.2727101318845866,
         "recent_ipo_return_volatility": 0.9413131561425139,
-        "recent_ipo_count_30d": 15
+        "recent_ipo_count_30d": 15,
+        "cornerstone_pct": 0.21106724,
+        "gross_margin": 0.311,
+        "float_pressure": 0.02053193,
+        "scarcity_adjusted_float": 0.00418949,
+        "quality_x_demand": 1.52415515,
+        "sponsors": "Huatai Financial Holdings (Hong Kong) Limited / China Merchants Securities (HK) Co., Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": -0.09789156626506035
@@ -5375,8 +6289,8 @@
         "board_lot_size": 50,
         "days_locked": 8,
         "offer_size_hkd": 2726787978.0,
-        "market_cap_hkd": 0.0,
-        "offer_to_market_cap_pct": 0.0,
+        "market_cap_hkd": 7127000000.0,
+        "offer_to_market_cap_pct": 0.38259969,
         "public_offer_pct": 0.1,
         "public_subscription_multiple": 4761.6,
         "one_lot_success_rate": 0.02,
@@ -5387,7 +6301,11 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.2727101318845866,
         "recent_ipo_return_volatility": 0.9413131561425139,
-        "recent_ipo_count_30d": 15
+        "recent_ipo_count_30d": 15,
+        "cornerstone_pct": 0.24978106,
+        "float_pressure": 0.03825997,
+        "scarcity_adjusted_float": 0.00451789,
+        "sponsors": "Sinolink Securities (Hong Kong) Company Limited"
       },
       "actual_exit_return_pct": 0.37205912971059774,
       "actual_week1_return_pct": 0.4772017489069331
@@ -5420,17 +6338,106 @@
         "recent_ipo_break_rate": 0.1,
         "recent_ipo_momentum": 0.2727101318845866,
         "recent_ipo_return_volatility": 0.9413131561425139,
-        "recent_ipo_count_30d": 15
+        "recent_ipo_count_30d": 15,
+        "gross_margin": 0.309,
+        "float_pressure": 0.04480969,
+        "scarcity_adjusted_float": 0.00689418,
+        "quality_x_demand": 2.00838773,
+        "sponsors": "DBS Asia Capital Limited"
       },
       "actual_exit_return_pct": -0.4575289575289575,
       "actual_week1_return_pct": -0.46911196911196906
+    },
+    {
+      "decision_ms": 1781049600000,
+      "listing_ms": 1781481600000,
+      "data_as_of_ms": 1781049600000,
+      "source": "hkex_new_listing_report",
+      "sponsors": "CITIC Securities (Hong Kong) Limited / Guoyuan Capital (Hong Kong) Limited",
+      "candidate": {
+        "stock_code": "06658",
+        "name": "Liuliumei",
+        "name_zh": "溜溜梅",
+        "industry": "Packaged Foods",
+        "stage": "pre_subscription",
+        "offer_price_hkd": 43.58,
+        "board_lot_size": 100,
+        "days_locked": 5,
+        "offer_size_hkd": 499605478.0,
+        "market_cap_hkd": 3434590000,
+        "offer_to_market_cap_pct": 0.14546292,
+        "public_offer_pct": 0.1,
+        "sponsor_score": 0.85,
+        "underwriter_score": 0.85,
+        "gross_margin": 0.35581281,
+        "recent_ipo_avg_return": 0.9682048479959899,
+        "recent_ipo_win_rate": 0.8,
+        "recent_ipo_break_rate": 0.15,
+        "recent_ipo_momentum": -0.8542524713853686,
+        "recent_ipo_return_volatility": 1.0306959324483242,
+        "recent_ipo_count_30d": 15,
+        "application_lot_tiers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5732
+        ],
+        "application_lot_tiers_source": "hkex_prospectus",
+        "allocation_mechanism": "A",
+        "cornerstone_pct": 0.2955,
+        "old_share_pct": 0.0,
+        "revenue_growth": 0.058609,
+        "net_margin": 0.106439,
+        "operating_cash_flow_margin": 0.043533,
+        "float_pressure": 0.01454629,
+        "old_share_pressure": 0.0,
+        "sponsors": "CITIC Securities (Hong Kong) Limited / Guoyuan Capital (Hong Kong) Limited"
+      },
+      "actual_exit_return_pct": 0.0,
+      "actual_week1_return_pct": 0.0
     },
     {
       "decision_ms": 1781222400000,
       "listing_ms": 1781654400000,
       "data_as_of_ms": 1781222400000,
       "source": "aastocks_open_ipo",
-      "sponsors": "",
+      "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Guotai Junan Capital Limited",
       "candidate": {
         "stock_code": "06675",
         "name": "Senasic",
@@ -5440,20 +6447,70 @@
         "offer_price_hkd": 18.36,
         "board_lot_size": 200,
         "days_locked": 5,
-        "offer_size_hkd": 0,
-        "market_cap_hkd": 0,
-        "offer_to_market_cap_pct": 0.0,
+        "offer_size_hkd": 980552520.0,
+        "market_cap_hkd": 6959200000.0,
+        "offer_to_market_cap_pct": 0.14090018,
         "public_offer_pct": 0.1,
-        "public_subscription_multiple": 0,
-        "one_lot_success_rate": 0,
-        "sponsor_score": 0.0,
-        "underwriter_score": 0.0,
+        "sponsor_score": 0.85,
+        "underwriter_score": 0.85,
         "recent_ipo_avg_return": 0.9682048479959899,
         "recent_ipo_win_rate": 0.8,
         "recent_ipo_break_rate": 0.15,
         "recent_ipo_momentum": -0.8542524713853686,
         "recent_ipo_return_volatility": 1.0306959324483242,
-        "recent_ipo_count_30d": 14
+        "recent_ipo_count_30d": 14,
+        "cornerstone_pct": 0.2886,
+        "old_share_pct": 0.0,
+        "revenue_growth": 0.374981,
+        "gross_margin": 0.28,
+        "net_margin": -0.691758,
+        "operating_cash_flow_margin": -0.363363,
+        "float_pressure": 0.01409002,
+        "old_share_pressure": 0.0,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited / Guotai Junan Capital Limited",
+        "application_lot_tiers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          7500,
+          10000,
+          13352
+        ],
+        "application_lot_tiers_source": "hkex_prospectus",
+        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900030_c.pdf"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0
@@ -5463,7 +6520,7 @@
       "listing_ms": 1782086400000,
       "data_as_of_ms": 1781568000000,
       "source": "aastocks_open_ipo",
-      "sponsors": "",
+      "sponsors": "CMBC International Capital Limited / SPDB International Capital Limited",
       "candidate": {
         "stock_code": "01392",
         "name": "HQVT Technology",
@@ -5473,14 +6530,12 @@
         "offer_price_hkd": 7.2,
         "board_lot_size": 500,
         "days_locked": 6,
-        "offer_size_hkd": 0,
-        "market_cap_hkd": 0,
-        "offer_to_market_cap_pct": 0.0,
+        "offer_size_hkd": 613170000.0,
+        "market_cap_hkd": 5574300000.0,
+        "offer_to_market_cap_pct": 0.10999946,
         "public_offer_pct": 0.1,
-        "public_subscription_multiple": 0,
-        "one_lot_success_rate": 0,
-        "sponsor_score": 0.0,
-        "underwriter_score": 0.0,
+        "sponsor_score": 0.5,
+        "underwriter_score": 0.5,
         "recent_ipo_avg_return": 0.9682048479959899,
         "recent_ipo_win_rate": 0.8,
         "recent_ipo_break_rate": 0.15,
@@ -5530,7 +6585,16 @@
           8516
         ],
         "application_lot_tiers_source": "hkex_prospectus",
-        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100016_c.pdf"
+        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100016_c.pdf",
+        "cornerstone_pct": 0.0,
+        "old_share_pct": 0.0,
+        "revenue_growth": 0.279296,
+        "gross_margin": 0.223,
+        "net_margin": 0.043978,
+        "operating_cash_flow_margin": -0.194333,
+        "float_pressure": 0.01099995,
+        "old_share_pressure": 0.0,
+        "sponsors": "CMBC International Capital Limited / SPDB International Capital Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0
@@ -5540,7 +6604,7 @@
       "listing_ms": 1782172800000,
       "data_as_of_ms": 1781654400000,
       "source": "aastocks_open_ipo",
-      "sponsors": "",
+      "sponsors": "China Securities (International) Corporate Finance Company Limited",
       "candidate": {
         "stock_code": "06067",
         "name": "Senior Material",
@@ -5550,14 +6614,12 @@
         "offer_price_hkd": 8.98,
         "board_lot_size": 500,
         "days_locked": 6,
-        "offer_size_hkd": 0,
-        "market_cap_hkd": 0,
-        "offer_to_market_cap_pct": 0.0,
+        "offer_size_hkd": 1342721030.0,
+        "market_cap_hkd": 26653300000.0,
+        "offer_to_market_cap_pct": 0.05037729,
         "public_offer_pct": 0.1,
-        "public_subscription_multiple": 0,
-        "one_lot_success_rate": 0,
-        "sponsor_score": 0.0,
-        "underwriter_score": 0.0,
+        "sponsor_score": 0.5,
+        "underwriter_score": 0.5,
         "recent_ipo_avg_return": 0.9682048479959899,
         "recent_ipo_win_rate": 0.8,
         "recent_ipo_break_rate": 0.15,
@@ -5607,7 +6669,16 @@
           14952
         ],
         "application_lot_tiers_source": "hkex_prospectus",
-        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf"
+        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf",
+        "cornerstone_pct": 0.4514,
+        "old_share_pct": 0.0,
+        "revenue_growth": 0.162769,
+        "gross_margin": 0.217,
+        "net_margin": 0.035103,
+        "operating_cash_flow_margin": 0.184582,
+        "float_pressure": 0.00503773,
+        "old_share_pressure": 0.0,
+        "sponsors": "China Securities (International) Corporate Finance Company Limited"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0
@@ -5617,7 +6688,7 @@
       "listing_ms": 1782172800000,
       "data_as_of_ms": 1781654400000,
       "source": "aastocks_open_ipo",
-      "sponsors": "",
+      "sponsors": "CITIC Securities (Hong Kong) Limited",
       "candidate": {
         "stock_code": "06132",
         "name": "HJ Science-B",
@@ -5627,14 +6698,12 @@
         "offer_price_hkd": 81.8,
         "board_lot_size": 100,
         "days_locked": 6,
-        "offer_size_hkd": 0,
-        "market_cap_hkd": 0,
-        "offer_to_market_cap_pct": 0.0,
+        "offer_size_hkd": 1112480000.0,
+        "market_cap_hkd": 6020400000.0,
+        "offer_to_market_cap_pct": 0.18478506,
         "public_offer_pct": 0.1,
-        "public_subscription_multiple": 0,
-        "one_lot_success_rate": 0,
-        "sponsor_score": 0.0,
-        "underwriter_score": 0.0,
+        "sponsor_score": 0.85,
+        "underwriter_score": 0.85,
         "recent_ipo_avg_return": 0.9682048479959899,
         "recent_ipo_win_rate": 0.8,
         "recent_ipo_break_rate": 0.15,
@@ -5686,7 +6755,180 @@
           6800
         ],
         "application_lot_tiers_source": "hkex_prospectus",
-        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200084_c.pdf"
+        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200084_c.pdf",
+        "cornerstone_pct": 0.0,
+        "old_share_pct": 0.0,
+        "revenue_growth": 6.212222,
+        "net_margin": -10.405485,
+        "operating_cash_flow_margin": -6.889077,
+        "float_pressure": 0.01847851,
+        "old_share_pressure": 0.0,
+        "sponsors": "CITIC Securities (Hong Kong) Limited"
+      },
+      "actual_exit_return_pct": 0.0,
+      "actual_week1_return_pct": 0.0
+    },
+    {
+      "decision_ms": 1781740800000,
+      "listing_ms": 1782259200000,
+      "data_as_of_ms": 1781740800000,
+      "source": "aastocks_open_ipo",
+      "sponsors": "CCB International Capital Limited / China Merchants Securities (HK) Co., Limited",
+      "candidate": {
+        "stock_code": "02335",
+        "name": "Micot Pharma-B",
+        "name_zh": "麥科醫藥－Ｂ",
+        "industry": "Biotechnology - Pharmaceuticals",
+        "stage": "pre_subscription",
+        "offer_price_hkd": 21.0,
+        "board_lot_size": 200,
+        "days_locked": 6,
+        "offer_size_hkd": 1219142400.0,
+        "market_cap_hkd": 6966547350.0,
+        "offer_to_market_cap_pct": 0.17499951,
+        "public_offer_pct": 0.1,
+        "sponsor_score": 0.5,
+        "underwriter_score": 0.5,
+        "recent_ipo_avg_return": 0.9682048479959899,
+        "recent_ipo_win_rate": 0.8,
+        "recent_ipo_break_rate": 0.15,
+        "recent_ipo_momentum": -0.8542524713853686,
+        "recent_ipo_return_volatility": 1.0306959324483242,
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.3685,
+        "old_share_pct": 0.0,
+        "revenue_growth": -0.425037,
+        "net_margin": -80.362451,
+        "operating_cash_flow_margin": -59.595828,
+        "float_pressure": 0.01749995,
+        "old_share_pressure": 0.0,
+        "sponsors": "CCB International Capital Limited / China Merchants Securities (HK) Co., Limited",
+        "application_lot_tiers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          10000,
+          14514
+        ],
+        "application_lot_tiers_source": "hkex_prospectus",
+        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500010_c.pdf"
+      },
+      "actual_exit_return_pct": 0.0,
+      "actual_week1_return_pct": 0.0
+    },
+    {
+      "decision_ms": 1781740800000,
+      "listing_ms": 1782259200000,
+      "data_as_of_ms": 1781740800000,
+      "source": "aastocks_open_ipo",
+      "sponsors": "China International Capital Corporation Hong Kong Securities Limited",
+      "candidate": {
+        "stock_code": "06106",
+        "name": "Seer Tech",
+        "name_zh": "仙工智能",
+        "industry": "Advanced hardware and software",
+        "stage": "pre_subscription",
+        "offer_price_hkd": 101.6,
+        "board_lot_size": 50,
+        "days_locked": 6,
+        "offer_size_hkd": 1066525680.0,
+        "market_cap_hkd": 11226525680.0,
+        "offer_to_market_cap_pct": 0.09500051,
+        "public_offer_pct": 0.05,
+        "sponsor_score": 0.85,
+        "underwriter_score": 0.85,
+        "recent_ipo_avg_return": 0.9682048479959899,
+        "recent_ipo_win_rate": 0.8,
+        "recent_ipo_break_rate": 0.15,
+        "recent_ipo_momentum": -0.8542524713853686,
+        "recent_ipo_return_volatility": 1.0306959324483242,
+        "recent_ipo_count_30d": 12,
+        "cornerstone_pct": 0.4334,
+        "old_share_pct": 0.0,
+        "revenue_growth": 0.302231,
+        "gross_margin": 0.474,
+        "net_margin": -0.106514,
+        "operating_cash_flow_margin": -0.062909,
+        "float_pressure": 0.00475003,
+        "old_share_pressure": 0.0,
+        "sponsors": "China International Capital Corporation Hong Kong Securities Limited",
+        "application_lot_tiers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          400,
+          600,
+          800,
+          1000,
+          1200,
+          1400,
+          1600,
+          1800,
+          2000,
+          3000,
+          4000,
+          5249
+        ],
+        "application_lot_tiers_source": "hkex_prospectus",
+        "application_lot_tiers_source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500014_c.pdf"
       },
       "actual_exit_return_pct": 0.0,
       "actual_week1_return_pct": 0.0

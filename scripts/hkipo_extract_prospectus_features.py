@@ -27,6 +27,9 @@ BASE_FIELDS = [
     "name",
     "name_zh",
     "industry",
+    "sponsors",
+    "sponsor_score",
+    "underwriter_score",
     "listing_date",
     "prospectus_path",
     "prospectus_url",
@@ -222,6 +225,13 @@ def build_rows(
         public_multiple = parse_float(candidate.get("public_subscription_multiple"))
         one_lot = parse_float(candidate.get("one_lot_success_rate"))
         offer_to_market_cap = parse_float(candidate.get("offer_to_market_cap_pct"))
+        sponsors = str(candidate.get("sponsors") or event.get("sponsors") or "").strip()
+        sponsor_score = parse_float(candidate.get("sponsor_score"))
+        if sponsor_score <= 0 and sponsors:
+            sponsor_score = sponsor_score_from_text(sponsors)
+        underwriter_score = parse_float(candidate.get("underwriter_score"))
+        if underwriter_score <= 0 and sponsor_score > 0:
+            underwriter_score = sponsor_score
         if offer_to_market_cap <= 0 and offer_size > 0 and market_cap > 0:
             offer_to_market_cap = offer_size / market_cap
         final_public_hkd = offer_size * public_final_pct if offer_size > 0 and public_final_pct > 0 else 0.0
@@ -231,6 +241,9 @@ def build_rows(
             "name": candidate.get("name", ""),
             "name_zh": candidate.get("name_zh", ""),
             "industry": candidate.get("industry", ""),
+            "sponsors": sponsors,
+            "sponsor_score": fmt(sponsor_score),
+            "underwriter_score": fmt(underwriter_score),
             "listing_date": date_from_ms(event.get("listing_ms")),
             "prospectus_path": docs.get("prospectus", {}).get("path", ""),
             "prospectus_url": docs.get("prospectus", {}).get("url", ""),
@@ -275,6 +288,7 @@ def build_rows(
             )
             apply_auto_prospectus_features(row, auto_features)
         apply_manual_override(row, manual_overrides.get(code, {}))
+        refresh_sponsor_fields(row)
         rows.append(row)
     return sorted(rows, key=lambda row: (row["listing_date"], row["stock_code"]))
 
@@ -552,6 +566,29 @@ def apply_manual_override(row: dict[str, Any], override: dict[str, str]) -> None
     source_note = override.get("source_note", "")
     if source_note:
         row["notes"] = append_note(row.get("notes", ""), "manual_prospectus_parse:" + source_note)
+
+
+def refresh_sponsor_fields(row: dict[str, Any]) -> None:
+    sponsors = str(row.get("sponsors", "")).strip()
+    if not sponsors:
+        return
+    sponsor_score = parse_float(row.get("sponsor_score"))
+    if sponsor_score <= 0:
+        sponsor_score = sponsor_score_from_text(sponsors)
+        row["sponsor_score"] = fmt(sponsor_score)
+    if parse_float(row.get("underwriter_score")) <= 0 and sponsor_score > 0:
+        row["underwriter_score"] = fmt(sponsor_score)
+
+
+def sponsor_score_from_text(value: str) -> float:
+    text = value.lower()
+    tier1 = ["goldman", "morgan stanley", "j.p. morgan", "jp morgan", "cicc", "china international capital", "citic"]
+    tier2 = ["huatai", "haitong", "boci", "ubs", "clsa", "guotai", "ping an"]
+    if any(token in text for token in tier1):
+        return 0.85
+    if any(token in text for token in tier2):
+        return 0.70
+    return 0.50 if text else 0.0
 
 
 def refresh_derived_fields(row: dict[str, Any]) -> None:

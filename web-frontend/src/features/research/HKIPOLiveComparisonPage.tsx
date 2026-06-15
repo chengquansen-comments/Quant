@@ -22,6 +22,7 @@ import { HKIPONavTabs } from './HKIPONavTabs'
 
 const defaultStartingCashHKD = 1_000_000
 const financingLeverage = 10
+const stockConnectReferenceMarketCapHKD = 5_000_000_000
 
 export function HKIPOLiveComparisonPage() {
   const queryClient = useQueryClient()
@@ -574,18 +575,25 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
         <h2 className="text-lg font-semibold text-slate-100">候选股</h2>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-[4480px] table-fixed divide-y divide-white/6">
+        <table className="min-w-[4600px] table-fixed divide-y divide-white/6">
           <thead className="bg-white/[0.02]">
             <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
               <th className="w-24 px-5 py-3 font-medium">代码</th>
               <th className="w-80 px-5 py-3 font-medium">名称</th>
               <th className="w-44 px-5 py-3 font-medium">行业</th>
+              <th className="px-5 py-3 text-right font-medium">保荐分</th>
+              <th className="w-80 px-5 py-3 font-medium">保荐人</th>
+              <th className="px-5 py-3 text-right font-medium">联席分</th>
+              <th className="px-5 py-3 text-right font-medium">保荐样本</th>
+              <th className="px-5 py-3 text-right font-medium">保荐Alpha</th>
+              <th className="px-5 py-3 text-right font-medium">保荐胜/破</th>
               <th className="w-32 px-5 py-3 font-medium">上市日</th>
               <th className="px-5 py-3 text-right font-medium">发行价</th>
               <th className="px-5 py-3 text-right font-medium">每手股数</th>
               <th className="px-5 py-3 text-right font-medium">锁资天</th>
               <th className="px-5 py-3 text-right font-medium">发行规模</th>
               <th className="px-5 py-3 text-right font-medium">市值</th>
+              <th className="px-5 py-3 text-right font-medium">入通参考涨幅</th>
               <th className="px-5 py-3 text-right font-medium">发行/市值</th>
               <th className="px-5 py-3 text-right font-medium">公开发售</th>
               <th className="px-5 py-3 text-right font-medium">基石</th>
@@ -606,79 +614,77 @@ function CandidateTable({ candidates, loading }: { candidates: HKIPOLiveCandidat
               <th className="px-5 py-3 text-right font-medium">收入增速</th>
               <th className="px-5 py-3 text-right font-medium">毛利率</th>
               <th className="px-5 py-3 text-right font-medium">净利率</th>
-              <th className="px-5 py-3 text-right font-medium">保荐分</th>
-              <th className="w-80 px-5 py-3 font-medium">保荐人</th>
-              <th className="px-5 py-3 text-right font-medium">联席分</th>
-              <th className="px-5 py-3 text-right font-medium">保荐样本</th>
-              <th className="px-5 py-3 text-right font-medium">保荐Alpha</th>
-              <th className="px-5 py-3 text-right font-medium">保荐胜/破</th>
               <th className="px-5 py-3 text-right font-medium">费率</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/6">
-            {candidates.map((candidate) => (
-              <tr className="text-sm text-slate-300" key={`${candidate.stock_code}-${candidate.decision_ms}`}>
-                <td className="px-5 py-3 font-semibold text-slate-100">{candidate.stock_code}</td>
-                <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-200">
-                  <div>{stockDisplayName(candidate)}</div>
-                  <div className="mt-1 text-xs text-slate-500">{stockSecondaryName(candidate)}</div>
-                </td>
-                <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-400">{candidate.industry || '—'}</td>
-                <td className="px-5 py-3 text-slate-400">{candidate.listing_ms ? formatDateTime(candidate.listing_ms).split(' ')[0] : '—'}</td>
-                <td className="px-5 py-3 text-right">HK$ {formatMoney(candidate.offer_price_hkd)}</td>
-                <td className="px-5 py-3 text-right">{candidate.board_lot_size.toLocaleString()}</td>
-                <td className="px-5 py-3 text-right">{candidate.days_locked || '—'}</td>
-                <td className="px-5 py-3 text-right">{formatCompactHKD(candidate.offer_size_hkd)}</td>
-                <td className="px-5 py-3 text-right">{formatCompactHKD(candidate.market_cap_hkd)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.offer_to_market_cap_pct)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.public_offer_pct)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.cornerstone_pct)}</td>
-                <td className="whitespace-normal px-5 py-2 text-right leading-tight">
-                  <div>{candidate.application_tier_count || '—'} 档</div>
-                  {candidate.application_lot_tiers_source ? <div className="mt-1 text-[11px] text-slate-500">{candidate.application_lot_tiers_source}</div> : null}
-                  <div className="mt-1 text-xs text-slate-500">{formatLotTierPreview(candidate.application_lot_tiers)}</div>
-                </td>
-                <td className="px-5 py-3 text-right"><ForecastPercent actual={candidate.one_lot_success_rate} forecast={candidate.forecast_one_lot_success_rate} /></td>
-                <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.public_subscription_multiple} forecast={candidate.forecast_public_subscription_multiple} /></td>
-                <td className="px-5 py-3 text-right"><ForecastMultiple forecast={candidate.model_public_subscription_multiple ?? candidate.forecast_public_subscription_multiple} /></td>
-                <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.manual_public_subscription_multiple} /></td>
-                <td className="px-5 py-3 text-right">{publicMultipleSourceLabel(candidate.public_subscription_multiple_source)}</td>
-                <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.margin_subscription_multiple} forecast={candidate.forecast_margin_subscription_multiple} /></td>
-                <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.international_subscription_multiple} forecast={candidate.forecast_international_subscription_multiple} /></td>
-                <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.recent_ipo_avg_return)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.recent_ipo_win_rate)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.recent_ipo_break_rate)}</td>
-                <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.recent_ipo_momentum)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.recent_ipo_return_volatility)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalNumber(candidate.recent_ipo_count_30d)}</td>
-                <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.revenue_growth)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.gross_margin)}</td>
-                <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.net_margin)}</td>
-                <td className="px-5 py-3 text-right">{formatOptionalNumber(candidate.sponsor_score)}</td>
-                <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-400">{candidate.sponsors || '—'}</td>
-                <td className="px-5 py-3 text-right">
-                  <div>{formatOptionalNumber(candidate.sponsor_syndicate_top_score)}</div>
-                  <div className="text-[11px] text-slate-500">均 {formatOptionalNumber(candidate.sponsor_syndicate_avg_score)}</div>
-                </td>
-                <td className="px-5 py-3 text-right">
-                  <div>{formatOptionalNumber(candidate.sponsor_history_sample_count)}</div>
-                  <div className="text-[11px] text-slate-500">衰减 {formatOptionalNumber(candidate.sponsor_history_decayed_count)}</div>
-                  <div className="text-[11px] text-slate-500">近端 {formatOptionalNumber(candidate.sponsor_history_recent_count)}</div>
-                </td>
-                <td className="px-5 py-3 text-right">
-                  <div>{formatSignedPercent(candidate.sponsor_history_alpha)}</div>
-                  <div className="text-[11px] text-slate-500">置信 {formatOptionalPercent(candidate.sponsor_history_confidence)}</div>
-                </td>
-                <td className="px-5 py-3 text-right">
-                  <div>{formatOptionalPercent(candidate.sponsor_history_win_rate)}</div>
-                  <div className="text-[11px] text-slate-500">破 {formatOptionalPercent(candidate.sponsor_history_break_rate)}</div>
-                </td>
-                <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.fee_pct)}</td>
-              </tr>
-            ))}
+            {candidates.map((candidate) => {
+              const connectReturnPct = stockConnectReferenceReturnPct(candidate)
+              return (
+                <tr className="text-sm text-slate-300" key={`${candidate.stock_code}-${candidate.decision_ms}`}>
+                  <td className="px-5 py-3 font-semibold text-slate-100">{candidate.stock_code}</td>
+                  <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-200">
+                    <div>{stockDisplayName(candidate)}</div>
+                    <div className="mt-1 text-xs text-slate-500">{stockSecondaryName(candidate)}</div>
+                  </td>
+                  <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-400">{candidate.industry || '—'}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalNumber(candidate.sponsor_score)}</td>
+                  <td className="whitespace-normal break-words px-5 py-3 leading-snug text-slate-400">{candidate.sponsors || '—'}</td>
+                  <td className="px-5 py-3 text-right">
+                    <div>{formatOptionalNumber(candidate.sponsor_syndicate_top_score)}</div>
+                    <div className="text-[11px] text-slate-500">均 {formatOptionalNumber(candidate.sponsor_syndicate_avg_score)}</div>
+                  </td>
+                  <td className="px-5 py-3 text-right">
+                    <div>{formatOptionalNumber(candidate.sponsor_history_sample_count)}</div>
+                    <div className="text-[11px] text-slate-500">衰减 {formatOptionalNumber(candidate.sponsor_history_decayed_count)}</div>
+                    <div className="text-[11px] text-slate-500">近端 {formatOptionalNumber(candidate.sponsor_history_recent_count)}</div>
+                  </td>
+                  <td className="px-5 py-3 text-right">
+                    <div>{formatSignedPercent(candidate.sponsor_history_alpha)}</div>
+                    <div className="text-[11px] text-slate-500">置信 {formatOptionalPercent(candidate.sponsor_history_confidence)}</div>
+                  </td>
+                  <td className="px-5 py-3 text-right">
+                    <div>{formatOptionalPercent(candidate.sponsor_history_win_rate)}</div>
+                    <div className="text-[11px] text-slate-500">破 {formatOptionalPercent(candidate.sponsor_history_break_rate)}</div>
+                  </td>
+                  <td className="px-5 py-3 text-slate-400">{candidate.listing_ms ? formatDateTime(candidate.listing_ms).split(' ')[0] : '—'}</td>
+                  <td className="px-5 py-3 text-right">HK$ {formatMoney(candidate.offer_price_hkd)}</td>
+                  <td className="px-5 py-3 text-right">{candidate.board_lot_size.toLocaleString()}</td>
+                  <td className="px-5 py-3 text-right">{candidate.days_locked || '—'}</td>
+                  <td className="px-5 py-3 text-right">{formatCompactHKD(candidate.offer_size_hkd)}</td>
+                  <td className="px-5 py-3 text-right">{formatCompactHKD(candidate.market_cap_hkd)}</td>
+                  <td className={`px-5 py-3 text-right ${stockConnectReferenceTone(connectReturnPct)}`}>{formatStockConnectReferenceReturnPct(connectReturnPct)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.offer_to_market_cap_pct)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.public_offer_pct)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.cornerstone_pct)}</td>
+                  <td className="whitespace-normal px-5 py-2 text-right leading-tight">
+                    <div>{candidate.application_tier_count || '—'} 档</div>
+                    {candidate.application_lot_tiers_source ? <div className="mt-1 text-[11px] text-slate-500">{candidate.application_lot_tiers_source}</div> : null}
+                    <div className="mt-1 text-xs text-slate-500">{formatLotTierPreview(candidate.application_lot_tiers)}</div>
+                  </td>
+                  <td className="px-5 py-3 text-right"><ForecastPercent actual={candidate.one_lot_success_rate} forecast={candidate.forecast_one_lot_success_rate} /></td>
+                  <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.public_subscription_multiple} forecast={candidate.forecast_public_subscription_multiple} /></td>
+                  <td className="px-5 py-3 text-right"><ForecastMultiple forecast={candidate.model_public_subscription_multiple ?? candidate.forecast_public_subscription_multiple} /></td>
+                  <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.manual_public_subscription_multiple} /></td>
+                  <td className="px-5 py-3 text-right">{publicMultipleSourceLabel(candidate.public_subscription_multiple_source)}</td>
+                  <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.margin_subscription_multiple} forecast={candidate.forecast_margin_subscription_multiple} /></td>
+                  <td className="px-5 py-3 text-right"><ForecastMultiple actual={candidate.international_subscription_multiple} forecast={candidate.forecast_international_subscription_multiple} /></td>
+                  <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.recent_ipo_avg_return)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.recent_ipo_win_rate)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.recent_ipo_break_rate)}</td>
+                  <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.recent_ipo_momentum)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.recent_ipo_return_volatility)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalNumber(candidate.recent_ipo_count_30d)}</td>
+                  <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.revenue_growth)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.gross_margin)}</td>
+                  <td className="px-5 py-3 text-right">{formatSignedPercent(candidate.net_margin)}</td>
+                  <td className="px-5 py-3 text-right">{formatOptionalPercent(candidate.fee_pct)}</td>
+                </tr>
+              )
+            })}
             {!loading && candidates.length === 0 ? (
               <tr>
-                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={36}>
+                <td className="px-5 py-8 text-center text-sm text-slate-500" colSpan={37}>
                   暂无未上市候选
                 </td>
               </tr>
@@ -1449,6 +1455,24 @@ function formatSignedPercent(value?: number) {
 
 function formatOptionalSignedPercent(value?: number) {
   return value === undefined || value === 0 ? '-' : formatPercent(value)
+}
+
+function stockConnectReferenceReturnPct(candidate: HKIPOLiveCandidate) {
+  if (!candidate.market_cap_hkd || candidate.market_cap_hkd <= 0) {
+    return undefined
+  }
+  return stockConnectReferenceMarketCapHKD / candidate.market_cap_hkd - 1
+}
+
+function formatStockConnectReferenceReturnPct(value?: number) {
+  return value === undefined ? '—' : formatPercent(value)
+}
+
+function stockConnectReferenceTone(value?: number) {
+  if (value === undefined) {
+    return 'text-slate-400'
+  }
+  return value <= 0 ? 'text-emerald-300' : 'text-amber-300'
 }
 
 function toneForOptional(value?: number) {

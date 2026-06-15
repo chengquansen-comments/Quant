@@ -75,6 +75,61 @@ func AblationPresets() []AblationPreset {
 			config.SameDirectionTradeCooldownBars = 10
 			return config
 		})},
+		{Name: "legacy_confirmed_risk_overlay", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayConfirmedRisk
+			return config
+		})},
+		{Name: "legacy_soft_top_overlay", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlaySoftTop
+			return config
+		})},
+		{Name: "legacy_bottom_throttle_overlay", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayBottomThrottle
+			return config
+		})},
+		{Name: "legacy_low_turnover_overlay", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayLowTurnover
+			config.MinRebalanceDelta = 0.07
+			config.StateChangeCooldownBars = 7
+			config.SameDirectionTradeCooldownBars = 10
+			return config
+		})},
+		{Name: "legacy_low_turnover_sell_bypass", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayLowTurnoverSellBypass
+			config.MinRebalanceDelta = 0.07
+			config.StateChangeCooldownBars = 7
+			config.SameDirectionTradeCooldownBars = 10
+			return config
+		})},
+		{Name: "legacy_low_turnover_risk_bypass", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayLowTurnoverRiskBypass
+			config.MinRebalanceDelta = 0.07
+			config.StateChangeCooldownBars = 7
+			config.SameDirectionTradeCooldownBars = 10
+			return config
+		})},
+		{Name: "legacy_low_turnover_drawdown_guard", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayLowTurnoverDrawdownGuard
+			config.MinRebalanceDelta = 0.07
+			config.StateChangeCooldownBars = 7
+			config.SameDirectionTradeCooldownBars = 10
+			return config
+		})},
+		{Name: "legacy_low_turnover_hybrid", Params: presetParams(func(config Config) Config {
+			config.Mode = ModeLegacyOverlay
+			config.LegacyOverlayMode = LegacyOverlayLowTurnoverHybrid
+			config.MinRebalanceDelta = 0.07
+			config.StateChangeCooldownBars = 7
+			config.SameDirectionTradeCooldownBars = 10
+			return config
+		})},
 		{Name: "adaptive_low_turnover_bottom_only", Params: presetParams(func(config Config) Config {
 			config.Mode = ModeAdaptive
 			config.MinRebalanceDelta = 0.05

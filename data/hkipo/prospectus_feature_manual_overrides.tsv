@@ -1,6 +1,13 @@
-stock_code	market_cap_hkd	cornerstone_pct	old_share_pct	price_to_sales	price_to_earnings	revenue_growth	gross_margin	net_margin	operating_cash_flow_margin	use_of_proceeds_growth_pct	source_note
-02589	11860000000	0.2597	0	3.345060	33.384596	-0.019003	0.313000	0.100000	0.128041	0.800000	prospectus pages 24,26,28,30,31,34,345,357; RMB/HKD fx 0.9264 from 02565 prospectus note
-09606	7868400000	0.3249	0	3.754931	0	0.086601	0.404206	-0.541110	0.147219	0.900000	prospectus pages 31,32,37,518,533; loss-making issuer PE set 0
-01333	6833700000	0.2697	0	9.962499	0	0.370293	0.058000	-0.432047	-0.424891	0.900000	prospectus pages 24,29,36,37,353,407; loss-making issuer PE set 0
-06831	4842100000	0	0.3000	1.168704	12.801055	0.069382		0.091232	0.191226	0.950000	prospectus pages 2,19,20,21,23,28,29,324,503; gross margin not explicitly reported as gross profit margin
-02565	6020910000	0.6582	0	0	0	0	0	0	0	0.910000	prospectus pages 29,31,32,33,432; prerevenue biotech, valuation ratios set 0 where denominator unavailable
+stock_code	sponsors	offer_size_hkd	market_cap_hkd	cornerstone_pct	old_share_pct	price_to_sales	price_to_earnings	revenue_growth	gross_margin	net_margin	operating_cash_flow_margin	use_of_proceeds_growth_pct	source_note
+02589			11860000000	0.2597	0	3.345060	33.384596	-0.019003	0.313000	0.100000	0.128041	0.800000	prospectus pages 24,26,28,30,31,34,345,357; RMB/HKD fx 0.9264 from 02565 prospectus note
+09606			7868400000	0.3249	0	3.754931	0	0.086601	0.404206	-0.541110	0.147219	0.900000	prospectus pages 31,32,37,518,533; loss-making issuer PE set 0
+01333			6833700000	0.2697	0	9.962499	0	0.370293	0.058000	-0.432047	-0.424891	0.900000	prospectus pages 24,29,36,37,353,407; loss-making issuer PE set 0
+06831			4842100000	0	0.3000	1.168704	12.801055	0.069382		0.091232	0.191226	0.950000	prospectus pages 2,19,20,21,23,28,29,324,503; gross margin not explicitly reported as gross profit margin
+02565			6020910000	0.6582	0	0	0	0	0	0	0	0.910000	prospectus pages 29,31,32,33,432; prerevenue biotech, valuation ratios set 0 where denominator unavailable
+06675	China International Capital Corporation Hong Kong Securities Limited / Guotai Junan Capital Limited	980552520	6959200000	0.2886	0			0.374981	0.280000	-0.691758	-0.363363		prospectus pages 2,14,18,20,205; sponsors from HKEX prospectus cover/participating parties
+01392	CMBC International Capital Limited / SPDB International Capital Limited	613170000	5574300000	0	0			0.279296	0.223000	0.043978	-0.194333		prospectus pages 2,10,14,18,19,121; no cornerstone investor; sponsors from HKEX prospectus cover/participating parties
+06067	China Securities (International) Corporate Finance Company Limited	1342721030	26653300000	0.4514	0			0.162769	0.217000	0.035103	0.184582		prospectus pages 2,10,16,21,222; sponsors from HKEX prospectus participating parties
+06132	CITIC Securities (Hong Kong) Limited	1112480000	6020400000	0	0			6.212222		-10.405485	-6.889077		prospectus pages 2,25,26,27; no cornerstone investor; gross margin not reported; sponsors from HKEX prospectus cover
+06658	CITIC Securities (Hong Kong) Limited / Guoyuan Capital (Hong Kong) Limited	499605478	3434590000	0.2955	0			0.058609	0.355813	0.106439	0.043533		prospectus pages 2,10,15,16,18,174; sponsors from HKEX prospectus cover/participating parties
+06106	China International Capital Corporation Hong Kong Securities Limited	1066525680	11226525680	0.4334	0			0.302231	0.474000	-0.106514	-0.062909		prospectus pages 2,10,22,255; fixed offer price; sponsors from HKEX prospectus parties
+02335	CCB International Capital Limited / China Merchants Securities (HK) Co., Limited	1219142400	6966547350	0.3685	0			-0.425037		-80.362451	-59.595828		prospectus pages 2,10,68,231-232,263; offer price uses max HK$21.00 for application cash lock; no product revenue or gross margin reported; revenue ratios use other income

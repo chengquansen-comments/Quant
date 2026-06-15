@@ -3,6 +3,7 @@ package hkipo
 import (
 	"math"
 	"sort"
+	"strconv"
 	"strings"
 
 	"quantsaas/internal/quant"
@@ -92,9 +93,12 @@ type optimizerOption struct {
 const optimizerCashUnitHKD = 1000.0
 
 type optimizerState struct {
-	ExpectedNetHKD float64
-	CashUsedHKD    float64
-	Choices        []int
+	ExpectedNetHKD      float64
+	CashUsedHKD         float64
+	Choices             []int
+	FundingWindowActive bool
+	FundingSlotDays     []int64
+	FundingUsedUnits    []int
 }
 
 type ReturnPrediction struct {
@@ -199,7 +203,7 @@ func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget f
 		intents[i] = fallback
 	}
 
-	state := optimizeCandidateOptions(optionsByCandidate, cashBudget)
+	state := optimizeCandidateOptionsForCandidates(candidates, optionsByCandidate, cashBudget, config)
 	for i, options := range optionsByCandidate {
 		choice := -1
 		if i < len(state.Choices) {
@@ -212,13 +216,7 @@ func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget f
 		}
 		intent := options[choice].Intent
 		if intent.Metadata != nil {
-			intent.Metadata["allocation_mode"] = "knapsack_optimizer"
-			intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
-			intent.Metadata["optimizer_selected"] = true
-			intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
-			intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
-			intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
-			intent.Metadata["optimizer_option_count"] = len(options)
+			writeOptimizerMetadata(intent.Metadata, state, cashBudget, len(options), true)
 			intent.Metadata["optimizer_option_rank"] = options[choice].OptionRank
 		}
 		attachLadderEvaluations(&intent, candidates[i], cashBudget, config, true)
@@ -275,7 +273,7 @@ func rankCandidatesByR44ExpectedReturn(candidates []CandidateSnapshot, cashBudge
 		intents[i] = r44VetoIntent(intents[i], candidate, r41EVs[i], ranks[i])
 	}
 
-	state := optimizeCandidateOptions(optionsByCandidate, cashBudget)
+	state := optimizeCandidateOptionsForCandidates(candidates, optionsByCandidate, cashBudget, config)
 	for i, options := range optionsByCandidate {
 		choice := -1
 		if i < len(state.Choices) {
@@ -288,13 +286,7 @@ func rankCandidatesByR44ExpectedReturn(candidates []CandidateSnapshot, cashBudge
 		}
 		intent := options[choice].Intent
 		if intent.Metadata != nil {
-			intent.Metadata["allocation_mode"] = "knapsack_optimizer"
-			intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
-			intent.Metadata["optimizer_selected"] = true
-			intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
-			intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
-			intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
-			intent.Metadata["optimizer_option_count"] = len(options)
+			writeOptimizerMetadata(intent.Metadata, state, cashBudget, len(options), true)
 			intent.Metadata["optimizer_option_rank"] = options[choice].OptionRank
 			intent.Metadata["return_r44_sidecar_rank"] = ranks[i]
 			intent.Metadata["return_r44_sidecar_active"] = false
@@ -394,6 +386,72 @@ func optimizeCandidateOptions(optionsByCandidate [][]optimizerOption, cashBudget
 	return best
 }
 
+func optimizeCandidateOptionsForCandidates(candidates []CandidateSnapshot, optionsByCandidate [][]optimizerOption, cashBudget float64, config ModelConfig) optimizerState {
+	if state, ok := optimizeCandidateOptionsByFundingWindow(candidates, optionsByCandidate, cashBudget, config); ok {
+		return state
+	}
+	return optimizeCandidateOptions(optionsByCandidate, cashBudget)
+}
+
+func optimizeCandidateOptionsByFundingWindow(candidates []CandidateSnapshot, optionsByCandidate [][]optimizerOption, cashBudget float64, config ModelConfig) (optimizerState, bool) {
+	slots, ok := fundingWindowSlotDays(candidates, optionsByCandidate, config)
+	if !ok {
+		return optimizerState{}, false
+	}
+	budgetUnits := optimizerBudgetUnits(cashBudget)
+	if budgetUnits <= 0 {
+		return optimizerState{Choices: makeSkipChoices(len(optionsByCandidate)), FundingWindowActive: true, FundingSlotDays: slots}, true
+	}
+	zeroUnits := make([]int, len(slots))
+	states := map[string]optimizerState{
+		fundingUnitsKey(zeroUnits): {
+			Choices:             makeSkipChoices(len(optionsByCandidate)),
+			FundingWindowActive: true,
+			FundingSlotDays:     slots,
+			FundingUsedUnits:    zeroUnits,
+		},
+	}
+	for candidateIndex, options := range optionsByCandidate {
+		next := make(map[string]optimizerState, len(states)*(len(options)+1))
+		for _, state := range states {
+			skip := cloneOptimizerState(state)
+			skip.Choices[candidateIndex] = -1
+			keepBestFundingWindowState(next, skip)
+			for optionIndex, option := range options {
+				optionUnits, ok := fundingWindowOptionUnits(candidates[candidateIndex], option, slots, config)
+				if !ok {
+					return optimizerState{}, false
+				}
+				usedUnits, fits := addFundingUnits(state.FundingUsedUnits, optionUnits, budgetUnits)
+				if !fits {
+					continue
+				}
+				candidate := cloneOptimizerState(state)
+				candidate.Choices[candidateIndex] = optionIndex
+				candidate.ExpectedNetHKD += option.Intent.ExpectedNetHKD
+				candidate.FundingUsedUnits = usedUnits
+				candidate.CashUsedHKD = float64(maxFundingUnits(usedUnits)) * optimizerCashUnitHKD
+				keepBestFundingWindowState(next, candidate)
+			}
+		}
+		states = pruneFundingWindowStates(next)
+	}
+	best := optimizerState{
+		Choices:             makeSkipChoices(len(optionsByCandidate)),
+		FundingWindowActive: true,
+		FundingSlotDays:     slots,
+		FundingUsedUnits:    zeroUnits,
+	}
+	bestSet := false
+	for _, state := range states {
+		if !bestSet || betterOptimizerState(state, best) {
+			best = state
+			bestSet = true
+		}
+	}
+	return best, true
+}
+
 func pruneOptimizerStates(states map[int]optimizerState) map[int]optimizerState {
 	keys := make([]int, 0, len(states))
 	for units := range states {
@@ -411,6 +469,184 @@ func pruneOptimizerStates(states map[int]optimizerState) map[int]optimizerState 
 		bestNet = state.ExpectedNetHKD
 	}
 	return pruned
+}
+
+func fundingWindowSlotDays(candidates []CandidateSnapshot, optionsByCandidate [][]optimizerOption, config ModelConfig) ([]int64, bool) {
+	if config.FundingWindowMaxGapDays <= 0 || len(candidates) == 0 {
+		return nil, false
+	}
+	closeDays := make([]int64, 0, len(candidates))
+	closeSeen := map[int64]bool{}
+	var minDay int64
+	var maxDay int64
+	activeCandidates := 0
+	for i, candidate := range candidates {
+		if i >= len(optionsByCandidate) || len(optionsByCandidate[i]) == 0 {
+			continue
+		}
+		closeDay, releaseDay, ok := candidateFundingWindowDays(candidate, config)
+		if !ok {
+			return nil, false
+		}
+		activeCandidates++
+		if !closeSeen[closeDay] {
+			closeDays = append(closeDays, closeDay)
+			closeSeen[closeDay] = true
+		}
+		if minDay == 0 || closeDay < minDay {
+			minDay = closeDay
+		}
+		if releaseDay > maxDay {
+			maxDay = releaseDay
+		}
+	}
+	if activeCandidates == 0 || len(closeDays) < 2 {
+		return nil, false
+	}
+	sort.Slice(closeDays, func(i, j int) bool { return closeDays[i] < closeDays[j] })
+	maxGap := int64(config.FundingWindowMaxGapDays)
+	for i := 1; i < len(closeDays); i++ {
+		if closeDays[i]-closeDays[i-1] > maxGap {
+			return nil, false
+		}
+	}
+	if minDay == 0 || maxDay < minDay || maxDay-minDay > 31 {
+		return nil, false
+	}
+	slots := make([]int64, 0, maxDay-minDay+1)
+	for day := minDay; day <= maxDay; day++ {
+		slots = append(slots, day)
+	}
+	return slots, true
+}
+
+func candidateFundingWindowDays(candidate CandidateSnapshot, config ModelConfig) (int64, int64, bool) {
+	if candidate.DecisionMS <= 0 {
+		return 0, 0, false
+	}
+	closeDay := fundingDay(candidate.DecisionMS)
+	releaseMS := candidate.CashReleaseMS
+	if releaseMS <= 0 {
+		if candidate.DaysLocked > 0 {
+			releaseMS = candidate.DecisionMS + int64(candidate.DaysLocked)*millisecondsPerDay
+		} else if candidate.ListingMS > 0 {
+			releaseMS = candidate.ListingMS
+		} else {
+			releaseMS = candidate.DecisionMS + int64(config.DefaultDaysLocked)*millisecondsPerDay
+		}
+	}
+	releaseDay := fundingDay(releaseMS)
+	if releaseDay < closeDay {
+		releaseDay = closeDay
+	}
+	return closeDay, releaseDay, true
+}
+
+func fundingDay(ms int64) int64 {
+	if ms <= 0 {
+		return 0
+	}
+	return ms / millisecondsPerDay
+}
+
+func fundingWindowOptionUnits(candidate CandidateSnapshot, option optimizerOption, slots []int64, config ModelConfig) ([]int, bool) {
+	closeDay, releaseDay, ok := candidateFundingWindowDays(candidate, config)
+	if !ok {
+		return nil, false
+	}
+	costUnits := option.CostUnits
+	if costUnits <= 0 {
+		costUnits = optimizerCostUnits(option.Intent.CashRequiredHKD)
+	}
+	units := make([]int, len(slots))
+	for i, day := range slots {
+		if day >= closeDay && day <= releaseDay {
+			units[i] = costUnits
+		}
+	}
+	return units, true
+}
+
+func addFundingUnits(left, right []int, budgetUnits int) ([]int, bool) {
+	if len(left) != len(right) {
+		return nil, false
+	}
+	out := make([]int, len(left))
+	for i := range left {
+		out[i] = left[i] + right[i]
+		if out[i] > budgetUnits {
+			return nil, false
+		}
+	}
+	return out, true
+}
+
+func keepBestFundingWindowState(states map[string]optimizerState, candidate optimizerState) {
+	key := fundingUnitsKey(candidate.FundingUsedUnits)
+	incumbent, ok := states[key]
+	if !ok || betterOptimizerState(candidate, incumbent) {
+		states[key] = candidate
+	}
+}
+
+func pruneFundingWindowStates(states map[string]optimizerState) map[string]optimizerState {
+	values := make([]optimizerState, 0, len(states))
+	for _, state := range states {
+		values = append(values, state)
+	}
+	pruned := make(map[string]optimizerState, len(values))
+	for i, candidate := range values {
+		dominated := false
+		for j, challenger := range values {
+			if i == j {
+				continue
+			}
+			if fundingWindowStateDominates(challenger, candidate) {
+				dominated = true
+				break
+			}
+		}
+		if !dominated {
+			keepBestFundingWindowState(pruned, candidate)
+		}
+	}
+	return pruned
+}
+
+func fundingWindowStateDominates(candidate, incumbent optimizerState) bool {
+	if candidate.ExpectedNetHKD+1e-9 < incumbent.ExpectedNetHKD {
+		return false
+	}
+	if len(candidate.FundingUsedUnits) != len(incumbent.FundingUsedUnits) {
+		return false
+	}
+	for i := range candidate.FundingUsedUnits {
+		if candidate.FundingUsedUnits[i] > incumbent.FundingUsedUnits[i] {
+			return false
+		}
+	}
+	return candidate.ExpectedNetHKD > incumbent.ExpectedNetHKD+1e-9 || candidate.CashUsedHKD <= incumbent.CashUsedHKD+1e-9
+}
+
+func fundingUnitsKey(units []int) string {
+	var b strings.Builder
+	for i, unit := range units {
+		if i > 0 {
+			b.WriteByte(',')
+		}
+		b.WriteString(strconv.Itoa(unit))
+	}
+	return b.String()
+}
+
+func maxFundingUnits(units []int) int {
+	maxUnits := 0
+	for _, unit := range units {
+		if unit > maxUnits {
+			maxUnits = unit
+		}
+	}
+	return maxUnits
 }
 
 func optimizerLotOptions(candidate CandidateSnapshot, cashBudget float64, config ModelConfig) []int {
@@ -581,6 +817,16 @@ func cloneOptimizerState(state optimizerState) optimizerState {
 	choices := make([]int, len(state.Choices))
 	copy(choices, state.Choices)
 	state.Choices = choices
+	if len(state.FundingSlotDays) > 0 {
+		fundingSlotDays := make([]int64, len(state.FundingSlotDays))
+		copy(fundingSlotDays, state.FundingSlotDays)
+		state.FundingSlotDays = fundingSlotDays
+	}
+	if len(state.FundingUsedUnits) > 0 {
+		fundingUsedUnits := make([]int, len(state.FundingUsedUnits))
+		copy(fundingUsedUnits, state.FundingUsedUnits)
+		state.FundingUsedUnits = fundingUsedUnits
+	}
 	return state
 }
 
@@ -611,19 +857,43 @@ func betterOptimizerFallback(candidate, incumbent SubscriptionIntent) bool {
 	return candidate.ApplicationAmountHKD > incumbent.ApplicationAmountHKD
 }
 
+func writeOptimizerMetadata(metadata map[string]any, state optimizerState, cashBudget float64, optionCount int, selected bool) {
+	metadata["allocation_mode"] = optimizerAllocationMode(state)
+	metadata["optimizer_objective"] = optimizerObjective(state)
+	metadata["optimizer_selected"] = selected
+	metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
+	metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
+	metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
+	metadata["optimizer_option_count"] = optionCount
+	if state.FundingWindowActive {
+		metadata["funding_window_active"] = true
+		metadata["funding_window_slot_count"] = len(state.FundingSlotDays)
+		metadata["funding_window_max_used_units"] = maxFundingUnits(state.FundingUsedUnits)
+		metadata["optimizer_peak_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
+	}
+}
+
+func optimizerAllocationMode(state optimizerState) string {
+	if state.FundingWindowActive {
+		return "funding_window_optimizer"
+	}
+	return "knapsack_optimizer"
+}
+
+func optimizerObjective(state optimizerState) string {
+	if state.FundingWindowActive {
+		return "max_expected_net_hkd_with_funding_window"
+	}
+	return "max_expected_net_hkd"
+}
+
 func markOptimizerSkip(intent *SubscriptionIntent, state optimizerState, cashBudget float64, optionCount int) {
 	intent.Action = ActionSkip
 	if intent.Reason == "r44_rank_score_sidecar_veto" {
 		if intent.Metadata == nil {
 			intent.Metadata = map[string]any{}
 		}
-		intent.Metadata["allocation_mode"] = "knapsack_optimizer"
-		intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
-		intent.Metadata["optimizer_selected"] = false
-		intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
-		intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
-		intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
-		intent.Metadata["optimizer_option_count"] = optionCount
+		writeOptimizerMetadata(intent.Metadata, state, cashBudget, optionCount, false)
 		return
 	}
 	if intent.ExpectedNetHKD <= 0 {
@@ -634,13 +904,7 @@ func markOptimizerSkip(intent *SubscriptionIntent, state optimizerState, cashBud
 	if intent.Metadata == nil {
 		intent.Metadata = map[string]any{}
 	}
-	intent.Metadata["allocation_mode"] = "knapsack_optimizer"
-	intent.Metadata["optimizer_objective"] = "max_expected_net_hkd"
-	intent.Metadata["optimizer_selected"] = false
-	intent.Metadata["optimizer_cash_budget_hkd"] = roundHKD(cashBudget)
-	intent.Metadata["optimizer_cash_used_hkd"] = roundHKD(state.CashUsedHKD)
-	intent.Metadata["optimizer_total_expected_net_hkd"] = roundHKD(state.ExpectedNetHKD)
-	intent.Metadata["optimizer_option_count"] = optionCount
+	writeOptimizerMetadata(intent.Metadata, state, cashBudget, optionCount, false)
 }
 
 func r44VetoIntent(intent SubscriptionIntent, candidate CandidateSnapshot, originalEV float64, rank int) SubscriptionIntent {

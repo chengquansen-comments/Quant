@@ -83,7 +83,7 @@ func (s *adaptiveStateTradeStats) add(diagnostics map[string]any, notional float
 }
 
 func adaptiveDiagnosticsOptionsFromCyclePivotConfig(config cyclepivot.Config) *AdaptiveDiagnosticsOptions {
-	if config.Mode != cyclepivot.ModeAdaptive {
+	if config.Mode != cyclepivot.ModeAdaptive && config.Mode != cyclepivot.ModeLegacyOverlay {
 		return nil
 	}
 	config = cyclepivot.ClampConfig(config)

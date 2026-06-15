@@ -2,14 +2,14 @@
 
 ## Executive Summary
 
-- mode: walk_forward
-- sample_count: 163
-- leakage_guard_pass: true
+- mode: ordinary
+- sample_count: 172
+- leakage_guard_pass: false
 - return_production_activation_ready: false
 - selected_production_model_kind: market_regime_alpha_production
 - champion_param_activation_ready: false
 - promotion_candidate: false
-- promotion_reason: loss_ipo_avoidance_rate_below_current
+- promotion_reason: leakage_guard_fail;loss_ipo_avoidance_rate_below_current
 
 ## CodeGraph Impact Check
 
@@ -47,90 +47,89 @@
 
 | model | mae | rmse | direction | positive_precision | negative_precision | tail_loss_capture | ev_rank_corr | top_k_ev_hit_rate | loss_avoid |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| current_production_return_model | 0.6009 | 0.8579 | 0.7239 | 0.8443 | 0.3659 | 0.4118 | 0.1690 | 0.5857 | 0.4412 |
-| heuristic_rule_baseline | 0.5182 | 0.8337 | 0.7853 | 0.7901 | 0.0000 | 0.0000 | 0.1600 | 0.5429 | 0.0000 |
-| market_bucket_baseline | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
-| market_regime_prior_v2 | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
-| alpha_overlay_challenger | 0.4597 | 0.6817 | 0.7301 | 0.7972 | 0.2500 | 0.1765 | 0.2886 | 0.6000 | 0.1471 |
-| batch_rank_challenger | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
-| break_tail_guard_challenger | 0.4721 | 0.6947 | 0.7423 | 0.8129 | 0.3333 | 0.2353 | 0.2829 | 0.6000 | 0.2353 |
-| market_regime_alpha_rank_tail_challenger | 0.4619 | 0.6865 | 0.7362 | 0.8116 | 0.3200 | 0.2353 | 0.2886 | 0.6000 | 0.2353 |
-| return_residual_challenger | 0.5025 | 0.8103 | 0.7853 | 0.7901 | 0.0000 | 0.0000 | 0.1641 | 0.5286 | 0.0000 |
-| market_bucket_challenger | 0.4580 | 0.7086 | 0.7975 | 0.8243 | 0.5333 | 0.2353 | 0.2604 | 0.5857 | 0.2353 |
+| current_production_return_model | 0.4916 | 0.7108 | 0.6919 | 0.8134 | 0.2632 | 0.2222 | 0.1556 | 0.5000 | 0.2857 |
+| heuristic_rule_baseline | 0.4910 | 0.8061 | 0.7907 | 0.7988 | 0.3333 | 0.0000 | 0.1919 | 0.5135 | 0.0286 |
+| market_bucket_baseline | 0.4286 | 0.6513 | 0.7151 | 0.8333 | 0.3250 | 0.3889 | 0.2324 | 0.6351 | 0.3714 |
+| market_regime_prior_v2 | 0.4286 | 0.6513 | 0.7151 | 0.8333 | 0.3250 | 0.3889 | 0.2324 | 0.6351 | 0.3714 |
+| alpha_overlay_challenger | 0.4256 | 0.6475 | 0.7093 | 0.8175 | 0.2857 | 0.2222 | 0.3595 | 0.5811 | 0.2857 |
+| batch_rank_challenger | 0.4286 | 0.6513 | 0.7151 | 0.8333 | 0.3250 | 0.3889 | 0.2324 | 0.6351 | 0.3714 |
+| break_tail_guard_challenger | 0.4368 | 0.6559 | 0.7151 | 0.8333 | 0.3250 | 0.3889 | 0.2189 | 0.6351 | 0.3714 |
+| market_regime_alpha_rank_tail_challenger | 0.4286 | 0.6513 | 0.7151 | 0.8333 | 0.3250 | 0.3889 | 0.2324 | 0.6351 | 0.3714 |
+| return_residual_challenger | 0.4617 | 0.7565 | 0.7965 | 0.8000 | 0.5000 | 0.0000 | 0.1934 | 0.5135 | 0.0286 |
+| market_bucket_challenger | 0.4101 | 0.6379 | 0.7442 | 0.8000 | 0.2353 | 0.0000 | 0.2668 | 0.6351 | 0.1143 |
 
 ## Alpha Search Summary
 
 - alpha_search_summary: alpha_overlay_pass=false;batch_rank_pass=false;break_tail_pass=false;combo_pass=false
-- alpha_overlay: fail:loss_avoidance_below_prior
-- batch_rank: fail:same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct
-- break_tail: fail:loss_avoidance_not_improved;mae_worse_than_prior_by_more_than_2pct
-- combo: fail:combo_top_k_lift_vs_current_below_5pct;combo_no_core_business_metric_lift_vs_prior
+- alpha_overlay: fail:leakage_guard_fail;top_k_below_prior;loss_avoidance_below_prior
+- batch_rank: fail:leakage_guard_fail;same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct
+- break_tail: fail:leakage_guard_fail;loss_avoidance_not_improved
+- combo: fail:leakage_guard_fail;combo_no_core_business_metric_lift_vs_prior
 
 ## Walk-forward Metrics
 
 - walk-forward mode is the promotion source of truth; ordinary mode is diagnostic only.
-- prior_top_k_ev_hit_rate: 0.6000
-- combo_top_k_ev_hit_rate: 0.6000
-- prior_ev_rank_correlation: 0.2886
-- combo_ev_rank_correlation: 0.2886
+- prior_top_k_ev_hit_rate: 0.6351
+- combo_top_k_ev_hit_rate: 0.6351
+- prior_ev_rank_correlation: 0.2324
+- combo_ev_rank_correlation: 0.2324
 
 
 ## Market Bucket Challenger
 
 - model: walk-forward-safe hierarchical market bucket center
 - robust_center: median + trimmed mean blend by demand/market state
-- challenger_vs_current_improvement_pct: 23.78%
-- challenger_vs_baseline_improvement_pct: 0.85%
-- challenger_active_count: 124
-- challenger_fallback_count: 39
-- challenger_fallback[heuristic_rule_baseline]: 39
+- challenger_vs_current_improvement_pct: 16.60%
+- challenger_vs_baseline_improvement_pct: 4.33%
+- challenger_active_count: 162
+- challenger_fallback_count: 10
+- challenger_fallback[heuristic_rule_baseline]: 10
 
 ## Market Regime Prior V2
 
 - model: rolling quantile demand buckets + robust center + diagnostics fallback
-- guard_pass_vs_market_bucket_baseline: true
-- guard_reason: prior_v2_guard_pass top_k_delta=0.0000 ev_rank_delta=0.0000 loss_avoid_delta=0.0000
-- active_count: 162
-- fallback_count: 1
-- prior_v2_fallback[heuristic_rule_baseline]: 1
+- guard_pass_vs_market_bucket_baseline: false
+- guard_reason: leakage_guard_fail
+- active_count: 172
+- fallback_count: 0
 
 ## Alpha Overlay Challenger
 
 - model: market_regime_prior_v2 + clipped weighted peer alpha
-- active_count: 142
-- fallback_count: 21
-- avg_peer_count: 90.73
-- avg_shrink: 0.8412
+- active_count: 172
+- fallback_count: 0
+- avg_peer_count: 169.64
+- avg_shrink: 1.0000
 - clip_count: 0
-- guard: fail:loss_avoidance_below_prior
+- guard: fail:leakage_guard_fail;top_k_below_prior;loss_avoidance_below_prior
 
 ## Batch Rank Challenger
 
 - model: same-batch EV rank adjustment only; return point forecast remains prior based
-- active_count: 100
-- fallback_count: 63
-- pairwise_accuracy: 0.5913
-- same_batch_best_pick_rate: 0.6000
-- same_batch_loss_avoidance: 0.8286
-- guard: fail:same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct
+- active_count: 104
+- fallback_count: 68
+- pairwise_accuracy: 0.6435
+- same_batch_best_pick_rate: 0.6216
+- same_batch_loss_avoidance: 0.8243
+- guard: fail:leakage_guard_fail;same_batch_best_pick_not_better_than_prior;top_k_lift_below_5pct
 
 ## Break / Tail Guard
 
 - model: historical bucket break risk and top-tail adjustment, clipped to small return moves
-- break_risk_active_count: 115
-- fallback_count: 48
-- break_risk_score_avg: 0.2310
-- tail_upside_score_avg: 0.9030
-- break_recall: 0.2353
-- top_decile_capture: 0.0588
-- guard: fail:loss_avoidance_not_improved;mae_worse_than_prior_by_more_than_2pct
+- break_risk_active_count: 165
+- fallback_count: 7
+- break_risk_score_avg: 0.2237
+- tail_upside_score_avg: 0.8940
+- break_recall: 0.3714
+- top_decile_capture: 0.0000
+- guard: fail:leakage_guard_fail;loss_avoidance_not_improved
 
 ## Combined Challenger
 
 - enabled_modules: market_regime_prior_v2
 - disabled_modules: alpha_overlay, batch_rank, break_tail
 - combo_promotion_candidate: false
-- combo_promotion_reason: combo_top_k_lift_vs_current_below_5pct;combo_no_core_business_metric_lift_vs_prior
+- combo_promotion_reason: leakage_guard_fail;combo_no_core_business_metric_lift_vs_prior
 - recommended_next_action: block_return_production_change
 
 ## Selected Production Return Model
@@ -150,30 +149,29 @@
 - champion_param_fallback_chain: market_regime_alpha_production -> market_regime_prior_v2 -> ridge_v1_affine_calibrated -> heuristic_rule_baseline
 - champion_param_promotion_guard_pass: false
 - champion_param_output_path: data/hkipo/return_model_champion_param_pack.json
-- fallback_distribution[heuristic_rule_baseline]: 1
 - production_guard_pass: false
-- production_guard_reason: selected_top_k_lift_vs_current_below_5pct;selected_loss_avoidance_not_better_than_current
+- production_guard_reason: leakage_guard_fail
 
 ## Production Guard
 
 - production_guard_pass: false
-- production_guard_reason: selected_top_k_lift_vs_current_below_5pct;selected_loss_avoidance_not_better_than_current
-- vs_current_top_k_delta: 0.0143
-- vs_current_ev_rank_delta: 0.1196
-- vs_current_loss_avoidance_delta: -0.2059
+- production_guard_reason: leakage_guard_fail
+- vs_current_top_k_delta: 0.1351
+- vs_current_ev_rank_delta: 0.0768
+- vs_current_loss_avoidance_delta: 0.0857
 - vs_prior_top_k_delta: 0.0000
 - vs_prior_ev_rank_delta: 0.0000
 - vs_prior_loss_avoidance_delta: 0.0000
 
 ## EV Ranking Diagnostics
 
-- current_ev_rank_correlation: 0.1690
-- residual_ev_rank_correlation: 0.1641
-- market_bucket_baseline_ev_rank_correlation: 0.2886
-- market_regime_prior_v2_ev_rank_correlation: 0.2886
-- market_bucket_challenger_ev_rank_correlation: 0.2604
-- market_bucket_top_k_lift: 0.00%
-- market_bucket_loss_avoidance_lift: -46.67%
+- current_ev_rank_correlation: 0.1556
+- residual_ev_rank_correlation: 0.1934
+- market_bucket_baseline_ev_rank_correlation: 0.2324
+- market_regime_prior_v2_ev_rank_correlation: 0.2324
+- market_bucket_challenger_ev_rank_correlation: 0.2668
+- market_bucket_top_k_lift: 27.03%
+- market_bucket_loss_avoidance_lift: -60.00%
 
 ## Segment Stability
 
@@ -183,19 +181,19 @@
 ## Promotion Decision
 
 - market_bucket_promotion_candidate: false
-- market_bucket_promotion_reason: loss_ipo_avoidance_rate_below_current
+- market_bucket_promotion_reason: leakage_guard_fail;loss_ipo_avoidance_rate_below_current
 - combo_promotion_candidate: false
-- combo_promotion_reason: combo_top_k_lift_vs_current_below_5pct;combo_no_core_business_metric_lift_vs_prior
+- combo_promotion_reason: leakage_guard_fail;combo_no_core_business_metric_lift_vs_prior
 - production_guard_pass: false
-- production_guard_reason: selected_top_k_lift_vs_current_below_5pct;selected_loss_avoidance_not_better_than_current
+- production_guard_reason: leakage_guard_fail
 
 ## Risks and Disabled Modules
 
 - disabled_modules: alpha_overlay, batch_rank, break_tail
 - disabled modules remain available for diagnostics but are not counted in guarded combo metrics.
 - top_bucket_samples:
-  - hot:extreme:low:medium:unknown:unknown sample_count=32 median=0.9587 trimmed_mean=0.9095
+  - hot:extreme:low:medium:unknown:unknown sample_count=33 median=0.9173 trimmed_mean=0.8896
   - hot:high:low:medium:unknown:unknown sample_count=24 median=0.8543 trimmed_mean=0.7363
-  - hot:low:low:medium:unknown:unknown sample_count=19 median=-0.0500 trimmed_mean=-0.0368
+  - hot:low:low:medium:unknown:unknown sample_count=24 median=0.0000 trimmed_mean=-0.0449
   - hot:mid:low:large:unknown:unknown sample_count=17 median=0.1482 trimmed_mean=0.1996
   - hot:mid:low:medium:unknown:unknown sample_count=13 median=0.0007 trimmed_mean=0.0401

@@ -25,7 +25,7 @@ if (-not $SkipBuild) {
 
 Write-Host "Starting QuantSaaS locally at http://127.0.0.1:8080"
 Write-Host "Stable browser entry: http://127.0.0.1:8080"
-Write-Host "Vite dev entry, only when explicitly running npm run dev: http://127.0.0.1:5173"
+Write-Host "Browser, API, WebSocket, and frontend assets all use port 8080"
 Write-Host "Database: $DatabasePath"
 Write-Host "Redis: in-memory"
 & ".\bin\quantsaas.exe"

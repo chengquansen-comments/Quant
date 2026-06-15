@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-10T03:41:55.130053+00:00",
+  "generated_at": "2026-06-15T05:33:37.146645+00:00",
   "document_types": [
     "new_listing_announcement",
     "prospectus",
@@ -5831,12 +5831,12 @@
       "name": "Liuliumei",
       "listing_date": "2026-06-15",
       "doc_type": "allotment_result",
-      "status": "missing",
-      "title": "",
-      "source_url": "",
-      "local_path": "",
-      "bytes": 0,
-      "reason": "matching_document_not_found"
+      "status": "downloaded",
+      "title": "分配結果公告 公告及通告 - [配發結果] 公告及通告 - [配發結果]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061202101_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06658/06658_2026-06-15_allotment_result_2026061202101_c.pdf",
+      "bytes": 694309,
+      "reason": ""
     },
     {
       "stock_code": "06675",
@@ -5844,7 +5844,7 @@
       "listing_date": "2026-06-17",
       "doc_type": "new_listing_announcement",
       "status": "cached",
-      "title": "全球發售",
+      "title": "全球發售 公告及通告 - [正式通告] 公告及通告 - [正式通告]",
       "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900010_c.pdf",
       "local_path": "data/hkipo/hkex_documents/06675/06675_2026-06-17_new_listing_announcement_2026060900010_c.pdf",
       "bytes": 455180,
@@ -5856,7 +5856,7 @@
       "listing_date": "2026-06-17",
       "doc_type": "prospectus",
       "status": "cached",
-      "title": "全球發售",
+      "title": "全球發售 上市文件 - [發售以供認購] 上市文件 - [發售以供認購]",
       "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900030_c.pdf",
       "local_path": "data/hkipo/hkex_documents/06675/06675_2026-06-17_prospectus_2026060900030_c.pdf",
       "bytes": 7010511,
@@ -5873,34 +5873,214 @@
       "local_path": "",
       "bytes": 0,
       "reason": "matching_document_not_found"
+    },
+    {
+      "stock_code": "01392",
+      "name": "HQVT Technology",
+      "listing_date": "2026-06-22",
+      "doc_type": "new_listing_announcement",
+      "status": "downloaded",
+      "title": "全球發售 公告及通告 - [正式通告] 公告及通告 - [正式通告]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100006_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/01392/01392_2026-06-22_new_listing_announcement_2026061100006_c.pdf",
+      "bytes": 880685,
+      "reason": ""
+    },
+    {
+      "stock_code": "01392",
+      "name": "HQVT Technology",
+      "listing_date": "2026-06-22",
+      "doc_type": "prospectus",
+      "status": "downloaded",
+      "title": "全球發售 上市文件 - [發售以供認購] 上市文件 - [發售以供認購]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100016_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/01392/01392_2026-06-22_prospectus_2026061100016_c.pdf",
+      "bytes": 5085535,
+      "reason": ""
+    },
+    {
+      "stock_code": "01392",
+      "name": "HQVT Technology",
+      "listing_date": "2026-06-22",
+      "doc_type": "allotment_result",
+      "status": "missing",
+      "title": "",
+      "source_url": "",
+      "local_path": "",
+      "bytes": 0,
+      "reason": "matching_document_not_found"
+    },
+    {
+      "stock_code": "06067",
+      "name": "Senior Material",
+      "listing_date": "2026-06-23",
+      "doc_type": "new_listing_announcement",
+      "status": "downloaded",
+      "title": "全球發售 公告及通告 - [正式通告] 公告及通告 - [正式通告]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200024_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06067/06067_2026-06-23_new_listing_announcement_2026061200024_c.pdf",
+      "bytes": 734703,
+      "reason": ""
+    },
+    {
+      "stock_code": "06067",
+      "name": "Senior Material",
+      "listing_date": "2026-06-23",
+      "doc_type": "prospectus",
+      "status": "downloaded",
+      "title": "全球發售 上市文件 - [發售以供認購] 上市文件 - [發售以供認購]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06067/06067_2026-06-23_prospectus_2026061200032_c.pdf",
+      "bytes": 9065143,
+      "reason": ""
+    },
+    {
+      "stock_code": "06067",
+      "name": "Senior Material",
+      "listing_date": "2026-06-23",
+      "doc_type": "allotment_result",
+      "status": "missing",
+      "title": "",
+      "source_url": "",
+      "local_path": "",
+      "bytes": 0,
+      "reason": "matching_document_not_found"
+    },
+    {
+      "stock_code": "06132",
+      "name": "HJ Science-B",
+      "listing_date": "2026-06-23",
+      "doc_type": "new_listing_announcement",
+      "status": "downloaded",
+      "title": "全球發售 公告及通告 - [正式通告] 公告及通告 - [正式通告]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200082_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06132/06132_2026-06-23_new_listing_announcement_2026061200082_c.pdf",
+      "bytes": 296891,
+      "reason": ""
+    },
+    {
+      "stock_code": "06132",
+      "name": "HJ Science-B",
+      "listing_date": "2026-06-23",
+      "doc_type": "prospectus",
+      "status": "downloaded",
+      "title": "全球發售 上市文件 - [發售以供認購] 上市文件 - [發售以供認購]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200084_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06132/06132_2026-06-23_prospectus_2026061200084_c.pdf",
+      "bytes": 7731038,
+      "reason": ""
+    },
+    {
+      "stock_code": "06132",
+      "name": "HJ Science-B",
+      "listing_date": "2026-06-23",
+      "doc_type": "allotment_result",
+      "status": "missing",
+      "title": "",
+      "source_url": "",
+      "local_path": "",
+      "bytes": 0,
+      "reason": "matching_document_not_found"
+    },
+    {
+      "stock_code": "02335",
+      "name": "Micot Pharma-B",
+      "listing_date": "2026-06-24",
+      "doc_type": "new_listing_announcement",
+      "status": "downloaded",
+      "title": "全球發售 公告及通告 - [正式通告] 公告及通告 - [正式通告]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500008_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/02335/02335_2026-06-24_new_listing_announcement_2026061500008_c.pdf",
+      "bytes": 2116836,
+      "reason": ""
+    },
+    {
+      "stock_code": "02335",
+      "name": "Micot Pharma-B",
+      "listing_date": "2026-06-24",
+      "doc_type": "prospectus",
+      "status": "downloaded",
+      "title": "全球發售 上市文件 - [發售以供認購] 上市文件 - [發售以供認購]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500010_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/02335/02335_2026-06-24_prospectus_2026061500010_c.pdf",
+      "bytes": 7103616,
+      "reason": ""
+    },
+    {
+      "stock_code": "02335",
+      "name": "Micot Pharma-B",
+      "listing_date": "2026-06-24",
+      "doc_type": "allotment_result",
+      "status": "missing",
+      "title": "",
+      "source_url": "",
+      "local_path": "",
+      "bytes": 0,
+      "reason": "matching_document_not_found"
+    },
+    {
+      "stock_code": "06106",
+      "name": "Seer Tech",
+      "listing_date": "2026-06-24",
+      "doc_type": "new_listing_announcement",
+      "status": "downloaded",
+      "title": "全球發售 公告及通告 - [正式通告] 公告及通告 - [正式通告]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500012_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06106/06106_2026-06-24_new_listing_announcement_2026061500012_c.pdf",
+      "bytes": 747036,
+      "reason": ""
+    },
+    {
+      "stock_code": "06106",
+      "name": "Seer Tech",
+      "listing_date": "2026-06-24",
+      "doc_type": "prospectus",
+      "status": "downloaded",
+      "title": "全球發售 上市文件 - [發售以供認購] 上市文件 - [發售以供認購]",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500014_c.pdf",
+      "local_path": "data/hkipo/hkex_documents/06106/06106_2026-06-24_prospectus_2026061500014_c.pdf",
+      "bytes": 7827873,
+      "reason": ""
+    },
+    {
+      "stock_code": "06106",
+      "name": "Seer Tech",
+      "listing_date": "2026-06-24",
+      "doc_type": "allotment_result",
+      "status": "missing",
+      "title": "",
+      "source_url": "",
+      "local_path": "",
+      "bytes": 0,
+      "reason": "matching_document_not_found"
     }
   ],
   "summary": {
-    "total_rows": 489,
+    "total_rows": 504,
     "by_doc_type": {
       "new_listing_announcement": {
-        "total": 163,
-        "available": 163,
+        "total": 168,
+        "available": 168,
         "missing": 0,
         "error": 0
       },
       "prospectus": {
-        "total": 163,
-        "available": 163,
+        "total": 168,
+        "available": 168,
         "missing": 0,
         "error": 0
       },
       "allotment_result": {
-        "total": 163,
-        "available": 161,
-        "missing": 2,
+        "total": 168,
+        "available": 162,
+        "missing": 6,
         "error": 0
       }
     },
     "by_status": {
       "cached": 400,
-      "downloaded": 87,
-      "missing": 2
+      "downloaded": 98,
+      "missing": 6
     }
   }
 }

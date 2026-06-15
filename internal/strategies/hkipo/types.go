@@ -40,6 +40,9 @@ type CandidateSnapshot struct {
 	OfferPriceHKD float64 `json:"offer_price_hkd"`
 	BoardLotSize  int     `json:"board_lot_size"`
 	DaysLocked    int     `json:"days_locked"`
+	DecisionMS    int64   `json:"decision_ms,omitempty"`
+	ListingMS     int64   `json:"listing_ms,omitempty"`
+	CashReleaseMS int64   `json:"cash_release_ms,omitempty"`
 	// ApplicationLotTiers is the valid IPO application ladder in board lots.
 	// When present, sizing must snap to one of these tiers instead of any lot count.
 	ApplicationLotTiers       []int  `json:"application_lot_tiers,omitempty"`

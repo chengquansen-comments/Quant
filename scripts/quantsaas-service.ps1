@@ -18,10 +18,9 @@ $stdoutPath = Join-Path $repoRoot "logs/quantsaas.out.log"
 $stderrPath = Join-Path $repoRoot "logs/quantsaas.err.log"
 $fixedPort = 8080
 $stableUrl = "http://127.0.0.1:$fixedPort"
-$frontendDevUrl = "http://127.0.0.1:5173"
 
 if ($Port -ne $fixedPort) {
-  throw "Local QuantSaaS service is fixed to port $fixedPort. Use $frontendDevUrl only when running the Vite dev server explicitly."
+  throw "Local QuantSaaS service is fixed to port $fixedPort. Browser, API, WebSocket, and frontend assets must all use $stableUrl."
 }
 
 function Get-QuantSaaSProcess {
@@ -106,7 +105,6 @@ function Start-QuantSaaS {
   if ($ready) {
     Write-Host "QuantSaaS started. PID: $($process.Id)"
     Write-Host "Stable URL: $stableUrl"
-    Write-Host "Dev frontend URL, only when running npm run dev: $frontendDevUrl"
     Write-Host "Logs: $stdoutPath"
     if (-not $NoBrowser) {
       Start-Process $stableUrl

@@ -53,6 +53,7 @@ type ModelConfig struct {
 	LiquidityPenaltyPct              float64            `json:"liquidity_penalty_pct"`
 	DisableLadderEvaluations         bool               `json:"disable_ladder_evaluations,omitempty"`
 	DefaultDaysLocked                int                `json:"default_days_locked"`
+	FundingWindowMaxGapDays          int                `json:"funding_window_max_gap_days,omitempty"`
 	ReturnScalePct                   float64            `json:"return_scale_pct"`
 	ReturnIntercept                  float64            `json:"return_intercept"`
 	ReturnCalibrationIntercept       float64            `json:"return_calibration_intercept,omitempty"`
@@ -259,6 +260,12 @@ func clampConfig(config ModelConfig) ModelConfig {
 	}
 	if config.DefaultDaysLocked <= 0 {
 		config.DefaultDaysLocked = defaults.DefaultDaysLocked
+	}
+	if config.FundingWindowMaxGapDays < 0 {
+		config.FundingWindowMaxGapDays = 0
+	}
+	if config.FundingWindowMaxGapDays > 7 {
+		config.FundingWindowMaxGapDays = 7
 	}
 	if config.ReturnScalePct <= 0 {
 		config.ReturnScalePct = defaults.ReturnScalePct

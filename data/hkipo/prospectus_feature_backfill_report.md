@@ -1,49 +1,52 @@
 # HK IPO Prospectus Feature Backfill Report
 
 - Output: `data/hkipo/prospectus_feature_backfill.tsv`
-- Rows: 163
+- Rows: 172
 - Manual sample rows: 5
 
 ## Coverage
 
 | Field | Non-empty rows | Coverage |
 |---|---:|---:|
-| `stock_code` | 163 | 100.0% |
-| `name` | 163 | 100.0% |
-| `name_zh` | 163 | 100.0% |
-| `industry` | 163 | 100.0% |
-| `listing_date` | 163 | 100.0% |
-| `prospectus_path` | 163 | 100.0% |
-| `prospectus_url` | 162 | 99.4% |
-| `allotment_result_path` | 161 | 98.8% |
-| `allotment_result_url` | 160 | 98.2% |
-| `offer_price_hkd` | 163 | 100.0% |
-| `board_lot_size` | 163 | 100.0% |
-| `offer_size_hkd` | 161 | 98.8% |
-| `market_cap_hkd` | 158 | 96.9% |
-| `offer_to_market_cap_pct` | 156 | 95.7% |
-| `public_offer_pct` | 163 | 100.0% |
-| `estimated_final_public_offer_pct` | 163 | 100.0% |
-| `estimated_final_public_offer_hkd` | 161 | 98.8% |
-| `public_subscription_multiple` | 159 | 97.5% |
-| `one_lot_success_rate` | 157 | 96.3% |
-| `actual_day1_return_pct` | 156 | 95.7% |
-| `cornerstone_pct` | 120 | 73.6% |
+| `stock_code` | 172 | 100.0% |
+| `name` | 172 | 100.0% |
+| `name_zh` | 172 | 100.0% |
+| `industry` | 172 | 100.0% |
+| `sponsors` | 172 | 100.0% |
+| `sponsor_score` | 172 | 100.0% |
+| `underwriter_score` | 172 | 100.0% |
+| `listing_date` | 172 | 100.0% |
+| `prospectus_path` | 168 | 97.7% |
+| `prospectus_url` | 167 | 97.1% |
+| `allotment_result_path` | 162 | 94.2% |
+| `allotment_result_url` | 161 | 93.6% |
+| `offer_price_hkd` | 172 | 100.0% |
+| `board_lot_size` | 172 | 100.0% |
+| `offer_size_hkd` | 172 | 100.0% |
+| `market_cap_hkd` | 167 | 97.1% |
+| `offer_to_market_cap_pct` | 167 | 97.1% |
+| `public_offer_pct` | 172 | 100.0% |
+| `estimated_final_public_offer_pct` | 172 | 100.0% |
+| `estimated_final_public_offer_hkd` | 172 | 100.0% |
+| `public_subscription_multiple` | 165 | 95.9% |
+| `one_lot_success_rate` | 161 | 93.6% |
+| `actual_day1_return_pct` | 158 | 91.9% |
+| `cornerstone_pct` | 125 | 72.7% |
 | `old_share_pct` | 1 | 0.6% |
-| `price_to_sales` | 4 | 2.5% |
+| `price_to_sales` | 4 | 2.3% |
 | `price_to_earnings` | 2 | 1.2% |
-| `revenue_growth` | 4 | 2.5% |
-| `gross_margin` | 141 | 86.5% |
-| `net_margin` | 4 | 2.5% |
-| `operating_cash_flow_margin` | 4 | 2.5% |
-| `scarcity_score` | 159 | 97.5% |
-| `float_pressure` | 156 | 95.7% |
-| `scarcity_adjusted_float` | 154 | 94.5% |
+| `revenue_growth` | 11 | 6.4% |
+| `gross_margin` | 144 | 83.7% |
+| `net_margin` | 11 | 6.4% |
+| `operating_cash_flow_margin` | 11 | 6.4% |
+| `scarcity_score` | 165 | 95.9% |
+| `float_pressure` | 167 | 97.1% |
+| `scarcity_adjusted_float` | 160 | 93.0% |
 | `old_share_pressure` | 1 | 0.6% |
-| `use_of_proceeds_growth_pct` | 5 | 3.1% |
-| `quality_x_demand` | 139 | 85.3% |
-| `sample_label` | 5 | 3.1% |
-| `confidence` | 163 | 100.0% |
+| `use_of_proceeds_growth_pct` | 5 | 2.9% |
+| `quality_x_demand` | 140 | 81.4% |
+| `sample_label` | 5 | 2.9% |
+| `confidence` | 172 | 100.0% |
 
 ## Notes
 

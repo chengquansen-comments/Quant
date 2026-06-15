@@ -45,6 +45,7 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 	hkipoResearchHandler := NewHKIPOResearchHandler(deps.DB)
 	priceCycleMLModelLabHandler := NewPriceCycleMLModelLabHandler(deps.DB)
 	shortTCNModelLabHandler := NewShortTCNModelLabHandler(deps.DB)
+	cyclePivotResearchHandler := NewCyclePivotResearchHandler(deps.DB)
 	systemHandler := NewSystemHandler(deps.DB, deps.WebSocketHub, deps.AppRole)
 
 	apiV1 := router.Group("/api/v1")
@@ -98,6 +99,8 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 		lab.GET("/genome/challengers", evolutionHandler.ListChallengers)
 		lab.POST("/backtests", backtestHandler.Create)
 		lab.GET("/backtests/:id", backtestHandler.Get)
+		lab.POST("/research/cyclepivot/backtests", cyclePivotResearchHandler.Backtest)
+		lab.POST("/research/cyclepivot/ohlc-bars", cyclePivotResearchHandler.OHLCBars)
 		lab.GET("/pricecycleml/model-lab", priceCycleMLModelLabHandler.Status)
 		lab.POST("/pricecycleml/model-lab/train", priceCycleMLModelLabHandler.Train)
 		lab.GET("/shorttcn/model-lab/status", shortTCNModelLabHandler.Status)

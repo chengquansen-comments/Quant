@@ -1,0 +1,4 @@
+version: 1
+display_name: HKIPO Document Intake
+short_description: Quickly adds missing HK IPOs and optionally backfills HKEX documents.
+default_prompt: Use $hkipo-document-intake to add missing unlisted HK IPOs and seed the local HKIPO frontend.

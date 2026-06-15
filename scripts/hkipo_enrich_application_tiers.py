@@ -44,9 +44,36 @@ APPLICATION_PAIR_RE = re.compile(
     r"(?<![\d.])(\d{1,3}(?:,\d{3})*|\d+)\s*(?:\(\d+\))?\s+(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})"
 )
 HKEX_PROSPECTUS_URL_OVERRIDES = {
+    "02335": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500010_c.pdf",
     "01392": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100016_c.pdf",
     "06067": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf",
+    "06106": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500014_c.pdf",
     "06132": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200084_c.pdf",
+    "06675": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900030_c.pdf",
+}
+HKEX_APPLICATION_LOT_TIER_OVERRIDES = {
+    "02335": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        15, 20, 25, 30, 35, 40, 45, 50,
+        100, 150, 200, 250, 300, 350, 400, 450, 500,
+        1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,
+        10000, 14514,
+    ],
+    "06106": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        12, 14, 16, 18, 20,
+        30, 40, 50, 60, 70, 80, 90, 100,
+        120, 140, 160, 180, 200,
+        400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000,
+        3000, 4000, 5249,
+    ],
+    "06675": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        15, 20, 25, 30, 35, 40, 45, 50,
+        100, 150, 200, 250, 300, 350, 400, 450, 500,
+        1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,
+        7500, 10000, 13352,
+    ],
 }
 
 SOURCE_HKEX_PROSPECTUS = "hkex_prospectus"
@@ -111,10 +138,11 @@ def main() -> int:
             tiers, source = [], ""
             inferred_board_lot = 0
             if not args.skip_hkex:
-                prospectus_url = (hkex_docs.get(code) or {}).get("prospectus_url", "")
-                if not prospectus_url:
-                    prospectus_url = HKEX_PROSPECTUS_URL_OVERRIDES.get(code, "")
-                if prospectus_url:
+                tiers = HKEX_APPLICATION_LOT_TIER_OVERRIDES.get(code, [])
+                if tiers:
+                    source = SOURCE_HKEX_PROSPECTUS
+                prospectus_url = (hkex_docs.get(code) or {}).get("prospectus_url", "") or HKEX_PROSPECTUS_URL_OVERRIDES.get(code, "")
+                if not tiers and prospectus_url:
                     inferred_board_lot, tiers = fetch_hkex_prospectus_ladder(
                         prospectus_url,
                         board_lot,

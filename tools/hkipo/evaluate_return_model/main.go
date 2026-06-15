@@ -34,6 +34,10 @@ const (
 	modelR41             = "r41_sparse_gated_r40_alpha"
 	modelR42             = "r42_selected_risk_veto_alpha"
 	modelR44             = "r44_promotion_candidate"
+	modelR45             = "r45_guarded_rank_blend"
+	modelR46             = "r46_train_test_residual_alpha"
+	modelR47             = "r47_train_test_r40_selector_calibration"
+	modelR48             = "r48_train_test_segment_scale_calibration"
 	modelExpTopKSwap     = "exp_topk_boundary_swap_v1"
 	modelExpRankSidecar  = "exp_rank_score_sidecar_v1"
 )
@@ -301,6 +305,10 @@ func main() {
 	includeR41 := flag.Bool("include-r41", false, "write R41 sparse gated R40 diagnostics")
 	includeR42 := flag.Bool("include-r42", false, "write R42 selected risk veto diagnostics")
 	includeR44Promotion := flag.Bool("include-r44-promotion", false, "write R44 promotion round diagnostics")
+	includeR45 := flag.Bool("include-r45", false, "write R45 rank-preserving EV calibration diagnostics")
+	includeR46 := flag.Bool("include-r46", false, "write R46 train/test residual alpha search diagnostics")
+	includeR47 := flag.Bool("include-r47", false, "write R47 train/test R40 selector calibration diagnostics")
+	includeR48 := flag.Bool("include-r48", false, "write R48 train/test segment scale calibration diagnostics")
 	publishR44Frontend := flag.Bool("publish-r44-frontend", false, "create or update frontend-visible R44 return challenger without changing champion")
 	includeExpTopKSwap := flag.Bool("include-exp-topk-boundary-swap", false, "write exp_topk_boundary_swap_v1 diagnostics")
 	includeExpRankSidecar := flag.Bool("include-exp-rank-score-sidecar", false, "write exp_rank_score_sidecar_v1 diagnostics")
@@ -462,6 +470,110 @@ func main() {
 			os.Exit(1)
 		}
 		printMetrics(modelR44, r44Report.R44Metrics)
+		fmt.Printf("wrote %s\n", summaryPath)
+		fmt.Printf("wrote %s\n", reportPath)
+	}
+	if *includeR45 {
+		r45Report, err := runR45Candidate(*inputPath, *allocationPath, *mode)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR45, err)
+			os.Exit(1)
+		}
+		summaryPath := "data/hkipo/r45_guarded_rank_blend_summary.json"
+		reportPath := "data/hkipo/r45_guarded_rank_blend_report.md"
+		r45Bytes, err := json.MarshalIndent(r45Report, "", "  ")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR45, err)
+			os.Exit(1)
+		}
+		r45Bytes = append(r45Bytes, '\n')
+		if err := writeFile(summaryPath, r45Bytes); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR45, err)
+			os.Exit(1)
+		}
+		if err := writeFile(reportPath, []byte(renderR45CandidateMarkdown(r45Report))); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR45, err)
+			os.Exit(1)
+		}
+		printMetrics(modelR45, r45Report.BestVariantMetrics)
+		fmt.Printf("wrote %s\n", summaryPath)
+		fmt.Printf("wrote %s\n", reportPath)
+	}
+	if *includeR46 {
+		r46Report, err := runR46AlphaSearch(*inputPath, *allocationPath, *mode)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR46, err)
+			os.Exit(1)
+		}
+		summaryPath := "data/hkipo/r46_train_test_residual_alpha_summary.json"
+		reportPath := "data/hkipo/r46_train_test_residual_alpha_report.md"
+		r46Bytes, err := json.MarshalIndent(r46Report, "", "  ")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR46, err)
+			os.Exit(1)
+		}
+		r46Bytes = append(r46Bytes, '\n')
+		if err := writeFile(summaryPath, r46Bytes); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR46, err)
+			os.Exit(1)
+		}
+		if err := writeFile(reportPath, []byte(renderR46AlphaSearchMarkdown(r46Report))); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR46, err)
+			os.Exit(1)
+		}
+		printMetrics(modelR46, r46Report.BestVariantMetrics)
+		fmt.Printf("wrote %s\n", summaryPath)
+		fmt.Printf("wrote %s\n", reportPath)
+	}
+	if *includeR47 {
+		r47Report, err := runR47SelectorCalibration(*inputPath, *allocationPath, *mode)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR47, err)
+			os.Exit(1)
+		}
+		summaryPath := "data/hkipo/r47_train_test_r40_selector_calibration_summary.json"
+		reportPath := "data/hkipo/r47_train_test_r40_selector_calibration_report.md"
+		r47Bytes, err := json.MarshalIndent(r47Report, "", "  ")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR47, err)
+			os.Exit(1)
+		}
+		r47Bytes = append(r47Bytes, '\n')
+		if err := writeFile(summaryPath, r47Bytes); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR47, err)
+			os.Exit(1)
+		}
+		if err := writeFile(reportPath, []byte(renderR47SelectorCalibrationMarkdown(r47Report))); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR47, err)
+			os.Exit(1)
+		}
+		printMetrics(modelR47, r47Report.BestVariantMetrics)
+		fmt.Printf("wrote %s\n", summaryPath)
+		fmt.Printf("wrote %s\n", reportPath)
+	}
+	if *includeR48 {
+		r48Report, err := runR48SegmentScaleCalibration(*inputPath, *allocationPath, *mode)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
+			os.Exit(1)
+		}
+		summaryPath := "data/hkipo/r48_train_test_segment_scale_calibration_summary.json"
+		reportPath := "data/hkipo/r48_train_test_segment_scale_calibration_report.md"
+		r48Bytes, err := json.MarshalIndent(r48Report, "", "  ")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
+			os.Exit(1)
+		}
+		r48Bytes = append(r48Bytes, '\n')
+		if err := writeFile(summaryPath, r48Bytes); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
+			os.Exit(1)
+		}
+		if err := writeFile(reportPath, []byte(renderR48SegmentScaleCalibrationMarkdown(r48Report))); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
+			os.Exit(1)
+		}
+		printMetrics(modelR48, r48Report.BestVariantMetrics)
 		fmt.Printf("wrote %s\n", summaryPath)
 		fmt.Printf("wrote %s\n", reportPath)
 	}
@@ -1698,7 +1810,7 @@ func updateAggregateMeta(agg *modelAggregate, prediction modelPrediction) {
 			agg.FallbackReasons[prediction.Fallback]++
 		}
 		return
-	case modelMarket, modelMarketPriorV2, modelMarketChallenge, modelAlphaOverlay, modelBatchRank, modelBreakTail, modelCombo, modelR39, modelR31, modelR29, modelR40, modelR41, modelR42:
+	case modelMarket, modelMarketPriorV2, modelMarketChallenge, modelAlphaOverlay, modelBatchRank, modelBreakTail, modelCombo, modelR39, modelR31, modelR29, modelR40, modelR41, modelR42, modelR45, modelR46, modelR47, modelR48:
 		if prediction.BucketLevel != "" {
 			agg.LevelCounts[prediction.BucketLevel]++
 		}

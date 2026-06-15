@@ -74,6 +74,16 @@ type HKIPOTradeOutcome struct {
 	CashAfterSettlementHKD            float64 `json:"cash_after_settlement_hkd"`
 }
 
+type pendingHKIPOSettlement struct {
+	StartMS         int64
+	ReleaseMS       int64
+	CashRequiredHKD float64
+	PnLHKD          float64
+	Activated       bool
+}
+
+const hkipoBacktestDayMS int64 = 24 * 60 * 60 * 1000
+
 func RunHKIPOBacktest(
 	ctx context.Context,
 	batches []HKIPOBatch,
@@ -88,8 +98,13 @@ func RunHKIPOBacktest(
 	sort.SliceStable(ordered, func(i, j int) bool {
 		return ordered[i].DecisionMS < ordered[j].DecisionMS
 	})
+	fundingWindowEnabled := params.Config.FundingWindowMaxGapDays > 0
+	if fundingWindowEnabled {
+		ordered = mergeHKIPOFundingWindowBatches(ordered, params.Config)
+	}
 
 	cash := startingCashHKD
+	pendingSettlements := make([]pendingHKIPOSettlement, 0)
 	runtimeState := map[string]any{}
 	equityCurve := []float64{cash}
 	trades := make([]HKIPOTradeOutcome, 0)
@@ -108,12 +123,20 @@ func RunHKIPOBacktest(
 		if len(batch.Events) == 0 {
 			continue
 		}
+		if fundingWindowEnabled {
+			pendingSettlements, cash = advanceHKIPOFundingSettlements(pendingSettlements, batch.DecisionMS, cash)
+		}
 
 		candidates := make([]hkipo.CandidateSnapshot, 0, len(batch.Events))
 		eventsByCode := make(map[string]HKIPOEvent, len(batch.Events))
 		for _, event := range batch.Events {
-			candidates = append(candidates, event.Candidate)
-			eventsByCode[event.Candidate.StockCode] = event
+			candidate := event.Candidate
+			if candidate.DecisionMS <= 0 {
+				candidate.DecisionMS = batch.DecisionMS
+			}
+			event.Candidate = candidate
+			candidates = append(candidates, candidate)
+			eventsByCode[candidate.StockCode] = event
 		}
 
 		output := hkipo.Step(hkipo.Input{
@@ -156,10 +179,12 @@ func RunHKIPOBacktest(
 			application := intent.ApplicationAmountHKD
 			applicationLots := applicationLotsForBacktest(event.Candidate, application)
 			cashRequired := hkipo.CashRequiredForIntentHKD(intent, params)
-			if application <= 0 || cashRequired <= 0 || cashRequired > remainingBatchCash+0.01 {
+			if application <= 0 || cashRequired <= 0 || (!fundingWindowEnabled && cashRequired > remainingBatchCash+0.01) {
 				continue
 			}
-			remainingBatchCash = math.Max(0, remainingBatchCash-cashRequired)
+			if !fundingWindowEnabled {
+				remainingBatchCash = math.Max(0, remainingBatchCash-cashRequired)
+			}
 
 			metrics.SubscribeCount++
 			metrics.TotalApplicationHKD += application
@@ -178,7 +203,16 @@ func RunHKIPOBacktest(
 			}
 			pnl := allocated*event.ActualExitReturnPct - cost
 
-			batchPnL += pnl
+			if fundingWindowEnabled {
+				pendingSettlements = append(pendingSettlements, pendingHKIPOSettlement{
+					StartMS:         hkipoBacktestStartMS(event.Candidate, batch.DecisionMS),
+					ReleaseMS:       hkipoBacktestReleaseMS(event.Candidate, batch.DecisionMS, params.Config),
+					CashRequiredHKD: cashRequired,
+					PnLHKD:          pnl,
+				})
+			} else {
+				batchPnL += pnl
+			}
 			if hasActualAllocation {
 				metrics.SettledCount++
 			}
@@ -224,11 +258,19 @@ func RunHKIPOBacktest(
 				Settled:                           true,
 				ExpectedNetHKD:                    intent.ExpectedNetHKD,
 				ExpectedNetPct:                    intent.ExpectedNetPct,
-				CashAfterSettlementHKD:            roundHKD(cash + batchPnL),
+				CashAfterSettlementHKD:            roundHKD(hkipoTradeCashAfterSettlement(cash, batchPnL, cashRequired, pnl, fundingWindowEnabled)),
 			})
 		}
 
-		cash += batchPnL
+		if !fundingWindowEnabled {
+			cash += batchPnL
+		} else {
+			pendingSettlements, cash = advanceHKIPOFundingSettlements(pendingSettlements, batch.DecisionMS, cash)
+		}
+		equityCurve = append(equityCurve, cash+pendingHKIPOPrincipal(pendingSettlements))
+	}
+	if fundingWindowEnabled && len(pendingSettlements) > 0 {
+		cash += settleAllHKIPOSettlements(pendingSettlements)
 		equityCurve = append(equityCurve, cash)
 	}
 
@@ -246,6 +288,117 @@ func RunHKIPOBacktest(
 	metrics.TotalCostHKD = roundHKD(metrics.TotalCostHKD)
 	metrics.Trades = trades
 	return metrics, nil
+}
+
+func mergeHKIPOFundingWindowBatches(batches []HKIPOBatch, config hkipo.ModelConfig) []HKIPOBatch {
+	if config.FundingWindowMaxGapDays <= 0 || len(batches) <= 1 {
+		return batches
+	}
+	maxGapMS := int64(config.FundingWindowMaxGapDays) * hkipoBacktestDayMS
+	out := make([]HKIPOBatch, 0, len(batches))
+	current := stampHKIPOBatchDecision(batches[0])
+	lastDecisionMS := batches[0].DecisionMS
+	for _, rawBatch := range batches[1:] {
+		batch := stampHKIPOBatchDecision(rawBatch)
+		if batch.DecisionMS-lastDecisionMS <= maxGapMS {
+			current.Events = append(current.Events, batch.Events...)
+		} else {
+			out = append(out, current)
+			current = batch
+		}
+		lastDecisionMS = batch.DecisionMS
+	}
+	out = append(out, current)
+	return out
+}
+
+func stampHKIPOBatchDecision(batch HKIPOBatch) HKIPOBatch {
+	for i := range batch.Events {
+		if batch.Events[i].Candidate.DecisionMS <= 0 {
+			batch.Events[i].Candidate.DecisionMS = batch.DecisionMS
+		}
+	}
+	return batch
+}
+
+func advanceHKIPOFundingSettlements(pending []pendingHKIPOSettlement, decisionMS int64, cash float64) ([]pendingHKIPOSettlement, float64) {
+	if len(pending) == 0 {
+		return nil, cash
+	}
+	decisionDay := hkipoBacktestFundingDay(decisionMS)
+	remaining := make([]pendingHKIPOSettlement, 0, len(pending))
+	for _, settlement := range pending {
+		if !settlement.Activated && hkipoBacktestFundingDay(settlement.StartMS) <= decisionDay {
+			cash -= settlement.CashRequiredHKD
+			settlement.Activated = true
+		}
+		if settlement.Activated && hkipoBacktestFundingDay(settlement.ReleaseMS) < decisionDay {
+			cash += settlement.CashRequiredHKD + settlement.PnLHKD
+			continue
+		}
+		remaining = append(remaining, settlement)
+	}
+	return remaining, cash
+}
+
+func settleAllHKIPOSettlements(pending []pendingHKIPOSettlement) float64 {
+	total := 0.0
+	for _, settlement := range pending {
+		if settlement.Activated {
+			total += settlement.CashRequiredHKD + settlement.PnLHKD
+		} else {
+			total += settlement.PnLHKD
+		}
+	}
+	return total
+}
+
+func pendingHKIPOPrincipal(pending []pendingHKIPOSettlement) float64 {
+	total := 0.0
+	for _, settlement := range pending {
+		if settlement.Activated {
+			total += settlement.CashRequiredHKD
+		}
+	}
+	return total
+}
+
+func hkipoTradeCashAfterSettlement(cash, batchPnL, cashRequired, pnl float64, fundingWindowEnabled bool) float64 {
+	if fundingWindowEnabled {
+		return cash + cashRequired + pnl
+	}
+	return cash + batchPnL
+}
+
+func hkipoBacktestStartMS(candidate hkipo.CandidateSnapshot, batchDecisionMS int64) int64 {
+	if candidate.DecisionMS > 0 {
+		return candidate.DecisionMS
+	}
+	return batchDecisionMS
+}
+
+func hkipoBacktestReleaseMS(candidate hkipo.CandidateSnapshot, batchDecisionMS int64, config hkipo.ModelConfig) int64 {
+	if candidate.CashReleaseMS > 0 {
+		return candidate.CashReleaseMS
+	}
+	decisionMS := candidate.DecisionMS
+	if decisionMS <= 0 {
+		decisionMS = batchDecisionMS
+	}
+	if candidate.DaysLocked > 0 {
+		return decisionMS + int64(candidate.DaysLocked)*hkipoBacktestDayMS
+	}
+	if candidate.ListingMS > 0 {
+		return candidate.ListingMS
+	}
+	return decisionMS + int64(config.DefaultDaysLocked)*hkipoBacktestDayMS
+}
+
+func hkipoBacktestFundingDay(ms int64) int64 {
+	if ms <= 0 {
+		return 0
+	}
+	return ms / hkipoBacktestDayMS
 }
 
 func actualAllocationRateForIntent(event HKIPOEvent, intent hkipo.SubscriptionIntent) (float64, string, bool) {
