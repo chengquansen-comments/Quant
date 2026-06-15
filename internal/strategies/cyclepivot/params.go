@@ -16,6 +16,15 @@ const (
 	ModeAdaptive = "adaptive"
 )
 
+const (
+	ATHModeClose = "close"
+	ATHModeHigh  = "high"
+
+	DrawdownModeCloseToClose = "close_to_close"
+	DrawdownModeHighToClose  = "high_to_close"
+	DrawdownModeHighToLow    = "high_to_low"
+)
+
 type Params struct {
 	Config     Config           `json:"config"`
 	SpawnPoint quant.SpawnPoint `json:"spawn_point"`
@@ -134,6 +143,23 @@ type Config struct {
 	ReclaimBuyPct                   float64 `json:"reclaim_buy_pct,omitempty"`
 	ConfirmedBottomBuyPct           float64 `json:"confirmed_bottom_buy_pct,omitempty"`
 	ReclaimReentryPct               float64 `json:"reclaim_reentry_pct,omitempty"`
+	ReclaimBuybackPct               float64 `json:"reclaim_buyback_pct,omitempty"`
+	MinRebalanceDelta               float64 `json:"min_rebalance_delta,omitempty"`
+	StateChangeCooldownBars         int     `json:"state_change_cooldown_bars,omitempty"`
+	SameDirectionTradeCooldownBars  int     `json:"same_direction_trade_cooldown_bars,omitempty"`
+	ReclaimRequiredHoldBars         int     `json:"reclaim_required_hold_bars,omitempty"`
+	WeeklyCloseNewATHStrongReset    bool    `json:"weekly_close_new_ath_strong_reset,omitempty"`
+	FailedReclaimLookbackWeeks      int     `json:"failed_reclaim_lookback_weeks,omitempty"`
+	MaxTradesPerMonth               int     `json:"max_trades_per_month,omitempty"`
+	MaxTurnoverPerMonth             float64 `json:"max_turnover_per_month,omitempty"`
+	BottomReclaimRebalanceCooldown  int     `json:"bottom_reclaim_rebalance_cooldown,omitempty"`
+	BottomWatchRebalanceCooldown    int     `json:"bottom_watch_rebalance_cooldown,omitempty"`
+	ATHMode                         string  `json:"ath_mode,omitempty"`
+	DrawdownMode                    string  `json:"drawdown_mode,omitempty"`
+	DiagnosticsLookaheadBars        int     `json:"diagnostics_lookahead_bars,omitempty"`
+	FalseTopRallyPct                float64 `json:"false_top_rally_pct,omitempty"`
+	FalseBottomDrawdownPct          float64 `json:"false_bottom_drawdown_pct,omitempty"`
+	ReclaimReentrySuccessPct        float64 `json:"reclaim_reentry_success_pct,omitempty"`
 }
 
 type paramPack struct {
@@ -358,6 +384,23 @@ func DefaultConfig() Config {
 		ReclaimBuyPct:                   0.15,
 		ConfirmedBottomBuyPct:           0.15,
 		ReclaimReentryPct:               0.35,
+		ReclaimBuybackPct:               0.35,
+		MinRebalanceDelta:               0,
+		StateChangeCooldownBars:         0,
+		SameDirectionTradeCooldownBars:  0,
+		ReclaimRequiredHoldBars:         0,
+		WeeklyCloseNewATHStrongReset:    false,
+		FailedReclaimLookbackWeeks:      4,
+		MaxTradesPerMonth:               0,
+		MaxTurnoverPerMonth:             0,
+		BottomReclaimRebalanceCooldown:  0,
+		BottomWatchRebalanceCooldown:    0,
+		ATHMode:                         ATHModeClose,
+		DrawdownMode:                    DrawdownModeCloseToClose,
+		DiagnosticsLookaheadBars:        60,
+		FalseTopRallyPct:                0.10,
+		FalseBottomDrawdownPct:          0.10,
+		ReclaimReentrySuccessPct:        0.10,
 	}
 }
 
@@ -524,7 +567,26 @@ func ClampConfig(config Config) Config {
 	config.CapitulationBuyPct = clampFloat(defaultIfZeroFloat(config.CapitulationBuyPct, defaults.CapitulationBuyPct), floatBounds{Min: 0, Max: 0.50})
 	config.ReclaimBuyPct = clampFloat(defaultIfZeroFloat(config.ReclaimBuyPct, defaults.ReclaimBuyPct), floatBounds{Min: 0, Max: 0.50})
 	config.ConfirmedBottomBuyPct = clampFloat(defaultIfZeroFloat(config.ConfirmedBottomBuyPct, defaults.ConfirmedBottomBuyPct), floatBounds{Min: 0, Max: 0.50})
+	if config.ReclaimReentryPct == 0 && config.ReclaimBuybackPct > 0 {
+		config.ReclaimReentryPct = config.ReclaimBuybackPct
+	}
 	config.ReclaimReentryPct = clampFloat(defaultIfZeroFloat(config.ReclaimReentryPct, defaults.ReclaimReentryPct), floatBounds{Min: 0, Max: 1})
+	config.ReclaimBuybackPct = config.ReclaimReentryPct
+	config.MinRebalanceDelta = clampFloat(config.MinRebalanceDelta, floatBounds{Min: 0, Max: 0.25})
+	config.StateChangeCooldownBars = clampInt(config.StateChangeCooldownBars, intBounds{Min: 0, Max: 60})
+	config.SameDirectionTradeCooldownBars = clampInt(config.SameDirectionTradeCooldownBars, intBounds{Min: 0, Max: 60})
+	config.ReclaimRequiredHoldBars = clampInt(config.ReclaimRequiredHoldBars, intBounds{Min: 0, Max: 30})
+	config.FailedReclaimLookbackWeeks = clampInt(defaultIfZeroInt(config.FailedReclaimLookbackWeeks, defaults.FailedReclaimLookbackWeeks), intBounds{Min: 1, Max: 26})
+	config.MaxTradesPerMonth = clampInt(config.MaxTradesPerMonth, intBounds{Min: 0, Max: 1000})
+	config.MaxTurnoverPerMonth = clampFloat(config.MaxTurnoverPerMonth, floatBounds{Min: 0, Max: 100})
+	config.BottomReclaimRebalanceCooldown = clampInt(config.BottomReclaimRebalanceCooldown, intBounds{Min: 0, Max: 60})
+	config.BottomWatchRebalanceCooldown = clampInt(config.BottomWatchRebalanceCooldown, intBounds{Min: 0, Max: 60})
+	config.ATHMode = normalizeATHMode(config.ATHMode, defaults.ATHMode)
+	config.DrawdownMode = normalizeDrawdownMode(config.DrawdownMode, defaults.DrawdownMode)
+	config.DiagnosticsLookaheadBars = clampInt(defaultIfZeroInt(config.DiagnosticsLookaheadBars, defaults.DiagnosticsLookaheadBars), intBounds{Min: 1, Max: 365})
+	config.FalseTopRallyPct = clampFloat(defaultIfZeroFloat(config.FalseTopRallyPct, defaults.FalseTopRallyPct), floatBounds{Min: 0.01, Max: 1.00})
+	config.FalseBottomDrawdownPct = clampFloat(defaultIfZeroFloat(config.FalseBottomDrawdownPct, defaults.FalseBottomDrawdownPct), floatBounds{Min: 0.01, Max: 1.00})
+	config.ReclaimReentrySuccessPct = clampFloat(defaultIfZeroFloat(config.ReclaimReentrySuccessPct, defaults.ReclaimReentrySuccessPct), floatBounds{Min: 0.01, Max: 1.00})
 
 	if config.TopCenterDay >= config.CycleLengthDays {
 		config.TopCenterDay = config.CycleLengthDays - 1
@@ -657,6 +719,28 @@ func normalizeAdaptiveOrdering(config Config) Config {
 	config.ConfirmedBottomMaxPosition = minFloatLocal(config.ConfirmedBottomMaxPosition, maxAllowedByCash)
 	config.MaxWeightCap = minFloatLocal(config.MaxWeightCap, maxAllowedByCash)
 	return config
+}
+
+func normalizeATHMode(value, fallback string) string {
+	switch value {
+	case ATHModeHigh, ATHModeClose:
+		return value
+	case "":
+		return fallback
+	default:
+		return fallback
+	}
+}
+
+func normalizeDrawdownMode(value, fallback string) string {
+	switch value {
+	case DrawdownModeHighToClose, DrawdownModeHighToLow, DrawdownModeCloseToClose:
+		return value
+	case "":
+		return fallback
+	default:
+		return fallback
+	}
 }
 
 func clampInt(v int, bounds intBounds) int {

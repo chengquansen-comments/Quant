@@ -2,11 +2,13 @@ package backtest
 
 import (
 	"context"
+	"encoding/json"
 	"reflect"
 	"testing"
 	"time"
 
 	"quantsaas/internal/quant"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/donchian"
 	"quantsaas/internal/strategies/sigbalance"
 	"quantsaas/internal/strategies/trendvol"
@@ -221,6 +223,175 @@ func TestRunSpotBacktestExecutionLagExecutesNextBar(t *testing.T) {
 	}
 }
 
+func TestCyclePivotAdaptiveDiagnosticsFieldsComplete(t *testing.T) {
+	bars := syntheticBars(760)
+	params := cyclepivot.DefaultParams()
+	params.Config.Mode = cyclepivot.ModeAdaptive
+	params.Config = cyclepivot.ClampConfig(params.Config)
+	metrics, err := RunCyclePivotBacktest(context.Background(), bars, bars[420].OpenTime, params, 0.000001, 0.000001)
+	if err != nil {
+		t.Fatalf("RunCyclePivotBacktest failed: %v", err)
+	}
+	if metrics.AdaptiveDiagnostics == nil {
+		t.Fatalf("expected adaptive diagnostics to be populated")
+	}
+	raw, err := json.Marshal(metrics.AdaptiveDiagnostics)
+	if err != nil {
+		t.Fatalf("marshal diagnostics: %v", err)
+	}
+	var fields map[string]any
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		t.Fatalf("unmarshal diagnostics: %v", err)
+	}
+	for _, key := range []string{
+		"candidate_top_count",
+		"confirmed_top_count",
+		"top_watch_count",
+		"top_shakeout_count",
+		"confirmed_bear_count",
+		"new_ath_reset_count",
+		"reclaim_reentry_count",
+		"bottom_watch_count",
+		"bottom_capitulation_count",
+		"bottom_reclaim_count",
+		"confirmed_bottom_count",
+		"failed_bottom_count",
+		"false_top_exit_count",
+		"false_bottom_entry_count",
+		"candidate_top_to_new_ath_count",
+		"candidate_top_to_confirmed_top_count",
+		"reclaim_reentry_success_rate",
+		"retained_runner_benefit",
+		"missed_rally_after_sell",
+		"avoided_drawdown_after_sell",
+		"average_state_duration",
+		"state_transition_count",
+		"average_holding_period",
+		"max_missed_rally",
+		"turnover_by_state",
+		"trades_by_state",
+		"pnl_by_state",
+		"data_quality",
+		"close_only_warning",
+		"ath_mode",
+		"drawdown_mode",
+	} {
+		if _, ok := fields[key]; !ok {
+			t.Fatalf("adaptive diagnostics missing %s in %s", key, string(raw))
+		}
+	}
+}
+
+func TestAdaptiveDiagnosticsFalseTopExitTriggered(t *testing.T) {
+	bars := diagnosticBars(100, 80, 90, 112)
+	events := []RebalanceEvent{{
+		TimestampMS: bars[1].OpenTime,
+		Price:       bars[1].Close,
+		Orders: []quant.TradeIntent{{
+			Action:   "SELL",
+			QtyAsset: 0.1,
+		}},
+		Diagnostics: map[string]any{
+			"action":    "cyclepivot_adaptive_candidate_top",
+			"top_state": cyclepivot.TopStateCandidateTop,
+		},
+	}}
+	diag := buildAdaptiveDiagnostics(bars, 0, events, nil, testDiagnosticsOptions(), newAdaptiveStateTradeStats(), 0, 1000, dataQualityOHLC)
+	if diag.FalseTopExitCount != 1 {
+		t.Fatalf("false_top_exit_count = %d, want 1", diag.FalseTopExitCount)
+	}
+	if diag.MaxMissedRally <= 0 {
+		t.Fatalf("expected max missed rally to be positive, got %.6f", diag.MaxMissedRally)
+	}
+}
+
+func TestAdaptiveDiagnosticsNewATHResetCountsCandidateToNewATH(t *testing.T) {
+	bars := diagnosticBars(100, 80, 105)
+	series := []AdaptiveCycleStatePoint{
+		{TimestampMS: bars[0].OpenTime, TopState: cyclepivot.TopStateCandidateTop, CandidateTop: true, TargetPosition: 0.5},
+		{TimestampMS: bars[1].OpenTime, TopState: cyclepivot.TopStateTopShakeout, CandidateTop: true, TargetPosition: 0.45},
+		{TimestampMS: bars[2].OpenTime, TopState: cyclepivot.TopStateBullAdvance, NewATHReset: true, TargetPosition: 0.6},
+	}
+	diag := buildAdaptiveDiagnostics(bars, 0, nil, series, testDiagnosticsOptions(), newAdaptiveStateTradeStats(), 0, 1000, dataQualityOHLC)
+	if diag.NewATHResetCount != 1 {
+		t.Fatalf("new_ath_reset_count = %d, want 1", diag.NewATHResetCount)
+	}
+	if diag.CandidateTopToNewATHCount != 1 {
+		t.Fatalf("candidate_top_to_new_ath_count = %d, want 1", diag.CandidateTopToNewATHCount)
+	}
+}
+
+func TestAdaptiveDiagnosticsReclaimSuccessRate(t *testing.T) {
+	bars := diagnosticBars(100, 105, 118)
+	events := []RebalanceEvent{{
+		TimestampMS: bars[0].OpenTime,
+		Price:       bars[0].Close,
+		Orders: []quant.TradeIntent{{
+			Action:     "BUY",
+			AmountUSDT: 100,
+		}},
+		Diagnostics: map[string]any{
+			"action":            "cyclepivot_adaptive_reclaim_reentry",
+			"reclaim_triggered": true,
+			"top_state":         cyclepivot.TopStateTopWatch,
+		},
+	}}
+	diag := buildAdaptiveDiagnostics(bars, 0, events, nil, testDiagnosticsOptions(), newAdaptiveStateTradeStats(), 0, 1000, dataQualityOHLC)
+	if diag.ReclaimReentrySuccessRate != 1 {
+		t.Fatalf("reclaim_reentry_success_rate = %.4f, want 1", diag.ReclaimReentrySuccessRate)
+	}
+}
+
+func TestBacktestCloseOnlyWarning(t *testing.T) {
+	bars := diagnosticBars(100, 101, 102, 103, 104)
+	for i := range bars {
+		bars[i].Open = bars[i].Close
+		bars[i].High = bars[i].Close
+		bars[i].Low = bars[i].Close
+	}
+	spawn := quant.SpawnPoint{Policy: quant.CapitalPolicy{InitialCapitalUSDT: 1000}}
+	step := func(input quant.StrategyInput) quant.StrategyOutput {
+		return quant.StrategyOutput{RuntimeStateNext: input.RuntimeState}
+	}
+	metrics, err := runSpotBacktestPrepared(context.Background(), preparedFromBars(bars, bars[0].OpenTime), spawn, step, 0.000001, 0.000001, backtestOptions{})
+	if err != nil {
+		t.Fatalf("backtest run failed: %v", err)
+	}
+	if metrics.DataQuality != dataQualityCloseOnly || !metrics.CloseOnlyWarning {
+		t.Fatalf("expected close-only warning, data_quality=%s warning=%t", metrics.DataQuality, metrics.CloseOnlyWarning)
+	}
+}
+
+func TestBacktestOHLCDataQuality(t *testing.T) {
+	bars := diagnosticBars(100, 101, 102, 103, 104)
+	spawn := quant.SpawnPoint{Policy: quant.CapitalPolicy{InitialCapitalUSDT: 1000}}
+	step := func(input quant.StrategyInput) quant.StrategyOutput {
+		return quant.StrategyOutput{RuntimeStateNext: input.RuntimeState}
+	}
+	metrics, err := runSpotBacktestPrepared(context.Background(), preparedFromBars(bars, bars[0].OpenTime), spawn, step, 0.000001, 0.000001, backtestOptions{})
+	if err != nil {
+		t.Fatalf("backtest run failed: %v", err)
+	}
+	if metrics.DataQuality != dataQualityOHLC || metrics.CloseOnlyWarning {
+		t.Fatalf("expected OHLC quality without warning, data_quality=%s warning=%t", metrics.DataQuality, metrics.CloseOnlyWarning)
+	}
+}
+
+func TestCyclePivotLegacyDoesNotEmitAdaptiveDiagnostics(t *testing.T) {
+	bars := syntheticBars(520)
+	params := cyclepivot.DefaultParams()
+	if params.Config.Mode != cyclepivot.ModeLegacy {
+		t.Fatalf("default cyclepivot mode = %s, want legacy", params.Config.Mode)
+	}
+	metrics, err := RunCyclePivotBacktest(context.Background(), bars, bars[300].OpenTime, params, 0.000001, 0.000001)
+	if err != nil {
+		t.Fatalf("RunCyclePivotBacktest failed: %v", err)
+	}
+	if metrics.AdaptiveDiagnostics != nil {
+		t.Fatalf("legacy mode should not emit adaptive diagnostics: %+v", metrics.AdaptiveDiagnostics)
+	}
+}
+
 func TestRunDonchianBacktestPopulatesMetrics(t *testing.T) {
 	bars := syntheticBars(420)
 	params := donchian.DefaultParams()
@@ -285,6 +456,32 @@ func syntheticBars(count int) []quant.Bar {
 	}
 
 	return bars
+}
+
+func diagnosticBars(prices ...float64) []quant.Bar {
+	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+	bars := make([]quant.Bar, 0, len(prices))
+	for i, price := range prices {
+		openTime := start.AddDate(0, 0, i).UnixMilli()
+		bars = append(bars, quant.Bar{
+			OpenTime: openTime,
+			Open:     price * 0.99,
+			High:     price * 1.02,
+			Low:      price * 0.98,
+			Close:    price,
+		})
+	}
+	return bars
+}
+
+func testDiagnosticsOptions() AdaptiveDiagnosticsOptions {
+	return AdaptiveDiagnosticsOptions{
+		LookaheadBars:              3,
+		FalseTopRallyPct:           0.10,
+		FalseBottomDrawdownPct:     0.10,
+		ReclaimReentrySuccessPct:   0.10,
+		RunnerPositionMinBeforeTop: 0.35,
+	}
 }
 
 func minInt(a, b int) int {

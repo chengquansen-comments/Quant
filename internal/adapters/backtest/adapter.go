@@ -27,6 +27,10 @@ type Metrics struct {
 	TotalInjected              float64                   `json:"total_injected"`
 	MaxDrawdown                float64                   `json:"max_drawdown"`
 	ROI                        float64                   `json:"roi"`
+	CAGR                       float64                   `json:"cagr"`
+	MAR                        float64                   `json:"mar"`
+	Sharpe                     float64                   `json:"sharpe"`
+	Sortino                    float64                   `json:"sortino"`
 	DCABaseline                quant.GhostDCAResult      `json:"dca_baseline"`
 	AlphaROI                   float64                   `json:"alpha_roi"`
 	DrawdownDelta              float64                   `json:"drawdown_delta"`
@@ -52,6 +56,18 @@ type Metrics struct {
 	PositionCurve              []float64                 `json:"position_curve,omitempty"`
 	Turnover                   float64                   `json:"turnover,omitempty"`
 	TradeCount                 int                       `json:"trade_count,omitempty"`
+	Trades                     int                       `json:"trades,omitempty"`
+	AverageHoldingPeriod       float64                   `json:"average_holding_period,omitempty"`
+	TimeInMarket               float64                   `json:"time_in_market,omitempty"`
+	WinRate                    float64                   `json:"win_rate,omitempty"`
+	ProfitFactor               float64                   `json:"profit_factor,omitempty"`
+	FeeImpact                  float64                   `json:"fee_impact,omitempty"`
+	SlippageImpact             float64                   `json:"slippage_impact,omitempty"`
+	MaxMissedRally             float64                   `json:"max_missed_rally,omitempty"`
+	DataQuality                string                    `json:"data_quality,omitempty"`
+	CloseOnlyWarning           bool                      `json:"close_only_warning,omitempty"`
+	IntradayDiagnosticsApprox  bool                      `json:"intraday_diagnostics_approximate,omitempty"`
+	AdaptiveDiagnostics        *AdaptiveDiagnostics      `json:"adaptive_diagnostics,omitempty"`
 }
 
 type RebalanceEvent struct {
@@ -145,6 +161,7 @@ type backtestOptions struct {
 	captureRebalanceEvents bool
 	runtimeStateInjector   func(bar quant.Bar, runtimeState map[string]any) map[string]any
 	executionLagBars       int
+	adaptiveDiagnostics    *AdaptiveDiagnosticsOptions
 }
 
 type pendingExecution struct {
@@ -153,6 +170,17 @@ type pendingExecution struct {
 	diagnostics       map[string]any
 	signalTimestampMS int64
 	remainingBars     int
+}
+
+type orderExecutionStats struct {
+	FeeImpact               float64
+	RealizedPnL             float64
+	GrossProfit             float64
+	GrossLoss               float64
+	ClosedTradeCount        int
+	WinningClosedTradeCount int
+	SoldQty                 float64
+	QtyWeightedHoldingDays  float64
 }
 
 func NewScratch() *Scratch {
@@ -312,7 +340,7 @@ func RunCyclePivotBacktest(
 	window := preparedFromBars(bars, evalStartMS)
 	return runSpotBacktestPrepared(ctx, window, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
 		return cyclepivot.Step(input, params)
-	}, lotStep, lotMin, backtestOptions{captureRebalanceEvents: true, executionLagBars: 1})
+	}, lotStep, lotMin, backtestOptions{captureRebalanceEvents: true, executionLagBars: 1, adaptiveDiagnostics: adaptiveDiagnosticsOptionsFromCyclePivotConfig(params.Config)})
 }
 
 func RunCyclePivotWindowBacktest(
@@ -325,7 +353,7 @@ func RunCyclePivotWindowBacktest(
 ) (Metrics, error) {
 	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
 		return cyclepivot.Step(input, params)
-	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true, executionLagBars: 1})
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true, executionLagBars: 1, adaptiveDiagnostics: adaptiveDiagnosticsOptionsFromCyclePivotConfig(params.Config)})
 }
 
 func RunCyclePivotPlusBacktest(
@@ -759,6 +787,15 @@ func runSpotBacktestPrepared(
 	decisionCount := 0
 	turnoverNotional := 0.0
 	tradeCount := 0
+	feeImpactNotional := 0.0
+	slippageImpactNotional := 0.0
+	grossProfit := 0.0
+	grossLoss := 0.0
+	closedTradeCount := 0
+	winningClosedTradeCount := 0
+	soldQty := 0.0
+	qtyWeightedHoldingDays := 0.0
+	stateTradeStats := newAdaptiveStateTradeStats()
 	var pending *pendingExecution
 
 	startTime := time.UnixMilli(window.bars[window.evalStartIdx].OpenTime).UTC()
@@ -825,9 +862,19 @@ func runSpotBacktestPrepared(
 					lots = applyLotTransitions(lots, pending.lotTransitions)
 					portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 					portfolio.FloatBTC = quant.FloatBTCTotal(lots)
-					turnoverNotional += orderNotional(pending.orders, bar.Close)
+					notional := orderNotional(pending.orders, bar.Close)
+					turnoverNotional += notional
 					tradeCount += len(pending.orders)
-					portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, pending.orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
+					var execStats orderExecutionStats
+					portfolio.USDTBalance, lots, execStats = applyOrders(portfolio.USDTBalance, lots, pending.orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
+					feeImpactNotional += execStats.FeeImpact
+					grossProfit += execStats.GrossProfit
+					grossLoss += execStats.GrossLoss
+					closedTradeCount += execStats.ClosedTradeCount
+					winningClosedTradeCount += execStats.WinningClosedTradeCount
+					soldQty += execStats.SoldQty
+					qtyWeightedHoldingDays += execStats.QtyWeightedHoldingDays
+					stateTradeStats.add(pending.diagnostics, notional, len(pending.orders), execStats.RealizedPnL)
 					portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 					portfolio.FloatBTC = quant.FloatBTCTotal(lots)
 					if options.captureRebalanceEvents && (len(pending.orders) > 0 || len(pending.lotTransitions) > 0) {
@@ -886,9 +933,19 @@ func runSpotBacktestPrepared(
 				lots = applyLotTransitions(lots, output.LotTransitions)
 				portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 				portfolio.FloatBTC = quant.FloatBTCTotal(lots)
-				turnoverNotional += orderNotional(output.Orders, bar.Close)
+				notional := orderNotional(output.Orders, bar.Close)
+				turnoverNotional += notional
 				tradeCount += len(output.Orders)
-				portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, output.Orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
+				var execStats orderExecutionStats
+				portfolio.USDTBalance, lots, execStats = applyOrders(portfolio.USDTBalance, lots, output.Orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
+				feeImpactNotional += execStats.FeeImpact
+				grossProfit += execStats.GrossProfit
+				grossLoss += execStats.GrossLoss
+				closedTradeCount += execStats.ClosedTradeCount
+				winningClosedTradeCount += execStats.WinningClosedTradeCount
+				soldQty += execStats.SoldQty
+				qtyWeightedHoldingDays += execStats.QtyWeightedHoldingDays
+				stateTradeStats.add(output.Diagnostics, notional, len(output.Orders), execStats.RealizedPnL)
 				portfolio.DeadBTC = quant.DeadBTCTotal(lots)
 				portfolio.FloatBTC = quant.FloatBTCTotal(lots)
 				if options.captureRebalanceEvents && (len(output.Orders) > 0 || len(output.LotTransitions) > 0) {
@@ -976,30 +1033,85 @@ func runSpotBacktestPrepared(
 	}
 	roi := modifiedDietzROI(beginningEquity, equityCurve[len(equityCurve)-1], cashFlows, startTime, endTime)
 	maxDrawdown := quant.MaxDrawdown(equityCurve)
+	years := backtestYears(equityTimestamps)
+	cagr := annualizedReturnFromROI(roi, years)
+	mar := safeRatio(cagr, maxDrawdown)
+	returns := equityCurveReturns(equityCurve)
+	periods := periodsPerYearFromTimestamps(equityTimestamps)
+	sharpe := annualizedSharpe(returns, periods)
+	sortino := annualizedSortino(returns, periods)
 	turnover := 0.0
+	feeImpact := 0.0
+	slippageImpact := 0.0
 	if beginningEquity > 0 {
 		turnover = turnoverNotional / beginningEquity
+		feeImpact = feeImpactNotional / beginningEquity
+		slippageImpact = slippageImpactNotional / beginningEquity
 	}
+	averageHoldingPeriod := 0.0
+	if soldQty > 0 {
+		averageHoldingPeriod = qtyWeightedHoldingDays / soldQty
+	}
+	winRate := 0.0
+	if closedTradeCount > 0 {
+		winRate = float64(winningClosedTradeCount) / float64(closedTradeCount)
+	}
+	profitFactor := 0.0
+	if grossLoss > 0 {
+		profitFactor = grossProfit / grossLoss
+	} else if grossProfit > 0 {
+		profitFactor = 999
+	}
+	dataQuality := detectDataQuality(window.bars[window.evalStartIdx:])
 	metrics := Metrics{
-		FinalEquity:              equityCurve[len(equityCurve)-1],
-		TotalInjected:            totalInjected,
-		MaxDrawdown:              maxDrawdown,
-		ROI:                      roi,
-		DCABaseline:              dcaBaseline,
-		AlphaROI:                 roi - dcaBaseline.ROI,
-		DrawdownDelta:            maxDrawdown - dcaBaseline.MaxDrawdown,
-		EquityCurve:              equityCurve,
-		EquityTimestamps:         equityTimestamps,
-		BTCPriceCurve:            btcPriceCurve,
-		TotalBudgetCurve:         totalBudgetCurve,
-		BTCAllInCurve:            btcAllInCurve,
-		DecisionCount:            decisionCount,
-		RebalanceEvents:          rebalanceEvents,
-		AdaptiveCycleStateSeries: adaptiveCycleStateSeries,
-		CapitalFlows:             capitalFlows,
-		PositionCurve:            positionCurve,
-		Turnover:                 turnover,
-		TradeCount:               tradeCount,
+		FinalEquity:               equityCurve[len(equityCurve)-1],
+		TotalInjected:             totalInjected,
+		MaxDrawdown:               maxDrawdown,
+		ROI:                       roi,
+		CAGR:                      cagr,
+		MAR:                       mar,
+		Sharpe:                    sharpe,
+		Sortino:                   sortino,
+		DCABaseline:               dcaBaseline,
+		AlphaROI:                  roi - dcaBaseline.ROI,
+		DrawdownDelta:             maxDrawdown - dcaBaseline.MaxDrawdown,
+		EquityCurve:               equityCurve,
+		EquityTimestamps:          equityTimestamps,
+		BTCPriceCurve:             btcPriceCurve,
+		TotalBudgetCurve:          totalBudgetCurve,
+		BTCAllInCurve:             btcAllInCurve,
+		DecisionCount:             decisionCount,
+		RebalanceEvents:           rebalanceEvents,
+		AdaptiveCycleStateSeries:  adaptiveCycleStateSeries,
+		CapitalFlows:              capitalFlows,
+		PositionCurve:             positionCurve,
+		Turnover:                  turnover,
+		TradeCount:                tradeCount,
+		Trades:                    tradeCount,
+		AverageHoldingPeriod:      averageHoldingPeriod,
+		TimeInMarket:              timeInMarket(positionCurve),
+		WinRate:                   winRate,
+		ProfitFactor:              profitFactor,
+		FeeImpact:                 feeImpact,
+		SlippageImpact:            slippageImpact,
+		DataQuality:               dataQuality,
+		CloseOnlyWarning:          dataQuality == dataQualityCloseOnly,
+		IntradayDiagnosticsApprox: dataQuality == dataQualityCloseOnly,
+	}
+	if options.adaptiveDiagnostics != nil {
+		diagnostics := buildAdaptiveDiagnostics(
+			window.bars,
+			window.evalStartIdx,
+			rebalanceEvents,
+			adaptiveCycleStateSeries,
+			*options.adaptiveDiagnostics,
+			stateTradeStats,
+			averageHoldingPeriod,
+			beginningEquity,
+			dataQuality,
+		)
+		metrics.AdaptiveDiagnostics = &diagnostics
+		metrics.MaxMissedRally = diagnostics.MaxMissedRally
 	}
 	attachMonthlyMetrics(&metrics, equityPoints, beginningEquity, cashFlows)
 	return metrics, nil
@@ -1320,9 +1432,10 @@ func applyLotTransitions(lots []quant.SpotLot, transitions []quant.LotTransition
 	return out
 }
 
-func applyOrders(usdt float64, lots []quant.SpotLot, orders []quant.TradeIntent, price float64, createdAt time.Time, lotStep, lotMin, feeRate float64) (float64, []quant.SpotLot) {
+func applyOrders(usdt float64, lots []quant.SpotLot, orders []quant.TradeIntent, price float64, createdAt time.Time, lotStep, lotMin, feeRate float64) (float64, []quant.SpotLot, orderExecutionStats) {
 	currentUSDT := usdt
 	currentLots := lots
+	stats := orderExecutionStats{}
 
 	for _, order := range orders {
 		switch order.Action {
@@ -1341,6 +1454,7 @@ func applyOrders(usdt float64, lots []quant.SpotLot, orders []quant.TradeIntent,
 			}
 			actualSpend := qty * price
 			feeBTC := qty * feeRate
+			stats.FeeImpact += feeBTC * price
 			netQty := maxFloat(0, qty-feeBTC)
 			currentUSDT -= actualSpend
 			currentLots = append(currentLots, quant.SpotLot{
@@ -1357,18 +1471,31 @@ func applyOrders(usdt float64, lots []quant.SpotLot, orders []quant.TradeIntent,
 			if qty <= 0 {
 				continue
 			}
-			var sold float64
-			currentLots, sold = reduceFloatingLots(currentLots, qty)
+			var sold, costBasis, holdingDays float64
+			currentLots, sold, costBasis, holdingDays = reduceFloatingLots(currentLots, qty, createdAt)
 			if sold <= 0 {
 				continue
 			}
 			proceeds := sold * price
 			feeUSDT := proceeds * feeRate
-			currentUSDT += maxFloat(0, proceeds-feeUSDT)
+			netProceeds := maxFloat(0, proceeds-feeUSDT)
+			pnl := netProceeds - costBasis
+			stats.FeeImpact += feeUSDT
+			stats.RealizedPnL += pnl
+			stats.ClosedTradeCount++
+			if pnl >= 0 {
+				stats.GrossProfit += pnl
+				stats.WinningClosedTradeCount++
+			} else {
+				stats.GrossLoss += -pnl
+			}
+			stats.SoldQty += sold
+			stats.QtyWeightedHoldingDays += holdingDays
+			currentUSDT += netProceeds
 		}
 	}
 
-	return currentUSDT, currentLots
+	return currentUSDT, currentLots, stats
 }
 
 func orderNotional(orders []quant.TradeIntent, price float64) float64 {
@@ -1391,10 +1518,12 @@ func orderNotional(orders []quant.TradeIntent, price float64) float64 {
 	return total
 }
 
-func reduceFloatingLots(lots []quant.SpotLot, qty float64) ([]quant.SpotLot, float64) {
+func reduceFloatingLots(lots []quant.SpotLot, qty float64, soldAt time.Time) ([]quant.SpotLot, float64, float64, float64) {
 	out := make([]quant.SpotLot, 0, len(lots))
 	remaining := qty
 	sold := 0.0
+	costBasis := 0.0
+	qtyWeightedHoldingDays := 0.0
 
 	for _, lot := range lots {
 		if remaining <= 0 || lot.LotType != quant.SpotLotTypeFloating || lot.Amount <= 0 {
@@ -1405,13 +1534,19 @@ func reduceFloatingLots(lots []quant.SpotLot, qty float64) ([]quant.SpotLot, flo
 		take := minFloat(lot.Amount, remaining)
 		lot.Amount -= take
 		sold += take
+		costBasis += take * lot.CostPrice
+		holdingDays := soldAt.Sub(lot.CreatedAt).Hours() / 24
+		if holdingDays < 0 || lot.CreatedAt.IsZero() {
+			holdingDays = 0
+		}
+		qtyWeightedHoldingDays += take * holdingDays
 		remaining -= take
 		if lot.Amount > 1e-12 {
 			out = append(out, lot)
 		}
 	}
 
-	return out, sold
+	return out, sold, costBasis, qtyWeightedHoldingDays
 }
 
 func normalizeQty(qty, lotStep, lotMin float64) float64 {

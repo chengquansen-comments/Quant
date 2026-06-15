@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"math"
 	"testing"
+	"time"
 
 	"quantsaas/internal/quant"
 )
@@ -161,6 +162,54 @@ func TestAdaptiveNoLookaheadIgnoresFutureATHAndRollingLow(t *testing.T) {
 	}
 }
 
+func TestAdaptiveOHLCModesUseHighATHAndLowDrawdown(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.ATHMode = ATHModeHigh
+	config.DrawdownMode = DrawdownModeHighToLow
+	config = ClampConfig(config)
+	closes := repeatedCloses(requiredAdaptiveBars(config), 100)
+	closes[len(closes)-1] = 95
+	priceBars := priceBarsFromCloses(closes)
+	priceBars[len(priceBars)-1].High = 120
+	priceBars[len(priceBars)-1].Low = 90
+
+	output := Step(adaptiveTestInputWithPriceBars(config, adaptiveNow(config, 520), closes, priceBars, 0.70, nil), Params{Config: config, SpawnPoint: DefaultSpawnPoint})
+
+	if got := floatDiagnostic(t, output, "current_ath"); got != 120 {
+		t.Fatalf("current_ath = %.8f, want high ATH 120", got)
+	}
+	if got := floatDiagnostic(t, output, "drawdown_from_current_ath"); math.Abs(got-0.25) > 1e-12 {
+		t.Fatalf("drawdown_from_current_ath = %.8f, want high-to-low 0.25", got)
+	}
+}
+
+func TestAdaptiveNoLookaheadIgnoresFutureOHLC(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.ATHMode = ATHModeHigh
+	config.DrawdownMode = DrawdownModeHighToLow
+	config = ClampConfig(config)
+	prefix := bottomReclaimCloses(requiredAdaptiveBars(config))
+	futureA := append(append([]float64(nil), prefix...), 200, 220, 240)
+	futureB := append(append([]float64(nil), prefix...), 10, 8, 6)
+	barsA := priceBarsFromCloses(futureA)
+	barsB := priceBarsFromCloses(futureB)
+	for i := len(prefix); i < len(barsA); i++ {
+		barsA[i].High = barsA[i].Close * 10
+		barsB[i].Low = barsB[i].Close * 0.10
+	}
+
+	inputA := adaptiveTestInputWithPriceBars(config, adaptiveNow(config, 900), futureA[:len(prefix)], barsA[:len(prefix)], 0.30, nil)
+	inputB := adaptiveTestInputWithPriceBars(config, adaptiveNow(config, 900), futureB[:len(prefix)], barsB[:len(prefix)], 0.30, nil)
+	outputA := Step(inputA, Params{Config: config, SpawnPoint: DefaultSpawnPoint})
+	outputB := Step(inputB, Params{Config: config, SpawnPoint: DefaultSpawnPoint})
+
+	for _, key := range []string{"current_ath", "drawdown_from_current_ath", "rolling_low", "bottom_state", "target_weight"} {
+		if outputA.Diagnostics[key] != outputB.Diagnostics[key] {
+			t.Fatalf("%s differs after changing future-only OHLC: %v vs %v", key, outputA.Diagnostics[key], outputB.Diagnostics[key])
+		}
+	}
+}
+
 func TestCyclePivotLegacyAndOldConfigRemainCompatible(t *testing.T) {
 	config := DefaultConfig()
 	if config.Mode != ModeLegacy {
@@ -178,6 +227,69 @@ func TestCyclePivotLegacyAndOldConfigRemainCompatible(t *testing.T) {
 	if len(params.Config.HalvingDatesMS) == 0 || params.Config.CandidateTopScoreThreshold == 0 {
 		encoded, _ := json.Marshal(params.Config)
 		t.Fatalf("adaptive defaults missing after old config decode: %s", encoded)
+	}
+}
+
+func TestAdaptiveLowTurnoverSuppressesSmallRebalance(t *testing.T) {
+	baseConfig := adaptiveTestConfig()
+	baseConfig.RebalanceBand = 0.02
+	baseConfig.MinRebalanceDelta = 0
+	baseConfig = ClampConfig(baseConfig)
+	lowTurnoverConfig := baseConfig
+	lowTurnoverConfig.MinRebalanceDelta = 0.05
+	lowTurnoverConfig.StateChangeCooldownBars = 5
+	lowTurnoverConfig.SameDirectionTradeCooldownBars = 7
+	lowTurnoverConfig = ClampConfig(lowTurnoverConfig)
+
+	closes := repeatedCloses(requiredAdaptiveBars(baseConfig), 100)
+	input := adaptiveTestInput(baseConfig, adaptiveNow(baseConfig, 100), closes, 0.67, nil)
+	base := Step(input, Params{Config: baseConfig, SpawnPoint: DefaultSpawnPoint})
+	low := Step(input, Params{Config: lowTurnoverConfig, SpawnPoint: DefaultSpawnPoint})
+
+	if len(base.Orders) == 0 {
+		t.Fatalf("expected adaptive default to emit a small rebalance order")
+	}
+	if len(low.Orders) >= len(base.Orders) {
+		t.Fatalf("expected low turnover orders < default, default=%d low=%d", len(base.Orders), len(low.Orders))
+	}
+}
+
+func TestAdaptiveBottomOnlyCooldownSuppressesBottomRebalance(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.BottomWatchRebalanceCooldown = 10
+	config = ClampConfig(config)
+	nowMS := adaptiveNow(config, 900)
+	state := RuntimeState{
+		BottomState:        BottomStateBottomWatch,
+		LastTradeBarMS:     nowMS - 3*dayMillis,
+		LastTradeDirection: "buy",
+	}
+
+	target, applied, reason := applyAdaptiveTradeCooldown(0.50, 0.40, config, &state, nowMS, false)
+	if !applied || reason != "bottom_watch_rebalance_cooldown" {
+		t.Fatalf("cooldown applied=%t reason=%s, want bottom_watch_rebalance_cooldown", applied, reason)
+	}
+	if target != 0.40 {
+		t.Fatalf("target after cooldown = %.8f, want current weight", target)
+	}
+}
+
+func TestAdaptiveMonthlyTradeLimitSuppressesRebalance(t *testing.T) {
+	config := adaptiveTestConfig()
+	config.MaxTradesPerMonth = 1
+	config = ClampConfig(config)
+	nowMS := adaptiveNow(config, 900)
+	state := RuntimeState{
+		TradeMonthKey:       timeMonthKey(nowMS),
+		TradeCountThisMonth: 1,
+	}
+
+	target, applied, reason := applyAdaptiveMonthlyLimits(0.50, 0.40, config, &state, nowMS)
+	if !applied || reason != "max_trades_per_month" {
+		t.Fatalf("monthly limit applied=%t reason=%s, want max_trades_per_month", applied, reason)
+	}
+	if target != 0.40 {
+		t.Fatalf("target after monthly limit = %.8f, want current weight", target)
 	}
 }
 
@@ -242,6 +354,10 @@ func bottomReclaimCloses(n int) []float64 {
 }
 
 func adaptiveTestInput(config Config, nowMS int64, closes []float64, currentWeight float64, state map[string]any) quant.StrategyInput {
+	return adaptiveTestInputWithPriceBars(config, nowMS, closes, nil, currentWeight, state)
+}
+
+func adaptiveTestInputWithPriceBars(config Config, nowMS int64, closes []float64, priceBars []quant.PriceBar, currentWeight float64, state map[string]any) quant.StrategyInput {
 	price := closes[len(closes)-1]
 	totalEquity := 1000.0
 	btcValue := currentWeight * totalEquity
@@ -254,6 +370,7 @@ func adaptiveTestInput(config Config, nowMS int64, closes []float64, currentWeig
 		Symbol:     "BTCUSDT",
 		Closes:     closes,
 		Timestamps: timestamps,
+		PriceBars:  priceBars,
 		Portfolio: quant.PortfolioSnapshot{
 			USDTBalance: totalEquity - btcValue,
 			FloatBTC:    btcValue / price,
@@ -261,6 +378,23 @@ func adaptiveTestInput(config Config, nowMS int64, closes []float64, currentWeig
 		RuntimeState: state,
 		NowMS:        nowMS,
 	}
+}
+
+func priceBarsFromCloses(closes []float64) []quant.PriceBar {
+	out := make([]quant.PriceBar, len(closes))
+	for i, close := range closes {
+		out[i] = quant.PriceBar{
+			Open:  close * 0.99,
+			High:  close * 1.02,
+			Low:   close * 0.98,
+			Close: close,
+		}
+	}
+	return out
+}
+
+func timeMonthKey(ms int64) string {
+	return time.UnixMilli(ms).UTC().Format("2006-01")
 }
 
 func floatDiagnostic(t *testing.T, output quant.StrategyOutput, key string) float64 {

@@ -319,7 +319,8 @@ func buildOrders(
 	deltaWeight := targetWeight - currentWeight
 	orderUSD := deltaWeight * totalEquity
 	actualOrderUSD := 0.0
-	if math.Abs(deltaWeight) < config.RebalanceBand {
+	rebalanceBand := math.Max(config.RebalanceBand, config.MinRebalanceDelta)
+	if math.Abs(deltaWeight) < rebalanceBand {
 		return nil, orderUSD, actualOrderUSD
 	}
 	orders := make([]quant.TradeIntent, 0, 1)

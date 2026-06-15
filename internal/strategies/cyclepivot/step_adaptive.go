@@ -2,6 +2,7 @@ package cyclepivot
 
 import (
 	"math"
+	"time"
 
 	"quantsaas/internal/quant"
 )
@@ -93,11 +94,28 @@ func stepAdaptive(input quant.StrategyInput, params Params, config Config, runti
 	}
 
 	currentWeight := quant.ClipFloat64((input.Portfolio.FloatBTC*price)/totalEquity, 0, 1)
-	features := buildAdaptiveFeatures(input.Closes, input.Timestamps, nowMS, config)
+	features := buildAdaptiveFeatures(input.Closes, input.Timestamps, input.PriceBars, nowMS, config)
+	prevTopState := runtimeState.TopState
+	prevBottomState := runtimeState.BottomState
 	decision := evaluateAdaptiveCycle(features, config, &runtimeState, currentWeight, nowMS)
 
 	targetWeight := quant.ClipFloat64(decision.TargetWeight, 0, config.MaxWeightCap)
+	stateChanged := adaptiveStateChanged(prevTopState, prevBottomState, runtimeState.TopState, runtimeState.BottomState)
+	cooldownApplied := false
+	cooldownReason := ""
+	targetWeight, cooldownApplied, cooldownReason = applyAdaptiveTradeCooldown(targetWeight, currentWeight, config, &runtimeState, nowMS, stateChanged)
+	monthlyLimitApplied := false
+	monthlyLimitReason := ""
+	targetWeight, monthlyLimitApplied, monthlyLimitReason = applyAdaptiveMonthlyLimits(targetWeight, currentWeight, config, &runtimeState, nowMS)
 	orders, orderUSD, actualOrderUSD := buildOrders(input.Portfolio, price, totalEquity, currentWeight, targetWeight, config, params.SpawnPoint, decision.Reason)
+	if stateChanged {
+		runtimeState.LastStateChangeBarMS = nowMS
+	}
+	if len(orders) > 0 {
+		runtimeState.LastTradeDirection = tradeDirectionFromOrders(orders)
+		runtimeState.LastTradeBarMS = nowMS
+		recordAdaptiveMonthlyTrade(&runtimeState, nowMS, actualOrderUSD, totalEquity)
+	}
 	runtimeState.LastProcessedBarMS = nowMS
 	runtimeState.LastTargetWeight = targetWeight
 	runtimeState.CyclePhase = CycleExpansionHold
@@ -109,6 +127,8 @@ func stepAdaptive(input quant.StrategyInput, params Params, config Config, runti
 		RuntimeStateNext: runtimeState.ToMap(),
 		Diagnostics: map[string]any{
 			"mode":                       ModeAdaptive,
+			"ath_mode":                   config.ATHMode,
+			"drawdown_mode":              config.DrawdownMode,
 			"total_equity":               totalEquity,
 			"price":                      price,
 			"current_weight":             currentWeight,
@@ -157,6 +177,12 @@ func stepAdaptive(input quant.StrategyInput, params Params, config Config, runti
 			"top_sold_weight":            runtimeState.TopSoldWeight,
 			"order_usd":                  quant.RoundToUSDT(orderUSD),
 			"actual_order_usd":           quant.RoundToUSDT(actualOrderUSD),
+			"trade_cooldown_applied":     cooldownApplied,
+			"trade_cooldown_reason":      cooldownReason,
+			"monthly_limit_applied":      monthlyLimitApplied,
+			"monthly_limit_reason":       monthlyLimitReason,
+			"trade_count_this_month":     runtimeState.TradeCountThisMonth,
+			"turnover_this_month":        runtimeState.TurnoverThisMonth,
 			"decision_count":             runtimeState.DecisionCount,
 			"soft_top_preheat_window":    features.TopPreheatWindow,
 			"soft_top_core_window":       features.TopCoreWindow,
@@ -372,13 +398,26 @@ func evaluateAdaptiveBottom(feature adaptiveFeatures, config Config, state *Runt
 	}
 }
 
-func buildAdaptiveFeatures(closes []float64, timestamps []int64, nowMS int64, config Config) adaptiveFeatures {
+func buildAdaptiveFeatures(closes []float64, timestamps []int64, priceBars []quant.PriceBar, nowMS int64, config Config) adaptiveFeatures {
 	price := closes[len(closes)-1]
-	previousATH, _ := highestClose(closes[:len(closes)-1])
-	currentATH, athIndex := highestClose(closes)
-	rolling := rollingWindow(closes, config.RollingLowLookbackN)
+	hasOHLC := hasCompleteOHLC(priceBars, len(closes))
+	athSeries := closes
+	if hasOHLC && config.ATHMode == ATHModeHigh {
+		athSeries = highSeries(priceBars)
+	}
+	rollingSeries := closes
+	if hasOHLC && config.DrawdownMode == DrawdownModeHighToLow {
+		rollingSeries = lowSeries(priceBars)
+	}
+	previousATH, _ := highestClose(athSeries[:len(athSeries)-1])
+	currentATH, athIndex := highestClose(athSeries)
+	rolling := rollingWindow(rollingSeries, config.RollingLowLookbackN)
 	rollingLow, rollingLowIndex := lowestClose(rolling)
-	prevRollingLow, _ := lowestClose(rollingWindow(closes[:len(closes)-1], config.RollingLowLookbackN))
+	prevRollingLow, _ := lowestClose(rollingWindow(rollingSeries[:len(rollingSeries)-1], config.RollingLowLookbackN))
+	drawdownPrice := price
+	if hasOHLC && config.DrawdownMode == DrawdownModeHighToLow {
+		drawdownPrice = priceBars[len(closes)-1].Low
+	}
 	daysSinceHalving, daysToHalving := cycleDistances(nowMS, config)
 	feature := adaptiveFeatures{
 		Price:                  price,
@@ -386,12 +425,12 @@ func buildAdaptiveFeatures(closes []float64, timestamps []int64, nowMS int64, co
 		PreviousATH:            previousATH,
 		CurrentATH:             currentATH,
 		DaysSinceATH:           len(closes) - 1 - athIndex,
-		DrawdownFromATH:        drawdownFrom(price, currentATH),
+		DrawdownFromATH:        drawdownFrom(drawdownPrice, currentATH),
 		RollingLow:             rollingLow,
 		DaysSinceRollingLow:    len(rolling) - 1 - rollingLowIndex,
 		ReboundFromRollingLow:  reboundFrom(price, rollingLow),
-		NewATH:                 previousATH > 0 && price > previousATH,
-		NewRollingLow:          prevRollingLow > 0 && price <= prevRollingLow,
+		NewATH:                 previousATH > 0 && currentATH > previousATH,
+		NewRollingLow:          prevRollingLow > 0 && rollingSeries[len(rollingSeries)-1] <= prevRollingLow,
 		SMA200D:                simpleMovingAverage(closes, config.SMA200D),
 		SMA20W:                 simpleMovingAverage(closes, config.SMA20W),
 		SMA50W:                 simpleMovingAverage(closes, config.SMA50W),
@@ -695,11 +734,120 @@ func shouldReclaimTop(feature adaptiveFeatures, config Config, state *RuntimeSta
 	if !state.CandidateTop || state.ConfirmedTop {
 		return false
 	}
+	if config.ReclaimRequiredHoldBars > 0 && state.CandidateTopTimeMS > 0 {
+		heldBars := int((featureTimestampMS(feature, state) - state.CandidateTopTimeMS) / dayMillis)
+		if heldBars < config.ReclaimRequiredHoldBars {
+			return false
+		}
+	}
 	if state.TopDrawdownLow <= 0 || state.TopAnchorATH <= 0 {
 		return feature.CrossedAboveSMA20W || feature.CrossedAboveSMA50W
 	}
 	retrace := state.TopDrawdownLow + (state.TopAnchorATH-state.TopDrawdownLow)*config.FailedReboundRetracementPct
 	return feature.CrossedAboveSMA20W || feature.CrossedAboveSMA50W || feature.Price >= retrace
+}
+
+func featureTimestampMS(_ adaptiveFeatures, state *RuntimeState) int64 {
+	if state.LastProcessedBarMS > 0 {
+		return state.LastProcessedBarMS + dayMillis
+	}
+	return state.CandidateTopTimeMS
+}
+
+func adaptiveStateChanged(prevTop, prevBottom, nextTop, nextBottom string) bool {
+	if prevTop == "" && prevBottom == "" {
+		return false
+	}
+	return prevTop != nextTop || prevBottom != nextBottom
+}
+
+func applyAdaptiveTradeCooldown(targetWeight, currentWeight float64, config Config, state *RuntimeState, nowMS int64, stateChanged bool) (float64, bool, string) {
+	direction := tradeDirectionFromDelta(targetWeight - currentWeight)
+	if direction == "" {
+		return targetWeight, false, ""
+	}
+	if stateChanged && config.StateChangeCooldownBars > 0 && state.LastStateChangeBarMS > 0 {
+		barsSinceChange := int((nowMS - state.LastStateChangeBarMS) / dayMillis)
+		if barsSinceChange < config.StateChangeCooldownBars {
+			return currentWeight, true, "state_change_cooldown"
+		}
+	}
+	if config.SameDirectionTradeCooldownBars > 0 && state.LastTradeBarMS > 0 && state.LastTradeDirection == direction {
+		barsSinceTrade := int((nowMS - state.LastTradeBarMS) / dayMillis)
+		if barsSinceTrade < config.SameDirectionTradeCooldownBars {
+			return currentWeight, true, "same_direction_trade_cooldown"
+		}
+	}
+	if direction == "buy" && state.LastTradeBarMS > 0 {
+		barsSinceTrade := int((nowMS - state.LastTradeBarMS) / dayMillis)
+		switch {
+		case state.BottomState == BottomStateBottomWatch && config.BottomWatchRebalanceCooldown > 0 && barsSinceTrade < config.BottomWatchRebalanceCooldown:
+			return currentWeight, true, "bottom_watch_rebalance_cooldown"
+		case state.BottomState == BottomStateBottomReclaim && config.BottomReclaimRebalanceCooldown > 0 && barsSinceTrade < config.BottomReclaimRebalanceCooldown:
+			return currentWeight, true, "bottom_reclaim_rebalance_cooldown"
+		}
+	}
+	return targetWeight, false, ""
+}
+
+func applyAdaptiveMonthlyLimits(targetWeight, currentWeight float64, config Config, state *RuntimeState, nowMS int64) (float64, bool, string) {
+	delta := math.Abs(targetWeight - currentWeight)
+	if delta <= 1e-12 {
+		ensureAdaptiveTradeMonth(state, nowMS)
+		return targetWeight, false, ""
+	}
+	ensureAdaptiveTradeMonth(state, nowMS)
+	if config.MaxTradesPerMonth > 0 && state.TradeCountThisMonth >= config.MaxTradesPerMonth {
+		return currentWeight, true, "max_trades_per_month"
+	}
+	if config.MaxTurnoverPerMonth > 0 && state.TurnoverThisMonth+delta > config.MaxTurnoverPerMonth {
+		return currentWeight, true, "max_turnover_per_month"
+	}
+	return targetWeight, false, ""
+}
+
+func recordAdaptiveMonthlyTrade(state *RuntimeState, nowMS int64, actualOrderUSD float64, totalEquity float64) {
+	if state == nil || actualOrderUSD == 0 || totalEquity <= 0 {
+		return
+	}
+	ensureAdaptiveTradeMonth(state, nowMS)
+	state.TradeCountThisMonth++
+	state.TurnoverThisMonth += math.Abs(actualOrderUSD) / totalEquity
+}
+
+func ensureAdaptiveTradeMonth(state *RuntimeState, nowMS int64) {
+	if state == nil || nowMS <= 0 {
+		return
+	}
+	key := time.UnixMilli(nowMS).UTC().Format("2006-01")
+	if state.TradeMonthKey != key {
+		state.TradeMonthKey = key
+		state.TradeCountThisMonth = 0
+		state.TurnoverThisMonth = 0
+	}
+}
+
+func tradeDirectionFromDelta(delta float64) string {
+	switch {
+	case delta > 1e-12:
+		return "buy"
+	case delta < -1e-12:
+		return "sell"
+	default:
+		return ""
+	}
+}
+
+func tradeDirectionFromOrders(orders []quant.TradeIntent) string {
+	for _, order := range orders {
+		switch order.Action {
+		case "BUY":
+			return "buy"
+		case "SELL":
+			return "sell"
+		}
+	}
+	return ""
 }
 
 func stagedSellTarget(currentWeight, sellPct, capPosition, floorPosition float64) float64 {
@@ -780,4 +928,39 @@ func priceBelowMA(price float64, ma float64) bool {
 
 func priceAboveMA(price float64, ma float64) bool {
 	return price > 0 && ma > 0 && price > ma
+}
+
+func hasCompleteOHLC(priceBars []quant.PriceBar, expectedLen int) bool {
+	if len(priceBars) != expectedLen || expectedLen == 0 {
+		return false
+	}
+	hasRange := false
+	for _, bar := range priceBars {
+		if bar.Open <= 0 || bar.High <= 0 || bar.Low <= 0 || bar.Close <= 0 {
+			return false
+		}
+		if bar.High < math.Max(bar.Open, bar.Close) || bar.Low > math.Min(bar.Open, bar.Close) {
+			return false
+		}
+		if bar.Open != bar.Close || bar.High != bar.Close || bar.Low != bar.Close {
+			hasRange = true
+		}
+	}
+	return hasRange
+}
+
+func highSeries(priceBars []quant.PriceBar) []float64 {
+	out := make([]float64, len(priceBars))
+	for i, bar := range priceBars {
+		out[i] = bar.High
+	}
+	return out
+}
+
+func lowSeries(priceBars []quant.PriceBar) []float64 {
+	out := make([]float64, len(priceBars))
+	for i, bar := range priceBars {
+		out[i] = bar.Low
+	}
+	return out
 }

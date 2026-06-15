@@ -15,6 +15,7 @@ import (
 	"quantsaas/internal/adapters/backtest"
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
+	"quantsaas/internal/strategies/cyclepivot"
 	"quantsaas/internal/strategies/donchian"
 	"quantsaas/internal/strategies/pricecycleml"
 	"quantsaas/internal/strategies/researchspot"
@@ -117,6 +118,53 @@ func TestEvaluatePopulationDeduplicatesConcurrentFingerprints(t *testing.T) {
 	evolvable.mu.Unlock()
 	if evaluateCount != 3 {
 		t.Fatalf("expected one evaluation per unique fingerprint, got %d", evaluateCount)
+	}
+}
+
+func TestCyclePivotAdaptiveGASpaceDefaultDisabled(t *testing.T) {
+	evolvable := CyclePivotEvolvable{}
+	sampled := evolvable.Sample(rand.New(rand.NewSource(1))).(cyclepivot.Config)
+	if sampled.Mode != cyclepivot.ModeLegacy {
+		t.Fatalf("default cyclepivot GA sampled mode = %s, want legacy", sampled.Mode)
+	}
+
+	a := cyclepivot.DefaultConfig()
+	b := cyclepivot.DefaultConfig()
+	a.CandidateTopScoreThreshold = 20
+	b.CandidateTopScoreThreshold = 90
+	if gotA, gotB := evolvable.Fingerprint(a), evolvable.Fingerprint(b); gotA != gotB {
+		t.Fatalf("disabled adaptive GA should not fingerprint adaptive-only fields: %s vs %s", gotA, gotB)
+	}
+}
+
+func TestCyclePivotAdaptiveGASpaceEnabledSamplesAndMutatesAdaptiveFields(t *testing.T) {
+	space := DefaultAdaptiveGASpace()
+	space.Enabled = true
+	space.CandidateTopScoreThresholdRange = quant.FloatBounds{Min: 33, Max: 33}
+	space.ConfirmedTopScoreThresholdRange = quant.FloatBounds{Min: 77, Max: 77}
+	space.MinRebalanceDeltaRange = quant.FloatBounds{Min: 0.06, Max: 0.06}
+	space.StateChangeCooldownBarsRange = quant.IntBounds{Min: 6, Max: 6}
+	evolvable := CyclePivotEvolvable{AdaptiveGASpace: space}
+
+	sampled := evolvable.Sample(rand.New(rand.NewSource(2))).(cyclepivot.Config)
+	if sampled.Mode != cyclepivot.ModeAdaptive {
+		t.Fatalf("enabled adaptive GA sampled mode = %s, want adaptive", sampled.Mode)
+	}
+	if sampled.CandidateTopScoreThreshold != 33 || sampled.ConfirmedTopScoreThreshold != 77 {
+		t.Fatalf("adaptive thresholds not sampled from enabled space: %+v", sampled)
+	}
+	if sampled.MinRebalanceDelta != 0.06 || sampled.StateChangeCooldownBars != 6 {
+		t.Fatalf("low-turnover fields not sampled from enabled space: %+v", sampled)
+	}
+
+	base := cyclepivot.DefaultConfig()
+	base.Mode = cyclepivot.ModeAdaptive
+	mutated := evolvable.Mutate(base, 1, 1, rand.New(rand.NewSource(3))).(cyclepivot.Config)
+	if mutated.MinRebalanceDelta != 0.06 || mutated.StateChangeCooldownBars != 6 {
+		t.Fatalf("adaptive fields not clamped to enabled mutate space: %+v", mutated)
+	}
+	if gotA, gotB := evolvable.Fingerprint(sampled), evolvable.Fingerprint(base); gotA == gotB {
+		t.Fatalf("enabled adaptive GA should fingerprint adaptive fields")
 	}
 }
 

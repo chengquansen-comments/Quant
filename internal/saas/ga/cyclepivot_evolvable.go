@@ -2,6 +2,7 @@ package ga
 
 import (
 	"context"
+	"hash"
 	"hash/fnv"
 	"math/rand"
 
@@ -10,14 +11,54 @@ import (
 	"quantsaas/internal/strategies/cyclepivot"
 )
 
-type CyclePivotEvolvable struct{}
+type CyclePivotEvolvable struct {
+	AdaptiveGASpace AdaptiveGASpace `json:"adaptive_ga_space,omitempty"`
+}
+
+type AdaptiveGASpace struct {
+	Enabled                                  bool              `json:"enabled"`
+	CandidateTopScoreThresholdRange          quant.FloatBounds `json:"candidate_top_score_threshold_range"`
+	ConfirmedTopScoreThresholdRange          quant.FloatBounds `json:"confirmed_top_score_threshold_range"`
+	TopWatchSellPctRange                     quant.FloatBounds `json:"top_watch_sell_pct_range"`
+	CandidateTopSellPctRange                 quant.FloatBounds `json:"candidate_top_sell_pct_range"`
+	RunnerPositionMinBeforeConfirmedTopRange quant.FloatBounds `json:"runner_position_min_before_confirmed_top_range"`
+	ReclaimBuybackPctRange                   quant.FloatBounds `json:"reclaim_buyback_pct_range"`
+	MinRebalanceDeltaRange                   quant.FloatBounds `json:"min_rebalance_delta_range"`
+	StateChangeCooldownBarsRange             quant.IntBounds   `json:"state_change_cooldown_bars_range"`
+	BottomReclaimBuyPctRange                 quant.FloatBounds `json:"bottom_reclaim_buy_pct_range"`
+	BottomWatchMaxPositionRange              quant.FloatBounds `json:"bottom_watch_max_position_range"`
+	BottomReclaimMaxPositionRange            quant.FloatBounds `json:"bottom_reclaim_max_position_range"`
+}
 
 func NewCyclePivotEvolvable() EvolvableStrategy {
 	return CyclePivotEvolvable{}
 }
 
+func NewCyclePivotAdaptiveEvolvable(space AdaptiveGASpace) EvolvableStrategy {
+	space = normalizeAdaptiveGASpace(space)
+	space.Enabled = true
+	return CyclePivotEvolvable{AdaptiveGASpace: space}
+}
+
 func (CyclePivotEvolvable) StrategyID() string {
 	return cyclepivot.StrategyID
+}
+
+func DefaultAdaptiveGASpace() AdaptiveGASpace {
+	return AdaptiveGASpace{
+		Enabled:                                  false,
+		CandidateTopScoreThresholdRange:          quant.FloatBounds{Min: 20, Max: 55},
+		ConfirmedTopScoreThresholdRange:          quant.FloatBounds{Min: 60, Max: 90},
+		TopWatchSellPctRange:                     quant.FloatBounds{Min: 0.01, Max: 0.08},
+		CandidateTopSellPctRange:                 quant.FloatBounds{Min: 0.03, Max: 0.15},
+		RunnerPositionMinBeforeConfirmedTopRange: quant.FloatBounds{Min: 0.25, Max: 0.55},
+		ReclaimBuybackPctRange:                   quant.FloatBounds{Min: 0.20, Max: 0.70},
+		MinRebalanceDeltaRange:                   quant.FloatBounds{Min: 0.00, Max: 0.10},
+		StateChangeCooldownBarsRange:             quant.IntBounds{Min: 0, Max: 14},
+		BottomReclaimBuyPctRange:                 quant.FloatBounds{Min: 0.05, Max: 0.25},
+		BottomWatchMaxPositionRange:              quant.FloatBounds{Min: 0.25, Max: 0.55},
+		BottomReclaimMaxPositionRange:            quant.FloatBounds{Min: 0.45, Max: 0.75},
+	}
 }
 
 var cyclepivotIntBounds = struct {
@@ -92,7 +133,7 @@ var cyclepivotFloatBounds = struct {
 	MaxWeightStep:        quant.FloatBounds{Min: 0.200, Max: 0.900},
 }
 
-func (CyclePivotEvolvable) Sample(rng *rand.Rand) Gene {
+func (e CyclePivotEvolvable) Sample(rng *rand.Rand) Gene {
 	rng = ensureRNG(rng)
 	base := cyclepivot.DefaultConfig()
 	base.TopBandDays = sampleInt(rng, cyclepivotIntBounds.TopBandDays)
@@ -127,10 +168,14 @@ func (CyclePivotEvolvable) Sample(rng *rand.Rand) Gene {
 	base.MaxWeightCap = sampleFloat(rng, cyclepivotFloatBounds.MaxWeightCap)
 	base.RebalanceBand = sampleFloat(rng, cyclepivotFloatBounds.RebalanceBand)
 	base.MaxWeightStep = sampleFloat(rng, cyclepivotFloatBounds.MaxWeightStep)
+	if e.AdaptiveGASpace.Enabled {
+		base.Mode = cyclepivot.ModeAdaptive
+		base = sampleAdaptiveFields(base, normalizeAdaptiveGASpace(e.AdaptiveGASpace), rng)
+	}
 	return cyclepivot.ClampConfig(base)
 }
 
-func (CyclePivotEvolvable) Mutate(gene Gene, prob, scale float64, rng *rand.Rand) Gene {
+func (e CyclePivotEvolvable) Mutate(gene Gene, prob, scale float64, rng *rand.Rand) Gene {
 	rng = ensureRNG(rng)
 	c := toCyclePivotConfig(gene)
 	c.TopBandDays = mutateInt(rng, c.TopBandDays, cyclepivotIntBounds.TopBandDays, prob, scale)
@@ -165,10 +210,14 @@ func (CyclePivotEvolvable) Mutate(gene Gene, prob, scale float64, rng *rand.Rand
 	c.MaxWeightCap = mutateFloat(rng, c.MaxWeightCap, cyclepivotFloatBounds.MaxWeightCap, prob, scale)
 	c.RebalanceBand = mutateFloat(rng, c.RebalanceBand, cyclepivotFloatBounds.RebalanceBand, prob, scale)
 	c.MaxWeightStep = mutateFloat(rng, c.MaxWeightStep, cyclepivotFloatBounds.MaxWeightStep, prob, scale)
+	if e.AdaptiveGASpace.Enabled {
+		c.Mode = cyclepivot.ModeAdaptive
+		c = mutateAdaptiveFields(c, normalizeAdaptiveGASpace(e.AdaptiveGASpace), rng, prob, scale)
+	}
 	return cyclepivot.ClampConfig(c)
 }
 
-func (CyclePivotEvolvable) Crossover(parentA, parentB Gene, rng *rand.Rand) Gene {
+func (e CyclePivotEvolvable) Crossover(parentA, parentB Gene, rng *rand.Rand) Gene {
 	rng = ensureRNG(rng)
 	a := toCyclePivotConfig(parentA)
 	b := toCyclePivotConfig(parentB)
@@ -205,10 +254,14 @@ func (CyclePivotEvolvable) Crossover(parentA, parentB Gene, rng *rand.Rand) Gene
 	child.MaxWeightCap = pickFloat(rng, a.MaxWeightCap, b.MaxWeightCap)
 	child.RebalanceBand = pickFloat(rng, a.RebalanceBand, b.RebalanceBand)
 	child.MaxWeightStep = pickFloat(rng, a.MaxWeightStep, b.MaxWeightStep)
+	if e.AdaptiveGASpace.Enabled {
+		child.Mode = cyclepivot.ModeAdaptive
+		child = crossoverAdaptiveFields(child, a, b, normalizeAdaptiveGASpace(e.AdaptiveGASpace), rng)
+	}
 	return cyclepivot.ClampConfig(child)
 }
 
-func (CyclePivotEvolvable) Fingerprint(gene Gene) string {
+func (e CyclePivotEvolvable) Fingerprint(gene Gene) string {
 	c := toCyclePivotConfig(gene)
 	hasher := fnv.New64a()
 	writeInt(hasher, int64(c.TopBandDays))
@@ -243,12 +296,21 @@ func (CyclePivotEvolvable) Fingerprint(gene Gene) string {
 	writeQuantizedFloat(hasher, c.MaxWeightCap)
 	writeQuantizedFloat(hasher, c.RebalanceBand)
 	writeQuantizedFloat(hasher, c.MaxWeightStep)
+	if e.AdaptiveGASpace.Enabled {
+		writeAdaptiveFingerprint(hasher, c)
+	}
 	return hashString(hasher.Sum64())
 }
 
 func (e CyclePivotEvolvable) Evaluate(ctx context.Context, gene Gene, plan EvaluablePlan) (FitnessResult, error) {
+	config := toCyclePivotConfig(gene)
+	if e.AdaptiveGASpace.Enabled {
+		config.Mode = cyclepivot.ModeAdaptive
+		config = clampAdaptiveFields(config, normalizeAdaptiveGASpace(e.AdaptiveGASpace))
+		config = cyclepivot.ClampConfig(config)
+	}
 	params := cyclepivot.Params{
-		Config:     toCyclePivotConfig(gene),
+		Config:     config,
 		SpawnPoint: plan.Spawn,
 	}
 	fingerprint := e.Fingerprint(gene)
@@ -257,24 +319,45 @@ func (e CyclePivotEvolvable) Evaluate(ctx context.Context, gene Gene, plan Evalu
 	})
 }
 
-func (CyclePivotEvolvable) DecodeElite(raw []byte) Gene {
+func (e CyclePivotEvolvable) DecodeElite(raw []byte) Gene {
 	if len(raw) == 0 {
-		return cyclepivot.DefaultConfig()
+		return e.defaultConfig()
 	}
 	params, err := cyclepivot.DecodeParams(raw)
 	if err != nil {
-		return cyclepivot.DefaultConfig()
+		return e.defaultConfig()
 	}
-	return cyclepivot.ClampConfig(params.Config)
+	config := cyclepivot.ClampConfig(params.Config)
+	if e.AdaptiveGASpace.Enabled {
+		config.Mode = cyclepivot.ModeAdaptive
+		config = clampAdaptiveFields(config, normalizeAdaptiveGASpace(e.AdaptiveGASpace))
+		config = cyclepivot.ClampConfig(config)
+	}
+	return config
 }
 
-func (CyclePivotEvolvable) EncodeResult(gene Gene, spawn *quant.SpawnPoint) ([]byte, error) {
+func (e CyclePivotEvolvable) EncodeResult(gene Gene, spawn *quant.SpawnPoint) ([]byte, error) {
 	params := cyclepivot.DefaultParams()
 	params.Config = toCyclePivotConfig(gene)
+	if e.AdaptiveGASpace.Enabled {
+		params.Config.Mode = cyclepivot.ModeAdaptive
+		params.Config = clampAdaptiveFields(params.Config, normalizeAdaptiveGASpace(e.AdaptiveGASpace))
+		params.Config = cyclepivot.ClampConfig(params.Config)
+	}
 	if spawn != nil {
 		params.SpawnPoint = *spawn
 	}
 	return cyclepivot.EncodeParams(params)
+}
+
+func (e CyclePivotEvolvable) defaultConfig() cyclepivot.Config {
+	config := cyclepivot.DefaultConfig()
+	if e.AdaptiveGASpace.Enabled {
+		config.Mode = cyclepivot.ModeAdaptive
+		config = clampAdaptiveFields(config, normalizeAdaptiveGASpace(e.AdaptiveGASpace))
+		config = cyclepivot.ClampConfig(config)
+	}
+	return config
 }
 
 func toCyclePivotConfig(gene Gene) cyclepivot.Config {
@@ -283,4 +366,150 @@ func toCyclePivotConfig(gene Gene) cyclepivot.Config {
 		return cyclepivot.DefaultConfig()
 	}
 	return cyclepivot.ClampConfig(c)
+}
+
+func normalizeAdaptiveGASpace(space AdaptiveGASpace) AdaptiveGASpace {
+	defaults := DefaultAdaptiveGASpace()
+	enabled := space.Enabled
+	if isZeroFloatBounds(space.CandidateTopScoreThresholdRange) {
+		space.CandidateTopScoreThresholdRange = defaults.CandidateTopScoreThresholdRange
+	}
+	if isZeroFloatBounds(space.ConfirmedTopScoreThresholdRange) {
+		space.ConfirmedTopScoreThresholdRange = defaults.ConfirmedTopScoreThresholdRange
+	}
+	if isZeroFloatBounds(space.TopWatchSellPctRange) {
+		space.TopWatchSellPctRange = defaults.TopWatchSellPctRange
+	}
+	if isZeroFloatBounds(space.CandidateTopSellPctRange) {
+		space.CandidateTopSellPctRange = defaults.CandidateTopSellPctRange
+	}
+	if isZeroFloatBounds(space.RunnerPositionMinBeforeConfirmedTopRange) {
+		space.RunnerPositionMinBeforeConfirmedTopRange = defaults.RunnerPositionMinBeforeConfirmedTopRange
+	}
+	if isZeroFloatBounds(space.ReclaimBuybackPctRange) {
+		space.ReclaimBuybackPctRange = defaults.ReclaimBuybackPctRange
+	}
+	if isZeroFloatBounds(space.MinRebalanceDeltaRange) {
+		space.MinRebalanceDeltaRange = defaults.MinRebalanceDeltaRange
+	}
+	if isZeroIntBounds(space.StateChangeCooldownBarsRange) {
+		space.StateChangeCooldownBarsRange = defaults.StateChangeCooldownBarsRange
+	}
+	if isZeroFloatBounds(space.BottomReclaimBuyPctRange) {
+		space.BottomReclaimBuyPctRange = defaults.BottomReclaimBuyPctRange
+	}
+	if isZeroFloatBounds(space.BottomWatchMaxPositionRange) {
+		space.BottomWatchMaxPositionRange = defaults.BottomWatchMaxPositionRange
+	}
+	if isZeroFloatBounds(space.BottomReclaimMaxPositionRange) {
+		space.BottomReclaimMaxPositionRange = defaults.BottomReclaimMaxPositionRange
+	}
+	space.Enabled = enabled
+	return space
+}
+
+func sampleAdaptiveFields(config cyclepivot.Config, space AdaptiveGASpace, rng *rand.Rand) cyclepivot.Config {
+	config.CandidateTopScoreThreshold = sampleFloat(rng, space.CandidateTopScoreThresholdRange)
+	config.ConfirmedTopScoreThreshold = sampleFloat(rng, space.ConfirmedTopScoreThresholdRange)
+	config.TopWatchSellPct = sampleFloat(rng, space.TopWatchSellPctRange)
+	config.CandidateTopSellPct = sampleFloat(rng, space.CandidateTopSellPctRange)
+	config.RunnerPositionMinBeforeTop = sampleFloat(rng, space.RunnerPositionMinBeforeConfirmedTopRange)
+	config.ReclaimReentryPct = sampleFloat(rng, space.ReclaimBuybackPctRange)
+	config.ReclaimBuybackPct = config.ReclaimReentryPct
+	config.MinRebalanceDelta = sampleFloat(rng, space.MinRebalanceDeltaRange)
+	config.StateChangeCooldownBars = sampleInt(rng, space.StateChangeCooldownBarsRange)
+	config.ReclaimBuyPct = sampleFloat(rng, space.BottomReclaimBuyPctRange)
+	config.BottomWatchMaxPosition = sampleFloat(rng, space.BottomWatchMaxPositionRange)
+	config.BottomReclaimMaxPosition = sampleFloat(rng, space.BottomReclaimMaxPositionRange)
+	return clampAdaptiveFields(config, space)
+}
+
+func mutateAdaptiveFields(config cyclepivot.Config, space AdaptiveGASpace, rng *rand.Rand, prob, scale float64) cyclepivot.Config {
+	config.CandidateTopScoreThreshold = mutateFloat(rng, config.CandidateTopScoreThreshold, space.CandidateTopScoreThresholdRange, prob, scale)
+	config.ConfirmedTopScoreThreshold = mutateFloat(rng, config.ConfirmedTopScoreThreshold, space.ConfirmedTopScoreThresholdRange, prob, scale)
+	config.TopWatchSellPct = mutateFloat(rng, config.TopWatchSellPct, space.TopWatchSellPctRange, prob, scale)
+	config.CandidateTopSellPct = mutateFloat(rng, config.CandidateTopSellPct, space.CandidateTopSellPctRange, prob, scale)
+	config.RunnerPositionMinBeforeTop = mutateFloat(rng, config.RunnerPositionMinBeforeTop, space.RunnerPositionMinBeforeConfirmedTopRange, prob, scale)
+	config.ReclaimReentryPct = mutateFloat(rng, config.ReclaimReentryPct, space.ReclaimBuybackPctRange, prob, scale)
+	config.ReclaimBuybackPct = config.ReclaimReentryPct
+	config.MinRebalanceDelta = mutateFloat(rng, config.MinRebalanceDelta, space.MinRebalanceDeltaRange, prob, scale)
+	config.StateChangeCooldownBars = mutateInt(rng, config.StateChangeCooldownBars, space.StateChangeCooldownBarsRange, prob, scale)
+	config.ReclaimBuyPct = mutateFloat(rng, config.ReclaimBuyPct, space.BottomReclaimBuyPctRange, prob, scale)
+	config.BottomWatchMaxPosition = mutateFloat(rng, config.BottomWatchMaxPosition, space.BottomWatchMaxPositionRange, prob, scale)
+	config.BottomReclaimMaxPosition = mutateFloat(rng, config.BottomReclaimMaxPosition, space.BottomReclaimMaxPositionRange, prob, scale)
+	return clampAdaptiveFields(config, space)
+}
+
+func crossoverAdaptiveFields(child, a, b cyclepivot.Config, space AdaptiveGASpace, rng *rand.Rand) cyclepivot.Config {
+	child.CandidateTopScoreThreshold = pickFloat(rng, a.CandidateTopScoreThreshold, b.CandidateTopScoreThreshold)
+	child.ConfirmedTopScoreThreshold = pickFloat(rng, a.ConfirmedTopScoreThreshold, b.ConfirmedTopScoreThreshold)
+	child.TopWatchSellPct = pickFloat(rng, a.TopWatchSellPct, b.TopWatchSellPct)
+	child.CandidateTopSellPct = pickFloat(rng, a.CandidateTopSellPct, b.CandidateTopSellPct)
+	child.RunnerPositionMinBeforeTop = pickFloat(rng, a.RunnerPositionMinBeforeTop, b.RunnerPositionMinBeforeTop)
+	child.ReclaimReentryPct = pickFloat(rng, a.ReclaimReentryPct, b.ReclaimReentryPct)
+	child.ReclaimBuybackPct = child.ReclaimReentryPct
+	child.MinRebalanceDelta = pickFloat(rng, a.MinRebalanceDelta, b.MinRebalanceDelta)
+	child.StateChangeCooldownBars = pickInt(rng, a.StateChangeCooldownBars, b.StateChangeCooldownBars)
+	child.ReclaimBuyPct = pickFloat(rng, a.ReclaimBuyPct, b.ReclaimBuyPct)
+	child.BottomWatchMaxPosition = pickFloat(rng, a.BottomWatchMaxPosition, b.BottomWatchMaxPosition)
+	child.BottomReclaimMaxPosition = pickFloat(rng, a.BottomReclaimMaxPosition, b.BottomReclaimMaxPosition)
+	return clampAdaptiveFields(child, space)
+}
+
+func clampAdaptiveFields(config cyclepivot.Config, space AdaptiveGASpace) cyclepivot.Config {
+	config.CandidateTopScoreThreshold = clampFloatBounds(config.CandidateTopScoreThreshold, space.CandidateTopScoreThresholdRange)
+	config.ConfirmedTopScoreThreshold = clampFloatBounds(config.ConfirmedTopScoreThreshold, space.ConfirmedTopScoreThresholdRange)
+	config.TopWatchSellPct = clampFloatBounds(config.TopWatchSellPct, space.TopWatchSellPctRange)
+	config.CandidateTopSellPct = clampFloatBounds(config.CandidateTopSellPct, space.CandidateTopSellPctRange)
+	config.RunnerPositionMinBeforeTop = clampFloatBounds(config.RunnerPositionMinBeforeTop, space.RunnerPositionMinBeforeConfirmedTopRange)
+	config.ReclaimReentryPct = clampFloatBounds(config.ReclaimReentryPct, space.ReclaimBuybackPctRange)
+	config.ReclaimBuybackPct = config.ReclaimReentryPct
+	config.MinRebalanceDelta = clampFloatBounds(config.MinRebalanceDelta, space.MinRebalanceDeltaRange)
+	config.StateChangeCooldownBars = clampIntBounds(config.StateChangeCooldownBars, space.StateChangeCooldownBarsRange)
+	config.ReclaimBuyPct = clampFloatBounds(config.ReclaimBuyPct, space.BottomReclaimBuyPctRange)
+	config.BottomWatchMaxPosition = clampFloatBounds(config.BottomWatchMaxPosition, space.BottomWatchMaxPositionRange)
+	config.BottomReclaimMaxPosition = clampFloatBounds(config.BottomReclaimMaxPosition, space.BottomReclaimMaxPositionRange)
+	return config
+}
+
+func writeAdaptiveFingerprint(hasher hash.Hash64, config cyclepivot.Config) {
+	writeQuantizedFloat(hasher, config.CandidateTopScoreThreshold)
+	writeQuantizedFloat(hasher, config.ConfirmedTopScoreThreshold)
+	writeQuantizedFloat(hasher, config.TopWatchSellPct)
+	writeQuantizedFloat(hasher, config.CandidateTopSellPct)
+	writeQuantizedFloat(hasher, config.RunnerPositionMinBeforeTop)
+	writeQuantizedFloat(hasher, config.ReclaimReentryPct)
+	writeQuantizedFloat(hasher, config.MinRebalanceDelta)
+	writeInt(hasher, int64(config.StateChangeCooldownBars))
+	writeQuantizedFloat(hasher, config.ReclaimBuyPct)
+	writeQuantizedFloat(hasher, config.BottomWatchMaxPosition)
+	writeQuantizedFloat(hasher, config.BottomReclaimMaxPosition)
+}
+
+func isZeroFloatBounds(bounds quant.FloatBounds) bool {
+	return bounds.Min == 0 && bounds.Max == 0
+}
+
+func isZeroIntBounds(bounds quant.IntBounds) bool {
+	return bounds.Min == 0 && bounds.Max == 0
+}
+
+func clampFloatBounds(value float64, bounds quant.FloatBounds) float64 {
+	if value < bounds.Min {
+		return bounds.Min
+	}
+	if value > bounds.Max {
+		return bounds.Max
+	}
+	return value
+}
+
+func clampIntBounds(value int, bounds quant.IntBounds) int {
+	if value < bounds.Min {
+		return bounds.Min
+	}
+	if value > bounds.Max {
+		return bounds.Max
+	}
+	return value
 }

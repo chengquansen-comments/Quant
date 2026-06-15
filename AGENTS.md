@@ -16,6 +16,7 @@ Anything not defined there stays out of scope.
 2. Go persistence stays GORM code-first with AutoMigrate only.
 3. Price math prefers ratios and log returns over absolute price comparisons.
 4. Keep the SaaS / Strategy / Agent boundary intact; no premature decoupling.
+5. New strategy research must create a new strategy package, research tool, or explicit variant; do not modify historical strategy packages in place.
 
 ## Non-Negotiables
 
@@ -24,6 +25,7 @@ Anything not defined there stays out of scope.
 3. `Step()` runs only inside SaaS.
 4. Strategy code performs no network, database, or file I/O.
 5. API keys live only in `config.agent.yaml`.
+6. Researching a new strategy must not change historical strategies' default parameters, runtime state, or `Step()` behavior unless the user explicitly asks for a migration of that existing strategy.
 
 ## Directory Responsibilities
 

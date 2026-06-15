@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant Launch Flow"
+  short_description: "QuantSaaS 标准上线门禁、本地发布与验收流程"
+  default_prompt: "Use $quant-launch-flow to take a QuantSaaS strategy or runtime change through the standard launch checks."

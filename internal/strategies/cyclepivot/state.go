@@ -63,6 +63,12 @@ type RuntimeState struct {
 	BottomReclaimCount      int     `json:"bottom_reclaim_count"`
 	LastReclaimPrice        float64 `json:"last_reclaim_price"`
 	LastRollingLow          float64 `json:"last_rolling_low"`
+	LastTradeDirection      string  `json:"last_trade_direction"`
+	LastTradeBarMS          int64   `json:"last_trade_bar_ms"`
+	LastStateChangeBarMS    int64   `json:"last_state_change_bar_ms"`
+	TradeMonthKey           string  `json:"trade_month_key"`
+	TradeCountThisMonth     int     `json:"trade_count_this_month"`
+	TurnoverThisMonth       float64 `json:"turnover_this_month"`
 }
 
 func DecodeRuntimeState(snapshot map[string]any) RuntimeState {
@@ -100,6 +106,12 @@ func DecodeRuntimeState(snapshot map[string]any) RuntimeState {
 		BottomReclaimCount:      int(float64FromAny(snapshot["bottom_reclaim_count"])),
 		LastReclaimPrice:        float64FromAny(snapshot["last_reclaim_price"]),
 		LastRollingLow:          float64FromAny(snapshot["last_rolling_low"]),
+		LastTradeDirection:      stringFromAny(snapshot["last_trade_direction"]),
+		LastTradeBarMS:          int64FromAny(snapshot["last_trade_bar_ms"]),
+		LastStateChangeBarMS:    int64FromAny(snapshot["last_state_change_bar_ms"]),
+		TradeMonthKey:           stringFromAny(snapshot["trade_month_key"]),
+		TradeCountThisMonth:     int(float64FromAny(snapshot["trade_count_this_month"])),
+		TurnoverThisMonth:       float64FromAny(snapshot["turnover_this_month"]),
 	}
 	if state.PositionState == "" {
 		state.PositionState = PositionFlat
@@ -151,6 +163,12 @@ func (s RuntimeState) ToMap() map[string]any {
 		"bottom_reclaim_count":      s.BottomReclaimCount,
 		"last_reclaim_price":        s.LastReclaimPrice,
 		"last_rolling_low":          s.LastRollingLow,
+		"last_trade_direction":      s.LastTradeDirection,
+		"last_trade_bar_ms":         s.LastTradeBarMS,
+		"last_state_change_bar_ms":  s.LastStateChangeBarMS,
+		"trade_month_key":           s.TradeMonthKey,
+		"trade_count_this_month":    s.TradeCountThisMonth,
+		"turnover_this_month":       s.TurnoverThisMonth,
 	}
 }
 
