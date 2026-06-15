@@ -607,6 +607,84 @@ func TestComboRefineArtifactsGenerate(t *testing.T) {
 	}
 }
 
+func TestBroadResearchSpecsCoverSweepRequirements(t *testing.T) {
+	if got := cyclepivot.DefaultParams().Config.Mode; got != cyclepivot.ModeLegacy {
+		t.Fatalf("legacy DefaultParams mode changed: %s", got)
+	}
+	specs := broadResearchSpecs(cyclepivot.ATHModeHigh, cyclepivot.DrawdownModeHighToClose)
+	if len(specs) < broadDefaultMinRun || len(specs) > broadDefaultMaxRun {
+		t.Fatalf("broad run count=%d, want within [%d,%d]", len(specs), broadDefaultMinRun, broadDefaultMaxRun)
+	}
+	familyCounts := map[string]int{}
+	for _, spec := range specs {
+		if !spec.ResearchOnly {
+			t.Fatalf("%s must be marked research_only", spec.PresetName)
+		}
+		if spec.Family == "" || spec.PresetName == "" || spec.BaseStrategy == "" {
+			t.Fatalf("spec missing required metadata: %+v", spec)
+		}
+		familyCounts[spec.Family]++
+	}
+	for _, family := range []string{broadFamilyMA, broadFamilyAlpha, broadFamilyHybrid, broadFamilyExit, broadFamilyPositionSizing} {
+		if familyCounts[family] < 2 {
+			t.Fatalf("family %s count=%d, want at least 2", family, familyCounts[family])
+		}
+	}
+}
+
+func TestBroadTop20FamilySummaryAndArtifactsGenerate(t *testing.T) {
+	rows := []broadRunRow{
+		{Family: broadFamilyMA, PresetName: "ma_a", ResearchOnly: true, ROI: 320, MAR: 1.3, MaxDD: 0.45, Turnover: 4000, ROI20240420: 0.13, MAR2024: 0.25, Bear2022MaxDD: 0.20, ResearchScore: 90, PassedBasicGate: true, PassedStrongGate: true, Verdict: "watchlist"},
+		{Family: broadFamilyAlpha, PresetName: "alpha_a", ResearchOnly: true, ROI: 310, MAR: 1.21, MaxDD: 0.51, Turnover: 7000, ROI20240420: 0.11, MAR2024: 0.20, Bear2022MaxDD: 0.22, ResearchScore: 80, PassedBasicGate: true, Verdict: "research"},
+		{Family: broadFamilyExit, PresetName: "exit_a", ResearchOnly: true, ROI: 100, MAR: 0.8, MaxDD: 0.40, Turnover: 2000, ResearchScore: 40, Verdict: "reject"},
+	}
+	rankBroadRows(rows)
+	top := selectBroadTopN(rows, 2)
+	if len(top) != 2 || top[0].PresetName != "ma_a" {
+		t.Fatalf("unexpected top selection: %+v", top)
+	}
+	families := buildBroadFamilySummary(rows)
+	if len(families) == 0 || families[0].BestRun != "ma_a" {
+		t.Fatalf("unexpected family summary: %+v", families)
+	}
+	rep := broadExplorationReport{
+		DataQuality:   explorationDataQuality{DataSource: dataSourceKLineTable, Symbol: "BTCUSDT", Interval: "1d", DataQuality: "ohlc", RowCount: 2},
+		RunCount:      len(rows),
+		Rows:          rows,
+		Top20:         top,
+		FamilySummary: families,
+		MultiStart: broadMultiStartReport{
+			Rows:      []broadMultiStartRow{{StartDate: "2024-04-20", Family: broadFamilyMA, PresetName: "ma_a", ROI: 0.13, MAR: 0.25}},
+			Summaries: []broadMultiStartSummary{{Family: broadFamilyMA, PresetName: "ma_a", MeanROI: 0.13, MeanMAR: 0.25, EvaluationCount: 1}},
+		},
+		BroadExplorationConclusion: buildBroadExplorationConclusion(rows, families),
+	}
+	artifacts, err := writeBroadExplorationArtifacts(t.TempDir(), rep)
+	if err != nil {
+		t.Fatalf("write broad artifacts: %v", err)
+	}
+	for _, key := range []string{"report_json", "summary_csv", "top20_csv", "multistart_csv", "family_summary_csv"} {
+		if _, err := os.Stat(artifacts[key]); err != nil {
+			t.Fatalf("%s missing: %v", key, err)
+		}
+	}
+	if !strings.Contains(filepath.ToSlash(artifacts["report_json"]), "cyclepivot_broad_exploration_report.json") {
+		t.Fatalf("unexpected broad report path: %s", artifacts["report_json"])
+	}
+}
+
+func TestBroadMultiStartGeneratesForTopSpecs(t *testing.T) {
+	bars := testBarsFrom(time.Date(2014, 6, 12, 0, 0, 0, 0, time.UTC), 3700)
+	specs := broadResearchSpecs(cyclepivot.ATHModeHigh, cyclepivot.DrawdownModeHighToClose)
+	report, err := evaluateBroadMultiStart(context.Background(), bars, specs[:2])
+	if err != nil {
+		t.Fatalf("evaluate broad multi-start: %v", err)
+	}
+	if len(report.Rows) == 0 || len(report.Summaries) == 0 {
+		t.Fatalf("expected broad multi-start rows and summaries: %+v", report)
+	}
+}
+
 func TestComboResearchArtifactsGenerate(t *testing.T) {
 	rep := comboResearchReport{
 		DataQuality: explorationDataQuality{DataSource: dataSourceKLineTable, Symbol: "BTCUSDT", Interval: "1d", DataQuality: "ohlc", RowCount: 2},

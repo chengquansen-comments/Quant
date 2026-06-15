@@ -670,6 +670,11 @@ func (h *HKIPOResearchHandler) ListEvents(c *gin.Context) {
 }
 
 func (h *HKIPOResearchHandler) ListUnlistedSubscriptions(c *gin.Context) {
+	if err := h.refreshActiveUnlistedSubscriptions(c); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("refresh hk ipo unlisted subscriptions: %v", err)})
+		return
+	}
+
 	limit := intQuery(c, "limit", 200, 1, 1000)
 	query := h.db.WithContext(c.Request.Context()).Model(&store.HKIPOUnlistedSubscription{})
 	if status := strings.TrimSpace(c.Query("status")); status != "" {
@@ -689,6 +694,24 @@ func (h *HKIPOResearchHandler) ListUnlistedSubscriptions(c *gin.Context) {
 		items = append(items, rowToUnlistedSubscriptionView(row))
 	}
 	c.JSON(http.StatusOK, gin.H{"records": items})
+}
+
+func (h *HKIPOResearchHandler) refreshActiveUnlistedSubscriptions(c *gin.Context) error {
+	nowMS := time.Now().UTC().UnixMilli()
+	var rows []store.HKIPOEvent
+	if err := h.db.WithContext(c.Request.Context()).
+		Model(&store.HKIPOEvent{}).
+		Where("stage = ? OR listing_ms = 0 OR listing_ms > ?", hkipo.StagePreSubscription, nowMS).
+		Order("decision_ms ASC, stock_code ASC").
+		Limit(1000).
+		Find(&rows).Error; err != nil {
+		return fmt.Errorf("load active hk ipo events: %w", err)
+	}
+	if len(rows) == 0 {
+		return nil
+	}
+	_, err := h.syncUnlistedSubscriptions(c, rows)
+	return err
 }
 
 func (h *HKIPOResearchHandler) UpdateUnlistedPublicSubscriptionMultiples(c *gin.Context) {
@@ -755,7 +778,11 @@ func (h *HKIPOResearchHandler) syncUnlistedSubscriptions(c *gin.Context, rows []
 	if err != nil {
 		return 0, fmt.Errorf("load allocation ladder results for unlisted ledger: %w", err)
 	}
-	predictions := h.buildHKIPOPredictionViews(rows, params, buildActualAllocationRatesByStockLots(ladderResults))
+	predictionRows, err := h.loadHKIPOPredictionContextRows(c.Request.Context(), rows)
+	if err != nil {
+		return 0, err
+	}
+	predictions := h.buildHKIPOPredictionViews(predictionRows, params, buildActualAllocationRatesByStockLots(ladderResults))
 	predictionByKey := make(map[string]hkipoPredictionView, len(predictions))
 	for _, prediction := range predictions {
 		predictionByKey[hkipoEventKey(prediction.DecisionMS, prediction.StockCode)] = prediction
@@ -788,16 +815,18 @@ func (h *HKIPOResearchHandler) syncUnlistedSubscriptions(c *gin.Context, rows []
 			return synced, fmt.Errorf("encode unlisted model bundle %s: %w", key, err)
 		}
 
+		status := hkipoUnlistedStatus(row, nowMS)
 		prediction := predictionByKey[key]
 		predictionJSON := existing.PredictionJSON
-		if len(predictionJSON) == 0 || string(predictionJSON) == "{}" || row.Stage == hkipo.StagePreSubscription {
+		bundleChanged := hasExisting && status == hkipoUnlistedStatusPendingListing && string(existing.ModelBundleJSON) != string(bundleJSON)
+		refreshPrediction := len(predictionJSON) == 0 || string(predictionJSON) == "{}" || row.Stage == hkipo.StagePreSubscription || bundleChanged
+		if refreshPrediction {
 			predictionJSON, err = json.Marshal(prediction)
 			if err != nil {
 				return synced, fmt.Errorf("encode unlisted prediction %s: %w", key, err)
 			}
 		}
 
-		status := hkipoUnlistedStatus(row, nowMS)
 		record := existing
 		if !hasExisting {
 			record = store.HKIPOUnlistedSubscription{
@@ -820,7 +849,7 @@ func (h *HKIPOResearchHandler) syncUnlistedSubscriptions(c *gin.Context, rows []
 		record.CandidateJSON = candidateJSON
 		record.PredictionJSON = predictionJSON
 		record.ModelBundleJSON = bundleJSON
-		if !hasExisting || row.Stage == hkipo.StagePreSubscription {
+		if !hasExisting || refreshPrediction {
 			record.PredictedAction = prediction.Action
 			record.PredictedApplicationHKD = prediction.ApplicationAmountHKD
 			record.PredictedApplicationLots = prediction.ApplicationLots
@@ -851,6 +880,38 @@ func (h *HKIPOResearchHandler) syncUnlistedSubscriptions(c *gin.Context, rows []
 		synced++
 	}
 	return synced, nil
+}
+
+func (h *HKIPOResearchHandler) loadHKIPOPredictionContextRows(ctx context.Context, targetRows []store.HKIPOEvent) ([]store.HKIPOEvent, error) {
+	if len(targetRows) == 0 {
+		return nil, nil
+	}
+	maxDecisionMS := int64(0)
+	for _, row := range targetRows {
+		if row.DecisionMS > maxDecisionMS {
+			maxDecisionMS = row.DecisionMS
+		}
+	}
+	if maxDecisionMS <= 0 {
+		out := make([]store.HKIPOEvent, len(targetRows))
+		copy(out, targetRows)
+		return out, nil
+	}
+	var rows []store.HKIPOEvent
+	if err := h.db.WithContext(ctx).
+		Model(&store.HKIPOEvent{}).
+		Where("decision_ms > 0 AND decision_ms <= ?", maxDecisionMS).
+		Order("decision_ms ASC, stock_code ASC").
+		Limit(5000).
+		Find(&rows).Error; err != nil {
+		return nil, fmt.Errorf("load hk ipo prediction context rows: %w", err)
+	}
+	if len(rows) == 0 {
+		out := make([]store.HKIPOEvent, len(targetRows))
+		copy(out, targetRows)
+		return out, nil
+	}
+	return rows, nil
 }
 
 func applyUnlistedPublicMultipleSource(record *store.HKIPOUnlistedSubscription) {
@@ -3268,6 +3329,9 @@ func (h *HKIPOResearchHandler) promoteHKIPOModelComponent(ctx context.Context, i
 		if strings.Contains(target.SourceModels, "target:R44") && !strings.Contains(target.SourceModels, "runtime_guard_pass:true") {
 			return fmt.Errorf("R44 runtime guard has not passed; refresh the R44 challenger before promotion")
 		}
+		if strings.Contains(target.SourceModels, "target:R48") && !strings.Contains(target.SourceModels, "runtime_guard_pass:true") {
+			return fmt.Errorf("R48 runtime guard has not passed; refresh the R48 challenger before promotion")
+		}
 		now := time.Now().UTC()
 		if err := tx.Model(&store.GeneRecord{}).
 			Where("strategy_id = ? AND model_type = ? AND role = ? AND id <> ?", hkipo.StrategyID, modelType, store.GeneRoleChampion, target.ID).
@@ -3830,6 +3894,9 @@ func hkipoModelDisplayID(gene store.GeneRecord, modelType string) string {
 	case hkipoModelTypeSubscription:
 		return fmt.Sprintf("S%d", gene.ID)
 	case hkipoModelTypeReturn:
+		if strings.Contains(gene.SourceModels, "target:R48") {
+			return "R48"
+		}
 		if strings.Contains(gene.SourceModels, "target:R44") {
 			return "R44"
 		}

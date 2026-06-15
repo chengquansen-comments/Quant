@@ -149,6 +149,7 @@ type explorationReport struct {
 	SellBypassCandidateReview    sellBypassCandidateReview      `json:"sell_bypass_candidate_review"`
 	ComboResearch                comboResearchReport            `json:"combo_research"`
 	ComboRefine                  comboRefineReport              `json:"combo_refine"`
+	BroadExploration             broadExplorationReport         `json:"broad_exploration"`
 	Artifacts                    map[string]string              `json:"artifacts"`
 	KnownLimits                  []string                       `json:"known_limits"`
 }
@@ -688,6 +689,10 @@ func run(ctx context.Context, options runOptions) (explorationReport, error) {
 		return explorationReport{}, err
 	}
 	rep.ComboRefine, err = evaluateComboRefineResearch(ctx, options, window, client, token)
+	if err != nil {
+		return explorationReport{}, err
+	}
+	rep.BroadExploration, err = evaluateBroadExploration(ctx, options, window, client, token)
 	if err != nil {
 		return explorationReport{}, err
 	}
@@ -2569,6 +2574,16 @@ func writeExplorationArtifacts(outDir string, rep explorationReport) (map[string
 		}
 		rep.ComboRefine.Artifacts = refineArtifacts
 	}
+	if len(rep.BroadExploration.Rows) > 0 {
+		broadArtifacts, err := writeBroadExplorationArtifacts(outDir, rep.BroadExploration)
+		if err != nil {
+			return nil, err
+		}
+		for key, path := range broadArtifacts {
+			artifacts["broad_"+key] = path
+		}
+		rep.BroadExploration.Artifacts = broadArtifacts
+	}
 	for key, path := range artifacts {
 		artifacts[key] = filepath.ToSlash(path)
 	}
@@ -3042,6 +3057,16 @@ func printReport(rep explorationReport) {
 			refineConclusion.Reason,
 		)
 	}
+	broadConclusion := rep.BroadExploration.BroadExplorationConclusion
+	if broadConclusion.MostPromisingRun != "" {
+		fmt.Printf("broad_most_promising=%s broad_continue=%t broad_ga=%t broad_keep_default_legacy=%t broad_reason=%s\n",
+			broadConclusion.MostPromisingRun,
+			broadConclusion.ShouldContinueResearch,
+			broadConclusion.ShouldEnterGASearch,
+			broadConclusion.KeepDefaultLegacy,
+			broadConclusion.Reason,
+		)
+	}
 	if len(rep.Artifacts) > 0 {
 		fmt.Printf("report=%s\n", rep.Artifacts["report_json"])
 		fmt.Printf("multistart=%s\n", rep.Artifacts["multistart_csv"])
@@ -3055,6 +3080,13 @@ func printReport(rep explorationReport) {
 		if refineReport := rep.Artifacts["combo_refine_report_json"]; refineReport != "" {
 			fmt.Printf("combo_refine_report=%s\n", refineReport)
 			fmt.Printf("combo_refine_summary=%s\n", rep.Artifacts["combo_refine_summary_csv"])
+		}
+		if broadReport := rep.Artifacts["broad_report_json"]; broadReport != "" {
+			fmt.Printf("broad_report=%s\n", broadReport)
+			fmt.Printf("broad_summary=%s\n", rep.Artifacts["broad_summary_csv"])
+			fmt.Printf("broad_top20=%s\n", rep.Artifacts["broad_top20_csv"])
+			fmt.Printf("broad_multistart=%s\n", rep.Artifacts["broad_multistart_csv"])
+			fmt.Printf("broad_family_summary=%s\n", rep.Artifacts["broad_family_summary_csv"])
 		}
 	}
 }

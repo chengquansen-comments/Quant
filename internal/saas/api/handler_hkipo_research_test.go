@@ -324,6 +324,78 @@ func TestHKIPOModelComponentPromoteIsScopedByModelType(t *testing.T) {
 	assertHKIPOTestGeneRole(t, gormDB, decisionChampion.ID, hkipoModelTypeDecision, store.GeneRoleRetired)
 }
 
+func TestHKIPOUnlistedSubscriptionsRefreshAfterModelBundleChange(t *testing.T) {
+	router, gormDB := newHKIPOResearchTestRouterWithDB(t)
+	seedHKIPOTestGene(t, gormDB, 7, hkipoModelTypeAllocation, store.GeneRoleChampion, hkipo.DefaultParams())
+	seedHKIPOTestGene(t, gormDB, 8, hkipoModelTypeSubscription, store.GeneRoleChampion, hkipo.DefaultParams())
+	seedHKIPOTestGene(t, gormDB, 20, hkipoModelTypeReturn, store.GeneRoleChampion, hkipo.DefaultParams())
+	decisionParams := hkipo.DefaultParams()
+	decisionParams.Config.ApplicationPolicy = hkipo.ApplicationPolicyAll
+	decisionChampion := seedHKIPOTestGene(t, gormDB, 19, hkipoModelTypeDecision, store.GeneRoleChampion, decisionParams)
+	decisionChallenger := seedHKIPOTestGene(t, gormDB, 21, hkipoModelTypeDecision, store.GeneRoleChallenger, decisionParams)
+
+	decisionMS := testMS(2030, time.January, 8)
+	candidate := attractiveResearchCandidate("09999")
+	candidate.ApplicationLotTiers = []int{1, 5, 10}
+	candidate.ApplicationLotTiersSource = hkipo.ApplicationLotTiersSourceHKEXProspectus
+	upsertResp := performJSON(router, http.MethodPost, "/events", upsertHKIPOEventsRequest{Events: []hkipoEventPayload{{
+		DecisionMS: decisionMS,
+		ListingMS:  testMS(2030, time.January, 15),
+		Candidate:  candidate,
+	}}})
+	if upsertResp.Code != http.StatusCreated {
+		t.Fatalf("expected status 201, got %d body=%s", upsertResp.Code, upsertResp.Body.String())
+	}
+
+	stalePrediction, err := json.Marshal(hkipoPredictionView{
+		DecisionMS: decisionMS,
+		StockCode:  "09999",
+		Action:     "STALE",
+	})
+	if err != nil {
+		t.Fatalf("encode stale prediction: %v", err)
+	}
+	if err := gormDB.Model(&store.HKIPOUnlistedSubscription{}).
+		Where("stock_code = ? AND decision_ms = ?", "09999", decisionMS).
+		Updates(map[string]any{
+			"prediction_json":  stalePrediction,
+			"predicted_action": "STALE",
+		}).Error; err != nil {
+		t.Fatalf("mark unlisted prediction stale: %v", err)
+	}
+
+	promoteDecisionResp := performJSON(router, http.MethodPost, "/model-components/21/promote", nil)
+	if promoteDecisionResp.Code != http.StatusOK {
+		t.Fatalf("expected decision promote status 200, got %d body=%s", promoteDecisionResp.Code, promoteDecisionResp.Body.String())
+	}
+	assertHKIPOTestGeneRole(t, gormDB, decisionChallenger.ID, hkipoModelTypeDecision, store.GeneRoleChampion)
+	assertHKIPOTestGeneRole(t, gormDB, decisionChampion.ID, hkipoModelTypeDecision, store.GeneRoleRetired)
+
+	listResp := performJSON(router, http.MethodGet, "/unlisted-subscriptions?stock_code=09999", nil)
+	if listResp.Code != http.StatusOK {
+		t.Fatalf("expected unlisted status 200, got %d body=%s", listResp.Code, listResp.Body.String())
+	}
+	var payload struct {
+		Records []hkipoUnlistedSubscriptionView `json:"records"`
+	}
+	if err := json.Unmarshal(listResp.Body.Bytes(), &payload); err != nil {
+		t.Fatalf("decode unlisted response: %v", err)
+	}
+	if len(payload.Records) != 1 {
+		t.Fatalf("expected one unlisted record, got %+v", payload.Records)
+	}
+	record := payload.Records[0]
+	if record.ModelBundle.DecisionModelID != "gene:21" || record.ModelBundle.Decision.ID != "gene:21" {
+		t.Fatalf("expected unlisted record to refresh to promoted decision bundle, got %+v", record.ModelBundle)
+	}
+	if record.Prediction.Action == "STALE" || record.PredictedAction == "STALE" {
+		t.Fatalf("expected stale prediction to be recomputed, got prediction=%+v predicted_action=%q", record.Prediction, record.PredictedAction)
+	}
+	if record.LastPredictedAt == nil {
+		t.Fatalf("expected refreshed prediction timestamp, got %+v", record)
+	}
+}
+
 func TestHKIPOModelComponentsSplitLegacyGenesIntoComponentTypes(t *testing.T) {
 	router, gormDB := newHKIPOResearchTestRouterWithDB(t)
 	legacyParams := hkipo.DefaultParams()
@@ -989,6 +1061,7 @@ func newHKIPOResearchTestRouterWithDB(t *testing.T) (*gin.Engine, *gorm.DB) {
 	router := gin.New()
 	router.POST("/events", handler.UpsertEvents)
 	router.GET("/events", handler.ListEvents)
+	router.GET("/unlisted-subscriptions", handler.ListUnlistedSubscriptions)
 	router.GET("/models", handler.ListModels)
 	router.GET("/model-components", handler.ListModelComponents)
 	router.POST("/model-components/:id/promote", handler.PromoteModelComponent)

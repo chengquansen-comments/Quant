@@ -1019,6 +1019,96 @@ func TestOptimizerLadderSkipReasonsAndBudget(t *testing.T) {
 	}
 }
 
+func TestR48ReturnModelUsesFrozenSegmentScaleRuntime(t *testing.T) {
+	params := DefaultParams()
+	params.Config.ModelKind = ModelKindMarketRegimeAlphaReturn
+	params.Config.ApplicationPolicy = ApplicationPolicyEVFilter
+	params.Config.ReturnModelVersion = ReturnModelVersionR48
+	params.Config.ReturnEnabledModules = []string{"r48_segment_scale_runtime", "r40_runtime_rank_base", "market_regime_prior_v2_production"}
+	params.Config.ReturnDisabledModules = []string{"alpha_overlay", "batch_rank", "break_tail", "global_break_penalty"}
+	params.Config.ReturnFallbackChain = []string{"r48_segment_scale_runtime", "r40_topk_boundary_demand_batch_tail_alpha", "market_regime_alpha_production", "market_regime_prior_v2", "ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
+	params.Config.MinExpectedNetPct = -1
+	params.Config.MaxLossProbability = 1
+	params.Config.MaxCashPctPerIPO = 1
+	params.Config.TailRiskPenalty = 0
+	params.Config.LiquidityPenaltyPct = 0
+
+	output := Step(Input{
+		NowMS:            1_700_000_000_000,
+		AvailableCashHKD: 150_000,
+		Candidates: []CandidateSnapshot{
+			{
+				StockCode:                          "r48-mid",
+				Stage:                              StagePreSubscription,
+				OfferPriceHKD:                      10,
+				BoardLotSize:                       100,
+				DaysLocked:                         6,
+				PublicOfferPct:                     0.10,
+				PublicSubscriptionMultiple:         300,
+				MarginSubscriptionMultiple:         500,
+				OfferSizeHKD:                       800_000_000,
+				SponsorScore:                       0.85,
+				RecentIPOAvgReturn:                 0.40,
+				RecentIPOWinRate:                   0.80,
+				RecentIPOBreakRate:                 0.05,
+				RecentIPOMomentum:                  0.12,
+				SameBatchIPOCount:                  2,
+				SameBatchPublicSubscriptionRankPct: 0.70,
+				SameBatchOfferSizeShare:            0.45,
+			},
+			{
+				StockCode:                          "r48-low",
+				Stage:                              StagePreSubscription,
+				OfferPriceHKD:                      10,
+				BoardLotSize:                       100,
+				DaysLocked:                         6,
+				PublicOfferPct:                     0.10,
+				PublicSubscriptionMultiple:         80,
+				MarginSubscriptionMultiple:         80,
+				OfferSizeHKD:                       600_000_000,
+				SponsorScore:                       0.65,
+				RecentIPOAvgReturn:                 0.12,
+				RecentIPOWinRate:                   0.65,
+				RecentIPOBreakRate:                 0.15,
+				SameBatchIPOCount:                  2,
+				SameBatchPublicSubscriptionRankPct: 0.20,
+				SameBatchOfferSizeShare:            0.55,
+			},
+		},
+	}, params)
+
+	if len(output.Subscriptions) != 2 {
+		t.Fatalf("expected two R48 decisions, got %d", len(output.Subscriptions))
+	}
+	var foundR48 bool
+	for _, intent := range output.Subscriptions {
+		if intent.Metadata["return_actual_model"] != "r48_segment_scale_runtime" {
+			continue
+		}
+		foundR48 = true
+		if intent.Metadata["return_model_version"] != ReturnModelVersionR48 {
+			t.Fatalf("expected R48 model version metadata, got %+v", intent.Metadata)
+		}
+		if metadataFloatForTest(intent.Metadata, "return_r48_scale") <= 0 {
+			t.Fatalf("expected positive R48 scale metadata, got %+v", intent.Metadata)
+		}
+		if intent.Metadata["return_r48_scale_source"] == "" {
+			t.Fatalf("expected R48 scale source metadata, got %+v", intent.Metadata)
+		}
+		if intent.Metadata["return_leakage_guard_pass"] != true {
+			t.Fatalf("expected live-safe leakage guard metadata, got %+v", intent.Metadata)
+		}
+	}
+	if !foundR48 {
+		t.Fatalf("expected at least one R48 runtime decision, got %+v", output.Subscriptions)
+	}
+
+	entrypoint := InspectReturnPredictionModel(params)
+	if entrypoint.Source != "r48_segment_scale_runtime" || !entrypoint.LiveSafe {
+		t.Fatalf("expected live-safe R48 prediction entrypoint, got %+v", entrypoint)
+	}
+}
+
 func attractiveCandidate(code string) CandidateSnapshot {
 	return CandidateSnapshot{
 		StockCode:                         code,

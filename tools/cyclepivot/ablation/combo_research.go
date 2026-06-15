@@ -223,6 +223,8 @@ type comboRunStats struct {
 	OrdinaryRebalanceFilteredCount int
 	DirectionalBuyAllowedCount     int
 	DrawdownCapTriggerCount        int
+	WhipsawTradeCount              int
+	SmallRebalanceTradeCount       int
 }
 
 type comboRunResult struct {

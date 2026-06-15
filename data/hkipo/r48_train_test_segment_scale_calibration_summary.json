@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-15T06:03:25.363603Z",
+  "generated_at": "2026-06-15T06:10:15.9196569Z",
   "mode": "train_test_holdout",
   "model_key": "r48_train_test_segment_scale_calibration",
   "promotion_target": "R48",

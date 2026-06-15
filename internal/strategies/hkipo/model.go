@@ -192,6 +192,9 @@ func EstimateAllocationForCandidate(candidate CandidateSnapshot, applicationAmou
 }
 
 func rankCandidatesByExpectedReturn(candidates []CandidateSnapshot, cashBudget float64, config ModelConfig) []SubscriptionIntent {
+	if isR48ReturnModel(config) {
+		return rankCandidatesByR48ExpectedReturn(candidates, cashBudget, config)
+	}
 	if isR44ReturnModel(config) {
 		return rankCandidatesByR44ExpectedReturn(candidates, cashBudget, config)
 	}
@@ -291,6 +294,69 @@ func rankCandidatesByR44ExpectedReturn(candidates []CandidateSnapshot, cashBudge
 			intent.Metadata["return_r44_sidecar_rank"] = ranks[i]
 			intent.Metadata["return_r44_sidecar_active"] = false
 			intent.Metadata["return_r44_r41_score_return"] = r41ScoreReturns[i]
+		}
+		attachLadderEvaluations(&intent, candidates[i], cashBudget, config, true)
+		intents[i] = intent
+	}
+	return intents
+}
+
+func rankCandidatesByR48ExpectedReturn(candidates []CandidateSnapshot, cashBudget float64, config ModelConfig) []SubscriptionIntent {
+	optionsByCandidate := make([][]optimizerOption, len(candidates))
+	intents := make([]SubscriptionIntent, len(candidates))
+	baseReturns := make([]float64, len(candidates))
+	baseRankEVs := make([]float64, len(candidates))
+	for i, candidate := range candidates {
+		options, fallback := optimizerOptionsForCandidate(i, candidate, cashBudget, config)
+		optionsByCandidate[i] = options
+		intents[i] = fallback
+		baseReturns[i] = fallback.ExpectedReturnPct
+		baseRankEVs[i] = fallback.ExpectedGrossHKD
+		bestNet := fallback.ExpectedNetHKD
+		for _, option := range options {
+			if option.Intent.ExpectedNetHKD > bestNet {
+				bestNet = option.Intent.ExpectedNetHKD
+				baseReturns[i] = option.Intent.ExpectedReturnPct
+				baseRankEVs[i] = option.Intent.ExpectedGrossHKD
+			}
+		}
+	}
+
+	baseRanks := rankFloatIndexesDesc(baseRankEVs)
+	r48ScoreReturns := make([]float64, len(candidates))
+	for i, candidate := range candidates {
+		score := r48RuntimeScoreForCandidate(candidate, candidates, baseReturns[i])
+		score.Score = applyHAPremiumRuntimeScoreConstraint(candidate, score.Score)
+		r48ScoreReturns[i] = score.Score.ScoreReturn
+		r48ApplyRuntimeScoreToIntent(&intents[i], candidate, score, false)
+		for optionIndex := range optionsByCandidate[i] {
+			r48ApplyRuntimeScoreToOption(&optionsByCandidate[i][optionIndex], candidate, score)
+		}
+	}
+	r48EVs := make([]float64, len(candidates))
+	for i := range candidates {
+		r48EVs[i] = r48ScoreReturns[i] * r44BestExpectedAllocationHKD(optionsByCandidate[i], intents[i])
+	}
+	ranks := rankFloatIndexesDesc(r48EVs)
+
+	state := optimizeCandidateOptionsForCandidates(candidates, optionsByCandidate, cashBudget, config)
+	for i, options := range optionsByCandidate {
+		choice := -1
+		if i < len(state.Choices) {
+			choice = state.Choices[i]
+		}
+		if choice < 0 || choice >= len(options) {
+			markOptimizerSkip(&intents[i], state, cashBudget, len(options))
+			attachLadderEvaluations(&intents[i], candidates[i], cashBudget, config, false)
+			continue
+		}
+		intent := options[choice].Intent
+		if intent.Metadata != nil {
+			writeOptimizerMetadata(intent.Metadata, state, cashBudget, len(options), true)
+			intent.Metadata["optimizer_option_rank"] = options[choice].OptionRank
+			intent.Metadata["return_r48_runtime_rank"] = ranks[i]
+			intent.Metadata["return_r48_base_rank"] = baseRanks[i]
+			intent.Metadata["return_r48_score_return"] = r48ScoreReturns[i]
 		}
 		attachLadderEvaluations(&intent, candidates[i], cashBudget, config, true)
 		intents[i] = intent
@@ -935,8 +1001,53 @@ type r44RuntimeScore struct {
 	Components      []string
 }
 
+type r48RuntimeScore struct {
+	Score           r44RuntimeScore
+	BaseScoreReturn float64
+	Scale           float64
+	ScaleSource     string
+}
+
 func r44ApplyRuntimeScoreToOption(option *optimizerOption, candidate CandidateSnapshot, score r44RuntimeScore) {
 	r44ApplyRuntimeScoreToIntent(&option.Intent, candidate, score, true)
+}
+
+func r48ApplyRuntimeScoreToOption(option *optimizerOption, candidate CandidateSnapshot, score r48RuntimeScore) {
+	r48ApplyRuntimeScoreToIntent(&option.Intent, candidate, score, true)
+}
+
+func r48ApplyRuntimeScoreToIntent(intent *SubscriptionIntent, candidate CandidateSnapshot, score r48RuntimeScore, candidateOption bool) {
+	if intent == nil {
+		return
+	}
+	expectedGrossHKD := intent.ExpectedAllocationHKD * score.Score.ScoreReturn
+	costHKD := intent.FinancingCostHKD + intent.AllocationCostHKD + intent.FixedFeeHKD + intent.TailRiskCostHKD
+	expectedNetHKD := expectedGrossHKD - costHKD
+	intent.ExpectedReturnPct = score.Score.PredictedReturn
+	intent.ExpectedGrossHKD = roundHKD(expectedGrossHKD)
+	intent.ExpectedNetHKD = roundHKD(expectedNetHKD)
+	if intent.ApplicationAmountHKD > 0 {
+		intent.ExpectedNetPct = expectedNetHKD / intent.ApplicationAmountHKD
+	}
+	if intent.CashRequiredHKD > 0 {
+		intent.ExpectedCashROI = expectedNetHKD / intent.CashRequiredHKD
+		intent.Score = intent.ExpectedCashROI
+	}
+	if intent.Metadata == nil {
+		intent.Metadata = map[string]any{}
+	}
+	intent.Metadata["return_actual_model"] = "r48_segment_scale_runtime"
+	intent.Metadata["return_model_version"] = ReturnModelVersionR48
+	intent.Metadata["return_r48_score_return"] = score.Score.ScoreReturn
+	intent.Metadata["return_r48_predicted_return"] = score.Score.PredictedReturn
+	intent.Metadata["return_r48_base_score_return"] = score.BaseScoreReturn
+	intent.Metadata["return_r48_scale"] = score.Scale
+	intent.Metadata["return_r48_scale_source"] = score.ScaleSource
+	intent.Metadata["return_r48_break_risk_score"] = score.Score.BreakRisk
+	intent.Metadata["return_r48_tail_upside_score"] = score.Score.TailUpside
+	intent.Metadata["return_r48_rank_confidence"] = score.Score.RankConfidence
+	intent.Metadata["return_r48_components"] = append([]string(nil), score.Score.Components...)
+	intent.Metadata["return_r48_runtime_candidate_option"] = candidateOption
 }
 
 func r44ApplyRuntimeScoreToIntent(intent *SubscriptionIntent, candidate CandidateSnapshot, score r44RuntimeScore, candidateOption bool) {
@@ -1660,6 +1771,10 @@ func isR44ReturnModel(config ModelConfig) bool {
 	return strings.TrimSpace(config.ReturnModelVersion) == ReturnModelVersionR44
 }
 
+func isR48ReturnModel(config ModelConfig) bool {
+	return strings.TrimSpace(config.ReturnModelVersion) == ReturnModelVersionR48
+}
+
 func r44RuntimeVeto(candidate CandidateSnapshot, predictedEVHKD float64, rank, k int) bool {
 	if rank > k || predictedEVHKD <= 0 || predictedEVHKD > 150 {
 		return false
@@ -1764,6 +1879,87 @@ func r44RuntimeR40Score(candidate CandidateSnapshot, batchCandidates []Candidate
 		BreakRisk:       breakPenalty,
 		TailUpside:      tailBonus,
 		RankConfidence:  math.Abs(boundaryAlpha) + math.Abs(batchAlpha),
+	}
+}
+
+func r48RuntimeScoreForCandidate(candidate CandidateSnapshot, batchCandidates []CandidateSnapshot, baseReturn float64) r48RuntimeScore {
+	r40 := r44RuntimeR40Score(candidate, batchCandidates, baseReturn)
+	scale, source := r48RuntimeScaleForCandidate(candidate)
+	score := r40
+	score.ScoreReturn = quant.ClipFloat64(r40.ScoreReturn*scale, -1.5, 2.5)
+	if len(score.Components) == 0 {
+		score.Components = []string{"r40_runtime_base"}
+	}
+	score.Components = append(append([]string(nil), score.Components...), "r48_segment_scale")
+	return r48RuntimeScore{
+		Score:           score,
+		BaseScoreReturn: r40.ScoreReturn,
+		Scale:           scale,
+		ScaleSource:     source,
+	}
+}
+
+func r48RuntimeScaleForCandidate(candidate CandidateSnapshot) (float64, string) {
+	bestScale := 0.40
+	bestSource := "global_scale"
+	bestScore := 0.0
+	if r48RuntimeSameBatchCountBucket(candidate.SameBatchIPOCount) == "two_to_three" {
+		bestScale = 0.6351351351351351
+		bestSource = "same_batch_count/two_to_three"
+		bestScore = 68.86640056154712
+	}
+	if r48RuntimeIPOMarketPhase(candidate) == "hot_top_tail" && 10.364980261751468 > bestScore {
+		bestScale = 0.53
+		bestSource = "ipo_market_phase/hot_top_tail"
+	}
+	switch r48RuntimeDemandBucket(candidate.PublicSubscriptionMultiple) {
+	case "mid":
+		if 1.00 > bestScale {
+			return 1.00, "public_demand_mid_floor"
+		}
+	case "high", "extreme":
+		if 0.85 > bestScale {
+			return 0.85, "public_demand_" + r48RuntimeDemandBucket(candidate.PublicSubscriptionMultiple) + "_floor"
+		}
+	}
+	return bestScale, bestSource
+}
+
+func r48RuntimeDemandBucket(multiple float64) string {
+	switch {
+	case multiple >= 2800:
+		return "extreme"
+	case multiple >= 750:
+		return "high"
+	case multiple >= 140:
+		return "mid"
+	case multiple > 0:
+		return "low"
+	default:
+		return "unknown"
+	}
+}
+
+func r48RuntimeSameBatchCountBucket(count float64) string {
+	switch {
+	case count <= 1:
+		return "single"
+	case count <= 3:
+		return "two_to_three"
+	default:
+		return "crowded"
+	}
+}
+
+func r48RuntimeIPOMarketPhase(candidate CandidateSnapshot) string {
+	state := r44RuntimeMarketState(candidate)
+	switch {
+	case state == "hot" && candidate.RecentIPOAvgReturn >= 0.35:
+		return "hot_top_tail"
+	case state == "cold" && candidate.RecentIPOBreakRate >= 0.45:
+		return "cold_break_cluster"
+	default:
+		return state
 	}
 }
 
@@ -2145,6 +2341,12 @@ func calibratedReturnPrediction(rawPrediction float64, config ModelConfig) float
 }
 
 func returnPredictionSource(config ModelConfig) string {
+	if isR48ReturnModel(config) {
+		return "r48_segment_scale_runtime"
+	}
+	if isR44ReturnModel(config) {
+		return "r44_sparse_gated_runtime"
+	}
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
 		return "market_regime_alpha_production"
 	}
@@ -2155,6 +2357,12 @@ func returnPredictionSource(config ModelConfig) string {
 }
 
 func returnPredictionFeatureNames(config ModelConfig) []string {
+	if isR48ReturnModel(config) {
+		return []string{"r40_runtime_rank_base", "public_subscription_multiple", "same_batch_ipo_count", "same_batch_public_subscription_rank_pct", "same_batch_offer_size_share", "same_batch_public_demand_hkd", "same_batch_total_public_demand_hkd", "recent_ipo_avg_return", "recent_ipo_momentum", "recent_ipo_break_rate", "offer_size_hkd", "sponsor_score", "a_share_listed", "h_a_premium_pct"}
+	}
+	if isR44ReturnModel(config) {
+		return []string{"r41_sparse_gated_r40_alpha", "public_subscription_multiple", "margin_subscription_multiple", "same_batch_public_subscription_rank_pct", "same_batch_offer_size_share", "same_batch_public_demand_hkd", "same_batch_total_public_demand_hkd", "recent_ipo_avg_return", "recent_ipo_momentum", "recent_ipo_break_rate", "offer_size_hkd", "sponsor_score", "a_share_listed", "h_a_premium_pct"}
+	}
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
 		return []string{"market_regime_prior_v2", "recent_ipo_avg_return", "recent_ipo_momentum", "recent_ipo_break_rate", "public_subscription_multiple", "margin_subscription_multiple", "offer_size_hkd", "sponsor_history_alpha", "a_share_listed", "h_a_premium_pct"}
 	}
@@ -2165,6 +2373,12 @@ func returnPredictionFeatureNames(config ModelConfig) []string {
 }
 
 func returnPredictionLeakageRisk(config ModelConfig) string {
+	if isR48ReturnModel(config) {
+		return "live_features_only_r48_frozen_segment_scale_with_train_validation_test_guard"
+	}
+	if isR44ReturnModel(config) {
+		return "live_features_only_r44_runtime_rank_score_sidecar"
+	}
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
 		return "live_features_only_market_regime_prior_v2_with_ridge_or_heuristic_fallback"
 	}
@@ -2197,6 +2411,12 @@ func returnModelVersion(config ModelConfig) string {
 
 func returnEnabledModules(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		if isR48ReturnModel(config) && len(config.ReturnEnabledModules) == 0 {
+			return []string{"r48_segment_scale_runtime", "r40_runtime_rank_base", "market_regime_prior_v2_production"}
+		}
+		if isR44ReturnModel(config) && len(config.ReturnEnabledModules) == 0 {
+			return []string{"market_regime_prior_v2_production", "r41_sparse_gate", "r44_rank_score_sidecar"}
+		}
 		if len(config.ReturnEnabledModules) > 0 {
 			return copyStrings(config.ReturnEnabledModules)
 		}
@@ -2207,6 +2427,12 @@ func returnEnabledModules(config ModelConfig) []string {
 
 func returnDisabledModules(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		if isR48ReturnModel(config) && len(config.ReturnDisabledModules) == 0 {
+			return []string{"alpha_overlay", "batch_rank", "break_tail", "global_break_penalty"}
+		}
+		if isR44ReturnModel(config) && len(config.ReturnDisabledModules) == 0 {
+			return []string{"alpha_overlay", "batch_rank", "break_tail", "global_break_penalty"}
+		}
 		if len(config.ReturnDisabledModules) > 0 {
 			return copyStrings(config.ReturnDisabledModules)
 		}
@@ -2232,6 +2458,12 @@ func returnAlphaReason(config ModelConfig) string {
 }
 
 func returnPriorModel(config ModelConfig) string {
+	if isR48ReturnModel(config) {
+		return "r40_topk_boundary_demand_batch_tail_alpha"
+	}
+	if isR44ReturnModel(config) {
+		return "r41_sparse_gated_r40_alpha"
+	}
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
 		return "market_regime_prior_v2"
 	}
@@ -2255,6 +2487,12 @@ func returnPriorFallbackLevel(candidate CandidateSnapshot) string {
 }
 
 func returnFinalFallbackModel(config ModelConfig) string {
+	if isR48ReturnModel(config) {
+		return "r40_topk_boundary_demand_batch_tail_alpha"
+	}
+	if isR44ReturnModel(config) {
+		return "r41_sparse_gated_r40_alpha"
+	}
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn && len(config.ReturnCoefficients) > 0 && len(config.ReturnFeatureNames) == len(config.ReturnCoefficients) {
 		return "ridge_v1_affine_calibrated"
 	}
@@ -2263,6 +2501,12 @@ func returnFinalFallbackModel(config ModelConfig) string {
 
 func returnFallbackChain(config ModelConfig) []string {
 	if config.ModelKind == ModelKindMarketRegimeAlphaReturn {
+		if isR48ReturnModel(config) {
+			return []string{"r48_segment_scale_runtime", "r40_topk_boundary_demand_batch_tail_alpha", "market_regime_alpha_production", "market_regime_prior_v2", "ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
+		}
+		if isR44ReturnModel(config) {
+			return []string{"r44_rank_score_sidecar", "r41_sparse_gated_r40_alpha", "market_regime_alpha_production", "market_regime_prior_v2", "ridge_v1_affine_calibrated", "heuristic_rule_baseline"}
+		}
 		if len(config.ReturnFallbackChain) > 0 {
 			return copyStrings(config.ReturnFallbackChain)
 		}

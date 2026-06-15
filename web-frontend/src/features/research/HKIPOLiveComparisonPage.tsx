@@ -847,11 +847,7 @@ function PlanLegTabs({ plans }: { plans: HKIPOLiveComparisonPlan[] }) {
           })}
         </div>
       </div>
-      <div className="divide-y divide-white/6">
-        {selectedPlan.legs.map((leg) => (
-          <LegDecision key={`${selectedPlan.id}-${leg.stock_code}`} leg={leg} />
-        ))}
-      </div>
+      <PlanLegList plan={selectedPlan} />
     </Card>
   )
 }
@@ -915,101 +911,146 @@ function formatBundleComponent(modelType: HKIPOModelType, id?: string, displayID
   return `${labelMap[modelType]} ${formatHKIPOModelDisplayID(modelType, id, displayID)}`
 }
 
-function LegDecision({ leg }: { leg: HKIPOLivePlanLeg }) {
-  const subscribed = leg.action === 'SUBSCRIBE'
-  const displayApplicationHKD = subscribed ? (leg.application_amount_hkd ?? 0) : 0
-  const displayCashRequiredHKD = subscribed ? (leg.cash_required_hkd ?? 0) : 0
-	const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
-	const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
-	const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
-  const week1ReturnPct = expectedWeek1ReturnPct(leg)
-	const rankingReturn = typeof leg.return_ranking_return_pct === 'number' ? leg.return_ranking_return_pct : undefined
-	const netP05 = leg.expected_net_profit_p05 ?? leg.expected_net_hkd
-  const netP50 = leg.expected_net_profit_p50 ?? leg.expected_net_hkd
-  const netP95 = leg.expected_net_profit_p95 ?? leg.expected_net_hkd
-  const planNetP50 = subscribed ? netP50 : 0
-  const eligibleLotTiers = (leg.ladder_evaluations ?? []).map((evaluation) => evaluation.lots)
+function PlanLegList({ plan }: { plan: HKIPOLiveComparisonPlan }) {
+  if (plan.legs.length === 0) {
+    return <div className="px-5 py-8 text-center text-sm text-slate-500">暂无股票明细</div>
+  }
   return (
-    <div className="px-5 py-4 text-sm text-slate-300">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-100">{leg.stock_code}</span>
-            <span className="min-w-0 whitespace-normal break-words text-slate-400">{stockDisplayName(leg)}</span>
-            <span className="min-w-0 whitespace-normal break-words text-xs text-slate-500">{stockSecondaryName(leg)}</span>
-            <span className={`rounded-full border px-2.5 py-1 text-xs ${subscribed ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300' : 'border-white/8 bg-white/[0.03] text-slate-400'}`}>
-              {subscribed ? '申购' : '跳过'}
-            </span>
-            <ExecutionBadge mode={leg.execution_mode} />
-          </div>
-          <div className="mt-2 text-xs leading-relaxed text-slate-500">{explainDecisionReason(leg.reason)}</div>
-          <div className="mt-2 inline-flex max-w-full items-center gap-2 rounded-md border border-[#2dd4bf]/20 bg-[#2dd4bf]/10 px-2.5 py-1 text-xs text-[#7dd3fc]">
-            <span className="text-slate-400">预测必中一手档</span>
-            <span className="font-medium text-slate-100">{formatGuaranteedOneLot(leg)}</span>
-          </div>
-          {leg.a_tail_b_head_signal ? (
-            <div className="mt-2 inline-flex max-w-full items-center gap-2 rounded-md border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 text-xs text-amber-200">
-              <span className="text-slate-400">甲尾提示</span>
-              <span className="font-medium text-amber-100">{formatATailBHeadSignal(leg)}</span>
-            </div>
-          ) : null}
-          {subscribed && leg.week1_continuation_signal ? (
-            <div className="mt-2 inline-flex max-w-full items-center gap-2 rounded-md border border-sky-400/20 bg-sky-400/10 px-2.5 py-1 text-xs text-sky-200">
-              <span className="text-slate-400">首周提示</span>
-              <span className="font-medium text-sky-100">{formatWeek1ContinuationSignal(leg)}</span>
-            </div>
-          ) : null}
-        </div>
-        <div className="text-right">
-          <div className={`text-lg font-semibold ${moneyTone(planNetP50)}`}>
-            HK$ {formatMoney(planNetP50)}
-          </div>
-          {!subscribed ? <div className="mt-1 text-xs text-slate-500">未计入方案</div> : null}
-        </div>
+    <div>
+      <div className="overflow-x-auto">
+        <table className="min-w-[1720px] table-fixed divide-y divide-white/6">
+          <thead className="bg-white/[0.02]">
+            <tr className="text-left text-xs uppercase tracking-[0.18em] text-slate-500">
+              <th className="w-56 px-5 py-3 font-medium">股票</th>
+              <th className="w-24 px-5 py-3 font-medium">动作</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">申购手数</th>
+              <th className="w-32 px-5 py-3 text-right font-medium">申购额</th>
+              <th className="w-32 px-5 py-3 text-right font-medium">现金占用</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">中签率</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">一手中签</th>
+              <th className="w-48 px-5 py-3 text-right font-medium">预测必中档</th>
+              <th className="w-32 px-5 py-3 text-right font-medium">预计中签金额</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">预测首日</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">独立首周</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">排序涨幅</th>
+              <th className="w-28 px-5 py-3 text-right font-medium">亏损概率</th>
+              <th className="w-32 px-5 py-3 text-right font-medium">中性净收益</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/6">
+            {plan.legs.map((leg) => (
+              <PlanLegRow key={`${plan.id}-${leg.stock_code}`} leg={leg} />
+            ))}
+          </tbody>
+        </table>
       </div>
+      <PlanLegNotes legs={plan.legs} />
+    </div>
+  )
+}
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
-        <Metric label="申购手数" value={subscribed && leg.application_lots ? `${leg.application_lots.toLocaleString()} 手` : '—'} />
-        <Metric label="资金内有效阶梯" value={formatLotTierPreview(eligibleLotTiers)} />
-        <Metric label="申购额" value={subscribed ? `HK$ ${formatMoney(displayApplicationHKD)}` : '—'} />
-        <Metric label="现金占用" value={subscribed ? `HK$ ${formatMoney(displayCashRequiredHKD)}` : '—'} />
-        <Metric label="中签率" value={formatPercent(leg.allocation_rate)} />
-        <Metric label="一手中签率" value={formatOptionalRate(leg.one_lot_success_rate)} />
-        <Metric label="预测必中一手档" value={formatGuaranteedOneLot(leg)} />
-        {leg.a_tail_b_head_signal ? <Metric label="甲尾 > 乙头" value={formatATailBHeadSignal(leg)} /> : null}
-        {subscribed && leg.week1_continuation_signal ? <Metric label="首周 > 首日" value={formatWeek1ContinuationSignal(leg)} /> : null}
-        <Metric label="获配来源" value={allocationSourceLabel(leg.allocation_source)} />
-        <Metric label="校准样本" value={String(leg.calibration_sample_count ?? 0)} />
-        <Metric label="预计中签金额" value={`HK$ ${formatMoney(leg.expected_allocation_hkd ?? 0)}`} />
+function PlanLegRow({ leg }: { leg: HKIPOLivePlanLeg }) {
+  const subscribed = leg.action === 'SUBSCRIBE'
+  const week1ReturnPct = expectedWeek1ReturnPct(leg)
+  const rankingReturn = typeof leg.return_ranking_return_pct === 'number' ? leg.return_ranking_return_pct : undefined
+  const netP50 = leg.expected_net_profit_p50 ?? leg.expected_net_hkd
+  return (
+    <tr className={`text-sm ${subscribed ? 'text-slate-200' : 'bg-white/[0.01] text-slate-400'}`}>
+      <td className="whitespace-normal break-words px-5 py-3">
+        <div className="font-semibold text-slate-100">{leg.stock_code}</div>
+        <div className="mt-1 leading-snug text-slate-400">{stockDisplayName(leg)}</div>
+        <div className="mt-0.5 text-xs text-slate-500">{stockSecondaryName(leg)}</div>
+      </td>
+      <td className="px-5 py-3">
+        <div className="flex flex-col items-start gap-1.5">
+          <span className={`rounded-full border px-2.5 py-1 text-xs ${subscribed ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300' : 'border-white/8 bg-white/[0.03] text-slate-400'}`}>
+            {subscribed ? '申购' : '未申购'}
+          </span>
+          {subscribed ? <ExecutionBadge mode={leg.execution_mode} /> : null}
+        </div>
+      </td>
+      <td className="px-5 py-3 text-right">{subscribed && leg.application_lots ? `${leg.application_lots.toLocaleString()} 手` : '—'}</td>
+      <td className="px-5 py-3 text-right">{subscribed ? `HK$ ${formatMoney(leg.application_amount_hkd ?? 0)}` : '—'}</td>
+      <td className="px-5 py-3 text-right">{subscribed ? `HK$ ${formatMoney(leg.cash_required_hkd ?? 0)}` : '—'}</td>
+      <td className="px-5 py-3 text-right">{formatPercent(leg.allocation_rate)}</td>
+      <td className="px-5 py-3 text-right">{formatOptionalRate(leg.one_lot_success_rate)}</td>
+      <td className="whitespace-normal break-words px-5 py-3 text-right leading-snug">{formatGuaranteedOneLot(leg)}</td>
+      <td className="px-5 py-3 text-right">{subscribed ? `HK$ ${formatMoney(leg.expected_allocation_hkd ?? 0)}` : '—'}</td>
+      <td className={`px-5 py-3 text-right ${leg.expected_day1_return_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+        {formatPercent(leg.expected_day1_return_pct)}
+      </td>
+      <td className={`px-5 py-3 text-right ${toneForOptional(week1ReturnPct)}`}>{formatOptionalSignedPercent(week1ReturnPct)}</td>
+      <td className={`px-5 py-3 text-right ${toneForOptional(rankingReturn)}`}>{formatOptionalSignedPercent(rankingReturn)}</td>
+      <td className="px-5 py-3 text-right">{formatPercent(leg.loss_probability)}</td>
+      <td className={`px-5 py-3 text-right ${subscribed ? moneyTone(netP50) : 'text-slate-500'}`}>
+        {subscribed ? `HK$ ${formatMoney(netP50)}` : '—'}
+      </td>
+    </tr>
+  )
+}
+
+function PlanLegNotes({ legs }: { legs: HKIPOLivePlanLeg[] }) {
+  return (
+    <div className="border-t border-white/6 px-5 py-4">
+      <h3 className="text-sm font-semibold text-slate-200">备注与附属模型</h3>
+      <div className="mt-3 grid gap-3 xl:grid-cols-2">
+        {legs.map((leg) => (
+          <PlanLegNote key={`note-${leg.stock_code}`} leg={leg} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function PlanLegNote({ leg }: { leg: HKIPOLivePlanLeg }) {
+  const subscribed = leg.action === 'SUBSCRIBE'
+  const eligibleLotTiers = (leg.ladder_evaluations ?? []).map((evaluation) => evaluation.lots)
+  const returnP05 = leg.predicted_return_p05 ?? Math.max(leg.expected_day1_return_pct - 0.18, -0.8)
+  const returnP50 = leg.predicted_return_p50 ?? leg.expected_day1_return_pct
+  const returnP95 = leg.predicted_return_p95 ?? leg.expected_day1_return_pct + 0.25
+  const netP05 = leg.expected_net_profit_p05 ?? leg.expected_net_hkd
+  const netP95 = leg.expected_net_profit_p95 ?? leg.expected_net_hkd
+  return (
+    <div className="rounded-lg border border-white/8 bg-black/15 p-4 text-sm text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="font-semibold text-slate-100">{leg.stock_code} · {stockDisplayName(leg)}</div>
+        <span className={`rounded-full border px-2.5 py-1 text-xs ${subscribed ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300' : 'border-white/8 bg-white/[0.03] text-slate-400'}`}>
+          {subscribed ? '申购' : '未申购'}
+        </span>
+      </div>
+      <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-500">
+        <div>{explainDecisionReason(leg.reason)}</div>
+        <div>{allocationCalibrationText(leg)}</div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2 text-xs">
+        {subscribed ? <span className="rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 text-slate-400">资金内有效阶梯：{formatLotTierPreview(eligibleLotTiers)}</span> : null}
+        <span className="rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 text-slate-400">获配来源：{allocationSourceLabel(leg.allocation_source)}</span>
+        <span className="rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 text-slate-400">校准样本：{leg.calibration_sample_count ?? 0}</span>
+        <span className={`rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 ${returnP05 >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>悲观首日：{formatPercent(returnP05)}</span>
+        <span className={`rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 ${returnP50 >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>中性首日：{formatPercent(returnP50)}</span>
+        <span className={`rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 ${returnP95 >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>乐观首日：{formatPercent(returnP95)}</span>
+        {leg.return_alpha_components ? <span className="rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 text-slate-400">R44组件：{leg.return_alpha_components}</span> : null}
+        {leg.a_tail_b_head_signal ? (
+          <span className="rounded-md border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 text-amber-100">甲尾 &gt; 乙头：{formatATailBHeadSignal(leg)}</span>
+        ) : null}
+        {leg.week1_continuation_signal ? (
+          <span className="rounded-md border border-sky-400/20 bg-sky-400/10 px-2.5 py-1 text-sky-100">首周 &gt; 首日：{formatWeek1ContinuationSignal(leg)}</span>
+        ) : null}
         {subscribed ? (
           <>
-	            <Metric label="预测首日涨幅" value={formatPercent(leg.expected_day1_return_pct)} tone={leg.expected_day1_return_pct >= 0 ? 'up' : 'down'} />
-	            {week1ReturnPct !== undefined ? <Metric label="独立首周预测" value={formatPercent(week1ReturnPct)} tone={week1ReturnPct >= 0 ? 'up' : 'down'} /> : null}
-	            {rankingReturn !== undefined ? <Metric label="排序涨幅分" value={formatPercent(rankingReturn)} tone={rankingReturn >= 0 ? 'up' : 'down'} /> : null}
-	            <Metric label="悲观首日" value={formatPercent(returnP05)} tone={returnP05 >= 0 ? 'up' : 'down'} />
-            <Metric label="中性首日" value={formatPercent(returnP50)} tone={returnP50 >= 0 ? 'up' : 'down'} />
-            <Metric label="乐观首日" value={formatPercent(returnP95)} tone={returnP95 >= 0 ? 'up' : 'down'} />
-            <Metric label="悲观净收益" value={`HK$ ${formatMoney(netP05)}`} tone={netP05 >= 0 ? 'up' : 'down'} />
-            <Metric label="中性净收益" value={`HK$ ${formatMoney(netP50)}`} tone={netP50 >= 0 ? 'up' : 'down'} />
-            <Metric label="乐观净收益" value={`HK$ ${formatMoney(netP95)}`} tone={netP95 >= 0 ? 'up' : 'down'} />
-	            <Metric label="亏损概率" value={formatPercent(leg.loss_probability)} />
-	            {leg.return_alpha_components ? <Metric label="R44组件" value={leg.return_alpha_components} /> : null}
-	          </>
-        ) : (
-          <Metric label="收益预测" value="未申购不展示" />
-        )}
-        <Metric label="方案计入净收益" value={`HK$ ${formatMoney(planNetP50)}`} tone={planNetP50 >= 0 ? 'up' : 'down'} />
-        <Metric label="预计成本" value={subscribed ? `HK$ ${formatMoney(expectedCostHKD(leg))}` : '—'} />
-      </div>
-      <div className="mt-3 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-slate-500">
-        {allocationCalibrationText(leg)}
+            <span className={`rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 ${moneyTone(netP05)}`}>悲观净收益：HK$ {formatMoney(netP05)}</span>
+            <span className={`rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 ${moneyTone(netP95)}`}>乐观净收益：HK$ {formatMoney(netP95)}</span>
+            <span className="rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 text-slate-400">预计成本：HK$ {formatMoney(expectedCostHKD(leg))}</span>
+          </>
+        ) : null}
       </div>
       <AllocationReasonSummary reason={leg.allocation_reason} />
-
-      <details className="mt-4 rounded-lg border border-white/8 bg-black/15">
-        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-200">展开阶梯明细</summary>
-        <LadderEvaluationTable evaluations={leg.ladder_evaluations ?? []} />
-      </details>
+      {subscribed ? (
+        <details className="mt-4 rounded-lg border border-white/8 bg-black/15">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-200">展开阶梯明细</summary>
+          <LadderEvaluationTable evaluations={leg.ladder_evaluations ?? []} />
+        </details>
+      ) : null}
     </div>
   )
 }
@@ -1090,16 +1131,6 @@ function LadderEvaluationTable({ evaluations }: { evaluations: HKIPOLiveLadderEv
           ))}
         </tbody>
       </table>
-    </div>
-  )
-}
-
-function Metric({ label, value, tone = 'neutral' }: { label: string; value: string; tone?: 'neutral' | 'up' | 'down' }) {
-  const toneClass = tone === 'up' ? 'text-emerald-300' : tone === 'down' ? 'text-rose-300' : 'text-slate-100'
-  return (
-    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className={`mt-1 whitespace-normal break-words font-medium leading-snug ${toneClass}`}>{value}</div>
     </div>
   )
 }

@@ -1,0 +1,31 @@
+{
+  "config": {
+    "model_kind": "ridge_v1",
+    "application_policy": "ev_filter",
+    "execution_mode": "financing",
+    "min_expected_net_pct": -0.01,
+    "max_loss_probability": 0.26,
+    "max_cash_pct_per_ipo": 1,
+    "max_application_hkd": 0,
+    "min_application_lots": 1,
+    "max_application_lots": 0,
+    "financing_leverage": 10,
+    "fixed_application_fee_hkd": 100,
+    "tail_risk_penalty": 0.35,
+    "liquidity_penalty_pct": 0,
+    "default_days_locked": 1,
+    "funding_window_max_gap_days": 1,
+    "return_scale_pct": 0.3,
+    "return_intercept": 0,
+    "subscription_prediction_floor": 1,
+    "subscription_prediction_ceiling": 5000,
+    "subscription_prediction_shrinkage": 0.55,
+    "demand_weight": 0.32,
+    "quality_weight": 0.28,
+    "market_weight": 0.28,
+    "valuation_weight": 0.12,
+    "loss_intercept": 0,
+    "loss_return_weight": -1.35,
+    "loss_break_rate_weight": 1.1
+  }
+}

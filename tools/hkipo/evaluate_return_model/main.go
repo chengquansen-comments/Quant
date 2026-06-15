@@ -559,12 +559,19 @@ func main() {
 		}
 		summaryPath := "data/hkipo/r48_train_test_segment_scale_calibration_summary.json"
 		reportPath := "data/hkipo/r48_train_test_segment_scale_calibration_report.md"
+		candidatePath := "data/hkipo/r48_train_test_segment_scale_calibration_candidate.json"
 		r48Bytes, err := json.MarshalIndent(r48Report, "", "  ")
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
 			os.Exit(1)
 		}
+		candidateBytes, err := json.MarshalIndent(buildR48FrozenCandidateArtifact(r48Report), "", "  ")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
+			os.Exit(1)
+		}
 		r48Bytes = append(r48Bytes, '\n')
+		candidateBytes = append(candidateBytes, '\n')
 		if err := writeFile(summaryPath, r48Bytes); err != nil {
 			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
 			os.Exit(1)
@@ -573,9 +580,14 @@ func main() {
 			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
 			os.Exit(1)
 		}
+		if err := writeFile(candidatePath, candidateBytes); err != nil {
+			fmt.Fprintf(os.Stderr, "evaluate return model %s: %v\n", modelR48, err)
+			os.Exit(1)
+		}
 		printMetrics(modelR48, r48Report.BestVariantMetrics)
 		fmt.Printf("wrote %s\n", summaryPath)
 		fmt.Printf("wrote %s\n", reportPath)
+		fmt.Printf("wrote %s\n", candidatePath)
 	}
 	if *publishR44Frontend {
 		publishResult, err := publishR44FrontendChallenger(*inputPath, *allocationPath, *mode)

@@ -168,6 +168,72 @@ type r48SegmentGuardSummary struct {
 	SelectionPenalty float64 `json:"selection_penalty"`
 }
 
+type r48FrozenCandidateArtifact struct {
+	GeneratedAt               time.Time                     `json:"generated_at"`
+	ModelKey                  string                        `json:"model_key"`
+	VariantKey                string                        `json:"variant_key"`
+	BaseModelKey              string                        `json:"base_model_key"`
+	Status                    string                        `json:"status"`
+	CanPromote                bool                          `json:"can_promote"`
+	ManualReviewRequired      bool                          `json:"manual_review_required"`
+	AutoPromoteLevel          string                        `json:"auto_promote_level"`
+	SelectionMode             string                        `json:"selection_mode"`
+	LeakageGuardPass          bool                          `json:"leakage_guard_pass"`
+	TrainRows                 int                           `json:"train_rows"`
+	FitRows                   int                           `json:"fit_rows"`
+	ValidationRows            int                           `json:"validation_rows"`
+	TestRows                  int                           `json:"test_rows"`
+	TrainBatchCount           int                           `json:"train_batch_count"`
+	FitBatchCount             int                           `json:"fit_batch_count"`
+	ValidationBatchCount      int                           `json:"validation_batch_count"`
+	TestBatchCount            int                           `json:"test_batch_count"`
+	SplitAsOfMS               int64                         `json:"split_as_of_ms"`
+	LiveFeatureAllowlist      []string                      `json:"live_feature_allowlist"`
+	SelectedPolicy            r48Policy                     `json:"selected_policy"`
+	FrozenScaleModel          r48ScaleModel                 `json:"frozen_scale_model"`
+	SelectedSegmentScales     []r48SegmentScale             `json:"selected_segment_scales"`
+	TrainMetrics              returnModelMetrics            `json:"train_metrics"`
+	ValidationMetrics         returnModelMetrics            `json:"validation_metrics"`
+	TestMetrics               returnModelMetrics            `json:"test_metrics"`
+	TestBaselineMetrics       map[string]returnModelMetrics `json:"test_baseline_metrics"`
+	ValidationSegmentGuard    r48SegmentGuardSummary        `json:"validation_segment_guard"`
+	TestSegmentGuard          r48SegmentGuardSummary        `json:"test_segment_guard"`
+	TrainTestGuardPass        bool                          `json:"train_test_guard_pass"`
+	TrainTestGuardReason      string                        `json:"train_test_guard_reason"`
+	BreakthroughPass          bool                          `json:"breakthrough_pass"`
+	BreakthroughReason        string                        `json:"breakthrough_reason"`
+	DiagnosticBestTestVariant string                        `json:"diagnostic_best_test_variant"`
+	DiagnosticBestTestStatus  string                        `json:"diagnostic_best_test_status"`
+	OverfitReport             r48FrozenCandidateOverfit     `json:"overfit_report"`
+	Notes                     []string                      `json:"notes"`
+}
+
+type r48FrozenCandidateOverfit struct {
+	Status                         string               `json:"status"`
+	CanPromote                     bool                 `json:"can_promote"`
+	ManualReviewRequired           bool                 `json:"manual_review_required"`
+	AutoPromoteLevel               string               `json:"auto_promote_level"`
+	WorstWindow                    string               `json:"worst_window"`
+	WorstSliceScore                float64              `json:"worst_slice_score"`
+	NegativeWindowCount            int                  `json:"negative_window_count"`
+	FatalWindowCount               int                  `json:"fatal_window_count"`
+	DCAUnderperformWindowCount     int                  `json:"dca_underperform_window_count"`
+	MaxExcessDrawdown              float64              `json:"max_excess_drawdown"`
+	MaxAbsoluteDrawdown            float64              `json:"max_absolute_drawdown"`
+	RecentNegativeWindowCount      int                  `json:"recent_negative_window_count"`
+	ScoringProfile                 string               `json:"scoring_profile"`
+	ScoreStdDev                    float64              `json:"score_std_dev"`
+	ValidationStages               []r48ValidationStage `json:"validation_stages"`
+	SelectionUsesTestData          bool                 `json:"selection_uses_test_data"`
+	LiveFeaturesUsePostListingData bool                 `json:"live_features_use_post_listing_data"`
+}
+
+type r48ValidationStage struct {
+	Name   string `json:"name"`
+	Status string `json:"status"`
+	Reason string `json:"reason"`
+}
+
 type r48FitValidationSplit struct {
 	FitRows              []r46BaseRow
 	ValidationRows       []r46BaseRow
@@ -295,6 +361,182 @@ func runR48SegmentScaleCalibration(inputPath, allocationPath, mode string) (r48S
 		BreakthroughReason:               breakthroughReason,
 		NextStep:                         "Treat R48 as a research-only train-set segmented EV calibration. It may become a promotion candidate only if the train/test guard and the unseen test segment guard both pass; do not promote or publish automatically.",
 	}, nil
+}
+
+func buildR48FrozenCandidateArtifact(report r48SegmentScaleCalibrationReport) r48FrozenCandidateArtifact {
+	status, canPromote := r48FrozenCandidateStatus(report)
+	autoPromoteLevel := "level_0_manual_only"
+	selectedPolicy := r48PolicyByKey(defaultR48Policies(), report.BestVariant)
+	validationGuard := report.ValidationSegmentGuards[report.BestVariant]
+	testGuard := report.TestSegmentGuards[report.BestVariant]
+	overfit := r48FrozenCandidateOverfit{
+		Status:                         status,
+		CanPromote:                     canPromote,
+		ManualReviewRequired:           true,
+		AutoPromoteLevel:               autoPromoteLevel,
+		WorstWindow:                    r48FrozenWorstWindow(validationGuard, testGuard),
+		WorstSliceScore:                r48FrozenWorstSliceScore(validationGuard, testGuard),
+		NegativeWindowCount:            r48BoolCount(!validationGuard.Pass) + r48BoolCount(!testGuard.Pass),
+		FatalWindowCount:               r48BoolCount(!report.TrainTestGuardPass || !report.SegmentGuardPass),
+		DCAUnderperformWindowCount:     0,
+		MaxExcessDrawdown:              0,
+		MaxAbsoluteDrawdown:            0,
+		RecentNegativeWindowCount:      0,
+		ScoringProfile:                 "hkipo_train_validation_test_segment_guard_v1",
+		ScoreStdDev:                    r48MetricStdDev(report.TrainVariantMetrics[report.BestVariant].EVRankCorrelation, report.BestVariantValidationMetrics.EVRankCorrelation, report.BestVariantMetrics.EVRankCorrelation),
+		ValidationStages:               r48FrozenValidationStages(report, validationGuard, testGuard),
+		SelectionUsesTestData:          false,
+		LiveFeaturesUsePostListingData: false,
+	}
+	return r48FrozenCandidateArtifact{
+		GeneratedAt:               time.Now().UTC(),
+		ModelKey:                  report.ModelKey,
+		VariantKey:                report.BestVariant,
+		BaseModelKey:              modelR40,
+		Status:                    status,
+		CanPromote:                canPromote,
+		ManualReviewRequired:      true,
+		AutoPromoteLevel:          autoPromoteLevel,
+		SelectionMode:             report.BestVariantSelectionMode,
+		LeakageGuardPass:          report.LeakageGuardPass,
+		TrainRows:                 report.TrainRows,
+		FitRows:                   report.FitRows,
+		ValidationRows:            report.ValidationRows,
+		TestRows:                  report.TestRows,
+		TrainBatchCount:           report.TrainBatchCount,
+		FitBatchCount:             report.FitBatchCount,
+		ValidationBatchCount:      report.ValidationBatchCount,
+		TestBatchCount:            report.TestBatchCount,
+		SplitAsOfMS:               report.SplitAsOfMS,
+		LiveFeatureAllowlist:      report.LiveFeatureAllowlist,
+		SelectedPolicy:            selectedPolicy,
+		FrozenScaleModel:          report.BestScaleModel,
+		SelectedSegmentScales:     report.BestScaleModel.SelectedSegmentScales,
+		TrainMetrics:              report.BestVariantTrainMetrics,
+		ValidationMetrics:         report.BestVariantValidationMetrics,
+		TestMetrics:               report.BestVariantMetrics,
+		TestBaselineMetrics:       r48FrozenBaselineMetrics(report),
+		ValidationSegmentGuard:    validationGuard,
+		TestSegmentGuard:          testGuard,
+		TrainTestGuardPass:        report.TrainTestGuardPass,
+		TrainTestGuardReason:      report.TrainTestGuardReason,
+		BreakthroughPass:          report.BreakthroughPass,
+		BreakthroughReason:        report.BreakthroughReason,
+		DiagnosticBestTestVariant: report.DiagnosticBestTestVariant,
+		DiagnosticBestTestStatus:  r48DiagnosticBestTestStatus(report),
+		OverfitReport:             overfit,
+		Notes: []string{
+			"Research artifact only; it does not mutate production params, database records, or strategy Step behavior.",
+			"Selection is based on fit/validation metrics and validation segment guard; held-out test is used only for final acceptance.",
+			"Manual review is required before any promotion path; auto promotion remains blocked.",
+		},
+	}
+}
+
+func r48FrozenCandidateStatus(report r48SegmentScaleCalibrationReport) (string, bool) {
+	validationGuard := report.ValidationSegmentGuards[report.BestVariant]
+	testGuard := report.TestSegmentGuards[report.BestVariant]
+	if report.LeakageGuardPass && report.BreakthroughPass && report.TrainTestGuardPass && validationGuard.Pass && testGuard.Pass {
+		return "pass", true
+	}
+	if report.LeakageGuardPass && report.TrainTestGuardPass {
+		return "watch", false
+	}
+	return "reject", false
+}
+
+func r48FrozenValidationStages(report r48SegmentScaleCalibrationReport, validationGuard, testGuard r48SegmentGuardSummary) []r48ValidationStage {
+	return []r48ValidationStage{
+		{Name: "fit_train", Status: r48StageStatus(report.FitRows >= 60), Reason: fmt.Sprintf("fit_rows=%d fit_batches=%d", report.FitRows, report.FitBatchCount)},
+		{Name: "validation_selection", Status: r48StageStatus(report.ValidationRows >= 10 && validationGuard.Pass), Reason: fmt.Sprintf("validation_rows=%d guarded_segments=%d reason=%s", report.ValidationRows, validationGuard.GuardedSegments, validationGuard.Reason)},
+		{Name: "train_test_guard", Status: r48StageStatus(report.TrainTestGuardPass), Reason: report.TrainTestGuardReason},
+		{Name: "test_segment_guard", Status: r48StageStatus(testGuard.Pass), Reason: testGuard.Reason},
+		{Name: "breakthrough_guard", Status: r48StageStatus(report.BreakthroughPass), Reason: report.BreakthroughReason},
+		{Name: "walk_forward_optimization", Status: "not_run", Reason: "not_required_for_hkipo_train_test_research_scope"},
+		{Name: "nested_replay", Status: "not_run", Reason: "reserved_for_future_manual_review"},
+		{Name: "monte_carlo_async", Status: "not_run", Reason: "reserved_for_future_manual_review"},
+		{Name: "auto_promote", Status: "blocked", Reason: "level_0_manual_only"},
+	}
+}
+
+func r48FrozenBaselineMetrics(report r48SegmentScaleCalibrationReport) map[string]returnModelMetrics {
+	return map[string]returnModelMetrics{
+		modelMarketPriorV2: report.BaselineMetrics[modelMarketPriorV2],
+		modelR40:           report.R40Metrics,
+		modelR41:           report.R41Metrics,
+		r46R45ReferenceKey: report.R45ReferenceMetrics,
+	}
+}
+
+func r48DiagnosticBestTestStatus(report r48SegmentScaleCalibrationReport) string {
+	if report.DiagnosticBestTestVariant == "" {
+		return "not_available"
+	}
+	if report.DiagnosticBestTestVariant == report.BestVariant {
+		return "same_as_selected"
+	}
+	if report.DiagnosticSegmentGuardPass {
+		return "diagnostic_only_not_validation_selected"
+	}
+	return "diagnostic_rejected_by_test_segment_guard"
+}
+
+func r48PolicyByKey(policies []r48Policy, key string) r48Policy {
+	for _, policy := range policies {
+		if policy.Key == key {
+			return policy
+		}
+	}
+	return r48Policy{Key: key}
+}
+
+func r48StageStatus(pass bool) string {
+	if pass {
+		return "pass"
+	}
+	return "reject"
+}
+
+func r48BoolCount(v bool) int {
+	if v {
+		return 1
+	}
+	return 0
+}
+
+func r48FrozenWorstSliceScore(validationGuard, testGuard r48SegmentGuardSummary) float64 {
+	failures := validationGuard.FailureCount + testGuard.FailureCount
+	if failures == 0 {
+		return 0
+	}
+	return -float64(failures)
+}
+
+func r48FrozenWorstWindow(validationGuard, testGuard r48SegmentGuardSummary) string {
+	if validationGuard.FailureCount == 0 && testGuard.FailureCount == 0 {
+		return "none"
+	}
+	if validationGuard.FailureCount >= testGuard.FailureCount {
+		return "validation_segment_guard"
+	}
+	return "test_segment_guard"
+}
+
+func r48MetricStdDev(values ...float64) float64 {
+	if len(values) == 0 {
+		return 0
+	}
+	mean := 0.0
+	for _, value := range values {
+		mean += value
+	}
+	mean /= float64(len(values))
+	variance := 0.0
+	for _, value := range values {
+		delta := value - mean
+		variance += delta * delta
+	}
+	return math.Sqrt(variance / float64(len(values)))
 }
 
 func defaultR48Policies() []r48Policy {

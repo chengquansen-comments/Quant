@@ -25,6 +25,7 @@ const (
 	ReturnModelVersionV1AlphaSeeking = "HKIPO_RETURN_MODEL_V1_0_ALPHA_SEEKING"
 	ReturnModelVersionModel20        = "HKIPO_RETURN_MODEL_20_DECISION_ALPHA"
 	ReturnModelVersionR44            = "HKIPO_RETURN_MODEL_R44_PROMOTION_CANDIDATE"
+	ReturnModelVersionR48            = "HKIPO_RETURN_MODEL_R48_SEGMENT_SCALE_PUBLIC_HIGH_085_MID_100"
 
 	Model20MinExpectedNetPct  = 0.02 / 365
 	Model20MaxLossProbability = 0.56
