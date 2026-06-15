@@ -29,6 +29,7 @@ const EvolutionPage = lazy(() => import('../features/strategies/EvolutionPage').
 const HKIPOLiveComparisonPage = lazy(() => import('../features/research/HKIPOLiveComparisonPage').then((module) => ({ default: module.HKIPOLiveComparisonPage })))
 const HKIPOModelsPage = lazy(() => import('../features/research/HKIPOModelsPage').then((module) => ({ default: module.HKIPOModelsPage })))
 const HKIPOResearchPage = lazy(() => import('../features/research/HKIPOResearchPage').then((module) => ({ default: module.HKIPOResearchPage })))
+const ShortTCNResearchPage = lazy(() => import('../features/research/ShortTCNResearchPage').then((module) => ({ default: module.ShortTCNResearchPage })))
 const InstanceCreatePage = lazy(() => import('../features/strategies/InstanceCreatePage').then((module) => ({ default: module.InstanceCreatePage })))
 const InstanceListPage = lazy(() => import('../features/strategies/InstanceListPage').then((module) => ({ default: module.InstanceListPage })))
 const TemplatesPage = lazy(() => import('../features/strategies/TemplatesPage').then((module) => ({ default: module.TemplatesPage })))
@@ -51,6 +52,7 @@ export function AppRouter() {
           <Route path="/evolution" element={<FeatureRoute feature="evolution"><RouteFallback><EvolutionPage /></RouteFallback></FeatureRoute>} />
           <Route path="/agents" element={<FeatureRoute feature="agents"><RouteFallback><AgentsPage /></RouteFallback></FeatureRoute>} />
           <Route path="/backtesting" element={<FeatureRoute feature="backtesting"><RouteFallback><BacktestingPage /></RouteFallback></FeatureRoute>} />
+          <Route path="/research/shorttcn" element={<FeatureRoute feature="research"><RouteFallback><ShortTCNResearchPage /></RouteFallback></FeatureRoute>} />
           <Route path="/research/hkipo" element={<FeatureRoute feature="research"><RouteFallback><HKIPOResearchPage /></RouteFallback></FeatureRoute>} />
           <Route path="/research/hkipo/models" element={<FeatureRoute feature="research"><RouteFallback><HKIPOModelsPage /></RouteFallback></FeatureRoute>} />
           <Route path="/research/hkipo/live" element={<FeatureRoute feature="research"><RouteFallback><HKIPOLiveComparisonPage /></RouteFallback></FeatureRoute>} />

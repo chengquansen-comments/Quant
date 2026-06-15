@@ -111,10 +111,21 @@ func (m *memoryRedis) Set(key string, value any, ttl time.Duration) error {
 		expiresAt = time.Now().Add(ttl)
 	}
 	m.entries[key] = memoryRedisEntry{
-		value:     fmt.Sprint(value),
+		value:     redisValueString(value),
 		expiresAt: expiresAt,
 	}
 	return nil
+}
+
+func redisValueString(value any) string {
+	switch v := value.(type) {
+	case string:
+		return v
+	case []byte:
+		return string(v)
+	default:
+		return fmt.Sprint(v)
+	}
 }
 
 func (m *memoryRedis) Del(key string) {

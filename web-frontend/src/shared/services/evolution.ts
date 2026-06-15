@@ -41,6 +41,12 @@ export type EvolutionTaskConfig = {
   screening_pop_size?: number
   screening_generations?: number
   screening_top_n?: number
+  walk_forward_enabled?: boolean
+  walk_forward_folds?: number
+  walk_forward_train_days?: number
+  walk_forward_forward_days?: number
+  walk_forward_pop_size?: number
+  walk_forward_generations?: number
   spawn_mode?: string
   diagnostics?: EvolutionDiagnostics
 }
@@ -55,6 +61,11 @@ export type WindowScore = {
   dca_max_dd?: number
   excess_drawdown?: number
   drawdown_penalty?: number
+  log_alpha?: number
+  absolute_drawdown_penalty?: number
+  recent_loss_penalty?: number
+  score_scale?: number
+  scoring_profile?: string
   fatal?: boolean
 }
 
@@ -64,12 +75,48 @@ export type OverfitValidationStage = {
   reason: string
 }
 
+export type WalkForwardFoldResult = {
+  fold: number
+  train_start_ms: number
+  train_end_ms: number
+  forward_start_ms: number
+  forward_end_ms: number
+  train_score: number
+  forward_score: number
+  generalization_gap: number
+  forward_max_drawdown: number
+  forward_windows?: WindowScore[]
+  status: string
+}
+
+export type WalkForwardReport = {
+  enabled: boolean
+  status: string
+  summary: string
+  fold_count: number
+  passed_fold_count: number
+  forward_win_rate: number
+  average_train_score: number
+  average_forward_score: number
+  average_generalization_gap: number
+  worst_forward_score: number
+  worst_forward_fold: number
+  max_forward_drawdown: number
+  failure_count: number
+  selection_candidate_count?: number
+  selected_candidate_rank?: number
+  selected_base_score?: number
+  selected_adjusted_score?: number
+  folds: WalkForwardFoldResult[]
+}
+
 export type OverfitReport = {
   status: string
   can_promote: boolean
   manual_review_required: boolean
   auto_promote_level: string
   summary: string
+  scoring_profile?: string
   window_count: number
   worst_window?: string
   worst_slice_score: number
@@ -83,6 +130,9 @@ export type OverfitReport = {
   dca_underperform_window_count: number
   max_excess_drawdown: number
   average_excess_drawdown: number
+  max_absolute_drawdown?: number
+  recent_negative_window_count?: number
+  walk_forward_report?: WalkForwardReport | null
   warnings?: string[]
   validation_stages: OverfitValidationStage[]
 }
@@ -124,6 +174,12 @@ export function createEvolutionTask(payload: {
   max_generations: number
   optimization_mode?: string
   screening_top_n?: number
+  walk_forward_enabled?: boolean
+  walk_forward_folds?: number
+  walk_forward_train_days?: number
+  walk_forward_forward_days?: number
+  walk_forward_pop_size?: number
+  walk_forward_generations?: number
   spawn_mode: string
 }) {
   return apiFetch<EvolutionTask>('/api/v1/evolution/tasks', {

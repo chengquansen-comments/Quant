@@ -22,6 +22,12 @@ export type StrategyManifest = {
   color?: string
   exchange?: string
   pairs?: string[]
+  data_intervals?: string[]
+  supported_timeframes?: string[]
+  research_only?: boolean
+  shadow_only?: boolean
+  production_enabled?: boolean
+  promote_allowed?: boolean
   supports_evolution?: boolean
   config_key?: string
 }

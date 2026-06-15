@@ -20,6 +20,7 @@ import {
   type OverfitReport,
   type WindowScore,
 } from '../../shared/services/evolution'
+import { PriceCycleMLModelLabPanel, isPriceCycleMLStrategy } from './PriceCycleMLModelLabPanel'
 import { getCatalogItem, getTemplateCatalog } from './strategyCatalog'
 
 const DEFAULT_EVOLUTION_STRATEGY_ID = 'donchian-vol-btc-spot'
@@ -27,7 +28,7 @@ const EVOLUTION_PREFERENCES_KEY = 'evolution-page'
 
 type EvolutionOptimizationMode = 'quick' | 'full'
 type EvolutionSpawnMode = 'inherit' | 'random_once'
-type EvolutionTab = 'optimize' | 'library'
+type EvolutionTab = 'optimize' | 'models' | 'library'
 
 type EvolutionPreferences = {
   maxGenerations: number
@@ -37,6 +38,12 @@ type EvolutionPreferences = {
   spawnMode: EvolutionSpawnMode
   strategyID: string
   tab: EvolutionTab
+  walkForwardEnabled: boolean
+  walkForwardFolds: number
+  walkForwardForwardDays: number
+  walkForwardGenerations: number
+  walkForwardPopSize: number
+  walkForwardTrainDays: number
 }
 
 export function EvolutionPage() {
@@ -52,6 +59,12 @@ export function EvolutionPage() {
   const [optimizationMode, setOptimizationMode] = useState<EvolutionOptimizationMode>(initialPreferences.optimizationMode)
   const [screeningTopN, setScreeningTopN] = useState(initialPreferences.screeningTopN)
   const [spawnMode, setSpawnMode] = useState<EvolutionSpawnMode>(initialPreferences.spawnMode)
+  const [walkForwardEnabled, setWalkForwardEnabled] = useState(initialPreferences.walkForwardEnabled)
+  const [walkForwardFolds, setWalkForwardFolds] = useState(initialPreferences.walkForwardFolds)
+  const [walkForwardTrainDays, setWalkForwardTrainDays] = useState(initialPreferences.walkForwardTrainDays)
+  const [walkForwardForwardDays, setWalkForwardForwardDays] = useState(initialPreferences.walkForwardForwardDays)
+  const [walkForwardPopSize, setWalkForwardPopSize] = useState(initialPreferences.walkForwardPopSize)
+  const [walkForwardGenerations, setWalkForwardGenerations] = useState(initialPreferences.walkForwardGenerations)
 
   const strategiesQuery = useQuery({ queryKey: ['strategies'], queryFn: getStrategies })
   const evolvableTemplates = useMemo(
@@ -103,8 +116,28 @@ export function EvolutionPage() {
       spawnMode,
       strategyID: selectedStrategyID,
       tab,
+      walkForwardEnabled,
+      walkForwardFolds,
+      walkForwardForwardDays,
+      walkForwardGenerations,
+      walkForwardPopSize,
+      walkForwardTrainDays,
     })
-  }, [maxGenerations, optimizationMode, popSize, screeningTopN, selectedStrategyID, spawnMode, tab])
+  }, [
+    maxGenerations,
+    optimizationMode,
+    popSize,
+    screeningTopN,
+    selectedStrategyID,
+    spawnMode,
+    tab,
+    walkForwardEnabled,
+    walkForwardFolds,
+    walkForwardForwardDays,
+    walkForwardGenerations,
+    walkForwardPopSize,
+    walkForwardTrainDays,
+  ])
 
   const tasksQuery = useQuery({
     queryKey: ['evolution-tasks', selectedStrategyID],
@@ -248,14 +281,14 @@ export function EvolutionPage() {
       </Card>
 
       <div className="inline-flex rounded-full border border-white/8 bg-white/[0.03] p-1">
-        {(['optimize', 'library'] as const).map((item) => (
+        {(['optimize', 'models', 'library'] as const).map((item) => (
           <button
             key={item}
             className={`rounded-full px-4 py-2 text-sm ${tab === item ? 'bg-[#2dd4bf] text-slate-950' : 'text-slate-400'}`}
             onClick={() => setTab(item)}
             type="button"
           >
-            {item === 'optimize' ? '参数优化' : '基因库'}
+            {evolutionTabLabel(item)}
           </button>
         ))}
       </div>
@@ -293,6 +326,27 @@ export function EvolutionPage() {
                     <option value="random_once">随机探索</option>
                   </select>
                 </label>
+                <label className="rounded-lg border border-white/6 bg-white/[0.02] p-4">
+                  <div className="text-xs uppercase tracking-[0.22em] text-slate-500">WFO</div>
+                  <div className="mt-3 flex items-center gap-3 text-sm text-slate-100">
+                    <input
+                      checked={walkForwardEnabled}
+                      className="h-4 w-4 accent-[#2dd4bf]"
+                      onChange={(event) => setWalkForwardEnabled(event.target.checked)}
+                      type="checkbox"
+                    />
+                    <span>walk-forward audit</span>
+                  </div>
+                </label>
+                {walkForwardEnabled ? (
+                  <>
+                    <Field label="WFO folds" type="number" value={String(walkForwardFolds)} onChange={(value) => setWalkForwardFolds(Number(value))} />
+                    <Field label="Train days" type="number" value={String(walkForwardTrainDays)} onChange={(value) => setWalkForwardTrainDays(Number(value))} />
+                    <Field label="Forward days" type="number" value={String(walkForwardForwardDays)} onChange={(value) => setWalkForwardForwardDays(Number(value))} />
+                    <Field label="WFO pop" type="number" value={String(walkForwardPopSize)} onChange={(value) => setWalkForwardPopSize(Number(value))} />
+                    <Field label="WFO gens" type="number" value={String(walkForwardGenerations)} onChange={(value) => setWalkForwardGenerations(Number(value))} />
+                  </>
+                ) : null}
                 <div className="md:col-span-3">
                   <button
                     className="rounded-full bg-[#2dd4bf] px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-60"
@@ -304,6 +358,12 @@ export function EvolutionPage() {
                         max_generations: maxGenerations,
                         optimization_mode: optimizationMode,
                         screening_top_n: screeningTopN,
+                        walk_forward_enabled: walkForwardEnabled,
+                        walk_forward_folds: walkForwardFolds,
+                        walk_forward_train_days: walkForwardTrainDays,
+                        walk_forward_forward_days: walkForwardForwardDays,
+                        walk_forward_pop_size: walkForwardPopSize,
+                        walk_forward_generations: walkForwardGenerations,
                         spawn_mode: spawnMode,
                       })
                     }
@@ -402,6 +462,8 @@ export function EvolutionPage() {
             </div>
           </Card>
         </div>
+      ) : tab === 'models' ? (
+        <PriceCycleMLModelLabPanel enabled={isPriceCycleMLStrategy(selectedStrategyID)} />
       ) : (
         <Card className="p-6">
           <h2 className="text-lg font-semibold text-slate-100">基因库</h2>
@@ -435,6 +497,12 @@ function defaultEvolutionPreferences(): EvolutionPreferences {
     spawnMode: 'inherit',
     strategyID: DEFAULT_EVOLUTION_STRATEGY_ID,
     tab: 'optimize',
+    walkForwardEnabled: false,
+    walkForwardFolds: 3,
+    walkForwardForwardDays: 183,
+    walkForwardGenerations: 5,
+    walkForwardPopSize: 80,
+    walkForwardTrainDays: 1825,
   }
 }
 
@@ -451,6 +519,12 @@ function normalizeEvolutionPreferences(value: unknown, fallback: EvolutionPrefer
     spawnMode: normalizeEvolutionSpawnMode(value.spawnMode, fallback.spawnMode),
     strategyID: typeof value.strategyID === 'string' && value.strategyID.trim() ? value.strategyID.trim() : fallback.strategyID,
     tab: normalizeEvolutionTab(value.tab, fallback.tab),
+    walkForwardEnabled: typeof value.walkForwardEnabled === 'boolean' ? value.walkForwardEnabled : fallback.walkForwardEnabled,
+    walkForwardFolds: normalizePositiveInteger(value.walkForwardFolds, fallback.walkForwardFolds),
+    walkForwardForwardDays: normalizePositiveInteger(value.walkForwardForwardDays, fallback.walkForwardForwardDays),
+    walkForwardGenerations: normalizePositiveInteger(value.walkForwardGenerations, fallback.walkForwardGenerations),
+    walkForwardPopSize: normalizePositiveInteger(value.walkForwardPopSize, fallback.walkForwardPopSize),
+    walkForwardTrainDays: normalizePositiveInteger(value.walkForwardTrainDays, fallback.walkForwardTrainDays),
   }
 }
 
@@ -463,12 +537,25 @@ function normalizeEvolutionSpawnMode(value: unknown, fallback: EvolutionSpawnMod
 }
 
 function normalizeEvolutionTab(value: unknown, fallback: EvolutionTab): EvolutionTab {
-  return value === 'optimize' || value === 'library' ? value : fallback
+  return value === 'optimize' || value === 'models' || value === 'library' ? value : fallback
+}
+
+function evolutionTabLabel(value: EvolutionTab) {
+  const labels: Record<EvolutionTab, string> = {
+    optimize: '参数优化',
+    models: '模型训练',
+    library: '基因库',
+  }
+  return labels[value]
 }
 
 function normalizePositiveInteger(value: unknown, fallback: number) {
   const number = typeof value === 'number' ? value : Number(value)
   return Number.isFinite(number) && number > 0 ? Math.trunc(number) : fallback
+}
+
+function canPromoteGenome(genome: Genome) {
+  return Boolean(genome.promote_task_id && genome.role !== 'champion')
 }
 
 function GenomeRow({
@@ -493,14 +580,14 @@ function GenomeRow({
         <Stat label="最大回撤" value={formatPercent(genome.max_drawdown)} />
         <Stat label="防拟合" value={formatOverfitStatus(genome.overfit_report)} />
         <Stat label="窗口分数" value={formatWindowScores(genome.window_scores)} />
-        {genome.role === 'challenger' && genome.promote_task_id ? (
+        {canPromoteGenome(genome) ? (
           <button
             className="rounded-full border border-[#2dd4bf]/20 px-4 py-2 text-sm text-[#2dd4bf] disabled:opacity-60"
             disabled={isPromoting}
             onClick={() => onPromote(genome.promote_task_id!)}
             type="button"
           >
-            晋升为最优
+            {genome.role === 'retired' ? '切回冠军' : '晋升为最优'}
           </button>
         ) : null}
       </div>
@@ -658,8 +745,15 @@ function formatOverfitSummary(report?: OverfitReport | null) {
     return '防拟合审查：—'
   }
   const worst = report.worst_window ? `${report.worst_window} ${formatScore(report.worst_slice_score)}` : '—'
+  const profile = report.scoring_profile ? ` · ${report.scoring_profile}` : ''
+  const absoluteDD = typeof report.max_absolute_drawdown === 'number' ? ` · 绝对回撤 ${formatPercent(report.max_absolute_drawdown, 1)}` : ''
+  const recentNegative =
+    typeof report.recent_negative_window_count === 'number' ? ` · 近期负窗口 ${report.recent_negative_window_count}` : ''
+  const wfo = report.walk_forward_report
+    ? ` · WFO ${report.walk_forward_report.status} ${report.walk_forward_report.passed_fold_count}/${report.walk_forward_report.fold_count}, adjusted ${formatScore(report.walk_forward_report.selected_adjusted_score)}, worst ${formatScore(report.walk_forward_report.worst_forward_score)}`
+    : ''
   const warnings = report.warnings?.length ? ` · ${report.warnings.join(', ')}` : ''
-  return `防拟合审查：最弱窗口 ${worst} · 负窗口 ${report.negative_window_count}/${report.window_count} · 超额回撤 ${formatPercent(report.max_excess_drawdown, 1)}${warnings}`
+  return `防拟合审查：最弱窗口 ${worst}${profile} · 负窗口 ${report.negative_window_count}/${report.window_count} · 超额回撤 ${formatPercent(report.max_excess_drawdown, 1)}${absoluteDD}${recentNegative}${wfo}${warnings}`
 }
 
 function formatParamSummary(paramPack: unknown, preferredConfigKey?: string) {
@@ -675,6 +769,16 @@ function formatParamSummary(paramPack: unknown, preferredConfigKey?: string) {
     'entry_n',
     'exit_n',
     'hard_exit_n',
+    'average_cycle_days',
+    'sma_200d',
+    'sma_20w',
+    'bottom_core_buy_score',
+    'top_core_sell_score',
+    'buy_tier_2_threshold',
+    'buy_tier_3_cap',
+    'sell_reduce_threshold',
+    'drawdown_pause_threshold',
+    'max_position',
     'vol_n',
     'cooldown_bars',
     'hold_weight',
@@ -771,6 +875,16 @@ function paramLabel(key: string) {
     rebalance_band: 'band',
     max_weight_step: 'step',
     reversal_n: 'reversal',
+    average_cycle_days: 'cycle',
+    sma_200d: 'sma200',
+    sma_20w: 'sma20w',
+    bottom_core_buy_score: 'bottomBuy',
+    top_core_sell_score: 'topSell',
+    buy_tier_2_threshold: 'tier2',
+    buy_tier_3_cap: 'tier3Cap',
+    sell_reduce_threshold: 'sell',
+    drawdown_pause_threshold: 'pause',
+    max_position: 'maxPos',
   }
   return labels[key] ?? key
 }

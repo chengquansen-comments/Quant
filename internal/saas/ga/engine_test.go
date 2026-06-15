@@ -6,13 +6,17 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"reflect"
+	"strings"
 	"sync"
 	"testing"
 	"time"
 
+	"quantsaas/internal/adapters/backtest"
 	"quantsaas/internal/quant"
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/strategies/donchian"
+	"quantsaas/internal/strategies/pricecycleml"
 	"quantsaas/internal/strategies/researchspot"
 	"quantsaas/internal/strategies/trendvol"
 
@@ -25,6 +29,7 @@ type stubEvolvable struct {
 	sampleIndex        int
 	constantScore      *float64
 	scoreByWindowCount bool
+	forwardScores      map[int]float64
 	evaluateDelay      time.Duration
 	mu                 sync.Mutex
 	evaluateCount      int
@@ -65,10 +70,18 @@ func (s *stubEvolvable) Evaluate(_ context.Context, gene Gene, plan EvaluablePla
 	}
 	if s.scoreByWindowCount {
 		windows := make([]quant.CrucibleResult, 0, len(plan.Windows))
+		scoreTotal := 0.0
 		for _, window := range plan.Windows {
-			windows = append(windows, quant.CrucibleResult{Window: window.Label, Score: float64(gene.(int))})
+			score := float64(gene.(int))
+			if s.forwardScores != nil && strings.HasPrefix(window.Label, "wf_") {
+				if forwardScore, ok := s.forwardScores[gene.(int)]; ok {
+					score = forwardScore
+				}
+			}
+			scoreTotal += score
+			windows = append(windows, quant.CrucibleResult{Window: window.Label, Score: score})
 		}
-		return FitnessResult{ScoreTotal: float64(gene.(int) * len(plan.Windows)), Windows: windows}, nil
+		return FitnessResult{ScoreTotal: scoreTotal, Windows: windows}, nil
 	}
 	return FitnessResult{ScoreTotal: float64(gene.(int))}, nil
 }
@@ -244,6 +257,116 @@ func TestRunEpochQuickModePersistsFullReviewFitness(t *testing.T) {
 	}
 }
 
+func TestRunEpochWalkForwardPersistsAudit(t *testing.T) {
+	db := newGATestDB(t)
+	seedEvolutionKLines(t, db, 2200)
+
+	engine := NewEvolutionEngine(db, &stubEvolvable{
+		sampleGenes:        []int{90, 80, 70, 60, 50, 40},
+		scoreByWindowCount: true,
+	})
+	engine.PopSize = 10
+	engine.MaxGenerations = 2
+	engine.EliteCount = 2
+	engine.TournamentSize = 2
+
+	result, err := engine.RunEpoch(context.Background(), EpochConfig{
+		PopSize:                10,
+		MaxGenerations:         2,
+		OptimizationMode:       OptimizationModeFull,
+		WalkForwardEnabled:     true,
+		WalkForwardFolds:       1,
+		WalkForwardTrainDays:   730,
+		WalkForwardForwardDays: 183,
+		WalkForwardPopSize:     10,
+		WalkForwardGenerations: 1,
+	})
+	if err != nil {
+		t.Fatalf("run epoch with walk-forward failed: %v", err)
+	}
+	if result.BestFitness.OverfitReport == nil || result.BestFitness.OverfitReport.WalkForwardReport == nil {
+		t.Fatalf("expected in-memory walk-forward report, got %+v", result.BestFitness.OverfitReport)
+	}
+	if result.BestFitness.OverfitReport.WalkForwardReport.FoldCount != 1 {
+		t.Fatalf("expected one walk-forward fold, got %+v", result.BestFitness.OverfitReport.WalkForwardReport)
+	}
+
+	var record store.GeneRecord
+	if err := db.First(&record, result.ChallengerID).Error; err != nil {
+		t.Fatalf("load challenger: %v", err)
+	}
+	var overfitReport OverfitReport
+	if err := json.Unmarshal(record.OverfitReport, &overfitReport); err != nil {
+		t.Fatalf("decode overfit report: %v", err)
+	}
+	if overfitReport.WalkForwardReport == nil || !overfitReport.WalkForwardReport.Enabled {
+		t.Fatalf("expected persisted walk-forward report, got %+v", overfitReport)
+	}
+	if overfitReport.WalkForwardReport.FoldCount != 1 || len(overfitReport.WalkForwardReport.Folds) != 1 {
+		t.Fatalf("expected persisted fold details, got %+v", overfitReport.WalkForwardReport)
+	}
+	if stageStatus(overfitReport.ValidationStages, "walk_forward_optimization") == OverfitStatusNotRun {
+		t.Fatalf("expected walk-forward stage to be executed, stages=%+v", overfitReport.ValidationStages)
+	}
+}
+
+func TestRunEpochWalkForwardReranksCandidatePool(t *testing.T) {
+	db := newGATestDB(t)
+	seedEvolutionKLines(t, db, 2200)
+
+	engine := NewEvolutionEngine(db, &stubEvolvable{
+		sampleGenes:        []int{90, 80, 70, 60, 50, 40},
+		scoreByWindowCount: true,
+		forwardScores:      map[int]float64{100: -10},
+	})
+	engine.PopSize = 10
+	engine.MaxGenerations = 1
+	engine.EliteCount = 2
+	engine.TournamentSize = 2
+
+	result, err := engine.RunEpoch(context.Background(), EpochConfig{
+		PopSize:                10,
+		MaxGenerations:         1,
+		OptimizationMode:       OptimizationModeFull,
+		WalkForwardEnabled:     true,
+		WalkForwardFolds:       1,
+		WalkForwardTrainDays:   730,
+		WalkForwardForwardDays: 183,
+		WalkForwardPopSize:     10,
+		WalkForwardGenerations: 1,
+	})
+	if err != nil {
+		t.Fatalf("run epoch with walk-forward rerank failed: %v", err)
+	}
+
+	var record store.GeneRecord
+	if err := db.First(&record, result.ChallengerID).Error; err != nil {
+		t.Fatalf("load challenger: %v", err)
+	}
+	var gene int
+	if err := json.Unmarshal(record.ParamPack, &gene); err != nil {
+		t.Fatalf("decode selected gene: %v", err)
+	}
+	if gene != 90 {
+		t.Fatalf("expected WFO to select forward-stable gene 90 instead of inherited seed, got %d", gene)
+	}
+	if record.ScoreTotal >= 360 {
+		t.Fatalf("expected persisted score to be WFO-adjusted instead of base full score, got %.4f", record.ScoreTotal)
+	}
+
+	var overfitReport OverfitReport
+	if err := json.Unmarshal(record.OverfitReport, &overfitReport); err != nil {
+		t.Fatalf("decode overfit report: %v", err)
+	}
+	report := overfitReport.WalkForwardReport
+	if report == nil {
+		t.Fatalf("expected WFO report")
+	}
+	if report.SelectedCandidateRank <= 1 || report.SelectedBaseScore <= report.SelectedAdjustedScore {
+		t.Fatalf("expected WFO selection metadata to show rerank and adjusted score, got %+v", report)
+	}
+}
+
 func TestTournamentSelectRarelyChoosesFatalIndividual(t *testing.T) {
 	engine := &EvolutionEngine{
 		evolvable:      &stubEvolvable{},
@@ -289,6 +412,67 @@ func TestBuildOverfitReportRejectsFatalWindows(t *testing.T) {
 	}
 	if report.FatalWindowCount != 1 {
 		t.Fatalf("expected one fatal window, got %+v", report)
+	}
+}
+
+func TestCyclePivotMALogUtilityScoringProfile(t *testing.T) {
+	profile := cyclePivotMALogUtilityScoringProfile()
+	window := quant.CrucibleWindow{Label: "full", Weight: 0.40}
+	if got := windowWeight(window, profile); got != 0.15 {
+		t.Fatalf("expected full window weight to be lowered to 0.15, got %.4f", got)
+	}
+
+	result := scoreWindowResult("full", backtest.Metrics{
+		ROI:         4340.566646,
+		MaxDrawdown: 0.598260,
+	}, DCABaseline{
+		ROI:         109.268072,
+		MaxDrawdown: 0.838578,
+	}, profile)
+
+	if result.ScoringProfile != cyclePivotMALogUtilityProfile {
+		t.Fatalf("expected scoring profile marker, got %q", result.ScoringProfile)
+	}
+	if result.LogAlpha <= 0 || result.LogAlpha >= result.Alpha {
+		t.Fatalf("expected positive log alpha smaller than raw ROI alpha, result=%+v", result)
+	}
+	if result.AbsoluteDrawdownPenalty <= 0 {
+		t.Fatalf("expected absolute drawdown penalty for high-DD full window, result=%+v", result)
+	}
+}
+
+func TestBuildOverfitReportWatchesRiskUtilityPenalties(t *testing.T) {
+	report := BuildOverfitReport(FitnessResult{
+		ScoreTotal:  10,
+		MaxDrawdown: 0.62,
+		Windows: []quant.CrucibleResult{
+			{
+				Window:                  "6m",
+				Score:                   10,
+				ROI:                     -0.02,
+				MaxDD:                   0.62,
+				Alpha:                   0.10,
+				AbsoluteDrawdownPenalty: 0.30,
+				RecentLossPenalty:       0.01,
+				ScoringProfile:          cyclePivotMALogUtilityProfile,
+			},
+		},
+	})
+
+	if report.Status != OverfitStatusWatch {
+		t.Fatalf("expected watch status for risk-utility penalties, got %+v", report)
+	}
+	if !report.CanPromote {
+		t.Fatalf("expected watch report to remain manually promotable")
+	}
+	if report.ScoringProfile != cyclePivotMALogUtilityProfile {
+		t.Fatalf("expected scoring profile on report, got %q", report.ScoringProfile)
+	}
+	if report.RecentNegativeWindowCount != 1 {
+		t.Fatalf("expected recent negative window count, got %+v", report)
+	}
+	if !containsWarning(report.Warnings, "absolute_drawdown_penalty") || !containsWarning(report.Warnings, "recent_loss_penalty") {
+		t.Fatalf("expected risk warnings, got %+v", report.Warnings)
 	}
 }
 
@@ -365,6 +549,28 @@ func TestDonchianEvolvableEncodeDecodeRoundTrip(t *testing.T) {
 	}
 }
 
+func TestPriceCycleMLEvolvableEncodeDecodeRoundTrip(t *testing.T) {
+	evolvable := NewPriceCycleMLEvolvable()
+	gene := evolvable.Sample(rand.New(rand.NewSource(11)))
+	raw, err := evolvable.EncodeResult(gene, nil)
+	if err != nil {
+		t.Fatalf("encode pricecycleml result: %v", err)
+	}
+
+	params, err := pricecycleml.DecodeParams(raw)
+	if err != nil {
+		t.Fatalf("decode pricecycleml params: %v", err)
+	}
+	decodedGene := evolvable.DecodeElite(raw)
+
+	if !reflect.DeepEqual(params.Config, decodedGene) {
+		t.Fatalf("expected decoded elite to match param config, config=%+v elite=%+v", params.Config, decodedGene)
+	}
+	if evolvable.Fingerprint(gene) != evolvable.Fingerprint(decodedGene) {
+		t.Fatalf("expected fingerprint to survive encode/decode")
+	}
+}
+
 func newGATestDB(t *testing.T) *store.DB {
 	t.Helper()
 
@@ -404,4 +610,22 @@ func seedEvolutionKLines(t *testing.T, db *store.DB, count int) {
 	if err := db.Create(&rows).Error; err != nil {
 		t.Fatalf("seed klines: %v", err)
 	}
+}
+
+func containsWarning(warnings []string, target string) bool {
+	for _, warning := range warnings {
+		if warning == target {
+			return true
+		}
+	}
+	return false
+}
+
+func stageStatus(stages []OverfitValidationStage, name string) string {
+	for _, stage := range stages {
+		if stage.Name == name {
+			return stage.Status
+		}
+	}
+	return ""
 }

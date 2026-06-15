@@ -8,7 +8,7 @@ export function hasFeature(feature: AppFeature): boolean {
     return status.features.includes(feature)
   }
   if (!status?.app_role) {
-    return feature !== 'backtesting' && feature !== 'evolution' && feature !== 'risk'
+    return true
   }
   if (status.app_role === 'lab' || status.app_role === 'dev') {
     return true

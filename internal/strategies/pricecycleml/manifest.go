@@ -18,6 +18,6 @@ var Manifest = strategy.Manifest{
 	Color:             "#06b6d4",
 	Exchange:          "Bitget Spot",
 	Pairs:             []string{"BTCUSDT"},
-	SupportsEvolution: false,
+	SupportsEvolution: true,
 	StrategyConfigKey: strategyConfigKey,
 }

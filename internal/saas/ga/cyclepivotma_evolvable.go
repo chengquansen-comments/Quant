@@ -288,7 +288,7 @@ func (e CyclePivotMAEvolvable) Evaluate(ctx context.Context, gene Gene, plan Eva
 		SpawnPoint: plan.Spawn,
 	}
 	fingerprint := e.Fingerprint(gene)
-	return evaluatePlanWindows(ctx, e.StrategyID(), fingerprint, plan, func(ctx context.Context, window quant.CrucibleWindow, scratch *backtest.Scratch) (backtest.Metrics, error) {
+	return evaluatePlanWindowsWithProfile(ctx, e.StrategyID(), fingerprint, plan, cyclePivotMALogUtilityScoringProfile(), func(ctx context.Context, window quant.CrucibleWindow, scratch *backtest.Scratch) (backtest.Metrics, error) {
 		return backtest.RunCyclePivotMAWindowBacktest(ctx, window, params, plan.LotStep, plan.LotMin, scratch)
 	})
 }

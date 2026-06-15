@@ -74,6 +74,9 @@ func BuildOverfitReport(fitness FitnessResult) OverfitReport {
 	for _, window := range fitness.Windows {
 		score := finiteOrZero(window.Score)
 		scores = append(scores, score)
+		if report.ScoringProfile == "" && window.ScoringProfile != "" {
+			report.ScoringProfile = window.ScoringProfile
+		}
 		if score > best.Score {
 			best = window
 		}
@@ -89,10 +92,22 @@ func BuildOverfitReport(fitness FitnessResult) OverfitReport {
 		if window.Alpha < -overfitEpsilon {
 			report.DCAUnderperformWindowCount++
 		}
+		if window.MaxDD > report.MaxAbsoluteDrawdown {
+			report.MaxAbsoluteDrawdown = finiteOrZero(window.MaxDD)
+		}
+		if isRecentCrucibleWindow(window.Window) && window.ROI < -overfitEpsilon {
+			report.RecentNegativeWindowCount++
+		}
 		excessDrawdown := finiteOrZero(window.ExcessDrawdown)
 		excessDrawdownSum += excessDrawdown
 		if excessDrawdown > report.MaxExcessDrawdown {
 			report.MaxExcessDrawdown = excessDrawdown
+		}
+		if window.AbsoluteDrawdownPenalty > overfitEpsilon {
+			warnings = append(warnings, "absolute_drawdown_penalty")
+		}
+		if window.RecentLossPenalty > overfitEpsilon {
+			warnings = append(warnings, "recent_loss_penalty")
 		}
 	}
 
@@ -115,7 +130,7 @@ func BuildOverfitReport(fitness FitnessResult) OverfitReport {
 		report.Status = OverfitStatusReject
 		report.CanPromote = false
 		warnings = append(warnings, "all_windows_negative")
-	case report.NegativeWindowCount > 0 || report.DCAUnderperformWindowCount > 0 || report.MaxExcessDrawdown > overfitEpsilon:
+	case report.NegativeWindowCount > 0 || report.DCAUnderperformWindowCount > 0 || report.MaxExcessDrawdown > overfitEpsilon || hasRiskUtilityWarning(warnings):
 		report.Status = OverfitStatusWatch
 	case report.ScoreStdDev > math.Max(0.05, math.Abs(report.ScoreMean)*2):
 		report.Status = OverfitStatusWatch
@@ -133,18 +148,35 @@ func BuildOverfitReport(fitness FitnessResult) OverfitReport {
 	if report.MaxExcessDrawdown > overfitEpsilon {
 		warnings = append(warnings, "excess_drawdown_vs_ghost_dca")
 	}
+	if report.RecentNegativeWindowCount > 0 {
+		warnings = append(warnings, "recent_negative_window")
+	}
 
 	report.Warnings = dedupeWarnings(warnings)
-	report.Summary = fmt.Sprintf("%s: worst %s %.4f, %d/%d negative windows, max excess DD %.4f",
+	report.Summary = fmt.Sprintf("%s: worst %s %.4f, %d/%d negative windows, max excess DD %.4f, max abs DD %.4f",
 		report.Status,
 		report.WorstWindow,
 		report.WorstSliceScore,
 		report.NegativeWindowCount,
 		report.WindowCount,
 		report.MaxExcessDrawdown,
+		report.MaxAbsoluteDrawdown,
 	)
 	report.ValidationStages = appendCrucibleStage(report.ValidationStages, report.Status, report.Summary)
 	return report
+}
+
+func isRecentCrucibleWindow(label string) bool {
+	return label == "6m" || label == "2y"
+}
+
+func hasRiskUtilityWarning(warnings []string) bool {
+	for _, warning := range warnings {
+		if warning == "absolute_drawdown_penalty" || warning == "recent_loss_penalty" {
+			return true
+		}
+	}
+	return false
 }
 
 func appendCrucibleStage(stages []OverfitValidationStage, status, reason string) []OverfitValidationStage {

@@ -211,10 +211,10 @@ func buildFeatures(bars []quant.PriceBar, config Config) FeatureSnapshot {
 	feature.DaysSinceRollingLow730D = len(rolling730) - 1 - low730Idx
 	feature.RollingPricePercentile365D = percentileRank(rolling365, price)
 	feature.RollingPricePercentile730D = percentileRank(rolling730, price)
-	returns30 := returnSeries(closes, 30)
-	feature.RollingReturnPercentile365D = percentileRank(rollingWindow(returns30, 365), feature.Return30D)
-	vol30Series := rollingVolSeries(closes, 30)
-	feature.RollingVolPercentile365D = percentileRank(rollingWindow(vol30Series, 365), feature.RealizedVol30D)
+	returns30 := returnWindow(closes, 30, 365)
+	feature.RollingReturnPercentile365D = percentileRank(returns30, feature.Return30D)
+	vol30Series := rollingVolWindow(closes, 30, 365)
+	feature.RollingVolPercentile365D = percentileRank(vol30Series, feature.RealizedVol30D)
 	feature.ZScoreClose365D = zscore(rolling365, price)
 	feature.ZScoreClose730D = zscore(rolling730, price)
 
@@ -234,12 +234,16 @@ func buildFeatures(bars []quant.PriceBar, config Config) FeatureSnapshot {
 	return feature
 }
 
-func rollingVolSeries(closes []float64, period int) []float64 {
+func rollingVolWindow(closes []float64, period int, window int) []float64 {
 	if len(closes) <= period {
 		return nil
 	}
-	out := make([]float64, 0, len(closes)-period)
-	for i := period; i < len(closes); i++ {
+	start := period
+	if window > 0 && len(closes)-window > start {
+		start = len(closes) - window
+	}
+	out := make([]float64, 0, len(closes)-start)
+	for i := start; i < len(closes); i++ {
 		out = append(out, realizedVol(closes[:i+1], period))
 	}
 	return out

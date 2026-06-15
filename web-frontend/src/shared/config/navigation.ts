@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { ArchiveRestore, Bot, Gauge, LayoutDashboard, Radar, Settings, TestTubeDiagonal, Waypoints } from 'lucide-react'
+import { ArchiveRestore, Bot, Gauge, LayoutDashboard, Radar, Settings, TestTubeDiagonal, Waypoints, Waves } from 'lucide-react'
 
 import type { AppFeature } from './features'
 
@@ -20,6 +20,7 @@ export const navItems: NavItem[] = [
   { to: '/evolution', labelKey: 'nav.evolution', icon: TestTubeDiagonal, feature: 'evolution' },
   { to: '/agents', labelKey: 'nav.agents', icon: Bot, feature: 'agents' },
   { to: '/backtesting', labelKey: 'nav.backtesting', icon: TestTubeDiagonal, feature: 'backtesting' },
+  { to: '/research/shorttcn', labelKey: 'nav.shorttcnResearch', icon: Waves, feature: 'research' },
   { to: '/research/hkipo', labelKey: 'nav.hkipoResearch', icon: Radar, feature: 'research', end: true },
   { to: '/settings', labelKey: 'nav.settings', icon: Settings, placement: 'footer', feature: 'settings' },
 ]

@@ -13,6 +13,20 @@ const (
 	CycleExpansionHold  = "EXPANSION_HOLD"
 	CycleTopEscape      = "TOP_ESCAPE"
 	CyclePostTopDefense = "POST_TOP_DEFENSE"
+
+	TopStateBullAdvance              = "bull_advance"
+	TopStateTopWatch                 = "top_watch"
+	TopStateCandidateTop             = "candidate_top"
+	TopStateTopShakeout              = "top_shakeout"
+	TopStateConfirmedDistributionTop = "confirmed_distribution_top"
+	TopStateConfirmedBear            = "confirmed_bear"
+
+	BottomStateBearDecline        = "bear_decline"
+	BottomStateBottomWatch        = "bottom_watch"
+	BottomStateBottomCapitulation = "bottom_capitulation"
+	BottomStateBottomReclaim      = "bottom_reclaim"
+	BottomStateConfirmedBottom    = "confirmed_bottom"
+	BottomStateFailedBottom       = "failed_bottom"
 )
 
 type RuntimeState struct {
@@ -30,6 +44,25 @@ type RuntimeState struct {
 	TopRetryCount           int     `json:"top_retry_count"`
 	CyclePhase              string  `json:"cycle_phase"`
 	DecisionCount           int     `json:"decision_count"`
+	TopState                string  `json:"top_state"`
+	BottomState             string  `json:"bottom_state"`
+	CandidateTop            bool    `json:"candidate_top"`
+	ConfirmedTop            bool    `json:"confirmed_top"`
+	CandidateTopTimeMS      int64   `json:"candidate_top_time_ms"`
+	CandidateTopAnchorATH   float64 `json:"candidate_top_anchor_ath"`
+	TopAnchorATH            float64 `json:"top_anchor_ath"`
+	TopDrawdownLow          float64 `json:"top_drawdown_low"`
+	TopSoldWeight           float64 `json:"top_sold_weight"`
+	NewATHResetCount        int     `json:"new_ath_reset_count"`
+	ReclaimReentryCount     int     `json:"reclaim_reentry_count"`
+	CandidateTopCount       int     `json:"candidate_top_count"`
+	ConfirmedTopCount       int     `json:"confirmed_top_count"`
+	FailedBottomCount       int     `json:"failed_bottom_count"`
+	ConfirmedBottomCount    int     `json:"confirmed_bottom_count"`
+	BottomWatchCount        int     `json:"bottom_watch_count"`
+	BottomReclaimCount      int     `json:"bottom_reclaim_count"`
+	LastReclaimPrice        float64 `json:"last_reclaim_price"`
+	LastRollingLow          float64 `json:"last_rolling_low"`
 }
 
 func DecodeRuntimeState(snapshot map[string]any) RuntimeState {
@@ -48,12 +81,37 @@ func DecodeRuntimeState(snapshot map[string]any) RuntimeState {
 		TopRetryCount:           int(float64FromAny(snapshot["top_retry_count"])),
 		CyclePhase:              stringFromAny(snapshot["cycle_phase"]),
 		DecisionCount:           int(float64FromAny(snapshot["decision_count"])),
+		TopState:                stringFromAny(snapshot["top_state"]),
+		BottomState:             stringFromAny(snapshot["bottom_state"]),
+		CandidateTop:            boolFromAny(snapshot["candidate_top"]),
+		ConfirmedTop:            boolFromAny(snapshot["confirmed_top"]),
+		CandidateTopTimeMS:      int64FromAny(snapshot["candidate_top_time_ms"]),
+		CandidateTopAnchorATH:   float64FromAny(snapshot["candidate_top_anchor_ath"]),
+		TopAnchorATH:            float64FromAny(snapshot["top_anchor_ath"]),
+		TopDrawdownLow:          float64FromAny(snapshot["top_drawdown_low"]),
+		TopSoldWeight:           float64FromAny(snapshot["top_sold_weight"]),
+		NewATHResetCount:        int(float64FromAny(snapshot["new_ath_reset_count"])),
+		ReclaimReentryCount:     int(float64FromAny(snapshot["reclaim_reentry_count"])),
+		CandidateTopCount:       int(float64FromAny(snapshot["candidate_top_count"])),
+		ConfirmedTopCount:       int(float64FromAny(snapshot["confirmed_top_count"])),
+		FailedBottomCount:       int(float64FromAny(snapshot["failed_bottom_count"])),
+		ConfirmedBottomCount:    int(float64FromAny(snapshot["confirmed_bottom_count"])),
+		BottomWatchCount:        int(float64FromAny(snapshot["bottom_watch_count"])),
+		BottomReclaimCount:      int(float64FromAny(snapshot["bottom_reclaim_count"])),
+		LastReclaimPrice:        float64FromAny(snapshot["last_reclaim_price"]),
+		LastRollingLow:          float64FromAny(snapshot["last_rolling_low"]),
 	}
 	if state.PositionState == "" {
 		state.PositionState = PositionFlat
 	}
 	if state.CyclePhase == "" {
 		state.CyclePhase = CycleExpansionHold
+	}
+	if state.TopState == "" {
+		state.TopState = TopStateBullAdvance
+	}
+	if state.BottomState == "" {
+		state.BottomState = BottomStateBearDecline
 	}
 	return state
 }
@@ -74,6 +132,25 @@ func (s RuntimeState) ToMap() map[string]any {
 		"top_retry_count":           s.TopRetryCount,
 		"cycle_phase":               s.CyclePhase,
 		"decision_count":            s.DecisionCount,
+		"top_state":                 s.TopState,
+		"bottom_state":              s.BottomState,
+		"candidate_top":             s.CandidateTop,
+		"confirmed_top":             s.ConfirmedTop,
+		"candidate_top_time_ms":     s.CandidateTopTimeMS,
+		"candidate_top_anchor_ath":  s.CandidateTopAnchorATH,
+		"top_anchor_ath":            s.TopAnchorATH,
+		"top_drawdown_low":          s.TopDrawdownLow,
+		"top_sold_weight":           s.TopSoldWeight,
+		"new_ath_reset_count":       s.NewATHResetCount,
+		"reclaim_reentry_count":     s.ReclaimReentryCount,
+		"candidate_top_count":       s.CandidateTopCount,
+		"confirmed_top_count":       s.ConfirmedTopCount,
+		"failed_bottom_count":       s.FailedBottomCount,
+		"confirmed_bottom_count":    s.ConfirmedBottomCount,
+		"bottom_watch_count":        s.BottomWatchCount,
+		"bottom_reclaim_count":      s.BottomReclaimCount,
+		"last_reclaim_price":        s.LastReclaimPrice,
+		"last_rolling_low":          s.LastRollingLow,
 	}
 }
 
@@ -117,5 +194,21 @@ func int64FromAny(v any) int64 {
 		return i
 	default:
 		return 0
+	}
+}
+
+func boolFromAny(v any) bool {
+	switch t := v.(type) {
+	case bool:
+		return t
+	case float64:
+		return t != 0
+	case int:
+		return t != 0
+	case json.Number:
+		i, _ := t.Int64()
+		return i != 0
+	default:
+		return false
 	}
 }

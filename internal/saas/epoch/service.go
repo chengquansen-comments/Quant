@@ -42,16 +42,22 @@ type Service struct {
 }
 
 type CreateTaskRequest struct {
-	StrategyID           string            `json:"strategy_id,omitempty"`
-	PopSize              int               `json:"pop_size"`
-	MaxGenerations       int               `json:"max_generations"`
-	OptimizationMode     string            `json:"optimization_mode,omitempty"`
-	ScreeningPopSize     int               `json:"screening_pop_size,omitempty"`
-	ScreeningGenerations int               `json:"screening_generations,omitempty"`
-	ScreeningTopN        int               `json:"screening_top_n,omitempty"`
-	SpawnMode            string            `json:"spawn_mode"`
-	SpawnPoint           *quant.SpawnPoint `json:"spawn_point,omitempty"`
-	TestMode             bool              `json:"test_mode,omitempty"`
+	StrategyID             string            `json:"strategy_id,omitempty"`
+	PopSize                int               `json:"pop_size"`
+	MaxGenerations         int               `json:"max_generations"`
+	OptimizationMode       string            `json:"optimization_mode,omitempty"`
+	ScreeningPopSize       int               `json:"screening_pop_size,omitempty"`
+	ScreeningGenerations   int               `json:"screening_generations,omitempty"`
+	ScreeningTopN          int               `json:"screening_top_n,omitempty"`
+	WalkForwardEnabled     bool              `json:"walk_forward_enabled,omitempty"`
+	WalkForwardFolds       int               `json:"walk_forward_folds,omitempty"`
+	WalkForwardTrainDays   int               `json:"walk_forward_train_days,omitempty"`
+	WalkForwardForwardDays int               `json:"walk_forward_forward_days,omitempty"`
+	WalkForwardPopSize     int               `json:"walk_forward_pop_size,omitempty"`
+	WalkForwardGenerations int               `json:"walk_forward_generations,omitempty"`
+	SpawnMode              string            `json:"spawn_mode"`
+	SpawnPoint             *quant.SpawnPoint `json:"spawn_point,omitempty"`
+	TestMode               bool              `json:"test_mode,omitempty"`
 }
 
 func NewService(db *store.DB, engine *ga.EvolutionEngine, logger *zap.Logger) *Service {
@@ -235,13 +241,19 @@ func (s *Service) runEpoch(ctx context.Context, taskID uint, req CreateTaskReque
 	}
 
 	result, err := engine.RunEpoch(ctx, ga.EpochConfig{
-		PopSize:              req.PopSize,
-		MaxGenerations:       req.MaxGenerations,
-		OptimizationMode:     req.OptimizationMode,
-		ScreeningPopSize:     req.ScreeningPopSize,
-		ScreeningGenerations: req.ScreeningGenerations,
-		ScreeningTopN:        req.ScreeningTopN,
-		SpawnPointOverride:   &spawnPoint,
+		PopSize:                req.PopSize,
+		MaxGenerations:         req.MaxGenerations,
+		OptimizationMode:       req.OptimizationMode,
+		ScreeningPopSize:       req.ScreeningPopSize,
+		ScreeningGenerations:   req.ScreeningGenerations,
+		ScreeningTopN:          req.ScreeningTopN,
+		WalkForwardEnabled:     req.WalkForwardEnabled,
+		WalkForwardFolds:       req.WalkForwardFolds,
+		WalkForwardTrainDays:   req.WalkForwardTrainDays,
+		WalkForwardForwardDays: req.WalkForwardForwardDays,
+		WalkForwardPopSize:     req.WalkForwardPopSize,
+		WalkForwardGenerations: req.WalkForwardGenerations,
+		SpawnPointOverride:     &spawnPoint,
 		OnProgress: func(update ga.ProgressUpdate) {
 			progress := 0.0
 			if req.MaxGenerations > 0 {
@@ -351,6 +363,13 @@ func normalizeRequest(req CreateTaskRequest) CreateTaskRequest {
 		req.ScreeningPopSize = 10
 		req.ScreeningGenerations = 2
 		req.ScreeningTopN = 5
+		if req.WalkForwardEnabled {
+			req.WalkForwardFolds = 1
+			req.WalkForwardTrainDays = 365
+			req.WalkForwardForwardDays = 90
+			req.WalkForwardPopSize = 10
+			req.WalkForwardGenerations = 1
+		}
 	}
 	if req.PopSize <= 0 {
 		req.PopSize = 300
@@ -391,34 +410,84 @@ func normalizeRequest(req CreateTaskRequest) CreateTaskRequest {
 	if req.ScreeningTopN > req.ScreeningPopSize {
 		req.ScreeningTopN = req.ScreeningPopSize
 	}
+	if req.WalkForwardEnabled {
+		if req.WalkForwardFolds <= 0 {
+			req.WalkForwardFolds = 3
+		}
+		if req.WalkForwardFolds > 8 {
+			req.WalkForwardFolds = 8
+		}
+		if req.WalkForwardTrainDays <= 0 {
+			req.WalkForwardTrainDays = 1825
+		}
+		if req.WalkForwardTrainDays < 183 {
+			req.WalkForwardTrainDays = 183
+		}
+		if req.WalkForwardForwardDays <= 0 {
+			req.WalkForwardForwardDays = 183
+		}
+		if req.WalkForwardForwardDays < 30 {
+			req.WalkForwardForwardDays = 30
+		}
+		if req.WalkForwardPopSize <= 0 {
+			req.WalkForwardPopSize = minInt(req.PopSize, 80)
+		}
+		if req.WalkForwardPopSize < 10 {
+			req.WalkForwardPopSize = 10
+		}
+		if req.WalkForwardPopSize > req.PopSize {
+			req.WalkForwardPopSize = req.PopSize
+		}
+		if req.WalkForwardGenerations <= 0 {
+			req.WalkForwardGenerations = minInt(req.MaxGenerations, 5)
+		}
+		if req.WalkForwardGenerations < 1 {
+			req.WalkForwardGenerations = 1
+		}
+		if req.WalkForwardGenerations > req.MaxGenerations {
+			req.WalkForwardGenerations = req.MaxGenerations
+		}
+	}
 	return req
 }
 
 func taskConfigPayload(req CreateTaskRequest, spawnPoint quant.SpawnPoint, diagnostics *ga.EpochDiagnostics) ([]byte, error) {
 	payload := struct {
-		StrategyID           string               `json:"strategy_id"`
-		PopSize              int                  `json:"pop_size"`
-		MaxGenerations       int                  `json:"max_generations"`
-		OptimizationMode     string               `json:"optimization_mode"`
-		ScreeningPopSize     int                  `json:"screening_pop_size,omitempty"`
-		ScreeningGenerations int                  `json:"screening_generations,omitempty"`
-		ScreeningTopN        int                  `json:"screening_top_n,omitempty"`
-		SpawnMode            string               `json:"spawn_mode"`
-		SpawnPoint           quant.SpawnPoint     `json:"spawn_point"`
-		TestMode             bool                 `json:"test_mode,omitempty"`
-		Diagnostics          *ga.EpochDiagnostics `json:"diagnostics,omitempty"`
+		StrategyID             string               `json:"strategy_id"`
+		PopSize                int                  `json:"pop_size"`
+		MaxGenerations         int                  `json:"max_generations"`
+		OptimizationMode       string               `json:"optimization_mode"`
+		ScreeningPopSize       int                  `json:"screening_pop_size,omitempty"`
+		ScreeningGenerations   int                  `json:"screening_generations,omitempty"`
+		ScreeningTopN          int                  `json:"screening_top_n,omitempty"`
+		WalkForwardEnabled     bool                 `json:"walk_forward_enabled,omitempty"`
+		WalkForwardFolds       int                  `json:"walk_forward_folds,omitempty"`
+		WalkForwardTrainDays   int                  `json:"walk_forward_train_days,omitempty"`
+		WalkForwardForwardDays int                  `json:"walk_forward_forward_days,omitempty"`
+		WalkForwardPopSize     int                  `json:"walk_forward_pop_size,omitempty"`
+		WalkForwardGenerations int                  `json:"walk_forward_generations,omitempty"`
+		SpawnMode              string               `json:"spawn_mode"`
+		SpawnPoint             quant.SpawnPoint     `json:"spawn_point"`
+		TestMode               bool                 `json:"test_mode,omitempty"`
+		Diagnostics            *ga.EpochDiagnostics `json:"diagnostics,omitempty"`
 	}{
-		StrategyID:           req.StrategyID,
-		PopSize:              req.PopSize,
-		MaxGenerations:       req.MaxGenerations,
-		OptimizationMode:     req.OptimizationMode,
-		ScreeningPopSize:     req.ScreeningPopSize,
-		ScreeningGenerations: req.ScreeningGenerations,
-		ScreeningTopN:        req.ScreeningTopN,
-		SpawnMode:            req.SpawnMode,
-		SpawnPoint:           spawnPoint,
-		TestMode:             req.TestMode,
-		Diagnostics:          diagnostics,
+		StrategyID:             req.StrategyID,
+		PopSize:                req.PopSize,
+		MaxGenerations:         req.MaxGenerations,
+		OptimizationMode:       req.OptimizationMode,
+		ScreeningPopSize:       req.ScreeningPopSize,
+		ScreeningGenerations:   req.ScreeningGenerations,
+		ScreeningTopN:          req.ScreeningTopN,
+		WalkForwardEnabled:     req.WalkForwardEnabled,
+		WalkForwardFolds:       req.WalkForwardFolds,
+		WalkForwardTrainDays:   req.WalkForwardTrainDays,
+		WalkForwardForwardDays: req.WalkForwardForwardDays,
+		WalkForwardPopSize:     req.WalkForwardPopSize,
+		WalkForwardGenerations: req.WalkForwardGenerations,
+		SpawnMode:              req.SpawnMode,
+		SpawnPoint:             spawnPoint,
+		TestMode:               req.TestMode,
+		Diagnostics:            diagnostics,
 	}
 	return json.Marshal(payload)
 }

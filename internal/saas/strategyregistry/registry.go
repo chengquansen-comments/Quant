@@ -21,6 +21,7 @@ import (
 	"quantsaas/internal/strategies/hkipo"
 	"quantsaas/internal/strategies/pricecycleml"
 	"quantsaas/internal/strategies/researchspot"
+	"quantsaas/internal/strategies/shorttcn"
 	"quantsaas/internal/strategies/sigbalance"
 	"quantsaas/internal/strategies/trendvol"
 	"quantsaas/internal/strategy"
@@ -234,7 +235,7 @@ func buildEntries() []Entry {
 			pricecycleml.DecodeParams,
 			func(params *pricecycleml.Params) *quant.SpawnPoint { return &params.SpawnPoint },
 			pricecycleml.Step,
-			nil,
+			ga.NewPriceCycleMLEvolvable,
 		),
 		newSpotEntry(
 			trendvol.Manifest,
@@ -253,6 +254,7 @@ func buildEntries() []Entry {
 			ga.NewDonchianEvolvable,
 		),
 		newTemplateOnlyEntry(hkipo.Manifest),
+		newTemplateOnlyEntry(shorttcn.Manifest),
 	}
 
 	for _, manifest := range researchspot.Manifests {
@@ -283,6 +285,7 @@ func newSpotEntry[P any](
 	step func(quant.StrategyInput, P) quant.StrategyOutput,
 	newEvolvable func() ga.EvolvableStrategy,
 ) Entry {
+	manifest = strategy.NormalizeManifest(manifest)
 	return Entry{
 		Manifest: manifest,
 		DefaultParams: func() any {
@@ -339,7 +342,7 @@ func newSpotEntry[P any](
 }
 
 func newTemplateOnlyEntry(manifest strategy.Manifest) Entry {
-	return Entry{Manifest: manifest}
+	return Entry{Manifest: strategy.NormalizeManifest(manifest)}
 }
 
 func castParams[P any](strategyID string, params any) (P, error) {

@@ -2,6 +2,7 @@ package backtest
 
 import (
 	"context"
+	"math"
 	"time"
 
 	"quantsaas/internal/quant"
@@ -16,36 +17,41 @@ import (
 	"quantsaas/internal/strategies/cyclesig"
 	"quantsaas/internal/strategies/cyclesigdonchian"
 	"quantsaas/internal/strategies/donchian"
+	"quantsaas/internal/strategies/pricecycleml"
 	"quantsaas/internal/strategies/sigbalance"
 	"quantsaas/internal/strategies/trendvol"
 )
 
 type Metrics struct {
-	FinalEquity                float64              `json:"final_equity"`
-	TotalInjected              float64              `json:"total_injected"`
-	MaxDrawdown                float64              `json:"max_drawdown"`
-	ROI                        float64              `json:"roi"`
-	DCABaseline                quant.GhostDCAResult `json:"dca_baseline"`
-	AlphaROI                   float64              `json:"alpha_roi"`
-	DrawdownDelta              float64              `json:"drawdown_delta"`
-	EquityCurve                []float64            `json:"equity_curve"`
-	EquityTimestamps           []int64              `json:"equity_timestamps"`
-	BTCPriceCurve              []float64            `json:"btc_price_curve"`
-	TotalBudgetCurve           []float64            `json:"total_budget_curve"`
-	BTCAllInCurve              []float64            `json:"btc_all_in_curve"`
-	DecisionCount              int                  `json:"decision_count"`
-	MonthlyReturns             []MonthlyReturn      `json:"monthly_returns"`
-	MonthCount                 int                  `json:"month_count"`
-	MonthlyTargetROI           float64              `json:"monthly_target_roi"`
-	MonthlyTargetHitCount      int                  `json:"monthly_target_hit_count"`
-	MonthlyTargetHitRate       float64              `json:"monthly_target_hit_rate"`
-	AverageMonthlyROI          float64              `json:"average_monthly_roi"`
-	BestMonthlyROI             float64              `json:"best_monthly_roi"`
-	WorstMonthlyROI            float64              `json:"worst_monthly_roi"`
-	LosingMonthCount           int                  `json:"losing_month_count"`
-	MaxConsecutiveLosingMonths int                  `json:"max_consecutive_losing_months"`
-	RebalanceEvents            []RebalanceEvent     `json:"rebalance_events,omitempty"`
-	CapitalFlows               []CapitalFlow        `json:"capital_flows,omitempty"`
+	FinalEquity                float64                   `json:"final_equity"`
+	TotalInjected              float64                   `json:"total_injected"`
+	MaxDrawdown                float64                   `json:"max_drawdown"`
+	ROI                        float64                   `json:"roi"`
+	DCABaseline                quant.GhostDCAResult      `json:"dca_baseline"`
+	AlphaROI                   float64                   `json:"alpha_roi"`
+	DrawdownDelta              float64                   `json:"drawdown_delta"`
+	EquityCurve                []float64                 `json:"equity_curve"`
+	EquityTimestamps           []int64                   `json:"equity_timestamps"`
+	BTCPriceCurve              []float64                 `json:"btc_price_curve"`
+	TotalBudgetCurve           []float64                 `json:"total_budget_curve"`
+	BTCAllInCurve              []float64                 `json:"btc_all_in_curve"`
+	DecisionCount              int                       `json:"decision_count"`
+	MonthlyReturns             []MonthlyReturn           `json:"monthly_returns"`
+	MonthCount                 int                       `json:"month_count"`
+	MonthlyTargetROI           float64                   `json:"monthly_target_roi"`
+	MonthlyTargetHitCount      int                       `json:"monthly_target_hit_count"`
+	MonthlyTargetHitRate       float64                   `json:"monthly_target_hit_rate"`
+	AverageMonthlyROI          float64                   `json:"average_monthly_roi"`
+	BestMonthlyROI             float64                   `json:"best_monthly_roi"`
+	WorstMonthlyROI            float64                   `json:"worst_monthly_roi"`
+	LosingMonthCount           int                       `json:"losing_month_count"`
+	MaxConsecutiveLosingMonths int                       `json:"max_consecutive_losing_months"`
+	RebalanceEvents            []RebalanceEvent          `json:"rebalance_events,omitempty"`
+	AdaptiveCycleStateSeries   []AdaptiveCycleStatePoint `json:"adaptive_cycle_state_series,omitempty"`
+	CapitalFlows               []CapitalFlow             `json:"capital_flows,omitempty"`
+	PositionCurve              []float64                 `json:"position_curve,omitempty"`
+	Turnover                   float64                   `json:"turnover,omitempty"`
+	TradeCount                 int                       `json:"trade_count,omitempty"`
 }
 
 type RebalanceEvent struct {
@@ -56,6 +62,24 @@ type RebalanceEvent struct {
 	PortfolioBefore quant.PortfolioSnapshot     `json:"portfolio_before"`
 	PortfolioAfter  quant.PortfolioSnapshot     `json:"portfolio_after"`
 	Diagnostics     map[string]any              `json:"diagnostics,omitempty"`
+}
+
+type AdaptiveCycleStatePoint struct {
+	Date                    string  `json:"date"`
+	TimestampMS             int64   `json:"timestamp_ms"`
+	TopState                string  `json:"top_state,omitempty"`
+	BottomState             string  `json:"bottom_state,omitempty"`
+	TopTimeScore            float64 `json:"top_time_score,omitempty"`
+	BottomTimeScore         float64 `json:"bottom_time_score,omitempty"`
+	TopConfirmationScore    float64 `json:"top_confirmation_score,omitempty"`
+	BottomConfirmationScore float64 `json:"bottom_confirmation_score,omitempty"`
+	CandidateTop            bool    `json:"candidate_top,omitempty"`
+	ConfirmedTop            bool    `json:"confirmed_top,omitempty"`
+	NewATHReset             bool    `json:"new_ath_reset,omitempty"`
+	ReclaimTriggered        bool    `json:"reclaim_triggered,omitempty"`
+	PositionCap             float64 `json:"position_cap,omitempty"`
+	TargetPosition          float64 `json:"target_position,omitempty"`
+	Action                  string  `json:"action,omitempty"`
 }
 
 type cashFlow struct {
@@ -91,17 +115,19 @@ type equityPoint struct {
 type stepFunc func(quant.StrategyInput) quant.StrategyOutput
 
 type Scratch struct {
-	lots             []quant.SpotLot
-	cashFlows        []cashFlow
-	equityCurve      []float64
-	equityTimestamps []int64
-	btcPriceCurve    []float64
-	injectedCurve    []float64
-	totalBudgetCurve []float64
-	btcAllInCurve    []float64
-	equityPoints     []equityPoint
-	rebalanceEvents  []RebalanceEvent
-	capitalFlows     []CapitalFlow
+	lots                     []quant.SpotLot
+	cashFlows                []cashFlow
+	equityCurve              []float64
+	equityTimestamps         []int64
+	btcPriceCurve            []float64
+	injectedCurve            []float64
+	totalBudgetCurve         []float64
+	btcAllInCurve            []float64
+	equityPoints             []equityPoint
+	rebalanceEvents          []RebalanceEvent
+	adaptiveCycleStateSeries []AdaptiveCycleStatePoint
+	capitalFlows             []CapitalFlow
+	positionCurve            []float64
 }
 
 type preparedWindow struct {
@@ -117,6 +143,16 @@ type backtestOptions struct {
 	scratch                *Scratch
 	skipDCABaseline        bool
 	captureRebalanceEvents bool
+	runtimeStateInjector   func(bar quant.Bar, runtimeState map[string]any) map[string]any
+	executionLagBars       int
+}
+
+type pendingExecution struct {
+	orders            []quant.TradeIntent
+	lotTransitions    []quant.LotTransitionIntent
+	diagnostics       map[string]any
+	signalTimestampMS int64
+	remainingBars     int
 }
 
 func NewScratch() *Scratch {
@@ -273,9 +309,10 @@ func RunCyclePivotBacktest(
 	lotStep float64,
 	lotMin float64,
 ) (Metrics, error) {
-	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+	window := preparedFromBars(bars, evalStartMS)
+	return runSpotBacktestPrepared(ctx, window, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
 		return cyclepivot.Step(input, params)
-	}, lotStep, lotMin)
+	}, lotStep, lotMin, backtestOptions{captureRebalanceEvents: true, executionLagBars: 1})
 }
 
 func RunCyclePivotWindowBacktest(
@@ -288,7 +325,7 @@ func RunCyclePivotWindowBacktest(
 ) (Metrics, error) {
 	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
 		return cyclepivot.Step(input, params)
-	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true, executionLagBars: 1})
 }
 
 func RunCyclePivotPlusBacktest(
@@ -421,6 +458,192 @@ func RunCyclePivotFlexV2WindowBacktest(
 	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
 }
 
+func RunPriceCycleMLBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params pricecycleml.Params,
+	lotStep float64,
+	lotMin float64,
+) (Metrics, error) {
+	return runSpotBacktest(ctx, bars, evalStartMS, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return pricecycleml.Step(input, params)
+	}, lotStep, lotMin)
+}
+
+func RunPriceCycleMLBacktestWithRuntimeScores(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params pricecycleml.Params,
+	lotStep float64,
+	lotMin float64,
+	runtimeScoresByOpenTime map[int64]map[string]any,
+) (Metrics, error) {
+	window := preparedFromBars(bars, evalStartMS)
+	return runSpotBacktestPrepared(ctx, window, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return pricecycleml.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{
+		captureRebalanceEvents: true,
+		runtimeStateInjector: func(bar quant.Bar, runtimeState map[string]any) map[string]any {
+			scores, ok := runtimeScoresByOpenTime[bar.OpenTime]
+			if !ok || len(scores) == 0 {
+				return runtimeState
+			}
+			next := cloneRuntimeState(runtimeState)
+			for key, value := range scores {
+				next[key] = value
+			}
+			return next
+		},
+	})
+}
+
+func RunPriceCycleMLResidualOverrideBacktest(
+	ctx context.Context,
+	bars []quant.Bar,
+	evalStartMS int64,
+	params pricecycleml.Params,
+	lotStep float64,
+	lotMin float64,
+	residualByOpenTime map[int64]float64,
+) (Metrics, error) {
+	window := preparedFromBars(bars, evalStartMS)
+	config := pricecycleml.ClampConfig(params.Config)
+	return runSpotBacktestPrepared(ctx, window, params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		base := pricecycleml.Step(input, params)
+		residual, ok := residualByOpenTime[input.NowMS]
+		if !ok {
+			return base
+		}
+		ruleTarget, _ := diagnosticFloat64(base.Diagnostics, "rule_target_position")
+		currentWeight, _ := diagnosticFloat64(base.Diagnostics, "current_weight")
+		price, _ := diagnosticFloat64(base.Diagnostics, "price")
+		risk, _ := diagnosticFloat64(base.Diagnostics, "rule_drawdown_risk_score")
+		totalEquity, _ := diagnosticFloat64(base.Diagnostics, "total_equity")
+		if price <= 0 || totalEquity <= 0 {
+			return base
+		}
+		residual = quant.ClipFloat64(residual, -0.15, 0.15)
+		target := ruleTarget + residual
+		target = quant.ClipFloat64(target, 0, config.MaxPosition)
+		if config.MinCash > 0 {
+			target = minFloat(target, 1-config.MinCash)
+		}
+		if risk > config.DrawdownPauseThreshold && residual > 0 {
+			target = minFloat(target, ruleTarget)
+			target = minFloat(target, currentWeight)
+		}
+		orders, orderUSD, actualOrderUSD := priceCycleMLOverrideOrders(input.Portfolio, price, totalEquity, currentWeight, target, config, params.SpawnPoint, lotStep, lotMin)
+		nextState := cloneRuntimeState(base.RuntimeStateNext)
+		nextState["last_target_weight"] = target
+		if base.Diagnostics == nil {
+			base.Diagnostics = map[string]any{}
+		}
+		diagnostics := cloneDiagnostics(base.Diagnostics)
+		diagnostics["target_position"] = target
+		diagnostics["residual_override_position"] = residual
+		diagnostics["residual_override_active"] = true
+		diagnostics["order_usd"] = quant.RoundToUSDT(orderUSD)
+		diagnostics["actual_order_usd"] = quant.RoundToUSDT(actualOrderUSD)
+		base.Orders = orders
+		base.RuntimeStateNext = nextState
+		base.Diagnostics = diagnostics
+		return base
+	}, lotStep, lotMin, backtestOptions{captureRebalanceEvents: true})
+}
+
+func diagnosticFloat64(values map[string]any, key string) (float64, bool) {
+	if len(values) == 0 {
+		return 0, false
+	}
+	switch v := values[key].(type) {
+	case float64:
+		return v, true
+	case float32:
+		return float64(v), true
+	case int:
+		return float64(v), true
+	case int64:
+		return float64(v), true
+	default:
+		return 0, false
+	}
+}
+
+func priceCycleMLOverrideOrders(
+	portfolio quant.PortfolioSnapshot,
+	price float64,
+	totalEquity float64,
+	currentWeight float64,
+	targetWeight float64,
+	config pricecycleml.Config,
+	spawn quant.SpawnPoint,
+	lotStep float64,
+	lotMin float64,
+) ([]quant.TradeIntent, float64, float64) {
+	minOrder := spawn.Risk.MinOrderUSDT
+	if minOrder <= 0 {
+		minOrder = quant.DefaultMinOrderUSDT
+	}
+	deltaWeight := targetWeight - currentWeight
+	orderUSD := deltaWeight * totalEquity
+	actualOrderUSD := 0.0
+	if math.Abs(deltaWeight) < config.RebalanceBand {
+		return nil, orderUSD, actualOrderUSD
+	}
+	switch {
+	case orderUSD > 0:
+		stepOrderUSD := minFloat(orderUSD, config.MaxWeightStep*totalEquity)
+		buyUSDT := minFloat(stepOrderUSD, portfolio.USDTBalance)
+		buyUSDT = quant.RoundToUSDT(buyUSDT)
+		if buyUSDT < minOrder {
+			return nil, orderUSD, actualOrderUSD
+		}
+		actualOrderUSD = buyUSDT
+		return []quant.TradeIntent{{
+			Engine:     "MICRO",
+			Action:     "BUY",
+			LotType:    quant.SpotLotTypeFloating,
+			AmountUSDT: buyUSDT,
+			Reason:     "pricecycleml_residual_override",
+		}}, orderUSD, actualOrderUSD
+	case orderUSD < 0:
+		stepOrderUSD := maxFloat(orderUSD, -config.MaxWeightStep*totalEquity)
+		desiredSellBTC := math.Abs(stepOrderUSD) / price
+		sellQty := minFloat(desiredSellBTC, portfolio.FloatBTC)
+		if lotStep > 0 {
+			sellQty = float64(int64(sellQty/lotStep)) * lotStep
+		}
+		if sellQty <= 0 || sellQty < lotMin || sellQty*price < minOrder {
+			return nil, orderUSD, actualOrderUSD
+		}
+		actualOrderUSD = -(sellQty * price)
+		return []quant.TradeIntent{{
+			Engine:   "MICRO",
+			Action:   "SELL",
+			LotType:  quant.SpotLotTypeFloating,
+			QtyAsset: sellQty,
+			Reason:   "pricecycleml_residual_override",
+		}}, orderUSD, actualOrderUSD
+	default:
+		return nil, orderUSD, actualOrderUSD
+	}
+}
+
+func RunPriceCycleMLWindowBacktest(
+	ctx context.Context,
+	window quant.CrucibleWindow,
+	params pricecycleml.Params,
+	lotStep float64,
+	lotMin float64,
+	scratch *Scratch,
+) (Metrics, error) {
+	return runSpotBacktestPrepared(ctx, preparedFromCrucibleWindow(window), params.SpawnPoint, func(input quant.StrategyInput) quant.StrategyOutput {
+		return pricecycleml.Step(input, params)
+	}, lotStep, lotMin, backtestOptions{scratch: scratch, skipDCABaseline: true})
+}
+
 func RunTrendvolBacktest(
 	ctx context.Context,
 	bars []quant.Bar,
@@ -527,11 +750,16 @@ func runSpotBacktestPrepared(
 	btcPriceCurve := resetFloat64s(&scratch.btcPriceCurve, len(window.bars)-window.evalStartIdx)
 	injectedCurve := resetFloat64s(&scratch.injectedCurve, len(window.bars)-window.evalStartIdx)
 	equityPoints := resetEquityPoints(scratch, len(window.bars)-window.evalStartIdx)
+	positionCurve := resetFloat64s(&scratch.positionCurve, len(window.bars)-window.evalStartIdx)
+	adaptiveCycleStateSeries := resetAdaptiveCycleStatePoints(scratch, len(window.bars)-window.evalStartIdx)
 	var rebalanceEvents []RebalanceEvent
 	if options.captureRebalanceEvents {
 		rebalanceEvents = resetRebalanceEvents(scratch, 128)
 	}
 	decisionCount := 0
+	turnoverNotional := 0.0
+	tradeCount := 0
+	var pending *pendingExecution
 
 	startTime := time.UnixMilli(window.bars[window.evalStartIdx].OpenTime).UTC()
 	lastInjectionYear, lastInjectionMonth := startTime.Year(), startTime.Month()
@@ -590,7 +818,44 @@ func runSpotBacktestPrepared(
 		portfolio.FloatBTC = quant.FloatBTCTotal(lots)
 
 		if bar.OpenTime >= window.evalStartMS {
+			if pending != nil {
+				pending.remainingBars--
+				if pending.remainingBars <= 0 {
+					executionBefore := portfolio
+					lots = applyLotTransitions(lots, pending.lotTransitions)
+					portfolio.DeadBTC = quant.DeadBTCTotal(lots)
+					portfolio.FloatBTC = quant.FloatBTCTotal(lots)
+					turnoverNotional += orderNotional(pending.orders, bar.Close)
+					tradeCount += len(pending.orders)
+					portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, pending.orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
+					portfolio.DeadBTC = quant.DeadBTCTotal(lots)
+					portfolio.FloatBTC = quant.FloatBTCTotal(lots)
+					if options.captureRebalanceEvents && (len(pending.orders) > 0 || len(pending.lotTransitions) > 0) {
+						diagnostics := cloneDiagnostics(pending.diagnostics)
+						if diagnostics == nil {
+							diagnostics = map[string]any{}
+						}
+						diagnostics["signal_timestamp_ms"] = pending.signalTimestampMS
+						diagnostics["execution_lag_bars"] = options.executionLagBars
+						rebalanceEvents = append(rebalanceEvents, RebalanceEvent{
+							TimestampMS:     bar.OpenTime,
+							Price:           bar.Close,
+							Orders:          cloneTradeIntents(pending.orders),
+							LotTransitions:  cloneLotTransitionIntents(pending.lotTransitions),
+							PortfolioBefore: executionBefore,
+							PortfolioAfter:  portfolio,
+							Diagnostics:     diagnostics,
+						})
+					}
+					pending = nil
+				}
+			}
+
 			portfolioBefore := portfolio
+			stepRuntimeState := runtimeState
+			if options.runtimeStateInjector != nil {
+				stepRuntimeState = options.runtimeStateInjector(bar, runtimeState)
+			}
 			output := step(quant.StrategyInput{
 				InstanceID:   0,
 				Symbol:       "BTCUSDT",
@@ -599,27 +864,44 @@ func runSpotBacktestPrepared(
 				PriceBars:    window.priceBars[:i+1],
 				Portfolio:    portfolio,
 				Lots:         lots,
-				RuntimeState: runtimeState,
+				RuntimeState: stepRuntimeState,
 				NowMS:        bar.OpenTime,
 			})
 
-			lots = applyLotTransitions(lots, output.LotTransitions)
-			portfolio.DeadBTC = quant.DeadBTCTotal(lots)
-			portfolio.FloatBTC = quant.FloatBTCTotal(lots)
-			portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, output.Orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
 			runtimeState = output.RuntimeStateNext
-			portfolio.DeadBTC = quant.DeadBTCTotal(lots)
-			portfolio.FloatBTC = quant.FloatBTCTotal(lots)
-			if options.captureRebalanceEvents && (len(output.Orders) > 0 || len(output.LotTransitions) > 0) {
-				rebalanceEvents = append(rebalanceEvents, RebalanceEvent{
-					TimestampMS:     bar.OpenTime,
-					Price:           bar.Close,
-					Orders:          cloneTradeIntents(output.Orders),
-					LotTransitions:  cloneLotTransitionIntents(output.LotTransitions),
-					PortfolioBefore: portfolioBefore,
-					PortfolioAfter:  portfolio,
-					Diagnostics:     cloneDiagnostics(output.Diagnostics),
-				})
+			if point, ok := adaptiveCycleStatePointFromDiagnostics(bar.OpenTime, output.Diagnostics); ok {
+				adaptiveCycleStateSeries = append(adaptiveCycleStateSeries, point)
+			}
+			if options.executionLagBars > 0 {
+				if len(output.Orders) > 0 || len(output.LotTransitions) > 0 {
+					pending = &pendingExecution{
+						orders:            cloneTradeIntents(output.Orders),
+						lotTransitions:    cloneLotTransitionIntents(output.LotTransitions),
+						diagnostics:       cloneDiagnostics(output.Diagnostics),
+						signalTimestampMS: bar.OpenTime,
+						remainingBars:     options.executionLagBars,
+					}
+				}
+			} else {
+				lots = applyLotTransitions(lots, output.LotTransitions)
+				portfolio.DeadBTC = quant.DeadBTCTotal(lots)
+				portfolio.FloatBTC = quant.FloatBTCTotal(lots)
+				turnoverNotional += orderNotional(output.Orders, bar.Close)
+				tradeCount += len(output.Orders)
+				portfolio.USDTBalance, lots = applyOrders(portfolio.USDTBalance, lots, output.Orders, bar.Close, barTime, lotStep, lotMin, spawn.Risk.TakerFeeRate)
+				portfolio.DeadBTC = quant.DeadBTCTotal(lots)
+				portfolio.FloatBTC = quant.FloatBTCTotal(lots)
+				if options.captureRebalanceEvents && (len(output.Orders) > 0 || len(output.LotTransitions) > 0) {
+					rebalanceEvents = append(rebalanceEvents, RebalanceEvent{
+						TimestampMS:     bar.OpenTime,
+						Price:           bar.Close,
+						Orders:          cloneTradeIntents(output.Orders),
+						LotTransitions:  cloneLotTransitionIntents(output.LotTransitions),
+						PortfolioBefore: portfolioBefore,
+						PortfolioAfter:  portfolio,
+						Diagnostics:     cloneDiagnostics(output.Diagnostics),
+					})
+				}
 			}
 			decisionCount++
 		}
@@ -630,6 +912,11 @@ func runSpotBacktestPrepared(
 			totalEquity := portfolio.USDTBalance + (portfolio.DeadBTC+portfolio.FloatBTC+portfolio.ColdSealedBTC)*bar.Close
 			equityCurve = append(equityCurve, totalEquity)
 			equityTimestamps = append(equityTimestamps, bar.OpenTime)
+			position := 0.0
+			if totalEquity > 0 && bar.Close > 0 {
+				position = (portfolio.DeadBTC + portfolio.FloatBTC + portfolio.ColdSealedBTC) * bar.Close / totalEquity
+			}
+			positionCurve = append(positionCurve, quant.ClipFloat64(position, 0, 1))
 			injectedCurve = append(injectedCurve, totalInjected)
 			if !btcCurveBaseSet {
 				btcCurveBaseEquity = totalEquity
@@ -651,6 +938,8 @@ func runSpotBacktestPrepared(
 	scratch.btcPriceCurve = btcPriceCurve
 	scratch.injectedCurve = injectedCurve
 	scratch.equityPoints = equityPoints
+	scratch.positionCurve = positionCurve
+	scratch.adaptiveCycleStateSeries = adaptiveCycleStateSeries
 	if options.captureRebalanceEvents {
 		scratch.rebalanceEvents = rebalanceEvents
 	}
@@ -687,22 +976,30 @@ func runSpotBacktestPrepared(
 	}
 	roi := modifiedDietzROI(beginningEquity, equityCurve[len(equityCurve)-1], cashFlows, startTime, endTime)
 	maxDrawdown := quant.MaxDrawdown(equityCurve)
+	turnover := 0.0
+	if beginningEquity > 0 {
+		turnover = turnoverNotional / beginningEquity
+	}
 	metrics := Metrics{
-		FinalEquity:      equityCurve[len(equityCurve)-1],
-		TotalInjected:    totalInjected,
-		MaxDrawdown:      maxDrawdown,
-		ROI:              roi,
-		DCABaseline:      dcaBaseline,
-		AlphaROI:         roi - dcaBaseline.ROI,
-		DrawdownDelta:    maxDrawdown - dcaBaseline.MaxDrawdown,
-		EquityCurve:      equityCurve,
-		EquityTimestamps: equityTimestamps,
-		BTCPriceCurve:    btcPriceCurve,
-		TotalBudgetCurve: totalBudgetCurve,
-		BTCAllInCurve:    btcAllInCurve,
-		DecisionCount:    decisionCount,
-		RebalanceEvents:  rebalanceEvents,
-		CapitalFlows:     capitalFlows,
+		FinalEquity:              equityCurve[len(equityCurve)-1],
+		TotalInjected:            totalInjected,
+		MaxDrawdown:              maxDrawdown,
+		ROI:                      roi,
+		DCABaseline:              dcaBaseline,
+		AlphaROI:                 roi - dcaBaseline.ROI,
+		DrawdownDelta:            maxDrawdown - dcaBaseline.MaxDrawdown,
+		EquityCurve:              equityCurve,
+		EquityTimestamps:         equityTimestamps,
+		BTCPriceCurve:            btcPriceCurve,
+		TotalBudgetCurve:         totalBudgetCurve,
+		BTCAllInCurve:            btcAllInCurve,
+		DecisionCount:            decisionCount,
+		RebalanceEvents:          rebalanceEvents,
+		AdaptiveCycleStateSeries: adaptiveCycleStateSeries,
+		CapitalFlows:             capitalFlows,
+		PositionCurve:            positionCurve,
+		Turnover:                 turnover,
+		TradeCount:               tradeCount,
 	}
 	attachMonthlyMetrics(&metrics, equityPoints, beginningEquity, cashFlows)
 	return metrics, nil
@@ -790,6 +1087,15 @@ func resetRebalanceEvents(scratch *Scratch, capacity int) []RebalanceEvent {
 	return scratch.rebalanceEvents
 }
 
+func resetAdaptiveCycleStatePoints(scratch *Scratch, capacity int) []AdaptiveCycleStatePoint {
+	if cap(scratch.adaptiveCycleStateSeries) < capacity {
+		scratch.adaptiveCycleStateSeries = make([]AdaptiveCycleStatePoint, 0, capacity)
+		return scratch.adaptiveCycleStateSeries
+	}
+	scratch.adaptiveCycleStateSeries = scratch.adaptiveCycleStateSeries[:0]
+	return scratch.adaptiveCycleStateSeries
+}
+
 func cloneTradeIntents(values []quant.TradeIntent) []quant.TradeIntent {
 	if len(values) == 0 {
 		return nil
@@ -827,6 +1133,81 @@ func cloneDiagnostics(values map[string]any) map[string]any {
 		out[key] = value
 	}
 	return out
+}
+
+func cloneRuntimeState(values map[string]any) map[string]any {
+	if len(values) == 0 {
+		return map[string]any{}
+	}
+	out := make(map[string]any, len(values))
+	for key, value := range values {
+		out[key] = value
+	}
+	return out
+}
+
+func adaptiveCycleStatePointFromDiagnostics(timestampMS int64, diagnostics map[string]any) (AdaptiveCycleStatePoint, bool) {
+	if len(diagnostics) == 0 {
+		return AdaptiveCycleStatePoint{}, false
+	}
+	topState, hasTopState := diagnosticString(diagnostics, "top_state")
+	bottomState, hasBottomState := diagnosticString(diagnostics, "bottom_state")
+	if !hasTopState && !hasBottomState {
+		return AdaptiveCycleStatePoint{}, false
+	}
+	topTimeScore, _ := diagnosticFloat64(diagnostics, "top_time_score")
+	bottomTimeScore, _ := diagnosticFloat64(diagnostics, "bottom_time_score")
+	topConfirmationScore, _ := diagnosticFloat64(diagnostics, "top_confirmation_score")
+	bottomConfirmationScore, _ := diagnosticFloat64(diagnostics, "bottom_confirmation_score")
+	positionCap, _ := diagnosticFloat64(diagnostics, "position_cap")
+	targetPosition, ok := diagnosticFloat64(diagnostics, "target_position")
+	if !ok {
+		targetPosition, _ = diagnosticFloat64(diagnostics, "target_weight")
+	}
+	action, _ := diagnosticString(diagnostics, "action")
+	return AdaptiveCycleStatePoint{
+		Date:                    time.UnixMilli(timestampMS).UTC().Format("2006-01-02"),
+		TimestampMS:             timestampMS,
+		TopState:                topState,
+		BottomState:             bottomState,
+		TopTimeScore:            topTimeScore,
+		BottomTimeScore:         bottomTimeScore,
+		TopConfirmationScore:    topConfirmationScore,
+		BottomConfirmationScore: bottomConfirmationScore,
+		CandidateTop:            diagnosticBool(diagnostics, "candidate_top"),
+		ConfirmedTop:            diagnosticBool(diagnostics, "confirmed_top"),
+		NewATHReset:             diagnosticBool(diagnostics, "new_ath_reset"),
+		ReclaimTriggered:        diagnosticBool(diagnostics, "reclaim_triggered"),
+		PositionCap:             positionCap,
+		TargetPosition:          targetPosition,
+		Action:                  action,
+	}, true
+}
+
+func diagnosticString(values map[string]any, key string) (string, bool) {
+	if len(values) == 0 {
+		return "", false
+	}
+	value, ok := values[key].(string)
+	return value, ok
+}
+
+func diagnosticBool(values map[string]any, key string) bool {
+	if len(values) == 0 {
+		return false
+	}
+	switch v := values[key].(type) {
+	case bool:
+		return v
+	case int:
+		return v != 0
+	case int64:
+		return v != 0
+	case float64:
+		return v != 0
+	default:
+		return false
+	}
 }
 
 func attachMonthlyMetrics(metrics *Metrics, points []equityPoint, beginningEquity float64, flows []cashFlow) {
@@ -988,6 +1369,26 @@ func applyOrders(usdt float64, lots []quant.SpotLot, orders []quant.TradeIntent,
 	}
 
 	return currentUSDT, currentLots
+}
+
+func orderNotional(orders []quant.TradeIntent, price float64) float64 {
+	if price <= 0 {
+		return 0
+	}
+	total := 0.0
+	for _, order := range orders {
+		switch order.Action {
+		case "BUY":
+			if order.AmountUSDT > 0 {
+				total += order.AmountUSDT
+			}
+		case "SELL":
+			if order.QtyAsset > 0 {
+				total += order.QtyAsset * price
+			}
+		}
+	}
+	return total
 }
 
 func reduceFloatingLots(lots []quant.SpotLot, qty float64) ([]quant.SpotLot, float64) {

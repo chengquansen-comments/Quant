@@ -3,7 +3,6 @@ package ga
 import (
 	"context"
 	"fmt"
-	"math"
 	"time"
 
 	"quantsaas/internal/adapters/backtest"
@@ -13,6 +12,11 @@ import (
 type windowBacktestFunc func(context.Context, quant.CrucibleWindow, *backtest.Scratch) (backtest.Metrics, error)
 
 func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, plan EvaluablePlan, run windowBacktestFunc) (FitnessResult, error) {
+	return evaluatePlanWindowsWithProfile(ctx, strategyID, fingerprint, plan, defaultWindowScoringProfile(), run)
+}
+
+func evaluatePlanWindowsWithProfile(ctx context.Context, strategyID, fingerprint string, plan EvaluablePlan, profile windowScoringProfile, run windowBacktestFunc) (FitnessResult, error) {
+	profile = normalizeWindowScoringProfile(profile)
 	results := make([]quant.CrucibleResult, 0, len(plan.Windows))
 	scoreTotal := 0.0
 	maxDrawdown := 0.0
@@ -23,7 +27,7 @@ func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, pl
 			return FitnessResult{}, fmt.Errorf("missing DCA baseline for window %s", window.Label)
 		}
 		baseline := plan.DCABaselines[i]
-		cacheKey := windowCacheKey(strategyID, fingerprint, window.Label, plan.SpawnFingerprint)
+		cacheKey := windowCacheKey(strategyID, fingerprint, window.Label, plan.SpawnFingerprint, profile.Name)
 		fitness, err := plan.WindowCache.getOrEvaluate(ctx, cacheKey, func() (windowFitness, error) {
 			start := time.Now()
 			metrics, err := run(ctx, window, scratch)
@@ -34,21 +38,7 @@ func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, pl
 				return windowFitness{}, err
 			}
 
-			alpha := metrics.ROI - baseline.ROI
-			excessDrawdown := metrics.MaxDrawdown - baseline.MaxDrawdown
-			drawdownPenalty := 1.5 * math.Max(0, excessDrawdown)
-			score := alpha - drawdownPenalty
-			result := quant.CrucibleResult{
-				Window:          window.Label,
-				Score:           score,
-				ROI:             metrics.ROI,
-				MaxDD:           metrics.MaxDrawdown,
-				Alpha:           alpha,
-				DCAROI:          baseline.ROI,
-				DCAMaxDD:        baseline.MaxDrawdown,
-				ExcessDrawdown:  excessDrawdown,
-				DrawdownPenalty: drawdownPenalty,
-			}
+			result := scoreWindowResult(window.Label, metrics, baseline, profile)
 			fatal := metrics.MaxDrawdown >= fatalMaxDrawdown
 			if fatal {
 				result.Score = FatalScore
@@ -79,7 +69,7 @@ func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, pl
 			}), nil
 		}
 
-		scoreTotal += window.Weight * fitness.result.Score
+		scoreTotal += windowWeight(window, profile) * fitness.result.Score
 	}
 
 	return finalizeFitness(FitnessResult{
@@ -89,6 +79,6 @@ func evaluatePlanWindows(ctx context.Context, strategyID, fingerprint string, pl
 	}), nil
 }
 
-func windowCacheKey(strategyID, fingerprint, windowLabel, spawnFingerprint string) string {
-	return strategyID + "\x00" + fingerprint + "\x00" + windowLabel + "\x00" + spawnFingerprint
+func windowCacheKey(strategyID, fingerprint, windowLabel, spawnFingerprint, scoringProfile string) string {
+	return strategyID + "\x00" + fingerprint + "\x00" + windowLabel + "\x00" + spawnFingerprint + "\x00" + scoringProfile
 }

@@ -37,16 +37,17 @@ func main() {
 		interval    = flag.String("interval", "1d", "local kline interval label")
 		years       = flag.Int("years", defaultImportYears, "number of years to import")
 		limit       = flag.Int("limit", 200, "Bitget page size, max 200")
+		storeVolume = flag.Bool("store-volume", false, "store candle volume instead of forcing OHLC-only rows")
 	)
 	flag.Parse()
 
-	if err := run(context.Background(), *configPath, *symbol, *granularity, *interval, *years, *limit); err != nil {
+	if err := run(context.Background(), *configPath, *symbol, *granularity, *interval, *years, *limit, *storeVolume); err != nil {
 		fmt.Fprintf(os.Stderr, "import bitget klines: %v\n", err)
 		os.Exit(1)
 	}
 }
 
-func run(ctx context.Context, configPath, symbol, granularity, interval string, years, limit int) error {
+func run(ctx context.Context, configPath, symbol, granularity, interval string, years, limit int, storeVolume bool) error {
 	if years <= 0 {
 		return fmt.Errorf("years must be greater than 0")
 	}
@@ -97,7 +98,7 @@ func run(ctx context.Context, configPath, symbol, granularity, interval string, 
 
 		earliest := int64(0)
 		for _, candle := range candles {
-			row, err := parseCandle(symbol, interval, duration, candle)
+			row, err := parseCandle(symbol, interval, duration, candle, storeVolume)
 			if err != nil {
 				return err
 			}
@@ -196,8 +197,8 @@ func fetchBitgetCandles(ctx context.Context, symbol, granularity string, endTime
 	return envelope.Data, nil
 }
 
-func parseCandle(symbol, interval string, duration time.Duration, candle []string) (store.KLine, error) {
-	if len(candle) < 6 {
+func parseCandle(symbol, interval string, duration time.Duration, candle []string, storeVolume bool) (store.KLine, error) {
+	if len(candle) < 5 {
 		return store.KLine{}, fmt.Errorf("unexpected candle shape: %v", candle)
 	}
 
@@ -221,9 +222,15 @@ func parseCandle(symbol, interval string, duration time.Duration, candle []strin
 	if err != nil {
 		return store.KLine{}, err
 	}
-	volume, err := parseFloat(candle[5], "volume")
-	if err != nil {
-		return store.KLine{}, err
+	var volume float64
+	if storeVolume {
+		if len(candle) < 6 {
+			return store.KLine{}, fmt.Errorf("volume is unavailable in candle shape: %v", candle)
+		}
+		volume, err = parseFloat(candle[5], "volume")
+		if err != nil {
+			return store.KLine{}, err
+		}
 	}
 
 	return store.KLine{
@@ -249,6 +256,10 @@ func parseFloat(raw, name string) (float64, error) {
 
 func candleDuration(granularity string) (time.Duration, error) {
 	switch granularity {
+	case "1h":
+		return time.Hour, nil
+	case "4h":
+		return 4 * time.Hour, nil
 	case "1day", "1Dutc":
 		return 24 * time.Hour, nil
 	default:

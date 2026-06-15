@@ -9,6 +9,13 @@ import (
 func Step(input quant.StrategyInput, params Params) quant.StrategyOutput {
 	config := ClampConfig(params.Config)
 	runtimeState := DecodeRuntimeState(input.RuntimeState)
+	if config.Mode == ModeAdaptive {
+		return stepAdaptive(input, params, config, runtimeState)
+	}
+	return stepLegacy(input, params, config, runtimeState)
+}
+
+func stepLegacy(input quant.StrategyInput, params Params, config Config, runtimeState RuntimeState) quant.StrategyOutput {
 	if len(input.Closes) < requiredBars(config) || len(input.Timestamps) == 0 || len(input.Closes) != len(input.Timestamps) {
 		return quant.StrategyOutput{RuntimeStateNext: runtimeState.ToMap()}
 	}

@@ -43,12 +43,13 @@ export function TemplatesPage() {
       ) : null}
       <Card className="overflow-hidden p-0">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[980px] text-left text-sm">
+          <table className="w-full min-w-[1060px] text-left text-sm">
             <thead className="border-b border-white/8 bg-white/[0.02] text-xs uppercase tracking-[0.16em] text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">策略模板</th>
                 <th className="px-4 py-3 font-medium">市场</th>
                 <th className="px-4 py-3 font-medium">交易对</th>
+                <th className="px-4 py-3 font-medium">数据</th>
                 <th className="px-4 py-3 font-medium">版本</th>
                 <th className="px-4 py-3 font-medium">实例</th>
                 <th className="px-4 py-3 font-medium">能力</th>
@@ -61,6 +62,7 @@ export function TemplatesPage() {
                 const title = catalog?.title ?? template.name
                 const description = template.manifest?.description ?? catalog?.description ?? '面向数字资产管理的可审计策略模板。'
                 const pairLabel = (catalog?.pairs ?? ['BTCUSDT']).join(', ')
+                const dataIntervals = catalog?.dataIntervals ?? []
                 return (
                   <tr key={template.id} className="align-middle text-slate-300 hover:bg-white/[0.025]">
                     <td className="px-4 py-3">
@@ -75,6 +77,7 @@ export function TemplatesPage() {
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap text-slate-400">{catalog?.exchange ?? 'Spot'}</td>
                     <td className="px-4 py-3 whitespace-nowrap font-mono text-slate-300">{pairLabel}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">{formatDataIntervals(dataIntervals)}</td>
                     <td className="px-4 py-3 whitespace-nowrap font-mono text-slate-400">v{template.version}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-slate-400">{formatInstanceCount(template.instance_count, template.trashed_instance_count)}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
@@ -128,4 +131,19 @@ function formatInstanceCount(active?: number, trashed?: number) {
     return String(activeCount)
   }
   return `${activeCount} / 回收站 ${trashedCount}`
+}
+
+function formatDataIntervals(intervals: string[]) {
+  if (!intervals.length) {
+    return <span className="text-xs text-slate-600">—</span>
+  }
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {intervals.map((interval) => (
+        <span key={interval} className="inline-flex h-6 items-center rounded border border-white/8 px-2 font-mono text-xs text-slate-300">
+          {interval}
+        </span>
+      ))}
+    </div>
+  )
 }

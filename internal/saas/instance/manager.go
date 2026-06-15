@@ -647,7 +647,7 @@ func (m *Manager) loadChampionParams(ctx context.Context, strategyID string) (an
 			"activated_at": gene.ActivatedAt,
 		})
 		if marshalErr == nil {
-			_ = m.redis.Set(context.Background(), cacheKey, payload, championCacheTTL)
+			_ = m.redis.Set(context.Background(), cacheKey, string(payload), championCacheTTL)
 		}
 	}
 

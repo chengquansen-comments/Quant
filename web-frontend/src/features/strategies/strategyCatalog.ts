@@ -7,6 +7,7 @@ export type StrategyCatalogItem = {
   color: string
   exchange: string
   pairs: string[]
+  dataIntervals: string[]
   supportsEvolution: boolean
   configKey?: string
 }
@@ -20,6 +21,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#2dd4bf',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'cyclesig-btc-spot': {
@@ -30,6 +32,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#a3e635',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'cyclesig-donchian-btc-spot': {
@@ -40,6 +43,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#f43f5e',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'cyclebreak-btc-spot': {
@@ -50,6 +54,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#eab308',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'cycleguard-btc-spot': {
@@ -60,6 +65,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#f59e0b',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'cyclepivot-btc-spot': {
@@ -70,6 +76,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#facc15',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'pricecycleml-btc-spot': {
@@ -80,8 +87,20 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#06b6d4',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
-    supportsEvolution: false,
+    dataIntervals: ['1d'],
+    supportsEvolution: true,
     configKey: 'pricecycleml_btc_spot_config',
+  },
+  'shorttcn-btc-spot': {
+    strategyID: 'shorttcn-btc-spot',
+    title: 'ShortTCN Research',
+    description:
+      'Research-only BTC OHLC short-horizon surrogate lab for 4h primary and 1h shadow analysis.',
+    color: '#22c55e',
+    exchange: 'Bitget Spot Research',
+    pairs: ['BTCUSDT'],
+    dataIntervals: ['4h', '1h'],
+    supportsEvolution: false,
   },
   'trendvol-btc-spot': {
     strategyID: 'trendvol-btc-spot',
@@ -91,6 +110,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#38bdf8',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'cppi-tipp-btc-spot': {
@@ -101,6 +121,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#22c55e',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'donchian-vol-btc-spot': {
@@ -111,6 +132,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#0ea5e9',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'ema-regime-btc-spot': {
@@ -121,6 +143,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#6366f1',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'inventory-rebalance-btc-spot': {
@@ -131,6 +154,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#14b8a6',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'dynamic-dca-va-btc-spot': {
@@ -141,6 +165,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#84cc16',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'drawdown-accum-btc-spot': {
@@ -151,6 +176,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#f97316',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'kelly-lite-btc-spot': {
@@ -161,6 +187,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#ec4899',
     exchange: 'Bitget Spot',
     pairs: ['BTCUSDT'],
+    dataIntervals: ['1d'],
     supportsEvolution: true,
   },
   'hkipo-subscription': {
@@ -171,6 +198,7 @@ export const strategyCatalog: Record<string, StrategyCatalogItem> = {
     color: '#f59e0b',
     exchange: 'HKEX IPO',
     pairs: ['HKD IPO'],
+    dataIntervals: [],
     supportsEvolution: false,
   },
 }
@@ -195,6 +223,7 @@ export function getTemplateCatalog(template?: Template | null): StrategyCatalogI
     color: manifest?.color ?? fallback?.color ?? '#2dd4bf',
     exchange: manifest?.exchange ?? fallback?.exchange ?? (template.is_spot ? 'Spot' : 'Model'),
     pairs: manifest?.pairs?.length ? manifest.pairs : fallback?.pairs ?? (template.is_spot ? ['BTCUSDT'] : []),
+    dataIntervals: manifest?.data_intervals?.length ? manifest.data_intervals : fallback?.dataIntervals ?? (template.is_spot ? ['1d'] : []),
     supportsEvolution: Boolean(manifest?.supports_evolution ?? fallback?.supportsEvolution),
     configKey: manifest?.config_key ?? fallback?.configKey,
   }

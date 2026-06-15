@@ -16,16 +16,21 @@ type CrucibleWindow struct {
 }
 
 type CrucibleResult struct {
-	Window          string  `json:"window"`
-	Score           float64 `json:"score"`
-	ROI             float64 `json:"roi"`
-	MaxDD           float64 `json:"max_dd"`
-	Alpha           float64 `json:"alpha"`
-	DCAROI          float64 `json:"dca_roi,omitempty"`
-	DCAMaxDD        float64 `json:"dca_max_dd,omitempty"`
-	ExcessDrawdown  float64 `json:"excess_drawdown,omitempty"`
-	DrawdownPenalty float64 `json:"drawdown_penalty,omitempty"`
-	Fatal           bool    `json:"fatal,omitempty"`
+	Window                  string  `json:"window"`
+	Score                   float64 `json:"score"`
+	ROI                     float64 `json:"roi"`
+	MaxDD                   float64 `json:"max_dd"`
+	Alpha                   float64 `json:"alpha"`
+	DCAROI                  float64 `json:"dca_roi,omitempty"`
+	DCAMaxDD                float64 `json:"dca_max_dd,omitempty"`
+	ExcessDrawdown          float64 `json:"excess_drawdown,omitempty"`
+	DrawdownPenalty         float64 `json:"drawdown_penalty,omitempty"`
+	LogAlpha                float64 `json:"log_alpha,omitempty"`
+	AbsoluteDrawdownPenalty float64 `json:"absolute_drawdown_penalty,omitempty"`
+	RecentLossPenalty       float64 `json:"recent_loss_penalty,omitempty"`
+	ScoreScale              float64 `json:"score_scale,omitempty"`
+	ScoringProfile          string  `json:"scoring_profile,omitempty"`
+	Fatal                   bool    `json:"fatal,omitempty"`
 }
 
 func BuildCrucibleWindows(bars []Bar, warmupDays int) ([]CrucibleWindow, error) {

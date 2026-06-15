@@ -59,16 +59,22 @@ type ProgressUpdate struct {
 }
 
 type EpochConfig struct {
-	PopSize              int
-	MaxGenerations       int
-	OptimizationMode     string
-	ScreeningPopSize     int
-	ScreeningGenerations int
-	ScreeningTopN        int
-	LotStepSize          float64
-	LotMinQty            float64
-	OnProgress           func(ProgressUpdate)
-	SpawnPointOverride   *quant.SpawnPoint
+	PopSize                int
+	MaxGenerations         int
+	OptimizationMode       string
+	ScreeningPopSize       int
+	ScreeningGenerations   int
+	ScreeningTopN          int
+	WalkForwardEnabled     bool
+	WalkForwardFolds       int
+	WalkForwardTrainDays   int
+	WalkForwardForwardDays int
+	WalkForwardPopSize     int
+	WalkForwardGenerations int
+	LotStepSize            float64
+	LotMinQty              float64
+	OnProgress             func(ProgressUpdate)
+	SpawnPointOverride     *quant.SpawnPoint
 }
 
 type EpochResult struct {
@@ -180,9 +186,18 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 	fitnessCache := newFitnessCache(stats)
 	var bestGene Gene
 	var bestFitness FitnessResult
+	var candidateGenes []Gene
+	var candidateFitnesses []FitnessResult
 
 	if cfg.OptimizationMode == OptimizationModeQuick {
-		bestGene, bestFitness, err = e.runScreenedSearch(ctx, cfg, plan, fitnessCache, stats, rng)
+		searchResult, searchErr := e.runScreenedSearch(ctx, cfg, plan, fitnessCache, stats, rng)
+		if searchErr != nil {
+			return EpochResult{}, searchErr
+		}
+		bestGene = searchResult.bestGene
+		bestFitness = searchResult.bestFitness
+		candidateGenes = searchResult.population
+		candidateFitnesses = searchResult.fitnesses
 	} else {
 		population, initErr := e.initializePopulation(ctx, cfg.PopSize, rng)
 		if initErr != nil {
@@ -195,12 +210,23 @@ func (e *EvolutionEngine) RunEpoch(ctx context.Context, cfg EpochConfig) (EpochR
 		}
 		bestGene = searchResult.bestGene
 		bestFitness = searchResult.bestFitness
+		candidateLimit := walkForwardCandidateLimit(cfg, len(searchResult.population))
+		candidateGenes = topPopulationGenes(searchResult.population, candidateLimit)
+		candidateFitnesses = topPopulationFitnesses(searchResult.fitnesses, candidateLimit)
 	}
 	if err != nil {
 		return EpochResult{}, err
 	}
 
 	bestFitness = finalizeFitness(bestFitness)
+	if cfg.WalkForwardEnabled {
+		selectedGene, selectedFitness, auditErr := e.selectWalkForwardCandidate(ctx, cfg, plan, candidateGenes, candidateFitnesses)
+		if auditErr != nil {
+			return EpochResult{}, auditErr
+		}
+		bestGene = selectedGene
+		bestFitness = selectedFitness
+	}
 	record, err := e.persistChallenger(ctx, bestGene, bestFitness, plan.Spawn)
 	if err != nil {
 		return EpochResult{}, err
@@ -220,35 +246,35 @@ type searchResult struct {
 	bestFitness FitnessResult
 }
 
-func (e *EvolutionEngine) runScreenedSearch(ctx context.Context, cfg EpochConfig, plan EvaluablePlan, cache *fitnessCache, stats *EpochStats, rng *rand.Rand) (Gene, FitnessResult, error) {
+func (e *EvolutionEngine) runScreenedSearch(ctx context.Context, cfg EpochConfig, plan EvaluablePlan, cache *fitnessCache, stats *EpochStats, rng *rand.Rand) (searchResult, error) {
 	screenPlan, err := planForWindowLabels(plan, "6m", "2y")
 	if err != nil {
-		return nil, FitnessResult{}, err
+		return searchResult{}, err
 	}
 
 	population, err := e.initializePopulation(ctx, cfg.ScreeningPopSize, rng)
 	if err != nil {
-		return nil, FitnessResult{}, err
+		return searchResult{}, err
 	}
 	population = e.dedupeAndFillPopulation(population, cfg.ScreeningPopSize, rng, stats)
 
 	screenCfg := cfg
 	screenCfg.PopSize = cfg.ScreeningPopSize
 	screenCfg.MaxGenerations = cfg.ScreeningGenerations
-	searchResult, err := e.runSearch(ctx, screenCfg, screenPlan, population, cache, stats, rng, "screening")
+	screenSearchResult, err := e.runSearch(ctx, screenCfg, screenPlan, population, cache, stats, rng, "screening")
 	if err != nil {
-		return nil, FitnessResult{}, err
+		return searchResult{}, err
 	}
 
-	topGenes := topPopulationGenes(searchResult.population, cfg.ScreeningTopN)
+	topGenes := topPopulationGenes(screenSearchResult.population, cfg.ScreeningTopN)
 	stats.setFullReviewCount(len(topGenes))
 	fullFitnesses, err := e.evaluatePopulationWithCache(ctx, topGenes, plan, cache)
 	if err != nil {
-		return nil, FitnessResult{}, err
+		return searchResult{}, err
 	}
 	topGenes, fullFitnesses = sortPopulation(topGenes, fullFitnesses)
 	if len(topGenes) == 0 {
-		return nil, FitnessResult{}, errors.New("screening produced no full review candidates")
+		return searchResult{}, errors.New("screening produced no full review candidates")
 	}
 	if cfg.OnProgress != nil {
 		cfg.OnProgress(ProgressUpdate{
@@ -260,7 +286,12 @@ func (e *EvolutionEngine) runScreenedSearch(ctx context.Context, cfg EpochConfig
 			Diagnostics:         stats.Snapshot(),
 		})
 	}
-	return topGenes[0], fullFitnesses[0], nil
+	return searchResult{
+		population:  topGenes,
+		fitnesses:   fullFitnesses,
+		bestGene:    topGenes[0],
+		bestFitness: fullFitnesses[0],
+	}, nil
 }
 
 func (e *EvolutionEngine) runSearch(ctx context.Context, cfg EpochConfig, plan EvaluablePlan, population []Gene, cache *fitnessCache, stats *EpochStats, rng *rand.Rand, stage string) (searchResult, error) {
@@ -550,21 +581,52 @@ func (e *EvolutionEngine) buildPlan(ctx context.Context, cfg EpochConfig) (Evalu
 		})
 	}
 
-	windows, err := quant.BuildCrucibleWindows(bars, defaultWarmupDays)
-	if err != nil {
-		return EvaluablePlan{}, fmt.Errorf("build crucible windows: %w", err)
-	}
-
 	spawn := sigbalance.DefaultSpawnPoint
 	if cfg.SpawnPointOverride != nil {
 		spawn = *cfg.SpawnPointOverride
 	}
 
+	return e.buildPlanFromBars(bars, cfg, spawn, "")
+}
+
+func (e *EvolutionEngine) buildPlanFromBars(bars []quant.Bar, cfg EpochConfig, spawn quant.SpawnPoint, fingerprintSuffix string) (EvaluablePlan, error) {
+	windows, err := quant.BuildCrucibleWindows(bars, defaultWarmupDays)
+	if err != nil {
+		return EvaluablePlan{}, fmt.Errorf("build crucible windows: %w", err)
+	}
+
+	baselines, err := buildDCABaselines(windows, spawn)
+	if err != nil {
+		return EvaluablePlan{}, err
+	}
+
+	spawnFingerprint := fingerprintSpawn(spawn, cfg.LotStepSize, cfg.LotMinQty)
+	if fingerprintSuffix != "" {
+		spawnFingerprint += "\x00" + fingerprintSuffix
+	}
+
+	return EvaluablePlan{
+		Pair:             defaultEvolutionSymbol,
+		TemplateName:     e.evolvable.StrategyID(),
+		Spawn:            spawn,
+		LotStep:          cfg.LotStepSize,
+		LotMin:           cfg.LotMinQty,
+		Windows:          windows,
+		DCABaselines:     baselines,
+		SpawnFingerprint: spawnFingerprint,
+		Bars:             clonePlanBars(bars),
+		AggregateCache: map[string]any{
+			"total_bars": len(bars),
+		},
+	}, nil
+}
+
+func buildDCABaselines(windows []quant.CrucibleWindow, spawn quant.SpawnPoint) ([]DCABaseline, error) {
 	baselines := make([]DCABaseline, 0, len(windows))
 	for _, window := range windows {
 		evalBars := sliceEvalBars(window)
 		if len(evalBars) == 0 {
-			return EvaluablePlan{}, fmt.Errorf("window %s has no evaluation bars", window.Label)
+			return nil, fmt.Errorf("window %s has no evaluation bars", window.Label)
 		}
 		ghost := quant.SimulateGhostDCA(evalBars, quant.GhostDCAConfig{
 			InitialCapitalUSDT: spawn.Policy.InitialCapitalUSDT,
@@ -577,20 +639,7 @@ func (e *EvolutionEngine) buildPlan(ctx context.Context, cfg EpochConfig) (Evalu
 			ROI:           ghost.ROI,
 		})
 	}
-
-	return EvaluablePlan{
-		Pair:             defaultEvolutionSymbol,
-		TemplateName:     e.evolvable.StrategyID(),
-		Spawn:            spawn,
-		LotStep:          cfg.LotStepSize,
-		LotMin:           cfg.LotMinQty,
-		Windows:          windows,
-		DCABaselines:     baselines,
-		SpawnFingerprint: fingerprintSpawn(spawn, cfg.LotStepSize, cfg.LotMinQty),
-		AggregateCache: map[string]any{
-			"total_bars": len(bars),
-		},
-	}, nil
+	return baselines, nil
 }
 
 func (e *EvolutionEngine) initializePopulation(ctx context.Context, popSize int, rng *rand.Rand) ([]Gene, error) {
@@ -695,6 +744,44 @@ func (e *EvolutionEngine) normalizeConfig(cfg EpochConfig) EpochConfig {
 	if cfg.ScreeningTopN > cfg.ScreeningPopSize {
 		cfg.ScreeningTopN = cfg.ScreeningPopSize
 	}
+	if cfg.WalkForwardEnabled {
+		if cfg.WalkForwardFolds <= 0 {
+			cfg.WalkForwardFolds = 3
+		}
+		if cfg.WalkForwardFolds > 8 {
+			cfg.WalkForwardFolds = 8
+		}
+		if cfg.WalkForwardTrainDays <= 0 {
+			cfg.WalkForwardTrainDays = 1825
+		}
+		if cfg.WalkForwardTrainDays < 183 {
+			cfg.WalkForwardTrainDays = 183
+		}
+		if cfg.WalkForwardForwardDays <= 0 {
+			cfg.WalkForwardForwardDays = 183
+		}
+		if cfg.WalkForwardForwardDays < 30 {
+			cfg.WalkForwardForwardDays = 30
+		}
+		if cfg.WalkForwardPopSize <= 0 {
+			cfg.WalkForwardPopSize = minInt(cfg.PopSize, 80)
+		}
+		if cfg.WalkForwardPopSize < 10 {
+			cfg.WalkForwardPopSize = 10
+		}
+		if cfg.PopSize >= 10 && cfg.WalkForwardPopSize > cfg.PopSize {
+			cfg.WalkForwardPopSize = cfg.PopSize
+		}
+		if cfg.WalkForwardGenerations <= 0 {
+			cfg.WalkForwardGenerations = minInt(cfg.MaxGenerations, 5)
+		}
+		if cfg.WalkForwardGenerations < 1 {
+			cfg.WalkForwardGenerations = 1
+		}
+		if cfg.WalkForwardGenerations > cfg.MaxGenerations {
+			cfg.WalkForwardGenerations = cfg.MaxGenerations
+		}
+	}
 	if cfg.LotStepSize <= 0 {
 		cfg.LotStepSize = defaultLotStep
 	}
@@ -729,6 +816,29 @@ func topPopulationGenes(population []Gene, limit int) []Gene {
 	out := make([]Gene, limit)
 	copy(out, population[:limit])
 	return out
+}
+
+func topPopulationFitnesses(fitnesses []FitnessResult, limit int) []FitnessResult {
+	if limit <= 0 || limit > len(fitnesses) {
+		limit = len(fitnesses)
+	}
+	out := make([]FitnessResult, limit)
+	copy(out, fitnesses[:limit])
+	return out
+}
+
+func walkForwardCandidateLimit(cfg EpochConfig, populationSize int) int {
+	if populationSize <= 0 {
+		return 0
+	}
+	limit := cfg.ScreeningTopN
+	if limit <= 0 {
+		limit = 20
+	}
+	if cfg.WalkForwardPopSize > 0 {
+		limit = minInt(limit, cfg.WalkForwardPopSize)
+	}
+	return minInt(limit, populationSize)
 }
 
 func planForWindowLabels(plan EvaluablePlan, labels ...string) (EvaluablePlan, error) {
@@ -795,6 +905,12 @@ func sliceEvalBars(window quant.CrucibleWindow) []quant.Bar {
 
 	out := make([]quant.Bar, len(window.Bars[startIdx:]))
 	copy(out, window.Bars[startIdx:])
+	return out
+}
+
+func clonePlanBars(bars []quant.Bar) []quant.Bar {
+	out := make([]quant.Bar, len(bars))
+	copy(out, bars)
 	return out
 }
 

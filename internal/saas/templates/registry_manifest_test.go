@@ -19,6 +19,9 @@ func TestBuiltinTemplatesExposeLaunchMetadata(t *testing.T) {
 		if manifest.Title == "" || manifest.Color == "" || manifest.Exchange == "" || len(manifest.Pairs) == 0 {
 			t.Fatalf("builtin manifest %s must include frontend metadata", manifest.StrategyID)
 		}
+		if manifest.IsSpot && len(manifest.DataIntervals) == 0 {
+			t.Fatalf("spot builtin manifest %s must include data_intervals", manifest.StrategyID)
+		}
 		if manifest.SupportsEvolution && manifest.StrategyConfigKey == "" {
 			t.Fatalf("evolvable manifest %s must include config_key", manifest.StrategyID)
 		}

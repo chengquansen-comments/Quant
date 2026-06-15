@@ -57,7 +57,14 @@ func logReturns(closes []float64) []float64 {
 }
 
 func realizedVol(closes []float64, period int) float64 {
-	return quant.StdDev(logReturns(closes), period)
+	if len(closes) < 2 || period <= 0 {
+		return 0
+	}
+	start := len(closes) - period - 1
+	if start < 0 {
+		start = 0
+	}
+	return quant.StdDev(logReturns(closes[start:]), period)
 }
 
 func sma(closes []float64, period int) float64 {
@@ -198,6 +205,25 @@ func returnSeries(closes []float64, period int) []float64 {
 	}
 	out := make([]float64, 0, len(closes)-period)
 	for i := period; i < len(closes); i++ {
+		if closes[i-period] <= 0 || closes[i] <= 0 {
+			out = append(out, 0)
+			continue
+		}
+		out = append(out, closes[i]/closes[i-period]-1)
+	}
+	return out
+}
+
+func returnWindow(closes []float64, period int, window int) []float64 {
+	if period <= 0 || len(closes) <= period {
+		return nil
+	}
+	start := period
+	if window > 0 && len(closes)-window > start {
+		start = len(closes) - window
+	}
+	out := make([]float64, 0, len(closes)-start)
+	for i := start; i < len(closes); i++ {
 		if closes[i-period] <= 0 || closes[i] <= 0 {
 			out = append(out, 0)
 			continue

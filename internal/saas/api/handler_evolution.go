@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -14,8 +15,10 @@ import (
 	saasconfig "quantsaas/internal/saas/config"
 	"quantsaas/internal/saas/epoch"
 	"quantsaas/internal/saas/ga"
+	"quantsaas/internal/saas/pricecyclemllab"
 	"quantsaas/internal/saas/store"
 	"quantsaas/internal/saas/strategyregistry"
+	"quantsaas/internal/strategies/pricecycleml"
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
@@ -215,15 +218,21 @@ func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 			return errors.New("task has no challenger result to promote")
 		}
 
-		var challenger store.GeneRecord
-		if err := tx.Where("id = ? AND strategy_id = ?", *task.ResultGeneID, task.StrategyID).First(&challenger).Error; err != nil {
+		var targetGene store.GeneRecord
+		if err := tx.Where("id = ? AND strategy_id = ?", *task.ResultGeneID, task.StrategyID).First(&targetGene).Error; err != nil {
 			return err
 		}
-		if challenger.Role != store.GeneRoleChallenger {
-			return errors.New("target gene is not a challenger")
+		if targetGene.Role == store.GeneRoleChampion {
+			return errors.New("target gene is already champion")
 		}
-		if report := decodeOverfitReport(challenger.OverfitReport); report != nil && !report.CanPromote {
-			return fmt.Errorf("overfit guard rejected this challenger: %s", report.Summary)
+		if targetGene.Role != store.GeneRoleChallenger && targetGene.Role != store.GeneRoleRetired {
+			return errors.New("target gene is not promotable")
+		}
+		if report := decodeOverfitReport(targetGene.OverfitReport); report != nil && !report.CanPromote {
+			return fmt.Errorf("overfit guard rejected this gene: %s", report.Summary)
+		}
+		if err := validatePriceCycleMLModelReplayPromoteGate(task.StrategyID); err != nil {
+			return err
 		}
 
 		now := time.Now().UTC()
@@ -237,7 +246,7 @@ func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 		}
 
 		if err := tx.Model(&store.GeneRecord{}).
-			Where("id = ?", challenger.ID).
+			Where("id = ?", targetGene.ID).
 			Updates(map[string]any{
 				"role":         store.GeneRoleChampion,
 				"activated_at": &now,
@@ -261,6 +270,25 @@ func (h *EvolutionHandler) PromoteTask(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{"status": "ok"})
+}
+
+func validatePriceCycleMLModelReplayPromoteGate(strategyID string) error {
+	if strategyID != pricecycleml.StrategyID {
+		return nil
+	}
+	var report pricecyclemllab.ReplayReport
+	path := filepath.Join(defaultPriceCycleMLModelLabOutputDir, "replay_report.json")
+	if err := readJSONFile(path, &report); err != nil {
+		return fmt.Errorf("model replay promote gate unavailable: run PriceCycleML Model Lab first (%s): %w", filepath.ToSlash(path), err)
+	}
+	review := report.PromoteReview
+	if review == nil {
+		review = pricecyclemllab.EvaluateModelReplayPromoteReview(report, pricecyclemllab.DefaultPromoteGateConfig())
+	}
+	if review.PromoteStatus != pricecyclemllab.PromoteStatusPromote {
+		return fmt.Errorf("model replay promote gate rejected this challenger: %s (%s)", review.PromoteStatus, review.Reason)
+	}
+	return nil
 }
 
 func (h *EvolutionHandler) GetChampion(c *gin.Context) {
@@ -311,7 +339,7 @@ func (h *EvolutionHandler) GetChampion(c *gin.Context) {
 	}
 
 	if h.redis != nil {
-		_ = h.redis.Set(context.Background(), cacheKey, payload, championCacheTTL)
+		_ = h.redis.Set(context.Background(), cacheKey, string(payload), championCacheTTL)
 	}
 
 	c.Data(http.StatusOK, "application/json", payload)

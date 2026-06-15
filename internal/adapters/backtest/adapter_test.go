@@ -171,6 +171,56 @@ func TestRunTrendvolBacktestPopulatesMetrics(t *testing.T) {
 	}
 }
 
+func TestRunSpotBacktestExecutionLagExecutesNextBar(t *testing.T) {
+	bars := syntheticBars(12)
+	evalStartMS := bars[3].OpenTime
+	spawn := quant.SpawnPoint{
+		Policy: quant.CapitalPolicy{InitialCapitalUSDT: 1000},
+		Risk:   quant.RiskBounds{MinOrderUSDT: 1},
+	}
+	step := func(input quant.StrategyInput) quant.StrategyOutput {
+		if input.NowMS != evalStartMS {
+			return quant.StrategyOutput{RuntimeStateNext: input.RuntimeState}
+		}
+		return quant.StrategyOutput{
+			Orders: []quant.TradeIntent{{
+				Engine:     "MICRO",
+				Action:     "BUY",
+				LotType:    quant.SpotLotTypeFloating,
+				AmountUSDT: 100,
+				Reason:     "test_signal",
+			}},
+			RuntimeStateNext: input.RuntimeState,
+			Diagnostics: map[string]any{
+				"action":          "test_signal",
+				"target_position": 0.10,
+			},
+		}
+	}
+
+	metrics, err := runSpotBacktestPrepared(context.Background(), preparedFromBars(bars, evalStartMS), spawn, step, 0.000001, 0.000001, backtestOptions{
+		captureRebalanceEvents: true,
+		executionLagBars:       1,
+	})
+	if err != nil {
+		t.Fatalf("backtest run failed: %v", err)
+	}
+
+	if len(metrics.RebalanceEvents) != 1 {
+		t.Fatalf("expected one delayed rebalance event, got %+v", metrics.RebalanceEvents)
+	}
+	event := metrics.RebalanceEvents[0]
+	if event.TimestampMS != bars[4].OpenTime {
+		t.Fatalf("rebalance timestamp = %d, want next bar %d", event.TimestampMS, bars[4].OpenTime)
+	}
+	if event.Diagnostics["signal_timestamp_ms"] != evalStartMS {
+		t.Fatalf("signal timestamp = %v, want %d", event.Diagnostics["signal_timestamp_ms"], evalStartMS)
+	}
+	if len(metrics.PositionCurve) < 2 || metrics.PositionCurve[0] != 0 || metrics.PositionCurve[1] <= 0 {
+		t.Fatalf("expected first eval bar uninvested and next bar invested, position_curve=%+v", metrics.PositionCurve[:minInt(len(metrics.PositionCurve), 3)])
+	}
+}
+
 func TestRunDonchianBacktestPopulatesMetrics(t *testing.T) {
 	bars := syntheticBars(420)
 	params := donchian.DefaultParams()

@@ -18,6 +18,9 @@ func TestRegistryEntriesAreComplete(t *testing.T) {
 			if entry.DefaultParams == nil || entry.DecodeParams == nil || entry.MutateSpawnPoint == nil || entry.SpawnPoint == nil || entry.RunStep == nil || entry.RunBacktest == nil {
 				t.Fatalf("spot registry entry %s must include live and backtest hooks", manifest.StrategyID)
 			}
+			if len(manifest.DataIntervals) == 0 {
+				t.Fatalf("spot registry entry %s must include data intervals", manifest.StrategyID)
+			}
 		}
 		if manifest.SupportsEvolution {
 			if manifest.StrategyConfigKey == "" {
