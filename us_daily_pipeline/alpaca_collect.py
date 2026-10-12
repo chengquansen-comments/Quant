@@ -5,12 +5,41 @@ from zoneinfo import ZoneInfo
 ROOT=pathlib.Path(__file__).resolve().parent
 OUT=ROOT/"output"
 SYMBOLS=[x.strip().upper() for x in os.getenv("US_SYMBOLS","SPY,QQQ,IWM,SMH,IGV,NVDA,MSFT,AAPL,AMZN,META,GOOGL,AVGO,TSLA,MU,TSM,ESTC,GCT,XOM").split(",") if x.strip()]
+def diagnose(key,secret):
+    """Probe old historical SIP and IEX; never silently substitute IEX."""
+    probes={}
+    for feed in ("sip","iex"):
+        params={"symbols":"AAPL","timeframe":"1Day","start":"2025-09-02","end":"2025-09-10","feed":feed,"limit":"10"}
+        url="https://data.alpaca.markets/v2/stocks/bars?"+urllib.parse.urlencode(params)
+        req=urllib.request.Request(url,headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret})
+        try:
+            with urllib.request.urlopen(req,timeout=20) as resp:
+                data=json.load(resp)
+            probes[feed]={"http":200,"bars":len(data.get("bars",{}).get("AAPL",[]))}
+        except urllib.error.HTTPError as e:
+            raw=e.read(1024).decode("utf-8","replace")
+            try:
+                detail=json.loads(raw)
+                msg=str(detail.get("message",""))[:300]
+            except (ValueError,AttributeError):
+                msg="unparseable response"
+            probes[feed]={"http":e.code,"message":msg}
+        except Exception as e:
+            probes[feed]={"error":type(e).__name__}
+    return probes
+
 def collect():
     key=os.getenv("APCA_API_KEY_ID");secret=os.getenv("APCA_API_SECRET_KEY")
     if not key or not secret:raise RuntimeError("MISSING_ALPACA_CREDENTIALS: set GitHub Actions secrets")
     today=dt.datetime.now(ZoneInfo("America/New_York")).date()
     start=(today-dt.timedelta(days=650)).isoformat()
     end=today.isoformat()
+    probes=diagnose(key,secret)
+    OUT.mkdir(exist_ok=True,parents=True)
+    (OUT/"alpaca_permission_probe.json").write_text(json.dumps(probes,ensure_ascii=False,indent=2))
+    print("ALPACA_PERMISSION_PROBE "+json.dumps(probes,ensure_ascii=False))
+    if probes["sip"].get("http")!=200:
+        raise RuntimeError("HISTORICAL_SIP_PROBE_FAILED; see alpaca_permission_probe.json")
     result={s:[] for s in SYMBOLS};token=None;pages=0
     while True:
         params={"symbols":",".join(SYMBOLS),"timeframe":"1Day","start":start,"end":end,"feed":"sip","adjustment":"split","limit":"10000"}
