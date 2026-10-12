@@ -23,7 +23,7 @@ jobs:
       - name: Generate evidence-based daily report
         run: python bitlanglang/report.py
       - name: Evaluate strict trade signal gate
-        run: python bitlanglang/signal_engine.py
+        run: python bitlanglang/structural_rules.py
       - name: Upload evidence and failure diagnostics
         if: always()
         uses: actions/upload-artifact@v4
