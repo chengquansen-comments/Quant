@@ -201,7 +201,8 @@ def check_overlap(existing,fresh,overlap_start,session):
     return False
 
 def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.request_json,
-                  window_days=65,full_refresh_fn=None):
+                  window_days=65,full_refresh_fn=None,
+                  rebase_limit=25,request_limit=1200):
     if window_days<30 or window_days>180:
         raise ValueError("INCREMENTAL_GATE: overlap window outside [30,180]")
     now_utc=now.astimezone(dt.timezone.utc)
@@ -218,15 +219,23 @@ def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.requ
                                                dt.date.fromisoformat(session),
                                                fetcher=fetcher)
         call_count+=calls
+        if call_count>request_limit:
+            raise RuntimeError("INCREMENTAL_GATE: incremental API request limit reached")
         for symbol in group:
             previous=state[sid]["data"][symbol]
             current=[fetched[symbol][d] for d in sorted(fetched[symbol])]
             needs_full=check_overlap(previous,current,from_date.isoformat(),session)
             if needs_full:
+                if len(full_rebases)>=rebase_limit:
+                    raise RuntimeError("INCREMENTAL_GATE: full-history revision budget exhausted")
                 fn=full_refresh_fn or history.gather_history
                 gathered,trace=fn([symbol],key,secret,now,
                                    lookback=690,group_size=1,fetcher=fetcher)
+                if trace.get("adjustment","split")!="split" or trace.get("feed","sip")!="sip":
+                    raise ValueError("INCREMENTAL_GATE: rebase must use split-adjusted SIP")
                 call_count+=trace["requests"]
+                if call_count>request_limit:
+                    raise RuntimeError("INCREMENTAL_GATE: rebase exceeded API request limit")
                 whole=validated_rows(gathered[symbol])
                 if whole and whole[-1][0]>session:
                     raise ValueError("INCREMENTAL_GATE: rebase contains future day")
@@ -324,9 +333,13 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
             # acceptance may explicitly revalidate the split-adjusted overlap.
             if baselines[sid]==session and not verify_existing:
                 continue
+            used_requests=sum(x["api_calls"] for x in report_rows)
+            used_rebases=sum(len(x["full_history_rebases"]) for x in report_rows)
             shard_change,audit=refresh_shard(
                 state,sid,session,now,key,secret,fetcher=fetcher,
-                window_days=int(env.get("US_INCREMENTAL_LOOKBACK_DAYS","65")))
+                window_days=int(env.get("US_INCREMENTAL_LOOKBACK_DAYS","65")),
+                rebase_limit=rebase_budget-used_rebases,
+                request_limit=api_budget-used_requests)
             changes[str(sid)]=shard_change
             report_rows.append(audit)
             running_calls=sum(x["api_calls"] for x in report_rows)
