@@ -55,6 +55,7 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
     asset_ids={}
     symbols={}
     mixed_digest=set()
+    completed_market_dates=set()
     caps=[]
     complete_shards=[]
     shard_summaries={}
@@ -63,6 +64,7 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
     for sid,(stamp,sha,r,path) in sorted(newest.items()):
         digest=r["asset_universe_sha256"]
         mixed_digest.add(digest)
+        completed_market_dates.add(r.get("collection_trace",{}).get("latest_complete_ny"))
         if r["capped"]:caps.append(sid)
         eligible_shard=r["eligible_in_shard"]
         chosen=len(r["selection"])
@@ -88,7 +90,8 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
             "sha256":sha,"asset_universe_sha256":digest,
             "eligible_shard":eligible_shard,"selected":chosen,
             "data_passed":pass_count,"history_insufficient_or_stale":chosen-pass_count,
-            "uncapped_shard_complete":is_complete}
+            "uncapped_shard_complete":is_complete,
+            "last_completed_market_session":r.get("collection_trace",{}).get("latest_complete_ny")}
     now=now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:raise ValueError("SHARD_COVERAGE_GATE: now needs time zone")
     dates=[item[0] for item in newest.values()]
@@ -98,6 +101,13 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
     aligned=(len(newest)==shard_count and not caps and len(mixed_digest)==1
              and len(total_universe_sizes)==1 and
              total_selected==next(iter(total_universe_sizes),None))
+    valid_sessions=sorted(x for x in completed_market_dates if isinstance(x,str) and x)
+    same_session=bool(valid_sessions and len(valid_sessions)==1 and len(completed_market_dates)==1)
+    session_fresh=False
+    if same_session:
+        last_date=dt.date.fromisoformat(valid_sessions[0])
+        now_utc=now.astimezone(dt.timezone.utc).date()
+        session_fresh=0<=(now_utc-last_date).days<=7
     audited={
         "status":"ALIGNED_CURRENT_COHORT_SHARDS" if aligned else "PARTIAL_OR_MUTATING_CURRENT_COHORT",
         "archives_checked":all_read,"shards_expected":shard_count,
@@ -107,6 +117,11 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
         "capped_shards":caps,
         "distinct_current_universe_snapshots":len(mixed_digest),
         "current_cohort_coverage_complete":bool(aligned),
+        "distinct_last_completed_market_sessions":len(valid_sessions),
+        "last_completed_market_sessions":valid_sessions,
+        "all_shards_same_completed_session":same_session,
+        "current_session_screen_coverage_ready":bool(aligned and same_session and session_fresh),
+        "snapshot_cohort_only_never_survivorship_free":True,
         "historical_pit_or_survivorship_free":False,
         "eligible_total_from_shards":sorted(total_universe_sizes),
         "total_unique_selected_asset_ids":len(asset_ids),
@@ -122,6 +137,7 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
           "Even aligned 64 historical price shards are not a historical member/delisting PIT database.",
           "Historical results remain exploratory/in-sample even when candidate screens cover every current asset.",
           "Different acquisition days can produce different current universe membership; do not silently union them.",
+          "Different last complete market sessions cannot be presented as one current-date entire-universe signal scan.",
           "Missing history or stale bars cannot be zero-filled or included in technical signals.",
         ]
     }
@@ -135,7 +151,9 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
         "- 无限额已完成分片："+str(len(complete_shards))+"/"+str(shard_count),
         "- 当前目录哈希版本："+str(len(mixed_digest)),
         "- 历史满足220日且最近有行情的资产："+str(total_pass),
-        "- 是否一致全覆盖："+str(aligned),
+        "- 是否一致资产队列全覆盖："+str(aligned),
+        "- 是否同一最新完整交易日："+str(same_session),
+        "- 是否可称全队列同日策略扫描："+str(audited["current_session_screen_coverage_ready"]),
         "- 历史成分股无偏：否；自动交易：关闭。","",
         "| 分片 | 已选资产 | 研究历史合格 | 观察UTC | 数据哈希一致性待全量 |",
         "|---|---:|---:|---|---|"]
@@ -146,7 +164,8 @@ def audit(root=ROOT, output=None,now=None,shard_count=64):
     (output/"history_archive_coverage.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     print("US_HISTORY_COVERAGE "+json.dumps({k:audited[k] for k in
         ("status","distinct_shards_present","uncapped_shards","distinct_current_universe_snapshots",
-         "history_220bar_currently_usable","current_cohort_coverage_complete")},ensure_ascii=False),flush=True)
+         "history_220bar_currently_usable","current_cohort_coverage_complete",
+         "current_session_screen_coverage_ready")},ensure_ascii=False),flush=True)
     return audited
 
 if __name__=="__main__":
