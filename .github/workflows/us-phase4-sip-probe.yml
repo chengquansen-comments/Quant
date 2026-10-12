@@ -1,9 +1,6 @@
 name: US Phase4 SIP Split-Adjustment Probe
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/us-phase4-sip-probe.yml'
 permissions:
   contents: read
 concurrency:
