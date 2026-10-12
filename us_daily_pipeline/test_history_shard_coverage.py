@@ -8,11 +8,11 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import history_shard_batch as h
 import history_shard_coverage as c
 
-def emit(root,shard,total,symbols,digest="univ01",capped=False,stamp="2026-10-13T00:00:00+00:00"):
+def emit(root,shard,total,symbols,digest="univ01",capped=False,stamp="2026-10-13T00:00:00+00:00",session="2026-10-12"):
     payload={"observed_at_utc":stamp,"shard_id":shard,"shard_count":total,
         "eligible_all":sum(len(symbols) for _ in range(total)),
         "eligible_in_shard":len(symbols)+(1 if capped else 0),
-        "asset_universe_sha256":digest,
+        "asset_universe_sha256":digest,"collection_trace":{"latest_complete_ny":session},
         "selection":[{"asset_id":x,"symbol":x} for x in symbols],
         "outcomes":{x:{"bars":240,"status":"PASS"} for x in symbols},
         "orders_enabled":False,"capped":capped,
@@ -53,6 +53,25 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(out["distinct_current_universe_snapshots"],2)
             self.assertFalse(out["current_cohort_coverage_complete"])
             self.assertTrue(out["active_universe_changes_since_first_shard"])
+    def test_different_session_dates_never_claim_all_market_current_screen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            emit(root,0,2,["AAA"],session="2026-10-11")
+            emit(root,1,2,["BBB"],session="2026-10-12")
+            result=c.audit(root=root,output=root/"evidence",shard_count=2,
+                           now=dt.datetime(2026,10,13,tzinfo=dt.timezone.utc))
+            self.assertTrue(result["current_cohort_coverage_complete"])
+            self.assertEqual(result["distinct_last_completed_market_sessions"],2)
+            self.assertFalse(result["current_session_screen_coverage_ready"])
+    def test_same_recent_session_is_needed_for_full_daily_ready(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            emit(root,0,2,["AAA"])
+            emit(root,1,2,["BBB"])
+            result=c.audit(root=root,output=root/"evidence",shard_count=2,
+                           now=dt.datetime(2026,10,13,tzinfo=dt.timezone.utc))
+            self.assertTrue(result["current_cohort_coverage_complete"])
+            self.assertTrue(result["current_session_screen_coverage_ready"])
     def test_capped_shard_cannot_complete(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
