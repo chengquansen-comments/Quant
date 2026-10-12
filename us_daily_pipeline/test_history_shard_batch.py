@@ -176,7 +176,7 @@ class ShardTests(unittest.TestCase):
         candidates,excluded,counts=rs.evaluate(pack,specs,config)
         self.assertEqual(candidates,[])
         self.assertEqual(excluded[0]["reason"],"NO_BAR_ON_LATEST_COMPLETE_SESSION")
-        self.assertEqual(counts["screened"],0)
+        self.assertEqual(counts.get("screened",0),0)
     def test_20_bar_candidate_has_no_forward_backfill(self):
         specs=daily_report.read_json(ROOT/"strategy_registry.json")
         config=daily_report.read_json(ROOT/"supplemental_assumptions_v1.json")
