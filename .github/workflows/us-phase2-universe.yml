@@ -22,15 +22,6 @@ on:
         description: 'Latest-session EOD cross-section symbol cap, 0 means all 13k+ assets'
         required: false
         default: '150'
-  push:
-    paths:
-      - 'us_daily_pipeline/broad_universe.py'
-      - 'us_daily_pipeline/asset_snapshot_archive.py'
-      - 'us_daily_pipeline/full_market_daily.py'
-      - 'us_daily_pipeline/test_full_market_daily.py'
-      - 'us_daily_pipeline/test_asset_snapshot_archive.py'
-      - 'us_daily_pipeline/test_broad_universe.py'
-      - '.github/workflows/us-phase2-universe.yml'
   schedule:
     - cron: '45 23 * * 1-5'
 permissions:
@@ -50,7 +41,7 @@ jobs:
       US_UNIVERSE_SYMBOL_CAP: ${{ inputs.symbol_cap || '8' }}
       US_UNIVERSE_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
       US_UNIVERSE_METADATA_ONLY: ${{ github.event_name == 'schedule' && '1' || '0' }}
-      US_FULL_MARKET_SYMBOL_CAP: ${{ github.event_name == 'schedule' && '0' || (inputs.market_cap || '0') }}
+      US_FULL_MARKET_SYMBOL_CAP: ${{ github.event_name == 'schedule' && '0' || (inputs.market_cap || '150') }}
       US_FULL_MARKET_BATCH_SIZE: '50'
     steps:
       - uses: actions/checkout@v4
