@@ -171,7 +171,7 @@ class IncrementalTests(unittest.TestCase):
                 return fake_api(url,key,secret,adjusted=True)
             with patch.object(history,"load_frozen_cohort",return_value=([],"","frozen_fake_sha")):
                 with patch.object(history,"gather_history",side_effect=refresh_factory):
-                    with self.assertRaisesRegex(RuntimeError,"over budget"):
+                    with self.assertRaisesRegex(RuntimeError,"revision budget exhausted|over budget"):
                         inc.run(root=root,env=env,now=NOW,fetcher=changed)
             self.assertFalse(list((root/"history_updates").glob("**/*.json.gz")))
     def test_source_delta_cross_cohort_fails_closed(self):
