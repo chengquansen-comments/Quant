@@ -174,6 +174,29 @@ class IncrementalTests(unittest.TestCase):
                     with self.assertRaisesRegex(RuntimeError,"revision budget exhausted|over budget"):
                         inc.run(root=root,env=env,now=NOW,fetcher=changed)
             self.assertFalse(list((root/"history_updates").glob("**/*.json.gz")))
+    def test_nonpersistent_real_sip_probe_one_shard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            fixture_root(root,shards=(0,1))
+            env={"APCA_API_KEY_ID":"fixture","APCA_API_SECRET_KEY":"fixture",
+                 "US_INCREMENTAL_PROBE_ONLY":"1","US_INCREMENTAL_MAX_SHARDS":"1"}
+            with patch.object(history,"load_frozen_cohort",return_value=([],"","frozen_fake_sha")):
+                result=inc.run(root=root,env=env,now=NOW,fetcher=fake_api)
+            self.assertEqual(result["status"],"PASS_PROBE_ONLY")
+            self.assertTrue(result["probe_only"])
+            self.assertEqual(result["observed_shard_count"],1)
+            self.assertEqual(result["current_session_screened_assets"],1)
+            self.assertFalse(result["complete_asset_universe"])
+            self.assertFalse(list((root/"history_updates").glob("**/*.json.gz")))
+    def test_partial_persistent_daily_output_never_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            fixture_root(root,shards=(0,1))
+            env={"APCA_API_KEY_ID":"fixture","APCA_API_SECRET_KEY":"fixture",
+                 "US_INCREMENTAL_MAX_SHARDS":"1"}
+            with patch.object(history,"load_frozen_cohort",return_value=([],"","frozen_fake_sha")):
+                with self.assertRaisesRegex(ValueError,"partial shard mode"):
+                    inc.run(root=root,env=env,now=NOW,fetcher=fake_api)
     def test_source_delta_cross_cohort_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
