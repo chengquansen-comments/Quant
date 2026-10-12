@@ -249,7 +249,7 @@ def generate(source,out,make_charts=True,quota=STRATUM_PER_SPLIT):
            "chart_count":len(visible),"per_year_and_stratum":2*len(TRACKS)*quota,
            "two_reviewers_required":True,"no_independent_ground_truth_yet":True,
            "excluded_known_case_symbols_count":len(DIAGNOSTIC_SYMBOLS),
-           "no_model_labels_or_PnL_in_reviewer_package":True,
+           "reviewer_input_blinded":True,
            "no_future_ohlcv_in_charts":True,
            "sample_group_leakage_check":True,
            "historical_study_previously_inspected_cannot_claim_OOS":True}
