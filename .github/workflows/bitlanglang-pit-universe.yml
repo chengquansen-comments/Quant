@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 45
     env:
       PIT_START: '2025-10-01'
-      PIT_END: '2025-10-07'
+      PIT_END: '2025-10-31'
       PIT_WORKERS: '24'
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
         run: python -u bitlanglang/historical_pit_trade_v1.py
       - name: Verify full historical universe and strict original top10
         run: |
-          python -c "import pathlib,json; p=pathlib.Path('bitlanglang'); j=json.loads((p/'historical_pit_universe_v1.json').read_text()); assert json.loads((p/'historical_pit_trades_v1.json').read_text())['status']=='RESEARCH_ONLY_NO_LIVE_APPROVAL'; assert j['status']=='HISTORICAL_UNIVERSE_RECONSTRUCTED'; assert len(j['snapshots'])==7; assert j['observed_historical_symbols_inventory_count']>=300; assert all(len(x['original_market_top10'])==10 for x in j['snapshots']); assert all(x['universe_observed_24h']>=200 for x in j['snapshots']); print('PIT_RANKING_ACCEPTED')"
+          python -c "import pathlib,json; p=pathlib.Path('bitlanglang'); j=json.loads((p/'historical_pit_universe_v1.json').read_text()); assert json.loads((p/'historical_pit_trades_v1.json').read_text())['status']=='RESEARCH_ONLY_NO_LIVE_APPROVAL'; assert j['status']=='HISTORICAL_UNIVERSE_RECONSTRUCTED'; assert len(j['snapshots'])==31; assert j['observed_historical_symbols_inventory_count']>=300; assert all(len(x['original_market_top10'])==10 for x in j['snapshots']); assert all(x['universe_observed_24h']>=200 for x in j['snapshots']); print('PIT_RANKING_ACCEPTED')"
       - name: Upload market breadth snapshots, top10 and audit manifest
         if: always()
         uses: actions/upload-artifact@v4
