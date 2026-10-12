@@ -99,7 +99,7 @@ def enrich(p1,p2):
   start=dtparse(x["entry_utc"]);end=dtparse(x["exit_utc"])
   admitted=dt.date.fromisoformat(x["admission_day"])
   signal=dt.date.fromisoformat(x["historical_signal_day"])
-  if not(admitted<=signal<start.date()+dt.timedelta(days=1) and start<end):
+  if not(admitted<=signal<start.date() and start<=end):
    raise RuntimeError(f"P3_LOOKAHEAD_OR_REVERSED_TRADE_TIME {key}")
   out.append({"symbol":x["symbol"],"admission_day":str(admitted),
               "signal_day":str(signal),"entry_utc":x["entry_utc"],"exit_utc":x["exit_utc"],
