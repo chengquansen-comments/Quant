@@ -21,11 +21,36 @@ import supplemental_research
 ROOT=pathlib.Path(__file__).resolve().parent
 MAX_EVENTS=1000000
 
+# Frozen independently of the mutable JSON protocol. Changing any of these
+# requires publishing a different version/protocol rather than relabeling
+# historical data as prospective out-of-sample.
+FROZEN_PROTOCOL_ID="ten_systems_future_only_2026_10_14_v1"
+FROZEN_START_DATE="2026-10-14"
+FROZEN_COHORT=(
+    "SPY","QQQ","IWM","SMH","IGV","NVDA","MSFT","AAPL","AMZN","META",
+    "GOOGL","AVGO","TSLA","MU","TSM","ESTC","GCT","XOM")
+FROZEN_INPUT_BLOBS={
+    "source/top_10_trading_systems.md":"3e3c7286ca69b58cae9675e850c6dd52c3ecff13",
+    "strategy_registry.json":"eb8b6b94b27a4d42ed4afd5e93862640986c5503",
+    "supplemental_assumptions_v1.json":"a880b013a1bb150d44950e6ba8643f0f1883635c",
+    "supplemental_research.py":"d25d9b50de493e62c8f8fe19567625607d1f031b"
+}
+
 def blob_sha(path):
     payload=path.read_bytes()
     return hashlib.sha1(b"blob "+str(len(payload)).encode()+b"\0"+payload).hexdigest()
 
 def verify_lock(root,protocol):
+    if protocol.get("protocol_id")!=FROZEN_PROTOCOL_ID or protocol.get("first_eligible_signal_session")!=FROZEN_START_DATE:
+        raise ValueError("OOS_GATE_FAILED: registered identity or start date mutated")
+    if tuple(protocol.get("locked_symbols",[]))!=FROZEN_COHORT:
+        raise ValueError("OOS_GATE_FAILED: pre-registered cohort changed")
+    if {x.get("path"):x.get("git_blob_sha") for x in protocol.get("source_documents",[])}!=FROZEN_INPUT_BLOBS:
+        raise ValueError("OOS_GATE_FAILED: pre-registered rule blob list changed")
+    if protocol.get("minimum_prospective_sessions",0)<120 or protocol.get("minimum_matured_nonoverlap_per_strategy",0)<30:
+        raise ValueError("OOS_GATE_FAILED: weakened sample threshold")
+    if protocol.get("primary_horizon_days")!=20:
+        raise ValueError("OOS_GATE_FAILED: changed primary horizon")
     if protocol.get("approval_rule")!="NEVER_AUTO_APPROVE_OR_TRADE":
         raise ValueError("OOS_GATE_FAILED: approval rule changed")
     if protocol.get("allow_retrospective_oos") is not False or protocol.get("backfill_pre_registration") is not False:
