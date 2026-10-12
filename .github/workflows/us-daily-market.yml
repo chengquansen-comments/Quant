@@ -1,9 +1,6 @@
 name: US Daily Market Evidence
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/us-daily-market.yml'
   schedule:
     - cron: '30 23 * * 1-5'
 concurrency:
