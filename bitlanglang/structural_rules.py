@@ -49,6 +49,28 @@ def divergence(a):
  if i<3 or j<3:return False
  mom=lambda k:ret(v(a[k],"close"),v(a[k-3],"close"))
  return low<lo and mom(j)>mom(i)
+def small_pullback(a):
+ # Original 买点二 is 小分歧 (first/second pullback), NOT RSI bullish divergence.
+ # A research proxy: confirmed local lows 3%-15% below post-breakout high,
+ # with the latest pivot inside five complete sessions and a positive recovery close.
+ n=len(a);start=None
+ for i in range(max(14,n-45),n-4):
+  bx=box(a,i)
+  if bx and bx["consolidated"] and breakout(a,i,bx):
+   start=i;break
+ if start is None:return False
+ lows=pivots(a,"L",2)
+ events=[]
+ for k,price in lows:
+  if k<=start+1:continue
+  peak=max(v(x,"high") for x in a[start:k])
+  decline=ret(peak,price)
+  if .03<=decline<=.15:
+   events.append((k,price))
+ if not 1<=len(events)<=2:return False
+ k,low=events[-1]
+ return k>=n-6 and v(a[-1],"close")>v(a[-2],"close") and v(a[-1],"close")>low
+
 def wave_two(a):
  # two separate rejected tests of resistance; subsequent retrace into bottom third without breaking prior swing low
  ph=pivots(a,"H",2);pl=pivots(a,"L",2)
@@ -78,7 +100,7 @@ def make():
      if v(a[j],"low")<=bx["high"]*1.03 and v(a[j],"low")>=bx["high"]*0.97 and v(a[j],"close")>=bx["high"]*0.97:
       initial=True;ev={"breakout_index":i,"retest_index":j,"box_high":bx["high"]};break
    if initial:break
-  div=divergence(a);second=wave_two(a);turn=five_turn(m)
+  div=small_pullback(a);second=wave_two(a);turn=five_turn(m)
   # Historical OHLCV cannot establish two realistic TP targets or futures mark-price stop.
   reasons=[]
   if not b or not b["consolidated"]:reasons.append("未满足14日低波动箱体代理")
@@ -87,15 +109,15 @@ def make():
   if not(initial or div or second):reasons.append("三类买点结构均未触发")
   if not turn:reasons.append("最新5m未确认拐点")
   reasons.append("两档止盈与合约标记价未确认，禁止自动开仓")
-  out["checks"].append({"symbol":s,"box":b,"btc_first_wave":wave,"anti_drop":ant,"btc_pullback_samples":cnt,"buy1_breakout_retest":initial,"buy1_evidence":ev,"buy2_momentum_divergence_proxy":div,"buy3_second_wave_proxy":second,"five_min_turn":turn,"eligible":False,"reasons":reasons})
+  out["checks"].append({"symbol":s,"box":b,"btc_first_wave":wave,"anti_drop":ant,"btc_pullback_samples":cnt,"buy1_breakout_retest":initial,"buy1_evidence":ev,"buy2_small_pullback_proxy":div,"buy3_second_wave_proxy":second,"five_min_turn":turn,"eligible":False,"reasons":reasons})
  (P/"signals.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf8")
  with (P/"daily_report.md").open("a",encoding="utf8") as h:
   h.write("\n## 六、结构化交易信号引擎 v2.0\n\n")
-  h.write("以下为可复核的**量化代理规则**，非原作者对主观形态的唯一解释。所有信号须通过两档止盈及合约标记价核验方可开仓。\n\n")
+  h.write("以下为可复核的**量化代理规则**，非原作者对主观形态的唯一解释。买点二是**小分歧（第一/第二次回踩）**，不是指标背离。所有信号须通过风险门控。\n\n")
   h.write("| 币种 | 14日箱体 | BTC首波同步 | 抗跌 | 买点1 | 背离代理 | 二波代理 | 5m拐点 | 交易 |\n|---|---|---|---|---|---|---|---|---|\n")
   for x in out["checks"]:
    yn=lambda z:"✓" if z else "—"
-   h.write(f"| {x['symbol']} | {yn(x['box'] and x['box']['consolidated'])} | {yn(x['btc_first_wave'])} | {yn(x['anti_drop'])} | {yn(x['buy1_breakout_retest'])} | {yn(x['buy2_momentum_divergence_proxy'])} | {yn(x['buy3_second_wave_proxy'])} | {yn(x['five_min_turn'])} | 禁止开仓 |\n")
+   h.write(f"| {x['symbol']} | {yn(x['box'] and x['box']['consolidated'])} | {yn(x['btc_first_wave'])} | {yn(x['anti_drop'])} | {yn(x['buy1_breakout_retest'])} | {yn(x['buy2_small_pullback_proxy'])} | {yn(x['buy3_second_wave_proxy'])} | {yn(x['five_min_turn'])} | 禁止开仓 |\n")
   h.write("\n**状态：NO_TRADE。** 结构规则已自动化，但缺乏经验证的双止盈目标与合约标记价，系统不会伪造可执行交易指令。\n")
  print("STRUCTURAL_RULES",len(out["checks"]),"NO_TRADE", "btc_wave",first)
 if __name__=="__main__":make()
