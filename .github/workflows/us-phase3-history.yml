@@ -1,0 +1,114 @@
+name: US Phase3 Mixed-Asset History Backfill
+on:
+  workflow_dispatch:
+    inputs:
+      shard_id:
+        description: 'Shard 0..63 or auto rotation'
+        required: false
+        default: 'auto'
+      symbol_cap:
+        description: 'History symbols in shard (0=all)'
+        required: false
+        default: '0'
+      lookback_days:
+        description: 'History calendar lookback (30..3650)'
+        required: false
+        default: '650'
+  push:
+    paths:
+      - '.github/workflows/us-phase3-history.yml'
+  schedule:
+    - cron: '10 00 * * 2-6'
+concurrency:
+  group: us-phase3-history-serial
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      US_HISTORY_SHARD_COUNT: '64'
+      US_HISTORY_SYMBOL_CAP: ${{ inputs.symbol_cap || '0' }}
+      US_HISTORY_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
+      US_HISTORY_BATCH_SIZE: '35'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run source, time-leakage and history coverage regression suite
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
+      - name: Resolve deterministic single mixed-asset shard
+        env:
+          INPUT_SHARD_ID: ${{ inputs.shard_id || 'auto' }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import datetime as dt,os
+          current=os.getenv("INPUT_SHARD_ID","auto")
+          idx=(dt.datetime.now(dt.timezone.utc).date().toordinal())%64 if current=="auto" else int(current)
+          if not 0<=idx<64:raise SystemExit("HISTORY_SHARD_ID_INVALID")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("US_HISTORY_SHARD_ID="+str(idx)+"\n")
+          print("US_HISTORY_SELECTED_SHARD "+str(idx)+"/64")
+          PY
+      - name: Collect current-cohort split-adjusted SIP historical bars in batches
+        run: python us_daily_pipeline/history_shard_batch.py
+      - name: Compute ten source-locked strategies on shard (research only)
+        run: python us_daily_pipeline/research_screen_shard.py
+      - name: Copy immutable shard archive into long-lived repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil
+          src=pathlib.Path("us_daily_pipeline/output/history_shard")
+          audit=json.loads((src/"history_shard_audit.json").read_text())
+          sid=audit["shard_id"]
+          dest=pathlib.Path("us_daily_pipeline/history_shards")/("shard_%03d"%sid)
+          dest.mkdir(parents=True,exist_ok=True)
+          target=dest/audit["archive"]
+          if target.exists() and target.read_bytes()!=(src/audit["archive"]).read_bytes():
+              raise SystemExit("HISTORY_IMMUTABLE_ARCHIVE_CONFLICT")
+          shutil.copyfile(src/audit["archive"],target)
+          print("HISTORY_SHARD_STAGED "+str(target))
+          PY
+      - name: Audit partial or aligned market-wide history-shard coverage
+        run: python us_daily_pipeline/history_shard_coverage.py
+      - name: Commit immutable history-shard archive
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- us_daily_pipeline/history_shards/
+          if git diff --cached --quiet; then
+            echo "US_HISTORY_ARCHIVE_ALREADY_PRESENT"
+            exit 0
+          fi
+          git commit -m "Archive researched SIP history shard [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "US_HISTORY_ARCHIVE_PUSH_PASS"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "US_HISTORY_ARCHIVE_PUSH_FAILED" >&2
+          exit 2
+      - name: Upload historical bars, ten screens and coverage audits
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-history-shard-evidence
+          path: us_daily_pipeline/output/history_shard/
+          if-no-files-found: warn
+          retention-days: 90
