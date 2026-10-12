@@ -200,6 +200,7 @@ class IncrementalTests(unittest.TestCase):
     def test_source_delta_cross_cohort_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
+            shutil.copyfile(ROOT/"supplemental_research.py",root/"supplemental_research.py")
             folder=root/"history_updates"/"2026"/"10"/"13"
             folder.mkdir(parents=True)
             body={"market_session":"2026-10-13","cohort_sha256":"wrong",
