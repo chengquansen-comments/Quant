@@ -137,6 +137,9 @@ def load_bases(root=ROOT,max_shards=MAX_PER_RUN):
 def load_delta_archives(root,expected_cohort):
     paths=sorted((root/"history_updates").glob("*/*/*/market_*.json.gz"))
     model_sha=hashlib.sha256((root/"supplemental_research.py").read_bytes()).hexdigest()
+    attest_file=root/"history_updates"/"legacy_observation_attestations_v1.json"
+    attestations=(json.loads(attest_file.read_text(encoding="utf-8")).get("records",{})
+                  if attest_file.exists() else {})
     data={}
     for path in paths:
         raw=gzip.decompress(path.read_bytes())
@@ -152,6 +155,19 @@ def load_delta_archives(root,expected_cohort):
             raise ValueError("INCREMENTAL_GATE: delta provenance mismatch")
         session=x.get("market_session")
         dt.date.fromisoformat(session)
+        if not x.get("observed_at_utc"):
+            # The first production SIP late-print archive was written before
+            # the observer timestamp field existed. Keep its bytes immutable;
+            # only accept an explicitly fingerprinted, externally evidenced
+            # upper-bound observation timestamp from GitHub run evidence.
+            att=attestations.get(sha)
+            if not att or att.get("market_session")!=session:
+                raise ValueError("INCREMENTAL_GATE: unattributed legacy delta observation time")
+            x["observed_at_utc"]=att["observed_at_utc"]
+            x["legacy_observation_attestation_sha256"]=sha
+        observed=dt.datetime.fromisoformat(x["observed_at_utc"].replace("Z","+00:00"))
+        if observed.tzinfo is None:
+            raise ValueError("INCREMENTAL_GATE: naive observed delta clock")
         if session in data:
             raise ValueError("INCREMENTAL_GATE: competing updates for same session")
         if path.parent.parts[-3:]!=(session[:4],session[5:7],session[8:10]):
