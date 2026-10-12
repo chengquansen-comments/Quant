@@ -18,12 +18,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Compile and unit-test risk gate
+        run: |
+          python -m py_compile bitlanglang/scan.py bitlanglang/report.py bitlanglang/structural_rules.py bitlanglang/trade_gate.py bitlanglang/backtest_audit.py
+          cd bitlanglang
+          python -m unittest -v test_trade_gate
       - name: Collect verified exchange OHLCV
         run: python bitlanglang/scan.py
+      - name: Test structural rules
+        run: cd bitlanglang && python -m unittest -v test_structural
       - name: Generate evidence-based daily report
         run: python bitlanglang/report.py
       - name: Evaluate strict trade signal gate
         run: python bitlanglang/structural_rules.py
+      - name: Evaluate futures risk gate
+        run: python bitlanglang/trade_gate.py
+      - name: Audit historical backtest coverage
+        run: python bitlanglang/backtest_audit.py
+      - name: Verify final outputs
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('bitlanglang'); d=json.loads((p/'signals.json').read_text()); assert d['status'] in ('NO_TRADE','CONDITIONAL_SIGNALS'); assert len(d['checks'])==10; assert (p/'daily_report.md').stat().st_size>1000; assert len(json.loads((p/'backtest_audit.json').read_text())['coverage'])==10; print('END_TO_END_ACCEPTED',d['status'])"
       - name: Upload evidence and failure diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -33,5 +47,6 @@ jobs:
             bitlanglang/evidence.json
             bitlanglang/daily_report.md
             bitlanglang/signals.json
+            bitlanglang/backtest_audit.json
           if-no-files-found: error
           retention-days: 30
