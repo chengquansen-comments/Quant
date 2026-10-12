@@ -1,0 +1,70 @@
+name: Bitlanglang P1 Full Continuous History 2023-2026
+on:
+  push:
+    paths:
+      - '.github/workflows/bitlanglang-p1-full-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PIT_START: '2023-01-01'
+      PIT_END: '2026-09-30'
+      PIT_LONG_RANGE: '1'
+      PIT_WORKERS: '32'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify PIT timeline rules, anti-survivorship and cross-month portfolio
+        run: |
+          python -m py_compile bitlanglang/historical_pit_universe_v1.py bitlanglang/historical_pit_trade_v1.py bitlanglang/historical_pit_continuous_v1.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_universe test_historical_pit_trade test_historical_pit_continuous
+      - name: Cache official immutable historic 1-day archives
+        uses: actions/cache@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-2022-08-to-2026-09-historic-spot-v1
+      - name: Gather ALL historical USDT symbols including delisted and rank EVERY UTC day 2023-2026
+        run: python -u bitlanglang/historical_pit_universe_v1.py
+      - name: Simulate one original-top10 leader watchlist and ONE continuous futures cash ledger
+        run: python -u bitlanglang/historical_pit_continuous_v1.py
+      - name: Fail closed unless all 1369 days and one continuous account verified
+        run: |
+          python - <<'PY'
+          import json,pathlib,datetime as dt,csv
+          root=pathlib.Path('bitlanglang')
+          u=json.loads((root/'historical_pit_universe_v1.json').read_text())
+          d=json.loads((root/'historical_pit_continuous_v1.json').read_text())
+          n=(dt.date(2026,9,30)-dt.date(2023,1,1)).days+1
+          assert n==1369 and u['continuous_day_count']==n
+          assert len(u['snapshots'])==n and len(u['warmup_snapshots'])==30
+          assert d['execution']['calendar_days']==n and d['execution']['period_boundary_resets']==0
+          assert d['execution']['forced_exit_after_20_days'] is False
+          assert u['observed_historical_symbols_inventory_count']>=300
+          with (root/'historical_pit_continuous_nav.csv').open() as f:
+            rows=list(csv.DictReader(f))
+          assert len(rows)==n
+          assert all(rows[i]['date_utc']<(rows[i+1]['date_utc']) for i in range(n-1))
+          assert (root/'historical_pit_continuous_v1.md').stat().st_size>500
+          print('P1_COMPLETE_FULL_CONTINUOUS_1369_DAYS',d['execution']['completed_trades'])
+          PY
+      - name: Upload complete historical raw top10 snapshots, ledger and NAV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p1-full-history-2023-2026
+          path: |
+            bitlanglang/historical_pit_universe_v1.json
+            bitlanglang/historical_pit_universe_v1.md
+            bitlanglang/historical_pit_continuous_v1.json
+            bitlanglang/historical_pit_continuous_v1.md
+            bitlanglang/historical_pit_continuous_trades.csv
+            bitlanglang/historical_pit_continuous_nav.csv
+          if-no-files-found: warn
+          retention-days: 30
