@@ -187,20 +187,6 @@ def check_overlap(existing,fresh,overlap_start,session):
         return True
     return False
 
-def refreshed_rows(old, fresh, from_day,session,
-                   key,secret,now,fetcher,full_refresh_fn):
-    fresh=validated_rows(fresh)
-    if fresh and fresh[-1][0]>session:
-        raise ValueError("INCREMENTAL_GATE: received future bar")
-    if check_overlap(old,fresh,from_day,session):
-        rebased,trace=full_refresh_fn(
-            [None],key,secret,now=now,lookback=690,group_size=1,fetcher=fetcher)
-        # caller uses an actual symbol by wrapping full_refresh_fn
-        return {"rebased":validated_rows(rebased),"appended":[]},True
-    last=old[-1][0] if old else ""
-    next_rows=[row for row in fresh if row[0]>last]
-    return {"appended":next_rows},False
-
 def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.request_json,
                   window_days=65,full_refresh_fn=None):
     if window_days<30 or window_days>180:
