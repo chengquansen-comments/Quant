@@ -312,6 +312,10 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
     verify_existing=env.get("US_INCREMENTAL_VERIFY_SAME_SESSION","0")=="1"
     report_rows=[]
     changes={}
+    api_budget=int(env.get("US_INCREMENTAL_MAX_API_CALLS","1200"))
+    rebase_budget=int(env.get("US_INCREMENTAL_MAX_FULL_REBASES","25"))
+    if not 20<=api_budget<=10000 or not 0<=rebase_budget<=500:
+        raise ValueError("INCREMENTAL_GATE: invalid API/rebase safety budget")
     if not sealed:
         for sid in sorted(state):
             if baselines[sid]>session:
@@ -325,14 +329,14 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
                 window_days=int(env.get("US_INCREMENTAL_LOOKBACK_DAYS","65")))
             changes[str(sid)]=shard_change
             report_rows.append(audit)
+            running_calls=sum(x["api_calls"] for x in report_rows)
+            running_rebases=sum(len(x["full_history_rebases"]) for x in report_rows)
+            if running_calls>api_budget or running_rebases>rebase_budget:
+                raise RuntimeError("INCREMENTAL_GATE: data revision wave or API cost over budget")
             print("INCREMENTAL_SHARD "+json.dumps(audit,ensure_ascii=False),flush=True)
     candidates,excluded,per_strategy,screened,model_sha=research_on_current_session(
         state,session,root=root)
     included=sum(len(x["selection"]) for x in state.values())
-    api_budget=int(env.get("US_INCREMENTAL_MAX_API_CALLS","1200"))
-    rebase_budget=int(env.get("US_INCREMENTAL_MAX_FULL_REBASES","25"))
-    if not 20<=api_budget<=10000 or not 0<=rebase_budget<=500:
-        raise ValueError("INCREMENTAL_GATE: invalid API/rebase safety budget")
     total_requests=sum(x["api_calls"] for x in report_rows)
     total_rebases=sum(len(x["full_history_rebases"]) for x in report_rows)
     if total_requests>api_budget or total_rebases>rebase_budget:
