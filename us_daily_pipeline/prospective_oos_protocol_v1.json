@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "ten_systems_future_only_2026_10_14_v1",
+  "registration_kind": "PROSPECTIVE_PRECOMMITTED_RULES",
+  "first_eligible_signal_session": "2026-10-14",
+  "research_population": "LOCKED_ORIGINAL_18_SYMBOLS_NOT_UNBIASED",
+  "locked_symbols": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "SMH",
+    "IGV",
+    "NVDA",
+    "MSFT",
+    "AAPL",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "AVGO",
+    "TSLA",
+    "MU",
+    "TSM",
+    "ESTC",
+    "GCT",
+    "XOM"
+  ],
+  "source_documents": [
+    {
+      "path": "source/top_10_trading_systems.md",
+      "git_blob_sha": "3e3c7286ca69b58cae9675e850c6dd52c3ecff13"
+    },
+    {
+      "path": "strategy_registry.json",
+      "git_blob_sha": "eb8b6b94b27a4d42ed4afd5e93862640986c5503"
+    },
+    {
+      "path": "supplemental_assumptions_v1.json",
+      "git_blob_sha": "a880b013a1bb150d44950e6ba8643f0f1883635c"
+    },
+    {
+      "path": "supplemental_research.py",
+      "git_blob_sha": "d25d9b50de493e62c8f8fe19567625607d1f031b"
+    }
+  ],
+  "outcome_horizons_trading_days": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "primary_horizon_days": 20,
+  "execution_proxy": "signal at EOD, next completed session open, fixed-horizon close",
+  "cost_bps_each_side": 15,
+  "benchmark": "SPY_DATE_MATCHED_DIRECTION_ADJUSTED",
+  "minimum_matured_nonoverlap_per_strategy": 30,
+  "minimum_prospective_sessions": 120,
+  "original_pit_universe_available": false,
+  "allow_retrospective_oos": false,
+  "backfill_pre_registration": false,
+  "requires_separate_historical_membership_provider": true,
+  "approval_rule": "NEVER_AUTO_APPROVE_OR_TRADE",
+  "notes": "Research rule and cohort are fixed before first eligible US session, but dated sample must be observed later. Fixed 18 symbols remains a cohort-selection bias, and OHLCV revisions can impair retrospective as-of replay; archive daily snapshots."
+}
