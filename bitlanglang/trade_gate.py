@@ -34,7 +34,7 @@ def risk_plan(symbol,turn,daily,mark,collected,source):
     if not 0<=age<=MAX_MARK_AGE_MS:return None,"合约标记价已过期"
     if abs(mp/entry-1)>MAX_SPREAD:return None,"现货/合约价差过大"
     stop=low*(1-STOP_BUFFER)
-    if stop>=entry:return None,"拐点止损不低于进场价"
+    if stop>=entry or stop>=mp:return None,"拐点止损不低于进场价或mark价"
     risk=(entry-stop)/entry
     if not .002<=risk<=.10:return None,"止损距离超出参数范围"
     # No invented 3R take-profit levels: both must be observed confirmed resistance highs.
@@ -78,6 +78,11 @@ def run():
         if not any(conditions.get(x) for x in ("buy1_breakout_retest","buy2_small_pullback_proxy","buy3_second_wave_proxy")):
             failures.append("三种买点均未确认")
         if not conditions.get("five_min_turn"):failures.append("最新5分钟拐点未确认")
+        m=evidence["coins"][s]["5m"];a=evidence["coins"][s]["1d"]
+        if not m or not 0<=instant(evidence["collected_utc"])-int(m[-1]["close_ts"])<=20*60000:
+            failures.append("5分钟K线数据延迟或无效")
+        if not a or not 0<=instant(evidence["collected_utc"])-int(a[-1]["close_ts"])<=40*3600000:
+            failures.append("日线K线数据过期或无效")
         if not failures:
             plan,reason=risk_plan(s,conditions["five_min_turn"],evidence["coins"][s]["1d"],
                                   evidence.get("futures_marks",{}).get(s),evidence["collected_utc"],evidence["source"])
