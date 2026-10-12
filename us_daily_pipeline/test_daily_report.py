@@ -78,9 +78,9 @@ class ReportTests(unittest.TestCase):
     def test_fake_verified_record_is_rejected(self):
         path = self.root / "strategy_registry.json"
         registry = json.loads(path.read_text())
-        registry["strategies"][0]["verified"] = True
+        registry["strategies"][0]["source_quote"] = "不存在的虚假原文条款"
         path.write_text(json.dumps(registry))
-        with self.assertRaisesRegex(ValueError, "verified rules without original MD"):
+        with self.assertRaisesRegex(ValueError, "unverifiable quote"):
             daily_report.run(self.root)
 
 if __name__ == "__main__":
