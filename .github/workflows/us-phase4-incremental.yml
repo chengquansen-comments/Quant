@@ -24,6 +24,8 @@ jobs:
       APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
       APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
       US_INCREMENTAL_LOOKBACK_DAYS: '65'
+      US_INCREMENTAL_MAX_API_CALLS: '1200'
+      US_INCREMENTAL_MAX_FULL_REBASES: '25'
       US_INCREMENTAL_VERIFY_SAME_SESSION: ${{ github.event_name == 'push' && '1' || (inputs.verify_same_session == 'true' && '1' || '0') }}
     steps:
       - uses: actions/checkout@v4
