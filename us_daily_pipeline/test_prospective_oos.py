@@ -79,6 +79,21 @@ class ProspectiveTests(unittest.TestCase):
         self.assertIn("20",x["matured"])
         self.assertEqual(x["event_id"],t[0]["event_id"])
         self.assertFalse(x["actual_trade"])
+    def test_edited_first_eligible_day_rejected(self):
+        protocol=copy.deepcopy(self.protocol)
+        protocol["first_eligible_signal_session"]="2025-01-01"
+        with self.assertRaisesRegex(ValueError,"start date mutated"):
+            oos.verify_lock(ROOT,protocol)
+    def test_edited_registration_input_sha_rejected(self):
+        protocol=copy.deepcopy(self.protocol)
+        protocol["source_documents"][2]["git_blob_sha"]="0"*40
+        with self.assertRaisesRegex(ValueError,"rule blob list changed"):
+            oos.verify_lock(ROOT,protocol)
+    def test_weakened_forward_threshold_rejected(self):
+        protocol=copy.deepcopy(self.protocol)
+        protocol["minimum_prospective_sessions"]=20
+        with self.assertRaisesRegex(ValueError,"weakened sample threshold"):
+            oos.verify_lock(ROOT,protocol)
     def test_universe_cohort_mutation_rejected(self):
         protocol=copy.deepcopy(self.protocol)
         protocol["locked_symbols"].append("TSLA")
