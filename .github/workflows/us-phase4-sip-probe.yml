@@ -1,0 +1,63 @@
+name: US Phase4 SIP Split-Adjustment Probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/us-phase4-sip-probe.yml'
+permissions:
+  contents: read
+concurrency:
+  group: us-phase4-sip-probe-isolated
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      US_INCREMENTAL_PROBE_ONLY: '1'
+      US_INCREMENTAL_MAX_SHARDS: '1'
+      US_INCREMENTAL_VERIFY_SAME_SESSION: '1'
+      US_INCREMENTAL_MAX_API_CALLS: '100'
+      US_INCREMENTAL_MAX_FULL_REBASES: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install US exchange calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: All-source provenance and revision tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
+      - name: Real Alpaca SIP split-adjustment overlap single-shard verification
+        run: python us_daily_pipeline/history_daily_incremental.py
+      - name: Confirm probe cannot seal production delta or signal
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('us_daily_pipeline/output/incremental/mixed_daily_audit.json')
+          data=json.loads(path.read_text())
+          assert data['status']=='PASS_PROBE_ONLY'
+          assert data['probe_only'] is True
+          assert data['observed_shard_count']==1
+          assert data['orders_enabled'] is False
+          assert data['complete_asset_universe'] is False
+          assert 'durable_delta_archive' not in data
+          print('PHASE4_SPLIT_SIP_REAL_PROBE_PASS',data['market_session'],
+                'symbols',data['selected_assets'],
+                'current',data['current_session_screened_assets'],
+                'candidates',data['research_candidate_count'],
+                'rebase',data['revised_symbols_total'],
+                'api',data['request_count'])
+          PY
+      - name: Save verifiable research-only probe audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-phase4-one-shard-sip-probe
+          path: us_daily_pipeline/output/incremental/
+          if-no-files-found: warn
+          retention-days: 90
