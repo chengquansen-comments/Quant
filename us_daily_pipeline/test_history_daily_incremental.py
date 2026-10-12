@@ -28,7 +28,7 @@ def rows(final=BASE):
             for i in range(count)]
 
 def fixture_root(root,shards=(0,)):
-    for item in ("strategy_registry.json","supplemental_assumptions_v1.json","supplemental_research.py"):
+    for item in ("strategy_registry.json","supplemental_assumptions_v1.json","supplemental_research.py","prospective_oos_protocol_v1.json"):
         shutil.copyfile(ROOT/item,root/item)
     (root/"source").mkdir(parents=True,exist_ok=True)
     shutil.copyfile(ROOT/"source"/"top_10_trading_systems.md",
