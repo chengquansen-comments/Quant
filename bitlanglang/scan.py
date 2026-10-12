@@ -17,24 +17,50 @@ def run_binance():
     info=req(base,"/api/v3/exchangeInfo")["symbols"]
     allowed={x["symbol"] for x in info if x["quoteAsset"]=="USDT" and x["status"]=="TRADING" and x.get("isSpotTradingAllowed",True)}
     tick=req(base,"/api/v3/ticker/24hr")
-    top=sorted((x for x in tick if x["symbol"] in allowed and x["symbol"] not in ("BTCUSDT","ETHUSDT")),key=lambda x:float(x["priceChangePercent"]),reverse=True)[:10]
+    ranked=sorted((x for x in tick if x["symbol"] in allowed and x["symbol"] not in ("BTCUSDT","ETHUSDT")),key=lambda x:float(x["priceChangePercent"]),reverse=True)
     def bars(symbol,tf,n):
         rows=req(base,"/api/v3/klines",symbol=symbol,interval=tf,limit=n)
         now=int(time.time()*1000)
         return [{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[6])} for x in rows if int(x[6])<now]
-    return "binance",top,{s:{"1d":bars(s,"1d",100),"5m":bars(s,"5m",120)} for s in ["BTCUSDT","ETHUSDT"]+[t["symbol"] for t in top]}
+    coins={s:{"1d":bars(s,"1d",100),"5m":bars(s,"5m",120)} for s in ["BTCUSDT","ETHUSDT"]}
+    top=[]
+    for t in ranked[:80]:
+        s=t["symbol"]
+        try:
+            one=bars(s,"1d",100)
+            if len(one)<90:continue
+            five=bars(s,"5m",120)
+            if len(five)<50:continue
+            coins[s]={"1d":one,"5m":five};top.append(t)
+            if len(top)==10:break
+        except Exception:continue
+    if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
+    return "binance",top,coins
 def run_okx():
     base=BASES[1][1]
     data=req(base,"/api/v5/market/tickers",instType="SPOT")
     if data.get("code")!="0":raise RuntimeError(str(data)[:200])
     ts=[x for x in data["data"] if x["instId"].endswith("-USDT") and x["instId"] not in ("BTC-USDT","ETH-USDT") and float(x.get("open24h") or 0)>0]
-    top=sorted(ts,key=lambda x:float(x["last"])/float(x["open24h"])-1,reverse=True)[:10]
+    ranked=sorted(ts,key=lambda x:float(x["last"])/float(x["open24h"])-1,reverse=True)
     def bars(symbol,tf,limit):
         # history-candles returns at most 100 rows per request; 100 closed bars suffice for 90 days
         d=req(base,"/api/v5/market/history-candles",instId=symbol,bar=tf,limit=limit)
         if d.get("code")!="0":raise RuntimeError(str(d)[:200])
         return sorted([{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[0])+ (86400000 if tf=="1Dutc" else 300000)-1} for x in d["data"] if x[8]=="1"],key=lambda x:x["ts"])
-    return "okx",top,{s:{"1d":bars(s,"1Dutc",100),"5m":bars(s,"5m",100)} for s in ["BTC-USDT","ETH-USDT"]+[t["instId"] for t in top]}
+    coins={s:{"1d":bars(s,"1Dutc",100),"5m":bars(s,"5m",100)} for s in ["BTC-USDT","ETH-USDT"]}
+    top=[]
+    for t in ranked[:80]:
+        s=t["instId"]
+        try:
+            one=bars(s,"1Dutc",100)
+            if len(one)<90:continue
+            five=bars(s,"5m",100)
+            if len(five)<50:continue
+            coins[s]={"1d":one,"5m":five};top.append(t)
+            if len(top)==10:break
+        except Exception:continue
+    if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
+    return "okx",top,coins
 def main():
     errors=[]
     for fn in (run_binance,run_okx):
