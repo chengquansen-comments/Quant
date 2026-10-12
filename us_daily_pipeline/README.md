@@ -13,40 +13,60 @@
 
 GitHub Settings → Secrets and variables → Actions：`APCA_API_KEY_ID`、`APCA_API_SECRET_KEY`。切勿将凭据提交至代码或日志；曾在聊天中透露的凭据应轮换。
 
-## 日报与来源门禁
+## 原文与新增规则
 
-原始文件路径：`us_daily_pipeline/source/top_10_trading_systems.md`。该文件已从用户文件库原样归档，SHA256固定，十条原文引用逐条核验。原文对九套策略的关键判断条件未提供足够量化细节，不能冒充完整交易执行规则。
+- 原文：`source/top_10_trading_systems.md`，SHA256固定，全文不修改。
+- 注册表：`strategy_registry.json`，十套策略每条均追溯到原文引用。
+- **研究参数集**：`supplemental_assumptions_v1.json`，所有88个研究参数按 `原文明确`（6项）、`原文示例`（5项）、`新增假设`（77项）标记。
+- 每策略完整对照：`strategy_rules/01_sepa.md` 至 `10_mean_reversion.md`。
+- 版本化中文说明：`补充规则与阈值_v1.0.md`。
+- 策略筛选：`supplemental_research.py`，仅研究候选；须独立数据校验与历史研究后才能谈交易能力。
+- 原始原文涉及财报、机构持仓、订单流及主观形态而缺数据的部分，不能由日K代理信号冒充已经验证。
 
-原始MD已归档、十条引用已冻结；海龟20/55日入场及10/20日退出的历史价位观察已实现。九套其余策略仍须人工确认；所有策略仍不具备完整自动交易规则，禁止交易执行、胜率及收益宣称。
-
-执行：
+## 执行
 
 ```bash
 python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
 python us_daily_pipeline/alpaca_collect.py
 python us_daily_pipeline/daily_report.py
+python us_daily_pipeline/historical_event_study.py
 ```
 
-输出至 `us_daily_pipeline/output/`：
+生产调度：GitHub Actions `US Daily Market Evidence`。独立CI：`US Daily Source Gate Tests`。密钥只在Actions Secrets。
 
-- `alpaca_audit.json`：SIP数据完整性；`*.csv`：标的日线。
-- `daily_audit.json`：数据门禁、策略来源状态、交易信号是否开放。
-- `strategy_results.json`：各策略×各股票共180个来源验证状态（默认18只股票）。
-- `daily_report.md`：中文日线证据日报；原文条件不完整时明确说明「仅观察、不可执行」，**不能误写为今日没有机会**。
+## 报表及审计交付
+
+输出位于 `us_daily_pipeline/output/`：
+
+- `alpaca_audit.json`：SIP 数据完整性；`*.csv`：历史日K。
+- `daily_audit.json`：原文/参数SHA256、参数来源计数、信号门禁、候选数量。
+- `strategy_results.json`：默认180条「10套×18股票」研究结果，包含事实与缺失证据。
+- `research_candidates.json`：经新增参数筛选的研究候选，不等于可下单信号。
+- `daily_report.md`：可审计的十套策略中文每日研究日报。
+- `historical_event_study.json` 与 `historical_event_study_events.json`：逐个信号1/5/10/20交易日历史后验事件研究。
+- `historical_event_study.md`：研究摘要及全部重要限制。
 - `alpaca_permission_probe.json`：历史SIP/IEX权限对照。
 
-`indicators.py` 只提供显式参数的指标数学函数，并不授权任意策略交易条件。
+## 研究边界
 
-## 路线与真实门禁
+1. **原始MD明确规则与新增假设严格隔离**：不能称新增参数是原版策略或最优参数。
+2. **事件研究不是策略回测**：信号日收盘后才形成，假设下一交易日开盘建立研究仓位，到固定未来持有期的收盘结束；不模拟资金配置、完整退出、组合CAGR、最大回撤与真实成交。
+3. 同股票同策略多个交易日会产生重叠候选；事件研究另列非重叠敏感性指标，依然不能视为独立真实交易。
+4. 历史时间的后30%为**时间顺序分段诊断，不是真正未接触的独立样本外**。参数是事后设定，禁止称为经过前瞻或独立OOS证明的Alpha。
+5. 研究交易成本采用每边15bp的**新增假设**，不等于真实滑点费用。固定18股研究池存在显著样本选择、幸存者及行业集中偏差。
+6. 当前仅使用拆股调整的日K，没有完整股息、基本面、机构持仓、订单流、盘口及真实成交数据。
+7. 日报任何候选都不会授权下单，`confirmed_signals=0`、`orders_enabled=false`；它们并不意味着市场没有机会，而是生产验证尚未通过。
+8. 不能把视频提及的胜率/收益当作已独立验证结论；不能把今日候选与历史表现推断为确定盈利。
 
-| 阶段 | 状态 |
+## 验收状态
+
+| 项目 | 当前状态 |
 |---|---|
-| SIP采集与首轮验收 | 通过 |
-| 十套原文策略卡 | 已从文件库归档原文，十条原句和SHA256固定 |
-| 数据完整性及指标原语 | 已开发，自动测试 |
-| 十套原文策略执行器 | 海龟历史价位观察已完成；其余九套仅保留人工确认，均不可下单 |
-| 历史策略回测 | 阻断：原始规则未确定 |
-| 每日Markdown证据报告 | 已开发，包含海龟价位观察和十套策略状态；非交易信号 |
-| 生产交易信号日报 | 未达标：原文缺少多项完整交易细则，必须人工确认后才能设计执行器 |
+| SIP数据采集 | 18只股票已多次运行PASS，后续仍需稳定性监控 |
+| 原始MD溯源与88项补充参数 | 已冻结并标记，可独立审计 |
+| 十套研究候选筛选 | 已实现并纳入CI，不同于真实买卖信号 |
+| 历史固定持有期事件研究 | 已接入生产流程，须检查运行日志与产物 |
+| 全市场、独立样本外、完整风控/交易回测 | 尚未完成 |
+| 自动交易 | **关闭** |
 
-GitHub Actions绿色只代表代码测试、数据采集、证据报告执行成功，**不代表原始十大策略实现或回测达标**。
+CI绿色仅证明测试通过，行情Job绿色仅证明指定数据与报告执行通过，均不能证明策略具备可靠Alpha。
