@@ -22,8 +22,9 @@ def sample_rows(n=240):
                        "close":100.0,"volume":10000.0})
     # Signal at index 220. A breakout of both 20 and 55 is knowable on day 220
     # and a forward return must use index 221 OPEN (never 220 close).
-    result[220].update({"open":101.0,"high":120.0,"low":100.0,"close":115.0,"volume":30000})
-    result[221].update({"open":111.0,"high":116.0,"low":108.0,"close":115.0,"volume":10000})
+    if n>221:
+        result[220].update({"open":101.0,"high":120.0,"low":100.0,"close":115.0,"volume":30000})
+        result[221].update({"open":111.0,"high":116.0,"low":108.0,"close":115.0,"volume":10000})
     return result
 
 class StudyTests(unittest.TestCase):
