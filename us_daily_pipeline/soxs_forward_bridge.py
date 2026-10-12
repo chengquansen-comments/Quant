@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed Alpaca SIP -> SOXS v11.2 frozen paper-replay adapter.
+"""Fail-closed, in-memory Alpaca SIP -> SOXS v11.2 frozen replay adapter.
 
 The existing us_daily_pipeline/alpaca_collect.py runs twice, with separated
 symbol sets and output directories. This adapter has no credentials, network
@@ -70,8 +70,13 @@ def load_symbol(root, symbol, audit_item):
     return bars, hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def convert(input_dir, output_csv):
-    input_dir, output_csv = Path(input_dir), Path(output_csv)
+def load_verified_alpaca(input_dir):
+    """Read and validate the collector's EXISTING three CSVs; keep prices in memory.
+
+    Returns (rows, audit). No new price CSV, no second provider, no network.
+    The v11.2 runner can pass rows straight into pandas.DataFrame.
+    """
+    input_dir = Path(input_dir)
     audit = json.loads((input_dir / "alpaca_audit.json").read_text(encoding="utf-8"))
     if (
         audit.get("status") != "PASS"
@@ -100,47 +105,54 @@ def convert(input_dir, output_csv):
         seen = {x for x in bars[symbol] if FIRST <= x <= last}
         if seen != set(expected):
             raise ValueError("MISSING_OR_EXTRA_SESSIONS:" + symbol)
-    if output_csv.exists():
-        raise FileExistsError("IMMUTABLE_OUTPUT_EXISTS:" + str(output_csv))
-    output_csv.parent.mkdir(parents=True, exist_ok=True)
     source = "Alpaca SIP historical 1Day adjustment=split | us_daily_pipeline/alpaca_collect.py"
-    output = []
+    rows = []
     for day in expected:
         row = {"date": day.isoformat(), "source": source, "quality": "source_verified"}
         for symbol in SYMBOLS:
             row[symbol + "_open"] = bars[symbol][day]["open"]
             row[symbol + "_close"] = bars[symbol][day]["close"]
-        output.append(row)
-    with output_csv.open("x", newline="", encoding="utf-8") as fd:
-        writer = csv.DictWriter(fd, fieldnames=REPLAY_FIELDS)
-        writer.writeheader()
-        writer.writerows(output)
+        rows.append(row)
+    snapshot_sha = hashlib.sha256(
+        json.dumps(rows, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
     result = {
-        "status": "PASS", "purpose": "SOXS_v11.2_frozen_paper_replay_input",
+        "status": "PASS", "purpose": "SOXS_v11.2_direct_frozen_paper_replay",
         "source": "Alpaca SIP", "feed": "sip", "adjustment": "split",
         "first": FIRST.isoformat(), "last": last.isoformat(),
         "sessions": len(expected), "symbols": list(SYMBOLS),
         "raw_sha256": digests,
-        "normalized_sha256": hashlib.sha256(output_csv.read_bytes()).hexdigest(),
+        "in_memory_snapshot_sha256": snapshot_sha,
         "frozen_overlap_verified": True, "first_new_anchor_verified": True,
         "exchange_calendar": "XNYS", "missing_sessions": 0,
         "historical_freeze": "2026-08-06",
         "validation_class": "POST_TRAINING_RETROSPECTIVE_UNTIL_2026_10_12__LATER_PROSPECTIVE",
+        "generated_price_csv": False,
         "orders_enabled": False,
     }
-    (output_csv.parent / "soxs_forward_audit.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    return result
+    return rows, result
+
+
+def load_verified_alpaca_frame(input_dir):
+    """Direct in-memory DataFrame for v11.2 frozen engine; no intermediate CSV."""
+    import pandas as pd
+    rows, _ = load_verified_alpaca(input_dir)
+    return pd.DataFrame(rows, columns=REPLAY_FIELDS)
+
+
+def audit_direct(input_dir):
+    """Write metadata only. Reuse original Alpaca raw CSVs for any later replay."""
+    rows, audit = load_verified_alpaca(input_dir)
+    dest = Path(input_dir) / "soxs_forward_audit.json"
+    dest.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return audit
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", default=str(Path(__file__).resolve().parent / "output" / "soxs"))
-    parser.add_argument("--output-csv", default=None)
     opts = parser.parse_args()
-    dest = opts.output_csv or str(Path(opts.input_dir) / "soxs_forward_alpaca.csv")
-    print(json.dumps(convert(opts.input_dir, dest), ensure_ascii=False), flush=True)
+    print(json.dumps(audit_direct(opts.input_dir), ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
