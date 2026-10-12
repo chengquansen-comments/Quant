@@ -26,30 +26,52 @@ def cache_daily(symbol):
  return d
 
 def eligible_signals(manifest,loads=cache_daily):
- day_signals=[]
- stats=collections.Counter()
- for snap in manifest["snapshots"]:
+ """Historically admitted watchlist permits later pullbacks off the daily top-ten.
+ Every member must trace back to a prior/same-day ORIGINAL leaderboard approval.
+ """
+ signals=[]
+ counts=collections.Counter()
+ approved={}
+ all_snaps=manifest.get("warmup_snapshots",[])+manifest["snapshots"]
+ study_days={x["as_of_utc"] for x in manifest["snapshots"]}
+ for snap in all_snaps:
   day=dt.date.fromisoformat(snap["as_of_utc"][:10])-dt.timedelta(days=1)
-  for coin in snap["original_market_top10"]:
-   stats["raw_topten_member_days"]+=1
-   s=coin["symbol"];check=coin["leader_gate"]
-   if not check["qualified_research_proxy"]:
-    stats["failed_hard_gates"]+=1
-    continue
-   for key in ("hard1_good_daily_structure","hard2_first_wave_volume","hard3_relative_strength","market_spring_summer_proxy"):
-    if not check[key]:raise RuntimeError(f"Leader gateway inconsistent for {s}, {day}, {key}")
-   stats["three_hard_gates_qualified"]+=1
-   history=pit.last_k(loads(s),day,90)
-   if not history:
-    raise RuntimeError(f"Qualified symbol lacked 90 closed candles at {day}: {s}")
-   setups=old.three_setups(history,len(history)-1)
+  is_study=snap["as_of_utc"] in study_days
+  for raw in snap["original_market_top10"]:
+   if is_study:counts["raw_topten_member_days"]+=1
+   checks=raw["leader_gate"]
+   if checks["qualified_research_proxy"]:
+    approved[(raw["symbol"],str(day))]={"as_of_utc":snap["as_of_utc"],
+                                        "rank":raw["rank"],"checks":checks}
+    if is_study:counts["three_hard_gates_qualified"]+=1
+   elif is_study:counts["failed_hard_gates"]+=1
+  if not is_study:continue
+  for member in snap.get("watchlist",[]):
+   counts["watchlist_member_days"]+=1
+   sym=member["symbol"]
+   admit=member["admission_day"]
+   if dt.date.fromisoformat(admit)>day:
+    raise RuntimeError("FUTURE_WATCHLIST_ADMISSION")
+   past=approved.get((sym,admit))
+   if not past or past["as_of_utc"]!=member["admission_as_of_utc"] or past["rank"]!=member["rank_at_admission"]:
+    raise RuntimeError(f"WATCHLIST_MEMBER_HAS_NO_HISTORIC_TOP10_GATE_EVIDENCE {sym} {admit}")
+   hard=past["checks"]
+   if not all(hard[k] for k in ("hard1_good_daily_structure","hard2_first_wave_volume","hard3_relative_strength","market_spring_summer_proxy")):
+    raise RuntimeError(f"WATCHLIST_MEMBER_ADMITTED_WITH_FAILED_HARD_GATE {sym}")
+   if not member.get("market_temperature_pass_on_day"):
+    counts["off_season_cannot_trade"]+=1;continue
+   last90=pit.last_k(loads(sym),day,90)
+   if last90 is None:
+    counts["watchlist_has_no_current_90day_bars"]+=1;continue
+   setups=old.three_setups(last90,len(last90)-1)
    if not setups:
-    stats["qualified_without_buy_point"]+=1
-    continue
-   stats["qualified_buy_point_occurrences"]+=len(setups)
-   day_signals.append({"symbol":s,"day":str(day),"rank":coin["rank"],
-                       "pattern_types":[v[0] for v in setups],"history":history})
- return day_signals,stats
+    counts["qualified_without_buy_point"]+=1;continue
+   counts["qualified_buy_point_occurrences"]+=len(setups)
+   signals.append({"symbol":sym,"day":str(day),
+                   "rank":member["rank_at_admission"],
+                   "admission_day":admit,"pattern_types":[v[0] for v in setups],
+                   "history":last90})
+ return signals,counts
 
 def scan_entries(signals):
  candidates=[]
@@ -127,6 +149,8 @@ def main():
          "status":"RESEARCH_ONLY_NO_LIVE_APPROVAL",
          "data_date_window":manifest["study_dates"],"all_time_historical_symbol_inventory":manifest["observed_historical_symbols_inventory_count"],
          "raw_snapshot_memberships":stats["raw_topten_member_days"],
+         "watchlist_member_days":stats["watchlist_member_days"],
+         "original_top10_required_on_signal_day":False,
          "counts":dict(stats),"entry_rejections":dict(entry_rejections),
          "conditional_entries":len(entries),"execution":tested,
          "assumptions":{"fee_slippage_roundtrip_bps_on_notional":20,"stop_trigger":"5m futures mark-price low",
