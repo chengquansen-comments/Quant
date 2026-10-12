@@ -1,0 +1,51 @@
+name: Bitlanglang PIT Altcoin Historical 2026 Holdout
+on:
+  push:
+    paths:
+      - '.github/workflows/bitlanglang-pit-holdout-2026.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical-holdout-2026:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PIT_START: '2026-06-01'
+      PIT_END: '2026-06-30'
+      PIT_WORKERS: '24'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify no-lookahead admission and execution tests
+        run: |
+          python -m py_compile bitlanglang/historical_pit_universe_v1.py bitlanglang/historical_pit_trade_v1.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_universe test_historical_pit_trade
+      - name: Preserve historical Binance archive downloads
+        uses: actions/cache@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: pit-universe-2026-02-2026-06-s3-data-v2
+      - name: Enumerate historic Binance universe incl delisted and build June 2026 original top10
+        run: python -u bitlanglang/historical_pit_universe_v1.py
+      - name: Test only historically approved 8-coin watchlist entries with 5m futures marks
+        run: python -u bitlanglang/historical_pit_trade_v1.py
+      - name: Validate true dated universe and previous-leader watchlist
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('bitlanglang'); d=json.loads((p/'historical_pit_universe_v1.json').read_text()); t=json.loads((p/'historical_pit_trades_v1.json').read_text()); assert d['status']=='HISTORICAL_UNIVERSE_RECONSTRUCTED' and len(d['snapshots'])==30 and len(d['warmup_snapshots'])==30 and len(t['counts'])>0 and all(len(x['original_market_top10'])==10 and len(x['watchlist'])<=8 for x in d['snapshots']); print('PIT_2026_HOLDOUT_ACCEPTED')"
+      - name: Upload 2026 PIT audit snapshots and ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-pit-holdout-2026-06
+          path: |
+            bitlanglang/historical_pit_universe_v1.json
+            bitlanglang/historical_pit_universe_v1.md
+            bitlanglang/historical_pit_trades_v1.json
+            bitlanglang/historical_pit_trades_v1.md
+            bitlanglang/historical_pit_trades_v1.csv
+          if-no-files-found: warn
+          retention-days: 30
