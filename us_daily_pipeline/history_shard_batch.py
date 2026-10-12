@@ -33,7 +33,7 @@ def load_frozen_cohort(root=ROOT):
     """
     path=root/FROZEN_COHORT_FILE
     raw=path.read_bytes()
-    git_blob_sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+    git_blob_sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
     if git_blob_sha!=FROZEN_COHORT_GIT_BLOB_SHA:
         raise ValueError("HISTORY_COHORT_GATE: observed reference snapshot modified")
     source=json.loads(gzip.decompress(raw))
