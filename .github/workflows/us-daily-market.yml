@@ -26,6 +26,8 @@ jobs:
         run: python us_daily_pipeline/alpaca_collect.py
       - name: Generate source-gated ten-strategy report
         run: python us_daily_pipeline/daily_report.py
+      - name: Evaluate past research candidates without trading
+        run: python us_daily_pipeline/historical_event_study.py
       - name: Upload evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
