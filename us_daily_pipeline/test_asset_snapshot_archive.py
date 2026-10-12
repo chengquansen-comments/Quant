@@ -72,5 +72,50 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"marked as historical PIT"):
                 a.archive(root)
 
+    def test_raw_daily_market_bars_are_in_same_pit_archive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)
+            directory=fixture(root)
+            audit={"observed_snapshot_utc":"2026-10-12T22:30:00+00:00",
+                   "target_market_session":"2026-10-12","observed_daily_bars":1,
+                   "adjustment":"raw","provider":"Alpaca SIP","cap_applied":True,
+                   "batch_errors":[]}
+            daily={"target_market_session":"2026-10-12","bars":{
+                "AAPL":{"open":100,"high":101,"low":99,"close":100,"volume":2000}}}
+            (directory/"full_market_daily_audit.json").write_text(json.dumps(audit))
+            (directory/"full_market_daily_bars.json").write_text(json.dumps(daily))
+            result=a.archive(root)
+            saved=json.loads(gzip.decompress((root/result["archive_relative_path"]).read_bytes()))
+            self.assertEqual(saved["raw_market_daily_bars"]["bars"]["AAPL"]["volume"],2000)
+            self.assertFalse(result["full_daily_coverage"])
+            self.assertEqual(result["market_daily_bar_count"],1)
+    def test_failed_bars_do_not_erase_complete_member_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)
+            directory=fixture(root)
+            audit={"observed_snapshot_utc":"2026-10-12T22:30:00+00:00",
+                   "target_market_session":"2026-10-12","observed_daily_bars":0,
+                   "adjustment":"raw","provider":"Alpaca SIP","cap_applied":False,
+                   "batch_errors":[{"batch_first":"AAPL","error":"HTTP429"}]}
+            (directory/"full_market_daily_audit.json").write_text(json.dumps(audit))
+            result=a.archive(root)
+            saved=json.loads(gzip.decompress((root/result["archive_relative_path"]).read_bytes()))
+            self.assertIsNone(saved["raw_market_daily_bars"])
+            self.assertEqual(saved["market_daily_audit"]["batch_errors"][0]["error"],"HTTP429")
+            self.assertEqual(result["observed_asset_count"],2)
+    def test_daily_data_count_mismatch_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)
+            directory=fixture(root)
+            audit={"observed_snapshot_utc":"2026-10-12T22:30:00+00:00",
+                   "target_market_session":"2026-10-12","observed_daily_bars":2,
+                   "adjustment":"raw","provider":"Alpaca SIP","cap_applied":False,
+                   "batch_errors":[]}
+            (directory/"full_market_daily_audit.json").write_text(json.dumps(audit))
+            (directory/"full_market_daily_bars.json").write_text(json.dumps({
+                "target_market_session":"2026-10-12","bars":{}}))
+            with self.assertRaisesRegex(ValueError,"bar count mismatch"):
+                a.archive(root)
+
 if __name__=="__main__":
     unittest.main()
