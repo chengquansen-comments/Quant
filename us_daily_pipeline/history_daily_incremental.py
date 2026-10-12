@@ -313,12 +313,20 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
     now=now or dt.datetime.now(dt.timezone.utc)
     session=latest_completed_session(now)
     state,baselines,cohort_sha=load_bases(root)
+    probe=env.get("US_INCREMENTAL_PROBE_ONLY","0")=="1"
+    max_shards=int(env.get("US_INCREMENTAL_MAX_SHARDS","64"))
+    if max_shards<1 or max_shards>64 or (max_shards<64 and not probe):
+        raise ValueError("INCREMENTAL_GATE: partial shard mode requires explicit nonpersistent probe")
+    if probe:
+        keep=set(sorted(state)[:max_shards])
+        state={sid:record for sid,record in state.items() if sid in keep}
+        baselines={sid:value for sid,value in baselines.items() if sid in keep}
     prior=load_delta_archives(root,cohort_sha)
     replay(state,baselines,prior)
     if prior and session<max(prior):
         raise ValueError("INCREMENTAL_GATE: clock older than last sealed session")
-    sealed=session in prior
-    verify_existing=env.get("US_INCREMENTAL_VERIFY_SAME_SESSION","0")=="1"
+    sealed=session in prior and not probe
+    verify_existing=probe or env.get("US_INCREMENTAL_VERIFY_SAME_SESSION","0")=="1"
     report_rows=[]
     changes={}
     api_budget=int(env.get("US_INCREMENTAL_MAX_API_CALLS","1200"))
@@ -361,10 +369,12 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
     if len({x["asset_id"] for x in candidates})>included:
         raise ValueError("INCREMENTAL_GATE: candidate count identity mismatch")
     record={
-        "status":"ALREADY_SEALED" if sealed else "PASS_PARTIAL_MIXED_COHORT_DAILY_REFRESH",
+        "status":"PASS_PROBE_ONLY" if probe else (
+            "ALREADY_SEALED" if sealed else "PASS_PARTIAL_MIXED_COHORT_DAILY_REFRESH"),
         "market_session":session,"cohort_sha256":cohort_sha,
         "observed_shards":sorted(state),"observed_shard_count":len(state),
-        "expected_shards":64,"complete_asset_universe":len(state)==64 and included==13203,
+        "expected_shards":64,"complete_asset_universe":not probe and len(state)==64 and included==13203,
+        "probe_only":probe,
         "selected_assets":included,"current_session_screened_assets":screened,
         "excluded_assets":len(excluded),
         "research_candidate_count":len(candidates),
@@ -382,7 +392,7 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
         json.dumps(candidates,ensure_ascii=False,indent=2),encoding="utf-8")
     (out/"mixed_daily_exclusions.json").write_text(
         json.dumps(excluded,ensure_ascii=False,indent=2),encoding="utf-8")
-    if not sealed:
+    if not sealed and not probe:
         delta={"schema_version":"1.0","market_session":session,
             "cohort_sha256":cohort_sha,"model_engine_sha256":model_sha,
             "baseline_reference":"frozen_2026_10_12",
