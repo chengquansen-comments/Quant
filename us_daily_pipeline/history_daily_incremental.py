@@ -162,10 +162,11 @@ def apply_change(rows,change,session):
     if not isinstance(change,dict):
         raise ValueError("INCREMENTAL_GATE: malformed delta change")
     appended=validated_rows(change.get("appended",[]))
+    patched=validated_rows(change.get("patched",[]))
     replaced=change.get("rebased")
     if replaced is not None:
-        if appended:
-            raise ValueError("INCREMENTAL_GATE: rebase and append simultaneously")
+        if appended or patched:
+            raise ValueError("INCREMENTAL_GATE: rebase cannot coexist with patch/append")
         rewritten=validated_rows(replaced)
         if rewritten and rewritten[-1][0]>session:
             raise ValueError("INCREMENTAL_GATE: rebase includes future")
@@ -173,7 +174,12 @@ def apply_change(rows,change,session):
     last=rows[-1][0] if rows else ""
     if any(x[0]<=last or x[0]>session for x in appended):
         raise ValueError("INCREMENTAL_GATE: non-monotonic or future append")
-    return rows+appended
+    old_dates={x[0] for x in rows}
+    if any(x[0] not in old_dates or x[0]>session for x in patched):
+        raise ValueError("INCREMENTAL_GATE: patch cannot insert a date or see the future")
+    fixes={x[0]:x for x in patched}
+    result=[fixes.get(x[0],x) for x in rows]+appended
+    return validated_rows(result)
 
 def replay(state,baseline_dates,updates):
     for session,archive in sorted(updates.items()):
@@ -204,6 +210,46 @@ def check_overlap(existing,fresh,overlap_start,session):
     if any(day<=newest and day not in prior for day in fetched):
         return True
     return False
+
+def incremental_change_plan(existing,fresh,overlap_start,session):
+    """Decide local price/volume correction vs genuine historical rebase.
+
+    Split events change old adjusted PRICE levels over many sessions. Late SIP
+    prints often revise VOLUME only (or very recent OHLCV). No historical
+    price level is inferred. Older OHLC changes trigger authoritative full
+    history refetch; never derive an implied split factor.
+    """
+    fresh=validated_rows(fresh)
+    previous={x[0]:x for x in existing if overlap_start<=x[0]<=session}
+    current={x[0]:x for x in fresh}
+    latest=existing[-1][0] if existing else ""
+    if any(d not in current for d in previous):
+        return {"requires_full":True,"reason":"HISTORICAL_DATE_REMOVED"}
+    if any(d<=latest and d not in previous for d in current):
+        return {"requires_full":True,"reason":"LATE_DATE_INSERTED"}
+    recent=set(x[0] for x in existing[-2:])
+    patched=[]
+    price_edits=0
+    volume_edits=0
+    for date in sorted(previous):
+        before,after=previous[date],current[date]
+        px_changed=any(not math.isclose(float(a),float(b),
+                            rel_tol=1e-7,abs_tol=1e-5)
+                       for a,b in zip(before[1:5],after[1:5]))
+        vol_changed=not math.isclose(float(before[5]),float(after[5]),
+                                     rel_tol=1e-7,abs_tol=1e-5)
+        if px_changed and date not in recent:
+            return {"requires_full":True,
+                    "reason":"OLDER_SPLIT_ADJUSTED_PRICE_REVISION",
+                    "first_price_revision_date":date}
+        if px_changed or vol_changed:
+            patched.append(after)
+            price_edits+=int(px_changed)
+            volume_edits+=int(vol_changed)
+    appended=[x for x in fresh if x[0]>latest]
+    return {"requires_full":False,"patched":patched,"appended":appended,
+            "recent_price_edits":price_edits,"volume_edits":volume_edits,
+            "reason":"LOCAL_SIP_LATE_BAR_PATCH" if patched else "APPEND_ONLY"}
 
 def overlap_diagnostic(existing,fresh,overlap_start,session):
     """First observed overlap mismatch, public OHLCV facts only."""
@@ -248,7 +294,8 @@ def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.requ
         for symbol in group:
             previous=state[sid]["data"][symbol]
             current=[fetched[symbol][d] for d in sorted(fetched[symbol])]
-            needs_full=check_overlap(previous,current,from_date.isoformat(),session)
+            plan=incremental_change_plan(previous,current,from_date.isoformat(),session)
+            needs_full=plan["requires_full"]
             if needs_full:
                 diagnosis=overlap_diagnostic(previous,current,from_date.isoformat(),session)
                 print("INCREMENTAL_OVERLAP_REVISION "+json.dumps({
@@ -270,13 +317,20 @@ def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.requ
                 change[symbol]={"rebased":whole}
                 full_rebases.append(symbol)
             else:
-                last=previous[-1][0] if previous else ""
-                appended=[bar for bar in current if bar[0]>last]
-                if appended:
-                    change[symbol]={"appended":appended}
+                if plan["patched"] or plan["appended"]:
+                    change[symbol]={"patched":plan["patched"],
+                                    "appended":plan["appended"]}
+                    if plan["patched"]:
+                        print("INCREMENTAL_LATE_SIP_BAR_PATCH "+json.dumps({
+                            "symbol":symbol,"shard_id":sid,
+                            "patched_count":len(plan["patched"]),
+                            "price_edits":plan["recent_price_edits"],
+                            "volume_edits":plan["volume_edits"]},ensure_ascii=False),
+                            flush=True)
             if symbol in change:
                 state[sid]["data"][symbol]=apply_change(previous,change[symbol],session)
     return change,{"shard_id":sid,"symbols":len(symbols),"changed_symbols":len(change),
+        "patched_bar_count":sum(len(v.get("patched",[])) for v in change.values()),
         "full_history_rebases":full_rebases,"api_calls":call_count}
 
 def research_on_current_session(state,session,root=ROOT):
@@ -407,6 +461,7 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
         "research_candidate_count":len(candidates),
         "per_strategy":per_strategy,
         "revised_symbols_total":total_rebases,
+        "late_sip_patched_bars":sum(x["patched_bar_count"] for x in report_rows),
         "request_count":total_requests,
         "source_bar_adjustment":"split","model_engine_sha256":model_sha,
         "original_universe_is_historical_PIT":False,
