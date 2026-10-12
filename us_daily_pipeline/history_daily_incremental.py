@@ -135,6 +135,7 @@ def load_bases(root=ROOT,max_shards=MAX_PER_RUN):
 
 def load_delta_archives(root,expected_cohort):
     paths=sorted((root/"history_updates").glob("*/*/*/market_*.json.gz"))
+    model_sha=hashlib.sha256((root/"supplemental_research.py").read_bytes()).hexdigest()
     data={}
     for path in paths:
         raw=gzip.decompress(path.read_bytes())
@@ -142,7 +143,11 @@ def load_delta_archives(root,expected_cohort):
         if not path.name.endswith("_"+sha[:16]+".json.gz"):
             raise ValueError("INCREMENTAL_GATE: delta SHA mismatch")
         x=json.loads(raw)
-        if x.get("cohort_sha256")!=expected_cohort or x.get("orders_enabled") is not False:
+        if (x.get("schema_version")!="1.0" or
+            x.get("cohort_sha256")!=expected_cohort or
+            x.get("model_engine_sha256")!=model_sha or
+            x.get("not_historical_pit_or_prospective_oos") is not True or
+            x.get("orders_enabled") is not False):
             raise ValueError("INCREMENTAL_GATE: delta provenance mismatch")
         session=x.get("market_session")
         dt.date.fromisoformat(session)
