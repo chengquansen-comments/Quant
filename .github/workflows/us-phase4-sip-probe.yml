@@ -20,7 +20,7 @@ jobs:
       US_INCREMENTAL_MAX_SHARDS: '1'
       US_INCREMENTAL_VERIFY_SAME_SESSION: '1'
       US_INCREMENTAL_MAX_API_CALLS: '100'
-      US_INCREMENTAL_MAX_FULL_REBASES: '2'
+      US_INCREMENTAL_MAX_FULL_REBASES: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
