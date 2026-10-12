@@ -182,12 +182,14 @@ def chart(case,bars,btc,where):
 def verify_reviewer_csv(path,cases):
  with pathlib.Path(path).open(newline="",encoding="utf8") as f:
   x=list(csv.DictReader(f))
- wanted={"case_id","label","confidence","notes"}
+ wanted={"case_id","chart","label","confidence","notes"}
  if not x or set(x[0])!=wanted:raise RuntimeError("P6_REVIEWER_SCHEMA_INVALID")
  ids=[r["case_id"] for r in x]
  if len(ids)!=len(cases) or set(ids)!={c["case_id"] for c in cases} or len(ids)!=len(set(ids)):
   raise RuntimeError("P6_REVIEWER_CASES_MISMATCH")
  for row in x:
+  if row["chart"]!=f"blind_charts/{row['case_id']}.png":
+   raise RuntimeError("P6_REVIEWER_CHART_LOCATION_CHANGED")
   if row["label"] or row["confidence"] or row["notes"]:
    raise RuntimeError("P6_REVIEWER_TEMPLATE_MUST_START_WITHOUT_PRELABELS")
  return len(x)
