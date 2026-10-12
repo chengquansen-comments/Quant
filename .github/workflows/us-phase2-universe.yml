@@ -1,0 +1,60 @@
+name: US Phase2 Universe Coverage
+on:
+  workflow_dispatch:
+    inputs:
+      shard_id:
+        description: 'Deterministic current-asset shard ID'
+        required: false
+        default: '0'
+      shard_count:
+        description: 'Number of partitions'
+        required: false
+        default: '64'
+      symbol_cap:
+        description: 'Maximum symbol history downloads within this shard; 0 means no cap'
+        required: false
+        default: '8'
+      lookback_days:
+        description: 'History lookback (30-3650 calendar days)'
+        required: false
+        default: '650'
+  push:
+    paths:
+      - 'us_daily_pipeline/broad_universe.py'
+      - 'us_daily_pipeline/test_broad_universe.py'
+      - '.github/workflows/us-phase2-universe.yml'
+  schedule:
+    - cron: '15 02 * * 0'
+permissions:
+  contents: read
+concurrency:
+  group: us-phase2-universe-coverage
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      US_UNIVERSE_SHARD_COUNT: ${{ inputs.shard_count || '64' }}
+      US_UNIVERSE_SHARD_ID: ${{ inputs.shard_id || '0' }}
+      US_UNIVERSE_SYMBOL_CAP: ${{ inputs.symbol_cap || '8' }}
+      US_UNIVERSE_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run data-universe and OOS unit tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
+      - name: Census current Alpaca assets and audit one historical shard
+        run: python us_daily_pipeline/broad_universe.py
+      - name: Save current-universe census and history even on partial failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-universe-coverage
+          path: us_daily_pipeline/output/universe/
+          if-no-files-found: warn
+          retention-days: 90
