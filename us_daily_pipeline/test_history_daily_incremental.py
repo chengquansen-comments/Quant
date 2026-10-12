@@ -1,5 +1,6 @@
 """Phase4 daily split-adjustment reconciliation, stale-input and no-trade tests."""
 import copy
+import hashlib
 import datetime as dt
 import gzip
 import hashlib
@@ -267,6 +268,32 @@ class IncrementalTests(unittest.TestCase):
             (folder/("market_2026-10-13_"+sha[:16]+".json.gz")).write_bytes(data)
             with self.assertRaisesRegex(ValueError,"provenance mismatch"):
                 inc.load_delta_archives(root,"expected")
+    def test_legacy_oct12_delta_sha_bound_asof_attestation_restores_late_volume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            fixture_root(root,shards=(0,))
+            session=BASE.isoformat()
+            body={"schema_version":"1.0","market_session":session,
+                  "cohort_sha256":"frozen_fake_sha",
+                  "model_engine_sha256":hashlib.sha256(
+                      (root/"supplemental_research.py").read_bytes()).hexdigest(),
+                  "not_historical_pit_or_prospective_oos":True,
+                  "orders_enabled":False,
+                  "changes":{"0":{"TST0":{"patched":[
+                      [session,100,101,99,100,1007]],"appended":[]}}}}
+            zipped,sha=inc.bytes_pack(body)
+            folder=root/"history_updates"/"2026"/"10"/"12"
+            folder.mkdir(parents=True)
+            (folder/("market_"+session+"_"+sha[:16]+".json.gz")).write_bytes(zipped)
+            attest={"schema_version":"1.0","records":{sha:{
+                "market_session":session,"observed_at_utc":"2026-10-12T23:20:02+00:00"}}}
+            (root/"history_updates"/"legacy_observation_attestations_v1.json").write_text(json.dumps(attest))
+            updates=inc.load_delta_archives(root,"frozen_fake_sha")
+            self.assertIn("legacy_observation_attestation_sha256",updates[session])
+            state={0:{"selection":[],"data":{"TST0":rows()},
+                     "baseline_observed_utc":"2026-10-12T22:30:00+00:00"}}
+            inc.replay(state,{0:session},updates)
+            self.assertEqual(state[0]["data"]["TST0"][-1][5],1007)
     def test_previously_archived_delta_from_another_engine_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
