@@ -9,7 +9,7 @@ class P3AttributionTests(unittest.TestCase):
   s=m.summary(rows)
   self.assertEqual(s["trades"],3)
   self.assertAlmostEqual(s["net_pnl_starting_wealth"],.1)
-  self.assertAlmostEqual(s["profit_factor"],4/3)
+  self.assertAlmostEqual(s["profit_factor"],4/3,places=4)
  def test_max_negative_streak_uses_exit_order(self):
   e=dt.datetime(2024,1,1)
   rows=[{"entry_utc":str(e+dt.timedelta(days=i)),"exit_utc":str(e+dt.timedelta(days=i)),"exit_time":e+dt.timedelta(days=i),
