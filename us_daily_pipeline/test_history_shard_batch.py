@@ -142,6 +142,26 @@ class ShardTests(unittest.TestCase):
             f.write_bytes(raw)
             with self.assertRaises(Exception):
                 rs.load_archive(folder)
+    def test_frozen_observed_oct12_cohort_recovers_13203_eligible_assets(self):
+        from broad_universe import prepare_universe
+        universe,origin,digest=h.load_frozen_cohort(ROOT)
+        eligible,selected,audit,verified=prepare_universe(universe,0,1,0)
+        self.assertEqual(origin.startswith("git-observed:"),True)
+        self.assertEqual(audit["input_asset_records"],33571)
+        self.assertEqual(audit["eligible_current_assets"],13203)
+        self.assertEqual(digest,verified)
+        self.assertEqual(len(eligible),13203)
+    def test_tampered_frozen_asset_archive_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)
+            origin=ROOT/h.FROZEN_COHORT_FILE
+            target=root/h.FROZEN_COHORT_FILE
+            target.parent.mkdir(parents=True,exist_ok=True)
+            raw=bytearray(origin.read_bytes())
+            raw[-1]=(raw[-1]+1)%256
+            target.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError,"reference snapshot modified"):
+                h.load_frozen_cohort(root)
     def test_20_bar_candidate_has_no_forward_backfill(self):
         specs=daily_report.read_json(ROOT/"strategy_registry.json")
         config=daily_report.read_json(ROOT/"supplemental_assumptions_v1.json")
