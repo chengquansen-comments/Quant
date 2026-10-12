@@ -130,8 +130,12 @@ def parse_archive(raw,symbol,ym):
    raise RuntimeError(f"INVALID_DAILY_BAR {symbol} {ym} {ts}")
   out.append({"t":ts,"o":o,"h":h,"l":l,"c":c,"v":v})
  if not out:raise RuntimeError(f"EMPTY_ARCHIVE {symbol} {ym}")
- if any(out[i]["t"]-out[i-1]["t"]!=86400000 for i in range(1,len(out))):
-  raise RuntimeError(f"GAPPED_MONTHLY_ARCHIVE {symbol} {ym}")
+ # A gap in actual exchange trading is NOT synthetic daily history.
+ # Keep only observed candles. Ranking requires two consecutive daily bars;
+ # all three hard gates require 90 consecutive daily bars.
+ if any(out[i]["t"]<=out[i-1]["t"] or
+        (out[i]["t"]-out[i-1]["t"])%86400000!=0 for i in range(1,len(out))):
+  raise RuntimeError(f"INVALID_MONTHLY_TIMESTAMP_ORDER {symbol} {ym}")
  return out
 
 def month_data(item):
@@ -140,11 +144,11 @@ def month_data(item):
  cache=CACHE/sym/filename
  if cache.is_file():raw=cache.read_bytes()
  else:
-  raw=get(DATA+"/"+key)
+  raw=get(DATA+"/"+urllib.parse.quote(key,safe="/"))
   cache.parent.mkdir(parents=True,exist_ok=True)
   cache.write_bytes(raw)
  bars=parse_archive(raw,sym,ym)
- return sym,ym,{"sha256":hashlib.sha256(raw).hexdigest(),"bars":len(bars),"archive_key":key},bars
+ return sym,ym,{"sha256":hashlib.sha256(raw).hexdigest(),"bars":len(bars),"internal_gap_days":sum((bars[i]["t"]-bars[i-1]["t"])//86400000-1 for i in range(1,len(bars))),"archive_key":key},bars
 
 def dayts(d):return int(dt.datetime.combine(d,dt.time(),dt.timezone.utc).timestamp()*1000)
 def ret(a,b):return a/b-1 if b else 0
@@ -372,6 +376,7 @@ def main():
          "limitations":["Historical trading/halt status not directly reconstructed from exchangeInfo point-in-time; observed OHLCV proves traded but not exact status at instant",
                         "Exact 24-hour Binance ticker last-price vs prior-price is approximated by UTC close-to-close, not intra-day rolling ranking",
                         "Missing <2 completed daily bars cannot be ranked; newly listed assets may require first-trade data",
+                        "Sparse historical trading or suspensions are preserved as missing calendar days, never forward-filled",
                         "Three original discretionary leader criteria approximated by declared research thresholds; not guaranteed exact trader interpretation",
                         "Watchlist expiry 30 days, max8, box invalidation 3% are research proxies not specified numeric thresholds in original MD",
                         "Ranking discovery includes delisted symbol prefixes but cannot certify archive completeness beyond public S3 listing",
