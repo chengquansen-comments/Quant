@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install shared market calendar for SOXS evidence gate
+        run: python -m pip install 'exchange_calendars>=4,<5'
       - name: Run zero-false-signal unit tests
         run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
       - name: Collect Alpaca SIP EOD
@@ -32,6 +34,17 @@ jobs:
         run: python us_daily_pipeline/market_relative_study.py
       - name: Pre-registered prospective-only OOS
         run: python us_daily_pipeline/prospective_oos.py
+      - name: Collect separate SOXS frozen-replay market data via common Alpaca SIP collector
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          US_SYMBOLS: SOXS,SOXX,QQQ
+          US_OUTPUT_DIR: output/soxs
+          US_START_DATE: '2026-08-05'
+          US_MIN_BARS: '16'
+        run: python us_daily_pipeline/alpaca_collect.py
+      - name: Gate and normalize SOXS frozen paper-replay input
+        run: python us_daily_pipeline/soxs_forward_bridge.py
       - name: Upload evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
