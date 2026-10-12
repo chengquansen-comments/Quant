@@ -3,7 +3,7 @@
 import os,json,csv,datetime as dt,time,pathlib,urllib.parse,urllib.request,urllib.error
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path(__file__).resolve().parent
-OUT=ROOT/"output"
+OUT=ROOT/os.getenv("US_OUTPUT_DIR","output")
 SYMBOLS=[x.strip().upper() for x in os.getenv("US_SYMBOLS","SPY,QQQ,IWM,SMH,IGV,NVDA,MSFT,AAPL,AMZN,META,GOOGL,AVGO,TSLA,MU,TSM,ESTC,GCT,XOM").split(",") if x.strip()]
 def diagnose(key,secret):
     """Probe old historical SIP and IEX; never silently substitute IEX."""
@@ -35,7 +35,10 @@ def collect():
     today=now_ny.date()
     # Current NY trading day is included only after a conservative 17:00 ET EOD cutoff.
     latest_complete=today if now_ny.time()>=dt.time(17,0) else today-dt.timedelta(days=1)
-    start=(today-dt.timedelta(days=650)).isoformat()
+    start=os.getenv("US_START_DATE") or (today-dt.timedelta(days=650)).isoformat()
+    if dt.date.fromisoformat(start)>today:raise ValueError("INVALID_US_START_DATE")
+    min_bars=int(os.getenv("US_MIN_BARS","220"))
+    if min_bars<2:raise ValueError("INVALID_US_MIN_BARS")
     # SIP free-tier requests must end strictly before the last 15 minutes.
     # Use a conservative 30-minute lag in UTC; date-only 'today' can be
     # interpreted as a future cutoff and cause Alpaca HTTP 403.
@@ -103,7 +106,7 @@ def collect():
                 if not (0<x["l"]<=min(x["o"],x["c"])<=max(x["o"],x["c"])<=x["h"] and x["v"]>=0):raise ValueError("INVALID_OHLCV")
                 clean[date.isoformat()]=[date.isoformat(),x["o"],x["h"],x["l"],x["c"],x["v"]]
             values=[clean[k] for k in sorted(clean)]
-            if len(values)<220:raise ValueError("INSUFFICIENT_BARS_"+str(len(values)))
+            if len(values)<min_bars:raise ValueError("INSUFFICIENT_BARS_"+str(len(values)))
             if (today-dt.date.fromisoformat(values[-1][0])).days>7:raise ValueError("STALE_LAST_BAR")
             with (OUT/(symbol+".csv")).open("w",newline="") as f:
                 writer=csv.writer(f);writer.writerow(["date","open","high","low","close","volume"]);writer.writerows(values)
