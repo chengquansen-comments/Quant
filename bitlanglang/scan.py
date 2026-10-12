@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Read-only exchange OHLCV collector. Never synthesizes missing candles."""
+import datetime as dt, json, pathlib, time, urllib.parse, urllib.request
+BASES=[("binance","https://data-api.binance.vision"),("okx","https://www.okx.com")]
+def req(base,path,**params):
+    url=base+path+"?"+urllib.parse.urlencode(params)
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as r:return json.load(r)
+def run_binance():
+    base=BASES[0][1]
+    info=req(base,"/api/v3/exchangeInfo")["symbols"]
+    allowed={x["symbol"] for x in info if x["quoteAsset"]=="USDT" and x["status"]=="TRADING" and x.get("isSpotTradingAllowed",True)}
+    tick=req(base,"/api/v3/ticker/24hr")
+    top=sorted((x for x in tick if x["symbol"] in allowed and x["symbol"] not in ("BTCUSDT","ETHUSDT")),key=lambda x:float(x["priceChangePercent"]),reverse=True)[:10]
+    def bars(symbol,tf,n):
+        rows=req(base,"/api/v3/klines",symbol=symbol,interval=tf,limit=n)
+        now=int(time.time()*1000)
+        return [{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[6])} for x in rows if int(x[6])<now]
+    return "binance",top,{s:{"1d":bars(s,"1d",100),"5m":bars(s,"5m",120)} for s in ["BTCUSDT","ETHUSDT"]+[t["symbol"] for t in top]}
+def run_okx():
+    base=BASES[1][1]
+    data=req(base,"/api/v5/market/tickers",instType="SPOT")
+    if data.get("code")!="0":raise RuntimeError(str(data)[:200])
+    ts=[x for x in data["data"] if x["instId"].endswith("-USDT") and x["instId"] not in ("BTC-USDT","ETH-USDT") and float(x.get("open24h") or 0)>0]
+    top=sorted(ts,key=lambda x:float(x["last"])/float(x["open24h"])-1,reverse=True)[:10]
+    def bars(symbol,tf,limit):
+        # history-candles returns at most 100 rows per request; 100 closed bars suffice for 90 days
+        d=req(base,"/api/v5/market/history-candles",instId=symbol,bar=tf,limit=limit)
+        if d.get("code")!="0":raise RuntimeError(str(d)[:200])
+        return sorted([{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[0])+ (86400000 if tf=="1Dutc" else 300000)-1} for x in d["data"] if x[8]=="1"],key=lambda x:x["ts"])
+    return "okx",top,{s:{"1d":bars(s,"1Dutc",100),"5m":bars(s,"5m",100)} for s in ["BTC-USDT","ETH-USDT"]+[t["instId"] for t in top]}
+def main():
+    errors=[]
+    for fn in (run_binance,run_okx):
+        try:
+            source,top,coins=fn()
+            if any(len(v["1d"])<90 or len(v["5m"])<50 for v in coins.values()):raise ValueError("Insufficient closed candle coverage")
+            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins}
+            break
+        except Exception as e:errors.append(f"{fn.__name__}: {type(e).__name__}: {e}")
+    else:result={"status":"SOURCE_UNAVAILABLE","errors":errors,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"coins":{}}
+    out=pathlib.Path("bitlanglang/evidence.json")
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf8")
+    print("status",result["status"],"source",result.get("source"),"symbols",len(result["coins"]))
+    if result["status"]!="COLLECTED":raise SystemExit(2)
+if __name__=="__main__":main()
