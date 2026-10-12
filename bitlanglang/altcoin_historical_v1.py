@@ -47,6 +47,13 @@ def loadzip(market,kind,sym,tf,y,m):
     cache.parent.mkdir(parents=True,exist_ok=True)
     cache.write_bytes(raw)
     break
+   except urllib.error.HTTPError as ex:
+    # Official archive 403/404 is a permanent unavailable-contract/month,
+    # not a transient network failure. Never retry or invent missing candles.
+    if ex.code in (403,404):
+     raise RuntimeError(f"ARCHIVE_CONFIRMED_ABSENT {market} {kind} {sym} {tf} {y}-{m:02d} HTTP{ex.code}") from ex
+    err=ex
+    time.sleep(min(2**attempt,4))
    except (urllib.error.URLError,TimeoutError,OSError,zipfile.BadZipFile,ValueError) as ex:
     err=ex
     time.sleep(min(2**attempt,4))
