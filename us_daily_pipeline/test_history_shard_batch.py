@@ -162,6 +162,21 @@ class ShardTests(unittest.TestCase):
             target.write_bytes(raw)
             with self.assertRaisesRegex(ValueError,"reference snapshot modified"):
                 h.load_frozen_cohort(root)
+    def test_old_latest_bar_does_not_generate_today_candidate(self):
+        specs=daily_report.read_json(ROOT/"strategy_registry.json")
+        config=daily_report.read_json(ROOT/"supplemental_assumptions_v1.json")
+        base=dt.date(2025,1,1)
+        rows=[[(base+dt.timedelta(days=i)).isoformat(),100,101,99,100,100]
+              for i in range(240)]
+        rows[-1]=["2026-10-09",145,150,140,146,1000]
+        pack={"data":{"TST0":rows},
+              "selection":[{"symbol":"TST0","asset_id":"1"}],
+              "outcomes":{"TST0":{"bars":240,"status":"PASS"}},
+              "collection_trace":{"latest_complete_ny":"2026-10-12"}}
+        candidates,excluded,counts=rs.evaluate(pack,specs,config)
+        self.assertEqual(candidates,[])
+        self.assertEqual(excluded[0]["reason"],"NO_BAR_ON_LATEST_COMPLETE_SESSION")
+        self.assertEqual(counts["screened"],0)
     def test_20_bar_candidate_has_no_forward_backfill(self):
         specs=daily_report.read_json(ROOT/"strategy_registry.json")
         config=daily_report.read_json(ROOT/"supplemental_assumptions_v1.json")
