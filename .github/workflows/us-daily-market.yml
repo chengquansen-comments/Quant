@@ -30,6 +30,8 @@ jobs:
         run: python us_daily_pipeline/historical_event_study.py
       - name: SPY-matched research attribution and fee stress
         run: python us_daily_pipeline/market_relative_study.py
+      - name: Pre-registered prospective-only OOS
+        run: python us_daily_pipeline/prospective_oos.py
       - name: Upload evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,4 +39,4 @@ jobs:
           name: us-market-evidence
           path: us_daily_pipeline/output/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90
