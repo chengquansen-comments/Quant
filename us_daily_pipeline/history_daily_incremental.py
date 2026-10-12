@@ -129,7 +129,8 @@ def load_bases(root=ROOT,max_shards=MAX_PER_RUN):
             raise ValueError("INCREMENTAL_GATE: selection bars mismatch")
         state[sid]={"selection":pack["selection"],"data":{
             sym:validated_rows(pack["data"][sym]) for sym in symbols},
-            "base_sha256":sha}
+            "base_sha256":sha,
+            "baseline_observed_utc":pack["observed_at_utc"]}
         baseline_dates[sid]=pack["collection_trace"]["latest_complete_ny"]
     return state,baseline_dates,expected
 
@@ -187,9 +188,17 @@ def replay(state,baseline_dates,updates):
             sid=int(sid_text)
             if sid not in state:
                 continue
-            if session<=baseline_dates[sid]:
-                # Later baseline refetch already contains this older session.
+            if session<baseline_dates[sid]:
+                # A newer baseline contains every prior-day session already.
                 continue
+            if session==baseline_dates[sid]:
+                # Same-session SIP late prints (especially volume) can arrive
+                # AFTER the full shard's earlier observed timestamp. Patches
+                # are only replayed when the delta is genuinely newer.
+                delta_time=archive.get("observed_at_utc")
+                baseline_time=state[sid].get("baseline_observed_utc")
+                if not delta_time or not baseline_time or delta_time<=baseline_time:
+                    continue
             if set(group)-set(state[sid]["data"]):
                 raise ValueError("INCREMENTAL_GATE: introduced alien symbol")
             for sym,change in group.items():
@@ -476,6 +485,7 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
         json.dumps(excluded,ensure_ascii=False,indent=2),encoding="utf-8")
     if not sealed and not probe:
         delta={"schema_version":"1.0","market_session":session,
+            "observed_at_utc":now.astimezone(dt.timezone.utc).isoformat(),
             "cohort_sha256":cohort_sha,"model_engine_sha256":model_sha,
             "baseline_reference":"frozen_2026_10_12",
             "changes":changes,"per_shard_audit":report_rows,
