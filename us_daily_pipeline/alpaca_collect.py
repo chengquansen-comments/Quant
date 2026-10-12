@@ -43,31 +43,54 @@ def collect():
     print("ALPACA_PERMISSION_PROBE "+json.dumps(probes,ensure_ascii=False))
     if probes["sip"].get("http")!=200:
         raise RuntimeError("HISTORICAL_SIP_PROBE_FAILED; see alpaca_permission_probe.json")
-    result={s:[] for s in SYMBOLS};token=None;pages=0
-    while True:
-        params={"symbols":",".join(SYMBOLS),"timeframe":"1Day","start":start,"end":end,"feed":"sip","adjustment":"split","limit":"10000"}
-        if token:params["page_token"]=token
-        url="https://data.alpaca.markets/v2/stocks/bars?"+urllib.parse.urlencode(params)
-        request=urllib.request.Request(url,headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret})
-        for attempt in range(5):
-            try:
-                with urllib.request.urlopen(request,timeout=45) as response:body=json.load(response)
-                break
-            except urllib.error.HTTPError as e:
-                if e.code in (401,403):
-                    detail=e.read(2048).decode("utf-8","replace")
-                    try: detail=json.loads(detail).get("message","unknown")
-                    except (ValueError,AttributeError): detail="unknown"
-                    raise RuntimeError("ALPACA_SIP_HTTP_"+str(e.code)+": "+str(detail)[:300]) from None
-                if e.code not in (429,500,502,503,504) or attempt==4:raise
-                time.sleep(min(2**attempt,8))
-        for symbol,rows in body.get("bars",{}).items():
-            if symbol in result:result[symbol].extend(rows)
-        pages+=1;token=body.get("next_page_token")
-        if not token:break
-        if pages>1000:raise RuntimeError("PAGINATION_GUARD")
+    # Bounded requests: one symbol per request, at most 30 calendar days.
+    # Preserve SIP as the sole production feed and paginate every window.
+    result={symbol:[] for symbol in SYMBOLS}
+    pages=0
+    windows=0
+    cursor=dt.date.fromisoformat(start)
+    end_date=dt.datetime.fromisoformat(end.replace("Z","+00:00")).date()
+    while cursor<=end_date:
+        stop=min(cursor+dt.timedelta(days=29),end_date)
+        # The last window uses the lagged timestamp; earlier windows end
+        # at midnight UTC on the day following the inclusive window.
+        stop_utc=(dt.datetime.combine(stop+dt.timedelta(days=1),dt.time.min,tzinfo=dt.timezone.utc))
+        cutoff=min(stop_utc,dt.datetime.fromisoformat(end.replace("Z","+00:00")))
+        for symbol in SYMBOLS:
+            token=None
+            page_count=0
+            while True:
+                params={"symbols":symbol,"timeframe":"1Day",
+                        "start":dt.datetime.combine(cursor,dt.time.min,tzinfo=dt.timezone.utc).isoformat().replace("+00:00","Z"),
+                        "end":cutoff.isoformat().replace("+00:00","Z"),
+                        "feed":"sip","adjustment":"split","limit":"1000"}
+                if token:params["page_token"]=token
+                url="https://data.alpaca.markets/v2/stocks/bars?"+urllib.parse.urlencode(params)
+                request=urllib.request.Request(url,headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret})
+                for attempt in range(5):
+                    try:
+                        with urllib.request.urlopen(request,timeout=45) as response:body=json.load(response)
+                        break
+                    except urllib.error.HTTPError as e:
+                        raw=e.read(2048).decode("utf-8","replace")
+                        try:detail=str(json.loads(raw).get("message","unknown"))[:300]
+                        except (ValueError,AttributeError):detail="unknown"
+                        if e.code in (401,403):
+                            raise RuntimeError(f"ALPACA_SIP_HTTP_{e.code} symbol={symbol} window={cursor}:{stop} message={detail}") from None
+                        if e.code not in (429,500,502,503,504) or attempt==4:
+                            raise RuntimeError(f"ALPACA_HTTP_{e.code} symbol={symbol} window={cursor}:{stop} message={detail}") from None
+                        time.sleep(min(2**attempt,8))
+                result[symbol].extend(body.get("bars",{}).get(symbol,[]))
+                pages+=1
+                page_count+=1
+                token=body.get("next_page_token")
+                if not token:break
+                if page_count>100:raise RuntimeError(f"PAGINATION_GUARD symbol={symbol} window={cursor}:{stop}")
+        windows+=1
+        print(f"ALPACA_WINDOW_DONE {cursor} {stop} symbols={len(SYMBOLS)} pages={pages}",flush=True)
+        cursor=stop+dt.timedelta(days=1)
     OUT.mkdir(exist_ok=True,parents=True)
-    report={"provider":"alpaca","feed":"sip","adjustment":"split","generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"FAIL","pages":pages,"symbols":[],"failures":[]}
+    report={"provider":"alpaca","feed":"sip","adjustment":"split","generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"FAIL","pages":pages,"windows":windows,"symbols":[],"failures":[]}
     for symbol,rows in result.items():
         try:
             clean={}
