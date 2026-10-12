@@ -31,6 +31,7 @@ jobs:
     env:
       APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
       APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      US_HISTORY_COHORT_MODE: 'frozen_2026_10_12'
       US_HISTORY_SHARD_COUNT: '64'
       US_HISTORY_SYMBOL_CAP: ${{ inputs.symbol_cap || '0' }}
       US_HISTORY_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
@@ -54,7 +55,16 @@ jobs:
           python - <<'PY'
           import datetime as dt,os
           current=os.getenv("INPUT_SHARD_ID","auto")
-          idx=(dt.datetime.now(dt.timezone.utc).date().toordinal())%64 if current=="auto" else int(current)
+          # Tuesday through Saturday UTC correspond to prior NY Mon-Fri EOD.
+          # Consecutive scheduled sessions advance consecutive shard IDs.
+          utc_today=dt.datetime.now(dt.timezone.utc).date()
+          anchor=dt.date(2026,10,13)
+          if current=="auto":
+              elapsed=max(0,(utc_today-anchor).days)
+              sessions=sum((anchor+dt.timedelta(days=i)).weekday() in (1,2,3,4,5) for i in range(elapsed+1))
+              idx=max(0,sessions-1)%64
+          else:
+              idx=int(current)
           if not 0<=idx<64:raise SystemExit("HISTORY_SHARD_ID_INVALID")
           with open(os.environ["GITHUB_ENV"],"a") as f:
               f.write("US_HISTORY_SHARD_ID="+str(idx)+"\n")
