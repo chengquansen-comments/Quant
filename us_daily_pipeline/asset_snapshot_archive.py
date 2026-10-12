@@ -39,17 +39,20 @@ def archive(root=ROOT):
         if daily_audit.get("observed_snapshot_utc")!=census["asof_observed_utc"]:
             raise ValueError("PIT_ARCHIVE_GATE_FAILED: daily bars from different member snapshot")
         if daily_audit.get("batch_errors"):
-            raise ValueError("PIT_ARCHIVE_GATE_FAILED: rejected failed market data batches")
-        daily_bars_path=out/"full_market_daily_bars.json"
-        if not daily_bars_path.is_file():
-            raise ValueError("PIT_ARCHIVE_GATE_FAILED: missing daily bars payload")
-        observed_eod=json.loads(daily_bars_path.read_text(encoding="utf-8"))
-        if observed_eod.get("target_market_session")!=daily_audit.get("target_market_session"):
-            raise ValueError("PIT_ARCHIVE_GATE_FAILED: session date mismatch")
-        if len(observed_eod.get("bars",{}))!=daily_audit.get("observed_daily_bars"):
-            raise ValueError("PIT_ARCHIVE_GATE_FAILED: bar count mismatch")
-        if daily_audit.get("adjustment")!="raw" or daily_audit.get("provider")!="Alpaca SIP":
-            raise ValueError("PIT_ARCHIVE_GATE_FAILED: must capture raw SIP bars only")
+            # Archive the COMPLETE census even if the optional daily bar scan
+            # failed; preserve batch errors as explicit audit, no partial bars.
+            observed_eod=None
+        else:
+            daily_bars_path=out/"full_market_daily_bars.json"
+            if not daily_bars_path.is_file():
+                raise ValueError("PIT_ARCHIVE_GATE_FAILED: missing daily bars payload")
+            observed_eod=json.loads(daily_bars_path.read_text(encoding="utf-8"))
+            if observed_eod.get("target_market_session")!=daily_audit.get("target_market_session"):
+                raise ValueError("PIT_ARCHIVE_GATE_FAILED: session date mismatch")
+            if len(observed_eod.get("bars",{}))!=daily_audit.get("observed_daily_bars"):
+                raise ValueError("PIT_ARCHIVE_GATE_FAILED: bar count mismatch")
+            if daily_audit.get("adjustment")!="raw" or daily_audit.get("provider")!="Alpaca SIP":
+                raise ValueError("PIT_ARCHIVE_GATE_FAILED: must capture raw SIP bars only")
     source_payload={
         "schema_version":"1.0","observation_time_utc":observed.astimezone(dt.timezone.utc).isoformat(),
         "observation_market_date_ny":asof_ny,
@@ -63,7 +66,7 @@ def archive(root=ROOT):
         "status_effective_dates_available":False,
         "observation_granularity":"daily_snapshot_only",
         "asset_records":assets,
-        "market_daily_audit":daily_audit if observed_eod is not None else None,
+        "market_daily_audit":daily_audit if daily_audit_file.exists() else None,
         "raw_market_daily_bars":observed_eod if observed_eod is not None else None,
     }
     raw=json.dumps(source_payload,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
