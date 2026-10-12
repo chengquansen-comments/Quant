@@ -21,9 +21,9 @@ def swing_highs(a):
     return sorted(out)
 def risk_plan(symbol,turn,daily,mark,collected,source):
     if not turn:return None,"5分钟拐点未确认"
-    if source!="binance":return None,"现货来源与合约标记价来源不同"
+    if source not in ("binance","okx"):return None,"非支持交易所的合约标记价"
     if not isinstance(mark,dict) or mark.get("status")!="VERIFIED":return None,"缺少已核验合约标记价"
-    if mark.get("symbol")!=symbol or mark.get("contract_type")!="PERPETUAL" or mark.get("contract_status")!="TRADING":
+    if mark.get("exchange")!=source or mark.get("symbol")!=symbol or mark.get("contract_type")!="PERPETUAL" or mark.get("contract_status")!="TRADING":
         return None,"合约身份/永续类型/状态检查失败"
     try:
         age=instant(collected)-instant(mark["observed_utc"])
