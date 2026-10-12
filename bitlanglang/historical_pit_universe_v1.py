@@ -46,7 +46,7 @@ for _ in range(HISTORY_MONTHS):
  BASE=(BASE-dt.timedelta(days=1)).replace(day=1)
 MONTH_END=END.replace(day=1)
 if START>END or (END-START).days>62:raise ValueError("Only bounded ≤63-day independently auditable pilot batches")
-if START.year!=END.year or BASE.year!=START.year:raise ValueError("Single-year archive listing pilot only")
+if START.year!=END.year:raise ValueError("Single-year tested holding window; archive warmup may cross years")
 if MAX_WORKERS<1 or MAX_WORKERS>40:raise ValueError("PIT_WORKERS out of bounds")
 
 def get(url,retries=3):
@@ -96,19 +96,20 @@ def expected_months():
   y,m=(y+1,1) if m==12 else (y,m+1)
 
 def monthly_inventory(symbol):
- prefix=f"{PREFIX}{symbol}/1d/{symbol}-1d-{START.year}-"
+ """Check actual archive keys for ALL warmup years; delisted pairs remain discoverable."""
+ allowed=set(expected_months())
  known={}
- for page in list_pages(prefix,delimiter=""):
-  for e in page.findall("{*}Contents/{*}Key"):
-   key=e.text
-   if not key or not key.endswith(".zip"):continue
-   leaf=key.split("/")[-1]
-   try:
-    ym=leaf.removesuffix(".zip").split("-")[-2:]
-    y,m=int(ym[0]),int(ym[1])
-   except (ValueError,IndexError):continue
-   if (y,m) in set(expected_months()):
-    known[(y,m)]=key
+ for year in sorted({y for y,m in allowed}):
+  prefix=f"{PREFIX}{symbol}/1d/{symbol}-1d-{year}-"
+  for page in list_pages(prefix,delimiter=""):
+   for e in page.findall("{*}Contents/{*}Key"):
+    key=e.text
+    if not key or not key.endswith(".zip"):continue
+    leaf=key.split("/")[-1]
+    try:
+     yy,mm=map(int,leaf.removesuffix(".zip").split("-")[-2:])
+    except (ValueError,IndexError):continue
+    if (yy,mm) in allowed:known[(yy,mm)]=key
  return symbol,known
 
 def parse_archive(raw,symbol,ym):
