@@ -21,7 +21,7 @@ import p4_pullback_events as evt
 
 ROOT=pathlib.Path(__file__).parent
 
-def gate_entries_only(signals,admissions):
+def gate_entries_only(signals,admissions,classifier=evt.classify_daily):
  candidates=[]
  counts=collections.Counter()
  reasons=collections.Counter()
@@ -38,7 +38,7 @@ def gate_entries_only(signals,admissions):
    evidence=admissions.get((raw["symbol"],raw["admission_day"]))
    if not evidence or evidence["rank"]!=raw["rank"]:
     raise RuntimeError("P4b_POINT_IN_TIME_ADMISSION_OR_RANK_MISMATCH")
-   episode,diag=evt.classify_daily(raw["symbol"],raw["admission_day"],
+   episode,diag=classifier(raw["symbol"],raw["admission_day"],
                                     evidence["breakout_day"],raw["history"],raw["day"])
    if episode is not None: eid=episode.event_id
    if diag["reason"]=="ready" and episode and episode.episode_number<=2:
@@ -70,7 +70,7 @@ def gate_entries_only(signals,admissions):
   raise RuntimeError("P4b_CREATED_NEW_ENTRY_DAYS")
  return candidates,counts,reasons,signal_audit
 
-def replay(manifest,p2,p4a_report=None):
+def replay(manifest,p2,p4a_report=None,classifier=evt.classify_daily):
  if manifest.get("status")!="HISTORICAL_UNIVERSE_RECONSTRUCTED":
   raise RuntimeError("FROZEN_PIT_MARKET_NOT_APPROVED")
  start,end=cont.schedule(manifest)
@@ -83,7 +83,7 @@ def replay(manifest,p2,p4a_report=None):
   raise RuntimeError("P4b_INCOMPLETE_OFFICIAL_SPOT_KLINE_CACHE")
  frozen_signals,selection_counts=old_trade.eligible_signals(manifest,loads=cache)
  if len(frozen_signals)<92:raise RuntimeError("P4b_HISTORIC_BUY_SIGNALS_INSUFFICIENT")
- raw,counts,reasons,audit=gate_entries_only(frozen_signals,p4a.historical_evidence(manifest))
+ raw,counts,reasons,audit=gate_entries_only(frozen_signals,p4a.historical_evidence(manifest),classifier=classifier)
  print("P4b_WAIT_FOR_CONFIRMED_EXECUTION",dict(counts),"reasons",dict(reasons),flush=True)
  entries,rejected=old_trade.scan_entries(raw)
  print("P4b_FUTURES_5M_CONFIRMATIONS",len(entries),dict(rejected),flush=True)
