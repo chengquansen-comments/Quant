@@ -18,9 +18,6 @@ on:
         description: 'Consecutive shards per dispatch (1..8); 4 per scheduled session'
         required: false
         default: '4'
-  push:
-    paths:
-      - '.github/workflows/us-phase3-history.yml'
   schedule:
     - cron: '10 00 * * 2-6'
 concurrency:
