@@ -27,11 +27,11 @@ class AltcoinResearchTests(unittest.TestCase):
  def test_five_minute_turn_executes_next_bar_open(self):
   x=[fivemin(i) for i in range(12)]
   x[2]=fivemin(2,l=9.95)
-  x[3]=fivemin(3,l=9.90)
-  x[4]=fivemin(4,l=9.30,c=9.5,o=9.7,h=9.8)
-  x[5]=fivemin(5,l=9.5,h=9.9,c=9.75,o=9.6)
-  x[6]=fivemin(6,l=9.6,h=9.9,c=9.7,o=9.8)
-  x[7]=fivemin(7,l=9.5,h=10,c=9.8,o=9.7)
+  x[3]=fivemin(3,l=9.95)
+  x[4]=fivemin(4,l=9.89,c=9.95,o=10.0,h=10.1)
+  x[5]=fivemin(5,l=9.92,h=10.0,c=9.95,o=9.97)
+  x[6]=fivemin(6,l=9.92,h=10.0,c=9.98,o=9.99)
+  x[7]=fivemin(7,l=9.93,h=10.0,c=9.95,o=9.98)
   x[8]=fivemin(8,o=9.8,h=10.7,l=9.7,c=10.6)
   x[9]=fivemin(9,o=10.6,h=10.7,l=10.5,c=10.65)
   mark={z["t"]:dict(z) for z in x}
