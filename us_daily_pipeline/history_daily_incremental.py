@@ -317,6 +317,16 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
     candidates,excluded,per_strategy,screened,model_sha=research_on_current_session(
         state,session,root=root)
     included=sum(len(x["selection"]) for x in state.values())
+    api_budget=int(env.get("US_INCREMENTAL_MAX_API_CALLS","1200"))
+    rebase_budget=int(env.get("US_INCREMENTAL_MAX_FULL_REBASES","25"))
+    if not 20<=api_budget<=10000 or not 0<=rebase_budget<=500:
+        raise ValueError("INCREMENTAL_GATE: invalid API/rebase safety budget")
+    total_requests=sum(x["api_calls"] for x in report_rows)
+    total_rebases=sum(len(x["full_history_rebases"]) for x in report_rows)
+    if total_requests>api_budget or total_rebases>rebase_budget:
+        raise RuntimeError("INCREMENTAL_GATE: data revision wave or API cost over budget")
+    if included>0 and screened<max(1,int(included*0.30)):
+        raise RuntimeError("INCREMENTAL_GATE: too few complete-session bars, possible SIP outage")
     if screened+len(excluded)!=included:
         raise ValueError("INCREMENTAL_GATE: asset coverage mismatch")
     if len({x["asset_id"] for x in candidates})>included:
@@ -330,8 +340,8 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
         "excluded_assets":len(excluded),
         "research_candidate_count":len(candidates),
         "per_strategy":per_strategy,
-        "revised_symbols_total":sum(len(x["full_history_rebases"]) for x in report_rows),
-        "request_count":sum(x["api_calls"] for x in report_rows),
+        "revised_symbols_total":total_rebases,
+        "request_count":total_requests,
         "source_bar_adjustment":"split","model_engine_sha256":model_sha,
         "original_universe_is_historical_PIT":False,
         "registered_independent_oos":False,"orders_enabled":False}
