@@ -97,6 +97,7 @@ def run():
     with (P/"daily_report.md").open("a",encoding="utf8") as w:
         w.write("\n## 七、正式风险门控 v3.1\n\n")
         w.write("市场温度："+("春夏研究代理通过" if market else "未通过，禁止新开仓")+"。\n\n")
+        w.write(f"合约标记价成功核验：{len(evidence.get('futures_marks',{}))}/{len(out.get('checks',[]))}。核验失败绝不使用其他交易所价格冒充。\n\n")
         w.write("信号状态：**"+out["status"]+"**；条件信号不代表可自动执行的合约订单。\n\n")
         for row in out.get("checks",[]):
             w.write("- **"+row["symbol"]+"**："+("; ".join(row["reasons"]) if row["reasons"] else "结构及市场门槛通过，见条件计划")+"。\n")
