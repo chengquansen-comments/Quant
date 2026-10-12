@@ -44,7 +44,7 @@ class StageTests(unittest.TestCase):
   self.assertIsNone(e)
   self.assertEqual(d["reason"],"big_divergence_invalidates_buy2")
  def test_third_structural_event_is_prohibited(self):
-  s=[100,96,97,100.3,100.4,96,97,100.5,100.6,96,97]
+  s=[100,96,97,100.3,100.4,96,97,100.7,101.0,96,97]
   e,d=classify(s)
   self.assertEqual(e.episode_number,3)
   self.assertEqual(d["reason"],"third_or_later_real_structural_divergence")
