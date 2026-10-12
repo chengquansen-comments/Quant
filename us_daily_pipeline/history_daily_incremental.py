@@ -78,7 +78,17 @@ def near_bar(a,b):
                for x,y in zip(a[1:],b[1:]))
 
 def load_bases(root=ROOT,max_shards=MAX_PER_RUN):
-    expected=history.load_frozen_cohort(root)[2]
+    frozen_assets,_,expected=history.load_frozen_cohort(root)
+    allowed={}
+    if frozen_assets:
+        all_eligible,selected,_,actual=history.universe.prepare_universe(
+            frozen_assets,0,1,0)
+        if actual!=expected:
+            raise ValueError("INCREMENTAL_GATE: frozen census reconstitution mismatch")
+        for asset in all_eligible:
+            ident=asset["asset_id"]
+            shard=int(hashlib.sha256(ident.encode()).hexdigest()[:16],16)%64
+            allowed[ident]=(asset["symbol"],shard)
     archives=sorted((root/"history_shards").glob("shard_*/history_*.json.gz"))
     best={}
     for file in archives:
@@ -111,6 +121,8 @@ def load_bases(root=ROOT,max_shards=MAX_PER_RUN):
             identifier=entry["asset_id"]
             if symbol in symbols or identifier in ids:
                 raise ValueError("INCREMENTAL_GATE: duplicate symbol or ID")
+            if allowed and allowed.get(identifier)!=(symbol,sid):
+                raise ValueError("INCREMENTAL_GATE: symbol/asset ID not in frozen shard")
             ids[identifier]=sid
             symbols.add(symbol)
         if symbols!=set(pack["data"]):
@@ -335,7 +347,7 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
         "status":"ALREADY_SEALED" if sealed else "PASS_PARTIAL_MIXED_COHORT_DAILY_REFRESH",
         "market_session":session,"cohort_sha256":cohort_sha,
         "observed_shards":sorted(state),"observed_shard_count":len(state),
-        "expected_shards":64,"complete_asset_universe":len(state)==64,
+        "expected_shards":64,"complete_asset_universe":len(state)==64 and included==13203,
         "selected_assets":included,"current_session_screened_assets":screened,
         "excluded_assets":len(excluded),
         "research_candidate_count":len(candidates),
