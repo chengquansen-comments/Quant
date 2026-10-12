@@ -63,3 +63,26 @@ python us_daily_pipeline/history_daily_incremental.py
 ```
 
 `US_INCREMENTAL_VERIFY_SAME_SESSION=1` 仅用于验收已完整归档当日行情与SIP复权窗口一致；日常不重复拉取已经封存的同一交易日。真实每日更新在GitHub Actions收盘后定时执行。
+
+## 首轮真实生产验收（2026-10-12完整交易日）
+
+| 指标 | 实测结果 |
+|---|---:|
+| 已验证冻结资产历史分片 | 5/64 |
+| 5片资产总数 | 1,058 |
+| 当日完整日K且具备研究历史 | 856 |
+| 因缺历史或缺当日日K排除 | 202 |
+| 研究候选（非订单） | 127 |
+| 经核验的晚到SIP成交量数据补丁 | 257 |
+| 真正需要整段历史重抓 | 0 |
+| 本轮真实SIP请求 | 33 |
+| 永久压缩更新归档 | 已成功提交 |
+| 订单执行 | 0 |
+
+- [GitHub Actions真实端到端验收PASS](https://github.com/chengquansen-comments/Quant/actions/runs/38321437452)。
+- [原始中文日报、候选与排除项的证据Artifact](https://github.com/chengquansen-comments/Quant/actions/runs/38321437452/artifacts/11778284623)。
+- 永久归档：`history_updates/2026/10/12/market_2026-10-12_a30f1a4140d90567.json.gz`。
+- 永久归档完整SHA256：`a30f1a4140d905670703b5ab08d6156db6c906ae38e6f99049d98e4f2d9f8ecb`。
+- 初次版本还没有记录`observed_at_utc`；原件**不得修改**。补充`history_updates/legacy_observation_attestations_v1.json`，以已成功的GitHub Actions日志UTC 23:20:02作为安全的观察时间上界，并严格绑定原归档完整SHA256。对这类同交易日晚到的成交量修订，重放时按实际观察顺序决定是否覆盖已有归档。
+- 新增源数据修订分类：近期成交量修订及最近两交易日局部价量更正使用有来源指纹的`patched`记录；较早日期的复权价格变化、历史K线增删仍必须抓取完整拆股调整历史。`check_overlap`用于提示出现任何修订，`incremental_change_plan`进一步区分修补或重抓。
+- 再强调：127条仅来自**已经有历史的5片**，不是全13,203条资产今日完整筛选；127也不是独立样本外Alpha或实际交易结果。
