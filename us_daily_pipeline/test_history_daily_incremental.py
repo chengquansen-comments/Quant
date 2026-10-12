@@ -149,6 +149,31 @@ class IncrementalTests(unittest.TestCase):
                 self.assertEqual(b["status"],"ALREADY_SEALED")
                 self.assertEqual(b["request_count"],0)
                 self.assertEqual(b["current_session_screened_assets"],2)
+    def test_missing_market_day_sip_bars_blocks_false_zero_signal_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            fixture_root(root,shards=(0,1))
+            env={"APCA_API_KEY_ID":"fixture","APCA_API_SECRET_KEY":"fixture"}
+            empty=lambda *args:{"bars":{},"next_page_token":None}
+            with patch.object(history,"load_frozen_cohort",return_value=([],"","frozen_fake_sha")):
+                with self.assertRaisesRegex(RuntimeError,"possible SIP outage"):
+                    inc.run(root=root,env=env,now=NOW,fetcher=empty)
+            self.assertFalse(list((root/"history_updates").glob("**/*.json.gz")))
+    def test_rebase_limit_stops_excessive_revision_cost(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            fixture_root(root,shards=(0,1))
+            env={"APCA_API_KEY_ID":"fixture","APCA_API_SECRET_KEY":"fixture",
+                 "US_INCREMENTAL_MAX_FULL_REBASES":"0"}
+            def refresh_factory(symbols,key,secret,now,lookback,group_size,fetcher):
+                return {symbols[0]:rows(final=DAY)},{"requests":1}
+            def changed(url,key,secret):
+                return fake_api(url,key,secret,adjusted=True)
+            with patch.object(history,"load_frozen_cohort",return_value=([],"","frozen_fake_sha")):
+                with patch.object(history,"gather_history",side_effect=refresh_factory):
+                    with self.assertRaisesRegex(RuntimeError,"over budget"):
+                        inc.run(root=root,env=env,now=NOW,fetcher=changed)
+            self.assertFalse(list((root/"history_updates").glob("**/*.json.gz")))
     def test_source_delta_cross_cohort_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
