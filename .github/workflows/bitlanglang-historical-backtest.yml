@@ -1,9 +1,11 @@
-name: Bitlanglang Historical Backtest Phase 1
+name: Bitlanglang Historical Backtest v2
 on:
   workflow_dispatch:
   push:
     paths:
       - 'bitlanglang/historical_backtest_phase1.py'
+      - 'bitlanglang/historical_backtest_v2.py'
+      - 'bitlanglang/test_historical_backtest_v2.py'
       - '.github/workflows/bitlanglang-historical-backtest.yml'
 permissions:
   contents: read
@@ -16,20 +18,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Syntax check
-        run: python -m py_compile bitlanglang/historical_backtest_phase1.py
-      - name: Download 2023-2026 exchange archives and run time-ordered BTC baseline
-        run: python -u bitlanglang/historical_backtest_phase1.py
-      - name: Validate backtest outputs
+      - name: Compile source
+        run: python -m py_compile bitlanglang/historical_backtest_phase1.py bitlanglang/historical_backtest_v2.py bitlanglang/test_historical_backtest_v2.py
+      - name: Validate no-lookahead and cash accounting offline
+        run: cd bitlanglang && python -m unittest -v test_historical_backtest_v2
+      - name: Run audited 2023-2026 historical BTC baseline
+        run: python -u bitlanglang/historical_backtest_v2.py
+      - name: Verify result completeness and fail closed
         run: |
-          python -c "import json; d=json.load(open('bitlanglang/historical_backtest_phase1.json')); assert d['daily_bars']>1200 and d['status']=='PHASE1_BTC_BASELINE_COMPLETE'; print('PHASE1_ACCEPTED',d['daily_bars'])"
-      - name: Upload historical backtest report and trades
+          python -c "import json; x=json.load(open('bitlanglang/historical_backtest_v2.json')); assert x['status']=='BTC_BASELINE_V2_AUDITED' and x['daily_bars']>1200 and len(x['sensitivity'])==18; assert x['periods']['research_2023_2025']['strategy']['observed_days']>1000; assert x['periods']['holdout_2026']['strategy']['observed_days']>=250; print('V2_AUDIT_ACCEPTED',x['daily_bars'])"
+      - name: Upload audited metrics and complete trade ledger
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bitlanglang-historical-phase1
+          name: bitlanglang-historical-v2
           path: |
-            bitlanglang/historical_backtest_phase1.json
-            bitlanglang/historical_backtest_phase1.md
+            bitlanglang/historical_backtest_v2.json
+            bitlanglang/historical_backtest_v2.md
+            bitlanglang/historical_backtest_v2_trades.csv
           if-no-files-found: warn
           retention-days: 30
