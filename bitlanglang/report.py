@@ -80,7 +80,7 @@ lines=[f"# Bit浪浪交易日报｜{(now+dt.timedelta(hours=8)):%Y-%m-%d}", "",
  "|---|---:|---:|---:|---:|---|---:|---|"]
 for r in rows:
  t=tops[r["symbol"]]
- lines.append(f"| {r['symbol']} | {gain(t):+.2f}% | {r['seven']:+.2f}% | {r['vol']:.2f}× | {r['base_high']:.8g} | {'是' if r['breakout'] else '否'} | {f'{r['rs']:+.2f}pct' if r['rs'] is not None else '样本不足'} | {'有（待结合买点）' if r['turn'] else '无'} |")
+ rs_text = ('%+.2fpct' % r['rs']) if r['rs'] is not None else '样本不足'\n lines.append(f"| {r['symbol']} | {gain(t):+.2f}% | {r['seven']:+.2f}% | {r['vol']:.2f}× | {r['base_high']:.8g} | {'是' if r['breakout'] else '否'} | {rs_text} | {'有（待结合买点）' if r['turn'] else '无'} |")
 lines+=["", "*回撤相对强度：最近7个BTC回落日，币种当日收益减BTC当日收益的中位数；仅作辅助证据，不等同于原MD的抗跌性确认。14日区间上沿为诊断性代理，不能代替人工确认箱体与上方压力。", "",
  "## 三、原策略逐项证据", "",
  "| 原MD条件 | 本轮自动检查 | 最终判定 |","|---|---|---|",
