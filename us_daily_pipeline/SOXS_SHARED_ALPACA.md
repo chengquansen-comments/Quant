@@ -12,22 +12,27 @@
 
 源为 Alpaca `/v2/stocks/bars`，`timeframe=1Day`、`feed=sip`、`adjustment=split`。仅使用完整美东交易日收盘后的日K；不允许静默回退至 IEX、Yahoo 或未校验数据。
 
-`python us_daily_pipeline/soxs_forward_bridge.py` 读取 `output/soxs/SOXS.csv`、`SOXX.csv`、`QQQ.csv` 和同目录 `alpaca_audit.json`，输出：
+运行 `python us_daily_pipeline/soxs_forward_bridge.py` 直接读取现有 `output/soxs/SOXS.csv`、`SOXX.csv`、`QQQ.csv` 和 `alpaca_audit.json`，**只写 `soxs_forward_audit.json` 元数据，不生成任何第二份价格 CSV**。
 
-- `output/soxs/soxs_forward_alpaca.csv`：`date,SOXS_open,SOXS_close,SOXX_open,SOXX_close,QQQ_open,QQQ_close,source,quality`。
-- `output/soxs/soxs_forward_audit.json`：`status`、数据窗口、交易日数量、原始文件与标准化文件 SHA256、锚点与 XNYS 日历检查。
+冻结 SOXS 回放可在内存中直接获取经验证的输入：
 
-**阻断条件**：不满足 SIP PASS/拆股口径、三标的不齐/日历不一致、缺失或重复日K、8月6日冻结基准价及8月7日衔接价不匹配、不完整当日数据。不能把存在拆股断点的数据用强行缩放蒙混过关。
+```python
+from us_daily_pipeline.soxs_forward_bridge import load_verified_alpaca_frame
+bars = load_verified_alpaca_frame("us_daily_pipeline/output/soxs")
+# bars: pandas.DataFrame，包含 date, SOXS_open/close, SOXX_open/close, QQQ_open/close, source, quality
+# 将 bars 直接送入冻结版 v112_forward_engine 的 build_context / run_forward
+```
+
+原采集器的三只ETF源数据就是唯一价格事实源；本适配层只负责在读取时校验、内存对齐与产生审计 JSON。没有二次下载，也没有中间标准化行情文件。
+
+**阻断条件**：不满足 SIP PASS/拆股口径、三标的不齐/日历不一致、缺失或重复日K、8月6日冻结基准价及8月7日衔接价不匹配、不完整当日数据。
+
 
 ## 回放入口
 
-本仓库只负责共用行情采集及可审计标准化，不修改 SOXS 冻结量化策略的源码及参数。将 Actions artifact 中的 `soxs_forward_alpaca.csv` 提供给既有 v11.2 研究包（包含 `upstream_v110.zip`）：
+本仓库的共用采集器输出原始 Alpaca 单标的日线；SOXS 研究包中的冻结 v11.2 引擎可通过 `--alpaca-output-dir` 直接读这些源文件，在内存中调用共享 `load_verified_alpaca_frame`，不需要 `--prices` 或人工生成二次 CSV。
 
-```bash
-python v112_forward_engine.py --prices /path/to/us-market-evidence/soxs/soxs_forward_alpaca.csv
-```
-
-v11.2 原引擎仍负责：2026-08-06 截断周四不得提前确认周收盘、周五 2026-08-07 正确收盘确认、次交易日开盘成交、原冻结仓位状态、v8.7/BOOST50/LAG1_FROZEN 三路径（50%与60%底仓）。
+冻结策略仍负责：2026-08-06 截断周四不得提前确认周收盘、周五 2026-08-07 正确收盘确认、次交易日开盘成交、原冻结仓位状态、v8.7/BOOST50/LAG1_FROZEN 三路径（50%与60%底仓）。
 
 **绝不在日报 Actions 中生成真实交易指令**。`orders_enabled=false`。训练截止为2026-08-06；截至2026-10-12新增行情属于后验追溯，不视为规则冻结后实时前瞻。
 
@@ -39,7 +44,7 @@ python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
 # 只有已配置 APCA_API_KEY_ID / APCA_API_SECRET_KEY 的 Actions 才能跑真实 SIP。
 ```
 
-9项纯离线新增门禁测试覆盖正常标准化、IEX拒绝、adjustment拒绝、价格断点、日K缺失与重复、未收完日K、三标的末日不一致及不可覆盖已有标准化输出。
+10项纯离线新增门禁测试覆盖内存对齐与禁止二次CSV、、IEX拒绝、adjustment拒绝、价格断点、日K缺失与重复、未收完日K、三标的末日不一致及不可覆盖已有标准化输出。
 
 GitHub Actions Secrets 原样复用：`APCA_API_KEY_ID`、`APCA_API_SECRET_KEY`；不提交凭证，严禁打印 token。
 
