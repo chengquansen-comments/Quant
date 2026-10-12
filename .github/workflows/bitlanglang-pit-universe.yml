@@ -4,6 +4,8 @@ on:
     paths:
       - 'bitlanglang/historical_pit_universe_v1.py'
       - 'bitlanglang/test_historical_pit_universe.py'
+      - 'bitlanglang/historical_pit_trade_v1.py'
+      - 'bitlanglang/test_historical_pit_trade.py'
       - '.github/workflows/bitlanglang-pit-universe.yml'
   workflow_dispatch:
 permissions:
@@ -23,9 +25,9 @@ jobs:
           python-version: '3.11'
       - name: Audit code and run no-lookahead selection tests
         run: |
-          python -m py_compile bitlanglang/historical_pit_universe_v1.py
+          python -m py_compile bitlanglang/historical_pit_universe_v1.py bitlanglang/historical_pit_trade_v1.py
           cd bitlanglang
-          python -m unittest -v test_historical_pit_universe
+          python -m unittest -v test_historical_pit_universe test_historical_pit_trade
       - name: Cache immutable historical spot archive files
         uses: actions/cache@v4
         with:
@@ -33,9 +35,11 @@ jobs:
           key: pit-universe-2025-07-2025-10-s3-data-v1
       - name: Enumerate historical Binance symbols and reconstruct each historical top ten
         run: python -u bitlanglang/historical_pit_universe_v1.py
+      - name: Simulate only PIT qualified buy-points with real 5m futures mark data
+        run: python -u bitlanglang/historical_pit_trade_v1.py
       - name: Verify full historical universe and strict original top10
         run: |
-          python -c "import pathlib,json; p=pathlib.Path('bitlanglang'); j=json.loads((p/'historical_pit_universe_v1.json').read_text()); assert j['status']=='HISTORICAL_UNIVERSE_RECONSTRUCTED'; assert len(j['snapshots'])==7; assert j['observed_historical_symbols_inventory_count']>=300; assert all(len(x['original_market_top10'])==10 for x in j['snapshots']); assert all(x['universe_observed_24h']>=200 for x in j['snapshots']); print('PIT_RANKING_ACCEPTED')"
+          python -c "import pathlib,json; p=pathlib.Path('bitlanglang'); j=json.loads((p/'historical_pit_universe_v1.json').read_text()); assert json.loads((p/'historical_pit_trades_v1.json').read_text())['status']=='RESEARCH_ONLY_NO_LIVE_APPROVAL'; assert j['status']=='HISTORICAL_UNIVERSE_RECONSTRUCTED'; assert len(j['snapshots'])==7; assert j['observed_historical_symbols_inventory_count']>=300; assert all(len(x['original_market_top10'])==10 for x in j['snapshots']); assert all(x['universe_observed_24h']>=200 for x in j['snapshots']); print('PIT_RANKING_ACCEPTED')"
       - name: Upload market breadth snapshots, top10 and audit manifest
         if: always()
         uses: actions/upload-artifact@v4
@@ -44,5 +48,8 @@ jobs:
           path: |
             bitlanglang/historical_pit_universe_v1.json
             bitlanglang/historical_pit_universe_v1.md
+            bitlanglang/historical_pit_trades_v1.json
+            bitlanglang/historical_pit_trades_v1.md
+            bitlanglang/historical_pit_trades_v1.csv
           if-no-files-found: warn
           retention-days: 30
