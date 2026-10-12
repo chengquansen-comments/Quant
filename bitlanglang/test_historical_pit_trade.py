@@ -14,7 +14,10 @@ class PitTradesTests(unittest.TestCase):
   denied=dict(approved,hard1_good_daily_structure=False,qualified_research_proxy=False)
   r={"snapshots":[{"as_of_utc":"2025-10-02T00:00:00+00:00",
      "original_market_top10":[{"symbol":"AUSDT","rank":1,"leader_gate":approved},
-                              {"symbol":"BUSDT","rank":2,"leader_gate":denied}]}]}
+                              {"symbol":"BUSDT","rank":2,"leader_gate":denied}],
+     "watchlist":[{"symbol":"AUSDT","rank_at_admission":1,"admission_day":"2025-10-01",
+                   "admission_as_of_utc":"2025-10-02T00:00:00+00:00",
+                   "market_temperature_pass_on_day":True}]}]}
   data={pit.dayts(self.d-dt.timedelta(days=i)):kline(self.d-dt.timedelta(days=i)) for i in range(90)}
   def load(sym):return data
   with patch.object(t.old,"three_setups",return_value=[("BUY2_PULLBACK",20,110,95)]):
@@ -23,6 +26,22 @@ class PitTradesTests(unittest.TestCase):
   self.assertEqual(found[0]["symbol"],"AUSDT")
   self.assertEqual(s["raw_topten_member_days"],2)
   self.assertEqual(s["failed_hard_gates"],1)
+ def test_prior_admitted_coin_is_eligible_even_when_no_longer_top10(self):
+  passed={"market_spring_summer_proxy":True,"hard1_good_daily_structure":True,
+          "hard2_first_wave_volume":True,"hard3_relative_strength":True,"qualified_research_proxy":True}
+  adm={"symbol":"DELISTUSDT","rank_at_admission":1,"admission_day":"2025-09-30",
+       "admission_as_of_utc":"2025-10-01T00:00:00+00:00","market_temperature_pass_on_day":True}
+  manifest={"warmup_snapshots":[{"as_of_utc":"2025-10-01T00:00:00+00:00",
+                                 "original_market_top10":[{"symbol":"DELISTUSDT","rank":1,"leader_gate":passed}]}],
+            "snapshots":[{"as_of_utc":"2025-10-02T00:00:00+00:00",
+                          "original_market_top10":[{"symbol":"OTHERUSDT","rank":1,"leader_gate":dict(passed,qualified_research_proxy=False)}],
+                          "watchlist":[adm]}]}
+  history={pit.dayts(self.d-dt.timedelta(days=i)):kline(self.d-dt.timedelta(days=i)) for i in range(90)}
+  with patch.object(t.old,"three_setups",return_value=[("BUY2_PULLBACK",20,110,95)]):
+   found,counts=t.eligible_signals(manifest,lambda s:history)
+  self.assertEqual(len(found),1)
+  self.assertEqual(found[0]["symbol"],"DELISTUSDT")
+  self.assertEqual(counts["watchlist_member_days"],1)
  def test_no_current_coin_list_in_pit_execution(self):
   with self.assertRaises(ValueError):
    t.pit.hard_gates([kline(self.d)],[kline(self.d-dt.timedelta(days=1))])
