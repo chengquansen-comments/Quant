@@ -130,13 +130,20 @@ def parse_archive(raw,symbol,ym):
    raise RuntimeError(f"INVALID_DAILY_BAR {symbol} {ym} {ts}")
   out.append({"t":ts,"o":o,"h":h,"l":l,"c":c,"v":v})
  if not out:raise RuntimeError(f"EMPTY_ARCHIVE {symbol} {ym}")
- # A gap in actual exchange trading is NOT synthetic daily history.
- # Keep only observed candles. Ranking requires two consecutive daily bars;
- # all three hard gates require 90 consecutive daily bars.
- if any(out[i]["t"]<=out[i-1]["t"] or
-        (out[i]["t"]-out[i-1]["t"])%86400000!=0 for i in range(1,len(out))):
-  raise RuntimeError(f"INVALID_MONTHLY_TIMESTAMP_ORDER {symbol} {ym}")
- return out
+ # Binance archive 2026-02 AXSUSDT contains one byte-identical duplicate
+ # 1d bar on 2026-02-10. Discard ONLY identical copies; conflicting duplicates fail.
+ # Genuine missing days remain missing, never forward-filled.
+ clean=[]
+ for bar in out:
+  if clean and bar["t"]==clean[-1]["t"]:
+   if bar!=clean[-1]:raise RuntimeError(f"CONFLICTING_DUPLICATE_DAILY_BAR {symbol} {ym} {bar['t']}")
+   print("EXACT_DUPLICATE_DAILY_CANDLE_DISCARDED",symbol,ym,bar["t"],flush=True)
+   continue
+  if clean and (bar["t"]<clean[-1]["t"] or
+                (bar["t"]-clean[-1]["t"])%86400000!=0):
+   raise RuntimeError(f"INVALID_MONTHLY_TIMESTAMP_ORDER {symbol} {ym}")
+  clean.append(bar)
+ return clean
 
 def month_data(item):
  sym,ym,key=item
