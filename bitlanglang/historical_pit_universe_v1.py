@@ -45,8 +45,11 @@ BASE=START.replace(day=1)
 for _ in range(HISTORY_MONTHS):
  BASE=(BASE-dt.timedelta(days=1)).replace(day=1)
 MONTH_END=END.replace(day=1)
-if START>END or (END-START).days>62:raise ValueError("Only bounded ≤63-day independently auditable pilot batches")
-if START.year!=END.year:raise ValueError("Single-year tested holding window; archive warmup may cross years")
+LONG_RANGE=os.environ.get("PIT_LONG_RANGE","0")=="1"
+MAX_SPAN_DAYS=1500 if LONG_RANGE else 63
+if START>END or (END-START).days>=MAX_SPAN_DAYS:raise ValueError(f"PIT window exceeds bounded {MAX_SPAN_DAYS}-day range")
+if START.year!=END.year and not LONG_RANGE:raise ValueError("Cross-year coverage requires explicit PIT_LONG_RANGE=1")
+if END>dt.date(2026,9,30):raise ValueError("Research window must end by last fully archived Sept 2026 month")
 if MAX_WORKERS<1 or MAX_WORKERS>40:raise ValueError("PIT_WORKERS out of bounds")
 
 def get(url,retries=3):
@@ -371,6 +374,7 @@ def main():
   day+=dt.timedelta(days=1)
  output={"version":"point-in-time-universe-v1","status":"HISTORICAL_UNIVERSE_RECONSTRUCTED",
          "study_dates":[str(START),str(END)],"timezone":"UTC",
+         "continuous_day_count":(END-START).days+1,"cross_year":START.year!=END.year,
          "market":"Binance SPOT USDT historical archive; original daily top10 never substituted",
          "universe_method":"Enumerate complete exchange historical monthly archive symbol prefix index, including older/delisted pairs; require actual 1d OHLCV present at as-of timestamp.",
          "rank_method":"Past 24h exactly at UTC midnight via prior two closed 1d candles, not intraday 24h ticker snapshot",
