@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "purpose": "AUDIT_ONLY_LEGACY_DAILY_SPLIT_ADJUSTED_SIP_LATE_PRINT_OBSERVATION_TIME",
+  "records": {
+    "a30f1a4140d905670703b5ab08d6156db6c906ae38e6f99049d98e4f2d9f8ecb": {
+      "market_session": "2026-10-12",
+      "observed_at_utc": "2026-10-12T23:20:02+00:00",
+      "method": "BOUND_FROM_COMPLETED_SUCCESSFUL_GITHUB_ACTION_RUN",
+      "workflow_run_id": 38321437452,
+      "workflow_run_url": "https://github.com/chengquansen-comments/Quant/actions/runs/38321437452",
+      "actual_workflow_log": "US_INCREMENTAL_DAILY result logged 2026-10-12T23:20:02Z; the archived SHA256 matches the workflow audit artifact",
+      "attestation_quality": "TIMESTAMP_UPPER_BOUND_AT_DAILY_REPORT_GENERATION; collector requests occurred before this log, after source baseline timestamps",
+      "note": "The original content-addressed archive has no observed_at_utc. This audit annotation supplies a conservative observed upper bound. Original gzip bytes never altered."
+    }
+  },
+  "allow_auto_trading": false,
+  "historical_pit_unbiased": false
+}
