@@ -56,3 +56,16 @@ Actions附件 `bitlanglang-market-evidence` 内：
 - GitHub Actions独立执行 `.github/workflows/bitlanglang-pit-universe.yml`，保留各日原始前十、拒绝理由、真实行情文件SHA与逐笔交易账本。
 
 **局限：** UTC日线收盘时点的close-to-close 24小时涨幅是历史重建代理，不是交易所任意盘中滚动24h ticker快照；历史状态只由有实际K线证明，缺乏历史exchangeInfo精确状态；主观形态/上方压力的量化阈值属于研究代理；20日超时退出是研究额外规则而非原MD。当前只完成短期试运行，不能宣称历史2025—2026完整无偏回测、真实年化收益和回撤。
+
+
+## P1 全周期历史真实选币与连续回测（2026-10-13 已验收）
+
+- 工程入口：`historical_pit_universe_v1.py` → `historical_pit_continuous_v1.py`；单测：`test_historical_pit_universe.py`、`test_historical_pit_trade.py`、`test_historical_pit_continuous.py`。
+- 已成功的全周期 Actions：`.github/workflows/bitlanglang-p1-full-history.yml`，验收 run **38316072031**，覆盖2023-01-01至2026-09-30共**1369个自然日**，每日原前十+历史观察池不跨月清零；期末不强制平仓。
+- 官方 Binance 归档：历史共枚举755个USDT交易对前缀，读取并校验19,438份月度现货K线归档文件（保留每份SHA256）；通过记录每日13,690个原榜单席位。严格无未来数据选币，不以今天的16币种倒填历史。
+- 历史研究代理共1021次当日满足三个龙头门槛，观察池6814币日，606次买点候选；合约5分钟/两档3R条件后执行92笔已平仓交易。
+- **研究性结果，绝非原始MD的最终收益承诺：** 账户累计收益+88.6513%，胜率33.696%，Profit Factor 1.2815；逐日盯市最大回撤-49.9872%，已观察5分钟mark低点回撤-50.9006%。年度账户收益约2023 +73.76%、2024 -37.67%、2025 +178.65%、2026前9月 -37.49%，波动及回撤很高，**不可晋级实盘**。
+- 使用成本假设单笔双边合计20bp；**没有**历史资金费率、保证金清算与真实成交簿建模。三硬门槛中的箱体宽度35%、上方压力8%、量1.2倍、观察池保留30天等系单独标记的研究代理，尚未验证能完全复现原MD的主观判断。
+- 本版新增5分钟mark盯市权益、跨月跨年账户复利、一笔在途交易互斥、缺失持仓数据fail-closed；不使用原MD之外的20天强制退出。
+- 附件 `bitlanglang-p1-full-history-2023-2026`：`historical_pit_universe_v1.json`（每日10强与每个官方月归档SHA）、`historical_pit_continuous_v1.json`、`historical_pit_continuous_trades.csv`、`historical_pit_continuous_nav.csv`、两个Markdown报告。
+- 下一阶段P2是按原始MD逐条复现/人工样本核验三硬门槛、三买点和两档压力止盈；P3之后才允许独立Alpha寻找及稳健的walk-forward。
