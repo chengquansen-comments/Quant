@@ -1,0 +1,67 @@
+name: Bitlanglang P1 Continuous Historical Acceptance
+on:
+  push:
+    paths:
+      - 'bitlanglang/historical_pit_continuous_v1.py'
+      - 'bitlanglang/test_historical_pit_continuous.py'
+      - '.github/workflows/bitlanglang-p1-continuous.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cross-month-portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PIT_START: '2025-10-01'
+      PIT_END: '2025-11-30'
+      PIT_WORKERS: '24'
+      PIT_LONG_RANGE: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline guard tests - no-lookahead, 3 hard gates, continuous portfolio
+        run: |
+          python -m py_compile bitlanglang/historical_pit_universe_v1.py bitlanglang/historical_pit_trade_v1.py bitlanglang/historical_pit_continuous_v1.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_universe test_historical_pit_trade test_historical_pit_continuous
+      - name: Reuse official historical spot archive files
+        uses: actions/cache@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-pit-2025-06-2025-11-v1
+      - name: Reconstruct 61 complete historical spot market snapshots and persisting leader watchlist
+        run: python -u bitlanglang/historical_pit_universe_v1.py
+      - name: Execute one cross-month cash ledger with 5m mark to market and no timeout sell
+        run: python -u bitlanglang/historical_pit_continuous_v1.py
+      - name: Verify contiguous dates and no monthly reset
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('bitlanglang')
+          u=json.loads((p/'historical_pit_universe_v1.json').read_text())
+          r=json.loads((p/'historical_pit_continuous_v1.json').read_text())
+          assert u['continuous_day_count']==61 and len(u['snapshots'])==61
+          assert r['execution']['period_boundary_resets']==0
+          assert r['execution']['calendar_days']==61
+          assert r['execution']['forced_exit_after_20_days'] is False
+          assert (p/'historical_pit_continuous_nav.csv').stat().st_size>1000
+          assert (p/'historical_pit_continuous_v1.md').stat().st_size>900
+          print('P1_CROSS_MONTH_ACCEPTED',r['execution']['completed_trades'])
+          PY
+      - name: Archive reproducible candidate screening, continuous PnL and NAV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p1-crossmonth-2025-10-11
+          path: |
+            bitlanglang/historical_pit_universe_v1.json
+            bitlanglang/historical_pit_universe_v1.md
+            bitlanglang/historical_pit_continuous_v1.json
+            bitlanglang/historical_pit_continuous_v1.md
+            bitlanglang/historical_pit_continuous_trades.csv
+            bitlanglang/historical_pit_continuous_nav.csv
+          if-no-files-found: warn
+          retention-days: 30
