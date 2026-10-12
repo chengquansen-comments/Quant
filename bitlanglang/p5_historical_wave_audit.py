@@ -58,8 +58,14 @@ def case_audit(p2dir,manifest,p5,result_dir):
     if len(seq)<90:
      raise RuntimeError(f"P5_CASE_MISSING_90DAY_OHLC {symbol} {day}")
     candle=seq[-1]
-    p4_ev,p4_why=old.classify_daily(symbol,admission,evidence_row["breakout_day"],seq,day)
-    p5_ev,p5_why=stage.classify_daily(symbol,admission,evidence_row["breakout_day"],seq,day)
+    if q<dt.date.fromisoformat(admission):
+     # The original eventual admission is only a retrospective case locator.
+     # Before historical admission, do NOT classify the leader as selectable.
+     p4_ev,p4_why=None,{"reason":"before_historical_leader_admission"}
+     p5_ev,p5_why=None,{"reason":"before_historical_leader_admission"}
+    else:
+     p4_ev,p4_why=old.classify_daily(symbol,admission,evidence_row["breakout_day"],seq,day)
+     p5_ev,p5_why=stage.classify_daily(symbol,admission,evidence_row["breakout_day"],seq,day)
     vol_prev=sum(b["v"] for b in seq[-8:-1])/7
     btc=btcs.get(bt.pit.dayts(q))
     if not btc:raise RuntimeError(f"P5_BTC_MISSING_CASE {symbol} {day}")
