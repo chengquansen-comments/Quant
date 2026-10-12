@@ -12,7 +12,7 @@ def history():
     a[34]=bar(34,130)
     return a
 def mark():
-    return {"status":"VERIFIED","symbol":"AAAUSDT","contract_type":"PERPETUAL","contract_status":"TRADING","mark_price":"100.2","observed_utc":"2026-10-12T15:19:00+00:00"}
+    return {"status":"VERIFIED","exchange":"binance","symbol":"AAAUSDT","contract_type":"PERPETUAL","contract_status":"TRADING","mark_price":"100.2","observed_utc":"2026-10-12T15:19:00+00:00"}
 NOW="2026-10-12T15:20:00+00:00"
 TURN={"low":99,"entry":100}
 class GateTests(unittest.TestCase):
@@ -54,6 +54,10 @@ class GateTests(unittest.TestCase):
     def test_mismatched_source_rejected(self):
         result,why=g.risk_plan("AAAUSDT",TURN,history(),mark(),NOW,"okx")
         self.assertIsNone(result)
+    def test_okx_same_exchange_accepted(self):
+        m=mark();m["exchange"]="okx"
+        result,why=g.risk_plan("AAAUSDT",TURN,history(),m,NOW,"okx")
+        self.assertIsNone(why);self.assertIsNotNone(result)
     def test_future_mark_rejected(self):
         m=mark();m["observed_utc"]="2026-10-12T15:21:00+00:00"
         result,why=g.risk_plan("AAAUSDT",TURN,history(),m,NOW,"binance")
