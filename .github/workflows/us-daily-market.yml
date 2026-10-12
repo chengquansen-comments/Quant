@@ -49,7 +49,7 @@ jobs:
           US_START_DATE: '2026-08-05'
           US_MIN_BARS: '16'
         run: python us_daily_pipeline/alpaca_collect.py
-      - name: Gate and normalize SOXS frozen paper-replay input
+      - name: Gate SOXS raw Alpaca bars for direct in-memory frozen paper replay
         run: python us_daily_pipeline/soxs_forward_bridge.py
       - name: Upload evidence even on failure
         if: always()
