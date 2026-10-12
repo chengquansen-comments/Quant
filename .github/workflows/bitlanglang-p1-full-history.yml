@@ -32,6 +32,8 @@ jobs:
           key: bitlanglang-p1-2022-08-to-2026-09-historic-spot-v1
       - name: Gather ALL historical USDT symbols including delisted and rank EVERY UTC day 2023-2026
         run: python -u bitlanglang/historical_pit_universe_v1.py
+      # Verified HTTP404 for absent futures archives is a permanent no-data condition.
+      # Current source skips repeated confirmed absence without inventing prices.
       - name: Simulate one original-top10 leader watchlist and ONE continuous futures cash ledger
         run: python -u bitlanglang/historical_pit_continuous_v1.py
       - name: Fail closed unless all 1369 days and one continuous account verified
