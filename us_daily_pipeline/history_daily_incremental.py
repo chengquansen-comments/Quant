@@ -205,6 +205,25 @@ def check_overlap(existing,fresh,overlap_start,session):
         return True
     return False
 
+def overlap_diagnostic(existing,fresh,overlap_start,session):
+    """First observed overlap mismatch, public OHLCV facts only."""
+    base={x[0]:x for x in existing if overlap_start<=x[0]<=session}
+    current={x[0]:x for x in fresh}
+    for date in sorted(base):
+        if date not in current:
+            return {"kind":"EXISTING_DATE_MISSING_IN_NEW_SIP_WINDOW","date":date,
+                    "old_close":base[date][4],"new_close":None}
+        if not near_bar(base[date],current[date]):
+            a,b=base[date],current[date]
+            return {"kind":"OVERLAP_PRICE_OR_VOLUME_REVISION","date":date,
+                    "old_ohlcv":a[1:],"fresh_ohlcv":b[1:],
+                    "close_ratio_old_to_fresh":round(a[4]/b[4],8) if b[4] else None}
+    latest=existing[-1][0] if existing else ""
+    for date in sorted(current):
+        if date<=latest and date not in base:
+            return {"kind":"LATE_HISTORICAL_DATE_INSERTED","date":date}
+    return {"kind":"UNKNOWN_OVERLAP_MISMATCH"}
+
 def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.request_json,
                   window_days=65,full_refresh_fn=None,
                   rebase_limit=25,request_limit=1200):
@@ -231,6 +250,9 @@ def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.requ
             current=[fetched[symbol][d] for d in sorted(fetched[symbol])]
             needs_full=check_overlap(previous,current,from_date.isoformat(),session)
             if needs_full:
+                diagnosis=overlap_diagnostic(previous,current,from_date.isoformat(),session)
+                print("INCREMENTAL_OVERLAP_REVISION "+json.dumps({
+                    "symbol":symbol,"shard_id":sid,**diagnosis},ensure_ascii=False),flush=True)
                 if len(full_rebases)>=rebase_limit:
                     raise RuntimeError("INCREMENTAL_GATE: full-history revision budget exhausted")
                 fn=full_refresh_fn or history.gather_history
