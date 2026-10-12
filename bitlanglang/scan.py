@@ -18,6 +18,7 @@ def run_binance():
     allowed={x["symbol"] for x in info if x["quoteAsset"]=="USDT" and x["status"]=="TRADING" and x.get("isSpotTradingAllowed",True)}
     tick=req(base,"/api/v3/ticker/24hr")
     ranked=sorted((x for x in tick if x["symbol"] in allowed and x["symbol"] not in ("BTCUSDT","ETHUSDT")),key=lambda x:float(x["priceChangePercent"]),reverse=True)
+    original_top10=[x["symbol"] for x in ranked[:10]]
     def bars(symbol,tf,n):
         rows=req(base,"/api/v3/klines",symbol=symbol,interval=tf,limit=n)
         now=int(time.time()*1000)
@@ -29,13 +30,14 @@ def run_binance():
         try:
             one=bars(s,"1d",100)
             if len(one)<90:continue
-            five=bars(s,"5m",120)
+            five=bars(s,"5m",500)
             if len(five)<50:continue
             coins[s]={"1d":one,"5m":five};top.append(t)
             if len(top)==10:break
         except Exception:continue
     if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
-    return "binance",top,coins
+    selection={"original_top10":original_top10,"eligible_top10":[x["symbol"] for x in top],"excluded":[x for x in original_top10 if x not in {t["symbol"] for t in top}]}
+    return "binance",top,coins,selection
 def run_okx():
     base=BASES[1][1]
     data=req(base,"/api/v5/market/tickers",instType="SPOT")
@@ -47,6 +49,7 @@ def run_okx():
         d=req(base,"/api/v5/market/history-candles",instId=symbol,bar=tf,limit=limit)
         if d.get("code")!="0":raise RuntimeError(str(d)[:200])
         return sorted([{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[0])+ (86400000 if tf=="1Dutc" else 300000)-1} for x in d["data"] if x[8]=="1"],key=lambda x:x["ts"])
+    original_top10=[x["instId"] for x in ranked[:10]]
     coins={s:{"1d":bars(s,"1Dutc",100),"5m":bars(s,"5m",100)} for s in ["BTC-USDT","ETH-USDT"]}
     top=[]
     for t in ranked[:80]:
@@ -60,14 +63,30 @@ def run_okx():
             if len(top)==10:break
         except Exception:continue
     if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
-    return "okx",top,coins
+    selection={"original_top10":original_top10,"eligible_top10":[x["instId"] for x in top],"excluded":[x for x in original_top10 if x not in {t["instId"] for t in top}]}
+    return "okx",top,coins,selection
+def verified_marks(symbols):
+    """Optional public Binance USDT perpetual mark prices. Fail closed on outage."""
+    try:
+        base="https://fapi.binance.com"
+        info=req(base,"/fapi/v1/exchangeInfo")["symbols"]
+        active={x["symbol"] for x in info if x.get("contractType")=="PERPETUAL" and x.get("status")=="TRADING" and x.get("quoteAsset")=="USDT"}
+        raw=req(base,"/fapi/v1/premiumIndex")
+        now=int(time.time()*1000)
+        return {x["symbol"]:{"status":"VERIFIED","symbol":x["symbol"],"contract_type":"PERPETUAL","contract_status":"TRADING","mark_price":x["markPrice"],
+                           "observed_utc":dt.datetime.fromtimestamp(int(x["time"])/1000,dt.timezone.utc).isoformat()}
+                for x in raw if x["symbol"] in active and x["symbol"] in symbols and 0<=now-int(x["time"])<300000 and float(x["markPrice"])>0}
+    except Exception as e:
+        print("OPTIONAL_FUTURES_MARK_UNAVAILABLE",type(e).__name__,str(e)[:120])
+        return {}
+
 def main():
     errors=[]
     for fn in (run_binance,run_okx):
         try:
-            source,top,coins=fn()
+            source,top,coins,selection=fn()
             if any(len(v["1d"])<90 or len(v["5m"])<50 for v in coins.values()):raise ValueError("Insufficient closed candle coverage")
-            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins}
+            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins,"selection":selection,"futures_marks":verified_marks([x["symbol"] for x in top]) if source=="binance" else {}}
             break
         except Exception as e:errors.append(f"{fn.__name__}: {type(e).__name__}: {e}")
     else:result={"status":"SOURCE_UNAVAILABLE","errors":errors,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"coins":{}}
