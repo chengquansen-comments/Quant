@@ -139,6 +139,27 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(len(frame), 16)
 
 
+    def test_frozen_runner_passes_existing_collector_data_in_memory(self):
+        import soxs_v112_direct_runner as runner
+        fake = self.root / "v112_forward_engine.py"
+        fake.write_text(
+            "from pathlib import Path\n"
+            "def load_data(path):\n"
+            "    raise AssertionError('MUST_USE_DIRECT_IN_MEMORY_DATA')\n"
+            "def output_replay(path):\n"
+            "    x=load_data(path)\n"
+            "    assert len(x)==16\n"
+            "    assert x.iloc[0].date == '2026-08-07'\n"
+            "    Path(__file__).with_name('frozen_runner_called.ok').write_text('OK')\n",
+            encoding="utf-8",
+        )
+        audit = runner.run(self.root, fake)
+        self.assertEqual(audit["status"], "PASS")
+        self.assertTrue((self.root / "frozen_runner_called.ok").is_file())
+        self.assertFalse((self.root / "soxs_forward_alpaca.csv").exists())
+        self.assertFalse((self.root / "normalized.csv").exists())
+
+
 
 if __name__ == "__main__":
     unittest.main()
