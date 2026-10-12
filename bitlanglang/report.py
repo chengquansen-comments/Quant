@@ -96,11 +96,13 @@ lines+=["", "*回撤相对强度：最近7个BTC回落日，币种当日收益�
  "", "## 四、观察重点（非开仓名单）", ""]
 for r in sorted(rows,key=lambda x:(x["breakout"],x["vol"]),reverse=True)[:5]:
  lines.append(f"- **{r['symbol']}**：近7日 {r['seven']:+.2f}%，日K量比 {r['vol']:.2f}×，区间上沿 {r['base_high']:.8g}；{'已出现诊断性放量突破，需等待箱体/回踩核实' if r['breakout'] else '未满足诊断性放量突破'}。")
+selection=data.get("selection",{})
+lines += ["", "## 原始涨幅榜与历史数据筛选说明", "", "原始涨幅前十："+(", ".join(selection.get("original_top10",[]) or [t.get("symbol",t.get("instId")) for t in data["top10"]]))+"。", "满足历史覆盖并进入分析："+(", ".join(selection.get("eligible_top10",[]) or [t.get("symbol",t.get("instId")) for t in data["top10"]]))+"。", "缺历史数据而排除："+(", ".join(selection.get("excluded",[])) or "无")+"。", "注意：递补币种**只供观察，不视为原始前十龙头**。"]
 lines+=["","## 五、风控与数据边界","",
  "- 没有全部通过的龙头与买点，不输出入场价、止损价、杠杆、止盈点。不得把候选拐点当成可交易信号。",
  "- 若后续人工确认入场：止损参考拐点低点下方0.5%–1%，山寨杠杆不高于min(10%/止损距离,5×)，两档止盈平均盈亏比至少3:1；首档止盈减半、余仓止损抬至成本；同时只持一笔。",
  "- 本报告使用**现货**K线，不是合约标记价格；不能直接当作合约下单参数。",
  f"- 来源：{data['source']}；原始JSON：evidence.json；每币日K≥90根、5分钟K≥50根；采集时间 {data['collected_utc']}。",
- "- **达标状态：已完成自动采集、完整性校验、候选量价指标、可审计日报；未达到原策略全部形态买点的全自动确认标准。**", ""]
+ "- **验收口径：工程采集与代理形态规则已自动化，但独立历史walk-forward尚缺数据；最终风险决策见第七节。**", ""]
 out=P/"daily_report.md";out.write_text("\n".join(lines),encoding="utf8")
 print("REPORT_GENERATED",out,"coins",len(rows),"diagnostic_breakouts",sum(r["breakout"] for r in rows))
