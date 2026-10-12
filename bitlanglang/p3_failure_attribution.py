@@ -197,7 +197,7 @@ def build(p1,p2):
  worst=sorted(rows,key=lambda x:x["pnl"])[:12]
  concentration=sum(x["pnl"] for x in top)
  # Not a counterfactual: dropping top three would change future fills/tiers.
- trend={y:streak([x for x in rows if x["exit_year"]==y]) for y in calendar}
+ trend={y:streak([x for x in rows if x["exit_year"]==int(y)]) for y in calendar}
  return {"version":"P3-fixed-silo-diagnostic-v1",
          "data_sources":{"p1_run_id":38316072031,"p2_run_id":38317241605},
          "status":"READ_ONLY_ATTRIBUTION_NOT_STRATEGY_OPTIMIZATION",
