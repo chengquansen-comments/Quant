@@ -34,7 +34,7 @@ PREFIX="data/spot/monthly/klines/"
 START=dt.date.fromisoformat(os.environ.get("PIT_START","2025-10-01"))
 END=dt.date.fromisoformat(os.environ.get("PIT_END","2025-10-07"))
 # 92 closed daily candles precede the beginning of October 2025.
-HISTORY_MONTHS=3
+HISTORY_MONTHS=4
 MIN_DAILY_HISTORY=90
 MAX_WORKERS=int(os.environ.get("PIT_WORKERS","24"))
 RESEARCH_BOX_MAX_WIDTH=.35
@@ -336,7 +336,16 @@ def main():
       "reason":"Legacy 53 trades came from a 16-coin ex-post fixed universe, not contemporaneous market top-10"}
  symbols,manifest,data=gather()
  snapshots=[]
+ warmup_snapshots=[]
  pool={}
+ warmup_day=START-dt.timedelta(days=WATCHLIST_TTL_DAYS)
+ while warmup_day<START:
+  warmup=reconstruct(data,warmup_day)
+  if warmup["universe_observed_24h"]<200:raise RuntimeError(f"FAIL_CLOSED warmup historical universe insufficient: {warmup_day}")
+  pool=evolve_watchlist(data,warmup,warmup_day,pool)
+  warmup_snapshots.append(warmup)
+  warmup_day+=dt.timedelta(days=1)
+ print("PIT_PRESTART_WATCHLIST_WARMUP",len(warmup_snapshots),"remaining",list(pool),flush=True)
  day=START
  while day<=END:
   r=reconstruct(data,day)
@@ -356,6 +365,7 @@ def main():
          "observed_historical_symbols_inventory_count":len(symbols),
          "archives_loaded":len(manifest),"archive_manifest":manifest,
          "snapshots":snapshots,
+         "warmup_snapshots":warmup_snapshots,
          "watchlist_mode":"PIT original top10 admission, retain up to 8 for later pullback (research TTL 30d)",
          "previous_backtest_assessment":old,
          "limitations":["Historical trading/halt status not directly reconstructed from exchangeInfo point-in-time; observed OHLCV proves traded but not exact status at instant",
@@ -369,6 +379,7 @@ def main():
  lines=["# Bit浪浪历史当时选币恢复｜v1","",
         "**原固定16币回测53笔交易作废作为正式策略证据。**",
         f"历史存档中枚举出 {len(symbols)} 个USDT交易对名称（包括可能已下架交易对），成功载入 {len(manifest)} 份官方月K线文件。",
+        f"观察池入选至少向前预热 {len(warmup_snapshots)} 个完整日榜单，防止窗口起点无法识别上个月已入选龙头。",
         "",
         "榜单为UTC每日00:00截点上一根完整日K相对前日收盘涨幅；并非精确盘中24小时ticker历史档案。",
         "第一层还原原始涨幅前十（不因不足90根K线而替补），第二层独立检查日线盘整/压力、BTC首波同步、回调抗跌三项门槛。",
