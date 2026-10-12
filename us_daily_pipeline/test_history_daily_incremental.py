@@ -208,6 +208,21 @@ class IncrementalTests(unittest.TestCase):
             (folder/("market_2026-10-13_"+sha[:16]+".json.gz")).write_bytes(data)
             with self.assertRaisesRegex(ValueError,"provenance mismatch"):
                 inc.load_delta_archives(root,"expected")
+    def test_previously_archived_delta_from_another_engine_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            fixture_root(root,shards=(0,))
+            folder=root/"history_updates"/"2026"/"10"/"13"
+            folder.mkdir(parents=True)
+            body={"schema_version":"1.0","market_session":"2026-10-13",
+                  "cohort_sha256":"frozen_fake_sha",
+                  "model_engine_sha256":"not_the_frozen_engine",
+                  "not_historical_pit_or_prospective_oos":True,
+                  "orders_enabled":False,"changes":{}}
+            blob,sha=inc.bytes_pack(body)
+            (folder/("market_2026-10-13_"+sha[:16]+".json.gz")).write_bytes(blob)
+            with self.assertRaisesRegex(ValueError,"provenance mismatch"):
+                inc.load_delta_archives(root,"frozen_fake_sha")
     def test_future_bar_suppressed_during_replay(self):
         with self.assertRaisesRegex(ValueError,"future append"):
             inc.apply_change([],{"appended":[["2026-10-14",100,101,99,100,1000]]},
