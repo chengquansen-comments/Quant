@@ -62,7 +62,7 @@ def nav_calendar(rows):
    if v>=peak:peak=v;peakdate=date
    if v/peak-1<worst:
     worst=v/peak-1;worstpair=[peakdate,date]
-  result[y]={"initial_nav":roundn(nav0),"ending_nav":roundn(nav_end),
+  result[str(y)]={"initial_nav":roundn(nav0),"ending_nav":roundn(nav_end),
              "calendar_return_pct":roundn((nav_end/nav0-1)*100,4),
              "absolute_nav_change":roundn(nav_end-nav0),
              "within_year_max_drawdown_pct":roundn(worst*100,4),
