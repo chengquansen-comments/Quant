@@ -54,6 +54,8 @@ jobs:
           assert abs(s['total_return_pct']-62.0086)<0.0001
           assert x['by_exit_year']['2024']['trades']==20
           assert x['by_exit_year']['2026']['trades']==25
+          assert x['loss_streak_by_year']['2024']['max_consecutive_nonpositive']==11
+          assert x['loss_streak_by_year']['2026']['max_consecutive_nonpositive']==8
           assert sum(r['trades'] for r in x['by_buy_point_exclusive'].values())==92
           assert len(list(csv.DictReader((p/'p3_enriched_trades.csv').open())))==92
           assert (p/'p3_failure_attribution.md').stat().st_size>2000
