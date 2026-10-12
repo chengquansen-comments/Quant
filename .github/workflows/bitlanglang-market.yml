@@ -16,11 +16,15 @@ jobs:
           python-version: '3.11'
       - name: Collect verified exchange OHLCV
         run: python bitlanglang/scan.py
+      - name: Generate evidence-based daily report
+        run: python bitlanglang/report.py
       - name: Upload evidence and failure diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: bitlanglang-market-evidence
-          path: bitlanglang/evidence.json
+          path: |
+            bitlanglang/evidence.json
+            bitlanglang/daily_report.md
           if-no-files-found: error
           retention-days: 30
