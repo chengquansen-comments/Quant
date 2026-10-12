@@ -76,12 +76,18 @@ def eligible_signals(manifest,loads=cache_daily):
 def scan_entries(signals):
  candidates=[]
  rejected=collections.Counter()
+ absent_months=set()
  for info in signals:
   day=dt.date.fromisoformat(info["day"])+dt.timedelta(days=1)
   s=info["symbol"]
+  key=(s,day.year,day.month)
+  if key in absent_months:
+   rejected["verified_futures_month_absent_cached"]+=1
+   continue
   try:
    five,mark=old.intra(s,day)
   except Exception as e:
+   if "ARCHIVE_CONFIRMED_ABSENT" in str(e):absent_months.add(key)
    rejected["missing_real_futures_5m_or_mark_archive"]+=1;continue
   turn=old.find_turn(five,mark)
   if not turn:
