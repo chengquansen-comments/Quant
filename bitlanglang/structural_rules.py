@@ -35,12 +35,15 @@ def anti_drop(a,btc):
    diffs.append(ret(v(a[i],"close"),v(a[i-1],"close"))-ret(v(btc[i],"close"),v(btc[i-1],"close")))
  return (stats.median(diffs)>=0 if len(diffs)>=3 else False),len(diffs)
 def five_turn(m):
- # candidate low and 3 subsequent non-breaking candles; confirmation is the latest candle
- if len(m)<4:return None
- low=v(m[-4],"low")
- if all(v(x,"low")>=low for x in m[-3:]) and v(m[-1],"close")>v(m[-1],"open") and v(m[-1],"close")>v(m[-2],"high"):
+ # Original has FIVE candles: local low, THREE subsequent confirming candles,
+ # THEN a separate bullish breakout closing above prior high.
+ if len(m)<7:return None
+ low=v(m[-5],"low")
+ if low>min(v(x,"low") for x in m[-7:-5]):return None
+ if all(v(x,"low")>=low for x in m[-4:-1]) and v(m[-1],"close")>v(m[-1],"open") and v(m[-1],"close")>v(m[-2],"high"):
   return {"low":low,"entry":v(m[-1],"close"),"ts":m[-1]["ts"]}
  return None
+
 def divergence(a):
  # price makes lower low, volume-normalized momentum (3-bar rate) makes higher low; confirmed swing pivots
  ps=pivots(a,"L",2)
@@ -97,8 +100,11 @@ def make():
    bx=box(a,i)
    if bx and bx["consolidated"] and breakout(a,i,bx):
     for j in range(i+1,min(i+9,n)):
-     if v(a[j],"low")<=bx["high"]*1.03 and v(a[j],"low")>=bx["high"]*0.97 and v(a[j],"close")>=bx["high"]*0.97:
-      initial=True;ev={"breakout_index":i,"retest_index":j,"box_high":bx["high"]};break
+     if v(a[j],"low")<bx["high"]*0.97:break
+     if v(a[j],"low")<=bx["high"]*1.03:
+      if v(a[j],"close")>=bx["high"]*0.97 and j>=n-4:
+       initial=True;ev={"breakout_index":i,"retest_index":j,"box_high":bx["high"]}
+      break
    if initial:break
   div=small_pullback(a);second=wave_two(a);turn=five_turn(m)
   # Historical OHLCV cannot establish two realistic TP targets or futures mark-price stop.
