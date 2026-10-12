@@ -75,7 +75,7 @@ def run():
         if not (conditions.get("box") or {}).get("consolidated"):failures.append("日线14日盘整不成立")
         if not conditions.get("btc_first_wave"):failures.append("BTC首波同步不成立")
         if not conditions.get("anti_drop"):failures.append("BTC回撤相对抗跌不成立")
-        if not any(conditions.get(x) for x in ("buy1_breakout_retest","buy2_momentum_divergence_proxy","buy3_second_wave_proxy")):
+        if not any(conditions.get(x) for x in ("buy1_breakout_retest","buy2_small_pullback_proxy","buy3_second_wave_proxy")):
             failures.append("三种买点均未确认")
         if not conditions.get("five_min_turn"):failures.append("最新5分钟拐点未确认")
         if not failures:
