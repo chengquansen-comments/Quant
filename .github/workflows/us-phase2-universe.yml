@@ -18,10 +18,16 @@ on:
         description: 'History lookback (30-3650 calendar days)'
         required: false
         default: '650'
+      market_cap:
+        description: 'Latest-session EOD cross-section symbol cap, 0 means all 13k+ assets'
+        required: false
+        default: '150'
   push:
     paths:
       - 'us_daily_pipeline/broad_universe.py'
       - 'us_daily_pipeline/asset_snapshot_archive.py'
+      - 'us_daily_pipeline/full_market_daily.py'
+      - 'us_daily_pipeline/test_full_market_daily.py'
       - 'us_daily_pipeline/test_asset_snapshot_archive.py'
       - 'us_daily_pipeline/test_broad_universe.py'
       - '.github/workflows/us-phase2-universe.yml'
@@ -44,6 +50,8 @@ jobs:
       US_UNIVERSE_SYMBOL_CAP: ${{ inputs.symbol_cap || '8' }}
       US_UNIVERSE_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
       US_UNIVERSE_METADATA_ONLY: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      US_FULL_MARKET_SYMBOL_CAP: ${{ github.event_name == 'schedule' && '0' || (inputs.market_cap || '150') }}
+      US_FULL_MARKET_BATCH_SIZE: '50'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,6 +61,10 @@ jobs:
         run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
       - name: Census current Alpaca assets and audit one historical shard
         run: python us_daily_pipeline/broad_universe.py
+      - name: Capture latest complete SIP daily bars for entire observed asset cohort
+        id: daily_scan
+        continue-on-error: true
+        run: python us_daily_pipeline/full_market_daily.py
       - name: Archive full active/inactive snapshot for future point-in-time studies
         id: archive
         run: python us_daily_pipeline/asset_snapshot_archive.py
@@ -79,6 +91,27 @@ jobs:
           done
           echo "PIT_SNAPSHOT_PUSH_FAILED" >&2
           exit 2
+      - name: Assert multi-symbol market EOD scan did not silently fail
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('us_daily_pipeline/output/universe/full_market_daily_audit.json')
+          if not path.is_file():
+              raise SystemExit('FULL_MARKET_MISSING_DAILY_AUDIT')
+          report=json.loads(path.read_text())
+          if report.get('batch_errors'):
+              raise SystemExit('FULL_MARKET_BATCH_ERRORS: '+str(len(report['batch_errors'])))
+          if report.get('status')=='CAPPED_PROBE':
+              print('FULL_MARKET_CAPPED_PROBE_ONLY; not full universe')
+          elif report.get('status')=='FULL_CURRENT_ASSET_SNAPSHOT_SCANNED':
+              print('FULL_CURRENT_UNIVERSE_DAILY_SCAN_PASS with missing bars explicitly audited')
+          elif report.get('status')=='NO_SESSION_BARS':
+              print('NO_COMPLETE_TRADING_SESSION_BARS (possible holiday)')
+          else:
+              raise SystemExit('UNEXPECTED_MARKET_DAILY_STATUS: '+str(report.get('status')))
+          PY
       - name: Save current-universe census and history even on partial failure
         if: always()
         uses: actions/upload-artifact@v4
