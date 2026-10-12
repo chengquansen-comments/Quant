@@ -73,11 +73,34 @@ def verified_marks(symbols):
         active={x["symbol"] for x in info if x.get("contractType")=="PERPETUAL" and x.get("status")=="TRADING" and x.get("quoteAsset")=="USDT"}
         raw=req(base,"/fapi/v1/premiumIndex")
         now=int(time.time()*1000)
-        return {x["symbol"]:{"status":"VERIFIED","symbol":x["symbol"],"contract_type":"PERPETUAL","contract_status":"TRADING","mark_price":x["markPrice"],
+        return {x["symbol"]:{"status":"VERIFIED","exchange":"binance","symbol":x["symbol"],"contract_type":"PERPETUAL","contract_status":"TRADING","mark_price":x["markPrice"],
                            "observed_utc":dt.datetime.fromtimestamp(int(x["time"])/1000,dt.timezone.utc).isoformat()}
                 for x in raw if x["symbol"] in active and x["symbol"] in symbols and 0<=now-int(x["time"])<300000 and float(x["markPrice"])>0}
     except Exception as e:
         print("OPTIONAL_FUTURES_MARK_UNAVAILABLE",type(e).__name__,str(e)[:120])
+        return {}
+
+def verified_okx_marks(symbols):
+    """Official OKX live USDT linear perpetual + native mark, never mixed with Binance."""
+    try:
+        base="https://www.okx.com"
+        instruments=req(base,"/api/v5/public/instruments",instType="SWAP")
+        if instruments.get("code")!="0":raise ValueError("OKX instruments not successful")
+        active={x["instId"] for x in instruments["data"] if x.get("state")=="live" and x.get("settleCcy")=="USDT" and x.get("ctType")=="linear"}
+        marks=req(base,"/api/v5/public/mark-price",instType="SWAP")
+        if marks.get("code")!="0":raise ValueError("OKX mark-price not successful")
+        now=int(time.time()*1000)
+        result={}
+        for x in marks["data"]:
+            swap=x["instId"]
+            spot=swap.removesuffix("-SWAP")
+            if swap in active and spot in symbols and 0<=now-int(x["ts"])<300000 and float(x["markPx"])>0:
+                result[spot]={"status":"VERIFIED","exchange":"okx","symbol":spot,"contract_type":"PERPETUAL",
+                              "contract_status":"TRADING","mark_price":x["markPx"],
+                              "observed_utc":dt.datetime.fromtimestamp(int(x["ts"])/1000,dt.timezone.utc).isoformat()}
+        return result
+    except Exception as e:
+        print("OPTIONAL_OKX_MARK_UNAVAILABLE",type(e).__name__,str(e)[:120])
         return {}
 
 def main():
@@ -86,7 +109,7 @@ def main():
         try:
             source,top,coins,selection=fn()
             if any(len(v["1d"])<90 or len(v["5m"])<50 for v in coins.values()):raise ValueError("Insufficient closed candle coverage")
-            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins,"selection":selection,"futures_marks":verified_marks([x["symbol"] for x in top]) if source=="binance" else {}}
+            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins,"selection":selection,"futures_marks":verified_marks([x["symbol"] for x in top]) if source=="binance" else verified_okx_marks([x["instId"] for x in top])}
             break
         except Exception as e:errors.append(f"{fn.__name__}: {type(e).__name__}: {e}")
     else:result={"status":"SOURCE_UNAVAILABLE","errors":errors,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"coins":{}}
