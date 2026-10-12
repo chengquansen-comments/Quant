@@ -56,9 +56,10 @@ def evaluate(bars,year_min,year_max):
   elif signal:
    held=True;entry=n["open"];entry_day=str(tomorrow)
   # Portfolio NAV from realized trades plus open marked position; no compounding while open
-  nav=equity*(bars[i]["close"]/entry if held else 1)
+  # Execution occurs at tomorrow OPEN; mark NAV at tomorrow CLOSE, never at today's close.
+  nav=equity*(n["close"]/entry if held else 1)
   peak=max(peak,nav);dd=min(dd,nav/peak-1)
-  curve.append({"day":str(today),"nav":round(nav,6)})
+  curve.append({"day":str(tomorrow),"nav":round(nav,6)})
  if held:
   last=next(x for x in reversed(bars) if year_min<=int(x["day"][:4])<=year_max)
   px=last["close"];factor=px/entry*(1-FEE_BPS/10000)
