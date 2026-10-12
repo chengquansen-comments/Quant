@@ -63,7 +63,7 @@ class P4bTests(unittest.TestCase):
   a=[{"symbol":"AAAUSDT","day":"2024-12-31","rank":1,
       "admission_day":"2024-12-26","entry":{"ts":pit.dayts(start)+300000,"entry":100,
                                                   "stop":98,"low":98/(1-.0075)},
-      "tp1":104,"tp2":108,"pullback_event_id":"same"}]
+      "tp1":104,"tp2":108,"pullback_event_id":"same","pullback_episode_number":1}]
   a.append({**a[0],"day":"2025-01-01",
             "entry":{**a[0]["entry"],"ts":pit.dayts(start+dt.timedelta(days=1))+300000}})
   old=silo.simulate(a,start,start+dt.timedelta(days=1),intra=candle)
