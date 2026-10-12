@@ -28,6 +28,7 @@ import history_shard_coverage as history_coverage
 import research_screen_shard as screens
 import daily_report
 import supplemental_research
+import prospective_oos
 
 ROOT=pathlib.Path(__file__).resolve().parent
 COLUMNS=("date","open","high","low","close","volume")
@@ -231,6 +232,10 @@ def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.requ
         "full_history_rebases":full_rebases,"api_calls":call_count}
 
 def research_on_current_session(state,session,root=ROOT):
+    # The source, parameter model and engine remain exactly the precommitted
+    # four Git blobs. Adding new assumptions requires a new versioned protocol.
+    lock=daily_report.read_json(root/"prospective_oos_protocol_v1.json")
+    prospective_oos.verify_lock(root,lock)
     registry=daily_report.read_json(root/"strategy_registry.json")
     source=daily_report.inspect_source(registry,root)
     if source["status"]!="PRIMARY_SOURCE_MAPPED":
@@ -292,12 +297,16 @@ def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
     if prior and session<max(prior):
         raise ValueError("INCREMENTAL_GATE: clock older than last sealed session")
     sealed=session in prior
+    verify_existing=env.get("US_INCREMENTAL_VERIFY_SAME_SESSION","0")=="1"
     report_rows=[]
     changes={}
     if not sealed:
         for sid in sorted(state):
-            # A full shard from today's previous backfill is already caught up.
-            if baselines[sid]>=session:
+            if baselines[sid]>session:
+                raise ValueError("INCREMENTAL_GATE: future-dated historical shard")
+            # Normally an already-current base does not need an append; one-off
+            # acceptance may explicitly revalidate the split-adjusted overlap.
+            if baselines[sid]==session and not verify_existing:
                 continue
             shard_change,audit=refresh_shard(
                 state,sid,session,now,key,secret,fetcher=fetcher,
