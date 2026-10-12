@@ -21,12 +21,14 @@ on:
   push:
     paths:
       - 'us_daily_pipeline/broad_universe.py'
+      - 'us_daily_pipeline/asset_snapshot_archive.py'
+      - 'us_daily_pipeline/test_asset_snapshot_archive.py'
       - 'us_daily_pipeline/test_broad_universe.py'
       - '.github/workflows/us-phase2-universe.yml'
   schedule:
-    - cron: '15 02 * * 0'
+    - cron: '45 23 * * 1-5'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: us-phase2-universe-coverage
   cancel-in-progress: false
@@ -41,6 +43,7 @@ jobs:
       US_UNIVERSE_SHARD_ID: ${{ inputs.shard_id || '0' }}
       US_UNIVERSE_SYMBOL_CAP: ${{ inputs.symbol_cap || '8' }}
       US_UNIVERSE_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
+      US_UNIVERSE_METADATA_ONLY: ${{ github.event_name == 'schedule' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,6 +53,32 @@ jobs:
         run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
       - name: Census current Alpaca assets and audit one historical shard
         run: python us_daily_pipeline/broad_universe.py
+      - name: Archive full active/inactive snapshot for future point-in-time studies
+        id: archive
+        run: python us_daily_pipeline/asset_snapshot_archive.py
+      - name: Commit immutable observed-membership snapshot
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- us_daily_pipeline/pit_snapshots/
+          if git diff --cached --quiet; then
+            echo "PIT_SNAPSHOT_ALREADY_ARCHIVED"
+            exit 0
+          fi
+          git commit -m "Archive observed Alpaca asset statuses [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "PIT_SNAPSHOT_PUSH_PASS"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 2
+          done
+          echo "PIT_SNAPSHOT_PUSH_FAILED" >&2
+          exit 2
       - name: Save current-universe census and history even on partial failure
         if: always()
         uses: actions/upload-artifact@v4
