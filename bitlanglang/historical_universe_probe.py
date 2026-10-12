@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Diagnostic only: verify whether Binance Data Vision bucket permits historical symbol enumeration."""
 import urllib.request,urllib.parse,xml.etree.ElementTree as ET,json,datetime as dt,pathlib
-BASE="https://data.binance.vision/"
+BASE="https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 results=[]
 for params in [{"list-type":"2","prefix":"data/spot/monthly/klines/","delimiter":"/","max-keys":"20"},
                {"prefix":"data/spot/monthly/klines/","delimiter":"/","max-keys":"20"},
