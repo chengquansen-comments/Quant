@@ -30,7 +30,15 @@ bars = load_verified_alpaca_frame("us_daily_pipeline/output/soxs")
 
 ## 回放入口
 
-本仓库的共用采集器输出原始 Alpaca 单标的日线；SOXS 研究包中的冻结 v11.2 引擎可通过 `--alpaca-output-dir` 直接读这些源文件，在内存中调用共享 `load_verified_alpaca_frame`，不需要 `--prices` 或人工生成二次 CSV。
+本仓库的共用采集器输出原始 Alpaca 单标的日线。已有 v11.2 冻结研究包解压后，可通过本仓库新增的 **`soxs_v112_direct_runner.py`** 启动完整冻结账户计算；直接在内存里读取采集器源行情，不传入价格CSV。
+
+```bash
+python us_daily_pipeline/soxs_v112_direct_runner.py \
+  --input-dir us_daily_pipeline/output/soxs \
+  --engine-file /path/to/soxs_v112_forward/v112_forward_engine.py
+```
+
+冻结引擎文件来自原研究包；独立 Alpaca 仓库不复制20MB冻结上游模型，也不在普通美股日报任务中自动执行 SOXS 策略。研究包必须已有 `upstream_v110.zip` 及冻结指标依赖。该入口仅在读取时对原引擎的行情I/O作内存注入；不改交易决策函数。回放原本产生的研究报告/账本不受影响，**只是不再创建任何中间行情 CSV**。
 
 冻结策略仍负责：2026-08-06 截断周四不得提前确认周收盘、周五 2026-08-07 正确收盘确认、次交易日开盘成交、原冻结仓位状态、v8.7/BOOST50/LAG1_FROZEN 三路径（50%与60%底仓）。
 
