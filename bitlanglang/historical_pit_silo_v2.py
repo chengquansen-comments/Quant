@@ -31,7 +31,7 @@ EPS=1e-9
 def dayof(ts):return base.stamp_day(ts)
 def iso(ts):return dt.datetime.fromtimestamp(ts/1000,dt.timezone.utc).isoformat()
 
-def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0):
+def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_event_on_execution=False):
  if not math.isfinite(starting_capital) or starting_capital<=0:raise ValueError("positive starting capital required")
  target=starting_capital/3
  sleeve=target
@@ -42,6 +42,7 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0):
  ledger=[]
  closed=[]
  rejected=collections.Counter()
+ filled_pullback_events=set() # Opt-in P4 ONLY; frozen P2 default remains identical.
  peek=starting_capital;worst5=0.;nobs=0
  locked_until=-1
  open_position=None
@@ -106,6 +107,11 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0):
    rejected["prior_position_open_at_end"]+=1;continue
   if entry_ts<=locked_until:
    rejected["overlap_single_position"]+=1;continue
+  event_id=item.get("pullback_event_id")
+  if unique_event_on_execution and event_id and event_id in filled_pullback_events:
+   rejected["P4_same_event_already_opened"]+=1;continue
+  if unique_event_on_execution and event_id and item.get("pullback_episode_number",99)>2:
+   raise RuntimeError("P4_THIRD_EPISODE_MUST_NOT_OPEN")
   s=item["symbol"]
   price=item["entry"]["entry"];sl=item["entry"]["stop"]
   tp1=item["tp1"];tp2=item["tp2"]
@@ -122,6 +128,8 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0):
   deployed=sleeve
   notional=deployed*lev
   entry_fee=notional*SIDE_COST
+  if unique_event_on_execution and event_id:
+   filled_pullback_events.add(event_id) # Only at actual execution, not on earlier unfilled daily signals.
   sleeve-=entry_fee
   gross_realized=0.
   fees=entry_fee
@@ -192,6 +200,9 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0):
           "notional":round(notional,10),"total_wealth_before":round(total_start,10),
           "two_price_targets":[tp1,tp2],"legs":legs,
           "fees_and_slippage_assumed":round(fees,10)}
+  if unique_event_on_execution:
+   detail["pullback_event_id"]=event_id
+   detail["pullback_episode_number"]=item.get("pullback_episode_number")
   if exit_ts is None:
    if lastmark is None:raise RuntimeError("OPEN_POSITION_WITHOUT_MARK")
    open_position={**detail,"remaining":remaining,"mark_at_end":lastmark,
@@ -238,6 +249,7 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0):
           "observed_5m_mark_low_max_dd_pct":round(worst5*100,4),
           "mark_samples":nobs,"reserve_exhausted":stopped,
           "rejections":dict(rejected)}
+ if unique_event_on_execution:summary["unique_pullback_events_actually_opened"]=len(filled_pullback_events)
  return {"summary":summary,"daily_nav":daily,"trades":closed,
          "wallet_transfers":ledger,"open_position":open_position}
 
