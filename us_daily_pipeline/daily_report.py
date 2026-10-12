@@ -7,6 +7,7 @@ import json
 import pathlib
 import sys
 import strategy_engine
+import supplemental_research
 
 ROOT = pathlib.Path(__file__).resolve().parent
 EXPECTED_IDS = (
@@ -89,67 +90,110 @@ def inspect_source(registry, root):
             "sha256": fingerprint, "verified": count}
 
 def run(root=ROOT):
-    output_dir = root / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    data = inspect_data(output_dir)
-    registry = read_json(root / "strategy_registry.json")
-    source = inspect_source(registry, root)
-    bars={item["symbol"]:strategy_engine.load_bars(output_dir/(item["symbol"]+".csv")) for item in data["symbols"]}
-    statuses=[]
-    for spec in registry["strategies"]:
+    """Produce labeled research candidates; never authorize live orders."""
+    output_dir=root/"output"
+    output_dir.mkdir(parents=True,exist_ok=True)
+    data=inspect_data(output_dir)
+    registry=read_json(root/"strategy_registry.json")
+    source=inspect_source(registry,root)
+    research=[]
+    assumptions_status="SOURCE_NOT_VERIFIED"
+    config_digest=None
+    labeled_counts={"原文明确":0,"原文示例":0,"新增假设":0}
+    config_path=root/"supplemental_assumptions_v1.json"
+    if source["status"]=="PRIMARY_SOURCE_MAPPED":
+        if not config_path.is_file():
+            raise ValueError("ASSUMPTION_GATE_FAILED: versioned parameter file missing")
+        raw=config_path.read_bytes()
+        config_digest=hashlib.sha256(raw).hexdigest()
+        assumptions=json.loads(raw)
+        if assumptions.get("status")!="UNVALIDATED_NO_LIVE_ORDERS":
+            raise ValueError("ASSUMPTION_GATE_FAILED: research-only config expected")
+        for entry in assumptions["strategies"].values():
+            for record in entry["parameters"].values():
+                label=record.get("tag")
+                if label not in labeled_counts:
+                    raise ValueError("ASSUMPTION_GATE_FAILED: untagged parameter")
+                labeled_counts[label]+=1
         for item in data["symbols"]:
-            entry=strategy_engine.analyze(spec,bars[item["symbol"]])
-            entry["symbol"]=item["symbol"]
-            statuses.append(entry)
-    observed_turtle=sum(1 for x in statuses if x["strategy_id"]=="03_turtle" and
-                        x["evidence"].get("breakout_20_high_crossed"))
-    report = {
-        "date": data["date"], "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "data": data, "source": source, "strategy_count": len(registry["strategies"]),
-        "signal_status": "OBSERVATIONS_ONLY_NO_EXECUTABLE_TRADES",
-        "turtle_20_price_observations":observed_turtle,
-        "confirmed_signals": 0, "backtest_status": "BLOCKED_UNVERIFIED_RULES",
-        "orders_enabled": False,
-    }
-    (output_dir / "daily_audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    (output_dir / "strategy_results.json").write_text(json.dumps(statuses, ensure_ascii=False, indent=2), encoding="utf-8")
-    lines = [
-        "# 美股十大交易系统日报｜" + data["date"], "",
-        "**原始MD十套规则已定位；可计算条件仅作价格观察，其余需人工确认。禁止将观察等同买卖信号。**", "",
-        "- 数据源：Alpaca SIP",
-        "- 对应美东交易日：" + data["date"],
-        "- 通过数据完整性核验的标的：" + str(data["symbol_count"]),
-        "- 原始MD状态：" + source["status"],
-        "- 已核验规则：" + str(source["verified"]) + "/10",
-        "- 海龟20日价格触及观察："+str(observed_turtle)+"只（非可执行交易信号）。",
-        "- 正式交易信号：尚不能完整确认；不是“今日无交易机会”。",
-        "- 真实资金交易：未启用；完整策略回测：未启用。", "",
-        "## 十套策略状态", "",
-        "| 策略 | 状态 | 原因 |", "|---|---|---|",
-    ]
+            bars=strategy_engine.load_bars(output_dir/(item["symbol"]+".csv"))
+            for x in supplemental_research.evaluate_all(registry,bars,assumptions):
+                x["symbol"]=item["symbol"]
+                research.append(x)
+        assumptions_status="ASSISTANT_SUPPLEMENTED_UNVALIDATED"
+    else:
+        research=[{"strategy_id":spec["id"],"strategy_name":spec["name"],
+                   "date":data["date"],"symbol":item["symbol"],"status":"NOT_VERIFIED",
+                   "research_candidate":False,"direction":None,"evidence":{},
+                   "missing_required_evidence":["原始MD来源校验失败"],
+                   "confirmed_trade_signal":False,"orders_enabled":False}
+                  for item in data["symbols"] for spec in registry["strategies"]]
+    if len(research)!=len(data["symbols"])*10:
+        raise ValueError("OUTPUT_GATE_FAILED: missing strategy evaluation")
+    if any(x["confirmed_trade_signal"] or x["orders_enabled"] for x in research):
+        raise ValueError("OUTPUT_GATE_FAILED: unauthorized trading signal")
+    (output_dir/"strategy_results.json").write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding="utf-8")
+    candidates=[x for x in research if x["research_candidate"]]
+    (output_dir/"research_candidates.json").write_text(json.dumps(candidates,ensure_ascii=False,indent=2),encoding="utf-8")
+    count=len(candidates)
+    turtle=sum(x["strategy_id"]=="03_turtle" and x["evidence"].get("turtle20_touch",False) for x in research)
+    report={"date":data["date"],"generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
+        "data":data,"source":source,"strategy_count":10,"assumption_status":assumptions_status,
+        "assumption_version":"assistant_supplement_v1.0","assumption_sha256":config_digest,
+        "parameter_source_counts":labeled_counts,"research_candidate_count":count,
+        "confirmed_signals":0,"turtle_20_price_observations":turtle,
+        "backtest_status":"NOT_VALIDATED_INDEPENDENTLY",
+        "signal_status":"RESEARCH_ONLY_NO_LIVE_ORDERS","orders_enabled":False}
+    (output_dir/"daily_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    lines=["# 美股十大交易系统日报｜"+data["date"],"",
+        "**研究候选版：新增阈值均标注【新增假设】，不是原文固定规则，未经独立样本外回测，不是买卖建议。**","",
+        "- 数据源：Alpaca SIP；美东完整交易日："+data["date"],
+        "- 标的："+str(data["symbol_count"])+"；原文核验："+str(source["verified"])+"/10",
+        "- 研究参数版本：assistant_supplement_v1.0；配置SHA256："+str(config_digest or "缺失"),
+        "- 参数标签：【原文明确】"+str(labeled_counts["原文明确"])+"项；【原文示例】"+
+          str(labeled_counts["原文示例"])+"项；【新增假设】"+str(labeled_counts["新增假设"])+"项。",
+        "- 研究候选："+str(count)+"；正式交易信号：**0（未开放）**。",
+        "- 研究候选为筛选结果，不代表已验证Alpha或可以下单。","",
+        "## 十套策略研究状态","","| 策略 | 研究候选数量 | 数据局限 |","|---|---:|---|"]
     for spec in registry["strategies"]:
-        lines.append("| " + spec["name"] + " | "+("价格观察" if spec["id"]=="03_turtle" else "待人工确认")+" | "+("20/55日入场与10/20日退出价位；非成交信号" if spec["id"]=="03_turtle" else "原文条件缺少可重复的量化定义")+" |")
-    lines.extend(["", "## 海龟原文价位观察（非交易指令）", "",
-                  "| 标的 | 20日上破 | 55日上破 | 10日下破 | 20日下破 |", "|---|---|---|---|---|"])
-    for item in statuses:
-        if item["strategy_id"]=="03_turtle":
-            e=item["evidence"]
-            yn=lambda k: "是" if e.get(k) else "否"
-            lines.append("| "+item["symbol"]+" | "+yn("breakout_20_high_crossed")+" | "+yn("breakout_55_high_crossed")+" | "+yn("reverse_10_low_crossed")+" | "+yn("reverse_20_low_crossed")+" |")
-    lines.extend(["", "## 最新日K数据", "",
-                  "| 标的 | 日K数量 | 最新日期 | 收盘价 |", "|---|---:|---|---:|"])
+        matches=[x for x in candidates if x["strategy_id"]==spec["id"]]
+        limit=("需财报及机构持仓" if spec["id"]=="01_sepa" else
+               "需订单流" if spec["id"]=="02_price_action" else
+               "需供需结构" if spec["id"]=="05_wyckoff" else "新增阈值未验证")
+        lines.append("| "+spec["name"]+" | "+str(len(matches))+" | "+limit+" |")
+    lines.extend(["","## 今日研究候选（非交易指令）","",
+                  "| 标的 | 策略 | 方向 | 策略状态 | 未验证证据 |",
+                  "|---|---|---|---|---|"])
+    mapping={x["id"]:x["name"] for x in registry["strategies"]}
+    if candidates:
+        for x in candidates[:80]:
+            missing="、".join(x["missing_required_evidence"]) or "新增参数尚未经样本外检验"
+            lines.append("| "+x["symbol"]+" | "+mapping[x["strategy_id"]]+" | "+
+                         str(x["direction"])+" | "+x["status"]+" | "+missing.replace("|","/")+" |")
+    else:
+        lines.append("| — | — | — | 暂无研究候选；不能等同无交易机会 | — |")
+    lines.extend(["","## 海龟原文价位观察（非成交）","",
+                  "| 标的 | 20日高点上破 | 55日高点上破 | 10日低点下破 | 20日低点下破 |",
+                  "|---|---|---|---|---|"])
+    for x in research:
+        if x["strategy_id"]!="03_turtle":continue
+        e=x["evidence"]
+        y=lambda k:"是" if e.get(k,False) else "否"
+        lines.append("| "+x["symbol"]+" | "+y("turtle20_touch")+" | "+y("turtle55_touch")+
+                     " | "+y("turtle10_exit_touch")+" | "+y("turtle20_exit_touch")+" |")
+    lines.extend(["","## 参数与来源声明","",
+        "全部参数及标签：supplemental_assumptions_v1.json；唯一原文：source/top_10_trading_systems.md。",
+        "每项参数的tag：原文明确、原文示例、新增假设；计算入口：supplemental_research.py。",
+        "SEPA需真实财报及机构持仓；价格行为需订单流；威科夫需供需结构。当前只能提供价格代理。",
+        "日线高低价突破不是实际盘中成交；禁止把多策略重复命中当作独立机会。",
+        "不自动下单、不宣称策略胜率或Alpha；回测与样本外研究尚待完成。","",
+        "## 行情审计","","| 标的 | 日K数量 | 最新日期 | 收盘价 |","|---|---:|---|---:|"])
     for item in data["symbols"]:
-        lines.append("| " + item["symbol"] + " | " + str(item["bars"]) + " | " + item["date"] +
-                     " | " + format(item["close"], ".4f") + " |")
-    lines.extend(["", "## 阻断项", "",
-        "原始MD已存档并核验；但部分原文没有给出可执行的阈值、结构确认、成交及仓位规则。",
-        "各策略经过独立可重复测试和历史验证后才能解除对应信号门禁。",
-        "禁止自行添加止损、仓位、参数、过滤器、买卖确认条件。", ""])
-    (output_dir / "daily_report.md").write_text("\n".join(lines), encoding="utf-8")
-    print("US_DAILY_REPORT " + json.dumps({
-        "date": data["date"], "data_status": "PASS", "source_status": source["status"],
-        "strategies": 10, "confirmed_signals": 0,
-        "signal_status": report["signal_status"],"turtle_20_observations":observed_turtle}, ensure_ascii=False), flush=True)
+        lines.append("| "+item["symbol"]+" | "+str(item["bars"])+" | "+item["date"]+" | "+format(item["close"],".4f")+" |")
+    (output_dir/"daily_report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    print("US_DAILY_REPORT "+json.dumps({"date":data["date"],"status":"PASS",
+        "source":source["status"],"research_candidates":count,
+        "confirmed_trade_signals":0,"assumption_sha256":config_digest},ensure_ascii=False),flush=True)
     return report
 
 if __name__ == "__main__":
