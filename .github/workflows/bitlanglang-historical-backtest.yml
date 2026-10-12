@@ -1,0 +1,35 @@
+name: Bitlanglang Historical Backtest Phase 1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bitlanglang/historical_backtest_phase1.py'
+      - '.github/workflows/bitlanglang-historical-backtest.yml'
+permissions:
+  contents: read
+jobs:
+  btc-historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntax check
+        run: python -m py_compile bitlanglang/historical_backtest_phase1.py
+      - name: Download 2023-2026 exchange archives and run time-ordered BTC baseline
+        run: python -u bitlanglang/historical_backtest_phase1.py
+      - name: Validate backtest outputs
+        run: |
+          python -c "import json; d=json.load(open('bitlanglang/historical_backtest_phase1.json')); assert d['daily_bars']>1200 and d['status']=='PHASE1_BTC_BASELINE_COMPLETE'; print('PHASE1_ACCEPTED',d['daily_bars'])"
+      - name: Upload historical backtest report and trades
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-historical-phase1
+          path: |
+            bitlanglang/historical_backtest_phase1.json
+            bitlanglang/historical_backtest_phase1.md
+          if-no-files-found: warn
+          retention-days: 30
