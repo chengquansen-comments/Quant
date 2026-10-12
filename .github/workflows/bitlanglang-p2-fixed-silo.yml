@@ -1,0 +1,69 @@
+name: Bitlanglang P2 Original-MD Fixed-Silo Historical Acceptance
+on:
+  push:
+    paths:
+      - 'bitlanglang/historical_pit_silo_v2.py'
+      - 'bitlanglang/test_historical_pit_silo_v2.py'
+      - '.github/workflows/bitlanglang-p2-fixed-silo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixed-silo-cross-month:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PIT_START: '2025-10-01'
+      PIT_END: '2025-11-30'
+      PIT_WORKERS: '24'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Full original MD wallet isolation risk and chronology tests
+        run: |
+          python -m py_compile bitlanglang/historical_pit_universe_v1.py bitlanglang/historical_pit_trade_v1.py bitlanglang/historical_pit_continuous_v1.py bitlanglang/historical_pit_silo_v2.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_universe test_historical_pit_trade test_historical_pit_continuous test_historical_pit_silo_v2
+      - name: Cache official historical spot OHLCV
+        uses: actions/cache@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-pit-2025-06-2025-11-v1
+      - name: Historical cross-month complete full-market snapshots and top-ten admission
+        run: python -u bitlanglang/historical_pit_universe_v1.py
+      - name: Fixed one-third trading silo backtest with dynamic leverage, Mark stop and sweep ledger
+        run: python -u bitlanglang/historical_pit_silo_v2.py
+      - name: Verify 61-day immutable wallet conservation and risk-budget claims
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,math
+          p=pathlib.Path('bitlanglang')
+          x=json.loads((p/'historical_pit_silo_v2.json').read_text())
+          e=x['execution']
+          assert e['total_days']==61 and e['original_md_fixed_single_sleeve']
+          assert e['capital_tier_doubles_only_at_total_wealth_threshold'] and e['profits_swept_and_losses_replenished']
+          assert e['has_open_position'] or abs(e['final_total_wealth']-e['sleeve_after']-e['external_reserve_after'])<1e-7
+          assert len(list(csv.DictReader((p/'historical_pit_silo_v2_nav.csv').open())))==61
+          trades=list(csv.DictReader((p/'historical_pit_silo_v2_trades.csv').open()))
+          assert len(trades)==e['closed_trades']
+          assert all(float(t['leverage'])<=5.0 and float(t['leverage'])*float(t['stop_distance_pct_from_entry'])<=10.0001 for t in trades)
+          assert all(abs(float(t['conservation_delta']))<1e-7 for t in trades)
+          print('P2_ORIGINAL_MD_SILO_61DAY_ACCEPTED',e['closed_trades'],e['return_pct'])
+          PY
+      - name: Preserve ranked historical universe and audited original-wallet money movements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p2-fixed-silo-2025-10-11
+          path: |
+            bitlanglang/historical_pit_universe_v1.json
+            bitlanglang/historical_pit_universe_v1.md
+            bitlanglang/historical_pit_silo_v2.json
+            bitlanglang/historical_pit_silo_v2.md
+            bitlanglang/historical_pit_silo_v2_trades.csv
+            bitlanglang/historical_pit_silo_v2_transfers.csv
+            bitlanglang/historical_pit_silo_v2_nav.csv
+          if-no-files-found: warn
+          retention-days: 30
