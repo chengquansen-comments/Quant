@@ -5,6 +5,7 @@ on:
       - 'bitlanglang/p6_blind_annotation.py'
       - 'bitlanglang/p6_human_label_evaluate.py'
       - 'bitlanglang/test_p6_blind_annotation.py'
+      - 'bitlanglang/p6_diagnostic_cases.py'
       - '.github/workflows/bitlanglang-p6-blind-benchmark.yml'
   workflow_dispatch:
 permissions:
@@ -42,6 +43,8 @@ jobs:
           fail-on-cache-miss: true
       - name: Deterministically sample 96 as-of blind charts without returns or future candles
         run: python -u bitlanglang/p6_blind_annotation.py --input p2 --output bitlanglang/p6_blind
+      - name: Build separate historical known-winner and known-loser DIAGNOSTIC charts excluded from 96 blind cases
+        run: python -u bitlanglang/p6_diagnostic_cases.py --input p2 --output bitlanglang/p6_diagnostic
       - name: Verify reviewer PNG/CSV has no ticker, trade PnL or algorithm labels
         run: |
           python - <<'PY'
@@ -89,5 +92,14 @@ jobs:
           name: bitlanglang-p6-SEALED-model-evidence-NOT-FOR-ANNOTATORS
           path: |
             bitlanglang/p6_blind/PRIVATE_sealed_audit.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Upload separate explicitly outcome-known diagnostic chart pack, never blind benchmark
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p6-DIAGNOSTIC-known-outcome-6leaders
+          path: |
+            bitlanglang/p6_diagnostic/
           if-no-files-found: warn
           retention-days: 90
