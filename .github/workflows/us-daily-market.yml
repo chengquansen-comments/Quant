@@ -1,6 +1,10 @@
 name: US Daily Market Evidence
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'us_daily_pipeline/**'
+      - '.github/workflows/us-daily-market.yml'
   schedule:
     - cron: '30 23 * * 1-5'
 permissions:
@@ -14,11 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Run zero-false-signal unit tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
       - name: Collect Alpaca SIP EOD
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: python us_daily_pipeline/alpaca_collect.py
+      - name: Generate source-gated ten-strategy report
+        run: python us_daily_pipeline/daily_report.py
       - name: Upload evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
