@@ -116,6 +116,44 @@ class IncrementalTests(unittest.TestCase):
             with patch.object(history,"load_frozen_cohort",return_value=([],"","different_digest")):
                 with self.assertRaisesRegex(ValueError,"no frozen aligned baseline"):
                     inc.load_bases(root)
+    def test_late_sip_volume_only_revision_patched_not_full_rebased(self):
+        old=rows()
+        fresh=copy.deepcopy(rows(final=DAY)[-65:])
+        fresh[-2][5]=1002.0
+        plan=inc.incremental_change_plan(old,fresh,fresh[0][0],DAY.isoformat())
+        self.assertFalse(plan["requires_full"])
+        self.assertEqual(len(plan["patched"]),1)
+        self.assertEqual(plan["volume_edits"],1)
+        new=inc.apply_change(old,{"patched":plan["patched"],
+                                  "appended":plan["appended"]},DAY.isoformat())
+        self.assertEqual(new[-2][5],1002.0)
+        self.assertEqual(new[-1][0],DAY.isoformat())
+        self.assertEqual(len(new),261)
+    def test_recent_price_edit_patched_but_older_price_change_full(self):
+        old=rows()
+        fresh=copy.deepcopy(rows(final=DAY)[-65:])
+        fresh[-2][1:5]=[101,102,100,101]
+        plan=inc.incremental_change_plan(old,fresh,fresh[0][0],DAY.isoformat())
+        self.assertFalse(plan["requires_full"])
+        self.assertEqual(plan["recent_price_edits"],1)
+        older=copy.deepcopy(fresh)
+        older[1][1:5]=[50,51,49,50]
+        full=inc.incremental_change_plan(old,older,older[0][0],DAY.isoformat())
+        self.assertTrue(full["requires_full"])
+        self.assertEqual(full["reason"],"OLDER_SPLIT_ADJUSTED_PRICE_REVISION")
+    def test_patch_never_inserts_preexisting_missing_history(self):
+        old=rows()
+        with self.assertRaisesRegex(ValueError,"patch cannot insert"):
+            inc.apply_change(old,{"patched":[["2020-01-01",100,101,99,100,1000]]},
+                             DAY.isoformat())
+    def test_historical_revision_replay_preserves_patch_and_append(self):
+        state={0:{"selection":[],"data":{"TST0":rows()}}}
+        updates={DAY.isoformat():{"changes":{"0":{"TST0":{
+            "patched":[["2026-10-12",100,101,99,100,1002]],
+            "appended":[["2026-10-13",100,101,99,100,1000]]}}}}}
+        inc.replay(state,{0:BASE.isoformat()},updates)
+        self.assertEqual(state[0]["data"]["TST0"][-2][5],1002)
+        self.assertEqual(state[0]["data"]["TST0"][-1][0],DAY.isoformat())
     def test_history_full_rebase_for_changed_adjustment(self):
         old=rows()
         state={0:{"data":{"TST0":old},"selection":[{"symbol":"TST0","asset_id":"id0"}]}}
