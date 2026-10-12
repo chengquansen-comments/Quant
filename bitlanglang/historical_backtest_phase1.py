@@ -60,10 +60,11 @@ def evaluate(bars,year_min,year_max):
   peak=max(peak,nav);dd=min(dd,nav/peak-1)
   curve.append({"day":str(today),"nav":round(nav,6)})
  if held:
-  px=bars[-1]["close"];factor=px/entry*(1-FEE_BPS/10000)
+  last=next(x for x in reversed(bars) if year_min<=int(x["day"][:4])<=year_max)
+  px=last["close"];factor=px/entry*(1-FEE_BPS/10000)
   pnl=factor-1;equity*=factor;trades+=1;wins+=pnl>0
   gross_gain+=max(pnl,0);gross_loss+=max(-pnl,0)
-  events.append({"exit_day":bars[-1]["day"],"entry_day":entry_day,"pnl_pct":round(pnl*100,3),"forced_at_end":True})
+  events.append({"exit_day":last["day"],"entry_day":entry_day,"pnl_pct":round(pnl*100,3),"forced_at_end":True})
  return {"start_year":year_min,"end_year":year_max,"completed_trades":trades,"return_pct":round((equity-1)*100,3),"max_drawdown_pct":round(dd*100,3),"win_rate_pct":round(wins/trades*100,2) if trades else None,"profit_factor":round(gross_gain/gross_loss,3) if gross_loss else None,"trades":events}
 def main():
  bars=[]
