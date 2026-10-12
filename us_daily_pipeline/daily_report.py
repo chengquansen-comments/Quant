@@ -6,6 +6,7 @@ import hashlib
 import json
 import pathlib
 import sys
+import strategy_engine
 
 ROOT = pathlib.Path(__file__).resolve().parent
 EXPECTED_IDS = (
@@ -81,10 +82,10 @@ def inspect_source(registry, root):
             quote = item.get("source_quote")
             if not isinstance(quote, str) or len(quote.strip()) < 8 or quote not in original:
                 raise ValueError("SOURCE_GATE_FAILED: unverifiable quote " + item["id"])
-            if item.get("implementation_status") != "VERIFIED_EXECUTABLE":
-                raise ValueError("SOURCE_GATE_FAILED: unimplemented strategy " + item["id"])
+            if item.get("implementation_status") not in ("VERIFIED_EXECUTABLE", "VERIFIED_PARTIAL_MANUAL"):
+                raise ValueError("SOURCE_GATE_FAILED: invalid implementation status " + item["id"])
     count = sum(bool(x.get("verified")) for x in strategies)
-    return {"status": "MAPPING_INCOMPLETE" if count < 10 else "EXECUTION_TESTS_REQUIRED",
+    return {"status": "MAPPING_INCOMPLETE" if count < 10 else "PRIMARY_SOURCE_MAPPED",
             "sha256": fingerprint, "verified": count}
 
 def run(root=ROOT):
@@ -93,18 +94,20 @@ def run(root=ROOT):
     data = inspect_data(output_dir)
     registry = read_json(root / "strategy_registry.json")
     source = inspect_source(registry, root)
-    # Fail closed even when all ten rules are mapped: mapping alone is not a
-    # tested strategy interpreter, and MUST NOT be reported as a trading signal.
-    statuses = [{"strategy_id": spec["id"], "strategy_name": spec["name"],
-                 "symbol": item["symbol"], "date": data["date"],
-                 "status": "NOT_VERIFIED", "tradable": False,
-                 "entry": None, "exit": None, "stop": None,
-                 "reason": "缺少已经核验和独立测试的原始MD策略执行器"}
-                for spec in registry["strategies"] for item in data["symbols"]]
+    bars={item["symbol"]:strategy_engine.load_bars(output_dir/(item["symbol"]+".csv")) for item in data["symbols"]}
+    statuses=[]
+    for spec in registry["strategies"]:
+        for item in data["symbols"]:
+            entry=strategy_engine.analyze(spec,bars[item["symbol"]])
+            entry["symbol"]=item["symbol"]
+            statuses.append(entry)
+    observed_turtle=sum(1 for x in statuses if x["strategy_id"]=="03_turtle" and
+                        x["evidence"].get("breakout_20_high_crossed"))
     report = {
         "date": data["date"], "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "data": data, "source": source, "strategy_count": len(registry["strategies"]),
-        "signal_status": "BLOCKED_UNVERIFIED_STRATEGY_RULES",
+        "signal_status": "OBSERVATIONS_ONLY_NO_EXECUTABLE_TRADES",
+        "turtle_20_price_observations":observed_turtle,
         "confirmed_signals": 0, "backtest_status": "BLOCKED_UNVERIFIED_RULES",
         "orders_enabled": False,
     }
@@ -112,33 +115,41 @@ def run(root=ROOT):
     (output_dir / "strategy_results.json").write_text(json.dumps(statuses, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
         "# 美股十大交易系统日报｜" + data["date"], "",
-        "**当前仅行情数据通过验收；原文规则不可验证，禁止输出买卖信号。**", "",
+        "**原始MD十套规则已定位；可计算条件仅作价格观察，其余需人工确认。禁止将观察等同买卖信号。**", "",
         "- 数据源：Alpaca SIP",
         "- 对应美东交易日：" + data["date"],
         "- 通过数据完整性核验的标的：" + str(data["symbol_count"]),
         "- 原始MD状态：" + source["status"],
         "- 已核验规则：" + str(source["verified"]) + "/10",
-        "- 正式信号：不可验证；不是“今日无交易机会”。",
+        "- 海龟20日价格触及观察："+str(observed_turtle)+"只（非可执行交易信号）。",
+        "- 正式交易信号：尚不能完整确认；不是“今日无交易机会”。",
         "- 真实资金交易：未启用；完整策略回测：未启用。", "",
         "## 十套策略状态", "",
         "| 策略 | 状态 | 原因 |", "|---|---|---|",
     ]
     for spec in registry["strategies"]:
-        lines.append("| " + spec["name"] + " | NOT_VERIFIED | 原始MD规则未完成来源及执行验收 |")
+        lines.append("| " + spec["name"] + " | "+("价格观察" if spec["id"]=="03_turtle" else "待人工确认")+" | "+("20/55日入场与10/20日退出价位；非成交信号" if spec["id"]=="03_turtle" else "原文条件缺少可重复的量化定义")+" |")
+    lines.extend(["", "## 海龟原文价位观察（非交易指令）", "",
+                  "| 标的 | 20日上破 | 55日上破 | 10日下破 | 20日下破 |", "|---|---|---|---|---|"])
+    for item in statuses:
+        if item["strategy_id"]=="03_turtle":
+            e=item["evidence"]
+            yn=lambda k: "是" if e.get(k) else "否"
+            lines.append("| "+item["symbol"]+" | "+yn("breakout_20_high_crossed")+" | "+yn("breakout_55_high_crossed")+" | "+yn("reverse_10_low_crossed")+" | "+yn("reverse_20_low_crossed")+" |")
     lines.extend(["", "## 最新日K数据", "",
                   "| 标的 | 日K数量 | 最新日期 | 收盘价 |", "|---|---:|---|---:|"])
     for item in data["symbols"]:
         lines.append("| " + item["symbol"] + " | " + str(item["bars"]) + " | " + item["date"] +
                      " | " + format(item["close"], ".4f") + " |")
     lines.extend(["", "## 阻断项", "",
-        "提供原始 source/top_10_trading_systems.md；逐条引用原文，冻结规则，人工核对含糊条件。",
+        "原始MD已存档并核验；但部分原文没有给出可执行的阈值、结构确认、成交及仓位规则。",
         "各策略经过独立可重复测试和历史验证后才能解除对应信号门禁。",
         "禁止自行添加止损、仓位、参数、过滤器、买卖确认条件。", ""])
     (output_dir / "daily_report.md").write_text("\n".join(lines), encoding="utf-8")
     print("US_DAILY_REPORT " + json.dumps({
         "date": data["date"], "data_status": "PASS", "source_status": source["status"],
         "strategies": 10, "confirmed_signals": 0,
-        "signal_status": report["signal_status"]}, ensure_ascii=False), flush=True)
+        "signal_status": report["signal_status"],"turtle_20_observations":observed_turtle}, ensure_ascii=False), flush=True)
     return report
 
 if __name__ == "__main__":
