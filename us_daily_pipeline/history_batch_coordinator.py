@@ -59,6 +59,7 @@ def run(root=ROOT,env=None,now=None,assets_fn=None,fetcher=None):
             shutil.copyfile(original,target)
         rowdir=out/("shard_%03d"%sid)
         rowdir.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(original,rowdir/h["archive"])
         for fname in COPIED:
             shutil.copyfile(observed/fname,rowdir/fname)
         stats.append({"id":sid,"selected":h["selected"],"history_pass":h["history_pass"],
@@ -76,7 +77,7 @@ def run(root=ROOT,env=None,now=None,assets_fn=None,fetcher=None):
        "current_run_history_pass":sum(x["history_pass"] for x in stats),
        "current_run_research_candidates":sum(x["research_candidates"] for x in stats),
        "distinct_shards_archived":cover["distinct_shards_present"],
-       "eligible_original_frozen_cohort":stats and 13203 if env.get("US_HISTORY_COHORT_MODE")=="frozen_2026_10_12" else None,
+       "eligible_original_frozen_cohort":13203 if env.get("US_HISTORY_COHORT_MODE")=="frozen_2026_10_12" else None,
        "source_population_historically_unbiased":False,
        "independent_oos":False,"orders_enabled":False,
        "remaining_missing_shards":len(cover["missing_shards"])}
