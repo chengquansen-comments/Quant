@@ -4,7 +4,14 @@ import datetime as dt, json, pathlib, time, urllib.parse, urllib.request
 BASES=[("binance","https://data-api.binance.vision"),("okx","https://www.okx.com")]
 def req(base,path,**params):
     url=base+path+"?"+urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as r:return json.load(r)
+    last=None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as r:return json.load(r)
+        except Exception as e:
+            last=e
+            time.sleep(min(2**attempt,4))
+    raise last
 def run_binance():
     base=BASES[0][1]
     info=req(base,"/api/v3/exchangeInfo")["symbols"]
