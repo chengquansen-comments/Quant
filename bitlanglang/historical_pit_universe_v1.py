@@ -251,6 +251,53 @@ def reconstruct(data,day):
          "ranking_time":"UTC 00:00 after fully closed daily candle","universe_observed_24h":len(raw),
          "original_market_top10":out,"qualified_symbols":[x["symbol"] for x in out if x["leader_gate"]["qualified_research_proxy"]]}
 
+WATCHLIST_MAX=8
+WATCHLIST_TTL_DAYS=30 # Research-only TTL, not a number from original MD.
+
+def evolve_watchlist(data, snapshot, day, pool):
+ """Original method: leaderboard -> qualified 4-8 coin watchlist -> LATER retest entry.
+
+ Chronological admission. No current-day top10 requirement after prior qualification.
+ Every admission must cite a historically known original top-ten qualifying event.
+ """
+ drops=[]
+ for sym,item in list(pool.items()):
+  age=(day-dt.date.fromisoformat(item["admission_day"])).days
+  bars=data.get(sym,{})
+  last=bars.get(dayts(day))
+  low=item["admission_box_low"]
+  if age>WATCHLIST_TTL_DAYS:
+   drops.append({"symbol":sym,"reason":"watchlist_ttl_30d_research_proxy"});pool.pop(sym)
+  elif last is None or last["c"]<low*.97:
+   drops.append({"symbol":sym,"reason":"no_spot_daily_trading_or_lost_original_box_floor"});pool.pop(sym)
+ for raw in snapshot["original_market_top10"]:
+  if not raw["leader_gate"]["qualified_research_proxy"]:continue
+  sym=raw["symbol"]
+  if sym in pool:
+   pool[sym]["last_qualified_top10_day"]=str(day)
+   continue
+  bx=raw["leader_gate"]["hard1_box_evidence"]
+  if bx is None:raise RuntimeError("qualified symbol lacks observed historical box")
+  pool[sym]={"symbol":sym,"admission_day":str(day),
+             "admission_as_of_utc":snapshot["as_of_utc"],
+             "rank_at_admission":raw["rank"],"admission_box_low":bx["box_low"],
+             "admission_box_high":bx["box_high"],
+             "last_qualified_top10_day":str(day)}
+ # High-priority leaderboard leaders first; on rank tie prefer recent admission.
+ chosen=sorted(pool.values(),key=lambda x:(x["rank_at_admission"],-dt.date.fromisoformat(x["admission_day"]).toordinal(),x["symbol"]))
+ if len(chosen)>WATCHLIST_MAX:
+  for row in chosen[WATCHLIST_MAX:]:
+   pool.pop(row["symbol"],None)
+   drops.append({"symbol":row["symbol"],"reason":"watchlist_max8_priority"})
+ btc=last_k(data["BTCUSDT"],day,90)
+ market=bool(btc and btc_wave(btc)[0])
+ snapshot["watchlist"]=[dict(x,market_temperature_pass_on_day=market) for x in chosen[:WATCHLIST_MAX]]
+ snapshot["watchlist_removals"]=drops
+ snapshot["watchlist_policy"]={"limit":WATCHLIST_MAX,"ttl_days_research_proxy":WATCHLIST_TTL_DAYS,
+                               "original_top10_needed_for_admission_only":True,
+                               "future_buypoints_can_trigger_off_leaderboard":True}
+ return pool
+
 def gather():
  historical=historical_symbols()
  symbols=["BTCUSDT","ETHUSDT"]+historical
@@ -289,11 +336,13 @@ def main():
       "reason":"Legacy 53 trades came from a 16-coin ex-post fixed universe, not contemporaneous market top-10"}
  symbols,manifest,data=gather()
  snapshots=[]
+ pool={}
  day=START
  while day<=END:
   r=reconstruct(data,day)
   if r["universe_observed_24h"]<200:
    raise RuntimeError(f"FAIL_CLOSED insufficient historically observed spot pairs on {day}: {r['universe_observed_24h']}")
+  pool=evolve_watchlist(data,r,day,pool)
   snapshots.append(r)
   print("PIT_RANK",day,"universe",r["universe_observed_24h"],"top10",
         ",".join(x["symbol"] for x in r["original_market_top10"]),
@@ -307,11 +356,13 @@ def main():
          "observed_historical_symbols_inventory_count":len(symbols),
          "archives_loaded":len(manifest),"archive_manifest":manifest,
          "snapshots":snapshots,
+         "watchlist_mode":"PIT original top10 admission, retain up to 8 for later pullback (research TTL 30d)",
          "previous_backtest_assessment":old,
          "limitations":["Historical trading/halt status not directly reconstructed from exchangeInfo point-in-time; observed OHLCV proves traded but not exact status at instant",
                         "Exact 24-hour Binance ticker last-price vs prior-price is approximated by UTC close-to-close, not intra-day rolling ranking",
                         "Missing <2 completed daily bars cannot be ranked; newly listed assets may require first-trade data",
                         "Three original discretionary leader criteria approximated by declared research thresholds; not guaranteed exact trader interpretation",
+                        "Watchlist expiry 30 days, max8, box invalidation 3% are research proxies not specified numeric thresholds in original MD",
                         "Ranking discovery includes delisted symbol prefixes but cannot certify archive completeness beyond public S3 listing",
                         "Not a profit backtest yet: execution and trade cost simulation must follow historical top10 and all three gates"]}
  (ROOT/"historical_pit_universe_v1.json").write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf8")
@@ -322,10 +373,10 @@ def main():
         "榜单为UTC每日00:00截点上一根完整日K相对前日收盘涨幅；并非精确盘中24小时ticker历史档案。",
         "第一层还原原始涨幅前十（不因不足90根K线而替补），第二层独立检查日线盘整/压力、BTC首波同步、回调抗跌三项门槛。",
         "",
-        "| UTC截点 | 当时可排名交易对 | 原始涨幅前十 | 三项龙头研究代理全部通过 |",
-        "|---|---:|---|---|"]
+        "| UTC截点 | 当时可排名交易对 | 原始涨幅前十 | 当日新增合格龙头 | 历史龙头观察池 |",
+        "|---|---:|---|---|---|"]
  for s in snapshots:
-  lines.append(f"| {s['as_of_utc'][:10]} | {s['universe_observed_24h']} | "+", ".join(f"{x['symbol']}({x['pct_utc_24h_close_to_close']:+.1f}%)" for x in s["original_market_top10"])+f" | {', '.join(s['qualified_symbols']) or '无'} |")
+  lines.append(f"| {s['as_of_utc'][:10]} | {s['universe_observed_24h']} | "+", ".join(f"{x['symbol']}({x['pct_utc_24h_close_to_close']:+.1f}%)" for x in s["original_market_top10"])+f" | {', '.join(s['qualified_symbols']) or '无'} | {', '.join(x['symbol'] for x in s['watchlist']) or '无'} |")
  lines+=["","## 重要范围与诚实性说明",*["- "+e for e in output["limitations"]],"",
          "此阶段首先排除旧版固定币池选错币的问题；三门槛代理通过不等于已验证全部人工判断。"]
  (ROOT/"historical_pit_universe_v1.md").write_text("\n".join(lines)+"\n",encoding="utf8")
