@@ -30,6 +30,7 @@ python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
 python us_daily_pipeline/alpaca_collect.py
 python us_daily_pipeline/daily_report.py
 python us_daily_pipeline/historical_event_study.py
+python us_daily_pipeline/market_relative_study.py
 ```
 
 生产调度：GitHub Actions `US Daily Market Evidence`。独立CI：`US Daily Source Gate Tests`。密钥只在Actions Secrets。
@@ -45,6 +46,7 @@ python us_daily_pipeline/historical_event_study.py
 - `daily_report.md`：可审计的十套策略中文每日研究日报。
 - `historical_event_study.json` 与 `historical_event_study_events.json`：逐个信号1/5/10/20交易日历史后验事件研究。
 - `historical_event_study.md`：研究摘要及全部重要限制。
+- `market_relative_study.json`/`.md` 与 `market_relative_events.json`：同日期、同方向SPY对照及5/15/30bp单边成本压力测试。
 - `alpaca_permission_probe.json`：历史SIP/IEX权限对照。
 
 ## 研究边界
@@ -56,7 +58,8 @@ python us_daily_pipeline/historical_event_study.py
 5. 研究交易成本采用每边15bp的**新增假设**，不等于真实滑点费用。固定18股研究池存在显著样本选择、幸存者及行业集中偏差。
 6. 当前仅使用拆股调整的日K，没有完整股息、基本面、机构持仓、订单流、盘口及真实成交数据。
 7. 日报任何候选都不会授权下单，`confirmed_signals=0`、`orders_enabled=false`；它们并不意味着市场没有机会，而是生产验证尚未通过。
-8. 不能把视频提及的胜率/收益当作已独立验证结论；不能把今日候选与历史表现推断为确定盈利。
+8. 同期方向调整SPY基准比较是**描述性基准差额**，不是显著性已检验的Alpha；额外输出排除SPY自身、信号去重叠和样本晚段三个敏感性视角。
+9. 不能把视频提及的胜率/收益当作已独立验证结论；不能把今日候选与历史表现推断为确定盈利。
 
 ## 验收状态
 
@@ -65,7 +68,8 @@ python us_daily_pipeline/historical_event_study.py
 | SIP数据采集 | 18只股票已多次运行PASS，后续仍需稳定性监控 |
 | 原始MD溯源与88项补充参数 | 已冻结并标记，可独立审计 |
 | 十套研究候选筛选 | 已实现并纳入CI，不同于真实买卖信号 |
-| 历史固定持有期事件研究 | 已接入生产流程，须检查运行日志与产物 |
+| 历史固定持有期事件研究 | 18股票真实运行PASS，历史候选977次；非策略组合回测 |
+| 同期SPY对照、成本压力分析 | 已加入代码与工作流，待独立CI与真实数据验收 |
 | 全市场、独立样本外、完整风控/交易回测 | 尚未完成 |
 | 自动交易 | **关闭** |
 
