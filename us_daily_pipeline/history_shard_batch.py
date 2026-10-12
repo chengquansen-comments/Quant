@@ -22,6 +22,34 @@ ROOT=pathlib.Path(__file__).resolve().parent
 MAX_API_CALLS=1200
 COLUMNS=("date","open","high","low","close","volume")
 
+FROZEN_COHORT_FILE="pit_snapshots/2026/10/12/221902Z_0d0a436a1e849a18.json.gz"
+FROZEN_COHORT_GIT_BLOB_SHA="45efbeb6e22154d66f40ee15960676b28b75ed35"
+
+def load_frozen_cohort(root=ROOT):
+    """Reference the first actually observed complete 2026-10-12 asset cohort.
+
+    The source remains an Oct 12 observation, not a prior historical member
+    file. It stabilizes each of the 64 history shards during backfill.
+    """
+    path=root/FROZEN_COHORT_FILE
+    raw=path.read_bytes()
+    git_blob_sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+    if git_blob_sha!=FROZEN_COHORT_GIT_BLOB_SHA:
+        raise ValueError("HISTORY_COHORT_GATE: observed reference snapshot modified")
+    source=json.loads(gzip.decompress(raw))
+    if source.get("observation_market_date_ny")!="2026-10-12":
+        raise ValueError("HISTORY_COHORT_GATE: observation date mismatch")
+    if source.get("not_historical_pit_before_observation") is not True:
+        raise ValueError("HISTORY_COHORT_GATE: snapshot must not claim past PIT membership")
+    items=source["asset_records"]
+    if not isinstance(items,list) or len(items)!=source.get("source_record_count"):
+        raise ValueError("HISTORY_COHORT_GATE: incomplete asset reference")
+    assets=[{"id":x["asset_id"],"symbol":x["symbol"],"name":x["name"],
+             "status":x["status"],"exchange":x["exchange"],
+             "tradable":x["tradable"],"fractionable":x["fractionable"],
+             "class":"us_equity"} for x in items]
+    return assets,"git-observed:"+FROZEN_COHORT_FILE,source["current_active_eligible_sha256"]
+
 def batches(seq,size):
     if not 1<=size<=100:raise ValueError("HISTORY_GATE: invalid batch size")
     for i in range(0,len(seq),size):
@@ -123,8 +151,17 @@ def run(root=ROOT,env=None,now=None,assets_fn=universe.fetch_assets,fetcher=univ
     cap=int(env.get("US_HISTORY_SYMBOL_CAP","0"))
     group_size=int(env.get("US_HISTORY_BATCH_SIZE","35"))
     lookback=int(env.get("US_HISTORY_LOOKBACK_DAYS","650"))
-    all_assets,endpoint=assets_fn(key,secret)
+    cohort_mode=env.get("US_HISTORY_COHORT_MODE","live_current")
+    expected_digest=None
+    if cohort_mode=="frozen_2026_10_12":
+        all_assets,endpoint,expected_digest=load_frozen_cohort(root)
+    elif cohort_mode=="live_current":
+        all_assets,endpoint=assets_fn(key,secret)
+    else:
+        raise ValueError("HISTORY_COHORT_GATE: unsupported cohort mode")
     _,selection,tally,digest=universe.prepare_universe(all_assets,shard,shards,cap)
+    if expected_digest is not None and digest!=expected_digest:
+        raise ValueError("HISTORY_COHORT_GATE: reconstructed eligible ID digest differs from frozen snapshot")
     if not selection:raise RuntimeError("HISTORY_GATE: selected shard empty")
     symbols=[x["symbol"] for x in selection]
     observations,trace=gather_history(symbols,key,secret,now,lookback,group_size,fetcher=fetcher)
@@ -142,6 +179,8 @@ def run(root=ROOT,env=None,now=None,assets_fn=universe.fetch_assets,fetcher=univ
     selected_count=len(selection)
     payload={"schema_version":"1.0","observed_at_utc":now.astimezone(dt.timezone.utc).isoformat(),
         "asset_universe_sha256":digest,"asset_endpoint":endpoint,
+        "cohort_mode":cohort_mode,
+        "reference_snapshot_git_blob_sha":FROZEN_COHORT_GIT_BLOB_SHA if expected_digest else None,
         "universe_kind":"CURRENT_ACTIVE_US_EQUITY_MIXED_ASSET_COHORT",
         "historic_constituent_PIT_verified":False,
         "shard_id":shard,"shard_count":shards,"capped":bool(tally["shard_truncated_due_to_cap"]),
@@ -166,6 +205,7 @@ def run(root=ROOT,env=None,now=None,assets_fn=universe.fetch_assets,fetcher=univ
            "selected":selected_count,"history_pass":passes,
            "insufficient_or_stale":selected_count-passes,
            "capped":tally["shard_truncated_due_to_cap"],
+           "cohort_mode":cohort_mode,
            "api_requests":trace["requests"],"windows":trace["calendar_windows"],
            "latest_complete_ny":trace["latest_complete_ny"],
            "source_revision":"current-assets-not-historical-constituents",
