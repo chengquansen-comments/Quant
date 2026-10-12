@@ -33,7 +33,10 @@ def collect():
     if not key or not secret:raise RuntimeError("MISSING_ALPACA_CREDENTIALS: set GitHub Actions secrets")
     today=dt.datetime.now(ZoneInfo("America/New_York")).date()
     start=(today-dt.timedelta(days=650)).isoformat()
-    end=today.isoformat()
+    # SIP free-tier requests must end strictly before the last 15 minutes.
+    # Use a conservative 30-minute lag in UTC; date-only 'today' can be
+    # interpreted as a future cutoff and cause Alpaca HTTP 403.
+    end=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(minutes=30)).isoformat().replace("+00:00","Z")
     probes=diagnose(key,secret)
     OUT.mkdir(exist_ok=True,parents=True)
     (OUT/"alpaca_permission_probe.json").write_text(json.dumps(probes,ensure_ascii=False,indent=2))
@@ -51,7 +54,11 @@ def collect():
                 with urllib.request.urlopen(request,timeout=45) as response:body=json.load(response)
                 break
             except urllib.error.HTTPError as e:
-                if e.code in (401,403):raise RuntimeError("ALPACA_AUTH_OR_SIP_ACCESS_"+str(e.code)) from None
+                if e.code in (401,403):
+                    detail=e.read(2048).decode("utf-8","replace")
+                    try: detail=json.loads(detail).get("message","unknown")
+                    except (ValueError,AttributeError): detail="unknown"
+                    raise RuntimeError("ALPACA_SIP_HTTP_"+str(e.code)+": "+str(detail)[:300]) from None
                 if e.code not in (429,500,502,503,504) or attempt==4:raise
                 time.sleep(min(2**attempt,8))
         for symbol,rows in body.get("bars",{}).items():
