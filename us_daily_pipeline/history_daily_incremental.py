@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""Phase 4: append-only split-adjusted EOD refresh of archived mixed-asset shards.
+
+Use the SAME frozen Alpaca 2026-10-12 current US-equity cohort, no stock/ETF/
+crypto-related security split. Validate a recent overlap on every symbol with
+Alpaca SIP adjustment=split. A changed overlap triggers a full 650-day rebase
+for that symbol; raw bars are NEVER appended to split-adjusted series.
+
+Existing 64 history shards are recovered and each accepted market day's delta
+is content-addressed in history_updates/. No live orders; all research is
+limited to acquired shards, never called 13,203-stock full-market research
+until all shards genuinely have history to the same completed session.
+"""
+import datetime as dt
+import gzip
+import hashlib
+import json
+import math
+import os
+import pathlib
+import sys
+from zoneinfo import ZoneInfo
+
+import exchange_calendars as xc
+
+import history_shard_batch as history
+import history_shard_coverage as history_coverage
+import research_screen_shard as screens
+import daily_report
+import supplemental_research
+
+ROOT=pathlib.Path(__file__).resolve().parent
+COLUMNS=("date","open","high","low","close","volume")
+FROZEN_COHORT_DIGEST=None
+MIN_BARS=220
+MAX_PER_RUN=64
+
+def latest_completed_session(now):
+    if now.tzinfo is None:
+        raise ValueError("INCREMENTAL_GATE: timezone-naive clock")
+    ny=now.astimezone(ZoneInfo("America/New_York"))
+    date=ny.date() if ny.time()>=dt.time(17,0) else ny.date()-dt.timedelta(days=1)
+    cal=xc.get_calendar("XNYS")
+    return cal.date_to_session(date.isoformat(),direction="previous").date().isoformat()
+
+def bytes_pack(payload):
+    raw=json.dumps(payload,ensure_ascii=False,sort_keys=True,
+        separators=(",",":"),allow_nan=False).encode("utf-8")
+    return gzip.compress(raw,mtime=0),hashlib.sha256(raw).hexdigest()
+
+def bar_ok(row):
+    if not isinstance(row,list) or len(row)!=6 or not isinstance(row[0],str):
+        raise ValueError("INCREMENTAL_GATE: bad bar schema")
+    dt.date.fromisoformat(row[0])
+    o,h,l,c,v=row[1:]
+    if not all(isinstance(x,(float,int)) and math.isfinite(x) for x in (o,h,l,c,v)):
+        raise ValueError("INCREMENTAL_GATE: non-finite bar")
+    if not (0<l<=min(o,c)<=max(o,c)<=h and v>=0):
+        raise ValueError("INCREMENTAL_GATE: impossible bar")
+    return True
+
+def validated_rows(rows):
+    last=""
+    out=[]
+    for row in rows:
+        bar_ok(row)
+        if row[0]<=last:
+            raise ValueError("INCREMENTAL_GATE: unordered or repeated session")
+        last=row[0]
+        out.append(list(row))
+    return out
+
+def near_bar(a,b):
+    if a[0]!=b[0]:
+        return False
+    return all(math.isclose(float(x),float(y),rel_tol=1e-7,abs_tol=1e-5)
+               for x,y in zip(a[1:],b[1:]))
+
+def load_bases(root=ROOT,max_shards=MAX_PER_RUN):
+    expected=history.load_frozen_cohort(root)[2]
+    archives=sorted((root/"history_shards").glob("shard_*/history_*.json.gz"))
+    best={}
+    for file in archives:
+        pack,sha=history_coverage.load(file)
+        if pack.get("asset_universe_sha256")!=expected:
+            # This does not join a different day's constituent snapshot.
+            continue
+        if pack.get("capped") or pack.get("shard_count")!=64:
+            continue
+        sid=pack["shard_id"]
+        if file.parent.name!="shard_%03d"%sid:
+            raise ValueError("INCREMENTAL_GATE: shard path identity")
+        when=dt.datetime.fromisoformat(pack["observed_at_utc"].replace("Z","+00:00"))
+        existing=best.get(sid)
+        if existing is None or (when,sha)>(existing[0],existing[1]):
+            best[sid]=(when,sha,file,pack)
+    if len(best)>max_shards:
+        raise ValueError("INCREMENTAL_GATE: excessive shard count")
+    if not best:
+        raise ValueError("INCREMENTAL_GATE: no frozen aligned baseline shards")
+    ids={}
+    state={}
+    baseline_dates={}
+    for sid,(_,sha,file,pack) in sorted(best.items()):
+        if len(pack["selection"])!=pack["eligible_in_shard"]:
+            raise ValueError("INCREMENTAL_GATE: incomplete cohort shard")
+        symbols=set()
+        for entry in pack["selection"]:
+            symbol=entry["symbol"]
+            identifier=entry["asset_id"]
+            if symbol in symbols or identifier in ids:
+                raise ValueError("INCREMENTAL_GATE: duplicate symbol or ID")
+            ids[identifier]=sid
+            symbols.add(symbol)
+        if symbols!=set(pack["data"]):
+            raise ValueError("INCREMENTAL_GATE: selection bars mismatch")
+        state[sid]={"selection":pack["selection"],"data":{
+            sym:validated_rows(pack["data"][sym]) for sym in symbols},
+            "base_sha256":sha}
+        baseline_dates[sid]=pack["collection_trace"]["latest_complete_ny"]
+    return state,baseline_dates,expected
+
+def load_delta_archives(root,expected_cohort):
+    paths=sorted((root/"history_updates").glob("*/*/*/market_*.json.gz"))
+    data={}
+    for path in paths:
+        raw=gzip.decompress(path.read_bytes())
+        sha=hashlib.sha256(raw).hexdigest()
+        if not path.name.endswith("_"+sha[:16]+".json.gz"):
+            raise ValueError("INCREMENTAL_GATE: delta SHA mismatch")
+        x=json.loads(raw)
+        if x.get("cohort_sha256")!=expected_cohort or x.get("orders_enabled") is not False:
+            raise ValueError("INCREMENTAL_GATE: delta provenance mismatch")
+        session=x.get("market_session")
+        dt.date.fromisoformat(session)
+        if session in data:
+            raise ValueError("INCREMENTAL_GATE: competing updates for same session")
+        if path.parent.parts[-3:]!=(session[:4],session[5:7],session[8:10]):
+            raise ValueError("INCREMENTAL_GATE: archive session path mismatch")
+        data[session]=x
+    return data
+
+def apply_change(rows,change,session):
+    if not isinstance(change,dict):
+        raise ValueError("INCREMENTAL_GATE: malformed delta change")
+    appended=validated_rows(change.get("appended",[]))
+    replaced=change.get("rebased")
+    if replaced is not None:
+        if appended:
+            raise ValueError("INCREMENTAL_GATE: rebase and append simultaneously")
+        rewritten=validated_rows(replaced)
+        if rewritten and rewritten[-1][0]>session:
+            raise ValueError("INCREMENTAL_GATE: rebase includes future")
+        return rewritten
+    last=rows[-1][0] if rows else ""
+    if any(x[0]<=last or x[0]>session for x in appended):
+        raise ValueError("INCREMENTAL_GATE: non-monotonic or future append")
+    return rows+appended
+
+def replay(state,baseline_dates,updates):
+    for session,archive in sorted(updates.items()):
+        for sid_text,group in archive["changes"].items():
+            sid=int(sid_text)
+            if sid not in state:
+                continue
+            if session<=baseline_dates[sid]:
+                # Later baseline refetch already contains this older session.
+                continue
+            if set(group)-set(state[sid]["data"]):
+                raise ValueError("INCREMENTAL_GATE: introduced alien symbol")
+            for sym,change in group.items():
+                state[sid]["data"][sym]=apply_change(state[sid]["data"][sym],change,session)
+    return state
+
+def check_overlap(existing,fresh,overlap_start,session):
+    """Whether 650-day full rebase is necessary: any overlap revision or hole."""
+    fresh=validated_rows(fresh)
+    prior={row[0]:row for row in existing if overlap_start<=row[0]<=session}
+    fetched={row[0]:row for row in fresh}
+    # Existing overlap disappearing, late fills inside earlier history,
+    # or split adjustment revision all require a complete history rebuild.
+    if any(day not in fetched or not near_bar(bar,fetched[day])
+           for day,bar in prior.items()):
+        return True
+    newest=existing[-1][0] if existing else ""
+    if any(day<=newest and day not in prior for day in fetched):
+        return True
+    return False
+
+def refreshed_rows(old, fresh, from_day,session,
+                   key,secret,now,fetcher,full_refresh_fn):
+    fresh=validated_rows(fresh)
+    if fresh and fresh[-1][0]>session:
+        raise ValueError("INCREMENTAL_GATE: received future bar")
+    if check_overlap(old,fresh,from_day,session):
+        rebased,trace=full_refresh_fn(
+            [None],key,secret,now=now,lookback=690,group_size=1,fetcher=fetcher)
+        # caller uses an actual symbol by wrapping full_refresh_fn
+        return {"rebased":validated_rows(rebased),"appended":[]},True
+    last=old[-1][0] if old else ""
+    next_rows=[row for row in fresh if row[0]>last]
+    return {"appended":next_rows},False
+
+def refresh_shard(state,sid,session,now,key,secret,fetcher=history.universe.request_json,
+                  window_days=65,full_refresh_fn=None):
+    if window_days<30 or window_days>180:
+        raise ValueError("INCREMENTAL_GATE: overlap window outside [30,180]")
+    now_utc=now.astimezone(dt.timezone.utc)
+    # Use raw latest complete session as the end-date guard; SIP is split adjusted.
+    end=now_utc-dt.timedelta(minutes=30)
+    from_date=dt.date.fromisoformat(session)-dt.timedelta(days=window_days)
+    start=dt.datetime.combine(from_date,dt.time.min,tzinfo=dt.timezone.utc)
+    symbols=sorted(state[sid]["data"])
+    change={}
+    full_rebases=[]
+    call_count=0
+    for group in history.batches(symbols,35):
+        fetched,calls=history.historical_group(group,key,secret,start,end,
+                                               dt.date.fromisoformat(session),
+                                               fetcher=fetcher)
+        call_count+=calls
+        for symbol in group:
+            previous=state[sid]["data"][symbol]
+            current=[fetched[symbol][d] for d in sorted(fetched[symbol])]
+            needs_full=check_overlap(previous,current,from_date.isoformat(),session)
+            if needs_full:
+                fn=full_refresh_fn or history.gather_history
+                gathered,trace=fn([symbol],key,secret,now,
+                                   lookback=690,group_size=1,fetcher=fetcher)
+                call_count+=trace["requests"]
+                whole=validated_rows(gathered[symbol])
+                if whole and whole[-1][0]>session:
+                    raise ValueError("INCREMENTAL_GATE: rebase contains future day")
+                # A historical correction must replace the full adjusted series.
+                change[symbol]={"rebased":whole}
+                full_rebases.append(symbol)
+            else:
+                last=previous[-1][0] if previous else ""
+                appended=[bar for bar in current if bar[0]>last]
+                if appended:
+                    change[symbol]={"appended":appended}
+            if symbol in change:
+                state[sid]["data"][symbol]=apply_change(previous,change[symbol],session)
+    return change,{"shard_id":sid,"symbols":len(symbols),"changed_symbols":len(change),
+        "full_history_rebases":full_rebases,"api_calls":call_count}
+
+def research_on_current_session(state,session,root=ROOT):
+    registry=daily_report.read_json(root/"strategy_registry.json")
+    source=daily_report.inspect_source(registry,root)
+    if source["status"]!="PRIMARY_SOURCE_MAPPED":
+        raise ValueError("INCREMENTAL_GATE: original source mapping lost")
+    config=daily_report.read_json(root/"supplemental_assumptions_v1.json")
+    if config.get("status")!="UNVALIDATED_NO_LIVE_ORDERS":
+        raise ValueError("INCREMENTAL_GATE: model execution permission")
+    raw_model=(root/"supplemental_research.py").read_bytes()
+    model_sha=hashlib.sha256(raw_model).hexdigest()
+    collected=[]
+    excluded=[]
+    per_strategy={x["id"]:0 for x in registry["strategies"]}
+    alive=0
+    for sid,record in sorted(state.items()):
+        for asset in record["selection"]:
+            sym=asset["symbol"]
+            rows=record["data"][sym]
+            # Histories >220 are allowed but must have a bar for CURRENT
+            # complete market session; long inactive symbols fail closed.
+            if len(rows)<MIN_BARS:
+                excluded.append({"symbol":sym,"shard":sid,"reason":"INSUFFICIENT_BARS"})
+                continue
+            if rows[-1][0]!=session:
+                excluded.append({"symbol":sym,"shard":sid,"reason":"NO_CURRENT_SESSION_BAR",
+                                 "last_date":rows[-1][0]})
+                continue
+            alive+=1
+            bars=[dict(zip(COLUMNS,x)) for x in rows]
+            results=supplemental_research.evaluate_all(registry,bars,config)
+            if len(results)!=10:
+                raise ValueError("INCREMENTAL_GATE: missing ten decisions")
+            for decision in results:
+                if decision.get("orders_enabled") or decision.get("confirmed_trade_signal"):
+                    raise ValueError("INCREMENTAL_GATE: unauthorized trade")
+                if decision["research_candidate"]:
+                    per_strategy[decision["strategy_id"]]+=1
+                    collected.append({"symbol":sym,"asset_id":asset["asset_id"],
+                        "shard_id":sid,"market_session":session,
+                        "strategy_id":decision["strategy_id"],
+                        "direction":decision["direction"],"status":decision["status"],
+                        "missing_required_evidence":decision["missing_required_evidence"],
+                        "evidence":decision["evidence"],
+                        "research_candidate":True,"orders_enabled":False,
+                        "confirmed_trade_signal":False,"historical_pit_unbiased":False,
+                        "independent_oos":False})
+    return collected,excluded,per_strategy,alive,model_sha
+
+def run(root=ROOT,env=None,now=None,fetcher=history.universe.request_json):
+    env=dict(os.environ if env is None else env)
+    key=env.get("APCA_API_KEY_ID")
+    secret=env.get("APCA_API_SECRET_KEY")
+    if not key or not secret:
+        raise RuntimeError("INCREMENTAL_MISSING_ALPACA_CREDENTIALS")
+    now=now or dt.datetime.now(dt.timezone.utc)
+    session=latest_completed_session(now)
+    state,baselines,cohort_sha=load_bases(root)
+    prior=load_delta_archives(root,cohort_sha)
+    replay(state,baselines,prior)
+    if prior and session<max(prior):
+        raise ValueError("INCREMENTAL_GATE: clock older than last sealed session")
+    sealed=session in prior
+    report_rows=[]
+    changes={}
+    if not sealed:
+        for sid in sorted(state):
+            # A full shard from today's previous backfill is already caught up.
+            if baselines[sid]>=session:
+                continue
+            shard_change,audit=refresh_shard(
+                state,sid,session,now,key,secret,fetcher=fetcher,
+                window_days=int(env.get("US_INCREMENTAL_LOOKBACK_DAYS","65")))
+            changes[str(sid)]=shard_change
+            report_rows.append(audit)
+            print("INCREMENTAL_SHARD "+json.dumps(audit,ensure_ascii=False),flush=True)
+    candidates,excluded,per_strategy,screened,model_sha=research_on_current_session(
+        state,session,root=root)
+    included=sum(len(x["selection"]) for x in state.values())
+    if screened+len(excluded)!=included:
+        raise ValueError("INCREMENTAL_GATE: asset coverage mismatch")
+    if len({x["asset_id"] for x in candidates})>included:
+        raise ValueError("INCREMENTAL_GATE: candidate count identity mismatch")
+    record={
+        "status":"ALREADY_SEALED" if sealed else "PASS_PARTIAL_MIXED_COHORT_DAILY_REFRESH",
+        "market_session":session,"cohort_sha256":cohort_sha,
+        "observed_shards":sorted(state),"observed_shard_count":len(state),
+        "expected_shards":64,"complete_asset_universe":len(state)==64,
+        "selected_assets":included,"current_session_screened_assets":screened,
+        "excluded_assets":len(excluded),
+        "research_candidate_count":len(candidates),
+        "per_strategy":per_strategy,
+        "revised_symbols_total":sum(len(x["full_history_rebases"]) for x in report_rows),
+        "request_count":sum(x["api_calls"] for x in report_rows),
+        "source_bar_adjustment":"split","model_engine_sha256":model_sha,
+        "original_universe_is_historical_PIT":False,
+        "registered_independent_oos":False,"orders_enabled":False}
+    out=root/"output"/"incremental"
+    out.mkdir(parents=True,exist_ok=True)
+    (out/"mixed_daily_audit.json").write_text(
+        json.dumps(record,ensure_ascii=False,indent=2),encoding="utf-8")
+    (out/"mixed_daily_candidates.json").write_text(
+        json.dumps(candidates,ensure_ascii=False,indent=2),encoding="utf-8")
+    (out/"mixed_daily_exclusions.json").write_text(
+        json.dumps(excluded,ensure_ascii=False,indent=2),encoding="utf-8")
+    if not sealed:
+        delta={"schema_version":"1.0","market_session":session,
+            "cohort_sha256":cohort_sha,"model_engine_sha256":model_sha,
+            "baseline_reference":"frozen_2026_10_12",
+            "changes":changes,"per_shard_audit":report_rows,
+            "research_candidate_count":len(candidates),
+            "screened_asset_count":screened,
+            "orders_enabled":False,
+            "not_historical_pit_or_prospective_oos":True}
+        data,sha=bytes_pack(delta)
+        base=root/"history_updates"/session[:4]/session[5:7]/session[8:10]
+        path=base/("market_"+session+"_"+sha[:16]+".json.gz")
+        base.mkdir(parents=True,exist_ok=True)
+        if path.exists() and path.read_bytes()!=data:
+            raise ValueError("INCREMENTAL_GATE: immutable daily collision")
+        path.write_bytes(data)
+        record["durable_delta_archive"]=str(path.relative_to(root))
+        record["durable_delta_sha256"]=sha
+        (out/"mixed_daily_audit.json").write_text(
+            json.dumps(record,ensure_ascii=False,indent=2),encoding="utf-8")
+    names={x["id"]:x["name"] for x in daily_report.read_json(root/"strategy_registry.json")["strategies"]}
+    md=["# 十大策略｜混合资产池每日增量研究 v4.0","",
+        "**从未分拆资产类型；所有候选仅供研究，禁止自动交易。**","",
+        "- 美东完整交易日："+session,
+        "- 冻结资产目录：2026-10-12实测13,203条初筛资产",
+        "- 已建历史分片："+str(len(state))+"/64",
+        "- 本轮有历史的资产："+str(included),
+        "- 今日有日K并通过≥220日历史门禁："+str(screened),
+        "- 今日研究候选："+str(len(candidates)),
+        "- 全历史复权修订回补："+str(record["revised_symbols_total"])+"条",
+        "- SIP请求数："+str(record["request_count"]),
+        "- 全市场历史完整：**"+("是" if len(state)==64 else "否")+"**；前瞻OOS达标：否。","",
+        "| 策略 | 候选数 |","|---|---:|"]
+    for sid,count in per_strategy.items():
+        md.append("| "+names[sid]+" | "+str(count)+" |")
+    md+=["","## 数据口径与安全边界","",
+        "- 每日对原有拆股调整历史进行65个自然日重叠核验，不把原始未复权日K直接拼接。",
+        "- 发现重叠历史价量修订时，整只资产重新抓取完整拆股调整历史，再生成当日记录。",
+        "- 历史分片尚未收全或日K缺失时，明确报告覆盖空缺，不能称全市场今日机会。",
+        "- 冻结的是2026-10-12观察资产池，并非历史退市成分股无偏库；此前研究不等于独立样本外。",
+        "- 严格不发出交易单、不计算臆造胜率。",""]
+    (out/"mixed_daily_report.md").write_text("\n".join(md),encoding="utf-8")
+    print("US_INCREMENTAL_DAILY "+json.dumps({k:record[k] for k in (
+        "status","market_session","observed_shard_count","selected_assets",
+        "current_session_screened_assets","research_candidate_count",
+        "revised_symbols_total","request_count","orders_enabled")},ensure_ascii=False),flush=True)
+    return record
+
+if __name__=="__main__":
+    try:run()
+    except Exception as exc:
+        print("US_INCREMENTAL_FAILED "+type(exc).__name__+":"+str(exc),file=sys.stderr,flush=True)
+        sys.exit(2)
