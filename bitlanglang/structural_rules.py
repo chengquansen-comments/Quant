@@ -120,10 +120,10 @@ def make():
  with (P/"daily_report.md").open("a",encoding="utf8") as h:
   h.write("\n## 六、结构化交易信号引擎 v2.0\n\n")
   h.write("以下为可复核的**量化代理规则**，非原作者对主观形态的唯一解释。买点二是**小分歧（第一/第二次回踩）**，不是指标背离。所有信号须通过风险门控。\n\n")
-  h.write("| 币种 | 14日箱体 | BTC首波同步 | 抗跌 | 买点1 | 背离代理 | 二波代理 | 5m拐点 | 交易 |\n|---|---|---|---|---|---|---|---|---|\n")
+  h.write("| 币种 | 14日箱体 | BTC首波同步 | 抗跌 | 买点1 | 小分歧代理 | 二波代理 | 5m拐点 | 交易 |\n|---|---|---|---|---|---|---|---|---|\n")
   for x in out["checks"]:
    yn=lambda z:"✓" if z else "—"
    h.write(f"| {x['symbol']} | {yn(x['box'] and x['box']['consolidated'])} | {yn(x['btc_first_wave'])} | {yn(x['anti_drop'])} | {yn(x['buy1_breakout_retest'])} | {yn(x['buy2_small_pullback_proxy'])} | {yn(x['buy3_second_wave_proxy'])} | {yn(x['five_min_turn'])} | 禁止开仓 |\n")
-  h.write("\n**状态：NO_TRADE。** 结构规则已自动化，但缺乏经验证的双止盈目标与合约标记价，系统不会伪造可执行交易指令。\n")
+  h.write("\n**结构层仅为候选筛查**；最终是否输出条件计划，以紧随其后的v3.1风险门控为准。\n")
  print("STRUCTURAL_RULES",len(out["checks"]),"NO_TRADE", "btc_wave",first)
 if __name__=="__main__":make()
