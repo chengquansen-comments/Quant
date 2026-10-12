@@ -76,6 +76,15 @@ def evaluate(pack,registry,config):
             continue
         if len(bars)<220 or bars[-1]["date"]>cutoff:
             raise ValueError("SHARD_SCREEN_GATE: insufficient or future bars labeled PASS")
+        # Historical eligibility is NOT the same as a new signal today:
+        # a halted or thinly traded asset with its last quote on an earlier
+        # market day must never be included in the current-date signal count.
+        if bars[-1]["date"]!=cutoff:
+            failure.append({"symbol":symbol,"asset_id":asset["asset_id"],
+                            "reason":"NO_BAR_ON_LATEST_COMPLETE_SESSION",
+                            "last_observed_session":bars[-1]["date"]})
+            stats["NO_BAR_ON_LATEST_COMPLETE_SESSION"]+=1
+            continue
         decisions=supplemental_research.evaluate_all(registry,bars,config)
         if len(decisions)!=10:raise ValueError("SHARD_SCREEN_GATE: exactly ten strategies required")
         for result in decisions:
@@ -116,14 +125,17 @@ def run(root=ROOT,folder=None):
        "eligible_all":pack["eligible_all"],
        "shard_eligible":pack["eligible_in_shard"],
        "selected":len(pack["selection"]),
-       "historically_usable_assets":counts.get("screened",0),
-       "excluded_history":len(excluded),"research_candidates":len(results),
+       "historically_usable_assets":sum(x["status"]=="PASS" for x in pack["outcomes"].values()),
+       "same_session_screened_assets":counts.get("screened",0),
+       "excluded_history_or_no_current_bar":len(excluded),
+       "no_latest_completed_bar":counts.get("NO_BAR_ON_LATEST_COMPLETE_SESSION",0),
+       "research_candidates":len(results),
        "per_strategy":{x["id"]:counts.get(x["id"],0) for x in registry["strategies"]},
        "source_universe_point_in_time_historical":False,
        "data_feed":"Alpaca SIP split adjusted","mixed_asset_pool":True,
        "oos_verified":False,"orders_enabled":False,
        "cohort_capped":bool(pack["capped"])}
-    if stats["historically_usable_assets"]+stats["excluded_history"]!=len(pack["selection"]):
+    if stats["same_session_screened_assets"]+stats["excluded_history_or_no_current_bar"]!=len(pack["selection"]):
         raise ValueError("SHARD_SCREEN_GATE: coverage accounting failed")
     (folder/"shard_research_candidates.json").write_text(
         json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -135,8 +147,9 @@ def run(root=ROOT,folder=None):
     lines=["# 美股十大策略｜混合资产池历史分片筛选","","**研究候选、非交易指令、非历史无偏、非独立样本外。**","",
            "- 总初筛资产："+str(stats["eligible_all"]),
            "- 分片："+str(stats["shard_id"])+"/"+str(stats["shard_count"]),
-           "- 本次分片可研究历史："+str(stats["historically_usable_assets"])+"/"+
-               str(stats["selected"]),
+           "- 历史至少220日且最近有日K："+str(stats["historically_usable_assets"])+"/"+str(stats["selected"]),
+           "- 最新完整交易日有日K、实际执行筛选："+str(stats["same_session_screened_assets"]),
+           "- 只有历史但最新交易日没有日K："+str(stats["no_latest_completed_bar"]),
            "- 研究候选："+str(len(results)),"",
            "| 策略 | 研究候选数量 |","|---|---:|"]
     for sid,count in stats["per_strategy"].items():
@@ -156,7 +169,8 @@ def run(root=ROOT,folder=None):
         "- 十套策略均不下单；任何研究候选不能描述为已经盈利或经独立样本外验证。",""]
     (folder/"shard_research_report.md").write_text("\n".join(lines),encoding="utf-8")
     print("SHARD_RESEARCH "+json.dumps({k:stats[k] for k in
-          ("status","selected","historically_usable_assets","excluded_history","research_candidates","orders_enabled")},ensure_ascii=False),flush=True)
+          ("status","selected","historically_usable_assets","same_session_screened_assets",
+           "no_latest_completed_bar","research_candidates","orders_enabled")},ensure_ascii=False),flush=True)
     return stats
 
 if __name__=="__main__":
