@@ -50,7 +50,7 @@ jobs:
       US_UNIVERSE_SYMBOL_CAP: ${{ inputs.symbol_cap || '8' }}
       US_UNIVERSE_LOOKBACK_DAYS: ${{ inputs.lookback_days || '650' }}
       US_UNIVERSE_METADATA_ONLY: ${{ github.event_name == 'schedule' && '1' || '0' }}
-      US_FULL_MARKET_SYMBOL_CAP: ${{ github.event_name == 'schedule' && '0' || (inputs.market_cap || '150') }}
+      US_FULL_MARKET_SYMBOL_CAP: ${{ github.event_name == 'schedule' && '0' || (inputs.market_cap || '0') }}
       US_FULL_MARKET_BATCH_SIZE: '50'
     steps:
       - uses: actions/checkout@v4
