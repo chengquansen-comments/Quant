@@ -116,6 +116,26 @@ class IncrementalTests(unittest.TestCase):
             with patch.object(history,"load_frozen_cohort",return_value=([],"","different_digest")):
                 with self.assertRaisesRegex(ValueError,"no frozen aligned baseline"):
                     inc.load_bases(root)
+    def test_same_market_date_late_sip_patch_survives_future_replay(self):
+        original=rows()
+        state={0:{"selection":[],"data":{"TST0":copy.deepcopy(original)},
+                  "baseline_observed_utc":"2026-10-12T22:00:00+00:00"}}
+        patches={"0":{"TST0":{"patched":[
+            ["2026-10-12",100,101,99,100,1009]],"appended":[]}}}
+        updates={BASE.isoformat():{
+            "observed_at_utc":"2026-10-12T23:25:00+00:00",
+            "changes":patches}}
+        inc.replay(state,{0:BASE.isoformat()},updates)
+        self.assertEqual(state[0]["data"]["TST0"][-1][5],1009)
+    def test_older_same_session_observation_does_not_overwrite_new_baseline(self):
+        state={0:{"selection":[],"data":{"TST0":rows()},
+                  "baseline_observed_utc":"2026-10-12T23:40:00+00:00"}}
+        updates={BASE.isoformat():{
+            "observed_at_utc":"2026-10-12T23:25:00+00:00",
+            "changes":{"0":{"TST0":{"patched":[
+                ["2026-10-12",100,101,99,100,1009]]}}}}}
+        inc.replay(state,{0:BASE.isoformat()},updates)
+        self.assertEqual(state[0]["data"]["TST0"][-1][5],1000)
     def test_late_sip_volume_only_revision_patched_not_full_rebased(self):
         old=rows()
         fresh=copy.deepcopy(rows(final=DAY)[-65:])
