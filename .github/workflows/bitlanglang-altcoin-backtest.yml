@@ -4,6 +4,7 @@ on:
     paths:
       - 'bitlanglang/altcoin_historical_v1.py'
       - 'bitlanglang/test_altcoin_historical.py'
+      - 'bitlanglang/altcoin_backtest_audit.py'
       - '.github/workflows/bitlanglang-altcoin-backtest.yml'
   workflow_dispatch:
 permissions:
@@ -29,9 +30,11 @@ jobs:
           key: altcoin-history-202410-202609-v1
       - name: Download actual altcoin archive and evaluate futures setups
         run: python -u bitlanglang/altcoin_historical_v1.py
+      - name: Analyze realized trades, risk and cost robustness
+        run: python bitlanglang/altcoin_backtest_audit.py
       - name: Validate altcoin scope and report
         run: |
-          python -c "import json,pathlib; p=pathlib.Path('bitlanglang'); x=json.loads((p/'altcoin_historical_v1.json').read_text()); assert x['status']=='RESEARCH_BIASED_FIXED_UNIVERSE' and len(x['universe'])==16 and len(x['periods'])==2 and all(x['periods'][k]['days']>200 for k in x['periods']); print('ALTCOIN_HISTORICAL_ACCEPTED')"
+          python -c "import json,pathlib; p=pathlib.Path('bitlanglang'); x=json.loads((p/'altcoin_historical_v1.json').read_text()); assert (p/'altcoin_historical_v1_audit.md').stat().st_size>100 and x['status']=='RESEARCH_BIASED_FIXED_UNIVERSE' and len(x['universe'])==16 and len(x['periods'])==2 and all(x['periods'][k]['days']>200 for k in x['periods']); print('ALTCOIN_HISTORICAL_ACCEPTED')"
       - name: Upload reports and trade ledger
         if: always()
         uses: actions/upload-artifact@v4
@@ -41,5 +44,7 @@ jobs:
             bitlanglang/altcoin_historical_v1.json
             bitlanglang/altcoin_historical_v1.md
             bitlanglang/altcoin_historical_v1_trades.csv
+            bitlanglang/altcoin_historical_v1_audit.md
+            bitlanglang/altcoin_historical_v1_audit.json
           if-no-files-found: warn
           retention-days: 30
