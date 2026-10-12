@@ -1,12 +1,11 @@
 name: US Daily Market Evidence
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'us_daily_pipeline/**'
-      - '.github/workflows/us-daily-market.yml'
   schedule:
     - cron: '30 23 * * 1-5'
+concurrency:
+  group: us-daily-market-evidence
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
