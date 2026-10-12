@@ -1,0 +1,78 @@
+name: Bitlanglang P2 Full 2023-2026 Original-MD Silo
+on:
+  workflow_run:
+    workflows:
+      - Bitlanglang P2 Original-MD Fixed-Silo Historical Acceptance
+    types:
+      - completed
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-md-full-period:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PIT_START: '2023-01-01'
+      PIT_END: '2026-09-30'
+      PIT_LONG_RANGE: '1'
+      PIT_WORKERS: '32'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original MD fixed collateral, reserve and future-data failure guards
+        run: |
+          python -m py_compile bitlanglang/historical_pit_silo_v2.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_universe test_historical_pit_trade test_historical_pit_continuous test_historical_pit_silo_v2
+      - name: Restore archived full-market historical daily OHLCV shards
+        uses: actions/cache@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-2022-08-to-2026-09-historic-spot-v1
+      - name: Reconstruct every daily historical all-altcoin ranking since 2023
+        run: python -u bitlanglang/historical_pit_universe_v1.py
+      - name: Run original-MD fixed one-third capital tier ledger over entire historical period
+        run: python -u bitlanglang/historical_pit_silo_v2.py
+      - name: Fail closed if any historical day, funding disclaimer, money accounting or risk bound missing
+        run: |
+          python - <<'PY'
+          import pathlib,csv,json,datetime as dt
+          p=pathlib.Path('bitlanglang')
+          a=json.loads((p/'historical_pit_universe_v1.json').read_text())
+          x=json.loads((p/'historical_pit_silo_v2.json').read_text())
+          expected=(dt.date(2026,9,30)-dt.date(2023,1,1)).days+1
+          assert expected==1369
+          assert len(a['snapshots'])==expected and a['continuous_day_count']==expected
+          assert x['execution']['total_days']==expected
+          assert x['execution']['original_md_fixed_single_sleeve']
+          assert x['execution']['external_two_sleeves_never_deployed']
+          assert x['execution']['profits_swept_and_losses_replenished']
+          assert x['execution']['capital_tier_doubles_only_at_total_wealth_threshold']
+          trades=list(csv.DictReader((p/'historical_pit_silo_v2_trades.csv').open()))
+          assert len(trades)==x['execution']['closed_trades']
+          assert all(abs(float(t['conservation_delta']))<1e-7 and float(t['leverage'])<=5 for t in trades)
+          rows=list(csv.DictReader((p/'historical_pit_silo_v2_nav.csv').open()))
+          assert len(rows)==expected
+          if not x['execution']['has_open_position']:
+            assert abs(x['execution']['final_total_wealth']-x['execution']['sleeve_after']-x['execution']['external_reserve_after'])<1e-7
+          print('P2_FULL_1369_DAYS_ACCEPTED',x['execution']['closed_trades'],x['execution']['return_pct'])
+          PY
+      - name: Upload whole history, daily NAV, trades and physical wallet transfers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p2-fixed-silo-full-2023-2026
+          path: |
+            bitlanglang/historical_pit_universe_v1.json
+            bitlanglang/historical_pit_universe_v1.md
+            bitlanglang/historical_pit_silo_v2.json
+            bitlanglang/historical_pit_silo_v2.md
+            bitlanglang/historical_pit_silo_v2_trades.csv
+            bitlanglang/historical_pit_silo_v2_transfers.csv
+            bitlanglang/historical_pit_silo_v2_nav.csv
+          if-no-files-found: warn
+          retention-days: 30
