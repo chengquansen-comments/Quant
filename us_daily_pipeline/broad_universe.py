@@ -112,6 +112,9 @@ def prepare_universe(assets,shard_id,shard_count,symbol_cap=0):
         shard=int(hashlib.sha256(record["asset_id"].encode()).hexdigest()[:16],16)%shard_count
         if shard==shard_id:
             selected.append(record)
+    # The cap must not sample only alphabetically early symbols (e.g. A*)!
+    # Hash-rank each asset within its stable shard, independently of ticker.
+    selected.sort(key=lambda r:hashlib.sha256(("phase2-sample:"+r["asset_id"]).encode()).hexdigest())
     before_cap=len(selected)
     if symbol_cap:
         selected=selected[:symbol_cap]
@@ -191,6 +194,7 @@ def run(root=ROOT,env=None,fetch_assets_fn=fetch_assets,bars_fn=fetch_bars,now=N
     out=root/"output"/"universe"
     bars_dir=out/"bars"
     bars_dir.mkdir(parents=True,exist_ok=True)
+    metadata_only=env.get("US_UNIVERSE_METADATA_ONLY","0")=="1"
     snapshot={"schema_version":"1.0","asof_observed_utc":now.isoformat(),
         "provider":"Alpaca assets v2","endpoint":endpoint,
         "universe_kind":"CURRENT_ACTIVE_ASSETS_SNAPSHOT_NOT_HISTORICAL_PIT",
@@ -203,10 +207,25 @@ def run(root=ROOT,env=None,fetch_assets_fn=fetch_assets,bars_fn=fetch_bars,now=N
         "nontradable, OTC and invalid symbols excluded","symbol changes require historical entity mapping",
         "assets listed today can be absent at an old historical date"]}
     (out/"universe_snapshot.json").write_text(json.dumps(snapshot,ensure_ascii=False,indent=2))
-    # Include all identities: inactive statuses do not imply delisting dates.
+    # Capture even INACTIVE and non-tradable identities as-of API observation.
+    # This is a real observed snapshot from now forward, not old historical PIT.
+    full=[]
+    for asset in assets:
+        if not isinstance(asset,dict) or asset.get("class",asset.get("asset_class"))!="us_equity":
+            continue
+        full.append({"asset_id":str(asset.get("id","")),"symbol":str(asset.get("symbol","")),
+            "name":str(asset.get("name",""))[:300],"status":str(asset.get("status","")),
+            "exchange":str(asset.get("exchange","")),"tradable":bool(asset.get("tradable",False)),
+            "fractionable":bool(asset.get("fractionable",False))})
+    full.sort(key=lambda x:(x["asset_id"],x["symbol"]))
+    if len(full)!=len(assets):
+        raise ValueError("PIT_ARCHIVE_GATE_FAILED: unexpected non-equity records in US equity query")
+    (out/"full_observed_assets.json").write_text(json.dumps(full,ensure_ascii=False,indent=2))
     (out/"current_eligible_assets.json").write_text(json.dumps(universe,ensure_ascii=False,indent=2))
     rows_audit=[]
     passed=0
+    if metadata_only:
+        selection=[]
     for n,asset in enumerate(selection,1):
         symbol=asset["symbol"]
         try:
@@ -231,9 +250,9 @@ def run(root=ROOT,env=None,fetch_assets_fn=fetch_assets,bars_fn=fetch_bars,now=N
                     "error":type(exc).__name__+":"+str(exc)[:250]}
         rows_audit.append(record)
         print("US_UNIVERSE_SYMBOL "+json.dumps(record,ensure_ascii=False),flush=True)
-    result={"status":"PASS_PARTIAL_COVERAGE" if rows_audit and passed else "NOT_USABLE",
+    result={"status":"CENSUS_ONLY" if metadata_only else ("PASS_PARTIAL_COVERAGE" if rows_audit and passed else "NOT_USABLE"),
         "snapshot":snapshot,"requested_symbols":len(selection),
-        "data_passed":passed,"symbol_results":rows_audit,
+        "data_passed":passed,"symbol_results":rows_audit,"metadata_only":metadata_only,
         "historical_constituent_pit_verified":False,
         "true_oos_verified":False,"auto_trading_enabled":False,
         "validation_note":"PASS_PARTIAL_COVERAGE means some present-day symbols have sufficient bars, NOT a full market PIT sample."}
@@ -260,10 +279,10 @@ def run(root=ROOT,env=None,fetch_assets_fn=fetch_assets,bars_fn=fetch_bars,now=N
         "- 实际历史验证与前瞻OOS分别审计，不合并为单个通过状态。",
         "- 仅用于研究，无任何自动交易权限。",""])
     (out/"universe_report.md").write_text("\n".join(lines),encoding="utf-8")
-    print("US_UNIVERSE_RESULT "+json.dumps({"status":result["status"],"eligible":tally["eligible_current_assets"],
+    print("US_UNIVERSE_RESULT "+json.dumps({"status":result["status"],"all_asset_identities":len(full),"eligible":tally["eligible_current_assets"],
        "selected":len(selection),"data_passed":passed,"shard_truncated":tally["shard_truncated_due_to_cap"],
-       "survivorship_bias_free":False},ensure_ascii=False),flush=True)
-    if not rows_audit:
+       "survivorship_bias_free":False,"metadata_only":metadata_only},ensure_ascii=False),flush=True)
+    if not rows_audit and not metadata_only:
         raise RuntimeError("UNIVERSE_SHARD_EMPTY")
     if result["status"]=="NOT_USABLE":
         raise RuntimeError("UNIVERSE_SHARD_ALL_DATA_UNUSABLE")
