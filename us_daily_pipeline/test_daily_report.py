@@ -60,7 +60,6 @@ class ReportTests(unittest.TestCase):
         (self.root / "source" / "top_10_trading_systems.md").write_text("# tampered fixture")
         with self.assertRaisesRegex(ValueError,"original MD hash mismatch"):
             daily_report.run(self.root)
-        self.assertEqual(report["confirmed_signals"], 0)
     def test_positive_source_labels_candidates_without_trade(self):
         report=daily_report.run(self.root)
         self.assertEqual(report["source"]["status"],"PRIMARY_SOURCE_MAPPED")
