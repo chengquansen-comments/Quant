@@ -31,7 +31,10 @@ def diagnose(key,secret):
 def collect():
     key=os.getenv("APCA_API_KEY_ID");secret=os.getenv("APCA_API_SECRET_KEY")
     if not key or not secret:raise RuntimeError("MISSING_ALPACA_CREDENTIALS: set GitHub Actions secrets")
-    today=dt.datetime.now(ZoneInfo("America/New_York")).date()
+    now_ny=dt.datetime.now(ZoneInfo("America/New_York"))
+    today=now_ny.date()
+    # Current NY trading day is included only after a conservative 17:00 ET EOD cutoff.
+    latest_complete=today if now_ny.time()>=dt.time(17,0) else today-dt.timedelta(days=1)
     start=(today-dt.timedelta(days=650)).isoformat()
     # SIP free-tier requests must end strictly before the last 15 minutes.
     # Use a conservative 30-minute lag in UTC; date-only 'today' can be
@@ -90,13 +93,13 @@ def collect():
         print(f"ALPACA_WINDOW_DONE {cursor} {stop} symbols={len(SYMBOLS)} pages={pages}",flush=True)
         cursor=stop+dt.timedelta(days=1)
     OUT.mkdir(exist_ok=True,parents=True)
-    report={"provider":"alpaca","feed":"sip","adjustment":"split","generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"FAIL","pages":pages,"windows":windows,"symbols":[],"failures":[]}
+    report={"provider":"alpaca","feed":"sip","adjustment":"split","generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"FAIL","pages":pages,"windows":windows,"latest_complete_ny":latest_complete.isoformat(),"symbols":[],"failures":[]}
     for symbol,rows in result.items():
         try:
             clean={}
             for x in rows:
                 date=dt.datetime.fromisoformat(x["t"].replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")).date()
-                if date>=today:continue
+                if date>latest_complete:continue
                 if not (0<x["l"]<=min(x["o"],x["c"])<=max(x["o"],x["c"])<=x["h"] and x["v"]>=0):raise ValueError("INVALID_OHLCV")
                 clean[date.isoformat()]=[date.isoformat(),x["o"],x["h"],x["l"],x["c"],x["v"]]
             values=[clean[k] for k in sorted(clean)]
@@ -106,7 +109,7 @@ def collect():
                 writer=csv.writer(f);writer.writerow(["date","open","high","low","close","volume"]);writer.writerows(values)
             last=values[-1];prior20=max(x[2] for x in values[-21:-1]);prior55=max(x[2] for x in values[-56:-1])
             avg50=sum(x[5] for x in values[-51:-1])/50
-            report["symbols"].append({"symbol":symbol,"date":last[0],"bars":len(values),"close":last[4],"volume":last[5],"prior_high20":prior20,"prior_high55":prior55,"volume_ratio50":last[5]/avg50 if avg50 else None,"breakout20":last[4]>prior20 and last[5]>avg50,"breakout55":last[4]>prior55 and last[5]>avg50})
+            report["symbols"].append({"symbol":symbol,"date":last[0],"bars":len(values),"close":last[4],"volume":last[5],"prior_high20":prior20,"prior_high55":prior55,"volume_ratio50":last[5]/avg50 if avg50 else None})
         except Exception as e:report["failures"].append({"symbol":symbol,"error":str(e)})
     dates={x["date"] for x in report["symbols"]}
     report["status"]="PASS" if len(report["symbols"])==len(SYMBOLS) and not report["failures"] and len(dates)==1 else "PARTIAL_OR_FAILED"
