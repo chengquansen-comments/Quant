@@ -98,7 +98,14 @@ class FixedSiloTests(unittest.TestCase):
   # a 2x tier is only reached after MANY fixed-ticket profitable exits.
   d1=dt.date(2025,4,1)
   opportunities=[buy(d1+dt.timedelta(days=i),symbol=f"ALT{i}USDT") for i in range(16)]
-  def normal(sym,d):return tickday(d,tp1_index=15,tp2_index=20)
+  def normal(sym,d):
+   bars,marks=tickday(d,tp1_index=15,tp2_index=20)
+   # After TP1, keep the tape above breakeven until TP2 so that the
+   # fixed-capital tier milestone is actually crossed in the fixture.
+   for i in range(16,20):
+    bars[i].update({"o":104,"h":104.05,"l":103.9,"c":104})
+    marks[bars[i]["t"]]=dict(bars[i])
+   return bars,marks
   out=p.simulate(opportunities,d1,d1+dt.timedelta(days=15),normal)
   promoted=[t for t in out["wallet_transfers"] if t["type"]=="CAPITAL_TIER_DOUBLED"]
   self.assertEqual(len(promoted),1)
