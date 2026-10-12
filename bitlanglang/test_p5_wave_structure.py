@@ -20,7 +20,7 @@ class StageTests(unittest.TestCase):
  def test_recovery_to_98_percent_does_not_rearm_new_disagreement(self):
   # P4 begins episode2 after 98.5% bounce and another 3% fall;
   # P5 treats both as the same first divergence of the ONE impulse.
-  s=[100,99.9,96,96.4,98.6,96.5,97.5]
+  s=[100,99.9,96,96.4,98.6,96.5,96.9]
   p,_=p4.classify_daily("ALPINEUSDT",A,A,make(s),str(D+dt.timedelta(days=6)))
   q,info=classify(s)
   self.assertEqual(p.episode_number,2)
@@ -61,7 +61,7 @@ class StageTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"FUTURE_BREAKOUT_OR_ADMISSION"):
    w.classify_daily("ALPINEUSDT","2025-01-08",A,make([100,96,97]))
  def test_p5_buy2_is_subset_of_frozen_p2_and_retries_until_real_entry(self):
-  s=[100,99.9,96,96.4,98.6,96.5,97.5]
+  s=[100,99.9,96,96.4,98.6,96.5,96.9]
   signals=[]
   for i in (3,4,5,6):
    signals.append({"symbol":"ALPINEUSDT","rank":1,"admission_day":A,
