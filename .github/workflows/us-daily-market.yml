@@ -1,6 +1,12 @@
 name: US Daily Market Evidence
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'us_daily_pipeline/alpaca_collect.py'
+      - 'us_daily_pipeline/soxs_forward_bridge.py'
+      - '.github/workflows/us-daily-market.yml'
   schedule:
     - cron: '30 23 * * 1-5'
 concurrency:
