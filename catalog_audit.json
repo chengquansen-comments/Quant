@@ -2,7 +2,7 @@
   "version": "historical-spot-prefix-catalog-v1",
   "source": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
   "source_prefix": "data/spot/daily/klines/",
-  "observed_at_utc": "2026-10-13T03:34:19.366563+00:00",
+  "observed_at_utc": "2026-10-13T12:42:03.254351+00:00",
   "status": "PASS_OFFICIAL_ARCHIVE_CATALOG_ONLY",
   "s3_listing_pages": 4,
   "all_archived_symbol_prefixes_count": 3737,
@@ -1542,10 +1542,10 @@
   "current_vs_archive": {
     "status": "COMPARISON_COMPLETE",
     "historically_archived_usdt_count": 760,
-    "current_trading_usdt_count": 506,
+    "current_trading_usdt_count": 507,
     "archived_and_current_count": 506,
     "archive_only_count": 254,
-    "current_only_count": 0,
+    "current_only_count": 1,
     "archive_only_examples": [
       "1INCHDOWNUSDT",
       "1INCHUPUSDT",
@@ -1578,7 +1578,9 @@
       "BALUSDT",
       "BCCUSDT"
     ],
-    "current_only_examples": [],
+    "current_only_examples": [
+      "RWUSDUSDT"
+    ],
     "not_a_delisting_classification": true
   }
 }
