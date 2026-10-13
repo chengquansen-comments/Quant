@@ -106,6 +106,47 @@ class FakeOKX:
             rows.append(base + (["1"] if is_mark else ["10", "10", "10", "1"]))
         return {"code": "0", "data": rows}
 
+class FakeP3RiskOKX(FakeOKX):
+    """P2 confirmation happened one complete bar ago; P3 now uses actual
+    closed successor swap trade/mark open and same-contract 90 daily bars."""
+    def get(self,path,**params):
+        self.calls.append((path,params))
+        assert params["instId"]=="ALPHA-USDT-SWAP"
+        if params["bar"]=="1Dutc":
+            assert params["limit"]==100
+            day=int(dt.datetime(2026,10,12,tzinfo=UTC).timestamp()*1000)
+            rows=[]
+            for i in range(90):
+                h=12. if i==25 else (14. if i==48 else 10.5)
+                t=day-(89-i)*okx.DAY_MS
+                rows.append([str(t),"10",str(h),"9","10","100","100","100","1"])
+            # Provide a still-open candle; decoder is required to ignore it.
+            rows.append([str(day+okx.DAY_MS),"10","30","9","10","0","0","0","0"])
+            return {"code":"0","data":list(reversed(rows))}
+        assert params["bar"]=="5m"
+        assert params["limit"]==12
+        trades=[
+            (10.2,10.5,10.0,10.3),
+            (10.2,10.5,9.8,10.3),
+            (9.8,10.2,9.5,9.9),
+            (9.9,10.3,9.6,10.1),
+            (10.1,10.4,9.7,10.2),
+            (10.2,10.5,9.8,10.3),
+            (10.4,11.6,10.0,11.5),
+            (10.,10.7,9.8,10.3),
+        ]
+        mark="mark-price" in path
+        out=[]
+        out.append([str(LAST+okx.FIVE_MS),"10","11","9","10"]+
+                   (["0"] if mark else ["0","0","0","0"]))
+        for i,(o,h,l,close) in reversed(list(enumerate(trades))):
+            if mark and i==7:
+                o=10.01
+            out.append([str(LAST-(7-i)*okx.FIVE_MS),str(o),str(h),
+                        str(l),str(close)]+
+                       (["1"] if mark else ["10","10","10","1"]))
+        return {"code":"0","data":out}
+
 class FiveMinuteObserverTests(unittest.TestCase):
     def test_gate_only_ready_emits_parseable_json_without_exchange(self):
         snap = snapshot()
@@ -170,6 +211,28 @@ class FiveMinuteObserverTests(unittest.TestCase):
         snap=snapshot(now=next_utc_midnight)
         with self.assertRaisesRegex(five.FiveMinuteError,"NOT_LATEST_CLOSED_UTC_DAY"):
             five.scan(FakeOKX(now=next_utc_midnight),snap,now_ms=next_utc_midnight)
+
+    def test_P3_only_after_complete_successor_and_P1_candidate(self):
+        snap=inject_daily_research_candidate(snapshot())
+        client=FakeP3RiskOKX()
+        r=five.scan(client,snap,now_ms=NOW)
+        self.assertEqual(r["status"],"OKX_5M_RESEARCH_ONLY")
+        self.assertEqual(r["p3_retrospective_risk_geometry_pass_observations"],
+                         ["ALPHAUSDT"])
+        self.assertEqual(r["candidates"][0]["p3_closed_bar_risk_audit"]["status"],
+                         "HISTORICAL_RISK_GEOMETRY_PASS_NOT_EXECUTABLE")
+        self.assertEqual(len(client.calls),3)
+        self.assertEqual(client.calls[-1][1]["bar"],"1Dutc")
+        self.assertEqual(r["trade_signal_count"],0)
+        self.assertFalse(r["eligible_for_order"])
+        self.assertFalse(r["next_bar_execution_open_verified"])
+
+    def test_P3_never_requests_swap_daily_without_P1_buy_point(self):
+        client=FakeP3RiskOKX()
+        r=five.scan(client,snapshot(),now_ms=NOW)
+        self.assertEqual(r["p3_retrospective_risk_geometry_pass_observations"],[])
+        self.assertEqual(len(client.calls),2)
+        self.assertEqual(r["trade_signal_count"],0)
 
     def test_p1_and_closed_5m_confluence_remains_research_only(self):
         snap=inject_daily_research_candidate(snapshot())
