@@ -52,7 +52,15 @@ def load_snapshot(payload, now_ms):
     pool = replay["latest_watchlist"]
     if not isinstance(pool, list) or len(pool) > 8:
         raise FiveMinuteError("DAILY_WATCHLIST_BOUND_INVALID")
+    exported = native.get("five_minute_preconditions")
+    if not isinstance(exported, dict) or exported.get("date_utc") != native["date_utc"]:
+        raise FiveMinuteError("LATEST_CLOSED_DAY_THREE_HARD_GATE_MISSING")
+    if type(exported.get("market_season_permission")) is not bool or (
+        exported["market_season_permission"] != season["new_long_permission"]
+    ):
+        raise FiveMinuteError("FIVE_MINUTE_EXPORTED_SEASON_MISMATCH")
     symbols = set()
+    qualified = []
     for item in pool:
         sym = item["symbol"]
         if sym in symbols or not sym.endswith("USDT"):
@@ -62,7 +70,44 @@ def load_snapshot(payload, now_ms):
         observed_day = dt.date.fromisoformat(native["date_utc"])
         if admission > observed_day:
             raise FiveMinuteError("FUTURE_ADMISSION_IN_WATCHLIST")
-    return season["new_long_permission"], pool, native["date_utc"]
+        gates = item.get("latest_three_hard_gates")
+        if (item.get("latest_three_hard_gates_day_utc") != native["date_utc"] or
+                not isinstance(gates, dict)):
+            raise FiveMinuteError("WATCHLIST_CURRENT_DAY_THREE_HARD_GATE_MISSING")
+        passed = all(gates.get(f"hard{i}") == "PASS" for i in (1, 2, 3))
+        if type(gates.get("all_three")) is not bool or gates["all_three"] != passed:
+            raise FiveMinuteError("THREE_HARD_GATES_STATUS_INCONSISTENT")
+        if passed and season["new_long_permission"]:
+            qualified.append(item)
+    declared = exported.get("eligible_symbols")
+    if not isinstance(declared, list) or declared != [x["symbol"] for x in qualified]:
+        raise FiveMinuteError("FIVE_MINUTE_ELIGIBLE_LIST_MISMATCH")
+    if exported.get("eligible_symbol_count") != len(qualified):
+        raise FiveMinuteError("FIVE_MINUTE_ELIGIBLE_COUNT_MISMATCH")
+    return season["new_long_permission"], qualified, native["date_utc"], len(pool)
+
+def make_skip_report(snapshot, now_ms):
+    permission, qualified, daily_day, total_pool = load_snapshot(snapshot, now_ms)
+    if qualified:
+        return None
+    reason = "MARKET_SEASON_NOT_PERMITTED" if not permission else "NO_WATCHLIST_SYMBOL_PASSED_ALL_THREE"
+    return {
+        "version": VERSION, "status": "SKIPPED_PRECONDITIONS",
+        "observed_at_utc": utc_iso(now_ms),
+        "daily_watchlist_as_of_utc": daily_day,
+        "market_spring_summer_research_permission": permission,
+        "watchlist_size": total_pool,
+        "five_minute_qualified_symbol_count": 0,
+        "five_minute_scan_started": False,
+        "exchange_api_requests_during_5m_scan": 0,
+        "skip_reason": reason,
+        "on_time_for_new_signal": False,
+        "five_minute_turn_observations": [],
+        "candidates": [], "failures": [],
+        "trade_signal_count": 0, "shadow_trade_count": 0,
+        "eligible_for_order": False, "permitted_real_order": False,
+        "binance_paper_ledger_touched": False,
+    }
 
 def decode_aligned_pair(client, inst, server_ms):
     """Read 12 finished 5m candles, match exact timestamps and missing-bar gaps."""
@@ -105,10 +150,15 @@ def confirmed_turn(trade7):
 
 def scan(client, snapshot, now_ms=None, previous=None):
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    # BEFORE making any exchange request, skip if season or any of the
+    # independent daily leader prerequisites is missing for EVERY symbol.
+    skip = make_skip_report(snapshot, now_ms)
+    if skip is not None:
+        return skip
     anchor = client.server_ms()
     if abs(anchor - now_ms) > MAX_CLOCK_SKEW_MS:
         raise FiveMinuteError("OKX_CLOCK_SKEW_GT_5_MIN")
-    market_permission, watchlist, daily_day = load_snapshot(snapshot, anchor)
+    market_permission, watchlist, daily_day, total_pool = load_snapshot(snapshot, anchor)
     last_bar = (anchor // FIVE_MS) * FIVE_MS - FIVE_MS
     if last_bar < 0:
         raise FiveMinuteError("NEGATIVE_BAR_TIME")
@@ -164,7 +214,9 @@ def scan(client, snapshot, now_ms=None, previous=None):
         "repeated_bar": repeat,
         "missed_5m_intervals_since_previous": missed,
         "market_spring_summer_research_permission": market_permission,
-        "watchlist_size": len(watchlist),
+        "watchlist_size": total_pool,
+        "five_minute_qualified_symbol_count": len(watchlist),
+        "five_minute_scan_started": True,
         "five_minute_turn_observations": technical,
         "candidates": candidates,
         "failures": failures,
@@ -194,7 +246,7 @@ def render(result):
         f"- 本次完整K线延迟：{result.get('latest_bar_observation_lag_ms', '未验证')} ms；允许新信号：{result.get('on_time_for_new_signal', False)}",
         f"- 较上次漏掉5分钟周期：{result.get('missed_5m_intervals_since_previous', '首次采集')}",
         f"- 原文春夏研究许可：{'通过' if result.get('market_spring_summer_research_permission') else '未通过'}",
-        f"- 观察池：{result.get('watchlist_size', 0)}只；观察到5分钟拐点：{len(result.get('five_minute_turn_observations', []))}只",
+        f"- 观察池：{result.get('watchlist_size', 0)}只；当日三项均通过且春夏许可通过：{result.get('five_minute_qualified_symbol_count', 0)}只；观察到5分钟拐点：{len(result.get('five_minute_turn_observations', []))}只",
         "",
         "| 币种 | 5分钟观测 | K线/Mark证据 |",
         "|---|---|---|",
@@ -209,6 +261,9 @@ def render(result):
         "GitHub Actions定时可能延迟/漏跑，过期信号绝不回补成模拟成交。",
         "本程序只读公开行情；不触碰原Binance HALTED账本，不调用真实下单接口。",
     ]
+    if result.get("status") == "SKIPPED_PRECONDITIONS":
+        rows.append("**SKIPPED：市场季节或最新完整日三项硬指标未通过，未发起任何5分钟API请求。**")
+        rows.append("跳过原因：" + result.get("skip_reason", "unknown"))
     for item in result.get("failures", []):
         rows.append(f"- 数据失败 {item['symbol']}：{item['error']}")
     if "error" in result:
@@ -218,6 +273,8 @@ def render(result):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", required=True)
+    parser.add_argument("--gate-only", action="store_true",
+                        help="Check cached daily season + independent three gates; do not call OKX")
     parser.add_argument("--previous")
     parser.add_argument("--out-dir", required=True)
     args = parser.parse_args()
@@ -227,7 +284,24 @@ def main():
         snapshot = json.loads(pathlib.Path(args.snapshot).read_text(encoding="utf8"))
         previous = (json.loads(pathlib.Path(args.previous).read_text(encoding="utf8"))
                     if args.previous and pathlib.Path(args.previous).is_file() else None)
-        report = scan(okx.OKXShadow(), snapshot, previous=previous)
+        if args.gate_only:
+            now_ms = int(time.time() * 1000)
+            skip = make_skip_report(snapshot, now_ms)
+            if skip is None:
+                season, qualified, day, pool_count = load_snapshot(snapshot, now_ms)
+                gate = {"status":"GATE_READY","daily_day_utc":day,
+                        "market_spring_summer_research_permission":season,
+                        "watchlist_size":pool_count,
+                        "eligible_symbols":[x["symbol"] for x in qualified],
+                        "eligible_count":len(qualified)}
+                (destination/"gate.json").write_text(
+                    json.dumps(gate,ensure_ascii=False,sort_keys=True,indent=2)+"\\n",
+                    encoding="utf8")
+                print("BITLANGLANG_GATE_READY",gate["eligible_symbols"])
+                return
+            report = skip
+        else:
+            report = scan(okx.OKXShadow(), snapshot, previous=previous)
     except Exception as exc:
         report = {
             "version": VERSION, "status": "FAIL_CLOSED", "error": type(exc).__name__ + ": " + str(exc)[:250],
@@ -242,7 +316,8 @@ def main():
     print("BITLANGLANG_FIVE_MINUTE", report["status"],
           "candidates", len(report.get("candidates", [])),
           "turns", len(report.get("five_minute_turn_observations", [])))
-    sys.exit(0 if report["status"] == "OKX_5M_RESEARCH_ONLY" else 3)
+    sys.exit(0 if report["status"] in ("OKX_5M_RESEARCH_ONLY",
+                                      "SKIPPED_PRECONDITIONS") else 3)
 
 if __name__ == "__main__":
     main()
