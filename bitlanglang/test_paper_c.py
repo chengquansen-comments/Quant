@@ -190,6 +190,74 @@ class AccountTests(unittest.TestCase):
   with self.assertRaisesRegex(RuntimeError,"MISSED_DAILY"):
    eng.set_daily_snapshot(s,future,{}, {},{},t2)
 
+class MultiTickEndToEndTests(unittest.TestCase):
+ def test_full_daily_admission_live_first_5m_then_funding_half_tp2_and_restart(self):
+  """No Binance account API: external public candles drive complete C wallet."""
+  midnight=D+shared.DAY_MS
+  entry_t=midnight+7*F
+  xs=[tbar(midnight+i*F,100,100.3,99.8,100,3) for i in range(8)]
+  xs[0]["l"]=98.9;xs[1]["l"]=99
+  xs[2]["l"]=98.1
+  xs[3]["l"]=98.7;xs[4]["l"]=98.7;xs[5]["l"]=98.8
+  xs[6].update({"o":99.5,"h":101.2,"l":99.2,"c":101.1})
+  xs[7].update({"o":101.3,"c":101.3,"h":101.3,"l":101.3})
+  marks={x["t"]:dict(x) for x in xs}
+  s=eng.fresh_state(9000.)
+  signal=fake_watch()["signals"]["AAAUSDT"]
+  snapshot={"as_of_utc":"2025-01-02T00:00:00+00:00",
+            "original_market_top10":[{"symbol":f"SYM{i}USDT"} for i in range(10)],
+            "watchlist":[{"symbol":"AAAUSDT","admission_day":"2024-12-29",
+                          "rank_at_admission":1,"market_temperature_pass_on_day":True}],
+            "watchlist_removals":[]}
+  class Public:
+   now=entry_t+10000
+   def server_ms(self):return self.now
+   def ranked_daily_snapshot(self,day,pool):
+    self_ref_day=str(day)
+    if self_ref_day!="2025-01-01":raise RuntimeError("BAD_STALE_DAILY_CUTOFF")
+    return snapshot,{"AAAUSDT":{"symbol":"AAAUSDT",
+                       "admission_day":"2024-12-29"}},{"AAAUSDT":signal},{"ranked_all_spot":True}
+   def active_usdm_symbols(self):return {"AAAUSDT"}
+   def candidate_5m_day(self,symbol,now):return xs,marks
+   def closed_position_bars(self,symbol,after,now):
+    end=now//F*F-F
+    valid=[b for b in self.recovery if after<b["t"]<=end]
+    return valid,{b["t"]:self.rmarks[b["t"]] for b in valid}
+   def settled_funding(self,symbol,after,now):
+    return [{"t":entry_t+1000,"rate":.0001}]
+  m=Public()
+  price=xs[7]["o"]
+  m.recovery=[
+   tbar(entry_t,price,106,102,105.6),
+   tbar(entry_t+F,price,111,102,110.2)]
+  m.rmarks={z["t"]:tbar(z["t"],price,z["h"],102,z["c"]) for z in m.recovery}
+  with mock.patch.object(setups,"targets",return_value=(105.,110.,4.,8.)):
+   x=eng.on_poll(s,m)
+   self.assertEqual(x["status"],"PAPER_OPENED")
+   self.assertEqual(s["latest_daily_day"],"2025-01-01")
+   self.assertEqual(s["position"]["entry_ts"],entry_t)
+   self.assertEqual(len(s["closed_trades"]),0)
+   m.now=entry_t+F+10000
+   eng.on_poll(s,m)
+   self.assertEqual(s["position"]["remaining"],.5)
+   self.assertEqual(len(s["position"]["funding_seen_ms"]),1)
+   m.now=entry_t+2*F+10000
+   eng.on_poll(s,m)
+   self.assertEqual(len(s["closed_trades"]),1)
+   self.assertIsNone(s["position"])
+   final=s["closed_trades"][0]
+   self.assertEqual([z["reason"] for z in final["legs"]],["TP1_HALF","TP2_EXIT"])
+   self.assertAlmostEqual(final["conservation_delta"],0,places=8)
+   self.assertAlmostEqual(s["wallet"]["sleeve"],3000,places=8)
+   self.assertGreater(s["wallet"]["reserve"],6000)
+   self.assertTrue(eng.verify_full_journal(s))
+   # A duplicate run at the SAME time cannot refill a past 5m opening.
+   recovered=json.loads(json.dumps(s))
+   eng.on_poll(recovered,m)
+   self.assertEqual(len(recovered["closed_trades"]),1)
+   self.assertEqual(recovered["wallet"],s["wallet"])
+   eng.verify_full_journal(recovered)
+
 class LiveOperationalSafetyTests(unittest.TestCase):
  def test_http451_public_exchange_unavailable_while_flat_no_trades_no_permanent_account_halt(self):
   s=eng.fresh_state(10000.)
