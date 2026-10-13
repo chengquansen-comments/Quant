@@ -118,10 +118,34 @@ def render(result):
         "",
         "## 三、持续观察池｜4—8只真正龙头",
         "",
-        "**未完成30日历史逐日入池预热，观察池尚未获得可核验的连续状态。**"
-        "今天的原榜前十不是观察池，更不是10个买入标的。"
-        "只有三项龙头条件同时成立，才考虑加入4—8只持续观察；"
-        "过去已入池的龙头不因退出当天热榜就自动消失。",
+        "**当前存活现货池的31日研究性观察池回放**（原文4—8只上限，30日保留为P2研究代理）。"
+        "原榜前十不是观察池，更不是10个买入标的。",
+        "",
+    ]
+    active=d.get("active_spot_watchlist_30d",{})
+    if active.get("complete") and active.get("replayed_utc_days")==31:
+        chosen=active.get("latest_watchlist",[])
+        lines.append(f"**研究回放：** {active['start_date_utc']} 至 {active['end_date_utc']}，"
+                     f"逐日回放 **{active['replayed_utc_days']}** 个UTC已收盘日。")
+        if chosen:
+            lines.append("| 观察币种 | 最初入池日 | 入池时涨幅名次 | 最新榜单是否在前十 |")
+            lines.append("|---|---|---:|---|")
+            current={x['symbol'] for x in top}
+            for item in chosen:
+                sym=item["symbol"]
+                lines.append(f"| {sym} | {item['admission_day']} | "
+                             f"{item['rank_at_admission']} | {'是' if sym in current else '否'} |")
+        else:
+            lines.append("**当前研究观察池为空。** 不将未通过原规则代理的热榜币强行入池。")
+    else:
+        lines.append("**观察池研究回放证据不足，未通过31日预热。** "
+                     +str(active.get("reason","unknown")))
+    lines.extend([
+        "",
+        "**重要限制：** 仅回放采集时仍在OKX挂牌的现货币，已下架币种缺席，"
+        "**存在幸存者偏差，不等同完整历史时点全市场观察池**。"
+        "入池资格沿用冻结P2（含当时市场温度研究许可）；"
+        "即使研究观察池有币，也**不构成可以交易的信号**。",
         "",
         "## 四、定位置｜原文三个顺势买点",
         "",
