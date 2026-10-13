@@ -74,6 +74,27 @@ def parse_candles(raw,label,date,interval):
             "last_utc":dt.datetime.fromtimestamp(max(out)/1000,dt.timezone.utc).isoformat(),
             "last_close":out[max(out)]["c"]}
 
+def categorize_error(exc):
+    """Coarse source-failure class. 451 is not interchangeable with 404."""
+    if isinstance(exc,urllib.error.HTTPError):
+        if exc.code==451:return "LEGAL_RESTRICTION_HTTP451"
+        if exc.code==403:return "ACCESS_DENIED_HTTP403"
+        if exc.code==404:return "ARCHIVE_NOT_PUBLISHED_OR_MISSING_HTTP404"
+        if exc.code==429:return "RATE_LIMIT_HTTP429"
+        return "PROVIDER_HTTP_FAILURE"
+    if isinstance(exc,urllib.error.URLError):
+        return "NETWORK_OR_DNS_FAILURE"
+    if isinstance(exc,(TimeoutError,ConnectionError)):
+        return "NETWORK_OR_DNS_FAILURE"
+    if isinstance(exc,(zipfile.BadZipFile,EOFError)):
+        return "ARCHIVE_CORRUPT"
+    msg=str(exc)
+    if "SHA256_" in msg:return "ARCHIVE_SHA256_MISMATCH"
+    if "CHECKSUM" in msg:return "CHECKSUM_MANIFEST_FAILURE"
+    if "CANDLE" in msg or "OHLCV" in msg or "TIMESTAMP" in msg or "ROWS" in msg:
+        return "HISTORICAL_CANDLE_DATA_FAILURE"
+    return "ARCHIVE_READ_OR_PARSE_FAILURE"
+
 def inspect(date,symbols=SYMBOLS,download=retrieve):
     target=dt.date.fromisoformat(date)
     if target>=dt.datetime.now(dt.timezone.utc).date():
@@ -94,9 +115,14 @@ def inspect(date,symbols=SYMBOLS,download=retrieve):
                 entry["evidence"]=parse_candles(raw,label,date,interval)
                 entry["status"]="PASS"
             except Exception as exc:
+                entry["error_category"]=categorize_error(exc)
                 entry["error"]=type(exc).__name__+": "+str(exc)[:180]
             files.append(entry)
-    return {"version":"archive-audit-v1","day_utc":date,
+    categories=sorted({x["error_category"] for x in files if "error_category" in x})
+    return {"version":"archive-audit-v2","day_utc":date,
+            "failed_categories":categories,
+            "per_stream_pass_counts":{name:sum(x["status"]=="PASS" and x["stream"]==name for x in files)
+                                      for name,_,_,_ in STREAMS},
             "source":"Binance official daily ZIP and corresponding CHECKSUM",
             "status":"PASS_ARCHIVE_HISTORY_ONLY" if all(x["status"]=="PASS" for x in files)
                     else "INCOMPLETE_OR_UNAVAILABLE",
@@ -109,11 +135,11 @@ def markdown(report):
     lines=["# Bit浪浪｜Binance 官方历史数据可用性日报","",
            f"已收盘UTC历史日期：{report['day_utc']}",
            f"状态：**{report['status']}**","",
-           "| 币种 | 数据 | ZIP校验+完整K线 | 根K数 | 错误 |",
-           "|---|---|---|---:|---|"]
+           "| 币种 | 数据 | ZIP校验+完整K线 | 根K数 | 失败类别 | 错误 |",
+           "|---|---|---|---:|---|---|"]
     for row in report["files"]:
         lines.append(f"| {row['symbol']} | {row['stream']} | {row['status']} | "
-                     f"{row.get('evidence',{}).get('bars','-')} | {row.get('error','-')} |")
+                     f"{row.get('evidence',{}).get('bars','-')} | {row.get('error_category','-')} | {row.get('error','-')} |")
     lines+=["","**限定范围：历史档案；不含当前5分钟K线、实时报价、实时Mark或最新Funding。**",
             "BTC/ETH文件通过也不代表全市场历史选币池完整。原 P2/P8 交易账户保持熔断，不允许用档案模拟当时未曾发生的实时下单。",
             "","每个ZIP必须通过其官方CHECKSUM和完整UTC间隔校验；缺失数据不补零、不插值、不使用别的交易所价格。"]
