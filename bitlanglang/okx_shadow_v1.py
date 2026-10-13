@@ -13,6 +13,7 @@ so ALL results are observations, not executable P2/P8 signals.
 from __future__ import annotations
 import argparse,concurrent.futures,datetime as dt,hashlib,json,math,pathlib,threading,time,urllib.error,urllib.parse,urllib.request
 import historical_pit_universe_v1 as pit
+import original_md_diagnostics as original_md
 import public_venue_probe as probe
 
 BASE="https://www.okx.com"
@@ -285,7 +286,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     quick=pit.reconstruct(dates,day)
     top=quick["original_market_top10"]
     if len(top)!=10:raise OKXSourceError("OKX_TOP10_NOT_COMPLETE")
-    wanted={"BTCUSDT"}|{x["symbol"] for x in top}
+    wanted={"BTCUSDT","ETHUSDT"}|{x["symbol"] for x in top}
     complete90={}
     for symbol in sorted(wanted):
         bars=client.daily(symbols[symbol],100,server_ms)
@@ -293,7 +294,37 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
         dates[symbol]=bars
         complete90[symbol]=pit.last_k(bars,day,90) is not None
     full=pit.reconstruct(dates,day)
-    season=classify_market_season(pit.last_k(dates["BTCUSDT"],day,90),dates,day)
+    btc90=pit.last_k(dates["BTCUSDT"],day,90)
+    eth90=pit.last_k(dates["ETHUSDT"],day,90)
+    season=classify_market_season(btc90,dates,day)
+    season_original=original_md.market_season(btc90,eth90)
+    independent={}
+    for row in top:
+        symbol=row["symbol"]
+        alt90=pit.last_k(dates[symbol],day,90)
+        if alt90 is None or btc90 is None:
+            independent[symbol]={"hard1":"INSUFFICIENT","hard2":"INSUFFICIENT",
+                                 "hard3":"INSUFFICIENT","all_three":False,
+                                 "reason":"less_than_90_continuous_aligned_closed_days"}
+            continue
+        frozen=pit.hard_gates(alt90,btc90)
+        wave=original_md.first_wave_participation(alt90,btc90)
+        one=bool(frozen["hard1_good_daily_structure"])
+        two=bool(wave["passed"])
+        three=bool(frozen["hard3_relative_strength"])
+        independent[symbol]={
+            "hard1":"PASS" if one else "FAIL",
+            "hard2":"PASS" if two else "FAIL",
+            "hard3":"PASS" if three else "FAIL",
+            "all_three":one and two and three,
+            "hard2_evidence":wave,
+            "hard1_box":frozen["hard1_box_evidence"],
+            "hard1_overhead":frozen["hard1_overhead_evidence"],
+            "hard3_btc_down_days":frozen["hard3_btc_down_days"],
+            "hard3_median_relative_pct":frozen["hard3_median_relative_pct"],
+            "frozen_p2_market_permission":frozen["market_spring_summer_proxy"],
+            "frozen_p2_full_admission":frozen["qualified_research_proxy"],
+            "research_proxy_not_human_confirmation":True}
     if [x["symbol"] for x in full["original_market_top10"]]!=[x["symbol"] for x in top]:
         raise OKXSourceError("OKX_ORIGINAL_PIT_TOP10_PARITY_FAILED")
     live_instruments={k:swaps.get(k) for k in wanted}
@@ -304,17 +335,20 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     return {"date_utc":str(day),"utc_asof":full["as_of_utc"],
             "market":"OKX_NATIVE_ONLY",
             "market_season":season,
+            "market_season_original_md":season_original,
             "spot_usdt_symbols":len(symbols),
             "swap_usdt_symbols":len(swaps),
             "rankable_closed_two_day_alts":len(verified),
             "spot_universe_sha256":universe_hash,
             "btc_90d_complete":complete90["BTCUSDT"],
+            "eth_90d_complete":complete90["ETHUSDT"],
             "top10":[{"rank":x["rank"],"symbol":x["symbol"],
                       "native_spot_id":symbols[x["symbol"]],
                       "native_usdt_swap_id":swaps.get(x["symbol"]),
                       "day_change_pct":x["pct_utc_24h_close_to_close"],
                       "history_90d_complete":complete90[x["symbol"]],
                       "gate_research":x["leader_gate"],
+                      "hard_gates_independent":independent[x["symbol"]],
                       "eligible_for_shadow_trade":False} for x in full["original_market_top10"]],
             "historical_30d_watchlist_warmup_complete":False,
             "past_delisted_spot_universe_coverage_complete":False,
@@ -357,40 +391,8 @@ def snapshot(client=None):
             "jurisdictional_eligibility_unverified":True}
 
 def markdown(result):
-    if result.get("status")!="OKX_SHADOW_RESEARCH_ONLY":
-        return "# Bit浪浪 OKX 影子盘\n\n数据校验失败，未生成信号。\n\n"+result.get("error","")+"\n"
-    d=result["native_data"]
-    lines=["# Bit浪浪｜OKX 原生影子信号日报","",
-           "- 观察时间（UTC）："+result["observed_at_utc"],
-           "- 已收盘日（UTC）："+d["date_utc"],
-           "- 全市场现货 USDT："+str(d["spot_usdt_symbols"]),
-           "- USDT 永续合约："+str(d["swap_usdt_symbols"]),
-           "- 两日收盘可排名山寨币："+str(d["rankable_closed_two_day_alts"]),
-           "- BTC 完整90日："+str(d["btc_90d_complete"]),
-           "- 市场季节（研究代理）：**"+d["market_season"]["season_zh"]+"**",
-           "- 原策略季节阈值认证：**未认证（当前为显式研究代理）**","",
-           "## 市场季节证据","",
-           "- BTC 7日收益："+str(d["market_season"]["btc_return_7d_pct"])+"%",
-           "- BTC 30日收益："+str(d["market_season"]["btc_return_30d_pct"])+"%",
-           "- BTC 是否触发原有突破研究代理："+str(d["market_season"]["btc_original_wave_proxy_active"]),
-           "- 山寨币日线上涨广度："+str(round(d["market_season"]["alt_1d_up_fraction"]*100,2))+"%",
-           "- 山寨币连续两日上涨比例："+str(round(d["market_season"]["alt_two_consecutive_up_days_fraction"]*100,2))+"%",
-           "- 以上季节分段阈值为明确标记的研究补充，不是原MD提供的定量阈值。","",
-           "|涨幅名次|OKX现货|日涨幅|90日数据|原三门槛研究代理|USDT永续|",
-           "|---:|---|---:|---|---|---|"]
-    for x in d["top10"]:
-        gate=x["gate_research"]
-        mark="全部通过" if gate.get("qualified_research_proxy") else "未全部通过或历史不足"
-        lines.append("|"+str(x["rank"])+"|"+x["native_spot_id"]+"|"
-                     +f'{x["day_change_pct"]:+.2f}%|'
-                     +("完整" if x["history_90d_complete"] else "不足")+"|"+mark+"|"
-                     +(x["native_usdt_swap_id"] or "无")+"|")
-    lines+=["","## 合约数据可用性","",
-            "- 5分钟成交K线与Mark一致已完成数："+str(result["btc_swap_5m_and_mark"]["aligned_bars"]),
-            "- 已结算Funding记录："+str(result["btc_swap_realized_funding"]["settled_records"]),
-            "","**当前仅提供研究信号，不具备30日观察池完整预热，也未证明原P2/P8规则在OKX上的交易级等价性。**",
-            "原 Binance 模拟盘 HALTED 不改变；不使用跨交易所Mark与Funding、不产生订单、不重填过去的5分钟成交。"]
-    return "\n".join(lines)+"\n"
+    import okx_original_md_daily as original_daily
+    return original_daily.render(result)
 
 def main():
     parser=argparse.ArgumentParser()
