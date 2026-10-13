@@ -81,11 +81,15 @@ jobs:
           cp "$RUNNER_TEMP/binance_archive/archive_audit.md" archive_audit.md
           cp "$RUNNER_TEMP/binance_archive/archive_audit.json" "by_day/$DAY/archive_audit.json"
           cp "$RUNNER_TEMP/binance_archive/archive_audit.md" "by_day/$DAY/archive_audit.md"
+          # The root latest manifest and by_day manifest both contain relative
+          # "verified_bars/" paths, so preserve those files at both locations.
+          rm -rf verified_bars
           if [ -d "$RUNNER_TEMP/binance_archive/verified_bars" ]; then
-            mkdir -p "by_day/$DAY/verified_bars"
+            mkdir -p verified_bars "by_day/$DAY/verified_bars"
+            cp "$RUNNER_TEMP/binance_archive/verified_bars/"* verified_bars/
             cp "$RUNNER_TEMP/binance_archive/verified_bars/"* "by_day/$DAY/verified_bars/"
           fi
-          git add archive_audit.json archive_audit.md "by_day/$DAY"
+          git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Official Binance archive quality inspection only [NO TRADES]"
             git push origin "HEAD:refs/heads/$BRANCH"
