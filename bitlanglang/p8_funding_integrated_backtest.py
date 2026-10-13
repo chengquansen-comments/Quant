@@ -67,7 +67,7 @@ def same_fills(x,frozen_rows):
                            [{"type":"removed","fill":r} for r in removed[:5]]})
  return result
 
-def simulate(full_market,p2,source,archive_loader=p7.load_funding_month):
+def simulate(full_market,p2,source,archive_loader=p7.load_funding_month,settlement_policy="bar_open_before_exit"):
  start,end=whole.schedule(full_market)
  if (str(start),str(end))!=("2023-01-01","2026-09-30"):
   raise RuntimeError("P8_FROZEN_HISTORY_WINDOW_MISMATCH")
@@ -84,7 +84,29 @@ def simulate(full_market,p2,source,archive_loader=p7.load_funding_month):
  zero_duration_exemptions={(t["symbol"],dt.datetime.fromisoformat(t["entry_utc"]).date())
                            for t in frozen_rows if t["entry_utc"]==t["exit_utc"]}
  look=funding_provider(records,instant_flat_exemptions=zero_duration_exemptions)
- print("P8_OFFICIAL_FUNDING_VERIFIED",len(manifests),"monthly archives",flush=True)
+ if settlement_policy=="strictly_pre_original_exit":
+  # Sensitivity only. Original P2 exit is a *frozen historical outcome*,
+  # never a signal available when the order is opened. Skip settlements
+  # timestamped on/after that exact old exit 5m bar; no retrospective
+  # modification of entry filters, not a live-tradable execution scheme.
+  allowed=set()
+  for row in frozen_rows:
+   sym=row["symbol"]
+   en=int(dt.datetime.fromisoformat(row["entry_utc"]).timestamp()*1000)
+   ex=int(dt.datetime.fromisoformat(row["exit_utc"]).timestamp()*1000)
+   if en==ex:continue
+   for y,m in p7.months_between(en,ex):
+    for record in records[(sym,y,m)]:
+     if en<record["t"]<ex:
+      allowed.add((sym,record["t"]))
+  standard=look
+  def strictly_before_exit(sym,day):
+   return [rec for rec in standard(sym,day) if (sym,rec["t"]) in allowed]
+  look=strictly_before_exit
+ elif settlement_policy!="bar_open_before_exit":
+  raise ValueError("P8_UNKNOWN_SETTLEMENT_ORDER_SENSITIVITY_POLICY")
+ print("P8_OFFICIAL_FUNDING_VERIFIED",len(manifests),"monthly archives",
+       "policy",settlement_policy,flush=True)
  result=silo.simulate(entries,start,end,funding_events_for_day=look)
  s=result["summary"]
  if s["total_days"]!=1369:raise RuntimeError("P8_INCOMPLETE_DAILY_EQUITY")
@@ -99,6 +121,7 @@ def simulate(full_market,p2,source,archive_loader=p7.load_funding_month):
   print("P8_EXECUTION_PATH_DIFFERS_FROM_FROZEN_P2",fill_proof,flush=True)
  extra={
   "version":"P8_funding_integrated_fixed_silo_v1",
+  "funding_exit_bar_settlement_policy":settlement_policy,
   "status":"RESEARCH_ONLY_REAL_FUNDING_INCLUDED_NO_LIVE",
   "source":{"frozen_P2_run":38317241605,"verified_P7_funding_run":38326664772,
             "funding_data":"official Binance Vision USD-M monthly fundingRate",
