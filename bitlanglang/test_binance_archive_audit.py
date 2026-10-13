@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+import csv,datetime as dt,hashlib,io,unittest,zipfile
+import binance_archive_audit as a
+
+DAY="2026-10-09"
+DAY_START=int(dt.datetime(2026,10,9,tzinfo=dt.timezone.utc).timestamp()*1000)
+
+def archive(interval,micros=False,missing=None):
+    interval_ms=a.DAY_MS if interval=="1d" else 300000
+    raw=io.BytesIO()
+    with zipfile.ZipFile(raw,"w",compression=zipfile.ZIP_DEFLATED) as z:
+        f=io.StringIO()
+        w=csv.writer(f)
+        for i in range(a.DAY_MS//interval_ms):
+            if i==missing:continue
+            t=DAY_START+i*interval_ms
+            if micros:t*=1000
+            w.writerow([t,100,101,99,100,13,t,14,15,16,17,0])
+        z.writestr("bars.csv",f.getvalue())
+    return raw.getvalue()
+
+class OfficialArchiveTests(unittest.TestCase):
+    def test_paths_and_checksum(self):
+        p,n=a.path_for("mark","futures/um","markPriceKlines","5m","BTCUSDT",DAY)
+        self.assertIn("/futures/um/daily/markPriceKlines/BTCUSDT/5m/",p)
+        data=archive("5m")
+        digest=hashlib.sha256(data).hexdigest()
+        self.assertEqual(a.verify_checksum(data,(digest+"  "+n).encode(),n),digest)
+        with self.assertRaisesRegex(ValueError,"MISMATCH"):
+            a.verify_checksum(data,("0"*64+"  "+n).encode(),n)
+    def test_spot_microsecond_and_mark_5m_cadence(self):
+        a.parse_candles(archive("1d",micros=True),"spot",DAY,"1d")
+        result=a.parse_candles(archive("5m"),"mark",DAY,"5m")
+        self.assertEqual(result["bars"],288)
+        with self.assertRaisesRegex(ValueError,"CANDLE_CADENCE"):
+            a.parse_candles(archive("5m",missing=27),"mark",DAY,"5m")
+    def test_full_six_stream_contract_without_network(self):
+        assets={}
+        for sym in a.SYMBOLS:
+            for label,market,fam,interval in a.STREAMS:
+                p,n=a.path_for(label,market,fam,interval,sym,DAY)
+                raw=archive(interval,micros=label=="spot")
+                digest=hashlib.sha256(raw).hexdigest()
+                assets[a.BASE+p]=raw
+                assets[a.BASE+p+".CHECKSUM"]=(digest+"  "+n).encode()
+        result=a.inspect(DAY,download=lambda url:assets[url])
+        self.assertEqual(result["status"],"PASS_ARCHIVE_HISTORY_ONLY")
+        self.assertEqual(len(result["files"]),6)
+        self.assertFalse(result["usable_for_realtime_paper_entry"])
+        self.assertFalse(result["usable_as_complete_p2_spot_market_rank"])
+        assets.pop(next(k for k in assets if "markPriceKlines/ETH" in k and k.endswith(".zip")))
+        missing=a.inspect(DAY,download=lambda url:assets[url])
+        self.assertEqual(missing["status"],"INCOMPLETE_OR_UNAVAILABLE")
+
+if __name__=="__main__":unittest.main()
