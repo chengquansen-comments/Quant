@@ -241,6 +241,8 @@ def make_record(now_ny,raw_zip,source,fred_key):
         raise ValueError("NOT_AFTER_COMPLETE_EOD")
     started=dt.datetime.fromisoformat(source["run_created_at"].replace("Z","+00:00"))
     completed_eod=dt.datetime.combine(signal,dt.time(17),tzinfo=NY)
+    if started>now_ny.astimezone(dt.timezone.utc):
+        raise ValueError("UPSTREAM_RUN_FROM_FUTURE")
     if started<completed_eod.astimezone(dt.timezone.utc):
         raise ValueError("UPSTREAM_RUN_PRECEDES_COMPLETE_EOD")
     vintage=vintage_for(signal)
