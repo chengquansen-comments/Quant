@@ -4,6 +4,8 @@ on:
     branches: [research/soxs-v124-alfred-asof-20261013]
     paths:
       - 'us_daily_pipeline/soxs_v124_fred_probe.py'
+      - 'us_daily_pipeline/soxs_v124_weekly_gate.py'
+      - 'us_daily_pipeline/test_soxs_v124_weekly_gate.py'
       - '.github/workflows/soxs-v124-fred-audit.yml'
   workflow_dispatch:
 permissions:
@@ -11,18 +13,32 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Query official historical-vintage API (read-only)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing NYSE calendar dependency
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Test fail-closed historical-vintage gate
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_soxs_v124_weekly_gate.py' -v
+      - name: Probe official FRED credential connectivity (read-only)
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python us_daily_pipeline/soxs_v124_fred_probe.py
-      - name: Preserve sanitized evidence even on failure
+      - name: Audit all frozen weekly SOXS signals against official date vintages
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python us_daily_pipeline/soxs_v124_weekly_gate.py
+      - name: Preserve sanitized evidence and raw vintage responses even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: soxs-v124-fred-vintage-audit
-          path: us_daily_pipeline/output/soxs/fred_vintage_gate.json
+          name: soxs-v124-official-weekly-pit-evidence
+          path: |
+            us_daily_pipeline/output/soxs/fred_vintage_gate.json
+            us_daily_pipeline/output/soxs/fred_v124_weekly_gate.json
+            us_daily_pipeline/output/soxs/fred_v124_raw/
           if-no-files-found: warn
           retention-days: 30
