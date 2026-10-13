@@ -8,6 +8,9 @@ on:
   push:
     paths:
       - 'bitlanglang/okx_shadow_v1.py'
+      - 'bitlanglang/okx_buy_point_states_v1.py'
+      - 'bitlanglang/test_okx_buy_point_states_v1.py'
+      - 'bitlanglang/p4_pullback_events.py'
       - 'bitlanglang/test_okx_shadow_v1.py'
       - 'bitlanglang/okx_original_md_daily.py'
       - 'bitlanglang/historical_pit_universe_v1.py'
@@ -31,9 +34,9 @@ jobs:
         id: unit
         continue-on-error: true
         run: |
-          python -m py_compile bitlanglang/okx_shadow_v1.py bitlanglang/okx_original_md_daily.py bitlanglang/test_okx_shadow_v1.py
+          python -m py_compile bitlanglang/okx_buy_point_states_v1.py bitlanglang/okx_shadow_v1.py bitlanglang/okx_original_md_daily.py bitlanglang/test_okx_shadow_v1.py bitlanglang/test_okx_buy_point_states_v1.py
           cd bitlanglang
-          python -m unittest -v test_okx_shadow_v1
+          python -m unittest -v test_okx_shadow_v1 test_okx_buy_point_states_v1
       - name: Fetch all live OKX Spot USDT completed UTC bars and native SWAP risk inputs
         shell: bash
         run: |
