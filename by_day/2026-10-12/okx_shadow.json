@@ -2,16 +2,16 @@
   "binance_paper_ledger_touched": false,
   "btc_swap_5m_and_mark": {
     "aligned_bars": 11,
-    "btc_mark_last_close": 83654.1,
-    "btc_trade_last_close": 83651.4,
-    "latest_closed_bar_ms": 1791900600000
+    "btc_mark_last_close": 83466.6,
+    "btc_trade_last_close": 83472.7,
+    "latest_closed_bar_ms": 1791904500000
   },
   "btc_swap_realized_funding": {
     "last_settlement_ms": 1791878400000,
     "settled_records": 10
   },
   "cross_exchange_data_mixed": false,
-  "daily_scan_anchor_ms": 1791901111386,
+  "daily_scan_anchor_ms": 1791904913154,
   "eligible_to_auto_trade": false,
   "jurisdictional_eligibility_unverified": true,
   "native_data": {
@@ -1479,6 +1479,887 @@
     "spot_universe_sha256": "9f721e430057abbca260624901c6f9dc77bcd980d639da1bfe4b34b0e23f2ee6",
     "spot_usdt_symbols": 427,
     "swap_usdt_symbols": 485,
+    "three_buy_points_research": {
+      "AXSUSDT": {
+        "admission_day": "2026-10-04",
+        "admission_rank": 1,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 1.1618,
+          "box_low": 0.8812,
+          "box_width_pct": 31.843,
+          "breakout_day_utc": "2026-09-25"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-04",
+              "box_high": 1.1618,
+              "box_low": 0.8812,
+              "breakout_day": "2026-09-25",
+              "breakout_volume_ratio_7d": 4.039314,
+              "fell_inside_box": true,
+              "first_retest_day": "2026-09-26",
+              "low_at_first_retest": 1.153,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "retest_seen_but_latest_daily_stabilization_not_confirmed",
+            "state": "WAITING"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-09-25",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "51b991cbe09067ee",
+              "episode_number": 3,
+              "episode_start_day": "2026-10-04",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-08",
+                  "episode": 3,
+                  "event_id": "51b991cbe09067ee"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-09",
+                  "episode": 3,
+                  "event_id": "51b991cbe09067ee"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 3,
+                  "event_id": "51b991cbe09067ee"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-11",
+                  "episode": 3,
+                  "event_id": "51b991cbe09067ee"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-12",
+                  "episode": 3,
+                  "event_id": "51b991cbe09067ee"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "launch": "2026-09-25",
+              "observed_window_days": 20
+            },
+            "reason": "post_launch_new_box_not_yet_observable",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "AXSUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "GRTUSDT": {
+        "admission_day": "2026-09-27",
+        "admission_rank": 1,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 0.02271,
+          "box_low": 0.01695,
+          "box_width_pct": 33.982,
+          "breakout_day_utc": "2026-09-21"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-09-27",
+              "box_high": 0.02271,
+              "box_low": 0.01695,
+              "breakout_day": "2026-09-21",
+              "breakout_volume_ratio_7d": 1.302457,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "original_md_3x_breakout_not_verified",
+            "state": "NOT_QUALIFIED"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-09-21",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "9c664edee9799ac5",
+              "episode_number": 3,
+              "episode_start_day": "2026-09-28",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-08",
+                  "episode": 3,
+                  "event_id": "9c664edee9799ac5"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-09",
+                  "episode": 3,
+                  "event_id": "9c664edee9799ac5"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 3,
+                  "event_id": "9c664edee9799ac5"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-11",
+                  "episode": 3,
+                  "event_id": "9c664edee9799ac5"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-12",
+                  "episode": 3,
+                  "event_id": "9c664edee9799ac5"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "box_ceiling": 0.03669,
+              "box_floor": 0.02306,
+              "large_divergence_and_new_box_human_semantics_not_verified": true,
+              "last_close": 0.02546,
+              "prior_box_end": "2026-10-11",
+              "prior_box_start": "2026-09-22",
+              "research_proxies": {
+                "box_lookback_days": 20,
+                "separation_sessions": 2,
+                "upper_test_nearness_pct": 3
+              },
+              "upper_tests": [
+                "2026-09-27"
+              ]
+            },
+            "reason": "two_distinct_failed_upper_tests_not_proven",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "GRTUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "MAGICUSDT": {
+        "admission_day": "2026-10-06",
+        "admission_rank": 2,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 0.05336,
+          "box_low": 0.04068,
+          "box_width_pct": 31.17,
+          "breakout_day_utc": "2026-09-27"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-06",
+              "box_high": 0.05336,
+              "box_low": 0.04068,
+              "breakout_day": "2026-09-27",
+              "breakout_volume_ratio_7d": 5.842937,
+              "fell_inside_box": true,
+              "first_retest_day": "2026-09-28",
+              "low_at_first_retest": 0.05131,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "retest_seen_but_latest_daily_stabilization_not_confirmed",
+            "state": "WAITING"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-09-27",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "bf209a4e128a7928",
+              "episode_number": 4,
+              "episode_start_day": "2026-10-12",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "RECOVERED",
+                  "date": "2026-10-09",
+                  "episode": 2,
+                  "event_id": "201bea7afd2dd826"
+                },
+                {
+                  "action": "ENTER_DRAWDOWN",
+                  "date": "2026-10-09",
+                  "episode": 3,
+                  "event_id": "64e33a58d07c76f1"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 3,
+                  "event_id": "64e33a58d07c76f1"
+                },
+                {
+                  "action": "RECOVERED",
+                  "date": "2026-10-11",
+                  "episode": 3,
+                  "event_id": "64e33a58d07c76f1"
+                },
+                {
+                  "action": "ENTER_DRAWDOWN",
+                  "date": "2026-10-12",
+                  "episode": 4,
+                  "event_id": "bf209a4e128a7928"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "launch": "2026-09-27",
+              "observed_window_days": 20
+            },
+            "reason": "post_launch_new_box_not_yet_observable",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "MAGICUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "NMRUSDT": {
+        "admission_day": "2026-10-06",
+        "admission_rank": 1,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 10.454,
+          "box_low": 8.522,
+          "box_width_pct": 22.671,
+          "breakout_day_utc": "2026-09-28"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-06",
+              "box_high": 10.454,
+              "box_low": 8.522,
+              "breakout_day": "2026-09-28",
+              "breakout_volume_ratio_7d": 28.58315,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "await_first_retest",
+            "state": "WAITING"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-09-28",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "1fdb57515f13eb10",
+              "episode_number": 2,
+              "episode_start_day": "2026-10-06",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-08",
+                  "episode": 2,
+                  "event_id": "1fdb57515f13eb10"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-09",
+                  "episode": 2,
+                  "event_id": "1fdb57515f13eb10"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 2,
+                  "event_id": "1fdb57515f13eb10"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-11",
+                  "episode": 2,
+                  "event_id": "1fdb57515f13eb10"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-12",
+                  "episode": 2,
+                  "event_id": "1fdb57515f13eb10"
+                }
+              ]
+            },
+            "reason": "depth_proxy_cannot_distinguish_large_divergence_from_small_pullback",
+            "state": "NEEDS_STRUCTURE_REVIEW"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "launch": "2026-09-28",
+              "observed_window_days": 20
+            },
+            "reason": "post_launch_new_box_not_yet_observable",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "NMRUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "PROSUSDT": {
+        "admission_day": "2026-10-04",
+        "admission_rank": 2,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 0.4387,
+          "box_low": 0.3658,
+          "box_width_pct": 19.929,
+          "breakout_day_utc": "2026-08-24"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-04",
+              "box_high": 0.4387,
+              "box_low": 0.3658,
+              "breakout_day": "2026-08-24",
+              "breakout_volume_ratio_7d": 4.353425,
+              "fell_inside_box": true,
+              "first_retest_day": "2026-08-25",
+              "low_at_first_retest": 0.4127,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "retest_seen_but_latest_daily_stabilization_not_confirmed",
+            "state": "WAITING"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-08-24",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "ea2a0866c2031e9a",
+              "episode_number": 6,
+              "episode_start_day": "2026-10-05",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-08",
+                  "episode": 6,
+                  "event_id": "ea2a0866c2031e9a"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-09",
+                  "episode": 6,
+                  "event_id": "ea2a0866c2031e9a"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 6,
+                  "event_id": "ea2a0866c2031e9a"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-11",
+                  "episode": 6,
+                  "event_id": "ea2a0866c2031e9a"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-12",
+                  "episode": 6,
+                  "event_id": "ea2a0866c2031e9a"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "box_ceiling": 0.8599,
+              "box_floor": 0.5432,
+              "large_divergence_and_new_box_human_semantics_not_verified": true,
+              "last_close": 0.6172,
+              "prior_box_end": "2026-10-11",
+              "prior_box_start": "2026-09-22",
+              "research_proxies": {
+                "box_lookback_days": 20,
+                "separation_sessions": 2,
+                "upper_test_nearness_pct": 3
+              },
+              "upper_tests": [
+                "2026-10-05"
+              ]
+            },
+            "reason": "two_distinct_failed_upper_tests_not_proven",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "PROSUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "SANDUSDT": {
+        "admission_day": "2026-10-02",
+        "admission_rank": 1,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 0.04385,
+          "box_low": 0.03765,
+          "box_width_pct": 16.467,
+          "breakout_day_utc": "2026-08-21"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-02",
+              "box_high": 0.04385,
+              "box_low": 0.03765,
+              "breakout_day": "2026-08-21",
+              "breakout_volume_ratio_7d": 3.156749,
+              "invalidated_day": "2026-08-30",
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "closed_below_historical_box_floor",
+            "state": "INVALIDATED"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-08-21",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "2511268b0b54537c",
+              "episode_number": 3,
+              "episode_start_day": "2026-10-03",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-08",
+                  "episode": 3,
+                  "event_id": "2511268b0b54537c"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-09",
+                  "episode": 3,
+                  "event_id": "2511268b0b54537c"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 3,
+                  "event_id": "2511268b0b54537c"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-11",
+                  "episode": 3,
+                  "event_id": "2511268b0b54537c"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-12",
+                  "episode": 3,
+                  "event_id": "2511268b0b54537c"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "box_ceiling": 0.08783,
+              "box_floor": 0.03959,
+              "large_divergence_and_new_box_human_semantics_not_verified": true,
+              "last_close": 0.05981,
+              "prior_box_end": "2026-10-11",
+              "prior_box_start": "2026-09-22",
+              "research_proxies": {
+                "box_lookback_days": 20,
+                "separation_sessions": 2,
+                "upper_test_nearness_pct": 3
+              },
+              "upper_tests": [
+                "2026-10-07"
+              ]
+            },
+            "reason": "two_distinct_failed_upper_tests_not_proven",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "SANDUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "STRKUSDT": {
+        "admission_day": "2026-10-03",
+        "admission_rank": 1,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 0.03427,
+          "box_low": 0.02547,
+          "box_width_pct": 34.55,
+          "breakout_day_utc": "2026-09-18"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-03",
+              "box_high": 0.03427,
+              "box_low": 0.02547,
+              "breakout_day": "2026-09-18",
+              "breakout_volume_ratio_7d": 10.007017,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "await_first_retest",
+            "state": "WAITING"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-09-18",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "72b961092374358e",
+              "episode_number": 6,
+              "episode_start_day": "2026-10-12",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ENTER_DRAWDOWN",
+                  "date": "2026-10-09",
+                  "episode": 4,
+                  "event_id": "34f4d4b133200de0"
+                },
+                {
+                  "action": "RECOVERED",
+                  "date": "2026-10-10",
+                  "episode": 4,
+                  "event_id": "34f4d4b133200de0"
+                },
+                {
+                  "action": "ENTER_DRAWDOWN",
+                  "date": "2026-10-10",
+                  "episode": 5,
+                  "event_id": "a13a2a11cb8557bf"
+                },
+                {
+                  "action": "RECOVERED",
+                  "date": "2026-10-11",
+                  "episode": 5,
+                  "event_id": "a13a2a11cb8557bf"
+                },
+                {
+                  "action": "ENTER_DRAWDOWN",
+                  "date": "2026-10-12",
+                  "episode": 6,
+                  "event_id": "72b961092374358e"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "box_ceiling": 0.12687,
+              "box_floor": 0.03804,
+              "large_divergence_and_new_box_human_semantics_not_verified": true,
+              "last_close": 0.08512,
+              "prior_box_end": "2026-10-11",
+              "prior_box_start": "2026-09-22",
+              "research_proxies": {
+                "box_lookback_days": 20,
+                "separation_sessions": 2,
+                "upper_test_nearness_pct": 3
+              },
+              "upper_tests": []
+            },
+            "reason": "two_distinct_failed_upper_tests_not_proven",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "STRKUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      },
+      "ZAMAUSDT": {
+        "admission_day": "2026-10-03",
+        "admission_rank": 2,
+        "confirmed_original_md_buy_point": false,
+        "day_utc": "2026-10-12",
+        "eligible_for_order": false,
+        "historically_frozen_box": {
+          "box_days": 14,
+          "box_high": 0.05202,
+          "box_low": 0.03998,
+          "box_width_pct": 30.115,
+          "breakout_day_utc": "2026-08-22"
+        },
+        "original_md_numeric_proxies_not_approved_for_live": true,
+        "requires_season_and_all_three_hard_gates_for_5m": true,
+        "research_candidate_types": [],
+        "states": [
+          {
+            "buy_point": "BUY1_LAUNCH_RETEST",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "admission_day": "2026-10-03",
+              "box_high": 0.05202,
+              "box_low": 0.03998,
+              "breakout_day": "2026-08-22",
+              "breakout_volume_ratio_7d": 7.555188,
+              "fell_inside_box": true,
+              "first_retest_day": "2026-08-23",
+              "low_at_first_retest": 0.04966,
+              "retouch_band_pct_original_md": 3,
+              "volume_requirement_from_original_md": ">=3x"
+            },
+            "reason": "retest_seen_but_latest_daily_stabilization_not_confirmed",
+            "state": "WAITING"
+          },
+          {
+            "buy_point": "BUY2_FIRST_SECOND_PULLBACK",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "P5_two_close_structural_filter_was_historically_rejected": true,
+              "breakout_day": "2026-08-22",
+              "diagnosis": "pullback_too_deep_or_below_minimum",
+              "episode_id": "97681c2050d834ad",
+              "episode_number": 3,
+              "episode_start_day": "2026-09-21",
+              "method": "P4_EVENT_RESEARCH_PROXY_NOT_ORIGINAL_MD",
+              "proxy_thresholds": {
+                "episode_start_drawdown_pct": 3,
+                "maximum_candidate_depth_pct": 15,
+                "recovery_distance_pct": 2
+              },
+              "transition_tail": [
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-08",
+                  "episode": 3,
+                  "event_id": "97681c2050d834ad"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-09",
+                  "episode": 3,
+                  "event_id": "97681c2050d834ad"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-10",
+                  "episode": 3,
+                  "event_id": "97681c2050d834ad"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-11",
+                  "episode": 3,
+                  "event_id": "97681c2050d834ad"
+                },
+                {
+                  "action": "ONGOING",
+                  "date": "2026-10-12",
+                  "episode": 3,
+                  "event_id": "97681c2050d834ad"
+                }
+              ]
+            },
+            "reason": "third_or_later_small_pullback_by_original_md",
+            "state": "FORBIDDEN"
+          },
+          {
+            "buy_point": "BUY3_SECOND_WAVE_BOX",
+            "confirmed_original_md": false,
+            "eligible_for_trade": false,
+            "evidence": {
+              "box_ceiling": 0.10786,
+              "box_floor": 0.07137,
+              "large_divergence_and_new_box_human_semantics_not_verified": true,
+              "last_close": 0.07496,
+              "prior_box_end": "2026-10-11",
+              "prior_box_start": "2026-09-22",
+              "research_proxies": {
+                "box_lookback_days": 20,
+                "separation_sessions": 2,
+                "upper_test_nearness_pct": 3
+              },
+              "upper_tests": [
+                "2026-09-23"
+              ]
+            },
+            "reason": "two_distinct_failed_upper_tests_not_proven",
+            "state": "WAITING"
+          }
+        ],
+        "symbol": "ZAMAUSDT",
+        "version": "okx-buy-point-states-v1.0"
+      }
+    },
     "top10": [
       {
         "day_change_pct": 31.990379,
@@ -1977,11 +2858,11 @@
     ],
     "utc_asof": "2026-10-13T00:00:00+00:00"
   },
-  "observed_at_utc": "2026-10-13T14:19:32.415000+00:00",
+  "observed_at_utc": "2026-10-13T15:22:53.931000+00:00",
   "okx_perpetual_actual_position": null,
   "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "realtime_scan_anchor_ms": 1791901172415,
+  "realtime_scan_anchor_ms": 1791904973931,
   "shadow_trade_count": 0,
   "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
   "status": "OKX_SHADOW_RESEARCH_ONLY",
