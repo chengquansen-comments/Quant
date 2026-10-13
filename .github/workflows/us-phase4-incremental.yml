@@ -47,6 +47,33 @@ jobs:
         run: python us_daily_pipeline/phase5_research_archive.py
       - name: Seal first-published eligible future signals only before next NYSE open
         run: python us_daily_pipeline/phase6_forward_seal.py
+      - name: Persist FIRST observed forward signal snapshot BEFORE any outcome processing
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -d us_daily_pipeline/forward_signals ]] || [[ -z "$(find us_daily_pipeline/forward_signals -type f -print -quit)" ]]; then
+            echo "P6_NO_ELIGIBLE_FUTURE_EVENTS_TO_PERSIST"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- us_daily_pipeline/forward_signals/
+          if git diff --cached --quiet; then
+            echo "P6_SIGNAL_ALREADY_SEALED_IN_GIT"
+            exit 0
+          fi
+          git commit -m "Seal immutable first-published prospective research signals [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "P6_FIRST_PUBLICATION_GIT_SEAL_PASS"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "P6_FIRST_PUBLICATION_GIT_SEAL_FAILED" >&2
+          exit 2
       - name: Mature sealed research signals only from observed future dates and matched-direction SIP SPY
         run: python us_daily_pipeline/phase6_forward_outcomes.py
       - name: Assert no unsupported market-wide or live-execution claims
@@ -124,5 +151,6 @@ jobs:
           path: |
             us_daily_pipeline/output/incremental/
             us_daily_pipeline/output/forward_oos/
+            us_daily_pipeline/forward_signals/
           if-no-files-found: warn
           retention-days: 90
