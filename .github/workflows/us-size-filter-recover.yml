@@ -1,0 +1,84 @@
+name: US Size Filter Archived-Evidence Recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-size-filter-recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NYSE calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Recover real previously observed Nasdaq pre-open cap evidence and unchanged research candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p us_daily_pipeline/size_filter_evidence
+          gh run download 38380070898 --repo "${GITHUB_REPOSITORY}" --name us-mixed-daily-incremental-evidence --dir recovered
+          test -f recovered/size_filter_evidence/2026-10-12.json
+          test -f recovered/output/incremental/mixed_daily_audit.json
+          test -f recovered/output/incremental/mixed_daily_candidates.json
+          cp recovered/size_filter_evidence/2026-10-12.json us_daily_pipeline/size_filter_evidence/
+          mkdir -p us_daily_pipeline/output/incremental
+          cp recovered/output/incremental/mixed_daily_*.json us_daily_pipeline/output/incremental/
+          python - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path('us_daily_pipeline/size_filter_evidence/2026-10-12.json')
+          x=json.loads(p.read_text())
+          assert x['market_session']=='2026-10-12'
+          assert x['publication_time_snapshot_not_signal_close_pit'] is True
+          assert x['historical_pit_usable'] is False
+          assert x['matched_to_frozen_cohort']>=500
+          a=json.loads(pathlib.Path('us_daily_pipeline/output/incremental/mixed_daily_audit.json').read_text())
+          assert a['market_session']==x['market_session']
+          assert a['cohort_sha256']==x['cohort_sha256']
+          assert a['observed_shard_count']==64
+          assert a['orders_enabled'] is False
+          print('RECOVER_SNAPSHOT_GATE_PASS',x['retrieved_at_utc'],x['source_sha256'])
+          PY
+      - name: Apply source-backed A/B/C screen on all 64 history shards
+        run: python us_daily_pipeline/size_liquidity_filter.py
+      - name: Verify B/C subsets, per-strategy counts and PIT research limits
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('us_daily_pipeline/output/incremental')
+          a=json.loads((p/'size_filter_audit.json').read_text())
+          b=json.loads((p/'size_filter_b_candidates.json').read_text())
+          c=json.loads((p/'size_filter_c_candidates.json').read_text())
+          raw=json.loads((p/'mixed_daily_candidates.json').read_text())
+          ids=lambda x:{(v['asset_id'],v['strategy_id'],v['direction']) for v in x}
+          assert len(b)==a['b_qualified_candidate_count']
+          assert len(c)==a['c_qualified_candidate_count']
+          assert ids(c)<=ids(b)<=ids(raw)
+          assert a['orders_enabled'] is False
+          assert a['historical_ab_c_results']=='BLOCKED_PIT_CAP_HISTORY_NOT_VERIFIED'
+          print('REAL_FILTER_ACCEPTANCE_PASS',json.dumps({
+             'raw':len(raw),'b':len(b),'c':len(c),
+             'per_strategy_b':a['b_by_strategy'],'per_strategy_c':a['c_by_strategy']
+          },ensure_ascii=False))
+          PY
+      - name: Upload real filtered evidence and Chinese comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-size-filter-2026-10-12-verified
+          path: |
+            us_daily_pipeline/output/incremental/size_filter_audit.json
+            us_daily_pipeline/output/incremental/size_filter_b_candidates.json
+            us_daily_pipeline/output/incremental/size_filter_c_candidates.json
+            us_daily_pipeline/output/incremental/size_filter_report.md
+          if-no-files-found: warn
+          retention-days: 90
