@@ -127,7 +127,12 @@ class BinancePublic:
   # data must not silently replace missing most recent candle.
   stale=[sym for sym,d in data.items() if d and last not in d]
   if stale:raise MarketError(f"STALE_ACTIVE_SPOT_DAILY_SYMBOLS {len(stale)} {stale[:10]}")
-  wanted=set(existing_watchlist)|{"BTCUSDT"}
+  # Previously approved 30d leaders can be delisted. They must be
+  # removed by the frozen P2 watchlist rule, not cause an endless outage or
+  # be silently replaced by a different "top ten" member.
+  delisted_watchlist=set(existing_watchlist)-set(symbols)
+  for symbol in delisted_watchlist:data[symbol]={}
+  wanted=(set(existing_watchlist)&set(symbols))|{"BTCUSDT"}
   # Rank top10 on actual two closed daily candles, not on 24h ticker.
   raw=[]
   for sym,bars in data.items():
