@@ -46,6 +46,7 @@ def markdown(status):
         f"- 策略版本：\`{s['strategy_version']}\`",
         f"- 当前状态：**{s['status']}**",
         f"- 观察池：{', '.join(s['leaders_in_pool']) if s['leaders_in_pool'] else '无'}",
+        f"- 观察池30天连续冷启动覆盖：{'完成' if s['cold_start_pool_warmup_complete'] else '尚未完成'}",
         f"- 买点二/其他日线候选：{', '.join(s['potential_daily_setup_symbols']) if s['potential_daily_setup_symbols'] else '无'}",
         f"- 当前持仓：{s['open_symbol'] or '空仓'}",
         f"- 已完成模拟交易：{s['closed_trades']}",
