@@ -190,6 +190,57 @@ class AccountTests(unittest.TestCase):
   with self.assertRaisesRegex(RuntimeError,"MISSED_DAILY"):
    eng.set_daily_snapshot(s,future,{}, {},{},t2)
 
+class LiveOperationalSafetyTests(unittest.TestCase):
+ def test_http451_public_exchange_unavailable_while_flat_no_trades_no_permanent_account_halt(self):
+  s=eng.fresh_state(10000.)
+  class Blocked:
+   def server_ms(self):raise RuntimeError("HTTP451 geographic access denied")
+  r=eng.on_poll(s,Blocked())
+  self.assertEqual(r["status"],"DATA_UNAVAILABLE_NO_TRADE")
+  self.assertEqual(s["status"],"ACTIVE")
+  self.assertIsNone(s["position"])
+  self.assertIn("HTTP451",s["last_error"])
+  self.assertTrue(any(e["kind"]=="PUBLIC_MARKET_OUTAGE_FLAT_NO_ORDER" for e in s["journal"]))
+  eng.verify_full_journal(s)
+ def test_public_source_unavailable_with_open_position_permanently_blocks_unsafe_guesswork(self):
+  s=fake_watch()
+  t=D+shared.DAY_MS
+  eng.open_paper(s,plan(t),t)
+  class Blocked:
+   def server_ms(self):raise RuntimeError("Binance futures 451")
+  r=eng.on_poll(s,Blocked())
+  self.assertEqual(r["status"],"HALTED")
+  self.assertIsNotNone(s["position"])
+  self.assertIn("POSITION_MARK_SERVER_UNAVAILABLE",s["last_error"])
+  with self.assertRaisesRegex(RuntimeError,"NO_MANUAL_RESUME_WITH_OPEN_POSITION"):
+   eng.manual_resume_flat(s,t+F,"Server migrated")
+ def test_manual_recovery_requires_flats_and_exact_source_outage_and_reason(self):
+  s=eng.fresh_state(1000.)
+  eng.halt(s,D,"PAPER_FATAL_RUN_EXCEPTION: MarketError: BINANCE_PUBLIC_DATA_UNAVAILABLE HTTP451")
+  with self.assertRaisesRegex(ValueError,"REQUIRES_REASON"):
+   eng.manual_resume_flat(s,D+F,"")
+  self.assertTrue(eng.manual_resume_flat(s,D+F,"Moved to permitted market data host"))
+  self.assertEqual(s["status"],"ACTIVE")
+  self.assertEqual(s["wallet"]["target"],1000/3)
+  self.assertEqual(s["journal"][-1]["kind"],"OPERATOR_MANUAL_PUBLIC_SOURCE_RESUME")
+  eng.verify_full_journal(s)
+ def test_manual_kill_switch_not_bypassable_by_source_recovery(self):
+  s=eng.fresh_state(1000.)
+  eng.halt(s,D,"MANUAL_KILL_SWITCH: user initiated")
+  with self.assertRaisesRegex(RuntimeError,"NOT_SOURCE_OUTAGE"):
+   eng.manual_resume_flat(s,D+F,"try")
+ def test_missing_mark_during_open_position_fail_closed_and_preserves_position(self):
+  s=fake_watch();t=D+shared.DAY_MS
+  eng.open_paper(s,plan(t),t)
+  class Missing:
+   def server_ms(self):return t+F*2
+   def closed_position_bars(self,*args):raise RuntimeError("Mark history missing")
+  r=eng.on_poll(s,Missing())
+  self.assertEqual(r["status"],"HALTED")
+  self.assertIsNotNone(s["position"])
+  self.assertEqual(len(s["closed_trades"]),0)
+  eng.verify_full_journal(s)
+
 class RunnerTests(unittest.TestCase):
  def test_offline_init_persists_without_network_or_keys(self):
   with tempfile.TemporaryDirectory() as d:
