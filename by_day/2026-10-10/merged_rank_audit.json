@@ -1,0 +1,143 @@
+{
+  "version": "archived-usdt-pit-merge-v1",
+  "status": "HISTORICAL_RANK_OBSERVATIONAL_ONLY",
+  "asof_day_utc": "2026-10-10",
+  "source": "BINANCE_VISION_S3_EVER_ARCHIVED_USDT_NOT_PIT_ACTIVE",
+  "roster_sha256": "f6b1c2bc1d436a1c3ddaf2d5b6d6f190a86a0402fcfd8a9e1faca1510fe28bc2",
+  "historical_archived_symbols_checked": 760,
+  "two_day_verified_rankable_symbols": 506,
+  "explicit_archive_missing_symbols": 254,
+  "unexpected_data_errors": 0,
+  "ranking_function": "historical_pit_universe_v1.reconstruct",
+  "observed_market_top10": [
+    {
+      "rank": 1,
+      "symbol": "STRKUSDT",
+      "pct_utc_24h_close_to_close": 41.23119,
+      "close": 0.10324,
+      "volume_base": 857714011.41,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 2,
+      "symbol": "MBLUSDT",
+      "pct_utc_24h_close_to_close": 35.941645,
+      "close": 0.001025,
+      "volume_base": 3643306962.0,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 3,
+      "symbol": "CHIPUSDT",
+      "pct_utc_24h_close_to_close": 30.612245,
+      "close": 0.06784,
+      "volume_base": 248906279.0,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 4,
+      "symbol": "TIAUSDT",
+      "pct_utc_24h_close_to_close": 27.257348,
+      "close": 0.6018,
+      "volume_base": 37063896.55,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 5,
+      "symbol": "LUMIAUSDT",
+      "pct_utc_24h_close_to_close": 24.08313,
+      "close": 0.1015,
+      "volume_base": 205613770.48,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 6,
+      "symbol": "CFXUSDT",
+      "pct_utc_24h_close_to_close": 21.608833,
+      "close": 0.06168,
+      "volume_base": 446263841.0,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 7,
+      "symbol": "ERAUSDT",
+      "pct_utc_24h_close_to_close": 19.93865,
+      "close": 0.0782,
+      "volume_base": 254891345.5,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 8,
+      "symbol": "AEROUSDT",
+      "pct_utc_24h_close_to_close": 17.559635,
+      "close": 0.9413,
+      "volume_base": 12139568.1,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 9,
+      "symbol": "VELODROMEUSDT",
+      "pct_utc_24h_close_to_close": 17.235446,
+      "close": 0.04088,
+      "volume_base": 56768007.6,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 10,
+      "symbol": "NIGHTUSDT",
+      "pct_utc_24h_close_to_close": 10.424967,
+      "close": 0.04989,
+      "volume_base": 150577645.0,
+      "leader_gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    }
+  ],
+  "observed_market_top10_symbols": [
+    "STRKUSDT",
+    "MBLUSDT",
+    "CHIPUSDT",
+    "TIAUSDT",
+    "LUMIAUSDT",
+    "CFXUSDT",
+    "ERAUSDT",
+    "AEROUSDT",
+    "VELODROMEUSDT",
+    "NIGHTUSDT"
+  ],
+  "ranked_count": 504,
+  "historical_point_in_time_active_membership_certified": false,
+  "leader_90d_gate_history_complete": false,
+  "original_P2_full_market_rank_certified": false,
+  "eligible_for_live_paper_entries": false,
+  "no_retroactive_5min_trades": true,
+  "observed_archive_absences_not_proof_of_delisting": true
+}
