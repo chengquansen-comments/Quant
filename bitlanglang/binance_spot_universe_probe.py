@@ -33,9 +33,9 @@ def current_spot_universe(info):
         name=row.get("symbol")
         if not isinstance(name,str) or not name.endswith("USDT"):
             raise ValueError("INVALID_EXCHANGE_INFO_TRADING_PAIR")
-        # Existing archive path parser enforces alphanumeric and >=2 base chars.
-        import re
-        if not re.fullmatch(r"[A-Z0-9]{1,24}USDT",name):
+        # Real Binance SPOT symbols may be Unicode (e.g. 币安人生USDT).
+        # Fail on UNSAFE path characters, but do not silently drop a market.
+        if not archive.valid_symbol(name):
             raise ValueError("INVALID_EXCHANGE_INFO_SYMBOL_NAME_"+repr(name[:48]))
         if name in seen:raise ValueError("DUPLICATE_EXCHANGE_INFO_SYMBOL")
         seen.add(name);selected.append(name)
