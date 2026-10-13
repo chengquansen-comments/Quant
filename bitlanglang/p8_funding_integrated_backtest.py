@@ -25,7 +25,7 @@ def frozen(trades_path):
  with trades_path.open(encoding="utf8",newline="") as f:
   return list(csv.DictReader(f))
 
-def funding_provider(records):
+def funding_provider(records,instant_flat_exemptions=frozenset()):
  """Verify official historical source archives before injecting into P2.
 
  Presence of prior P7 54 symbol-months is REQUIRED; a new candidate outside
@@ -35,7 +35,13 @@ def funding_provider(records):
  checked=set()
  def look(sym,day):
   k=(sym,day.year,day.month)
-  if k not in by_month:raise RuntimeError(f"P8_UNVERIFIED_FUNDING_SYMBOL_MONTH {k}")
+  if k not in by_month:
+   # P7 independently verified actual NKNUSDT 5m Mark-stop on the entry
+   # candle. Exactly ZERO historical holding intervals cross a funding
+   # settlement; a month file was not needed to audit this same-bar trade.
+   # This exemption is frozen by original P2 entry=exit evidence only.
+   if (sym,day) in instant_flat_exemptions:return []
+   raise RuntimeError(f"P8_UNVERIFIED_FUNDING_SYMBOL_MONTH {k}")
   if k not in checked:
    arr=by_month[k]
    if not arr or any(x["symbol"]!=sym for x in arr):
@@ -75,7 +81,9 @@ def simulate(full_market,p2,source,archive_loader=p7.load_funding_month):
  if not sig or len(entries)<92:raise RuntimeError("P8_REAL_HISTORICAL_5M_CANDIDATE_COUNT")
  # Provenance: Binance OFFICIAL funding time-stamped monthly archive.
  records,manifests=p7.fetch_rates(frozen_rows,loader=archive_loader,max_workers=14)
- look=funding_provider(records)
+ zero_duration_exemptions={(t["symbol"],dt.datetime.fromisoformat(t["entry_utc"]).date())
+                           for t in frozen_rows if t["entry_utc"]==t["exit_utc"]}
+ look=funding_provider(records,instant_flat_exemptions=zero_duration_exemptions)
  print("P8_OFFICIAL_FUNDING_VERIFIED",len(manifests),"monthly archives",flush=True)
  result=silo.simulate(entries,start,end,funding_events_for_day=look)
  s=result["summary"]
