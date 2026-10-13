@@ -1,0 +1,73 @@
+name: US Phase5 Frozen Mixed-Pool Acceptance
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/us-phase5-acceptance.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      US_HISTORY_SHARDS_PER_RUN: '8'
+      US_HISTORY_SHARD_COUNT: '64'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install common SOXS and NYSE calendar dependency
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Run frozen-source, history-shard and daily-report regression suite
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
+      - name: Audit frozen 13203-security archived cohort and plan only missing shards
+        run: python us_daily_pipeline/history_backfill_planner.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: us-mixed-daily-incremental-evidence
+          run-id: 38321803170
+          github-token: ${{ github.token }}
+          path: us_daily_pipeline/output/incremental/
+      - name: Rebuild unified ten-strategy report from immutable real SIP evidence
+        run: python us_daily_pipeline/phase5_mixed_research_digest.py
+      - name: Assert no fabricated daily full-coverage claim
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('us_daily_pipeline')
+          plan=json.loads((root/'output/history_batch/phase5_backfill_plan.json').read_text())
+          proof=json.loads((root/'output/incremental/phase5_mixed_research_summary.json').read_text())
+          assert plan['frozen_eligible']==13203
+          assert plan['complete_shards']==5
+          assert plan['remaining_before_run']==59
+          assert len(plan['planned_shards'])==8
+          assert not plan['historically_survivorship_free']
+          assert not plan['orders_enabled']
+          assert proof['market_session']=='2026-10-12'
+          assert proof['archived_shards']==5
+          assert proof['history_shard_assets']==1058
+          assert proof['screened_same_session_assets']==856
+          assert proof['research_candidate_rows']==127
+          assert proof['not_yet_in_historical_shards']==12145
+          assert proof['no_orders_or_confirmed_trade_signals']
+          assert not proof['historical_membership_survivorship_free']
+          print('P5_REAL_COHORT_EVIDENCE_PASS', plan['planned_shards'])
+          print('P5_REAL_DAILY_MIXED_RESEARCH_PASS',proof['market_session'],
+                proof['screened_same_session_assets'],proof['research_candidate_rows'],
+                'distinct_assets',proof['distinct_research_candidate_assets'])
+          PY
+      - name: Preserve real-source frozen coverage and unified report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-phase5-coverage-and-mixed-research
+          path: |
+            us_daily_pipeline/output/history_batch/phase5_backfill_plan.json
+            us_daily_pipeline/output/incremental/phase5_mixed_research_summary.json
+            us_daily_pipeline/output/incremental/phase5_mixed_research_report.md
+          if-no-files-found: warn
+          retention-days: 90
