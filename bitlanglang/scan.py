@@ -36,7 +36,10 @@ def run_binance():
             if len(top)==10:break
         except Exception:continue
     if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
-    selection={"original_top10":original_top10,"eligible_top10":[x["symbol"] for x in top],"excluded":[x for x in original_top10 if x not in {t["symbol"] for t in top}]}
+    selection={"original_top10":original_top10,
+               "original_top10_details":[{"symbol":x["symbol"],"priceChangePercent":x["priceChangePercent"],"lastPrice":x.get("lastPrice"),"closeTime":x.get("closeTime")} for x in ranked[:10]],
+               "eligible_top10":[x["symbol"] for x in top],
+               "excluded":[x for x in original_top10 if x not in {t["symbol"] for t in top}]}
     return "binance",top,coins,selection
 def run_okx():
     base=BASES[1][1]
@@ -63,7 +66,10 @@ def run_okx():
             if len(top)==10:break
         except Exception:continue
     if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
-    selection={"original_top10":original_top10,"eligible_top10":[x["instId"] for x in top],"excluded":[x for x in original_top10 if x not in {t["instId"] for t in top}]}
+    selection={"original_top10":original_top10,
+               "original_top10_details":[{"symbol":x["instId"],"priceChangePercent":str((float(x["last"])/float(x["open24h"])-1)*100),"lastPrice":x["last"]} for x in ranked[:10]],
+               "eligible_top10":[x["instId"] for x in top],
+               "excluded":[x for x in original_top10 if x not in {t["instId"] for t in top}]}
     return "okx",top,coins,selection
 def verified_marks(symbols):
     """Optional public Binance USDT perpetual mark prices. Fail closed on outage."""
