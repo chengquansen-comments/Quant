@@ -107,6 +107,26 @@ def build(root=ROOT):
     if evidence and (evidence.get("market_session")!=audit["market_session"] or
                      evidence.get("cohort_sha256")!=cohort):
         raise ValueError("SIZE_GATE: wrong date or cohort capitalization evidence")
+    # A late, future-open publication is not valid market-close evidence.
+    # Never label an all-excluded result PASS because every publication was
+    # collected after the NEXT session had already opened.
+    if not evidence or evidence.get("publication_time_snapshot_not_signal_close_pit") is not True:
+        raise ValueError("SIZE_GATE: no verified publication-time cap snapshot")
+    try:
+        import zoneinfo
+        observed=dt.datetime.fromisoformat(evidence["retrieved_at_utc"].replace("Z","+00:00"))
+        if observed.tzinfo is None:
+            raise ValueError("naive timestamp")
+        local=observed.astimezone(zoneinfo.ZoneInfo("America/New_York"))
+        signal_date=dt.date.fromisoformat(audit["market_session"])
+        if (local.date()<signal_date or
+            (local.date()>signal_date and local.time()>=dt.time(9,30)) or
+            (local.date()-signal_date).days>4 or
+            evidence.get("matched_to_frozen_cohort",0)<500 or
+            evidence.get("stats",{}).get("cap_with_verified_security_type",0)<500):
+            raise ValueError("invalid publication window or cross-source breadth")
+    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+        raise ValueError("SIZE_GATE: late or insufficient market capitalization evidence") from exc
     security=evidence.get("security_types",{})
     caps=evidence.get("market_caps",{})
     from collections import Counter
