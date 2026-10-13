@@ -295,7 +295,7 @@ def main():
                         "eligible_symbols":[x["symbol"] for x in qualified],
                         "eligible_count":len(qualified)}
                 (destination/"gate.json").write_text(
-                    json.dumps(gate,ensure_ascii=False,sort_keys=True,indent=2)+"\\n",
+                    json.dumps(gate,ensure_ascii=False,sort_keys=True,indent=2)+"\n",
                     encoding="utf8")
                 print("BITLANGLANG_GATE_READY",gate["eligible_symbols"])
                 return
