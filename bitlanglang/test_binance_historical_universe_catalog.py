@@ -15,7 +15,7 @@ def page(symbols,more=False,token=None):
 
 class HistoricalSpotCatalogTests(unittest.TestCase):
     def test_multi_page_historical_catalog_and_pit_guards(self):
-        symbols=["BTCUSDT"]+[f"T{i:03d}USDT" for i in range(100)]+["TUSDT","PASTUSDT","EURBTC","INVALID-USDT"]
+        symbols=["BTCUSDT"]+[f"T{i:03d}USDT" for i in range(100)]+["TUSDT","PASTUSDT","EURBTC","INVALID-USDT","币安人生USDT"]
         received=[]
         def getter(url):
             values=urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
@@ -31,6 +31,8 @@ class HistoricalSpotCatalogTests(unittest.TestCase):
         self.assertIn("PASTUSDT",obj["archived_usdt_ascii_symbols"])
         self.assertIn("TUSDT",obj["archived_usdt_ascii_symbols"])
         self.assertIn("INVALID-USDT",obj["unusual_usdt_symbols"])
+        self.assertIn("币安人生USDT",obj["archived_usdt_symbols"])
+        self.assertEqual(obj["archived_usdt_total_count"],105)
         self.assertFalse(obj["historical_day_membership_certified"])
         self.assertFalse(obj["original_P2_full_market_rank_certified"])
     def test_failed_listing_is_never_a_partial_catalog(self):
