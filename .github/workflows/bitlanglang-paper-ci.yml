@@ -1,0 +1,53 @@
+name: Bitlanglang C Paper Engine Continuous Test
+on:
+  push:
+    paths:
+      - 'bitlanglang/paper_*.py'
+      - 'bitlanglang/test_paper_c.py'
+      - '.github/workflows/bitlanglang-paper-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pure-offline-parity-account-and-safety-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile ALL C components (including runtime without API keys)
+        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py
+      - name: Same frozen P2 daily selection and 5m logic, P8 wallet, crash/funding idempotence and NO retro fills
+        run: |
+          cd bitlanglang
+          python -m unittest -v test_paper_c test_historical_pit_silo_v2 test_historical_pit_universe test_historical_pit_trade test_p8_funding_integrated
+      - name: Init new state offline, never query or order real exchange
+        run: |
+          python bitlanglang/paper_runner.py --state-dir paper-check --initial-capital 10000 --init-only
+          python bitlanglang/paper_runner.py --state-dir paper-check --status
+          python - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('paper-check')
+          x=json.loads((p/'state.json').read_text())
+          z=json.loads((p/'latest_status.json').read_text())
+          assert z['paper_only_no_binance_orders']
+          assert x['mode']=='PAPER_NO_ORDERS' and x['schema']=='bitlanglang-paper-C-P2-P8-v1'
+          assert abs(x['wallet']['sleeve']-10000/3)<1e-9
+          assert abs(x['wallet']['reserve']-20000/3)<1e-9
+          assert x['status']=='ACTIVE' and x['position'] is None
+          assert len(x['journal'])==1
+          print('BITLANGLANG_C_PAPER_ENGINE_OFFLINE_ACCEPTED',len(x['journal']),z['initial_paper_USDT'])
+          PY
+      - name: Upload verified OFFLINE initial ledger only, never claim live runner was activated
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-paper-C-OFFLINE-verified-state
+          path: |
+            paper-check/state.json
+            paper-check/latest_status.json
+            paper-check/latest_status.md
+          if-no-files-found: warn
+          retention-days: 30
