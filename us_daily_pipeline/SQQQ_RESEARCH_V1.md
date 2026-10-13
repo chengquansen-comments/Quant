@@ -6,13 +6,13 @@
 
 - GitHub: `chengquansen-comments/Quant`，独立 `us_daily_pipeline/sqqq_research.py`。
 - 共用唯一 Alpaca 采集器 `us_daily_pipeline/alpaca_collect.py`、原有 SIP 密钥，调用新的标的集合 `SQQQ,QQQ`；不开发第二套 HTTP 数据接口。
-- 研究历史从 SQQQ 成立日期 **2010-02-09** 起；历史一次性拉取共用采集器输出 `output/sqqq/SQQQ.csv`、`QQQ.csv` 及 `alpaca_audit.json`，后续分析仅读入内存，不创建第二份价格 CSV。
+- 研究可获取的 Alpaca SIP 历史从 **2016-01-04** 起（SQQQ 成立于 2010-02-09；**2010—2015 年数据不在 Alpaca SIP 覆盖范围，不得声称覆盖成立以来全部历史**）；历史一次性拉取共用采集器输出 `output/sqqq/SQQQ.csv`、`QQQ.csv` 及 `alpaca_audit.json`，后续分析仅读入内存，不创建第二份价格 CSV。
 - 专属 GitHub workflow: `.github/workflows/sqqq-research-baseline.yml`。与原美股 18 标的/三标的 SOXS 严格隔离。不修改原定时日报。
 - `orders_enabled=false`；无实盘仓位查询、无自动交易、无策略冠军升级。
 
 ## 当前研究合同
 
-1. **严格源门禁**：Alpaca、SIP、`adjustment=split`、`status=PASS`、恰好两只 ETF、XΝYS 日历完整性、相同开盘交易日、数量/最后收盘价复核、拆股复权、非未完成交易日。无 IEX/Yahoo 静默降级。
+1. **严格源门禁**：Alpaca、SIP、`adjustment=split`、`status=PASS`、恰好两只 ETF、XNYS 日历完整性、相同开盘交易日、数量/最后收盘价复核、拆股复权、非未完成交易日。无 IEX/Yahoo 静默降级。
 2. **静态目标敞口**：0%/20%/40%/50%/60%/80%/100%；以上为实验比例，非建议仓位。
 3. **数据与交易时点**：用每个完整交易日开盘价作为理论调仓和盯市时点，跟踪开盘到下一开盘的空头持仓；期末按开盘价平仓。v1.0 没有动态信号或预测，不涉及未来数据。
 4. **简单账本**：单位初始权益，交易费按开盘空头名义金额变化收取（入场、调仓、平仓），借券费按交易日之间自然日累计；不把普通价格下跌错误地乘以 3 次。
@@ -54,12 +54,12 @@ python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_research.py' -v
 
 # 使用原采集器（需原有 GitHub Secrets；本地不要打印凭证）
 US_SYMBOLS=SQQQ,QQQ US_OUTPUT_DIR=output/sqqq \
-US_START_DATE=2010-02-09 US_MIN_BARS=3500 \
+US_START_DATE=2016-01-04 US_MIN_BARS=2600 \
 python us_daily_pipeline/alpaca_collect.py
 
 python us_daily_pipeline/sqqq_research.py
 ```
 
-该历史拉取需遍历 2010 年以来的 30 自然日分片，可能受 SIP 权限与 API 速率限制。**CI 单测绿不等于 Alpaca 真实采集 PASS；成功产出 21 组价格代理统计也不等于已证明 Alpha。**
+该历史拉取需遍历 2016 年以来的 30 自然日分片，可能受 SIP 权限与 API 速率限制。**CI 单测绿不等于 Alpaca 真实采集 PASS；成功产出 21 组价格代理统计也不等于已证明 Alpha。2010—2015 年数据因 Alpaca 不覆盖，单独列为历史覆盖缺口，不允许使用其他行情源静默补齐。**
 
 参考基金发行方：ProShares SQQQ 官方说明，基金目标为 Nasdaq-100 每日 -3 倍，成立日期 2010-02-09。
