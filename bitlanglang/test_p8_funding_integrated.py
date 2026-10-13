@@ -66,6 +66,14 @@ class FundingIntegrated(unittest.TestCase):
   with self.assertRaisesRegex(RuntimeError,"UNVERIFIED_FUNDING_SYMBOL_MONTH"):
    silo.simulate([c],D,D,intra=lambda s,d:mk(d,stop_at=110),
                  funding_events_for_day=provider)
+ def test_frozen_samebar_stop_missing_funding_archive_exempt_only_when_proven(self):
+  provider=p8.funding_provider({},instant_flat_exemptions={("AAAUSDT",D)})
+  self.assertEqual(provider("AAAUSDT",D),[])
+  with self.assertRaisesRegex(RuntimeError,"UNVERIFIED_FUNDING_SYMBOL_MONTH"):
+   provider("AAAUSDT",D+dt.timedelta(days=1))
+  with self.assertRaisesRegex(RuntimeError,"UNVERIFIED_FUNDING_SYMBOL_MONTH"):
+   provider("SOMEOTHERUSDT",D)
+
  def test_same_candle_immediate_exit_cannot_accrue_funding_outside_open(self):
   c=candidate(D)
   def tape(sym,day):return mk(day,stop_at=1)
