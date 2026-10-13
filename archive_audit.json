@@ -24,7 +24,7 @@
         "last_utc": "2026-10-10T00:00:00+00:00",
         "last_close": 82988.36
       },
-      "verified_bars_sha256": "f0247bc76d01f76bcc5e551e9408206c8398a830b5f619c5381c402b3b56e933",
+      "verified_bars_sha256": "ec0acd01ba0cee7ad5f725cddd8556fa54dfbf0086fd93049443ee6c65cfcb1b",
       "verified_bars_file": "verified_bars/BTCUSDT_spot_1d_2026-10-10.csv.gz"
     },
     {
@@ -41,7 +41,7 @@
         "last_utc": "2026-10-10T23:55:00+00:00",
         "last_close": 82941.0
       },
-      "verified_bars_sha256": "75ba78ae761283356e42df4c5d14e1a4ecee500f869bd4dd781f1ca24a278741",
+      "verified_bars_sha256": "9a60918fbabc31254254c2bbf978418e85682268954d6642454378a388b4b962",
       "verified_bars_file": "verified_bars/BTCUSDT_usdm_5m_2026-10-10.csv.gz"
     },
     {
@@ -58,7 +58,7 @@
         "last_utc": "2026-10-10T23:55:00+00:00",
         "last_close": 82941.06127536
       },
-      "verified_bars_sha256": "83005a54a6610784acb966fad86eae25a46c9f2c1cd06afc2d0da6d6a2a3328a",
+      "verified_bars_sha256": "b8eed7e7eaf03666a4249680adbbd308101fa6110f71daf270f6dbdc6537960a",
       "verified_bars_file": "verified_bars/BTCUSDT_mark_5m_2026-10-10.csv.gz"
     },
     {
@@ -75,7 +75,7 @@
         "last_utc": "2026-10-10T00:00:00+00:00",
         "last_close": 2506.52
       },
-      "verified_bars_sha256": "91115991655a33eb70affaf1e186ec65ab0ffe3a11dd074e95bbdf4957100ec7",
+      "verified_bars_sha256": "0f5b755372f48d59ee5ef28f22c83f1d0b570e98f46027f627d75af7a2349872",
       "verified_bars_file": "verified_bars/ETHUSDT_spot_1d_2026-10-10.csv.gz"
     },
     {
@@ -92,7 +92,7 @@
         "last_utc": "2026-10-10T23:55:00+00:00",
         "last_close": 2504.91
       },
-      "verified_bars_sha256": "fa6d7d7c52c638e74e5c6c7b1f881bcb8a94648d96bcc5526e5a986aa7f7209d",
+      "verified_bars_sha256": "539a0a04825ab1257b2b59204d7e806d4b34e701d91eb5be3bbff96e0a976c41",
       "verified_bars_file": "verified_bars/ETHUSDT_usdm_5m_2026-10-10.csv.gz"
     },
     {
@@ -109,7 +109,7 @@
         "last_utc": "2026-10-10T23:55:00+00:00",
         "last_close": 2504.91
       },
-      "verified_bars_sha256": "e73e259ba3855f50a808df951c660a97d1cb853aead33053456e4d79756e4016",
+      "verified_bars_sha256": "b379e83a75dd90d43a754fe5b65b8d13b0b50403fd195408ee07886fbca50eeb",
       "verified_bars_file": "verified_bars/ETHUSDT_mark_5m_2026-10-10.csv.gz"
     }
   ],
