@@ -11,7 +11,7 @@
     "settled_records": 10
   },
   "cross_exchange_data_mixed": false,
-  "daily_scan_anchor_ms": 1791905399945,
+  "daily_scan_anchor_ms": 1791905541192,
   "eligible_to_auto_trade": false,
   "jurisdictional_eligibility_unverified": true,
   "native_data": {
@@ -2858,11 +2858,11 @@
     ],
     "utc_asof": "2026-10-13T00:00:00+00:00"
   },
-  "observed_at_utc": "2026-10-13T15:31:00.757000+00:00",
+  "observed_at_utc": "2026-10-13T15:33:21.982000+00:00",
   "okx_perpetual_actual_position": null,
   "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "realtime_scan_anchor_ms": 1791905460757,
+  "realtime_scan_anchor_ms": 1791905601982,
   "shadow_trade_count": 0,
   "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
   "status": "OKX_SHADOW_RESEARCH_ONLY",
