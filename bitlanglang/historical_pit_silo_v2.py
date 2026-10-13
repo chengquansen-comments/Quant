@@ -31,8 +31,11 @@ EPS=1e-9
 def dayof(ts):return base.stamp_day(ts)
 def iso(ts):return dt.datetime.fromtimestamp(ts/1000,dt.timezone.utc).isoformat()
 
-def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_event_on_execution=False, funding_events_for_day=None):
+def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_event_on_execution=False, funding_events_for_day=None, additional_execution_cost_bps_per_side=0.0):
  if not math.isfinite(starting_capital) or starting_capital<=0:raise ValueError("positive starting capital required")
+ if not math.isfinite(additional_execution_cost_bps_per_side) or not 0<=additional_execution_cost_bps_per_side<=100:
+  raise ValueError("P9_EXCESS_EXECUTION_COST_BPS_OUT_OF_STRESS_RANGE")
+ effective_side_cost=SIDE_COST+additional_execution_cost_bps_per_side/10000.
  target=starting_capital/3
  sleeve=target
  reserve=starting_capital-target
@@ -130,7 +133,7 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
   total_start=reconcile("entry")
   deployed=sleeve
   notional=deployed*lev
-  entry_fee=notional*SIDE_COST
+  entry_fee=notional*effective_side_cost
   if unique_event_on_execution and event_id:
    filled_pullback_events.add(event_id) # Only at actual execution, not on earlier unfilled daily signals.
   sleeve-=entry_fee
@@ -197,7 +200,7 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
      px=min(stop_now,bar["o"])
      frac=remaining
      realized=notional*frac*(px/price-1)
-     fee=notional*frac*SIDE_COST
+     fee=notional*frac*effective_side_cost
      sleeve+=realized-fee;gross_realized+=realized;fees+=fee
      legs.append({"ts":k,"reason":"MARK_STOP","fill":px,"fraction":frac})
      remaining=0;exit_ts=k
@@ -205,12 +208,12 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
      break
     if not hit_first and bar["h"]>=tp1:
      realized=notional*.5*(tp1/price-1)
-     fee=notional*.5*SIDE_COST
+     fee=notional*.5*effective_side_cost
      sleeve+=realized-fee;gross_realized+=realized;fees+=fee
      legs.append({"ts":k,"reason":"TP1_HALF","fill":tp1,"fraction":.5})
      remaining=.5;hit_first=True;stop_now=price
      if mk["l"]<=price:
-      fee=notional*.5*SIDE_COST
+      fee=notional*.5*effective_side_cost
       sleeve-=fee;fees+=fee
       legs.append({"ts":k,"reason":"TP1_SAME_BAR_CONSERVATIVE_BREAKEVEN","fill":price,"fraction":.5})
       remaining=0;exit_ts=k
@@ -218,7 +221,7 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
       break
     if hit_first and bar["h"]>=tp2:
      realized=notional*remaining*(tp2/price-1)
-     fee=notional*remaining*SIDE_COST
+     fee=notional*remaining*effective_side_cost
      sleeve+=realized-fee;gross_realized+=realized;fees+=fee
      legs.append({"ts":k,"reason":"TP2_EXIT","fill":tp2,"fraction":remaining})
      remaining=0;exit_ts=k
@@ -239,6 +242,8 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
           "notional":round(notional,10),"total_wealth_before":round(total_start,10),
           "two_price_targets":[tp1,tp2],"legs":legs,
           "fees_and_slippage_assumed":round(fees,10)}
+  if additional_execution_cost_bps_per_side:
+   detail["P9_additional_execution_cost_bps_per_side"]=additional_execution_cost_bps_per_side
   if funding_events_for_day is not None:
    detail["funding_cashflow"]=round(funding_cash,10)
    detail["funding_settlements"]=len(funding_event_ledger)
@@ -293,6 +298,9 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
           "mark_samples":nobs,"reserve_exhausted":stopped,
           "rejections":dict(rejected)}
  if unique_event_on_execution:summary["unique_pullback_events_actually_opened"]=len(filled_pullback_events)
+ if additional_execution_cost_bps_per_side:
+  summary["P9_additional_execution_cost_bps_per_side"]=additional_execution_cost_bps_per_side
+  summary["P9_scenario_extra_execution_cost_not_verified_actual"]=True
  if funding_events_for_day is not None:
   summary["official_funding_cashflow"]=round(total_funding_cash,10)
   summary["official_funding_settlement_events"]=funding_settlements_count
