@@ -2,6 +2,8 @@ name: Bitlanglang OKX 5m Readonly Observer (NO TRADES)
 on:
   workflow_dispatch:
   schedule:
+    # Best-effort preflight. No 5m market requests unless season and ALL 3
+    # independent daily leader gates pass for at least one admitted leader.
     - cron: '1-56/5 * * * *'
   push:
     paths:
@@ -14,7 +16,41 @@ concurrency:
   group: bitlanglang-okx-five-minute-observer
   cancel-in-progress: false
 jobs:
+  daily_preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      enable_5m: ${{ steps.gate.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read cached daily report only, no exchange market requests
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin "refs/heads/bitlanglang-okx-shadow-observer:refs/remotes/origin/bitlanglang-okx-shadow-observer"
+          git show "refs/remotes/origin/bitlanglang-okx-shadow-observer:okx_shadow.json" > "$RUNNER_TEMP/daily.json"
+          test -s "$RUNNER_TEMP/daily.json"
+      - name: Season AND latest-day three independent hard gates
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile bitlanglang/okx_five_minute_observer.py
+          python3 bitlanglang/okx_five_minute_observer.py --gate-only --snapshot "$RUNNER_TEMP/daily.json" --out-dir "$RUNNER_TEMP/preflight"
+          if [ -s "$RUNNER_TEMP/preflight/gate.json" ]; then
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+            echo '### GATE_READY: 市场季节通过，至少一只观察币最新日线三项硬门槛全通过' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/preflight/gate.json"
+          else
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+            echo '### SKIPPED: 不启动5分钟扫描，不请求OKX 5分钟K线或Mark' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/preflight/five_minute.md"
+          fi
+
   readonly_five_minute:
+    needs: daily_preflight
+    if: ${{ needs.daily_preflight.outputs.enable_5m == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -22,18 +58,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Compile and test candle and safety logic
-        id: unit
-        continue-on-error: true
+      - name: Compile and unit test 5m candle and fail-closed guards
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile bitlanglang/okx_five_minute_observer.py bitlanglang/test_okx_five_minute_observer.py
+          python -m py_compile bitlanglang/okx_shadow_v1.py bitlanglang/okx_five_minute_observer.py bitlanglang/test_okx_five_minute_observer.py
           cd bitlanglang
           python -m unittest -v test_okx_five_minute_observer
-      - name: Load verified daily OKX snapshot and previous 5m result
-        id: source
-        continue-on-error: true
+      - name: Re-fetch daily snapshot and previous observer before API reads
         shell: bash
         run: |
           set -euo pipefail
@@ -44,27 +76,17 @@ jobs:
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
             git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
             git show "refs/remotes/origin/$BRANCH:latest.json" > "$RUNNER_TEMP/okx_5m_previous.json"
-            test -s "$RUNNER_TEMP/okx_5m_previous.json"
           fi
-      - name: Probe only admitted OKX leader 5m trade and mark bars
+      - name: Scan ONLY latest-day qualified leaders' USDT swap trade and mark
         shell: bash
         run: |
-          set +e
-          if [ "${{ steps.source.outcome }}" != success ]; then
-            mkdir -p "$RUNNER_TEMP/okx_5m"
-            printf '%s\n' '{"status":"FAIL_CLOSED","error":"DAILY_SNAPSHOT_MISSING","trade_signal_count":0,"eligible_for_order":false}' > "$RUNNER_TEMP/okx_5m/five_minute.json"
-            printf '%s\n' '# FAIL_CLOSED: daily observer missing, no signals' > "$RUNNER_TEMP/okx_5m/five_minute.md"
-            echo 3 > "$RUNNER_TEMP/okx_5m_rc.txt"
-          else
-            ARGS=(--snapshot "$RUNNER_TEMP/okx_daily_observed.json" --out-dir "$RUNNER_TEMP/okx_5m")
-            if [ -s "$RUNNER_TEMP/okx_5m_previous.json" ]; then
-              ARGS+=(--previous "$RUNNER_TEMP/okx_5m_previous.json")
-            fi
-            python bitlanglang/okx_five_minute_observer.py ${ARGS[@]}
-            echo "$?" > "$RUNNER_TEMP/okx_5m_rc.txt"
+          set -euo pipefail
+          ARGS=(--snapshot "$RUNNER_TEMP/okx_daily_observed.json" --out-dir "$RUNNER_TEMP/okx_5m")
+          if [ -s "$RUNNER_TEMP/okx_5m_previous.json" ]; then
+            ARGS+=(--previous "$RUNNER_TEMP/okx_5m_previous.json")
           fi
-          exit 0
-      - name: Preserve 5m evidence, including failure
+          python bitlanglang/okx_five_minute_observer.py "${ARGS[@]}"
+      - name: Preserve read-only observations
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -72,8 +94,8 @@ jobs:
           path: ${{ runner.temp }}/okx_5m/
           if-no-files-found: warn
           retention-days: 7
-      - name: Persist latest 5m result and compact per-day journal
-        if: always()
+      - name: Persist research output on isolated observer branch
+        if: success()
         shell: bash
         run: |
           set -euo pipefail
@@ -91,7 +113,7 @@ jobs:
           fi
           cp "$RUNNER_TEMP/okx_5m/five_minute.json" latest.json
           cp "$RUNNER_TEMP/okx_5m/five_minute.md" latest.md
-          python - <<'PY'
+          python3 - <<'PY'
           import datetime as dt,json,pathlib
           j=json.loads(pathlib.Path("latest.json").read_text(encoding="utf8"))
           day=j.get("latest_closed_bar_utc",j.get("observed_at_utc","unknown"))[:10]
@@ -101,6 +123,7 @@ jobs:
           row={"observed_at_utc":j.get("observed_at_utc"),
                "latest_closed_bar_ms":j.get("latest_closed_bar_ms"),
                "status":j["status"],"watchlist_size":j.get("watchlist_size"),
+               "qualified_symbols":j.get("five_minute_qualified_symbol_count"),
                "turns":j.get("five_minute_turn_observations",[]),
                "on_time":j.get("on_time_for_new_signal",False),
                "missed_intervals":j.get("missed_5m_intervals_since_previous"),
@@ -112,16 +135,6 @@ jobs:
           PY
           git add latest.json latest.md by_day/
           if ! git diff --cached --quiet; then
-            git commit -m "OKX 5m read-only mark/trade observer [NO TRADES]"
+            git commit -m "OKX qualifying leaders 5m read-only observation [NO TRADES]"
             git push origin "HEAD:refs/heads/$BRANCH"
           fi
-      - name: Strict data and unit safety gate
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s "$RUNNER_TEMP/okx_5m_rc.txt"
-          test "$(cat "$RUNNER_TEMP/okx_5m_rc.txt")" = 0 || { echo 'OKX_5M_FAIL_CLOSED'; exit 3; }
-          test "${{ steps.unit.outcome }}" = success || { echo 'OKX_5M_UNIT_TESTS_FAILED'; exit 5; }
-          test "${{ steps.source.outcome }}" = success || { echo 'OKX_5M_SOURCE_MISSING'; exit 6; }
-          echo 'OKX_5M_READONLY_SUCCESS_NO_ORDER_NO_TRADES'
