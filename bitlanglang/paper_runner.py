@@ -85,7 +85,7 @@ def run(args):
   if args.halt is not None:
    engine.halt(s,int(time.time()*1000),"MANUAL_KILL_SWITCH: "+args.halt)
    result={"status":s["status"],"reason":"USER_REQUESTED_MANUAL_HALT"}
-  elif args.resume_flat is not None:
+  elif getattr(args,"resume_flat",None) is not None:
    engine.manual_resume_flat(s,int(time.time()*1000),args.resume_flat)
    result={"status":"OPERATOR_RESUMED_FLAT_AFTER_PUBLIC_SOURCE_RESTORED"}
   elif args.init_only:
