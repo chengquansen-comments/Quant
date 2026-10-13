@@ -1,0 +1,26 @@
+[Unit]
+Description=Bitlanglang C public-only PAPER trader (no real orders)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=bitlanglang
+Group=bitlanglang
+WorkingDirectory=/opt/Quant
+Environment=PAPER_STARTING_USDT=10000
+ExecStart=/usr/bin/python3 /opt/Quant/bitlanglang/paper_runner.py --state-dir /var/lib/bitlanglang-paper --once
+ReadWritePaths=/var/lib/bitlanglang-paper
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+TimeoutStartSec=180
+StandardOutput=journal
+StandardError=journal
+# Stop or replay gap => nonzero exit; ledger is already flushed durably.
+# Never restart a fresh state automatically on error.
+
+[Install]
+WantedBy=multi-user.target
