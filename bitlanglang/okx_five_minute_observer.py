@@ -16,6 +16,7 @@ import sys
 import time
 
 import okx_shadow_v1 as okx
+import okx_p3_risk_audit_v1 as p3
 
 VERSION = "bitlanglang-okx-5m-observer-v0.1"
 FIVE_MS = okx.FIVE_MS
@@ -116,8 +117,10 @@ def make_skip_report(snapshot, now_ms):
         "binance_paper_ledger_touched": False,
     }
 
-def decode_aligned_pair(client, inst, server_ms):
-    """Read 12 finished 5m candles, match exact timestamps and missing-bar gaps."""
+def decode_aligned_pair(client, inst, server_ms, count=7):
+    """Read consecutive CLOSED 5m candles, match exact trade/mark timestamps."""
+    if type(count) is not int or not 7 <= count <= 8:
+        raise FiveMinuteError("INVALID_5M_ALIGNED_BAR_COUNT")
     trade = okx.decode_candles(
         client.get("/api/v5/market/candles", instId=inst, bar="5m", limit=12),
         FIVE_MS, server_ms=server_ms)
@@ -125,12 +128,10 @@ def decode_aligned_pair(client, inst, server_ms):
         client.get("/api/v5/market/mark-price-candles", instId=inst, bar="5m", limit=12),
         FIVE_MS, mark=True, server_ms=server_ms)
     last_open = server_ms // FIVE_MS * FIVE_MS - FIVE_MS
-    wanted = [last_open - i * FIVE_MS for i in range(6, -1, -1)]
+    wanted = [last_open - i * FIVE_MS for i in range(count-1, -1, -1)]
     if any(ts not in trade or ts not in mark for ts in wanted):
-        raise FiveMinuteError("MISSING_OR_STALE_7_ALIGNED_5M_BARS")
-    trade7 = [trade[t] for t in wanted]
-    mark7 = [mark[t] for t in wanted]
-    return trade7, mark7
+        raise FiveMinuteError("MISSING_OR_STALE_ALIGNED_5M_BARS")
+    return [trade[t] for t in wanted], [mark[t] for t in wanted]
 
 def confirmed_turn(trade7):
     """Same closed-candle order as frozen altcoin_historical_v1.find_turn.
@@ -231,14 +232,45 @@ def scan(client, snapshot, now_ms=None, previous=None):
                                "eligible_for_order": False})
             continue
         try:
-            trade7, mark7 = decode_aligned_pair(client, inst, anchor)
+            trade8, mark8 = decode_aligned_pair(client, inst, anchor, count=8)
+            trade7, mark7 = trade8[1:], mark8[1:]
             turn = confirmed_turn(trade7)
             daily_link = daily_buy_point_link(snapshot, sym, daily_day)
             combined = bool(turn and daily_link["research_candidate_types"] and fresh)
+            # Independent prior confirmation can be assessed only AFTER the
+            # separate successor 5m candle has CLOSED. That successor's open
+            # is an observed historical reference, NEVER an executable fill.
+            p3_audit = {"status":"SKIPPED_NO_P1_CANDIDATE_OR_FRESH_5M_CONFIRMATION",
+                        "eligible_for_trade":False}
+            if daily_link["research_candidate_types"] and fresh:
+                earlier_turn = confirmed_turn(trade8[:7])
+                if earlier_turn:
+                    raw_daily = client.get("/api/v5/market/candles",
+                                           instId=inst,bar="1Dutc",limit=100)
+                    swap_daily = okx.decode_candles(raw_daily,okx.DAY_MS,
+                                                    server_ms=anchor)
+                    wanted_daily = [okx.pit.dayts(
+                        dt.date.fromisoformat(daily_day)-dt.timedelta(days=k))
+                        for k in range(89,-1,-1)]
+                    if any(t not in swap_daily for t in wanted_daily):
+                        p3_audit={"status":"REJECTED",
+                                  "rejection_reason":"MISSING_90_COMPLETE_SAME_SWAP_DAILY_BARS",
+                                  "eligible_for_trade":False}
+                    else:
+                        p3_audit=p3.audit(
+                            sym,inst,trade8[:7],trade8[7],mark8[7],
+                            [swap_daily[t] for t in wanted_daily],daily_day)
+                elif turn:
+                    p3_audit={"status":"WAIT_NEXT_5M_BAR_CLOSE",
+                              "eligible_for_trade":False}
+                else:
+                    p3_audit={"status":"WAIT_ORIGINAL_5M_TURN",
+                              "eligible_for_trade":False}
             candidates.append({
                 "symbol": sym, "native_swap_id": inst,
                 "daily_buy_point": daily_link,
                 "combined_daily_5m_research_observation": combined,
+                "p3_closed_bar_risk_audit":p3_audit,
                 "status": ("TURN_CONFIRMED_RESEARCH_ONLY" if turn else "NO_CONFIRMED_TURN"),
                 "five_minute_turn_confirmed": bool(turn),
                 "turn_evidence": turn,
@@ -256,6 +288,9 @@ def scan(client, snapshot, now_ms=None, previous=None):
     technical = [x["symbol"] for x in candidates if x["five_minute_turn_confirmed"]]
     combined = [x["symbol"] for x in candidates
                 if x.get("combined_daily_5m_research_observation",False)]
+    geometries = [x["symbol"] for x in candidates
+                  if x.get("p3_closed_bar_risk_audit",{}).get("status")==
+                  "HISTORICAL_RISK_GEOMETRY_PASS_NOT_EXECUTABLE"]
     return {
         "version": VERSION,
         "status": "OKX_5M_RESEARCH_ONLY" if good else "FAIL_CLOSED_PARTIAL_5M_DATA",
@@ -274,6 +309,7 @@ def scan(client, snapshot, now_ms=None, previous=None):
         "five_minute_scan_started": True,
         "five_minute_turn_observations": technical,
         "combined_daily_5m_research_observations": combined,
+        "p3_retrospective_risk_geometry_pass_observations":geometries,
         "daily_5m_research_overlap_only_not_original_md_signal": True,
         "candidates": candidates,
         "failures": failures,
@@ -288,7 +324,8 @@ def scan(client, snapshot, now_ms=None, previous=None):
         "hard_stop_reasons": [
             "GITHUB_ACTIONS_SCHEDULE_IS_BEST_EFFORT_NOT_5M_SLA",
             "DAILY_THREE_BUY_SETUPS_NOT_IN_5M_FEED",
-            "NEXT_5M_BAR_OPEN_AND_TWO_TPS_NOT_VERIFIED",
+            "NEXT_BAR_OPEN_REFERENCE_ONLY_KNOWN_RETROSPECTIVELY",
+            "P3_SWAP_RESISTANCE_GEOMETRY_NOT_LIVE_ORDER_FILLS",
             "NO_APPROVAL_FOR_PAPER_OR_LIVE_ORDERS",
         ],
     }
@@ -305,6 +342,7 @@ def render(result):
         f"- 原文春夏研究许可：{'通过' if result.get('market_spring_summer_research_permission') else '未通过'}",
         f"- 观察池：{result.get('watchlist_size', 0)}只；当日三项均通过且春夏许可通过：{result.get('five_minute_qualified_symbol_count', 0)}只；观察到5分钟拐点：{len(result.get('five_minute_turn_observations', []))}只",
         f"- 日线P1研究买点与5分钟同时满足（非交易信号）：{len(result.get('combined_daily_5m_research_observations', []))}只",
+        f"- P3下一根已收盘K线风险几何通过（事后研究，不可执行）：{len(result.get('p3_retrospective_risk_geometry_pass_observations', []))}只",
         "",
         "| 币种 | 5分钟观测 | K线/Mark证据 |",
         "|---|---|---|",
@@ -314,11 +352,14 @@ def render(result):
         buy=row.get("daily_buy_point",{})
         if buy:
             detail += "；日线P1："+buy.get("status","未验证")
+        p3_status=row.get("p3_closed_bar_risk_audit",{}).get("status")
+        if p3_status:
+            detail += "；P3："+p3_status
         rows.append(f"| {row['symbol']} | {row['status']} | {detail} |")
     rows += [
         "",
         "**NO TRADE：5分钟止跌仅为必要确认，并非独立买点。**",
-        "三个日线买点、下一根开盘价、两档压力止盈及Mark止损尚未形成同币闭环。",
+        "P3可用下一根**已经收盘**K线历史开盘价计算风险几何；真实下一根开盘可执行价、Mark止损单、两档止盈及费率未实盘验证。",
         "GitHub Actions定时可能延迟/漏跑，过期信号绝不回补成模拟成交。",
         "本程序只读公开行情；不触碰原Binance HALTED账本，不调用真实下单接口。",
     ]
