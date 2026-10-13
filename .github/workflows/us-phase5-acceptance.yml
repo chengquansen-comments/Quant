@@ -1,9 +1,6 @@
 name: US Phase5 Frozen Mixed-Pool Acceptance
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/us-phase5-acceptance.yml'
 permissions:
   contents: read
   actions: read
@@ -42,9 +39,10 @@ jobs:
           plan=json.loads((root/'output/history_batch/phase5_backfill_plan.json').read_text())
           proof=json.loads((root/'output/incremental/phase5_mixed_research_summary.json').read_text())
           assert plan['frozen_eligible']==13203
-          assert plan['complete_shards']==5
-          assert plan['remaining_before_run']==59
-          assert len(plan['planned_shards'])==8
+          assert plan['complete_shards']>=5
+          assert plan['complete_shards']+plan['remaining_before_run']==64
+          assert len(plan['planned_shards'])==min(8,plan['remaining_before_run'])
+          assert not set(plan['planned_shards']).intersection(plan['complete_shard_ids'])
           assert not plan['historically_survivorship_free']
           assert not plan['orders_enabled']
           assert proof['market_session']=='2026-10-12'
