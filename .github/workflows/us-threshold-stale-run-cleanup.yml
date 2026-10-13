@@ -1,0 +1,29 @@
+name: US Cancel Superseded Failed Threshold Matrix
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-threshold-stale-run-cleanup.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel_old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Cancel only superseded matrix that failed source tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          SHA="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/38409233073 --jq '.head_sha')"
+          STATUS="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/38409233073 --jq '.status')"
+          test "$SHA" = "112efe8774013021de39440d1243012361127b78"
+          if [[ "$STATUS" == "completed" ]]; then
+            echo "SUPERSEDED_RUN_ALREADY_TERMINATED"
+          else
+            gh run cancel 38409233073 --repo "$GITHUB_REPOSITORY"
+            echo "SUPERSEDED_MATRIX_CANCEL_REQUESTED"
+          fi
