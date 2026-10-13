@@ -1,4 +1,4 @@
-# SQQQ 周度非对称做空｜对齐 SOXS「半导体 v12 / v1.9」规则｜v1.1
+# SQQQ 周度非对称做空｜对齐 SOXS「半导体 v12 / v1.9」规则｜v1.2
 
 > **本页是 SQQQ 策略的权威规则版本。** `sqqq_research.py` 中 v1.0 每日对称固定仓位只是历史探索对照，**不是用户指定的正式策略**。正式研究实现为 `sqqq_v12_weekly.py`，研究候选仍不开交易。
 
@@ -6,7 +6,7 @@
 
 **核心：SQQQ 价格下跌，实际空头名义敞口低于目标时补空；价格上涨不会因为敞口超标而回补。**
 
-- 冻结常态目标：**62.5% NAV**，另做 60%／50% 敏感性；62.5% 仅为**补空阈值**，绝不是敞口硬上限。
+- **可研究的周度补空目标**：62.5% NAV 只是 SOXS v1.9 历史参考值，**SQQQ 不锁死 62.5%**。本轮独立研究 25%、30%、35%、40%、45%、50%、55%、60%、62.5%、65%、70%、75%、80%、90%、95%、100%；目标是补空阈值，不是实际敞口上限。
 - 只在**已完成的 NYSE 交易周**最后交易日收盘之后检查；交易股数用该周收盘可见信息计算，**下一完整交易日开盘**执行。假日周依照交易所实际最后交易日，绝不读未完成周线。
 - 非风险状态：若 `short_shares × SQQQ_week_close / equity_at_week_close < target`，只卖空差额，补足目标；否则**不操作**。不能每天双向再平衡；SQQQ 上涨使敞口超标，**不因此减仓**。
 - 保留 v1.9 Trend-Risk，风险态不是机械补空：两周 SQQQ 涨幅≥25%，或一周≥15%且两周≥15%，则进入风险期。入场时 `本周收盘 / 最近8个完整周收盘最低价 - 1` ≤30% 判为早期，否则为后期。
@@ -19,7 +19,7 @@
 
 复用 `us_daily_pipeline/alpaca_collect.py` 的 **Alpaca SIP split-adjusted 原始数据**，SQQQ/QQQ 两标的，2016-01-04 起（SIP 不覆盖 2010—2015）。`read_verified()` 在内存中保留开盘与收盘价，延续原始审计、交易日连续性和单次采集。账户按照下个开盘价盯市/执行；**买卖的股数在前一完整周收盘已确定**，次日开盘价格不能参与信号、决策或调整申报股数。
 
-## 3. 真实 SIP 行情首轮历史研究（2016-01-04～2026-10-12）
+## 3. 原版62.5%仅历史对照（不是SQQQ最终目标）（2016-01-04～2026-10-12）
 
 下表为本地真实 SIP 研究执行得到的**拆股价格代理**结果；所有年化收益数字都**缺少 SQQQ 分配款的空头负债，不是可交易经济收益**：
 
@@ -34,7 +34,18 @@
 
 **最严重的历史区间（v1.9＋62.5%＋5%借券成本假设）：** 2021-12-28→2022-10-13，峰谷回撤 -87.83%；2025-02-18→2025-04-07，峰谷回撤 -69.09%。风险机制在此区间相对仅补空对照的回撤改善幅度很有限，**未证明独立 Alpha**。
 
-## 4. 验收与下一研究方向
+## 4. v1.2 目标×风险过滤联合研究（本轮主任务）
+
+- 代码：`sqqq_v12_optimize.py`；测试：`test_sqqq_v12_optimize.py`；正式报告：`output/sqqq/sqqq_v12_target_risk_research.md`，机器结果：同名 `.json`。
+- 目标参数：16个（25%—100%，含参考62.5%），不能直接把原 SOXS 的参考仓位视为最优。
+- 风险覆盖：6种（无过滤、QQQ完成周末价低于200日均线清零、同条件压到20% NAV、两完整周确认、±1%滞回、叠加60日动量）。覆盖只在完成的周收盘形成信号，下一开盘交易。
+- 保留 SOXS v1.9 原始风险状态与周度非对称补空；QQQ 过滤为独立实验，不得将过滤减仓与正常上涨后不动的核心规则混为一谈。
+- 按3组时间切片，仅在各折训练段选择参数并从测试段观察表现；**全部历史早已被研究，是回顾性伪样本外，不能冒充真正盲测**。
+- 训练期最大回撤约束作为模型筛选的**敏感性研究**（50%、65%、80%），不是实盘硬仓位上限、保证金规则或原策略固定阈值。
+- 若高目标组合导致净值≤0，明确判策略失效，**不得把CAGR抬高作为Alpha**；对比近似训练期波动率匹配的不使用QQQ过滤的策略，检验风险调整收益而非只是减仓。
+- 全部研究标志：`alpha_claim_allowed=false`、`champion_promoted=false`、`automatic_orders_enabled=false`；缺SQQQ现金分配款负债，仍非可实现经济收益。
+
+## 5. 验收与下一研究方向
 
 - **v1.1 对齐门禁**：10 个新增合成行情测试，覆盖非对称补空、上涨不自动买回、两周风险条件、早晚期阶段、15%跌幅恢复资格、完整下一周观察、开盘量预先冻结、假日周、破产停止、成本、无订单；旧 v1.0 的 8 个源门禁继续。
 - **真实数据研究**：审计 `output/sqqq/sqqq_v12_weekly_research.json` 中 `source`、`backtests`、`v19_trace_5pct_borrow`、`trade_ledger`、`worst_drawdown_episodes`。本轮无实盘升级，`automatic_orders_enabled=false`。
@@ -49,4 +60,6 @@ python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_research.py' -v
 python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_v12_weekly.py' -v
 # GitHub Actions 共用 Alpaca SIP 采集器，输出 output/sqqq/
 python us_daily_pipeline/sqqq_v12_weekly.py
+python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_v12_optimize.py' -v
+python us_daily_pipeline/sqqq_v12_optimize.py
 ```
