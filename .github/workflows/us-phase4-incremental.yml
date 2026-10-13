@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  issues: write
 jobs:
   update:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -45,6 +46,8 @@ jobs:
         run: python us_daily_pipeline/phase5_mixed_research_digest.py
       - name: Archive full ten-strategy evidence, missing history and Chinese research report
         run: python us_daily_pipeline/phase5_research_archive.py
+      - name: Prepare deduplicated Chinese ten-strategy signal broadcast (research only)
+        run: python us_daily_pipeline/phase7_signal_broadcast.py
       - name: Seal first-published eligible future signals only before next NYSE open
         run: python us_daily_pipeline/phase6_forward_seal.py
       - name: Persist FIRST observed forward signal snapshot BEFORE any outcome processing
@@ -98,6 +101,13 @@ jobs:
           assert archive['research_candidates']==digest['research_candidate_rows']
           assert not archive['live_orders_enabled']
           print('PHASE5_IMMUTABLE_RESEARCH_ARCHIVE_PASS', archive['archive_path'])
+          broadcast=json.loads(Path('us_daily_pipeline/output/broadcast/broadcast_audit.json').read_text())
+          assert broadcast['market_session']==audit['market_session']
+          assert broadcast['orders_enabled'] is False
+          assert broadcast['alpha_verified'] is False
+          assert broadcast['total_candidates']==audit['research_candidate_count']
+          print('RESEARCH_CANDIDATE_BROADCAST_GATE_PASS', broadcast['status'],
+                'added',broadcast['added'],'removed',broadcast['withdrawn'])
           assert digest['no_orders_or_confirmed_trade_signals']
           prospective=json.loads(Path('us_daily_pipeline/output/forward_oos/phase6_signal_gate_audit.json').read_text())
           maturity=json.loads(Path('us_daily_pipeline/output/forward_oos/phase6_maturity_audit.json').read_text())
@@ -123,6 +133,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- us_daily_pipeline/history_updates/ us_daily_pipeline/history_research_snapshots/
+          if [[ -d us_daily_pipeline/signal_broadcasts ]] && [[ -n "$(find us_daily_pipeline/signal_broadcasts -type f -print -quit)" ]]; then
+            git add -- us_daily_pipeline/signal_broadcasts/
+          fi
           for folder in us_daily_pipeline/forward_signals us_daily_pipeline/forward_outcomes; do
             if [[ -d "$folder" ]] && [[ -n "$(find "$folder" -type f -print -quit)" ]]; then
               git add -- "$folder/"
@@ -143,6 +156,11 @@ jobs:
           done
           echo "US_INCREMENTAL_ARCHIVE_PUSH_FAILED" >&2
           exit 2
+      - name: Notify repository owner of new or withdrawn research candidates
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python us_daily_pipeline/phase7_publish_github_signal.py
       - name: Publish coverage, candidate, missing and revision evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -150,6 +168,7 @@ jobs:
           name: us-mixed-daily-incremental-evidence
           path: |
             us_daily_pipeline/output/incremental/
+            us_daily_pipeline/output/broadcast/
             us_daily_pipeline/output/forward_oos/
             us_daily_pipeline/forward_signals/
           if-no-files-found: warn
