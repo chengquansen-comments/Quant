@@ -87,10 +87,21 @@ class OKXShadowTests(unittest.TestCase):
         self.assertEqual(report["top10"][0]["symbol"],"X109USDT")
         self.assertEqual(report["top10"][0]["native_usdt_swap_id"],"X109-USDT-SWAP")
         self.assertTrue(report["btc_90d_complete"])
+        season=report["market_season"]
+        self.assertIn(season["season"],("SPRING","SUMMER","AUTUMN","WINTER"))
+        self.assertEqual(season["spot_alts_with_closed_2d"],110)
+        self.assertEqual(season["spot_alts_with_closed_3d"],110)
+        self.assertFalse(season["strategy_original_season_certified"])
+        self.assertFalse(season["season_alone_is_trade_signal"])
         self.assertTrue(all(r["history_90d_complete"] for r in report["top10"]))
         self.assertTrue(all("hard1_good_daily_structure" in r["gate_research"] for r in report["top10"]))
         self.assertFalse(report["p2_native_okx_shadow_tradable"])
         self.assertFalse(report["historical_30d_watchlist_warmup_complete"])
+    def test_season_fails_closed_if_market_breadth_is_missing(self):
+        b=[{"t":DAY-(89-i)*DAY_MS,"o":100,"h":102,"l":98,
+            "c":100,"v":10} for i in range(90)]
+        with self.assertRaisesRegex(okx.OKXSourceError,"SEASON_BREADTH_INCOMPLETE"):
+            okx.classify_market_season(b,{"BTCUSDT":{}},dt.datetime.fromtimestamp(DAY/1000,UTC).date())
     def test_incomplete_daily_symbol_fails_closed_not_silently_ranked(self):
         def broken(url):
             if "/api/v5/market/candles" in url and "X031-USDT" in url:
