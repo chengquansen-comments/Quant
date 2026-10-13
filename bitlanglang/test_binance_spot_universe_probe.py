@@ -17,7 +17,7 @@ def zipped(day,close=100.0):
     t=int(dt.datetime.fromisoformat(day).replace(tzinfo=dt.timezone.utc).timestamp()*1000000)
     b=io.BytesIO()
     with zipfile.ZipFile(b,"w",compression=zipfile.ZIP_DEFLATED) as z:
-        f=io.StringIO();csv.writer(f).writerow([t,99,101,98,close,50,0,0,0,0,0,0])
+        f=io.StringIO();csv.writer(f).writerow([t,99,105,98,close,50,0,0,0,0,0,0])
         z.writestr("data.csv",f.getvalue())
     return b.getvalue()
 
