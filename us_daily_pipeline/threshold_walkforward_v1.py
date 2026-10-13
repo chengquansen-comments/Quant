@@ -222,11 +222,16 @@ def aggregate(events,registry,calendar_pairs,expected_parts=PARTITIONS):
                       _validation_guard(vl,val_base)))})
         # Choose only by training statistics. Validation vetoes after choice.
         train_candidates=[x for x in attempts if x["train_eligible"]]
-        ranked=sorted(train_candidates,key=lambda x:(
-            x["training"]["mean"]-train_base["mean"]-
-            0.002*max(0,1-x["training"]["n"]/max(1,train_base["n"])),
-            x["training"]["tail10"],x["training"]["n"]),reverse=True)
-        proposal=ranked[0]
+        if train_base["n"]==0:
+            # Every strategy still appears, with a null/no-sample baseline.
+            # Never infer alpha or optimize an empty training distribution.
+            proposal=attempts[0]
+        else:
+            ranked=sorted(train_candidates,key=lambda x:(
+                x["training"]["mean"]-train_base["mean"]-
+                0.002*max(0,1-x["training"]["n"]/max(1,train_base["n"])),
+                x["training"]["tail10"],x["training"]["n"]),reverse=True)
+            proposal=ranked[0]
         accepted=proposal["id"]!=base["id"] and proposal["validation_eligible"]
         chosen=proposal if accepted else attempts[0]
         out_test=chosen["holdout"]
