@@ -1,0 +1,129 @@
+name: US Ten Strategy Purged Threshold Research (No Orders)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-threshold-walkforward.yml']
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: us-ten-threshold-12weeks
+  cancel-in-progress: false
+jobs:
+  cohorts:
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NYSE market calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Verify source and study tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_threshold_walkforward_v1.py' -v
+      - name: Recover frozen same-session full history audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download 38380070898 --repo "$GITHUB_REPOSITORY" --name us-mixed-daily-incremental-evidence --dir recovered
+          mkdir -p us_daily_pipeline/output/incremental
+          cp recovered/output/incremental/mixed_daily_audit.json us_daily_pipeline/output/incremental/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('us_daily_pipeline/output/incremental/mixed_daily_audit.json').read_text())
+          assert x['market_session']=='2026-10-12'
+          assert x['observed_shard_count']==64 and x['orders_enabled'] is False
+          print('WF_HISTORICAL_FROZEN_AUDIT_PASS',x['cohort_sha256'])
+          PY
+      - name: Study all 60 historical mature signal sessions in this shard partition
+        run: python us_daily_pipeline/threshold_walkforward_v1.py collect ${{ matrix.part }} 16
+      - name: Upload verifiable per-partition signal-close and mature outcomes
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-threshold-events-part-${{ matrix.part }}
+          path: us_daily_pipeline/output/threshold_study/events_*.json.gz
+          if-no-files-found: error
+          retention-days: 45
+  aggregate:
+    needs: [cohorts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NYSE market calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: us-threshold-events-part-*
+          path: us_daily_pipeline/output/threshold_study/
+          merge-multiple: true
+      - name: Recover same frozen source identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 38380070898 --repo "$GITHUB_REPOSITORY" --name us-mixed-daily-incremental-evidence --dir recovered
+          mkdir -p us_daily_pipeline/output/incremental
+          cp recovered/output/incremental/mixed_daily_audit.json us_daily_pipeline/output/incremental/
+      - name: Run train-gap-validation-gap-holdout stability ranking
+        run: python us_daily_pipeline/threshold_walkforward_v1.py merge 16
+      - name: Verify nothing calls historical market cap PIT, enabled orders or active parameter updates
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('us_daily_pipeline/output/threshold_study/threshold_walkforward.json').read_text())
+          assert x['status']=='PASS_PURGED_CHRONOLOGICAL_PRICE_ADV_RESEARCH'
+          assert x['input_shards']==64 and x['signal_sessions']==60
+          assert x['training_weeks']==list(range(5))
+          assert x['purge_weeks']==[5,8]
+          assert x['validation_weeks']==[6,7]
+          assert x['holdout_weeks']==[9,10,11]
+          assert x['historical_market_cap_pit_available'] is False
+          assert x['selected_thresholds_not_activated'] is True
+          assert x['alpha_verified'] is False and x['orders_enabled'] is False
+          assert len(x['strategies'])==10
+          for s in x['strategies'].values():
+              assert s['explored_hypotheses']==9
+              assert s['recommended']['price_min'] in [5.,10.,20.]
+              assert s['recommended']['adv20_min'] in [10000000,20000000,50000000]
+              assert s['chosen_holdout']['n']>=0
+          print('US_TEN_STRATEGY_WF_GUARD_PASS')
+          PY
+      - name: Upload walk-forward JSON and Chinese report
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-ten-threshold-purged-walkforward-v1
+          path: |
+            us_daily_pipeline/output/threshold_study/threshold_walkforward.json
+            us_daily_pipeline/output/threshold_study/threshold_walkforward.md
+          if-no-files-found: error
+          retention-days: 90
+      - name: Post guarded threshold research report in daily research issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo '<!-- US_TEN_THRESHOLD_12W_PURGED_V1 -->'
+            cat us_daily_pipeline/output/threshold_study/threshold_walkforward.md
+            echo
+            echo "Source experiment: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > /tmp/ten_threshold_report.md
+          gh issue comment 5 --repo "$GITHUB_REPOSITORY" --body-file /tmp/ten_threshold_report.md
