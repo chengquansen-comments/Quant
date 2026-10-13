@@ -59,6 +59,16 @@ def archive(root=ROOT):
             recent_week.get("independent_forward_oos") is not False or
             recent_week.get("alpha_verified") is not False):
             raise ValueError("P5_ARCHIVE_GATE: invalid retrospective one-week provenance")
+    size_overlay=None
+    size_path=folder/"size_filter_audit.json"
+    if size_path.is_file():
+        size_overlay=json.loads(size_path.read_text(encoding="utf-8"))
+        if (size_overlay.get("market_session")!=session or
+            size_overlay.get("cohort_sha256")!=audit["cohort_sha256"] or
+            size_overlay.get("original_candidates")!=len(candidates) or
+            size_overlay.get("orders_enabled") is not False or
+            size_overlay.get("original_research_unchanged") is not True):
+            raise ValueError("P5_ARCHIVE_GATE: invalid size-filter evidence")
     payload={
         "schema_version":"1.0","market_session":session,
         "source":"Alpaca SIP split-adjusted OHLCV research proxy",
@@ -70,6 +80,7 @@ def archive(root=ROOT):
         "candidate_rows":candidates,"exclusion_rows":excluded,
         "human_readable_report_markdown":report,
         "recent_week_event_study":recent_week,
+        "size_liquidity_filter":size_overlay,
         "orders_enabled":False,"confirmed_trade_signals":False,
         "retrospective_constituent_PIT":False,
         "independent_forward_oos":False,
