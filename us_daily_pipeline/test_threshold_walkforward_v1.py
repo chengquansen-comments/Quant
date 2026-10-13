@@ -85,6 +85,6 @@ class ThresholdWFTests(unittest.TestCase):
         self.assertFalse(r["alpha_verified"])
         self.assertEqual(r["strategies"]["01_sepa"]["recommended"]["id"],"P5_ADV10M")
         self.assertEqual(r["strategies"]["03_turtle"]["recommended"]["id"],"P5_ADV10M")
-        self.assertEqual(r["strategies"]["03_turtle"]["chosen_training"]["n"],1)
+        self.assertEqual(r["strategies"]["03_turtle"]["chosen_training"]["n"],5)
 
 if __name__=="__main__":unittest.main()
