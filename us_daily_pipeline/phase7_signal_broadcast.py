@@ -74,15 +74,76 @@ def earlier_versions(folder,session):
         raise ValueError("BROADCAST_GATE: duplicate candidate-set edition")
     return existing
 
+TRIGGER_FIELDS = {
+    "01_sepa": ("technical_pass", "close", "pivot_prev20", "volume_ratio_prev50"),
+    "02_price_action": ("bos", "sweep", "prior_resistance", "volume_ratio_prev20"),
+    "03_turtle": ("turtle20_touch", "turtle55_touch",
+                  "turtle20_entry_level", "turtle55_entry_level"),
+    "04_ema": ("ribbon_up", "ema200_rising", "pullback_confirmed", "ema20"),
+    "05_wyckoff": ("spring_proxy", "jac_proxy", "volume_ratio_prev20"),
+    "09_macd_rsi": ("rsi14",),
+    "10_mean_reversion": ("ranging", "zscore", "prior_mean20"),
+}
+TRIGGER_LABELS = {
+    "technical_pass":"技术条件通过", "close":"收盘价",
+    "pivot_prev20":"20日枢轴参考", "volume_ratio_prev50":"50日量比",
+    "bos":"结构突破BOS", "sweep":"流动性扫盘",
+    "prior_resistance":"原阻力位", "volume_ratio_prev20":"20日量比",
+    "turtle20_touch":"20日突破触及", "turtle55_touch":"55日突破触及",
+    "turtle20_entry_level":"20日入场参考", "turtle55_entry_level":"55日入场参考",
+    "ribbon_up":"EMA多头排列", "ema200_rising":"200日EMA上行",
+    "pullback_confirmed":"回踩确认", "ema20":"20日EMA",
+    "spring_proxy":"Spring代理", "jac_proxy":"JAC代理",
+    "bearish_divergence_confirmed_pivot":"顶背离枢轴确认",
+    "bullish_divergence_confirmed_pivot":"底背离枢轴确认",
+    "bearish_double_cross":"MACD空头双交叉",
+    "bullish_double_cross":"MACD多头双交叉",
+    "near_zero":"MACD接近零轴",
+    "squeezed":"布林带收缩", "upper_breakout":"上轨突破",
+    "lower_breakout":"下轨跌破", "prior_upper_band":"前上轨",
+    "prior_lower_band":"前下轨",
+    "exited_oversold":"RSI离开超卖", "exited_overbought":"RSI离开超买",
+    "macd_bull_cross_recent":"近期MACD金叉",
+    "macd_bear_cross_recent":"近期MACD死叉",
+    "rsi14":"RSI14", "ranging":"区间震荡", "zscore":"偏离Z分数",
+    "prior_mean20":"20日历史均值",
+}
+
 def safe_evidence(event):
+    """Show only immutable, strategy-specific trigger evidence, not sorted ATR/stop fields."""
     data=event.get("evidence")
     if not isinstance(data,dict):return "详见原始归档"
+    sid=event.get("strategy_id")
+    direction=event.get("direction")
+    if sid=="06_macd_divergence":
+        stem="bullish" if direction=="LONG" else "bearish"
+        preferred=(stem+"_divergence_confirmed_pivot",stem+"_double_cross","near_zero")
+    elif sid=="07_bollinger_squeeze":
+        side="upper" if direction=="LONG" else "lower"
+        preferred=("squeezed",side+"_breakout","volume_ratio_prev20",
+                   "prior_"+side+"_band")
+    elif sid=="09_macd_rsi":
+        if direction=="LONG":
+            preferred=("exited_oversold","macd_bull_cross_recent","rsi14")
+        else:
+            preferred=("exited_overbought","macd_bear_cross_recent","rsi14")
+    else:
+        preferred=TRIGGER_FIELDS.get(sid,tuple(sorted(data)))
     pairs=[]
-    for key,val in sorted(data.items()):
-        if isinstance(val,(int,float,str,bool)) and len(str(val))<22:
-            pairs.append(str(key).replace("|","/")+":"+str(val).replace("|","/"))
-        if len(pairs)>=3:break
-    return "；".join(pairs)[:115] or "技术条件详见原始证据"
+    for key in preferred:
+        if key not in data:continue
+        val=data[key]
+        if isinstance(val,bool):
+            formatted="是" if val else "否"
+        elif isinstance(val,(int,float)):
+            formatted=format(val,".6g")
+        elif isinstance(val,str) and len(val)<22:
+            formatted=val.replace("|","/")
+        else:continue
+        label=TRIGGER_LABELS.get(key,key).replace("|","/")
+        pairs.append(label+":"+formatted)
+        if len(pairs)>=4:break
+    return "；".join(pairs)[:180] or "技术条件详见原始证据"
 
 def candidate_table(rows,names):
     if not rows:return "_无_"
