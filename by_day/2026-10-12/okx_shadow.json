@@ -2,16 +2,16 @@
   "binance_paper_ledger_touched": false,
   "btc_swap_5m_and_mark": {
     "aligned_bars": 11,
-    "btc_mark_last_close": 83288.9,
-    "btc_trade_last_close": 83290.0,
-    "latest_closed_bar_ms": 1791864300000
+    "btc_mark_last_close": 83438.7,
+    "btc_trade_last_close": 83440.5,
+    "latest_closed_bar_ms": 1791865800000
   },
   "btc_swap_realized_funding": {
     "last_settlement_ms": 1791849600000,
     "settled_records": 10
   },
   "cross_exchange_data_mixed": false,
-  "daily_scan_anchor_ms": 1791864721247,
+  "daily_scan_anchor_ms": 1791866119131,
   "eligible_to_auto_trade": false,
   "jurisdictional_eligibility_unverified": true,
   "native_data": {
@@ -19,6 +19,34 @@
     "date_utc": "2026-10-12",
     "historical_30d_watchlist_warmup_complete": false,
     "market": "OKX_NATIVE_ONLY",
+    "market_season": {
+      "alt_1d_down_fraction": 0.8998,
+      "alt_1d_gain_ge_3pct_fraction": 0.0196,
+      "alt_1d_up_fraction": 0.0905,
+      "alt_two_consecutive_up_days_fraction": 0.0465,
+      "btc_close": 81853.1,
+      "btc_drawdown_from_20d_high_pct": -6.221,
+      "btc_original_wave_proxy_active": false,
+      "btc_return_30d_pct": 5.916,
+      "btc_return_7d_pct": -4.555,
+      "btc_sma20": 84045.065,
+      "btc_wave_last_breakout_day_utc": "2026-09-21",
+      "explicit_research_thresholds": {
+        "btc_breakout": "frozen_historical_pit_universe_v1.btc_wave",
+        "summer_breadth_up_min": 0.55,
+        "summer_two_day_follow_min": 0.3,
+        "winter_breadth_down_min": 0.55,
+        "winter_btc_below_sma20": true
+      },
+      "rule_provenance": "research_explicit_four_season_proxy_not_original_md_thresholds",
+      "season": "WINTER",
+      "season_alone_is_trade_signal": false,
+      "season_zh": "冬",
+      "spot_alts_with_closed_2d": 409,
+      "spot_alts_with_closed_3d": 409,
+      "status": "RESEARCH_PROXY_OBSERVED",
+      "strategy_original_season_certified": false
+    },
     "p2_native_okx_shadow_tradable": false,
     "past_delisted_spot_universe_coverage_complete": false,
     "rankable_closed_two_day_alts": 409,
@@ -292,11 +320,11 @@
     ],
     "utc_asof": "2026-10-13T00:00:00+00:00"
   },
-  "observed_at_utc": "2026-10-13T04:13:02.271000+00:00",
+  "observed_at_utc": "2026-10-13T04:36:21.123000+00:00",
   "okx_perpetual_actual_position": null,
   "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "realtime_scan_anchor_ms": 1791864782271,
+  "realtime_scan_anchor_ms": 1791866181123,
   "shadow_trade_count": 0,
   "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
   "status": "OKX_SHADOW_RESEARCH_ONLY",
