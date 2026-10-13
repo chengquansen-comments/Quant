@@ -110,7 +110,8 @@ def trade_funding_windows(trades):
  for t in trades:
   start=dt.datetime.fromisoformat(t["entry_utc"])
   end=dt.datetime.fromisoformat(t["exit_utc"])
-  if not start<end:raise RuntimeError("P7_INVALID_HOLDING_ORDER")
+  if start>end:raise RuntimeError("P7_INVALID_HOLDING_ORDER")
+  if start==end:continue # Same-5m-bar stop: no funding interval; still a real frozen trade.
   for y,m in months_between(int(start.timestamp()*1000),int(end.timestamp()*1000)):
    months.add((t["symbol"],y,m))
  return sorted(months)
@@ -134,6 +135,7 @@ def fetch_rates(trades,loader=load_funding_month,max_workers=10):
 def settlements_in_trade(trade,records):
  entry=int(dt.datetime.fromisoformat(trade["entry_utc"]).timestamp()*1000)
  exit_time=int(dt.datetime.fromisoformat(trade["exit_utc"]).timestamp()*1000)
+ if exit_time==entry:return [] # Frozen P2 includes one real immediate 5m stop.
  found={}
  for y,m in months_between(entry,exit_time):
   key=(trade["symbol"],y,m)
@@ -194,7 +196,7 @@ def market_access_tape_and_buffer(trade,intraday=old.intra,mmrs=MMRS):
  entry=int(dt.datetime.fromisoformat(trade["entry_utc"]).timestamp()*1000)
  exit_=int(dt.datetime.fromisoformat(trade["exit_utc"]).timestamp()*1000)
  margin=trade["sleeve_target"];n=trade["notional"];px=trade["entry_price"]
- if entry>=exit_:raise RuntimeError("P7_INVALID_TRADE_DURATION")
+ if entry>exit_:raise RuntimeError("P7_INVALID_TRADE_DURATION")
  exit_price_legs=sorted(trade["legs"],key=lambda x:x["ts"])
  fees=n*silo.SIDE_COST
  out={"five_min_bars_with_open_position":0,"zero_volume_bars":0,
@@ -226,7 +228,7 @@ def market_access_tape_and_buffer(trade,intraday=old.intra,mmrs=MMRS):
    mk=marks[k]
    low=mk["l"]
    if not 0<low<=mk["h"]:raise RuntimeError("P7_MARK_PRICE_INVALID")
-   low_stop=min(low_stop if low_stop is not None else 1.,low/trade["initial_stop"]-1)
+   low_stop=min(low_stop if low_stop is not None else float("inf"),low/trade["initial_stop"]-1)
    realized=0
    for leg in exit_price_legs:
     if leg["ts"]<k:
