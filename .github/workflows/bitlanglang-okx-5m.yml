@@ -55,6 +55,42 @@ jobs:
             cat "$RUNNER_TEMP/preflight/five_minute.md"
           fi
 
+      - name: Publish paused 5m status only when gate state changes
+        if: steps.gate.outputs.enabled == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/preflight/five_minute.json"
+          test -s "$RUNNER_TEMP/preflight/five_minute.md"
+          BRANCH=bitlanglang-okx-5m-observer
+          git config user.name bitlanglang-okx-five-minute-bot
+          git config user.email bitlanglang-okx-five-minute-bot@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          python3 - <<'PY'
+          import json,os,pathlib,shutil
+          source=pathlib.Path(os.environ["RUNNER_TEMP"])/"preflight"
+          incoming=json.loads((source/"five_minute.json").read_text(encoding="utf8"))
+          path=pathlib.Path("latest.json")
+          prior=json.loads(path.read_text(encoding="utf8")) if path.is_file() else {}
+          same=all(prior.get(k)==incoming.get(k) for k in (
+              "status","skip_reason","daily_watchlist_as_of_utc",
+              "market_spring_summer_research_permission"))
+          if not same:
+              shutil.copyfile(source/"five_minute.json","latest.json")
+              shutil.copyfile(source/"five_minute.md","latest.md")
+          PY
+          git add latest.json latest.md
+          if ! git diff --cached --quiet; then
+            git commit -m "OKX 5m paused: season or 3 daily gates failed [NO 5M REQUESTS]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+
   readonly_five_minute:
     needs: daily_preflight
     if: ${{ needs.daily_preflight.outputs.enable_5m == 'true' }}
