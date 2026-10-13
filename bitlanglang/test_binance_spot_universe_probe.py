@@ -32,6 +32,16 @@ def objects_for(symbols):
     return data
 
 class SpotArchiveUniverseTests(unittest.TestCase):
+    def test_single_letter_base_symbol_is_valid_and_not_silently_dropped(self):
+        info=universe()
+        info["symbols"].append({"symbol":"TUSDT","status":"TRADING","quoteAsset":"USDT",
+                                "isSpotTradingAllowed":True})
+        selected=u.current_spot_universe(info)
+        self.assertIn("TUSDT",selected)
+        self.assertEqual(len(selected),93)
+        self.assertEqual(a.path_for("spot","spot","klines","1d","TUSDT",DAY)[1],
+                         "TUSDT-1d-"+DAY+".zip")
+
     def test_current_universe_filters_and_never_claims_pit(self):
         names=u.current_spot_universe(universe())
         self.assertEqual(len(names),92)
