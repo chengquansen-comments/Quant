@@ -2,16 +2,16 @@
   "binance_paper_ledger_touched": false,
   "btc_swap_5m_and_mark": {
     "aligned_bars": 11,
-    "btc_mark_last_close": 83296.6,
-    "btc_trade_last_close": 83298.9,
-    "latest_closed_bar_ms": 1791899400000
+    "btc_mark_last_close": 83654.1,
+    "btc_trade_last_close": 83651.4,
+    "latest_closed_bar_ms": 1791900600000
   },
   "btc_swap_realized_funding": {
     "last_settlement_ms": 1791878400000,
     "settled_records": 10
   },
   "cross_exchange_data_mixed": false,
-  "daily_scan_anchor_ms": 1791899883508,
+  "daily_scan_anchor_ms": 1791901111386,
   "eligible_to_auto_trade": false,
   "jurisdictional_eligibility_unverified": true,
   "native_data": {
@@ -1977,11 +1977,11 @@
     ],
     "utc_asof": "2026-10-13T00:00:00+00:00"
   },
-  "observed_at_utc": "2026-10-13T13:59:04.015000+00:00",
+  "observed_at_utc": "2026-10-13T14:19:32.415000+00:00",
   "okx_perpetual_actual_position": null,
   "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "realtime_scan_anchor_ms": 1791899944015,
+  "realtime_scan_anchor_ms": 1791901172415,
   "shadow_trade_count": 0,
   "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
   "status": "OKX_SHADOW_RESEARCH_ONLY",
