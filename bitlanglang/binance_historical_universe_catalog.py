@@ -48,8 +48,9 @@ def list_symbol_prefixes(fetch=fetch_xml):
         seen_tokens.add(token)
     else:raise ValueError("S3_LIST_EXCEEDED_MAX_PAGES")
     all_names=sorted(symbols)
-    ascii_names=[s for s in all_names if re.fullmatch(r"[A-Z0-9]{1,24}USDT",s)]
-    unusual=[s[:64] for s in all_names if s.endswith("USDT") and s not in ascii_names]
+    archived_usdt=[s for s in all_names if s.endswith("USDT")]
+    ascii_names=[s for s in archived_usdt if re.fullmatch(r"[A-Z0-9]{1,24}USDT",s)]
+    unusual=[s[:64] for s in archived_usdt if s not in ascii_names]
     if len(ascii_names)<80 or "BTCUSDT" not in ascii_names:
         raise ValueError("S3_SPOT_USDT_CATALOG_TOO_SMALL")
     signature=hashlib.sha256(("\n".join(all_names)+"\n").encode("utf-8")).hexdigest()
@@ -60,6 +61,8 @@ def list_symbol_prefixes(fetch=fetch_xml):
             "s3_listing_pages":pages,"all_archived_symbol_prefixes_count":len(all_names),
             "archived_usdt_ascii_count":len(ascii_names),
             "archived_usdt_ascii_symbols":ascii_names,
+            "archived_usdt_total_count":len(archived_usdt),
+            "archived_usdt_symbols":archived_usdt,
             "unusual_usdt_symbols":unusual,
             "ever_archived_symbol_roster_sha256":signature,
             "contains_delisted_archive_prefixes_potentially":True,
@@ -72,7 +75,7 @@ def markdown(report):
            "- 目录来源："+report["source"],
            "- S3 列举分页："+str(report["s3_listing_pages"]),
            "- 曾经归档交易对："+str(report["all_archived_symbol_prefixes_count"]),
-           "- 曾经归档 USDT 交易对："+str(report["archived_usdt_ascii_count"]),
+           "- 曾经归档 USDT 交易对（含非ASCII）："+str(report["archived_usdt_total_count"]),
            "- 归档目录 SHA-256："+report["ever_archived_symbol_roster_sha256"],"",
            "**历史档案币种全集不等于某日真实在交易的币种全集。尚不能声称正式P2每日涨幅榜完整。**","",
            "非标准 USDT 交易对："+str(report["unusual_usdt_symbols"][:12]),""]
