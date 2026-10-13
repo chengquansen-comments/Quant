@@ -5,7 +5,7 @@
   "batch_size": 20,
   "status": "SOURCE_OR_CONFIG_FAILURE",
   "error_category": "ARCHIVE_READ_OR_PARSE_FAILURE",
-  "error": "ValueError: INVALID_EXCHANGE_INFO_SYMBOL_NAME_'TUSDT'",
+  "error": "ValueError: INVALID_EXCHANGE_INFO_SYMBOL_NAME_'币安人生USDT'",
   "historical_point_in_time_universe_certified": false,
   "original_P2_full_market_rank_certified": false,
   "eligible_for_live_paper_entries": false
