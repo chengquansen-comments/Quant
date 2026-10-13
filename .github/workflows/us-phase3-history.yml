@@ -28,6 +28,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -135,3 +136,28 @@ jobs:
           path: us_daily_pipeline/output/history_batch/
           if-no-files-found: warn
           retention-days: 90
+      - name: Dispatch phase4 explicitly after token-dispatched history backfill
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+          repo=os.environ['GITHUB_REPOSITORY']
+          token=os.environ['GITHUB_TOKEN']
+          url='https://api.github.com/repos/'+repo+'/actions/workflows/us-phase4-incremental.yml/dispatches'
+          body=json.dumps({'ref':'main','inputs':{'verify_same_session':'false'}}).encode()
+          request=urllib.request.Request(url, data=body, method='POST',
+              headers={'Authorization':'Bearer '+token,
+                       'Accept':'application/vnd.github+json',
+                       'X-GitHub-Api-Version':'2022-11-28',
+                       'User-Agent':'Quant-Phase3-to-Phase4-Dispatch',
+                       'Content-Type':'application/json'})
+          with urllib.request.urlopen(request,timeout=30) as response:
+              if response.status!=204:
+                  raise RuntimeError('P3_P4_HANDOFF_GATE: GitHub dispatch not accepted')
+          print('US_P3_P4_EXPLICIT_HANDOFF_ACCEPTED')
+          PY
