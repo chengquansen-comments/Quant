@@ -99,6 +99,11 @@ def audit(symbol,inst,trade_confirm7,trade_next,mark_next,daily,day):
         validate_closed_swap_daily(daily,day)
     except (ValueError,KeyError,TypeError) as exc:
         return reject("SWAP_DAILY_HISTORY_INVALID",detail=str(exc)[:150])
+    daily_end_ms=int(dt.datetime.combine(dt.date.fromisoformat(str(day))+
+                           dt.timedelta(days=1),dt.time(),
+                           dt.timezone.utc).timestamp()*1000)
+    if not daily_end_ms <= trade_next["t"] < daily_end_ms+DAY_MS:
+        return reject("SWAP_DAILY_NOT_PRE_ENTRY_FULL_DAY_OR_NEXT_5M_WRONG_DAY")
     low=trade_confirm7[2]["l"]
     if not all(_finite_positive(x["l"]) for x in trade_confirm7):
         return reject("INVALID_CONFIRMATION_LOWS")
@@ -115,6 +120,9 @@ def audit(symbol,inst,trade_confirm7,trade_next,mark_next,daily,day):
         return reject("NEXT_BAR_MARK_TRADE_REFERENCE_DIFF_OVER_0_75PCT",
                       next_closed_bar_open=entry,next_closed_bar_mark_open=mark,
                       mark_trade_diff_pct=round(diff*100,6))
+    if mark_next["l"]<=stop:
+        return reject("NEXT_CLOSED_BAR_MARK_ALREADY_HIT_REFERENCE_STOP",
+                      mark_bar_low=mark_next["l"],mark_stop_reference=stop)
     distance=(entry-stop)/entry
     if not 0.002<=distance<=.10:
         return reject("STOP_DISTANCE_OUTSIDE_FROZEN_RESEARCH_RANGE",
