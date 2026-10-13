@@ -30,6 +30,10 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile and unit test independent audit
+        id: offline_tests
+        # Connectivity evidence must still be collected if an offline unit test fails.
+        # Final gate below remains red on either type of failure.
+        continue-on-error: true
         run: |
           python -m py_compile bitlanglang/binance_archive_audit.py bitlanglang/test_binance_archive_audit.py
           cd bitlanglang
@@ -80,7 +84,7 @@ jobs:
             git commit -m "Official Binance archive quality inspection only [NO TRADES]"
             git push origin "HEAD:refs/heads/$BRANCH"
           fi
-      - name: Mark incomplete archives as failed, never authorize trades
+      - name: Mark incomplete archives or offline tests as failed, never authorize trades
         if: always()
         shell: bash
         run: |
@@ -90,5 +94,9 @@ jobs:
           if [ "$RC" != 0 ]; then
             echo "ARCHIVE_HISTORY_INCOMPLETE_OR_BLOCKED; NO PAPER SIGNAL"
             exit "$RC"
+          fi
+          if [ "${{ steps.offline_tests.outcome }}" != success ]; then
+            echo "ARCHIVE_OFFLINE_TESTS_FAILED: downloaded audit evidence is observational only"
+            exit 45
           fi
           echo "BINANCE_ARCHIVE_HISTORY_CHECKSUM_AND_CADENCE_VERIFIED_NOT_REALTIME"
