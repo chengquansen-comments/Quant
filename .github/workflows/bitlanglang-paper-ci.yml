@@ -6,6 +6,8 @@ on:
       - 'bitlanglang/test_paper_c.py'
       - 'bitlanglang/test_paper_report_runtime.py'
       - 'bitlanglang/test_paper_preflight.py'
+      - 'bitlanglang/alpaca_crypto_backup.py'
+      - 'bitlanglang/test_alpaca_crypto_backup.py'
       - '.github/workflows/bitlanglang-paper-ci.yml'
   workflow_dispatch:
 permissions:
@@ -20,11 +22,11 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile ALL C components (including runtime without API keys)
-        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py bitlanglang/paper_layered_report.py bitlanglang/paper_report_runtime.py bitlanglang/paper_preflight.py
+        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py bitlanglang/paper_layered_report.py bitlanglang/paper_report_runtime.py bitlanglang/paper_preflight.py bitlanglang/alpaca_crypto_backup.py
       - name: Same frozen P2 daily selection and 5m logic, P8 wallet, crash/funding idempotence and NO retro fills
         run: |
           cd bitlanglang
-          python -m unittest -v test_paper_preflight test_paper_report_runtime test_paper_c test_historical_pit_silo_v2 test_historical_pit_universe test_historical_pit_trade test_p8_funding_integrated
+          python -m unittest -v test_alpaca_crypto_backup test_paper_preflight test_paper_report_runtime test_paper_c test_historical_pit_silo_v2 test_historical_pit_universe test_historical_pit_trade test_p8_funding_integrated
       - name: Init new state offline, never query or order real exchange
         run: |
           python bitlanglang/paper_runner.py --state-dir paper-check --initial-capital 10000 --init-only
