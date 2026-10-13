@@ -1,0 +1,86 @@
+name: Bitlanglang Alternate Venue Public API Probe (NO TRADES)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 4 * * *'
+  push:
+    paths:
+      - 'bitlanglang/public_venue_probe.py'
+      - 'bitlanglang/test_public_venue_probe.py'
+      - '.github/workflows/bitlanglang-venue-probe.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-alternative-public-venue-audit
+  cancel-in-progress: false
+jobs:
+  compare_public_market_data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit test anonymous public APIs with fixed mock responses
+        id: tests
+        continue-on-error: true
+        run: |
+          python -m py_compile bitlanglang/public_venue_probe.py bitlanglang/test_public_venue_probe.py
+          cd bitlanglang
+          python -m unittest -v test_public_venue_probe
+      - name: Verify actual OKX Kraken Coinbase public endpoint availability
+        shell: bash
+        run: |
+          set +e
+          python bitlanglang/public_venue_probe.py --out-dir "$RUNNER_TEMP/venue_probe"
+          echo "$?" > "$RUNNER_TEMP/venue_probe_rc.txt"
+          exit 0
+      - name: Save independent evidence artifact on ANY HTTP result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-public-venues-${{ github.run_id }}
+          path: ${{ runner.temp }}/venue_probe/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Write isolated observer branch, never Binance paper state
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/venue_probe/venue_audit.json"
+          BRANCH=bitlanglang-public-venues-observer
+          git config user.name bitlanglang-venue-observer
+          git config user.email bitlanglang-venue-observer@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          mkdir -p latest
+          cp "$RUNNER_TEMP/venue_probe/venue_audit.json" latest/venue_audit.json
+          cp "$RUNNER_TEMP/venue_probe/venue_audit.md" latest/venue_audit.md
+          git add latest/venue_audit.json latest/venue_audit.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Official venue public API checks [NO ORDERS]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+      - name: Final strict research-only OKX public stack gate
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/venue_probe_rc.txt"
+          RC=$(cat "$RUNNER_TEMP/venue_probe_rc.txt")
+          if [ "$RC" != 0 ]; then
+            echo 'OKX_MARK_FUNDING_SPOT_OR_SWAP_DATA_UNAVAILABLE_NO_AUTO_FALLBACK'
+            exit "$RC"
+          fi
+          if [ "${{ steps.tests.outcome }}" != success ]; then
+            echo 'OFFLINE_CONTRACT_TESTS_FAILED'
+            exit 45
+          fi
+          echo 'OKX_FULL_PUBLIC_STACK_REACHABLE_NOT_P2_PARITY_NOT_LEGAL_ELIGIBILITY_NO_TRADES'
