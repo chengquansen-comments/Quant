@@ -6,9 +6,6 @@ on:
         description: 'Recheck existing complete session against Alpaca split-adjusted overlap'
         required: false
         default: 'false'
-  push:
-    paths:
-      - '.github/workflows/us-phase4-incremental.yml'
   workflow_run:
     workflows: ['US Phase3 Mixed-Asset History Backfill']
     types: [completed]
