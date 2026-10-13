@@ -105,6 +105,28 @@ class SQQQTargetRiskTests(unittest.TestCase):
         self.assertEqual([x['chosen_by_train_only'] for x in before],
                          [x['chosen_by_train_only'] for x in after])
 
+
+    def test_training_drawdown_budget_is_research_filter_not_position_ceiling(self):
+        base={'terminal_wealth':2,'calmar':1.,'cagr':.5,'cdar95':-.3,
+              'mdd':-.4,'realized_vol_annual':.4}
+        candidates=[]
+        for mode,target,mdd in [('NONE',.5,-.4),('NONE',.625,-.72),
+                                ('QQQ_MA200_FLAT',.5,-.35)]:
+            rows={}
+            for fold in m.FOLDS:
+                tr=dict(base,mdd=mdd)
+                rows[fold[0]]={'train':tr,'test':dict(base)}
+            candidates.append({'candidate_id':mode+'__'+str(target),
+                  'risk_policy':mode,'target':target,'folds':rows})
+        with self.assertRaisesRegex(ValueError,'INVALID_TRAIN_DRAWDOWN_BUDGET'):
+            m.train_only_fold_selection(candidates,0)
+        selected=m.train_only_fold_selection(candidates,.5)
+        self.assertEqual(len(selected),3)
+        self.assertTrue(all(x['chosen_by_train_only'] != 'NONE__0.625'
+                            for x in selected if x['status']=='RETROSPECTIVE_PSEUDO_OOS'))
+        self.assertTrue(all(x['train_drawdown_budget']==.5
+                            for x in selected if x['status']=='RETROSPECTIVE_PSEUDO_OOS'))
+
     def test_earnings_not_claimed_from_history(self):
         self.assertEqual(len(m.FOLDS),3)
         self.assertEqual(len(m.CRISES),3)
