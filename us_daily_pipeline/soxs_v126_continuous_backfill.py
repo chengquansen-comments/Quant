@@ -28,7 +28,7 @@ def continuous_weekly(year):
     sessions=m.nyse_sessions(lo,hi)
     weeks={}
     for s in sessions:weeks[m.full_week_end(s)]=s
-    return [v.isoformat() for _,v in sorted(weeks.items())]
+    return [v.isoformat() for week_end,v in sorted(weeks.items()) if week_end<=END]
 
 def phase_at(date_str):
     d=m.date(date_str)
