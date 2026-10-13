@@ -18,6 +18,11 @@ class ContinuousTests(unittest.TestCase):
         xs=m.continuous_weekly(2026)
         self.assertEqual(xs[-1],"2026-07-02")
         self.assertNotIn("2026-07-07",xs)
+    def test_no_year_boundary_duplicate_week(self):
+        self.assertNotIn("2018-12-31",m.continuous_weekly(2018))
+        self.assertIn("2019-01-04",m.continuous_weekly(2019))
+        self.assertIn("2020-12-31",m.continuous_weekly(2020))
+        self.assertNotIn("2021-01-01",m.continuous_weekly(2021))
     def test_invalid_year(self):
         with self.assertRaises(ValueError):m.continuous_weekly(2015)
         with self.assertRaises(ValueError):m.continuous_weekly(2027)
