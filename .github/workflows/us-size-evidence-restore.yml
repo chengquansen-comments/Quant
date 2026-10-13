@@ -1,0 +1,100 @@
+name: US Restore First Valid Market-Cap Snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-size-evidence-restore.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve earliest valid pre-open Nasdaq evidence from attested run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download 38380070898 --repo "$GITHUB_REPOSITORY" --name us-mixed-daily-incremental-evidence --dir /tmp/recover_us_evidence
+          test -f /tmp/recover_us_evidence/size_filter_evidence/2026-10-12.json
+          python - <<'PY'
+          import datetime as dt
+          import json
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          root=Path('us_daily_pipeline')
+          current=root/'size_filter_evidence/2026-10-12.json'
+          backup=Path('/tmp/recover_us_evidence/size_filter_evidence/2026-10-12.json')
+          packet=json.loads(backup.read_text())
+          assert packet['source_sha256']=='e26ec3c02c072073724ad08a90a3446ec6be942eda32181c3451e9c811bdd1a6'
+          assert packet['market_session']=='2026-10-12'
+          assert packet['publication_time_snapshot_not_signal_close_pit'] is True
+          assert packet['historical_pit_usable'] is False
+          observed=dt.datetime.fromisoformat(packet['retrieved_at_utc'].replace('Z','+00:00'))
+          local=observed.astimezone(ZoneInfo('America/New_York'))
+          assert local.date()==dt.date(2026,10,13) and local.time()<dt.time(9,30)
+          assert packet['stats']['cap_with_verified_security_type']>=4000
+          assert packet['matched_to_frozen_cohort']>=6000
+          before=json.loads(current.read_text())
+          assert before['market_session']==packet['market_session']
+          assert before['cohort_sha256']==packet['cohort_sha256']
+          current.write_bytes(backup.read_bytes())
+          print('FIRST_VALID_CAP_SNAPSHOT_RESTORED',packet['retrieved_at_utc'])
+          PY
+      - name: Recompute genuine B/C cohorts against restored as-of evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'exchange_calendars>=4,<5'
+          mkdir -p us_daily_pipeline/output/incremental
+          cp /tmp/recover_us_evidence/output/incremental/mixed_daily_audit.json us_daily_pipeline/output/incremental/
+          cp /tmp/recover_us_evidence/output/incremental/mixed_daily_candidates.json us_daily_pipeline/output/incremental/
+          python us_daily_pipeline/size_liquidity_filter.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder=Path('us_daily_pipeline/output/incremental')
+          audit=json.loads((folder/'size_filter_audit.json').read_text())
+          assert audit['evidence_file_present'] is True
+          assert audit['b_qualified_candidate_count']==296
+          assert audit['c_qualified_candidate_count']==260
+          assert audit['historical_ab_c_results']=='BLOCKED_PIT_CAP_HISTORY_NOT_VERIFIED'
+          print('FIRST_VALID_CAP_FILTER_PASS',audit['b_qualified_candidate_count'],audit['c_qualified_candidate_count'])
+          PY
+      - name: Commit original valid prior-close snapshot to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- us_daily_pipeline/size_filter_evidence/2026-10-12.json
+          if git diff --cached --quiet; then
+            echo "US_ORIGINAL_PIT_SNAPSHOT_ALREADY_VALID"
+            exit 0
+          fi
+          git commit -m "Restore first valid premarket EOD cap evidence (reject next-open contamination) [skip ci]"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "US_SIZE_FIRST_VALID_SNAPSHOT_PERSISTED"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          exit 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: us-size-evidence-first-valid-restored
+          path: |
+            us_daily_pipeline/output/incremental/size_filter_audit.json
+            us_daily_pipeline/output/incremental/size_filter_report.md
+          if-no-files-found: error
