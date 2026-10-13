@@ -109,13 +109,50 @@ def verified_okx_marks(symbols):
         print("OPTIONAL_OKX_MARK_UNAVAILABLE",type(e).__name__,str(e)[:120])
         return {}
 
+def original_raw_top10_daily(source,original_top10,coins):
+    """Preserve daily evidence for ALL actual ranks 1-10, even brand-new
+    tokens with under 90 complete daily bars. No rank-11 substitution.
+    Existing scanner still keeps its original eligible analysis set.
+    """
+    now=int(time.time()*1000)
+    history={}
+    errors={}
+    for sym in original_top10:
+        if sym in coins and coins[sym].get("1d"):
+            history[sym]=coins[sym]["1d"]
+            continue
+        try:
+            if source=="binance":
+                rows=req(BASES[0][1],"/api/v3/klines",symbol=sym,interval="1d",limit=100)
+                out=[{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],
+                      "close":x[4],"volume":x[5],"close_ts":int(x[6])}
+                     for x in rows if int(x[6])<now]
+            elif source=="okx":
+                ans=req(BASES[1][1],"/api/v5/market/history-candles",
+                        instId=sym,bar="1Dutc",limit=100)
+                if ans.get("code")!="0":raise RuntimeError(str(ans)[:120])
+                out=[{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],
+                      "close":x[4],"volume":x[5],"close_ts":int(x[0])+86400000-1}
+                     for x in ans["data"] if x[8]=="1"]
+                out.sort(key=lambda x:x["ts"])
+            else:
+                raise RuntimeError("UNSUPPORTED_EXCHANGE_FOR_ORIGINAL_TEN")
+            history[sym]=out
+        except Exception as exc:
+            history[sym]=[]
+            errors[sym]=f"{type(exc).__name__}: {str(exc)[:140]}"
+    if set(history)!=set(original_top10):
+        raise RuntimeError("RAW_TOP10_DAILY_EVIDENCE_COVERAGE_BROKEN")
+    return history,errors
+
 def main():
     errors=[]
     for fn in (run_binance,run_okx):
         try:
             source,top,coins,selection=fn()
             if any(len(v["1d"])<90 or len(v["5m"])<50 for v in coins.values()):raise ValueError("Insufficient closed candle coverage")
-            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins,"selection":selection,"futures_marks":verified_marks([x["symbol"] for x in top]) if source=="binance" else verified_okx_marks([x["instId"] for x in top])}
+            original_daily,original_errors=original_raw_top10_daily(source,selection["original_top10"],coins)
+            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins,"selection":selection,"original_top10_daily":original_daily,"original_top10_daily_errors":original_errors,"futures_marks":verified_marks([x["symbol"] for x in top]) if source=="binance" else verified_okx_marks([x["instId"] for x in top])}
             break
         except Exception as e:errors.append(f"{fn.__name__}: {type(e).__name__}: {e}")
     else:result={"status":"SOURCE_UNAVAILABLE","errors":errors,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"coins":{}}
