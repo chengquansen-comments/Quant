@@ -1,0 +1,8 @@
+{
+  "binance_paper_ledger_touched": false,
+  "eligible_to_auto_trade": false,
+  "error": "OKXSourceError: OKX_CANDLE_FROM_FUTURE",
+  "permitted_real_order": false,
+  "status": "FAIL_CLOSED",
+  "version": "bitlanglang-okx-shadow-v0.1"
+}
