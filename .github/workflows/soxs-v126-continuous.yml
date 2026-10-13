@@ -1,11 +1,5 @@
 name: SOXS v12.6 Continuous Official PIT Noncrisis Research
 on:
-  push:
-    branches: [research/soxs-v124-alfred-asof-20261013]
-    paths:
-      - 'us_daily_pipeline/soxs_v126_continuous_backfill.py'
-      - 'us_daily_pipeline/test_soxs_v126_continuous_backfill.py'
-      - '.github/workflows/soxs-v126-continuous.yml'
   workflow_dispatch:
 permissions:
   contents: read
