@@ -21,6 +21,9 @@ DAY_MS=86400000
 FIVE_MS=300000
 MAX_WORKERS=6
 MAX_SYMBOLS=1000
+# 31 closed UTC ranking days (day-30..day), each requiring 90 past bars.
+# The newest, still-open daily candle may occupy one OKX API slot.
+ACTIVE_WATCHLIST_HISTORY_LIMIT=121
 UTC=dt.timezone.utc
 VERSION="bitlanglang-okx-shadow-v0.1"
 
@@ -255,6 +258,45 @@ def classify_market_season(btc90,spot_daily,day):
         "season_alone_is_trade_signal":False,
     }
 
+
+def replay_active_spot_watchlist(dates,day):
+    """Chronological P2 research replay on CURRENTLY live OKX spot pairs only.
+
+    Pairs delisted before today's snapshot are missing: NOT full PIT history.
+    The earliest accepted watchlist admission has an age of exactly 30 days.
+    No simulated trades, orders or production admission.
+    """
+    start=day-dt.timedelta(days=pit.WATCHLIST_TTL_DAYS)
+    if pit.last_k(dates.get("BTCUSDT",{}),start,90) is None:
+        return {"status":"INSUFFICIENT_HISTORY","reason":"BTC_120_CLOSED_UTC_DAYS_REQUIRED",
+                "complete":False,"replayed_utc_days":0,"daily_replay":[],
+                "latest_watchlist":[],"historical_full_universe_pit_certified":False,
+                "current_live_spot_survivorship_bias":True,
+                "eligible_to_auto_trade":False}
+    pool={}
+    daily=[]
+    for i in range(pit.WATCHLIST_TTL_DAYS,-1,-1):
+        observed=day-dt.timedelta(days=i)
+        snap=pit.reconstruct(dates,observed)
+        pool=pit.evolve_watchlist(dates,snap,observed,pool)
+        daily.append({
+            "date_utc":str(observed),
+            "rankable_closed_two_day_alts":snap["universe_observed_24h"],
+            "original_top10":[r["symbol"] for r in snap["original_market_top10"]],
+            "qualified_symbols":snap["qualified_symbols"],
+            "watchlist_symbols":[r["symbol"] for r in snap["watchlist"]],
+            "watchlist_removals":snap["watchlist_removals"]})
+    return {"status":"ACTIVE_SPOT_ONLY_RESEARCH_REPLAY",
+            "complete":True,
+            "start_date_utc":str(start),"end_date_utc":str(day),
+            "replayed_utc_days":len(daily),"daily_replay":daily,
+            "latest_watchlist":[dict(x) for x in snap["watchlist"]],
+            "historical_full_universe_pit_certified":False,
+            "current_live_spot_survivorship_bias":True,
+            "watchlist_ttl_days_research_proxy":pit.WATCHLIST_TTL_DAYS,
+            "source_scope":"OKX_PAIRS_STILL_LIVE_AT_SNAPSHOT_ONLY",
+            "eligible_to_auto_trade":False}
+
 def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     if workers<1 or workers>MAX_WORKERS:raise ValueError("OKX_WORKER_BOUND")
     day=(dt.datetime.fromtimestamp(server_ms/1000,UTC).date()-dt.timedelta(days=1))
@@ -264,7 +306,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     failures=[]
     def load_one(item):
         sym,inst=item
-        bars=client.daily(inst,4,server_ms)
+        bars=client.daily(inst,ACTIVE_WATCHLIST_HISTORY_LIMIT,server_ms)
         # A newly listed symbol is allowed to have no historical data for D;
         # older live symbols are not allowed to produce stale partial ranking.
         if stamp not in bars and listings[sym] is not None and listings[sym]>=stamp+DAY_MS:
@@ -289,15 +331,16 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     wanted={"BTCUSDT","ETHUSDT"}|{x["symbol"] for x in top}
     complete90={}
     for symbol in sorted(wanted):
-        bars=client.daily(symbols[symbol],100,server_ms)
+        # All active spot pairs were already fetched; avoid duplicate requests.
+        bars=dates[symbol]
         if stamp not in bars:raise OKXSourceError("OKX_90D_LAST_CLOSED_BAR_ABSENT_"+symbol)
-        dates[symbol]=bars
         complete90[symbol]=pit.last_k(bars,day,90) is not None
     full=pit.reconstruct(dates,day)
     btc90=pit.last_k(dates["BTCUSDT"],day,90)
     eth90=pit.last_k(dates["ETHUSDT"],day,90)
     season=classify_market_season(btc90,dates,day)
     season_original=original_md.market_season(btc90,eth90)
+    active_watchlist=replay_active_spot_watchlist(dates,day)
     independent={}
     for row in top:
         symbol=row["symbol"]
@@ -350,7 +393,8 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
                       "gate_research":x["leader_gate"],
                       "hard_gates_independent":independent[x["symbol"]],
                       "eligible_for_shadow_trade":False} for x in full["original_market_top10"]],
-            "historical_30d_watchlist_warmup_complete":False,
+            "active_spot_watchlist_30d":active_watchlist,
+             "historical_30d_watchlist_warmup_complete":False,
             "past_delisted_spot_universe_coverage_complete":False,
             "p2_native_okx_shadow_tradable":False}
 
