@@ -1,0 +1,108 @@
+{
+  "version": "archive-audit-v2",
+  "day_utc": "2026-10-10",
+  "failed_categories": [],
+  "per_stream_pass_counts": {
+    "spot": 2,
+    "usdm": 2,
+    "mark": 2
+  },
+  "source": "Binance official daily ZIP and corresponding CHECKSUM",
+  "status": "PASS_ARCHIVE_HISTORY_ONLY",
+  "files": [
+    {
+      "symbol": "BTCUSDT",
+      "stream": "spot",
+      "date_utc": "2026-10-10",
+      "archive_url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-10-10.zip",
+      "checksum_url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-10-10.zip.CHECKSUM",
+      "status": "PASS",
+      "sha256": "7980c0fc7d3e7ef67fc5b9abb0b6dce5668b8cbf76c4828616aa1c315498a5fa",
+      "evidence": {
+        "bars": 1,
+        "first_utc": "2026-10-10T00:00:00+00:00",
+        "last_utc": "2026-10-10T00:00:00+00:00",
+        "last_close": 82988.36
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "stream": "usdm",
+      "date_utc": "2026-10-10",
+      "archive_url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2026-10-10.zip",
+      "checksum_url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2026-10-10.zip.CHECKSUM",
+      "status": "PASS",
+      "sha256": "872803cf56b398c7a999758fe59c865e3c749bda74ea896b958d98010fffe56b",
+      "evidence": {
+        "bars": 288,
+        "first_utc": "2026-10-10T00:00:00+00:00",
+        "last_utc": "2026-10-10T23:55:00+00:00",
+        "last_close": 82941.0
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "stream": "mark",
+      "date_utc": "2026-10-10",
+      "archive_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/5m/BTCUSDT-5m-2026-10-10.zip",
+      "checksum_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/5m/BTCUSDT-5m-2026-10-10.zip.CHECKSUM",
+      "status": "PASS",
+      "sha256": "912a028a2723b67573930f318097b6002692bbd2ac711a27380e41d2708646de",
+      "evidence": {
+        "bars": 288,
+        "first_utc": "2026-10-10T00:00:00+00:00",
+        "last_utc": "2026-10-10T23:55:00+00:00",
+        "last_close": 82941.06127536
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "stream": "spot",
+      "date_utc": "2026-10-10",
+      "archive_url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1d/ETHUSDT-1d-2026-10-10.zip",
+      "checksum_url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1d/ETHUSDT-1d-2026-10-10.zip.CHECKSUM",
+      "status": "PASS",
+      "sha256": "9ab5f91484b55f3c652106923ffa4be50ad04fc8f63dedcd9a1c4dda2c329b6d",
+      "evidence": {
+        "bars": 1,
+        "first_utc": "2026-10-10T00:00:00+00:00",
+        "last_utc": "2026-10-10T00:00:00+00:00",
+        "last_close": 2506.52
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "stream": "usdm",
+      "date_utc": "2026-10-10",
+      "archive_url": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/5m/ETHUSDT-5m-2026-10-10.zip",
+      "checksum_url": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/5m/ETHUSDT-5m-2026-10-10.zip.CHECKSUM",
+      "status": "PASS",
+      "sha256": "064d2f8914b9db3b5cdae3d09528b3ae1d5dd24d381818e5989ed7db437fbdb5",
+      "evidence": {
+        "bars": 288,
+        "first_utc": "2026-10-10T00:00:00+00:00",
+        "last_utc": "2026-10-10T23:55:00+00:00",
+        "last_close": 2504.91
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "stream": "mark",
+      "date_utc": "2026-10-10",
+      "archive_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/5m/ETHUSDT-5m-2026-10-10.zip",
+      "checksum_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/5m/ETHUSDT-5m-2026-10-10.zip.CHECKSUM",
+      "status": "PASS",
+      "sha256": "1fa1e12575023922e4d52d8f418ea5bd7228d3c4eb0454f148be3f63e0176071",
+      "evidence": {
+        "bars": 288,
+        "first_utc": "2026-10-10T00:00:00+00:00",
+        "last_utc": "2026-10-10T23:55:00+00:00",
+        "last_close": 2504.91
+      }
+    }
+  ],
+  "usable_for_realtime_paper_entry": false,
+  "usable_as_complete_p2_spot_market_rank": false,
+  "covers_current_usdm_mark_and_funding": false,
+  "never_interpolate_or_guess_missing_bars": true
+}
