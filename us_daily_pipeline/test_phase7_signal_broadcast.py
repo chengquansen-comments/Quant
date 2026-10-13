@@ -58,6 +58,30 @@ class FakeGithub:
         raise AssertionError("unrecognized fake GitHub action "+method+" "+path)
 
 class BroadcastTests(unittest.TestCase):
+    def test_strategy_specific_trigger_evidence_precedes_generic_atr(self):
+        turtle={"strategy_id":"03_turtle","direction":"LONG","evidence":{
+            "atr20":1.23,"research_stop_2atr":40,
+            "turtle20_touch":True,"turtle55_touch":False,
+            "turtle20_entry_level":45.5,"turtle55_entry_level":51.25}}
+        label=broadcast.safe_evidence(turtle)
+        self.assertIn("20日突破触及:是",label)
+        self.assertIn("55日突破触及:否",label)
+        self.assertIn("20日入场参考:45.5",label)
+        self.assertNotIn("atr20",label.lower())
+        boll={"strategy_id":"07_bollinger_squeeze","direction":"SHORT","evidence":{
+            "squeezed":True,"lower_breakout":True,"upper_breakout":False,
+            "volume_ratio_prev20":4.093388,"prior_lower_band":3.33762}}
+        reason=broadcast.safe_evidence(boll)
+        self.assertIn("下轨跌破:是",reason)
+        self.assertIn("20日量比:4.09339",reason)
+        self.assertNotIn("上轨突破",reason)
+        macd={"strategy_id":"06_macd_divergence","direction":"SHORT","evidence":{
+            "bearish_divergence_confirmed_pivot":True,
+            "bearish_double_cross":True,"bullish_double_cross":False,
+            "near_zero":True}}
+        self.assertIn("顶背离枢轴确认:是",broadcast.safe_evidence(macd))
+        self.assertIn("MACD空头双交叉:是",broadcast.safe_evidence(macd))
+
     def test_first_same_session_signal_bulletin_explains_research_status(self):
         with tempfile.TemporaryDirectory() as temp:
             root=pathlib.Path(temp)
