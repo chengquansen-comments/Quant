@@ -1,7 +1,7 @@
 name: SOXS v12.9 Future-Only Evidence Journal
 on:
   push:
-    branches: [research/soxs-v129-forward-proof-20261013]
+    branches: [main, research/soxs-v129-forward-proof-20261013]
     paths:
       - 'us_daily_pipeline/soxs_v129_forward_journal.py'
       - 'us_daily_pipeline/test_soxs_v129_forward_journal.py'
