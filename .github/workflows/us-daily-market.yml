@@ -48,11 +48,13 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           US_SYMBOLS: SOXS,SOXX,QQQ
           US_OUTPUT_DIR: output/soxs
-          US_START_DATE: '2026-08-05'
-          US_MIN_BARS: '16'
+          US_START_DATE: '2025-01-02'
+          US_MIN_BARS: '350'
         run: python us_daily_pipeline/alpaca_collect.py
       - name: Gate SOXS raw Alpaca bars for direct in-memory frozen paper replay
         run: python us_daily_pipeline/soxs_forward_bridge.py
+      - name: Calculate source-verified SOXS 10w/30w and 20d/200d indicators
+        run: python us_daily_pipeline/soxs_monitor_indicators.py
       - name: Upload evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
