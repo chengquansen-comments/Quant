@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Retrieve earliest valid pre-open Nasdaq evidence from attested run
+      - name: Retrieve earliest verified pre-open Nasdaq evidence from attested run
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
