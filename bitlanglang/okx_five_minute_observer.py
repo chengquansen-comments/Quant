@@ -43,6 +43,13 @@ def load_snapshot(payload, now_ms):
     native = payload["native_data"]
     if native.get("market") != "OKX_NATIVE_ONLY":
         raise FiveMinuteError("DAILY_SNAPSHOT_SOURCE_MISMATCH")
+    # At each UTC midnight the previously closed daily bar changes.
+    # An apparently recent cached report MUST NOT authorize 5m scans based
+    # on a day older than the last fully closed UTC daily candle.
+    expected_closed_day = (dt.datetime.fromtimestamp(now_ms / 1000, UTC).date()
+                           - dt.timedelta(days=1))
+    if native.get("date_utc") != expected_closed_day.isoformat():
+        raise FiveMinuteError("DAILY_SNAPSHOT_NOT_LATEST_CLOSED_UTC_DAY")
     season = native["market_season_original_md"]
     if type(season.get("new_long_permission")) is not bool:
         raise FiveMinuteError("DAILY_MARKET_GATE_INVALID")
