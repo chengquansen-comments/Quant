@@ -1,0 +1,40 @@
+name: SOXS v12.5 Official Six-Crisis PIT Backfill
+on:
+  push:
+    branches: [research/soxs-v124-alfred-asof-20261013]
+    paths:
+      - 'us_daily_pipeline/soxs_v125_crisis_backfill.py'
+      - 'us_daily_pipeline/test_soxs_v125_crisis_backfill.py'
+      - '.github/workflows/soxs-v125-crisis-backfill.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install frozen NYSE calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Validate existing v12.4 as-of gate tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_soxs_v124_weekly_gate.py' -v
+      - name: Validate six-crisis historical PIT and frozen-rule tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_soxs_v125_crisis_backfill.py' -v
+      - name: Backfill six frozen historical crisis windows from official ALFRED
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -u us_daily_pipeline/soxs_v125_crisis_backfill.py --years 2018,2020,2022,2024,2025,2026 --delay-seconds 0.8
+      - name: Upload sanitized raw official response and status (no credentials)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soxs-v125-six-crises-official-PIT
+          path: |
+            us_daily_pipeline/output/soxs/fred_v125_crisis_gate.json
+            us_daily_pipeline/output/soxs/fred_v125_raw/
+          if-no-files-found: warn
+          retention-days: 90
