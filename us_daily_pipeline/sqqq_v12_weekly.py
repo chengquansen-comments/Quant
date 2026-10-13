@@ -14,7 +14,7 @@ from pathlib import Path
 from sqqq_research import INPUT, metric_summary, read_verified, event_diagnostics
 
 VERSION = 'SQQQ_v12_parity_v1.1'
-FROZEN_TARGET = .625
+REFERENCE_TARGET = .625  # Historical SOXS anchor only; NOT a fixed SQQQ parameter
 FEE_BPS = 3.6
 RESTORE_SLIPPAGE_BPS = 25.0
 EARLY_RISK = (.025, .05, .075)
@@ -59,8 +59,9 @@ def _active_exposure(shares, price, equity):
     return shares * price / equity if equity > 0 else math.inf
 
 
-def simulate(bars, target=FROZEN_TARGET, borrow_pct=0, trend_risk=True,
-             trade_bps=FEE_BPS, restore_slip_bps=RESTORE_SLIPPAGE_BPS):
+def simulate(bars, target=REFERENCE_TARGET, borrow_pct=0, trend_risk=True,
+             trade_bps=FEE_BPS, restore_slip_bps=RESTORE_SLIPPAGE_BPS,
+             guard_schedule=None):
     """Cash-flow accounting with short shares; weekly signal -> next session open.
 
     Every buyback's share count derives exclusively from signal-day close.
@@ -93,6 +94,7 @@ def simulate(bars, target=FROZEN_TARGET, borrow_pct=0, trend_risk=True,
     refills = 0
     max_exposure = 0.0
     no_risk_rising_no_covers = 0
+    guard_reductions = guard_refills = 0
     ruined = False
     for i, bar in enumerate(bars):
         price = bar['SQQQ']
@@ -129,6 +131,8 @@ def simulate(bars, target=FROZEN_TARGET, borrow_pct=0, trend_risk=True,
                 shares += delta
                 typ = instruction['type']
                 if typ == 'REFILL': refills += 1
+                if typ == 'GUARD_REDUCE': guard_reductions += 1
+                if typ == 'GUARD_REFILL': guard_refills += 1
                 if typ == 'RESTORE': restorations += 1
                 ledger.append({'signal_week_close': instruction['signal_date'],
                                'execution_open': date.isoformat(), 'action': typ,
@@ -211,9 +215,43 @@ def simulate(bars, target=FROZEN_TARGET, borrow_pct=0, trend_risk=True,
                     restore_wait = None
         elif restore_wait is not None:
             raise AssertionError('PENDING_RESTORE_MUST_CLEAR_DURING_RISK')
+        # Independent QQQ weekly risk cover: completed-close signal, next-open fill.
+        # Above-target shares are NOT covered in an ordinary non-risk week.
+        guard = None
+        if guard_schedule is not None:
+            guard = guard_schedule.get(date.isoformat())
+            if guard is None or 'cap' not in guard:
+                raise ValueError('MISSING_QQQ_GUARD_AT_COMPLETE_WEEK:' + date.isoformat())
+            cap = guard['cap']
+            if cap is not None:
+                if not 0 <= cap <= 1:
+                    raise ValueError('INVALID_QQQ_GUARD_CAP')
+                # Cancel residual restoration whenever a QQQ defence takes control.
+                restore_wait = None
+                maximum_shares = min(target, cap) * close_equity / close
+                if in_risk:
+                    actions = [a for a in actions if a['type'] == 'RISK_REDUCE']
+                    projected = shares + sum(a['shares_delta'] for a in actions)
+                    if projected > maximum_shares + 1e-12:
+                        actions.append({'signal_date':date.isoformat(),
+                                        'type':'GUARD_REDUCE',
+                                        'shares_delta':-(projected-maximum_shares),
+                                        'slip_bps':0.0})
+                else:
+                    actions = []
+                    if shares > maximum_shares + 1e-12:
+                        actions.append({'signal_date':date.isoformat(),
+                                        'type':'GUARD_REDUCE',
+                                        'shares_delta':-(shares-maximum_shares),
+                                        'slip_bps':0.0})
+                    elif shares < maximum_shares - 1e-12:
+                        actions.append({'signal_date':date.isoformat(),
+                                        'type':'GUARD_REFILL',
+                                        'shares_delta':maximum_shares-shares,
+                                        'slip_bps':0.0})
         if rising and not state_before and not in_risk and not actions:
             no_risk_rising_no_covers += 1
-        if not in_risk and any(x['shares_delta']<0 for x in actions):
+        if not in_risk and guard is None and any(x['shares_delta']<0 for x in actions):
             raise AssertionError('ASYMMETRIC_REBALANCE_VIOLATION')
         snapshots.append({'week_close':date.isoformat(), 'SQQQ_close': close,
                           'QQQ_close':bar['QQQ_close'],
@@ -222,6 +260,8 @@ def simulate(bars, target=FROZEN_TARGET, borrow_pct=0, trend_risk=True,
                           'phase':risk_phase if in_risk else None,
                           'weekly_return':(close/px1-1) if px1 else None,
                           'exposure_close': _active_exposure(shares,close,close_equity),
+                          'guard':guard['label'] if guard is not None else 'NONE',
+                          'guard_cap':guard['cap'] if guard is not None else None,
                           'pending_actions':[x['type'] for x in actions],
                           'next_open_plan_shares':[x['shares_delta'] for x in actions]})
         pending=actions
@@ -240,7 +280,8 @@ def simulate(bars, target=FROZEN_TARGET, borrow_pct=0, trend_risk=True,
     account={'ruin':ruined or path[-1][1]<=0,
              'transaction_cost_paid':round(paid_fee,10),
              'borrow_cost_paid':round(paid_borrow,10),
-             'refills':refills, 'risk_entries':risk_entries, 'risk_exits':risk_exits,
+             'refills':refills, 'guard_reductions':guard_reductions,
+             'guard_refills':guard_refills, 'risk_entries':risk_entries, 'risk_exits':risk_exits,
              'restorations':restorations,
              'max_actual_short_exposure':round(max_exposure,8),
              'weeks_observed':len(snapshots),
@@ -303,7 +344,7 @@ def study(root=INPUT):
             'source':source,
             'original_sqqq_v1_static_daily_rebalance_is_not_the_user_strategy':True,
             'frozen_source':'SOXS v1.9 historical user-specified weekly asymmetric core',
-            'main_frozen_target':FROZEN_TARGET,
+            'historical_reference_target_not_locked':REFERENCE_TARGET,
             'risk_rules':{'enter':'2week>=25% OR (1week>=15% AND 2week>=15%)',
                           'phase':'current_week_close_vs_lowest_8_complete_week_closes <= 30% EARLY',
                           'early_risk_week_reduction_pct':[2.5,5,7.5],
