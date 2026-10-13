@@ -45,6 +45,10 @@ jobs:
         run: python us_daily_pipeline/phase5_mixed_research_digest.py
       - name: Archive full ten-strategy evidence, missing history and Chinese research report
         run: python us_daily_pipeline/phase5_research_archive.py
+      - name: Seal first-published eligible future signals only before next NYSE open
+        run: python us_daily_pipeline/phase6_forward_seal.py
+      - name: Mature sealed research signals only from observed future dates and matched-direction SIP SPY
+        run: python us_daily_pipeline/phase6_forward_outcomes.py
       - name: Assert no unsupported market-wide or live-execution claims
         shell: bash
         run: |
@@ -68,6 +72,16 @@ jobs:
           assert not archive['live_orders_enabled']
           print('PHASE5_IMMUTABLE_RESEARCH_ARCHIVE_PASS', archive['archive_path'])
           assert digest['no_orders_or_confirmed_trade_signals']
+          prospective=json.loads(Path('us_daily_pipeline/output/forward_oos/phase6_signal_gate_audit.json').read_text())
+          maturity=json.loads(Path('us_daily_pipeline/output/forward_oos/phase6_maturity_audit.json').read_text())
+          assert prospective['orders_enabled'] is False
+          assert prospective['retrospective_results_rebranded_as_oos'] is False
+          assert maturity['alpha_verified'] is False and maturity['orders_enabled'] is False
+          if prospective['signal_session']<'2026-10-14':
+              assert prospective['status']=='WAIT_FIRST_ELIGIBLE_PROSPECTIVE_SESSION'
+              assert prospective['sealed_event_archive'] is None
+          print('P6_PRE_REGISTERED_FUTURE_ONLY_GATE_PASS', prospective['status'],
+                'matured',maturity['matured_20d_events'])
           print('PHASE5_COHORT_DIGEST_GATE_PASS',digest['archived_shards'],
                 'missing',len(digest['missing_shard_ids']),
                 'research_candidates',digest['research_candidate_rows'])
@@ -81,7 +95,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- us_daily_pipeline/history_updates/ us_daily_pipeline/history_research_snapshots/
+          mkdir -p us_daily_pipeline/forward_signals us_daily_pipeline/forward_outcomes
+          git add -- us_daily_pipeline/history_updates/ us_daily_pipeline/history_research_snapshots/ us_daily_pipeline/forward_signals/ us_daily_pipeline/forward_outcomes/
           if git diff --cached --quiet; then
             echo "US_INCREMENTAL_ARCHIVE_ALREADY_SEALED"
             exit 0
@@ -102,6 +117,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: us-mixed-daily-incremental-evidence
-          path: us_daily_pipeline/output/incremental/
+          path: |
+            us_daily_pipeline/output/incremental/
+            us_daily_pipeline/output/forward_oos/
           if-no-files-found: warn
           retention-days: 90
