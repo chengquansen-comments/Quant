@@ -37,6 +37,10 @@ jobs:
         run: python bitlanglang/original_md_report.py --evidence bitlanglang/evidence.json --output bitlanglang/original_strategy_daily.md --json-output bitlanglang/original_strategy_daily.json
       - name: Audit historical backtest coverage
         run: python bitlanglang/backtest_audit.py
+      - name: Publish original uploaded strategy as THE official daily; separate numerical-proxy diagnostics
+        run: |
+          cp bitlanglang/daily_report.md bitlanglang/experimental_proxy_diagnostics.md
+          cp bitlanglang/original_strategy_daily.md bitlanglang/daily_report.md
       - name: Verify final outputs
         run: |
           python -c "import json,pathlib; p=pathlib.Path('bitlanglang'); d=json.loads((p/'signals.json').read_text()); assert d['status'] in ('NO_TRADE','CONDITIONAL_SIGNALS'); assert len(d['checks'])==10; assert (p/'daily_report.md').stat().st_size>1000; assert len(json.loads((p/'backtest_audit.json').read_text())['coverage'])==10; md=json.loads((p/'original_strategy_daily.json').read_text()); assert len(md['original_rolling_top10'])==10 and md['entry_signal']=='NO_CONFIRMED_NEW_ENTRY'; assert (p/'original_strategy_daily.md').stat().st_size>1500; print('END_TO_END_ACCEPTED',d['status'],'ORIGINAL_MD_TOP10_PRESERVED')"
@@ -50,6 +54,7 @@ jobs:
             bitlanglang/original_strategy_daily.md
             bitlanglang/original_strategy_daily.json
             bitlanglang/daily_report.md
+            bitlanglang/experimental_proxy_diagnostics.md
             bitlanglang/signals.json
             bitlanglang/backtest_audit.json
           if-no-files-found: error
