@@ -31,7 +31,7 @@ EPS=1e-9
 def dayof(ts):return base.stamp_day(ts)
 def iso(ts):return dt.datetime.fromtimestamp(ts/1000,dt.timezone.utc).isoformat()
 
-def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_event_on_execution=False):
+def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_event_on_execution=False, funding_events_for_day=None):
  if not math.isfinite(starting_capital) or starting_capital<=0:raise ValueError("positive starting capital required")
  target=starting_capital/3
  sleeve=target
@@ -47,6 +47,9 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
  locked_until=-1
  open_position=None
  stopped=False
+ total_funding_cash=0.
+ funding_settlements_count=0
+ funding_same_bar_outcome_ambiguous=0
 
  def reconcile(where):
   total=sleeve+reserve
@@ -133,6 +136,8 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
   sleeve-=entry_fee
   gross_realized=0.
   fees=entry_fee
+  funding_cash=0.
+  funding_event_ledger=[]
   remaining=1.
   stop_now=sl
   hit_first=False
@@ -147,6 +152,16 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
     raise RuntimeError(f"FAIL_CLOSED_FUTURES_MARK_MISSING {s} {cursor}: {e}") from e
    if len(bars)!=288 or any(x["t"] not in marks for x in bars):
     raise RuntimeError(f"FAIL_CLOSED_FUTURES_MARK_INCOMPLETE {s} {cursor}")
+   by_funding_bar=collections.defaultdict(list)
+   if funding_events_for_day is not None:
+    day_start=old.dayms(cursor)
+    for e in funding_events_for_day(s,cursor):
+     fts=int(e["t"]);rate=float(e["rate"])
+     if not day_start<=fts<day_start+86400000 or not math.isfinite(rate) or abs(rate)>.20:
+      raise RuntimeError(f"FUNDING_INVALID_OFFICIAL_EVENT {s} {cursor} {e}")
+     by_funding_bar[fts//300000*300000].append((fts,rate))
+    for ft,events in by_funding_bar.items():
+     if len(events)>1:raise RuntimeError(f"FUNDING_TWO_SETTLEMENTS_SAME_5MIN_BAR {s} {cursor} {ft}")
    for bar in bars:
     k=bar["t"]
     if k<entry_ts:continue
@@ -154,6 +169,23 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
     lastmark=mk["c"]
     if not all(math.isfinite(x) and x>0 for x in (bar["o"],bar["h"],mk["c"],mk["l"])):
      raise RuntimeError("BAD_5M_PRICE")
+    # Opt-in P8: settlement occurs at the 5m-bar opening before this bar's
+    # unknowable TP/stop intrabar sequence. This is a CONSERVATIVE choice;
+    # exact settlement milliseconds may differ from the Mark-open proxy.
+    if funding_events_for_day is not None:
+     for ft,rate in by_funding_bar.get(k,()):
+      if ft<=entry_ts:continue
+      if not math.isfinite(mk["o"]) or mk["o"]<=0:
+       raise RuntimeError("P8_FUNDING_MARK_OPEN_INVALID")
+      payment=-notional*remaining*(mk["o"]/price)*rate
+      sleeve+=payment
+      funding_cash+=payment
+      total_funding_cash+=payment
+      funding_settlements_count+=1
+      funding_event_ledger.append({"t":ft,"rate":rate,"mark_open":mk["o"],
+                                   "remaining":remaining,"cashflow":payment})
+      if mk["l"]<=stop_now or bar["h"]>=tp1 or (hit_first and bar["h"]>=tp2):
+       funding_same_bar_outcome_ambiguous+=1
     if mk["l"]<=stop_now:
      px=min(stop_now,bar["o"])
      frac=remaining
@@ -200,6 +232,10 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
           "notional":round(notional,10),"total_wealth_before":round(total_start,10),
           "two_price_targets":[tp1,tp2],"legs":legs,
           "fees_and_slippage_assumed":round(fees,10)}
+  if funding_events_for_day is not None:
+   detail["funding_cashflow"]=round(funding_cash,10)
+   detail["funding_settlements"]=len(funding_event_ledger)
+   detail["funding_events"]=funding_event_ledger
   if unique_event_on_execution:
    detail["pullback_event_id"]=event_id
    detail["pullback_episode_number"]=item.get("pullback_episode_number")
@@ -211,15 +247,15 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
    before_transfer=reconcile("close")
    settle(exit_ts,s)
    closed.append({**detail,"exit_utc":iso(exit_ts),
-                  "trade_net_pnl":round(gross_realized-fees,10),
+                  "trade_net_pnl":round(gross_realized-fees+funding_cash,10),
                   "total_wealth_after":round(reconcile("after_close"),10),
                   "reserve_after":round(reserve,10),"sleeve_after":round(sleeve,10),
-                  "conservation_delta":round(reconcile("after_close")-total_start-(gross_realized-fees),10)})
+                  "conservation_delta":round(reconcile("after_close")-total_start-(gross_realized-fees+funding_cash),10)})
    if abs(closed[-1]["conservation_delta"])>1e-7:
     raise RuntimeError("TRADE_CASH_CONSERVATION_FAILED")
    locked_until=exit_ts
    sample(exit_ts,sleeve+reserve)
-   print("SILO_TRADE",s,detail["entry_utc"],"pnl",round(gross_realized-fees,8),
+   print("SILO_TRADE",s,detail["entry_utc"],"pnl",round(gross_realized-fees+funding_cash,8),
          "reserve",round(reserve,8),"tier",tier,flush=True)
 
  daily=[]
@@ -250,6 +286,11 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
           "mark_samples":nobs,"reserve_exhausted":stopped,
           "rejections":dict(rejected)}
  if unique_event_on_execution:summary["unique_pullback_events_actually_opened"]=len(filled_pullback_events)
+ if funding_events_for_day is not None:
+  summary["official_funding_cashflow"]=round(total_funding_cash,10)
+  summary["official_funding_settlement_events"]=funding_settlements_count
+  summary["funding_same_bar_intrabar_exit_order_uncertain"]=funding_same_bar_outcome_ambiguous
+  summary["funding_mutated_real_sleeve_reserve_and_tier"]=True
  return {"summary":summary,"daily_nav":daily,"trades":closed,
          "wallet_transfers":ledger,"open_position":open_position}
 
