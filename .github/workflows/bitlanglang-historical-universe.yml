@@ -1,0 +1,79 @@
+name: Bitlanglang Binance Historical Spot Universe Catalog (NO TRADES)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 5 * * *'
+  push:
+    paths:
+      - 'bitlanglang/binance_historical_universe_catalog.py'
+      - 'bitlanglang/test_binance_historical_universe_catalog.py'
+      - '.github/workflows/bitlanglang-historical-universe.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-official-historical-universe-catalog
+  cancel-in-progress: false
+jobs:
+  historical_roster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline tests for historical archive S3 pagination
+        id: tests
+        continue-on-error: true
+        run: |
+          python -m py_compile bitlanglang/binance_historical_universe_catalog.py bitlanglang/test_binance_historical_universe_catalog.py
+          cd bitlanglang
+          python -m unittest -v test_binance_historical_universe_catalog
+      - name: Fetch Binance official public S3 catalog read only
+        shell: bash
+        run: |
+          set +e
+          python bitlanglang/binance_historical_universe_catalog.py --out-dir "$RUNNER_TEMP/spot_catalog"
+          echo "$?" > "$RUNNER_TEMP/catalog_rc.txt"
+          exit 0
+      - name: Publish observational S3 listing evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-spot-history-catalog-${{ github.run_id }}
+          path: ${{ runner.temp }}/spot_catalog/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist latest historical symbol roster independently
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/spot_catalog/catalog_audit.json"
+          BRANCH=bitlanglang-historical-spot-catalog
+          git config user.name 'bitlanglang-historical-catalog'
+          git config user.email 'bitlanglang-historical-catalog@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          cp "$RUNNER_TEMP/spot_catalog/catalog_audit.json" catalog_audit.json
+          cp "$RUNNER_TEMP/spot_catalog/catalog_audit.md" catalog_audit.md
+          git add catalog_audit.json catalog_audit.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Historical Binance spot symbol prefix audit [NO TRADES]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+      - name: Strict exit gate not a P2 historical rank
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/catalog_rc.txt"
+          RC=$(cat "$RUNNER_TEMP/catalog_rc.txt")
+          if [ "$RC" != 0 ]; then exit "$RC"; fi
+          if [ "${{ steps.tests.outcome }}" != success ]; then exit 45; fi
+          echo 'HISTORICAL_ARCHIVE_SYMBOL_PREFIXES_OBSERVED_NOT_HISTORICAL_TRADE_STATUS'
