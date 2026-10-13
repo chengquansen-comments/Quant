@@ -343,7 +343,7 @@ def manual_resume_flat(s,ts,reason):
   raise RuntimeError("PAPER_HALT_REASON_IS_NOT_SOURCE_OUTAGE")
  if s["latest_daily_day"] is not None:
   previous=dt.date.fromisoformat(s["latest_daily_day"])
-  today=dt.date.fromtimestamp(ts/1000)
+  today=ps.utc_day(ts)
   if (today-previous).days>2:
    raise RuntimeError("PAPER_STALE_DAILY_LEADER_POOL_REQUIRES_REPLAY")
  if not reason or not reason.strip():
