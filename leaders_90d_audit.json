@@ -1,0 +1,1189 @@
+{
+  "version": "bitlanglang-pit-leader-90d-v1",
+  "status": "PIT_90D_LEADER_GATES_OBSERVED_NOT_TRADABLE",
+  "day_utc": "2026-10-10",
+  "archived_roster_sha256": "f6b1c2bc1d436a1c3ddaf2d5b6d6f190a86a0402fcfd8a9e1faca1510fe28bc2",
+  "source_original_pit_rank_count": 504,
+  "ranking_reproduced_identically": true,
+  "frozen_ranking_and_gate_function": "historical_pit_universe_v1.reconstruct",
+  "btc_90d_verified": true,
+  "leaders": [
+    {
+      "rank": 1,
+      "symbol": "STRKUSDT",
+      "daily_return_pct": 41.23119,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": true,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-18",
+          "box_low": 0.02545,
+          "box_high": 0.03434,
+          "box_days": 14,
+          "box_width_pct": 34.931
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": true,
+          "nearest_90d_confirmed_high": null,
+          "upside_distance_pct": null,
+          "no_overhead_within_90d": true
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": true,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": 0.533,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 2,
+      "symbol": "MBLUSDT",
+      "daily_return_pct": 35.941645,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": true,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-13",
+          "box_low": 0.000634,
+          "box_high": 0.00079,
+          "box_days": 14,
+          "box_width_pct": 24.606
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": true,
+          "nearest_90d_confirmed_high": null,
+          "upside_distance_pct": null,
+          "no_overhead_within_90d": true
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": false,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": -1.186,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 3,
+      "symbol": "CHIPUSDT",
+      "daily_return_pct": 30.612245,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": true,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-10-06",
+          "box_low": 0.04078,
+          "box_high": 0.05272,
+          "box_days": 14,
+          "box_width_pct": 29.279
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": true,
+          "nearest_90d_confirmed_high": null,
+          "upside_distance_pct": null,
+          "no_overhead_within_90d": true
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": false,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": -1.656,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 4,
+      "symbol": "TIAUSDT",
+      "daily_return_pct": 27.257348,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": true,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-06",
+          "box_low": 0.3191,
+          "box_high": 0.3916,
+          "box_days": 14,
+          "box_width_pct": 22.72
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": true,
+          "nearest_90d_confirmed_high": null,
+          "upside_distance_pct": null,
+          "no_overhead_within_90d": true
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": true,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": 0.59,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 5,
+      "symbol": "LUMIAUSDT",
+      "daily_return_pct": 24.08313,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": false,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-26",
+          "box_low": 0.0693,
+          "box_high": 0.0874,
+          "box_days": 14,
+          "box_width_pct": 26.118
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": false,
+          "nearest_90d_confirmed_high": 0.1017,
+          "upside_distance_pct": 0.2,
+          "no_overhead_within_90d": false
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": false,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": -3.58,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 6,
+      "symbol": "CFXUSDT",
+      "daily_return_pct": 21.608833,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": true,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-22",
+          "box_low": 0.04335,
+          "box_high": 0.05458,
+          "box_days": 14,
+          "box_width_pct": 25.905
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": true,
+          "nearest_90d_confirmed_high": null,
+          "upside_distance_pct": null,
+          "no_overhead_within_90d": true
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": false,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": -0.911,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 7,
+      "symbol": "ERAUSDT",
+      "daily_return_pct": 19.93865,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": false,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-21",
+          "box_low": 0.0542,
+          "box_high": 0.064,
+          "box_days": 14,
+          "box_width_pct": 18.081
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": false,
+          "nearest_90d_confirmed_high": 0.0803,
+          "upside_distance_pct": 2.69,
+          "no_overhead_within_90d": false
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": false,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": -0.357,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 8,
+      "symbol": "AEROUSDT",
+      "daily_return_pct": 17.559635,
+      "history_status": "INSUFFICIENT_90D",
+      "history_verified_days": 86,
+      "history_missing_days": [
+        "2026-07-13",
+        "2026-07-14",
+        "2026-07-15",
+        "2026-07-16"
+      ],
+      "gate": {
+        "qualified_research_proxy": false,
+        "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+      }
+    },
+    {
+      "rank": 9,
+      "symbol": "VELODROMEUSDT",
+      "daily_return_pct": 17.235446,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": true,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-21",
+          "box_low": 0.02215,
+          "box_high": 0.02892,
+          "box_days": 14,
+          "box_width_pct": 30.564
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": true,
+          "nearest_90d_confirmed_high": null,
+          "upside_distance_pct": null,
+          "no_overhead_within_90d": true
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": true,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": 0.947,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    },
+    {
+      "rank": 10,
+      "symbol": "NIGHTUSDT",
+      "daily_return_pct": 10.424967,
+      "history_status": "PASS_90D",
+      "history_verified_days": 90,
+      "history_missing_days": [],
+      "gate": {
+        "market_spring_summer_proxy": false,
+        "hard1_good_daily_structure": false,
+        "hard1_box_evidence": {
+          "breakout_day_utc": "2026-09-19",
+          "box_low": 0.0195,
+          "box_high": 0.02457,
+          "box_days": 14,
+          "box_width_pct": 26.0
+        },
+        "hard1_overhead_evidence": {
+          "passed_research_proxy": false,
+          "nearest_90d_confirmed_high": 0.05315,
+          "upside_distance_pct": 6.53,
+          "no_overhead_within_90d": false
+        },
+        "hard2_first_wave_volume": false,
+        "hard3_relative_strength": true,
+        "hard3_btc_down_days": 7,
+        "hard3_median_relative_pct": 6.933,
+        "qualified_research_proxy": false,
+        "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+      }
+    }
+  ],
+  "archive_proofs": [
+    {
+      "status": "PASS_90D",
+      "symbol": "BTCUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "74ddc3e39aae9445b9f9dae00d53fe2ce6ff503ee469417e207a8f5970bad11a",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "fd8374a811ac7d3f4144d9c857c4f10796402c178316a25ed0c2f0ca6e16a8c1",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "4944279ced64d3b1822c7c535043f2bbf41bc97d9000b8d857753352c1949769",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "544d2565f54cb6347dde9c65301ecd6a5bc9128a95deacad1b86d0d36ca6c1cc"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "97f00f9530c1ee2f091bb0fd157c2097e676cb4882c568490b2fed9d17d048da"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "4fad26c8ad8e581d66200b523a7b0fc723571cfe6c760f30f16497eb920a5d1b"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "7fbfe9a84ad5d0c2936b7cb489ea09f620e0813033a7d40043dd989f614175e1"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "af132ef68300bdb34acbdab1aec6d44d8b0f54d9e6f64f5f11f6b252f67a7ec7"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "a9bfe3f7405ad80ca56d0719faf533dd66a405f7cea562b5afeb4ab220ae6982"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "0ddcb0b01671d17e7ee9956fdb19f594f408e6b6b60c632fc29ac4c9dddf05b8"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "0478666aeb380f07ada5c94b667188b6d622c3e7c376b42960c0504484965ad9"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "abc8f686e5559268bd4fd8cdac4b478f9c0810fe26944fa582282becb33ee2f4"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "7980c0fc7d3e7ef67fc5b9abb0b6dce5668b8cbf76c4828616aa1c315498a5fa"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "STRKUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "160b578cecd5fbee7c441909ae9cba317d98232acb3aa1cf627966bec2919586",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "ab8a07fab1b14e3c71f3b712f198de680da5377fa5bf8e8bd8c6fb44bdf1bfc3",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "1ab3de1e958aac6e030f05f0b692e641c4ecce79c18315c9ee8dcbfd89187ecd",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "45969b01859c54476cf68b6b227056551a17125a9675a605e0b150fd91c648a9"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "bee8a19eaa5b205621062e2005aee4275462653af1e3712b0bac2b0b749438ae"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "9e3c5963acf0d96872f54a077e98d9b0d1e8547b4c700947bb3b8447ac8698e3"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "28bde373829fdf6fef271f5804eb0de6edecaf4a0db724786604347470a784b9"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "de96ff2c7bcbc511f7911e6d3f2cb3d9cb574da73ad3eec73496f47e2b99ce2f"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "c36fc171cc29556be0990fc08151d0a6897e22a219e99f8bb2434e3f8f375ae2"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "c3e2a3db33943d0280e5a98bcb77b1d493d3aa6458f29c0efba1a8598af93062"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "3225350f81460dc3a7ffe040db3fbf36b2b1afbd63848f9a287637b5a03f5762"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "de0cec78c3263bd32e4d9aa2450041fe1863c87547e2c27349a01fbe859b84c3"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "c4bc0c4fcc72ae3750795134672c173fe7c46bb8a8ba336c170c0f197962c958"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "MBLUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "ab6a2d1b5a4812e9a76f6b56d7e0f299193c80e1ca9e580b8ac1164531eb5ab3",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "91ad9d7d71f8717dd93373fd7264c3257f583b462014f087ef437a7370be8ba5",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "0a972a3704a5ef48ee6b98d82cdd2e305a4c6ec03813d7029aa54c06cd739f0c",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "6527c9ec50f15d27ccf6f5eaf183e3d9261ec1f08fb0dcb0296748bb10d39146"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "8ff081eca69a4f5f18d9d594f53a8884b1f45fa717d4b7a70b18f5473fadcdd9"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "9bba179a187e5539e335c3439a407dd2a1286cf62222c719f9f980cb11bae5a6"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "0794da2a82a514db30002eacf8c18f60e12fb97088791fedbce72b69a00bccdf"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "f88de304de03a8b746697150946a1b5ec108e98c9d2c979e1f967c3abb868201"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "2832f8139e0d3c2a634f8db03dbd0cc68ce6d272da895978169c22d2fd2fb255"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "86f82faeb00bd0d289bfb62239ae8185ed936890e06752cd56c364fffa1420f9"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "3591ce94cf702ad1401759589fd62c6061c0bf0a094e75a3bdca633cb0768654"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "271ed9ccac528dab342ba50effcaf45e1ba1c97bdb1ceb5d4606851a3f724977"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "00cb1efce2d03f0651e1f4d70b58fd80bb767d6dc6e0a56325a4151b9bee7557"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "CHIPUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "378a87a13766f1885037158e2efccfe28cf3ac589e065986a53fa3d0fcd94c92",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "6c400feb656a1cdbb602c461fc6958dfbf1a8f8ee6308bd0df28a23a52b2f945",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "0c4e125a740f492da3a1ef6eb657f878861c0e05f8c63b9d4cdf42d2a73f90b9",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "09b160dbc36ae87af58c402ffc0d64d135adf80da3f77e36f71ada20ba047f7e"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "a159e020685cc5530d20b4e256f6821fbf4709926f3b441c06d4d9606fdec302"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "2a897ac81e8f2558cce025ec8359e1849f28fdb9a5f502259a6b39f81edeeebf"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "def0faab970e713e539ad449f846d44abe69365236e3ca491189d17a218f6bf7"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "42adeede05d5344d4f5e2ff6cc2240ccbd6dddeebcea2fa0ca50de40822c31f9"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "5eeccab0db26ac05e6fbf09f276f1e9e0d109f865319477c559c9e65e18b2748"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "97c2586fbbb91bce74205d56866f0544349626ea6724993234f23b7e12e2f378"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "aacdaf8357bc7c5a29124f0b5e241d735eef7b16985dee909216ea3ca1f37fc3"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "c1afc7f809bb70e65dbf9dce7c0e33258cb3926618209e74897f97cef5eaee2e"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "a35957033beecf748d53cc0388355bd4e1ebecd759f8c7762589dcc6b53f9f55"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "TIAUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "59a14cd5da364f710ff66224b8136c774b846fd944219b90391e33b5b6946e40",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "794f22b05b2393310178502ff068b2023d18cf7e527541f55e9989bd3b683de2",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "c93387561b51d1062c3ba7d8f33f0b5a450baa07a9f696b932fcbc81cd72ffbd",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "0366089fbbdd8f97342d1bf200fe29645af8b2667be119eba06a165014db0779"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "fc92995a2f8bda45be4fd667c6453822f9c847d8b98670227c3a9b9d6eac111e"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "08962c1210c9fc9060f68f68e69cea77ecbee216f9e0d00e377c3657e9e1fba3"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "406e89fcfa3cca58c21542ea7f6fdd7a9214e5efd0cb38cd3592d2529aa3f3e3"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "fb468bdec442571d9b1da30b575d23240409f43293087e48915f12c479c683b6"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "260b721716e489d4893659ed1945e7d559f54a309da854149a7a2b60410761b1"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "f159d4b322fb799c12fcdc0d1a8f3ce4e1ce20b0731b34679a3109f1dbf0f22d"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "8458a8690b437adef66316266e1b26ad509a441afb57096cf8e26371850671fe"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "74612d7b085c129276583ee4b54c864a77a747f952559b57d6598409a6aefad9"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "6346d1a807b693a4eb05c01096f65b66bc314edf83044288aed640e2ec61074f"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "LUMIAUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "b58545da807ce60be433e93bfd3338082d5f4dcceec630707a8c21a5ae8bbd3b",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "8efedddea31a6b65cd75cd5d39ebdb5b6253eca87bdf0835fa19f376aed77f59",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "82f066d539d5d500e279689158b375fa57fe7347d287212b6f156aa3b2026b0f",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "d656701241ed55b037a38499323edaeb9f98db1a761ee2f896b55a5af33a72de"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "d804a104bfa99ed137d66be79765dc0f9363ebd7d870f6525a19a0cc6ba1e8c2"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "1b6429773e4b6882af4a9d5bc8787d28cb06d1ecb1dbffbe9243aeca7b265134"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "248c0cde2435ca122faf18ca4285a6a62ad2f2d850f0038a4f38139406c830a2"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "160579f555f1be991c3453e599e7e150f0e93caf801c8701a433c1b0dc7e2117"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "3994f0542ad0a27c7ea529858c1b3a97a568d3b0b42c5c936434d56c22c0a9bb"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "2bcb66b9c92589b6000c48be4541aa9ddc563d05a8688056b486b8cf28d5c64d"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "c04615bb0a2fdac2407f337e3ba2b8a5f3ed8036a0e0d84f6f35880335d48f09"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "24dbfa8ee29531b1d03ca370c71da5cd42d2b6259a322cb0a345b2b9e3600be0"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "3f0782042adbd0cee6f6ad483a26c318732a8bf5f2fdabbaa1488c3666ebe316"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "CFXUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "d25536f9eb427709ed871bb567d4268c372bfc8f588d4e238d1cafbd84425c3a",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "5d3dab142ad7235a3ae64455b6343694de288b6f8ebd260eb307f48679854ec3",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "d1e2550102dfa043b41fecc42ebd79e2c7f94d2e026467e985623ec00d588907",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "aad2eb7de8c7b2dab46752e7693347b7932c288521e40ee80e0baf434f4c0049"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "9f132b8001ed442788c7f43a01979881a06c53f50230364c00d194be29f044aa"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "d0cd48650192e4d74cd52ce4c20b896fce839faaf941cefebbcf89067e309d71"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "12248b748673d3b379216e02feb3ef9a1d1442dbe781373fe840c91a8d1fa99a"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "d6535f14fe9bca506c0505e1f0446a0b3f46ea2e834ba4460d0fd2d22da0315b"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "69ee8a2cb4911bf21b65c2ee24d2d75a8433e9229316aa022c4a69b72d176a8d"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "6b21352e75a5ba59ed702377cd9d96d653b78c3fdbc9a04b093a01a359be306f"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "407c2c6c59c4e5fc3f551470ca1a93c1e14b37b2c5bc15845e8167a18414d619"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "942b3ad55dc8d6eb79a86a8c47aa78cf71d4ae21b71b7241d80db2a8ebd1beee"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "676d6448e3c1f8bd430e9f32073f996160ad573042c9ba0101463f3d39588ad5"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "ERAUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "e765a58ae17b5bf2a4de774edef47b816e35e36aec993345836c7ed55dc9dd7d",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "15de9e246bc097a8ba3417ab6b377e0e042d229372f46919c2867160822718d2",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "b2b176892da5ed38b880a723fb86f51a5fad5307d241858f8997960cde42752b",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "22503bdc015a2130b064993f4e561cde8ce2f1cb3c8179d164ed4dd0c220c326"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "c010a9748ac2e107af0bd5ada4ee1a8e5b0cdd19babe120a82e88cdcd4a15748"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "8508af3dad9f4dc4f5cbae74f99916d1919ee3904f44e1a08c8496237d3bbb05"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "a587564fe8d991b09f72e09452aba38a1c1c37185636d97948251809fc556a8e"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "aa7c7b3739e0929597ed1308dfdb674fa1111fb797d11daafc34ec8f5c39b734"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "f39186e1a4af9b6745c480d7f5dc935356724bd74f14e25cb3cb1ab0779a194a"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "24594bdbef08653a8919dfedc69146595b46454fd02a389873fd16f716982c2e"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "e620d8a3860d3e1f247b8b225f09274bc85a79005ae2da14286c08f5350302e8"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "0fa6f458f523103a51ad769accb542dc90a5676765f24d5af3062ee2fbc5b688"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "828b9477f172a7a34cedb2b551ac803b91060cf7855caea97725c64f70312dde"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_90D",
+      "symbol": "AEROUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 86,
+      "missing_days": [
+        "2026-07-13",
+        "2026-07-14",
+        "2026-07-15",
+        "2026-07-16"
+      ],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "b0b6d7f392518db6ca96270a288d0d385feed22e773ef415a2f02191625ace87",
+          "daily_bars": 15
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "60ea49577f44729144539f13ae1ce8670d29b0459435bd3f9e18e728e871bdeb",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "460a77e13200ab95aac07cc53a815295424cfe37262a6ab27279ba6011cc90cc",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "ab4e6807f9ce9283b2ee34e2e751d067f960552765492caa83861afca48f63ea"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "114078c303904b429aaacf19580d3577d9aca2129a0509873db3791263ba6501"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "9b757dcf637512d04a1ff9769219145f6a29fe988ed99282feec3dcc71bac104"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "126fe80bb8ef768715e965bc523943dbe3adb83dff0a6ad4409406e403f2ffe2"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "5e593ecca424c2f94efe5586166615653313205a10285349995f23cb64320108"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "a0c3eb42e81da8cc6863623fe0ca230caecdf3753872c94a4207ae3d910adcab"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "6d2739ff374b3f0400fc28c208c417bb86dde22709f79245b68d0aed2df5cb85"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "270a6264568b783c850404ba937a43049b8764ae79ebd6237acc51346a8a1b6c"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "7928853896b162c77dd636572d79742f423402f4aa8691c82827aa225677490e"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "57b07c5ff1807f098cca6010df57d2d070c68bb98da383dfa71d524560547154"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "VELODROMEUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "15da73c36b1dbf11e83aef0894d232c255ed564dd911684d9760327505a3d62b",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "cf9a3294072a281417c35295a5c5ae4d14a08d95e5299559b5ecc58e91524b07",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "5bce8c267dfbd06392e4abc6411f5c1badaa72a4f7ce809c941c9be8a1e18036",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "0732cbcb078281fec7d11405b52becfb6931b8da840aab890d53b29e33b7cc1d"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "0af5b7b5b01a74fe0bb1f37b178df0c4bbb264c5390ab37e3ce0c19bfcf26d61"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "46f5d79e0cc86d2695ee70b56bf58c84f101bd40f31f29f1247b7505dbee09aa"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "9a0cc8377d83c9a758f9061c8d8a4d531a96f4241afcec47a19ce65efea7f9f1"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "cc73737bbb4ce53b6b76dada3f878bf0e1cd740a2b142edeb7eb46ff21c97118"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "8a26998f2e832dfb4a22731526d9be414b5a75cbc94223eeb7d49d756deab21d"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "08c92877298598a9e7daeba010ff62b15ed8e46c1fa698a3ede99d27492b8532"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "4ddfa5ac5acd3602b7a0e4cacf19f1de1148d616cd81ec9e5099ea63405781ec"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "94181e85b086de552fd41a58a6ca1f38d3e1ebb6973827cb2059a39ca67b0f61"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "1359d80e7f4abe2be3fc637d5c81081cdd78710112f5f7cf42863089468f4cfb"
+        }
+      ]
+    },
+    {
+      "status": "PASS_90D",
+      "symbol": "NIGHTUSDT",
+      "date_utc": "2026-10-10",
+      "first_day": "2026-07-13",
+      "last_day": "2026-10-10",
+      "verified_bars": 90,
+      "missing_days": [],
+      "sources": [
+        {
+          "month": "2026-07",
+          "status": "PASS",
+          "zip_sha256": "0f302668c4b629b20413b739239595561e0baef9f066b201b84c3f91d35eb89e",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-08",
+          "status": "PASS",
+          "zip_sha256": "4eea5d7c786d0905b71f17cb7847753cca4d2251653958d4230ec7fc1ff77832",
+          "daily_bars": 31
+        },
+        {
+          "month": "2026-09",
+          "status": "PASS",
+          "zip_sha256": "5865ac5359f1aea1e65b014426a0544007e45008fab13cc614d71bdc896f66fc",
+          "daily_bars": 30
+        },
+        {
+          "daily": "2026-10-01",
+          "status": "PASS",
+          "zip_sha256": "96419e009780cea497a22f2f44b3fb5152dfe0c34547b8d02467efaabb1689d6"
+        },
+        {
+          "daily": "2026-10-02",
+          "status": "PASS",
+          "zip_sha256": "8d618e4b556cea3c21e3ca69127bea1ee20c021df3c6ccf868b4edbf212cdc24"
+        },
+        {
+          "daily": "2026-10-03",
+          "status": "PASS",
+          "zip_sha256": "d86593999503dc5eb3aa8cbb136c3f9824d08cea9c035ae9aed1d3880471d7db"
+        },
+        {
+          "daily": "2026-10-04",
+          "status": "PASS",
+          "zip_sha256": "53c10fe115a5295264205b107ae7c258bb0c9e767e6e660018a8c82a7b94197b"
+        },
+        {
+          "daily": "2026-10-05",
+          "status": "PASS",
+          "zip_sha256": "729550f63c6b1efe75e8b3df16641a834b50ba24ef067a769be36ec6cc5706ac"
+        },
+        {
+          "daily": "2026-10-06",
+          "status": "PASS",
+          "zip_sha256": "b22c3923b77037b76fd4640319080851770d75b8dc0b8c5dc436fc86ef774313"
+        },
+        {
+          "daily": "2026-10-07",
+          "status": "PASS",
+          "zip_sha256": "9f740278964d365be842452bf183fedb58170589e4e7291a257046dc55bb6008"
+        },
+        {
+          "daily": "2026-10-08",
+          "status": "PASS",
+          "zip_sha256": "8ea51919a48944dc8ef05e988f5e8b29e67812d2a540cc439e24ca8825c6fa35"
+        },
+        {
+          "daily": "2026-10-09",
+          "status": "PASS",
+          "zip_sha256": "a59ac2f48bc7dbeff97e6e22d4cae58a77365ffb63146132e11b6c82b58c2d13"
+        },
+        {
+          "daily": "2026-10-10",
+          "status": "PASS",
+          "zip_sha256": "3c58b5625b38ab82343f2288c5106e3017fbe12ce00dff685bdf6aaad5ff4251"
+        }
+      ]
+    }
+  ],
+  "historical_point_in_time_active_membership_certified": false,
+  "watchlist_30d_warmup_reconstructed": false,
+  "original_P2_full_market_rank_certified": false,
+  "eligible_for_live_paper_entries": false,
+  "never_retroactively_enter_missed_5m_bars": true
+}
