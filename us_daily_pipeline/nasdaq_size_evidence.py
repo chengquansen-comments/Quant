@@ -76,6 +76,22 @@ def run(root=ROOT,now=None,fetch=None):
     signal=dt.date.fromisoformat(session)
     if (ny.date()-signal).days>4:
         raise ValueError("NASDAQ_SIZE_GATE: noncurrent market snapshot")
+    dest=root/"size_filter_evidence"
+    target=dest/(session+".json")
+    if target.exists():
+        old=json.loads(target.read_text(encoding="utf-8"))
+        if old.get("market_session")!=session or old.get("cohort_sha256")!=cohort:
+            raise ValueError("NASDAQ_SIZE_GATE: cached snapshot identity mismatch")
+        old_utc=dt.datetime.fromisoformat(old["retrieved_at_utc"].replace("Z","+00:00"))
+        if old_utc.tzinfo is None:raise ValueError("NASDAQ_SIZE_GATE: invalid cached observation")
+        old_ny=old_utc.astimezone(ZoneInfo("America/New_York"))
+        if old_ny.date()>signal and old_ny.time()>=dt.time(9,30):
+            raise ValueError("NASDAQ_SIZE_GATE: cached snapshot is after next market opening")
+        print("NASDAQ_SIZE_ALREADY_SEALED "+json.dumps({"session":session,
+              "source_sha256":old["source_sha256"],"retrieved":old["retrieved_at_utc"]}))
+        return old
+    if ny.date()>signal and ny.time()>=dt.time(9,30):
+        raise ValueError("NASDAQ_SIZE_GATE: post-next-open quote must not represent prior EOD")
     if fetch is None:
         def fetch():
             req=urllib.request.Request(NASDAQ_URL,headers={
@@ -121,17 +137,8 @@ def run(root=ROOT,now=None,fetch=None):
         "screening_policy":"common stocks only; strict name evidence, others unverified",
         "source_rows":len(parsed),"matched_to_frozen_cohort":len(matched),
         "stats":statuses,"security_types":types,"market_caps":cap_rows}
-    dest=root/"size_filter_evidence"
     dest.mkdir(parents=True,exist_ok=True)
-    target=dest/(session+".json")
-    # Snapshots are never retroactively overwritten. A later run can collect a
-    # new snapshot next session but cannot silently rewrite earlier evidence.
-    if target.exists():
-        old=json.loads(target.read_text(encoding="utf-8"))
-        if old.get("market_session")!=session or old.get("cohort_sha256")!=cohort:
-            raise ValueError("NASDAQ_SIZE_GATE: existing snapshot identity mismatch")
-        print("NASDAQ_SIZE_ALREADY_SEALED "+json.dumps({"session":session,"source_sha256":old["source_sha256"]}))
-        return old
+    # First valid EOD observation is immutable within a market session.
     target.write_text(json.dumps(packet,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print("NASDAQ_SIZE_SNAPSHOT "+json.dumps({"session":session,"matched":len(matched),
         "common_cap":statuses["cap_with_verified_security_type"],
