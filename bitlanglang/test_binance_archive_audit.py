@@ -22,7 +22,7 @@ def archive(interval,micros=False,missing=None):
 class OfficialArchiveTests(unittest.TestCase):
     def test_paths_and_checksum(self):
         p,n=a.path_for("mark","futures/um","markPriceKlines","5m","BTCUSDT",DAY)
-        self.assertIn("/futures/um/daily/markPriceKlines/BTCUSDT/5m/",p)
+        self.assertIn("data/futures/um/daily/markPriceKlines/BTCUSDT/5m/",p)
         data=archive("5m")
         digest=hashlib.sha256(data).hexdigest()
         self.assertEqual(a.verify_checksum(data,(digest+"  "+n).encode(),n),digest)
