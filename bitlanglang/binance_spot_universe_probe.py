@@ -65,7 +65,7 @@ def probe(day,batch_index=0,batch_size=20,info_get=json_fetch,download=archive.r
     if target>=current.date()-dt.timedelta(days=1):
         raise ValueError("ARCHIVE_PUBLICATION_BUFFER_REQUIRED")
     symbols=current_spot_universe(info_get(EXCHANGE_INFO_URL))
-    signature=hashlib.sha256(("\\n".join(symbols)+"\\n").encode()).hexdigest()
+    signature=hashlib.sha256(("\n".join(symbols)+"\n").encode()).hexdigest()
     # UTC date partition for two *completed* daily candles.
     previous=(target-dt.timedelta(days=1)).isoformat()
     chosen=symbols[batch_index*batch_size:(batch_index+1)*batch_size]
@@ -112,7 +112,7 @@ def markdown(report):
                      r.get("error_category","-")))+" |")
     lines+=["","数据来源：Binance 官方日级 ZIP + .CHECKSUM，UTC 连续两个已收盘日。",
             "任何404、单日K缺失、SHA256错误或现货币种历史成员不明均不得标记为正式 P2 全市场覆盖。"]
-    return "\\n".join(lines)+"\\n"
+    return "\n".join(lines)+"\n"
 
 def main():
     p=argparse.ArgumentParser()
@@ -131,9 +131,9 @@ def main():
                 "historical_point_in_time_universe_certified":False,
                 "original_P2_full_market_rank_certified":False,
                 "eligible_for_live_paper_entries":False}
-    (out/"universe_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\\n",encoding="utf-8")
+    (out/"universe_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     (out/"universe_audit.md").write_text(markdown(report) if "records" in report
-          else "# Bit浪浪｜USDT 历史覆盖探测失败\\n\\n"+str(report.get("error",""))+"\\n",encoding="utf-8")
+          else "# Bit浪浪｜USDT 历史覆盖探测失败\n\n"+str(report.get("error",""))+"\n",encoding="utf-8")
     print("BITLANGLANG_SPOT_USDT_HISTORICAL_PILOT",report["status"],
           report.get("batch_pass",0),"/",report.get("batch_total",0),
           report.get("error",""))
