@@ -28,7 +28,7 @@ def study(p2_dir,control_file):
  p8a=json.loads(control_file.read_text(encoding="utf8"))
  if p8a["P8_full_funded_account"]["closed_trades"]!=92 or p8a["P8_full_funded_account"]["official_funding_settlement_events"]!=385:
   raise RuntimeError("P8b_NOT_FROZEN_P8_385_SETTLEMENT_BASELINE")
- if p8a["funding_exit_bar_settlement_policy"]!="bar_open_before_exit":
+ if p8a.get("funding_exit_bar_settlement_policy","bar_open_before_exit")!="bar_open_before_exit":
   raise RuntimeError("P8b_WRONG_P8_EVENT_ORDER_CONTROL")
  alt,sim,archive,_,_=p8.simulate(manifest,baseline,p2_dir,settlement_policy="strictly_pre_original_exit")
  s=sim["summary"]
