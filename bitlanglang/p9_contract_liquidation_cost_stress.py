@@ -123,7 +123,12 @@ def stressed_mark_buffers(t,intra,mmrs=HYPOTHETICAL_MMRS,side_cost=silo.SIDE_COS
  final_day=dt.datetime.fromtimestamp(end/1000,dt.timezone.utc).date()
  while day<=final_day:
   raw,marks=intra(sym,day)
-  if len(raw)!=288 or len(marks)!=288:raise RuntimeError(f"P9_MISSING_TRUE_FUTURES_MARK_5M {sym} {day}")
+  # Preserve P2/P7's exact required invariant: 288 trade candles and
+  # each trade-candle timestamp has Mark data. Mark archive itself can carry
+  # extra historical bars; requiring exactly 288 Mark dictionary keys is a
+  # stricter rule than the previously audited real execution engine.
+  if len(raw)!=288 or any(x["t"] not in marks for x in raw):
+   raise RuntimeError(f"P9_MISSING_TRUE_FUTURES_MARK_5M {sym} {day}")
   for candle in raw:
    ts=candle["t"]
    if ts<start or ts>end:continue
