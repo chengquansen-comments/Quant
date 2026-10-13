@@ -228,11 +228,9 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"schema": "SQQQ_price_only_baseline_v1.0",
              "status": "BLOCKED", "reason_type": type(exc).__name__,
-             "reason": str(exc), "automatic_orders_enabled": False}, indent=2) + "
-")
+             "reason": str(exc), "automatic_orders_enabled": False}, indent=2) + "\n")
         raise
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": result["status"], "last": result["source"]["last"],
            "scenarios": len(result["backtests"]), "alpha": False,
            "orders": False}, ensure_ascii=False), flush=True)
