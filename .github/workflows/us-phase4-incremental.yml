@@ -52,7 +52,7 @@ jobs:
         id: market_cap
         continue-on-error: true
         run: python us_daily_pipeline/nasdaq_size_evidence.py
-      - name: Apply PIT-gated common-stock capitalization liquidity and price overlay
+      - name: Apply source-backed common-stock capitalization liquidity and price overlay
         run: python us_daily_pipeline/size_liquidity_filter.py
       - name: Validate one mixed-asset ten-strategy research digest and missing history accounting
         run: python us_daily_pipeline/phase5_mixed_research_digest.py
