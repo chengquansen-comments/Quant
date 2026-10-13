@@ -57,12 +57,18 @@ class ForwardJournalTests(unittest.TestCase):
     def test_existing_market_baseline_not_oos(self):
         rows,audit,source=self.fake()
         with patch.object(m,"verified_bars",return_value=(rows,audit)):
-            record=m.make_record(dt.datetime(2026,10,12,19,tzinfo=NY),b"fixture",source,"")
+            record=m.make_record(dt.datetime(2026,10,12,20,tzinfo=NY),b"fixture",source,"")
         self.assertEqual(record["classification"],"BASELINE_ONLY")
         self.assertFalse(record["independent_market_forward"])
         self.assertFalse(record["independent_macro_forward"])
         self.assertFalse(record["auto_orders"])
         self.assertEqual(record["H20_label"],"PENDING_NOT_MATURE")
+    def test_future_provenance_rejected(self):
+        rows,audit,source=self.fake("2026-10-13")
+        source["run_created_at"]="2026-10-14T23:40:00Z"
+        with patch.object(m,"verified_bars",return_value=(rows,audit)):
+            with self.assertRaisesRegex(ValueError,"UPSTREAM_RUN_FROM_FUTURE"):
+                m.make_record(dt.datetime(2026,10,13,20,tzinfo=NY),b"fixture",source,"")
     def test_future_never_uses_old_run(self):
         rows,audit,source=self.fake("2026-10-13")
         source["run_created_at"]="2026-10-13T12:00:00Z"
@@ -72,7 +78,7 @@ class ForwardJournalTests(unittest.TestCase):
     def test_market_future_after_close_without_account_alpha(self):
         rows,audit,source=self.fake("2026-10-13")
         with patch.object(m,"verified_bars",return_value=(rows,audit)):
-            record=m.make_record(dt.datetime(2026,10,13,19,tzinfo=NY),b"fixture",source,"")
+            record=m.make_record(dt.datetime(2026,10,13,20,tzinfo=NY),b"fixture",source,"")
         self.assertEqual(record["classification"],"FUTURE_PROSPECTIVE")
         self.assertTrue(record["independent_market_forward"])
         self.assertFalse(record["independent_macro_forward"])
