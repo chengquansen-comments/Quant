@@ -47,7 +47,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile C paper only public market path
-        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py bitlanglang/paper_layered_report.py bitlanglang/paper_report_runtime.py
+        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py bitlanglang/paper_layered_report.py bitlanglang/paper_report_runtime.py bitlanglang/paper_preflight.py
       - name: Restore PERSISTENT state from independent audited Git branch
         shell: bash
         run: |
@@ -69,6 +69,18 @@ jobs:
           set +e
           ACTION="$USER_ACTION"
           if [ "$PAPER_KILL_SWITCH" = 'true' ]; then ACTION=halt; HALT_REASON='Repository risk kill switch'; fi
+          # Probe official PUBLIC endpoints before any eligible read-only tick.
+          # 451 = do not retry via proxies/alternate venues or auto-reset HALTED.
+          if [ "$ACTION" = once ] || [ "$ACTION" = resume_flat ]; then
+            python bitlanglang/paper_preflight.py --output "$RUNNER_TEMP/paper_state/preflight.json"
+            PREFLIGHT_RC=$?
+            if [ "$PREFLIGHT_RC" -ne 0 ]; then
+              python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --status
+              echo "$PREFLIGHT_RC" > "$RUNNER_TEMP/paper_rc.txt"
+              echo 'BINANCE_PUBLIC_PREFLIGHT_FAIL_CLOSED: paper ledger untouched, no fake new tick'
+              exit 0
+            fi
+          fi
           if [ "$ACTION" = halt ]; then
             python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --halt "$HALT_REASON"
             RC=$?
@@ -115,6 +127,7 @@ jobs:
             ${{ runner.temp }}/paper_state/latest_status.md
             ${{ runner.temp }}/paper_state/decision_report.json
             ${{ runner.temp }}/paper_state/decision_report.md
+            ${{ runner.temp }}/paper_state/preflight.json
           if-no-files-found: warn
           retention-days: 14
       - name: Commit PERSISTENT journal and state to dedicated isolated branch
