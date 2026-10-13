@@ -124,6 +124,9 @@ def build(root=ROOT):
     source=json.loads((folder/"mixed_daily_candidates.json").read_text())
     b=[x for x in source if verdict.get(x["symbol"],{}).get("pass_b")]
     c=[x for x in source if verdict.get(x["symbol"],{}).get("pass_c")]
+    from collections import Counter as _Counter
+    by_b=_Counter(x["strategy_id"] for x in b)
+    by_c=_Counter(x["strategy_id"] for x in c)
     result={"status":"PASS_FILTER_APPLIED_WITH_EVIDENCE_GAPS",
             "version":POLICY["version"],"market_session":audit["market_session"],
             "policy":POLICY,"cohort_sha256":cohort,
@@ -133,6 +136,7 @@ def build(root=ROOT):
             "b_qualified_asset_count":sum(v["pass_b"] for v in verdict.values()),
             "c_qualified_asset_count":sum(v["pass_c"] for v in verdict.values()),
             "b_qualified_candidate_count":len(b),"c_qualified_candidate_count":len(c),
+            "b_by_strategy":dict(by_b),"c_by_strategy":dict(by_c),
             "excluded_or_unverified":dict(reasons),
             "market_cap_pit_backtest_available":False,
             "historical_ab_c_results":"BLOCKED_PIT_CAP_HISTORY_NOT_VERIFIED",
@@ -147,6 +151,9 @@ def build(root=ROOT):
         "无可靠且当日可知的市值或证券类型时，**不放行**，绝不按零收益、无信号或不达标市值处理。","",
         f"- 原始候选A：{len(source)}；B已核实通过：{len(b)}；C已核实通过：{len(c)}。",
         f"- 有效筛选资产：{len(verdict)}；已核实通过资产B：{result['b_qualified_asset_count']}；C：{result['c_qualified_asset_count']}。",
+        "","| 策略 | B组≥10亿通过 | C组≥20亿通过 |","|---|---:|---:|",
+        *["| "+spec["name"]+" | "+str(by_b[spec["id"]])+" | "+str(by_c[spec["id"]])+" |"
+          for spec in json.loads((root/"strategy_registry.json").read_text())["strategies"]],
         "- 数据缺口："+json.dumps(dict(reasons),ensure_ascii=False,sort_keys=True),
         "- 最近一周B/C市值过滤回测：**BLOCKED**，尚无完整历史时点（PIT）市值，不得使用今天市值筛历史信号。",
         "- 20日成交额使用拆股调整收盘价×原始成交量的研究代理，未证实所有拆股历史的一致性；只作为初筛。",
