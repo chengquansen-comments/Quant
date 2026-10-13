@@ -69,6 +69,18 @@ def archive(root=ROOT):
             size_overlay.get("orders_enabled") is not False or
             size_overlay.get("original_research_unchanged") is not True):
             raise ValueError("P5_ARCHIVE_GATE: invalid size-filter evidence")
+    selected_b=[]
+    selected_c=[]
+    if size_overlay is not None:
+        selected_b=json.loads((folder/"size_filter_b_candidates.json").read_text(encoding="utf-8"))
+        selected_c=json.loads((folder/"size_filter_c_candidates.json").read_text(encoding="utf-8"))
+        original={(x["asset_id"],x["strategy_id"],x["direction"]) for x in candidates}
+        bkeys={(x["asset_id"],x["strategy_id"],x["direction"]) for x in selected_b}
+        ckeys={(x["asset_id"],x["strategy_id"],x["direction"]) for x in selected_c}
+        if (len(selected_b)!=size_overlay["b_qualified_candidate_count"] or
+            len(selected_c)!=size_overlay["c_qualified_candidate_count"] or
+            not ckeys.issubset(bkeys) or not bkeys.issubset(original)):
+            raise ValueError("P5_ARCHIVE_GATE: filtered candidate identities mismatch")
     payload={
         "schema_version":"1.0","market_session":session,
         "source":"Alpaca SIP split-adjusted OHLCV research proxy",
@@ -81,6 +93,7 @@ def archive(root=ROOT):
         "human_readable_report_markdown":report,
         "recent_week_event_study":recent_week,
         "size_liquidity_filter":size_overlay,
+        "size_filter_b_candidates":selected_b,"size_filter_c_candidates":selected_c,
         "orders_enabled":False,"confirmed_trade_signals":False,
         "retrospective_constituent_PIT":False,
         "independent_forward_oos":False,
