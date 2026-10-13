@@ -36,9 +36,12 @@ class SpotArchiveUniverseTests(unittest.TestCase):
         info=universe()
         info["symbols"].append({"symbol":"TUSDT","status":"TRADING","quoteAsset":"USDT",
                                 "isSpotTradingAllowed":True})
+        info["symbols"].append({"symbol":"币安人生USDT","status":"TRADING","quoteAsset":"USDT",
+                                "isSpotTradingAllowed":True})
         selected=u.current_spot_universe(info)
         self.assertIn("TUSDT",selected)
-        self.assertEqual(len(selected),93)
+        self.assertIn("币安人生USDT",selected)
+        self.assertEqual(len(selected),94)
         self.assertEqual(a.path_for("spot","spot","klines","1d","TUSDT",DAY)[1],
                          "TUSDT-1d-"+DAY+".zip")
 
