@@ -297,6 +297,37 @@ def replay_active_spot_watchlist(dates,day):
             "source_scope":"OKX_PAIRS_STILL_LIVE_AT_SNAPSHOT_ONLY",
             "eligible_to_auto_trade":False}
 
+def independent_three_hard_gates(dates, day, symbol, btc90):
+    """Evaluate three independent historical leader proxies at THIS closed UTC day.
+
+    This is separate from both market-season permission and original Top10
+    admission history. Previously admitted watchlist members are rechecked
+    without requiring them to still be on today's Top10.
+    """
+    alt90=pit.last_k(dates.get(symbol,{}),day,90)
+    if alt90 is None or btc90 is None:
+        return {"hard1":"INSUFFICIENT","hard2":"INSUFFICIENT",
+                "hard3":"INSUFFICIENT","all_three":False,
+                "reason":"less_than_90_continuous_aligned_closed_days"}
+    frozen=pit.hard_gates(alt90,btc90)
+    wave=original_md.first_wave_participation(alt90,btc90)
+    one=bool(frozen["hard1_good_daily_structure"])
+    two=bool(wave["passed"])
+    three=bool(frozen["hard3_relative_strength"])
+    return {
+        "hard1":"PASS" if one else "FAIL",
+        "hard2":"PASS" if two else "FAIL",
+        "hard3":"PASS" if three else "FAIL",
+        "all_three":one and two and three,
+        "hard2_evidence":wave,
+        "hard1_box":frozen["hard1_box_evidence"],
+        "hard1_overhead":frozen["hard1_overhead_evidence"],
+        "hard3_btc_down_days":frozen["hard3_btc_down_days"],
+        "hard3_median_relative_pct":frozen["hard3_median_relative_pct"],
+        "frozen_p2_market_permission":frozen["market_spring_summer_proxy"],
+        "frozen_p2_full_admission":frozen["qualified_research_proxy"],
+        "research_proxy_not_human_confirmation":True}
+
 def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     if workers<1 or workers>MAX_WORKERS:raise ValueError("OKX_WORKER_BOUND")
     day=(dt.datetime.fromtimestamp(server_ms/1000,UTC).date()-dt.timedelta(days=1))
@@ -341,33 +372,35 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     season=classify_market_season(btc90,dates,day)
     season_original=original_md.market_season(btc90,eth90)
     active_watchlist=replay_active_spot_watchlist(dates,day)
-    independent={}
-    for row in top:
-        symbol=row["symbol"]
-        alt90=pit.last_k(dates[symbol],day,90)
-        if alt90 is None or btc90 is None:
-            independent[symbol]={"hard1":"INSUFFICIENT","hard2":"INSUFFICIENT",
-                                 "hard3":"INSUFFICIENT","all_three":False,
-                                 "reason":"less_than_90_continuous_aligned_closed_days"}
-            continue
-        frozen=pit.hard_gates(alt90,btc90)
-        wave=original_md.first_wave_participation(alt90,btc90)
-        one=bool(frozen["hard1_good_daily_structure"])
-        two=bool(wave["passed"])
-        three=bool(frozen["hard3_relative_strength"])
-        independent[symbol]={
-            "hard1":"PASS" if one else "FAIL",
-            "hard2":"PASS" if two else "FAIL",
-            "hard3":"PASS" if three else "FAIL",
-            "all_three":one and two and three,
-            "hard2_evidence":wave,
-            "hard1_box":frozen["hard1_box_evidence"],
-            "hard1_overhead":frozen["hard1_overhead_evidence"],
-            "hard3_btc_down_days":frozen["hard3_btc_down_days"],
-            "hard3_median_relative_pct":frozen["hard3_median_relative_pct"],
-            "frozen_p2_market_permission":frozen["market_spring_summer_proxy"],
-            "frozen_p2_full_admission":frozen["qualified_research_proxy"],
-            "research_proxy_not_human_confirmation":True}
+    independent={x["symbol"]:independent_three_hard_gates(dates,day,x["symbol"],btc90)
+                 for x in top}
+    # Strict order: market season -> per-symbol independent hard1/2/3 ->
+    # only then may the separate 5m workflow call OKX 5m endpoints.
+    # An earlier admission never grandfather-passes today's hard gates.
+    watchlist_current=[]
+    for item in active_watchlist.get("latest_watchlist",[]):
+        sym=item["symbol"]
+        gates=independent.get(sym)
+        if gates is None:
+            gates=independent_three_hard_gates(dates,day,sym,btc90)
+        item["latest_three_hard_gates"]=gates
+        item["latest_three_hard_gates_day_utc"]=str(day)
+        watchlist_current.append({"symbol":sym,
+                                  "all_three":gates["all_three"],
+                                  "hard1":gates["hard1"],
+                                  "hard2":gates["hard2"],
+                                  "hard3":gates["hard3"]})
+    eligible_5m=[x["symbol"] for x in watchlist_current
+                 if season_original["new_long_permission"] and x["all_three"]]
+    five_minute_preconditions={
+        "status":"GATE_READY" if eligible_5m else "SKIP_5M",
+        "date_utc":str(day),
+        "market_season_permission":season_original["new_long_permission"],
+        "independent_three_hard_gates_on_latest_closed_day":watchlist_current,
+        "eligible_symbols":eligible_5m,
+        "eligible_symbol_count":len(eligible_5m),
+        "research_proxy_not_original_md_numerical_rules":True,
+        "no_order_without_three_daily_buy_setups":True}
     if [x["symbol"] for x in full["original_market_top10"]]!=[x["symbol"] for x in top]:
         raise OKXSourceError("OKX_ORIGINAL_PIT_TOP10_PARITY_FAILED")
     live_instruments={k:swaps.get(k) for k in wanted}
@@ -394,6 +427,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
                       "hard_gates_independent":independent[x["symbol"]],
                       "eligible_for_shadow_trade":False} for x in full["original_market_top10"]],
             "active_spot_watchlist_30d":active_watchlist,
+            "five_minute_preconditions":five_minute_preconditions,
              "historical_30d_watchlist_warmup_complete":False,
             "past_delisted_spot_universe_coverage_complete":False,
             "p2_native_okx_shadow_tradable":False}
