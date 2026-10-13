@@ -44,6 +44,10 @@ def build(state):
                          "last_poll_ms":state.get("last_poll_ms"),
                          "last_error":state.get("last_error")}
     report["status"]=engine.printable_status(state)
+    today=dt.datetime.now(dt.timezone.utc).date()
+    daily=state.get("latest_daily_day")
+    report["daily_freshness"]="CURRENT" if daily==str(today-dt.timedelta(days=1)) else "STALE_OR_UNVERIFIED"
+    report["trading_authorized"]=False if report["daily_freshness"]!="CURRENT" or state["status"]!="ACTIVE" else report["allow_new_long"]
     report["complete"]=True
     return report
 
@@ -60,6 +64,8 @@ def render(report):
            str(report.get("season_policy","")),
            "\n## G. 模拟盘账户与数据完整性",
            "- 状态："+s["status"],
+           "- UTC日报数据新鲜度："+report["daily_freshness"],
+           "- 新开仓许可（仅只读展示）："+str(report["trading_authorized"]),
            "- 最近轮询毫秒时间戳（UTC Unix ms）："+str(s["last_poll_ms"]),
            "- 最近完整UTC日："+str(s["latest_completed_utc_day"]),
            "- 当前持仓："+str(s["open_symbol"] or "空仓"),
