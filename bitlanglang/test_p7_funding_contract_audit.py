@@ -34,6 +34,27 @@ class FundingTests(unittest.TestCase):
   raw=make_zip(f"timestamp,value\n{now},0.001\n")
   with self.assertRaisesRegex(RuntimeError,"UNKNOWN_OFFICIAL_FUNDING_SCHEMA"):
    p.parse_funding_zip(raw,"ABCUSDT",(2025,1))
+ def test_real_frozen_same_bar_stop_is_valid_and_has_no_funding_settlement(self):
+  # P2 has a true NKNUSDT entry and stop sharing one 5m open timestamp.
+  u=trade()
+  u["exit_utc"]=u["entry_utc"]
+  u["legs"]=[{"ts":t("2025-01-01T01:00:00Z"),"fraction":1.,"reason":"MARK_STOP","fill":98.}]
+  self.assertEqual(p.trade_funding_windows([u]),[])
+  self.assertEqual(p.settlements_in_trade(u,{}),[])
+  rows,cash=p.funding_for_trade(u,[],lambda s,ts:100.)
+  self.assertEqual(rows,[])
+  self.assertEqual(cash,0.)
+  def tape(sym,date):
+   stamp=t("2025-01-01T00:00:00Z")
+   xs=[];marks={}
+   for i in range(288):
+    k=stamp+i*300000
+    x={"t":k,"o":100.,"h":100.1,"l":99.,"c":100.,"v":10.}
+    xs.append(x);marks[k]=x
+   return xs,marks
+  risk=p.market_access_tape_and_buffer(u,intraday=tape)
+  self.assertEqual(risk["five_min_bars_with_open_position"],1)
+
  def test_no_funding_month_is_not_zero(self):
   with self.assertRaisesRegex(RuntimeError,"MISSING_FUNDING_ARCHIVE"):
    p.settlements_in_trade(trade(),{})
