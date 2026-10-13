@@ -6,7 +6,7 @@ not missing candles: exact UTC cadence is independently checked. 2025+ Spot
 archive timestamps are microseconds; USD-M timestamps normally milliseconds.
 """
 from __future__ import annotations
-import argparse,csv,datetime as dt,gzip,hashlib,io,json,math,pathlib,re,urllib.error,urllib.request,zipfile
+import argparse,csv,datetime as dt,gzip,hashlib,io,json,math,pathlib,re,urllib.error,urllib.parse,urllib.request,zipfile
 
 BASE="https://data.binance.vision/"
 DAY_MS=86400000
@@ -16,9 +16,22 @@ SYMBOLS=("BTCUSDT","ETHUSDT")
 MAX_ZIP_BYTES=15_000_000
 MAX_ROWS=2000
 
+def valid_symbol(symbol):
+    # Binance spot has official Unicode asset symbols. Do not silently drop
+    # actual assets; exclude separators, control/space and unsafe path parts.
+    return (isinstance(symbol,str) and symbol.endswith("USDT")
+            and 1<=len(symbol[:-4])<=40
+            and not any(c in "/\\\\?#%" or c.isspace() or ord(c)<32 or ord(c)==127
+                        for c in symbol))
+
 def path_for(label,market,family,interval,symbol,date):
+    if not valid_symbol(symbol):raise ValueError("UNSAFE_ARCHIVE_SYMBOL")
     name=f"{symbol}-{interval}-{date}.zip"
-    path=f"data/{market}/daily/{family}/{symbol}/{interval}/{name}"
+    # Percent-encode BOTH path directory and filename; returned manifest name
+    # stays in the official original Unicode spelling for SHA256 verification.
+    encoded=urllib.parse.quote(symbol,safe="")
+    basename=urllib.parse.quote(name,safe="")
+    path=f"data/{market}/daily/{family}/{encoded}/{interval}/{basename}"
     return path,name
 
 def retrieve(url,timeout=24):
@@ -132,7 +145,7 @@ def inspect(date,symbols=SYMBOLS,download=retrieve,verified_dir=None):
         raise ValueError("ONLY_CLOSED_PAST_UTC_DAYS")
     files=[]
     for symbol in symbols:
-        if not re.fullmatch(r"[A-Z0-9]{1,24}USDT",symbol):
+        if not valid_symbol(symbol):
             raise ValueError("INVALID_SYMBOL")
         for label,market,family,interval in STREAMS:
             path,name=path_for(label,market,family,interval,symbol,date)
