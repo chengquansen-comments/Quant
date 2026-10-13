@@ -1,8 +1,305 @@
 {
   "binance_paper_ledger_touched": false,
+  "btc_swap_5m_and_mark": {
+    "aligned_bars": 11,
+    "btc_mark_last_close": 83288.9,
+    "btc_trade_last_close": 83290.0,
+    "latest_closed_bar_ms": 1791864300000
+  },
+  "btc_swap_realized_funding": {
+    "last_settlement_ms": 1791849600000,
+    "settled_records": 10
+  },
+  "cross_exchange_data_mixed": false,
+  "daily_scan_anchor_ms": 1791864721247,
   "eligible_to_auto_trade": false,
-  "error": "OKXSourceError: OKX_CANDLE_FROM_FUTURE",
+  "jurisdictional_eligibility_unverified": true,
+  "native_data": {
+    "btc_90d_complete": true,
+    "date_utc": "2026-10-12",
+    "historical_30d_watchlist_warmup_complete": false,
+    "market": "OKX_NATIVE_ONLY",
+    "p2_native_okx_shadow_tradable": false,
+    "past_delisted_spot_universe_coverage_complete": false,
+    "rankable_closed_two_day_alts": 409,
+    "spot_universe_sha256": "d6de1388043c881c6267c203254df247ecc291e030e5f9ae23c9eccb12557fe0",
+    "spot_usdt_symbols": 419,
+    "swap_usdt_symbols": 485,
+    "top10": [
+      {
+        "day_change_pct": 31.990379,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 0.001578,
+            "box_low": 0.001318,
+            "box_width_pct": 19.727,
+            "breakout_day_utc": "2026-09-19"
+          },
+          "hard1_good_daily_structure": true,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": null,
+            "no_overhead_within_90d": true,
+            "passed_research_proxy": true,
+            "upside_distance_pct": null
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": 0.482,
+          "hard3_relative_strength": true,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "RSR-USDT",
+        "native_usdt_swap_id": "RSR-USDT-SWAP",
+        "rank": 1,
+        "symbol": "RSRUSDT"
+      },
+      {
+        "day_change_pct": 12.830741,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "qualified_research_proxy": false,
+          "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+        },
+        "history_90d_complete": false,
+        "native_spot_id": "CT-USDT",
+        "native_usdt_swap_id": "CT-USDT-SWAP",
+        "rank": 2,
+        "symbol": "CTUSDT"
+      },
+      {
+        "day_change_pct": 12.57379,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "qualified_research_proxy": false,
+          "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+        },
+        "history_90d_complete": false,
+        "native_spot_id": "XSOXS-USDT",
+        "native_usdt_swap_id": null,
+        "rank": 3,
+        "symbol": "XSOXSUSDT"
+      },
+      {
+        "day_change_pct": 11.374612,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 0.11274,
+            "box_low": 0.08794,
+            "box_width_pct": 28.201,
+            "breakout_day_utc": "2026-09-22"
+          },
+          "hard1_good_daily_structure": true,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": null,
+            "no_overhead_within_90d": true,
+            "passed_research_proxy": true,
+            "upside_distance_pct": null
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": 1.067,
+          "hard3_relative_strength": true,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "SAFE-USDT",
+        "native_usdt_swap_id": null,
+        "rank": 4,
+        "symbol": "SAFEUSDT"
+      },
+      {
+        "day_change_pct": 9.072621,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 0.004813,
+            "box_low": 0.00425,
+            "box_width_pct": 13.247,
+            "breakout_day_utc": "2026-10-05"
+          },
+          "hard1_good_daily_structure": false,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": 0.0056,
+            "no_overhead_within_90d": false,
+            "passed_research_proxy": false,
+            "upside_distance_pct": 3.28
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": 0.459,
+          "hard3_relative_strength": true,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "SKL-USDT",
+        "native_usdt_swap_id": null,
+        "rank": 5,
+        "symbol": "SKLUSDT"
+      },
+      {
+        "day_change_pct": 6.328478,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 0.2052,
+            "box_low": 0.1779,
+            "box_width_pct": 15.346,
+            "breakout_day_utc": "2026-09-22"
+          },
+          "hard1_good_daily_structure": false,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": 0.2142,
+            "no_overhead_within_90d": false,
+            "passed_research_proxy": false,
+            "upside_distance_pct": 1.18
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": -0.513,
+          "hard3_relative_strength": false,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "DATA-USDT",
+        "native_usdt_swap_id": "DATA-USDT-SWAP",
+        "rank": 6,
+        "symbol": "DATAUSDT"
+      },
+      {
+        "day_change_pct": 4.452226,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 2.111,
+            "box_low": 1.677,
+            "box_width_pct": 25.88,
+            "breakout_day_utc": "2026-10-06"
+          },
+          "hard1_good_daily_structure": false,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": 2.094,
+            "no_overhead_within_90d": false,
+            "passed_research_proxy": false,
+            "upside_distance_pct": 0.29
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": 3.773,
+          "hard3_relative_strength": true,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "RENDER-USDT",
+        "native_usdt_swap_id": "RENDER-USDT-SWAP",
+        "rank": 7,
+        "symbol": "RENDERUSDT"
+      },
+      {
+        "day_change_pct": 3.612312,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 0.06656,
+            "box_low": 0.05,
+            "box_width_pct": 33.12,
+            "breakout_day_utc": "2026-09-22"
+          },
+          "hard1_good_daily_structure": false,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": 0.08181,
+            "no_overhead_within_90d": false,
+            "passed_research_proxy": false,
+            "upside_distance_pct": 0.43
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": 2.397,
+          "hard3_relative_strength": true,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "PYTH-USDT",
+        "native_usdt_swap_id": "PYTH-USDT-SWAP",
+        "rank": 8,
+        "symbol": "PYTHUSDT"
+      },
+      {
+        "day_change_pct": 2.778473,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "hard1_box_evidence": {
+            "box_days": 14,
+            "box_high": 0.2918,
+            "box_low": 0.2287,
+            "box_width_pct": 27.591,
+            "breakout_day_utc": "2026-09-19"
+          },
+          "hard1_good_daily_structure": false,
+          "hard1_overhead_evidence": {
+            "nearest_90d_confirmed_high": 0.4143,
+            "no_overhead_within_90d": false,
+            "passed_research_proxy": false,
+            "upside_distance_pct": 0.9
+          },
+          "hard2_first_wave_volume": false,
+          "hard3_btc_down_days": 7,
+          "hard3_median_relative_pct": 1.611,
+          "hard3_relative_strength": true,
+          "market_spring_summer_proxy": false,
+          "qualified_research_proxy": false,
+          "reason": "did_not_pass_all_3_original_leader_gate_proxies_or_market_temperature"
+        },
+        "history_90d_complete": true,
+        "native_spot_id": "STX-USDT",
+        "native_usdt_swap_id": "STX-USDT-SWAP",
+        "rank": 9,
+        "symbol": "STXUSDT"
+      },
+      {
+        "day_change_pct": 2.58226,
+        "eligible_for_shadow_trade": false,
+        "gate_research": {
+          "qualified_research_proxy": false,
+          "reason": "original_top10_has_less_than_90_complete_daily_bars_no_replacement"
+        },
+        "history_90d_complete": false,
+        "native_spot_id": "XMETA-USDT",
+        "native_usdt_swap_id": null,
+        "rank": 10,
+        "symbol": "XMETAUSDT"
+      }
+    ],
+    "utc_asof": "2026-10-13T00:00:00+00:00"
+  },
+  "observed_at_utc": "2026-10-13T04:13:02.271000+00:00",
+  "okx_perpetual_actual_position": null,
+  "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "status": "FAIL_CLOSED",
-  "version": "bitlanglang-okx-shadow-v0.1"
+  "realtime_scan_anchor_ms": 1791864782271,
+  "shadow_trade_count": 0,
+  "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
+  "status": "OKX_SHADOW_RESEARCH_ONLY",
+  "version": "bitlanglang-okx-shadow-v0.1",
+  "watchlist_chronological_history_complete": false
 }
