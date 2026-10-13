@@ -1,0 +1,28 @@
+name: SOXS v12.4 FRED ALFRED Audit
+on:
+  push:
+    branches: [research/soxs-v124-alfred-asof-20261013]
+    paths:
+      - 'us_daily_pipeline/soxs_v124_fred_probe.py'
+      - '.github/workflows/soxs-v124-fred-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query official historical-vintage API (read-only)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python us_daily_pipeline/soxs_v124_fred_probe.py
+      - name: Preserve sanitized evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soxs-v124-fred-vintage-audit
+          path: us_daily_pipeline/output/soxs/fred_vintage_gate.json
+          if-no-files-found: warn
+          retention-days: 30
