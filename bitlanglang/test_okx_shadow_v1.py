@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Offline OKX native Spot -> frozen P2 research -> native SWAP Mark/Funding."""
+import datetime as dt,urllib.parse,unittest
+import okx_shadow_v1 as okx
+
+DAY_MS=okx.DAY_MS
+FIVE_MS=okx.FIVE_MS
+UTC=dt.timezone.utc
+NOW=int(dt.datetime(2026,10,13,4,5,tzinfo=UTC).timestamp()*1000)
+DAY=NOW//DAY_MS*DAY_MS-DAY_MS
+SYMBOLS=["BTCUSDT","ETHUSDT"]+[f"X{i:03d}USDT" for i in range(110)]
+
+def time_bars(sym,limit,bar):
+    date=NOW//DAY_MS*DAY_MS
+    interval=DAY_MS if bar=="1Dutc" else FIVE_MS
+    now_floor=NOW//interval*interval
+    count=min(int(limit),100)
+    rows=[]
+    for i in range(count):
+        t=now_floor-i*interval
+        age=(t-(date-DAY_MS))//DAY_MS
+        rank=SYMBOLS.index(sym)
+        close=100.
+        if bar=="1Dutc" and t==date-DAY_MS and rank>=2:close+=rank
+        o,h,l=100.,max(140.,close+2.),90.
+        flag="0" if i==0 else "1"
+        rows.append([str(t),str(o),str(h),str(l),str(close),"10","1000","1000",flag])
+    return rows
+
+def native_test_fetch(url):
+    parts=urllib.parse.urlsplit(url)
+    q=urllib.parse.parse_qs(parts.query)
+    p=parts.path
+    if p=="/api/v5/public/time":
+        return {"code":"0","data":[{"ts":str(NOW)}]}
+    if p=="/api/v5/public/instruments":
+        typ=q["instType"][0]
+        if typ=="SPOT":
+            entries=[{"instId":s[:-4]+"-USDT","instType":"SPOT",
+                      "quoteCcy":"USDT","baseCcy":s[:-4],"state":"live",
+                      "listTime":str(DAY-365*DAY_MS)} for s in SYMBOLS]
+        else:
+            entries=[{"instId":s[:-4]+"-USDT-SWAP","instType":"SWAP",
+                      "settleCcy":"USDT","state":"live"} for s in SYMBOLS]
+        return {"code":"0","data":entries}
+    if p=="/api/v5/market/candles":
+        sym=q["instId"][0].split("-")[0]+"USDT"
+        return {"code":"0","data":time_bars(sym,q["limit"][0],q["bar"][0])}
+    if p=="/api/v5/market/mark-price-candles":
+        inst=q["instId"][0]
+        sym=inst.split("-")[0]+"USDT"
+        data=time_bars(sym,q["limit"][0],"5m")
+        return {"code":"0","data":[x[:5]+[x[8]] for x in data]}
+    if p=="/api/v5/public/funding-rate-history":
+        return {"code":"0","data":[{"fundingTime":str(NOW-8*3600000),
+                                    "realizedRate":"0.0001"}]}
+    raise AssertionError("unexpected URL "+url)
+
+class OKXShadowTests(unittest.TestCase):
+    def client(self,fetch=native_test_fetch):
+        return okx.OKXShadow(fetch=fetch,pace=False)
+    def test_okx_native_mapping_unicode_and_swaps_do_not_mix(self):
+        self.assertEqual(okx.native_symbol("BTC-USDT"),"BTCUSDT")
+        self.assertEqual(okx.native_symbol("BTC-USDT-SWAP",True),"BTCUSDT")
+        self.assertEqual(okx.native_symbol("币安人生-USDT"),"币安人生USDT")
+        with self.assertRaisesRegex(okx.OKXSourceError,"UNSAFE"):
+            okx.native_symbol("BTC/USDT-USDT")
+        with self.assertRaisesRegex(okx.OKXSourceError,"UNSAFE"):
+            okx.native_symbol("../-USDT")
+    def test_completed_only_utc_daily_and_mark_bars(self):
+        client=self.client()
+        bars=client.daily("BTC-USDT",3,NOW)
+        self.assertEqual(len(bars),2)
+        self.assertIn(DAY,bars)
+        self.assertNotIn(DAY+DAY_MS,bars)
+        f=client.futures_five("BTC-USDT-SWAP",NOW)
+        self.assertGreaterEqual(f["aligned_bars"],3)
+        self.assertEqual(f["latest_closed_bar_ms"],NOW//FIVE_MS*FIVE_MS-FIVE_MS)
+        e=client.funding("BTC-USDT-SWAP",NOW)
+        self.assertEqual(e["settled_records"],1)
+    def test_full_spot_universe_all_market_rank_and_90d_frozen_gates(self):
+        report=okx.load_daily_snapshot(self.client(),NOW)
+        self.assertEqual(report["spot_usdt_symbols"],112)
+        self.assertEqual(report["swap_usdt_symbols"],112)
+        self.assertEqual(report["rankable_closed_two_day_alts"],110)
+        self.assertEqual(len(report["top10"]),10)
+        self.assertEqual(report["top10"][0]["symbol"],"X109USDT")
+        self.assertEqual(report["top10"][0]["native_usdt_swap_id"],"X109-USDT-SWAP")
+        self.assertTrue(report["btc_90d_complete"])
+        self.assertTrue(all(r["history_90d_complete"] for r in report["top10"]))
+        self.assertTrue(all("hard1_good_daily_structure" in r["gate_research"] for r in report["top10"]))
+        self.assertFalse(report["p2_native_okx_shadow_tradable"])
+        self.assertFalse(report["historical_30d_watchlist_warmup_complete"])
+    def test_incomplete_daily_symbol_fails_closed_not_silently_ranked(self):
+        def broken(url):
+            if "/api/v5/market/candles" in url and "X031-USDT" in url:
+                raise OSError("simulated connectivity failure")
+            return native_test_fetch(url)
+        with self.assertRaisesRegex(okx.OKXSourceError,"FULL_SPOT_DAILY_INCOMPLETE"):
+            okx.load_daily_snapshot(self.client(broken),NOW)
+    def test_five_minute_mark_gap_is_not_substituted_by_trade(self):
+        def broken(url):
+            data=native_test_fetch(url)
+            if "/api/v5/market/mark-price-candles" in url:
+                data["data"]=data["data"][3:]
+            return data
+        with self.assertRaisesRegex(okx.OKXSourceError,"5M_TRADE_MARK_GAP"):
+            self.client(broken).futures_five("BTC-USDT-SWAP",NOW)
+    def test_missing_90d_is_marked_not_replaced(self):
+        def short(url):
+            data=native_test_fetch(url)
+            if "instId=X109-USDT" in url and "limit=100" in url:
+                data["data"]=data["data"][:12]
+            return data
+        report=okx.load_daily_snapshot(self.client(short),NOW)
+        leaders=report["top10"]
+        self.assertEqual(leaders[0]["symbol"],"X109USDT")
+        self.assertFalse(leaders[0]["history_90d_complete"])
+        self.assertFalse(leaders[0]["gate_research"]["qualified_research_proxy"])
+
+if __name__=="__main__":unittest.main()
