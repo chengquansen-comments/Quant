@@ -35,7 +35,8 @@ def fresh_state(starting_capital=10000.,server_ms=0):
          "start_capital":value,
          "wallet":{"target":value/3,"sleeve":value/3,"reserve":value*2/3,
                    "tier":0,"milestone":value,"peak_nav":value,"max_drawdown_pct":0.},
-         "watchlist":{},"snapshot":None,"latest_daily_day":None,"signals":{},
+         "watchlist":{},"snapshot":None,"latest_daily_day":None,
+         "first_collected_daily_day":None,"signals":{},
          "position":None,"closed_trades":[],"journal":[],"journal_sha256":"0"*64,
          "next_event_seq":1,"last_poll_ms":0,"last_mark_nav":value,
          "last_mark_utc":None,"last_error":None,"blocked_entries":[],
@@ -127,6 +128,8 @@ def set_daily_snapshot(s,snap,pool,signals,details,ts):
   raise RuntimeError("PAPER_MISSED_DAILY_WATCHLIST_REPLAY_UNAVAILABLE")
  if len(pool)>8:raise RuntimeError("PAPER_WATCHLIST_TOO_LARGE")
  if any(v["day"]!=expected for v in signals.values()):raise RuntimeError("PAPER_SIGNAL_FUTURE_OR_STALE")
+ if s.get("first_collected_daily_day") is None:
+  s["first_collected_daily_day"]=expected
  s["watchlist"]=pool
  s["snapshot"]={"as_of_utc":snap["as_of_utc"],
                 "original_market_top10":snap["original_market_top10"],
@@ -450,6 +453,11 @@ def printable_status(s):
          "status":s["status"],"latest_completed_utc_day":s["latest_daily_day"],
          "leaders_in_pool":list(s["watchlist"]),
          "potential_daily_setup_symbols":list(s["signals"]),
+         "cold_start_pool_warmup_complete":bool(s.get("first_collected_daily_day") and
+           s["latest_daily_day"] and
+           (dt.date.fromisoformat(s["latest_daily_day"])-
+            dt.date.fromisoformat(s["first_collected_daily_day"])).days>=ps.pit.WATCHLIST_TTL_DAYS),
+         "cold_start_note":"Historical leaders admitted before paper startup are not reconstructed; observe 30 consecutive closed days for complete P2 30d pool coverage.",
          "open_symbol":s["position"]["symbol"] if s["position"] else None,
          "closed_trades":len(s["closed_trades"]),
          "initial_paper_USDT":s["start_capital"],
