@@ -6,8 +6,11 @@ on:
         description: 'Recheck existing complete session against Alpaca split-adjusted overlap'
         required: false
         default: 'false'
+  workflow_run:
+    workflows: ['US Phase3 Mixed-Asset History Backfill']
+    types: [completed]
   schedule:
-    - cron: '00 01 * * 2-6'
+    - cron: '00 03 * * 2-6'
 concurrency:
   group: us-phase4-incremental-serial
   cancel-in-progress: false
@@ -15,6 +18,7 @@ permissions:
   contents: write
 jobs:
   update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
@@ -37,6 +41,8 @@ jobs:
         run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
       - name: Replay frozen history, check SIP split-adjusted overlap and screen ten strategies
         run: python us_daily_pipeline/history_daily_incremental.py
+      - name: Validate one mixed-asset ten-strategy research digest and missing history accounting
+        run: python us_daily_pipeline/phase5_mixed_research_digest.py
       - name: Assert no unsupported market-wide or live-execution claims
         shell: bash
         run: |
@@ -51,6 +57,14 @@ jobs:
           assert audit['source_bar_adjustment']=='split'
           assert audit['observed_shard_count']<=64
           assert audit['current_session_screened_assets']<=audit['selected_assets']
+          digest=json.loads(Path('us_daily_pipeline/output/incremental/phase5_mixed_research_summary.json').read_text())
+          assert digest['frozen_eligible_assets']==13203
+          assert digest['not_yet_in_historical_shards']+digest['history_shard_assets']==13203
+          assert digest['research_candidate_rows']==audit['research_candidate_count']
+          assert digest['no_orders_or_confirmed_trade_signals']
+          print('PHASE5_COHORT_DIGEST_GATE_PASS',digest['archived_shards'],
+                'missing',len(digest['missing_shard_ids']),
+                'research_candidates',digest['research_candidate_rows'])
           print('PHASE4_RESEARCH_GATE_PASS',audit['market_session'],
                 audit['observed_shard_count'],audit['research_candidate_count'])
           PY
