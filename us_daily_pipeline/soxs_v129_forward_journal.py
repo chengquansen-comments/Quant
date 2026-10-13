@@ -294,7 +294,7 @@ def main():
                     "artifact_id":"LOCAL_FIXTURE","artifact_digest":digest(raw)}
         else:
             raw,source=latest_source(os.getenv("GH_TOKEN",""))
-        row=make_record(now_ny,raw,source,os.getenv("FRED_API_KEY","").strip()
+        row=make_record(now_ny,raw,source,os.getenv("FRED_API_KEY","").strip())
         report["record"]=row
         if row["classification"]=="BASELINE_ONLY":
             report["status"]="BASELINE_ONLY_DO_NOT_COUNT_AS_OOS"
