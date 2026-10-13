@@ -1,5 +1,9 @@
 name: SOXS v12.8 Official Financial Conditions PIT Research
 on:
+  push:
+    branches: [research/soxs-v124-alfred-asof-20261013]
+    paths:
+      - '.github/workflows/soxs-v128-official-financial.yml'
   workflow_dispatch:
 permissions:
   contents: read
