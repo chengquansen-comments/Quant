@@ -2,16 +2,16 @@
   "binance_paper_ledger_touched": false,
   "btc_swap_5m_and_mark": {
     "aligned_bars": 11,
-    "btc_mark_last_close": 83375.0,
-    "btc_trade_last_close": 83374.6,
-    "latest_closed_bar_ms": 1791866700000
+    "btc_mark_last_close": 83335.6,
+    "btc_trade_last_close": 83339.0,
+    "latest_closed_bar_ms": 1791899100000
   },
   "btc_swap_realized_funding": {
-    "last_settlement_ms": 1791849600000,
+    "last_settlement_ms": 1791878400000,
     "settled_records": 10
   },
   "cross_exchange_data_mixed": false,
-  "daily_scan_anchor_ms": 1791867145464,
+  "daily_scan_anchor_ms": 1791899580956,
   "eligible_to_auto_trade": false,
   "jurisdictional_eligibility_unverified": true,
   "native_data": {
@@ -1022,6 +1022,37 @@
           "admission_box_low": 8.522,
           "admission_day": "2026-10-06",
           "last_qualified_top10_day": "2026-10-06",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 10.454,
+              "box_low": 8.522,
+              "box_width_pct": 22.671,
+              "breakout_day_utc": "2026-09-28"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 15.521,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": true,
+              "upside_distance_pct": 21.83
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 1.906,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -3.694,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 1,
           "symbol": "NMRUSDT"
@@ -1032,6 +1063,37 @@
           "admission_box_low": 0.8812,
           "admission_day": "2026-10-04",
           "last_qualified_top10_day": "2026-10-04",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "FAIL",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 1.3083,
+              "box_low": 0.9749,
+              "box_width_pct": 34.198,
+              "breakout_day_utc": "2026-10-04"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 1.2369,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": false,
+              "upside_distance_pct": 5.8
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 4.039,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -3.447,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 1,
           "symbol": "AXSUSDT"
@@ -1042,6 +1104,37 @@
           "admission_box_low": 0.02547,
           "admission_day": "2026-10-03",
           "last_qualified_top10_day": "2026-10-04",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 0.0509,
+              "box_low": 0.03787,
+              "box_width_pct": 34.407,
+              "breakout_day_utc": "2026-10-03"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": null,
+              "no_overhead_within_90d": true,
+              "passed_research_proxy": true,
+              "upside_distance_pct": null
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 10.007,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -2.03,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 1,
           "symbol": "STRKUSDT"
@@ -1052,6 +1145,37 @@
           "admission_box_low": 0.03765,
           "admission_day": "2026-10-02",
           "last_qualified_top10_day": "2026-10-03",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 0.04695,
+              "box_low": 0.03663,
+              "box_width_pct": 28.174,
+              "breakout_day_utc": "2026-10-02"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 0.08416,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": true,
+              "upside_distance_pct": 40.71
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 2.552,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -4.186,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 1,
           "symbol": "SANDUSDT"
@@ -1062,6 +1186,37 @@
           "admission_box_low": 0.01695,
           "admission_day": "2026-09-27",
           "last_qualified_top10_day": "2026-09-27",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 0.02271,
+              "box_low": 0.01695,
+              "box_width_pct": 33.982,
+              "breakout_day_utc": "2026-09-21"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 0.03098,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": true,
+              "upside_distance_pct": 21.68
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 1.814,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -1.417,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 1,
           "symbol": "GRTUSDT"
@@ -1072,6 +1227,37 @@
           "admission_box_low": 0.04068,
           "admission_day": "2026-10-06",
           "last_qualified_top10_day": "2026-10-06",
+          "latest_three_hard_gates": {
+            "all_three": true,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 0.05336,
+              "box_low": 0.04068,
+              "box_width_pct": 31.17,
+              "breakout_day_utc": "2026-09-27"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 0.16387,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": true,
+              "upside_distance_pct": 37.56
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 5.215,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "PASS",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": 3.559,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 2,
           "symbol": "MAGICUSDT"
@@ -1082,6 +1268,37 @@
           "admission_box_low": 0.3658,
           "admission_day": "2026-10-04",
           "last_qualified_top10_day": "2026-10-04",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 0.4387,
+              "box_low": 0.3658,
+              "box_width_pct": 19.929,
+              "breakout_day_utc": "2026-08-24"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 0.7441,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": true,
+              "upside_distance_pct": 20.56
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 5.207,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -0.873,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 2,
           "symbol": "PROSUSDT"
@@ -1092,6 +1309,37 @@
           "admission_box_low": 0.03998,
           "admission_day": "2026-10-03",
           "last_qualified_top10_day": "2026-10-03",
+          "latest_three_hard_gates": {
+            "all_three": false,
+            "frozen_p2_full_admission": false,
+            "frozen_p2_market_permission": false,
+            "hard1": "PASS",
+            "hard1_box": {
+              "box_days": 14,
+              "box_high": 0.05202,
+              "box_low": 0.03998,
+              "box_width_pct": 30.115,
+              "breakout_day_utc": "2026-08-22"
+            },
+            "hard1_overhead": {
+              "nearest_90d_confirmed_high": 0.0925,
+              "no_overhead_within_90d": false,
+              "passed_research_proxy": true,
+              "upside_distance_pct": 23.4
+            },
+            "hard2": "PASS",
+            "hard2_evidence": {
+              "passed": true,
+              "reason": "已核对BTC最近30日首波窗口的同步上涨与成交量",
+              "strongest_alt_volume_ratio": 14.215,
+              "wave_date": "2026-09-21"
+            },
+            "hard3": "FAIL",
+            "hard3_btc_down_days": 7,
+            "hard3_median_relative_pct": -2.155,
+            "research_proxy_not_human_confirmation": true
+          },
+          "latest_three_hard_gates_day_utc": "2026-10-12",
           "market_temperature_pass_on_day": false,
           "rank_at_admission": 2,
           "symbol": "ZAMAUSDT"
@@ -1106,6 +1354,73 @@
     "btc_90d_complete": true,
     "date_utc": "2026-10-12",
     "eth_90d_complete": true,
+    "five_minute_preconditions": {
+      "date_utc": "2026-10-12",
+      "eligible_symbol_count": 0,
+      "eligible_symbols": [],
+      "independent_three_hard_gates_on_latest_closed_day": [
+        {
+          "all_three": false,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "NMRUSDT"
+        },
+        {
+          "all_three": false,
+          "hard1": "FAIL",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "AXSUSDT"
+        },
+        {
+          "all_three": false,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "STRKUSDT"
+        },
+        {
+          "all_three": false,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "SANDUSDT"
+        },
+        {
+          "all_three": false,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "GRTUSDT"
+        },
+        {
+          "all_three": true,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "PASS",
+          "symbol": "MAGICUSDT"
+        },
+        {
+          "all_three": false,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "PROSUSDT"
+        },
+        {
+          "all_three": false,
+          "hard1": "PASS",
+          "hard2": "PASS",
+          "hard3": "FAIL",
+          "symbol": "ZAMAUSDT"
+        }
+      ],
+      "market_season_permission": false,
+      "no_order_without_three_daily_buy_setups": true,
+      "research_proxy_not_original_md_numerical_rules": true,
+      "status": "SKIP_5M"
+    },
     "historical_30d_watchlist_warmup_complete": false,
     "market": "OKX_NATIVE_ONLY",
     "market_season": {
@@ -1161,8 +1476,8 @@
     "p2_native_okx_shadow_tradable": false,
     "past_delisted_spot_universe_coverage_complete": false,
     "rankable_closed_two_day_alts": 409,
-    "spot_universe_sha256": "d6de1388043c881c6267c203254df247ecc291e030e5f9ae23c9eccb12557fe0",
-    "spot_usdt_symbols": 419,
+    "spot_universe_sha256": "9f721e430057abbca260624901c6f9dc77bcd980d639da1bfe4b34b0e23f2ee6",
+    "spot_usdt_symbols": 427,
     "swap_usdt_symbols": 485,
     "top10": [
       {
@@ -1662,11 +1977,11 @@
     ],
     "utc_asof": "2026-10-13T00:00:00+00:00"
   },
-  "observed_at_utc": "2026-10-13T04:53:24.897000+00:00",
+  "observed_at_utc": "2026-10-13T13:54:01.706000+00:00",
   "okx_perpetual_actual_position": null,
   "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "realtime_scan_anchor_ms": 1791867204897,
+  "realtime_scan_anchor_ms": 1791899641706,
   "shadow_trade_count": 0,
   "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
   "status": "OKX_SHADOW_RESEARCH_ONLY",
