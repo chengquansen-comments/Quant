@@ -1,0 +1,55 @@
+name: US One-Week Liquidity Threshold Pilot (No Orders)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-oneweek-threshold-pilot.yml']
+permissions:
+  actions: read
+  contents: read
+  issues: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Recover real full-candidate and 5-day mature evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download 38380070898 --repo "$GITHUB_REPOSITORY" --name us-mixed-daily-incremental-evidence --dir /tmp/us_week
+          mkdir -p us_daily_pipeline/output/incremental
+          cp /tmp/us_week/output/incremental/mixed_daily_audit.json us_daily_pipeline/output/incremental/
+          cp /tmp/us_week/output/incremental/recent_week_event_events.json us_daily_pipeline/output/incremental/
+          cp /tmp/us_week/output/incremental/recent_week_event_study.json us_daily_pipeline/output/incremental/
+      - name: Compare source-observable close and ADV liquidity floors
+        run: python us_daily_pipeline/oneweek_liquidity_sensitivity.py
+      - name: Prohibit historical market-cap or live alpha claims
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('us_daily_pipeline/output/threshold_study/oneweek_liquidity_sensitivity.json').read_text())
+          assert x['status']=='PASS_ONE_WEEK_PRICE_ADV_SENSITIVITY_NOT_STABILITY'
+          assert x['original_events']==11824 and x['enriched_events']>1000
+          assert x['historical_market_cap_pit_available'] is False
+          assert x['do_not_activate'] is True and x['orders_enabled'] is False and x['alpha_verified'] is False
+          assert len(x['strategies'])==10
+          print('US_ONE_WEEK_PILOT_EVIDENCE_PASS',x['original_events'],x['enriched_events'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: us-oneweek-price-adv-real-event-grid
+          path: |
+            us_daily_pipeline/output/threshold_study/oneweek_liquidity_sensitivity.json
+            us_daily_pipeline/output/threshold_study/oneweek_liquidity_sensitivity.md
+          if-no-files-found: error
