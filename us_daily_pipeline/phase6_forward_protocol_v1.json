@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "ten_strategies_mixed_13203_future_only_2026_10_14_v1",
+  "status": "PRE_REGISTERED_BEFORE_FIRST_ELIGIBLE_SIGNAL",
+  "research_population": "2026_10_12_OBSERVED_13203_MIXED_ALPACA_US_EQUITY_NOT_HISTORICAL_PIT",
+  "initial_snapshot_git_blob_sha": "45efbeb6e22154d66f40ee15960676b28b75ed35",
+  "initial_frozen_asset_count": 13203,
+  "initial_shards": 64,
+  "first_eligible_signal_session": "2026-10-14",
+  "signal_reference": "source-locked ten strategy OHLCV research proxies only",
+  "accepted_candidate_source": "PHASE5_IMMUTABLE_SAME_SESSION_REPORT_FIRST_VALID_CAPTURE",
+  "observation_time_rule": "POST_NYSE_SESSION_CLOSE_PLUS_20_MIN_AND_BEFORE_NEXT_SESSION_09_20_NY",
+  "entry_rule": "NEXT_NYSE_SESSION_OPEN_OR_CENSORED_NO_DELAYED_ENTRY",
+  "horizons_trading_sessions_after_signal": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "primary_horizon": 20,
+  "cost_bps_each_side": 15,
+  "baseline": "SPY_SAME_ENTRY_EXIT_SESSIONS_SAME_DIRECTION_GROSS",
+  "alpha_definition": "RESEARCH_NET_RETURN_MINUS_DIRECTION_MATCHED_SPY_GROSS",
+  "minimum_matured_nonoverlap_per_strategy": 30,
+  "minimum_prospective_sessions": 120,
+  "source_git_blobs": {
+    "source/top_10_trading_systems.md": "3e3c7286ca69b58cae9675e850c6dd52c3ecff13",
+    "strategy_registry.json": "eb8b6b94b27a4d42ed4afd5e93862640986c5503",
+    "supplemental_assumptions_v1.json": "a880b013a1bb150d44950e6ba8643f0f1883635c",
+    "supplemental_research.py": "d25d9b50de493e62c8f8fe19567625607d1f031b"
+  },
+  "forbid_backfilled_or_retrospectively_selected_signals": true,
+  "preserve_first_valid_daily_snapshot_only": true,
+  "record_ineligible_late_signal_exclusions": true,
+  "missing_future_prices_policy": "CENSOR_NEVER_ZERO_OR_FORWARD_FILL",
+  "symbols_without_history_policy": "COVERAGE_GAP_NOT_A_NEGATIVE_SIGNAL",
+  "trades_enabled": false,
+  "auto_approve_alpha": false,
+  "independent_oos_alpha_proven": false,
+  "not_survivorship_free": true,
+  "note": "Only signal events sealed on or after 2026-10-14 at that day's real observation time before the next NYSE market open qualify. Study candidates are NOT actual orders; first successful immutable event snapshot is frozen and is not overwritten by later backfilled shards."
+}
