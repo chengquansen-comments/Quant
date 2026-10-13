@@ -37,6 +37,10 @@ def weeks_from_dates(valid_sessions,closes):
         scheduled=sessions(monday,week_ending)
         if scheduled and max(scheduled)<=final:
             if set(found)!=set(scheduled):
+                # The first sourced trading week may begin before START.
+                # Drop this partial warmup week, never treat it as a 10w/30w close.
+                if monday<valid_sessions[0]:
+                    continue
                 raise ValueError("INCOMPLETE_NYSE_WEEK")
             day=scheduled[-1]
             finished.append((day,found[day]))
