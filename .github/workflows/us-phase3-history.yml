@@ -1,5 +1,8 @@
 name: US Phase3 Mixed-Asset History Backfill
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-phase3-history.yml']
   workflow_dispatch:
     inputs:
       shard_id:
