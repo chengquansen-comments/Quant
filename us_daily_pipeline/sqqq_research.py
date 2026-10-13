@@ -75,7 +75,9 @@ def read_verified(root, min_sessions=252):
     if days != expected:
         raise ValueError("GAP_OR_NON_EXCHANGE_SESSION")
     aligned = [{"date": day, "SQQQ": by_symbol["SQQQ"][i]["open"],
-                "QQQ": by_symbol["QQQ"][i]["open"]} for i, day in enumerate(days)]
+                "QQQ": by_symbol["QQQ"][i]["open"],
+                "SQQQ_close": by_symbol["SQQQ"][i]["close"],
+                "QQQ_close": by_symbol["QQQ"][i]["close"]} for i, day in enumerate(days)]
     return aligned, {"provider": "Alpaca", "feed": "sip", "adjustment": "split",
                      "price_field": "open", "symbols": list(SYMBOLS),
                      "first": days[0].isoformat(), "last": days[-1].isoformat(),
