@@ -35,7 +35,7 @@ def current_spot_universe(info):
             raise ValueError("INVALID_EXCHANGE_INFO_TRADING_PAIR")
         # Existing archive path parser enforces alphanumeric and >=2 base chars.
         import re
-        if not re.fullmatch(r"[A-Z0-9]{2,24}USDT",name):
+        if not re.fullmatch(r"[A-Z0-9]{1,24}USDT",name):
             raise ValueError("INVALID_EXCHANGE_INFO_SYMBOL_NAME_"+repr(name[:48]))
         if name in seen:raise ValueError("DUPLICATE_EXCHANGE_INFO_SYMBOL")
         seen.add(name);selected.append(name)
