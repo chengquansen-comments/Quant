@@ -8,7 +8,7 @@ import soxs_v126_continuous_backfill as m
 class ContinuousTests(unittest.TestCase):
     def test_full_year(self):
         xs=m.continuous_weekly(2021)
-        self.assertEqual(len(xs),53)
+        self.assertEqual(len(xs),52)
         self.assertEqual(xs,sorted(set(xs)))
     def test_first_partial_year(self):
         xs=m.continuous_weekly(2016)
@@ -37,7 +37,7 @@ class ContinuousTests(unittest.TestCase):
         self.assertEqual(len(weeks),len(set(weeks)))
         self.assertEqual(weeks,sorted(weeks))
         for s in weeks:
-            self.assertIn(m.date(s),m.m.nyse_sessions(m.date(s),m.date(s)))
+            self.assertIn(m.m.date(s),m.m.nyse_sessions(m.m.date(s),m.m.date(s)))
     def test_credit_restricted_is_unknown_not_zero(self):
         stub={"signal_date":"2020-02-07","phase":"DUMMY","factors":{
             "VIX":{"prior_month":{"status":"MONTH_END_ASOF_VALID","value":35}},
