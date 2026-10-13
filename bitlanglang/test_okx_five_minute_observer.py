@@ -42,6 +42,22 @@ def snapshot(now=NOW):
         }
     }
 
+def inject_daily_research_candidate(snap, symbol="ALPHAUSDT"):
+    states = [{"buy_point":kind, "state":"RESEARCH_CANDIDATE" if i==0 else "WAITING",
+               "reason":"synthetic_fixture", "confirmed_original_md":False,
+               "eligible_for_trade":False}
+              for i,kind in enumerate(("BUY1_LAUNCH_RETEST",
+                                        "BUY2_FIRST_SECOND_PULLBACK",
+                                        "BUY3_SECOND_WAVE_BOX"))]
+    snap["native_data"]["three_buy_points_research"]={
+        symbol:{"version":"okx-buy-point-states-v1.0","symbol":symbol,
+                "day_utc":snap["native_data"]["date_utc"],
+                "confirmed_original_md_buy_point":False,
+                "eligible_for_order":False,
+                "states":states,
+                "research_candidate_types":["BUY1_LAUNCH_RETEST"]}}
+    return snap
+
 class FakeOKX:
     def __init__(self, now=NOW, missing_mark=False, no_swap=False):
         self.now = now
@@ -151,6 +167,43 @@ class FiveMinuteObserverTests(unittest.TestCase):
         snap=snapshot(now=next_utc_midnight)
         with self.assertRaisesRegex(five.FiveMinuteError,"NOT_LATEST_CLOSED_UTC_DAY"):
             five.scan(FakeOKX(now=next_utc_midnight),snap,now_ms=next_utc_midnight)
+
+    def test_p1_and_closed_5m_confluence_remains_research_only(self):
+        snap=inject_daily_research_candidate(snapshot())
+        r=five.scan(FakeOKX(),snap,now_ms=NOW)
+        self.assertEqual(r["combined_daily_5m_research_observations"],["ALPHAUSDT"])
+        self.assertTrue(r["candidates"][0]["combined_daily_5m_research_observation"])
+        self.assertEqual(r["candidates"][0]["daily_buy_point"]["research_candidate_types"],
+                         ["BUY1_LAUNCH_RETEST"])
+        self.assertFalse(r["daily_three_setups_certified"])
+        self.assertEqual(r["trade_signal_count"],0)
+        self.assertFalse(r["eligible_for_order"])
+
+    def test_missing_P1_still_collects_but_never_combines_research_state(self):
+        r=five.scan(FakeOKX(),snapshot(),now_ms=NOW)
+        self.assertEqual(r["five_minute_turn_observations"],["ALPHAUSDT"])
+        self.assertEqual(r["combined_daily_5m_research_observations"],[])
+        self.assertEqual(r["candidates"][0]["daily_buy_point"]["status"],
+                         "P1_BUY_POINT_NOT_AVAILABLE")
+
+    def test_stale_or_forged_P1_cannot_create_joint_observation(self):
+        snap=inject_daily_research_candidate(snapshot())
+        snap["native_data"]["three_buy_points_research"]["ALPHAUSDT"]["day_utc"]="2026-10-11"
+        bad=five.scan(FakeOKX(),snap,now_ms=NOW)
+        self.assertEqual(bad["status"],"FAIL_CLOSED_PARTIAL_5M_DATA")
+        self.assertEqual(bad["combined_daily_5m_research_observations"],[])
+        snap=inject_daily_research_candidate(snapshot())
+        snap["native_data"]["three_buy_points_research"]["ALPHAUSDT"]["states"][0]["eligible_for_trade"]=True
+        bad=five.scan(FakeOKX(),snap,now_ms=NOW)
+        self.assertEqual(bad["status"],"FAIL_CLOSED_PARTIAL_5M_DATA")
+        self.assertEqual(bad["combined_daily_5m_research_observations"],[])
+
+    def test_late_5m_confluence_is_never_fresh(self):
+        snap=inject_daily_research_candidate(snapshot())
+        delayed = LAST+okx.FIVE_MS+five.MAX_BAR_SIGNAL_LAG_MS+1
+        r=five.scan(FakeOKX(now=delayed),snap,now_ms=delayed)
+        self.assertFalse(r["on_time_for_new_signal"])
+        self.assertEqual(r["combined_daily_5m_research_observations"],[])
 
     def test_strict_turn_7_bars_last_confirmed(self):
         client = FakeOKX()
