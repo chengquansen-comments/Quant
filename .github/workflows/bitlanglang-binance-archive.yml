@@ -56,9 +56,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bitlanglang-official-archive-audit-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/binance_archive/archive_audit.json
-            ${{ runner.temp }}/binance_archive/archive_audit.md
+          path: ${{ runner.temp }}/binance_archive/
           if-no-files-found: warn
           retention-days: 30
       - name: Persist latest audit on isolated observer branch
@@ -77,9 +75,17 @@ jobs:
             git checkout --orphan "$BRANCH"
             git rm -rf --quiet . || true
           fi
+          DAY=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["day_utc"])' "$RUNNER_TEMP/binance_archive/archive_audit.json")
+          mkdir -p "by_day/$DAY"
           cp "$RUNNER_TEMP/binance_archive/archive_audit.json" archive_audit.json
           cp "$RUNNER_TEMP/binance_archive/archive_audit.md" archive_audit.md
-          git add archive_audit.json archive_audit.md
+          cp "$RUNNER_TEMP/binance_archive/archive_audit.json" "by_day/$DAY/archive_audit.json"
+          cp "$RUNNER_TEMP/binance_archive/archive_audit.md" "by_day/$DAY/archive_audit.md"
+          if [ -d "$RUNNER_TEMP/binance_archive/verified_bars" ]; then
+            mkdir -p "by_day/$DAY/verified_bars"
+            cp "$RUNNER_TEMP/binance_archive/verified_bars/"* "by_day/$DAY/verified_bars/"
+          fi
+          git add archive_audit.json archive_audit.md "by_day/$DAY"
           if ! git diff --cached --quiet; then
             git commit -m "Official Binance archive quality inspection only [NO TRADES]"
             git push origin "HEAD:refs/heads/$BRANCH"
