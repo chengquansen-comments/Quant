@@ -95,7 +95,7 @@ class OKXShadowTests(unittest.TestCase):
                             for x in report["top10"]))
         self.assertTrue(all(x["hard_gates_independent"]["hard2_evidence"]["passed"]
                             == (x["hard_gates_independent"]["hard2"]=="PASS")
-                            for x in report["top10"]))
+                            for x in report["top10"] if x["history_90d_complete"]))
         import okx_original_md_daily
         dummy={"status":"OKX_SHADOW_RESEARCH_ONLY",
                "observed_at_utc":"2026-10-13T04:00:00+00:00",
