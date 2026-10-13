@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import csv,datetime as dt,hashlib,io,unittest,zipfile
+import csv,datetime as dt,hashlib,io,unittest,urllib.error,zipfile
 import binance_archive_audit as a
 
 DAY="2026-10-09"
@@ -34,6 +34,16 @@ class OfficialArchiveTests(unittest.TestCase):
         self.assertEqual(result["bars"],288)
         with self.assertRaisesRegex(ValueError,"CANDLE_CADENCE"):
             a.parse_candles(archive("5m",missing=27),"mark",DAY,"5m")
+    def test_legal_451_distinguished_from_missing_archive_and_dns(self):
+        blocked=urllib.error.HTTPError("https://data.binance.vision",451,"blocked",{},None)
+        missing=urllib.error.HTTPError("https://data.binance.vision",404,"missing",{},None)
+        self.assertEqual(a.categorize_error(blocked),"LEGAL_RESTRICTION_HTTP451")
+        self.assertEqual(a.categorize_error(missing),"ARCHIVE_NOT_PUBLISHED_OR_MISSING_HTTP404")
+        self.assertEqual(a.categorize_error(urllib.error.URLError("dns")),"NETWORK_OR_DNS_FAILURE")
+        result=a.inspect(DAY,symbols=("BTCUSDT",),download=lambda _: (_ for _ in ()).throw(blocked))
+        self.assertEqual(result["status"],"INCOMPLETE_OR_UNAVAILABLE")
+        self.assertEqual(result["failed_categories"],["LEGAL_RESTRICTION_HTTP451"])
+        self.assertEqual(result["per_stream_pass_counts"],{"spot":0,"usdm":0,"mark":0})
     def test_full_six_stream_contract_without_network(self):
         assets={}
         for sym in a.SYMBOLS:
