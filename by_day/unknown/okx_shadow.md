@@ -2,4 +2,4 @@
 
 数据校验失败，未生成信号。
 
-OKXSourceError: OKX_CANDLE_FROM_FUTURE
+OKXSourceError: OKX_SEASON_BREADTH_INCOMPLETE
