@@ -1,0 +1,101 @@
+name: Bitlanglang PIT Top10 90d Hard Gates Audit (NO TRADES)
+on:
+  workflow_dispatch:
+  schedule:
+    # Research-only. Runs after weekly archived-universe PIT scan.
+    - cron: '45 8 * * 0'
+  push:
+    paths:
+      - 'bitlanglang/binance_pit_leaders_90d.py'
+      - 'bitlanglang/test_binance_pit_leaders_90d.py'
+      - '.github/workflows/bitlanglang-pit-leaders-90d.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-pit-leaders-90d-observer
+  cancel-in-progress: false
+jobs:
+  frozen_gate_90d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run original PIT gate parity and missing-history tests
+        id: unit
+        continue-on-error: true
+        run: |
+          python -m py_compile bitlanglang/binance_pit_leaders_90d.py bitlanglang/test_binance_pit_leaders_90d.py
+          cd bitlanglang
+          python -m unittest -v test_binance_pit_leaders_90d
+      - name: Pin fully verified historical archive top10 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/leader_source"
+          git fetch --no-tags origin refs/heads/bitlanglang-full-pit-history-observer
+          git show FETCH_HEAD:merged_rank_audit.json > "$RUNNER_TEMP/leader_source/merged_rank_audit.json"
+          python - "$RUNNER_TEMP/leader_source/merged_rank_audit.json" <<'PY'
+          import json,sys
+          item=json.load(open(sys.argv[1]))
+          assert item["status"]=="HISTORICAL_RANK_OBSERVATIONAL_ONLY"
+          assert item["historical_archived_symbols_checked"]>=300
+          assert item["unexpected_data_errors"]==0
+          assert len(item["observed_market_top10_symbols"])==10
+          print("HISTORICAL_RANK_SOURCE_ACCEPTED",item["asof_day_utc"],
+                item["historical_archived_symbols_checked"])
+          PY
+      - name: Download official verified BTC plus ten leaders 90d Spot daily history
+        shell: bash
+        run: |
+          set +e
+          python bitlanglang/binance_pit_leaders_90d.py \
+            --source-file "$RUNNER_TEMP/leader_source/merged_rank_audit.json" \
+            --out-dir "$RUNNER_TEMP/leader_90d"
+          echo "$?" > "$RUNNER_TEMP/leader_rc.txt"
+          exit 0
+      - name: Upload full historical proof regardless of gate outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-original-pit-leader-gates-${{ github.run_id }}
+          path: ${{ runner.temp }}/leader_90d/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist read-only original three-gate audit
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/leader_90d/leaders_90d_audit.json"
+          BRANCH=bitlanglang-pit-leader-gates-observer
+          git config user.name 'bitlanglang-pit-leaders-bot'
+          git config user.email 'bitlanglang-pit-leaders-bot@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          DAY=$(python -c 'import json,sys;v=json.load(open(sys.argv[1]));print(v.get("day_utc","unknown"))' "$RUNNER_TEMP/leader_90d/leaders_90d_audit.json")
+          mkdir -p "by_day/$DAY"
+          cp "$RUNNER_TEMP/leader_90d/leaders_90d_audit.json" "by_day/$DAY/leaders_90d_audit.json"
+          cp "$RUNNER_TEMP/leader_90d/leaders_90d_audit.md" "by_day/$DAY/leaders_90d_audit.md"
+          cp "$RUNNER_TEMP/leader_90d/leaders_90d_audit.json" leaders_90d_audit.json
+          cp "$RUNNER_TEMP/leader_90d/leaders_90d_audit.md" leaders_90d_audit.md
+          git add leaders_90d_audit.json leaders_90d_audit.md "by_day/$DAY/"
+          if ! git diff --cached --quiet; then
+            git commit -m "Frozen PIT leader 90-day historical gate observations $DAY [NO TRADES]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+      - name: Fail closed on source errors or offline parity failure
+        if: always()
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/leader_rc.txt"
+          test "$(cat "$RUNNER_TEMP/leader_rc.txt")" = 0
+          test "${{ steps.unit.outcome }}" = success
+          echo 'FROZEN_PIT_LEADER_GATES_OBSERVATIONAL_ONLY_NOT_LIVE_SIGNAL'
