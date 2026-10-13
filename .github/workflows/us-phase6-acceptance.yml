@@ -1,9 +1,6 @@
 name: US Phase6 Prospective Lock Acceptance
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/us-phase6-acceptance.yml'
 permissions:
   contents: read
   actions: read
