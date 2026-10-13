@@ -1,0 +1,96 @@
+name: Bitlanglang P7 Objective Funding and Futures-Risk Evidence
+on:
+  push:
+    paths:
+      - 'bitlanglang/p7_funding_contract_audit.py'
+      - 'bitlanglang/test_p7_funding_contract_audit.py'
+      - '.github/workflows/bitlanglang-p7-funding-risk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate-real-history-funding-and-market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Static syntax and objective source data accounting tests
+        run: |
+          python -m py_compile bitlanglang/p7_funding_contract_audit.py
+          cd bitlanglang
+          python -m unittest -v test_p7_funding_contract_audit test_historical_pit_silo_v2
+      - name: Download PINNED P2 1369-day market universe and original trade records
+        uses: actions/download-artifact@v4
+        with:
+          name: bitlanglang-p2-fixed-silo-full-2023-2026
+          repository: chengquansen-comments/Quant
+          run-id: 38317241605
+          path: p2
+          github-token: ${{ github.token }}
+      - name: Restore historical point-in-time spot archives for exact 92-trade replay
+        uses: actions/cache/restore@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-2022-08-to-2026-09-historic-spot-v1
+          fail-on-cache-miss: true
+      - name: Restore previously audited futures 5m and funding sources if available
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bitlanglang/.cache_altcoins
+            bitlanglang/.cache_p7_funding
+          key: bitlanglang-p7-real-monthly-5m-and-funding-2023-2026-v1
+      - name: Exact frozen P2 replay, official monthly funding and 5m mark-low margin stress
+        timeout-minutes: 210
+        run: python -u bitlanglang/p7_funding_contract_audit.py --p2 p2 --output bitlanglang --workers 14
+      - name: Fail closed if missing funding, trade provenance, or 92 original outcomes
+        run: |
+          python - <<'PY'
+          import pathlib,json,csv
+          p=pathlib.Path('bitlanglang')
+          x=json.loads((p/'p7_funding_contract_audit.json').read_text(encoding='utf8'))
+          assert x['status']=='RESEARCH_AUDIT_ONLY_HUMAN_LABELS_SKIPPED'
+          assert x['P6_annotation_requirement']=='SKIPPED_AS_REQUESTED_NOT_MACHINE_REPLACED'
+          assert x['P2_replay']['trades']==92 and x['P2_replay']['unchanged_wallet_conservation']
+          assert abs(x['P2_replay']['unchanged_total_return_pct']-62.0086)<1e-6
+          f=x['funding_shadow'];m=x['market_evidence']
+          assert f['verified_symbol_months']>10
+          assert f['actual_settlement_events_during_frozen_trades']>0
+          assert f['real_funded_full_account_return_not_computed']
+          assert m['closed_positions_audited']==92
+          assert m['exact_historical_TRADING_contract_status_verified'] is False
+          a=list(csv.DictReader((p/'p7_funding_settlements.csv').open()))
+          b=list(csv.DictReader((p/'p7_trade_funding_and_risk.csv').open()))
+          z=list(csv.DictReader((p/'p7_official_funding_archive_manifest.csv').open()))
+          assert len(a)==f['actual_settlement_events_during_frozen_trades']
+          assert len(b)==92 and len(z)==f['verified_symbol_months']
+          assert abs(sum(float(r['cashflow_starting_wealth']) for r in a)-f['gross_signed_funding_cashflow_frozen_notional'])<1e-7
+          assert (p/'p7_funding_contract_audit.md').stat().st_size>900
+          print('P7_REAL_FUNDING_EVIDENCE_ACCEPTED',len(z),'archives',len(a),'settlements',
+                'shadow_cashflow',f['gross_signed_funding_cashflow_frozen_notional'])
+          PY
+      - name: Upload funding source manifests, event cashflow, trade tape risk and disclosures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p7-funding-contract-risk-92trades
+          path: |
+            bitlanglang/p7_funding_contract_audit.json
+            bitlanglang/p7_funding_contract_audit.md
+            bitlanglang/p7_funding_settlements.csv
+            bitlanglang/p7_trade_funding_and_risk.csv
+            bitlanglang/p7_official_funding_archive_manifest.csv
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Retain verified original immutable 5m and funding monthly files for subsequent P8
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bitlanglang/.cache_altcoins
+            bitlanglang/.cache_p7_funding
+          key: bitlanglang-p7-real-monthly-5m-and-funding-2023-2026-v1
