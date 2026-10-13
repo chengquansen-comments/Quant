@@ -51,7 +51,7 @@ class Guard60Tests(unittest.TestCase):
         self.assertEqual(subject.BORROW_SENSITIVITY,(0.,5.,10.))
         self.assertEqual(len(subject.CORE_CASES),3)
         self.assertEqual(len(subject.POLICIES),11)
-        self.assertIn("20261013",subject.VERSION)
+        self.assertIn("v1.3",subject.VERSION)
 
 
 if __name__=="__main__":
