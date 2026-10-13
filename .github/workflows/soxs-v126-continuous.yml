@@ -1,0 +1,46 @@
+name: SOXS v12.6 Continuous Official PIT Noncrisis Research
+on:
+  push:
+    branches: [research/soxs-v124-alfred-asof-20261013]
+    paths:
+      - 'us_daily_pipeline/soxs_v126_continuous_backfill.py'
+      - 'us_daily_pipeline/test_soxs_v126_continuous_backfill.py'
+      - '.github/workflows/soxs-v126-continuous.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit_year:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official NYSE calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Validate original frozen six-crisis research tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_soxs_v125_crisis_backfill.py' -v
+      - name: Validate continuous calendar and no-leak research tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_soxs_v126_continuous_backfill.py' -v
+      - name: Retrieve each week historical FRED ALFRED vintage (strict missing)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          RESEARCH_YEAR: ${{ matrix.year }}
+        run: python -u us_daily_pipeline/soxs_v126_continuous_backfill.py --year "$RESEARCH_YEAR" --delay-seconds 0.5
+      - name: Upload per-year source responses and research metadata even on failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soxs-v126-official-pit-${{ matrix.year }}
+          path: |
+            us_daily_pipeline/output/soxs/fred_v126_continuous_gate.json
+            us_daily_pipeline/output/soxs/fred_v126_raw/
+          if-no-files-found: warn
+          retention-days: 90
