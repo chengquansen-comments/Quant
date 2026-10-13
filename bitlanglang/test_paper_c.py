@@ -164,8 +164,8 @@ class AccountTests(unittest.TestCase):
    eng.process_closed_bars(s,[tbar(t)],{},[])
   self.assertEqual(s["position"]["last_processed_bar_ts"],t-F)
  def test_settle_reserve_exhaustion_kill(self):
-  s=fake_watch();t=D+shared.DAY_MS;eng.open_paper(s,plan(t),t)
-  s["wallet"]["reserve"]=1
+  s=fake_watch();s["wallet"]["reserve"]=1
+  t=D+shared.DAY_MS;eng.open_paper(s,plan(t),t)
   b=tbar(t,100,101,50,55)
   eng.process_closed_bars(s,[b],{t:b},[])
   self.assertEqual(s["status"],"HALTED")
