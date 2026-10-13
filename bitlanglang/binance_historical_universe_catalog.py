@@ -70,6 +70,20 @@ def list_symbol_prefixes(fetch=fetch_xml):
             "original_P2_full_market_rank_certified":False,
             "eligible_for_live_paper_entry":False}
 
+def compare_rosters(ever_archived,current):
+    old=set(ever_archived);new=set(current)
+    if len(old)!=len(ever_archived) or len(new)!=len(current):
+        raise ValueError("DUPLICATE_HISTORICAL_OR_CURRENT_SYMBOL")
+    return {"status":"COMPARISON_COMPLETE",
+            "historically_archived_usdt_count":len(old),
+            "current_trading_usdt_count":len(new),
+            "archived_and_current_count":len(old&new),
+            "archive_only_count":len(old-new),
+            "current_only_count":len(new-old),
+            "archive_only_examples":sorted(old-new)[:30],
+            "current_only_examples":sorted(new-old)[:30],
+            "not_a_delisting_classification":True}
+
 def markdown(report):
     lines=["# Bit浪浪｜官方历史现货归档币种目录","",
            "- 目录来源："+report["source"],
@@ -79,6 +93,14 @@ def markdown(report):
            "- 归档目录 SHA-256："+report["ever_archived_symbol_roster_sha256"],"",
            "**历史档案币种全集不等于某日真实在交易的币种全集。尚不能声称正式P2每日涨幅榜完整。**","",
            "非标准 USDT 交易对："+str(report["unusual_usdt_symbols"][:12]),""]
+    comparison=report.get("current_vs_archive",{})
+    if comparison.get("status")=="COMPARISON_COMPLETE":
+        lines.extend(["## 当前与历史名单对照","",
+                      "- 当前可交易 USDT："+str(comparison["current_trading_usdt_count"]),
+                      "- 历史与当前交集："+str(comparison["archived_and_current_count"]),
+                      "- 仅历史档案有："+str(comparison["archive_only_count"]),
+                      "- 仅当前名单有："+str(comparison["current_only_count"]),
+                      "","这些集合差异不能直接视作退市名单。"])
     return "\n".join(lines)+"\n"
 
 def main():
@@ -86,7 +108,17 @@ def main():
     p.add_argument("--out-dir",default="bitlanglang/historical_catalog")
     args=p.parse_args()
     out=pathlib.Path(args.out_dir);out.mkdir(parents=True,exist_ok=True)
-    try:report=list_symbol_prefixes()
+    try:
+        report=list_symbol_prefixes()
+        # Cross-check against current market-only official Spot metadata,
+        # without allowing failure in the current API to invalidate the archive.
+        import binance_spot_universe_probe as current
+        try:
+            live=current.current_spot_universe(current.json_fetch(current.EXCHANGE_INFO_URL))
+            report["current_vs_archive"]=compare_rosters(report["archived_usdt_symbols"],live)
+        except Exception as exc:
+            report["current_vs_archive"]={"status":"CURRENT_MARKET_METADATA_UNAVAILABLE",
+                                           "error":type(exc).__name__+": "+str(exc)[:160]}
     except Exception as exc:
         report={"version":"historical-spot-prefix-catalog-v1",
                 "status":"CATALOG_UNAVAILABLE","source":ENDPOINT,
