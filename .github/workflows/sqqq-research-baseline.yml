@@ -1,4 +1,4 @@
-name: SQQQ v12-Parity Weekly Asymmetric Research
+name: SQQQ v1 Price-Only Research
 on:
   workflow_dispatch:
   push:
