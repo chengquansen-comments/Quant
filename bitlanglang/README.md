@@ -69,3 +69,14 @@ Actions附件 `bitlanglang-market-evidence` 内：
 - 本版新增5分钟mark盯市权益、跨月跨年账户复利、一笔在途交易互斥、缺失持仓数据fail-closed；不使用原MD之外的20天强制退出。
 - 附件 `bitlanglang-p1-full-history-2023-2026`：`historical_pit_universe_v1.json`（每日10强与每个官方月归档SHA）、`historical_pit_continuous_v1.json`、`historical_pit_continuous_trades.csv`、`historical_pit_continuous_nav.csv`、两个Markdown报告。
 - 下一阶段P2是按原始MD逐条复现/人工样本核验三硬门槛、三买点和两档压力止盈；P3之后才允许独立Alpha寻找及稳健的walk-forward。
+
+
+## C级全天候模拟盘（2026-10-13 研究执行层）
+
+- **执行入口（纯模拟、无下单接口）**：`paper_market.py` → `paper_shared.py` → `paper_engine.py` → `paper_runner.py`。
+- 历史P2的 `reconstruct/evolve_watchlist/hard_gates`、`three_setups/find_turn/targets` 函数直接复用到实时模拟盘；Binance全部活跃Spot USDT币的两根**已完整收盘UTC日K**参与历史基线同口径的榜单重构，而不是每天固定Top10或当前16币。首次启动观察池只有上线后实际观测的入选事件，30天后才具备完整滚动入池窗口。
+- Binance USD-M公开5分钟交易K线、Mark K线和实际已结算Funding：现货+合约同一交易所，不混用；错过新5分钟bar的开仓时效不补成交，在仓缺Mark则HALT。
+- 原P2三分隔离账本、单次一笔、≤5x、Mark止损优先、TP1减半提保本、TP2余仓平仓及资金达到翻倍里程碑才升档。审计日志哈希链与原子持久状态；可对照`test_paper_c.py`。
+- 离线全链路测试：[C Paper Engine CI](https://github.com/chengquansen-comments/Quant/actions/workflows/bitlanglang-paper-ci.yml)。**已通过，并不等于真实常驻运行。**
+- **在线部署受限：** [第一次Hosted-run](https://github.com/chengquansen-comments/Quant/actions/runs/38332324281) 访问Binance USD-M `/fapi/v1/time` 获HTTP451；因此托管GitHub的5分钟Job默认禁用。保留首个模拟账户的[HALTED状态与证据](https://github.com/chengquansen-comments/Quant/blob/bitlanglang-paper-state/latest_status.md)，不可隐瞒或重置记录。需要在合规可访问Binance公共合约API的常驻Linux主机上部署[systemd定时器](deploy/README.md)，并做实际连续在线验收后才可以称C级全天候模拟盘投入使用。
+- [C阶段工程与上线状态报告](C_PAPER_LAUNCH_ACCEPTANCE.md)。**P6人工标注已按用户决定跳过；P10不可可靠回测的历史微观结构研究不继续。No live keys, NO_REAL_ORDERS, NO_LIVE_APPROVAL。**
