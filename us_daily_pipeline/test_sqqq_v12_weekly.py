@@ -52,7 +52,7 @@ class WeeklyRuleTests(unittest.TestCase):
         _,audit,ledger,weeks,exposure=m.simulate(bars,trend_risk=True)
         self.assertFalse(any(x['shares_delta']<0 for x in ledger
                              if x['action']!='TERMINAL_LIQUIDATION_RESEARCH_ONLY'))
-        self.assertGreater(audit['max_actual_short_exposure'],m.FROZEN_TARGET)
+        self.assertGreater(audit['max_actual_short_exposure'],m.REFERENCE_TARGET)
         self.assertGreater(audit['weekly_positive_nonrisk_untouched_count'],0)
 
     def test_risk_fraction_phase_exit_and_one_full_week_cooldown(self):
@@ -120,7 +120,7 @@ class WeeklyRuleTests(unittest.TestCase):
         self.assertFalse(any(x['action']=='REFILL' for x in ledger))
 
     def test_no_bidirectional_daily_v1_or_order_enablement(self):
-        self.assertEqual(m.FROZEN_TARGET,.625)
+        self.assertEqual(m.REFERENCE_TARGET,.625)
         self.assertEqual(m.EARLY_RISK,(.025,.05,.075))
         self.assertEqual(m.LATE_RISK,(0,.025,.05))
         self.assertEqual(m.FEE_BPS,3.6)
