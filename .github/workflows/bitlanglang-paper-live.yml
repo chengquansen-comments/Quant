@@ -29,8 +29,10 @@ jobs:
     # USD-M HTTP451. Do NOT repeatedly spend actions minutes or misreport
     # paper trading uptime. Enable only AFTER routing this job to an approved
     # self-hosted runner with legal Binance Futures public API access.
+    # Set BITLANGLANG_PAPER_RUNNER to the approved runner label and only then
+    # BITLANGLANG_PAPER_ENABLE=true. Default ubuntu-latest remains disabled for cron.
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.BITLANGLANG_PAPER_ENABLE == 'true') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.BITLANGLANG_PAPER_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
       PAPER_STARTING_USDT: ${{ vars.BITLANGLANG_PAPER_STARTING_USDT || '10000' }}
