@@ -20,6 +20,16 @@ def archive(interval,micros=False,missing=None):
     return raw.getvalue()
 
 class OfficialArchiveTests(unittest.TestCase):
+    def test_unicode_symbol_url_encoded_and_checksum_uses_original_name(self):
+        p,n=a.path_for("spot","spot","klines","1d","币安人生USDT",DAY)
+        self.assertIn("%E5%B8%81%E5%AE%89",p)
+        self.assertIn("%E5%B8%81%E5%AE%89",p.split("/")[-1])
+        self.assertEqual(n,"币安人生USDT-1d-"+DAY+".zip")
+        self.assertTrue(a.valid_symbol("TUSDT"))
+        self.assertFalse(a.valid_symbol("../USDT"))
+        self.assertFalse(a.valid_symbol("BTC/USDT"))
+        self.assertFalse(a.valid_symbol("BAD\\\\USDT"))
+
     def test_paths_and_checksum(self):
         p,n=a.path_for("mark","futures/um","markPriceKlines","5m","BTCUSDT",DAY)
         self.assertIn("data/futures/um/daily/markPriceKlines/BTCUSDT/5m/",p)
