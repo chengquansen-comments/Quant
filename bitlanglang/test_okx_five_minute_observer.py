@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Deterministic, offline, no-exchange-keys tests for OKX five-minute observer."""
+import datetime as dt
+import unittest
+
+import okx_five_minute_observer as five
+import okx_shadow_v1 as okx
+
+UTC = dt.timezone.utc
+NOW = int(dt.datetime(2026, 10, 13, 4, 6, tzinfo=UTC).timestamp() * 1000)
+LAST = (NOW // okx.FIVE_MS) * okx.FIVE_MS - okx.FIVE_MS
+
+def snapshot(now=NOW):
+    return {
+        "status": "OKX_SHADOW_RESEARCH_ONLY",
+        "observed_at_utc": five.utc_iso(now - 3600000),
+        "native_data": {
+            "market": "OKX_NATIVE_ONLY",
+            "date_utc": "2026-10-12",
+            "market_season_original_md": {"new_long_permission": True},
+            "active_spot_watchlist_30d": {
+                "complete": True, "replayed_utc_days": 31,
+                "latest_watchlist": [{
+                    "symbol": "ALPHAUSDT", "admission_day": "2026-10-02",
+                    "rank_at_admission": 1
+                }]
+            }
+        }
+    }
+
+class FakeOKX:
+    def __init__(self, now=NOW, missing_mark=False, no_swap=False):
+        self.now = now
+        self.missing_mark = missing_mark
+        self.no_swap = no_swap
+        self.calls = []
+
+    def server_ms(self):
+        return self.now
+
+    def instruments(self):
+        return {}, {}, {} if self.no_swap else {"ALPHAUSDT": "ALPHA-USDT-SWAP"}
+
+    def get(self, path, **params):
+        self.calls.append((path, params))
+        assert params["instId"] == "ALPHA-USDT-SWAP"
+        assert params["bar"] == "5m"
+        assert params["limit"] == 12
+        # Ordered oldest to newest: local low at index 2; 3 closed bars
+        # index 3,4,5 do not break it; final candle index 6 breaks above 5.
+        candles = [
+            (10, 12, 9, 11),
+            (10, 12, 9, 11),
+            (9, 10, 8, 9),
+            (9, 11, 8.1, 10),
+            (10, 11, 8.5, 10),
+            (10, 11, 9, 10),
+            (10, 12, 9, 11.5),
+        ]
+        is_mark = "mark-price" in path
+        rows = []
+        rows.append([
+            str(LAST + okx.FIVE_MS), "11", "12", "10", "11", *(
+                ["0"] if is_mark else ["1", "1", "1", "0"]
+            )
+        ])
+        for i, (o,h,l,c) in reversed(list(enumerate(candles))):
+            if is_mark and self.missing_mark and i == 6:
+                continue
+            # x[5] = spot volume for trade, x[8] = confirm
+            base = [str(LAST - (6 - i) * okx.FIVE_MS),
+                    str(o), str(h), str(l), str(c)]
+            rows.append(base + (["1"] if is_mark else ["10", "10", "10", "1"]))
+        return {"code": "0", "data": rows}
+
+class FiveMinuteObserverTests(unittest.TestCase):
+    def test_strict_turn_7_bars_last_confirmed(self):
+        client = FakeOKX()
+        trade, mark = five.decode_aligned_pair(client, "ALPHA-USDT-SWAP", NOW)
+        signal = five.confirmed_turn(trade)
+        self.assertEqual(signal["turn_low"], 8)
+        self.assertEqual(signal["confirmation_trade_close"], 11.5)
+        self.assertTrue(signal["requires_next_bar_open_for_execution_model"])
+        self.assertEqual(len(mark), 7)
+        self.assertEqual(trade[-1]["t"], LAST)
+
+    def test_confirmation_is_not_trade_permission(self):
+        client = FakeOKX()
+        result = five.scan(client, snapshot(), now_ms=NOW)
+        self.assertEqual(result["status"], "OKX_5M_RESEARCH_ONLY")
+        self.assertEqual(result["five_minute_turn_observations"], ["ALPHAUSDT"])
+        self.assertEqual(result["latest_closed_bar_ms"], LAST)
+        self.assertTrue(result["on_time_for_new_signal"])
+        self.assertFalse(result["eligible_for_order"])
+        self.assertEqual(result["trade_signal_count"], 0)
+        self.assertEqual(result["shadow_trade_count"], 0)
+        self.assertFalse(result["binance_paper_ledger_touched"])
+        self.assertEqual(len(client.calls), 2)
+        self.assertIn("NO TRADE", five.render(result))
+
+    def test_outdated_snapshot_fails_closed(self):
+        snap = snapshot(now=NOW - 40 * 3600000)
+        with self.assertRaisesRegex(five.FiveMinuteError, "STALE"):
+            five.scan(FakeOKX(), snap, now_ms=NOW)
+
+    def test_market_no_permission_still_monitors_without_entry(self):
+        snap = snapshot()
+        snap["native_data"]["market_season_original_md"]["new_long_permission"] = False
+        res = five.scan(FakeOKX(), snap, now_ms=NOW)
+        self.assertFalse(res["market_spring_summer_research_permission"])
+        self.assertEqual(res["trade_signal_count"], 0)
+
+    def test_mark_missing_for_candidate_fails_closed(self):
+        res = five.scan(FakeOKX(missing_mark=True), snapshot(), now_ms=NOW)
+        self.assertEqual(res["status"], "FAIL_CLOSED_PARTIAL_5M_DATA")
+        self.assertEqual(len(res["failures"]), 1)
+        self.assertFalse(res["eligible_for_order"])
+        self.assertEqual(res["five_minute_turn_observations"], [])
+
+    def test_no_active_swap_never_substitutes_spot(self):
+        res = five.scan(FakeOKX(no_swap=True), snapshot(), now_ms=NOW)
+        self.assertEqual(res["candidates"][0]["status"], "NO_ACTIVE_USDT_SWAP")
+        self.assertEqual(res["trade_signal_count"], 0)
+
+    def test_repeat_and_missed_interval_recorded(self):
+        a = five.scan(FakeOKX(), snapshot(), now_ms=NOW,
+                      previous={"latest_closed_bar_ms": LAST})
+        self.assertTrue(a["repeated_bar"])
+        self.assertFalse(a["on_time_for_new_signal"])
+        b = five.scan(FakeOKX(), snapshot(), now_ms=NOW,
+                      previous={"latest_closed_bar_ms": LAST - 3 * okx.FIVE_MS})
+        self.assertEqual(b["missed_5m_intervals_since_previous"], 2)
+
+    def test_clock_late_is_not_fresh_signal(self):
+        delayed = LAST + okx.FIVE_MS + five.MAX_BAR_SIGNAL_LAG_MS + 1
+        # Client data has close at LAST; the delayed time remains same 5m interval.
+        res = five.scan(FakeOKX(now=delayed), snapshot(), now_ms=delayed)
+        self.assertFalse(res["on_time_for_new_signal"])
+
+if __name__ == "__main__":
+    unittest.main()
