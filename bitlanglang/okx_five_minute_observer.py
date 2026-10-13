@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""OKX 5m research observer, read-only. Never place or simulate orders.
+
+Use the daily OKX observer snapshot as the SOLE watchlist source. Probe only
+currently admitted symbols' SAME-VENUE USDT swaps and aligned closed 5m
+trade/mark candles. The frozen historical 5m turn pattern is observed, not
+licensed as an entry without independently certified daily buy setups.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import sys
+import time
+
+import okx_shadow_v1 as okx
+
+VERSION = "bitlanglang-okx-5m-observer-v0.1"
+FIVE_MS = okx.FIVE_MS
+UTC = dt.timezone.utc
+MAX_SNAPSHOT_AGE_MS = 30 * 3600 * 1000
+MAX_BAR_SIGNAL_LAG_MS = 180 * 1000
+MAX_CLOCK_SKEW_MS = 5 * 60 * 1000
+
+class FiveMinuteError(ValueError):
+    pass
+
+def utc_iso(ms):
+    return dt.datetime.fromtimestamp(ms / 1000, UTC).isoformat()
+
+def load_snapshot(payload, now_ms):
+    """Fail closed for prior/future/malformed full daily observational state."""
+    if not isinstance(payload, dict) or payload.get("status") != "OKX_SHADOW_RESEARCH_ONLY":
+        raise FiveMinuteError("DAILY_OKX_SNAPSHOT_MISSING_OR_FAILED")
+    observed = dt.datetime.fromisoformat(payload["observed_at_utc"])
+    if observed.tzinfo is None:
+        raise FiveMinuteError("DAILY_OBSERVED_AT_WITHOUT_TIMEZONE")
+    age = now_ms - int(observed.timestamp() * 1000)
+    if not 0 <= age <= MAX_SNAPSHOT_AGE_MS:
+        raise FiveMinuteError("DAILY_SNAPSHOT_STALE_OR_FUTURE")
+    native = payload["native_data"]
+    if native.get("market") != "OKX_NATIVE_ONLY":
+        raise FiveMinuteError("DAILY_SNAPSHOT_SOURCE_MISMATCH")
+    season = native["market_season_original_md"]
+    if type(season.get("new_long_permission")) is not bool:
+        raise FiveMinuteError("DAILY_MARKET_GATE_INVALID")
+    replay = native["active_spot_watchlist_30d"]
+    if not replay.get("complete") or replay.get("replayed_utc_days") != 31:
+        raise FiveMinuteError("DAILY_WATCHLIST_REPLAY_NOT_READY")
+    pool = replay["latest_watchlist"]
+    if not isinstance(pool, list) or len(pool) > 8:
+        raise FiveMinuteError("DAILY_WATCHLIST_BOUND_INVALID")
+    symbols = set()
+    for item in pool:
+        sym = item["symbol"]
+        if sym in symbols or not sym.endswith("USDT"):
+            raise FiveMinuteError("DAILY_WATCHLIST_DUPLICATE_OR_SYMBOL_INVALID")
+        symbols.add(sym)
+        admission = dt.date.fromisoformat(item["admission_day"])
+        observed_day = dt.date.fromisoformat(native["date_utc"])
+        if admission > observed_day:
+            raise FiveMinuteError("FUTURE_ADMISSION_IN_WATCHLIST")
+    return season["new_long_permission"], pool, native["date_utc"]
+
+def decode_aligned_pair(client, inst, server_ms):
+    """Read 12 finished 5m candles, match exact timestamps and missing-bar gaps."""
+    trade = okx.decode_candles(
+        client.get("/api/v5/market/candles", instId=inst, bar="5m", limit=12),
+        FIVE_MS, server_ms=server_ms)
+    mark = okx.decode_candles(
+        client.get("/api/v5/market/mark-price-candles", instId=inst, bar="5m", limit=12),
+        FIVE_MS, mark=True, server_ms=server_ms)
+    last_open = server_ms // FIVE_MS * FIVE_MS - FIVE_MS
+    wanted = [last_open - i * FIVE_MS for i in range(6, -1, -1)]
+    if any(ts not in trade or ts not in mark for ts in wanted):
+        raise FiveMinuteError("MISSING_OR_STALE_7_ALIGNED_5M_BARS")
+    trade7 = [trade[t] for t in wanted]
+    mark7 = [mark[t] for t in wanted]
+    return trade7, mark7
+
+def confirmed_turn(trade7):
+    """Same closed-candle order as frozen altcoin_historical_v1.find_turn.
+
+    Two older higher lows -> local low -> three successive non-lower lows ->
+    separate bullish breakout candle closing above the prior candle high.
+    No next-candle open is known or imputed.
+    """
+    if len(trade7) != 7:
+        raise FiveMinuteError("TURN_NEEDS_7_CLOSED_CANDLES")
+    if any(trade7[i + 1]["t"] - trade7[i]["t"] != FIVE_MS for i in range(6)):
+        raise FiveMinuteError("TURN_CANDLE_DISCONTINUITY")
+    low = trade7[2]["l"]
+    if low > min(trade7[0]["l"], trade7[1]["l"]):
+        return None
+    if not all(trade7[i]["l"] >= low for i in (3, 4, 5)):
+        return None
+    last = trade7[6]
+    if not (last["c"] > last["o"] and last["c"] > trade7[5]["h"]):
+        return None
+    return {"turn_low": low, "confirmation_closed_at_utc": utc_iso(last["t"] + FIVE_MS),
+            "confirmation_trade_close": last["c"],
+            "requires_next_bar_open_for_execution_model": True}
+
+def scan(client, snapshot, now_ms=None, previous=None):
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    anchor = client.server_ms()
+    if abs(anchor - now_ms) > MAX_CLOCK_SKEW_MS:
+        raise FiveMinuteError("OKX_CLOCK_SKEW_GT_5_MIN")
+    market_permission, watchlist, daily_day = load_snapshot(snapshot, anchor)
+    last_bar = (anchor // FIVE_MS) * FIVE_MS - FIVE_MS
+    if last_bar < 0:
+        raise FiveMinuteError("NEGATIVE_BAR_TIME")
+    close_ms = last_bar + FIVE_MS
+    lag_ms = anchor - close_ms
+    prior_ms = previous.get("latest_closed_bar_ms") if isinstance(previous, dict) else None
+    if prior_ms is not None and (not isinstance(prior_ms, int) or prior_ms > last_bar):
+        raise FiveMinuteError("PREVIOUS_5M_BAR_IS_FROM_FUTURE_OR_INVALID")
+    missed = max(0, (last_bar - prior_ms) // FIVE_MS - 1) if prior_ms is not None else None
+    repeat = prior_ms == last_bar
+    fresh = lag_ms <= MAX_BAR_SIGNAL_LAG_MS and not repeat
+    _, _, swaps = client.instruments()
+    candidates = []
+    failures = []
+    for item in watchlist:
+        sym = item["symbol"]
+        inst = swaps.get(sym)
+        if inst is None:
+            candidates.append({"symbol": sym, "status": "NO_ACTIVE_USDT_SWAP",
+                               "five_minute_turn_confirmed": False,
+                               "eligible_for_order": False})
+            continue
+        try:
+            trade7, mark7 = decode_aligned_pair(client, inst, anchor)
+            turn = confirmed_turn(trade7)
+            candidates.append({
+                "symbol": sym, "native_swap_id": inst,
+                "status": ("TURN_CONFIRMED_RESEARCH_ONLY" if turn else "NO_CONFIRMED_TURN"),
+                "five_minute_turn_confirmed": bool(turn),
+                "turn_evidence": turn,
+                "latest_trade_close": trade7[-1]["c"],
+                "latest_mark_close": mark7[-1]["c"],
+                "trade_mark_last_close_diff_pct": round(
+                    100 * (trade7[-1]["c"] / mark7[-1]["c"] - 1), 5),
+                "closed_bar_count_aligned": 7,
+                "data_sha256_trade": okx.compact_provenance({x["t"]: x for x in trade7}),
+                "data_sha256_mark": okx.compact_provenance({x["t"]: x for x in mark7}),
+                "eligible_for_order": False})
+        except (ValueError, OSError, TypeError, KeyError) as exc:
+            failures.append({"symbol": sym, "error": type(exc).__name__ + ": " + str(exc)[:130]})
+    good = not failures
+    technical = [x["symbol"] for x in candidates if x["five_minute_turn_confirmed"]]
+    return {
+        "version": VERSION,
+        "status": "OKX_5M_RESEARCH_ONLY" if good else "FAIL_CLOSED_PARTIAL_5M_DATA",
+        "source": "OKX_USDT_SWAP_TRADE_AND_MARK_PUBLIC_ONLY",
+        "observed_at_utc": utc_iso(anchor),
+        "daily_watchlist_as_of_utc": daily_day,
+        "latest_closed_bar_ms": last_bar,
+        "latest_closed_bar_utc": utc_iso(close_ms),
+        "latest_bar_observation_lag_ms": lag_ms,
+        "on_time_for_new_signal": fresh,
+        "repeated_bar": repeat,
+        "missed_5m_intervals_since_previous": missed,
+        "market_spring_summer_research_permission": market_permission,
+        "watchlist_size": len(watchlist),
+        "five_minute_turn_observations": technical,
+        "candidates": candidates,
+        "failures": failures,
+        "daily_three_setups_certified": False,
+        "next_bar_execution_open_verified": False,
+        "entry_targets_and_mark_stop_verified": False,
+        "trade_signal_count": 0,
+        "shadow_trade_count": 0,
+        "eligible_for_order": False,
+        "permitted_real_order": False,
+        "binance_paper_ledger_touched": False,
+        "hard_stop_reasons": [
+            "GITHUB_ACTIONS_SCHEDULE_IS_BEST_EFFORT_NOT_5M_SLA",
+            "DAILY_THREE_BUY_SETUPS_NOT_IN_5M_FEED",
+            "NEXT_5M_BAR_OPEN_AND_TWO_TPS_NOT_VERIFIED",
+            "NO_APPROVAL_FOR_PAPER_OR_LIVE_ORDERS",
+        ],
+    }
+
+def render(result):
+    rows = [
+        "# Bit浪浪｜OKX 5分钟只读监控",
+        "",
+        f"状态：**{result['status']}**；观测时间：{result.get('observed_at_utc', '未获取')}。",
+        "",
+        f"- 最新完整5分钟K线收盘：{result.get('latest_closed_bar_utc', '未验证')}",
+        f"- 本次完整K线延迟：{result.get('latest_bar_observation_lag_ms', '未验证')} ms；允许新信号：{result.get('on_time_for_new_signal', False)}",
+        f"- 较上次漏掉5分钟周期：{result.get('missed_5m_intervals_since_previous', '首次采集')}",
+        f"- 原文春夏研究许可：{'通过' if result.get('market_spring_summer_research_permission') else '未通过'}",
+        f"- 观察池：{result.get('watchlist_size', 0)}只；观察到5分钟拐点：{len(result.get('five_minute_turn_observations', []))}只",
+        "",
+        "| 币种 | 5分钟观测 | K线/Mark证据 |",
+        "|---|---|---|",
+    ]
+    for row in result.get("candidates", []):
+        detail = "已对齐7根完整K线" if row.get("closed_bar_count_aligned") == 7 else "不满足"
+        rows.append(f"| {row['symbol']} | {row['status']} | {detail} |")
+    rows += [
+        "",
+        "**NO TRADE：5分钟止跌仅为必要确认，并非独立买点。**",
+        "三个日线买点、下一根开盘价、两档压力止盈及Mark止损尚未形成同币闭环。",
+        "GitHub Actions定时可能延迟/漏跑，过期信号绝不回补成模拟成交。",
+        "本程序只读公开行情；不触碰原Binance HALTED账本，不调用真实下单接口。",
+    ]
+    for item in result.get("failures", []):
+        rows.append(f"- 数据失败 {item['symbol']}：{item['error']}")
+    if "error" in result:
+        rows.append("- 采集阻塞：" + result["error"])
+    return "\n".join(rows) + "\n"
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--snapshot", required=True)
+    parser.add_argument("--previous")
+    parser.add_argument("--out-dir", required=True)
+    args = parser.parse_args()
+    destination = pathlib.Path(args.out_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    try:
+        snapshot = json.loads(pathlib.Path(args.snapshot).read_text(encoding="utf8"))
+        previous = (json.loads(pathlib.Path(args.previous).read_text(encoding="utf8"))
+                    if args.previous and pathlib.Path(args.previous).is_file() else None)
+        report = scan(okx.OKXShadow(), snapshot, previous=previous)
+    except Exception as exc:
+        report = {
+            "version": VERSION, "status": "FAIL_CLOSED", "error": type(exc).__name__ + ": " + str(exc)[:250],
+            "observed_at_utc": utc_iso(int(time.time() * 1000)),
+            "eligible_for_order": False, "permitted_real_order": False,
+            "trade_signal_count": 0, "shadow_trade_count": 0,
+            "binance_paper_ledger_touched": False,
+        }
+    (destination / "five_minute.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf8")
+    (destination / "five_minute.md").write_text(render(report), encoding="utf8")
+    print("BITLANGLANG_FIVE_MINUTE", report["status"],
+          "candidates", len(report.get("candidates", [])),
+          "turns", len(report.get("five_minute_turn_observations", [])))
+    sys.exit(0 if report["status"] == "OKX_5M_RESEARCH_ONLY" else 3)
+
+if __name__ == "__main__":
+    main()
