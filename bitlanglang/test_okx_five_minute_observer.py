@@ -126,6 +126,32 @@ class FiveMinuteObserverTests(unittest.TestCase):
             self.assertEqual(report["exchange_api_requests_during_5m_scan"],0)
             self.assertFalse((root/"reports"/"gate.json").exists())
 
+    def test_only_latest_day_triple_pass_member_calls_5m_api(self):
+        snap = snapshot()
+        native = snap["native_data"]
+        other = {"symbol":"BETAUSDT","admission_day":"2026-10-01",
+                 "rank_at_admission":2,
+                 "latest_three_hard_gates_day_utc":native["date_utc"],
+                 "latest_three_hard_gates":{
+                     "hard1":"PASS","hard2":"FAIL","hard3":"PASS","all_three":False}}
+        native["active_spot_watchlist_30d"]["latest_watchlist"].append(other)
+        native["five_minute_preconditions"]["independent_three_hard_gates_on_latest_closed_day"] = []
+        client = FakeOKX()
+        r = five.scan(client,snap,now_ms=NOW)
+        self.assertEqual(r["watchlist_size"],2)
+        self.assertEqual(r["five_minute_qualified_symbol_count"],1)
+        self.assertEqual([x["symbol"] for x in r["candidates"]],["ALPHAUSDT"])
+        self.assertEqual(len(client.calls),2)
+        self.assertTrue(all(x[1]["instId"]=="ALPHA-USDT-SWAP" for x in client.calls))
+
+    def test_stale_daily_utc_closed_day_rejects_entire_5m_scan(self):
+        # Report was recently generated but its source daily bars belong
+        # to the previous-previous UTC day after midnight rollover.
+        next_utc_midnight = int(dt.datetime(2026,10,14,0,10,tzinfo=UTC).timestamp()*1000)
+        snap=snapshot(now=next_utc_midnight)
+        with self.assertRaisesRegex(five.FiveMinuteError,"NOT_LATEST_CLOSED_UTC_DAY"):
+            five.scan(FakeOKX(now=next_utc_midnight),snap,now_ms=next_utc_midnight)
+
     def test_strict_turn_7_bars_last_confirmed(self):
         client = FakeOKX()
         trade, mark = five.decode_aligned_pair(client, "ALPHA-USDT-SWAP", NOW)
