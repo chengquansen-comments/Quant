@@ -1,0 +1,12 @@
+[Unit]
+Description=Bitlanglang PAPER-only 5-minute PUBLIC market polling
+
+[Timer]
+OnCalendar=*-*-* *:00/5:20 UTC
+AccuracySec=2s
+RandomizedDelaySec=0
+Persistent=true
+Unit=bitlanglang-paper.service
+
+[Install]
+WantedBy=timers.target
