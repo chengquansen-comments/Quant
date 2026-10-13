@@ -219,6 +219,18 @@ def prepare(root=ROOT,now=None):
             "| 策略 | 数量 |","|---|---:|"]
         for sid,name in names.items():
             lines.append("| "+name+" | "+str(coverage["per_strategy"][sid])+" |")
+        weekly=observed.get("recent_week_event_study")
+        if weekly is not None:
+            import recent_week_event_study as week_study
+            if (weekly.get("market_session")!=day or
+                weekly.get("input_shards")!=coverage["archived_shards"] or
+                weekly.get("orders_enabled") is not False or
+                weekly.get("portfolio_backtest") is not False or
+                weekly.get("independent_forward_oos") is not False or
+                weekly.get("alpha_verified") is not False or
+                set(weekly.get("per_strategy",{}))!=set(names)):
+                raise ValueError("BROADCAST_GATE: invalid five-session historical study")
+            lines+=["",week_study.render(weekly)]
         lines+=["","### 新增候选",candidate_table(added,names),
                 "","### 撤销候选",candidate_table(withdrawn,names),
                 "","**研究局限：**部分原文定性证据（机构、订单流等）仍需验证；",
