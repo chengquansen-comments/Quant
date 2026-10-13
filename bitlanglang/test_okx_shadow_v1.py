@@ -87,6 +87,33 @@ class OKXShadowTests(unittest.TestCase):
         self.assertEqual(report["top10"][0]["symbol"],"X109USDT")
         self.assertEqual(report["top10"][0]["native_usdt_swap_id"],"X109-USDT-SWAP")
         self.assertTrue(report["btc_90d_complete"])
+        self.assertTrue(report["eth_90d_complete"])
+        self.assertIn("new_long_permission",report["market_season_original_md"])
+        self.assertEqual(len([x for x in report["top10"]
+                              if "hard_gates_independent" in x]),10)
+        self.assertTrue(all("hard2" in x["hard_gates_independent"]
+                            for x in report["top10"]))
+        self.assertTrue(all(x["hard_gates_independent"]["hard2_evidence"]["passed"]
+                            == (x["hard_gates_independent"]["hard2"]=="PASS")
+                            for x in report["top10"]))
+        import okx_original_md_daily
+        dummy={"status":"OKX_SHADOW_RESEARCH_ONLY",
+               "observed_at_utc":"2026-10-13T04:00:00+00:00",
+               "native_data":report,
+               "btc_swap_5m_and_mark":{"aligned_bars":11},
+               "btc_swap_realized_funding":{"settled_records":10}}
+        md=okx_original_md_daily.render(dummy)
+        for heading in ("一、看温度","二、选龙头","三、持续观察池",
+                        "四、定位置","五、5分钟","六、资金三分法",
+                        "七、今日行动"):
+            self.assertIn(heading,md)
+        self.assertIn("第一档平一半",md)
+        self.assertIn("第三次不做",md)
+        self.assertIn("不追涨",md)
+        self.assertIn("研究代理与原文必须区分",md)
+        self.assertIn("BTC合约Funding已读取",md)
+        self.assertIn("NO NEW LONG",md)
+        self.assertNotIn("已验证可执行买点：1",md)
         season=report["market_season"]
         self.assertIn(season["season"],("SPRING","SUMMER","AUTUMN","WINTER"))
         self.assertEqual(season["spot_alts_with_closed_2d"],110)
