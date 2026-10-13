@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
   issues: write
 jobs:
   update:
@@ -161,6 +162,69 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python us_daily_pipeline/phase7_publish_github_signal.py
+      - name: Continue verified missing-only history shards
+        if: github.event_name == 'workflow_run' && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import sys
+          import urllib.request
+          sys.path.insert(0, 'us_daily_pipeline')
+          import history_backfill_planner as planner
+
+          plan = planner.plan()
+          pending = plan['remaining_before_run']
+          if not pending:
+              assert plan['complete_shards'] == 64
+              print('US_P5_CONTINUATION_COMPLETE_64_64')
+              raise SystemExit(0)
+          assert plan['planned_shards'] and plan['complete_shards'] + pending == 64
+          repo = os.environ['GITHUB_REPOSITORY']
+          token = os.environ['GITHUB_TOKEN']
+          api = 'https://api.github.com/repos/' + repo
+          headers = {
+              'Authorization':'Bearer ' + token,
+              'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28',
+              'User-Agent':'Quant-Frozen-Backfill-Continuation'
+          }
+          def request(url, method='GET', body=None):
+              data = None if body is None else json.dumps(body).encode('utf-8')
+              req = urllib.request.Request(url, data=data, method=method, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return resp.status, (json.loads(resp.read()) if method == 'GET' else None)
+
+          url = api + '/actions/workflows/us-phase3-history.yml/runs?branch=main&per_page=100'
+          _, payload = request(url)
+          runs = payload['workflow_runs']
+          active = [x['id'] for x in runs if x['status'] != 'completed']
+          if active:
+              print('US_P5_CONTINUATION_DEFER_ACTIVE_HISTORY_RUN', active[:5])
+              raise SystemExit(0)
+          now = dt.datetime.now(dt.timezone.utc)
+          recent = sum(
+              0 <= (now - dt.datetime.fromisoformat(x['created_at'].replace('Z','+00:00'))).total_seconds() <= 86400
+              for x in runs
+          )
+          if recent >= 12:
+              print('US_P5_CONTINUATION_DAILY_SAFETY_CAP', recent, 'pending', pending)
+              raise SystemExit(0)
+          status, _ = request(
+              api + '/actions/workflows/us-phase3-history.yml/dispatches',
+              'POST', {'ref':'main', 'inputs':{
+                  'shard_id':'auto', 'symbol_cap':'0', 'lookback_days':'650',
+                  'shards_per_run':'8'}}
+          )
+          assert status == 204, 'dispatch must return HTTP 204'
+          print('US_P5_CONTINUATION_DISPATCH_ACCEPTED',
+                'pending_before_next_run', pending,
+                'next_shards', plan['planned_shards'], 'recent_runs_24h', recent)
+          PY
       - name: Publish coverage, candidate, missing and revision evidence
         if: always()
         uses: actions/upload-artifact@v4
