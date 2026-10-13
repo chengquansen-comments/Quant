@@ -45,6 +45,20 @@ def archive(root=ROOT):
         raise ValueError("P5_ARCHIVE_GATE: wrong frozen population denominator")
     if not audit["observed_shard_count"]<=64:
         raise ValueError("P5_ARCHIVE_GATE: shard count outside range")
+    recent_week=None
+    week_path=folder/"recent_week_event_study.json"
+    if week_path.is_file():
+        recent_week=json.loads(week_path.read_text(encoding="utf-8"))
+        if (recent_week.get("market_session")!=session or
+            recent_week.get("status")!="PASS_RETROSPECTIVE_FIVE_SESSION_EVENT_STUDY" or
+            recent_week.get("input_shards")!=digest["archived_shards"] or
+            recent_week.get("source_cohort_sha256")!=audit["cohort_sha256"] or
+            recent_week.get("frozen_engine_sha256")!=audit["model_engine_sha256"] or
+            recent_week.get("orders_enabled") is not False or
+            recent_week.get("portfolio_backtest") is not False or
+            recent_week.get("independent_forward_oos") is not False or
+            recent_week.get("alpha_verified") is not False):
+            raise ValueError("P5_ARCHIVE_GATE: invalid retrospective one-week provenance")
     payload={
         "schema_version":"1.0","market_session":session,
         "source":"Alpaca SIP split-adjusted OHLCV research proxy",
@@ -55,6 +69,7 @@ def archive(root=ROOT):
         "phase5_coverage_digest":digest,
         "candidate_rows":candidates,"exclusion_rows":excluded,
         "human_readable_report_markdown":report,
+        "recent_week_event_study":recent_week,
         "orders_enabled":False,"confirmed_trade_signals":False,
         "retrospective_constituent_PIT":False,
         "independent_forward_oos":False,
