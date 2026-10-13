@@ -1,6 +1,6 @@
 # Bit浪浪山寨行情日报｜2026-10-13
 
-**策略来源：** `Bit浪浪4000万交易系统核心逻辑拆解_完整版(2).md`；**行情：** OKX 原生现货＋永续公开数据，采集 2026-10-13 23:22 北京时间；榜单为 **2026-10-12 UTC完整日K收盘对收盘涨幅**，不是原文盘中滚动24小时热度榜。
+**策略来源：** `Bit浪浪4000万交易系统核心逻辑拆解_完整版(2).md`；**行情：** OKX 原生现货＋永续公开数据，采集 2026-10-13 23:31 北京时间；榜单为 **2026-10-12 UTC完整日K收盘对收盘涨幅**，不是原文盘中滚动24小时热度榜。
 
 **今日执行结论：NO NEW LONG｜没有经过完整确认的原文开仓条件。**
 
@@ -77,6 +77,21 @@ OKX USDT现货交易对 **427**；具有连续两根已收盘UTC日K的山寨币
 
 **高难度接针不并入上述三个常规买点。** 它需要实体支撑、第一波和上方空间三条件单独确认。
 
+**P1 逐币买点状态（研究候选，非原文最终确认）**
+
+| 观察币 | 买点一·放量突破回踩 | 买点二·首次/二次分歧 | 买点三·二波箱体 |
+|---|---|---|---|
+| NMRUSDT | WAITING / await_first_retest | NEEDS_STRUCTURE_REVIEW / depth_proxy_cannot_distinguish_large_divergence_from_small_pullback | WAITING / post_launch_new_box_not_yet_observable |
+| AXSUSDT | WAITING / retest_seen_but_latest_daily_stabilization_not_confirmed | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / post_launch_new_box_not_yet_observable |
+| STRKUSDT | WAITING / await_first_retest | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / two_distinct_failed_upper_tests_not_proven |
+| SANDUSDT | INVALIDATED / closed_below_historical_box_floor | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / two_distinct_failed_upper_tests_not_proven |
+| GRTUSDT | NOT_QUALIFIED / original_md_3x_breakout_not_verified | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / two_distinct_failed_upper_tests_not_proven |
+| MAGICUSDT | WAITING / retest_seen_but_latest_daily_stabilization_not_confirmed | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / post_launch_new_box_not_yet_observable |
+| PROSUSDT | WAITING / retest_seen_but_latest_daily_stabilization_not_confirmed | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / two_distinct_failed_upper_tests_not_proven |
+| ZAMAUSDT | WAITING / retest_seen_but_latest_daily_stabilization_not_confirmed | FORBIDDEN / third_or_later_small_pullback_by_original_md | WAITING / two_distinct_failed_upper_tests_not_proven |
+
+**口径提示：** 买点一含原文明确的3倍量与回踩3%；日线企稳代理仍待独立5分钟确认。买点二的3%/15%/98%及买点三的20日区间、近顶3%是冻结P2/P4研究代理，**不是原MD数值**。买点二P5结构修正曾被历史检验否决；**买点三的大分歧新箱体属性尚未独立证实**。全部状态仅研究，NO TRADE。
+
 ## 五、5分钟入场确认、Mark止损和两档止盈
 
 原文严格顺序：**5分钟局部低点 → 连续3根5分钟K线不创新低 → 独立的下一根阳线收盘高于前一根K线最高价**。不能把反弹阳线直接当作确认。
@@ -98,4 +113,4 @@ OKX USDT现货交易对 **427**；具有连续两根已收盘UTC日K的山寨币
 - 原Binance模拟账本继续HALTED；OKX尚无独立可交易模拟账本，也没有真实订单。
 - 研究代理的四季阈值、30日观察池保留、3%—15%小分歧阈值和两日新高规则**都不是原文硬条件**，不得加入原文买点。
 
-> 来源：OKX公开行情；采集：2026-10-13T15:22:53.931000+00:00 UTC；独立影子研究、非交易指令。
+> 来源：OKX公开行情；采集：2026-10-13T15:31:00.757000+00:00 UTC；独立影子研究、非交易指令。
