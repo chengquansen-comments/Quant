@@ -1,0 +1,100 @@
+name: Bitlanglang P9 Historical Futures Contract Evidence and Liquidation Stress
+on:
+  push:
+    paths:
+      - 'bitlanglang/historical_pit_silo_v2.py'
+      - 'bitlanglang/p9_contract_liquidation_cost_stress.py'
+      - 'bitlanglang/test_p9_contract_liquidation_cost_stress.py'
+      - '.github/workflows/bitlanglang-p9-contract-risk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay-official-futures-archive-mark-and-slippage-stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen P2/P8 default branch and P9 archive/MMR/excess slippage constraints
+        run: |
+          python -m py_compile bitlanglang/historical_pit_silo_v2.py bitlanglang/p9_contract_liquidation_cost_stress.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_silo_v2 test_p7_funding_contract_audit test_p8_funding_integrated test_p9_contract_liquidation_cost_stress
+      - name: Use PINNED P2 1369-day original symbol and execution evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: bitlanglang-p2-fixed-silo-full-2023-2026
+          repository: chengquansen-comments/Quant
+          run-id: 38317241605
+          path: p2
+          github-token: ${{ github.token }}
+      - name: Restore original 2023-2026 historical point-in-time Binance spot daily universe
+        uses: actions/cache/restore@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-2022-08-to-2026-09-historic-spot-v1
+          fail-on-cache-miss: true
+      - name: Restore previously verified real USD-M futures 5m/mark and monthly funding
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bitlanglang/.cache_altcoins
+            bitlanglang/.cache_p7_funding
+          key: bitlanglang-p7-real-monthly-5m-and-funding-2023-2026-v1
+          fail-on-cache-miss: true
+      - name: Official Binance S3 earliest historical contract archives, P8 funding, Mark liquidation buffers and 5 full funded slippage stress replays
+        timeout-minutes: 205
+        run: python -u bitlanglang/p9_contract_liquidation_cost_stress.py --p2 p2 --output bitlanglang
+      - name: Strict 92-trade full NAV and historical archive provenance acceptance
+        run: |
+          python - <<'PY'
+          import pathlib,json,csv
+          p=pathlib.Path('bitlanglang')
+          r=json.loads((p/'p9_contract_risk_stress.json').read_text(encoding='utf8'))
+          assert r['status']=='RESEARCH_STRESS_ONLY_NO_LIVE'
+          assert r['study_calendar_days']==1369 and r['historical_trade_count']==92
+          assert r['unique_contracts']==47
+          assert r['number_of_official_monthly_funding_sources']==54
+          assert r['archived_earliest_futures_month_not_after_trade']
+          assert r['exact_historical_exchangeInfo_TRADING_status_verified'] is False
+          assert r['historical_individual_contract_MMR_brackets_verified'] is False
+          a=r['funded_original_P8_control']
+          assert a['closed_trades']==92
+          assert abs(a['return_pct']-61.6623)<1e-6
+          assert abs(a['total_max_dd_daily_pct']+39.6237)<1e-6
+          assert a['official_funding_settlement_events']==385
+          sc=r['execution_cost_scenarios']
+          assert [x['additional_execution_cost_bps_per_side'] for x in sc]==[0.,10.,25.,50.,100.]
+          assert sc[0]['identical_fills_against_original_92']
+          assert all(x['closed_trades']<=92 for x in sc)
+          assert all(x['additional_execution_cost_bps_per_side']>=0 for x in sc)
+          mm=r['hypothetical_margin_MMR_sensitivities']
+          assert set(mm)=={'0.0050','0.0100','0.0250','0.0500','0.1000'}
+          archive=list(csv.DictReader((p/'p9_historical_futures_archives.csv').open()))
+          trades=list(csv.DictReader((p/'p9_trade_mark_margin_checks.csv').open()))
+          stress=list(csv.DictReader((p/'p9_extra_cost_account_stress.csv').open()))
+          assert len(archive)==47 and len(trades)==92 and len(stress)==5
+          assert all(x['archived_futures_month_not_after_trade']=='True' for x in archive)
+          assert all(x['verified_historical_exchangeInfo_TRADING_status']=='False' for x in archive)
+          assert all(int(x['audited_complete_5m_trade_mark_bars'])>0 for x in trades)
+          assert all(float(x['entry_bar_trade_volume'])>0 for x in trades)
+          assert (p/'p9_contract_risk_stress.md').stat().st_size>1100
+          print('P9_HISTORICAL_OFFICIAL_CONTRACT_AND_FUNDED_STRESS_ACCEPTED',len(archive),len(trades),len(stress))
+          PY
+      - name: Archive official futures inventory, all original 92 mark/volume/liquidation buffers and 5 dynamic collateral and extra-cost scenarios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p9-contract-mark-margin-liquidity-execution-stress
+          path: |
+            bitlanglang/p9_contract_risk_stress.md
+            bitlanglang/p9_contract_risk_stress.json
+            bitlanglang/p9_historical_futures_archives.csv
+            bitlanglang/p9_trade_mark_margin_checks.csv
+            bitlanglang/p9_extra_cost_account_stress.csv
+          if-no-files-found: warn
+          retention-days: 90
