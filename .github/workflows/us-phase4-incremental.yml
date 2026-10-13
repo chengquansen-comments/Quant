@@ -48,6 +48,8 @@ jobs:
         run: python us_daily_pipeline/history_daily_incremental.py
       - name: Recompute last five matured sessions historical five-day ten-strategy performance
         run: python us_daily_pipeline/recent_week_event_study.py
+      - name: Apply PIT-gated common-stock capitalization liquidity and price overlay
+        run: python us_daily_pipeline/size_liquidity_filter.py
       - name: Validate one mixed-asset ten-strategy research digest and missing history accounting
         run: python us_daily_pipeline/phase5_mixed_research_digest.py
       - name: Archive full ten-strategy evidence, missing history and Chinese research report
@@ -110,6 +112,15 @@ jobs:
           assert recent['nonoverlap_events']<=recent['raw_events']
           print('US_RECENT_WEEK_REPORT_GATE_PASS',recent['maturity_window_first'],
                 recent['maturity_window_last'],recent['nonoverlap_events'])
+          size=json.loads(Path('us_daily_pipeline/output/incremental/size_filter_audit.json').read_text())
+          assert size['market_session']==audit['market_session']
+          assert size['orders_enabled'] is False and size['original_research_unchanged'] is True
+          assert size['original_candidates']==audit['research_candidate_count']
+          assert size['b_qualified_candidate_count']<=size['original_candidates']
+          assert size['c_qualified_candidate_count']<=size['b_qualified_candidate_count']
+          assert size['historical_ab_c_results']=='BLOCKED_PIT_CAP_HISTORY_NOT_VERIFIED'
+          print('US_SIZE_FILTER_REPORT_GATE_PASS',size['b_qualified_candidate_count'],
+                size['c_qualified_candidate_count'])
           assert digest['frozen_eligible_assets']==13203
           assert digest['not_yet_in_historical_shards']+digest['history_shard_assets']==13203
           assert digest['research_candidate_rows']==audit['research_candidate_count']
