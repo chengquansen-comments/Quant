@@ -13,7 +13,7 @@ FUNDING_LIMIT=30000
 SYMBOLS=("BTCUSDT","ETHUSDT")
 
 def month_path(symbol,month):
-    if not re.fullmatch(r"[A-Z0-9]{2,24}USDT",symbol):
+    if not re.fullmatch(r"[A-Z0-9]{1,24}USDT",symbol):
         raise ValueError("BAD_FUNDING_SYMBOL")
     dt.datetime.strptime(month,"%Y-%m")
     name=f"{symbol}-fundingRate-{month}.zip"
