@@ -105,10 +105,22 @@ def write_verified_candles(dest,candles):
         with temp.open("wb") as sink:
             with gzip.GzipFile(filename="",mode="wb",fileobj=sink,mtime=0) as packed:
                 with io.TextIOWrapper(packed,encoding="utf-8",newline="") as stream:
-                    writer=csv.writer(stream,lineterminator="\\n")
+                    writer=csv.writer(stream,lineterminator="\n")
                     writer.writerow(("open_time_ms","open","high","low","close","volume"))
                     for candle in candles:
                         writer.writerow((candle["t"],candle["o"],candle["h"],candle["l"],candle["c"],candle["v"]))
+        # Fail closed if the export cannot be losslessly read back. A valid
+        # upstream ZIP hash must never certify a broken local CSV representation.
+        with gzip.open(temp,"rt",encoding="utf-8",newline="") as source:
+            records=list(csv.reader(source))
+        headers=["open_time_ms","open","high","low","close","volume"]
+        if len(records)!=len(candles)+1 or records[0]!=headers:
+            raise ValueError("VERIFIED_BAR_EXPORT_ROUNDTRIP_FAILURE")
+        for row,candle in zip(records[1:],candles):
+            if len(row)!=6 or int(row[0])!=candle["t"] or any(
+                float(row[i])!=candle[k] for i,k in enumerate(("o","h","l","c","v"),start=1)
+            ):
+                raise ValueError("VERIFIED_BAR_EXPORT_ROUNDTRIP_FAILURE")
         temp.replace(dest)
         return hashlib.sha256(dest.read_bytes()).hexdigest()
     finally:
