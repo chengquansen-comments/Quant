@@ -224,6 +224,7 @@ def study(root=INPUT):
         "borrow_cost_sensitivity_0_10_pct":stress,
         "retrospective_fold_selection":train_only_fold_selection(matrix),
         "retrospective_seen_test_ranking_NOT_CHAMPION":retrospective_stability(matrix),
+        "ruined_scenarios_count":sum(bool(x["accounting"]["ruin"]) for x in matrix),
         "reference_625_no_guard":next(x for x in matrix if
             x["target"]==REFERENCE_TARGET and x["risk_policy"]=="NONE"),
         "strategy_invariants":{"weekly_asymmetric_refill_only":True,
@@ -279,7 +280,8 @@ def markdown(result):
         obs=f["chosen_test"]
         delta=f["comparisons"]["train_rms_nearest_no_guard"]["test_delta_winner_minus_comparison"]
         lines.append(f"| {f['fold']} | {f['chosen_by_train_only']} | "
-                     f"{pct(obs['cagr'])} | {pct(obs['mdd'])} | "
+                     f"{pct(obs['cagr']) if obs is not None else 'BANKRUPT/NO_VALID_SEGMENT'} | "
+                     f"{pct(obs['mdd']) if obs is not None else 'NA'} | "
                      f"{delta['calmar'] if delta else 'NA'} |")
     lines+=["","对高仓位方案，训练期高收益可能在2022测试期面临权益归零；不能用全样本最高CAGR挑冠军。",
             "按时间切片的测试仍属于以前见过的数据，不是独立封存的未来样本。","",
