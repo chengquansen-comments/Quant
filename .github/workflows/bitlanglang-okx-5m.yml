@@ -23,6 +23,13 @@ jobs:
       enable_5m: ${{ steps.gate.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
+      - name: Offline 5m preflight regressions on pushes and manual runs
+        if: github.event_name != 'schedule'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd bitlanglang
+          python3 -m unittest -v test_okx_five_minute_observer test_okx_shadow_v1
       - name: Read cached daily report only, no exchange market requests
         id: source
         shell: bash
