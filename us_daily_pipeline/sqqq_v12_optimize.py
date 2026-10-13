@@ -150,12 +150,17 @@ def evaluate(bars,schedules,target,mode,borrow=BORROW_PCT,trend_risk=True):
             "worst_drawdown_episodes":drawdown_episodes(path,5)}
 
 
-def train_only_fold_selection(results):
+def train_only_fold_selection(results, max_train_drawdown=1.0):
+    """Training-only eligible set. Risk budgets filter SEARCH, never trading caps."""
+    if not 0 < max_train_drawdown <= 1:
+        raise ValueError('INVALID_TRAIN_DRAWDOWN_BUDGET')
     baselines={x["target"]:x for x in results if x["risk_policy"]=="NONE"}
     out=[]
     for name,t0,t1,s0,s1 in FOLDS:
         scored=[(research_score(x["folds"][name]["train"]),x["candidate_id"],x)
-                for x in results]
+                for x in results
+                if (x["folds"][name]["train"] is not None and
+                    x["folds"][name]["train"]["mdd"] >= -max_train_drawdown)]
         ranked=sorted((p for p in scored if p[0] is not None),key=lambda v:(-v[0],v[1]))
         if not ranked:
             out.append({"fold":name,"status":"BLOCKED_NO_TRAIN_SURVIVORS"});continue
@@ -181,6 +186,7 @@ def train_only_fold_selection(results):
         out.append({"fold":name,"status":"RETROSPECTIVE_PSEUDO_OOS",
                     "train_start":t0,"train_end":t1,"test_start":s0,"test_end":s1,
                     "chosen_by_train_only":winner["candidate_id"],
+                    "train_drawdown_budget":max_train_drawdown,
                     "chosen_train_score":val,
                     "chosen_train":winner["folds"][name]["train"],
                     "chosen_test":test,"comparisons":comparisons,
@@ -223,6 +229,9 @@ def study(root=INPUT):
         "trend_risk_ablation":ablations,
         "borrow_cost_sensitivity_0_10_pct":stress,
         "retrospective_fold_selection":train_only_fold_selection(matrix),
+        "train_only_drawdown_budget_sensitivity":{
+            str(int(maxdd*100))+"pct":train_only_fold_selection(matrix,maxdd)
+            for maxdd in (.50,.65,.80)},
         "retrospective_seen_test_ranking_NOT_CHAMPION":retrospective_stability(matrix),
         "ruined_scenarios_count":sum(bool(x["accounting"]["ruin"]) for x in matrix),
         "reference_625_no_guard":next(x for x in matrix if
