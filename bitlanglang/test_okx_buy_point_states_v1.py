@@ -64,6 +64,7 @@ class BuyPointP1Tests(unittest.TestCase):
 
     def test_buy1_launch_day_is_not_retest_or_chase(self):
         bars=setup(n=90,breakout=89)
+        bars[-1].update({"o":10.0,"h":13.0,"l":10.0,"c":12.5,"v":50})
         item={"symbol":"ALPHAUSDT","admission_day":str(DAY),"admission_box_high":10.5}
         bx={"box_high":10.5,"box_low":9.5,"breakout_day_utc":str(DAY)}
         r=bp.buy1(bars,item,bx)
