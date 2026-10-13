@@ -177,6 +177,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python us_daily_pipeline/phase7_publish_github_signal.py
+      - name: Publish audited one-week strategy research table to daily GitHub issue even if candidate identities unchanged
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python us_daily_pipeline/phase8_publish_recent_week.py
       - name: Continue verified missing-only history shards
         if: github.ref == 'refs/heads/main'
         env:
