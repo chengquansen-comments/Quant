@@ -1,0 +1,38 @@
+name: SOXS v12.8 Official Financial Conditions PIT Research
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yearly_vintage:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install same NYSE calendar
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Validate preregistered fail-closed financial condition tests
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_soxs_v128_financial_conditions.py' -v
+      - name: Get official historical-vintage financial condition observations
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          RESEARCH_YEAR: ${{ matrix.year }}
+        run: python -u us_daily_pipeline/soxs_v128_financial_conditions.py --year "$RESEARCH_YEAR" --delay-seconds 0.5
+      - name: Archive raw vintage responses and yearly audit even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soxs-v128-finance-condition-${{ matrix.year }}
+          path: |
+            us_daily_pipeline/output/soxs/v128/year_audit.json
+            us_daily_pipeline/output/soxs/v128/official_alfred_raw/
+          retention-days: 90
+          if-no-files-found: warn
