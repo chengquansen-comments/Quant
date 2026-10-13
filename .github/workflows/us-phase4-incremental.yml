@@ -43,6 +43,8 @@ jobs:
         run: python us_daily_pipeline/history_daily_incremental.py
       - name: Validate one mixed-asset ten-strategy research digest and missing history accounting
         run: python us_daily_pipeline/phase5_mixed_research_digest.py
+      - name: Archive full ten-strategy evidence, missing history and Chinese research report
+        run: python us_daily_pipeline/phase5_research_archive.py
       - name: Assert no unsupported market-wide or live-execution claims
         shell: bash
         run: |
@@ -61,6 +63,10 @@ jobs:
           assert digest['frozen_eligible_assets']==13203
           assert digest['not_yet_in_historical_shards']+digest['history_shard_assets']==13203
           assert digest['research_candidate_rows']==audit['research_candidate_count']
+          archive=json.loads(Path('us_daily_pipeline/output/incremental/phase5_research_archive_audit.json').read_text())
+          assert archive['research_candidates']==digest['research_candidate_rows']
+          assert not archive['live_orders_enabled']
+          print('PHASE5_IMMUTABLE_RESEARCH_ARCHIVE_PASS', archive['archive_path'])
           assert digest['no_orders_or_confirmed_trade_signals']
           print('PHASE5_COHORT_DIGEST_GATE_PASS',digest['archived_shards'],
                 'missing',len(digest['missing_shard_ids']),
@@ -75,7 +81,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- us_daily_pipeline/history_updates/
+          git add -- us_daily_pipeline/history_updates/ us_daily_pipeline/history_research_snapshots/
           if git diff --cached --quiet; then
             echo "US_INCREMENTAL_ARCHIVE_ALREADY_SEALED"
             exit 0
