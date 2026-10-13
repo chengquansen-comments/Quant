@@ -38,6 +38,14 @@ class OriginalMDReportTest(unittest.TestCase):
   self.assertEqual(r["daily_volume_vs_previous_7d"],4)
   self.assertEqual(z["entry_signal"],"NO_CONFIRMED_NEW_ENTRY")
   self.assertIn("不得追涨",report.render(z))
+ def test_breakout_uses_immediately_prior_14_days_not_skipping_yesterday(self):
+  x=fixture()
+  # Yesterday's swing high MUST be part of the prior 14 complete daily bars.
+  x["coins"]["ALT2USDT"]["1d"][-2]["high"]="120"
+  r=report.make(x)["original_rolling_top10"][2]
+  self.assertEqual(r["reference_14d_ceiling"],120.)
+  self.assertFalse(r["today_3x_box_breakout_diagnostic_only"])
+
  def test_original_doc_only_boundaries_in_report(self):
   s=report.render(report.make(fixture()))
   for literal in ("14日盘整","≥前7日均量3倍","第一或第二次",
