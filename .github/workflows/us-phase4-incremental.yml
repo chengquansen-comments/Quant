@@ -163,7 +163,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python us_daily_pipeline/phase7_publish_github_signal.py
       - name: Continue verified missing-only history shards
-        if: github.event_name == 'workflow_run' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
