@@ -10,6 +10,7 @@ import json
 import urllib.error
 import urllib.request
 import time
+import re
 
 ENDPOINTS={
   "binance_spot_public":"https://data-api.binance.vision/api/v3/time",
@@ -35,8 +36,16 @@ def check(request=None,timeout=7):
                 good=isinstance(payload,dict) and isinstance(payload.get("serverTime"),int)
             result[name]={"ok":bool(good),"reason":"VALID_PUBLIC_RESPONSE" if good else "INVALID_RESPONSE"}
         except urllib.error.HTTPError as err:
+            # Bounded public API error excerpt; never log headers, keys or proxies.
+            try:
+                raw=err.read(1000).decode("utf-8","replace")
+            except (OSError, ValueError, AttributeError):
+                raw=""
+            body=re.sub(r"<[^>]*>"," ",raw)
+            body=re.sub(r"\\s+"," ",body).strip()[:240]
             result[name]={"ok":False,"reason":"HTTP_"+str(err.code),
-                          "category":"REGIONAL_OR_PROVIDER_RESTRICTION" if err.code in (403,451) else "HTTP_FAILURE"}
+                          "category":"REGIONAL_OR_PROVIDER_RESTRICTION" if err.code in (403,451) else "HTTP_FAILURE",
+                          "response_excerpt":body}
         except Exception as err:
             result[name]={"ok":False,"reason":type(err).__name__+":"+str(err)[:120],
                           "category":"PUBLIC_ENDPOINT_UNAVAILABLE"}
