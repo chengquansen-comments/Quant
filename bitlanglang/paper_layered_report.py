@@ -56,8 +56,8 @@ def markdown(report):
         lines.append(f"- {r['symbol']}：14日箱体={g.get('hard1_box_evidence')}; 压力={g.get('hard1_overhead_evidence')}; BTC下跌样本={g.get('hard3_btc_down_days')}; 相对收益中位数={g.get('hard3_median_relative_pct')}%")
     lines+=["","## C. 龙头观察池",
             ", ".join(x["symbol"] for x in report["watchlist"]) or "无（或尚未提供）",
-            "","## D. 三类买点状态",report["buy_points"],
-            "","## E. 5分钟交易信号",report["entry_5m"],
+            "","## D. 三类买点状态",str(report["buy_points"]),
+            "","## E. 5分钟交易信号",str(report["entry_5m"]),
             "","## F. 今日操作结论",
             "本文件只解释已验证的P2日线快照；不能代替真实5分钟执行或四季完整判断。",
             "市场代理不通过时禁止新开多单；其他情况下仍须逐层检查。",
