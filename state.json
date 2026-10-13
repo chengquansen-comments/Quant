@@ -1,0 +1,62 @@
+{
+  "blocked_entries": [],
+  "closed_trades": [],
+  "created_at_utc": null,
+  "journal": [
+    {
+      "kind": "PAPER_CREATED_NO_REAL_FUNDS",
+      "payload": {
+        "initial_paper_capital": 10000.0
+      },
+      "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1,
+      "sha256": "ee7baa3a7746a3130727ef50a01f1e27e8eee6e06776d3dd68dda412b631c93b",
+      "utc": "2026-10-13T01:29:42.812000+00:00"
+    },
+    {
+      "kind": "FAIL_CLOSED_MANUAL_INTERVENTION",
+      "payload": {
+        "reason": "PAPER_FATAL_RUN_EXCEPTION: MarketError: BINANCE_PUBLIC_DATA_UNAVAILABLE https://fapi.binance.com/fapi/v1/time HTTPError: HTTP Error 451: "
+      },
+      "prev_sha256": "ee7baa3a7746a3130727ef50a01f1e27e8eee6e06776d3dd68dda412b631c93b",
+      "seq": 2,
+      "sha256": "e838736d90862504e308c886c833c11c5b5d2f55caac8022b064783b9f4c4b34",
+      "utc": "2026-10-13T01:29:43.837000+00:00"
+    }
+  ],
+  "journal_sha256": "e838736d90862504e308c886c833c11c5b5d2f55caac8022b064783b9f4c4b34",
+  "last_error": "PAPER_FATAL_RUN_EXCEPTION: MarketError: BINANCE_PUBLIC_DATA_UNAVAILABLE https://fapi.binance.com/fapi/v1/time HTTPError: HTTP Error 451: ",
+  "last_mark_nav": 10000.0,
+  "last_mark_utc": null,
+  "last_poll_ms": 0,
+  "latest_daily_day": null,
+  "limits": {
+    "P2_original_daily_rank": "ALL_SPOT_USDT_UTC_CLOSE_TO_CLOSE",
+    "alt_max_leverage": 5,
+    "cost_per_side_bps": 10.0,
+    "funding_settlement_policy": "5m_MARK_OPEN_BEFORE_TP_STOP",
+    "futures_stop_policy": "MARK_LOW_STOP_BEFORE_TP",
+    "historical_P2_parameter_proxies_are_not_original_MD_numbers": true,
+    "max_entry_age_ms": 90000,
+    "max_one_position": 1
+  },
+  "market_provenance": null,
+  "mode": "PAPER_NO_ORDERS",
+  "next_event_seq": 3,
+  "position": null,
+  "schema": "bitlanglang-paper-C-P2-P8-v1",
+  "signals": {},
+  "snapshot": null,
+  "start_capital": 10000.0,
+  "status": "HALTED",
+  "wallet": {
+    "max_drawdown_pct": 0.0,
+    "milestone": 10000.0,
+    "peak_nav": 10000.0,
+    "reserve": 6666.666666666667,
+    "sleeve": 3333.3333333333335,
+    "target": 3333.3333333333335,
+    "tier": 0
+  },
+  "watchlist": {}
+}

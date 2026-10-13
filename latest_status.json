@@ -1,0 +1,22 @@
+{
+  "closed_trades": 0,
+  "equity_paper_USDT_last_mark": 10000.0,
+  "external_reserve_paper_USDT": 6666.6667,
+  "initial_paper_USDT": 10000.0,
+  "journal_events": 2,
+  "last_error": "PAPER_FATAL_RUN_EXCEPTION: MarketError: BINANCE_PUBLIC_DATA_UNAVAILABLE https://fapi.binance.com/fapi/v1/time HTTPError: HTTP Error 451: ",
+  "last_mark_utc": null,
+  "last_poll_ms": 0,
+  "latest_completed_utc_day": null,
+  "leaders_in_pool": [],
+  "max_drawdown_pct_observed": 0.0,
+  "mode": "PAPER_NO_ORDERS",
+  "open_symbol": null,
+  "paper_only_no_binance_orders": true,
+  "potential_daily_setup_symbols": [],
+  "sleeve_collateral_paper_USDT": 3333.3333,
+  "sleeve_target_paper_USDT": 3333.3333,
+  "status": "HALTED",
+  "strategy_version": "bitlanglang-paper-C-P2-P8-v1",
+  "wealth_tier": 0
+}
