@@ -166,14 +166,15 @@ def write(output,archive,sim,manifests):
   for r in manifests:w.writerow({k:r.get(k) for k in cols})
  with (output/"p8_real_funding_cashflows.csv").open("w",encoding="utf8",newline="") as f:
   cols=["symbol","entry_utc","funding_utc","rate","5m_mark_open","remaining_fraction",
-        "signed_funding_cashflow"]
+        "signed_funding_cashflow","same_bar_exit_uncertain"]
   w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
   for r in sim["trades"]:
    for e in r["funding_events"]:
     w.writerow({"symbol":r["symbol"],"entry_utc":r["entry_utc"],
                 "funding_utc":silo.iso(e["t"]),"rate":e["rate"],
                 "5m_mark_open":e["mark_open"],"remaining_fraction":e["remaining"],
-                "signed_funding_cashflow":e["cashflow"]})
+                "signed_funding_cashflow":e["cashflow"],
+                "same_bar_exit_uncertain":e["same_bar_exit_uncertain"]})
  s=archive["P8_full_funded_account"];b=archive["P2_baseline"]
  doc=["# Bit浪浪 P8｜官方历史资金费率实际计入原MD三分仓完整1369天账本","",
       "**这是经历史资金费率真实事件逐笔修改合约账户并重算资金等级的实验，仍不是实盘策略或完整真实强平模拟。**","",
@@ -191,6 +192,7 @@ def write(output,archive,sim,manifests):
       f"- 原92笔同币、同进入与退出时间逐笔配对：**{archive['paired_trade_path_proof']['exact_same_fills']}**。",
       f"- 历史官方费率校验：**{archive['source_archive_verified_count']}个币种月**，不是用固定8小时假结算或零填数据。",
       "- 费用在持仓每个结算时间点扣/返至合约本金，随后影响盈亏补足、转出和资金翻倍阶梯；重新运行全部历史账户，而非影子费用简单相加。",
+      f"- P7仅统计冻结原始持仓开仓至离场之前的380次结算；P8按5分钟bar先结算、再处理该bar退出，共计 {s['official_funding_settlement_events']} 次。其中若结算与出场同5分钟bar，事件发生的先后不可从OHLC复原，统计单独披露。",
       "- 资金费率以5分钟Mark开盘价代替官方毫秒时间点Mark；同时发生的止损或止盈一律按先结算资金费率处理，属保守顺序假设。",
       "",
       "### 逐年账户收益与年内最大回撤","",
