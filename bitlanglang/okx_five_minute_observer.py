@@ -155,6 +155,48 @@ def confirmed_turn(trade7):
             "confirmation_trade_close": last["c"],
             "requires_next_bar_open_for_execution_model": True}
 
+def daily_buy_point_link(snapshot, symbol, daily_day):
+    """Link P1 as-of daily research states, never promote them to true MD labels.
+
+    A missing/stale P1 row cannot authorize a combined signal, but must not
+    change the earlier season+three-hard-gate requirement for polling 5m.
+    """
+    data = snapshot["native_data"].get("three_buy_points_research", {})
+    if not isinstance(data,dict):
+        raise FiveMinuteError("DAILY_BUY_POINT_TABLE_INVALID")
+    item = data.get(symbol)
+    if item is None:
+        return {"status":"P1_BUY_POINT_NOT_AVAILABLE","research_candidate_types":[],
+                "confirmed_original_md":False}
+    if not isinstance(item,dict) or item.get("symbol") != symbol or (
+            item.get("day_utc") != daily_day):
+        raise FiveMinuteError("P1_BUY_POINT_SYMBOL_OR_DATE_MISMATCH")
+    if item.get("status")=="DATA_INSUFFICIENT_FAIL_CLOSED":
+        return {"status":"P1_EVIDENCE_INSUFFICIENT","research_candidate_types":[],
+                "confirmed_original_md":False}
+    if item.get("version") != "okx-buy-point-states-v1.0":
+        raise FiveMinuteError("P1_BUY_POINT_VERSION_INVALID")
+    if item.get("confirmed_original_md_buy_point") is not False or (
+            item.get("eligible_for_order") is not False):
+        raise FiveMinuteError("P1_UNAUTHORIZED_TRADE_APPROVAL")
+    states = item.get("states")
+    expected = ["BUY1_LAUNCH_RETEST","BUY2_FIRST_SECOND_PULLBACK",
+                "BUY3_SECOND_WAVE_BOX"]
+    if not isinstance(states,list) or [x.get("buy_point") for x in states
+                                      if isinstance(x,dict)] != expected:
+        raise FiveMinuteError("P1_THREE_BUY_POINT_STATES_INVALID")
+    if any(x.get("confirmed_original_md") is not False or
+           x.get("eligible_for_trade") is not False for x in states):
+        raise FiveMinuteError("P1_STATE_UNAUTHORIZED_TRADE_APPROVAL")
+    types = [x["buy_point"] for x in states if x.get("state")=="RESEARCH_CANDIDATE"]
+    if item.get("research_candidate_types") != types:
+        raise FiveMinuteError("P1_RESEARCH_CANDIDATE_LIST_MISMATCH")
+    return {"status":"P1_RESEARCH_CANDIDATE" if types else "P1_NO_RESEARCH_BUY_POINT",
+            "research_candidate_types":types,
+            "states":[{"buy_point":x["buy_point"],"state":x["state"],
+                       "reason":x.get("reason")} for x in states],
+            "confirmed_original_md":False}
+
 def scan(client, snapshot, now_ms=None, previous=None):
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
     # BEFORE making any exchange request, skip if season or any of the
@@ -191,8 +233,12 @@ def scan(client, snapshot, now_ms=None, previous=None):
         try:
             trade7, mark7 = decode_aligned_pair(client, inst, anchor)
             turn = confirmed_turn(trade7)
+            daily_link = daily_buy_point_link(snapshot, sym, daily_day)
+            combined = bool(turn and daily_link["research_candidate_types"] and fresh)
             candidates.append({
                 "symbol": sym, "native_swap_id": inst,
+                "daily_buy_point": daily_link,
+                "combined_daily_5m_research_observation": combined,
                 "status": ("TURN_CONFIRMED_RESEARCH_ONLY" if turn else "NO_CONFIRMED_TURN"),
                 "five_minute_turn_confirmed": bool(turn),
                 "turn_evidence": turn,
@@ -208,6 +254,8 @@ def scan(client, snapshot, now_ms=None, previous=None):
             failures.append({"symbol": sym, "error": type(exc).__name__ + ": " + str(exc)[:130]})
     good = not failures
     technical = [x["symbol"] for x in candidates if x["five_minute_turn_confirmed"]]
+    combined = [x["symbol"] for x in candidates
+                if x.get("combined_daily_5m_research_observation",False)]
     return {
         "version": VERSION,
         "status": "OKX_5M_RESEARCH_ONLY" if good else "FAIL_CLOSED_PARTIAL_5M_DATA",
@@ -225,6 +273,8 @@ def scan(client, snapshot, now_ms=None, previous=None):
         "five_minute_qualified_symbol_count": len(watchlist),
         "five_minute_scan_started": True,
         "five_minute_turn_observations": technical,
+        "combined_daily_5m_research_observations": combined,
+        "daily_5m_research_overlap_only_not_original_md_signal": True,
         "candidates": candidates,
         "failures": failures,
         "daily_three_setups_certified": False,
@@ -254,12 +304,16 @@ def render(result):
         f"- 较上次漏掉5分钟周期：{result.get('missed_5m_intervals_since_previous', '首次采集')}",
         f"- 原文春夏研究许可：{'通过' if result.get('market_spring_summer_research_permission') else '未通过'}",
         f"- 观察池：{result.get('watchlist_size', 0)}只；当日三项均通过且春夏许可通过：{result.get('five_minute_qualified_symbol_count', 0)}只；观察到5分钟拐点：{len(result.get('five_minute_turn_observations', []))}只",
+        f"- 日线P1研究买点与5分钟同时满足（非交易信号）：{len(result.get('combined_daily_5m_research_observations', []))}只",
         "",
         "| 币种 | 5分钟观测 | K线/Mark证据 |",
         "|---|---|---|",
     ]
     for row in result.get("candidates", []):
         detail = "已对齐7根完整K线" if row.get("closed_bar_count_aligned") == 7 else "不满足"
+        buy=row.get("daily_buy_point",{})
+        if buy:
+            detail += "；日线P1："+buy.get("status","未验证")
         rows.append(f"| {row['symbol']} | {row['status']} | {detail} |")
     rows += [
         "",
