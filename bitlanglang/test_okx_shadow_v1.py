@@ -14,7 +14,7 @@ def time_bars(sym,limit,bar):
     date=NOW//DAY_MS*DAY_MS
     interval=DAY_MS if bar=="1Dutc" else FIVE_MS
     now_floor=NOW//interval*interval
-    count=min(int(limit),100)
+    count=min(int(limit),121)
     rows=[]
     for i in range(count):
         t=now_floor-i*interval
@@ -124,6 +124,15 @@ class OKXShadowTests(unittest.TestCase):
         self.assertTrue(all("hard1_good_daily_structure" in r["gate_research"] for r in report["top10"]))
         self.assertFalse(report["p2_native_okx_shadow_tradable"])
         self.assertFalse(report["historical_30d_watchlist_warmup_complete"])
+        replay=report["active_spot_watchlist_30d"]
+        self.assertTrue(replay["complete"])
+        self.assertEqual(replay["replayed_utc_days"],31)
+        self.assertEqual(len(replay["daily_replay"]),31)
+        self.assertEqual(replay["daily_replay"][-1]["original_top10"],
+                         [x["symbol"] for x in report["top10"]])
+        self.assertTrue(replay["current_live_spot_survivorship_bias"])
+        self.assertFalse(replay["historical_full_universe_pit_certified"])
+        self.assertFalse(replay["eligible_to_auto_trade"])
     def test_season_fails_closed_if_market_breadth_is_missing(self):
         b=[{"t":DAY-(89-i)*DAY_MS,"o":100,"h":102,"l":98,
             "c":100,"v":10} for i in range(90)]
@@ -144,10 +153,20 @@ class OKXShadowTests(unittest.TestCase):
             return data
         with self.assertRaisesRegex(okx.OKXSourceError,"5M_TRADE_MARK_GAP"):
             self.client(broken).futures_five("BTC-USDT-SWAP",NOW)
+    def test_replay_is_insufficient_without_120_closed_btc_days(self):
+        btc={DAY-i*DAY_MS:{"t":DAY-i*DAY_MS,"o":1,"h":2,"l":0.5,"c":1,"v":1}
+             for i in range(100)}
+        r=okx.replay_active_spot_watchlist({"BTCUSDT":btc},dt.datetime.fromtimestamp(
+            DAY/1000,UTC).date())
+        self.assertFalse(r["complete"])
+        self.assertEqual(r["status"],"INSUFFICIENT_HISTORY")
+        self.assertEqual(r["latest_watchlist"],[])
+        self.assertFalse(r["eligible_to_auto_trade"])
+
     def test_missing_90d_is_marked_not_replaced(self):
         def short(url):
             data=native_test_fetch(url)
-            if "instId=X109-USDT" in url and "limit=100" in url:
+            if "instId=X109-USDT" in url and "limit=121" in url:
                 data["data"]=data["data"][:12]
             return data
         report=okx.load_daily_snapshot(self.client(short),NOW)
