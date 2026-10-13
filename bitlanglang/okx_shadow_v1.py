@@ -175,6 +175,85 @@ class OKXShadow:
         return {"settled_records":len(settlements),
                 "last_settlement_ms":max(settlements)}
 
+def classify_market_season(btc90,spot_daily,day):
+    """Always evaluate independent market season, never infer from leader qualification.
+
+    Research-only four-season mapping (thresholds are explicit research
+    proxies, NOT claimed to be numerical rules from original strategy MD).
+    BTC's frozen btc_wave() determines spring/summer breakout eligibility.
+    Cross-sectional same-day breadth and persistence differentiate seasons.
+    If data cannot support classification, fail closed instead of saying
+    'season unknown' while treating it as a negative trade signal.
+    """
+    if btc90 is None or len(btc90)!=90:
+        raise OKXSourceError("BTC_90D_REQUIRED_FOR_MARKET_SEASON")
+    stamp=pit.dayts(day)
+    if btc90[-1]["t"]!=stamp:raise OKXSourceError("BTC_SEASON_TIMESTAMP_MISMATCH")
+    wave,wave_idx=pit.btc_wave(btc90)
+    btc_last=btc90[-1]["c"]
+    sma20=sum(x["c"] for x in btc90[-20:])/20
+    btc7_pct=100*(btc_last/btc90[-8]["c"]-1)
+    btc30_pct=100*(btc_last/btc90[-31]["c"]-1)
+    btc20_peak=max(x["h"] for x in btc90[-20:])
+    drawdown20_pct=100*(btc_last/btc20_peak-1)
+    changes=[]
+    follow_through=[]
+    for sym,bars in spot_daily.items():
+        if sym in ("BTCUSDT","ETHUSDT"):continue
+        a=bars.get(stamp);b=bars.get(stamp-DAY_MS)
+        if a and b and b["c"]>0:
+            changes.append(100*(a["c"]/b["c"]-1))
+            prev=bars.get(stamp-2*DAY_MS)
+            if prev and prev["c"]>0:
+                follow_through.append((a["c"]>b["c"]) and (b["c"]>prev["c"]))
+    if len(changes)<80 or len(follow_through)<80:
+        raise OKXSourceError("OKX_SEASON_BREADTH_INCOMPLETE")
+    n=len(changes)
+    breadth_up=sum(x>0 for x in changes)/n
+    breadth_strong=sum(x>=3 for x in changes)/n
+    breadth_down=sum(x<0 for x in changes)/n
+    two_day_follow=sum(follow_through)/len(follow_through)
+    # Four-season qualitative mapping; thresholds must remain visible and
+    # are not presented as frozen source rules.
+    if wave and btc7_pct>0 and breadth_up>=.55 and two_day_follow>=.30:
+        season="SUMMER"
+    elif wave and btc7_pct>0:
+        season="SPRING"
+    elif btc_last<sma20 and btc7_pct<0 and breadth_down>=.55:
+        season="WINTER"
+    else:
+        season="AUTUMN"
+    return {
+        "season":season,
+        "season_zh":{"SPRING":"春","SUMMER":"夏","AUTUMN":"秋","WINTER":"冬"}[season],
+        "status":"RESEARCH_PROXY_OBSERVED",
+        "strategy_original_season_certified":False,
+        "rule_provenance":"research_explicit_four_season_proxy_not_original_md_thresholds",
+        "btc_original_wave_proxy_active":wave,
+        "btc_wave_last_breakout_day_utc":(
+            dt.datetime.fromtimestamp(btc90[wave_idx]["t"]/1000,UTC).date().isoformat()
+            if wave_idx is not None else None),
+        "btc_close":btc_last,
+        "btc_sma20":round(sma20,8),
+        "btc_return_7d_pct":round(btc7_pct,3),
+        "btc_return_30d_pct":round(btc30_pct,3),
+        "btc_drawdown_from_20d_high_pct":round(drawdown20_pct,3),
+        "spot_alts_with_closed_2d":n,
+        "spot_alts_with_closed_3d":len(follow_through),
+        "alt_1d_up_fraction":round(breadth_up,4),
+        "alt_1d_gain_ge_3pct_fraction":round(breadth_strong,4),
+        "alt_1d_down_fraction":round(breadth_down,4),
+        "alt_two_consecutive_up_days_fraction":round(two_day_follow,4),
+        "explicit_research_thresholds":{
+            "summer_breadth_up_min":0.55,
+            "summer_two_day_follow_min":0.30,
+            "winter_breadth_down_min":0.55,
+            "btc_breakout":"frozen_historical_pit_universe_v1.btc_wave",
+            "winter_btc_below_sma20":True,
+        },
+        "season_alone_is_trade_signal":False,
+    }
+
 def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     if workers<1 or workers>MAX_WORKERS:raise ValueError("OKX_WORKER_BOUND")
     day=(dt.datetime.fromtimestamp(server_ms/1000,UTC).date()-dt.timedelta(days=1))
@@ -214,6 +293,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
         dates[symbol]=bars
         complete90[symbol]=pit.last_k(bars,day,90) is not None
     full=pit.reconstruct(dates,day)
+    season=classify_market_season(pit.last_k(dates["BTCUSDT"],day,90),dates,day)
     if [x["symbol"] for x in full["original_market_top10"]]!=[x["symbol"] for x in top]:
         raise OKXSourceError("OKX_ORIGINAL_PIT_TOP10_PARITY_FAILED")
     live_instruments={k:swaps.get(k) for k in wanted}
@@ -223,6 +303,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
                     and stamp-DAY_MS in items and sym not in ("BTCUSDT","ETHUSDT"))
     return {"date_utc":str(day),"utc_asof":full["as_of_utc"],
             "market":"OKX_NATIVE_ONLY",
+            "market_season":season,
             "spot_usdt_symbols":len(symbols),
             "swap_usdt_symbols":len(swaps),
             "rankable_closed_two_day_alts":len(verified),
@@ -285,7 +366,16 @@ def markdown(result):
            "- 全市场现货 USDT："+str(d["spot_usdt_symbols"]),
            "- USDT 永续合约："+str(d["swap_usdt_symbols"]),
            "- 两日收盘可排名山寨币："+str(d["rankable_closed_two_day_alts"]),
-           "- BTC 完整90日："+str(d["btc_90d_complete"]),"",
+           "- BTC 完整90日："+str(d["btc_90d_complete"]),
+           "- 市场季节（研究代理）：**"+d["market_season"]["season_zh"]+"**",
+           "- 原策略季节阈值认证：**未认证（当前为显式研究代理）**","",
+           "## 市场季节证据","",
+           "- BTC 7日收益："+str(d["market_season"]["btc_return_7d_pct"])+"%",
+           "- BTC 30日收益："+str(d["market_season"]["btc_return_30d_pct"])+"%",
+           "- BTC 是否触发原有突破研究代理："+str(d["market_season"]["btc_original_wave_proxy_active"]),
+           "- 山寨币日线上涨广度："+str(round(d["market_season"]["alt_1d_up_fraction"]*100,2))+"%",
+           "- 山寨币连续两日上涨比例："+str(round(d["market_season"]["alt_two_consecutive_up_days_fraction"]*100,2))+"%",
+           "- 以上季节分段阈值为明确标记的研究补充，不是原MD提供的定量阈值。","",
            "|涨幅名次|OKX现货|日涨幅|90日数据|原三门槛研究代理|USDT永续|",
            "|---:|---|---:|---|---|---|"]
     for x in d["top10"]:
