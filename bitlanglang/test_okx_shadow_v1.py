@@ -124,6 +124,20 @@ class OKXShadowTests(unittest.TestCase):
         self.assertTrue(all("hard1_good_daily_structure" in r["gate_research"] for r in report["top10"]))
         self.assertFalse(report["p2_native_okx_shadow_tradable"])
         self.assertFalse(report["historical_30d_watchlist_warmup_complete"])
+        five=report["five_minute_preconditions"]
+        self.assertEqual(five["date_utc"],report["date_utc"])
+        self.assertEqual(five["market_season_permission"],
+                         report["market_season_original_md"]["new_long_permission"])
+        self.assertEqual(five["eligible_symbol_count"],len(five["eligible_symbols"]))
+        self.assertEqual(len(five["independent_three_hard_gates_on_latest_closed_day"]),
+                         len(report["active_spot_watchlist_30d"]["latest_watchlist"]))
+        for item in report["active_spot_watchlist_30d"]["latest_watchlist"]:
+            gates=item["latest_three_hard_gates"]
+            self.assertEqual(item["latest_three_hard_gates_day_utc"],report["date_utc"])
+            self.assertEqual(gates["all_three"],
+                             all(gates[f"hard{i}"]=="PASS" for i in (1,2,3)))
+            self.assertEqual(item["symbol"] in five["eligible_symbols"],
+                             gates["all_three"] and five["market_season_permission"])
         replay=report["active_spot_watchlist_30d"]
         self.assertTrue(replay["complete"])
         self.assertEqual(replay["replayed_utc_days"],31)
