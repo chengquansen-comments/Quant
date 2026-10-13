@@ -190,7 +190,7 @@ def buy3(bars, item, anchor):
     for k in range(1,n-1):
         bar=earlier[k]
         if (bar["h"]>=ceiling*(1-BUY3_TEST_NEAR_HIGH_PROXY) and
-                bar["h"]>=earlier[k-1]["h"] and bar["h"]>=earlier[k+1]["h"]):
+                bar["h"]>max(earlier[k-1]["h"],earlier[k+1]["h"])):
             if not tests or k-tests[-1]>=BUY3_MIN_TEST_SEPARATION_PROXY:
                 tests.append(k)
     ev={"prior_box_start":day_of(earlier[0]["t"]),
