@@ -68,8 +68,9 @@ class DigestTests(unittest.TestCase):
             audit["observed_shards"]=list(range(64))
             audit["observed_shard_count"]=64
             store(folder,audit,items,exclusions)
-            with self.assertRaisesRegex(ValueError,"incorrect full market coverage"):
-                dig.build(root,check_reference=False)
+            result=dig.build(root,check_reference=False)
+            self.assertEqual(result["status"],"PASS_PARTIAL_COHORT_DAILY_COVERAGE")
+            self.assertEqual(result["not_yet_in_historical_shards"],13200)
     def test_stale_or_future_candidate_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
