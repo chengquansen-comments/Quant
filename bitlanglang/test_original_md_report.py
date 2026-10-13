@@ -46,6 +46,40 @@ class OriginalMDReportTest(unittest.TestCase):
   self.assertEqual(r["reference_14d_ceiling"],120.)
   self.assertFalse(r["today_3x_box_breakout_diagnostic_only"])
 
+ def test_market_season_is_computed_not_hardcoded_pending(self):
+  x=fixture()
+  out=report.make(x)
+  self.assertNotEqual(out["market_spring_summer"],"UNCONFIRMED")
+  self.assertFalse(out["market_new_long_permission"])
+  self.assertIn("BTC_7d_pct",out["market_season_evidence"]["metrics"])
+  rendered=report.render(out)
+  self.assertIn("禁止新开山寨多头",rendered)
+  self.assertNotIn("春夏尚未确认，不产生新开仓指令",rendered)
+
+ def test_three_original_leader_gates_are_explicit_outcomes(self):
+  out=report.make(fixture())
+  eligible=out["original_rolling_top10"][2]["hard_gate"]
+  self.assertEqual(eligible["complete_daily_count"],90)
+  self.assertIn(eligible["hard1_structure"],("PASS","FAIL"))
+  self.assertIn(eligible["hard2_wave"],("PASS","FAIL"))
+  self.assertIn(eligible["hard3_anti_drop"],("PASS","FAIL"))
+  self.assertEqual(eligible["admission_decision"],"NO_ADMISSION")
+  self.assertIn("BTC回落日",report.render(out))
+  self.assertNotIn("**待三项门槛确认**",report.render(out))
+  insufficient=out["original_rolling_top10"][0]["hard_gate"]
+  self.assertEqual(insufficient["hard1_structure"],"INSUFFICIENT")
+  self.assertEqual(insufficient["hard2_wave"],"INSUFFICIENT")
+  self.assertEqual(insufficient["hard3_anti_drop"],"INSUFFICIENT")
+
+ def test_no_rank_substitution_when_extra_raw_topten_bars_available(self):
+  x=fixture()
+  other=[dict(t) for t in x["coins"]["BTCUSDT"]["1d"]]
+  x["original_top10_daily"]={"ALT0USDT":other}
+  out=report.make(x)
+  self.assertTrue(out["original_rolling_top10"][0]["has_90_complete_daily"])
+  self.assertEqual(out["original_rolling_top10"][0]["hard_gate"]["complete_daily_count"],90)
+  self.assertNotIn("ALT10USDT",[r["symbol"] for r in out["original_rolling_top10"]])
+
  def test_original_doc_only_boundaries_in_report(self):
   s=report.render(report.make(fixture()))
   for literal in ("14日盘整","≥前7日均量3倍","第一或第二次",
