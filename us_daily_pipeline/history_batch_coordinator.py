@@ -28,12 +28,36 @@ def shard_ids(start,count,total):
         raise ValueError("HISTORY_BATCH_GATE: invalid shard boundaries")
     return [(start+i)%total for i in range(count)]
 
+def resolve_shards(env):
+    total=int(env.get("US_HISTORY_SHARD_COUNT","64"))
+    count=int(env.get("US_HISTORY_SHARDS_PER_RUN","4"))
+    explicit=env.get("US_HISTORY_SHARD_IDS")
+    if explicit is None:
+        start=int(env.get("US_HISTORY_SHARD_ID","0"))
+        return shard_ids(start,count,total)
+    if not 1<=count<=8 or not 1<=total<=2048:
+        raise ValueError("HISTORY_BATCH_GATE: invalid explicit shard config")
+    if explicit=="":
+        # Only the verified planner can assert that nothing is pending.
+        if env.get("US_HISTORY_PLANNER_VERIFIED")!="1":
+            raise ValueError("HISTORY_BATCH_GATE: empty shard set requires planner evidence")
+        return []
+    fields=explicit.split(",")
+    if len(fields)>count or len(fields)>8:
+        raise ValueError("HISTORY_BATCH_GATE: excessive explicit shards")
+    if any(not item.isdecimal() for item in fields):
+        raise ValueError("HISTORY_BATCH_GATE: nonnumeric explicit shard")
+    ids=[int(item) for item in fields]
+    if len(set(ids))!=len(ids) or any(not 0<=x<total for x in ids):
+        raise ValueError("HISTORY_BATCH_GATE: duplicate or out-of-range shard")
+    return ids
+
 def run(root=ROOT,env=None,now=None,assets_fn=None,fetcher=None):
     env=dict(os.environ if env is None else env)
-    count=int(env.get("US_HISTORY_SHARDS_PER_RUN","4"))
-    start=int(env.get("US_HISTORY_SHARD_ID","0"))
     total=int(env.get("US_HISTORY_SHARD_COUNT","64"))
-    items=shard_ids(start,count,total)
+    items=resolve_shards(env)
+    count=len(items)
+    start=items[0] if items else None
     now=now or dt.datetime.now(dt.timezone.utc)
     collector_args={}
     if assets_fn is not None:collector_args["assets_fn"]=assets_fn
@@ -41,6 +65,12 @@ def run(root=ROOT,env=None,now=None,assets_fn=None,fetcher=None):
     out=root/"output"/"history_batch"
     out.mkdir(parents=True,exist_ok=True)
     stats=[]
+    if not items:
+        # Do not synthesize a fresh research cohort when all 64 shards already
+        # exist. Coverage audit is still emitted as a scheduled heartbeat.
+        cover=coverage.audit(root=root,output=out,shard_count=total)
+        if not cover["current_cohort_coverage_complete"]:
+            raise RuntimeError("HISTORY_BATCH_GATE: empty planner but incomplete cohort")
     for index,sid in enumerate(items):
         subenv=dict(env,US_HISTORY_SHARD_ID=str(sid))
         h=history.run(root=root,env=subenv,now=now,**collector_args)
@@ -69,8 +99,9 @@ def run(root=ROOT,env=None,now=None,assets_fn=None,fetcher=None):
              "completed":index+1,"total":len(items),"shard_id":sid,
              "valid_history":h["history_pass"],"candidates":report["research_candidates"]}),flush=True)
     cover=coverage.audit(root=root,output=out,shard_count=total)
-    summary={"status":"PASS_PARTIAL_BACKFILL" if len(cover["missing_shards"]) else
-              "ALL_SHARDS_PRESENT_SUBJECT_TO_SOURCE_ALIGNMENT",
+    summary={"status":"FROZEN_BASES_ALREADY_COMPLETE" if not items else
+              ("PASS_PARTIAL_BACKFILL" if len(cover["missing_shards"]) else
+              "ALL_SHARDS_PRESENT_SUBJECT_TO_SOURCE_ALIGNMENT"),
        "start_shard_id":start,"shards_per_run":count,"shard_ids":items,
        "shard_count":total,"records":stats,
        "current_run_selected":sum(x["selected"] for x in stats),
