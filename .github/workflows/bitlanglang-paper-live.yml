@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile C paper only public market path
-        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py
+        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py bitlanglang/paper_layered_report.py bitlanglang/paper_report_runtime.py
       - name: Restore PERSISTENT state from independent audited Git branch
         shell: bash
         run: |
@@ -95,6 +95,13 @@ jobs:
             exit 41
           fi
           python -c "import sys,json; sys.path.insert(0,'bitlanglang'); import paper_engine as p; x=json.load(open(sys.argv[1])); p.require_state(x);p.verify_full_journal(x);print('C_PAPER_IMMUTABLE_JOURNAL_OK',len(x['journal']),x['status'])" "$RUNNER_TEMP/paper_state/state.json"
+      - name: Generate A-G layered report from verified committed-state input
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/paper_state/state.json"
+          python bitlanglang/paper_report_runtime.py --state-dir "$RUNNER_TEMP/paper_state"
       - name: Save paper-only status/history evidence for independent inspections
         if: always()
         uses: actions/upload-artifact@v4
@@ -104,6 +111,8 @@ jobs:
             ${{ runner.temp }}/paper_state/state.json
             ${{ runner.temp }}/paper_state/latest_status.json
             ${{ runner.temp }}/paper_state/latest_status.md
+            ${{ runner.temp }}/paper_state/decision_report.json
+            ${{ runner.temp }}/paper_state/decision_report.md
           if-no-files-found: warn
           retention-days: 14
       - name: Commit PERSISTENT journal and state to dedicated isolated branch
@@ -127,7 +136,10 @@ jobs:
           cp "$RUNNER_TEMP/paper_state/state.json" state.json
           cp "$RUNNER_TEMP/paper_state/latest_status.json" latest_status.json
           cp "$RUNNER_TEMP/paper_state/latest_status.md" latest_status.md
-          git add state.json latest_status.json latest_status.md
+          test -s "$RUNNER_TEMP/paper_state/decision_report.json"
+          cp "$RUNNER_TEMP/paper_state/decision_report.json" decision_report.json
+          cp "$RUNNER_TEMP/paper_state/decision_report.md" decision_report.md
+          git add state.json latest_status.json latest_status.md decision_report.json decision_report.md
           if ! git diff --cached --quiet; then
             git commit -m "C paper-only state: $(date -u +%Y-%m-%dT%H:%M:%SZ) [NO_LIVE_ORDERS]"
           else
