@@ -40,6 +40,15 @@ class HistoricalSpotCatalogTests(unittest.TestCase):
             return page(["BTCUSDT"],True,None)
         with self.assertRaisesRegex(ValueError,"PAGINATION"):
             c.list_symbol_prefixes(fetch=fake)
+    def test_current_archive_roster_comparison_keeps_legacy_and_new(self):
+        result=c.compare_rosters(["BTCUSDT","TUSDT","币安人生USDT"],["BTCUSDT","NEWUSDT"])
+        self.assertEqual(result["archived_and_current_count"],1)
+        self.assertEqual(result["archive_only_count"],2)
+        self.assertEqual(result["current_only_count"],1)
+        self.assertTrue(result["not_a_delisting_classification"])
+        with self.assertRaisesRegex(ValueError,"DUPLICATE"):
+            c.compare_rosters(["BTCUSDT","BTCUSDT"],["BTCUSDT"])
+
     def test_prefix_consistency(self):
         malformed=page(["BTCUSDT"]).replace(c.PREFIX.encode(),b"wrong/prefix/")
         with self.assertRaisesRegex(ValueError,"PREFIX"):
