@@ -2,19 +2,1107 @@
   "binance_paper_ledger_touched": false,
   "btc_swap_5m_and_mark": {
     "aligned_bars": 11,
-    "btc_mark_last_close": 83482.4,
-    "btc_trade_last_close": 83478.5,
-    "latest_closed_bar_ms": 1791866100000
+    "btc_mark_last_close": 83421.5,
+    "btc_trade_last_close": 83424.9,
+    "latest_closed_bar_ms": 1791866400000
   },
   "btc_swap_realized_funding": {
     "last_settlement_ms": 1791849600000,
     "settled_records": 10
   },
   "cross_exchange_data_mixed": false,
-  "daily_scan_anchor_ms": 1791866415422,
+  "daily_scan_anchor_ms": 1791866842638,
   "eligible_to_auto_trade": false,
   "jurisdictional_eligibility_unverified": true,
   "native_data": {
+    "active_spot_watchlist_30d": {
+      "complete": true,
+      "current_live_spot_survivorship_bias": true,
+      "daily_replay": [
+        {
+          "date_utc": "2026-09-12",
+          "original_top10": [
+            "LSKUSDT",
+            "ILVUSDT",
+            "BERAUSDT",
+            "ZRXUSDT",
+            "LRCUSDT",
+            "PENDLEUSDT",
+            "GOATUSDT",
+            "PARTIUSDT",
+            "PYTHUSDT",
+            "METISUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 397,
+          "watchlist_removals": [],
+          "watchlist_symbols": []
+        },
+        {
+          "date_utc": "2026-09-13",
+          "original_top10": [
+            "CVCUSDT",
+            "ZKJUSDT",
+            "LSKUSDT",
+            "FILUSDT",
+            "ZILUSDT",
+            "BATUSDT",
+            "XTZUSDT",
+            "API3USDT",
+            "SNTUSDT",
+            "WAXPUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 397,
+          "watchlist_removals": [],
+          "watchlist_symbols": []
+        },
+        {
+          "date_utc": "2026-09-14",
+          "original_top10": [
+            "TUSDT",
+            "XCRWDUSDT",
+            "PENDLEUSDT",
+            "SENTUSDT",
+            "XOKTAUSDT",
+            "JTOUSDT",
+            "ZECUSDT",
+            "VINEUSDT",
+            "XCOINUSDT",
+            "XSOXSUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 397,
+          "watchlist_removals": [],
+          "watchlist_symbols": []
+        },
+        {
+          "date_utc": "2026-09-15",
+          "original_top10": [
+            "ARBUSDT",
+            "ASTRUSDT",
+            "GUSDT",
+            "NESUSDT",
+            "XTWLOUSDT",
+            "XQCOMUSDT",
+            "ACEUSDT",
+            "XCIENUSDT",
+            "LRCUSDT",
+            "XOKTAUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 397,
+          "watchlist_removals": [],
+          "watchlist_symbols": []
+        },
+        {
+          "date_utc": "2026-09-16",
+          "original_top10": [
+            "ONEUSDT",
+            "LSKUSDT",
+            "ZECUSDT",
+            "DGBUSDT",
+            "LITUSDT",
+            "IOSTUSDT",
+            "RAYUSDT",
+            "NEARUSDT",
+            "DASHUSDT",
+            "XMVLLUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": []
+        },
+        {
+          "date_utc": "2026-09-17",
+          "original_top10": [
+            "ONEUSDT",
+            "NEARUSDT",
+            "PONSUSDT",
+            "UNIUSDT",
+            "PHAUSDT",
+            "MMTUSDT",
+            "XINTWUSDT",
+            "METUSDT",
+            "PUMPUSDT",
+            "GALAUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": []
+        },
+        {
+          "date_utc": "2026-09-18",
+          "original_top10": [
+            "STRKUSDT",
+            "GUSDT",
+            "ARUSDT",
+            "CARDSUSDT",
+            "ARBUSDT",
+            "XSNXXUSDT",
+            "APTUSDT",
+            "ZKUSDT",
+            "SUSDT",
+            "NEARUSDT"
+          ],
+          "qualified_symbols": [
+            "APTUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "APTUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-19",
+          "original_top10": [
+            "ONEUSDT",
+            "OFCUSDT",
+            "CELRUSDT",
+            "ZAMAUSDT",
+            "XTZUSDT",
+            "AVAXUSDT",
+            "ENAUSDT",
+            "ARUSDT",
+            "INJUSDT",
+            "SKLUSDT"
+          ],
+          "qualified_symbols": [
+            "XTZUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "XTZUSDT",
+            "APTUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-20",
+          "original_top10": [
+            "ASPUSDT",
+            "LATUSDT",
+            "ONEUSDT",
+            "SUSDT",
+            "KMNOUSDT",
+            "NEARUSDT",
+            "CFGUSDT",
+            "LUNAUSDT",
+            "VVVUSDT",
+            "AVAXUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "XTZUSDT",
+            "APTUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-21",
+          "original_top10": [
+            "ZETAUSDT",
+            "PHAUSDT",
+            "NAVXUSDT",
+            "TAOUSDT",
+            "XINTWUSDT",
+            "WIFUSDT",
+            "PEPEUSDT",
+            "ZENTUSDT",
+            "FETUSDT",
+            "XARMUSDT"
+          ],
+          "qualified_symbols": [
+            "PHAUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "PHAUSDT",
+            "XTZUSDT",
+            "APTUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-22",
+          "original_top10": [
+            "BCHUSDT",
+            "MINAUSDT",
+            "TIAUSDT",
+            "AEONUSDT",
+            "ZROUSDT",
+            "PONSUSDT",
+            "METUSDT",
+            "KITEUSDT",
+            "PENGUUSDT",
+            "UNIUSDT"
+          ],
+          "qualified_symbols": [
+            "ZROUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "PHAUSDT",
+            "ZROUSDT",
+            "XTZUSDT",
+            "APTUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-23",
+          "original_top10": [
+            "LATUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "ZROUSDT",
+            "SLXUSDT",
+            "ACEUSDT",
+            "XCRWDUSDT",
+            "LITUSDT",
+            "GRASSUSDT",
+            "XOKTAUSDT"
+          ],
+          "qualified_symbols": [
+            "RAYUSDT",
+            "ZROUSDT",
+            "GRASSUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "PHAUSDT",
+            "RAYUSDT",
+            "ZROUSDT",
+            "XTZUSDT",
+            "APTUSDT",
+            "GRASSUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-24",
+          "original_top10": [
+            "ONDOUSDT",
+            "XPLUSDT",
+            "LSKUSDT",
+            "FETUSDT",
+            "LTCUSDT",
+            "LDOUSDT",
+            "CHIPUSDT",
+            "DASHUSDT",
+            "CVCUSDT",
+            "ACHUSDT"
+          ],
+          "qualified_symbols": [
+            "LSKUSDT",
+            "LTCUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "LTCUSDT",
+            "ZROUSDT",
+            "XTZUSDT",
+            "APTUSDT",
+            "GRASSUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-25",
+          "original_top10": [
+            "PHAUSDT",
+            "ONEUSDT",
+            "CARDSUSDT",
+            "SEIUSDT",
+            "ENAUSDT",
+            "GRASSUSDT",
+            "SUIUSDT",
+            "VELODROMEUSDT",
+            "JTOUSDT",
+            "JOEUSDT"
+          ],
+          "qualified_symbols": [
+            "PHAUSDT",
+            "ONEUSDT",
+            "SEIUSDT",
+            "ENAUSDT",
+            "GRASSUSDT",
+            "JOEUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "XTZUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "APTUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "GRASSUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "JOEUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "ONEUSDT",
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "SEIUSDT",
+            "ENAUSDT",
+            "LTCUSDT",
+            "ZROUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-26",
+          "original_top10": [
+            "2ZUSDT",
+            "KMNOUSDT",
+            "GRASSUSDT",
+            "KITEUSDT",
+            "DASHUSDT",
+            "GRAMUSDT",
+            "PYTHUSDT",
+            "HUMAUSDT",
+            "FILUSDT",
+            "WAXPUSDT"
+          ],
+          "qualified_symbols": [
+            "KMNOUSDT",
+            "KITEUSDT",
+            "PYTHUSDT",
+            "HUMAUSDT",
+            "FILUSDT",
+            "WAXPUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "LTCUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ZROUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "PYTHUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "HUMAUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "FILUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "WAXPUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "KITEUSDT",
+            "SEIUSDT",
+            "ENAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-27",
+          "original_top10": [
+            "GRTUSDT",
+            "WUSDT",
+            "PUMPUSDT",
+            "IMXUSDT",
+            "SEIUSDT",
+            "CVXUSDT",
+            "JUPUSDT",
+            "ONDOUSDT",
+            "METUSDT",
+            "SUIUSDT"
+          ],
+          "qualified_symbols": [
+            "GRTUSDT",
+            "WUSDT",
+            "SEIUSDT",
+            "JUPUSDT",
+            "METUSDT"
+          ],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "SEIUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ENAUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "JUPUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "METUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "GRTUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "KITEUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-28",
+          "original_top10": [
+            "NMRUSDT",
+            "HBARUSDT",
+            "CARDSUSDT",
+            "ALGOUSDT",
+            "LINKUSDT",
+            "IOTAUSDT",
+            "OMIUSDT",
+            "XLMUSDT",
+            "CRVUSDT",
+            "NIGHTUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 399,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "GRTUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "KITEUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-29",
+          "original_top10": [
+            "GRASSUSDT",
+            "ZBCNUSDT",
+            "PUMPUSDT",
+            "PHAUSDT",
+            "NIGHTUSDT",
+            "XBEUSDT",
+            "AAVEUSDT",
+            "XMVLLUSDT",
+            "TRBUSDT",
+            "ICPUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 400,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "GRTUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "KITEUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-09-30",
+          "original_top10": [
+            "NIGHTUSDT",
+            "MONUSDT",
+            "STXUSDT",
+            "PHAUSDT",
+            "WLDUSDT",
+            "HUMAUSDT",
+            "OMIUSDT",
+            "NEARUSDT",
+            "BLURUSDT",
+            "SUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 400,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "GRTUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "LSKUSDT",
+            "RAYUSDT",
+            "KITEUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-01",
+          "original_top10": [
+            "CTUSDT",
+            "MEGAUSDT",
+            "OMIUSDT",
+            "VELOUSDT",
+            "XONUSDT",
+            "XCOHRUSDT",
+            "MOVEUSDT",
+            "RESOLVUSDT",
+            "SKYUSDT",
+            "SCRUSDT"
+          ],
+          "qualified_symbols": [
+            "OMIUSDT",
+            "VELOUSDT"
+          ],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "VELOUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "KITEUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "GRTUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "OMIUSDT",
+            "LSKUSDT",
+            "RAYUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-02",
+          "original_top10": [
+            "SANDUSDT",
+            "CARDSUSDT",
+            "NIGHTUSDT",
+            "GALAUSDT",
+            "ATHUSDT",
+            "MANAUSDT",
+            "ENJUSDT",
+            "APEUSDT",
+            "WLDUSDT",
+            "SPKUSDT"
+          ],
+          "qualified_symbols": [
+            "SANDUSDT",
+            "NIGHTUSDT",
+            "ATHUSDT",
+            "MANAUSDT",
+            "ENJUSDT"
+          ],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "LSKUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "RAYUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ATHUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "MANAUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ENJUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "SANDUSDT",
+            "GRTUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT",
+            "NIGHTUSDT",
+            "OMIUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-03",
+          "original_top10": [
+            "STRKUSDT",
+            "ZAMAUSDT",
+            "PUMPUSDT",
+            "ZROUSDT",
+            "SUSDT",
+            "MERLUSDT",
+            "ATHUSDT",
+            "JTOUSDT",
+            "SANDUSDT",
+            "RAYUSDT"
+          ],
+          "qualified_symbols": [
+            "STRKUSDT",
+            "ZAMAUSDT",
+            "ZROUSDT",
+            "SUSDT",
+            "ATHUSDT",
+            "SANDUSDT"
+          ],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "NIGHTUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "OMIUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ZROUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "SUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ATHUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "ZAMAUSDT",
+            "WUSDT",
+            "KMNOUSDT",
+            "ONEUSDT",
+            "PHAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-04",
+          "original_top10": [
+            "AXSUSDT",
+            "PROSUSDT",
+            "PORUSDT",
+            "FETUSDT",
+            "CHIPUSDT",
+            "BATUSDT",
+            "PHAUSDT",
+            "IOTAUSDT",
+            "STRKUSDT",
+            "SCRUSDT"
+          ],
+          "qualified_symbols": [
+            "AXSUSDT",
+            "PROSUSDT",
+            "BATUSDT",
+            "STRKUSDT"
+          ],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ONEUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "PHAUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "BATUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT",
+            "WUSDT",
+            "KMNOUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-05",
+          "original_top10": [
+            "CARDSUSDT",
+            "NIGHTUSDT",
+            "FLUIDUSDT",
+            "AEONUSDT",
+            "FILUSDT",
+            "XBOTUSDT",
+            "VELOUSDT",
+            "ZROUSDT",
+            "LITUSDT",
+            "PARTIUSDT"
+          ],
+          "qualified_symbols": [
+            "FLUIDUSDT",
+            "ZROUSDT",
+            "LITUSDT"
+          ],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "FLUIDUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "ZROUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "LITUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT",
+            "WUSDT",
+            "KMNOUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-06",
+          "original_top10": [
+            "NMRUSDT",
+            "MAGICUSDT",
+            "RESOLVUSDT",
+            "XCIENUSDT",
+            "TRBUSDT",
+            "XMVLLUSDT",
+            "METUSDT",
+            "CARDSUSDT",
+            "API3USDT",
+            "BASEDUSDT"
+          ],
+          "qualified_symbols": [
+            "NMRUSDT",
+            "MAGICUSDT"
+          ],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "WUSDT"
+            },
+            {
+              "reason": "watchlist_max8_priority",
+              "symbol": "KMNOUSDT"
+            }
+          ],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-07",
+          "original_top10": [
+            "METUSDT",
+            "XBSPUSDT",
+            "SANDUSDT",
+            "RAYUSDT",
+            "WUSDT",
+            "XMUUUSDT",
+            "FLUIDUSDT",
+            "CRVUSDT",
+            "WINUSDT",
+            "NEARUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-08",
+          "original_top10": [
+            "ASPUSDT",
+            "STRKUSDT",
+            "SKLUSDT",
+            "XSOXSUSDT",
+            "PYTHUSDT",
+            "SCRUSDT",
+            "XSHEINUSDT",
+            "AEVOUSDT",
+            "TIAUSDT",
+            "LPTUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-09",
+          "original_top10": [
+            "MAGICUSDT",
+            "KAIAUSDT",
+            "BATUSDT",
+            "STRKUSDT",
+            "PIXELUSDT",
+            "ZKUSDT",
+            "GMTUSDT",
+            "XDPUSDT",
+            "ATOMUSDT",
+            "CARDSUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 401,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-10",
+          "original_top10": [
+            "STRKUSDT",
+            "CHIPUSDT",
+            "TIAUSDT",
+            "CFXUSDT",
+            "VELODROMEUSDT",
+            "ASPUSDT",
+            "NAVXUSDT",
+            "NIGHTUSDT",
+            "INJUSDT",
+            "WLDUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 409,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-11",
+          "original_top10": [
+            "MAGICUSDT",
+            "SUSDT",
+            "GRASSUSDT",
+            "WUSDT",
+            "STRKUSDT",
+            "BATUSDT",
+            "NEARUSDT",
+            "ICPUSDT",
+            "METISUSDT",
+            "EIGENUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 409,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        },
+        {
+          "date_utc": "2026-10-12",
+          "original_top10": [
+            "RSRUSDT",
+            "CTUSDT",
+            "XSOXSUSDT",
+            "SAFEUSDT",
+            "SKLUSDT",
+            "DATAUSDT",
+            "RENDERUSDT",
+            "PYTHUSDT",
+            "STXUSDT",
+            "XMETAUSDT"
+          ],
+          "qualified_symbols": [],
+          "rankable_closed_two_day_alts": 409,
+          "watchlist_removals": [],
+          "watchlist_symbols": [
+            "NMRUSDT",
+            "AXSUSDT",
+            "STRKUSDT",
+            "SANDUSDT",
+            "GRTUSDT",
+            "MAGICUSDT",
+            "PROSUSDT",
+            "ZAMAUSDT"
+          ]
+        }
+      ],
+      "eligible_to_auto_trade": false,
+      "end_date_utc": "2026-10-12",
+      "historical_full_universe_pit_certified": false,
+      "latest_watchlist": [
+        {
+          "admission_as_of_utc": "2026-10-07T00:00:00+00:00",
+          "admission_box_high": 10.454,
+          "admission_box_low": 8.522,
+          "admission_day": "2026-10-06",
+          "last_qualified_top10_day": "2026-10-06",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 1,
+          "symbol": "NMRUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-10-05T00:00:00+00:00",
+          "admission_box_high": 1.1618,
+          "admission_box_low": 0.8812,
+          "admission_day": "2026-10-04",
+          "last_qualified_top10_day": "2026-10-04",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 1,
+          "symbol": "AXSUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-10-04T00:00:00+00:00",
+          "admission_box_high": 0.03427,
+          "admission_box_low": 0.02547,
+          "admission_day": "2026-10-03",
+          "last_qualified_top10_day": "2026-10-04",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 1,
+          "symbol": "STRKUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-10-03T00:00:00+00:00",
+          "admission_box_high": 0.04385,
+          "admission_box_low": 0.03765,
+          "admission_day": "2026-10-02",
+          "last_qualified_top10_day": "2026-10-03",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 1,
+          "symbol": "SANDUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-09-28T00:00:00+00:00",
+          "admission_box_high": 0.02271,
+          "admission_box_low": 0.01695,
+          "admission_day": "2026-09-27",
+          "last_qualified_top10_day": "2026-09-27",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 1,
+          "symbol": "GRTUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-10-07T00:00:00+00:00",
+          "admission_box_high": 0.05336,
+          "admission_box_low": 0.04068,
+          "admission_day": "2026-10-06",
+          "last_qualified_top10_day": "2026-10-06",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 2,
+          "symbol": "MAGICUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-10-05T00:00:00+00:00",
+          "admission_box_high": 0.4387,
+          "admission_box_low": 0.3658,
+          "admission_day": "2026-10-04",
+          "last_qualified_top10_day": "2026-10-04",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 2,
+          "symbol": "PROSUSDT"
+        },
+        {
+          "admission_as_of_utc": "2026-10-04T00:00:00+00:00",
+          "admission_box_high": 0.05202,
+          "admission_box_low": 0.03998,
+          "admission_day": "2026-10-03",
+          "last_qualified_top10_day": "2026-10-03",
+          "market_temperature_pass_on_day": false,
+          "rank_at_admission": 2,
+          "symbol": "ZAMAUSDT"
+        }
+      ],
+      "replayed_utc_days": 31,
+      "source_scope": "OKX_PAIRS_STILL_LIVE_AT_SNAPSHOT_ONLY",
+      "start_date_utc": "2026-09-12",
+      "status": "ACTIVE_SPOT_ONLY_RESEARCH_REPLAY",
+      "watchlist_ttl_days_research_proxy": 30
+    },
     "btc_90d_complete": true,
     "date_utc": "2026-10-12",
     "eth_90d_complete": true,
@@ -574,11 +1662,11 @@
     ],
     "utc_asof": "2026-10-13T00:00:00+00:00"
   },
-  "observed_at_utc": "2026-10-13T04:41:17.936000+00:00",
+  "observed_at_utc": "2026-10-13T04:48:22.140000+00:00",
   "okx_perpetual_actual_position": null,
   "p2_p8_parity_certified": false,
   "permitted_real_order": false,
-  "realtime_scan_anchor_ms": 1791866477936,
+  "realtime_scan_anchor_ms": 1791866902140,
   "shadow_trade_count": 0,
   "source": "OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
   "status": "OKX_SHADOW_RESEARCH_ONLY",
