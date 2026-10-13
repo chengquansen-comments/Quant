@@ -1,5 +1,8 @@
 name: US Phase4 Mixed-Pool Incremental Signals
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-phase4-incremental.yml']
   workflow_dispatch:
     inputs:
       verify_same_session:
@@ -29,7 +32,7 @@ jobs:
       US_INCREMENTAL_LOOKBACK_DAYS: '65'
       US_INCREMENTAL_MAX_API_CALLS: '1100'
       US_INCREMENTAL_MAX_FULL_REBASES: '25'
-      US_INCREMENTAL_VERIFY_SAME_SESSION: ${{ github.event_name == 'push' && '1' || (inputs.verify_same_session == 'true' && '1' || '0') }}
+      US_INCREMENTAL_VERIFY_SAME_SESSION: ${{ inputs.verify_same_session == 'true' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +46,8 @@ jobs:
         run: python -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
       - name: Replay frozen history, check SIP split-adjusted overlap and screen ten strategies
         run: python us_daily_pipeline/history_daily_incremental.py
+      - name: Recompute last five matured sessions historical five-day ten-strategy performance
+        run: python us_daily_pipeline/recent_week_event_study.py
       - name: Validate one mixed-asset ten-strategy research digest and missing history accounting
         run: python us_daily_pipeline/phase5_mixed_research_digest.py
       - name: Archive full ten-strategy evidence, missing history and Chinese research report
@@ -95,6 +100,16 @@ jobs:
           assert audit['observed_shard_count']<=64
           assert audit['current_session_screened_assets']<=audit['selected_assets']
           digest=json.loads(Path('us_daily_pipeline/output/incremental/phase5_mixed_research_summary.json').read_text())
+          recent=json.loads(Path('us_daily_pipeline/output/incremental/recent_week_event_study.json').read_text())
+          assert recent['status']=='PASS_RETROSPECTIVE_FIVE_SESSION_EVENT_STUDY'
+          assert recent['market_session']==audit['market_session']
+          assert recent['input_shards']==audit['observed_shard_count']==64
+          assert len(recent['per_strategy'])==10
+          assert recent['orders_enabled'] is False and recent['alpha_verified'] is False
+          assert recent['portfolio_backtest'] is False and recent['independent_forward_oos'] is False
+          assert recent['nonoverlap_events']<=recent['raw_events']
+          print('US_RECENT_WEEK_REPORT_GATE_PASS',recent['maturity_window_first'],
+                recent['maturity_window_last'],recent['nonoverlap_events'])
           assert digest['frozen_eligible_assets']==13203
           assert digest['not_yet_in_historical_shards']+digest['history_shard_assets']==13203
           assert digest['research_candidate_rows']==audit['research_candidate_count']
