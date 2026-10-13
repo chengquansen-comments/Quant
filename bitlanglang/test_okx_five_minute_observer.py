@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic, offline, no-exchange-keys tests for OKX five-minute observer."""
 import datetime as dt
+import json
+import pathlib
+import sys
+import tempfile
 import unittest
+from unittest import mock
 
 import okx_five_minute_observer as five
 import okx_shadow_v1 as okx
@@ -83,6 +88,44 @@ class FakeOKX:
         return {"code": "0", "data": rows}
 
 class FiveMinuteObserverTests(unittest.TestCase):
+    def test_gate_only_ready_emits_parseable_json_without_exchange(self):
+        snap = snapshot()
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root / "daily.json").write_text(json.dumps(snap), encoding="utf8")
+            argv = ["okx_five_minute_observer.py", "--gate-only",
+                    "--snapshot", str(root/"daily.json"),
+                    "--out-dir", str(root/"reports")]
+            with mock.patch.object(sys, "argv", argv), mock.patch.object(
+                    five.time, "time", return_value=NOW/1000):
+                five.main()
+            gate = json.loads((root/"reports"/"gate.json").read_text(encoding="utf8"))
+            self.assertEqual(gate["status"], "GATE_READY")
+            self.assertEqual(gate["eligible_symbols"], ["ALPHAUSDT"])
+            self.assertFalse((root/"reports"/"five_minute.json").exists())
+
+    def test_gate_only_blocked_writes_explicit_skip_not_scan(self):
+        snap = snapshot()
+        snap["native_data"]["market_season_original_md"]["new_long_permission"] = False
+        snap["native_data"]["five_minute_preconditions"]["market_season_permission"] = False
+        snap["native_data"]["five_minute_preconditions"]["eligible_symbols"] = []
+        snap["native_data"]["five_minute_preconditions"]["eligible_symbol_count"] = 0
+        with tempfile.TemporaryDirectory() as directory:
+            root=pathlib.Path(directory)
+            (root/"daily.json").write_text(json.dumps(snap),encoding="utf8")
+            argv=["okx_five_minute_observer.py","--gate-only",
+                  "--snapshot",str(root/"daily.json"),
+                  "--out-dir",str(root/"reports")]
+            with mock.patch.object(sys,"argv",argv), mock.patch.object(
+                    five.time,"time",return_value=NOW/1000):
+                with self.assertRaises(SystemExit) as raised:
+                    five.main()
+            self.assertEqual(raised.exception.code,0)
+            report=json.loads((root/"reports"/"five_minute.json").read_text(encoding="utf8"))
+            self.assertEqual(report["status"],"SKIPPED_PRECONDITIONS")
+            self.assertEqual(report["exchange_api_requests_during_5m_scan"],0)
+            self.assertFalse((root/"reports"/"gate.json").exists())
+
     def test_strict_turn_7_bars_last_confirmed(self):
         client = FakeOKX()
         trade, mark = five.decode_aligned_pair(client, "ALPHA-USDT-SWAP", NOW)
