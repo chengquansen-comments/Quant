@@ -1,6 +1,6 @@
 {
   "version": "bitlanglang-public-venues-preflight-v1",
-  "checked_at_utc": "2026-10-13T04:00:08.441122+00:00",
+  "checked_at_utc": "2026-10-13T11:56:00.427901+00:00",
   "status": "OKX_FULL_PUBLIC_STACK_REACHABLE",
   "venues": {
     "okx": {
@@ -10,7 +10,7 @@
         "api_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
         "no_auth_or_order": true,
         "evidence": {
-          "live_usdt_spot_symbols": 419,
+          "live_usdt_spot_symbols": 427,
           "contains_btc": true
         }
       },
@@ -42,8 +42,8 @@
         "no_auth_or_order": true,
         "evidence": {
           "closed_bar_count": 7,
-          "latest_closed_bar_ms": 1791863700000,
-          "latest_closed_price": 83299.7
+          "latest_closed_bar_ms": 1791892200000,
+          "latest_closed_price": 83340.7
         }
       },
       "swap_mark_5m": {
@@ -53,8 +53,8 @@
         "no_auth_or_order": true,
         "evidence": {
           "closed_bar_count": 7,
-          "latest_closed_bar_ms": 1791863700000,
-          "latest_closed_price": 83299.9
+          "latest_closed_bar_ms": 1791892200000,
+          "latest_closed_price": 83340.4
         }
       },
       "swap_mark_now": {
@@ -63,8 +63,8 @@
         "api_url": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP",
         "no_auth_or_order": true,
         "evidence": {
-          "current_mark_price": 83299.5,
-          "mark_timestamp_ms": 1791864012709
+          "current_mark_price": 83324.4,
+          "mark_timestamp_ms": 1791892561943
         }
       },
       "settled_funding": {
@@ -74,7 +74,7 @@
         "no_auth_or_order": true,
         "evidence": {
           "realized_funding_records": 5,
-          "latest_funding_time_ms": 1791849600000
+          "latest_funding_time_ms": 1791878400000
         }
       }
     },
