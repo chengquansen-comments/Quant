@@ -64,7 +64,19 @@ def assess(symbol,signal_day,rows,security=None,capitalization=None):
         return {"status":"INVALID_MARKET_CAP_TIMESTAMP","pass_b":False,"pass_c":False}
     # Strictly require evidence known before the screening day ends NY time;
     # retroactively acquired 2026 data cannot be fed to 2025 signal windows.
-    if cd>sd or (sd-cd).days>7 or obs.date()>sd:
+    publication=capitalization.get("publication_snapshot_only") is True
+    # Publication-time Nasdaq evidence can screen TODAY'S published watchlist,
+    # never prove a contemporaneous historical signal or enter the weekly study.
+    # It is accepted only when collected between the signal close and the next
+    # trading session opening (or at most 20h later on a market holiday).
+    if publication:
+        import zoneinfo
+        ny=obs.astimezone(zoneinfo.ZoneInfo("America/New_York"))
+        if cd!=sd or (obs-dt.datetime.combine(sd,dt.time(21,0),tzinfo=dt.timezone.utc)).total_seconds()>22*3600:
+            return {"status":"STALE_POSTCLOSE_MARKET_CAP","pass_b":False,"pass_c":False}
+        if ny.date()<sd or (ny.date()>sd and ny.time()>=dt.time(9,30)):
+            return {"status":"LATE_POSTCLOSE_MARKET_CAP","pass_b":False,"pass_c":False}
+    elif cd>sd or (sd-cd).days>7 or obs.date()>sd:
         return {"status":"MISSING_FRESH_PIT_MARKET_CAP","pass_b":False,"pass_c":False}
     if cap<300_000_000:
         status="MARKET_CAP_LT_300M"
@@ -76,6 +88,7 @@ def assess(symbol,signal_day,rows,security=None,capitalization=None):
         status="PASS_B_AND_C"
     return {"status":status,"pass_b":cap>=1_000_000_000,
             "pass_c":cap>=2_000_000_000,
+            "publication_snapshot_only":publication,
             "market_cap_usd":cap,"cap_asof_date":asof,
             "adv20_proxy_usd":round(adv,2),"price_split_adjusted":price}
 
