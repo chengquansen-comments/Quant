@@ -137,7 +137,7 @@ def evaluate(events,prices_by_id,spy_rows,market_session,protocol):
                 net=gross-2*protocol["cost_bps_each_side"]/10000
                 benchmark_gross=direction*(
                     benchmark[exit_date]["close"]/spy_entry["open"]-1)
-                stage.update(status="MATURED_MATCHED_RESEARCH_ONLY",
+                stage.update({"status":"MATURED_MATCHED_RESEARCH_ONLY",
                     "entry_session":expected,"entry_open":entry["open"],
                     "exit_close":exitrow["close"],
                     "spy_entry_open":spy_entry["open"],
@@ -145,7 +145,7 @@ def evaluate(events,prices_by_id,spy_rows,market_session,protocol):
                     "hypothetical_gross_return":round(gross,8),
                     "hypothetical_net_15bp_each_side":round(net,8),
                     "matched_direction_spy_gross":round(benchmark_gross,8),
-                    "net_minus_spy_gross":round(net-benchmark_gross,8))
+                    "net_minus_spy_gross":round(net-benchmark_gross,8)})
             outcome["horizons"][str(horizon)]=stage
         result.append(outcome)
     return result
