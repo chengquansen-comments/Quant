@@ -91,6 +91,23 @@ class RiskGeometryTests(unittest.TestCase):
         r=run(next_trade=n,mark=m)
         self.assertEqual(r["rejection_reason"],"STOP_DISTANCE_OUTSIDE_FROZEN_RESEARCH_RANGE")
 
+    def test_completed_successor_mark_hit_stop_is_not_risk_pass(self):
+        t,n,m=candles()
+        m.update({"o":10.01,"h":10.8,"l":9.2,"c":10.3})
+        r=run(mark=m)
+        self.assertEqual(r["rejection_reason"],
+                         "NEXT_CLOSED_BAR_MARK_ALREADY_HIT_REFERENCE_STOP")
+        self.assertFalse(r["eligible_for_trade"])
+
+    def test_old_daily_history_cannot_be_used_on_much_later_5m_entry(self):
+        t,n,m=candles()
+        n["t"]+=2*p3.DAY_MS
+        m["t"]+=2*p3.DAY_MS
+        t=[dict(x,t=x["t"]+2*p3.DAY_MS) for x in t]
+        r=run(first7=t,next_trade=n,mark=m)
+        self.assertEqual(r["rejection_reason"],
+                         "SWAP_DAILY_NOT_PRE_ENTRY_FULL_DAY_OR_NEXT_5M_WRONG_DAY")
+
     def test_gap_or_future_daily_invalidates(self):
         rows=daily()
         rows[-1]["t"]+=p3.DAY_MS
