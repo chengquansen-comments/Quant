@@ -2,7 +2,9 @@ name: Bitlanglang OKX Native Shadow Snapshot (NO TRADES)
 on:
   workflow_dispatch:
   schedule:
-    - cron: '35 1 * * *'
+    # Rebuild after the latest UTC daily close so 5m safety preflight
+    # can use yesterday's complete bars with a shorter midnight blackout.
+    - cron: '13 0 * * *'
   push:
     paths:
       - 'bitlanglang/okx_shadow_v1.py'
