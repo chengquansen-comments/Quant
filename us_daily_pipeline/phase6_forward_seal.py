@@ -147,6 +147,12 @@ def seal(root=ROOT,now=None):
     day=source["market_session"]
     if day!=audit["market_session"]:
         raise ValueError("P6_EVIDENCE_GATE: report session mismatch")
+    frozen_assets,_,expected_cohort=history.load_frozen_cohort(root)
+    if source["original_frozen_asset_cohort"]!=expected_cohort or len(frozen_assets)!=33571:
+        raise ValueError("P6_EVIDENCE_GATE: wrong frozen observed asset census")
+    model_sha=hashlib.sha256((root/"supplemental_research.py").read_bytes()).hexdigest()
+    if source["frozen_model_engine_sha256"]!=model_sha:
+        raise ValueError("P6_EVIDENCE_GATE: candidate model SHA is not frozen model engine")
     events=make_events(source,protocol)
     status="WAIT_FIRST_ELIGIBLE_PROSPECTIVE_SESSION"
     archive=None
