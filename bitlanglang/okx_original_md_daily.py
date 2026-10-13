@@ -160,6 +160,33 @@ def render(result):
         "",
         "**高难度接针不并入上述三个常规买点。** 它需要实体支撑、第一波和上方空间三条件单独确认。",
         "",
+    ]
+    buy_points=d.get("three_buy_points_research",{})
+    if buy_points:
+        lines += [
+            "**P1 逐币买点状态（研究候选，非原文最终确认）**",
+            "",
+            "| 观察币 | 买点一·放量突破回踩 | 买点二·首次/二次分歧 | 买点三·二波箱体 |",
+            "|---|---|---|---|",
+        ]
+        for sym, evidence in buy_points.items():
+            stages=evidence.get("states",[])
+            if len(stages)==3:
+                stages_text=[x["state"]+" / "+x["reason"] for x in stages]
+            else:
+                stages_text=["证据不足 / "+evidence.get("reason","unknown")]*3
+            lines.append("| "+sym+" | "+" | ".join(stages_text)+" |")
+        lines += [
+            "",
+            "**口径提示：** 买点一含原文明确的3倍量与回踩3%；日线企稳代理仍待独立5分钟确认。"
+            "买点二的3%/15%/98%及买点三的20日区间、近顶3%是冻结P2/P4研究代理，"
+            "**不是原MD数值**。买点二P5结构修正曾被历史检验否决；"
+            "**买点三的大分歧新箱体属性尚未独立证实**。全部状态仅研究，NO TRADE。",
+            "",
+        ]
+    else:
+        lines += ["**P1买点状态未采集或缺少历史证据，全部待确认。**", ""]
+    lines += [
         "## 五、5分钟入场确认、Mark止损和两档止盈",
         "",
         "原文严格顺序：**5分钟局部低点 → 连续3根5分钟K线不创新低 →"
