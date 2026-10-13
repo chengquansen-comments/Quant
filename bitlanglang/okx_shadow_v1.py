@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse,concurrent.futures,datetime as dt,hashlib,json,math,pathlib,threading,time,urllib.error,urllib.parse,urllib.request
 import historical_pit_universe_v1 as pit
 import original_md_diagnostics as original_md
+import okx_buy_point_states_v1 as buy_states
 import public_venue_probe as probe
 
 BASE="https://www.okx.com"
@@ -390,6 +391,21 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
                                   "hard1":gates["hard1"],
                                   "hard2":gates["hard2"],
                                   "hard3":gates["hard3"]})
+    buy_points={}
+    for item in active_watchlist.get("latest_watchlist",[]):
+        sym=item["symbol"]
+        try:
+            buy_points[sym]=buy_states.evaluate(sym,item,dates,day)
+        except (ValueError,KeyError,TypeError,ZeroDivisionError) as exc:
+            # Fail closed per-symbol; never turn missing structure evidence into
+            # a daily candidate or silently approve a trade.
+            buy_points[sym]={
+                "symbol":sym,"day_utc":str(day),
+                "status":"DATA_INSUFFICIENT_FAIL_CLOSED",
+                "reason":type(exc).__name__+": "+str(exc)[:130],
+                "research_candidate_types":[],
+                "confirmed_original_md_buy_point":False,
+                "eligible_for_order":False}
     eligible_5m=[x["symbol"] for x in watchlist_current
                  if season_original["new_long_permission"] and x["all_three"]]
     five_minute_preconditions={
@@ -428,6 +444,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
                       "eligible_for_shadow_trade":False} for x in full["original_market_top10"]],
             "active_spot_watchlist_30d":active_watchlist,
             "five_minute_preconditions":five_minute_preconditions,
+            "three_buy_points_research":buy_points,
              "historical_30d_watchlist_warmup_complete":False,
             "past_delisted_spot_universe_coverage_complete":False,
             "p2_native_okx_shadow_tradable":False}
