@@ -182,9 +182,16 @@ def simulate(candidates,start,end,intra=old.intra,starting_capital=1.0, unique_e
       funding_cash+=payment
       total_funding_cash+=payment
       funding_settlements_count+=1
+      # A TP1 threshold already reached on a PRIOR candle is NOT a new
+      # same-bar execution ambiguity: count only a genuinely active
+      # stop/first TP/remaining TP2 possibility on the settlement candle.
+      same_bar_exit_uncertain=(mk["l"]<=stop_now or
+                               (not hit_first and bar["h"]>=tp1) or
+                               (hit_first and bar["h"]>=tp2))
       funding_event_ledger.append({"t":ft,"rate":rate,"mark_open":mk["o"],
-                                   "remaining":remaining,"cashflow":payment})
-      if mk["l"]<=stop_now or bar["h"]>=tp1 or (hit_first and bar["h"]>=tp2):
+                                   "remaining":remaining,"cashflow":payment,
+                                   "same_bar_exit_uncertain":same_bar_exit_uncertain})
+      if same_bar_exit_uncertain:
        funding_same_bar_outcome_ambiguous+=1
     if mk["l"]<=stop_now:
      px=min(stop_now,bar["o"])
