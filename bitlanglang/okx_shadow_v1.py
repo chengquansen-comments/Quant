@@ -263,7 +263,7 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
     failures=[]
     def load_one(item):
         sym,inst=item
-        bars=client.daily(inst,3,server_ms)
+        bars=client.daily(inst,4,server_ms)
         # A newly listed symbol is allowed to have no historical data for D;
         # older live symbols are not allowed to produce stale partial ranking.
         if stamp not in bars and listings[sym] is not None and listings[sym]>=stamp+DAY_MS:
