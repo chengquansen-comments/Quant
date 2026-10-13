@@ -101,7 +101,7 @@ def inspect(date,symbols=SYMBOLS,download=retrieve):
         raise ValueError("ONLY_CLOSED_PAST_UTC_DAYS")
     files=[]
     for symbol in symbols:
-        if not re.fullmatch(r"[A-Z0-9]{4,24}USDT",symbol):
+        if not re.fullmatch(r"[A-Z0-9]{2,24}USDT",symbol):
             raise ValueError("INVALID_SYMBOL")
         for label,market,family,interval in STREAMS:
             path,name=path_for(label,market,family,interval,symbol,date)
