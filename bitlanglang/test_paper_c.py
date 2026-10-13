@@ -105,7 +105,7 @@ class AccountTests(unittest.TestCase):
   self.assertTrue(eng.open_paper(s,plan(ts),ts))
   self.assertEqual(s["mode"],"PAPER_NO_ORDERS")
   self.assertIsNotNone(s["position"])
-  self.assertEqual(s["position"]["leverage"],5.)
+  self.assertAlmostEqual(s["position"]["leverage"],5.,places=10)
   self.assertAlmostEqual(s["wallet"]["reserve"],6000)
   self.assertAlmostEqual(s["wallet"]["sleeve"],3000-3000*5*.001)
   with self.assertRaisesRegex(RuntimeError,"SINGLE_POSITION"):
