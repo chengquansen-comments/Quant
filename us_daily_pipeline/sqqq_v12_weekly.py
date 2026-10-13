@@ -22,21 +22,25 @@ LATE_RISK = (0.0, .025, .05)
 
 
 def full_week_endpoints(bars):
-    """Only week-ending XNYS sessions; omit incomplete first/last weeks."""
+    """Only fully completed XNYS weeks; one calendar lookup, not one per bar.
+
+    Includes shortened weeks (holidays). Excludes start/end partial weeks.
+    Source audit separately ensures every NYSE session is present.
+    """
     import exchange_calendars as xc
+    first, last = bars[0]['date'], bars[-1]['date']
+    first_monday = first - dt.timedelta(days=first.weekday())
+    last_friday = last + dt.timedelta(days=4-last.weekday())
     calendar = xc.get_calendar('XNYS')
-    indices = []
-    for i, b in enumerate(bars):
-        day = b['date']
-        monday = day - dt.timedelta(days=day.weekday())
-        week_sessions = [x.date() for x in calendar.sessions_in_range(
-            monday.isoformat(), (monday+dt.timedelta(days=4)).isoformat())]
-        if not week_sessions or day != week_sessions[-1]:
-            continue
-        if min(week_sessions) < bars[0]['date']:
-            continue
-        indices.append(i)
-    return set(indices)
+    sessions = [x.date() for x in calendar.sessions_in_range(
+        first_monday.isoformat(), last_friday.isoformat())]
+    by_week = {}
+    for date in sessions:
+        key = date.isocalendar()[:2]
+        by_week.setdefault(key, []).append(date)
+    dates = {b['date']:i for i,b in enumerate(bars)}
+    return {dates[week[-1]] for week in by_week.values()
+            if week[0] >= first and week[-1] <= last and week[-1] in dates}
 
 
 def risk_enter(prices):
