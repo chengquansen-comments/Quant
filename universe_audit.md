@@ -1,8 +1,8 @@
 # Bit浪浪｜官方 USDT 现货历史覆盖分批审计
 
 - UTC历史日：2026-10-10
-- 当前 exchangeInfo 币种总数：506
-- 当前币种清单 SHA-256：fc4fca5bb611c05f77bbf5e0d397afd5ebf68baec1a80cecadef26e80b68cbdd
+- 当前 exchangeInfo 币种总数：507
+- 当前币种清单 SHA-256：24810e4e39947639925a08731de505c9fc5a726fdba3f67bb21d49a810c39bf9
 - 批次：0 / 批量：20
 - 本批双日K完整：20/20
 - 结论：**PILOT_PASS**
