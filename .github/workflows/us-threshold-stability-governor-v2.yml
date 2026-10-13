@@ -1,0 +1,89 @@
+name: US Ten Strategy Threshold Stability Governance
+on:
+  workflow_run:
+    workflows: ['US Ten Strategy Purged Threshold Research (No Orders)']
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-threshold-stability-governor-v2.yml']
+permissions:
+  contents: read
+  actions: read
+  issues: write
+jobs:
+  governor:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate governance tests independently of strategy data
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_threshold_stability_governor_v2.py' -v
+      - name: Fetch versioned 12-week research evidence from successful completed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || 38410022442 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_STATUS="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID --jq '.conclusion')"
+          test "$SOURCE_STATUS" = "success"
+          mkdir -p us_daily_pipeline/output/threshold_study
+          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name us-ten-threshold-purged-walkforward-v1 --dir us_daily_pipeline/output/threshold_study
+          test -s us_daily_pipeline/output/threshold_study/threshold_walkforward.json
+      - name: Decide stable champion versus unproven shadow challengers
+        run: python us_daily_pipeline/threshold_stability_governor_v2.py
+      - name: Verify locked threshold fallback and independent OOS requirement
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('us_daily_pipeline/output/threshold_study/threshold_governance_v2.json')
+          x=json.loads(p.read_text(encoding='utf-8'))
+          assert x['status']=='PASS_NO_UNVALIDATED_THRESHOLD_PROMOTION'
+          assert x['daily_observation_policy_unmodified'] is True
+          assert x['production_parameter_promotions']==0
+          assert x['independent_forward_oos'] is False
+          assert x['market_cap_pit_backtest_available'] is False
+          assert x['orders_enabled'] is False and x['alpha_verified'] is False
+          assert x['active_default_size_liquidity_policy']['min_common_stock_market_cap_usd']==1_000_000_000
+          assert len(x['strategies'])==10
+          assert all(s['current_threshold']['min_price_usd']==5.0 and
+                     s['current_threshold']['min_adv20_usd']==10_000_000
+                     for s in x['strategies'].values())
+          print('US_GOVERNOR_FROZEN_CHAMPION_PASS',x['shadow_challengers'],
+                x['historically_supported_challengers'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: us-threshold-governance-v2
+          path: |
+            us_daily_pipeline/output/threshold_study/threshold_governance_v2.json
+            us_daily_pipeline/output/threshold_study/threshold_governance_v2.md
+          retention-days: 90
+          if-no-files-found: error
+      - name: Publish governed parameters as research only
+        if: github.ref == 'refs/heads/main' || github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(sha256sum us_daily_pipeline/output/threshold_study/threshold_governance_v2.json | cut -d' ' -f1)"
+          marker="<!-- US_THRESHOLD_STABILITY_GOVERNOR_V2_SHA=$sha -->"
+          # Prevent duplicate issue comments when a source job is replayed.
+          if gh api "repos/$GITHUB_REPOSITORY/issues/5/comments?per_page=100" --paginate --jq '.[].body' | grep -F -q "$marker"; then
+            echo "US_GOVERNOR_ALREADY_PUBLISHED"
+            exit 0
+          fi
+          {
+            echo "$marker"
+            cat us_daily_pipeline/output/threshold_study/threshold_governance_v2.md
+            echo
+            echo "研究产出：https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > /tmp/us_threshold_governor_v2.md
+          gh issue comment 5 --repo "$GITHUB_REPOSITORY" --body-file /tmp/us_threshold_governor_v2.md
