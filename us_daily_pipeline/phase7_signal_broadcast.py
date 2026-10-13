@@ -243,6 +243,16 @@ def prepare(root=ROOT,now=None):
                 "- 稳健对照：市值≥20亿美元；ETF、权证及证券类型不明者不计入普通股达标。",
                 "- **已核实B组："+str(size["b_qualified_candidate_count"])+"条；C组："+str(size["c_qualified_candidate_count"])+"条**；原始研究候选继续单独保留。",
                 "- 缺失可靠市值/证券类型证据时不放行，不能将未验证当作市值不达标；历史市值PIT缺失，A/B/C历史回测暂不可报告。"]
+            qualified=observed.get("size_filter_b_candidates",[])
+            strong=observed.get("size_filter_c_candidates",[])
+            if (len(qualified)!=size["b_qualified_candidate_count"] or
+                len(strong)!=size["c_qualified_candidate_count"]):
+                raise ValueError("BROADCAST_GATE: B/C filtered shortlist length mismatch")
+            lines+=["","#### B组：真正通过10亿美元门槛的普通股研究候选",
+                    candidate_table(qualified,names)]
+            lines+=["","#### C组：真正通过20亿美元门槛的普通股研究候选",
+                    candidate_table(strong,names)]
+            lines+=["","### A组：仅用于对照的未过滤原始候选（**不满足正式准入要求，禁止当作推荐**）"]
         lines+=["","### 新增候选",candidate_table(added,names),
                 "","### 撤销候选",candidate_table(withdrawn,names),
                 "","**研究局限：**部分原文定性证据（机构、订单流等）仍需验证；",
