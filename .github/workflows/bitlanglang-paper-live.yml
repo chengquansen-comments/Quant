@@ -1,8 +1,5 @@
 name: Bitlanglang C Best-Effort Paper Runner (NO ORDERS)
 on:
-  push:
-    paths:
-      - '.github/workflows/bitlanglang-paper-live.yml'
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -16,6 +13,7 @@ on:
           - once
           - status
           - halt
+          - resume_flat
       halt_reason:
         description: 'Reason for MANUAL halt; never auto-unhalts'
         type: string
@@ -27,6 +25,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   paper-only:
+    # The first hosted run proved GitHub's US-hosted runner receives Binance
+    # USD-M HTTP451. Do NOT repeatedly spend actions minutes or misreport
+    # paper trading uptime. Enable only AFTER routing this job to an approved
+    # self-hosted runner with legal Binance Futures public API access.
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.BITLANGLANG_PAPER_ENABLE == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -69,6 +72,9 @@ jobs:
             RC=$?
           elif [ "$ACTION" = status ]; then
             python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --status
+            RC=$?
+          elif [ "$ACTION" = resume_flat ]; then
+            python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --resume-flat "$HALT_REASON"
             RC=$?
           elif [ "$ACTION" = once ]; then
             python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --once
