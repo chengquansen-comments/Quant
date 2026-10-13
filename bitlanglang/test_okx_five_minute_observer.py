@@ -94,11 +94,14 @@ class FakeOKX:
                 ["0"] if is_mark else ["1", "1", "1", "0"]
             )
         ])
+        # P3 scans eight completed candles (one prior and the original seven),
+        # while P2 still evaluates the final seven only.
+        candles=[(10,12,9,11)]+candles
         for i, (o,h,l,c) in reversed(list(enumerate(candles))):
-            if is_mark and self.missing_mark and i == 6:
+            if is_mark and self.missing_mark and i == 7:
                 continue
             # x[5] = spot volume for trade, x[8] = confirm
-            base = [str(LAST - (6 - i) * okx.FIVE_MS),
+            base = [str(LAST - (7 - i) * okx.FIVE_MS),
                     str(o), str(h), str(l), str(c)]
             rows.append(base + (["1"] if is_mark else ["10", "10", "10", "1"]))
         return {"code": "0", "data": rows}
