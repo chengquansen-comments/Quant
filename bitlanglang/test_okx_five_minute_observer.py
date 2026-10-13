@@ -18,11 +18,20 @@ def snapshot(now=NOW):
             "market": "OKX_NATIVE_ONLY",
             "date_utc": "2026-10-12",
             "market_season_original_md": {"new_long_permission": True},
+            "five_minute_preconditions": {
+                "date_utc": "2026-10-12",
+                "market_season_permission": True,
+                "eligible_symbols": ["ALPHAUSDT"],
+                "eligible_symbol_count": 1},
             "active_spot_watchlist_30d": {
                 "complete": True, "replayed_utc_days": 31,
                 "latest_watchlist": [{
                     "symbol": "ALPHAUSDT", "admission_day": "2026-10-02",
-                    "rank_at_admission": 1
+                    "rank_at_admission": 1,
+                    "latest_three_hard_gates_day_utc": "2026-10-12",
+                    "latest_three_hard_gates": {
+                        "hard1": "PASS", "hard2": "PASS", "hard3": "PASS",
+                        "all_three": True}
                 }]
             }
         }
@@ -103,12 +112,53 @@ class FiveMinuteObserverTests(unittest.TestCase):
         with self.assertRaisesRegex(five.FiveMinuteError, "STALE"):
             five.scan(FakeOKX(), snap, now_ms=NOW)
 
-    def test_market_no_permission_still_monitors_without_entry(self):
+    def test_market_no_permission_skips_all_exchange_apis(self):
         snap = snapshot()
         snap["native_data"]["market_season_original_md"]["new_long_permission"] = False
-        res = five.scan(FakeOKX(), snap, now_ms=NOW)
+        snap["native_data"]["five_minute_preconditions"]["market_season_permission"] = False
+        snap["native_data"]["five_minute_preconditions"]["eligible_symbols"] = []
+        snap["native_data"]["five_minute_preconditions"]["eligible_symbol_count"] = 0
+        client = FakeOKX()
+        res = five.scan(client, snap, now_ms=NOW)
+        self.assertEqual(res["status"], "SKIPPED_PRECONDITIONS")
         self.assertFalse(res["market_spring_summer_research_permission"])
+        self.assertFalse(res["five_minute_scan_started"])
+        self.assertEqual(client.calls, [])
         self.assertEqual(res["trade_signal_count"], 0)
+
+    def test_any_independent_hard_gate_failed_skips_all_5m_apis(self):
+        for failing in ("hard1","hard2","hard3"):
+            with self.subTest(gate=failing):
+                snap = snapshot()
+                gates = snap["native_data"]["active_spot_watchlist_30d"]["latest_watchlist"][0]["latest_three_hard_gates"]
+                gates[failing] = "FAIL"
+                gates["all_three"] = False
+                snap["native_data"]["five_minute_preconditions"]["eligible_symbols"] = []
+                snap["native_data"]["five_minute_preconditions"]["eligible_symbol_count"] = 0
+                client = FakeOKX()
+                res = five.scan(client, snap, now_ms=NOW)
+                self.assertEqual(res["status"],"SKIPPED_PRECONDITIONS")
+                self.assertEqual(res["skip_reason"],"NO_WATCHLIST_SYMBOL_PASSED_ALL_THREE")
+                self.assertEqual(client.calls, [])
+
+    def test_missing_latest_day_gate_never_inherits_old_admission(self):
+        snap = snapshot()
+        del snap["native_data"]["active_spot_watchlist_30d"]["latest_watchlist"][0]["latest_three_hard_gates_day_utc"]
+        with self.assertRaisesRegex(five.FiveMinuteError,"CURRENT_DAY_THREE_HARD_GATE_MISSING"):
+            five.scan(FakeOKX(), snap, now_ms=NOW)
+
+    def test_mismatched_preflight_eligible_list_fails_closed(self):
+        snap = snapshot()
+        snap["native_data"]["five_minute_preconditions"]["eligible_symbols"] = []
+        with self.assertRaisesRegex(five.FiveMinuteError,"ELIGIBLE_LIST_MISMATCH"):
+            five.load_snapshot(snap,NOW)
+
+    def test_duplicate_watchlist_symbol_fails_closed(self):
+        snap=snapshot()
+        dup=snap["native_data"]["active_spot_watchlist_30d"]["latest_watchlist"]
+        dup.append(dict(dup[0]))
+        with self.assertRaisesRegex(five.FiveMinuteError,"DUPLICATE"):
+            five.load_snapshot(snap,NOW)
 
     def test_mark_missing_for_candidate_fails_closed(self):
         res = five.scan(FakeOKX(missing_mark=True), snapshot(), now_ms=NOW)
