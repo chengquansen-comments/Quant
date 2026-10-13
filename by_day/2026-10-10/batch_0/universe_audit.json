@@ -2,7 +2,7 @@
   "version": "spot-usdt-history-pilot-v1",
   "date_utc": "2026-10-10",
   "previous_date_utc": "2026-10-09",
-  "observed_at_utc": "2026-10-13T03:28:37.301058+00:00",
+  "observed_at_utc": "2026-10-13T03:29:59.176015+00:00",
   "universe_source": "CURRENT_BINANCE_SPOT_EXCHANGE_INFO_NOT_HISTORICAL",
   "universe_sha256": "fc4fca5bb611c05f77bbf5e0d397afd5ebf68baec1a80cecadef26e80b68cbdd",
   "current_spot_usdt_count": 506,
