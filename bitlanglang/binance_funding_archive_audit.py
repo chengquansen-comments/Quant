@@ -6,18 +6,20 @@ current REST metadata. Never assume an 8h constant schedule, a live rate, or
 that any archive record constitutes a real account settlement.
 """
 from __future__ import annotations
-import argparse,csv,datetime as dt,hashlib,io,json,math,pathlib,re,zipfile
+import argparse,csv,datetime as dt,hashlib,io,json,math,pathlib,re,urllib.parse,zipfile
 import binance_archive_audit as archive
 
 FUNDING_LIMIT=30000
 SYMBOLS=("BTCUSDT","ETHUSDT")
 
 def month_path(symbol,month):
-    if not re.fullmatch(r"[A-Z0-9]{1,24}USDT",symbol):
+    if not archive.valid_symbol(symbol):
         raise ValueError("BAD_FUNDING_SYMBOL")
     dt.datetime.strptime(month,"%Y-%m")
     name=f"{symbol}-fundingRate-{month}.zip"
-    return f"data/futures/um/monthly/fundingRate/{symbol}/{name}",name
+    return ("data/futures/um/monthly/fundingRate/"
+            +urllib.parse.quote(symbol,safe="")+"/"
+            +urllib.parse.quote(name,safe="")),name
 
 def parse_month(raw,month):
     begin=dt.datetime.strptime(month,"%Y-%m").replace(tzinfo=dt.timezone.utc)
