@@ -1,0 +1,105 @@
+name: Bitlanglang Spot USDT Historical Universe Pilot (NO TRADES)
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Historical closed UTC day YYYY-MM-DD (blank = UTC minus 3 days)'
+        type: string
+        required: false
+      batch_index:
+        description: 'Zero-based tranche of currently trading Spot USDT symbols'
+        type: string
+        required: false
+        default: '0'
+  schedule:
+    - cron: '20 4 * * *'
+  push:
+    paths:
+      - 'bitlanglang/binance_spot_universe_probe.py'
+      - 'bitlanglang/test_binance_spot_universe_probe.py'
+      - '.github/workflows/bitlanglang-spot-universe.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-spot-universe-observer-writer
+  cancel-in-progress: false
+jobs:
+  archive_universe_pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate offline historical universe audit
+        id: tests
+        continue-on-error: true
+        run: |
+          python -m py_compile bitlanglang/binance_spot_universe_probe.py bitlanglang/test_binance_spot_universe_probe.py
+          cd bitlanglang
+          python -m unittest -v test_binance_spot_universe_probe
+      - name: Verify official current exchangeInfo and historical archives
+        env:
+          USER_DAY: ${{ inputs.day || '' }}
+          BATCH_INDEX: ${{ inputs.batch_index || '0' }}
+        shell: bash
+        run: |
+          set +e
+          CMD=(python bitlanglang/binance_spot_universe_probe.py --out-dir "$RUNNER_TEMP/spot_usdt" --batch-size 20 --batch-index "$BATCH_INDEX")
+          if [ -n "$USER_DAY" ]; then CMD+=(--day "$USER_DAY"); fi
+          "${CMD[@]}"
+          echo "$?" > "$RUNNER_TEMP/spot_usdt_rc.txt"
+          exit 0
+      - name: Upload audit evidence even if source is blocked or data incomplete
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-spot-usdt-universe-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/spot_usdt/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist observer-only audit to isolated Git branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/spot_usdt/universe_audit.json"
+          BRANCH=bitlanglang-spot-universe-observer
+          git config user.name 'bitlanglang-spot-observer'
+          git config user.email 'bitlanglang-spot-observer@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          DAY=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["date_utc"])' "$RUNNER_TEMP/spot_usdt/universe_audit.json")
+          BATCH=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["batch_index"])' "$RUNNER_TEMP/spot_usdt/universe_audit.json")
+          mkdir -p "by_day/$DAY/batch_$BATCH"
+          cp "$RUNNER_TEMP/spot_usdt/universe_audit.json" "by_day/$DAY/batch_$BATCH/universe_audit.json"
+          cp "$RUNNER_TEMP/spot_usdt/universe_audit.md" "by_day/$DAY/batch_$BATCH/universe_audit.md"
+          cp "$RUNNER_TEMP/spot_usdt/universe_audit.json" universe_audit.json
+          cp "$RUNNER_TEMP/spot_usdt/universe_audit.md" universe_audit.md
+          git add "by_day/$DAY/batch_$BATCH/" universe_audit.json universe_audit.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Spot universe history pilot day=$DAY batch=$BATCH [NO TRADES]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+      - name: Fail closed if tests or historical coverage are incomplete
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/spot_usdt_rc.txt"
+          RC=$(cat "$RUNNER_TEMP/spot_usdt_rc.txt")
+          if [ "$RC" != 0 ]; then
+            echo 'CURRENT_SPOT_UNIVERSE_OR_HISTORICAL_ARCHIVE_INCOMPLETE'
+            exit "$RC"
+          fi
+          if [ "${{ steps.tests.outcome }}" != success ]; then
+            echo 'OFFLINE_TESTS_FAILED_NOT_AN_ACCEPTED_ARCHIVE'
+            exit 45
+          fi
+          echo 'CURRENT_EXCHANGE_INFO_PILOT_ONLY_NOT_FULL_PIT_P2_RANK'
