@@ -9,12 +9,13 @@ on:
       - 'us_daily_pipeline/test_sqqq_v12_weekly.py'
       - 'us_daily_pipeline/test_sqqq_research.py'
       - 'us_daily_pipeline/SQQQ_RESEARCH_V1.md'
+      - 'us_daily_pipeline/SQQQ_V12_WEEKLY_PARITY.md'
       - '.github/workflows/sqqq-research-baseline.yml'
 permissions:
   contents: read
 concurrency:
   group: sqqq-v1-baseline
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   research:
     runs-on: ubuntu-latest
