@@ -95,8 +95,12 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p us_daily_pipeline/forward_signals us_daily_pipeline/forward_outcomes
-          git add -- us_daily_pipeline/history_updates/ us_daily_pipeline/history_research_snapshots/ us_daily_pipeline/forward_signals/ us_daily_pipeline/forward_outcomes/
+          git add -- us_daily_pipeline/history_updates/ us_daily_pipeline/history_research_snapshots/
+          for folder in us_daily_pipeline/forward_signals us_daily_pipeline/forward_outcomes; do
+            if [[ -d "$folder" ]] && [[ -n "$(find "$folder" -type f -print -quit)" ]]; then
+              git add -- "$folder/"
+            fi
+          done
           if git diff --cached --quiet; then
             echo "US_INCREMENTAL_ARCHIVE_ALREADY_SEALED"
             exit 0
