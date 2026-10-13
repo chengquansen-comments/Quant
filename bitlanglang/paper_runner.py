@@ -85,6 +85,9 @@ def run(args):
   if args.halt is not None:
    engine.halt(s,int(time.time()*1000),"MANUAL_KILL_SWITCH: "+args.halt)
    result={"status":s["status"],"reason":"USER_REQUESTED_MANUAL_HALT"}
+  elif args.resume_flat is not None:
+   engine.manual_resume_flat(s,int(time.time()*1000),args.resume_flat)
+   result={"status":"OPERATOR_RESUMED_FLAT_AFTER_PUBLIC_SOURCE_RESTORED"}
   elif args.init_only:
    result={"status":"INITIALIZED_NO_LIVE_MARKET_FETCH"}
   elif args.status:
@@ -109,6 +112,7 @@ def run(args):
   (dest/"latest_status.md").write_text(markdown(status),encoding="utf8")
   print("PAPER_C_RUN",json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
   print("PAPER_C_STATUS",json.dumps(status,ensure_ascii=False,sort_keys=True),flush=True)
+  if args.status:return 0
   if s["status"]=="HALTED":return 2
   if s["last_error"]:return 3
   return 0
@@ -122,6 +126,7 @@ def main():
  g.add_argument("--init-only",action="store_true")
  g.add_argument("--status",action="store_true")
  g.add_argument("--halt",type=str,default=None)
+ g.add_argument("--resume-flat",type=str,default=None,help="Manual audited source-only resume, requires flat account and reason")
  args=ap.parse_args()
  raise SystemExit(run(args))
 if __name__=="__main__":main()
