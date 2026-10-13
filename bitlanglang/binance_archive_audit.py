@@ -6,7 +6,7 @@ not missing candles: exact UTC cadence is independently checked. 2025+ Spot
 archive timestamps are microseconds; USD-M timestamps normally milliseconds.
 """
 from __future__ import annotations
-import argparse,csv,datetime as dt,hashlib,io,json,math,pathlib,re,urllib.error,urllib.request,zipfile
+import argparse,csv,datetime as dt,gzip,hashlib,io,json,math,pathlib,re,urllib.error,urllib.request,zipfile
 
 BASE="https://data.binance.vision/"
 DAY_MS=86400000
@@ -38,7 +38,7 @@ def verify_checksum(raw,checksum,name):
         raise ValueError("SHA256_ARCHIVE_MISMATCH")
     return digest
 
-def parse_candles(raw,label,date,interval):
+def parse_candles(raw,label,date,interval,bars_out=None):
     expected_day=dt.date.fromisoformat(date)
     unit=DAY_MS if interval=="1d" else 300000
     begin=int(dt.datetime.combine(expected_day,dt.time(),dt.timezone.utc).timestamp()*1000)
@@ -70,6 +70,7 @@ def parse_candles(raw,label,date,interval):
     extra=[t for t in out if t<begin or t>=begin+DAY_MS or (t-begin)%unit]
     if missing or extra or len(out)!=expected:
         raise ValueError(f"CANDLE_CADENCE_INVALID expected={expected} actual={len(out)} missing={len(missing)} extra={len(extra)}")
+    if bars_out is not None: bars_out.extend(out[k] for k in sorted(out))
     return {"bars":len(out),"first_utc":dt.datetime.fromtimestamp(min(out)/1000,dt.timezone.utc).isoformat(),
             "last_utc":dt.datetime.fromtimestamp(max(out)/1000,dt.timezone.utc).isoformat(),
             "last_close":out[max(out)]["c"]}
@@ -95,7 +96,25 @@ def categorize_error(exc):
         return "HISTORICAL_CANDLE_DATA_FAILURE"
     return "ARCHIVE_READ_OR_PARSE_FAILURE"
 
-def inspect(date,symbols=SYMBOLS,download=retrieve):
+def write_verified_candles(dest,candles):
+    """Deterministic gzip CSV, emitted ONLY after SHA256 and cadence validation."""
+    dest=pathlib.Path(dest)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    temp=dest.with_suffix(dest.suffix+".tmp")
+    try:
+        with temp.open("wb") as sink:
+            with gzip.GzipFile(filename="",mode="wb",fileobj=sink,mtime=0) as packed:
+                with io.TextIOWrapper(packed,encoding="utf-8",newline="") as stream:
+                    writer=csv.writer(stream,lineterminator="\\n")
+                    writer.writerow(("open_time_ms","open","high","low","close","volume"))
+                    for candle in candles:
+                        writer.writerow((candle["t"],candle["o"],candle["h"],candle["l"],candle["c"],candle["v"]))
+        temp.replace(dest)
+        return hashlib.sha256(dest.read_bytes()).hexdigest()
+    finally:
+        temp.unlink(missing_ok=True)
+
+def inspect(date,symbols=SYMBOLS,download=retrieve,verified_dir=None):
     target=dt.date.fromisoformat(date)
     if target>=dt.datetime.now(dt.timezone.utc).date():
         raise ValueError("ONLY_CLOSED_PAST_UTC_DAYS")
@@ -112,7 +131,13 @@ def inspect(date,symbols=SYMBOLS,download=retrieve):
                 checksum=download(url+".CHECKSUM")
                 raw=download(url)
                 entry["sha256"]=verify_checksum(raw,checksum,name)
-                entry["evidence"]=parse_candles(raw,label,date,interval)
+                candles=[] if verified_dir is not None else None
+                entry["evidence"]=parse_candles(raw,label,date,interval,bars_out=candles)
+                if candles is not None:
+                    verified_name=f"{symbol}_{label}_{interval}_{date}.csv.gz"
+                    verified_path=pathlib.Path(verified_dir)/verified_name
+                    entry["verified_bars_sha256"]=write_verified_candles(verified_path,candles)
+                    entry["verified_bars_file"]="verified_bars/"+verified_name
                 entry["status"]="PASS"
             except Exception as exc:
                 entry["error_category"]=categorize_error(exc)
@@ -129,7 +154,8 @@ def inspect(date,symbols=SYMBOLS,download=retrieve):
             "files":files,"usable_for_realtime_paper_entry":False,
             "usable_as_complete_p2_spot_market_rank":False,
             "covers_current_usdm_mark_and_funding":False,
-            "never_interpolate_or_guess_missing_bars":True}
+            "never_interpolate_or_guess_missing_bars":True,
+            "verified_bars_generated_only_after_all_local_file_checks":True}
 
 def markdown(report):
     lines=["# Bit浪浪｜Binance 官方历史数据可用性日报","",
@@ -140,7 +166,7 @@ def markdown(report):
     for row in report["files"]:
         lines.append(f"| {row['symbol']} | {row['stream']} | {row['status']} | "
                      f"{row.get('evidence',{}).get('bars','-')} | {row.get('error_category','-')} | {row.get('error','-')} |")
-    lines+=["","**限定范围：历史档案；不含当前5分钟K线、实时报价、实时Mark或最新Funding。**",
+    lines+=["","已校验的历史K线导出为 CSV.GZ，附每个导出文件的 SHA-256；仅供离线研究，禁止用于补录模拟交易。", "","**限定范围：历史档案；不含当前5分钟K线、实时报价、实时Mark或最新Funding。**",
             "BTC/ETH文件通过也不代表全市场历史选币池完整。原 P2/P8 交易账户保持熔断，不允许用档案模拟当时未曾发生的实时下单。",
             "","每个ZIP必须通过其官方CHECKSUM和完整UTC间隔校验；缺失数据不补零、不插值、不使用别的交易所价格。"]
     return "\n".join(lines)+"\n"
@@ -151,7 +177,7 @@ def main():
     p.add_argument("--out-dir",default="bitlanglang/archive_evidence")
     args=p.parse_args()
     out=pathlib.Path(args.out_dir);out.mkdir(parents=True,exist_ok=True)
-    report=inspect(args.day)
+    report=inspect(args.day,verified_dir=out/"verified_bars")
     (out/"archive_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf8")
     (out/"archive_audit.md").write_text(markdown(report),encoding="utf8")
     print("BINANCE_OFFICIAL_ARCHIVE",report["status"],args.day)
