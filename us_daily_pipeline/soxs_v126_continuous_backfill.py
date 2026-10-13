@@ -22,13 +22,16 @@ RAW_DIR=Path("us_daily_pipeline/output/soxs/fred_v126_raw")
 
 def continuous_weekly(year):
     if year not in range(2016,2027): raise ValueError("OUTSIDE_FROZEN_PERIOD")
-    lo=max(dt.date(year,1,1),BEGIN)
-    hi=min(dt.date(year,12,31),END)
+    # Sample globally contiguous weeks before splitting by calendar year:
+    # prevents double-counting Dec 31 and the following January trading week.
+    lo=max(dt.date(year,1,1)-dt.timedelta(days=7),BEGIN)
+    hi=min(dt.date(year,12,31)+dt.timedelta(days=7),END)
     if lo>hi: return []
     sessions=m.nyse_sessions(lo,hi)
     weeks={}
     for s in sessions:weeks[m.full_week_end(s)]=s
-    return [v.isoformat() for week_end,v in sorted(weeks.items()) if week_end<=END]
+    return [v.isoformat() for week_end,v in sorted(weeks.items())
+            if v.year==year and week_end<=END]
 
 def phase_at(date_str):
     d=m.date(date_str)
