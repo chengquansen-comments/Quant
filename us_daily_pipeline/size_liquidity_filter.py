@@ -102,7 +102,7 @@ def build(root=ROOT):
     if audit["cohort_sha256"]!=cohort:
         raise ValueError("SIZE_GATE: cohort hash mismatch")
     incremental.replay(state,baseline,incremental.load_delta_archives(root,cohort))
-    catalog=root/"size_filter_evidence"/audit["market_session"]+".json"
+    catalog=root/"size_filter_evidence"/(audit["market_session"]+".json")
     evidence=json.loads(catalog.read_text()) if catalog.exists() else {}
     if evidence and (evidence.get("market_session")!=audit["market_session"] or
                      evidence.get("cohort_sha256")!=cohort):
