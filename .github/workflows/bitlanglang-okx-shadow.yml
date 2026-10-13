@@ -1,0 +1,89 @@
+name: Bitlanglang OKX Native Shadow Snapshot (NO TRADES)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 1 * * *'
+  push:
+    paths:
+      - 'bitlanglang/okx_shadow_v1.py'
+      - 'bitlanglang/test_okx_shadow_v1.py'
+      - '.github/workflows/bitlanglang-okx-shadow.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-okx-shadow-observer
+  cancel-in-progress: false
+jobs:
+  okx_native_shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate original P2 frozen rank and OKX shadow feed tests
+        id: unit
+        continue-on-error: true
+        run: |
+          python -m py_compile bitlanglang/okx_shadow_v1.py bitlanglang/test_okx_shadow_v1.py
+          cd bitlanglang
+          python -m unittest -v test_okx_shadow_v1
+      - name: Fetch all live OKX Spot USDT completed UTC bars and native SWAP risk inputs
+        shell: bash
+        run: |
+          set +e
+          python bitlanglang/okx_shadow_v1.py --out-dir "$RUNNER_TEMP/okx_shadow"
+          echo "$?" > "$RUNNER_TEMP/okx_shadow_rc.txt"
+          exit 0
+      - name: Preserve research-only source evidence on EVERY outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-okx-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/okx_shadow/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist only OKX shadow observations on isolated branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/okx_shadow/okx_shadow.json"
+          BRANCH=bitlanglang-okx-shadow-observer
+          git config user.name bitlanglang-okx-shadow-bot
+          git config user.email bitlanglang-okx-shadow-bot@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          DAY=$(python -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d.get("native_data",{}).get("date_utc","unknown"))' "$RUNNER_TEMP/okx_shadow/okx_shadow.json")
+          mkdir -p "by_day/$DAY"
+          cp "$RUNNER_TEMP/okx_shadow/okx_shadow.json" "by_day/$DAY/okx_shadow.json"
+          cp "$RUNNER_TEMP/okx_shadow/okx_shadow.md" "by_day/$DAY/okx_shadow.md"
+          cp "$RUNNER_TEMP/okx_shadow/okx_shadow.json" okx_shadow.json
+          cp "$RUNNER_TEMP/okx_shadow/okx_shadow.md" okx_shadow.md
+          git add okx_shadow.json okx_shadow.md "by_day/$DAY/"
+          if ! git diff --cached --quiet; then
+            git commit -m "OKX daily native full Spot USDT shadow P2 research [NO TRADES]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+      - name: Strict final gate for source and tests, never auto-enable paper orders
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/okx_shadow_rc.txt"
+          RC=$(cat "$RUNNER_TEMP/okx_shadow_rc.txt")
+          if [ "$RC" != 0 ]; then
+            echo 'OKX_NATIVE_SHADOW_NOT_SOURCE_COMPLETE_NO_SIGNALS'
+            exit "$RC"
+          fi
+          if [ "${{ steps.unit.outcome }}" != success ]; then
+            echo 'OKX_SHADOW_FROZEN_P2_TESTS_FAILED_NO_SIGNALS'
+            exit 45
+          fi
+          echo 'OKX_SHADOW_RESEARCH_ONLY_NO_BINANCE_LEDGER_NO_PAPER_TRADE'
