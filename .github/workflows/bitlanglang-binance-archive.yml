@@ -1,0 +1,89 @@
+name: Bitlanglang Official Binance Archive Audit (NO TRADES)
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'UTC archive date YYYY-MM-DD (blank = UTC yesterday minus 2 extra days)'
+        required: false
+        type: string
+  schedule:
+    - cron: '40 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-official-archive-audit
+  cancel-in-progress: false
+jobs:
+  archive_audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and unit test independent audit
+        run: |
+          python -m py_compile bitlanglang/binance_archive_audit.py bitlanglang/test_binance_archive_audit.py
+          cd bitlanglang
+          python -m unittest -v test_binance_archive_audit
+      - name: Fetch Binance official Spot Futures Mark ZIP plus SHA256 manifests
+        shell: bash
+        env:
+          USER_DAY: ${{ inputs.day || '' }}
+        run: |
+          set +e
+          if [ -n "$USER_DAY" ]; then
+            python bitlanglang/binance_archive_audit.py --day "$USER_DAY" --out-dir "$RUNNER_TEMP/binance_archive"
+          else
+            python bitlanglang/binance_archive_audit.py --out-dir "$RUNNER_TEMP/binance_archive"
+          fi
+          echo "$?" > "$RUNNER_TEMP/archive_rc.txt"
+          exit 0
+      - name: Upload evidence regardless of permission or missing archives
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-official-archive-audit-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/binance_archive/archive_audit.json
+            ${{ runner.temp }}/binance_archive/archive_audit.md
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist latest audit on isolated observer branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/binance_archive/archive_audit.json"
+          BRANCH=bitlanglang-official-archive
+          git config user.name 'bitlanglang-archive-bot'
+          git config user.email 'bitlanglang-archive-bot@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          cp "$RUNNER_TEMP/binance_archive/archive_audit.json" archive_audit.json
+          cp "$RUNNER_TEMP/binance_archive/archive_audit.md" archive_audit.md
+          git add archive_audit.json archive_audit.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Official Binance archive quality inspection only [NO TRADES]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+      - name: Mark incomplete archives as failed, never authorize trades
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/archive_rc.txt"
+          RC=$(cat "$RUNNER_TEMP/archive_rc.txt")
+          if [ "$RC" != 0 ]; then
+            echo "ARCHIVE_HISTORY_INCOMPLETE_OR_BLOCKED; NO PAPER SIGNAL"
+            exit "$RC"
+          fi
+          echo "BINANCE_ARCHIVE_HISTORY_CHECKSUM_AND_CADENCE_VERIFIED_NOT_REALTIME"
