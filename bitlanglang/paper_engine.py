@@ -17,7 +17,7 @@ Actions 5m cron is best effort. Backtest's 20bp roundtrip remains a
 hypothetical 10bp PER SIDE cost; funding uses confirmed public settlements.
 """
 from __future__ import annotations
-import copy,datetime as dt,hashlib,json,math
+import copy,datetime as dt,hashlib,json,math,time
 import paper_shared as ps
 
 VERSION="bitlanglang-paper-C-P2-P8-v1"
@@ -326,6 +326,33 @@ def halt(s,ts,reason):
  s["status"]="HALTED";s["last_error"]=str(reason)[:350]
  audit(s,"FAIL_CLOSED_MANUAL_INTERVENTION",ts,reason=s["last_error"])
 
+def manual_resume_flat(s,ts,reason):
+ """Manual, explicitly audited recovery from PUBLIC source outage only.
+
+ No permission to reset a real/open risk, skip missing 5m bars, or clear
+ reserve-exhausted HALTs. A wallet can only resume if no active position.
+ A missed prior UTC-day watchlist update requires a separate validated
+ historical replay instead of simply jumping to today's top ten.
+ """
+ require_state(s)
+ if s["status"]!="HALTED":raise RuntimeError("PAPER_RESUME_ONLY_IF_HALTED")
+ if s["position"] is not None:raise RuntimeError("PAPER_NO_MANUAL_RESUME_WITH_OPEN_POSITION")
+ err=s.get("last_error") or ""
+ if not any(k in err for k in ("BINANCE_PUBLIC_DATA_UNAVAILABLE",
+                              "PUBLIC_EXCHANGE_UNAVAILABLE","POSITION_MARK_SERVER_UNAVAILABLE")):
+  raise RuntimeError("PAPER_HALT_REASON_IS_NOT_SOURCE_OUTAGE")
+ if s["latest_daily_day"] is not None:
+  previous=dt.date.fromisoformat(s["latest_daily_day"])
+  today=dt.date.fromtimestamp(ts/1000)
+  if (today-previous).days>2:
+   raise RuntimeError("PAPER_STALE_DAILY_LEADER_POOL_REQUIRES_REPLAY")
+ if not reason or not reason.strip():
+  raise ValueError("PAPER_MANUAL_RESUME_REQUIRES_REASON")
+ s["status"]="ACTIVE";s["last_error"]=None
+ audit(s,"OPERATOR_MANUAL_PUBLIC_SOURCE_RESUME",ts,reason=reason.strip(),
+       no_open_position=True,not_an_account_reset=True)
+ return True
+
 def on_poll(s,market,server_ms=None):
  """One deterministic public-data iteration; caller saves result atomically.
 
@@ -337,7 +364,23 @@ def on_poll(s,market,server_ms=None):
  require_state(s)
  if s["status"]!="ACTIVE":return {"status":s["status"],"reason":s["last_error"],"new_events":0}
  before=len(s["journal"])
- now=market.server_ms() if server_ms is None else server_ms
+ try:
+  now=market.server_ms() if server_ms is None else server_ms
+ except Exception as exc:
+  # Startup/public endpoint 451/outage while FLAT is NOT a liquidation or
+  # unrecoverable account corruption. Disable entries, keep account and
+  # watchlist, and retry when the host can lawfully access Binance.
+  # With an OPEN position we cannot observe Mark/stop, so HALT.
+  host_now=int(time.time()*1000)
+  if s["position"] is not None:
+   halt(s,host_now,f"POSITION_MARK_SERVER_UNAVAILABLE: {type(exc).__name__}: {exc}")
+   return {"status":"HALTED","reason":s["last_error"],
+           "new_events":len(s["journal"])-before}
+  s["last_error"]=f"PUBLIC_EXCHANGE_UNAVAILABLE_NO_ENTRY: {type(exc).__name__}: {exc}"[:380]
+  s["last_poll_ms"]=host_now
+  audit(s,"PUBLIC_MARKET_OUTAGE_FLAT_NO_ORDER",host_now,reason=s["last_error"])
+  return {"status":"DATA_UNAVAILABLE_NO_TRADE","reason":s["last_error"],
+          "new_events":len(s["journal"])-before}
  if s["last_poll_ms"] and now<s["last_poll_ms"]:
   halt(s,now,"SYSTEM_CLOCK_MOVED_BACKWARDS")
   return {"status":"HALTED","reason":s["last_error"],"new_events":len(s["journal"])-before}
