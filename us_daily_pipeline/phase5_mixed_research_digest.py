@@ -163,6 +163,23 @@ def build(root=ROOT, folder=None, check_reference=True):
                      str(x["direction"])+" | "+missing+" |")
     if not items:
         lines.append("| 暂无 | — | — | 不等于未归档资产没有机会 |")
+    # An independently generated retrospective event panel is optional for
+    # historical fixtures but mandatory in the production Phase4 workflow.
+    # Never substitute present-day screen counts as one-week performance.
+    week_file=folder/"recent_week_event_study.json"
+    if week_file.is_file():
+        import recent_week_event_study as week_study
+        week=json.loads(week_file.read_text(encoding="utf-8"))
+        if (week.get("market_session")!=session or
+            week.get("input_shards")!=audit["observed_shard_count"] or
+            week.get("status")!="PASS_RETROSPECTIVE_FIVE_SESSION_EVENT_STUDY" or
+            week.get("portfolio_backtest") is not False or
+            week.get("independent_forward_oos") is not False or
+            week.get("orders_enabled") is not False or
+            week.get("alpha_verified") is not False or
+            set(week.get("per_strategy",{}))!=set(known)):
+            raise ValueError("P5_DIGEST_GATE: unsourced or misrepresented weekly outcomes")
+        lines+=["",week_study.render(week)]
     lines+=["","## 研究安全边界","",
         "- 未归档的资产不能计入“无信号”；仅有历史但缺当日价格的资产单独列出。",
         "- 不将盘后未复权raw日K与split调整历史混合；数据修订保留可追溯归档。",
