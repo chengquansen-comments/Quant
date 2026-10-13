@@ -111,7 +111,9 @@ def decode_candles(payload,step,mark=False,server_ms=None):
             raise OKXSourceError("OKX_UNKNOWN_CANDLE_CONFIRM_FLAG")
         if str(raw[confirm_index])!="1":continue
         if server_ms is not None and ts+step>server_ms:
-            raise OKXSourceError("OKX_CANDLE_FROM_FUTURE")
+            raise OKXSourceError("OKX_CANDLE_FROM_FUTURE "+
+                ("MARK" if mark else "TRADE")+
+                " open="+str(ts)+" period_ms="+str(step)+" anchor_ms="+str(server_ms))
         if ts in result:raise OKXSourceError("OKX_DUPLICATE_CLOSED_CANDLE")
         result[ts]={"t":ts,"o":o,"h":h,"l":l,"c":c,"v":volume}
     return result
@@ -239,17 +241,27 @@ def load_daily_snapshot(client,server_ms,workers=MAX_WORKERS):
 
 def snapshot(client=None):
     client=client or OKXShadow()
-    server_ms=client.server_ms()
+    daily_anchor=client.server_ms()
     current_ms=int(dt.datetime.now(UTC).timestamp()*1000)
-    if abs(server_ms-current_ms)>5*60*1000:
+    if abs(daily_anchor-current_ms)>5*60*1000:
         raise OKXSourceError("OKX_SERVER_CLOCK_DIVERGENCE_GT_5_MIN")
-    report=load_daily_snapshot(client,server_ms)
+    report=load_daily_snapshot(client,daily_anchor)
+    # Hundreds of spot calls can cross one or more 5m boundaries. NEVER use
+    # the old daily scan clock to judge new realtime SWAP candles as 'future'.
+    realtime_anchor=client.server_ms()
+    if realtime_anchor<daily_anchor or abs(realtime_anchor-int(dt.datetime.now(UTC).timestamp()*1000))>5*60*1000:
+        raise OKXSourceError("OKX_REALTIME_ANCHOR_INVALID")
+    if (dt.datetime.fromtimestamp(daily_anchor/1000,UTC).date()
+        !=dt.datetime.fromtimestamp(realtime_anchor/1000,UTC).date()):
+        raise OKXSourceError("OKX_UTC_DAY_ROLLOVER_DURING_SNAPSHOT_RETRY")
     _,_,swap=client.instruments()
-    five=client.futures_five(swap["BTCUSDT"],server_ms)
-    funding=client.funding(swap["BTCUSDT"],server_ms)
+    five=client.futures_five(swap["BTCUSDT"],realtime_anchor)
+    funding=client.funding(swap["BTCUSDT"],realtime_anchor)
     return {"version":VERSION,"status":"OKX_SHADOW_RESEARCH_ONLY",
             "source":"OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
-            "observed_at_utc":dt.datetime.fromtimestamp(server_ms/1000,UTC).isoformat(),
+            "daily_scan_anchor_ms":daily_anchor,
+            "realtime_scan_anchor_ms":realtime_anchor,
+            "observed_at_utc":dt.datetime.fromtimestamp(realtime_anchor/1000,UTC).isoformat(),
             "native_data":report,
             "btc_swap_5m_and_mark":five,
             "btc_swap_realized_funding":funding,
