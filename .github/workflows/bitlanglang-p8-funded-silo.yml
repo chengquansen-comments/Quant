@@ -1,0 +1,94 @@
+name: Bitlanglang P8 Real Funding Full Silo Backtest
+on:
+  push:
+    paths:
+      - 'bitlanglang/historical_pit_silo_v2.py'
+      - 'bitlanglang/p8_funding_integrated_backtest.py'
+      - 'bitlanglang/test_p8_funding_integrated.py'
+      - '.github/workflows/bitlanglang-p8-funded-silo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  frozen-p2-replay-with-official-funding-in-wallet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit tests original P2 unchanged plus P8 real funding wallet and risk controls
+        run: |
+          python -m py_compile bitlanglang/historical_pit_silo_v2.py bitlanglang/p8_funding_integrated_backtest.py
+          cd bitlanglang
+          python -m unittest -v test_historical_pit_silo_v2 test_p7_funding_contract_audit test_p8_funding_integrated
+      - name: Restore frozen 1369-day P2 historical full-market original trading evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: bitlanglang-p2-fixed-silo-full-2023-2026
+          repository: chengquansen-comments/Quant
+          run-id: 38317241605
+          path: p2
+          github-token: ${{ github.token }}
+      - name: Restore PIT spot cache across 2023-2026
+        uses: actions/cache/restore@v4
+        with:
+          path: bitlanglang/.cache_pit
+          key: bitlanglang-p1-2022-08-to-2026-09-historic-spot-v1
+          fail-on-cache-miss: true
+      - name: Restore official funding and exact P2 futures 5m/mark histories
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bitlanglang/.cache_altcoins
+            bitlanglang/.cache_p7_funding
+          key: bitlanglang-p7-real-monthly-5m-and-funding-2023-2026-v1
+          fail-on-cache-miss: true
+      - name: Replay full 1369-day real funding settlement into fixed one-third collateral account
+        timeout-minutes: 210
+        run: python -u bitlanglang/p8_funding_integrated_backtest.py --p2 p2 --output bitlanglang
+      - name: Fail closed on historical cash/funding no lookahead, 1369d contiguous, original fills mismatch
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib
+          p=pathlib.Path("bitlanglang")
+          a=json.loads((p/"p8_full_funded_account.json").read_text(encoding="utf8"))
+          s=a["P8_full_funded_account"]
+          assert a["status"]=="RESEARCH_ONLY_REAL_FUNDING_INCLUDED_NO_LIVE"
+          assert a["source_archive_verified_count"]==54
+          assert a["study_days"]==s["total_days"]==1369
+          assert s["funding_mutated_real_sleeve_reserve_and_tier"]
+          assert s["official_funding_settlement_events"]>=380
+          assert a["P2_baseline"]["closed_trades"]==92
+          assert a["paired_trade_path_proof"]["exact_same_fills"],a["paired_trade_path_proof"]
+          assert s["closed_trades"]==92 and not s["has_open_position"]
+          x=list(csv.DictReader((p/"p8_funded_trade_ledger.csv").open()))
+          d=list(csv.DictReader((p/"p8_funded_daily_nav.csv").open()))
+          m=list(csv.DictReader((p/"p8_real_funding_cashflows.csv").open()))
+          assert len(x)==92 and len(d)==1369 and len(m)==s["official_funding_settlement_events"]
+          assert abs(float(d[-1]["total_nav"])-s["final_total_wealth"])<1e-8
+          assert all(abs(float(r["conservation_delta"]))<1e-7 for r in x)
+          assert all(float(r["leverage"])<=5.00001 for r in x)
+          assert abs(sum(float(r["signed_funding_cashflow"]) for r in m)-s["official_funding_cashflow"])<1e-8
+          assert abs(sum(float(r["trade_net_pnl"]) for r in x)-(s["final_total_wealth"]-1))<1e-7
+          assert (p/"p8_full_funded_account.md").stat().st_size>800
+          print("P8_FULL_HISTORY_OFFICIAL_FUNDING_RECOMPUTED_ACCEPTED",s["return_pct"],
+                s["total_max_dd_daily_pct"],s["official_funding_cashflow"],s["official_funding_settlement_events"])
+          PY
+      - name: Upload all 92 funded trades, actual settlement cashflows, 1369d wallet NAV and official archive hashes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-p8-full-funded-account-1369d
+          path: |
+            bitlanglang/p8_full_funded_account.md
+            bitlanglang/p8_full_funded_account.json
+            bitlanglang/p8_funded_trade_ledger.csv
+            bitlanglang/p8_funded_daily_nav.csv
+            bitlanglang/p8_funded_wallet_transfers.csv
+            bitlanglang/p8_real_funding_cashflows.csv
+            bitlanglang/p8_official_funding_month_provenance.csv
+          if-no-files-found: warn
+          retention-days: 90
