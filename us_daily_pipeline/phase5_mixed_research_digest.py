@@ -180,6 +180,16 @@ def build(root=ROOT, folder=None, check_reference=True):
             set(week.get("per_strategy",{}))!=set(known)):
             raise ValueError("P5_DIGEST_GATE: unsourced or misrepresented weekly outcomes")
         lines+=["",week_study.render(week)]
+    size_file=folder/"size_filter_audit.json"
+    if size_file.is_file():
+        size=json.loads(size_file.read_text(encoding="utf-8"))
+        if (size.get("market_session")!=session or
+            size.get("original_candidates")!=len(items) or
+            size.get("orders_enabled") is not False or
+            size.get("original_research_unchanged") is not True):
+            raise ValueError("P5_DIGEST_GATE: size filter provenance mismatch")
+        size_md=(folder/"size_filter_report.md").read_text(encoding="utf-8")
+        lines+=["",size_md]
     lines+=["","## 研究安全边界","",
         "- 未归档的资产不能计入“无信号”；仅有历史但缺当日价格的资产单独列出。",
         "- 不将盘后未复权raw日K与split调整历史混合；数据修订保留可追溯归档。",
