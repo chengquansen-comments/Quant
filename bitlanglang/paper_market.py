@@ -154,7 +154,30 @@ class BinancePublic:
   if [x["symbol"] for x in snap["original_market_top10"]]!=[s for _,s in raw[:10]]:
    raise MarketError("P2_RANK_PARITY_FAILED")
   sig=shared.daily_buy_candidates(snap,data)
-  return snap,pool,sig,{"active_symbols_queried":len(symbols),
+  btc=shared.pit.last_k(data["BTCUSDT"],day,90)
+  if btc is None:raise MarketError("BTC_90D_PROVENANCE_MISSING")
+  btc_close=btc[-1]["c"]
+  btc_ma20=sum(x["c"] for x in btc[-20:])/20
+  btc_return7=100*(btc_close/btc[-8]["c"]-1)
+  btc_high90=max(x["h"] for x in btc)
+  breadth_values=[]
+  for sym,bars in data.items():
+   if sym in ("BTCUSDT","ETHUSDT"):continue
+   a=bars.get(last);b=bars.get(last-shared.DAY_MS)
+   if a is not None and b is not None and b["c"]>0:
+    breadth_values.append(a["c"]/b["c"]-1)
+  if len(breadth_values)<80:raise MarketError("ALT_BREADTH_INSUFFICIENT")
+  breadth=100*sum(x>0 for x in breadth_values)/len(breadth_values)
+  wave=shared.pit.btc_wave(btc)[0]
+  market_evidence={"btc_close_utc":btc_close,"btc_ma20_utc":round(btc_ma20,8),
+    "btc_return_7d_pct":round(btc_return7,4),
+    "btc_below_90d_high_pct":round(100*(btc_close/btc_high90-1),4),
+    "btc_first_wave_research_proxy":wave,
+    "alt_spot_positive_daily_breadth_pct":round(breadth,4),
+    "alt_spot_breadth_sample":len(breadth_values),
+    "season_not_authorized_by_original_md_thresholds":True}
+  return snap,pool,sig,{"market_evidence":market_evidence,
+                         "active_symbols_queried":len(symbols),
                          "rankable_two_closed_daily_symbols":len(raw),
                          "leaders_with_90d_history":sum(len(data[x["symbol"]])>=90 for x in snap["original_market_top10"]),
                          "daily_snapshot_boundary":str(day)}
