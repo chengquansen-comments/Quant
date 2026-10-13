@@ -231,6 +231,18 @@ def prepare(root=ROOT,now=None):
                 set(weekly.get("per_strategy",{}))!=set(names)):
                 raise ValueError("BROADCAST_GATE: invalid five-session historical study")
             lines+=["",week_study.render(weekly)]
+        size=observed.get("size_liquidity_filter")
+        if size is not None:
+            if (size.get("market_session")!=day or
+                size.get("original_candidates")!=len(current) or
+                size.get("orders_enabled") is not False or
+                size.get("original_research_unchanged") is not True):
+                raise ValueError("BROADCAST_GATE: invalid size filter audit")
+            lines+=["","### 市值、流动性及价格过滤",
+                "- 普通股正式观察：总市值≥10亿美元、20日平均成交额≥1,000万美元、价格≥5美元。",
+                "- 稳健对照：市值≥20亿美元；ETF、权证及证券类型不明者不计入普通股达标。",
+                "- **已核实B组："+str(size["b_qualified_candidate_count"])+"条；C组："+str(size["c_qualified_candidate_count"])+"条**；原始研究候选继续单独保留。",
+                "- 缺失可靠市值/证券类型证据时不放行，不能将未验证当作市值不达标；历史市值PIT缺失，A/B/C历史回测暂不可报告。"]
         lines+=["","### 新增候选",candidate_table(added,names),
                 "","### 撤销候选",candidate_table(withdrawn,names),
                 "","**研究局限：**部分原文定性证据（机构、订单流等）仍需验证；",
