@@ -1,0 +1,146 @@
+name: Bitlanglang C Best-Effort Paper Runner (NO ORDERS)
+on:
+  push:
+    paths:
+      - '.github/workflows/bitlanglang-paper-live.yml'
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'once=public market paper tick; status=no network; halt=permanent manual circuit breaker'
+        required: true
+        default: once
+        type: choice
+        options:
+          - once
+          - status
+          - halt
+      halt_reason:
+        description: 'Reason for MANUAL halt; never auto-unhalts'
+        type: string
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: bitlanglang-paper-single-writer
+  cancel-in-progress: false
+jobs:
+  paper-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PAPER_STARTING_USDT: ${{ vars.BITLANGLANG_PAPER_STARTING_USDT || '10000' }}
+      PAPER_KILL_SWITCH: ${{ vars.BITLANGLANG_PAPER_KILL_SWITCH || 'false' }}
+      PAPER_BRANCH: bitlanglang-paper-state
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile C paper only public market path
+        run: python -m py_compile bitlanglang/paper_shared.py bitlanglang/paper_market.py bitlanglang/paper_engine.py bitlanglang/paper_runner.py
+      - name: Restore PERSISTENT state from independent audited Git branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/paper_state"
+          if git ls-remote --heads origin "$PAPER_BRANCH" | grep -q "refs/heads/$PAPER_BRANCH"; then
+            git fetch --no-tags origin "refs/heads/$PAPER_BRANCH:refs/remotes/origin/$PAPER_BRANCH"
+            git show "refs/remotes/origin/$PAPER_BRANCH:state.json" > "$RUNNER_TEMP/paper_state/state.json"
+            echo 'PAPER_STATE_PREVIOUS_LEDGER_RESTORED (never silently reset)'
+          else
+            echo 'PAPER_STATE_NO_PREVIOUS_LEDGER: first-time paper init, zero REAL account access'
+          fi
+      - name: Public Binance paper iteration; never connects trading credentials
+        shell: bash
+        env:
+          USER_ACTION: ${{ github.event.inputs.action || 'once' }}
+          HALT_REASON: ${{ github.event.inputs.halt_reason || '' }}
+        run: |
+          set +e
+          ACTION="$USER_ACTION"
+          if [ "$PAPER_KILL_SWITCH" = 'true' ]; then ACTION=halt; HALT_REASON='Repository risk kill switch'; fi
+          if [ "$ACTION" = halt ]; then
+            python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --halt "$HALT_REASON"
+            RC=$?
+          elif [ "$ACTION" = status ]; then
+            python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --status
+            RC=$?
+          elif [ "$ACTION" = once ]; then
+            python bitlanglang/paper_runner.py --state-dir "$RUNNER_TEMP/paper_state" --once
+            RC=$?
+          else
+            echo 'PAPER_UNKNOWN_ACTION_FAIL_CLOSED'
+            RC=40
+          fi
+          echo "$RC" > "$RUNNER_TEMP/paper_rc.txt"
+          exit 0
+      - name: Validate JSON and immutable hash-chain audit on ANY tick result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -s "$RUNNER_TEMP/paper_state/state.json" ]; then
+            echo 'PAPER_STATE_NOT_WRITTEN: cannot pretend running'
+            exit 41
+          fi
+          python -c "import sys,json; sys.path.insert(0,'bitlanglang'); import paper_engine as p; x=json.load(open(sys.argv[1])); p.require_state(x);p.verify_full_journal(x);print('C_PAPER_IMMUTABLE_JOURNAL_OK',len(x['journal']),x['status'])" "$RUNNER_TEMP/paper_state/state.json"
+      - name: Save paper-only status/history evidence for independent inspections
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-C-paper-account-evidence
+          path: |
+            ${{ runner.temp }}/paper_state/state.json
+            ${{ runner.temp }}/paper_state/latest_status.json
+            ${{ runner.temp }}/paper_state/latest_status.md
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit PERSISTENT journal and state to dedicated isolated branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -s "$RUNNER_TEMP/paper_state/state.json" ]; then
+            echo 'NO VALID AUDITED STATE TO PERSIST'
+            exit 42
+          fi
+          git config user.name 'bitlanglang-paper-bot'
+          git config user.email 'bitlanglang-paper-bot@users.noreply.github.com'
+          if git ls-remote --heads origin "$PAPER_BRANCH" | grep -q "refs/heads/$PAPER_BRANCH"; then
+            git fetch --no-tags origin "refs/heads/$PAPER_BRANCH:refs/remotes/origin/$PAPER_BRANCH"
+            git checkout -B "$PAPER_BRANCH" "refs/remotes/origin/$PAPER_BRANCH"
+          else
+            git checkout --orphan "$PAPER_BRANCH"
+            git rm -r -f --quiet . || true
+          fi
+          cp "$RUNNER_TEMP/paper_state/state.json" state.json
+          cp "$RUNNER_TEMP/paper_state/latest_status.json" latest_status.json
+          cp "$RUNNER_TEMP/paper_state/latest_status.md" latest_status.md
+          git add state.json latest_status.json latest_status.md
+          if ! git diff --cached --quiet; then
+            git commit -m "C paper-only state: $(date -u +%Y-%m-%dT%H:%M:%SZ) [NO_LIVE_ORDERS]"
+          else
+            echo 'PAPER_NO_NEW_MARKET_STATE: existing durable ledger unchanged'
+          fi
+          git push origin "HEAD:refs/heads/$PAPER_BRANCH"
+          echo "PAPER_STATE_PERSISTED_BRANCH $PAPER_BRANCH"
+      - name: Fail red when state halted or public market requirements unmet
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -s "$RUNNER_TEMP/paper_rc.txt" ]; then
+            echo "C PAPER FAILED BEFORE MARKET LOOP OR HAS NO STATUS"
+            exit 43
+          fi
+          RC=$(cat "$RUNNER_TEMP/paper_rc.txt")
+          if [ "$RC" != "0" ]; then
+            echo "C PAPER NO VALID LIVE LOOP, REPORTED EXIT CODE: $RC"
+            exit "$RC"
+          fi
+          echo 'C_PAPER_RUN_STATE_DURABLY_PERSISTED (not a trade/uptime guarantee)'
