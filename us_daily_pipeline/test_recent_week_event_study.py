@@ -75,7 +75,8 @@ class RecentWeekResearchTests(unittest.TestCase):
         signal=week.study_dates(DAY)[0][0]
         def strict(registry,bars,config):
             observed.append(bars[-1]["date"])
-            self.assertTrue(all(x["date"]<=signal for x in bars))
+            self.assertIn(bars[-1]["date"],{p[0] for p in week.study_dates(DAY)})
+            self.assertEqual(len(bars),sum(r[0]<=bars[-1]["date"] for r in rows))
             return evaluator_at({signal})(registry,bars,config)
         _,events=week.evaluate_recent(fixture_state(rows),REGISTRY,CONFIG,DAY,
                                        evaluator=strict)
