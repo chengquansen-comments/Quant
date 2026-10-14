@@ -180,6 +180,25 @@ def build(root=ROOT, folder=None, check_reference=True):
             set(week.get("per_strategy",{}))!=set(known)):
             raise ValueError("P5_DIGEST_GATE: unsourced or misrepresented weekly outcomes")
         lines+=["",week_study.render(week)]
+    benchmark_file=folder/"market_benchmark_walkforward_v3.json"
+    if benchmark_file.is_file():
+        import market_benchmark_walkforward_v3 as market_benchmark
+        benchmark=json.loads(benchmark_file.read_text(encoding="utf-8"))
+        if (benchmark.get("status")!="PASS_SPY_QQQ_SAME_WINDOW_MARKET_BENCHMARK_STUDY" or
+            benchmark.get("market_session")!=session or
+            benchmark.get("primary_market_baseline")!="SPY" or
+            benchmark.get("robustness_market_baseline")!="QQQ" or
+            benchmark.get("promoted_to_daily_filter")!=0 or
+            benchmark.get("orders_enabled") is not False or
+            benchmark.get("alpha_verified") is not False):
+            raise ValueError("P5_DIGEST_GATE: benchmark research provenance invalid")
+        lines+=["",market_benchmark.render(benchmark)]
+    else:
+        lines+=["","## 同期市场收益基准（SPY / QQQ）","",
+            "**状态：BLOCKED_MARKET_BENCHMARK_EVIDENCE_NOT_IN_THIS_RUN。**",
+            "策略收益必须与同一假设入场、退出日期的SPY（标普500 ETF）和QQQ（纳斯达克100 ETF）比较。",
+            "原始参数组只用来度量调参增益，零收益不是市场基准；本任务未提供经匹配验证的指数数据，不能报告超额收益。",
+            "近期五日事件表只有未经市场基准校准的绝对收益；不能以此认定Alpha，也不能根据它升级阈值。",""]
     size_file=folder/"size_filter_audit.json"
     if size_file.is_file():
         size=json.loads(size_file.read_text(encoding="utf-8"))
