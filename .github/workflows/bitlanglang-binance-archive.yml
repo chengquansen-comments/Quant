@@ -1,18 +1,11 @@
 name: Bitlanglang Official Binance Archive Audit (NO TRADES)
 on:
-  push:
-    paths:
-      - 'bitlanglang/binance_archive_audit.py'
-      - 'bitlanglang/test_binance_archive_audit.py'
-      - '.github/workflows/bitlanglang-binance-archive.yml'
   workflow_dispatch:
     inputs:
       day:
         description: 'UTC archive date YYYY-MM-DD (blank = UTC yesterday minus 2 extra days)'
         required: false
         type: string
-  schedule:
-    - cron: '40 3 * * *'
 permissions:
   contents: write
 concurrency:

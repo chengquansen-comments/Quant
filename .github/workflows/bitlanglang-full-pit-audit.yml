@@ -6,14 +6,6 @@ on:
         description: 'Closed UTC historical date YYYY-MM-DD (blank = UTC -3 days)'
         required: false
         type: string
-  schedule:
-    # Weekly controlled all-archived-symbol historical research scan, not live.
-    - cron: '15 6 * * 0'
-  push:
-    paths:
-      - 'bitlanglang/binance_full_pit_archive.py'
-      - 'bitlanglang/test_binance_full_pit_archive.py'
-      - '.github/workflows/bitlanglang-full-pit-audit.yml'
 permissions:
   contents: write
 concurrency:

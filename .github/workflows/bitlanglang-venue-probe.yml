@@ -1,13 +1,6 @@
 name: Bitlanglang Alternate Venue Public API Probe (NO TRADES)
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '25 4 * * *'
-  push:
-    paths:
-      - 'bitlanglang/public_venue_probe.py'
-      - 'bitlanglang/test_public_venue_probe.py'
-      - '.github/workflows/bitlanglang-venue-probe.yml'
 permissions:
   contents: write
 concurrency:

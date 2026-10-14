@@ -1,16 +1,5 @@
 name: Bitlanglang C Paper Engine Continuous Test
 on:
-  push:
-    paths:
-      - 'bitlanglang/paper_*.py'
-      - 'bitlanglang/test_paper_c.py'
-      - 'bitlanglang/test_paper_report_runtime.py'
-      - 'bitlanglang/test_paper_preflight.py'
-      - 'bitlanglang/alpaca_crypto_backup.py'
-      - 'bitlanglang/test_alpaca_crypto_backup.py'
-      - 'bitlanglang/binance_archive_audit.py'
-      - 'bitlanglang/test_binance_archive_audit.py'
-      - '.github/workflows/bitlanglang-paper-ci.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,14 +1,6 @@
 name: Bitlanglang PIT Top10 90d Hard Gates Audit (NO TRADES)
 on:
   workflow_dispatch:
-  schedule:
-    # Research-only. Runs after weekly archived-universe PIT scan.
-    - cron: '45 8 * * 0'
-  push:
-    paths:
-      - 'bitlanglang/binance_pit_leaders_90d.py'
-      - 'bitlanglang/test_binance_pit_leaders_90d.py'
-      - '.github/workflows/bitlanglang-pit-leaders-90d.yml'
 permissions:
   contents: write
 concurrency:

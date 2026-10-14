@@ -6,13 +6,6 @@ on:
         description: 'Closed UTC calendar month YYYY-MM (blank = last month)'
         type: string
         required: false
-  schedule:
-    - cron: '15 6 10 * *'
-  push:
-    paths:
-      - 'bitlanglang/binance_funding_archive_audit.py'
-      - 'bitlanglang/test_binance_funding_archive_audit.py'
-      - '.github/workflows/bitlanglang-funding-archive.yml'
 permissions:
   contents: write
 concurrency:

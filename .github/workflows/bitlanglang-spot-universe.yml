@@ -11,13 +11,6 @@ on:
         type: string
         required: false
         default: '0'
-  schedule:
-    - cron: '20 4 * * *'
-  push:
-    paths:
-      - 'bitlanglang/binance_spot_universe_probe.py'
-      - 'bitlanglang/test_binance_spot_universe_probe.py'
-      - '.github/workflows/bitlanglang-spot-universe.yml'
 permissions:
   contents: write
 concurrency:

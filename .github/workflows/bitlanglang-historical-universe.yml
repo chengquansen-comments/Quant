@@ -1,13 +1,6 @@
 name: Bitlanglang Binance Historical Spot Universe Catalog (NO TRADES)
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '10 5 * * *'
-  push:
-    paths:
-      - 'bitlanglang/binance_historical_universe_catalog.py'
-      - 'bitlanglang/test_binance_historical_universe_catalog.py'
-      - '.github/workflows/bitlanglang-historical-universe.yml'
 permissions:
   contents: write
 concurrency:
