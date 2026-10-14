@@ -1,0 +1,47 @@
+name: SQQQ v16 ALFRED PIT Macro Research (NO ORDERS)
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/sqqq-v1-baseline-20261013]
+    paths:
+      - 'us_daily_pipeline/sqqq_v16_alfred_pit.py'
+      - 'us_daily_pipeline/test_sqqq_v16_alfred_pit.py'
+      - '.github/workflows/sqqq-v16-alfred-macro.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sqqq-v16-alfred-macro
+  cancel-in-progress: true
+jobs:
+  pit_research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install already shared calendar dependency
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Test real-time data revisions, complete weeks, two-session embargo, missing-source fail-closed
+        run: python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_v16_alfred_pit.py' -v
+      - name: Reuse independently audited SQQQ/QQQ Alpaca SIP evidence, not another feed
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 38487259870
+          name: sqqq-v14-leading-risk-evidence
+          github-token: ${{ github.token }}
+          path: us_daily_pipeline/output/sqqq
+      - name: Macro as-of research - official ALFRED only, no revised-FRED substitutes
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -u us_daily_pipeline/sqqq_v16_alfred_pit.py
+      - name: Archive research or explicit BLOCKED evidence (never secrets)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqqq-v16-alfred-pit-macro-evidence
+          path: us_daily_pipeline/output/sqqq/sqqq_v16_alfred_pit_macro_research.json
+          if-no-files-found: warn
+          retention-days: 90
