@@ -154,12 +154,23 @@ def collect():
                 writer=csv.writer(f);writer.writerow(["date","open","high","low","close","volume"]);writer.writerows(values)
         for symbol in SYMBOLS:
             (OUT/(symbol+".csv.tmp")).replace(OUT/(symbol+".csv"))
-    (OUT/"alpaca_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    if report["status"]=="PASS":
+        (OUT/"alpaca_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        (OUT/"alpaca_failure.json").unlink(missing_ok=True)
+    else:
+        # Keep last verified cache intact on a failed incremental attempt.
+        (OUT/"alpaca_failure.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        if not (OUT/"alpaca_audit.json").exists():
+            (OUT/"alpaca_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print(json.dumps({"status":report["status"],"count":len(report["symbols"]),"failures":report["failures"]}))
     if report["status"]!="PASS":raise SystemExit(2)
 if __name__=="__main__":
     try:collect()
     except Exception as e:
         OUT.mkdir(exist_ok=True,parents=True)
-        (OUT/"alpaca_audit.json").write_text(json.dumps({"status":"FAIL","error":str(e)}))
+        failure={"status":"FAIL","error_type":type(e).__name__,"error":str(e),
+                 "generated_utc":dt.datetime.now(dt.timezone.utc).isoformat()}
+        (OUT/"alpaca_failure.json").write_text(json.dumps(failure,ensure_ascii=False,indent=2))
+        if not (OUT/"alpaca_audit.json").exists():
+            (OUT/"alpaca_audit.json").write_text(json.dumps(failure,ensure_ascii=False,indent=2))
         raise
