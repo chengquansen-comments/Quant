@@ -15,6 +15,9 @@ def check():
  for s,v in data["coins"].items():
   for tf,n,step in (("1d",90,86400000),("5m",50,300000)):
    a=v[tf]
+   # Only qualified alts may have 5m data; missing 5m is the correct,
+   # explicitly documented state for BTC/ETH and rejected candidates.
+   if tf=="5m" and not a:continue
    if len(a)<n:raise RuntimeError(f"{s} {tf}: insufficient bars")
    for i,r in enumerate(a):
     o,h,l,c,vol=(num(r[k]) for k in ("open","high","low","close","volume"))
@@ -61,7 +64,7 @@ def analyze(sym):
    lo=m[k]["low"]
    if all(m[j]["low"]>=lo for j in range(k+1,k+4)) and m[k+3]["close"]>m[k+3]["open"] and m[k+3]["close"]>m[k+2]["high"]:
     turn={"low":lo,"close":m[k+3]["close"],"time_index":k+3}
- return dict(symbol=sym,base_low=floor,base_high=ceiling,width=width,vol=volume,breakout=breakout,
+ return dict(symbol=sym,five_min_fetched=bool(m),base_low=floor,base_high=ceiling,width=width,vol=volume,breakout=breakout,
              rs=resistance,turn=turn,seven=pct(close[-1],close[-8]),last=last["close"],
              pull_count=len(rs))
 rows=[analyze(s) for s in symbols if not s.startswith(("BTC","ETH"))]
@@ -81,7 +84,7 @@ lines=[f"# Bit浪浪交易日报｜{(now+dt.timedelta(hours=8)):%Y-%m-%d}", "",
 for r in rows:
  t=tops[r["symbol"]]
  rs_text = ('%+.2fpct' % r['rs']) if r['rs'] is not None else '样本不足'
- lines.append(f"| {r['symbol']} | {gain(t):+.2f}% | {r['seven']:+.2f}% | {r['vol']:.2f}× | {r['base_high']:.8g} | {'是' if r['breakout'] else '否'} | {rs_text} | {'有（待结合买点）' if r['turn'] else '无'} |")
+ lines.append(f"| {r['symbol']} | {gain(t):+.2f}% | {r['seven']:+.2f}% | {r['vol']:.2f}× | {r['base_high']:.8g} | {'是' if r['breakout'] else '否'} | {rs_text} | {'有（待结合买点）' if r['turn'] else ('无' if r['five_min_fetched'] else '未采集（门槛未过）')} |")
 lines+=["", "*回撤相对强度：最近7个BTC回落日，币种当日收益减BTC当日收益的中位数；仅作辅助证据，不等同于原MD的抗跌性确认。14日区间上沿为诊断性代理，不能代替人工确认箱体与上方压力。", "",
  "## 三、原策略逐项证据", "",
  "| 原MD条件 | 本轮自动检查 | 最终判定 |","|---|---|---|",
@@ -91,7 +94,7 @@ lines+=["", "*回撤相对强度：最近7个BTC回落日，币种当日收益�
  "| 买点一：≥3倍放量突破、回踩箱顶≤3% | 已检查最近完整日K对前14日区间上沿的放量突破；尚需事件级回踩证据 | 待确认 |",
  "| 买点二：第一/第二次小背离 | 原MD未给出背离指标、摆动点和时间级别的唯一计算定义 | 待确认 |",
  "| 买点三：二波双失败后回踩 | 需要人工确认关键箱体与两次失败的摆动结构 | 待确认 |",
- "| 5分钟三根不破低、阳线破前高 | 已检查最近5分钟窗口的局部候选，**不能独立构成买点** | 仅辅助 |",
+ "| 5分钟三根不破低、阳线破前高 | 仅对春夏许可与三项日线硬门槛全部通过的山寨采集，未过者**不请求5分钟行情** | 仅辅助 |",
  "| 止损、≤5倍杠杆、平均盈亏比≥3 | 没有合格入场事件及可靠双止盈目标，不虚构报价 | 暂不适用 |",
  "", "## 四、观察重点（非开仓名单）", ""]
 for r in sorted(rows,key=lambda x:(x["breakout"],x["vol"]),reverse=True)[:5]:
@@ -102,7 +105,7 @@ lines+=["","## 五、风控与数据边界","",
  "- 没有全部通过的龙头与买点，不输出入场价、止损价、杠杆、止盈点。不得把候选拐点当成可交易信号。",
  "- 若后续人工确认入场：止损参考拐点低点下方0.5%–1%，山寨杠杆不高于min(10%/止损距离,5×)，两档止盈平均盈亏比至少3:1；首档止盈减半、余仓止损抬至成本；同时只持一笔。",
  "- 本报告使用**现货**K线，不是合约标记价格；不能直接当作合约下单参数。",
- f"- 来源：{data['source']}；原始JSON：evidence.json；每币日K≥90根、5分钟K≥50根；采集时间 {data['collected_utc']}。",
+ f"- 来源：{data['source']}；原始JSON：evidence.json；12币种日K≥90根；5分钟K线仅在存在合格山寨时提取（并非对全部币种采集）；本次5分钟API调用数：{data.get('five_minute_collection',{}).get('five_minute_api_requests',0)}；采集时间 {data['collected_utc']}。",
  "- **验收口径：工程采集与代理形态规则已自动化，但独立历史walk-forward尚缺数据；最终风险决策见第七节。**", ""]
 out=P/"daily_report.md";out.write_text("\n".join(lines),encoding="utf8")
 print("REPORT_GENERATED",out,"coins",len(rows),"diagnostic_breakouts",sum(r["breakout"] for r in rows))
