@@ -1,52 +1,54 @@
-name: Bitlanglang Windows Self-Hosted Network Probe (One Shot, NO TRADES)
+name: Windows Self-Hosted Runner Dependency Diagnostics (NO TRADES)
 on:
   push:
-    paths:
-      - '.github/workflows/bitlanglang-windows-probe-once.yml'
+    branches: [main]
+    paths: ['.github/workflows/bitlanglang-windows-probe-once.yml']
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: windows-runner-one-time-dependency-probe
+  cancel-in-progress: false
 jobs:
   network_probe:
     runs-on: [self-hosted, Windows, X64]
-    timeout-minutes: 9
+    timeout-minutes: 12
     defaults:
       run:
-        shell: 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ". ''{0}''"'
+        shell: cmd
     steps:
-      - name: Probe local Python Git HTTPS and OKX without external actions
+      - name: Verify runner can execute CMD without PowerShell security policy
         run: |
-          $ErrorActionPreference = 'Continue'
-          Write-Host "RUNNER_NAME=$env:RUNNER_NAME OS=$env:RUNNER_OS"
-          Write-Host "WORKSPACE=$env:GITHUB_WORKSPACE"
-          foreach ($cmd in @('python','py','git','curl.exe')) {
-            $found = Get-Command $cmd -ErrorAction SilentlyContinue
-            if ($null -ne $found) {
-              Write-Host "TOOL_OK $cmd at $($found.Source)"
-              & $cmd --version 2>&1 | Select-Object -First 2 | ForEach-Object { Write-Host $_ }
-            } else { Write-Host "TOOL_MISSING $cmd" }
-          }
-          $ErrorActionPreference='Continue'
-          Write-Host 'PROBE_GIT_LSREMOTE_START'
-          git ls-remote https://github.com/chengquansen-comments/Quant.git HEAD 2>&1 | Select-Object -First 5 | ForEach-Object { Write-Host $_ }
-          Write-Host "GIT_LSREMOTE_EXIT=$LASTEXITCODE"
-          $urls = @(
-            'https://api.github.com/rate_limit',
-            'https://codeload.github.com/actions/upload-artifact/zip/ea165f8d65b6e75b540449e92b4886f43607fa02',
-            'https://www.okx.com/api/v5/public/time'
-          )
-          foreach ($url in $urls) {
-            try {
-              $u = [Uri]$url
-              $request = [System.Net.HttpWebRequest]::Create($u)
-              $request.Method = 'HEAD'
-              $request.UserAgent = 'Bitlanglang-Windows-ReadOnly-Probe'
-              $request.Timeout = 12000
-              $response = $request.GetResponse()
-              Write-Host "HTTPS_OK $($u.Host) code=$([int]$response.StatusCode)"
-              $response.Close()
-            } catch {
-              Write-Host "HTTPS_FAIL $(([Uri]$url).Host): $($_.Exception.Message)"
-              if ($_.Exception.InnerException) { Write-Host "HTTPS_INNER $($_.Exception.InnerException.Message)" }
-            }
-          }
-          Write-Host 'NO_MARKET_5M_REQUESTS; NO_ORDERS; PROBE_DONE'
+          echo RUNNER=%RUNNER_NAME% OS=%RUNNER_OS% ARCH=%RUNNER_ARCH%
+          echo WORKSPACE=%GITHUB_WORKSPACE%
+          where.exe python
+          python --version
+          where.exe git
+          git --version
+          echo CMD_SHELL_READY
+      - name: Test process-scoped PowerShell ExecutionPolicy Bypass
+        id: psbypass
+        continue-on-error: true
+        shell: powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Write-Host "POWERSHELL_BYPASS_OK $env:RUNNER_NAME"
+          if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'PYTHON_MISSING' }
+          Write-Host (python --version)
+      - name: Diagnose GitHub action codeload HTTPS and public OKX reachability
+        continue-on-error: true
+        run: |
+          echo CHECK_GITHUB_API
+          curl.exe -I -L --connect-timeout 12 --max-time 30 https://api.github.com/rate_limit
+          echo GITHUB_API_CURL_EXIT=%ERRORLEVEL%
+          echo CHECK_ACTIONS_CODELOAD
+          curl.exe -I -L --connect-timeout 12 --max-time 30 https://codeload.github.com/actions/upload-artifact/zip/ea165f8d65b6e75b540449e92b4886f43607fa02
+          echo CODELOAD_CURL_EXIT=%ERRORLEVEL%
+          echo CHECK_PUBLIC_OKX_NO_ORDER
+          curl.exe -I -L --connect-timeout 12 --max-time 30 https://www.okx.com/api/v5/public/time
+          echo OKX_CURL_EXIT=%ERRORLEVEL%
+      - name: Explain remaining external action dependency and no trades
+        run: |
+          echo PS_BY_PASS_RESULT=${{ steps.psbypass.outcome }}
+          echo No exchange orders or high-frequency market requests are used.
+          echo This one-shot diagnostic needs no checkout, setup-python, or upload-artifact actions.
