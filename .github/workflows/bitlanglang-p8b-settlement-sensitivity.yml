@@ -1,10 +1,5 @@
 name: Bitlanglang P8b Funding Exit-Bar Ordering Sensitivity
 on:
-  push:
-    paths:
-      - 'bitlanglang/p8_funding_integrated_backtest.py'
-      - 'bitlanglang/p8b_exitbar_funding_sensitivity.py'
-      - '.github/workflows/bitlanglang-p8b-settlement-sensitivity.yml'
   workflow_dispatch:
 permissions:
   contents: read

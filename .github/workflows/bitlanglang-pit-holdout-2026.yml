@@ -1,12 +1,5 @@
 name: Bitlanglang PIT Altcoin Historical 2026 Holdout
 on:
-  push:
-    paths:
-      - '.github/workflows/bitlanglang-pit-holdout-2026.yml'
-      - 'bitlanglang/historical_pit_universe_v1.py'
-      - 'bitlanglang/historical_pit_trade_v1.py'
-      - 'bitlanglang/test_historical_pit_universe.py'
-      - 'bitlanglang/test_historical_pit_trade.py'
   workflow_dispatch:
 permissions:
   contents: read

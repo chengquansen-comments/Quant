@@ -1,11 +1,5 @@
 name: Bitlanglang P4b Execute-Only Small-Pullback Lock
 on:
-  push:
-    paths:
-      - 'bitlanglang/historical_pit_silo_v2.py'
-      - 'bitlanglang/p4b_actual_entry_event_backtest.py'
-      - 'bitlanglang/test_p4b_actual_entry_event.py'
-      - '.github/workflows/bitlanglang-p4b-execution-lock.yml'
   workflow_dispatch:
 permissions:
   contents: read

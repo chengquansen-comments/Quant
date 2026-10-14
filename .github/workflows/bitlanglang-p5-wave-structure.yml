@@ -1,12 +1,5 @@
 name: Bitlanglang P5 Stage-Aware Leader Wave Semantics
 on:
-  push:
-    paths:
-      - 'bitlanglang/p5_wave_structure.py'
-      - 'bitlanglang/test_p5_wave_structure.py'
-      - 'bitlanglang/p5_historical_wave_audit.py'
-      - 'bitlanglang/p4b_actual_entry_event_backtest.py'
-      - '.github/workflows/bitlanglang-p5-wave-structure.yml'
   workflow_dispatch:
 permissions:
   contents: read

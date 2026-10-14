@@ -1,10 +1,5 @@
 name: Bitlanglang P7 Objective Funding and Futures-Risk Evidence
 on:
-  push:
-    paths:
-      - 'bitlanglang/p7_funding_contract_audit.py'
-      - 'bitlanglang/test_p7_funding_contract_audit.py'
-      - '.github/workflows/bitlanglang-p7-funding-risk.yml'
   workflow_dispatch:
 permissions:
   contents: read

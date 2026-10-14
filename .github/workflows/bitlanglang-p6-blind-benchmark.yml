@@ -1,12 +1,5 @@
 name: Bitlanglang P6 Blind Historical Pattern Benchmark
 on:
-  push:
-    paths:
-      - 'bitlanglang/p6_blind_annotation.py'
-      - 'bitlanglang/p6_human_label_evaluate.py'
-      - 'bitlanglang/test_p6_blind_annotation.py'
-      - 'bitlanglang/p6_diagnostic_cases.py'
-      - '.github/workflows/bitlanglang-p6-blind-benchmark.yml'
   workflow_dispatch:
 permissions:
   contents: read

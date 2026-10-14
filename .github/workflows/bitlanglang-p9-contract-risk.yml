@@ -1,11 +1,5 @@
 name: Bitlanglang P9 Historical Futures Contract Evidence and Liquidation Stress
 on:
-  push:
-    paths:
-      - 'bitlanglang/historical_pit_silo_v2.py'
-      - 'bitlanglang/p9_contract_liquidation_cost_stress.py'
-      - 'bitlanglang/test_p9_contract_liquidation_cost_stress.py'
-      - '.github/workflows/bitlanglang-p9-contract-risk.yml'
   workflow_dispatch:
 permissions:
   contents: read

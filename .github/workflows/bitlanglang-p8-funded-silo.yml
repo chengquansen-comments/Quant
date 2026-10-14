@@ -1,11 +1,5 @@
 name: Bitlanglang P8 Real Funding Full Silo Backtest
 on:
-  push:
-    paths:
-      - 'bitlanglang/historical_pit_silo_v2.py'
-      - 'bitlanglang/p8_funding_integrated_backtest.py'
-      - 'bitlanglang/test_p8_funding_integrated.py'
-      - '.github/workflows/bitlanglang-p8-funded-silo.yml'
   workflow_dispatch:
 permissions:
   contents: read
