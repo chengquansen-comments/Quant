@@ -1,12 +1,5 @@
 name: Bitlanglang Point-in-Time Altcoin Universe
 on:
-  push:
-    paths:
-      - 'bitlanglang/historical_pit_universe_v1.py'
-      - 'bitlanglang/test_historical_pit_universe.py'
-      - 'bitlanglang/historical_pit_trade_v1.py'
-      - 'bitlanglang/test_historical_pit_trade.py'
-      - '.github/workflows/bitlanglang-pit-universe.yml'
   workflow_dispatch:
 permissions:
   contents: read

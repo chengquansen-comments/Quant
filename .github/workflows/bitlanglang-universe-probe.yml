@@ -1,9 +1,5 @@
 name: Altcoin Historical Universe Probe
 on:
-  push:
-    paths:
-      - bitlanglang/historical_universe_probe.py
-      - .github/workflows/bitlanglang-universe-probe.yml
   workflow_dispatch:
 permissions:
   contents: read
