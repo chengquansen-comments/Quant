@@ -1,10 +1,10 @@
-## GitHub额度保护：仅保留每日山寨日线筛选（2026-10-14）
+## GitHub Actions 清理与运行策略（2026-10-14）
 
-- **唯一自动化 Bit浪浪 工作流：** `.github/workflows/bitlanglang-okx-shadow.yml`，每天 **UTC 00:13／北京时间08:13** 尝试运行一次。仅使用OKX原生已收盘现货日线做市场季节、原始涨幅前十、观察池、三项硬门槛及三买点研究状态，**NO TRADE**。
-- **完全取消自动5分钟轮询：** `bitlanglang-okx-5m.yml` 和 `bitlanglang-paper-live.yml` 的 `cron` 已删除；P4 运行质量审计的自动cron也已停用。OKX日线脚本本身不会请求5分钟成交K线或Mark K线。
-- **节省GitHub Actions额度：** 旧版 `bitlanglang-market.yml`、Alpaca备份、历史归档、回测和Bit浪浪相关研究CI的`schedule`/`push`自动触发均暂停。保留`workflow_dispatch`手动入口，代码和历史审计数据不删除。
-- **每日运行不等于保证执行：** GitHub Actions cron为尽力调度；若账户分钟数已经用尽或runner失败，需修复配额/runner或等待重置后才有实际新数据。没有新的完整UTC日线时，所有交易信号继续NO TRADE。
-- **恢复规则：** 未经明确批准，不恢复5分钟高频自动轮询，也不把过去过期K线回填为实时交易机会。若未来要恢复，必须重新审查成本与运行可靠性。
+- **仓库内唯一保留的 Bit浪浪工作流：** `.github/workflows/bitlanglang-okx-shadow.yml`，仅北京时间 **08:13**（UTC 00:13）每日自动采集一次 OKX 完整 UTC 日线、原榜前十、观察池、季节与三项硬门槛、买点研究状态。使用 `[self-hosted, Windows, X64]`；**NO TRADE**。
+- **已从 `.github/workflows/` 删除其余31个 Bit浪浪历史工作流 YAML**，包括旧版市场扫描、5分钟轮询、模拟盘、备用数据、研究回测与旧CI。其策略代码、历史数据和 Git 提交历史保留，不再显示为可手动触发的独立工作流。
+- **零5分钟数据：** 唯一保留的每日工作流不读取任何5分钟成交/Mark K线；禁止恢复自动5分钟轮询或自动下单。过去失败/已排队的 Actions 运行记录不因 YAML 删除而被撤销或退款。
+- **采集成功仍待验收：** Windows 自托管 Runner 之前出现 codeload SSL 及 PowerShell 执行策略故障。现工作流使用本地 Git/Python 与进程级 PowerShell 参数，只有通过测试、完整日线和0次5分钟请求检查才写入隔离观察分支；未验证新日报之前不能视为数据源已恢复。
+- **保留其他项目：** SOXS、美股相关 workflows 完全不变，若共享同一自托管 Runner，其作业可能影响 Bit浪浪的排队时间。旧工作流恢复方式详见 `bitlanglang/WORKFLOW_CLEANUP_2026_10_14.md`。
 
 # Bit浪浪策略｜真实行情与只读交易信号研究 v3.1
 
@@ -12,7 +12,7 @@
 
 ## 数据与执行
 
-- GitHub Actions：北京时间每日 08:00；也支持 workflow_dispatch、代码推送回归。
+- 当前 GitHub Actions：仅 Windows 自托管 OKX 每日 08:13 筛选；可手动触发同一日报；旧版 Binance/OKX 流水线作为历史代码保留，已不再定时或推送自动运行。
 - Binance Spot USDT 24小时滚动涨幅前十（除 BTC/ETH）；逐一检查至少90根已收盘日K，不足则向后递补，**同时完整保留原始涨幅前十与排除名单**。行情源异常时尝试 OKX；不同来源的合约mark不混用。
 - BTC/ETH与10个可研究候选：日线先行，每币至少90根完整已收盘UTC日K；**只有市场春夏许可通过，且至少一只原榜山寨币最新完整日线三项硬指标全部通过，才启动5分钟行情请求**。未达标时BTC、ETH及所有山寨币的5分钟K线请求数均为0；达标后只获取合格山寨币的5分钟K线，币安每币至多请求500根（OKX每币至多100根）。绝不造K线，任何缺数据均拒绝交易。
 - 尝试读取 Binance 公共USDT永续合约交易状态和实时标记价；API受限或标记价超时则拒绝交易，不阻断观察日报。
@@ -31,11 +31,11 @@
 
 任何重要证据缺失就输出 NO_TRADE、逐币拒绝原因。即使全部研究门槛通过，输出也只是 CONDITIONAL_SIGNALS，不会直接执行。
 
-**2026-10-14 采集门控修复：** 旧版`scan.py`此前在日线判断之前，无条件请求BTC、ETH及前十山寨的5分钟现货K线；`okx_shadow_v1.snapshot()`也会在没有合格山寨时无条件请求BTC合约5分钟Trade/Mark。两处已修复：旧日线行情工作流先计算**春夏许可 AND 最新三项硬指标**，仅对合格山寨币提取5分钟K线；OKX影子日线任务则**彻底取消所有5分钟请求**，仅将合格名单交给`bitlanglang-okx-5m.yml`独立工作流按门槛读取。日线与Funding不因5分钟跳过而取消。每次采集记录`five_minute_preconditions`、`five_minute_collection.five_minute_api_requests`（旧市场流水线）或`daily_snapshot_5m_market_api_requests`（OKX影子日报）。离线回归为`test_scan_5m_gate.py`和`test_okx_shadow_v1.py`；所有研究信号仍为NO TRADE。
+**2026-10-14 采集门控修复：** 旧版`scan.py`此前在日线判断之前，无条件请求BTC、ETH及前十山寨的5分钟现货K线；`okx_shadow_v1.snapshot()`也会在没有合格山寨时无条件请求BTC合约5分钟Trade/Mark。两处已修复：旧日线行情工作流先计算**春夏许可 AND 最新三项硬指标**，仅对合格山寨币提取5分钟K线；OKX影子日线任务则**彻底取消所有5分钟请求**，五分钟独立工作流已从 Actions 清理，不再进行五分钟自动监控。日线与Funding不因5分钟跳过而取消。每次采集记录`five_minute_preconditions`、`five_minute_collection.five_minute_api_requests`（旧市场流水线）或`daily_snapshot_5m_market_api_requests`（OKX影子日报）。离线回归为`test_scan_5m_gate.py`和`test_okx_shadow_v1.py`；所有研究信号仍为NO TRADE。
 
 ## 输出与验收
 
-Actions附件 `bitlanglang-market-evidence` 内：
+旧版 Actions 附件 `bitlanglang-market-evidence`（仅历史运行可查，新版不再生产）：
 - `evidence.json`：不可伪造的原始K线、原始榜单/递补榜单和可选的公开标记价；
 - `daily_report.md`：BTC温度、前十筛选、买点、风险门控和拒绝原因；
 - `signals.json`：各项规则的机器可读状态及条件交易计划；
