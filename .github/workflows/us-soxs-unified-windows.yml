@@ -1,0 +1,116 @@
+name: US + SOXS Unified Windows SIP Collection (NO ORDERS)
+on:
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: 'shared_only checks 4-symbol common source; full checks all 64 US shards'
+        required: true
+        type: choice
+        options: [shared_only, full]
+        default: shared_only
+  schedule:
+    # NY market close precedes 03:00 UTC (22:00/23:00 ET).
+    - cron: '0 3 * * 2-6'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: unified-us-soxs-windows-daily
+  cancel-in-progress: false
+jobs:
+  unified_windows:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}"'
+    env:
+      APCA_API_KEY_ID: \${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: \${{ secrets.APCA_API_SECRET_KEY }}
+      GITHUB_TOKEN: \${{ github.token }}
+      REQUESTED_MODE: \${{ inputs.run_mode }}
+      US_INCREMENTAL_LOOKBACK_DAYS: '65'
+      US_INCREMENTAL_MAX_API_CALLS: '1100'
+      US_INCREMENTAL_MAX_FULL_REBASES: '25'
+      US_HISTORY_COHORT_MODE: 'frozen_2026_10_12'
+    steps:
+      - name: Native pinned git checkout (no GitHub-hosted Actions or codeload)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_OS -ne 'Windows') { throw 'WINDOWS_SELF_HOSTED_REQUIRED' }
+          if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'GIT_MISSING' }
+          $src = Join-Path $env:RUNNER_TEMP ('us-soxs-joint-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          New-Item -ItemType Directory -Force -Path $src | Out-Null
+          Set-Location $src
+          git init -q
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_INIT_FAILED' }
+          git remote add origin 'https://github.com/chengquansen-comments/Quant.git'
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_REMOTE_FAILED' }
+          $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes('x-access-token:' + $env:GITHUB_TOKEN))
+          $env:GIT_CONFIG_COUNT = '1'
+          $env:GIT_CONFIG_KEY_0 = 'http.https://github.com/.extraheader'
+          $env:GIT_CONFIG_VALUE_0 = 'AUTHORIZATION: basic ' + $basic
+          git fetch --no-tags --depth 1 origin $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_FETCH_FAILED' }
+          git checkout -q --force --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_CHECKOUT_FAILED' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'GITHUB_SHA_MISMATCH' }
+          "US_JOINT_SRC=$src" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "UNIFIED_WINDOWS_CHECKOUT_PASS $env:GITHUB_SHA"
+      - name: Prepare shared isolated SOXS and US Windows Python environment
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $venv=Join-Path $env:US_JOINT_SRC '.venv-us-soxs'
+          & python -m venv --clear $venv
+          if ($LASTEXITCODE -ne 0) { throw 'VENV_CREATE_FAILED' }
+          $py=Join-Path $venv 'Scripts\python.exe'
+          if (-not (Test-Path $py)) { throw 'VENV_PYTHON_MISSING' }
+          & $py -m pip install --disable-pip-version-check 'numpy==1.26.4' 'pandas==2.2.3' 'exchange_calendars>=4,<5' 'tzdata'
+          if ($LASTEXITCODE -ne 0) { throw 'UNIFIED_PIP_FAILED' }
+          & $py -c "import numpy,pandas,exchange_calendars;print('UNIFIED_IMPORT_PASS')"
+          if ($LASTEXITCODE -ne 0) { throw 'UNIFIED_IMPORT_FAILED' }
+          "US_JOINT_PY=$py" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run original research and common-source regression tests
+        run: |
+          Set-Location $env:US_JOINT_SRC
+          & $env:US_JOINT_PY -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'US_SOXS_JOINT_REGRESSION_FAILED' }
+      - name: ONE Alpaca SIP split-adjusted SOXS SOXX QQQ SPY daily source
+        env:
+          US_SYMBOLS: SOXS,SOXX,QQQ,SPY
+          US_OUTPUT_DIR: output/shared_sip
+          US_START_DATE: '2025-01-02'
+          US_MIN_BARS: '350'
+        run: |
+          Set-Location $env:US_JOINT_SRC
+          & $env:US_JOINT_PY -u us_daily_pipeline/alpaca_collect.py
+          if ($LASTEXITCODE -ne 0) { throw 'UNIFIED_ALPACA_SIP_COLLECTION_FAILED' }
+      - name: Verify and route identical QQQ for SOXS and US market benchmark
+        run: |
+          Set-Location $env:US_JOINT_SRC
+          & $env:US_JOINT_PY -u us_daily_pipeline/market_shared_sip_routes.py
+          if ($LASTEXITCODE -ne 0) { throw 'SHARED_SIP_ROUTE_FAILED' }
+      - name: Preserve verified SOXS frozen bridge and monitoring
+        run: |
+          Set-Location $env:US_JOINT_SRC
+          & $env:US_JOINT_PY -u us_daily_pipeline/soxs_forward_bridge.py
+          if ($LASTEXITCODE -ne 0) { throw 'SOXS_BRIDGE_FAILED' }
+          & $env:US_JOINT_PY -u us_daily_pipeline/soxs_monitor_indicators.py
+          if ($LASTEXITCODE -ne 0) { throw 'SOXS_INDICATORS_FAILED' }
+      - name: Complete 64-shard US research when full mode is requested
+        run: |
+          Set-Location $env:US_JOINT_SRC
+          $mode = if ($env:GITHUB_EVENT_NAME -eq 'schedule') { 'full' } else { $env:REQUESTED_MODE }
+          if ($mode -ne 'shared_only' -and $mode -ne 'full') { throw 'UNEXPECTED_RUN_MODE' }
+          & $env:US_JOINT_PY -u us_daily_pipeline/us_windows_joint_daily.py $mode
+          if ($LASTEXITCODE -ne 0) { throw 'US_FULL_OR_SHARED_VERIFICATION_FAILED' }
+      - name: Surface local source and filtered evidence without codeload Actions
+        if: always()
+        run: |
+          if (-not $env:US_JOINT_SRC) { Write-Host 'No checkout, no evidence'; exit 0 }
+          $base=Join-Path $env:US_JOINT_SRC 'us_daily_pipeline\output'
+          if (Test-Path $base) {
+            Get-ChildItem -Path $base -Recurse -File -Filter '*audit.json' |
+              Select-Object -First 30 FullName,Length,LastWriteTime
+          }
+          Write-Host 'UNIFIED_COLLECTION_NO_ORDERS; historical market-cap PIT remains blocked'
