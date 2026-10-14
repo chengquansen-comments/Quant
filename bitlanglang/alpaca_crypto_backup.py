@@ -33,7 +33,11 @@ def closed_utc_bars(rows,now_ms,interval_ms):
     out={}
     for x in rows:
         ts=utc_ms(x["t"])
-        if ts%interval_ms or ts>=cutoff:continue
+        # Alpaca 1Day bars must begin 00:00 UTC (5Min at five-minute
+        # boundaries). Never silently discard malformed completed bars:
+        # doing so would turn duplicate/corrupt data into false completeness.
+        if ts%interval_ms:raise RuntimeError("ALPACA_UNALIGNED_BAR")
+        if ts>=cutoff:continue
         o,h,l,c,v=(float(x[k]) for k in ("o","h","l","c","v"))
         if not (all(math.isfinite(y) for y in (o,h,l,c,v))
                 and 0<l<=min(o,c)<=max(o,c)<=h and v>=0):
