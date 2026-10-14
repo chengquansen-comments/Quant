@@ -20,10 +20,10 @@ jobs:
           python-version: '3.11'
       - name: Compile and unit-test risk gate
         run: |
-          python -m py_compile bitlanglang/scan.py bitlanglang/report.py bitlanglang/structural_rules.py bitlanglang/trade_gate.py bitlanglang/backtest_audit.py
+          python -m py_compile bitlanglang/scan.py bitlanglang/report.py bitlanglang/structural_rules.py bitlanglang/trade_gate.py bitlanglang/backtest_audit.py bitlanglang/test_scan_5m_gate.py
           cd bitlanglang
-          python -m unittest -v test_trade_gate test_original_md_report
-      - name: Collect verified exchange OHLCV
+          python -m unittest -v test_scan_5m_gate test_trade_gate test_original_md_report
+      - name: Collect daily OHLCV first, fetch 5m only for season + triple-hard-gate qualified alts
         run: python bitlanglang/scan.py
       - name: Test structural rules
         run: cd bitlanglang && python -m unittest -v test_structural
