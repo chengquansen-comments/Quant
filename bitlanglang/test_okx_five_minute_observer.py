@@ -164,6 +164,25 @@ class FiveMinuteObserverTests(unittest.TestCase):
             self.assertEqual(gate["eligible_symbols"], ["ALPHAUSDT"])
             self.assertFalse((root/"reports"/"five_minute.json").exists())
 
+    def test_midnight_new_daily_not_ready_skips_not_old_day_scan(self):
+        day_rollover=int(dt.datetime(2026,10,14,0,6,tzinfo=UTC).timestamp()*1000)
+        snap=snapshot(now=day_rollover)
+        with tempfile.TemporaryDirectory() as directory:
+            root=pathlib.Path(directory)
+            (root/"daily.json").write_text(json.dumps(snap),encoding="utf8")
+            argv=["okx_five_minute_observer.py","--gate-only",
+                  "--snapshot",str(root/"daily.json"),"--out-dir",str(root/"out")]
+            with mock.patch.object(sys,"argv",argv), mock.patch.object(
+                    five.time,"time",return_value=day_rollover/1000):
+                with self.assertRaises(SystemExit) as exit_:
+                    five.main()
+            self.assertEqual(exit_.exception.code,0)
+            result=json.loads((root/"out"/"five_minute.json").read_text(encoding="utf8"))
+            self.assertEqual(result["status"],"SKIPPED_DATA_NOT_READY")
+            self.assertEqual(result["skip_reason"],"DAILY_SNAPSHOT_NOT_LATEST_CLOSED_UTC_DAY")
+            self.assertEqual(result["exchange_api_requests_during_5m_scan"],0)
+            self.assertFalse((root/"out"/"gate.json").exists())
+
     def test_gate_only_blocked_writes_explicit_skip_not_scan(self):
         snap = snapshot()
         snap["native_data"]["market_season_original_md"]["new_long_permission"] = False
