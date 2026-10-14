@@ -67,11 +67,11 @@ jobs:
           print("ORDERS_DISABLED; FROZEN_V19_SIGNAL_NOT_COMPUTED")
           '@ | python -
 
-      - name: Upload evidence including failure diagnostics
+      - name: Show local audit output directory
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: soxs-windows-market-evidence
-          path: us_daily_pipeline/output/soxs/
-          if-no-files-found: warn
-          retention-days: 7
+        run: |
+          if (Test-Path "us_daily_pipeline/output/soxs") {
+            Get-ChildItem "us_daily_pipeline/output/soxs" | Select-Object Name, Length, LastWriteTime
+          } else {
+            Write-Host "No local evidence generated; preceding steps did not complete"
+          }
