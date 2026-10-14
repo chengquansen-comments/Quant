@@ -282,6 +282,12 @@ def main():
         out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
         print(json.dumps({"status":result["status"],"orders":False,
                           "champion":False},ensure_ascii=False),flush=True)
+        # A BLOCKED macro history must FAIL the workflow: artifact is evidence,
+        # not a false-green CI job claiming an ALFRED backtest was completed.
+        if result["status"]!="PASS_EXPLORATORY_PIT_HISTORY_NOT_BLIND":
+            raise SystemExit(3)
+    except SystemExit:
+        raise
     except Exception as exc:
         # NEVER stringify exceptions with signed request URLs / FRED API keys.
         audit={"schema":VERSION,"status":"BLOCKED_MACRO_SOURCE_ERROR",
