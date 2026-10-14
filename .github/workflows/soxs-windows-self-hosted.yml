@@ -63,7 +63,7 @@ jobs:
           $venv = Join-Path $env:GITHUB_WORKSPACE '.venv-soxs'
           & python -m venv --clear $venv
           if ($LASTEXITCODE -ne 0) { throw "SOXS_VENV_CREATION_FAILED" }
-          $py = Join-Path $venv 'Scripts\\python.exe'
+          $py = Join-Path $venv 'Scripts\python.exe'
           if (-not (Test-Path $py)) { throw "SOXS_VENV_PYTHON_MISSING" }
           & $py -m pip install --disable-pip-version-check "numpy==1.26.4" "pandas==2.2.3" "exchange_calendars>=4,<5" "tzdata"
           if ($LASTEXITCODE -ne 0) { throw "SOXS_VENV_DEPENDENCY_INSTALL_FAILED" }
