@@ -45,7 +45,9 @@ jobs:
             'test_soxs_forward_bridge.py',
             'test_soxs_monitor_indicators.py',
             'test_soxs_incremental.py',
-            'test_soxs_chatgpt_export.py'
+            'test_soxs_chatgpt_export.py',
+            'run_soxs_local.ps1',
+            'install_soxs_local_task.ps1'
           )
           $dest = Join-Path $repo 'us_daily_pipeline'
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
