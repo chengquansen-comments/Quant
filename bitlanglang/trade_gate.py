@@ -67,10 +67,14 @@ def run():
     out["market_temperature_pass"]=market
     out["status"]="NO_TRADE";out["signals"]=[]
     raw_top=set(evidence.get("selection",{}).get("original_top10",[]) or [x.get("symbol",x.get("instId")) for x in evidence.get("top10",[])])
+    # An actual 5m record is admissible only if its symbol passed the upstream
+    # CLOSED daily season plus all three hard-gate precondition checks.
+    admitted_5m=set(evidence.get("five_minute_preconditions",{}).get("qualified_symbols",[]))
     for rec in out.get("checks",[]):
         s=rec["symbol"];conditions=rec
         failures=[]
         if s not in raw_top:failures.append("不属于原始涨幅榜前十")
+        if s not in admitted_5m:failures.append("未通过春夏及三项独立日线门槛，5分钟采集已跳过")
         if not market:failures.append("BTC未确认春夏趋势")
         if not (conditions.get("box") or {}).get("consolidated"):failures.append("日线14日盘整不成立")
         if not conditions.get("btc_first_wave"):failures.append("BTC首波同步不成立")
