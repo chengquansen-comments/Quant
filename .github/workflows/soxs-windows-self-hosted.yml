@@ -57,21 +57,30 @@ jobs:
           "SOXS_REPO=$repo" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           Write-Host "PINNED_SOURCE_READY $env:GITHUB_SHA"
 
-      - name: Install calendar and Windows timezone dependencies
+      - name: Create isolated SOXS Python environment and install compatible dependencies
         run: |
-          & python -m pip install "exchange_calendars>=4,<5" tzdata
-          if ($LASTEXITCODE -ne 0) { throw "DEPENDENCY_INSTALL_FAILED" }
+          $ErrorActionPreference = 'Stop'
+          $venv = Join-Path $env:GITHUB_WORKSPACE '.venv-soxs'
+          & python -m venv --clear $venv
+          if ($LASTEXITCODE -ne 0) { throw "SOXS_VENV_CREATION_FAILED" }
+          $py = Join-Path $venv 'Scripts\\python.exe'
+          if (-not (Test-Path $py)) { throw "SOXS_VENV_PYTHON_MISSING" }
+          & $py -m pip install --disable-pip-version-check "numpy==1.26.4" "pandas==2.2.3" "exchange_calendars>=4,<5" "tzdata"
+          if ($LASTEXITCODE -ne 0) { throw "SOXS_VENV_DEPENDENCY_INSTALL_FAILED" }
+          & $py -c "import numpy,pandas,exchange_calendars; print('SOXS_VENV_OK numpy='+numpy.__version__+' pandas='+pandas.__version__+' calendar='+exchange_calendars.__version__)"
+          if ($LASTEXITCODE -ne 0) { throw "SOXS_VENV_IMPORT_FAILED" }
+          "SOXS_PYTHON=$py" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Validate SOXS source bridge
         run: |
           Set-Location $env:SOXS_REPO
-          & python -m unittest discover -s us_daily_pipeline -p "test_soxs_forward_bridge.py" -v
+          & $env:SOXS_PYTHON -m unittest discover -s us_daily_pipeline -p "test_soxs_forward_bridge.py" -v
           if ($LASTEXITCODE -ne 0) { throw "BRIDGE_TEST_FAILED" }
 
       - name: Validate SOXS monitoring indicators
         run: |
           Set-Location $env:SOXS_REPO
-          & python -m unittest discover -s us_daily_pipeline -p "test_soxs_monitor_indicators.py" -v
+          & $env:SOXS_PYTHON -m unittest discover -s us_daily_pipeline -p "test_soxs_monitor_indicators.py" -v
           if ($LASTEXITCODE -ne 0) { throw "INDICATOR_TEST_FAILED" }
 
       - name: Collect verified Alpaca SIP SOXS SOXX QQQ daily bars
@@ -84,19 +93,19 @@ jobs:
           US_MIN_BARS: '350'
         run: |
           Set-Location $env:SOXS_REPO
-          & python -u us_daily_pipeline/alpaca_collect.py
+          & $env:SOXS_PYTHON -u us_daily_pipeline/alpaca_collect.py
           if ($LASTEXITCODE -ne 0) { throw "ALPACA_COLLECT_FAILED" }
 
       - name: Verify frozen replay source anchors and trading sessions
         run: |
           Set-Location $env:SOXS_REPO
-          & python -u us_daily_pipeline/soxs_forward_bridge.py
+          & $env:SOXS_PYTHON -u us_daily_pipeline/soxs_forward_bridge.py
           if ($LASTEXITCODE -ne 0) { throw "FORWARD_BRIDGE_FAILED" }
 
       - name: Generate observational SOXS monitoring indicators
         run: |
           Set-Location $env:SOXS_REPO
-          & python -u us_daily_pipeline/soxs_monitor_indicators.py
+          & $env:SOXS_PYTHON -u us_daily_pipeline/soxs_monitor_indicators.py
           if ($LASTEXITCODE -ne 0) { throw "MONITOR_INDICATORS_FAILED" }
 
       - name: Summarize verified evidence
@@ -115,7 +124,7 @@ jobs:
                   raise SystemExit("EVIDENCE_NOT_PASS:" + name)
               print(name, "PASS", data.get("latest_daily_session", data.get("last", data.get("latest_complete_ny"))))
           print("ORDERS_DISABLED; FROZEN_V19_SIGNAL_NOT_COMPUTED")
-          '@ | python -
+          '@ | & $env:SOXS_PYTHON -
           if ($LASTEXITCODE -ne 0) { throw "EVIDENCE_SUMMARY_FAILED" }
 
       - name: Show local audit output directory
