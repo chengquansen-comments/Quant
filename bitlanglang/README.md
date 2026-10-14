@@ -1,3 +1,11 @@
+## GitHub额度保护：仅保留每日山寨日线筛选（2026-10-14）
+
+- **唯一自动化 Bit浪浪 工作流：** `.github/workflows/bitlanglang-okx-shadow.yml`，每天 **UTC 00:13／北京时间08:13** 尝试运行一次。仅使用OKX原生已收盘现货日线做市场季节、原始涨幅前十、观察池、三项硬门槛及三买点研究状态，**NO TRADE**。
+- **完全取消自动5分钟轮询：** `bitlanglang-okx-5m.yml` 和 `bitlanglang-paper-live.yml` 的 `cron` 已删除；P4 运行质量审计的自动cron也已停用。OKX日线脚本本身不会请求5分钟成交K线或Mark K线。
+- **节省GitHub Actions额度：** 旧版 `bitlanglang-market.yml`、Alpaca备份、历史归档、回测和Bit浪浪相关研究CI的`schedule`/`push`自动触发均暂停。保留`workflow_dispatch`手动入口，代码和历史审计数据不删除。
+- **每日运行不等于保证执行：** GitHub Actions cron为尽力调度；若账户分钟数已经用尽或runner失败，需修复配额/runner或等待重置后才有实际新数据。没有新的完整UTC日线时，所有交易信号继续NO TRADE。
+- **恢复规则：** 未经明确批准，不恢复5分钟高频自动轮询，也不把过去过期K线回填为实时交易机会。若未来要恢复，必须重新审查成本与运行可靠性。
+
 # Bit浪浪策略｜真实行情与只读交易信号研究 v3.1
 
 基于用户提供的《Bit浪浪4000万交易系统核心逻辑拆解》。目标：自动生成有据可查的**每日观察日报和条件交易计划**，绝不自动下单，不编造收益或信号。
