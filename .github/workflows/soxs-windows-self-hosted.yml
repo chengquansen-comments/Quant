@@ -38,6 +38,7 @@ jobs:
           $files = @(
             'alpaca_collect.py',
             'soxs_forward_bridge.py',
+            'soxs_v112_direct_runner.py',
             'soxs_monitor_indicators.py',
             'test_soxs_forward_bridge.py',
             'test_soxs_monitor_indicators.py'
