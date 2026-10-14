@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 40
     defaults:
       run:
-        shell: powershell
+        shell: 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}"'
     steps:
       - name: Fetch pinned source files through GitHub API (no git or codeload)
         env:
