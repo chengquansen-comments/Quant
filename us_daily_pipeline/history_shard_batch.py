@@ -64,10 +64,26 @@ def historical_group(symbols,key,secret,start,end_utc,completed,fetcher=universe
     if any(not universe.SYMBOL_REGEX.fullmatch(s) for s in symbols):
         raise ValueError("HISTORY_GATE: invalid symbol")
     rows={s:{} for s in symbols}
+    # Reuse SAME-run SOXS Windows collector SPY/QQQ bytes only when this
+    # research shard requests a fully covered exact NYSE date range.
+    # No cache/missing coverage => fetch Alpaca SIP normally.
+    cache_dir=os.getenv("US_SHARED_SIP_DIR","")
+    cached={}
+    if cache_dir:
+        from market_shared_sip_cache import audited_cache
+        cached=audited_cache(cache_dir,start,end_utc,completed,symbols)
+        for symbol,history_rows in cached.items():
+            rows[symbol].update(history_rows)
+    remaining=[symbol for symbol in symbols if symbol not in cached]
+    if not remaining:
+        print("US_SHARED_SIP_CACHE_REUSED_ALL "+",".join(sorted(cached)),flush=True)
+        return rows,0
+    if cached:
+        print("US_SHARED_SIP_CACHE_REUSED "+",".join(sorted(cached)),flush=True)
     page_token=None
     requests=0
     while True:
-        query={"symbols":",".join(symbols),"timeframe":"1Day",
+        query={"symbols":",".join(remaining),"timeframe":"1Day",
                "start":start.isoformat().replace("+00:00","Z"),
                "end":end_utc.isoformat().replace("+00:00","Z"),
                "feed":"sip","adjustment":"split","limit":"10000"}
