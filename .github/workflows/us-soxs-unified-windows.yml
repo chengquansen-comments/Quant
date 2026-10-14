@@ -28,10 +28,10 @@ jobs:
       run:
         shell: 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}"'
     env:
-      APCA_API_KEY_ID: \${{ secrets.APCA_API_KEY_ID }}
-      APCA_API_SECRET_KEY: \${{ secrets.APCA_API_SECRET_KEY }}
-      GITHUB_TOKEN: \${{ github.token }}
-      REQUESTED_MODE: \${{ inputs.run_mode }}
+      APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+      REQUESTED_MODE: ${{ inputs.run_mode }}
       US_INCREMENTAL_LOOKBACK_DAYS: '65'
       US_INCREMENTAL_MAX_API_CALLS: '1100'
       US_INCREMENTAL_MAX_FULL_REBASES: '25'
