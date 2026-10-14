@@ -464,23 +464,21 @@ def snapshot(client=None):
     if (dt.datetime.fromtimestamp(daily_anchor/1000,UTC).date()
         !=dt.datetime.fromtimestamp(realtime_anchor/1000,UTC).date()):
         raise OKXSourceError("OKX_UTC_DAY_ROLLOVER_DURING_SNAPSHOT_RETRY")
-    # This DAILY observer must never bypass the independent 5m gate.
-    # Historical bug: it unconditionally fetched BTC swap 5m Trade + Mark
-    # even when no altcoin passed season AND all three latest daily gates.
-    # Keep funding (a separate, non-5m data source) independently available.
+    # DAILY never fetches five-minute Trade or Mark candles. Historically
+    # this unconditionally read BTC 5m even with zero eligible altcoins.
+    # Only the separate 5m observer may access 5m market APIs, after checking
+    # season AND all three latest closed-day gates for each eligible altcoin.
     eligible=report["five_minute_preconditions"]["eligible_symbols"]
     _,_,swap=client.instruments()
-    if eligible:
-        five=client.futures_five(swap["BTCUSDT"],realtime_anchor)
-        five["status"]="BTC_REFERENCE_ONLY_WHEN_ALT_5M_GATE_READY"
-        five_minute_api_requests=2
-    else:
-        five={"status":"SKIPPED_NO_ELIGIBLE_ALT",
-              "aligned_bars":0,
-              "skip_reason":"MARKET_SEASON_OR_THREE_HARD_GATES_NOT_PASSED",
-              "five_minute_data_fetch_started":False,
-              "exchange_api_requests_during_5m_fetch":0}
-        five_minute_api_requests=0
+    five={"status":("DELEGATED_TO_QUALIFIED_ALT_5M_OBSERVER" if eligible
+                     else "SKIPPED_NO_ELIGIBLE_ALT"),
+          "aligned_bars":0,
+          "eligible_symbols":eligible,
+          "skip_reason":(None if eligible else
+                         "MARKET_SEASON_OR_THREE_HARD_GATES_NOT_PASSED"),
+          "five_minute_data_fetch_started":False,
+          "exchange_api_requests_during_5m_fetch":0}
+    five_minute_api_requests=0
     funding=client.funding(swap["BTCUSDT"],realtime_anchor)
     return {"version":VERSION,"status":"OKX_SHADOW_RESEARCH_ONLY",
             "source":"OKX_SPOT_AND_USDT_SWAP_PUBLIC_API_ONLY",
@@ -489,7 +487,7 @@ def snapshot(client=None):
             "observed_at_utc":dt.datetime.fromtimestamp(realtime_anchor/1000,UTC).isoformat(),
             "native_data":report,
             "btc_swap_5m_and_mark":five,
-            "five_minute_fetch_started":bool(eligible),
+            "five_minute_fetch_started":False,
             "daily_snapshot_5m_market_api_requests":five_minute_api_requests,
             "five_minute_fetch_gate":"SEASON_AND_ALL_THREE_LATEST_CLOSED_DAILY_GATES",
             "btc_swap_realized_funding":funding,
