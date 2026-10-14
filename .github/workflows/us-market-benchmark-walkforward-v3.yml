@@ -1,0 +1,114 @@
+name: US 10 Strategy SPY QQQ Relative Benchmark Research
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-market-benchmark-walkforward-v3.yml']
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: us-spy-qqq-relative-excess-backtest
+  cancel-in-progress: false
+jobs:
+  relative_index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exchange calendar for completed NYSE events
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Test matched market-index comparison and research guards
+        run: |
+          python -m unittest discover -s us_daily_pipeline -p 'test_market_benchmark_walkforward_v3.py' -v
+          python -m unittest discover -s us_daily_pipeline -p 'test_threshold_walkforward_v1.py' -v
+          python -m unittest discover -s us_daily_pipeline -p 'test_threshold_stability_governor_v2.py' -v
+      - name: Recover independently audited 12-week historical research source and 16 event partitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p us_daily_pipeline/output/threshold_study
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/38410022442" --jq '.conclusion' | grep -qx success
+          gh run download 38410022442 --repo "$GITHUB_REPOSITORY" --name us-ten-threshold-purged-walkforward-v1 --dir us_daily_pipeline/output/threshold_study
+          gh run download 38410022442 --repo "$GITHUB_REPOSITORY" --pattern 'us-threshold-events-part-*' --dir /tmp/market_benchmark_source_events
+          find /tmp/market_benchmark_source_events -type f -name 'events_*.json.gz' -exec cp -t us_daily_pipeline/output/threshold_study/ {} +
+          test "$(find us_daily_pipeline/output/threshold_study -maxdepth 1 -name 'events_*.json.gz' | wc -l)" -eq 16
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'us_daily_pipeline')
+          import market_benchmark_walkforward_v3 as m
+          from pathlib import Path
+          folder=Path('us_daily_pipeline/output/threshold_study')
+          study=json.loads((folder/'threshold_walkforward.json').read_text())
+          events=m.read_events(folder,study)
+          assert study['raw_events']==len(events)==39611
+          print('BENCH_SOURCE_16_SHARDS_PASS',len(events),study['market_session'])
+          PY
+      - name: Collect authentic SPY and QQQ Alpaca SIP 1Day split-adjusted EOD benchmark
+        run: python us_daily_pipeline/collect_market_benchmark_sip_v1.py
+      - name: Research strategy excess return relative to both matching market benchmarks
+        run: python us_daily_pipeline/market_benchmark_walkforward_v3.py
+      - name: Strictly gate benchmark performance, initial dates and no live parameter changes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          z=Path('us_daily_pipeline/output/threshold_study')
+          a=json.loads((z/'market_benchmark_walkforward_v3.json').read_text())
+          b=json.loads((z/'sp500_nasdaq100_sip_benchmarks.json').read_text())
+          assert a['status']=='PASS_SPY_QQQ_SAME_WINDOW_MARKET_BENCHMARK_STUDY'
+          assert a['market_session']==b['market_session']=='2026-10-12'
+          assert a['sample_events']==39611
+          assert a['primary_market_baseline']=='SPY' and a['robustness_market_baseline']=='QQQ'
+          assert a['param_comparison_is_distinct_from_market_baseline'] is True
+          assert a['benchmark_direction_matched_net_vs_stock_net'] is True
+          assert a['benchmark_cost_basis_bps_each_side']==15
+          assert a['historical_cap_pit_available'] is False
+          assert a['cap_threshold_backtest'] is False
+          assert a['promoted_to_daily_filter']==0
+          assert a['orders_enabled'] is False and a['alpha_verified'] is False
+          assert len(a['strategies'])==10
+          assert all(s['grid_tested']==9 for s in a['strategies'].values())
+          assert all(s['selected_observation_threshold']['id']=='P5_ADV10M'
+                     for s in a['strategies'].values())
+          print('US_SPY_QQQ_RELATIVE_STABILITY_GATE_PASS',a['sample_events'],
+                'shadow',a['shadow_challengers'],'promotions',0)
+          PY
+      - name: Upload primary reproducibility evidence and Chinese index-relative research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-spy-qqq-benchmarked-threshold-research-v3
+          path: |
+            us_daily_pipeline/output/threshold_study/sp500_nasdaq100_sip_benchmarks.json
+            us_daily_pipeline/output/threshold_study/market_benchmark_walkforward_v3.json
+            us_daily_pipeline/output/threshold_study/market_benchmark_walkforward_v3.md
+          if-no-files-found: error
+          retention-days: 90
+      - name: Append strictly labeled index-excess study to original US research issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(sha256sum us_daily_pipeline/output/threshold_study/market_benchmark_walkforward_v3.json | cut -d' ' -f1)"
+          marker="<!-- US_SPY_QQQ_RELATIVE_2026_10_12_SHA=$sha -->"
+          if gh api "repos/$GITHUB_REPOSITORY/issues/5/comments?per_page=100" --paginate --jq '.[].body' | grep -F -q "$marker"; then
+            echo "SPY_QQQ_RELATIVE_REPORT_ALREADY_PUBLISHED"
+            exit 0
+          fi
+          {
+            echo "$marker"
+            cat us_daily_pipeline/output/threshold_study/market_benchmark_walkforward_v3.md
+            echo
+            echo "数据与复现：https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > /tmp/benchmark_relative_v3.md
+          gh issue comment 5 --repo "$GITHUB_REPOSITORY" --body-file /tmp/benchmark_relative_v3.md
