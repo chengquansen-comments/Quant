@@ -118,6 +118,55 @@ class PITGates(unittest.TestCase):
         self.assertTrue(res["macro_results_unavailable"])
         self.assertFalse(res["champion_promoted"])
 
+    def test_official_alfred_api_pagination_count_and_hash(self):
+        import io
+        import json
+        from urllib.parse import parse_qs,urlparse
+        saved_urls=[]
+        def response(req,timeout=0):
+            saved_urls.append(req.full_url)
+            q=parse_qs(urlparse(req.full_url).query)
+            self.assertEqual(q["output_type"],["1"])
+            self.assertEqual(q["realtime_start"],["2019-01-01"])
+            self.assertEqual(q["realtime_end"],["2020-03-01"])
+            payload={"realtime_start":"2019-01-01","realtime_end":"2020-03-01",
+                     "output_type":1,"offset":0,"count":2,
+                     "observations":[{"date":"2020-01-01",
+                         "realtime_start":"2020-01-02",
+                         "realtime_end":"9999-12-31","value":"13.0"},
+                         {"date":"2020-01-02",
+                          "realtime_start":"2020-01-03",
+                          "realtime_end":"9999-12-31","value":"14.0"}]}
+            raw=io.BytesIO(json.dumps(payload).encode())
+            return raw
+        rows,audit=m.official_versions("VIXCLS","a"*32,"2019-01-01",
+                                     "2020-03-01",opener=response)
+        self.assertEqual(len(rows),2)
+        self.assertEqual(audit["count"],2)
+        self.assertEqual(len(audit["response_pages_sha256"]),1)
+        self.assertEqual(audit["provider"],"ALFRED_FRED_API")
+        self.assertEqual(len(saved_urls),1)
+        # URL itself is never stored in audit because it contains an API key.
+        self.assertNotIn("a"*32,str(audit))
+
+    def test_alfred_response_wrong_vintage_rejected(self):
+        import io,json
+        payload={"realtime_start":"2026-10-13","realtime_end":"2026-10-13",
+                 "offset":0,"count":1,"output_type":1,
+                 "observations":[{"date":"2020-02-28",
+                     "realtime_start":"2020-02-28",
+                     "realtime_end":"2026-10-13","value":"15"}]}
+        def wrong(req,timeout=0):
+            return io.BytesIO(json.dumps(payload).encode())
+        with self.assertRaisesRegex(ValueError,"ALFRED_REQUEST_RESPONSE_MISMATCH"):
+            m.official_versions("VIXCLS","a"*32,
+                                 "2019-01-01","2020-03-01",opener=wrong)
+
+    def test_invalid_api_key_is_rejected_before_http(self):
+        with self.assertRaisesRegex(ValueError,"MISSING_OR_UNAPPROVED"):
+            m.official_versions("VIXCLS","invalid",
+                                 "2019-01-01","2020-03-01")
+
 
 if __name__=="__main__":
     unittest.main()
