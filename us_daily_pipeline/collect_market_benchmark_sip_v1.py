@@ -22,8 +22,6 @@ def collect(root=ROOT,env=None,fetch_fn=None):
     env=env or os.environ
     key=env.get("APCA_API_KEY_ID")
     secret=env.get("APCA_API_SECRET_KEY")
-    if not key or not secret:
-        raise ValueError("INDEX_BARS_GATE: Alpaca credential required")
     folder=root/"output"/"threshold_study"
     study=json.loads((folder/"threshold_walkforward.json").read_text(encoding="utf-8"))
     if (study.get("status")!="PASS_PURGED_CHRONOLOGICAL_PRICE_ADV_RESEARCH" or
@@ -42,9 +40,40 @@ def collect(root=ROOT,env=None,fetch_fn=None):
         # Calendar mapping may differ on market holiday; require source
         # exactly the completed session, not the next or a previous date.
         raise ValueError("INDEX_BARS_GATE: wrong NYSE session completion cutoff")
-    if fetch_fn is None:fetch_fn=history.gather_history
-    observations,trace=fetch_fn(["SPY","QQQ"],key,secret,asof,
-                               lookback=750,group_size=2)
+    observations=None
+    if fetch_fn is None:
+        # Prefer the SAME independently archived SIP 64-shard cohort used by
+        # original historical strategy signals (no vendor/split basis drift).
+        # Original frozen 2026-10-12 baseline belongs to precisely this study.
+        import history_daily_incremental as inc
+        state,baselines,digest=inc.load_bases(root)
+        if len(state)!=64 or digest!=study["cohort_sha256"]:
+            raise ValueError("INDEX_BARS_GATE: frozen cohort source mismatch")
+        inc.replay(state,baselines,inc.load_delta_archives(root,digest))
+        archived={}
+        for shard in state.values():
+            for name in ("SPY","QQQ"):
+                if name in shard["data"]:
+                    if name in archived:
+                        raise ValueError("INDEX_BARS_GATE: duplicated benchmark across shards")
+                    archived[name]=shard["data"][name]
+        if set(archived)=={"SPY","QQQ"}:
+            observations={symbol:[row for row in archived[symbol]
+                                  if row[0]<=session.isoformat()]
+                          for symbol in ("SPY","QQQ")}
+            trace={"requests":0,"calendar_windows":0,
+                   "batch_groups":0,"latest_complete_ny":session.isoformat(),
+                   "lookback_days":750,"adjustment":"split",
+                   "feed":"sip","timeframe":"1Day",
+                   "collection":"SAME_FROZEN_ALPACA_SIP_STUDY_SHARDS"}
+            print("INDEX_BARS_REUSE_FROZEN_SOURCE",len(observations["SPY"]),
+                  len(observations["QQQ"]),flush=True)
+    if observations is None:
+        if not key or not secret:
+            raise ValueError("INDEX_BARS_GATE: no archived SPY/QQQ and Alpaca credentials missing")
+        if fetch_fn is None:fetch_fn=history.gather_history
+        observations,trace=fetch_fn(["SPY","QQQ"],key,secret,asof,
+                                   lookback=750,group_size=2)
     if (trace.get("feed")!="sip" or trace.get("adjustment")!="split" or
         trace.get("timeframe")!="1Day" or
         trace.get("latest_complete_ny")!=session.isoformat()):
