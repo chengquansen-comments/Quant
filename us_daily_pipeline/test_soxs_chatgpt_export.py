@@ -20,7 +20,7 @@ class SnapshotTests(unittest.TestCase):
                        "in_memory_snapshot_sha256": "verified", "missing_sessions": 0,
                        "frozen_overlap_verified": True, "first_new_anchor_verified": True}
         self.monitor = {"status": "PASS", "latest_daily_session": "2026-10-13",
-                        "source_raw_sha256": self.bridge["raw_sha256"],
+                        "source_raw_sha256": dict(self.bridge["raw_sha256"]),
                         "metrics": {s: {"last_complete_week": "2026-10-09"}
                                     for s in ("SOXS", "SOXX", "QQQ")},
                         "relative_strength": {}}
