@@ -1,0 +1,147 @@
+name: Bitlanglang P4 OKX 5m Operational Audit (NO TRADES)
+on:
+  workflow_dispatch:
+    inputs:
+      date_utc:
+        description: 'UTC day YYYY-MM-DD, blank = yesterday'
+        required: false
+        type: string
+  schedule:
+    # Audit the previous complete UTC day once, never request market APIs.
+    - cron: '19 1 * * *'
+  push:
+    paths:
+      - 'bitlanglang/okx_p4_operational_audit_v1.py'
+      - 'bitlanglang/test_okx_p4_operational_audit_v1.py'
+      - '.github/workflows/bitlanglang-okx-p4.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bitlanglang-okx-five-minute-observer
+  cancel-in-progress: false
+jobs:
+  offline_audit_tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and verify schedule and observer evidence boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile bitlanglang/okx_p4_operational_audit_v1.py bitlanglang/test_okx_p4_operational_audit_v1.py
+          cd bitlanglang
+          python3 -m unittest -v test_okx_p4_operational_audit_v1
+  historical_daily_audit:
+    needs: offline_audit_tests
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve requested completed UTC date
+        shell: bash
+        env:
+          USER_DATE: ${{ inputs.date_utc }}
+        run: |
+          set -euo pipefail
+          if [ -n "$USER_DATE" ]; then
+            AUDIT_DATE="$USER_DATE"
+          else
+            AUDIT_DATE="$(date -u -d 'yesterday' '+%F')"
+          fi
+          python3 - "$AUDIT_DATE" <<'PY'
+          import datetime as dt,sys
+          value=sys.argv[1]
+          assert dt.date.fromisoformat(value).isoformat()==value
+          assert dt.date.fromisoformat(value)<dt.datetime.now(dt.timezone.utc).date()
+          PY
+          echo "AUDIT_DATE=$AUDIT_DATE" >> "$GITHUB_ENV"
+      - name: Query official GitHub Actions schedule run history (no exchange API)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,urllib.request,urllib.parse
+          repo=os.environ["GITHUB_REPOSITORY"]
+          day=os.environ["AUDIT_DATE"]
+          token=os.environ["GH_TOKEN"]
+          results=[]
+          for page in range(1,9):
+              q=urllib.parse.urlencode({"event":"schedule","created":day+".."+day,
+                                        "per_page":100,"page":page})
+              url=("https://api.github.com/repos/"+repo+
+                   "/actions/workflows/bitlanglang-okx-5m.yml/runs?"+q)
+              request=urllib.request.Request(url,headers={
+                  "Authorization":"Bearer "+token,
+                  "Accept":"application/vnd.github+json",
+                  "X-GitHub-Api-Version":"2022-11-28",
+                  "User-Agent":"Bitlanglang-P4-readonly"})
+              with urllib.request.urlopen(request,timeout=30) as response:
+                  payload=json.load(response)
+              page_rows=payload.get("workflow_runs")
+              if not isinstance(page_rows,list):raise RuntimeError("GITHUB_ACTIONS_RUNS_INVALID")
+              results+=page_rows
+              if len(page_rows)<100:break
+          else:raise RuntimeError("GITHUB_ACTIONS_RUNS_PAGINATION_TRUNCATED")
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"p4_github_runs.json"
+          out.write_text(json.dumps(results,ensure_ascii=False,sort_keys=True)+"\n",
+                         encoding="utf8")
+          print("GITHUB_SCHEDULE_READ_ONLY",day,"runs",len(results))
+          PY
+      - name: Read isolated 5m branch journal if any, no trading
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH=bitlanglang-okx-5m-observer
+          : > "$RUNNER_TEMP/p4_5m_journal.ndjson"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git show "refs/remotes/origin/$BRANCH:by_day/$AUDIT_DATE.ndjson" > "$RUNNER_TEMP/p4_5m_journal.ndjson" 2>/dev/null || true
+          fi
+      - name: Audit dispatch gap, 5m journal, duplicates and no-order
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 bitlanglang/okx_p4_operational_audit_v1.py \
+            --date "$AUDIT_DATE" \
+            --runs-json "$RUNNER_TEMP/p4_github_runs.json" \
+            --journal-ndjson "$RUNNER_TEMP/p4_5m_journal.ndjson" \
+            --out-dir "$RUNNER_TEMP/p4_report"
+          cat "$RUNNER_TEMP/p4_report/p4.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve P4 evidence as job artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitlanglang-okx-p4-${{ github.run_id }}
+          path: ${{ runner.temp }}/p4_report/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive P4 report only on isolated observer branch
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH=bitlanglang-okx-5m-observer
+          git config user.name bitlanglang-okx-p4-audit-bot
+          git config user.email bitlanglang-okx-p4-audit-bot@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          mkdir -p p4_by_day
+          cp "$RUNNER_TEMP/p4_report/p4.json" "p4_by_day/$AUDIT_DATE.json"
+          cp "$RUNNER_TEMP/p4_report/p4.md" "p4_by_day/$AUDIT_DATE.md"
+          cp "$RUNNER_TEMP/p4_report/p4.json" latest_p4.json
+          cp "$RUNNER_TEMP/p4_report/p4.md" latest_p4.md
+          git add p4_by_day/ latest_p4.json latest_p4.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Bitlanglang P4 scheduled-run observer evidence audit [NO ORDERS]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
