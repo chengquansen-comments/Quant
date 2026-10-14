@@ -23,16 +23,15 @@ def run_binance():
         rows=req(base,"/api/v3/klines",symbol=symbol,interval=tf,limit=n)
         now=int(time.time()*1000)
         return [{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[6])} for x in rows if int(x[6])<now]
-    coins={s:{"1d":bars(s,"1d",100),"5m":bars(s,"5m",120)} for s in ["BTCUSDT","ETHUSDT"]}
+    # Daily screening FIRST; never fetch BTC/ETH 5m in the daily scanner.
+    coins={s:{"1d":bars(s,"1d",100),"5m":[]} for s in ["BTCUSDT","ETHUSDT"]}
     top=[]
     for t in ranked[:80]:
         s=t["symbol"]
         try:
             one=bars(s,"1d",100)
             if len(one)<90:continue
-            five=bars(s,"5m",500)
-            if len(five)<50:continue
-            coins[s]={"1d":one,"5m":five};top.append(t)
+            coins[s]={"1d":one,"5m":[]};top.append(t)
             if len(top)==10:break
         except Exception:continue
     if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
@@ -53,16 +52,15 @@ def run_okx():
         if d.get("code")!="0":raise RuntimeError(str(d)[:200])
         return sorted([{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],"close":x[4],"volume":x[5],"close_ts":int(x[0])+ (86400000 if tf=="1Dutc" else 300000)-1} for x in d["data"] if x[8]=="1"],key=lambda x:x["ts"])
     original_top10=[x["instId"] for x in ranked[:10]]
-    coins={s:{"1d":bars(s,"1Dutc",100),"5m":bars(s,"5m",100)} for s in ["BTC-USDT","ETH-USDT"]}
+    # Always finish daily-only selection before any possible 5m HTTP request.
+    coins={s:{"1d":bars(s,"1Dutc",100),"5m":[]} for s in ["BTC-USDT","ETH-USDT"]}
     top=[]
     for t in ranked[:80]:
         s=t["instId"]
         try:
             one=bars(s,"1Dutc",100)
             if len(one)<90:continue
-            five=bars(s,"5m",100)
-            if len(five)<50:continue
-            coins[s]={"1d":one,"5m":five};top.append(t)
+            coins[s]={"1d":one,"5m":[]};top.append(t)
             if len(top)==10:break
         except Exception:continue
     if len(top)!=10:raise ValueError("Less than ten eligible symbols with 90 closed daily candles")
@@ -145,14 +143,93 @@ def original_raw_top10_daily(source,original_top10,coins):
         raise RuntimeError("RAW_TOP10_DAILY_EVIDENCE_COVERAGE_BROKEN")
     return history,errors
 
+def eligible_daily_for_five(source,coins,selection,original_daily,now_ms):
+    """Only spring/summer + ALL 3 daily gates allow a 5m data request.
+
+    Operates on original rank-1..10 daily evidence, NEVER a 11th+ replacement.
+    Previous 5m data cannot be used as a prerequisite to this gate.
+    """
+    import original_md_diagnostics as original
+    btc="BTCUSDT" if source=="binance" else "BTC-USDT"
+    eth="ETHUSDT" if source=="binance" else "ETH-USDT"
+    btc90=original.bars_of(coins[btc]["1d"],now_ms,capacity=90)
+    eth90=original.bars_of(coins[eth]["1d"],now_ms,capacity=90)
+    season=original.market_season(btc90,eth90)
+    examined={}
+    for sym in selection["original_top10"]:
+        examined[sym]=original.hard_gates_original_ten(
+            sym,original_daily.get(sym,[]),btc90,now_ms,season)
+    allowed=[sym for sym in selection["original_top10"]
+             if sym in coins and season["new_long_permission"] and
+             examined[sym].get("three_hard_gates_individually_pass") is True]
+    return {"season":season,"qualified_symbols":allowed,
+            "eligible_symbol_count":len(allowed),
+            "original_top10_three_hard_gates":examined,
+            "five_minute_scan_started":bool(allowed),
+            "gate":"SEASON_AND_ALL_THREE_CLOSED_DAILY_GATES",
+            "status":"GATE_READY" if allowed else "SKIP_5M"}
+
+def fetch_only_qualified_five(source,eligible,coins):
+    """No 5m network calls when eligible list empty. No fallback to unqualified."""
+    if not eligible:
+        return {"symbols_fetched":[],"five_minute_api_requests":0,
+                "reason":"NO_ELIGIBLE_ALT_SKIP_5M"}
+    base=BASES[0][1] if source=="binance" else BASES[1][1]
+    done=[]
+    failures={}
+    for sym in eligible:
+        try:
+            if source=="binance":
+                rows=req(base,"/api/v3/klines",symbol=sym,interval="5m",limit=500)
+                now=int(time.time()*1000)
+                five=[{"ts":int(x[0]),"open":x[1],"high":x[2],"low":x[3],
+                       "close":x[4],"volume":x[5],"close_ts":int(x[6])}
+                      for x in rows if int(x[6])<now]
+            elif source=="okx":
+                response=req(base,"/api/v5/market/history-candles",
+                             instId=sym,bar="5m",limit=100)
+                if response.get("code")!="0":raise ValueError("OKX_5M_ERROR")
+                five=sorted([{"ts":int(x[0]),"open":x[1],"high":x[2],
+                              "low":x[3],"close":x[4],"volume":x[5],
+                              "close_ts":int(x[0])+300000-1}
+                             for x in response["data"] if x[8]=="1"],
+                            key=lambda x:x["ts"])
+            else:raise ValueError("UNSUPPORTED_5M_VENUE")
+            if len(five)<50:raise ValueError("QUALIFIED_5M_HISTORY_TOO_SHORT")
+            coins[sym]["5m"]=five
+            done.append(sym)
+        except Exception as exc:
+            coins[sym]["5m"]=[]
+            failures[sym]=type(exc).__name__+": "+str(exc)[:130]
+    return {"symbols_fetched":done,
+            "five_minute_api_requests":len(eligible),
+            "failed_5m_symbols":failures,
+            "reason":"QUALIFIED_ONLY"}
+
 def main():
     errors=[]
     for fn in (run_binance,run_okx):
         try:
             source,top,coins,selection=fn()
-            if any(len(v["1d"])<90 or len(v["5m"])<50 for v in coins.values()):raise ValueError("Insufficient closed candle coverage")
-            original_daily,original_errors=original_raw_top10_daily(source,selection["original_top10"],coins)
-            result={"status":"COLLECTED","source":source,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"top10":top,"coins":coins,"selection":selection,"original_top10_daily":original_daily,"original_top10_daily_errors":original_errors,"futures_marks":verified_marks([x["symbol"] for x in top]) if source=="binance" else verified_okx_marks([x["instId"] for x in top])}
+            if any(len(v["1d"])<90 for v in coins.values()):
+                raise ValueError("Insufficient closed daily candle coverage")
+            original_daily,original_errors=original_raw_top10_daily(
+                source,selection["original_top10"],coins)
+            gate=eligible_daily_for_five(
+                source,coins,selection,original_daily,int(time.time()*1000))
+            fetched=fetch_only_qualified_five(
+                source,gate["qualified_symbols"],coins)
+            mark_symbols=fetched["symbols_fetched"]
+            result={"status":"COLLECTED","source":source,
+                    "collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
+                    "top10":top,"coins":coins,"selection":selection,
+                    "original_top10_daily":original_daily,
+                    "original_top10_daily_errors":original_errors,
+                    "five_minute_preconditions":gate,
+                    "five_minute_collection":fetched,
+                    "futures_marks":(
+                        verified_marks(mark_symbols) if source=="binance" else
+                        verified_okx_marks(mark_symbols)) if mark_symbols else {}}
             break
         except Exception as e:errors.append(f"{fn.__name__}: {type(e).__name__}: {e}")
     else:result={"status":"SOURCE_UNAVAILABLE","errors":errors,"collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"coins":{}}
