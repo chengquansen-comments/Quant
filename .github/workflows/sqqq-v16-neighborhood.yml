@@ -1,0 +1,44 @@
+name: SQQQ v16 108-Neighbor Source-Locked Research (NO ORDERS)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sqqq-v16-neighborhood
+  cancel-in-progress: true
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing NYSE session calendar only
+        run: python -m pip install 'exchange_calendars>=4,<5'
+      - name: Unit-test source parity, weekly fixed-share execution, research-only invariants
+        run: |
+          python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_research.py' -v
+          python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_v12_weekly.py' -v
+          python -m unittest discover -s us_daily_pipeline -p 'test_sqqq_v16_neighbor_stability.py' -v
+      - name: Download SAME source-audited Alpaca SIP evidence from successful v1.4
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 38487259870
+          name: sqqq-v14-leading-risk-evidence
+          github-token: \${{ github.token }}
+          path: us_daily_pipeline/output/sqqq
+      - name: Recompute 108 weekly asymmetrical short scenarios and v1.4 parity
+        run: python -u us_daily_pipeline/sqqq_v16_neighbor_stability.py
+      - name: Upload source-locked price-only research, never secrets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqqq-v16-108-neighbor-price-only
+          path: |
+            us_daily_pipeline/output/sqqq/sqqq_v16_weekly_neighbor_stability.json
+            us_daily_pipeline/output/sqqq/sqqq_v16_weekly_neighbor_stability.md
+          if-no-files-found: warn
+          retention-days: 90
