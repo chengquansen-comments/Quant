@@ -180,7 +180,7 @@ class OKXShadowTests(unittest.TestCase):
         self.assertEqual(result["btc_swap_5m_and_mark"]["exchange_api_requests_during_5m_fetch"],0)
         self.assertEqual(len(fake.funding_calls),1)
 
-    def test_daily_btc_5m_reference_only_if_alt_gate_ready(self):
+    def test_even_qualified_daily_does_not_fetch_5m_delegates_to_separate_observer(self):
         class RecordingClient:
             def __init__(self):
                 self.ms=int(dt.datetime.now(UTC).timestamp()*1000)
@@ -199,13 +199,16 @@ class OKXShadowTests(unittest.TestCase):
             "status":"GATE_READY","eligible_symbols":["ALPHAUSDT"],"eligible_symbol_count":1}}
         with mock.patch.object(okx,"load_daily_snapshot",return_value=daily):
             result=okx.snapshot(fake)
-        self.assertEqual(fake.five_calls,1)
-        self.assertEqual(result["daily_snapshot_5m_market_api_requests"],2)
-        self.assertTrue(result["five_minute_fetch_started"])
+        self.assertEqual(fake.five_calls,0)
+        self.assertEqual(result["daily_snapshot_5m_market_api_requests"],0)
+        self.assertFalse(result["five_minute_fetch_started"])
+        self.assertEqual(result["btc_swap_5m_and_mark"]["status"],
+                         "DELEGATED_TO_QUALIFIED_ALT_5M_OBSERVER")
+        self.assertEqual(result["btc_swap_5m_and_mark"]["eligible_symbols"],
+                         ["ALPHAUSDT"])
 
     def test_no_candidate_daily_report_discloses_5m_api_zero(self):
         import okx_original_md_daily as report
-        from unittest import mock as _mock
         daily=okx.load_daily_snapshot(self.client(),NOW)
         dummy={"status":"OKX_SHADOW_RESEARCH_ONLY",
                "observed_at_utc":"2026-10-13T04:05:00+00:00",
