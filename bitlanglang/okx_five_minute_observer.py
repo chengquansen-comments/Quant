@@ -366,6 +366,9 @@ def render(result):
     if result.get("status") == "SKIPPED_PRECONDITIONS":
         rows.append("**SKIPPED：市场季节或最新完整日三项硬指标未通过，未发起任何5分钟API请求。**")
         rows.append("跳过原因：" + result.get("skip_reason", "unknown"))
+    elif result.get("status") == "SKIPPED_DATA_NOT_READY":
+        rows.append("**SKIPPED：UTC日线尚未准备好，5分钟扫描未启动；不能复用旧日线。**")
+        rows.append("跳过原因：" + result.get("skip_reason", "unknown"))
     for item in result.get("failures", []):
         rows.append(f"- 数据失败 {item['symbol']}：{item['error']}")
     if "error" in result:
@@ -405,8 +408,17 @@ def main():
         else:
             report = scan(okx.OKXShadow(), snapshot, previous=previous)
     except Exception as exc:
+        known_midnight_gap = (
+            args.gate_only and isinstance(exc, FiveMinuteError) and
+            str(exc) in ("DAILY_SNAPSHOT_NOT_LATEST_CLOSED_UTC_DAY",
+                         "DAILY_SNAPSHOT_STALE_OR_FUTURE"))
         report = {
-            "version": VERSION, "status": "FAIL_CLOSED", "error": type(exc).__name__ + ": " + str(exc)[:250],
+            "version": VERSION,
+            "status": "SKIPPED_DATA_NOT_READY" if known_midnight_gap else "FAIL_CLOSED",
+            "error": type(exc).__name__ + ": " + str(exc)[:250],
+            "skip_reason": str(exc)[:150] if known_midnight_gap else None,
+            "five_minute_scan_started": False,
+            "exchange_api_requests_during_5m_scan": 0,
             "observed_at_utc": utc_iso(int(time.time() * 1000)),
             "eligible_for_order": False, "permitted_real_order": False,
             "trade_signal_count": 0, "shadow_trade_count": 0,
@@ -419,7 +431,8 @@ def main():
           "candidates", len(report.get("candidates", [])),
           "turns", len(report.get("five_minute_turn_observations", [])))
     sys.exit(0 if report["status"] in ("OKX_5M_RESEARCH_ONLY",
-                                      "SKIPPED_PRECONDITIONS") else 3)
+                                      "SKIPPED_PRECONDITIONS",
+                                      "SKIPPED_DATA_NOT_READY") else 3)
 
 if __name__ == "__main__":
     main()
