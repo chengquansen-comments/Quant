@@ -37,11 +37,15 @@ jobs:
           }
           $files = @(
             'alpaca_collect.py',
+            'soxs_incremental.py',
             'soxs_forward_bridge.py',
             'soxs_v112_direct_runner.py',
             'soxs_monitor_indicators.py',
+            'soxs_chatgpt_export.py',
             'test_soxs_forward_bridge.py',
-            'test_soxs_monitor_indicators.py'
+            'test_soxs_monitor_indicators.py',
+            'test_soxs_incremental.py',
+            'test_soxs_chatgpt_export.py'
           )
           $dest = Join-Path $repo 'us_daily_pipeline'
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
@@ -84,6 +88,14 @@ jobs:
           & $env:SOXS_PYTHON -m unittest discover -s us_daily_pipeline -p "test_soxs_monitor_indicators.py" -v
           if ($LASTEXITCODE -ne 0) { throw "INDICATOR_TEST_FAILED" }
 
+      - name: Validate SOXS incremental and ChatGPT export
+        run: |
+          Set-Location $env:SOXS_REPO
+          & $env:SOXS_PYTHON -m unittest discover -s us_daily_pipeline -p "test_soxs_incremental.py" -v
+          if ($LASTEXITCODE -ne 0) { throw "INCREMENTAL_TEST_FAILED" }
+          & $env:SOXS_PYTHON -m unittest discover -s us_daily_pipeline -p "test_soxs_chatgpt_export.py" -v
+          if ($LASTEXITCODE -ne 0) { throw "SNAPSHOT_TEST_FAILED" }
+
       - name: Collect verified Alpaca SIP SOXS SOXX QQQ daily bars
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
@@ -92,6 +104,7 @@ jobs:
           US_OUTPUT_DIR: output/soxs
           US_START_DATE: '2025-01-02'
           US_MIN_BARS: '350'
+          US_INCREMENTAL: '1'
         run: |
           Set-Location $env:SOXS_REPO
           & $env:SOXS_PYTHON -u us_daily_pipeline/alpaca_collect.py
@@ -109,6 +122,14 @@ jobs:
           & $env:SOXS_PYTHON -u us_daily_pipeline/soxs_monitor_indicators.py
           if ($LASTEXITCODE -ne 0) { throw "MONITOR_INDICATORS_FAILED" }
 
+      - name: Export audited ChatGPT research snapshot
+        env:
+          SOXS_CHATGPT_SYNC_DIR: ${{ vars.SOXS_CHATGPT_SYNC_DIR }}
+        run: |
+          Set-Location $env:SOXS_REPO
+          & $env:SOXS_PYTHON -u us_daily_pipeline/soxs_chatgpt_export.py
+          if ($LASTEXITCODE -ne 0) { throw "CHATGPT_SNAPSHOT_EXPORT_FAILED" }
+
       - name: Summarize verified evidence
         run: |
           Set-Location $env:SOXS_REPO
@@ -116,7 +137,7 @@ jobs:
           import json
           from pathlib import Path
           root = Path("us_daily_pipeline/output/soxs")
-          for name in ("alpaca_audit.json", "soxs_forward_audit.json", "soxs_monitor_indicators.json"):
+          for name in ("alpaca_audit.json", "soxs_forward_audit.json", "soxs_monitor_indicators.json", "soxs_chatgpt_snapshot.json"):
               path = root / name
               if not path.exists():
                   raise SystemExit("MISSING_EVIDENCE:" + name)
