@@ -17,22 +17,43 @@ jobs:
       run:
         shell: powershell
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - name: Use local checkout and Python without external Actions
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = 'H:\\Quant'
+          if (-not (Test-Path (Join-Path $repo '.git'))) {
+            throw "LOCAL_REPOSITORY_MISSING: Clone repo to H:\\Quant with Git for Windows first"
+          }
+          $git = Get-Command git -ErrorAction Stop
+          $python = Get-Command python -ErrorAction Stop
+          Write-Host "git=$($git.Source); python=$($python.Source)"
+          & python --version
+          if ($LASTEXITCODE -ne 0) { throw "PYTHON_UNAVAILABLE" }
+          & git -C $repo fetch --depth=1 origin $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw "GIT_FETCH_FAILED" }
+          & git -C $repo checkout --detach --force FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw "GIT_CHECKOUT_FAILED" }
+          $actual = (& git -C $repo rev-parse HEAD).Trim()
+          if ($actual -ne $env:GITHUB_SHA) { throw "REPO_REVISION_MISMATCH" }
+          "SOXS_REPO=$repo" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "Repository revision verified: $actual"
 
       - name: Install calendar and Windows timezone dependencies
-        run: python -m pip install "exchange_calendars>=4,<5" tzdata
+        run: |
+          & python -m pip install "exchange_calendars>=4,<5" tzdata
+          if ($LASTEXITCODE -ne 0) { throw "DEPENDENCY_INSTALL_FAILED" }
 
       - name: Validate SOXS source bridge
-        run: python -m unittest discover -s us_daily_pipeline -p "test_soxs_forward_bridge.py" -v
+        run: |
+          Set-Location $env:SOXS_REPO
+          & python -m unittest discover -s us_daily_pipeline -p "test_soxs_forward_bridge.py" -v
+          if ($LASTEXITCODE -ne 0) { throw "BRIDGE_TEST_FAILED" }
 
       - name: Validate SOXS monitoring indicators
-        run: python -m unittest discover -s us_daily_pipeline -p "test_soxs_monitor_indicators.py" -v
+        run: |
+          Set-Location $env:SOXS_REPO
+          & python -m unittest discover -s us_daily_pipeline -p "test_soxs_monitor_indicators.py" -v
+          if ($LASTEXITCODE -ne 0) { throw "INDICATOR_TEST_FAILED" }
 
       - name: Collect verified Alpaca SIP SOXS SOXX QQQ daily bars
         env:
@@ -42,16 +63,26 @@ jobs:
           US_OUTPUT_DIR: output/soxs
           US_START_DATE: '2025-01-02'
           US_MIN_BARS: '350'
-        run: python -u us_daily_pipeline/alpaca_collect.py
+        run: |
+          Set-Location $env:SOXS_REPO
+          & python -u us_daily_pipeline/alpaca_collect.py
+          if ($LASTEXITCODE -ne 0) { throw "ALPACA_COLLECT_FAILED" }
 
       - name: Verify frozen replay source anchors and trading sessions
-        run: python -u us_daily_pipeline/soxs_forward_bridge.py
+        run: |
+          Set-Location $env:SOXS_REPO
+          & python -u us_daily_pipeline/soxs_forward_bridge.py
+          if ($LASTEXITCODE -ne 0) { throw "FORWARD_BRIDGE_FAILED" }
 
       - name: Generate observational SOXS monitoring indicators
-        run: python -u us_daily_pipeline/soxs_monitor_indicators.py
+        run: |
+          Set-Location $env:SOXS_REPO
+          & python -u us_daily_pipeline/soxs_monitor_indicators.py
+          if ($LASTEXITCODE -ne 0) { throw "MONITOR_INDICATORS_FAILED" }
 
       - name: Summarize verified evidence
         run: |
+          Set-Location $env:SOXS_REPO
           @'
           import json
           from pathlib import Path
@@ -66,12 +97,14 @@ jobs:
               print(name, "PASS", data.get("latest_daily_session", data.get("last", data.get("latest_complete_ny"))))
           print("ORDERS_DISABLED; FROZEN_V19_SIGNAL_NOT_COMPUTED")
           '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw "EVIDENCE_SUMMARY_FAILED" }
 
       - name: Show local audit output directory
         if: always()
         run: |
-          if (Test-Path "us_daily_pipeline/output/soxs") {
-            Get-ChildItem "us_daily_pipeline/output/soxs" | Select-Object Name, Length, LastWriteTime
+          $dir = 'H:\\Quant\\us_daily_pipeline\\output\\soxs'
+          if (Test-Path $dir) {
+            Get-ChildItem $dir | Select-Object Name, Length, LastWriteTime
           } else {
             Write-Host "No local evidence generated; preceding steps did not complete"
           }
