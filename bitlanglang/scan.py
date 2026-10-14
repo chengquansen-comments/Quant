@@ -219,6 +219,10 @@ def main():
                 source,coins,selection,original_daily,int(time.time()*1000))
             fetched=fetch_only_qualified_five(
                 source,gate["qualified_symbols"],coins)
+            if not gate["qualified_symbols"] and (
+                    fetched["five_minute_api_requests"]!=0 or
+                    any(x["5m"] for x in coins.values())):
+                raise RuntimeError("UNQUALIFIED_FIVE_MINUTE_FETCH_INVARIANT_BROKEN")
             mark_symbols=fetched["symbols_fetched"]
             result={"status":"COLLECTED","source":source,
                     "collected_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -236,6 +240,8 @@ def main():
     out=pathlib.Path("bitlanglang/evidence.json")
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf8")
-    print("status",result["status"],"source",result.get("source"),"symbols",len(result["coins"]))
+    print("status",result["status"],"source",result.get("source"),"symbols",len(result["coins"]),
+          "eligible_altcoins",result.get("five_minute_preconditions",{}).get("eligible_symbol_count",0),
+          "five_minute_api_requests",result.get("five_minute_collection",{}).get("five_minute_api_requests",0))
     if result["status"]!="COLLECTED":raise SystemExit(2)
 if __name__=="__main__":main()
