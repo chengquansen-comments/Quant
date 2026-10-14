@@ -18,7 +18,11 @@ import sys
 UTC = dt.timezone.utc
 STEP_MS = 300_000
 EXPECTED_DAILY_DISPATCHES = 288
-VERSION = "bitlanglang-okx-p4-operational-audit-v1"
+# First default-branch schedule was introduced by commit 915a93d1e on
+# 2026-10-13T13:35:09Z. The first cron slot after activation is 13:36 UTC.
+# Full 288/day expected only starting the NEXT complete UTC day.
+ACTIVATED_AT_UTC = dt.datetime(2026,10,13,13,35,9,tzinfo=UTC)
+VERSION = "bitlanglang-okx-p4-operational-audit-v1.1"
 
 class AuditError(ValueError):
     pass
@@ -40,6 +44,23 @@ def _timestamp(s):
         return result.astimezone(UTC)
     except (TypeError,AttributeError,ValueError) as exc:
         raise AuditError("INVALID_OFFSET_AWARE_TIMESTAMP") from exc
+
+def expected_dispatches(day):
+    """Return exact cron slots after initial default-branch activation.
+
+    This counts the expected GitHub-created schedule ticks, NOT successful
+    5m market API scans. A later disabled/reconfigured schedule would need
+    a new explicitly recorded activation range.
+    """
+    start=dt.datetime.combine(day,dt.time(hour=0,minute=1),UTC)
+    end=dt.datetime.combine(day+dt.timedelta(days=1),dt.time(),UTC)
+    first=max(start,ACTIVATED_AT_UTC)
+    slots=[]
+    for i in range(EXPECTED_DAILY_DISPATCHES):
+        slot=start+dt.timedelta(minutes=5*i)
+        if first<=slot<end:
+            slots.append(slot)
+    return slots
 
 def _validate_runs(runs,day):
     if not isinstance(runs,list):
@@ -118,6 +139,8 @@ def audit(day,runs,journal):
     target=_day(day)
     jobs,excluded=_validate_runs(runs,target)
     observed,duplicate_rows=_parse_journal(journal,target)
+    expected_slots=expected_dispatches(target)
+    expected_count=len(expected_slots)
     statuses={}
     scheduled_times=[]
     for when,_,row in jobs:
@@ -130,7 +153,7 @@ def audit(day,runs,journal):
     # GitHub timestamp is task creation, not guaranteed original cron tick.
     # Call the difference an empirical dispatch-count shortfall, never prove
     # precisely which clock ticks were missed.
-    shortfall=max(0,EXPECTED_DAILY_DISPATCHES-len(jobs))
+    shortfall=max(0,expected_count-len(jobs))
     bars=[x for x,_ in observed]
     missing_in_observation=[
         max(0,(b-a)//STEP_MS-1) for a,b in zip(bars,bars[1:])]
@@ -165,10 +188,14 @@ def audit(day,runs,journal):
         "version":VERSION,"audit_utc_day":day,
         "status":"AUDITED_WITH_EVIDENCE_LIMITS",
         "source":"GITHUB_SCHEDULED_WORKFLOW_RUNS_AND_ISOLATED_OKX_5M_RESEARCH_JOURNAL",
-        "expected_cron_dispatches":EXPECTED_DAILY_DISPATCHES,
+        "expected_cron_dispatches":expected_count,
+        "original_daily_cron_slots":EXPECTED_DAILY_DISPATCHES,
+        "schedule_first_enabled_utc":ACTIVATED_AT_UTC.isoformat(),
+        "expected_first_cron_utc":expected_slots[0].isoformat() if expected_slots else None,
+        "expected_last_cron_utc":expected_slots[-1].isoformat() if expected_slots else None,
         "observed_scheduled_workflow_runs":dispatch_count,
         "dispatch_count_coverage_pct":round(
-            100*dispatch_count/EXPECTED_DAILY_DISPATCHES,3),
+            100*dispatch_count/expected_count,3) if expected_count else None,
         "dispatch_count_shortfall_lower_bound":shortfall,
         "dispatch_creation_time_is_not_nominal_cron_slot":True,
         "individual_missed_cron_slots_unverifiable":True,
@@ -204,7 +231,9 @@ def markdown(report):
         "|---|---|",
         f"| 计划每5分钟调度次数 | {report['expected_cron_dispatches']} |",
         f"| GitHub实际创建的定时运行 | {report['observed_scheduled_workflow_runs']} |",
-        f"| 调度创建次数覆盖率 | {report['dispatch_count_coverage_pct']}% |",
+        f"| 调度创建次数覆盖率 | {report['dispatch_count_coverage_pct']}%（无预定时刻则不适用） |",
+        f"| GitHub首次计划启用 | {report['schedule_first_enabled_utc']} |",
+        f"| 当日第一个应触发时刻 | {report['expected_first_cron_utc']} |",
         f"| 调度次数缺口下界 | {report['dispatch_count_shortfall_lower_bound']} |",
         f"| GitHub最长相邻创建时间间隔 | {report['max_observed_inter_run_gap_minutes']} 分钟 |",
         f"| GitHub已创建运行结果 | {json.dumps(states,ensure_ascii=False,sort_keys=True)} |",
