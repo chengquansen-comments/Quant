@@ -85,6 +85,17 @@ def collect():
                             raise RuntimeError(f"ALPACA_SIP_HTTP_{e.code} symbol={symbol} window={cursor}:{stop} message={detail}") from None
                         if e.code not in (429,500,502,503,504) or attempt==4:
                             raise RuntimeError(f"ALPACA_HTTP_{e.code} symbol={symbol} window={cursor}:{stop} message={detail}") from None
+                        print(f"ALPACA_HTTP_RETRY symbol={symbol} window={cursor}:{stop} http={e.code} attempt={attempt+1}/5",flush=True)
+                        time.sleep(min(2**attempt,8))
+                    except (urllib.error.URLError,TimeoutError,OSError) as e:
+                        # Windows/Anaconda can fail inside TLS do_handshake with
+                        # FileNotFoundError. This is transport failure, not a SIP
+                        # permission failure. Retry a fresh connection; fail closed.
+                        reason=getattr(e,"reason",e)
+                        kind=type(reason).__name__
+                        if attempt==4:
+                            raise RuntimeError(f"ALPACA_NETWORK_RETRIES_EXHAUSTED symbol={symbol} window={cursor}:{stop} error={kind}") from e
+                        print(f"ALPACA_NETWORK_RETRY symbol={symbol} window={cursor}:{stop} error={kind} attempt={attempt+1}/5",flush=True)
                         time.sleep(min(2**attempt,8))
                 result[symbol].extend(body.get("bars",{}).get(symbol,[]))
                 pages+=1
