@@ -8,7 +8,7 @@ if (-not (Test-Path $py)) { throw "SOXS_VENV_MISSING: create .venv-soxs with Pyt
 if (-not $env:APCA_API_KEY_ID -or -not $env:APCA_API_SECRET_KEY) {
     throw "ALPACA_ENV_MISSING: set both API credentials in Windows user environment; never save keys in this script"
 }
-$mutex = New-Object System.Threading.Mutex($false, 'Local\Quant_SOXS_SIP_Collector')
+$mutex = [System.Threading.Mutex]::new($false, 'Local\Quant_SOXS_SIP_Collector')
 $locked = $false
 try {
     $locked = $mutex.WaitOne(0)
