@@ -77,6 +77,30 @@ class DailyGateBefore5MTests(unittest.TestCase):
                              for _,p in requested))
         self.assertTrue(all(not v["5m"] for v in coins.values()))
 
+    def test_season_and_all_three_daily_gates_must_both_pass(self):
+        import original_md_diagnostics as diagnostics
+        symbols=["ALT0USDT","ALT1USDT"]
+        coins={"BTCUSDT":{"1d":[]},"ETHUSDT":{"1d":[]}}
+        coins.update({s:{"1d":[]} for s in symbols})
+        selection={"original_top10":symbols}
+        evidence={s:[] for s in symbols}
+        def hard(sym,*args):
+            return {"three_hard_gates_individually_pass":sym=="ALT1USDT"}
+        with mock.patch.object(diagnostics,"bars_of",return_value=[]),mock.patch.object(
+                diagnostics,"hard_gates_original_ten",side_effect=hard),mock.patch.object(
+                diagnostics,"market_season",return_value={"new_long_permission":False}):
+            denied=scan.eligible_daily_for_five(
+                "binance",coins,selection,evidence,int(time.time()*1000))
+        self.assertEqual(denied["qualified_symbols"],[])
+        self.assertEqual(denied["status"],"SKIP_5M")
+        with mock.patch.object(diagnostics,"bars_of",return_value=[]),mock.patch.object(
+                diagnostics,"hard_gates_original_ten",side_effect=hard),mock.patch.object(
+                diagnostics,"market_season",return_value={"new_long_permission":True}):
+            allowed=scan.eligible_daily_for_five(
+                "binance",coins,selection,evidence,int(time.time()*1000))
+        self.assertEqual(allowed["qualified_symbols"],["ALT1USDT"])
+        self.assertEqual(allowed["status"],"GATE_READY")
+
     def test_one_qualified_coin_only_fetches_its_own_five_not_btc_or_others(self):
         requested=[]
         time_base=int(time.time()*1000)//FIVE_MS*FIVE_MS
