@@ -49,12 +49,29 @@ def collect():
     print("ALPACA_PERMISSION_PROBE "+json.dumps(probes,ensure_ascii=False))
     if probes["sip"].get("http")!=200:
         raise RuntimeError("HISTORICAL_SIP_PROBE_FAILED; see alpaca_permission_probe.json")
+    # Optional SOXS-only incremental path. Other US market workflows retain full collection.
+    incremental=os.getenv("US_INCREMENTAL","0")=="1"
+    cache=None
+    cache_module=None
+    start_date=dt.date.fromisoformat(start)
+    if incremental:
+        import soxs_incremental as cache_module
+        try:
+            cache=cache_module.load_verified_cache(OUT,SYMBOLS,start_date,latest_complete)
+        except (ValueError,KeyError,TypeError,UnicodeError,OSError) as exc:
+            print(f"ALPACA_CACHE_REJECTED_FULL_BACKFILL error={type(exc).__name__} reason={str(exc)[:160]}",flush=True)
+            cache=None
+        if cache is not None and cache["last"]==cache["expected_last"]:
+            print(f"ALPACA_INCREMENTAL_UP_TO_DATE last={cache['last']} source=Alpaca_SIP",flush=True)
+            return
     # Bounded requests: one symbol per request, at most 30 calendar days.
     # Preserve SIP as the sole production feed and paginate every window.
     result={symbol:[] for symbol in SYMBOLS}
     pages=0
     windows=0
-    cursor=dt.date.fromisoformat(start)
+    cursor=max(start_date,cache["last"]-dt.timedelta(days=45)) if cache is not None else start_date
+    fetch_from=cursor
+    print(f"ALPACA_COLLECTION_MODE {'INCREMENTAL' if cache is not None else 'FULL'} from={cursor}",flush=True)
     end_date=dt.datetime.fromisoformat(end.replace("Z","+00:00")).date()
     while cursor<=end_date:
         stop=min(cursor+dt.timedelta(days=29),end_date)
@@ -107,7 +124,8 @@ def collect():
         print(f"ALPACA_WINDOW_DONE {cursor} {stop} symbols={len(SYMBOLS)} pages={pages}",flush=True)
         cursor=stop+dt.timedelta(days=1)
     OUT.mkdir(exist_ok=True,parents=True)
-    report={"provider":"alpaca","feed":"sip","adjustment":"split","generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"FAIL","pages":pages,"windows":windows,"latest_complete_ny":latest_complete.isoformat(),"symbols":[],"failures":[]}
+    report={"provider":"alpaca","feed":"sip","adjustment":"split","generated_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"FAIL","pages":pages,"windows":windows,"latest_complete_ny":latest_complete.isoformat(),"symbols":[],"failures":[],"collection_mode":"INCREMENTAL" if cache is not None else "FULL","fetch_from":fetch_from.isoformat(),"previous_last":cache["last"].isoformat() if cache is not None else None}
+    prepared={}
     for symbol,rows in result.items():
         try:
             clean={}
@@ -116,17 +134,26 @@ def collect():
                 if date>latest_complete:continue
                 if not (0<x["l"]<=min(x["o"],x["c"])<=max(x["o"],x["c"])<=x["h"] and x["v"]>=0):raise ValueError("INVALID_OHLCV")
                 clean[date.isoformat()]=[date.isoformat(),x["o"],x["h"],x["l"],x["c"],x["v"]]
+            if cache is not None:
+                clean=cache_module.merge_incremental(cache["rows"][symbol],clean,fetch_from,cache["expected_last"])
             values=[clean[k] for k in sorted(clean)]
             if len(values)<min_bars:raise ValueError("INSUFFICIENT_BARS_"+str(len(values)))
             if (today-dt.date.fromisoformat(values[-1][0])).days>7:raise ValueError("STALE_LAST_BAR")
-            with (OUT/(symbol+".csv")).open("w",newline="") as f:
-                writer=csv.writer(f);writer.writerow(["date","open","high","low","close","volume"]);writer.writerows(values)
+            prepared[symbol]=values
             last=values[-1];prior20=max(x[2] for x in values[-21:-1]);prior55=max(x[2] for x in values[-56:-1])
             avg50=sum(x[5] for x in values[-51:-1])/50
             report["symbols"].append({"symbol":symbol,"date":last[0],"bars":len(values),"close":last[4],"volume":last[5],"prior_high20":prior20,"prior_high55":prior55,"volume_ratio50":last[5]/avg50 if avg50 else None})
         except Exception as e:report["failures"].append({"symbol":symbol,"error":str(e)})
     dates={x["date"] for x in report["symbols"]}
     report["status"]="PASS" if len(report["symbols"])==len(SYMBOLS) and not report["failures"] and len(dates)==1 else "PARTIAL_OR_FAILED"
+    if report["status"]=="PASS":
+        # Do not overwrite any original price CSV before all symbols validate.
+        for symbol,values in prepared.items():
+            tmp=OUT/(symbol+".csv.tmp")
+            with tmp.open("w",newline="",encoding="utf-8") as f:
+                writer=csv.writer(f);writer.writerow(["date","open","high","low","close","volume"]);writer.writerows(values)
+        for symbol in SYMBOLS:
+            (OUT/(symbol+".csv.tmp")).replace(OUT/(symbol+".csv"))
     (OUT/"alpaca_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print(json.dumps({"status":report["status"],"count":len(report["symbols"]),"failures":report["failures"]}))
     if report["status"]!="PASS":raise SystemExit(2)
