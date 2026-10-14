@@ -2,7 +2,7 @@ name: Bitlanglang OKX Daily Altcoin Screen (Windows Self-Hosted, NO TRADES)
 on:
   workflow_dispatch:
   schedule:
-    # The single daily Bitlanglang cron: completed UTC daily candles only, no 5m.
+    # Exactly one low-frequency Bitlanglang schedule. No 5m polling, no orders.
     - cron: '13 0 * * *'
 permissions:
   contents: write
@@ -15,105 +15,112 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        shell: powershell
+        # Process-local override only; Windows self-hosted runner has Restricted
+        # PowerShell execution policy. No machine/global policy modification.
+        shell: 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ". ''{0}''"'
     steps:
-      - name: Checkout repository on Windows
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Assert Windows Runner and dependencies
+      - name: Native Git checkout of exact workflow commit (no external Actions download)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          $ErrorActionPreference = 'Stop'
           if ($env:RUNNER_OS -ne 'Windows') { throw 'WINDOWS_SELF_HOSTED_REQUIRED' }
-          Write-Host "Runner=$env:RUNNER_NAME OS=$env:RUNNER_OS"
-          python --version
-          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_NOT_AVAILABLE' }
-          git --version
-          if ($LASTEXITCODE -ne 0) { throw 'GIT_NOT_AVAILABLE' }
-      - name: Compile and test closed-day selection and zero-5m safeguards
-        id: unit
-        continue-on-error: true
+          if (!(Get-Command git -ErrorAction SilentlyContinue)) { throw 'WINDOWS_GIT_NOT_FOUND' }
+          $source = Join-Path $env:RUNNER_TEMP ('bitlanglang-daily-src-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          New-Item -ItemType Directory -Force -Path $source | Out-Null
+          Set-Location $source
+          git init -q
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_INIT_FAILED' }
+          git remote add origin 'https://github.com/chengquansen-comments/Quant.git'
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_REMOTE_FAILED' }
+          $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes('x-access-token:' + $env:GH_TOKEN))
+          $env:GIT_CONFIG_COUNT = '1'
+          $env:GIT_CONFIG_KEY_0 = 'http.https://github.com/.extraheader'
+          $env:GIT_CONFIG_VALUE_0 = 'AUTHORIZATION: basic ' + $basic
+          git fetch --no-tags --depth 1 origin $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'GITHUB_NATIVE_GIT_FETCH_FAILED_CHECK_SSL_PROXY' }
+          git checkout -q --force --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_CHECKOUT_FAILED' }
+          $sha = (git rev-parse HEAD).Trim()
+          if ($sha -ne $env:GITHUB_SHA) { throw 'CHECKOUT_GITHUB_SHA_MISMATCH' }
+          Write-Host "WINDOWS_CHECKOUT_OK commit=$sha; codeload-dependent actions not used"
+      - name: Test offline original-MD daily logic and zero-five-minute invariant
         run: |
-          python -m py_compile bitlanglang/okx_shadow_v1.py bitlanglang/okx_original_md_daily.py bitlanglang/okx_buy_point_states_v1.py bitlanglang/test_okx_shadow_v1.py bitlanglang/test_okx_buy_point_states_v1.py
-          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_COMPILE_FAILED' }
-          Push-Location bitlanglang
-          try {
-            python -m unittest -v test_okx_shadow_v1 test_okx_buy_point_states_v1
-            if ($LASTEXITCODE -ne 0) { throw 'DAILY_TESTS_FAILED' }
-          } finally { Pop-Location }
-      - name: Fetch OKX SPOT completed UTC daily candles
-        id: collect
-        continue-on-error: true
+          $ErrorActionPreference = 'Stop'
+          $src = Join-Path $env:RUNNER_TEMP ('bitlanglang-daily-src-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          Set-Location $src
+          $py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } elseif (Get-Command py -ErrorAction SilentlyContinue) { 'py' } else { throw 'WINDOWS_PYTHON_NOT_INSTALLED' }
+          & $py -c "import sys; assert sys.version_info >= (3,11), sys.version"
+          if ($LASTEXITCODE -ne 0) { throw 'PYTHON_3_11_OR_NEWER_REQUIRED' }
+          & $py -m py_compile bitlanglang/okx_shadow_v1.py bitlanglang/okx_original_md_daily.py bitlanglang/okx_buy_point_states_v1.py bitlanglang/test_okx_shadow_v1.py bitlanglang/test_okx_buy_point_states_v1.py
+          if ($LASTEXITCODE -ne 0) { throw 'DAILY_PYTHON_COMPILE_FAILED' }
+          Set-Location (Join-Path $src 'bitlanglang')
+          & $py -m unittest -v test_okx_shadow_v1 test_okx_buy_point_states_v1
+          if ($LASTEXITCODE -ne 0) { throw 'DAILY_OFFLINE_TESTS_FAILED' }
+      - name: Collect OKX completed UTC daily candles, never 5-minute market data
         run: |
-          $out = Join-Path $env:RUNNER_TEMP 'okx_shadow'
+          $ErrorActionPreference = 'Stop'
+          $src = Join-Path $env:RUNNER_TEMP ('bitlanglang-daily-src-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $out = Join-Path $env:RUNNER_TEMP ('bitlanglang-okx-evidence-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          python -u bitlanglang/okx_shadow_v1.py --out-dir "$out"
+          Set-Location $src
+          $py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } elseif (Get-Command py -ErrorAction SilentlyContinue) { 'py' } else { throw 'WINDOWS_PYTHON_NOT_INSTALLED' }
+          & $py -u bitlanglang/okx_shadow_v1.py --out-dir "$out"
           if ($LASTEXITCODE -ne 0) { throw 'OKX_DAILY_SOURCE_FAILED_NO_SIGNALS' }
-      - name: Verify latest daily bars, complete top ten, zero 5m, zero orders
-        id: accept
-        continue-on-error: true
+      - name: Strict latest UTC daily validation and NO TRADES
         run: |
-          $out = Join-Path $env:RUNNER_TEMP 'okx_shadow'
-          $j = Join-Path $out 'okx_shadow.json'
-          $m = Join-Path $out 'okx_shadow.md'
-          if (!(Test-Path -LiteralPath $j) -or !(Test-Path -LiteralPath $m)) { throw 'DAILY_EVIDENCE_FILES_MISSING' }
-          $data = Get-Content -LiteralPath $j -Raw -Encoding UTF8 | ConvertFrom-Json
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP ('bitlanglang-okx-evidence-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $jsonFile = Join-Path $out 'okx_shadow.json'
+          $mdFile = Join-Path $out 'okx_shadow.md'
+          if (!(Test-Path -LiteralPath $jsonFile) -or !(Test-Path -LiteralPath $mdFile)) { throw 'DAILY_EVIDENCE_FILES_MISSING' }
+          $data = Get-Content -LiteralPath $jsonFile -Raw -Encoding UTF8 | ConvertFrom-Json
           $expected = (Get-Date).ToUniversalTime().AddDays(-1).ToString('yyyy-MM-dd')
-          if ($data.status -ne 'OKX_SHADOW_RESEARCH_ONLY') { throw 'DAILY_STATUS_NOT_VERIFIED' }
-          if ($data.native_data.date_utc -ne $expected) { throw "STALE_DAILY $($data.native_data.date_utc) expected=$expected" }
-          if ([int]$data.daily_snapshot_5m_market_api_requests -ne 0 -or $data.five_minute_fetch_started -ne $false) { throw 'FORBIDDEN_5M_FETCH' }
+          if ($data.status -ne 'OKX_SHADOW_RESEARCH_ONLY') { throw 'DAILY_SOURCE_NOT_VERIFIED' }
+          if ($data.native_data.date_utc -ne $expected) { throw "STALE_DAILY_BAR expected=$expected got=$($data.native_data.date_utc)" }
+          if (@($data.native_data.top10).Count -ne 10) { throw 'ORIGINAL_DAILY_TOP10_INCOMPLETE' }
+          if ([int]$data.daily_snapshot_5m_market_api_requests -ne 0 -or $data.five_minute_fetch_started -ne $false) { throw 'FORBIDDEN_5M_DAILY_FETCH' }
           if ($data.permitted_real_order -ne $false -or $data.binance_paper_ledger_touched -ne $false) { throw 'NO_TRADE_GUARD_BROKEN' }
-          if (@($data.native_data.top10).Count -ne 10) { throw 'INCOMPLETE_DAILY_TOP10' }
-          Write-Host "DAILY_OKX_ACCEPTED $expected; 5m_calls=0; orders=0"
-      - name: Upload daily evidence or failure diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bitlanglang-okx-windows-daily-${{ github.run_id }}
-          path: ${{ runner.temp }}/okx_shadow/
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Publish only verified daily observations to isolated branch
-        if: steps.unit.outcome == 'success' && steps.collect.outcome == 'success' && steps.accept.outcome == 'success'
+          Write-Host "DAILY_OKX_ACCEPTED day=$expected top10=10 five_minute_requests=0 orders=0"
+      - name: Publish verified daily evidence using native Git (no upload-artifact action)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           $branch = 'bitlanglang-okx-shadow-observer'
-          $out = Join-Path $env:RUNNER_TEMP 'okx_shadow'
-          $j = Join-Path $out 'okx_shadow.json'
-          $m = Join-Path $out 'okx_shadow.md'
-          $day = [string](Get-Content -LiteralPath $j -Raw -Encoding UTF8 | ConvertFrom-Json).native_data.date_utc
-          if ($day -notmatch '^\d{4}-\d{2}-\d{2}$') { throw 'INVALID_ARCHIVE_DAY' }
-          git config user.name 'bitlanglang-okx-windows-bot'
-          git config user.email 'bitlanglang-okx-windows-bot@users.noreply.github.com'
-          if ($LASTEXITCODE -ne 0) { throw 'GIT_CONFIG_FAILED' }
+          $src = Join-Path $env:RUNNER_TEMP ('bitlanglang-daily-src-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $out = Join-Path $env:RUNNER_TEMP ('bitlanglang-okx-evidence-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $jsonFile = Join-Path $out 'okx_shadow.json'
+          $mdFile = Join-Path $out 'okx_shadow.md'
+          $result = Get-Content -LiteralPath $jsonFile -Raw -Encoding UTF8 | ConvertFrom-Json
+          $day = [string]$result.native_data.date_utc
+          if ($day -notmatch '^\d{4}-\d{2}-\d{2}$') { throw 'INVALID_DAILY_DATE' }
+          Set-Location $src
+          git config user.name 'bitlanglang-okx-windows-daily-bot'
+          git config user.email 'bitlanglang-okx-windows-daily-bot@users.noreply.github.com'
+          $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes('x-access-token:' + $env:GH_TOKEN))
+          $env:GIT_CONFIG_COUNT = '1'
+          $env:GIT_CONFIG_KEY_0 = 'http.https://github.com/.extraheader'
+          $env:GIT_CONFIG_VALUE_0 = 'AUTHORIZATION: basic ' + $basic
           $refspec = '+refs/heads/' + $branch + ':refs/remotes/origin/' + $branch
-          git fetch origin $refspec
-          if ($LASTEXITCODE -ne 0) { throw 'OBSERVER_BRANCH_FETCH_FAILED' }
-          git checkout -B $branch "refs/remotes/origin/$branch"
-          if ($LASTEXITCODE -ne 0) { throw 'OBSERVER_BRANCH_CHECKOUT_FAILED' }
+          git fetch --no-tags origin $refspec
+          if ($LASTEXITCODE -ne 0) { throw 'OBSERVATION_BRANCH_FETCH_FAILED' }
+          git checkout -B $branch ('refs/remotes/origin/' + $branch)
+          if ($LASTEXITCODE -ne 0) { throw 'OBSERVATION_BRANCH_CHECKOUT_FAILED' }
           $folder = Join-Path 'by_day' $day
           New-Item -ItemType Directory -Force -Path $folder | Out-Null
-          Copy-Item -LiteralPath $j -Destination (Join-Path $folder 'okx_shadow.json') -Force
-          Copy-Item -LiteralPath $m -Destination (Join-Path $folder 'okx_shadow.md') -Force
-          Copy-Item -LiteralPath $j -Destination 'okx_shadow.json' -Force
-          Copy-Item -LiteralPath $m -Destination 'okx_shadow.md' -Force
-          git add -- 'okx_shadow.json' 'okx_shadow.md' "by_day/$day/"
-          if ($LASTEXITCODE -ne 0) { throw 'ARCHIVE_GIT_ADD_FAILED' }
+          Copy-Item -LiteralPath $jsonFile -Destination (Join-Path $folder 'okx_shadow.json') -Force
+          Copy-Item -LiteralPath $mdFile -Destination (Join-Path $folder 'okx_shadow.md') -Force
+          Copy-Item -LiteralPath $jsonFile -Destination 'okx_shadow.json' -Force
+          Copy-Item -LiteralPath $mdFile -Destination 'okx_shadow.md' -Force
+          git add -- 'okx_shadow.json' 'okx_shadow.md' ('by_day/' + $day + '/')
+          if ($LASTEXITCODE -ne 0) { throw 'OBSERVATION_ADD_FAILED' }
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 1) {
-            git commit -m "OKX Windows daily screening $day [NO TRADES]"
-            if ($LASTEXITCODE -ne 0) { throw 'ARCHIVE_COMMIT_FAILED' }
-            git push origin "HEAD:refs/heads/$branch"
-            if ($LASTEXITCODE -ne 0) { throw 'ARCHIVE_PUSH_FAILED' }
-          } elseif ($LASTEXITCODE -ne 0) { throw 'ARCHIVE_GIT_DIFF_FAILED' }
-          else { Write-Host 'DAILY_REPORT_ALREADY_ARCHIVED' }
-      - name: Enforce strict source and test acceptance
-        if: always()
-        run: |
-          if ('${{ steps.unit.outcome }}' -ne 'success') { throw 'OKX_DAILY_TESTS_NOT_ACCEPTED' }
-          if ('${{ steps.collect.outcome }}' -ne 'success') { throw 'OKX_DAILY_COLLECT_NOT_ACCEPTED' }
-          if ('${{ steps.accept.outcome }}' -ne 'success') { throw 'OKX_DAILY_EVIDENCE_NOT_ACCEPTED' }
-          Write-Host 'WINDOWS_OKX_DAILY_ONLY_NO_5M_NO_ORDERS'
+            git commit -m "OKX daily altcoin screening $day [NO 5M, NO TRADES]"
+            if ($LASTEXITCODE -ne 0) { throw 'OBSERVATION_COMMIT_FAILED' }
+            git push origin ('HEAD:refs/heads/' + $branch)
+            if ($LASTEXITCODE -ne 0) { throw 'OBSERVATION_PUSH_FAILED' }
+          } elseif ($LASTEXITCODE -ne 0) { throw 'OBSERVATION_DIFF_FAILED' }
+          else { Write-Host 'SAME_DAILY_REPORT_ALREADY_PUBLISHED' }
+          Write-Host 'WINDOWS_OKX_DAILY_PUBLISHED_ZERO_5M_NO_TRADES'
