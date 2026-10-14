@@ -1,10 +1,5 @@
 name: Bitlanglang P3 Buy-Point and Drawdown Attribution
 on:
-  push:
-    paths:
-      - 'bitlanglang/p3_failure_attribution.py'
-      - 'bitlanglang/test_p3_failure_attribution.py'
-      - '.github/workflows/bitlanglang-p3-attribution.yml'
   workflow_dispatch:
 permissions:
   contents: read

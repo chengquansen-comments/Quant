@@ -1,10 +1,5 @@
 name: Bitlanglang P1 Continuous Historical Acceptance
 on:
-  push:
-    paths:
-      - 'bitlanglang/historical_pit_continuous_v1.py'
-      - 'bitlanglang/test_historical_pit_continuous.py'
-      - '.github/workflows/bitlanglang-p1-continuous.yml'
   workflow_dispatch:
 permissions:
   contents: read

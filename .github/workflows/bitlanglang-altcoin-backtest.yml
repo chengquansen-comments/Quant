@@ -1,11 +1,5 @@
 name: Bitlanglang Altcoin Historical Backtest
 on:
-  push:
-    paths:
-      - 'bitlanglang/altcoin_historical_v1.py'
-      - 'bitlanglang/test_altcoin_historical.py'
-      - 'bitlanglang/altcoin_backtest_audit.py'
-      - '.github/workflows/bitlanglang-altcoin-backtest.yml'
   workflow_dispatch:
 permissions:
   contents: read

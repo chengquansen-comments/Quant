@@ -1,12 +1,6 @@
 name: Bitlanglang Historical Backtest v2
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'bitlanglang/historical_backtest_phase1.py'
-      - 'bitlanglang/historical_backtest_v2.py'
-      - 'bitlanglang/test_historical_backtest_v2.py'
-      - '.github/workflows/bitlanglang-historical-backtest.yml'
 permissions:
   contents: read
 jobs:

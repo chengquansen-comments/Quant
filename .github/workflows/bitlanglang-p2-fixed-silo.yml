@@ -1,10 +1,5 @@
 name: Bitlanglang P2 Original-MD Fixed-Silo Historical Acceptance
 on:
-  push:
-    paths:
-      - 'bitlanglang/historical_pit_silo_v2.py'
-      - 'bitlanglang/test_historical_pit_silo_v2.py'
-      - '.github/workflows/bitlanglang-p2-fixed-silo.yml'
   workflow_dispatch:
 permissions:
   contents: read

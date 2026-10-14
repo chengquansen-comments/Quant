@@ -1,11 +1,5 @@
 name: Bitlanglang P4 Historical Pullback Event Replay
 on:
-  push:
-    paths:
-      - 'bitlanglang/p4_pullback_events.py'
-      - 'bitlanglang/p4_historical_event_backtest.py'
-      - 'bitlanglang/test_p4_pullback_events.py'
-      - '.github/workflows/bitlanglang-p4-pullback-events.yml'
   workflow_dispatch:
 permissions:
   contents: read

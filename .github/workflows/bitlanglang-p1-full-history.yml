@@ -1,8 +1,5 @@
 name: Bitlanglang P1 Full Continuous History 2023-2026
 on:
-  push:
-    paths:
-      - '.github/workflows/bitlanglang-p1-full-history.yml'
   workflow_dispatch:
 permissions:
   contents: read
