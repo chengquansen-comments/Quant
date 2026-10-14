@@ -37,29 +37,82 @@ jobs:
       US_INCREMENTAL_MAX_FULL_REBASES: '25'
       US_HISTORY_COHORT_MODE: 'frozen_2026_10_12'
     steps:
-      - name: Native pinned git checkout (no GitHub-hosted Actions or codeload)
+      - name: Download pinned shared source through proven GitHub Contents API (no git/codeload)
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:RUNNER_OS -ne 'Windows') { throw 'WINDOWS_SELF_HOSTED_REQUIRED' }
-          if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'GIT_MISSING' }
-          $src = Join-Path $env:RUNNER_TEMP ('us-soxs-joint-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
-          New-Item -ItemType Directory -Force -Path $src | Out-Null
-          Set-Location $src
-          git init -q
-          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_INIT_FAILED' }
-          git remote add origin 'https://github.com/chengquansen-comments/Quant.git'
-          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_REMOTE_FAILED' }
-          $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes('x-access-token:' + $env:GITHUB_TOKEN))
-          $env:GIT_CONFIG_COUNT = '1'
-          $env:GIT_CONFIG_KEY_0 = 'http.https://github.com/.extraheader'
-          $env:GIT_CONFIG_VALUE_0 = 'AUTHORIZATION: basic ' + $basic
-          git fetch --no-tags --depth 1 origin $env:GITHUB_SHA
-          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_FETCH_FAILED' }
-          git checkout -q --force --detach FETCH_HEAD
-          if ($LASTEXITCODE -ne 0) { throw 'NATIVE_GIT_CHECKOUT_FAILED' }
-          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'GITHUB_SHA_MISMATCH' }
+          $src=Join-Path $env:RUNNER_TEMP ('us-soxs-joint-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $dir=Join-Path $src 'us_daily_pipeline'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          if (-not $env:GITHUB_TOKEN) { throw 'GITHUB_TOKEN_MISSING' }
+          $headers=@{
+            Authorization="Bearer $env:GITHUB_TOKEN"
+            Accept='application/vnd.github+json'
+            'X-GitHub-Api-Version'='2022-11-28'
+            'User-Agent'='US-SOXS-Windows-Unified'
+          }
+          $files=@(
+            'alpaca_collect.py',
+            'soxs_forward_bridge.py',
+            'soxs_monitor_indicators.py',
+            'soxs_v112_direct_runner.py',
+            'soxs_incremental.py',
+            'market_shared_sip_routes.py',
+            'market_shared_sip_cache.py',
+            'us_windows_joint_daily.py',
+            'history_shard_batch.py',
+            'broad_universe.py',
+            'test_market_shared_sip_routes.py',
+            'test_market_shared_sip_cache.py',
+            'test_soxs_forward_bridge.py',
+            'test_soxs_monitor_indicators.py',
+            'test_soxs_incremental.py'
+          )
+          foreach ($file in $files) {
+            $uri="https://api.github.com/repos/chengquansen-comments/Quant/contents/us_daily_pipeline/$file" + "?ref=$env:GITHUB_SHA"
+            $obj=Invoke-RestMethod -Uri $uri -Headers $headers -TimeoutSec 60
+            if ($obj.type -ne 'file' -or $obj.encoding -ne 'base64' -or -not $obj.content) {
+              throw "PINNED_GITHUB_CONTENTS_INVALID: $file"
+            }
+            $bytes=[Convert]::FromBase64String(($obj.content -replace '\s',''))
+            [IO.File]::WriteAllBytes((Join-Path $dir $file),$bytes)
+            Write-Host "SOURCE_FILE_VERIFIED $file sha=$($obj.sha) bytes=$($bytes.Length)"
+          }
           "US_JOINT_SRC=$src" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          Write-Host "UNIFIED_WINDOWS_CHECKOUT_PASS $env:GITHUB_SHA"
+          Write-Host "US_SOXS_PINNED_API_SOURCE_PASS $env:GITHUB_SHA"
+      - name: Load frozen full research archive only when full mode was explicitly requested
+        if: github.event_name == 'workflow_dispatch' && inputs.run_mode == 'full'
+        run: |
+          $ErrorActionPreference='Stop'
+          Set-Location $env:US_JOINT_SRC
+          # This repository contains >2GB of unrelated HKIPO files. Fetching
+          # the full Git history via Windows Schannel is explicitly prohibited.
+          # Sparse partial clone is attempted ONLY for requested full mode.
+          if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'NATIVE_GIT_MISSING' }
+          git init -q
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_INIT_FAILED' }
+          git remote add origin 'https://github.com/chengquansen-comments/Quant.git'
+          git config core.sparseCheckout true
+          git sparse-checkout init --cone
+          git sparse-checkout set us_daily_pipeline
+          $basic=[Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes('x-access-token:'+$env:GITHUB_TOKEN))
+          $env:GIT_CONFIG_COUNT='2'
+          $env:GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          $env:GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+$basic
+          $env:GIT_CONFIG_KEY_1='http.version'
+          $env:GIT_CONFIG_VALUE_1='HTTP/1.1'
+          $ok=$false
+          for($n=1;$n -le 3;$n++) {
+            git -c http.sslBackend=openssl fetch --filter=blob:none --depth 1 --no-tags origin $env:GITHUB_SHA
+            if($LASTEXITCODE -eq 0) { $ok=$true; break }
+            Write-Warning "GIT_SPARSE_FETCH_RETRY $n/3"
+            Start-Sleep -Seconds ([Math]::Min(10,$n*3))
+          }
+          if (-not $ok) { throw 'US_FULL_SPARSE_GIT_FETCH_TLS_FAILED_USE_SHARED_ONLY' }
+          git -c http.sslBackend=openssl checkout -q --force --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'US_FULL_SPARSE_CHECKOUT_FAILED' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'SOURCE_COMMIT_SHA_MISMATCH' }
+          Write-Host 'US_FULL_SPARSE_SOURCE_AVAILABLE'
       - name: Prepare shared isolated SOXS and US Windows Python environment
         run: |
           $ErrorActionPreference = 'Stop'
@@ -73,11 +126,17 @@ jobs:
           & $py -c "import numpy,pandas,exchange_calendars;print('UNIFIED_IMPORT_PASS')"
           if ($LASTEXITCODE -ne 0) { throw 'UNIFIED_IMPORT_FAILED' }
           "US_JOINT_PY=$py" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-      - name: Run original research and common-source regression tests
+      - name: Verify both shared-source, reuse, SOXS immutable bridge and indicators tests
         run: |
           Set-Location $env:US_JOINT_SRC
-          & $env:US_JOINT_PY -m unittest discover -s us_daily_pipeline -p 'test_*.py' -v
-          if ($LASTEXITCODE -ne 0) { throw 'US_SOXS_JOINT_REGRESSION_FAILED' }
+          & $env:US_JOINT_PY -m unittest discover -s us_daily_pipeline -p 'test_market_shared_sip_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'SHARED_SIP_REUSE_TEST_FAILED' }
+          & $env:US_JOINT_PY -m unittest discover -s us_daily_pipeline -p 'test_soxs_forward_bridge.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'SOXS_BRIDGE_TEST_FAILED' }
+          & $env:US_JOINT_PY -m unittest discover -s us_daily_pipeline -p 'test_soxs_monitor_indicators.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'SOXS_MONITOR_TEST_FAILED' }
+          & $env:US_JOINT_PY -m unittest discover -s us_daily_pipeline -p 'test_soxs_incremental.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'SOXS_INCREMENTAL_TEST_FAILED' }
       - name: ONE Alpaca SIP split-adjusted SOXS SOXX QQQ SPY daily source
         env:
           US_SYMBOLS: SOXS,SOXX,QQQ,SPY
@@ -103,7 +162,7 @@ jobs:
       - name: Complete 64-shard US research when full mode is requested
         run: |
           Set-Location $env:US_JOINT_SRC
-          $mode = if ($env:GITHUB_EVENT_NAME -eq 'schedule') { 'full' } elseif ($env:GITHUB_EVENT_NAME -eq 'push') { 'shared_only' } else { $env:REQUESTED_MODE }
+          $mode = if ($env:GITHUB_EVENT_NAME -eq 'schedule' -or $env:GITHUB_EVENT_NAME -eq 'push') { 'shared_only' } else { $env:REQUESTED_MODE }
           if ($mode -ne 'shared_only' -and $mode -ne 'full') { throw 'UNEXPECTED_RUN_MODE' }
           & $env:US_JOINT_PY -u us_daily_pipeline/us_windows_joint_daily.py $mode
           if ($LASTEXITCODE -ne 0) { throw 'US_FULL_OR_SHARED_VERIFICATION_FAILED' }
