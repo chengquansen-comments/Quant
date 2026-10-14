@@ -23,7 +23,7 @@
 
 任何重要证据缺失就输出 NO_TRADE、逐币拒绝原因。即使全部研究门槛通过，输出也只是 CONDITIONAL_SIGNALS，不会直接执行。
 
-**2026-10-14 采集门控修复：** 旧版`scan.py`此前在日线判断之前，无条件请求BTC、ETH及前十山寨的5分钟现货K线；`okx_shadow_v1.snapshot()`也会在没有合格山寨时无条件请求BTC合约5分钟Trade/Mark。两处已修复为**日线季节许可 AND 最新三项硬指标合格 → 才可读5分钟**；`bitlanglang-okx-5m.yml`原先已具备独立预检。日线与Funding不因5分钟跳过而取消。每次采集记录`five_minute_preconditions`、`five_minute_collection.five_minute_api_requests`（旧市场流水线）或`daily_snapshot_5m_market_api_requests`（OKX影子日报）。离线回归为`test_scan_5m_gate.py`和`test_okx_shadow_v1.py`；所有研究信号仍为NO TRADE。
+**2026-10-14 采集门控修复：** 旧版`scan.py`此前在日线判断之前，无条件请求BTC、ETH及前十山寨的5分钟现货K线；`okx_shadow_v1.snapshot()`也会在没有合格山寨时无条件请求BTC合约5分钟Trade/Mark。两处已修复：旧日线行情工作流先计算**春夏许可 AND 最新三项硬指标**，仅对合格山寨币提取5分钟K线；OKX影子日线任务则**彻底取消所有5分钟请求**，仅将合格名单交给`bitlanglang-okx-5m.yml`独立工作流按门槛读取。日线与Funding不因5分钟跳过而取消。每次采集记录`five_minute_preconditions`、`five_minute_collection.five_minute_api_requests`（旧市场流水线）或`daily_snapshot_5m_market_api_requests`（OKX影子日报）。离线回归为`test_scan_5m_gate.py`和`test_okx_shadow_v1.py`；所有研究信号仍为NO TRADE。
 
 ## 输出与验收
 
