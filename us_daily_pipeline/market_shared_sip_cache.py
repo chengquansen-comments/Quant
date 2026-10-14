@@ -39,7 +39,9 @@ def audited_cache(path,start,end,completed,symbols):
         raise ValueError("UNIFIED_CACHE_GATE: index cache membership tampered")
     if start.tzinfo is None or end.tzinfo is None or start>=end:
         raise ValueError("UNIFIED_CACHE_GATE: invalid requested source range")
-    first=start.astimezone(ZoneInfo("America/New_York")).date()
+    # Alpaca US 1Day UTC timestamps fall on the same civil date as their
+    # NYSE session, even though start=00:00Z is the prior NY calendar day.
+    first=start.astimezone(dt.timezone.utc).date()
     last=min(completed,(end-dt.timedelta(microseconds=1)).astimezone(
         ZoneInfo("America/New_York")).date())
     if first>last:return {}
