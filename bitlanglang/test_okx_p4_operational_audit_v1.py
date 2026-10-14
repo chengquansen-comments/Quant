@@ -6,9 +6,9 @@ import unittest
 import okx_p4_operational_audit_v1 as p4
 
 UTC=dt.timezone.utc
-DAY="2026-10-13"
-START=dt.datetime(2026,10,13,0,1,tzinfo=UTC)
-CLOSE=int(dt.datetime(2026,10,13,4,5,tzinfo=UTC).timestamp()*1000)
+DAY="2026-10-14"
+START=dt.datetime(2026,10,14,0,1,tzinfo=UTC)
+CLOSE=int(dt.datetime(2026,10,14,4,5,tzinfo=UTC).timestamp()*1000)
 
 def runs(count=288):
     return [
@@ -35,6 +35,14 @@ def row(ms=CLOSE, turns=None, overlap=None, p3=None, state="OKX_5M_RESEARCH_ONLY
         "trade_signal_count":0}
 
 class P4AuditTests(unittest.TestCase):
+    def test_partial_first_day_expected_since_actual_activation_only(self):
+        earlier=p4.audit("2026-10-13",[],[])
+        self.assertEqual(earlier["expected_cron_dispatches"],125)
+        self.assertEqual(earlier["expected_first_cron_utc"],
+                         "2026-10-13T13:36:00+00:00")
+        self.assertEqual(earlier["dispatch_count_shortfall_lower_bound"],125)
+        self.assertEqual(p4.audit("2026-10-12",[],[])["expected_cron_dispatches"],0)
+
     def test_288_completed_dispatches_without_bars_are_not_marked_market_outage(self):
         a=p4.audit(DAY,runs(),[])
         self.assertEqual(a["observed_scheduled_workflow_runs"],288)
@@ -96,7 +104,7 @@ class P4AuditTests(unittest.TestCase):
             p4.audit(DAY,runs(1),[r])
 
     def test_future_candle_rejected(self):
-        r=row(int(dt.datetime(2026,10,14,0,0,tzinfo=UTC).timestamp()*1000))
+        r=row(int(dt.datetime(2026,10,15,0,0,tzinfo=UTC).timestamp()*1000))
         with self.assertRaisesRegex(p4.AuditError,"CANDLE_OUTSIDE_REQUESTED_DAY"):
             p4.audit(DAY,runs(1),[r])
 
