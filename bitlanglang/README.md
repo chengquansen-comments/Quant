@@ -6,7 +6,7 @@
 
 - GitHub Actions：北京时间每日 08:00；也支持 workflow_dispatch、代码推送回归。
 - Binance Spot USDT 24小时滚动涨幅前十（除 BTC/ETH）；逐一检查至少90根已收盘日K，不足则向后递补，**同时完整保留原始涨幅前十与排除名单**。行情源异常时尝试 OKX；不同来源的合约mark不混用。
-- BTC/ETH与10个可研究候选，每币至少90根已收盘日K、50根已收盘5分钟K；Binance山寨币实际请求500根5m K线。所有数据保留 UTC 时间戳；本系统绝不造K线。
+- BTC/ETH与10个可研究候选：日线先行，每币至少90根完整已收盘UTC日K；**只有市场春夏许可通过，且至少一只原榜山寨币最新完整日线三项硬指标全部通过，才启动5分钟行情请求**。未达标时BTC、ETH及所有山寨币的5分钟K线请求数均为0；达标后只获取合格山寨币的5分钟K线，币安每币至多请求500根（OKX每币至多100根）。绝不造K线，任何缺数据均拒绝交易。
 - 尝试读取 Binance 公共USDT永续合约交易状态和实时标记价；API受限或标记价超时则拒绝交易，不阻断观察日报。
 
 ## 原规则与工程代理（不是原作者给出的全部数值）
@@ -22,6 +22,8 @@
 9. 一次只持一笔，资金三分隔离；**系统无法读取账户当前仓位，不发可自动执行指令**。
 
 任何重要证据缺失就输出 NO_TRADE、逐币拒绝原因。即使全部研究门槛通过，输出也只是 CONDITIONAL_SIGNALS，不会直接执行。
+
+**2026-10-14 采集门控修复：** 旧版`scan.py`此前在日线判断之前，无条件请求BTC、ETH及前十山寨的5分钟现货K线；`okx_shadow_v1.snapshot()`也会在没有合格山寨时无条件请求BTC合约5分钟Trade/Mark。两处已修复为**日线季节许可 AND 最新三项硬指标合格 → 才可读5分钟**；`bitlanglang-okx-5m.yml`原先已具备独立预检。日线与Funding不因5分钟跳过而取消。每次采集记录`five_minute_preconditions`、`five_minute_collection.five_minute_api_requests`（旧市场流水线）或`daily_snapshot_5m_market_api_requests`（OKX影子日报）。离线回归为`test_scan_5m_gate.py`和`test_okx_shadow_v1.py`；所有研究信号仍为NO TRADE。
 
 ## 输出与验收
 
