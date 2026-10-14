@@ -30,9 +30,33 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile bitlanglang/okx_p4_operational_audit_v1.py bitlanglang/test_okx_p4_operational_audit_v1.py
-          cd bitlanglang
-          python3 -m unittest -v test_okx_p4_operational_audit_v1
+          (
+            python3 -m py_compile bitlanglang/okx_p4_operational_audit_v1.py bitlanglang/test_okx_p4_operational_audit_v1.py
+            cd bitlanglang
+            python3 -m unittest -v test_okx_p4_operational_audit_v1
+          ) 2>&1 | tee "$RUNNER_TEMP/p4_ci_tests.log"
+      - name: Preserve failure transcript for debugging
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/p4_ci_tests.log" || printf 'Checkout/setup failure before Python tests\n' > "$RUNNER_TEMP/p4_ci_tests.log"
+          BRANCH=bitlanglang-okx-p4-diagnostics
+          git config user.name bitlanglang-p4-diag-bot
+          git config user.email bitlanglang-p4-diag-bot@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "refs/remotes/origin/$BRANCH"
+          else
+            git checkout --orphan "$BRANCH"
+            git rm -rf --quiet . || true
+          fi
+          cp "$RUNNER_TEMP/p4_ci_tests.log" p4_ci_latest.log
+          git add p4_ci_latest.log
+          if ! git diff --cached --quiet; then
+            git commit -m 'P4 offline audit regression failure evidence (test logs only)'
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
   historical_daily_audit:
     needs: offline_audit_tests
     if: github.event_name != 'push'
