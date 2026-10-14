@@ -142,12 +142,9 @@ def change_28d(rows,cutoff,max_age):
     latest=latest_asof(rows,cutoff,max_age)
     if latest is None:return None
     target=dt.date.fromisoformat(latest["date"])-dt.timedelta(days=28)
-    old=latest_asof(rows,min(cutoff,target),max_age)
-    if old is None:return None
-    # Latest 'old' data must have already been released by *current* vintage too.
-    old_asof=latest_asof(rows,cutoff,100000)
-    if old_asof is None:return None
-    # Re-evaluate exact observation date from current vintage, avoiding revision mix.
+    # Compare BOTH points in the SAME historical ALFRED vintage. Older releases
+    # must not be needlessly required to exist in a different earlier vintage.
+    # This protects against mixing future revisions into an older observation.
     cutoff_eligible=[(obs,a,b,v) for obs,a,b,v in rows
                      if obs<=target and a<=cutoff<=b]
     if not cutoff_eligible:return None
