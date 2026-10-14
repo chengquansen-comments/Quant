@@ -186,16 +186,25 @@ def render(result):
         ]
     else:
         lines += ["**P1买点状态未采集或缺少历史证据，全部待确认。**", ""]
+    five_info=result.get("btc_swap_5m_and_mark",{})
+    if five_info.get("status")=="SKIPPED_NO_ELIGIBLE_ALT":
+        five_evidence=(
+            "**未发现同时满足春夏许可及最新完整日线三项硬指标的山寨币，"
+            "本次未发起任何5分钟成交K线或Mark API请求（0次）。**"
+            "独立5分钟任务按同一规则跳过；0个已验证可执行买点。")
+    else:
+        five_evidence=(
+            f"本次只核对了BTC永续成交K线与Mark Price一致的"
+            f" **{five_info.get('aligned_bars',0)}** 根已收盘5分钟K线；"
+            "**候选山寨币的5分钟入场确认还须由独立5分钟任务逐币核验。**"
+            "因此日线报告不生成入场价、止损价、止盈价和杠杆。")
     lines += [
         "## 五、5分钟入场确认、Mark止损和两档止盈",
         "",
         "原文严格顺序：**5分钟局部低点 → 连续3根5分钟K线不创新低 →"
         " 独立的下一根阳线收盘高于前一根K线最高价**。不能把反弹阳线直接当作确认。",
         "",
-        f"本次只核对了BTC永续成交K线与Mark Price一致的"
-        f" **{result['btc_swap_5m_and_mark']['aligned_bars']}** 根已收盘5分钟K线；"
-        "**前十山寨币的5分钟入场确认及其各自合约Mark Price未逐币核验**。"
-        "因此**0个已验证可执行买点**，不生成入场价、止损价、止盈价和杠杆。",
+        five_evidence,
         "",
         "仅当所有入场条件成立时：止损设在5分钟拐点低点下方**0.5%—1%**，"
         "使用**同交易所同合约Mark Price**触发；山寨杠杆不高于"
