@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 9
     defaults:
       run:
-        shell: powershell
+        shell: 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ". ''{0}''"'
     steps:
       - name: Probe local Python Git HTTPS and OKX without external actions
         run: |
