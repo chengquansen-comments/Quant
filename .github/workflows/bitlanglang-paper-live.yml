@@ -1,7 +1,5 @@
 name: Bitlanglang C Best-Effort Paper Runner (NO ORDERS)
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       action:

@@ -2,20 +2,9 @@ name: Bitlanglang OKX Native Shadow Snapshot (NO TRADES)
 on:
   workflow_dispatch:
   schedule:
-    # Rebuild after the latest UTC daily close so 5m safety preflight
-    # can use yesterday's complete bars with a shorter midnight blackout.
+    # Only automated Bitlanglang job: once-daily closed UTC day spot alt selection.
+    # Never request five-minute candles; preserve NO TRADE.
     - cron: '13 0 * * *'
-  push:
-    paths:
-      - 'bitlanglang/okx_shadow_v1.py'
-      - 'bitlanglang/okx_buy_point_states_v1.py'
-      - 'bitlanglang/test_okx_buy_point_states_v1.py'
-      - 'bitlanglang/p4_pullback_events.py'
-      - 'bitlanglang/test_okx_shadow_v1.py'
-      - 'bitlanglang/okx_original_md_daily.py'
-      - 'bitlanglang/historical_pit_universe_v1.py'
-      - 'bitlanglang/original_md_diagnostics.py'
-      - '.github/workflows/bitlanglang-okx-shadow.yml'
 permissions:
   contents: write
 concurrency:

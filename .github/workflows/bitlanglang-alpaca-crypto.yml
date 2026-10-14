@@ -1,8 +1,6 @@
 name: Bitlanglang Alpaca Crypto Backup Observer (NO TRADES)
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 1 * * *'
 permissions:
   contents: write
 concurrency:

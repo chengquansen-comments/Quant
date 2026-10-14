@@ -1,17 +1,6 @@
 name: Bitlanglang OKX 5m Readonly Observer (NO TRADES)
 on:
   workflow_dispatch:
-  schedule:
-    # Best-effort preflight. No 5m market requests unless season and ALL 3
-    # independent daily leader gates pass for at least one admitted leader.
-    - cron: '1-56/5 * * * *'
-  push:
-    paths:
-      - 'bitlanglang/okx_five_minute_observer.py'
-      - 'bitlanglang/test_okx_five_minute_observer.py'
-      - 'bitlanglang/okx_p3_risk_audit_v1.py'
-      - 'bitlanglang/test_okx_p3_risk_audit_v1.py'
-      - '.github/workflows/bitlanglang-okx-5m.yml'
 permissions:
   contents: write
 concurrency:

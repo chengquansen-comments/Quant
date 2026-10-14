@@ -1,12 +1,6 @@
 name: Bitlanglang Market Evidence
 on:
-  push:
-    paths:
-      - 'bitlanglang/**'
-      - '.github/workflows/bitlanglang-market.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '0 0 * * *'
 permissions:
   contents: read
 jobs:
