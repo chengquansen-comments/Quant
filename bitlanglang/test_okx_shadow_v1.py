@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline OKX native Spot -> frozen P2 research -> native SWAP Mark/Funding."""
 import datetime as dt,urllib.parse,unittest
+from unittest import mock
 import okx_shadow_v1 as okx
 
 DAY_MS=okx.DAY_MS
@@ -147,6 +148,73 @@ class OKXShadowTests(unittest.TestCase):
         self.assertTrue(replay["current_live_spot_survivorship_bias"])
         self.assertFalse(replay["historical_full_universe_pit_certified"])
         self.assertFalse(replay["eligible_to_auto_trade"])
+    def test_no_qualified_alt_skips_both_daily_btc_5m_api_paths(self):
+        # This is the regression for the unconditional BTC 5m fetch formerly
+        # present in snapshot() even when the alt 5m eligibility list was empty.
+        class RecordingClient:
+            def __init__(self):
+                self.ms=int(dt.datetime.now(UTC).timestamp()*1000)
+                self.five_calls=[]
+                self.funding_calls=[]
+            def server_ms(self):
+                return self.ms
+            def instruments(self):
+                return {},{},{"BTCUSDT":"BTC-USDT-SWAP"}
+            def futures_five(self,inst,ts):
+                self.five_calls.append((inst,ts))
+                return {"aligned_bars":7}
+            def funding(self,inst,ts):
+                self.funding_calls.append((inst,ts))
+                return {"settled_records":1}
+        fake=RecordingClient()
+        daily={"five_minute_preconditions":{
+            "status":"SKIP_5M","eligible_symbols":[],"eligible_symbol_count":0}}
+        with mock.patch.object(okx,"load_daily_snapshot",return_value=daily):
+            result=okx.snapshot(fake)
+        self.assertEqual(fake.five_calls,[])
+        self.assertEqual(result["daily_snapshot_5m_market_api_requests"],0)
+        self.assertFalse(result["five_minute_fetch_started"])
+        self.assertEqual(result["btc_swap_5m_and_mark"]["aligned_bars"],0)
+        self.assertEqual(result["btc_swap_5m_and_mark"]["status"],
+                         "SKIPPED_NO_ELIGIBLE_ALT")
+        self.assertEqual(result["btc_swap_5m_and_mark"]["exchange_api_requests_during_5m_fetch"],0)
+        self.assertEqual(len(fake.funding_calls),1)
+
+    def test_daily_btc_5m_reference_only_if_alt_gate_ready(self):
+        class RecordingClient:
+            def __init__(self):
+                self.ms=int(dt.datetime.now(UTC).timestamp()*1000)
+                self.five_calls=0
+            def server_ms(self):
+                return self.ms
+            def instruments(self):
+                return {},{},{"BTCUSDT":"BTC-USDT-SWAP"}
+            def futures_five(self,inst,ts):
+                self.five_calls+=1
+                return {"aligned_bars":7}
+            def funding(self,inst,ts):
+                return {"settled_records":1}
+        fake=RecordingClient()
+        daily={"five_minute_preconditions":{
+            "status":"GATE_READY","eligible_symbols":["ALPHAUSDT"],"eligible_symbol_count":1}}
+        with mock.patch.object(okx,"load_daily_snapshot",return_value=daily):
+            result=okx.snapshot(fake)
+        self.assertEqual(fake.five_calls,1)
+        self.assertEqual(result["daily_snapshot_5m_market_api_requests"],2)
+        self.assertTrue(result["five_minute_fetch_started"])
+
+    def test_no_candidate_daily_report_discloses_5m_api_zero(self):
+        import okx_original_md_daily as report
+        from unittest import mock as _mock
+        daily=okx.load_daily_snapshot(self.client(),NOW)
+        dummy={"status":"OKX_SHADOW_RESEARCH_ONLY",
+               "observed_at_utc":"2026-10-13T04:05:00+00:00",
+               "native_data":daily,
+               "btc_swap_5m_and_mark":{"status":"SKIPPED_NO_ELIGIBLE_ALT","aligned_bars":0},
+               "btc_swap_realized_funding":{"settled_records":1}}
+        rendered=report.render(dummy)
+        self.assertIn("未发起任何5分钟成交K线或Mark API请求（0次）",rendered)
+
     def test_season_fails_closed_if_market_breadth_is_missing(self):
         b=[{"t":DAY-(89-i)*DAY_MS,"o":100,"h":102,"l":98,
             "c":100,"v":10} for i in range(90)]
