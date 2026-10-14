@@ -333,7 +333,7 @@ def render(result):
       "|---|---|---:|---:|---:|---:|---:|---|"]
     for s in result["strategies"].values():
         q=s["research_shadow_proposal"]
-        name=("保持$5/$10M" if q is None else f"影子\${q['price_min']:g}/\${int(q['adv20_min']/1e6)}M")
+        name=("保持$5/$10M" if q is None else f"影子${q['price_min']:g}/${int(q['adv20_min']/1e6)}M")
         x=s["holdout"]["indices"]["SPY"]["matched_direction_excess"]
         y=s["holdout"]["indices"]["QQQ"]["matched_direction_excess"]
         out.append("| "+s["strategy_name"]+" | "+name+" | "+
@@ -351,6 +351,12 @@ def run(root=ROOT,env=None):
     folder=root/"output"/"threshold_study"
     study=json.loads((folder/"threshold_walkforward.json").read_text(encoding="utf-8"))
     events=read_events(folder,study)
+    # Locked original supplemental cost: do not compare apples to oranges.
+    import daily_report
+    assumptions=daily_report.read_json(root/"supplemental_assumptions_v1.json")
+    if (assumptions.get("metadata",{}).get("cost_bps_each_side")!=15 or
+        assumptions.get("status")!="UNVALIDATED_NO_LIVE_ORDERS"):
+        raise ValueError("INDEX_GATE: fee assumptions deviate from frozen source study")
     source=folder/"sp500_nasdaq100_sip_benchmarks.json"
     if not source.is_file():
         raise RuntimeError("INDEX_GATE: verified SPY/QQQ SIP data missing; do not invent market baseline")
