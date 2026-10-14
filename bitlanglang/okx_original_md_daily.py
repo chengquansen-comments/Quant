@@ -192,12 +192,17 @@ def render(result):
             "**未发现同时满足春夏许可及最新完整日线三项硬指标的山寨币，"
             "本次未发起任何5分钟成交K线或Mark API请求（0次）。**"
             "独立5分钟任务按同一规则跳过；0个已验证可执行买点。")
+    elif five_info.get("status")=="DELEGATED_TO_QUALIFIED_ALT_5M_OBSERVER":
+        five_evidence=(
+            "**日线任务不提取任何5分钟行情（0次请求）。**"
+            "合格山寨币交由独立5分钟工作流逐币确认成交K线与Mark；"
+            "尚未取得独立工作流结果之前不能声称出现入场信号。")
     else:
         five_evidence=(
-            f"本次只核对了BTC永续成交K线与Mark Price一致的"
-            f" **{five_info.get('aligned_bars',0)}** 根已收盘5分钟K线；"
-            "**候选山寨币的5分钟入场确认还须由独立5分钟任务逐币核验。**"
-            "因此日线报告不生成入场价、止损价、止盈价和杠杆。")
+            f"本次仅有BTC永续成交K线与Mark Price一致的"
+            f" **{five_info.get('aligned_bars',0)}** 根5分钟历史证据；"
+            "**候选山寨的5分钟入场确认须独立核验。**"
+            "日线报告不生成任何入场价、止损价、止盈价和杠杆。")
     lines += [
         "## 五、5分钟入场确认、Mark止损和两档止盈",
         "",
