@@ -50,7 +50,7 @@ jobs:
             if ($item.type -ne 'file' -or $item.encoding -ne 'base64' -or -not $item.content) {
               throw "GITHUB_CONTENTS_BAD_RESPONSE: $file"
             }
-            $bytes = [Convert]::FromBase64String(($item.content -replace '\\s',''))
+            $bytes = [Convert]::FromBase64String(($item.content -replace '\s',''))
             [IO.File]::WriteAllBytes((Join-Path $dest $file), $bytes)
             Write-Host "SOURCE_VERIFIED $file sha=$($item.sha) bytes=$($bytes.Length)"
           }
