@@ -1,5 +1,8 @@
 name: US + SOXS Unified Windows SIP Collection (NO ORDERS)
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/us-soxs-unified-windows.yml']
   workflow_dispatch:
     inputs:
       run_mode:
@@ -100,7 +103,7 @@ jobs:
       - name: Complete 64-shard US research when full mode is requested
         run: |
           Set-Location $env:US_JOINT_SRC
-          $mode = if ($env:GITHUB_EVENT_NAME -eq 'schedule') { 'full' } else { $env:REQUESTED_MODE }
+          $mode = if ($env:GITHUB_EVENT_NAME -eq 'schedule') { 'full' } elseif ($env:GITHUB_EVENT_NAME -eq 'push') { 'shared_only' } else { $env:REQUESTED_MODE }
           if ($mode -ne 'shared_only' -and $mode -ne 'full') { throw 'UNEXPECTED_RUN_MODE' }
           & $env:US_JOINT_PY -u us_daily_pipeline/us_windows_joint_daily.py $mode
           if ($LASTEXITCODE -ne 0) { throw 'US_FULL_OR_SHARED_VERIFICATION_FAILED' }
