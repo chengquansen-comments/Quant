@@ -165,16 +165,26 @@ jobs:
           if day=="unknown": day=dt.datetime.now(dt.timezone.utc).date().isoformat()
           path=pathlib.Path("by_day")/(day+".ndjson")
           path.parent.mkdir(parents=True,exist_ok=True)
+          audit_rows=[
+              {"symbol":item["symbol"],**item["p3_closed_bar_risk_audit"]}
+              for item in j.get("candidates",[])
+              if item.get("p3_closed_bar_risk_audit",{}).get("status")
+              in ("HISTORICAL_RISK_GEOMETRY_PASS_NOT_EXECUTABLE","REJECTED")]
           row={"observed_at_utc":j.get("observed_at_utc"),
                "latest_closed_bar_ms":j.get("latest_closed_bar_ms"),
                "status":j["status"],"watchlist_size":j.get("watchlist_size"),
                "qualified_symbols":j.get("five_minute_qualified_symbol_count"),
                "turns":j.get("five_minute_turn_observations",[]),
+               "daily_5m_research_overlap":j.get("combined_daily_5m_research_observations",[]),
+               "p3_risk_geometry_pass":j.get("p3_retrospective_risk_geometry_pass_observations",[]),
+               "p3_audits":audit_rows,
                "on_time":j.get("on_time_for_new_signal",False),
                "missed_intervals":j.get("missed_5m_intervals_since_previous"),
                "trade_signal_count":0}
           prev=json.loads(path.read_text(encoding="utf8").splitlines()[-1]) if path.exists() and path.stat().st_size else None
-          if not prev or (prev.get("latest_closed_bar_ms"),prev.get("status"))!=(row["latest_closed_bar_ms"],row["status"]):
+          compare_keys=("latest_closed_bar_ms","status","daily_5m_research_overlap",
+                        "p3_risk_geometry_pass","p3_audits")
+          if not prev or any(prev.get(k)!=row.get(k) for k in compare_keys):
               with path.open("a",encoding="utf8") as f:
                   f.write(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")
           PY
