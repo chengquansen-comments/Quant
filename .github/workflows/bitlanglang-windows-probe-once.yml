@@ -1,0 +1,52 @@
+name: Bitlanglang Windows Self-Hosted Network Probe (One Shot, NO TRADES)
+on:
+  push:
+    paths:
+      - '.github/workflows/bitlanglang-windows-probe-once.yml'
+permissions:
+  contents: read
+jobs:
+  network_probe:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 9
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Probe local Python Git HTTPS and OKX without external actions
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Host "RUNNER_NAME=$env:RUNNER_NAME OS=$env:RUNNER_OS"
+          Write-Host "WORKSPACE=$env:GITHUB_WORKSPACE"
+          foreach ($cmd in @('python','py','git','curl.exe')) {
+            $found = Get-Command $cmd -ErrorAction SilentlyContinue
+            if ($null -ne $found) {
+              Write-Host "TOOL_OK $cmd at $($found.Source)"
+              & $cmd --version 2>&1 | Select-Object -First 2 | ForEach-Object { Write-Host $_ }
+            } else { Write-Host "TOOL_MISSING $cmd" }
+          }
+          $ErrorActionPreference='Continue'
+          Write-Host 'PROBE_GIT_LSREMOTE_START'
+          git ls-remote https://github.com/chengquansen-comments/Quant.git HEAD 2>&1 | Select-Object -First 5 | ForEach-Object { Write-Host $_ }
+          Write-Host "GIT_LSREMOTE_EXIT=$LASTEXITCODE"
+          $urls = @(
+            'https://api.github.com/rate_limit',
+            'https://codeload.github.com/actions/upload-artifact/zip/ea165f8d65b6e75b540449e92b4886f43607fa02',
+            'https://www.okx.com/api/v5/public/time'
+          )
+          foreach ($url in $urls) {
+            try {
+              $u = [Uri]$url
+              $request = [System.Net.HttpWebRequest]::Create($u)
+              $request.Method = 'HEAD'
+              $request.UserAgent = 'Bitlanglang-Windows-ReadOnly-Probe'
+              $request.Timeout = 12000
+              $response = $request.GetResponse()
+              Write-Host "HTTPS_OK $($u.Host) code=$([int]$response.StatusCode)"
+              $response.Close()
+            } catch {
+              Write-Host "HTTPS_FAIL $(([Uri]$url).Host): $($_.Exception.Message)"
+              if ($_.Exception.InnerException) { Write-Host "HTTPS_INNER $($_.Exception.InnerException.Message)" }
+            }
+          }
+          Write-Host 'NO_MARKET_5M_REQUESTS; NO_ORDERS; PROBE_DONE'
