@@ -4,6 +4,6 @@
   "lease": "b3644347439e4283b2046ca5c6e9b486",
   "lease_until": 1796915947,
   "owner": "codex-execution",
-  "revision": 1,
-  "status": "CLAIMED"
+  "revision": 2,
+  "status": "RUNNING"
 }
