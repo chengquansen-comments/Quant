@@ -18,6 +18,13 @@ Anything not defined there stays out of scope.
 4. Keep the SaaS / Strategy / Agent boundary intact; no premature decoupling.
 5. New strategy research must create a new strategy package, research tool, or explicit variant; do not modify historical strategy packages in place.
 
+## GitHub and ChatGPT Delivery
+
+- Deliver all Quant work products through GitHub and the ChatGPT conversation. This applies to code, research reports, backtests, visualizations, and reproducibility materials.
+- Publish each deliverable to the designated GitHub repository or its authorized artifact storage. Link to a pinned commit, pull request, release, or artifact. For a multi-file delivery, provide a GitHub index that links to the individual outputs.
+- In ChatGPT, summarize the outcome and provide clickable GitHub links. For interactive HTML, provide a working preview where supported and a downloadable copy linked from GitHub. Treat local workspace paths as supplementary references.
+- Verify that the links resolve with the intended access and open the correct version before marking the delivery complete. If a GitHub publication or link check is blocked, state the blocker and identify the pending deliverable in ChatGPT.
+
 ## Non-Negotiables
 
 1. Strategy design must preserve compounding logic.
