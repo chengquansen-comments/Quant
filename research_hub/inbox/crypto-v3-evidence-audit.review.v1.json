@@ -1,0 +1,45 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "review_id": "crypto-v3-evidence-audit-review-v1",
+  "task_id": "v3-evidence-audit",
+  "task_version": "v1",
+  "run_id": "evidence-audit-01",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/publication_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_audit.md",
+    "https://github.com/chengquansen-comments/Quant/blob/847c79193db90b03b0975bb2a95f770d1cb7ffeb/research_hub/inbox/crypto-v3-evidence-audit.v1.json"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "裁决仅针对审计任务交付，不代表原策略、周期假设、M2a或二维仓位通过。八文件已直接读取，任务协议与原派发提交逐字段一致。",
+    "完整性：独立对照原发布清单与审计记录，81个唯一条目全部匹配预期字节数和SHA256，含38份v3原始文件；执行方报告实际字节与预期81/81一致、ZIP摘要及元数据通过。Planning未重新下载ZIP或逐字节哈希全部文件，接受执行方可复核的审计记录，不冒称第二次字节复算。",
+    "来源：直接读取三个Cowen固定原文及v3副本，三个Git blob SHA和文本均一致。执行方记录原文引用行、视频、v2五条血缘及v2/v3代码与输入哈希。外部原文仅是经济假设来源。",
+    "独立复算：Planning从evidence.csv的20条逐折记录按测试原点数加权重算8组总体MSE及1−候选MSE/基线MSE，全部与汇总值一致（最大绝对差约2.22e−16）。365日R2-DD基线1.3117714783720784、候选1.0206988208633423、改善22.18928%；R2-MA365改善27.83555%；DD+duration-DD改善36.88203%；R2x-R2恶化10.22425%。2708原点、8分离标签，低于12门槛。执行方独立增广最小二乘重拟合是日级因子层复算，Planning仅独立复算折聚合，未重拟合或重建全部原始因子。",
+    "短期风险：2342原点、77分离标签，趋势相对MA365改善5.87487%，但相对Vol30、Down30、EWMA分别恶化2.98285%、1.35391%、2.08511%；原门槛均未通过，不支持价格趋势风险增量。",
+    "报告交叉核对而非独立账本复算：v2 162/0、18/0，30日滚动改善3.72366%、历史留出恶化0.23943%；同预算10800 USDT联合定投终值33434.52，对固定33306.41改善0.38464%、对回撤33545.52下降0.33089%；固定资本10000 USDT联合终值55762.92，对固定风险38415.87改善45.15595%、对纯时间75682.15下降26.31959%。仅一个完整真实现货报价周期，两类配置均未通过。",
+    "时点与等级：冻结机器协议规定日线完成后00:15 UTC信息截止，标签从下一完成收盘起算，减半事件下一UTC session生效；训练标签须在隔离前成熟。该设计不等于实际历史接收凭证；A/C为归档诊断，B为假设成交。全部历史E2，真正前瞻0。链上5789日中3882日完成时间晚于观察收盘一天，历史公开版本0，完成时间不是首次公开时间。",
+    "M2a门槛：仅一个log MVRV或隐含Realized Price代理；共同窗R3-R2及DD+duration竞争对照，各自最长窗另列；365日对数收益MSE改善≥5%、Holm p≤0.05、95%区块区间下界>0（499次，区块至少365日）、≥12分离标签、≥2正向完整周期（每周期≥2分离原点）、≥60%合格折为正、分别剔除最大贡献事件与周期后仍为正。原A协议R2须同时胜DD与MA365；M2a须另行预注册新增比较族及基线，不可将原R2门槛误作R3已验证。",
+    "允许下一轮仅做M2a独立预注册与时点审计；缺可靠历史版本只允许E1描述/E2归档探索，不得晋级或推导仓位。M2b宏观版本另行登记。当前不执行M2a、不发布新任务、不改策略。"
+  ],
+  "blockers": [
+    "后续研究晋级阻塞（不阻塞本审计验收）：365日仅8个分离标签低于12；现货配置仅1完整周期；真正前瞻0。",
+    "链上历史首次公开及版本证据缺失，不能声称逐时点可交易或晋级；须另行冻结时钟、版本、接收与标签成熟规则。",
+    "审阅范围限制：未独立重跑日级拟合、统计显著性、全量现金账本或ZIP字节校验；这些不属于本次Planning折聚合复核已完成的内容。"
+  ],
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v3-m2a-preregistration",
+    "task_version": "v1"
+  }
+}
