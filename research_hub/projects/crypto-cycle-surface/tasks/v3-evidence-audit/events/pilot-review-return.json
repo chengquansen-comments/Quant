@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796911449,
+  "request_hash": "39f44f316fef57e1878d10863b72ba44e98d311283d2e3675f650160f50d2e7f",
+  "source": {
+    "commit": "26f86aec94b7a9989067486fd760b0889d817ba1",
+    "path": "research_hub/inbox/crypto-v3-evidence-audit.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v3-m2a-preregistration",
+      "task_version": "v1"
+    },
+    "review_id": "crypto-v3-evidence-audit-review-v1",
+    "revision": 5,
+    "run_id": "evidence-audit-01",
+    "status": "ACCEPTED"
+  }
+}

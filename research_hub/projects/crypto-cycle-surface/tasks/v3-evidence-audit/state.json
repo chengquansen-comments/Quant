@@ -2,7 +2,13 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 4,
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v3-m2a-preregistration",
+    "task_version": "v1"
+  },
+  "review_id": "crypto-v3-evidence-audit-review-v1",
+  "revision": 5,
   "run_id": "evidence-audit-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }
