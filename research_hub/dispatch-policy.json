@@ -1,0 +1,13 @@
+{
+  "paused": false,
+  "max_wait_seconds": 300,
+  "max_inflight": 1,
+  "min_check_interval_seconds": 30,
+  "max_checks_per_wait": 4,
+  "projects": {
+    "crypto-cycle-surface": {
+      "paused": false,
+      "request_budget": 4
+    }
+  }
+}
