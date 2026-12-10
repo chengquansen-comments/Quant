@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "blockers": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "findings": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "next_task": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+              "type": "string"
+            },
+            "task_id": {
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+              "type": "string"
+            },
+            "task_version": {
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "task_id",
+            "task_version"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "review_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "reviewer": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "task_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "ACCEPTED",
+        "REJECTED",
+        "CONDITIONAL",
+        "BLOCKED",
+        "STOPPED"
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "project_id",
+    "review_id",
+    "task_id",
+    "task_version",
+    "run_id",
+    "reviewer",
+    "evidence_refs",
+    "verdict",
+    "findings",
+    "blockers",
+    "next_task"
+  ],
+  "title": "Research Review v1.0.0",
+  "type": "object"
+}

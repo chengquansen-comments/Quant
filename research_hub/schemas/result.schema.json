@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "baseline_results": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "code_commit": {
+      "pattern": "^[a-f0-9]{40}(?![\\s\\S])",
+      "type": "string"
+    },
+    "data_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "data_window": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 12000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}(?![\\s\\S])",
+                "type": "string"
+              }
+            },
+            "required": [
+              "ref",
+              "sha256",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "visibility": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "sources",
+        "data_window",
+        "assets",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "experiment_results": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          },
+          "metrics": {
+            "minProperties": 1,
+            "type": "object"
+          },
+          "outcome": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "experiment_id",
+          "outcome",
+          "metrics"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "failed_experiments": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "input_hash": {
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "output_hash": {
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "reproduction_command": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "robustness_results": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "run_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "task_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "project_id",
+    "task_id",
+    "task_version",
+    "run_id",
+    "code_commit",
+    "data_manifest",
+    "input_hash",
+    "output_hash",
+    "experiment_results",
+    "baseline_results",
+    "failed_experiments",
+    "robustness_results",
+    "limitations",
+    "evidence_refs",
+    "reproduction_command"
+  ],
+  "title": "Research Result v1.0.0",
+  "type": "object"
+}

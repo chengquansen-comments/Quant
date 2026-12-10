@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "author": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "dependency": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "goal": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "hypotheses": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "objective_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "objective_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "roadmap": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "project_id",
+    "objective_id",
+    "objective_version",
+    "title",
+    "goal",
+    "hypotheses",
+    "roadmap",
+    "dependency",
+    "evidence_refs",
+    "author"
+  ],
+  "title": "Research Objective v1.0.0",
+  "type": "object"
+}

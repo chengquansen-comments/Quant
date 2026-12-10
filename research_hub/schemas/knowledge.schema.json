@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "category": {
+      "enum": [
+        "economic_hypothesis",
+        "historical_description",
+        "seen_rolling_validation",
+        "frozen_holdout",
+        "independent_forward",
+        "falsified_hypothesis",
+        "insufficient_evidence"
+      ]
+    },
+    "claim": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "conditions": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "counterexamples": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "data_window": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "dependency": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "evidence_grade": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "experiment_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "knowledge_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "knowledge_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "sources": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "protocol_version",
+    "project_id",
+    "knowledge_id",
+    "knowledge_version",
+    "category",
+    "claim",
+    "sources",
+    "data_window",
+    "assets",
+    "experiment_version",
+    "evidence_grade",
+    "conditions",
+    "counterexamples",
+    "dependency"
+  ],
+  "title": "Research Knowledge v1.0.0",
+  "type": "object"
+}

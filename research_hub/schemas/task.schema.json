@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptance_criteria": {
+      "items": {
+        "maxLength": 12000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "author": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "baseline": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "deliverables": {
+      "const": [
+        "README.md",
+        "results.json",
+        "protocol.json",
+        "evidence.csv",
+        "data_manifest.json",
+        "reproduction.md",
+        "limitations.md",
+        "research_ledger.md"
+      ]
+    },
+    "dependency": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "project_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          },
+          "task_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          },
+          "task_version": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "task_id",
+          "task_version"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "experiments": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "experiment_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          },
+          "method": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "experiment_id",
+          "method"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "expires_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "hypothesis": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "lease_seconds": {
+      "maximum": 86400,
+      "minimum": 30,
+      "type": "integer"
+    },
+    "max_attempts": {
+      "maximum": 10,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "objective_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "primary_metric": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "source_refs": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "stop_condition": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "task_version": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "project_id",
+    "task_id",
+    "task_version",
+    "objective_version",
+    "dependency",
+    "source_refs",
+    "author",
+    "hypothesis",
+    "experiments",
+    "primary_metric",
+    "baseline",
+    "acceptance_criteria",
+    "stop_condition",
+    "deliverables",
+    "expires_at",
+    "lease_seconds",
+    "max_attempts"
+  ],
+  "title": "Research Task v1.0.0",
+  "type": "object"
+}

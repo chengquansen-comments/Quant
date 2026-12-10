@@ -1,0 +1,33 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "objective_id": "cycle-risk-recovery",
+  "objective_version": "v3.0",
+  "title": "加密周期风险与市场修复二维仓位响应面",
+  "goal": "基于长期周期风险位置和市场修复趋势建立具有经济解释、跨周期证据及可复算约束的 BTC 配置框架。先核对 v2.0 与 v3.0 证据链及证据等级，再按冻结顺序研究边际信息。",
+  "hypotheses": [
+    "减半时间相位可能在回撤及水下持续时间之外提供长期风险信息。",
+    "链上成本或市场修复指标可能有独立边际信息。",
+    "周期变量的配置价值须用同预算和固定资本两条现金路径分别验证。"
+  ],
+  "roadmap": [
+    "接管 v2.0 失败登记、Cowen 外部原文和 v3.0 冻结结果。",
+    "复核来源和关键结论，保持原验收门槛。",
+    "分别冻结 M2a 链上成本代理和 M2b 公开宏观版本试验，再按原门槛处理 M3–M6。",
+    "在正式候选验收前建立独立前瞻协议。"
+  ],
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/ledger.md"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_protocol.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md"
+  ],
+  "author": "planning-import"
+}
