@@ -1,0 +1,25 @@
+module,metric,entity,series,scope,period,published,value,unit,type,source
+0,demand,SIA,wsts_sales,全球所有半导体,2024,2025-02-07,627.6,USD bn,first-reported revenue proxy,https://www.semiconductors.org/global-semiconductor-sales-increase-19-1-in-2024-double-digit-growth-projected-in-2025/
+0,demand,SIA,wsts_sales,全球所有半导体,2025,2026-02-06,791.7,USD bn,first-reported revenue proxy,https://www.semiconductors.org/global-annual-semiconductor-sales-increase-25-6-to-791-7-billion-in-2025/
+0,demand,SIA,wsts_sales_prior_vintage,全球所有半导体,2024,2026-02-06,630.5,USD bn,prior-period figure quoted in 2026 release,https://www.semiconductors.org/global-annual-semiconductor-sales-increase-25-6-to-791-7-billion-in-2025/
+1,demand,PJM,projected_peak_load_increase,PJM交付年拍卖 2027/28 相对2026/27,2027/28,2025-12-17,5250,MW,auction release vintage; projection not realized,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/
+1,supply,PJM,ucap_shortfall,PJM交付年拍卖含FRR,2027/28,2025-12-17,6517,MW,forward market shortfall,https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf
+1,supply,PJM,ucap_shortfall,PJM交付年拍卖含FRR,2028/29,2026-07-14,6831,MW,forward market shortfall,https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/
+1,supply,PJM,ucap_auction_only,PJM交付年拍卖不含FRR,2026/27,2025-07-22,134311,MW,auction procurement,https://insidelines.pjm.com/pjm-auction-procures-134311-mw-of-generation-resources-supply-responds-to-price-signal/
+1,supply,PJM,ucap_auction_only,PJM交付年拍卖不含FRR,2027/28,2025-12-17,134479,MW,auction procurement,https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf
+1,supply,PJM,ucap_auction_only,PJM交付年拍卖不含FRR,2028/29,2026-07-14,138318,MW,auction procurement,https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/
+1,price,PJM,clearing_price,PJM交付年拍卖,2025/26,2024-07-30,269.92,USD/MW-day,clearing price for most of footprint,https://insidelines.pjm.com/pjm-capacity-auction-procures-sufficient-resources-to-meet-rto-reliability-requirement/
+1,price,PJM,clearing_price,PJM交付年拍卖,2026/27,2025-07-22,329.17,USD/MW-day,cleared at cap,https://insidelines.pjm.com/pjm-auction-procures-134311-mw-of-generation-resources-supply-responds-to-price-signal/
+1,price,PJM,clearing_price,PJM交付年拍卖,2027/28,2025-12-17,333.44,USD/MW-day,cleared at cap,https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf
+1,price,PJM,clearing_price,PJM交付年拍卖,2028/29,2026-07-14,325,USD/MW-day,cleared at cap,https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/
+2,supply,CBRE,primary_inventory,北美八个主要市场,2025H1,2025-09-08,8155,MW,stock of market capacity,https://www.cbre.com/insights/reports/north-america-data-center-trends-h1-2025
+2,supply,CBRE,primary_inventory,北美八个主要市场,2025H2,2026-02-25,9432,MW,stock of market capacity,https://www.cbre.com/insights/books/north-america-data-center-trends-h2-2025
+2,supply,CBRE,primary_inventory,北美八个主要市场,2026H1,2026-08-27,10903,MW,stock of market capacity,https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026
+2,demand,CBRE,annual_net_absorption,北美八个主要市场,2024,2025-02-27,1809.5,MW,calendar-year flow never used as H1,https://www.cbre.com/press-releases/north-american-data-center-construction-hit-new-heights-in-2024-amid-surging-demand
+2,demand,CBRE,annual_net_absorption,北美八个主要市场,2025,2026-02-25,2497.6,MW,calendar-year flow never used as H1,https://www.cbre.com/insights/books/north-america-data-center-trends-h2-2025
+2,demand,CBRE,h1_net_absorption,北美八个主要市场,2026H1,2026-08-27,1456.2,MW,half-year flow,https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026
+2,demand,CBRE,h1_net_absorption_yoy_publisher,北美八个主要市场,2026H1,2026-08-27,11.7,percent,publisher like-for-like comparison as released; prior H1 first print not separately confirmed,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction-activity
+2,price,CBRE,small_colo_asking_rent,北美八个主要市场250–500kW,2025H2,2026-02-25,196.25,USD/kW-month,asking price not net realized price,https://www.cbre.com/insights/books/north-america-data-center-trends-h2-2025
+5,demand,IFR,new_installations,全球工业机器人,2024,2025-09-25,542076,units,installations mix capacity and demand,https://ifr.org/img/worldrobotics/Executive_Summary_WR_2025_Industrial_Robots.pdf
+5,demand,IFR,new_installations_yoy,全球工业机器人,2025,2026-09-24,11,percent,publisher year-over-year comparison,https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally
+5,unit_cost,NBER,issues_resolved_per_hour_effect,5179名客服现场实验,2023-11 revision,2023-11-30,14,percent,task productivity proxy; month precision uses latest possible day,https://www.nber.org/papers/w31161

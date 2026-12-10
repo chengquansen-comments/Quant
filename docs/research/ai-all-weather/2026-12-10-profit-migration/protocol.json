@@ -1,0 +1,37 @@
+{
+  "version": "ai-profit-migration@0.1.0",
+  "prior_evidence_commit": "cdb7b2e3907a21cbb3bfe1eeab37453687e4c014",
+  "prior_result_policy": "Preserve published environment labels, inference and failed tests. Local observations have their own domains and do not relabel clock 2.0.",
+  "publication_cutoff_ny_date": "2026-11-30",
+  "scope": "P0-P2 observability, accounting bridges and ETF exposure audit. Advance only when the corresponding data gate is met.",
+  "modules": ["半导体与算力", "电力与电网", "数据中心", "云计算与模型服务", "企业软件与应用", "实体价值与自动化", "安全与治理"],
+  "publication_rule": "Original release date when verified. Time generally discarded conservatively. Observation only from following New York calendar date. Revisions must keep their own date and are never backdated. Projections are typed separately and excluded from realized statuses.",
+  "economic_metrics": ["demand", "supply", "utilization", "price", "unit_cost", "profit", "incremental_return"],
+  "local_state_policy": {
+    "common": "Same market, boundary, quantity definition and calendar season. Do not average scarcity variables. Positive proof of one market snapshot does not establish a recurring cycle. Ordinary financial asset returns never enter labels.",
+    "semiconductor": "Global all-chip sales, US NAICS 3344 utilization and one supplier's data-center revenue have different scopes. Need same product geometry, comparable deployed capacity, fulfillment or inventories before labeling.",
+    "power_grid": "PJM auctions are forward reliability-capacity markets. Use clearing shortfall and cap plus an independently comparable load or requirement series to label only that auction domain; keep realized energy use and wire delivery separate.",
+    "datacenter": "North American eight primary markets as published by CBRE. Compare first reported H1 net absorption with preceding H1 in the same coverage. More than +5% is expansion and less than -5% is deceleration; the middle remains unclassified. Vacancy <=2% is tight, >=5% is loose and intermediate remains unclassified. Report year-over-year and sequential changes separately when source frequency permits. Use interval flow only, not annual totals disguised as half-year flow.",
+    "cloud_model": "Same-issuer cloud net sales and operating margin are an accounting bridge, not physical utilization. Dated quality-adjusted unit prices and capacity utilization of that service are separate requirements for a local state.",
+    "software_app": "Same wording adoption and paid seats or workload plus comparable capacity, price or deadline measures. Survey use alone labels adoption, not a supply state.",
+    "real_value": "Same-sector deployment, utilization and attributable output and cost. Global robot installation without orders versus deliveries, capacity or AI-specific profit stays unknown.",
+    "security": "Same client cohort deployment base, renewal and realized pricing and delivery. ARR inclusive of acquisitions is a proxy, not comparable operating profit or delivery pressure."
+  },
+  "gates": {
+    "local_snapshot": "One independent dated, same-domain pair permits one provisional local observation. Demand and scarcity snapshots are not an independent cycle by themselves.",
+    "repeated_local_states_min": 3,
+    "repeated_distinct_states_min": 2,
+    "profit_test_min_distinct_nonoverlapping_outcomes": 8,
+    "profit_test_min_per_compared_state": 3,
+    "profit_test_earliest_response": "Next entire fiscal or calendar interval starting after the availability date. Use consistent operating margin or operating profit under the same scope. No repeated quarters from sliding or restated windows.",
+    "profit_minimum_margin_effect_percentage_points": 2.0,
+    "asset_test_min_distinct_outcomes": 12,
+    "asset_test_min_effect_pp_63_sessions": 1.0,
+    "test_family": "One predeclared state-to-next-margin hypothesis per eligible module and one matching module-to-representative ETF hypothesis. Holm within each family at two-sided alpha 0.05. Require stable sign after removal of the largest contributing independent event. Retain effects and intervals regardless of sign. Invalid rows retain unavailable status.",
+    "asset_controls": "Prior market Beta, QQQ minus SPY style Beta, observable rate change, ordinary momentum and a comparably dated ETF or aggregate valuation measure if available. Keep the valuation gap if unavailable and qualify attribution. Do not replay old 48 price tests or 15 industry tests.",
+    "incremental_and_tradeable_gate": "Only after contemporary local profitability and ETF mapping evidence repeats. No new portfolio or execution logic in this research version."
+  },
+  "accounting": "Revenue, operating income, operating margin, cash flow and marginal return on allocated capital are separate. Consider simultaneous gains. Cross-module profit migration requires a compatible sector profit denominator or matched transfer mechanism, plus observed capital allocation. Retain company and segment proxies with their exact coverage.",
+  "etf_scope": "Exact 30-symbol ETF universe and original asset metadata from the fixed prior commit. Holdings constituents are descriptive exposures, not research securities. No equity return calculations or historical relabels are performed at P0-P2.",
+  "forward": "Record release schedules and snapshot bytes at publication. Forward plan only. No signal, weights, scheduler or order."
+}
