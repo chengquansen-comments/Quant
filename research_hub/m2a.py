@@ -141,7 +141,7 @@ def first_stage(inputs, task):
             "metrics": metrics, "redundancy": redundancy, "candidate_dates": days}
 
 
-def maturity(btc, settings, candidate_days):
+def maturity(btc, settings, candidate_days, strict_days=(), candidate_label='mvrv'):
     frame = table(btc)
     days = np.array([row["utc_session"] for row in frame], dtype="datetime64[D]")
     require(np.all(np.diff(days) == np.timedelta64(1, "D")), "BTC calendar needs a daily grid")
@@ -153,17 +153,19 @@ def maturity(btc, settings, candidate_days):
     features = {name: np.array([bool(row[name]) for row in frame])
                 for name in ("drawdown", "time_risk", "underwater")}
     candidate = np.isin(days, np.array(candidate_days, dtype="datetime64[D]"))
-    shared = features["drawdown"] & features["time_risk"] & features["underwater"] & candidate
+    control = features["drawdown"] & features["time_risk"] & features["underwater"]
+    shared = control & candidate
+    strict = control & np.isin(days, np.array(strict_days, dtype="datetime64[D]"))
     native_cutoff = days[-1] + np.timedelta64(1, "D")
     chain_cutoff = np.datetime64(candidate_days[-1]) + np.timedelta64(1, "D")
     scopes = {
         "dd-longest": (features["drawdown"], native_cutoff),
         "r2-longest": (features["drawdown"] & features["time_risk"], native_cutoff),
         "dd-duration-longest": (features["drawdown"] & features["underwater"], native_cutoff),
-        "r2-plus-mvrv-longest": (features["drawdown"] & features["time_risk"] & candidate, native_cutoff),
+        f"r2-plus-{candidate_label}-longest": (features["drawdown"] & features["time_risk"] & candidate, native_cutoff),
         "archive-common": (shared, native_cutoff),
-        "archive-both-end-at-chain-cutoff": (shared, chain_cutoff),
-        "strict-common": (np.zeros(len(days), dtype=bool), native_cutoff),
+        f"archive-both-end-at-{'chain' if candidate_label == 'mvrv' else 'feature'}-cutoff": (shared, chain_cutoff),
+        "strict-common": (strict, native_cutoff),
     }
     folds = settings["validation"]["fold_starts"]
     completed = settings["validation"]["complete_test_folds"]

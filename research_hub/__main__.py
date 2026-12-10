@@ -128,6 +128,15 @@ def parser():
             sub.add_argument("--lease", required=action in ("start", "heartbeat", "checkpoint", "fail", "publish"))
         if action in ("checkpoint", "fail", "cancel", "publish", "review", "verify"):
             sub.add_argument("input")
+    sub = commands.add_parser("handoff")
+    sub.add_argument("kind", choices=("task", "review"))
+    sub.add_argument("project")
+    sub.add_argument("task")
+    sub.add_argument("version")
+    sub.add_argument("artifact")
+    sub.add_argument("--actor", default="chatgpt-planning")
+    sub.add_argument("--run")
+    sub.add_argument("--consume", action="store_true")
     sub = commands.add_parser("brief")
     sub.add_argument("--since")
     sub.add_argument("--knowledge")
@@ -146,6 +155,10 @@ def execute(args):
         head = (submit(store, value, identifier(args.actor), source) if action == "submit"
                 else register(store, action, value))
         return {"head": head}
+    if action == "handoff":
+        from .handoff import reconcile
+        return reconcile(store, args.kind, args.project, args.task, args.version,
+                         args.artifact, args.actor, args.run, args.consume)
     if action == "brief":
         return observer(store, args.since, args.knowledge)
     root = task_path(args.project, args.task)
