@@ -1,0 +1,15 @@
+{
+  "action": "open-review",
+  "actor": "codex-receiver",
+  "at": 1796914448,
+  "request_hash": "371e42565c6b2c9870835efdd3b52c3aa5cc2fca0d05542006bb0dd6ed7a2b75",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": "e65c8f2f53c89958fd9c047cbd48dcaa3972cabef5684869552c6e350e1921a0",
+    "executor": "codex-execution",
+    "revision": 5,
+    "run_id": "m2a-prereg-01",
+    "status": "UNDER_REVIEW"
+  }
+}

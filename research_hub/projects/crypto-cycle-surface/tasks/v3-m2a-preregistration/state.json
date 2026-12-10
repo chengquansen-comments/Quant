@@ -2,7 +2,7 @@
   "attempt": 1,
   "checkpoint": "e65c8f2f53c89958fd9c047cbd48dcaa3972cabef5684869552c6e350e1921a0",
   "executor": "codex-execution",
-  "revision": 4,
+  "revision": 5,
   "run_id": "m2a-prereg-01",
-  "status": "RESULT_READY"
+  "status": "UNDER_REVIEW"
 }
