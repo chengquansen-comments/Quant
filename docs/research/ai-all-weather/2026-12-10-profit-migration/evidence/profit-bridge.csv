@@ -1,0 +1,8 @@
+period,published,sales_usd_m,op_income_usd_m,source,available,operating_margin_pct,sales_qoq_pct,profit_qoq_pct,margin_change_pp,scope
+2025Q1,2025-05-01,29267,11547,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/,2025-05-02,39.4540,,,,AWS分部，未季调环比，只用于会计传导
+2025Q2,2025-07-31,30873,10160,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/,2025-08-01,32.9090,5.4874,-12.0118,-6.5450,AWS分部，未季调环比，只用于会计传导
+2025Q3,2025-10-30,33006,11434,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/,2025-10-31,34.6422,6.9089,12.5394,1.7332,AWS分部，未季调环比，只用于会计传导
+2025Q4,2026-02-05,35579,12465,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/,2026-02-06,35.0347,7.7956,9.0170,0.3925,AWS分部，未季调环比，只用于会计传导
+2026Q1,2026-04-29,37587,14161,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/,2026-04-30,37.6753,5.6438,13.6061,2.6405,AWS分部，未季调环比，只用于会计传导
+2026Q2,2026-07-30,42232,16621,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/,2026-07-31,39.3564,12.3580,17.3717,1.6812,AWS分部，未季调环比，只用于会计传导
+2026Q3,2026-10-29,45984,17773,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/,2026-10-30,38.6504,8.8843,6.9310,-0.7060,AWS分部，未季调环比，只用于会计传导
