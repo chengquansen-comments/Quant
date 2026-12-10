@@ -1,0 +1,16 @@
+{
+  "planning": {
+    "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+    "observed_title": "chatgpt-codex loop",
+    "historical_title": "量化策略审阅"
+  },
+  "execution": {
+    "worktree_role": "isolated research worktree",
+    "branch": "research/quant-research-hub-v1"
+  },
+  "protocols": {
+    "task": "research_hub/schemas/task.schema.json",
+    "review": "research_hub/schemas/review.schema.json"
+  },
+  "milestone": "三轮 BTC v3.0 时点与样本可执行性审计"
+}

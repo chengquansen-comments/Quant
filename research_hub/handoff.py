@@ -1,8 +1,9 @@
 """Validate a specific Planning artifact and optionally reconcile it exactly once."""
 from types import SimpleNamespace
 
-from .contracts import identifier, validate
+from .contracts import document, identifier, validate
 from .gitstore import ROOT, git
+from .evidence import sha
 from .state import TERMINAL, move, read_run, submit, task_path
 
 
@@ -55,6 +56,6 @@ def reconcile(store, kind, project, task, version, artifact, actor, run=None, co
         return {"head": head, "source": source, "request_status": "CONSUMED"}
     read_run(store, existing, run)
     args = SimpleNamespace(project=project, task=task, version=version, actor=actor,
-                           action="review", rev=state["revision"], op=f"handoff-{identifier(value['review_id'])}",
+                           action="review", rev=state["revision"], op=f"handoff-{sha(document(value))[:24]}",
                            lease=None)
     return {**move(store, args, value, source=source), "source": source, "request_status": "CONSUMED"}

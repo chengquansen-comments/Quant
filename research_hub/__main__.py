@@ -81,8 +81,13 @@ def observer(store, since, keyword=None):
                 knowledge.append(item)
     inbox = sorted(path for path in store.paths if path.startswith(f"{ROOT}/inbox/") and
                    path.endswith(".json") and (changed is None or path in changed))
+    operation_paths = sorted(path for path in store.paths if path.startswith(f"{ROOT}/projects/")
+                             and path.endswith("/operations.json"))
     return {
         "head": store.head, "since": since, "projects": store.read(f"{ROOT}/projects.json"),
+        "operations": [{"path": path, **store.read(path)} for path in operation_paths
+                       if changed is None or path in changed],
+        "dispatch_policy": store.read(f"{ROOT}/dispatch-policy.json"),
         "objectives": objectives, "tasks": tasks, "knowledge": knowledge, "inbox_refs": inbox,
         "awaiting_review": [x["task_id"] for x in tasks if x["status"] in ("RESULT_READY", "UNDER_REVIEW")],
         "blockers": [x["task_id"] for x in tasks if x["status"] == "BLOCKED" or
@@ -128,6 +133,9 @@ def parser():
             sub.add_argument("--lease", required=action in ("start", "heartbeat", "checkpoint", "fail", "publish"))
         if action in ("checkpoint", "fail", "cancel", "publish", "review", "verify"):
             sub.add_argument("input")
+    sub = commands.add_parser("recover")
+    sub.add_argument("project")
+    sub.add_argument("task")
     sub = commands.add_parser("handoff")
     sub.add_argument("kind", choices=("task", "review"))
     sub.add_argument("project")
@@ -155,6 +163,9 @@ def execute(args):
         head = (submit(store, value, identifier(args.actor), source) if action == "submit"
                 else register(store, action, value))
         return {"head": head}
+    if action == "recover":
+        from .recovery import recover
+        return recover(store, args.project, args.task)
     if action == "handoff":
         from .handoff import reconcile
         return reconcile(store, args.kind, args.project, args.task, args.version,
