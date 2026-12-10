@@ -1,0 +1,71 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v3-m2a-preregistration",
+  "task_version": "v1",
+  "objective_version": "v3.0",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v3-evidence-audit",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/schemas/task.schema.json",
+    "https://github.com/chengquansen-comments/Quant/blob/26f86aec94b7a9989067486fd760b0889d817ba1/research_hub/inbox/crypto-v3-evidence-audit.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a554532ab70993fc19c00705dd4a8f4f1f592945/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_audit.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "request_id=m2a-r2-dispatch-20261210-v1。唯一候选 log(MVRV) 可能通过持有者成本提供独立于价格回撤、减半时间和水下持续时间的信息；但历史版本、首次公开与实际接收缺口及365日有效样本不足可能使正式效果检验不可执行。本轮仅判断数据与门槛可执行性并冻结后续协议，不检验收益预测效果。",
+  "experiments": [
+    {
+      "experiment_id": "proxy-clock-audit",
+      "method": "仅使用已冻结/现有授权档案，登记唯一候选自然对数MVRV，明确Coin Metrics系列、分子分母、单位、版本、哈希、非正值处理。逐日区分观察收盘、指标计算完成、首次公开、版本修订、实际接收和决策截止00:15 UTC；只有可证明当时可用的版本才可进入严格as-of样本。未知不得用完成时间或固定滞后冒充首次公开/接收；分列归档探索与严格可用覆盖、缺失、连续缺口、各周期覆盖、滞后分布。复核5789日/3882日/历史公开版本0的旧记录，注明口径。禁止联网补采或生产采集。"
+    },
+    {
+      "experiment_id": "redundancy-audit",
+      "method": "不使用未来收益标签拟合。解析log(MVRV)=log(市场价值)-log(实现价值)，检查与价格回撤共享价格分子、供给口径、结构相关性；仅对冻结共同窗做描述性相关、秩相关、共线性及按周期覆盖诊断，不据此搜索代理、窗口或权重。缺失不插值、不回填。"
+    },
+    {
+      "experiment_id": "maturity-feasibility",
+      "method": "冻结365日对数收益标签起点为下一完成收盘，继承原隔离和成熟规则；按固定截止日计算理论最大非重叠标签数（明确端点及间隔）及实际共同窗贪心分离标签数，逐折列训练成熟原点、测试成熟原点、分离数、完整减半周期与合格折数；分别报告归档与严格as-of窗口、各基线最长窗及共同窗。只计算时间和覆盖，不计算或拟合收益效果；区分理论上限、实测、统计独立性。"
+    },
+    {
+      "experiment_id": "freeze-effect-protocol",
+      "method": "冻结后续唯一候选及模型结构、训练标准化、共同原点、原R2参数、损失与多重检验族、缺失规则、执行顺序。基线为DD、DD+减半时间（原R2）、DD+水下持续时间；预注册各基线加入同一log(MVRV)的配对比较，主要为R3-R2，同时要求候选相对DD+duration竞争对照的增量，DD单独对照另列；原R2对DD和MA365的门槛保留为历史未通过，不得改写。冻结365日MSE、至少5%改善、Holm p≤0.05、499次区块bootstrap且区块≥365日、95%下界>0、≥12分离标签、≥2正向完整周期且每周期≥2分离原点、≥60%合格折为正、分别删除最大事件与周期仍为正。明确比较族、合格折分母、事件定义、随机种子及失败判定；本轮不得运行效果检验。"
+    },
+    {
+      "experiment_id": "forward-protocol",
+      "method": "冻结独立前瞻协议：起点须晚于协议冻结及授权实际接收，逐日记录源版本、首次公开、接收UTC、决策截止、特征哈希、缺失及不可用状态；预测模型未来另经授权冻结，预测须在标签成熟前登记，365日标签成熟后方可评分。明确不可回填、变更需新版本、前瞻0、预计最早成熟日与达到12分离标签的理论时间下界；本轮仅设计，不启动采集、预测或交易。"
+    }
+  ],
+  "primary_metric": "预注册及可执行性审计完成度：唯一候选、来源时钟、覆盖、365日成熟与分离标签理论上限/实测、冻结比较族和前瞻协议均可追溯；逐项判定可执行/不可执行/未知。允许审计交付通过而正式效果门槛不可执行；本轮无新收益拟合或效果通过结论。",
+  "baseline": "纯回撤DD；回撤＋减半时间（原冻结R2，1460日尺度及原参数）；回撤＋水下持续时间。各基线共同窗及最长窗分列，后续仅添加同一log(MVRV)，保留原R2相对DD和MA365未通过的历史记录。",
+  "acceptance_criteria": [
+    "核实依赖v3-evidence-audit/v1已ACCEPTED，固定来源与Review门槛逐条映射；唯一候选log(MVRV)，不得替换或搜索。",
+    "逐日时钟与覆盖证据可复核，未知首次公开/版本/接收明确标记；归档E1/E2与严格as-of分列，不能以计算完成或人为滞后证明可见性。",
+    "给出结构冗余公式及无收益拟合的描述性诊断，保留缺失和周期分布。",
+    "给出365日成熟与分离标签理论上限及实测、逐折/完整周期计数、共同窗和最长窗，明确是否可能满足≥12分离标签、≥2正向完整周期（每周期≥2分离原点）及≥60%合格折；正向效果本轮不可判定。",
+    "冻结后续主要比较及Holm比较族，365日同原点MSE改善≥5%、Holm p≤0.05、499次且区块≥365日的95%区间下界>0、上述样本与折门槛、分别删除最大事件和周期后仍为正；明确这些是未来效果验收而非本轮成功条件。",
+    "冻结独立前瞻接收、版本、决策与成熟协议，前瞻样本仍0；八文件证据包含复算命令、哈希、逐项门槛可执行性、局限与下一步建议。无新收益拟合、无生产变更。"
+  ],
+  "stop_condition": "若现有档案无法证明历史首次公开/版本/接收，停止严格历史晋级，仅登记E1/E2归档可用性；若理论或实测分离标签/周期不足，停止正式效果实验建议并记录不可执行，不降低门槛。若来源或定义缺失，记录BLOCKED，不搜索另一代理、不补采、不插值。完成可独立进行的预注册后提交八文件等待Planning裁决。禁止新历史收益拟合、参数搜索、仓位优化、生产采集、交易及M2b执行。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-17T12:00:00Z",
+  "lease_seconds": 1800,
+  "max_attempts": 3
+}
