@@ -68,7 +68,8 @@ class Snapshot:
             tree = git("write-tree", env=env).decode().strip()
             commit = git("commit-tree", tree, "-p", self.head, "-m", message + " [skip ci]", env=env).decode().strip()
         try:
-            git("push", "--porcelain", self.remote, f"{commit}:{self.ref}")
+            git("push", "--porcelain", f"--force-with-lease={self.ref}:{self.head}",
+                self.remote, f"{commit}:{self.ref}")
         except (ValueError, subprocess.TimeoutExpired):
             try:
                 current = self.remote_head()

@@ -25,3 +25,13 @@ class ObserverTests(GitCase):
         self.assertEqual(brief["knowledge"][0]["knowledge_id"], "counterexample")
         self.assertEqual(brief["tasks"][0]["dependencies"][0]["status"], "PENDING")
         self.assertEqual(observer(self.snapshot(), brief["head"])["tasks"], [])
+
+    def test_dependency_state_change_is_visible_in_incremental_briefing(self):
+        submit(self.snapshot(), {**self.task, "task_id": "follow-up", "hypothesis": "Next",
+                                 "dependency": [{"project_id": PROJECT, "task_id": "task", "task_version": "v1"}]},
+               "receiver")
+        baseline = self.snapshot().head
+        self.action("cancel", 0, payload="stop")
+        brief = observer(self.snapshot(), baseline)
+        dependent = next(task for task in brief["tasks"] if task["task_id"] == "follow-up")
+        self.assertEqual(dependent["dependencies"][0]["status"], "STOPPED")

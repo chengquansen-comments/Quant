@@ -1,8 +1,9 @@
+import subprocess
 from unittest.mock import patch
 
 from common import GitCase
 from research_hub.contracts import validate
-from research_hub.gitstore import Conflict
+from research_hub.gitstore import Conflict, git
 from research_hub.state import submit
 
 
@@ -52,3 +53,16 @@ class ReceiverTests(GitCase):
         from research_hub.contracts import epoch
         with patch("research_hub.state.time.time", return_value=epoch(self.task["expires_at"]) + 1):
             self.assertEqual(self.action("expire", 0, task="expires")["state"]["status"], "STOPPED")
+
+    def test_reconcile_push_after_transport_timeout(self):
+        def push_but_lose_response(*args, **kwargs):
+            result = git(*args, **kwargs)
+            if args[0] == "push":
+                raise subprocess.TimeoutExpired("git push", 90)
+            return result
+
+        store = self.snapshot()
+        with patch("research_hub.gitstore.git", side_effect=push_but_lose_response):
+            receipt = self.action("claim", 0, store=store)
+        self.assertEqual(receipt["head"], self.snapshot().head)
+        self.assertTrue(self.action("claim", 0)["replayed"])

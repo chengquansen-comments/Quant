@@ -6,7 +6,7 @@ GitHub 私有研究分支保存跨对话的任务、证据、审阅、决策和�
 - [运行协议](PROTOCOL.md)与[五类 JSON Schema](schemas/)
 - [M0 审计和下一阶段](AUDIT.md)
 - [接收](../.codex/skills/quant-research-receiver/SKILL.md)、[发布](../.codex/skills/quant-research-publisher/SKILL.md)、[观察](../.codex/skills/quant-research-observer/SKILL.md)与[测试](tests/)
-- [试点](projects/crypto-cycle-surface/)
+- [试点总索引](projects/crypto-cycle-surface/) · [实际交付、回执和测试](DELIVERY.md)
 
 ```powershell
 python -m pip install -r research_hub/requirements.txt

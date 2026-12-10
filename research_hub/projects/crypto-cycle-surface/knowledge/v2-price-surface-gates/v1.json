@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "knowledge_version": "v1",
+  "assets": [
+    "BTC-REF",
+    "BTCUSDT"
+  ],
+  "knowledge_id": "v2-price-surface-gates",
+  "category": "insufficient_evidence",
+  "claim": "v2.0 纯价格位置与趋势的 162 项单因子、18 项交互均未通过原门槛。30 日风险的滚动增量在已见历史留出期反向。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/evidence.csv"
+  ],
+  "data_window": "BTC-REF 2010-07-18 至 2026-12-09；原协议分别划分开发、滚动与历史留出。",
+  "experiment_version": "v2.0",
+  "evidence_grade": "E2 已见历史",
+  "conditions": [
+    "同一市场、原来位置／趋势因子与冻结验收门槛。",
+    "证据用于避免重复搜索，范围为已研究的规则、窗口和资产。"
+  ],
+  "counterexamples": [
+    "30 日风险对照滚动改善 3.72%，历史留出恶化 0.24%。",
+    "分离标签仍有经济依赖；180 日稀疏。"
+  ],
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/protocol.json"
+  ]
+}

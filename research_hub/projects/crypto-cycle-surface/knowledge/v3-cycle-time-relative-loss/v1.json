@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "knowledge_version": "v1",
+  "assets": [
+    "BTC-REF",
+    "BTCUSDT"
+  ],
+  "knowledge_id": "v3-cycle-time-relative-loss",
+  "category": "seen_rolling_validation",
+  "claim": "v3.0 BTC 的 365 日回撤＋减半时间相对纯回撤的已见历史 MSE 改善 22.19%；水下持续时间对照改善 36.88%；均未通过。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_ledger.md"
+  ],
+  "data_window": "统一发展数据截至 2026-12-09；验证折自 2016-07-09、2020-05-11、2024-04-20 起。",
+  "experiment_version": "v3.0",
+  "evidence_grade": "E2 已见历史，前瞻 0",
+  "conditions": [
+    "BTC-REF 冻结日因子与同一预测原点。",
+    "同窗 2708 日原点，8 个分离标签区间。"
+  ],
+  "counterexamples": [
+    "水下持续时间竞争对照的点估计更高。",
+    "定投和固定资本各自未过冻结验收。"
+  ],
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/4e11c567e7df77c2fb27bdceb7a542142d2c30af/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/runs/evidence-audit-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json"
+  ]
+}
