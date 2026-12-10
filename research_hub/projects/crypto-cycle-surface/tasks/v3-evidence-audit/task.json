@@ -1,0 +1,75 @@
+{
+  "acceptance_criteria": [
+    "全部38份原始发布文件及ZIP摘要按清单逐字节验证，记录实际哈希、字节数和缺失；任何不符不得判完整性通过。",
+    "Cowen三份来源与固定提交、v3副本及引用证据绑定；v2/v3协议、代码、数据、结果血缘明确；区分独立复算、报告核对、不可核实。",
+    "至少一组冻结基线增量独立复算，给出同原点样本、公式、原始误差、折聚合、复算命令、差值及门槛判定；不得将未通过门槛的改善认定为已验证规律。",
+    "核对长期预测、定投、存量资本、短期风险的主要摘要数字及独立样本数量，报告不一致和现金口径；确认E2已见历史及真正前瞻0，不将历史复算升级为前瞻证据。",
+    "M2a门槛明确引用冻结协议：365日同原点MSE经济改善至少5%、Holm p≤0.05、正95%区块区间、原协议分离标签和完整周期门槛、至少60%合格折为正、删除最大事件和周期后仍为正；准确列出机器协议具体样本门槛，若缺失则标记阻塞，不自行补写。单一代理须相对R2并与水下持续时间竞争对照比较；缺历史版本仅E1/E2探索，不得晋级。",
+    "按Hub协议发布八件证据包，逐项标记通过/失败/阻塞，给出可复核路径、固定SHA、复算命令与下一轮门槛建议；不执行下一轮，不修改策略或生产。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "固定 v2.0/v3.0 原协议与原结果；365日回撤、SMA365、回撤＋水下持续时间；30日波动率、下行波动率、EWMA；同预算固定/纯回撤定投及固定风险/纯时间存量配置。不得修改基线、样本或门槛。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [],
+  "experiments": [
+    {
+      "experiment_id": "manifest-integrity",
+      "method": "从固定提交 2a195c634d5675f2c3118ef23464d6354fe0f03c 读取发布清单、ZIP 和 SHA-256；按原始字节逐项核对全部38份发布原始文件、ZIP摘要及清单声明的其他对象，报告路径、预期/实际字节数与哈希、缺失或差异；不得以重新序列化文本代替原始字节。"
+    },
+    {
+      "experiment_id": "source-lineage",
+      "method": "将 Cowen 三份原文在 684ef04b0603795e9346810d1030267bbb66d239 的字节与 v3 sources 及 source_manifest 对照，核实视频链接、引用行号、原文与自主推论；追溯 v2/v3 协议、数据、代码及结果固定提交和哈希，核对 v2 162/0、18/0、30日MAE线索及 v3 证据等级，明确已见历史与真正前瞻0。"
+    },
+    {
+      "experiment_id": "independent-recalculation",
+      "method": "使用冻结输入和原协议，在隔离审计目录独立重算至少一组同原点基线增量，首选365日对数收益MSE的回撤＋减半时间相对回撤及SMA365；复核水下持续时间竞争对照、2708原点/8分离区间及原门槛。独立计算误差分子分母及折聚合，不得仅抄 results.json 或调用原汇总函数。另核对定投10800 USDT、存量资本两账本和30日MAE三强基线的报告口径；能复算则复算，不能则标记仅核对。"
+    },
+    {
+      "experiment_id": "m2a-gate",
+      "method": "依据冻结 research_protocol、机器协议、next_stage 与数据审计，列明 M2a 单一 MVRV 或隐含 Realized Price 代理的预注册要求：共同窗R3-R2、回撤＋水下时间竞争对照、各自最长窗、365日主目标、原统计和经济门槛、可见时间及历史版本限制。区分允许E1/E2探索与可晋级证据；不采集、不拟合、不运行新实验。"
+    }
+  ],
+  "expires_at": "2026-12-17T12:00:00Z",
+  "hypothesis": "冻结的 v2.0/v3.0 证据应可独立追溯和复算；减半时间的长期预测改善可能真实存在于已见历史，但尚不能证明独立配置价值或支持二维仓位。水下持续时间是竞争解释。M2a 只有在单一链上成本代理相对价格＋时间及水下对照提供独立增量且来源时钟可信时才可能晋级；本任务仅审计，不运行 M2a。",
+  "lease_seconds": 1800,
+  "max_attempts": 3,
+  "objective_version": "v3.0",
+  "primary_metric": "审计覆盖与可复算性：发布清单逐字节匹配率100%；至少一组冻结同原点增量独立复算与原报告在其展示精度内一致（百分比两位小数允许0.01个百分点误差，计数精确一致）；所有不一致及不可复算项逐项披露。审计通过不等于策略或假设通过。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/ef27c994a44ff8ee8a9057aa709cbb81801d3acc/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ef27c994a44ff8ee8a9057aa709cbb81801d3acc/research_hub/schemas/task.schema.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_protocol.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/publication_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/crypto-cycle-risk-recovery-v3.0.zip.sha256",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/crypto-cycle-risk-recovery-v3.0.zip",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/experiments/allocation_protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/sources/source_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/cowen_evidence_registry.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/forward_validation/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/cycle_risk_recovery/run.py"
+  ],
+  "stop_condition": "固定提交、原始字节、协议、输入或必要复算环境缺失时，停止受影响审计并记录BLOCKED及所缺证据；不以新采集、代理替换、重新调参或修改冻结材料补救。若哈希或复算不一致，记录差异并停止对应通过判定；完成可独立进行的其他审计后提交结果。禁止策略变更、交易、采集、新历史调参及M2a执行。等待Planning独立审阅。",
+  "task_id": "v3-evidence-audit",
+  "task_version": "v1"
+}

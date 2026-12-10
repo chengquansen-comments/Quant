@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796910811,
+  "source": {
+    "commit": "847c79193db90b03b0975bb2a95f770d1cb7ffeb",
+    "path": "research_hub/inbox/crypto-v3-evidence-audit.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "fe22ca3fbcf3cb6f56fb157f029f5f2d8c62182973d60f412611d619df2b0ab5"
+}
