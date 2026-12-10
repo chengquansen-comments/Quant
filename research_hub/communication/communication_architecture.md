@@ -28,7 +28,7 @@ python -B -m research_hub.communication --ledger-dir H:/Quant/data/local/quant-r
 
 1. 从登记表解析 `project_id` 和收件角色，核对远端工作分支、会话 UUID 和平台。读取原会话状态及近期消息。通过 `CAPABILITY_PROBE` 核验本次动作需要的能力。对于正式审阅，验证冻结提交的八文件，核对原有预约。
 2. 用 [消息 Schema](communication_protocol.schema.json) 构造最小消息。包含原请求号、固定证据和预期路径。调用 `--ledger-dir <本地目录> prepare <消息.json> --target-status idle --capability VERIFIED`。先核对 GitHub 是否已有正式产物，再在 SQLite 中原子保存发送意图。
-3. 仅在拿到 `SEND_ONCE` 后用同一活跃的桌面宿主投递。按 [native_transport.mjs](native_transport.mjs) 校验目标并去重。发送返回的会话 UUID 只表示桌面工具接受。用原消息内容回读目标 Turn ID，再从同一 Turn 获取 Agent ACK。使用 `receipt` 记录真实来源和原始 ID。
+3. 仅在拿到 `SEND_ONCE` 后用同一活跃的桌面宿主投递。按 [native_transport.mjs](native_transport.mjs) 校验目标并去重。发往 Codex 时，实例化适配器须传入发件会话的稳定 ID，形式为 `nativeTransport(tools, {sourceThreadId})`。回读匹配对应的桌面委派工具输出、源会话 ID 与完整原文，再从同一回合核对 Agent ACK。发送返回的会话 UUID 记录工具接受。使用 `receipt` 记录真实来源和原始 ID。
 4. 以 `reconcile <消息.json>` 读取正式产物。验证添加提交、Schema 和固定证据绑定。通过独立通知让 Execution 消费 Review，再次核查 GitHub 的入账提交。已有有效产物时返回原提交。
 5. `scan <项目>` 汇报可领取 Task、可审阅证据、既有请求、待消费产物和已结束状态。`next_task=null`、非 `ACCEPTED` 终态或试点恢复禁止下一轮时，结束该交接路径。跨项目指向需要显式授权。
 

@@ -5,6 +5,7 @@
     {"command": "go list ./...", "status": "PASS"},
     {"command": "go test ./...", "status": "PASS"},
     {"command": "node --check research_hub/communication/native_transport.mjs", "status": "PASS"},
+    {"command": "node --test research_hub/tests/native_transport.test.mjs", "status": "PASS", "tests": 3, "date": "2026-12-11"},
     {"command": "native transport contract with simulated tool responses", "status": "PASS"},
     {"command": "git diff --check", "status": "PASS"}
   ],
@@ -17,7 +18,8 @@
     "factor_library_both_existing_routes_readback": "VERIFIED",
     "factor_library_project_pause_preserved": "VERIFIED",
     "factor_library_new_formal_github_cycle": "UNVERIFIED",
-    "scheduled_unattended_desktop_transport": "UNVERIFIED"
+    "scheduled_unattended_desktop_transport": "VERIFIED_SINGLE_ACK",
+    "scheduled_native_ack_receipt": "receipts/scheduled-native-ack-20261211.json"
   },
   "failure_paths": {
     "duplicate_envelope": "TESTED",

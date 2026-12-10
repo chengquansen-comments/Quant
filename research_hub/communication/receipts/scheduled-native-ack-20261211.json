@@ -1,0 +1,55 @@
+{
+  "request_id": "quant-scheduled-native-ack-20261211-v1",
+  "test_scope": "Single desktop scheduler run and native ACK only",
+  "timezone": "Asia/Shanghai",
+  "scheduled_at": "2026-12-10T23:55:00.000Z",
+  "automation": {
+    "id": "db0c3cca-0a82-4dcd-8518-52bbb71a5b92",
+    "kind": "cron",
+    "execution_environment": "local",
+    "schedule_occurrences": 1,
+    "final_status": "PAUSED"
+  },
+  "sender": {
+    "thread_id": "01a26262-0dfd-71f2-a053-68a6accf4547",
+    "turn_id": "01a26262-0fb1-7793-b3ef-499aecb68390",
+    "started_at": "2026-12-10T23:55:23.000Z",
+    "thread_source": "automation",
+    "rollout": "rollout-2026-12-11T07-55-23-01a26262-0dfd-71f2-a053-68a6accf4547.jsonl",
+    "send_count": 1,
+    "tool": "codex_app.send_message_to_thread",
+    "receipt": {
+      "line": 55,
+      "timestamp": "2026-12-10T23:56:00.268Z",
+      "tool_receipt": "exec-1724938a-28af-4283-bf44-764cec203511",
+      "hostId": "local",
+      "threadId": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+      "status": "completed",
+      "response": [
+        {
+          "type": "text",
+          "text": "{\"threadId\":\"01a2602a-0b3d-74d3-8832-9cb1c1ceae3d\"}"
+        }
+      ]
+    }
+  },
+  "recipient": {
+    "host_id": "local",
+    "thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "turn_id": "01a26262-9f4f-7371-b527-c30ab9b5b856",
+    "before": "notLoaded",
+    "processing": "active",
+    "after": "idle",
+    "started_at": "2026-12-10T23:56:00.000Z",
+    "completed_at": "2026-12-10T23:56:08.000Z",
+    "delegation_id": "fco_01a26262-9f50-7730-83a6-373ca2f51d80",
+    "ack_id": "msg_02b1f0864f54f094016b1b3c184f0087d084f710447909cb91",
+    "ack": "ACK quant-scheduled-native-ack-20261211-v1",
+    "delivery_match": "DELIVERED"
+  },
+  "historical_regression": {
+    "turn_id": "01a26091-6c19-7f10-860a-b2f3d9ae5941",
+    "delivery": "DELIVERED",
+    "duplicate_send": "ALREADY_OBSERVED"
+  }
+}

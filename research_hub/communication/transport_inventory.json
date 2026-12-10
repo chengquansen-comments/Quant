@@ -45,7 +45,7 @@
         "existing desktop scheduled tasks"
       ],
       "status": "PARTIAL",
-      "evidence": "eight local records inspected, factor daily verification paused; background native transport unavailable for verification"
+      "evidence": "A one-time local Codex Desktop cron woke the original Execution thread through the native tool and received its ACK. See receipts/scheduled-native-ack-20261211.json."
     },
     {
       "id": "windows-runner",

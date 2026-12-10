@@ -1,11 +1,12 @@
 // Run with the documented desktop tools supplied by the calling Codex host.
-export function nativeTransport(tools) {
+export function nativeTransport(tools, {sourceThreadId} = {}) {
   async function readResponse(target, turnLimit = 5) {
     const result = await tools.mcp__codex_app__read_thread({
       threadId: target.conversation_id,
       ...(target.codex_thread_id ? {hostId: "local"} : {}),
       turnLimit,
-      itemLimit: 24,
+      itemLimit: target.platform === "codex" ? 100 : 24,
+      includeOutputs: target.platform === "codex",
       maxOutputCharsPerItem: 12000,
     });
     if (result.isError) throw new Error("native thread read failed");
@@ -17,9 +18,21 @@ export function nativeTransport(tools) {
   }
 
   function findDelivery(response, prompt) {
-    return response.turns.find(turn => turn.items.some(item =>
-      item.type === "userMessage" && item.content?.some(part => part.type === "text" && part.text === prompt)
-    ));
+    if (response.thread.kind === "codex" && !sourceThreadId) {
+      throw new Error("sourceThreadId is required to match a Codex delegation");
+    }
+    return response.turns.find(turn => turn.items.some(item => {
+      if (response.thread.kind !== "codex") {
+        return item.type === "userMessage" &&
+          item.content?.some(part => part.type === "text" && part.text === prompt);
+      }
+      if (item.type !== "functionCallOutput" || item.namespace !== "codex_app" ||
+          item.name !== "send_message_to_thread" || typeof item.output?.text !== "string") {
+        return false;
+      }
+      const delegation = /^<codex_delegation>\s*<source_thread_id>([0-9a-f-]{36})<\/source_thread_id>\s*<input>([\s\S]*)<\/input>\s*<\/codex_delegation>$/.exec(item.output.text);
+      return delegation?.[1] === sourceThreadId && delegation[2] === prompt;
+    }));
   }
 
   return {
