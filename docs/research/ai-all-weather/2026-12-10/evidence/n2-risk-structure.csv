@@ -1,0 +1,9 @@
+﻿mechanism,assets,internal_weights,initial_erc_budget,independent_top_group
+production,SOXX;GRID,0.5;0.5,0.125,True
+application,IGV,1,0.125,True
+value,XLV;ROBO,0.5;0.5,0.125,True
+governance,CIBR;HACK;BUG,0.333333333;0.333333333;0.333333333,0.125,True
+duration,IEF;TLT,0.75;0.25,0.125,True
+gold,GLD,1,0.125,True
+commodity,DBC,1,0.125,True
+trend,DBMF;KMLM,0.5;0.5,0.125,True
