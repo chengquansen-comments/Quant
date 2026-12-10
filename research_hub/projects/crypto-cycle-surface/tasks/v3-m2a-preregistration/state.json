@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": "e65c8f2f53c89958fd9c047cbd48dcaa3972cabef5684869552c6e350e1921a0",
-  "lease": "b3644347439e4283b2046ca5c6e9b486",
-  "lease_until": 1796916157,
-  "owner": "codex-execution",
-  "revision": 3,
-  "status": "RUNNING"
+  "executor": "codex-execution",
+  "revision": 4,
+  "run_id": "m2a-prereg-01",
+  "status": "RESULT_READY"
 }

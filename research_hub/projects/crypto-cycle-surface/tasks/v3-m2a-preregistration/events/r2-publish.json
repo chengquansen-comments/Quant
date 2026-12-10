@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-execution",
+  "at": 1796914440,
+  "request_hash": "b7aec2c821a27206121c39d145d7d4c7c1da7b19e2373246bf860427dc819c39",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": "e65c8f2f53c89958fd9c047cbd48dcaa3972cabef5684869552c6e350e1921a0",
+    "executor": "codex-execution",
+    "revision": 4,
+    "run_id": "m2a-prereg-01",
+    "status": "RESULT_READY"
+  }
+}

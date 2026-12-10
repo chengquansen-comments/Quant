@@ -1,0 +1,34 @@
+{
+  "assets": [
+    "BTC-REF"
+  ],
+  "data_window": "Chain common 2010-07-18 to 2026-05-23; BTC cutoff 2026-12-09",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+      "scope": "已冻结 Coin Metrics 最新版快照",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "scope": "原日级竞争因子和收盘覆盖",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+      "scope": "冻结 A 协议和时钟",
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+      "scope": "旧链上时点与证据登记",
+      "sha256": "1c418056bb9174cd8397f56c3567400f43b3fa6363a415ca2bab2c55a0fe8d80"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/26f86aec94b7a9989067486fd760b0889d817ba1/research_hub/inbox/crypto-v3-evidence-audit.review.v1.json",
+      "scope": "上轮独立 Planning 裁决",
+      "sha256": "4bdc9510680afa0f48ff1b2e6a1fd891e2186025efe531f60bd7b26db85938a8"
+    }
+  ],
+  "visibility": "Coin Metrics 最新版 E1，可明确标记 E2 归档探索；严格历史和真实前瞻均无有效样本。"
+}
