@@ -1,0 +1,332 @@
+{
+  "version": "crypto-cycle-risk-recovery-m01@3.0",
+  "evidence_grade": "E2",
+  "base_commit": "99ba897a9cffe914767e5982587b4e329c1428e4",
+  "frozen_run_artifacts": 38,
+  "files": {
+    "data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv": {
+      "bytes": 2482497,
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/daily_factors.csv": {
+      "bytes": 3485917,
+      "sha256": "82fbd9ed91096f8c917a16a3698051d9e4c252841b93bd2686458ccfee4eef3f"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/inputs.json": {
+      "bytes": 385840,
+      "sha256": "49591859c1ac708067d0de2939ef1ae8bf9bf43f06cc9a8a0e90d06d8e27ae04"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/ledger.md": {
+      "bytes": 5291,
+      "sha256": "2097e4f867543ca2d55f4e993e87585d206ac17baf28a1a33fcae25f6657916d"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/protocol.json": {
+      "bytes": 5950,
+      "sha256": "699a70f22bf28846b9ec220379e93c334c8868cd1e851f5b50c69e110436f8f6"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/binance-BTCUSDT.json": {
+      "bytes": 13034,
+      "sha256": "7f9dd292011e9d1f0563ccceba4859611bd3fb635720c9137c2e2219f79d62d8"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/binance-ETHUSDT.json": {
+      "bytes": 12865,
+      "sha256": "7232c3a0f783981db8cb550b9f62bdbddf7c99773206b6c566b92e23940f7204"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/binance-HYPEUSDT.json": {
+      "bytes": 12083,
+      "sha256": "c3b0a4cd6e3195d79331082379bf696cb4717d2e0558f1851a0c67f34bc707c7"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/binance-SOLUSDT.json": {
+      "bytes": 12434,
+      "sha256": "67ce96811b3c3ec1edf424c66ddc4f913205cbb5934c05c7f999fdf90d0ad165"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-01.json": {
+      "bytes": 86166,
+      "sha256": "85afd4c1e9f13b6fca0022de6422bcae48a09fda69fd979d7d91d75a9533c322"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-02.json": {
+      "bytes": 86174,
+      "sha256": "0431a7e90d210e90e0473541d29d845115f860a5a739b83954a981a55de36fa9"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-03.json": {
+      "bytes": 86224,
+      "sha256": "29ebb838209ee09def981bf8cbc9d108e3abea8b1d11284812c03f345bdc9321"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-04.json": {
+      "bytes": 86126,
+      "sha256": "040cd4122330569104c3f54457935133de866cf8f3c91cd37067dc1ce30a9e32"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-05.json": {
+      "bytes": 86169,
+      "sha256": "02a76d4dc4672ffaffd18923b5ee50dc654617c85cf802ecfec4911117655c3f"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-06.json": {
+      "bytes": 83517,
+      "sha256": "2f79199ca38e8556406799a45dd5d2de6f52df6ee559c868a87b0825da2375a7"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/hyperliquid-hype-usdc.json": {
+      "bytes": 104772,
+      "sha256": "879dc1ba0f39ee73cb65f8b1d27679cc2a954dc35dca2fce2ad3d0d9693061c7"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/hyperliquid-spot-meta.json": {
+      "bytes": 145864,
+      "sha256": "9914ea552d6ce3a481fc85532f9acedc9b6f45bfacc5bd4e898aa79dd40356eb"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/report.html": {
+      "bytes": 1694913,
+      "sha256": "24aacc102a7cc90086f10d77597b479ad3683f9cf934b94c4f7bb21d580cee04"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/results.json": {
+      "bytes": 1090637,
+      "sha256": "08bacd5d67f1e4092da73000a3196e9bf6e43661d1cfd8f377a711c6c6b35567"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifact_hashes.json": {
+      "bytes": 3470,
+      "sha256": "8f1f8cc72d4ea9414064cd4484bf3631687179c60c6035e7955a0f19bb619e41"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json": {
+      "bytes": 251189,
+      "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/causality_audit.md": {
+      "bytes": 1522,
+      "sha256": "8291a01cfd3b5ca16c5b80c79fea6925c62f31f1148aa1bce653f17be2dc763f"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/alfred_public_vintages.json.gz": {
+      "bytes": 1340584,
+      "sha256": "386f3ecf5118e3db5de2f07e4a37f87e9425327b837717bb21c97589b9c5d347"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/audit.py": {
+      "bytes": 19093,
+      "sha256": "bf8e9624a4306e89b22011c3b1c7649aa7347d20fdfed4f1c9fc406f55e418dd"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/halving-210000.json": {
+      "bytes": 429,
+      "sha256": "b31d6ee4fe9e852af53f283c69a3590b7be9d5a97d81081e4a9a1fea43ae222d"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/halving-420000.json": {
+      "bytes": 438,
+      "sha256": "90ba5956cc3498f24055221d02749cdadc827b5fedba1c4c8924f94608d75d0e"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/halving-630000.json": {
+      "bytes": 440,
+      "sha256": "3b52429cc53fbbf691f3e7a4cf414c266a8730c428cf385072a2e223be36b2a3"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/halving-840000.json": {
+      "bytes": 439,
+      "sha256": "c41e11b9a5e4833765f8eb31f555e8e4ac0a2f31f7bf9f1f92ce29bdfd95efc1"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/halving_timeline.json": {
+      "bytes": 1513,
+      "sha256": "c0b99b38ba5ac8762fac98bea2260a5d36ea7998e10a5ad94b749f1c80b95835"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json": {
+      "bytes": 6685,
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/baseline_registry.json": {
+      "bytes": 3266,
+      "sha256": "a78bd2e8ac62509f6520beb2b0687e87aa91c0ba255c0aabe63b8b166fafc6f3"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/cowen_evidence_registry.md": {
+      "bytes": 11721,
+      "sha256": "f94a9ca1f0f48531d20ce2caa0387f14303963b90889261b75384bccdb20f5a6"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_audit.md": {
+      "bytes": 3363,
+      "sha256": "0b957c923a86c231f37cf5e367b00aefe5f595d6668fb443eaa1be4dbdc49558"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json": {
+      "bytes": 37124,
+      "sha256": "1c418056bb9174cd8397f56c3567400f43b3fa6363a415ca2bab2c55a0fe8d80"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/decision_log.md": {
+      "bytes": 590,
+      "sha256": "e3659bb54afcf85ec4f0c8a06405edfab23de1afa541b5b5acce0f379ba671a1"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/experiment_registry.json": {
+      "bytes": 726,
+      "sha256": "05a50b55a3d50f63e954fd73e6d1c4173a0e0ca071ba9e0002279c80d7468916"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/experiments/allocation_methods.md": {
+      "bytes": 2794,
+      "sha256": "0df8221adb5066e954718a1bc2e43d1029129e012b5cb3639833856b93efa9f0"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/experiments/allocation_protocol.json": {
+      "bytes": 5993,
+      "sha256": "a60a855cf124178a58d4d27a271cc17104afae9ffe42299476d4d52eaba47090"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factor_registry.json": {
+      "bytes": 1771,
+      "sha256": "da5e42a8e527cc0c78d72f34fe7085b97f01911af0081c9cd73c7603ae63687d"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv": {
+      "bytes": 2109867,
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv": {
+      "bytes": 1351909,
+      "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/failure_registry.md": {
+      "bytes": 7352,
+      "sha256": "ce050f97761937ff1ad94af9c7d884cac990059e53c5a28191e2f73b25a37efe"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/figures/aligned_cycles.png": {
+      "bytes": 227559,
+      "sha256": "90f46f53b9ab5b8304fb5cfc4826dfacaab7fe43fddf9ecf55702ccd493d3980"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/figures/capital_accumulation.png": {
+      "bytes": 270613,
+      "sha256": "bca7ec9fa0bc52cbb1537ca4ffd0f497941d1a0aab65f84b8a281249e427b637"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/figures/price_and_risk_band.png": {
+      "bytes": 310163,
+      "sha256": "26f1139e96f950e1271b4ed0a5b0cda72e854f91de132256f8ad9bf04d38a507"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/forward_validation/README.md": {
+      "bytes": 184,
+      "sha256": "6e13968a48393123a5b62973f9bae176986a1816a42c6789406c9ca085c2e026"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/hypothesis_registry.json": {
+      "bytes": 1056,
+      "sha256": "708be1593936a76679895d957ea5ad6bf9216e6a127cb3de2b00b5e583a8d05f"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md": {
+      "bytes": 1509,
+      "sha256": "f847e2b39b4fa169a769136c35a5d7f3906d91490d350bacfb5991763d295b9d"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/README.md": {
+      "bytes": 1199,
+      "sha256": "3937609b477898a2a5f41d0e9933c50e98d8d9c0b820649de73365c7441037d7"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/report.html": {
+      "bytes": 1714228,
+      "sha256": "bb8aad3feb10f50cf6d299cacb72e3a5a19a03b79d22c3e25ad065263c3898cc"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_ledger.md": {
+      "bytes": 3102,
+      "sha256": "5202bec5a030766a2061237aaa9ab313fc072f7b0a56b2df8bc3ffd60e58ed79"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_protocol.md": {
+      "bytes": 2230,
+      "sha256": "5e3a7a78dd3ebfc004125379354a041532663e4f33ae123525d8d2a05cc1dc41"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/results.json": {
+      "bytes": 4212819,
+      "sha256": "4b6325c1afd79fe08ee3bac0ef0cf7dedb0da9edae905e506c8c36e60b713b59"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/sources/cowen1205.md": {
+      "bytes": 14888,
+      "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/sources/cowen1207.md": {
+      "bytes": 14900,
+      "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/sources/cowen1208.md": {
+      "bytes": 43246,
+      "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+    },
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/sources/source_manifest.json": {
+      "bytes": 2969,
+      "sha256": "034861fce1b2bf44bab5c1af7ff5013c90322889e305de0b8018ac6774d9739c"
+    },
+    "tools/data_center/factor_hub.py": {
+      "bytes": 16456,
+      "sha256": "cc2405229930733e5cbe0980057f04bb406c286f9d973d11c09317dd9d9f826b"
+    },
+    "tools/data_center/factor_hub_visibility.py": {
+      "bytes": 7366,
+      "sha256": "46c77c4e6bb8aa34f56596c6051f1ef79c7df86be5293c7ebec7e1d4081614ab"
+    },
+    "tools/data_center/storage.py": {
+      "bytes": 29111,
+      "sha256": "d324b846fca32bde2fa0ca2835eb80e248d82ea3f0ffdcd0fc4c75cd7108194f"
+    },
+    "tools/factorresearch/analysis.py": {
+      "bytes": 12515,
+      "sha256": "a1aaec2b34e50e8cf2cc73279330b97280c770ebd7f65e14d310ce9601ee8363"
+    },
+    "tools/market/aiyuan_btc_cycle_aligned.py": {
+      "bytes": 17841,
+      "sha256": "903b6a90354edfabc2c713aad09a3fb28d3b797455184f16f88fe3d205ece53d"
+    },
+    "tools/market/aiyuan_btc_cycle_handoff.py": {
+      "bytes": 5375,
+      "sha256": "82a5dcae7f0af0e98bb86f949b213bd1d86c7a7e51255b8ead59cb7213fd44ce"
+    },
+    "tools/market/cycle_risk_recovery/allocation.py": {
+      "bytes": 15594,
+      "sha256": "7c885a7c76f2d458a5809fc5feaa9a027263372cbeb7e02a7eee0464921baeec"
+    },
+    "tools/market/cycle_risk_recovery/analysis.py": {
+      "bytes": 14265,
+      "sha256": "99e9a0b33f9ecc9468976b66fe7fe14192e4b3b9ab5e21257fc9be2221b7a9fd"
+    },
+    "tools/market/cycle_risk_recovery/protocol.json": {
+      "bytes": 6685,
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    "tools/market/cycle_risk_recovery/report.html": {
+      "bytes": 17757,
+      "sha256": "f9db464566f73c21ed10d904a97667a4251d412d90fa51f1e0c29aa59ff22cb4"
+    },
+    "tools/market/cycle_risk_recovery/report.py": {
+      "bytes": 17471,
+      "sha256": "b8a49ef9e7107bcab97bb732117f9ef115a563999990379a8f7dacbf90e061f4"
+    },
+    "tools/market/cycle_risk_recovery/run.py": {
+      "bytes": 15072,
+      "sha256": "0afb29c568d1918243cf091a1dbd5900cf4542803bcbfb4187da7744bbf78c70"
+    },
+    "tools/market/jm3_floor_anchors.py": {
+      "bytes": 13235,
+      "sha256": "51d25f7cabced88b60be3b743b5547a1d227b0ea4f1de30694c2aa2de7b74581"
+    },
+    "tools/market/jm5_bear_cash.py": {
+      "bytes": 15110,
+      "sha256": "8efef668477de1ea2ab8537417af308a59942635d3939803055fabe4831dbbbf"
+    },
+    "tools/market/jm5_integrated.py": {
+      "bytes": 13114,
+      "sha256": "ae719998263594322955cbae6b7c034ae1f4fe17e5afed2634e7dd2afe47345c"
+    },
+    "tools/market/jm6.py": {
+      "bytes": 13608,
+      "sha256": "69fb70722061b2e4b301afba601ce8a5f2cb5ed53fb56b4db4cd7a05329b542c"
+    },
+    "tools/market/jm7_btc.py": {
+      "bytes": 14968,
+      "sha256": "e50c2a2b635451486cc7e4ccd2961301e085f451f21f7e9567e0375d63d6c98b"
+    },
+    "tools/market/jm8.py": {
+      "bytes": 13339,
+      "sha256": "65b8ccf6a88ecfc268b5c0a441cea935297105ec68ef15e0e264a400037620b2"
+    },
+    "tools/market/position_trend_surface/analysis.py": {
+      "bytes": 12643,
+      "sha256": "579a6c52c5c4236f26aebc83c62b4c6309e1cd738108579c573bb2b51cf17375"
+    },
+    "tools/market/position_trend_surface/inputs.py": {
+      "bytes": 9318,
+      "sha256": "7bdecaaf48f09f64f0ab420d7e6d61535f9b1a62c044f5821bc73415b0474119"
+    },
+    "tools/market/position_trend_surface/protocol.json": {
+      "bytes": 5950,
+      "sha256": "699a70f22bf28846b9ec220379e93c334c8868cd1e851f5b50c69e110436f8f6"
+    },
+    "tools/market/position_trend_surface/report.html": {
+      "bytes": 17884,
+      "sha256": "940e270ab506ec28bda145d64c5aa0d2fe3af256ee4568d710de6ebc900679cc"
+    },
+    "tools/market/position_trend_surface/report.py": {
+      "bytes": 13948,
+      "sha256": "caa528cd04c58ffedc39497793a0f9fc0d01c1aac39def8cec8aa8d3d8e21ba4"
+    },
+    "tools/market/position_trend_surface/run.py": {
+      "bytes": 14980,
+      "sha256": "3922bfa791e10199434788af7da12fdc5f773ddfa46dea81ee9472b8705c1b30"
+    }
+  }
+}

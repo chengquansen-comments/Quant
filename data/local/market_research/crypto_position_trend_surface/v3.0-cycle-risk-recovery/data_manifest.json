@@ -1,0 +1,1031 @@
+{
+  "active_data_center": {
+    "acquisition": "Read-only active manifests and source archives. No collector, repair, external observation pulls or production writes.",
+    "collection_control": {
+      "path": "data/local/data_center/control.json",
+      "sha256": "6ec13a7cf1e80f0c7af1f40ab9e87ce116ed69296e2bf333d7663b04d1082e82"
+    },
+    "committed_receipts": {
+      "path": "data/local/data_center/checkpoints/honghao2027/committed.json",
+      "sha256": "fc50a764dc738ff408d1e4a8720f3944312b90ce6a9f6c776b1b876e10113303"
+    },
+    "counts_by_source": {
+      "binance": 73682,
+      "cboe": 2557,
+      "fred": 352916,
+      "honghao2027_acm": 51309,
+      "honghao2027_alfred": 72213,
+      "honghao2027_boj_bs01": 286,
+      "honghao2027_boj_md02": 283,
+      "honghao2027_china_finance": 8,
+      "honghao2027_china_gdp": 26,
+      "honghao2027_china_pmi": 572,
+      "honghao2027_china_profit": 37,
+      "honghao2027_china_profit_detail": 15,
+      "honghao2027_china_retail": 21,
+      "honghao2027_china_retail_detail": 2,
+      "honghao2027_china_tsf_release": 144,
+      "honghao2027_ecb_assets": 1243,
+      "honghao2027_ecb_fx": 858,
+      "honghao2027_ecb_money": 285,
+      "honghao2027_factset": 1,
+      "honghao2027_factset_actual": 9,
+      "honghao2027_h1_edition": 49,
+      "honghao2027_h2_zacks_public": 16,
+      "honghao2027_nbs": 46,
+      "honghao2027_pbc_assets": 22,
+      "honghao2027_pbc_flow": 68,
+      "honghao2027_pbc_money": 22,
+      "honghao2027_sec_adi": 252,
+      "honghao2027_sec_amd": 261,
+      "honghao2027_sec_avgo": 213,
+      "honghao2027_sec_mu": 238,
+      "honghao2027_sec_nvda": 256,
+      "honghao2027_sec_on": 232,
+      "honghao2027_sec_txn": 232,
+      "honghao2027_sia_release": 414,
+      "honghao2027_wsts": 4890,
+      "honghao2027_wsts_archive": 19360
+    },
+    "generation": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+    "observation_file_count": 295,
+    "observation_row_count": 583038,
+    "path": "data/local/data_center/normalized/manifest.json",
+    "scheduler_stop": {
+      "path": "data/local/data_center/checkpoints/scheduler_stop.json",
+      "sha256": "03b967ed8ba2aa3be21dbb518621f3a39b04ba9ed6c7a886070fe8a88fba4350"
+    },
+    "scheduler_stop_present": true,
+    "sha256": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/data_audit/alfred_public_vintages.json.gz",
+      "raw_verified_files": 4,
+      "selection_rule": "Keep all vintages. For each origin and each observation retain latest vintage with published_at <= signal, skipping MISSING. Use observation_time <= signal and explicit max age. In operational replay also require receipt-gated availability <= signal.",
+      "sha256": "386f3ecf5118e3db5de2f07e4a37f87e9425327b837717bb21c97589b9c5d347",
+      "uncompressed_sha256": "d0f85962bebc74c6d029e5342126995a5cbf3079a70edea83429ca5b0b3a6108"
+    },
+    {
+      "path": "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/audit.py",
+      "sha256": "7ed836a004f60d742da5e29a98832693afe5eef1c97f727906379b7b7cb02ed7"
+    }
+  ],
+  "audit_id": "crypto-cycle-risk-recovery-m2-data@3.0",
+  "chain": {
+    "completion_audit": {
+      "completed_on_or_before_0015_utc": 0,
+      "completed_over_one_day_after_observation_close": 3882,
+      "count": 5789,
+      "distinct_completion_timestamps": 4541,
+      "first_row_asset_eod_completion": "2021-02-26T10:28:34Z",
+      "first_row_observation_day": "2010-07-18",
+      "latest_row_asset_eod_completion": "2026-05-24T03:25:56Z",
+      "note": "Clock comparison is descriptive only. Completion timestamp is not a receipt or an attestation of that value's first release.",
+      "scope": "Coin Metrics rows with all three positive component values for the stated proxy"
+    },
+    "frequency": "1d UTC",
+    "grade": "archive / E1",
+    "historical_publication": "Unknown first MVRV release and revision history. AssetEODCompletionTime does not identify this row's first published value.",
+    "license": "CC BY-NC 4.0",
+    "metrics": {
+      "AdrActCnt": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6350,
+        "first": "2009-01-03",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "AdrBalCnt": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6350,
+        "first": "2009-01-03",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "AssetCompletionTime": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6350,
+        "first": "2009-01-03",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "AssetEODCompletionTime": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6350,
+        "first": "2009-01-03",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "CapMVRVCur": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 5789,
+        "first": "2010-07-18",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "CapMVRVZ": {
+        "btc_reference_common_dates": 0,
+        "day_count": 0,
+        "first": null,
+        "last": null,
+        "source_field": false
+      },
+      "CapMrktCurUSD": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 5789,
+        "first": "2010-07-18",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "CapRealUSD": {
+        "btc_reference_common_dates": 0,
+        "day_count": 0,
+        "first": null,
+        "last": null,
+        "source_field": false
+      },
+      "FlowInExNtv": {
+        "btc_reference_common_dates": 5509,
+        "day_count": 5509,
+        "first": "2011-04-24",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "FlowOutExNtv": {
+        "btc_reference_common_dates": 5509,
+        "day_count": 5509,
+        "first": "2011-04-24",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "HashRate": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6344,
+        "first": "2009-01-09",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "NUPL": {
+        "btc_reference_common_dates": 0,
+        "day_count": 0,
+        "first": null,
+        "last": null,
+        "source_field": false
+      },
+      "SplyCur": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6350,
+        "first": "2009-01-03",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "SplyExNtv": {
+        "btc_reference_common_dates": 5509,
+        "day_count": 5509,
+        "first": "2011-04-24",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      },
+      "SplyPrft": {
+        "btc_reference_common_dates": 0,
+        "day_count": 0,
+        "first": null,
+        "last": null,
+        "source_field": false
+      },
+      "TxCnt": {
+        "btc_reference_common_dates": 5789,
+        "day_count": 6350,
+        "first": "2009-01-03",
+        "internal_gap_days": 0,
+        "last": "2026-05-23",
+        "source_field": true
+      }
+    },
+    "observed_snapshot_file_mtime": "2026-11-20T00:32:04.549000Z",
+    "path": "data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+    "point_in_time_rows_proven": 0,
+    "ready_for_archive": {
+      "R_MVRV": "log(CapMVRVCur). Use as one independent archive candidate and compare on identical BTC dates.",
+      "T_IMPLIED_REALCAP": "CapMrktCurUSD / CapMVRVCur, then a fixed lag log change. Implied Realized Price divides by SplyCur from the same file/vintage.",
+      "joint_input_date_coverage": {
+        "day_count": 5789,
+        "first": "2010-07-18",
+        "internal_gap_days": 0,
+        "last": "2026-05-23"
+      },
+      "max_relative_error_price_vs_marketcap_div_supply": 2.195283371764223e-05,
+      "redundancy": "log MVRV = log market cap minus log implied realized cap; do not count these equivalent representations as independent."
+    },
+    "revision_mechanism": "Latest-version Community archive. On-chain reorganizations and changes to price/coverage or exchange labels can revise history.",
+    "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+    "source": "Coin Metrics Community CSV BTC snapshot",
+    "source_url": "https://github.com/coinmetrics/data"
+  },
+  "cutoff_utc": "2026-12-10T00:15:00Z",
+  "deferred": {
+    "fear_greed": {
+      "category": "new source and observation receipts",
+      "missing": "No local captured version tape",
+      "reason": "Historical API timestamp alone cannot evidence revisions or actual first availability",
+      "source_url": "https://alternative.me/crypto/fear-and-greed-index/"
+    },
+    "g4_global_liquidity": {
+      "category": "incomplete public vintages",
+      "missing": "Continuous historical as-of EUR/JPY/CNY public editions and same-clock currency conversion vintages"
+    },
+    "google_trends": {
+      "category": "unreliable historical visibility",
+      "missing": "No local frozen-query vintage tape",
+      "reason": "Sampled and normalized to query scope, with relative scales and low-volume censoring",
+      "source_url": "https://support.google.com/trends/answer/4365533"
+    },
+    "holder_profit_lth_whale": {
+      "category": "new source",
+      "missing": "Definition-stable holder cohorts, address/label revisions and separate publication vintages"
+    },
+    "real_rate": {
+      "category": "new source or authorized data fill",
+      "missing": "TIPS/DFII10 real rate vintages. Nominal DGS10 and DFF are outside the stated definition."
+    },
+    "social_retail": {
+      "category": "new source",
+      "missing": "Historical dataset, source terms, platform methodology and release record"
+    },
+    "stablecoin_supply": {
+      "category": "new source",
+      "missing": "Time-vintaged issuer/chain coverage, bridge and depeg methodology"
+    }
+  },
+  "macro": [
+    {
+      "archived_commit_gated_rows": 0,
+      "first_collection_utc": "2026-10-14T15:19:13.471000Z",
+      "first_commit_gated_visibility_utc": null,
+      "first_publication_utc": null,
+      "frequency": "business_daily",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-10-22T01:26:12.886000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 2557,
+        "first": "2016-10-06",
+        "last": "2026-10-21"
+      },
+      "row_count": 2557,
+      "row_sha256": "ce75ffd62b59efef73e8105ccdf8787f587389541492ca3bc004f01d3ead7e83",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "VIX",
+      "source": "cboe",
+      "unit": "index",
+      "valid_rows": 2557,
+      "vintages": 0,
+      "visibility_values": [
+        "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 0,
+      "first_collection_utc": "2026-10-14T15:27:40.470000Z",
+      "first_commit_gated_visibility_utc": null,
+      "first_publication_utc": null,
+      "frequency": "business_daily",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-10-20T14:47:07.860000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 64,
+      "observation": {
+        "day_count": 789,
+        "first": "2023-10-16",
+        "last": "2026-10-19"
+      },
+      "row_count": 6349,
+      "row_sha256": "faf7bf0b1d548356a5b2989a8b02db823a53894b005773c424d8fbbc91e6fab6",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "BAMLH0A0HYM2",
+      "source": "fred",
+      "unit": "percent",
+      "valid_rows": 6285,
+      "vintages": 791,
+      "visibility_values": [
+        "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 0,
+      "first_collection_utc": "2026-10-14T15:36:38.028000Z",
+      "first_commit_gated_visibility_utc": null,
+      "first_publication_utc": null,
+      "frequency": "business_daily",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-10-20T20:36:22.060000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 1654,
+      "observation": {
+        "day_count": 2507,
+        "first": "2016-10-06",
+        "last": "2026-10-19"
+      },
+      "row_count": 39176,
+      "row_sha256": "9bf9100b65a98d60db1c448470e9bce622dc6688723cc47ae6ae2e6744b08c58",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "DGS10",
+      "source": "fred",
+      "unit": "percent",
+      "valid_rows": 37522,
+      "vintages": 2484,
+      "visibility_values": [
+        "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 0,
+      "first_collection_utc": "2026-10-14T15:28:40.727000Z",
+      "first_commit_gated_visibility_utc": null,
+      "first_publication_utc": null,
+      "frequency": "business_daily",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-10-20T05:07:51.382000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 921,
+      "observation": {
+        "day_count": 2534,
+        "first": "2016-10-06",
+        "last": "2026-10-16"
+      },
+      "row_count": 30576,
+      "row_sha256": "2e9fa596887fc266bad47d7c4a8b0b4d4d3ad26db5e9ed069e95c47e94724ed0",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "DTWEXBGS",
+      "source": "fred",
+      "unit": "index",
+      "valid_rows": 29655,
+      "vintages": 408,
+      "visibility_values": [
+        "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 0,
+      "first_collection_utc": "2026-10-14T15:28:15.430000Z",
+      "first_commit_gated_visibility_utc": null,
+      "first_publication_utc": null,
+      "frequency": "weekly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-10-21T12:57:23.688000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 524,
+        "first": "2016-10-07",
+        "last": "2026-10-16"
+      },
+      "row_count": 120086,
+      "row_sha256": "95403d380fad402ff62806e9b82754dc0440bfb05386b8a2afab14dac827c2ac",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "NFCI",
+      "source": "fred",
+      "unit": "index",
+      "valid_rows": 120086,
+      "vintages": 531,
+      "visibility_values": [
+        "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 785,
+      "first_collection_utc": "2026-11-16T03:24:11.233000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T03:47:55.888000Z",
+      "first_publication_utc": "2023-11-15T06:00:00Z",
+      "frequency": "business_daily",
+      "grade": "public-vintage reconstructed; local historical operational coverage begins separately at first commit",
+      "last_collection_utc": "2026-11-16T03:24:11.233000Z",
+      "last_publication_utc": "2026-11-13T06:00:00Z",
+      "missing_value_rows": 8,
+      "observation": {
+        "day_count": 785,
+        "first": "2023-11-14",
+        "last": "2026-11-12"
+      },
+      "publication_rule": "ALFRED attested vintage date as 00:00 America/Chicago on following day",
+      "rights": "See FRED series and original provider terms. Board of Governors M2SL/WALCL attribution required in outputs.",
+      "row_count": 793,
+      "row_sha256": "a1b84769cf0549702fd71dde31dda8f8312a8a39dce2fe9c9ac6af087f0b8a4f",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__BAMLH0A0HYM2",
+      "series_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "source": "honghao2027_alfred",
+      "unit": "percent",
+      "valid_rows": 785,
+      "vintages": 785,
+      "visibility_values": [
+        "ALFRED_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 9226,
+      "first_collection_utc": "2026-11-16T03:25:04.453000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T03:47:55.888000Z",
+      "first_publication_utc": "2005-06-29T05:00:00Z",
+      "frequency": "business_daily",
+      "grade": "public-vintage reconstructed; local historical operational coverage begins separately at first commit",
+      "last_collection_utc": "2026-11-16T03:25:25.952000Z",
+      "last_publication_utc": "2026-11-14T06:00:00Z",
+      "missing_value_rows": 398,
+      "observation": {
+        "day_count": 9222,
+        "first": "1990-01-02",
+        "last": "2026-11-12"
+      },
+      "publication_rule": "ALFRED attested vintage date as 00:00 America/Chicago on following day",
+      "rights": "See FRED series and original provider terms. Board of Governors M2SL/WALCL attribution required in outputs.",
+      "row_count": 9624,
+      "row_sha256": "881c355ba61c1a7898c301ad0bc7418804acb87120876a7c4b744a8c02aaf1f0",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__DGS10",
+      "series_url": "https://fred.stlouisfed.org/series/DGS10",
+      "source": "honghao2027_alfred",
+      "unit": "percent",
+      "valid_rows": 9226,
+      "vintages": 5149,
+      "visibility_values": [
+        "ALFRED_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 21903,
+      "first_collection_utc": "2026-11-16T03:24:17.187000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T03:47:55.888000Z",
+      "first_publication_utc": "2019-02-05T06:00:00Z",
+      "frequency": "business_daily",
+      "grade": "public-vintage reconstructed; local historical operational coverage begins separately at first commit",
+      "last_collection_utc": "2026-11-16T03:24:21.950000Z",
+      "last_publication_utc": "2026-11-10T06:00:00Z",
+      "missing_value_rows": 214,
+      "observation": {
+        "day_count": 5357,
+        "first": "2006-01-02",
+        "last": "2026-11-06"
+      },
+      "publication_rule": "ALFRED attested vintage date as 00:00 America/Chicago on following day",
+      "rights": "See FRED series and original provider terms. Board of Governors M2SL/WALCL attribution required in outputs.",
+      "row_count": 22117,
+      "row_sha256": "338e7ec86ddd3c707857982abf1648ac3f70155c26f418dc81bb2d2fa8c70045",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__DTWEXBGS",
+      "series_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "source": "honghao2027_alfred",
+      "unit": "index",
+      "valid_rows": 21903,
+      "vintages": 406,
+      "visibility_values": [
+        "ALFRED_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 21777,
+      "candidate_coverage": {
+        "local_operational": {
+          "day_count": 13,
+          "first": "2026-11-16",
+          "internal_gap_days": 0,
+          "last": "2026-11-28"
+        },
+        "max_observation_age_days": 90,
+        "public_vintage": {
+          "day_count": 5976,
+          "first": "2010-07-18",
+          "internal_gap_days": 2,
+          "last": "2026-11-28"
+        },
+        "purpose": "coverage probe, no model or endpoint evaluated",
+        "schedule": "BTC date key + one UTC day + 15 min"
+      },
+      "first_collection_utc": "2026-11-16T03:23:58.957000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T03:47:55.888000Z",
+      "first_publication_utc": "1990-02-16T06:00:00Z",
+      "frequency": "monthly",
+      "grade": "public-vintage reconstructed; local historical operational coverage begins separately at first commit",
+      "last_collection_utc": "2026-11-16T03:24:05.249000Z",
+      "last_publication_utc": "2026-10-28T05:00:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 441,
+        "first": "1990-01-01",
+        "internal_gap_months": 0,
+        "last": "2026-09-01"
+      },
+      "publication_rule": "ALFRED attested vintage date as 00:00 America/Chicago on following day",
+      "rights": "See FRED series and original provider terms. Board of Governors M2SL/WALCL attribution required in outputs.",
+      "row_count": 21777,
+      "row_sha256": "f0642de0a097d00a078d2c20a3d9be00f2397e7d22b76e6caa35ae7b5ea23005",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__M2SL",
+      "series_url": "https://fred.stlouisfed.org/series/M2SL",
+      "source": "honghao2027_alfred",
+      "unit": "USD billion",
+      "valid_rows": 21777,
+      "vintages": 1472,
+      "visibility_values": [
+        "ALFRED_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 1787,
+      "candidate_coverage": {
+        "local_operational": {
+          "day_count": 8,
+          "first": "2026-11-16",
+          "internal_gap_days": 0,
+          "last": "2026-11-23"
+        },
+        "max_observation_age_days": 14,
+        "public_vintage": {
+          "day_count": 5612,
+          "first": "2011-07-08",
+          "internal_gap_days": 6,
+          "last": "2026-11-23"
+        },
+        "purpose": "coverage probe, no model or endpoint evaluated",
+        "schedule": "BTC date key + one UTC day + 15 min"
+      },
+      "first_collection_utc": "2026-11-16T03:24:08.455000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T03:47:55.888000Z",
+      "first_publication_utc": "2011-07-08T05:00:00Z",
+      "frequency": "weekly_wednesday",
+      "grade": "public-vintage reconstructed; local historical operational coverage begins separately at first commit",
+      "last_collection_utc": "2026-11-16T03:24:08.455000Z",
+      "last_publication_utc": "2026-11-13T06:00:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 1248,
+        "first": "2002-12-18",
+        "internal_gap_weeks": 0,
+        "last": "2026-11-11"
+      },
+      "publication_rule": "ALFRED attested vintage date as 00:00 America/Chicago on following day",
+      "rights": "See FRED series and original provider terms. Board of Governors M2SL/WALCL attribution required in outputs.",
+      "row_count": 1787,
+      "row_sha256": "02732808d7b0561c800080972545cdfbb5af1099bcd3037a77c49857471fabc7",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__WALCL",
+      "series_url": "https://fred.stlouisfed.org/series/WALCL",
+      "source": "honghao2027_alfred",
+      "unit": "USD million",
+      "valid_rows": 1787,
+      "vintages": 801,
+      "visibility_values": [
+        "ALFRED_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 286,
+      "first_collection_utc": "2026-11-16T04:12:37.806000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T04:12:38.994000Z",
+      "first_publication_utc": null,
+      "frequency": "monthly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-11-16T04:12:37.806000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 286,
+        "first": "2003-01-31",
+        "internal_gap_months": 0,
+        "last": "2026-10-31"
+      },
+      "row_count": 286,
+      "row_sha256": "de3860ec4f5e4082b4a8f8a7cf8217a833d7eb7d749c0c81a2a28ac49af4da97",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__BOJ_TOTAL_ASSETS",
+      "source": "honghao2027_boj_bs01",
+      "unit": "JPY 100 million",
+      "valid_rows": 286,
+      "vintages": 1,
+      "visibility_values": [
+        "CAPTURED_LATEST"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 283,
+      "first_collection_utc": "2026-11-16T04:12:35.601000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T04:12:38.994000Z",
+      "first_publication_utc": null,
+      "frequency": "monthly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-11-16T04:12:35.601000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 283,
+        "first": "2003-04-30",
+        "internal_gap_months": 0,
+        "last": "2026-10-31"
+      },
+      "row_count": 283,
+      "row_sha256": "4a9ffd94166a9033c5fa3ef38384340f19632a3d489c5274ab4ce75a580b32ff",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__JPY_M2",
+      "source": "honghao2027_boj_md02",
+      "unit": "JPY 100 million",
+      "valid_rows": 283,
+      "vintages": 1,
+      "visibility_values": [
+        "CAPTURED_LATEST"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 1243,
+      "first_collection_utc": "2026-11-16T04:18:27.351000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T04:18:42.339000Z",
+      "first_publication_utc": null,
+      "frequency": "weekly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-11-16T04:18:27.351000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 1243,
+        "first": "2003-01-10",
+        "last": "2026-11-06"
+      },
+      "row_count": 1243,
+      "row_sha256": "2fa5e74b636539a3f550aa2a3b8dbfa9bb2581b4c4c915658042489b5393071d",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__EUROSYSTEM_ASSETS",
+      "source": "honghao2027_ecb_assets",
+      "unit": "EUR million",
+      "valid_rows": 1243,
+      "vintages": 1,
+      "visibility_values": [
+        "CAPTURED_LATEST"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 285,
+      "first_collection_utc": "2026-11-16T04:12:25.630000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T04:12:38.994000Z",
+      "first_publication_utc": null,
+      "frequency": "monthly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-11-16T04:12:25.630000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 285,
+        "first": "2003-01-31",
+        "internal_gap_months": 0,
+        "last": "2026-09-30"
+      },
+      "row_count": 285,
+      "row_sha256": "bf266d28f165fce7bb3329b18ec1c743f7f4d4fae4d1bd888983397e8752dc2b",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__EUR_M3",
+      "source": "honghao2027_ecb_money",
+      "unit": "EUR million",
+      "valid_rows": 285,
+      "vintages": 1,
+      "visibility_values": [
+        "CAPTURED_LATEST"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 3,
+      "first_collection_utc": "2026-11-17T03:45:33.202000Z",
+      "first_commit_gated_visibility_utc": "2026-11-17T03:45:33.799000Z",
+      "first_publication_utc": "2024-10-07T15:00:00Z",
+      "frequency": "monthly",
+      "grade": "edition-specific audit only",
+      "last_collection_utc": "2026-11-17T03:45:33.415000Z",
+      "last_publication_utc": "2026-10-07T15:00:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 3,
+        "first": "2024-09-30",
+        "internal_gap_months": 22,
+        "last": "2026-09-30"
+      },
+      "row_count": 3,
+      "row_sha256": "183ab67892f874479a66b2c28a5988f3a8698a71b32a7dca163b3ef8a5d0f889",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__BOJ_TOTAL_ASSETS",
+      "source": "honghao2027_h1_edition",
+      "unit": "JPY 100 million",
+      "valid_rows": 3,
+      "vintages": 3,
+      "visibility_values": [
+        "SOURCE_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 1,
+      "first_collection_utc": "2026-11-17T03:45:33.516000Z",
+      "first_commit_gated_visibility_utc": "2026-11-17T03:45:33.799000Z",
+      "first_publication_utc": "2024-10-15T16:00:00Z",
+      "frequency": "monthly",
+      "grade": "edition-specific audit only",
+      "last_collection_utc": "2026-11-17T03:45:33.516000Z",
+      "last_publication_utc": "2024-10-15T16:00:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 1,
+        "first": "2024-09-30",
+        "internal_gap_months": 0,
+        "last": "2024-09-30"
+      },
+      "row_count": 1,
+      "row_sha256": "1a09595903f17c62a71008b859c50860bf8e9f05ed7b2341a50e8af5a89f81c9",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__CN_M2",
+      "source": "honghao2027_h1_edition",
+      "unit": "CNY trillion",
+      "valid_rows": 1,
+      "vintages": 1,
+      "visibility_values": [
+        "SOURCE_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 3,
+      "first_collection_utc": "2026-11-17T03:45:32.889000Z",
+      "first_commit_gated_visibility_utc": "2026-11-17T03:45:33.799000Z",
+      "first_publication_utc": "2024-10-01T22:00:00Z",
+      "frequency": "weekly",
+      "grade": "edition-specific audit only",
+      "last_collection_utc": "2026-11-17T03:45:33.098000Z",
+      "last_publication_utc": "2026-09-29T22:00:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 3,
+        "first": "2024-09-27",
+        "last": "2026-09-25"
+      },
+      "row_count": 3,
+      "row_sha256": "a6cd4a98b326e998926e1355f33c1b9d1f1f169f88b09e34adbeecba73b11eef",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__EUROSYSTEM_ASSETS",
+      "source": "honghao2027_h1_edition",
+      "unit": "EUR million",
+      "valid_rows": 3,
+      "vintages": 3,
+      "visibility_values": [
+        "SOURCE_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 3,
+      "first_collection_utc": "2026-11-17T03:45:32.136000Z",
+      "first_commit_gated_visibility_utc": "2026-11-17T03:45:33.799000Z",
+      "first_publication_utc": "2024-10-25T22:00:00Z",
+      "frequency": "monthly",
+      "grade": "edition-specific audit only",
+      "last_collection_utc": "2026-11-17T03:45:32.355000Z",
+      "last_publication_utc": "2026-10-27T23:00:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 3,
+        "first": "2024-09-30",
+        "internal_gap_months": 22,
+        "last": "2026-09-30"
+      },
+      "row_count": 3,
+      "row_sha256": "f05a9222f0b08994f2fb7c329983404e780177886b8d09e26b3d5d3db90f6958",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__EUR_M3",
+      "source": "honghao2027_h1_edition",
+      "unit": "EUR million",
+      "valid_rows": 3,
+      "vintages": 3,
+      "visibility_values": [
+        "SOURCE_DATE_ONLY_CONSERVATIVE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 3,
+      "first_collection_utc": "2026-11-17T03:45:32.577000Z",
+      "first_commit_gated_visibility_utc": "2026-11-17T03:45:33.799000Z",
+      "first_publication_utc": "2024-10-29T15:00:00Z",
+      "frequency": "monthly",
+      "grade": "edition-specific audit only",
+      "last_collection_utc": "2026-11-17T03:45:32.794000Z",
+      "last_publication_utc": "2026-10-13T23:50:00Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 3,
+        "first": "2024-09-30",
+        "internal_gap_months": 22,
+        "last": "2026-09-30"
+      },
+      "row_count": 3,
+      "row_sha256": "206b70dd3dc5e0727ad18255b5aa8e7c6fd3d1a76ae2452453837d95418c8650",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__JPY_M2",
+      "source": "honghao2027_h1_edition",
+      "unit": "JPY 100 million",
+      "valid_rows": 3,
+      "vintages": 3,
+      "visibility_values": [
+        "SOURCE_DATE_ONLY_CONSERVATIVE",
+        "SOURCE_EXACT"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 28,
+      "first_collection_utc": "2026-11-17T04:10:31.330000Z",
+      "first_commit_gated_visibility_utc": "2026-11-17T04:10:43.125000Z",
+      "first_publication_utc": "2026-09-11T12:03:20Z",
+      "frequency": "monthly",
+      "grade": "edition-specific audit only",
+      "last_collection_utc": "2026-11-17T04:16:32.859000Z",
+      "last_publication_utc": "2026-10-26T22:08:44Z",
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 21,
+        "first": "2025-01-31",
+        "internal_gap_months": 0,
+        "last": "2026-09-30"
+      },
+      "row_count": 28,
+      "row_sha256": "eeb738459c446cb7f0f2dadae962a1128edf734391a337484eb10770dbe5748d",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__PBOC_TOTAL_ASSETS",
+      "source": "honghao2027_h1_edition",
+      "unit": "CNY 100 million",
+      "valid_rows": 28,
+      "vintages": 3,
+      "visibility_values": [
+        "SOURCE_ARCHIVE_CAPTURE"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 22,
+      "first_collection_utc": "2026-11-16T04:18:38.111000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T04:18:42.339000Z",
+      "first_publication_utc": null,
+      "frequency": "monthly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-11-16T04:18:40.750000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 22,
+        "first": "2025-01-31",
+        "internal_gap_months": 0,
+        "last": "2026-10-31"
+      },
+      "row_count": 22,
+      "row_sha256": "ddf12ac547593de39728142e9ee2b5d42e7d0add88f053ca1f6765139dab265b",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__PBOC_TOTAL_ASSETS",
+      "source": "honghao2027_pbc_assets",
+      "unit": "CNY 100 million",
+      "valid_rows": 22,
+      "vintages": 2,
+      "visibility_values": [
+        "CAPTURED_LATEST"
+      ]
+    },
+    {
+      "archived_commit_gated_rows": 22,
+      "first_collection_utc": "2026-11-16T04:18:39.370000Z",
+      "first_commit_gated_visibility_utc": "2026-11-16T04:18:42.339000Z",
+      "first_publication_utc": null,
+      "frequency": "monthly",
+      "grade": "archived latest/observed, first release unknown",
+      "last_collection_utc": "2026-11-16T04:18:42.024000Z",
+      "last_publication_utc": null,
+      "missing_value_rows": 0,
+      "observation": {
+        "day_count": 22,
+        "first": "2025-01-31",
+        "internal_gap_months": 0,
+        "last": "2026-10-31"
+      },
+      "row_count": 22,
+      "row_sha256": "a4c1d96be0a518d6f617a89431ba611a1c4d948fcda5709754ce3480526d2b1a",
+      "schema_versions": [
+        "1.0"
+      ],
+      "series": "HH2027__CN_M2",
+      "source": "honghao2027_pbc_money",
+      "unit": "CNY trillion",
+      "valid_rows": 22,
+      "vintages": 2,
+      "visibility_values": [
+        "CAPTURED_LATEST"
+      ]
+    }
+  ],
+  "other_archival_rates": {
+    "coverage": {
+      "day_count": 7126,
+      "first": "2007-05-29",
+      "internal_gap_days": 0,
+      "last": "2026-11-30"
+    },
+    "grade": "Latest CSV only, no vintage/receipt; nominal not real rate",
+    "path": "data/local/market_research/classic_all_weather/risk-parity-v5_0_0/fred_dff.csv",
+    "sha256": "7c30c3248db83fe2d9389db3448a0082fe3734498189b5d0f034e00b82d37fd0",
+    "source_url": "https://fred.stlouisfed.org/series/DFF"
+  },
+  "price_anchor": {
+    "asset": "BTC-REF",
+    "coverage": {
+      "day_count": 5989,
+      "first": "2010-07-18",
+      "internal_gap_days": 0,
+      "last": "2026-12-09"
+    },
+    "frequency": "1d UTC",
+    "grade": "archive",
+    "license": "Coin Metrics Community data documentation, noncommercial Creative Commons terms",
+    "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/inputs.json",
+    "raw_pages": [
+      {
+        "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-01.json",
+        "sha256": "85afd4c1e9f13b6fca0022de6422bcae48a09fda69fd979d7d91d75a9533c322"
+      },
+      {
+        "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-02.json",
+        "sha256": "0431a7e90d210e90e0473541d29d845115f860a5a739b83954a981a55de36fa9"
+      },
+      {
+        "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-03.json",
+        "sha256": "29ebb838209ee09def981bf8cbc9d108e3abea8b1d11284812c03f345bdc9321"
+      },
+      {
+        "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-04.json",
+        "sha256": "040cd4122330569104c3f54457935133de866cf8f3c91cd37067dc1ce30a9e32"
+      },
+      {
+        "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-05.json",
+        "sha256": "02a76d4dc4672ffaffd18923b5ee50dc654617c85cf802ecfec4911117655c3f"
+      },
+      {
+        "path": "data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/raw/coinmetrics-06.json",
+        "sha256": "2f79199ca38e8556406799a45dd5d2de6f52df6ee559c868a87b0825da2375a7"
+      }
+    ],
+    "sha256": "49591859c1ac708067d0de2939ef1ae8bf9bf43f06cc9a8a0e90d06d8e27ae04",
+    "v2_coinmetrics_payload_fields": [
+      "PriceUSD",
+      "asset",
+      "time"
+    ]
+  }
+}

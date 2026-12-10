@@ -1,0 +1,52 @@
+{
+  "repository": "chengquansen-comments/Quant",
+  "frozen_ref": "refs/heads/research/cowen-sources-20261210",
+  "remote_ref_verified_by_ls_remote": true,
+  "commit_sha": "684ef04b0603795e9346810d1030267bbb66d239",
+  "local_git_commit_visible": true,
+  "retrieval": "Explicit git fetch transferred objects but failed ref connectivity on a pre-existing malformed local refs/codex checkpoint. Identical complete blobs acquired via GitHub connector at commit and independently compared to local git show. Worktree and branch untouched.",
+  "sources": [
+    {
+      "filename": "cowen1205.md",
+      "repository_path": "docs/research/cowen/cowen1205.md",
+      "github_url": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+      "original_video_url": "https://www.youtube.com/watch?v=RXdyoj1V_mA",
+      "commit_sha": "684ef04b0603795e9346810d1030267bbb66d239",
+      "blob_sha": "c9e790b7c44255d0f2a96dd49a77867a3ec04754",
+      "file_sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41",
+      "byte_count": 14888,
+      "line_count": 39,
+      "read_at": "2026-12-10T20:41:43+08:00",
+      "integrity": "verified_git_show_byte_for_byte",
+      "material_type": "vCaptions transcript as frozen by user; metadata does not state publication date"
+    },
+    {
+      "filename": "cowen1207.md",
+      "repository_path": "docs/research/cowen/cowen1207.md",
+      "github_url": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+      "original_video_url": "https://www.youtube.com/watch?v=wts_fE_rfDU",
+      "commit_sha": "684ef04b0603795e9346810d1030267bbb66d239",
+      "blob_sha": "b9e64b8b587648dbf2ef2743f44dcc2c2c5a22e9",
+      "file_sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540",
+      "byte_count": 14900,
+      "line_count": 366,
+      "read_at": "2026-12-10T20:41:43+08:00",
+      "integrity": "verified_git_show_byte_for_byte",
+      "material_type": "vCaptions transcript as frozen by user; metadata does not state publication date"
+    },
+    {
+      "filename": "cowen1208.md",
+      "repository_path": "docs/research/cowen/cowen1208.md",
+      "github_url": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+      "original_video_url": "https://www.youtube.com/watch?v=ZOhxuPP4Hk0",
+      "commit_sha": "684ef04b0603795e9346810d1030267bbb66d239",
+      "blob_sha": "f296ea2507be3a9c8e7e273872804d0b58fda1f4",
+      "file_sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89",
+      "byte_count": 43246,
+      "line_count": 690,
+      "read_at": "2026-12-10T20:41:46+08:00",
+      "integrity": "verified_git_show_byte_for_byte",
+      "material_type": "vCaptions transcript as frozen by user; metadata does not state publication date"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "crypto-cycle-risk-recovery-m01@3.0",
+  "cutoff": "2026-12-09",
+  "clock": "UTC daily candle start date. Information cutoff 00:15 UTC after candle completion. Labels start at next completed close and span h days. Archive reconstruction, no fills or forward capture for A/C.",
+  "v2_input_sha256": "49591859c1ac708067d0de2939ef1ae8bf9bf43f06cc9a8a0e90d06d8e27ae04",
+  "v2_result_sha256": "08bacd5d67f1e4092da73000a3196e9bf6e43661d1cfd8f377a711c6c6b35567",
+  "halvings": ["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20"],
+  "halving_visibility": "Validated block headers at 210000,420000,630000,840000. Make an event available from the next UTC session; day age is distance from physical block's UTC calendar date. Earlier periods carry no clock feature. Never use next physical halving for a feature.",
+  "factors": {
+    "drawdown": "1 - close / all-known high; last equal high resets underwater duration",
+    "time_risk": "max(0,1-abs(2*age/days-1)); 1460 fixed calendar days (economic phase prior), neighbors 1370 and 1550. Peak at phase 0.5, base at phase 0 and after phase 1.",
+    "underwater": "Days since last known running high, normalized by clip(days/365,0,1); a right-censored contemporaneous spell",
+    "local_peak": "Most recent maximum among 365 completed closes including t, report its age within the window. No symmetric extremum detection.",
+    "growth": "Fit OLS log close vs log(days since 2009-01-03) using 1095 previous complete closes; forecast at t and shift by prior fit residual Q10 and Q90. Risk is current log close relative to band width clipped [0,1]. Fixed window sensitivity 1005 and 1185; annualized instantaneous log trend slope uses 365*beta / age.",
+    "ma_risk": "1 - v2 P-C (365-day moving-average price risk; frozen v2 scaling)",
+    "joint_risk": "Equal weight of 1-drawdown and time_risk, as a pilot opportunity budget for B only",
+    "volatility": "30 trailing daily log returns. Vol30 sample std; Down30 root mean squared negative log returns, dividing by all days; EWMA daily log-return variance with lambda=0.94 and first full 30-day mean-square seed, reset after gaps.",
+    "trend": "Frozen v2 T-A, recomputed on BTCUSDT for independent venue diagnostic only"
+  },
+  "parameters": {"phase_days": 1460, "phase_neighbors": [1370,1550], "growth_days": 1095, "growth_neighbors": [1005,1185], "peak_days":365, "event_drawdown":0.30,"event_neighbor_drawdowns":[0.25,0.35],"event_cooldown_days":30},
+  "A": {
+    "id": "A-long-horizon@3.0", "input": "Coin Metrics BTC-REF frozen PriceUSD",
+    "primary": "365-day forward log return MSE, paired relative loss improvement of R2 vs DD and MA365. 180 and 730 plus 7,30,90 are auxiliary. MAE, quantiles, probability of loss and terminal 10% ES are descriptive.",
+    "horizons": [7,30,90,180,365,730],
+    "minimum_skill": 0.05, "minimum_spans": 12, "minimum_complete_cycles": 2,
+    "models": {"U":[],"DD":["drawdown"],"MA365":["ma_risk"],"R0":["growth_risk"],"R1":["time_risk"],"R2":["drawdown","time_risk"],"DD+duration":["drawdown","underwater"],"R2x":["drawdown","time_risk","time_interaction"]},
+    "comparisons": [["DD","U"],["MA365","U"],["R0","MA365"],["R1","U"],["R2","DD"],["R2","MA365"],["DD+duration","DD"],["R2x","R2"]],
+    "sensitivity": "For primary date horizon only, compare R2-DD on three phase lengths and R0-MA365 on three growth windows, on identical common origins within each family. Primary settings retained."
+  },
+  "B": {"id": "B-dca-fixed-capital@3.0", "config":"experiments/allocation_protocol.json", "input":"Binance BTCUSDT verified actual spot closes; contiguous after 2018-02-08, diagnostics use lagged daily close execution proxies", "primary":"Same-plan terminal equity for DCA and separate fixed-capital TWR/Calmar according to allocation protocol. Unlevered. Real market candles, hypothetical fills."},
+  "C": {
+    "id": "C-downside-recheck@3.0", "input": "Binance BTCUSDT frozen actual spot close archive",
+    "primary": "30-day close-only MAE MSE. Trend must add at least 5% skill against each simple volatility baseline and pass common evidence gates. 7/90 are auxiliary. This is the v2 price trend recheck; multi-source recovery is later.",
+    "horizons": [7,30,90], "minimum_skill":0.05, "minimum_spans":32, "minimum_complete_cycles":2,
+    "models":{"U":[],"MA365":["ma_risk"],"MA365+Trend":["ma_risk","trend"],"Vol30":["vol30"],"Down30":["down30"],"EWMA":["ewma"],"Vol30+Trend":["vol30","trend"],"Down30+Trend":["down30","trend"],"EWMA+Trend":["ewma","trend"],"R2+Vol30":["drawdown","time_risk","vol30"],"R2+Vol30+Trend":["drawdown","time_risk","vol30","trend"]},
+    "comparisons":[["MA365+Trend","MA365"],["Vol30+Trend","Vol30"],["Down30+Trend","Down30"],["EWMA+Trend","EWMA"],["R2+Vol30+Trend","R2+Vol30"],["MA365+Trend","Vol30"],["MA365+Trend","Down30"],["MA365+Trend","EWMA"]]
+  },
+  "validation": {
+    "fold_starts": ["2016-07-09","2020-05-11","2024-04-20"], "complete_test_folds": ["2016-07-09","2020-05-11"],
+    "train": "Expanding over eligible historical days. Label end strictly before fold open minus h days. Within-fold tests only, last label matures before following fold. Each model is evaluated both common intersection and longest standalone where possible.",
+    "fit": "Ridge standardized by training mean and sample SD only, mean-square penalty 0.10, intercept exempt, MAE forecast clipped [0,1]. Same-origin MSE. Largest event is a fixed epoch h-day (at least 30) block with largest absolute loss sum; largest cycle uses the same convention. Drawdown market episodes are separately aggregated via causal threshold and cooldown.",
+    "complete_cycle": "Each scheduled test fold between consecutive observed halving dates. No later-in-time data is used to train the complete forward test cycle. Pre-first halving part and trailing period are incomplete. Historical E2 only.",
+    "stats":{"bootstrap_seed":630840,"bootstrap_replicates":499,"block_min_days":30,"hac_minimum_lag":30,"minimum_n":30,"minimum_nonoverlapping_n":8,"alpha":0.05,"tail_probability":0.10},
+    "minimum_fold_fraction":0.60,
+    "gate": "Positive economically meaningful common-window skill and Holm p <=0.05 across each task family, positive 95% block interval, minimum separated labels and positive complete-cycle folds, >=60% positive eligible folds, and positive skill after deletion of largest event and cycle. A R2 must pass on 365d vs both DD and MA365. Only complete cycles with >=2 separated scored origins count. Report point estimates and failed criteria regardless.",
+    "price_time_cells": {"drawdown_edges":[0.20,0.40,0.60],"age_edges":[365,730,1095],"min_n":30,"min_spans":8,"min_cycles":2,"min_cycle_spans":2}
+  }
+}

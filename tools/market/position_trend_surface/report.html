@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTC 位置 × 趋势 · 首轮研究</title><style>
+:root{color:#142d42;background:#f1f5f8;font:15px/1.66 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#142d42;--mute:#506578;--teal:#087c77;--border:#d5e0e8}
+*{box-sizing:border-box}body{margin:0}header{background:#102b42;color:white;padding:50px 24px 36px}
+.wrap{max-width:1190px;margin:auto}main{padding:24px 24px 55px}h1{font-size:clamp(30px,4.3vw,54px);line-height:1.15;margin:10px 0 13px;letter-spacing:-.035em}
+h2{font-size:25px;line-height:1.3;margin:0 0 10px}p{margin:.45em 0 1em}
+header p{color:#c5d8e5;max-width:780px}.tag{color:#8fddd0;font-size:13px;font-weight:650;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #3f596c;border-radius:12px;overflow:hidden;background:#3f596c;margin-top:23px}
+.cards div{background:#17384f;padding:14px 17px}.cards strong{display:block;font-size:27px;color:#a0eee1;line-height:1.3}.cards small{color:#d3e4ee}
+.nav{display:flex;gap:9px 20px;flex-wrap:wrap;margin:0 0 20px;padding:0 0 13px;border-bottom:1px solid var(--border)}
+a{color:#0a646c;text-underline-offset:3px}.nav a{text-decoration:none;font-weight:600}
+section{background:#fff;border:1px solid var(--border);border-radius:14px;margin:0 0 18px;padding:clamp(14px,2.6vw,28px);scroll-margin-top:12px}
+.caption{color:var(--mute);font-size:13px}img{width:100%;display:block;height:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+td,th{border-bottom:1px solid #e2eaf0;padding:.5em .65em;text-align:right;white-space:nowrap}
+th{color:#405c70;background:#f3f7fa;font-weight:640}td:first-child,th:first-child{text-align:left}
+.selects{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+label{display:grid;gap:4px;color:#263f55;font-size:13px;font-weight:650}
+select{font:inherit;font-size:14px;padding:7px 24px 7px 9px;background:#fff;border:1px solid #b0c4d1;border-radius:6px;color:var(--ink)}
+.heat td,.heat th{text-align:center;padding:4px;border:3px solid white;min-width:94px}
+.heat button{font:inherit;background:none;border:0;color:inherit;width:100%;min-height:52px;border-radius:5px;cursor:pointer}
+.heat td:has(button){border-radius:8px}.heat button strong,.heat button small{display:block}.heat button small{font-size:11px}
+.heat td.sparse{background:repeating-linear-gradient(135deg,#f0f3f6,#f0f3f6 5px,#e6ebf0 5px,#e6ebf0 7px)}
+.heat .current button{outline:2px solid #a65c2b;outline-offset:-2px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #2265a6;outline-offset:3px}
+.scale{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:12px;margin:6px 0 15px}
+.scale div{height:10px;width:145px;border-radius:4px}.detail{background:#f1f6f8;border-left:3px solid var(--teal);padding:9px 13px;min-height:46px}
+.pos{color:#08675d}.neg{color:#a23f2e}summary{cursor:pointer;font-weight:640;color:#24526a;margin:10px 0}
+ol{padding-left:1.4em}li{margin:.3em 0}.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.curve-plot{width:100%;height:200px;margin:0 0 12px;display:block;background:#f7fafc;border:1px solid #e3edf3;border-radius:8px}
+@media(max-width:620px){header{padding-top:28px}.cards strong{font-size:20px}.cards div{padding:9px}.heat td,.heat th{min-width:76px}main{padding:14px 9px 32px}}
+</style></head><body>
+<header><div class="wrap"><div class="tag">QuantSaaS · v2.0 · M0–M3</div>
+<h1>BTC 市场位置 × 趋势方向</h1>
+<p>六个期限的收益预测中，加入交互项均增加了滚动误差。7–30 日拥有继续核验的区域覆盖，长期响应面的有效事件显著减少。</p>
+<div class="cards"><div><strong>@@BTC_N@@</strong><small>BTC 美元参考价日线</small></div><div><strong>@@PASSES@@</strong><small>交互增量通过预注册门槛</small></div><div><strong>@@N30@@</strong><small>30 日滚动验证的分离区间</small></div></div>
+</div></header>
+<main class="wrap"><nav class="nav" aria-label="报告目录"><a href="#path">市场轨迹</a><a href="#surfaces">二维响应</a><a href="#curves">单维响应</a><a href="#models">模型对照</a><a href="#audit">数据与审计</a></nav>
+<section id="path"><h2>价格、位置与趋势</h2><p>最近观测为 @@LATEST@@。P 表示 BTC 相对 365 日均线的位置，T 汇总 14／60／180 日波动率调整动量。</p>
+<img alt="BTC 对数价格、位置和趋势日线，以及位置从 0 到 1、趋势从负 1 到正 1 的历史轨迹和最近 90 日路径" src="data:image/png;base64,@@FIG@@">
+<p class="caption">左图灰蓝为初始开发历史，白色为滚动验证历史，浅绿为历史留出。右图橙点为最近观测，青线为最近 90 日。</p></section>
+<section id="surfaces"><h2>二维条件响应</h2><p>横轴从相对高位到相对低位，纵轴自下而上从下跌到上涨。点击格子可查分位数、估计区间及周期支持。</p>
+<div class="selects"><label>样本范围<select id="s-scope"></select></label><label>预测期限<select id="s-h"></select></label><label>统计量<select id="s-metric"></select></label></div>
+<p id="surface-summary" class="caption"></p><div class="scroll" id="heat"></div><div id="scale" class="scale"></div>
+<p class="detail" id="cell-detail" aria-live="polite"></p>
+<p class="caption">条纹格的日原点少于 30、分离标签区间少于 8，或相应估计缺失。样本数图与分离区间图显示全部实际计数。橙框标出最近观测对应区域。各期限沿用相同坐标和色阶。</p>
+<details><summary>阈值两侧与邻域支持</summary><div class="scroll" id="thresholds"></div></details></section>
+<section id="curves"><h2>单维收益风险响应</h2><p>分位档按连续变量从小到大排列，切分点冻结于初始训练期。曲线缺点表示样本支持不足。</p>
+<div class="selects"><label>候选因子<select id="c-factor"></select></label><label>预测期限<select id="c-h"></select></label><label>样本范围<select id="c-scope"></select></label><label>曲线统计量<select id="c-metric"></select></label></div>
+<p id="curve-formula" class="caption"></p><canvas id="curve-plot" class="curve-plot" role="img" aria-label="条件统计量随因子分位变化，详细数值见下表"></canvas><div class="scroll" id="curves-table"></div>
+<details><summary>因子秩相关与 Holm 校正</summary><div class="scroll" id="screen-table"></div></details></section>
+<section id="models"><h2>单维、可加与交互对照</h2><p>180 日最大不利波动上，可加模型相对仅位置模型的滚动误差增量为 @@MAE_WF@@，历史留出增量为 @@MAE_HOLD@@。滚动分离区间低于门槛。</p>
+<div class="selects"><label>预测期限<select id="m-h"></select></label><label>验证目标<select id="m-target"></select></label></div>
+<div class="scroll" id="models-table"></div><p class="caption">正值表示误差下降。收益和最大不利波动用均方误差，上涨概率用 Brier 分数。增量在同一原点配对计算。</p>
+<details><summary>逐折与最大贡献区块撤销</summary><div class="scroll" id="folds-table"></div></details>
+<details><summary>共同现货窗口的迁移诊断</summary><p class="caption">使用同一 BTC 特征观察各腿与固定等权篮子，秩相关作为探索性证据。</p><div class="scroll" id="transfer-table"></div></details></section>
+<section id="audit"><h2>数据与因果性审计</h2>
+@@AUDIT@@
+<div class="links"><a href="ledger.md">研究账本及下一轮计划</a><a href="protocol.json">冻结协议</a><a href="results.json">完整结果</a><a href="inputs.json">数据快照</a><a href="daily_factors.csv">逐日因子</a></div></section>
+</main><script type="application/json" id="payload">@@DATA@@</script><script>
+const d=JSON.parse(document.getElementById('payload').textContent), el=id=>document.getElementById(id);
+const scopes={development:'初始训练估计',walk_forward:'滚动验证',historical_holdout:'历史留出'};
+const metrics={mean:'条件对数收益',mae:'最大不利波动',up:'上涨概率',efficiency:'收益／下行半偏差',
+  semideviation:'下行半偏差',es:'最差 10% 平均损失',tail_efficiency:'收益／尾部损失',n:'日样本数',
+  separated:'分离标签区间',uncertainty:'收益区块区间宽度'};
+const targets={return:'对数收益',mae:'最大不利波动',up_probability:'上涨概率'};
+const horizons=Object.fromEntries(d.protocol.horizons.map(h=>[h,h+' 日']));
+const pct=x=>Number.isFinite(x)?(100*x).toFixed(2)+'%':'—';
+const num=x=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:3}):'—';
+const interval=(x,f=pct)=>x?x.map(f).join(' 至 '):'—';
+const options=(id,obj,value)=>{el(id).replaceChildren(...Object.entries(obj).map(([key,label])=>new Option(label,key)));el(id).value=value};
+const get=id=>el(id).value;
+const table=(heading,rows)=>'<table><thead><tr>'+heading.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
+const signed=(x,f=pct)=>Number.isFinite(x)?'<span class="'+(x>0?'pos':'neg')+'">'+(x>0?'+':'')+f(x)+'</span>':'—';
+const ratio=b=>b.baseline_loss?b.effect/b.baseline_loss:null;
+const pLabels=['0 ≤ P < .25','.25 ≤ P < .50','.50 ≤ P < .75','.75 ≤ P ≤ 1'];
+const tLabels=['−1 ≤ T < −.50','−.50 ≤ T < 0','0 ≤ T < .50','.50 ≤ T ≤ 1'];
+const format=(k,v)=>['efficiency','tail_efficiency','n','separated'].includes(k)?num(v):pct(v);
+const metricValue=(k,c)=>k==='uncertainty'?(c.block_ci?c.block_ci[1]-c.block_ci[0]:null):c[k];
+const ranges={mean:[-.65,.65],mae:[0,.45],up:[0,1],efficiency:[-5,5],semideviation:[0,.55],
+              es:[-.75,.75],tail_efficiency:[-3,3],n:[0,1100],separated:[0,130],uncertainty:[0,1.25]};
+const warm=[237,175,136],cool=[102,203,186],grey=[247,249,251];
+const blend=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')+')';
+const color=(k,v)=>{const [lo,hi]=ranges[k], b=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
+  return lo<0||k==='up'?(b<.5?blend(warm,grey,2*b):blend(grey,cool,2*b-1)):
+    blend(grey,['mae','semideviation','uncertainty'].includes(k)?warm:cool,b)};
+function surface(){
+  const h=+get('s-h'),scope=get('s-scope'),k=get('s-metric'),r=d.surface.find(x=>x.h===h&&x.scope===scope);
+  el('surface-summary').textContent=r.total.n+' 个日原点 · '+r.total.separated+' 个分离区间 · '+r.supported_multi_cycle_cells+' / 16 格达到跨周期支持';
+  let markup='<table class="heat"><thead><tr><th scope="col">T ↑  P →</th>'+pLabels.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>';
+  for(let t=3;t>=0;t--){
+    markup+='<tr><th scope="row">'+tLabels[t]+'</th>';
+    for(let p=0;p<4;p++){
+      const c=r.cells[t*4+p],v=metricValue(k,c),visible=(c.supported||['n','separated'].includes(k))&&Number.isFinite(v);
+      const current=p===d.latest.p_bin&&t===d.latest.t_bin;
+      markup+='<td class="'+(visible?'':'sparse ')+(current?'current':'')+'" '+(visible?'style="background:'+color(k,v)+'"':'')+
+        '><button data-idx="'+(t*4+p)+'"><strong>'+(visible?format(k,v):'—')+'</strong><small>'+
+        c.n+' 日 / '+c.separated+' 区间</small></button></td>';
+    }
+    markup+='</tr>';
+  }
+  el('heat').innerHTML=markup+'</tbody></table>';
+  const [lo,hi]=ranges[k];
+  el('scale').innerHTML='<span>'+format(k,lo)+'</span><div style="background:linear-gradient(90deg,'+color(k,lo)+','+
+    color(k,(lo+hi)/2)+','+color(k,hi)+')"></div><span>'+format(k,hi)+'</span><span>超出色阶的数值沿用端点颜色</span>';
+  function detail(i){
+    const c=r.cells[i],by=Object.entries(c.by_cycle).map(([g,n])=>d.cycle_labels[+g]+'／'+n+' 个').join('、');
+    el('cell-detail').textContent=pLabels[c.p_bin]+'，'+tLabels[c.t_bin]+'。'+c.n+' 日原点，'+c.separated+' 个分离区间。'+
+      (c.n?'收益 10／50／90 分位 '+c.q10_q50_q90.map(pct).join('／')+'。95% 区块区间 '+interval(c.block_ci)+'。周期 '+(by||'—')+'。':'');
+  }
+  el('heat').querySelectorAll('button').forEach(b=>{
+    const c=r.cells[+b.dataset.idx];
+    b.setAttribute('aria-label',pLabels[c.p_bin]+'，'+tLabels[c.t_bin]+'，'+b.textContent);
+    b.addEventListener('click',()=>detail(+b.dataset.idx));
+  });
+  detail(d.latest.t_bin*4+d.latest.p_bin);
+  el('thresholds').innerHTML=table(['轴','原阈值','比较边界','左／右分离区间','邻域左／右分离区间'],
+    Object.entries(r.threshold_audit).flatMap(([axis,rows])=>rows.map(x=>[axis,num(x.threshold),num(x.evaluated),
+      x.left.separated+' / '+x.right.separated,x.near_left.separated+' / '+x.near_right.separated])));
+}
+function plotCurve(rows,k){
+  const node=el('curve-plot'),ctx=node.getContext('2d'),w=node.clientWidth,h=node.clientHeight,px=window.devicePixelRatio||1;
+  node.width=w*px; node.height=h*px; ctx.scale(px,px);
+  const values=rows.map(c=>c.supported&&Number.isFinite(c[k])?c[k]:null);
+  const intervals=rows.map(c=>k==='mean'&&c.supported?c.block_ci:null);
+  const numbers=[0,...values.filter(Number.isFinite),...intervals.flatMap(x=>x||[])];
+  const lo=Math.min(...numbers), hi=Math.max(...numbers), pad=Math.max(.005,(hi-lo)*.1);
+  const x=i=>78+i*(w-112)/Math.max(1,rows.length-1);
+  const y=v=>h-28-(v-lo+pad)*(h-55)/(hi-lo+2*pad);
+  ctx.font='12px "Segoe UI","Microsoft YaHei",sans-serif'; ctx.fillStyle='#506578';
+  ctx.strokeStyle='#e0e9ef';ctx.lineWidth=1;
+  for(const v of [...new Set([lo,0,hi])]){
+    ctx.beginPath();ctx.moveTo(62,y(v));ctx.lineTo(w-19,y(v));ctx.stroke();ctx.fillText(pct(v),7,y(v)+4);
+  }
+  for(let i=0;i<rows.length;i++){
+    ctx.fillStyle='#506578';ctx.fillText('Q'+(i+1),x(i)-8,h-8);
+    if(values[i]===null)continue;
+    const err=intervals[i];
+    ctx.strokeStyle='#087c77';ctx.lineWidth=2;
+    if(err){ctx.beginPath();ctx.moveTo(x(i),y(err[0]));ctx.lineTo(x(i),y(err[1]));ctx.stroke()}
+    if(i&&values[i-1]!==null){
+      ctx.beginPath();ctx.moveTo(x(i-1),y(values[i-1]));ctx.lineTo(x(i),y(values[i]));ctx.stroke();
+    }
+    ctx.fillStyle='#087c77';ctx.beginPath();ctx.arc(x(i),y(values[i]),4,0,2*Math.PI);ctx.fill();
+  }
+}
+function curve(){
+  const key=get('c-factor'),h=+get('c-h'),scope=get('c-scope'),r=d.curves.find(x=>x.id===key&&x.h===h);
+  el('curve-formula').textContent='初始训练切分 '+r.cuts.map(num).join('／')+'。收益曲线竖线表示 95% 区块区间。';
+  const rows=r.scopes[scope];plotCurve(rows,get('c-metric'));
+  el('curves-table').innerHTML=table(['分位档','日原点','分离区间','平均收益','10／50／90 分位','上涨概率','最大不利波动','半偏差','尾损','延续／反转','收益 95% 区块区间'],
+    rows.map((c,i)=>['Q'+(i+1),c.n,c.separated,c.supported?pct(c.mean):'—',c.supported?c.q10_q50_q90.map(pct).join(' / '):'—',
+      ...['up','mae','semideviation','es'].map(k=>c.supported?pct(c[k]):'—'),
+      c.supported&&Number.isFinite(c.continuation)?pct(c.continuation)+' / '+pct(c.reversal):'—',interval(c.block_ci)]));
+  el('screen-table').innerHTML=table(['目标','滚动秩相关','滚动 95% HAC 区间','分离样本秩相关','Holm p','历史留出秩相关'],
+    d.screen.filter(x=>x.factor===key&&x.h===h).map(x=>[targets[x.endpoint],num(x.holdout.effect),
+      interval(x.holdout.hac_ci,num),num(x.holdout.nonoverlap_effect),num(x.holdout.adjusted_p),num(x.historical_holdout.effect)]));
+}
+function models(){
+  const h=+get('m-h'),target=get('m-target'),m=d.models.find(x=>x.h===h&&x.endpoint===target);
+  el('models-table').innerHTML=table(['对照','滚动误差增量','区块区间（损失差）','正向／有效折','Holm p','历史留出增量','通过门槛'],
+    m.comparisons.map(c=>[c.model+' − '+c.base,signed(ratio(c.holdout)),interval(c.holdout.block_ci,x=>x.toPrecision(3)),
+      c.positive_fold_n+' / '+c.eligible_fold_n,num(c.holdout.adjusted_p),signed(ratio(c.historical_holdout)),c.gate.passed?'通过':'未通过']));
+  el('folds-table').innerHTML=table(['折起点','训练末标签','验证末标签','分离区间','M0','M1','M2','M3','M4'],m.folds.map(f=>
+      [f.start,f.train_last_label||'—',f.test_last_label||'—',f.separated,...['M0','M1','M2','M3','M4'].map(k=>num(f.losses[k]))]))+
+    table(['对照','最大贡献区块样本首日','末日','绝对区块贡献占比','撤销后损失差','未通过门槛'],m.comparisons.map(c=>[
+      c.model+' − '+c.base,c.holdout.largest_block_first||'—',c.holdout.largest_block_last||'—',pct(c.holdout.largest_block_share),
+      num(c.holdout.without_largest),Object.keys(c.gate.criteria).filter(k=>!c.gate.criteria[k]).map(k=>d.criteria[k]).join('、')||'—']));
+  el('transfer-table').innerHTML=table(['标的','范围','日原点','分离区间','P 收益 IC','T 收益 IC','P 风险 IC','T 风险 IC'],
+    d.transfer.filter(x=>x.h===h).map(x=>[x.target,scopes[x.scope],x.n,x.separated,num(x.p.effect),num(x.t.effect),
+      num(x.p_mae.effect),num(x.t_mae.effect)]));
+}
+options('s-scope',scopes,'walk_forward');options('s-h',horizons,'30');options('s-metric',metrics,'mean');
+options('c-factor',Object.fromEntries(d.factors.map(x=>[x.id,x.name])),d.protocol.primary_pair[0]);
+options('c-h',horizons,'30');options('c-scope',scopes,'walk_forward');
+options('c-metric',Object.fromEntries(['mean','mae','up','semideviation','es'].map(k=>[k,metrics[k]])),'mean');
+options('m-h',horizons,'30');options('m-target',targets,'return');
+const sections=[[['s-scope','s-h','s-metric'],surface],[['c-factor','c-h','c-scope','c-metric'],curve],[['m-h','m-target'],models]];
+for(const [ids,update] of sections){ids.forEach(id=>el(id).addEventListener('change',update));update()}
+window.addEventListener('resize',curve);
+</script></body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTC 周期风险与修复 · v3.0</title>
+<style>
+:root{font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:#143353;background:#ecf3fa;--blue:#154f94;--border:#ceddec;--mute:#496581}
+*{box-sizing:border-box}body{margin:0}header{background:#0c315e;color:#fff;padding:38px 24px 31px}
+.wrap{max-width:1190px;margin:auto}main{padding:22px 24px 44px}h1{font-size:clamp(28px,4.3vw,52px);line-height:1.15;margin:5px 0 14px}
+h2{font-size:25px;margin:0 0 10px}p{margin:.35em 0 .95em}.overline{color:#a0d5ff;letter-spacing:.07em;font-size:13px}
+header p{color:#d7e9fa;max-width:840px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#6386ab;border:1px solid #6386ab;margin-top:20px}
+.stats div{padding:11px 14px;background:#174879}.stats b{display:block;color:#e4f5ff;font-size:25px}.stats small{color:#e6f4ff}
+nav,.links{display:flex;flex-wrap:wrap;gap:7px 17px;margin-bottom:14px}a{color:#18569a;text-underline-offset:3px}
+section{background:#fff;border:1px solid var(--border);margin:0 0 16px;padding:clamp(13px,2.4vw,25px)}
+img{display:block;width:100%;height:auto}.caption{font-size:13px;color:var(--mute)}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:7px 9px;border-bottom:1px solid #e3edf5;white-space:nowrap}
+th{background:#eff5fb;color:#26547f;font-weight:600}th:first-child,td:first-child{text-align:left}td.bad{color:#944a2e}
+.selects{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0 14px}
+label{display:grid;gap:4px;color:#284f77;font-size:13px;font-weight:650}
+select{font:inherit;color:#1d4469;border:1px solid #a9c1d6;padding:5px 20px 5px 6px;background:white}
+.matrix td,.matrix th{text-align:center;border:2px solid white;min-width:108px}
+.matrix td{padding:0}.matrix button{min-height:58px;width:100%;color:#15334f;background:none;border:0;font:inherit;cursor:pointer}
+.matrix button small{display:block;font-size:11px;color:#264764}
+.matrix .sparse{background:repeating-linear-gradient(135deg,#f3f6f9,#f3f6f9 5px,#e6edf4 5px,#e6edf4 7px)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #16589f;outline-offset:2px}
+.detail{padding:9px 12px;background:#edf5fc;border-left:3px solid #4389c4}
+details{margin:10px 0}summary{cursor:pointer;color:#1b548f;font-weight:650}.muted{color:var(--mute)}
+.plot{width:100%;height:188px;background:#f7fafd;border:1px solid #dce8f2;display:block;margin:9px 0}
+@media(max-width:620px){header{padding:26px 14px}main{padding:11px 8px 32px}.stats b{font-size:18px}.stats div{padding:8px}}
+</style></head><body>
+<header><div class="wrap"><div class="overline">QUANTSAAS 研究 · V3.0 · M0–M1</div><h1>BTC 周期风险与修复</h1>
+<p>检验减半时间是否补充价格风险，以及这类信息能否改善相同预算下的资产积累和存量资本配置。</p>
+<div class="stats"><div><b id="top-a"></b><small>365 日 R2 相对回撤的误差改善</small></div><div><b id="top-n"></b><small>365 日分离标签区间</small></div><div><b id="top-b"></b><small>联合定投相对固定定投终值变化</small></div></div>
+</div></header>
+<main class="wrap"><nav aria-label="研究目录"><a href="#cycles">周期与增长风险带</a><a href="#surface">价格与时间出清</a><a href="#forecasts">预测验证</a><a href="#finance">等预算配置</a><a href="#sources">证据索引</a></nav>
+<section id="cycles"><h2>长期价格、风险带与减半时钟</h2>
+<p>用此前 1,095 日对数价格拟合增长路径。风险带使用同一训练窗残差的 10% 和 90% 分位。水下天数及局部高点仅取当时已看到的收盘价。</p>
+<img alt="BTC 对数价格与因果增长风险带，附回撤、减半时钟、增长带风险和水下持续日数" src="data:image/png;base64,@@FIRST@@">
+<p class="caption">Coin Metrics BTC/USD，2010-07-18 至 2026-12-09，5,989 日。风险带是逐日训练估计，垂线标出四个已发生的减半区块。</p>
+<img alt="四个减半日起算的相对价格路径，以及相对当时已知高点的回撤" src="data:image/png;base64,@@SECOND@@">
+<p class="caption">各路径以已发生的减半日对齐，按真实日数绘制。最后一个周期尚未完成。右图以此前已知最高收盘为参照。此图为历史描述。</p>
+<details><summary>减半区块与研究可见时间</summary><div class="scroll" id="halving"></div></details></section>
+<section id="surface"><h2>价格出清 × 减半后时间</h2>
+<p>M1 的条件分布图按回撤深度与减半后的已过日数分组。区间宽度与分离样本数同时展示。</p>
+<div class="selects"><label>期限<select id="s-h"></select></label><label>统计量<select id="s-m"></select></label></div>
+<p id="support" class="caption"></p><div class="scroll" id="surface-table"></div><p class="detail" id="cell" aria-live="polite"></p>
+<p class="caption">条纹格未达到 30 个日原点、8 个分离区间和两个减半周期各 2 个分离区间的联合门槛，或所选指标缺少区间估计。这些格子保留样本数。</p>
+<details><summary>风险四分区的收益、亏损概率与尾部风险</summary>
+<div class="selects"><label>风险指标<select id="profile"></select></label></div><div class="scroll" id="profiles"></div>
+</details></section>
+<section id="forecasts"><h2>滚动预测与强基线</h2><p id="forecast-note"></p>
+<div class="selects"><label>任务<select id="task"></select></label><label>期限<select id="f-h"></select></label>
+<label>数据窗口<select id="f-s"></select></label><label>逐折比较<select id="f-p"></select></label></div>
+<div class="scroll" id="forecasts-table"></div>
+<p class="caption">正技能值代表相对误差下降。共同窗在完全相同的训练与评分原点比较，最长窗各自使用所有可用训练前缀并只在双方均评分的原点配对。Binance 复验仍属同一市场的历史档案。</p>
+<canvas id="fold-plot" class="plot" role="img" aria-label="选中比较的逐折相对误差改善，精确值见下方表格"></canvas>
+<div class="scroll" id="folds"></div>
+<details><summary>365 日参数邻域及 30 日 MAE 校准</summary><div class="scroll" id="sensitivity"></div><div class="scroll" id="calibration"></div></details>
+</section>
+<section id="finance"><h2>相同资金预算下的 BTC 配置</h2>
+<p id="finance-note"></p><img alt="固定与动态定投的持币和闲置现金路径，以及固定初始资本对照的净值和回撤" src="data:image/png;base64,@@THIRD@@">
+<p class="caption">主成本全窗。Binance BTCUSDT 实际现货完成日线，下一收盘成交代理，日估值。图表为历史模拟。</p>
+<div class="selects"><label>资金类型<select id="b-type"></select></label><label>成本与时钟情景<select id="b-scenario"></select></label><label>窗口<select id="b-window"></select></label></div>
+<div class="scroll" id="budget-table"></div><p class="caption">均价包含买入成本。风险指标以单位净值计算。现金为 USDT，XIRR 为年化资金加权收益，TWR 为整窗时间加权收益。</p>
+<details><summary>配对终值差与最大贡献事件撤销</summary><div class="scroll" id="budget-pairs"></div></details></section>
+<section id="sources"><h2>冻结记录与下一轮</h2>
+<p>本轮使用 E2 已见历史，真正前瞻样本为 0。多源数据已单独审计，后续先验收链上或流动性相对既有基线的增量，再研究 R × T 市场响应。</p>
+<div class="links"><a href="research_ledger.md">研究账本</a><a href="research_protocol.md">预注册协议</a><a href="cowen_evidence_registry.md">Cowen 原文证据</a>
+<a href="data_audit.md">数据审计</a><a href="artifacts/causality_audit.md">因果性审计</a><a href="failure_registry.md">失败记录</a>
+<a href="next_stage.md">下一轮计划</a><a href="results.json">全部结果</a><a href="artifact_hashes.json">产物哈希</a></div></section>
+</main><script id="evidence" type="application/json">@@DATA@@</script>
+<script>
+const d=JSON.parse(document.getElementById('evidence').textContent),E=id=>document.getElementById(id),V=id=>E(id).value;
+const num=(x,n=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n}):'—';
+const pct=x=>Number.isFinite(x)?num(100*x)+'%':'—';
+const n=x=>num(x,0),ci=(x,f=pct)=>x?x.map(f).join(' 至 '):'—';
+const horizon=days=>Object.fromEntries(days.map(h=>[h,h+' 日']));
+const option=(id,obj,key)=>{E(id).replaceChildren(...Object.entries(obj).map(([k,label])=>new Option(label,k)));E(id).value=key};
+const change=(ids,fn)=>ids.forEach(id=>E(id).addEventListener('change',fn));
+const table=(columns,rows)=>'<table><thead><tr>'+columns.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
+const metric={separated:'分离区间数',n:'日原点数',mean:'平均对数收益',loss:'亏损概率',mae:'最大不利波动',
+              es:'最差 10% 均损',efficiency:'收益／下行半偏差',uncertainty:'收益 95% 区块区间宽度'};
+const factors={growth_risk:'增长带风险',ma_risk:'365 日均线风险',time_risk:'减半时间风险',joint_risk:'价格与时间联合风险',underwater:'水下时间'};
+const s=d.summary;
+E('top-a').textContent=s.a_skill;E('top-n').textContent=s.a_spans;E('top-b').textContent=s.dca_gain;
+E('forecast-note').textContent='在 365 日主目标上，价格与时间联合模型相对回撤的误差改善为 '+s.a_skill+
+  '。'+n(s.a_days)+' 个日原点对应 '+s.a_spans+' 个分离区间，主检验'+s.a_status+'。';
+E('finance-note').textContent='样本窗口 '+s.capital_window+'，覆盖 '+s.complete_cycles+
+  ' 个完整交易所周期。联合定投相对固定定投终值变化 '+s.dca_gain+'，独立存量资本相对固定风险对照为 '+s.fixed_gain+'。';
+E('halving').innerHTML=table(['高度','确认区块 UTC 时间','研究开始可见日'],d.halving.map(x=>[
+  '<a href="'+x.source+'">'+n(x.height)+'</a>',x.timestamp,x.research_available_from]));
+option('s-h',horizon(d.horizons),'365');option('s-m',metric,'separated');option('profile',factors,'growth_risk');
+const dx=['0–20%','20%–40%','40%–60%','60% 及以上'],dy=['0–364 日','365–729 日','730–1094 日','1095 日及以上'];
+const metricFor=(r,k)=>k==='loss'?(Number.isFinite(r.up)?1-r.up:null):k==='uncertainty'?(r.block_ci?r.block_ci[1]-r.block_ci[0]:null):r[k];
+const fmt=(x,k)=>['n','separated'].includes(k)?n(x):k==='efficiency'?num(x):pct(x);
+const clamp=x=>Math.min(1,Math.max(0,x));
+const shade=(x,k)=>{const t=clamp((['mean','es'].includes(k)?Math.abs(x):x)/
+  ({n:500,separated:20,mean:1,es:1,mae:.6,loss:1,efficiency:5,uncertainty:1}[k]));
+  return x<0?'rgb('+[246,248-65*t,251-89*t].map(Math.round).join(',')+')':
+    'rgb('+[246-105*t,249-56*t,251-18*t].map(Math.round).join(',')+')'};
+function surfaces(){
+  const h=+V('s-h'),k=V('s-m'),cells=d.a.price_time.find(x=>x.h===h).cells;
+  E('support').textContent=n(cells.reduce((a,c)=>a+c.n,0))+' 个可见条件日原点 · '+cells.filter(c=>c.supported).length+' / 16 格达到门槛';
+  let html='<table class="matrix"><thead><tr><th>减半后时间 ↑ ／ 回撤 →</th>'+dx.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>';
+  for(let y=3;y>=0;y--){
+    html+='<tr><th scope="row">'+dy[y]+'</th>';
+    for(let x=0;x<4;x++){
+      const i=x*4+y,c=cells[i],value=metricFor(c,k),paint=Number.isFinite(value)&&(c.supported||['separated','n'].includes(k));
+      html+='<td '+(paint?'style="background:'+shade(value,k)+'"':'class="sparse"')+
+        '><button data-i="'+i+'" aria-label="'+dx[x]+' '+dy[y]+'，'+c.separated+' 分离区间">'+
+        (paint?fmt(value,k):'—')+'<small>'+n(c.n)+' 日 · '+n(c.separated)+' 区间</small></button></td>';
+    }
+    html+='</tr>';
+  }
+  E('surface-table').innerHTML=html+'</tbody></table>';
+  const show=i=>{
+    const c=cells[i];
+    E('cell').textContent='回撤 '+dx[c.x]+'，减半后 '+dy[c.y]+'。'+n(c.n)+' 日原点，'+c.separated+' 个分离区间，'+
+      c.drawdown_events+' 个达到冻结回撤门槛的事件。'+(c.n?'收益分位 '+c.q10_q50_q90.map(pct).join('／')+'，区块区间 '+ci(c.block_ci)+'。':'')+
+      (c.supported?'':'区域样本不足。');
+  };
+  E('surface-table').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+  show(cells.indexOf(cells.reduce((a,b)=>a.separated>b.separated?a:b)));
+  const q=d.a.profiles.find(x=>x.h===h&&x.factor===V('profile'));
+  E('profiles').innerHTML=table(['固定风险段','日原点','分离区间','平均收益','10 / 50 / 90 分位','亏损概率','MAE','ES','95% 区块区间'],
+    q.levels.map((r,i)=>[['0–.25','.25–.50','.50–.75','.75–1'][i],n(r.n),n(r.separated),pct(r.mean),
+      r.q10_q50_q90?.map(pct).join(' / ')||'—',pct(metricFor(r,'loss')),pct(r.mae),pct(r.es),ci(r.block_ci)]));
+}
+change(['s-h','s-m','profile'],surfaces);surfaces();
+const taskName={a:'A 长期收益',c:'C 短期风险'};
+option('task',taskName,'a');option('f-s',{common:'共同窗口',longest:'各自最长窗口'},'common');
+function targetH(){
+  const task=V('task');option('f-h',horizon(task==='a'?d.horizons:[7,30,90]),task==='a'?'365':'30');choosePairs();
+}
+const forecastRows=()=>d[V('task')][V('f-s')].filter(r=>r.h===+V('f-h'));
+const name=r=>r.id.split('/').at(-1);
+function choosePairs(){
+  const rows=forecastRows(),prior=V('f-p'),preferred=V('task')==='a'?'R2-DD':'Vol30+Trend-Vol30';
+  option('f-p',Object.fromEntries(rows.map(r=>[name(r),name(r)])),rows.some(r=>name(r)===prior)?prior:preferred);
+  forecasts();
+}
+function plot(rows){
+  const canvas=E('fold-plot'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,px=window.devicePixelRatio||1;
+  canvas.width=w*px;canvas.height=h*px;ctx.scale(px,px);
+  const v=rows.map(r=>r.base_loss?r.effect/r.base_loss:null),lo=Math.min(0,...v.filter(Number.isFinite)),
+    hi=Math.max(0,...v.filter(Number.isFinite)),pad=Math.max(.015,(hi-lo)*.15);
+  const y=x=>h-27-(x-lo+pad)*(h-46)/(hi-lo+2*pad), x=i=>55+(i+.5)*(w-73)/rows.length;
+  ctx.fillStyle='#3a5976';ctx.font='12px Segoe UI, Microsoft YaHei';ctx.strokeStyle='#b1c8dd';
+  ctx.beginPath();ctx.moveTo(54,y(0));ctx.lineTo(w-14,y(0));ctx.stroke();ctx.fillText('0%',11,y(0)+4);
+  for(let i=0;i<rows.length;i++){
+    ctx.fillStyle='#3a5976';ctx.fillText(rows[i].start.slice(0,4)+(rows[i].complete?'':'*'),x(i)-16,h-8);
+    if(!Number.isFinite(v[i]))continue;
+    ctx.fillStyle=v[i]>=0?'#287bb9':'#ae6c47';ctx.fillRect(x(i)-15,Math.min(y(0),y(v[i])),30,Math.abs(y(0)-y(v[i])));
+    ctx.fillStyle='#214969';ctx.fillText(pct(v[i]),x(i)-23,y(v[i])+(v[i]>=0?-5:14));
+  }
+}
+function forecasts(){
+  const rows=forecastRows(),row=rows.find(r=>name(r)===V('f-p'));
+  E('forecasts-table').innerHTML=table(['配对比较','日原点','分离区间','技能值','HAC–Holm p','95% 区块损失差','门槛'],
+    rows.map(r=>[name(r),n(r.holdout.n),n(r.holdout.nonoverlapping_n),pct(r.holdout.skill),num(r.holdout.adjusted_p,3),
+      ci(r.holdout.block_ci,x=>num(x,4)),r.gate?(r.gate.passed?'通过':'未通过'):'诊断']));
+  E('folds').innerHTML=table(['折起始','完整周期','日原点','分离区间','基线误差','候选误差','相对改善'],
+    row.folds.map(r=>[r.start,r.complete?'是':'部分',n(r.n),n(r.separated),num(r.base_loss,5),num(r.model_loss,5),
+      pct(r.base_loss?r.effect/r.base_loss:null)]));
+  plot(row.folds);
+}
+change(['task'],targetH);change(['f-h','f-s'],choosePairs);change(['f-p'],forecasts);targetH();
+window.addEventListener('resize',forecasts);
+E('sensitivity').innerHTML=table(['365 日参数对照','分离区间','误差改善','Holm p'],
+  d.a.sensitivity.map(x=>[name(x),n(x.holdout.nonoverlapping_n),pct(x.holdout.skill),num(x.holdout.adjusted_p,3)]));
+E('calibration').innerHTML=table(['30 日 MAE 对照','预测区间下沿','日原点','分离区间','预测均值','实际均值'],
+  d.c.calibration.filter(x=>['Vol30','Down30','EWMA','Vol30+Trend'].includes(x.model)&&x.n).map(x=>
+    [x.model,pct(x.low),n(x.n),n(x.spans),pct(x.predicted),pct(x.actual)]));
+option('b-type',{dca:'动态定投',capital:'固定初始资本'},'dca');
+option('b-scenario',{main:'主成本',stress_cost:'压力成本',delay_2:'延迟两日',cash_2pct:'现金年息 2%'},'main');
+function budgetWindows(){
+  const prior=V('b-window'),rows=d.b[V('b-scenario')].windows;
+  option('b-window',Object.fromEntries(rows.map(r=>[r.id,r.start+' 至 '+r.end+(r.complete_cycle?'（完整周期）':'')])),
+    rows.some(r=>r.id===prior)?prior:rows[0].id);budget();
+}
+function budget(){
+  const mode=V('b-type'),r=d.b[V('b-scenario')].windows.find(q=>q.id===V('b-window'));
+  E('budget-table').innerHTML=table(['版本','累计出资','期末 BTC','含费均价','剩余现金','期末权益','TWR','XIRR','最大回撤','闲置机会成本'],
+    Object.entries(r[mode]).map(([k,x])=>[k,num(x.contributions,0),num(x.ending_btc,5),num(x.average_purchase_cost),num(x.cash),
+      num(x.final_equity),pct(x.twr),pct(x.xirr),pct(x.max_drawdown),num(x.idle_reference_opportunity_cost)]));
+  E('budget-pairs').innerHTML=table(['配对','终值相对变化','最大贡献事件','撤销后相对变化'],
+    Object.entries(r[mode+'_comparisons']).map(([k,x])=>[k,pct(x.terminal_relative_gain),x.dominant_event||'—',
+      pct(x.after_omission?.terminal_relative_gain)]));
+}
+change(['b-scenario'],budgetWindows);change(['b-type','b-window'],budget);budgetWindows();
+</script></body></html>

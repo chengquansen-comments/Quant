@@ -1,0 +1,81 @@
+{
+  "id": "crr-allocation-screen@3.0.0",
+  "evidence_grade": "E2 已见历史的等资金归档模拟",
+  "asset": "Binance BTCUSDT 现货，按 USDT 计价",
+  "scope": "BTC 单资产经济效用实验。使用 v2.0 冻结的真实现货日收盘估值和独立 BTC 美元参考价构造的已知因子。组合不持有负现金、空头或杠杆。",
+  "first_day": "2018-02-09",
+  "last_day": "2026-12-09",
+  "windows": [
+    "整个连续共同窗口",
+    "窗口首日到首次窗内减半日前一日",
+    "逐个窗内连续减半区间，起日含本次减半、止日不含下次减半，独立起账",
+    "最近一次减半到窗口末端"
+  ],
+  "clock": {
+    "session": "UTC 交易日开盘日期标记，次日 00:00 UTC 日线收盘",
+    "signal_cutoff": "已完成日线后 15 分钟，即标记日次日 00:15 UTC；归档可见时间假设",
+    "decision_every_sessions": 30,
+    "funding_timing": "从窗口首日的理论收盘开始，每 30 个 UTC 日线追加出资。该计划跨模型和情景一致。",
+    "execution": "冻结信号日的风险目标或拟投入金额，在延迟规定的日收盘按观察价和固定全包成本记账；没有历史订单簿或 Post Only 成交证明。窗口边界之后的拟成交仍待执行。",
+    "terminal_mark": "以末日收盘估值现金和 BTC，记录未成交信号，无强制清仓；配对比较总资产按相同收盘价。"
+  },
+  "dca": {
+    "capital_per_period": 100.0,
+    "budget_low": 0.75,
+    "budget_high": 1.25,
+    "rule": "当期拟投入 = 100 × [0.75 + 0.50 × (1 − 风险)]，成交时不得超过现金余额。未投入资金保留。D0 固定投入每期 100。五类模型出资计划完全一致。",
+    "variants": {
+      "D0": {"version":"dca-fixed@3.0.0","title":"固定金额定投","risk":"constant"},
+      "D1": {"version":"dca-drawdown@3.0.0","title":"回撤定投","risk":"drawdown_risk"},
+      "D2": {"version":"dca-cycle-time@3.0.0","title":"周期时间定投","risk":"time_risk"},
+      "D3": {"version":"dca-growth-band@3.0.0","title":"增长风险带定投","risk":"growth_risk"},
+      "D3-MA": {"version":"dca-ma365@3.0.0","title":"365 日均线定投","risk":"ma_risk"},
+      "D4-R2": {"version":"dca-price-time-pilot@3.0.0","title":"价格与时间联合定投","risk":"joint_risk"}
+    },
+    "advance_candidate": "D4-R2",
+    "advance_bases": ["D0","D1","D2"],
+    "endpoints": "主指标为同预算终值相对增量。并列报告 BTC 数量、买入成本、未投入现金、TWR、XIRR、净值最大回撤、资金闲置与费用。"
+  },
+  "fixed_capital": {
+    "initial_capital": 10000.0,
+    "midpoint": 0.5,
+    "weight_low": 0.25,
+    "weight_high": 0.75,
+    "small_step": 0.10,
+    "large_step": 0.20,
+    "confirmation_count": 2,
+    "rule": "C0 首次可行日按全仓买入持有，C1 每期回到 50%。候选首个可行日先建 50% 仓，后续每 30 日按 0.75 − 0.50 × 风险确定无杠杆目标。用信号收盘现有权重判断增减方向。首次或转向最多变更 10 个百分点，连续两次同向才可变更至 20 个百分点。到成交时仍按冻结方向和步长限制实际名义变动，价格移动使方向失效则维持。仍按主、压力成本与延迟逐窗分开复算。",
+    "variants": {
+      "C0-BH": {"version":"capital-buy-and-hold@3.0.0","title":"全额买入持有","risk":"constant"},
+      "C1-fixed": {"version":"capital-fixed-50@3.0.0","title":"50% 固定敞口","risk":"constant"},
+      "C2-DD": {"version":"capital-drawdown@3.0.0","title":"回撤配置","risk":"drawdown_risk"},
+      "C3-time": {"version":"capital-cycle-time@3.0.0","title":"周期时间配置","risk":"time_risk"},
+      "C4-price": {"version":"capital-growth-band@3.0.0","title":"增长风险带配置","risk":"growth_risk"},
+      "C4-MA": {"version":"capital-ma365@3.0.0","title":"365 日均线配置","risk":"ma_risk"},
+      "C5-R2": {"version":"capital-price-time-pilot@3.0.0","title":"价格与时间联合配置","risk":"joint_risk"}
+    },
+    "advance_candidate": "C5-R2",
+    "advance_bases": ["C1-fixed","C2-DD","C3-time"],
+    "endpoints": "主指标为同初始资本终值相对增量。并列报告 TWR、XIRR、最大回撤、日均名义、换手、现金和费用。等风险配平属于后续仓位验收。"
+  },
+  "scenarios": {
+    "main": {"fee":0.001,"delay":1,"cash_rate":0.0},
+    "stress_cost": {"fee":0.003,"delay":1,"cash_rate":0.0},
+    "delay_2": {"fee":0.001,"delay":2,"cash_rate":0.0},
+    "cash_2pct": {"fee":0.001,"delay":1,"cash_rate":0.02}
+  },
+  "idle_reference_annual_rate": 0.02,
+  "tail_boundary": "区分时钟、真实上市后窗口和可验证性等级。动用未来全周期时长、端点价格和周期低点来分配预算均无效。",
+  "concentration": "只在主完整共同窗口的候选与预注册基线配对做事件撤销。按每一成交点的配对净 BTC 数量变化 × 末日价 + 净现金交易变化的绝对值排序。选择最大项，对双方同时取消该期决策，保留双方相同出资，再走完全过程。逐周期贡献单列，并对独立周期窗口汇总移除最有利的完整周期。归档事件测试属于事后稳健性诊断。",
+  "acceptance": {
+    "minimum_terminal_relative_gain": 0.02,
+    "maximum_extra_drawdown_pp": 0.02,
+    "minimum_complete_exchange_cycles": 2,
+    "minimum_positive_complete_cycle_fraction": 0.6,
+    "require_gain_after_largest_event_removed": true,
+    "require_gain_after_best_complete_cycle_removed": true,
+    "require_positive_full_window_gain_all_scenarios": true,
+    "stop": "样本不足或任一门槛未满足，不推进资金配置候选。此轮固定设计没有参数择优和统计显著性宣判。"
+  },
+  "evidence_dependencies": "v3.0 周期因子逐日前缀与未来扰动审计；v2.0 行情快照及结果摘要；独立版本化的资金实验计算入口。D4-R2 仅为价格与时间试点，正式多源 D4 和含修复 D5 留待后续。"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "crypto-position-trend-m012-v2.0",
+  "scope": "M0/M1/M2 and exploratory M3. Historical archive only. No strategy, orders, exposure rules, or production baseline evaluations.",
+  "as_of": "2026-12-10T00:15:00Z",
+  "last_session": "2026-12-09",
+  "first_session": "2010-07-01",
+  "sources": {
+    "btc_reference": "Coin Metrics Community PriceUSD, full paginated snapshot. Compare with retained csv on overlap. If full API is unavailable use the retained snapshot alone.",
+    "binance_spot": "QuantSaaS archive through available coverage; supplement from Binance spot REST starting 2026-10-01. Prefer local first archive in overlap and require exact OHLC agreement before appending REST tail.",
+    "hype_spot": "Hyperliquid HYPE/USDC @107, validate spotMeta identity; first full UTC session 2024-11-30. Fallback to actual Binance HYPEUSDT spot with its independently observed coverage.",
+    "common_windows": "Only same-day completed observations with no fills through gaps. HYPE uses USDC, other legs USDT; no peg conversion; fixed equal-weight diagnostic baskets, no investment simulation."
+  },
+  "clock": {
+    "day_key": "UTC start date, candle ends next UTC midnight",
+    "information_cutoff": "00:15 UTC following day; theoretical after-close availability, actual historical arrival and revisions unverified",
+    "labels": "Feature at completed session t; forward path starts at next completed close t+1 and ends at t+1+h. Close-only MAE uniformly; no execution assumptions. No hourly bars."
+  },
+  "positions": [
+    {"id":"P-A@2.0","lag":730,"scale":0.60,"formula":"Fit OLS log close on 730 preceding sessions, predict at t; raw = fitted log close minus actual log close; P = (1+tanh(raw/scale))/2."},
+    {"id":"P-AZ@2.0","base":"P-A@2.0","lag":365,"scale":2.0,"formula":"Standardize raw P-A with the mean and sample SD from the preceding 365 raw residuals, excluding t. P = (1+tanh(z/scale))/2."},
+    {"id":"P-B@2.0","lag":730,"scale":0.60,"quantile":0.20,"formula":"Prior OLS fit as P-A; log support equals forecast plus the 20th percentile of prior fit residuals; raw = log support minus log close; same P transform."},
+    {"id":"P-C@2.0","lag":365,"scale":0.60,"formula":"Raw = log(rolling arithmetic SMA / close), including t; P = (1+tanh(raw/scale))/2."},
+    {"id":"P-D1@2.0","lag":730,"formula":"One minus the fractional location of log close in the rolling log-close min/max range including t."},
+    {"id":"P-D2@2.0","lag":730,"formula":"1 - close / trailing closing high, including t; the log ratio is also saved."}
+  ],
+  "trends": [
+    {"id":"T-A@2.0","lags":[14,60,180],"scale":2.0,"formula":"Average the three signed log returns divided by same-window daily sample volatility times sqrt(window). T = tanh(average/scale)."},
+    {"id":"T-B@2.0","lags":[30,90],"vol_lag":60,"scale":2.0,"formula":"Log(SMA30/SMA90), including t, divided by 60-day volatility times sqrt(60); same tanh transform."},
+    {"id":"T-C@2.0","lag":60,"scale":2.0,"formula":"Fit 60 completed log closes including t; slope times 60 divided by 60-day volatility times sqrt(60); same tanh transform."}
+  ],
+  "primary_pair": ["P-C@2.0","T-A@2.0"],
+  "horizons": [7,14,30,60,90,180],
+  "score_start": "2013-01-01",
+  "walk_forward_starts": ["2016-01-01","2018-01-01","2020-01-01","2022-01-01","2024-01-01"],
+  "historical_holdout_start": "2025-01-01",
+  "cycle_boundaries": ["2012-11-28","2016-07-09","2020-05-11","2024-04-20"],
+  "purge": "Train through the last label end strictly before the test start minus h daily sessions. Test labels must end within each fold. Final date slice is archived historical holdout only.",
+  "one_dimensional_bins": [0.25,0.5,0.75],
+  "two_dimensional_cuts": {"P":[0.25,0.50,0.75],"T":[-0.50,0.0,0.50]},
+  "neighbor_cut_offsets": {"P":0.05,"T":0.10},
+  "stats": {
+    "bootstrap_seed": 910217,
+    "bootstrap_replicates": 499,
+    "block_min_days": 30,
+    "hac_minimum_lag": 30,
+    "minimum_n": 30,
+    "minimum_nonoverlapping_n": 8,
+    "promotion_nonoverlap": 20,
+    "promotion_fold_positive_fraction": 0.60,
+    "promotion_min_cycles": 2,
+    "minimum_events_per_cycle": 3,
+    "supported_cells_required": 8,
+    "alpha": 0.05,
+    "concentration_block": "Calendar blocks of max(30,h) days anchored at score_start. Remove the block with the largest absolute signed loss-differential sum. Record its share of all absolute block sums.",
+    "support": "Greedy separated full label spans per region are a proxy; show separately from calendar-block and halving-cycle counts.",
+    "endpoints": ["return","mae","up_probability"],
+    "tail_probability": 0.10
+  },
+  "models": {
+    "version": "PT-M0-M4@2.0",
+    "spec": "Use p=2P-1 and t=T; M0 intercept, M1 adds p,p², M2 adds t,t², M3 both sets, M4 adds p*t. Ridge 0.05 on coefficients excluding intercept (objective mean squared error + ridge); clip up forecasts to [0,1] and MAE forecasts to [0,1].",
+    "ridge": 0.05,
+    "comparisons": [["M1","M0"],["M2","M0"],["M3","M1"],["M3","M2"],["M4","M3"]],
+    "scores": "Paired squared-error change (baseline loss minus model loss) on identical origins; Brier for binary up. Holm family of 90 prespecified comparisons on pooled rolling folds; last historical holdout reported separately.",
+    "screens": "All factor × horizon × endpoint rank IC on pooled rolling folds. Holm family of 162 tests. Rank IC on up is descriptive of monotone association, not a probability model. No factor selection by strategy performance.",
+    "gate": "Positive aligned increments with HAC Holm significance, positive block-bootstrap lower bound, sufficient separated spans, ≥60% positive eligible folds, ≥2 positive halving groups with at least three separated spans, positive last historical holdout with at least eight separated spans, and sign retention after removing the largest contribution block. Interaction additionally needs ≥8 supported cells in ≥2 cycles each. The gate advances study only."
+  }
+}
