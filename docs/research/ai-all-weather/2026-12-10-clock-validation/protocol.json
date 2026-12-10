@@ -1,0 +1,342 @@
+{
+  "version": "ai-clock-validation@0.1.0",
+  "registered_at_utc": "2026-12-10T13:39:16.935282+00:00",
+  "cutoff": "2026-11-30",
+  "prior_commit": "6f22f75e3863081fb1e4dd36a071cfc7178b9042",
+  "prior_study": "docs/research/ai-all-weather/2026-12-10",
+  "thresholds": {
+    "d_pp": 1.0,
+    "vacancy_pp": 0.25,
+    "matched_price_pct": 10.0,
+    "episodes_per_quadrant": 3,
+    "a_conditional_effect": 0.01,
+    "max_event_share": 0.5,
+    "same_risk_noninferiority_pp": 0.5,
+    "historical_costs_bps": [
+      10,
+      30
+    ],
+    "lead_hist_min": 30,
+    "industrial_hist_min": 24,
+    "tail_min": 40
+  },
+  "groups": {
+    "生产": [
+      "SOXX",
+      "SMH",
+      "GRID",
+      "XLU",
+      "VPU",
+      "XLI",
+      "DTCR"
+    ],
+    "应用": [
+      "IGV",
+      "SKYY",
+      "CLOU",
+      "QQQ"
+    ],
+    "价值": [
+      "ROBO",
+      "BOTZ",
+      "XLV",
+      "IHI",
+      "SPY"
+    ],
+    "治理": [
+      "CIBR",
+      "HACK",
+      "BUG"
+    ],
+    "存量经济": [
+      "XLP",
+      "XLU",
+      "XLV",
+      "VTV",
+      "USMV"
+    ],
+    "金融对冲": [
+      "IEF",
+      "TLT",
+      "GLD",
+      "DBC",
+      "DBMF",
+      "KMLM",
+      "SGOV",
+      "BIL"
+    ]
+  },
+  "sleeves": {
+    "生产": [
+      "SOXX",
+      "GRID",
+      "XLI",
+      "DTCR"
+    ],
+    "应用": [
+      "IGV",
+      "SKYY"
+    ],
+    "价值": [
+      "ROBO",
+      "IHI",
+      "XLV"
+    ],
+    "治理": [
+      "CIBR"
+    ],
+    "存量经济": [
+      "XLP",
+      "XLU",
+      "XLV",
+      "VTV",
+      "USMV"
+    ],
+    "金融对冲": [
+      "IEF",
+      "GLD",
+      "DBC",
+      "DBMF",
+      "BIL"
+    ]
+  },
+  "theory": {
+    "生产": [
+      "+",
+      "+",
+      "-",
+      "-"
+    ],
+    "应用": [
+      "+",
+      "分化",
+      "-",
+      "分化"
+    ],
+    "价值": [
+      "+",
+      "分化",
+      "防御",
+      "修复"
+    ],
+    "治理": [
+      "+",
+      "+",
+      "防御",
+      "分化"
+    ],
+    "存量经济": [
+      "中性",
+      "中性",
+      "防御",
+      "防御"
+    ],
+    "金融对冲": [
+      "宏观驱动",
+      "宏观驱动",
+      "条件防御",
+      "条件防御"
+    ]
+  },
+  "hypothesis_pairs": {
+    "H1_生产应用": [
+      [
+        "SOXX",
+        "SMH"
+      ],
+      [
+        "IGV",
+        "SKYY"
+      ]
+    ],
+    "H2_物理传导": [
+      [
+        "GRID",
+        "XLU",
+        "XLI",
+        "DTCR"
+      ],
+      [
+        "SOXX"
+      ]
+    ],
+    "H3_实体应用": [
+      [
+        "ROBO",
+        "BOTZ",
+        "IHI",
+        "XLV"
+      ],
+      [
+        "IGV",
+        "SKYY"
+      ]
+    ],
+    "H4_治理对软件": [
+      [
+        "CIBR",
+        "HACK",
+        "BUG"
+      ],
+      [
+        "IGV",
+        "QQQ"
+      ]
+    ],
+    "H4_治理对存量": [
+      [
+        "CIBR",
+        "HACK",
+        "BUG"
+      ],
+      [
+        "XLV",
+        "XLP"
+      ]
+    ]
+  },
+  "defence": [
+    "XLP",
+    "XLV",
+    "VTV",
+    "USMV",
+    "IEF",
+    "GLD",
+    "DBMF",
+    "SGOV"
+  ],
+  "ai_equity": [
+    "SOXX",
+    "IGV",
+    "ROBO",
+    "CIBR"
+  ],
+  "price_pairs": [
+    [
+      "SOXX",
+      "GRID"
+    ],
+    [
+      "SOXX",
+      "XLU"
+    ],
+    [
+      "SOXX",
+      "XLI"
+    ],
+    [
+      "SOXX",
+      "DTCR"
+    ],
+    [
+      "SOXX",
+      "IGV"
+    ],
+    [
+      "SOXX",
+      "ROBO"
+    ],
+    [
+      "IGV",
+      "CIBR"
+    ],
+    [
+      "SKYY",
+      "CIBR"
+    ]
+  ],
+  "industrial_pairs": [
+    [
+      "AMZN",
+      "cash_capex_intensity",
+      "GRID",
+      "difference",
+      "云厂商公司级现金资本开支强度"
+    ],
+    [
+      "NVDA",
+      "revenue_yoy",
+      "XLI",
+      "difference",
+      "芯片供应商公司级营收增速"
+    ],
+    [
+      "AWS",
+      "segment_sales_yoy",
+      "IGV",
+      "difference",
+      "AWS 分部收入增速"
+    ],
+    [
+      "Census",
+      "btos_business_use",
+      "CIBR",
+      "difference",
+      "同问题口径的企业部署调查"
+    ],
+    [
+      "AWS",
+      "aws_p5_h100_on_demand_price_event",
+      "ROBO",
+      "level",
+      "同款 P5 挂牌降价单例"
+    ]
+  ],
+  "horizons": {
+    "1": 21,
+    "3": 63,
+    "6": 126
+  },
+  "primary_horizon": 63,
+  "beta_lookback": 252,
+  "macro_states": [
+    "复苏",
+    "过热",
+    "滞胀",
+    "衰退"
+  ],
+  "min_beta": 126,
+  "min_downside": 12,
+  "min_oos": 12,
+  "min_train": 24,
+  "alpha": 0.05,
+  "hypotheses_freeze_sha256": "a774b1a9cb187fcb446b9bb0e3fcdef8d2e15234745dc85ba1c300d127b99c1b",
+  "input_hashes": {
+    "assets/universe.csv": "b8173d4d76a72b3fedc31fb1e067536b849920a812a7932fdea53328b4f08336",
+    "assets/holdings-overlap.csv": "42db54cec57955d0199c8082c4bd814f1efd9d8da78682c091525ed251b77a84",
+    "assets/price-lineage.json": "ee89960ae8b916410ed8afb61e22e64bff135a31b1624ae2b33104b6b2590173",
+    "evidence/etf-prices.csv.gz": "481f2e1482bf13f378818cd396898b297b47fcd920d5af4b1539530b29095e41",
+    "evidence/industry-observations.csv": "f4aed70ff0c0a65ebd8888ddc2eae911f294621da87b6517bf15d7d2802c15db",
+    "evidence/macro-first-release.csv": "cdcbc316f5d68f8b4e9cb1801d77de1f73f9addb8efcd2d4f95c9c6e271619c3",
+    "evidence/events.json": "d5c2418b19b6ff14e001b8b065f96f66dfcb61b479d9e1e51d47d34e4d77f508"
+  },
+  "levels": "L1 = ETF only; L2/L3 = archived methodological scope, no new proxy admissions; L4 = C historical tech analogy with available ETF coverage only.",
+  "identification": {
+    "D": "AWS and Azure YoY quarter change in percentage points. Require agreement and absolute 1 pp in two same-basis first reports. Individual cloud sales measure mixed business.",
+    "S": "CBRE half-year vacancy decline means more physical scarcity. Require absolute 0.25 pp and a repeat like-for-like GPU price/inventory series with coherent sign (10% price threshold). One publisher listed-price event is diagnostics only.",
+    "R": "Issuer cash capex intensity and FCF margin as explanatory proxies, not marginal AI ROIC or a third axis.",
+    "A": "Actual industry states need same-period D and coherent independent measurable scarcity markets. At least 3 non-overlapping independently supported episodes per state for portfolio inference.",
+    "B": "Fixed local event scope, at least two contemporaneously available industrial facts where used. Conflicting domains retain mixed label. Does not count toward A or expansion/retreat cycle certification.",
+    "C": "Non-AI technology analogy based on independently dated economic context. Post-study stress diagnostic excludes from B and A counts.",
+    "missing": "Unknown, mixed, unavailable, immature or incomparable kept as such. No filling early ETF price history."
+  },
+  "returns": {
+    "sample": "From the first post-publication eligible NY regular close. P3 horizons 21/63/126 sessions from the marked close; 63 primary. C and policy stress use frozen calendar events.",
+    "factors": "Prior completed 252-session OLS (min 126) with SPY log return and QQQ minus SPY log return. Realized outcome removes slopes but retains residual including intercept.",
+    "vol": "Trading year 252 sessions, CAGR by observed calendar duration. Downside beta ≥12 SPY down days, ES95 ≥40 total. Capture uses daily conditional mean. Peer wins exclude unavailable assets and split ties.",
+    "risk_match": "Both candidate and SPY mix with BIL to the minimum previous-window volatility of the two using weights in [0,1]. Historical BIL missing yields a blank. Fees are separate single-position buy/sell 10/30 bp sensitivity using positive endpoint volume.",
+    "new_candidates": "P7/P8 only after qualified causal and asset mapping evidence; no new portfolio if gate fails."
+  },
+  "validation": {
+    "lead": "Only the declared pairs. At completed month ends predict beta-adjusted target future returns with lags known then; price controls include source and target trailing 126d momentum and 63d market/style. Industry release controls include target, market and style momentum.",
+    "out_of_sample": "Expanding OLS. Fit prior rows with matured target before current observation date. Need ≥24 train and ≥12 validation; signed predictor support ≥5 on each side and minimum original observations in thresholds. Assess both OOS halves separately.",
+    "error_control": "Two-sided HAC inference with lag max(3, ceil(h/21)) for ETF monthly rows and ≥2 subject to release spacing for industry. Holm controls the complete predeclared family including unavailable rows. Require positive out-of-sample MSE edge on both halves.",
+    "macro": "First usable GDP annualized QoQ initial growth acceleration, CPI unadjusted YoY acceleration over 3 months. For combined environments require A evidence. Calendar day publication from original vintage, earliest following NY day.",
+    "historical_only": true
+  },
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1"
+  }
+}
