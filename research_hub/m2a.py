@@ -79,11 +79,13 @@ def first_stage(inputs, task):
         if not all(math.isfinite(value) and value > 0 for value in (mvrv, cap, supply)):
             continue
         close = datetime.combine(date.fromisoformat(day) + DAY, time(), timezone.utc)
-        completed = datetime.fromisoformat(row["AssetEODCompletionTime"].replace("Z", "+00:00"))
+        stamp = row["AssetEODCompletionTime"]
+        completed = (datetime.fromtimestamp(int(stamp), timezone.utc) if stamp.isdigit()
+                     else datetime.fromisoformat(stamp.replace("Z", "+00:00")))
         delay = (completed - close).total_seconds()
         price = float(reference[day]["close"])
         by_day[day] = math.log(mvrv)
-        clock.append((delay, abs((cap / supply) / price - 1), row["AssetEODCompletionTime"]))
+        clock.append((delay, abs((cap / supply) / price - 1), completed.isoformat()))
     days = sorted(by_day)
     require(days, "no common rows")
     expected = provenance["completion_audit"]
@@ -333,9 +335,11 @@ def main():
     inputs, refs = sources(store)
     path = args.directory / "stage-one.json"
     if args.stage in ("checkpoint", "reproduce"):
+        checkpoint = document(first_stage(inputs, task))
         args.directory.mkdir(parents=True, exist_ok=False)
-        with path.open("xb") as handle:
-            handle.write(document(first_stage(inputs, task)))
+        staging = path.with_suffix(".tmp")
+        staging.write_bytes(checkpoint)
+        staging.replace(path)
     checkpoint_raw = path.read_bytes()
     if args.stage == "finish":
         state = store.read(f"{root}/state.json")
