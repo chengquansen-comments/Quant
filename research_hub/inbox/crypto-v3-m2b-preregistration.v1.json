@@ -1,0 +1,73 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v3-m2b-preregistration",
+  "task_version": "v1",
+  "objective_version": "v3.0",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v3-m2a-preregistration",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/schemas/task.schema.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc/research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/77d096e98e05d9e13eaca4e015a1ee63ed8b4674/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_audit.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/alfred_public_vintages.json.gz",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "request_id=m2b-r3-dispatch-20261210-v1。唯一宏观方向候选为WALCL的13周对数变化，代表美联储资产负债表扩张/收缩而非全球流动性或因果冲击。公开历史版本可能比MVRV归档提供更可信的公开可见性，但实际接收与365日分离标签门槛仍可能阻塞。仅审计可执行性及预注册，不检验收益效果。",
+  "experiments": [
+    {
+      "experiment_id": "walcl-vintage-clock",
+      "method": "仅使用冻结ALFRED快照，核对WALCL 2002-12-18至2026-11-11共1248周的原登记及实际版本覆盖、单位、哈希、首次公开与修订记录。冻结唯一变换 X=ln(WALCL_w/WALCL_{w-13周})，w为决策截止前最新已公开且可用的观察周；两值均取同一决策时点可用的最新版本，必须精确相隔91日且正值。观察日D收盘D+1 00:00 UTC，截止D+1 00:15 UTC。若公开版本只有日期无时分，保守使用该日期America/New_York次日00:00转换UTC作为最早可用上界；不得以观察日或事后下载时间替代。若有可靠发布时间则按实际时间。最新观察龄超过14自然日或任一必要值/版本缺失则该原点不可用；不插值、不搜索其他变换。分别构建public-as-of（可证明公开版本，不要求当时本地接收）与strict-as-of（还须有该版本实际接收及本地提交可见凭证均不晚于截止）覆盖；日期级保守规则不等于实际接收证明。仅用已有材料，禁止补采。"
+    },
+    {
+      "experiment_id": "coverage-and-redundancy",
+      "method": "逐日记录观察周、两个值的版本与公布时点、接收/提交时点、决策截止、资料龄、可用性与缺失原因；汇总共同窗、最长窗、各周期、缺口、发布滞后、修订差异及两种as-of覆盖。仅描述X与DD、原R2时间相位及水下持续时间的相关/秩相关和共线性，不计算未来收益或拟合效果。WALCL不是净流动性，注明经济解释边界。"
+    },
+    {
+      "experiment_id": "maturity-feasibility",
+      "method": "继承原365日目标t+1至t+366收盘、365日隔离、原折起点2016-07-09/2020-05-11/2024-04-20、原截止2026-12-09及训练最少30原点；标签须在原折内成熟，训练成熟严格早于折开端减365日。分别对public-as-of、strict-as-of及各基线最长窗报告共同原点、逐折训练/测试成熟数、366日贪心分离标签、无折理论上限及冻结折上限、合格完整周期与折数。复核前轮8<12的结构性上限，不通过改折、缩短期限或重叠标签规避；仅计数，不计算收益。"
+    },
+    {
+      "experiment_id": "freeze-effect-protocol",
+      "method": "冻结未来比较族：R2+X/R2（主要）、R2+X/DD-duration、DD-duration+X/DD-duration（必要竞争对照）、DD+X/DD（诊断），四项统一Holm。原R2为DD+减半时间1460日尺度，保留原参数；继承训练期标准化、ridge均方惩罚0.1、截距不惩罚、标准差下限1e-9、共同原点缺失一致排除。365日对数收益MSE改善≥5%、Holm p≤0.05、499次至少365日区块bootstrap的95%下界>0、≥12分离标签、≥2正向完整周期且每周期≥2分离原点、≥60%合格折为正、分别删除最大贡献事件及周期后仍为正；沿用M2a事件定义、种子630840及HAC365日。明确public-as-of仅历史公开可用性重构，不能冒称真实接收或独立前瞻；严格与公开结果将来分列。本轮不运行任何效果检验。"
+    },
+    {
+      "experiment_id": "forward-and-stop",
+      "method": "冻结未来实际接收、公开版本、决策时钟、特征哈希、预测提交与成熟规则；前瞻0，不启动采集或预测。报告D+367首标签与D+4393第12分离标签的无缺失理论下界。若冻结365日路径仍不可执行，明确建议停止该长期效果路径，提交用户决策所需证据；任何新时间尺度、因子或策略须另立目标并获授权。"
+    }
+  ],
+  "primary_metric": "预注册与可执行性审计完成度：唯一WALCL变换、公开/严格时点证据、共同窗及365日样本上限、未来效果门槛与前瞻协议均可复核；逐项可执行/不可执行/未知。允许本轮审计通过而正式效果BLOCKED，不产生收益预测效果结论。",
+  "baseline": "DD；原R2=DD+减半时间；DD+水下持续时间。仅加入同一WALCL 13周对数变化，不与MVRV联合，不引入M2SL或其他宏观代理。保留原R2未通过记录。",
+  "acceptance_criteria": [
+    "前置M2a/v1 ACCEPTED及固定Review、Objective、原协议血缘核实；唯一WALCL 13周对数变化冻结，不搜索其他指标或窗口。",
+    "公开版本与严格实际接收证据逐日可复核；明确日期级保守可见规则、14日资料龄、91日精确配对、修订及缺失处理；未知不冒充可用。",
+    "给出公开/严格共同窗、最长窗、逐折成熟与分离标签、理论上限、完整周期及合格折数，明确12标签门槛是否可执行；不将合格周期当作正向周期。",
+    "冻结四项Holm比较族及全部原经济、统计、样本、稳定性和剔除门槛，区分本轮审计验收与未来效果验收；不计算收益效果。",
+    "前瞻协议及时间下界明确，实际前瞻仍0；八文件含固定SHA、哈希、复算命令、逐项判定、局限和停止/后续建议；无补采、生产或交易变更。"
+  ],
+  "stop_condition": "若冻结WALCL版本缺失或无法证明公开可见性，停止受影响public-as-of路径；若实际接收缺失，strict-as-of保持BLOCKED，不以公开版本替代。若冻结折理论或实测分离标签不足12或完整周期不足，停止正式365日效果路径，不降低门槛、不改折或期限；完成独立审计后提交八文件等待Planning裁决。禁止补采、搜索其他宏观代理或变换、新历史收益拟合、仓位优化、生产变更、交易及启动前瞻采集。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-17T12:00:00Z",
+  "lease_seconds": 1800,
+  "max_attempts": 3
+}
