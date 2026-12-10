@@ -1,0 +1,140 @@
+{
+  "assets": [
+    "BTC-REF",
+    "BTCUSDT"
+  ],
+  "data_window": "BTC-REF 2010-07-18 至 2026-12-09",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/publication_manifest.json",
+      "scope": "既有 GitHub 发布清单",
+      "sha256": "49bd3656d2e189fd5846b46ea0a11eacf287c9ae3cc61e3de1c541bcda410c13"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/crypto-cycle-risk-recovery-v3.0.zip.sha256",
+      "scope": "ZIP 发布摘要",
+      "sha256": "d9b269dd445b64ce3e267a847208265ff82fd50f21722a2155307b423e241952"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/crypto-cycle-risk-recovery-v3.0.zip",
+      "scope": "原发布复算包",
+      "sha256": "54ef34212bb8fed718ded892b816331587aeeb9de18bec33be0d180661662473"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/sources/source_manifest.json",
+      "scope": "v3.0 冻结输入血缘",
+      "sha256": "034861fce1b2bf44bab5c1af7ff5013c90322889e305de0b8018ac6774d9739c"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/cowen_evidence_registry.md",
+      "scope": "原文观点与自主假设分列",
+      "sha256": "f94a9ca1f0f48531d20ce2caa0387f14303963b90889261b75384bccdb20f5a6"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+      "scope": "Cowen 转录原文，作为经济假设来源",
+      "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+      "scope": "Cowen 转录原文，作为经济假设来源",
+      "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+      "scope": "Cowen 转录原文，作为经济假设来源",
+      "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/results.json",
+      "scope": "v2.0 原始结果",
+      "sha256": "08bacd5d67f1e4092da73000a3196e9bf6e43661d1cfd8f377a711c6c6b35567"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/protocol.json",
+      "scope": "v2.0 冻结协议",
+      "sha256": "699a70f22bf28846b9ec220379e93c334c8868cd1e851f5b50c69e110436f8f6"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/results.json",
+      "scope": "v3.0 原始结果",
+      "sha256": "4b6325c1afd79fe08ee3bac0ef0cf7dedb0da9edae905e506c8c36e60b713b59"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+      "scope": "v3.0 冻结输入血缘",
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/cycle_risk_recovery/allocation.py",
+      "scope": "v3.0 原研究代码",
+      "sha256": "7c885a7c76f2d458a5809fc5feaa9a027263372cbeb7e02a7eee0464921baeec"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/cycle_risk_recovery/analysis.py",
+      "scope": "v3.0 原研究代码",
+      "sha256": "99e9a0b33f9ecc9468976b66fe7fe14192e4b3b9ab5e21257fc9be2221b7a9fd"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/cycle_risk_recovery/run.py",
+      "scope": "v3.0 原研究代码",
+      "sha256": "0afb29c568d1918243cf091a1dbd5900cf4542803bcbfb4187da7744bbf78c70"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/position_trend_surface/analysis.py",
+      "scope": "v2.0 原研究代码",
+      "sha256": "579a6c52c5c4236f26aebc83c62b4c6309e1cd738108579c573bb2b51cf17375"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/position_trend_surface/inputs.py",
+      "scope": "v2.0 原研究代码",
+      "sha256": "7bdecaaf48f09f64f0ab420d7e6d61535f9b1a62c044f5821bc73415b0474119"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/tools/market/position_trend_surface/run.py",
+      "scope": "v2.0 原研究代码",
+      "sha256": "3922bfa791e10199434788af7da12fdc5f773ddfa46dea81ee9472b8705c1b30"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+      "scope": "v3.0 冻结输入血缘",
+      "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/experiments/allocation_protocol.json",
+      "scope": "v3.0 冻结输入血缘",
+      "sha256": "a60a855cf124178a58d4d27a271cc17104afae9ffe42299476d4d52eaba47090"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "scope": "v3.0 冻结输入血缘",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+      "scope": "v3.0 冻结输入血缘",
+      "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/inputs.json",
+      "scope": "v2.0 冻结输入",
+      "sha256": "49591859c1ac708067d0de2939ef1ae8bf9bf43f06cc9a8a0e90d06d8e27ae04"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/daily_factors.csv",
+      "scope": "v2.0 冻结输入",
+      "sha256": "82fbd9ed91096f8c917a16a3698051d9e4c252841b93bd2686458ccfee4eef3f"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md",
+      "scope": "M2a 预注册建议",
+      "sha256": "f847e2b39b4fa169a769136c35a5d7f3906d91490d350bacfb5991763d295b9d"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_audit.md",
+      "scope": "链上历史版本及可见时点缺口",
+      "sha256": "0b957c923a86c231f37cf5e367b00aefe5f595d6668fb443eaa1be4dbdc49558"
+    }
+  ],
+  "visibility": "已发布历史档案。原证据 E2，前瞻样本 0。"
+}
