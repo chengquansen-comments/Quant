@@ -2,7 +2,9 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 4,
+  "next_task": null,
+  "review_id": "crypto-v3-m2b-preregistration-review-v1",
+  "revision": 5,
   "run_id": "m2b-prereg-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

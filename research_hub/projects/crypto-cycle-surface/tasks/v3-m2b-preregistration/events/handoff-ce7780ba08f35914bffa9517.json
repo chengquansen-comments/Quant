@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796916518,
+  "request_hash": "6ae969ea007ecb81c256bab0f65e6618997a8a1afaeac76e88982dc2b273a67b",
+  "source": {
+    "commit": "f07320eb63a82b58801ead403ca13411ee0e2157",
+    "path": "research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": null,
+    "review_id": "crypto-v3-m2b-preregistration-review-v1",
+    "revision": 5,
+    "run_id": "m2b-prereg-01",
+    "status": "ACCEPTED"
+  }
+}
