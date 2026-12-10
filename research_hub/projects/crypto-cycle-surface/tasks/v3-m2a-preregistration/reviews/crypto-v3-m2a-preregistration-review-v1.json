@@ -1,0 +1,43 @@
+{
+  "blockers": [
+    "M2a严格历史首次公开、版本及接收证据均0，不能晋级。",
+    "冻结折分离标签上限8<12；真正前瞻0；不能推导二维仓位或正式配置。",
+    "Planning仅独立核对协议、日历与逐折聚合，未运行原始数据审计脚本、重算相关性或验证全部源文件字节哈希；执行方证据及复算命令已登记。",
+    "M2b只是拟议下一任务，公开vintage并不自动证明实际接收，需独立审计且不得借此规避样本门槛。"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/8c7f3d578c7e9f39fcedaa9ed07cce4ddbf4ed1a/research_hub/inbox/crypto-v3-m2a-preregistration.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a554532ab70993fc19c00705dd4a8f4f1f592945/research_hub/projects/crypto-cycle-surface/tasks/v3-evidence-audit/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/next_stage.md"
+  ],
+  "findings": [
+    "request_id=m2a-r2-review-20261210-v1。仅接受预注册与可执行性审计交付；M2a正式效果仍BLOCKED，未验证MVRV有效。八文件直接读取，protocol与原派发逐字段相等，前置ACCEPTED已核实。",
+    "时点：唯一候选log(CapMVRVCur)，归档2010-07-18至2026-05-23含首尾独立日历复算5789日，内部缺口0、尾部200日；3882日完成晚于收盘24小时，截止前完成0，首次公开/历史版本/实际接收凭证均0。完成时间及mtime不是可见性证明。E1描述/E2归档探索，严格样本0。",
+    "冗余：log市值减log实现市值与DD共享价格；归档Pearson −0.82917、Spearman −0.90637，各周期相关显著偏高（描述性，不作显著性推断），全控制样本4924、设计秩4、条件数4.93，末周期13.47。非完全共线不等于独立预测价值，不应据此更换代理。",
+    "Planning独立汇总evidence.csv：1036+1074+598=2708，3+3+2=8，两个合格完整周期、三个合格折；链上截止敏感性1036+1074+398=2508，仍8；严格窗0。无折日历上限13（DD最长16）不能替代冻结折上限8，低于12；两个合格完整周期不代表两个正向周期，正向折比例尚不可估。未从原始日级数据重跑贪心或相关性。",
+    "后续协议保留四项Holm比较族、R3/R2及R3/DD-duration和DD-duration-MVRV/DD-duration必要比较，DD-MVRV/DD诊断；365日MSE≥5%改善、Holm≤0.05、499次365日区块bootstrap下界>0、12分离标签、2正向完整周期每周期≥2分离原点、60%合格折为正、最大事件与周期分别剔除仍正。原R2未通过不改写。未执行效果检验。",
+    "前瞻设计仅冻结：D+367首次成熟，独立算术367+11×366=4393日为第12分离标签无缺失日历下界，不是保证达标时间；实际接收、预测、成熟标签均0，须另行授权。",
+    "下一步依据原路线图选择独立M2b公开宏观历史版本预注册与时点/样本可执行性审计，优先一个ALFRED方向指标（建议WALCL，须先确认冻结版本覆盖），不把M2a阻塞转化为代理搜索，不放宽365日门槛。若同样不可执行，停止该长期效果路径并向用户报告，任何新时间尺度须另立目标及预注册，不在本轮派发。"
+  ],
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v3-m2b-preregistration",
+    "task_version": "v1"
+  },
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "review_id": "crypto-v3-m2a-preregistration-review-v1",
+  "reviewer": "chatgpt-planning",
+  "run_id": "m2a-prereg-01",
+  "task_id": "v3-m2a-preregistration",
+  "task_version": "v1",
+  "verdict": "ACCEPTED"
+}

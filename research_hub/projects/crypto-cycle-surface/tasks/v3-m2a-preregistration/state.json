@@ -2,7 +2,13 @@
   "attempt": 1,
   "checkpoint": "e65c8f2f53c89958fd9c047cbd48dcaa3972cabef5684869552c6e350e1921a0",
   "executor": "codex-execution",
-  "revision": 5,
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v3-m2b-preregistration",
+    "task_version": "v1"
+  },
+  "review_id": "crypto-v3-m2a-preregistration-review-v1",
+  "revision": 6,
   "run_id": "m2a-prereg-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

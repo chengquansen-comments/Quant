@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796914593,
+  "request_hash": "c1d82499c45e70c1947963c0f905afc4221fe90463e8ecfa34caeec49e5b7ffc",
+  "source": {
+    "commit": "7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc",
+    "path": "research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": "e65c8f2f53c89958fd9c047cbd48dcaa3972cabef5684869552c6e350e1921a0",
+    "executor": "codex-execution",
+    "next_task": {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v3-m2b-preregistration",
+      "task_version": "v1"
+    },
+    "review_id": "crypto-v3-m2a-preregistration-review-v1",
+    "revision": 6,
+    "run_id": "m2a-prereg-01",
+    "status": "ACCEPTED"
+  }
+}
