@@ -66,7 +66,7 @@ class Snapshot:
                 entries.append(b"100644 " + blob + b"\t" + path.encode() + b"\n")
             git("update-index", "--index-info", data=b"".join(entries), env=env)
             tree = git("write-tree", env=env).decode().strip()
-            commit = git("commit-tree", tree, "-p", self.head, "-m", message, env=env).decode().strip()
+            commit = git("commit-tree", tree, "-p", self.head, "-m", message + " [skip ci]", env=env).decode().strip()
         try:
             git("push", "--porcelain", self.remote, f"{commit}:{self.ref}")
         except (ValueError, subprocess.TimeoutExpired):
