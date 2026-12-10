@@ -1,0 +1,684 @@
+{
+  "baseline_results": [
+    "沿用原 DD、R2 与 DD-duration，按最长窗列成熟数及分离数，原 R2 历史效果未通过。"
+  ],
+  "code_commit": "823bba88a36cda3a041d4b30fc716e49413ba45d",
+  "data_manifest": {
+    "assets": [
+      "BTC-REF",
+      "WALCL"
+    ],
+    "data_window": "ALFRED observations 2002-12-18 to 2026-11-11; BTC cutoff 2026-12-09",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/alfred_public_vintages.json.gz",
+        "scope": "原 ALFRED 公开版本冻结对象，含实际历史批导入元数据",
+        "sha256": "386f3ecf5118e3db5de2f07e4a37f87e9425327b837717bb21c97589b9c5d347"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+        "scope": "原冻结价格、回撤、时间相位及水下持续时间",
+        "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "原 365 日目标、折与各项验收门槛",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc/research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json",
+        "scope": "第二轮独立裁决",
+        "sha256": "b1e540cc9f5ca8d9646d89997d01425795184ff93454ec7073b81ec4081c538a"
+      }
+    ],
+    "visibility": "public-as-of 为保守公开可用性重构；strict-as-of 另要求实际接收及提交可见。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/alfred_public_vintages.json.gz",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc/research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "walcl-vintage-clock",
+      "metrics": {
+        "archive_timestamp_difference_seconds": [
+          -3600
+        ],
+        "archived_collection_times": [
+          "2026-11-16T03:24:08.455000+00:00"
+        ],
+        "archived_operational_visible_times": [
+          "2026-11-16T03:47:55.888000+00:00"
+        ],
+        "changed_value_revision_rows": 539,
+        "exact_release_clock_known": false,
+        "largest_abs_change_usd_millions": 4204.0,
+        "observed_first": "2002-12-18",
+        "observed_last": "2026-11-11",
+        "public_vintage_days": 801,
+        "publication_lag_days_all_revision_rows_min_p50_p90_max": [
+          2.1666666666666665,
+          324.1666666666667,
+          2825.966666666667,
+          3775.1666666666665
+        ],
+        "reconstructed_release_clock": "仅有日期，使用该 vintage 日期次日 00:00 America/New_York。",
+        "records": 1787,
+        "revision_rows_after_first_observed_version": 539,
+        "series": "WALCL",
+        "source": "honghao2027_alfred",
+        "source_freeze": "2026-12-10T00:15:00Z",
+        "transform": "ln(WALCL_w/WALCL_{w-91d})，两值须为同一时点可用的最新版本且正值；w 资料龄最多14日。",
+        "unit": "USD million",
+        "vintage_first": "2011-07-07",
+        "vintage_last": "2026-11-12",
+        "weekly_observations": 1248
+      },
+      "outcome": "完成可执行性审计或协议冻结"
+    },
+    {
+      "experiment_id": "coverage-and-redundancy",
+      "metrics": {
+        "economic_scope": "表内资产规模扩张／收缩；不测银行准备金、净流动性、全球流动性或因果冲击。",
+        "public_asof": {
+          "available_days": 5618,
+          "available_days_by_cycle": {
+            "0": 509,
+            "1": 1319,
+            "2": 1400,
+            "3": 1440,
+            "4": 950
+          },
+          "descriptive_collinearity": {
+            "condition": 3.1884198432593,
+            "correlations": {
+              "drawdown": {
+                "pearson": 0.02044083710997193,
+                "spearman": -0.08193459721094565
+              },
+              "time_risk": {
+                "pearson": -0.24244850082793196,
+                "spearman": -0.03256703090663902
+              },
+              "underwater": {
+                "pearson": -0.011154248333083044,
+                "spearman": -0.17145409646964355
+              }
+            },
+            "n": 5108,
+            "rank": 4
+          },
+          "first": "2011-07-08",
+          "last": "2026-11-25",
+          "longest_continuous_available": {
+            "days": 3233,
+            "first": "2018-01-19",
+            "last": "2026-11-25"
+          },
+          "longest_continuous_unavailable": {
+            "days": 355,
+            "first": "2010-07-18",
+            "last": "2011-07-07"
+          },
+          "sample_first_available": {
+            "cutoff": "2011-07-09T00:15:00+00:00",
+            "day": "2011-07-08",
+            "lag": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2011-07-08T04:00:00+00:00",
+              "observed": "2011-04-06",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "b809b681c4ff249bb89993b615e5555d8cf8700f2e7e072372d07e65df40a498",
+              "vintage": "2011-07-07"
+            },
+            "latest": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2011-07-08T04:00:00+00:00",
+              "observed": "2011-07-06",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "51d30a05326b65d8bf072f822eb39c4e1f7df7207643f8a8919692cdc0dd3ea0",
+              "vintage": "2011-07-07"
+            },
+            "missing": null,
+            "observation_age_days": 2,
+            "x": 0.08010162744905976
+          },
+          "sample_last_available": {
+            "cutoff": "2026-11-26T00:15:00+00:00",
+            "day": "2026-11-25",
+            "lag": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2026-08-14T04:00:00+00:00",
+              "observed": "2026-08-12",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "fc5279d8db812e3b152b28a16f75dff60e3ae4e35a1f413b38e4b67eb371b84f",
+              "vintage": "2026-08-13"
+            },
+            "latest": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2026-11-13T05:00:00+00:00",
+              "observed": "2026-11-11",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "849284d24f0e2f477456d82f74c2ba872f32cd622f681b719ec4728680bb8a3b",
+              "vintage": "2026-11-12"
+            },
+            "missing": null,
+            "observation_age_days": 14,
+            "x": -0.00016096077045010097
+          },
+          "trace_sha256": "fdcc707402c0b049578f5a39972ffed9328561ff3213510c78755ff4c56165aa",
+          "unavailable_reasons": {
+            "no_visible_version": 355,
+            "older_than_14_days": 16
+          }
+        },
+        "strict_asof": {
+          "available_days": 10,
+          "available_days_by_cycle": {
+            "4": 10
+          },
+          "descriptive_collinearity": {
+            "condition": 2.761334587244061,
+            "correlations": {},
+            "n": 10,
+            "rank": 2
+          },
+          "first": "2026-11-16",
+          "last": "2026-11-25",
+          "longest_continuous_available": {
+            "days": 10,
+            "first": "2026-11-16",
+            "last": "2026-11-25"
+          },
+          "longest_continuous_unavailable": {
+            "days": 5965,
+            "first": "2010-07-18",
+            "last": "2026-11-15"
+          },
+          "sample_first_available": {
+            "cutoff": "2026-11-17T00:15:00+00:00",
+            "day": "2026-11-16",
+            "lag": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2026-08-14T04:00:00+00:00",
+              "observed": "2026-08-12",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "fc5279d8db812e3b152b28a16f75dff60e3ae4e35a1f413b38e4b67eb371b84f",
+              "vintage": "2026-08-13"
+            },
+            "latest": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2026-11-13T05:00:00+00:00",
+              "observed": "2026-11-11",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "849284d24f0e2f477456d82f74c2ba872f32cd622f681b719ec4728680bb8a3b",
+              "vintage": "2026-11-12"
+            },
+            "missing": null,
+            "observation_age_days": 5,
+            "x": -0.00016096077045010097
+          },
+          "sample_last_available": {
+            "cutoff": "2026-11-26T00:15:00+00:00",
+            "day": "2026-11-25",
+            "lag": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2026-08-14T04:00:00+00:00",
+              "observed": "2026-08-12",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "fc5279d8db812e3b152b28a16f75dff60e3ae4e35a1f413b38e4b67eb371b84f",
+              "vintage": "2026-08-13"
+            },
+            "latest": {
+              "collected_utc": "2026-11-16T03:24:08.455000+00:00",
+              "committed_utc": "2026-11-16T03:47:55.888000+00:00",
+              "conservative_public_utc": "2026-11-13T05:00:00+00:00",
+              "observed": "2026-11-11",
+              "operational_visible_utc": "2026-11-16T03:47:55.888000+00:00",
+              "revision": "849284d24f0e2f477456d82f74c2ba872f32cd622f681b719ec4728680bb8a3b",
+              "vintage": "2026-11-12"
+            },
+            "missing": null,
+            "observation_age_days": 14,
+            "x": -0.00016096077045010097
+          },
+          "trace_sha256": "a1c1558bee982be783f4c58b452a3c2d76d9ef33137cdf57fb2015df60fc760c",
+          "unavailable_reasons": {
+            "no_visible_version": 5965,
+            "older_than_14_days": 14
+          }
+        }
+      },
+      "outcome": "完成可执行性审计或协议冻结"
+    },
+    {
+      "experiment_id": "maturity-feasibility",
+      "metrics": {
+        "formal_effect_eligible": false,
+        "no_return_fit": true,
+        "windows": {
+          "archive-both-end-at-feature-cutoff": {
+            "dense_calendar_cap_no_folds": 13,
+            "eligible_complete_cycles": 2,
+            "eligible_folds": 3,
+            "fold_calendar_cap": 8,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": true,
+                "scorable": 1034,
+                "separated": 3,
+                "start": "2016-07-09",
+                "test_mature": 1034,
+                "train_mature": 587
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": true,
+                "scorable": 1074,
+                "separated": 3,
+                "start": "2020-05-11",
+                "test_mature": 1074,
+                "train_mature": 1987
+              },
+              {
+                "complete": false,
+                "last": "2026-11-25",
+                "qualifies": true,
+                "scorable": 584,
+                "separated": 2,
+                "start": "2024-04-20",
+                "test_mature": 584,
+                "train_mature": 3427
+              }
+            ],
+            "raw_window_separated": 13,
+            "scorable_origins": 2692,
+            "separated": 8
+          },
+          "archive-common": {
+            "dense_calendar_cap_no_folds": 13,
+            "eligible_complete_cycles": 2,
+            "eligible_folds": 3,
+            "fold_calendar_cap": 8,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": true,
+                "scorable": 1034,
+                "separated": 3,
+                "start": "2016-07-09",
+                "test_mature": 1034,
+                "train_mature": 587
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": true,
+                "scorable": 1074,
+                "separated": 3,
+                "start": "2020-05-11",
+                "test_mature": 1074,
+                "train_mature": 1987
+              },
+              {
+                "complete": false,
+                "last": "2026-12-09",
+                "qualifies": true,
+                "scorable": 598,
+                "separated": 2,
+                "start": "2024-04-20",
+                "test_mature": 598,
+                "train_mature": 3427
+              }
+            ],
+            "raw_window_separated": 13,
+            "scorable_origins": 2706,
+            "separated": 8
+          },
+          "dd-duration-longest": {
+            "dense_calendar_cap_no_folds": 16,
+            "eligible_complete_cycles": 2,
+            "eligible_folds": 3,
+            "fold_calendar_cap": 8,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": true,
+                "scorable": 1036,
+                "separated": 3,
+                "start": "2016-07-09",
+                "test_mature": 1036,
+                "train_mature": 1452
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": true,
+                "scorable": 1074,
+                "separated": 3,
+                "start": "2020-05-11",
+                "test_mature": 1074,
+                "train_mature": 2854
+              },
+              {
+                "complete": false,
+                "last": "2026-12-09",
+                "qualifies": true,
+                "scorable": 598,
+                "separated": 2,
+                "start": "2024-04-20",
+                "test_mature": 598,
+                "train_mature": 4294
+              }
+            ],
+            "raw_window_separated": 16,
+            "scorable_origins": 2708,
+            "separated": 8
+          },
+          "dd-longest": {
+            "dense_calendar_cap_no_folds": 16,
+            "eligible_complete_cycles": 2,
+            "eligible_folds": 3,
+            "fold_calendar_cap": 8,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": true,
+                "scorable": 1036,
+                "separated": 3,
+                "start": "2016-07-09",
+                "test_mature": 1036,
+                "train_mature": 1452
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": true,
+                "scorable": 1074,
+                "separated": 3,
+                "start": "2020-05-11",
+                "test_mature": 1074,
+                "train_mature": 2854
+              },
+              {
+                "complete": false,
+                "last": "2026-12-09",
+                "qualifies": true,
+                "scorable": 598,
+                "separated": 2,
+                "start": "2024-04-20",
+                "test_mature": 598,
+                "train_mature": 4294
+              }
+            ],
+            "raw_window_separated": 16,
+            "scorable_origins": 2708,
+            "separated": 8
+          },
+          "r2-longest": {
+            "dense_calendar_cap_no_folds": 13,
+            "eligible_complete_cycles": 2,
+            "eligible_folds": 3,
+            "fold_calendar_cap": 8,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": true,
+                "scorable": 1036,
+                "separated": 3,
+                "start": "2016-07-09",
+                "test_mature": 1036,
+                "train_mature": 587
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": true,
+                "scorable": 1074,
+                "separated": 3,
+                "start": "2020-05-11",
+                "test_mature": 1074,
+                "train_mature": 1989
+              },
+              {
+                "complete": false,
+                "last": "2026-12-09",
+                "qualifies": true,
+                "scorable": 598,
+                "separated": 2,
+                "start": "2024-04-20",
+                "test_mature": 598,
+                "train_mature": 3429
+              }
+            ],
+            "raw_window_separated": 13,
+            "scorable_origins": 2708,
+            "separated": 8
+          },
+          "r2-plus-walcl-longest": {
+            "dense_calendar_cap_no_folds": 13,
+            "eligible_complete_cycles": 2,
+            "eligible_folds": 3,
+            "fold_calendar_cap": 8,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": true,
+                "scorable": 1034,
+                "separated": 3,
+                "start": "2016-07-09",
+                "test_mature": 1034,
+                "train_mature": 587
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": true,
+                "scorable": 1074,
+                "separated": 3,
+                "start": "2020-05-11",
+                "test_mature": 1074,
+                "train_mature": 1987
+              },
+              {
+                "complete": false,
+                "last": "2026-12-09",
+                "qualifies": true,
+                "scorable": 598,
+                "separated": 2,
+                "start": "2024-04-20",
+                "test_mature": 598,
+                "train_mature": 3427
+              }
+            ],
+            "raw_window_separated": 13,
+            "scorable_origins": 2706,
+            "separated": 8
+          },
+          "strict-common": {
+            "dense_calendar_cap_no_folds": 0,
+            "eligible_complete_cycles": 0,
+            "eligible_folds": 0,
+            "fold_calendar_cap": 0,
+            "folds": [
+              {
+                "complete": true,
+                "last": "2020-05-10",
+                "qualifies": false,
+                "scorable": 0,
+                "separated": 0,
+                "start": "2016-07-09",
+                "test_mature": 0,
+                "train_mature": 0
+              },
+              {
+                "complete": true,
+                "last": "2024-04-19",
+                "qualifies": false,
+                "scorable": 0,
+                "separated": 0,
+                "start": "2020-05-11",
+                "test_mature": 0,
+                "train_mature": 0
+              },
+              {
+                "complete": false,
+                "last": "2026-12-09",
+                "qualifies": false,
+                "scorable": 0,
+                "separated": 0,
+                "start": "2024-04-20",
+                "test_mature": 0,
+                "train_mature": 0
+              }
+            ],
+            "raw_window_separated": 0,
+            "scorable_origins": 0,
+            "separated": 0
+          }
+        }
+      },
+      "outcome": "完成可执行性审计或协议冻结"
+    },
+    {
+      "experiment_id": "freeze-effect-protocol",
+      "metrics": {
+        "baselines": [
+          "DD",
+          "R2=DD+time_risk",
+          "DD-duration"
+        ],
+        "block_bootstrap_replicates": 499,
+        "block_days": 365,
+        "bootstrap_percentile_95_lower_strictly_positive": true,
+        "bootstrap_seed": 630840,
+        "candidate": "ln(WALCL_w/WALCL_{w-91d})，两值须为同一时点可用的最新版本且正值；w 资料龄最多14日。",
+        "comparisons_holm_family": [
+          [
+            "R2+X",
+            "R2"
+          ],
+          [
+            "R2+X",
+            "DD-duration"
+          ],
+          [
+            "DD-duration+X",
+            "DD-duration"
+          ],
+          [
+            "DD+X",
+            "DD"
+          ]
+        ],
+        "complete_folds": [
+          "2016-07-09",
+          "2020-05-11"
+        ],
+        "current_status": "BLOCKED_AT_FROZEN_SAMPLE_GATE",
+        "event_and_cycle_ablation": "固定 UTC epoch 的365日区块及完整或尾部验证周期，分别删除绝对配对损失差总和最大的组，余下差必须为正；平局取最早组",
+        "execution_order": "冻结窗口结构上限优先，其次分别核对公开重构与严格历史；任一必要门槛失败即保留阻塞。",
+        "failure_rule": "任一必要相对门槛失败则不接受；严格时点或样本数不足，正式效果检验保持 BLOCKED。",
+        "fold_starts": [
+          "2016-07-09",
+          "2020-05-11",
+          "2024-04-20"
+        ],
+        "hac_lag_days": 365,
+        "historical_reference": "原 R2 对 DD 及 MA365 的冻结门槛未通过，原账本保留。",
+        "holm_alpha": 0.05,
+        "intercept_exempt": true,
+        "min_positive_complete_cycles": 2,
+        "min_separated": 12,
+        "min_separated_per_qualifying_fold": 2,
+        "min_train_origins": 30,
+        "minimum_relative_improvement": 0.05,
+        "missing": "任一必需源、价格路径或严格时点记录缺失时共同原点一致排除，不调整折或门槛",
+        "models": "原基线与相同 WALCL 13 周对数方向 X，R2 时钟保留1460日尺度，不与 MVRV 联用。",
+        "phase_days": 1460,
+        "positive_eligible_fold_fraction": 0.6,
+        "primary_target": "365 日对数收益 MSE；t+1 至 t+366 的收盘价。使用共同原点。",
+        "purge": "t+366 严格早于折开端减 365 日，测试标签严格在本折截止前完整成熟",
+        "required_for_future_effect": [
+          "R2+X/R2",
+          "R2+X/DD-duration",
+          "DD-duration+X/DD-duration"
+        ],
+        "ridge_mean_square_penalty": 0.1,
+        "separate_visibility_tiers": true,
+        "train_only_sample_sd_floor": 1e-09
+      },
+      "outcome": "完成可执行性审计或协议冻结"
+    },
+    {
+      "experiment_id": "forward-and-stop",
+      "metrics": {
+        "activation": "等待另行授权的数据接收及模型冻结，当前不启动采集、模型、打分或交易。",
+        "actual_first_maturity": null,
+        "actual_twelfth_maturity": null,
+        "authorized_receipts": 0,
+        "available_if": "来源版本及首次公开可证，接收不晚于截止，且模型与预测已在标签前固定。",
+        "earliest_score_for_first_origin": "D+367 在 00:00 收盘可成熟；最早 D+367 00:15 UTC 批评分。",
+        "earliest_twelfth_separated_score": "D+4393 在 00:15 UTC；12=1+11 个相隔 366 日的原点，另加 367 日。约 12 年，无缺失的日历下界。",
+        "evidence_grade": "independent_forward_when_observed",
+        "forward_predictions": 0,
+        "matured_labels": 0,
+        "missing": "缺口记录不可用，历史不得回填；修订追加新版本，首次预测、首版可用性不覆盖。",
+        "next_direction": "停止原 365 日正式效果路径。调整期限、候选或策略需要新目标与授权。",
+        "origin": "首个完整 UTC 日线 D，决策截止 D+1 00:15 UTC。该截止晚于协议冻结及未来模型冻结，当时已经授权且已收到合格版本。",
+        "receipt_fields": [
+          "series",
+          "observation_day_utc",
+          "source_revision",
+          "first_publication_utc",
+          "received_utc",
+          "cutoff_utc",
+          "availability",
+          "features_sha256",
+          "model_version",
+          "prediction_commit_before_label",
+          "label_matures_utc"
+        ],
+        "status": "DESIGN_ONLY"
+      },
+      "outcome": "完成可执行性审计或协议冻结"
+    }
+  ],
+  "failed_experiments": [
+    "冻结滚动折上限低于12。正式365日效果实验因样本门槛受阻，未启动。"
+  ],
+  "input_hash": "c44707a65a13c08cf4f00928ed3519d2dc8424d059a6431f9f9edfe0d89f585e",
+  "limitations": [
+    "ALFRED 的日级 vintage 可保守重构公开可用性。快照中实际接收只支持相应批次写入后的可见性。",
+    "13 周变化只刻画 WALCL 资产负债表的方向。现有结果不估计因果效应及收益增量。",
+    "本轮只做时钟、覆盖、描述相关和成熟数量计算。冻窗上限不足时停止正式收益检验。",
+    "逐日版本选择、缺数及截止均可通过固定源码与原输入复算，独立前瞻的接收、预测和成熟标签仍为 0。"
+  ],
+  "output_hash": "915563dd368b1abfef108703e78dc1f562b9e7076cc871aa1a17bdbd048e32b1",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.m2b <empty-output-dir> --code 823bba88a36cda3a041d4b30fc716e49413ba45d",
+  "robustness_results": [
+    "公开版本重构与本地接收提交分别计算，保留精确91日配对及14日新鲜度限制。"
+  ],
+  "run_id": "m2b-prereg-01",
+  "task_id": "v3-m2b-preregistration",
+  "task_version": "v1"
+}

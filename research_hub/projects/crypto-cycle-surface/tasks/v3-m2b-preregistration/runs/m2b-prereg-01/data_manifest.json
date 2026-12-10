@@ -1,0 +1,30 @@
+{
+  "assets": [
+    "BTC-REF",
+    "WALCL"
+  ],
+  "data_window": "ALFRED observations 2002-12-18 to 2026-11-11; BTC cutoff 2026-12-09",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/data_audit/alfred_public_vintages.json.gz",
+      "scope": "原 ALFRED 公开版本冻结对象，含实际历史批导入元数据",
+      "sha256": "386f3ecf5118e3db5de2f07e4a37f87e9425327b837717bb21c97589b9c5d347"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "scope": "原冻结价格、回撤、时间相位及水下持续时间",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+      "scope": "原 365 日目标、折与各项验收门槛",
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc/research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json",
+      "scope": "第二轮独立裁决",
+      "sha256": "b1e540cc9f5ca8d9646d89997d01425795184ff93454ec7073b81ec4081c538a"
+    }
+  ],
+  "visibility": "public-as-of 为保守公开可用性重构；strict-as-of 另要求实际接收及提交可见。"
+}
