@@ -1,0 +1,44 @@
+{
+  "project_id": "factor-library",
+  "platform_pair": [
+    "codex",
+    "codex"
+  ],
+  "state": "readback-verified; paused for research dispatch",
+  "targets": [
+    {
+      "role": "planning",
+      "thread_id": "01a24e23-8df3-70a0-975a-0c4695737df6",
+      "observed": "notLoaded",
+      "source_rollout": "rollout-2026-12-07T09-34-42-01a24e23-8df3-70a0-975a-0c4695737df6.jsonl",
+      "historical_send": {
+        "line": 126,
+        "at": "2026-12-07T01:38:30.902Z",
+        "tool_id": "exec-8bfa1812-0ba5-4eb0-8f38-6fc76a9ee7a6",
+        "target": "01a24a2e-675c-7be2-a107-73d4cc81c77c",
+        "reference": "FH-P0-20261207-01"
+      }
+    },
+    {
+      "role": "execution",
+      "thread_id": "01a24a2e-675c-7be2-a107-73d4cc81c77c",
+      "observed": "notLoaded",
+      "source_rollout": "rollout-2026-12-06T15-08-04-01a24a2e-675c-7be2-a107-73d4cc81c77c.jsonl",
+      "historical_send": {
+        "line": 6361,
+        "at": "2026-12-07T01:39:01.172Z",
+        "tool_id": "exec-d62cd13c-3290-454d-a9a3-80edb6c0278d",
+        "target": "01a24e23-8df3-70a0-975a-0c4695737df6",
+        "reference": "FH-P0-20261207-01"
+      }
+    }
+  ],
+  "existing_local_queue": "coordination/factor-hub/task-queue.json",
+  "new_live_research_messages": 0,
+  "formal_github_migration": "pending",
+  "pause_evidence": {
+    "automation": "因子库规划每日证据复核",
+    "status": "PAUSED",
+    "turn_id": "01a25609-e505-7151-a334-1ce35fceba5e"
+  }
+}

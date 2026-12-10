@@ -1,0 +1,86 @@
+{
+  "observed_at": "2026-12-10",
+  "transports": [
+    {
+      "id": "codex-app-tools",
+      "interface": [
+        "send_message_to_thread",
+        "read_thread"
+      ],
+      "status": "VERIFIED",
+      "desktop_host": "local",
+      "evidence": "existing_message_trace.json and receipts/m2b-recovery.json"
+    },
+    {
+      "id": "authorized-ui",
+      "interface": [
+        "unified-computer-use"
+      ],
+      "status": "PARTIAL",
+      "evidence": "existing_message_trace.json, CUA send and AX readback; current Chrome window AX timed out twice"
+    },
+    {
+      "id": "codex-app-server",
+      "interface": [
+        "thread/read",
+        "thread/resume",
+        "turn/start",
+        "turn/interrupt"
+      ],
+      "status": "PARTIAL",
+      "evidence": "installed codex-cli 0.174.0-alpha.17; official docs; existing ChatGPT routing not supported"
+    },
+    {
+      "id": "codex-sdk",
+      "interface": [
+        "resumeThread",
+        "run"
+      ],
+      "status": "UNVERIFIED",
+      "evidence": "documented Codex interface; not used to address the original sessions"
+    },
+    {
+      "id": "codex-automations",
+      "interface": [
+        "existing desktop scheduled tasks"
+      ],
+      "status": "PARTIAL",
+      "evidence": "eight local records inspected, factor daily verification paused; background native transport unavailable for verification"
+    },
+    {
+      "id": "windows-runner",
+      "interface": [
+        "Windows scheduled tasks",
+        "GitHub Actions self-hosted"
+      ],
+      "status": "PARTIAL",
+      "evidence": "registered Windows Runner files, no active listener/worker/service; no Hub trigger registered"
+    },
+    {
+      "id": "dot",
+      "interface": [
+        "desktop sidebar",
+        "Dot browser inventory when present"
+      ],
+      "status": "UNVERIFIED",
+      "evidence": "desktop sidebar entry visible; no Dot browser or historical route for four audited IDs"
+    },
+    {
+      "id": "manual",
+      "interface": [
+        "authorized conversation composer"
+      ],
+      "status": "PARTIAL",
+      "evidence": "same ChatGPT conversation history shows human messages; no human copy of audited request bodies observed"
+    },
+    {
+      "id": "github",
+      "interface": [
+        "Git transport",
+        "GitHub connector"
+      ],
+      "status": "VERIFIED",
+      "evidence": "fixed protocol probe and Git commits; official state transport only"
+    }
+  ]
+}

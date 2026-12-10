@@ -4,10 +4,11 @@ from types import SimpleNamespace
 from .contracts import document, identifier, validate
 from .gitstore import ROOT, git
 from .evidence import sha
-from .state import TERMINAL, move, read_run, submit, task_path
+from .state import TERMINAL, move, submit, task_path, validate_review
 
 
-def reconcile(store, kind, project, task, version, artifact, actor, run=None, consume=False):
+def reconcile(store, kind, project, task, version, artifact, actor, run=None, consume=False,
+              evidence_commit=None):
     root = task_path(project, task)
     identifier(version)
     identifier(actor)
@@ -38,24 +39,37 @@ def reconcile(store, kind, project, task, version, artifact, actor, run=None, co
     if any(value[key] != wanted for key, wanted in identity.items()) or value[author] != actor:
         raise ValueError("inbox artifact identity differs from handoff")
     origin = git("log", "-1", "--format=%H", store.head, "--", artifact).decode().strip()
+    additions = git("log", "--diff-filter=A", "--format=%H", store.head, "--", artifact).decode().splitlines()
+    if additions != [origin]:
+        raise ValueError("inbox artifact has been replaced since publication")
+    if kind == "review":
+        validate_review(store, existing, state, actor, value)
+        if evidence_commit:
+            ref = f"https://github.com/chengquansen-comments/Quant/blob/{evidence_commit}/{root}/runs/{run}/results.json"
+            if ref not in value["evidence_refs"]:
+                raise ValueError("review does not bind the request's exact evidence commit")
     source = {"commit": origin, "path": artifact}
 
     if kind == "review" and state["status"] in TERMINAL:
         path = f"{root}/reviews/{identifier(value['review_id'])}.json"
         if store.read(path) != value:
             raise ValueError("closed run has a different review")
-        return {"head": store.head, "source": source, "request_status": "CONSUMED", "state": state}
+        consumed = git("log", "-1", "--format=%H", store.head, "--", f"{root}/state.json").decode().strip()
+        return {"head": store.head, "source": source, "consumption_commit": consumed,
+                "request_status": "CONSUMED", "state": state}
     if kind == "task" and existing:
         if existing != value:
             raise ValueError("inbox task differs from accepted task")
-        return {"head": store.head, "source": source, "request_status": "CONSUMED", "state": state}
+        consumed = git("log", "-1", "--format=%H", store.head, "--", f"{root}/task.json").decode().strip()
+        return {"head": store.head, "source": source, "consumption_commit": consumed,
+                "request_status": "CONSUMED", "state": state}
     if not consume:
         return {"head": store.head, "source": source, "request_status": "SCHEMA_VALIDATED"}
     if kind == "task":
         head = submit(store, value, "codex-receiver", source)
-        return {"head": head, "source": source, "request_status": "CONSUMED"}
-    read_run(store, existing, run)
+        return {"head": head, "source": source, "consumption_commit": head, "request_status": "CONSUMED"}
     args = SimpleNamespace(project=project, task=task, version=version, actor=actor,
                            action="review", rev=state["revision"], op=f"handoff-{sha(document(value))[:24]}",
                            lease=None)
-    return {**move(store, args, value, source=source), "source": source, "request_status": "CONSUMED"}
+    consumed = move(store, args, value, source=source)
+    return {**consumed, "source": source, "consumption_commit": consumed["head"], "request_status": "CONSUMED"}

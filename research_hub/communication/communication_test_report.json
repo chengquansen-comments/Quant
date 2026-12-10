@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-10",
+  "commands": [
+    {"command": "python -B -m unittest discover -s research_hub/tests -v", "status": "PASS", "tests": 20},
+    {"command": "go list ./...", "status": "PASS"},
+    {"command": "go test ./...", "status": "PASS"},
+    {"command": "node --check research_hub/communication/native_transport.mjs", "status": "PASS"},
+    {"command": "native transport contract with simulated tool responses", "status": "PASS"},
+    {"command": "git diff --check", "status": "PASS"}
+  ],
+  "live": {
+    "old_planning_original_thread": "VERIFIED",
+    "old_execution_original_thread": "VERIFIED",
+    "planning_fixed_schema_probe": "VERIFIED",
+    "m2b_review_published_and_consumed": "VERIFIED",
+    "m2b_repeat_read_only_reconciled_original_commit": "VERIFIED",
+    "factor_library_both_existing_routes_readback": "VERIFIED",
+    "factor_library_project_pause_preserved": "VERIFIED",
+    "factor_library_new_formal_github_cycle": "UNVERIFIED",
+    "scheduled_unattended_desktop_transport": "UNVERIFIED"
+  },
+  "failure_paths": {
+    "duplicate_envelope": "TESTED",
+    "same_id_different_evidence": "TESTED",
+    "wrong_target": "TESTED",
+    "network_outcome_uncertain": "TESTED",
+    "confirmed_failed_send_backoff": "TESTED",
+    "permission_wait": "TESTED",
+    "connector_unavailable": "TESTED",
+    "target_busy": "TESTED",
+    "process_restart": "TESTED",
+    "preexisting_authoritative_artifact": "TESTED_AND_LIVE",
+    "expired": "TESTED",
+    "manual_pause_and_project_isolation": "TESTED_AND_LIVE",
+    "rewritten_artifact": "TESTED"
+  }
+}

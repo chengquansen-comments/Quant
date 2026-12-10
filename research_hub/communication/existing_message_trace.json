@@ -1,0 +1,129 @@
+{
+  "source_rollout": "rollout-2026-12-10T21-34-57-01a2602a-0b3d-74d3-8832-9cb1c1ceae3d.jsonl",
+  "sender_thread": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+  "receiver_thread": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "receiver_kind": "chatgpt",
+  "target_origin": "coordination.json stable ID matched to read_thread and each send receipt",
+  "request_mappings": [
+    {
+      "request_id": "m2a-r2-dispatch-20261210-v1",
+      "native": [
+        {
+          "rollout_line": 605,
+          "at": "2026-12-10T14:46:59.761Z",
+          "transport": "codex-app-tools",
+          "receipt_id": "exec-0d3ad8a4-f311-4213-96c8-b4c840b86f1f"
+        }
+      ],
+      "desktop_ui_submits": [
+        {
+          "rollout_line": 642,
+          "at": "2026-12-10T14:48:01.144Z",
+          "transport": "authorized-ui",
+          "receipt_id": "call_e92f40364f6348f1b74049d42aa7a8ca"
+        }
+      ],
+      "planning": {
+        "turn_id": "face43bd-83ca-4a87-8a71-3858a16c3805",
+        "reply_id": "3d966a05-6387-46c3-8f97-53232c29ac01",
+        "readback_rollout_line": 1053,
+        "browser_followup_turn_id": "7bae5ca2-531a-4e65-b506-dcc28e25fb22"
+      },
+      "artifact_commit": "8c7f3d578c7e9f39fcedaa9ed07cce4ddbf4ed1a",
+      "artifact_time_utc": "2026-12-10T14:47:51Z",
+      "artifact_path": "research_hub/inbox/crypto-v3-m2a-preregistration.v1.json",
+      "consumption_commit": "35cc748d09a533371ffb23842bb64e7afbb3caee",
+      "duplicate_official_artifacts_observed": 0
+    },
+    {
+      "request_id": "m2a-r2-review-20261210-v1",
+      "native": [
+        {
+          "rollout_line": 798,
+          "at": "2026-12-10T14:54:34.536Z",
+          "transport": "codex-app-tools",
+          "receipt_id": "exec-7d068757-f1f0-46e8-8f3b-6afdcccec877"
+        }
+      ],
+      "desktop_ui_submits": [
+        {
+          "rollout_line": 829,
+          "at": "2026-12-10T14:55:05.945Z",
+          "transport": "authorized-ui",
+          "receipt_id": "call_528228ff19f74f7eb0c09112167403a9"
+        }
+      ],
+      "planning": {
+        "turn_id": "aa09a439-5c34-4ec9-afe5-5021aee8e306",
+        "reply_id": "b97204fd-6863-42fd-b83f-01f6d05ccf85",
+        "readback_rollout_line": 937,
+        "browser_followup_turn_id": "01abf28f-d662-4c52-812d-66874265b6b1"
+      },
+      "artifact_commit": "7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc",
+      "artifact_path": "research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json",
+      "consumption_commit": "77d096e98e05d9e13eaca4e015a1ee63ed8b4674",
+      "duplicate_official_artifacts_observed": 0
+    },
+    {
+      "request_id": "m2b-r3-dispatch-20261210-v1",
+      "native": [
+        {
+          "rollout_line": 875,
+          "at": "2026-12-10T14:57:05.359Z",
+          "transport": "codex-app-tools",
+          "receipt_id": "exec-48ed827b-1e27-4fc9-812a-1a4ba73921d8"
+        }
+      ],
+      "desktop_ui_submits": [],
+      "planning": {
+        "turn_id": "f8ff9e3d-b864-4a8d-87b0-dd2ae2049374",
+        "reply_id": "2d86fe83-01ad-4e1f-95e0-9810ad9c3ece",
+        "readback_rollout_line": 937
+      },
+      "artifact_commit": "6b0c1302b544650fd2ec17a31093f1f5d768255b",
+      "artifact_time_utc": "2026-12-10T14:57:58Z",
+      "artifact_path": "research_hub/inbox/crypto-v3-m2b-preregistration.v1.json",
+      "consumption_commit": "d119cb4c0a8082c4b63841a7891c085e330de416",
+      "duplicate_official_artifacts_observed": 0
+    },
+    {
+      "request_id": "m2b-r3-review-20261210-v1",
+      "native": [
+        {
+          "rollout_line": 999,
+          "at": "2026-12-10T15:03:13.196Z",
+          "transport": "codex-app-tools",
+          "receipt_id": "exec-cad54fbc-20dd-4dd4-b265-ef9483d8bf19"
+        },
+        {
+          "rollout_line": 1091,
+          "at": "2026-12-10T15:07:10.442Z",
+          "transport": "codex-app-tools",
+          "receipt_id": "exec-c81468fb-fe79-4a26-b2e0-34d551da0098"
+        }
+      ],
+      "desktop_ui_submits": [],
+      "planning": {
+        "readback_rollout_line": 1122,
+        "failed_turns": [
+          {
+            "turn_id": "322ce862-a95c-4214-b515-3e79680ea83d",
+            "reply_id": "f42c816e-738e-41b8-b78a-e456bd8d0782"
+          },
+          {
+            "turn_id": "3a3aad74-d5b4-4e4a-82b8-2eeabde97ed8",
+            "reply_id": "22c5d4b7-015d-4fba-a0ab-e7f9f179303c"
+          }
+        ]
+      },
+      "initial_github_status": "UNDER_REVIEW",
+      "original_attempts_classification": "GitHub operation unavailable to the agent by self-report; no exposed tool trace for the failed rounds",
+      "artifact_commit": null
+    }
+  ],
+  "observed_manual_prompt_copies": 0,
+  "observed_manual_evidence_transfers": 0,
+  "observed_manual_browser_interruptions": 1,
+  "permission_prompt_observed_in_target_turns": false,
+  "permissions_note": "No visible tool approval receipt in these turns. Prior consent and effective target exposure cannot be reconstructed from this field."
+}

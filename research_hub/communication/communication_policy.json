@@ -1,0 +1,10 @@
+{
+  "protocol_version": "1.0.0",
+  "authorized_recovery_requests": ["m2b-r3-review-20261210-v1"],
+  "blocked_next_task_requests": ["m2b-r3-review-20261210-v1"],
+  "automatic_runs_enabled": false,
+  "max_automatic_rounds": 0,
+  "max_send_attempts": 2,
+  "retry_base_seconds": 60,
+  "automatic_resource_budget": null
+}

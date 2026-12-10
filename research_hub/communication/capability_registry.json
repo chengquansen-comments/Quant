@@ -1,0 +1,41 @@
+{
+  "planning": {
+    "github_read": "VERIFIED",
+    "github_write": "VERIFIED",
+    "local_file_read": "UNVERIFIED",
+    "local_file_write": "UNVERIFIED",
+    "code_execution": "UNVERIFIED",
+    "research_task_claim": "UNAVAILABLE",
+    "research_result_publish": "UNAVAILABLE",
+    "research_review_publish": "VERIFIED",
+    "conversation_send": "UNVERIFIED",
+    "conversation_read": "UNVERIFIED",
+    "probe": "probes/m2b-github-read-native-01.json",
+    "review_receipt": "receipts/m2b-recovery.json"
+  },
+  "execution": {
+    "github_read": "VERIFIED",
+    "github_write": "VERIFIED",
+    "local_file_read": "VERIFIED",
+    "local_file_write": "VERIFIED",
+    "code_execution": "VERIFIED",
+    "research_task_claim": "VERIFIED",
+    "research_result_publish": "VERIFIED",
+    "research_review_publish": "UNAVAILABLE",
+    "conversation_send": "VERIFIED",
+    "conversation_read": "VERIFIED",
+    "ack_turn": "01a2608a-d41c-7501-ae46-f8594afc483e"
+  },
+  "orchestration": {
+    "conversation_send": "VERIFIED",
+    "conversation_read": "VERIFIED",
+    "github_read": "VERIFIED",
+    "github_write": "VERIFIED",
+    "research_review_publish": "UNAVAILABLE"
+  },
+  "factor-readonly": {
+    "conversation_read": "VERIFIED",
+    "conversation_send": "PARTIAL",
+    "research_dispatch": "BLOCKED"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "default": "codex-app-tools",
+  "adapters": {
+    "codex-app-tools": {
+      "implementation": "native_transport.mjs",
+      "host": "desktop",
+      "fallback": null
+    }
+  },
+  "inventory": "transport_inventory.json"
+}

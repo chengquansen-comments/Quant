@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "enum": [
+              "TASK_AVAILABLE",
+              "TASK_CLAIMED",
+              "EVIDENCE_READY",
+              "REVIEW_REQUEST",
+              "REVIEW_PUBLISHED",
+              "REVIEW_CONSUMED",
+              "NEXT_TASK_REQUEST",
+              "TASK_PUBLISHED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_commit_sha": {
+            "pattern": "^[a-f0-9]{40}(?![\\s\\S])",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "task_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          },
+          "task_version": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "enum": [
+              "REVIEW_REQUEST",
+              "REVIEW_PUBLISHED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected_artifact_path": {
+            "type": "string"
+          },
+          "run_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "REVIEW_REQUEST"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected_response": {
+            "const": "review"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "REVIEW_PUBLISHED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected_response": {
+            "const": "consumption"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "NEXT_TASK_REQUEST"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected_artifact_path": {
+            "type": "string"
+          },
+          "expected_response": {
+            "const": "task"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "authorization_scope": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "evidence_commit_sha": {
+      "oneOf": [
+        {
+          "pattern": "^[a-f0-9]{40}(?![\\s\\S])",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_artifact_path": {
+      "pattern": "^research_hub/inbox/[a-z0-9][a-z0-9._-]*\\.json$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_response": {
+      "enum": [
+        "ack",
+        "task",
+        "review",
+        "consumption",
+        "capability"
+      ]
+    },
+    "expires_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "message_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "message_type": {
+      "enum": [
+        "TASK_AVAILABLE",
+        "TASK_CLAIMED",
+        "EVIDENCE_READY",
+        "REVIEW_REQUEST",
+        "REVIEW_PUBLISHED",
+        "REVIEW_CONSUMED",
+        "NEXT_TASK_REQUEST",
+        "TASK_PUBLISHED",
+        "ACK_TEST",
+        "CAPABILITY_PROBE",
+        "BLOCKER_REPORT",
+        "PAUSE",
+        "RESUME",
+        "CANCEL"
+      ]
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "receiver_agent_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "run_id": {
+      "oneOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sender_agent_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+      "type": "string"
+    },
+    "source_refs": {
+      "items": {
+        "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/(?:blob|tree|commit)/[a-f0-9]{40}(?:/[^\\s]+)?(?![\\s\\S])",
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "target_conversation_id": {
+      "format": "uuid",
+      "type": "string"
+    },
+    "task_id": {
+      "oneOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "task_version": {
+      "oneOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}(?![\\s\\S])",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "project_id",
+    "message_id",
+    "request_id",
+    "correlation_id",
+    "message_type",
+    "task_id",
+    "task_version",
+    "run_id",
+    "sender_agent_id",
+    "receiver_agent_id",
+    "target_conversation_id",
+    "evidence_commit_sha",
+    "source_refs",
+    "expected_artifact_path",
+    "expected_response",
+    "created_at",
+    "expires_at",
+    "authorization_scope"
+  ],
+  "title": "Research Communication Message v1.0.0",
+  "type": "object"
+}

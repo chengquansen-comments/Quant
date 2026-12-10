@@ -1,0 +1,113 @@
+{
+  "protocol_version": "1.0.0",
+  "projects": {
+    "factor-library": {
+      "research_queue": "coordination/factor-hub/task-queue.json",
+      "agents": {
+        "factor-planning": {
+          "agent_id": "factor-planning",
+          "project_id": "factor-library",
+          "role": "planning",
+          "platform": "codex",
+          "conversation_id": "01a24e23-8df3-70a0-975a-0c4695737df6",
+          "conversation_url": "codex://threads/01a24e23-8df3-70a0-975a-0c4695737df6",
+          "codex_thread_id": "01a24e23-8df3-70a0-975a-0c4695737df6",
+          "workspace": "H:/Quant",
+          "transport_id": "codex-app-tools",
+          "repository": "chengquansen-comments/Quant",
+          "branch": "research/quant-research-hub-v1",
+          "capability_profile": "factor-readonly",
+          "authorization_scope": ["diagnostics"],
+          "last_verified_at": "2026-12-10T15:30:00Z",
+          "enabled": true,
+          "pause_state": "paused"
+        },
+        "factor-execution": {
+          "agent_id": "factor-execution",
+          "project_id": "factor-library",
+          "role": "execution",
+          "platform": "codex",
+          "conversation_id": "01a24a2e-675c-7be2-a107-73d4cc81c77c",
+          "conversation_url": "codex://threads/01a24a2e-675c-7be2-a107-73d4cc81c77c",
+          "codex_thread_id": "01a24a2e-675c-7be2-a107-73d4cc81c77c",
+          "workspace": "H:/Quant",
+          "transport_id": "codex-app-tools",
+          "repository": "chengquansen-comments/Quant",
+          "branch": "research/quant-research-hub-v1",
+          "capability_profile": "factor-readonly",
+          "authorization_scope": ["diagnostics"],
+          "last_verified_at": "2026-12-10T15:30:00Z",
+          "enabled": true,
+          "pause_state": "paused"
+        }
+      }
+    },
+    "crypto-cycle-surface": {
+      "agents": {
+        "chatgpt-planning": {
+          "agent_id": "chatgpt-planning",
+          "project_id": "crypto-cycle-surface",
+          "role": "planning",
+          "platform": "chatgpt",
+          "conversation_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+          "conversation_url": "https://chatgpt.com/c/6b1a924b-f140-83e8-a510-c2ab829428cb",
+          "codex_thread_id": null,
+          "workspace": null,
+          "transport_id": "codex-app-tools",
+          "repository": "chengquansen-comments/Quant",
+          "branch": "research/quant-research-hub-v1",
+          "capability_profile": "planning",
+          "authorization_scope": [
+            "diagnostics",
+            "review-recovery",
+            "research-handoff"
+          ],
+          "last_verified_at": "2026-12-10T15:20:20Z",
+          "enabled": true,
+          "pause_state": "active"
+        },
+        "codex-execution": {
+          "agent_id": "codex-execution",
+          "project_id": "crypto-cycle-surface",
+          "role": "execution",
+          "platform": "codex",
+          "conversation_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+          "conversation_url": "codex://threads/01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+          "codex_thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+          "workspace": "H:/Quant-research-hub-v1",
+          "transport_id": "codex-app-tools",
+          "repository": "chengquansen-comments/Quant",
+          "branch": "research/quant-research-hub-v1",
+          "capability_profile": "execution",
+          "authorization_scope": [
+            "diagnostics",
+            "research-handoff"
+          ],
+          "last_verified_at": "2026-12-10T15:20:47Z",
+          "enabled": true,
+          "pause_state": "active"
+        },
+        "quant-communication": {
+          "agent_id": "quant-communication",
+          "project_id": "crypto-cycle-surface",
+          "role": "orchestration",
+          "platform": "codex",
+          "conversation_id": "01a26087-8a73-74f2-8cf0-a649fcd2c42b",
+          "conversation_url": "codex://threads/01a26087-8a73-74f2-8cf0-a649fcd2c42b",
+          "codex_thread_id": "01a26087-8a73-74f2-8cf0-a649fcd2c42b",
+          "workspace": "H:/Quant-communication-layer",
+          "transport_id": "codex-app-tools",
+          "repository": "chengquansen-comments/Quant",
+          "branch": "research/quant-research-hub-v1",
+          "capability_profile": "orchestration",
+          "authorization_scope": [
+            "diagnostics"
+          ],
+          "last_verified_at": "2026-12-10T15:20:47Z",
+          "enabled": true,
+          "pause_state": "active"
+        }
+      }
+    }
+  }
+}

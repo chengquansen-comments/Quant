@@ -1,0 +1,47 @@
+{
+  "request_id": "m2b-r3-review-20261210-v1",
+  "conversation_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "platform": "chatgpt",
+  "evidence_commit_sha": "3f1629f2e1d26e029f8fdae9a8304fbc6219c605",
+  "reservation_commit": "21227b86e369ecf9b39131e572016cbe1186cfaf",
+  "transport": {
+    "accepted_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+    "native_tool_receipt": "exec-ec618d2c-d4f5-43da-9ccb-37a9086e7019",
+    "delivered_turn_id": "4473d6bb-3550-4f48-982e-920d03720145",
+    "started_at": "2026-12-10T15:24:57.172Z"
+  },
+  "agent": {
+    "reply_id": "0646e16c-a96c-4b1d-9ff5-590c37d03755",
+    "first_readback_at": "2026-12-10T15:26:44.838Z",
+    "acknowledged_request_id": "m2b-r3-review-20261210-v1"
+  },
+  "artifact": {
+    "commit": "f07320eb63a82b58801ead403ca13411ee0e2157",
+    "blob_sha": "af5e65e8cd9603259588fc02e8e4e493bd040e1f",
+    "path": "research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "reviewer": "chatgpt-planning",
+    "verified": true
+  },
+  "consumption": {
+    "thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "native_tool_receipt": "exec-495f2097-248b-42c0-bb9c-251d03cb90c8",
+    "turn_id": "01a26091-6c19-7f10-860a-b2f3d9ae5941",
+    "reply_id": "msg_02b1f0864f54f094016b1ac536b20087d08b155d5a31631681",
+    "commit": "3f40d2b19592203b862eef9fbe8115aa906c06a8",
+    "status": "ACCEPTED",
+    "next_task": null
+  },
+  "human_operations": {
+    "manual_prompt_copies": 0,
+    "manual_evidence_transfers": 0,
+    "manual_approvals": 0
+  },
+  "execution_route_probe": {
+    "request_id": "quant-communication-execution-ack-20261210-v1",
+    "thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "native_tool_receipt": "exec-4ff4e2b9-4e0c-4997-8608-67723254dbba",
+    "turn_id": "01a2608a-d41c-7501-ae46-f8594afc483e",
+    "reply_id": "msg_02b1f0864f54f094016b1ac34f081487d08af61f6482d9a767",
+    "workspace_ack": "H:/Quant-research-hub-v1"
+  }
+}

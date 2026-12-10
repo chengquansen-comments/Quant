@@ -1,0 +1,26 @@
+{
+  "request_id": "m2b-r3-review-20261210-v1",
+  "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "turn_id": "9523661b-fdcb-4791-8759-8c5aa2706696",
+  "reply_id": "7f530416-3e28-4673-91fc-0462039952b5",
+  "probe_id": "m2b-github-read-native-01",
+  "evidence_commit_sha": "3f1629f2e1d26e029f8fdae9a8304fbc6219c605",
+  "blob_sha": "3a5f1311903826e5538d7d7db5d99349e04b89a8",
+  "required": [
+    "protocol_version",
+    "project_id",
+    "review_id",
+    "task_id",
+    "task_version",
+    "run_id",
+    "reviewer",
+    "evidence_refs",
+    "verdict",
+    "findings",
+    "blockers",
+    "next_task"
+  ],
+  "tool_reported": "mcp__GitHub__fetch_file",
+  "target_status": "idle",
+  "observed_at": "2026-12-10T15:20:20Z"
+}
