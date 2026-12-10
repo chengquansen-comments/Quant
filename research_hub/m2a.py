@@ -175,7 +175,8 @@ def maturity(btc, settings, candidate_days):
         dense = 0 if not len(theoretical) else 1 + int(theoretical[-1] - theoretical[0]) // (h + 1)
         folds_out, scored, calendar_fold_origins = [], [], []
         for start, end in zip(folds, [*folds[1:], str(stop)], strict=True):
-            left, right = int(days.searchsorted(start)), min(latest, int(days.searchsorted(end)))
+            left, end_index = (int(days.searchsorted(np.datetime64(value))) for value in (start, end))
+            right = min(latest, end_index)
             train = np.flatnonzero(mask[:max(0, left - 2*h - 1)] & mature[:max(0, left - 2*h - 1)])
             indices = np.arange(left, max(left, right - h - 1))
             window_indices = np.intersect1d(indices, theoretical)
@@ -186,7 +187,7 @@ def maturity(btc, settings, candidate_days):
                 scored.extend(test.tolist())
             count = spans(test, h) if qualified_training else 0
             folds_out.append({"start": start, "last": str(days[right-1]) if right > left else None,
-                              "complete": start in completed and right == int(days.searchsorted(end)),
+                              "complete": start in completed and right == end_index,
                               "train_mature": len(train), "test_mature": len(test), "scorable": len(test) if qualified_training else 0,
                               "separated": count, "qualifies": count >= 2})
         results[scope] = {
