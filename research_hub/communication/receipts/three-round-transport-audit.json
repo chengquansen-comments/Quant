@@ -1,0 +1,220 @@
+{
+  "audited_branch": "research/quant-research-hub-v1",
+  "audited_head": "ec607e6a9d14756d44bb86bc4d367f166f5ddd60",
+  "timezone_for_report": "Asia/Shanghai",
+  "log_timestamps": "UTC",
+  "provider": {
+    "server": "codex_app",
+    "plugin": "codex-app-tools",
+    "mcp_server_version": "0.1.0",
+    "send": "send_message_to_thread",
+    "read": "read_thread",
+    "planning_thread": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+    "execution_thread": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "execution_host": "local"
+  },
+  "round_1": {
+    "source": "rollout-2026-12-10T21-34-57-01a2602a-0b3d-74d3-8832-9cb1c1ceae3d.jsonl",
+    "task": {
+      "native_send_line": 146,
+      "native_send_call": "exec-9b406064-4709-498e-bd47-35f84cd44bf1",
+      "native_turn_id": "9e2c14d1-9f16-4968-b62e-7e797c06c6ea",
+      "native_reply_observed": false,
+      "publishing_turn_id": "accc5e52-4164-4a90-a4bf-a8377421f944",
+      "publishing_reply_id": "2b7115b2-1a66-469e-b0ab-3f3f803e7906",
+      "publishing_turn_initiator": "unverified",
+      "readback_line": 258,
+      "local_submit_line": 286
+    },
+    "review": {
+      "native_send_line": 365,
+      "native_send_call": "exec-65908a84-1cc3-4967-b90e-fe949c894f9e",
+      "native_turn_id": "7b51da44-590e-4083-a4e5-1fc8adf31d69",
+      "no_agent_reply_at_lines": [
+        398,
+        530
+      ],
+      "ui_tool": "unified-computer-use",
+      "ui_enter_line": 463,
+      "ui_enter_call": "call_5d5a044fdf304da8ad89c26d566e793e",
+      "ui_generating_line": 467,
+      "ui_turn_id": "f1b250c0-8bd2-4e4f-823b-5da71d40789a",
+      "ui_turn_readback_line": 510,
+      "github_readback_line": 511,
+      "local_consume_line": 528
+    }
+  },
+  "round_2": {
+    "source": "rollout-2026-12-10T21-34-57-01a2602a-0b3d-74d3-8832-9cb1c1ceae3d.jsonl",
+    "task": {
+      "native_send_line": 605,
+      "readback_line": 1053,
+      "ui_enter_line": 642,
+      "task_commit_before_ui_enter": true
+    },
+    "review": {
+      "native_send_line": 798,
+      "native_turn_readback_line": 937,
+      "ui_enter_line": 829,
+      "ui_generating_line": 833,
+      "local_consume_line": 858
+    }
+  },
+  "round_3": {
+    "source": "rollout-2026-12-10T21-34-57-01a2602a-0b3d-74d3-8832-9cb1c1ceae3d.jsonl",
+    "task": {
+      "native_send_line": 875,
+      "native_turn_readback_line": 937,
+      "local_consume_line": 951
+    },
+    "review": {
+      "earlier_native_send_lines": [
+        999,
+        1091
+      ],
+      "earlier_readback_line": 1122,
+      "recovery_source": "rollout-2026-12-10T23-17-10-01a26087-8a73-74f2-8cf0-a649fcd2c42b.jsonl",
+      "recovery_send_line": 201,
+      "previous_missing_review_line": 212,
+      "artifact_readback_line": 231,
+      "reverse_send_line": 256,
+      "reverse_send_call": "exec-495f2097-248b-42c0-bb9c-251d03cb90c8"
+    }
+  },
+  "reverse_delivery": {
+    "receiver_log": "rollout-2026-12-10T21-34-57-01a2602a-0b3d-74d3-8832-9cb1c1ceae3d.jsonl",
+    "receiver_turn_started_line": 1188,
+    "receiver_delegation_line": 1190,
+    "receiver_turn_complete_line": 1231,
+    "read_only_replay": {
+      "target": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+      "turn": "01a26091-6c19-7f10-860a-b2f3d9ae5941",
+      "delegate_output_id": "fco_01a26091-6c19-7f10-860a-b3026dd71a09",
+      "shape": [
+        [
+          "output.text",
+          "<codex_delegation>\n  <source_thread_",
+          647
+        ]
+      ],
+      "matches": [
+        {
+          "key": "output.text",
+          "source": "01a26087-8a73-74f2-8cf0-a649fcd2c42b",
+          "promptExact": true
+        }
+      ],
+      "ack_id": "msg_02b1f0864f54f094016b1ac536b20087d08b155d5a31631681"
+    },
+    "existing_matcher": "UNCONFIRMED",
+    "read_thread_with_includeOutputs": true,
+    "proof": "provider tool output metadata and full exact original prompt",
+    "direct_planning_probe": "receipts/planning-direct-execution-probe.json"
+  },
+  "github_actions": [
+    {
+      "artifact": "r1-task",
+      "commit_sha": "847c79193db90b03b0975bb2a95f770d1cb7ffeb",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r1-review",
+      "commit_sha": "26f86aec94b7a9989067486fd760b0889d817ba1",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r2-task",
+      "commit_sha": "8c7f3d578c7e9f39fcedaa9ed07cce4ddbf4ed1a",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r2-review",
+      "commit_sha": "7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r3-task",
+      "commit_sha": "6b0c1302b544650fd2ec17a31093f1f5d768255b",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r3-review",
+      "commit_sha": "f07320eb63a82b58801ead403ca13411ee0e2157",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r1-evidence",
+      "commit_sha": "4e11c567e7df77c2fb27bdceb7a542142d2c30af",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r2-evidence",
+      "commit_sha": "78ce5b4bbe17d8386f95902d9daed802d08c8f4b",
+      "event": "push",
+      "runs": 0
+    },
+    {
+      "artifact": "r3-evidence",
+      "commit_sha": "3f1629f2e1d26e029f8fdae9a8304fbc6219c605",
+      "event": "push",
+      "runs": 0
+    }
+  ],
+  "read_only_replay": [
+    {
+      "consumption_commit": "a554532ab70993fc19c00705dd4a8f4f1f592945",
+      "consumption_receipt": "CONSUMED",
+      "inbox_detection": [
+        "research_hub/inbox/crypto-v3-evidence-audit.v1.json"
+      ],
+      "review_commit": "26f86aec94b7a9989067486fd760b0889d817ba1",
+      "review_receipt": "SCHEMA_VALIDATED",
+      "task_commit": "847c79193db90b03b0975bb2a95f770d1cb7ffeb",
+      "task_id": "v3-evidence-audit",
+      "task_receipt": "SCHEMA_VALIDATED"
+    },
+    {
+      "consumption_commit": "77d096e98e05d9e13eaca4e015a1ee63ed8b4674",
+      "consumption_receipt": "CONSUMED",
+      "inbox_detection": [
+        "research_hub/inbox/crypto-v3-m2a-preregistration.v1.json"
+      ],
+      "review_commit": "7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc",
+      "review_receipt": "SCHEMA_VALIDATED",
+      "task_commit": "8c7f3d578c7e9f39fcedaa9ed07cce4ddbf4ed1a",
+      "task_id": "v3-m2a-preregistration",
+      "task_receipt": "SCHEMA_VALIDATED"
+    },
+    {
+      "consumption_commit": "3f40d2b19592203b862eef9fbe8115aa906c06a8",
+      "consumption_receipt": "CONSUMED",
+      "inbox_detection": [
+        "research_hub/inbox/crypto-v3-m2b-preregistration.v1.json"
+      ],
+      "review_commit": "f07320eb63a82b58801ead403ca13411ee0e2157",
+      "review_receipt": "SCHEMA_VALIDATED",
+      "task_commit": "6b0c1302b544650fd2ec17a31093f1f5d768255b",
+      "task_id": "v3-m2b-preregistration",
+      "task_receipt": "SCHEMA_VALIDATED"
+    },
+    {
+      "action": "RECONCILE_EXISTING_REQUEST",
+      "head": "99ad0908d464dabc9781c9b1fcf44937658710a9"
+    },
+    {
+      "action": "REVIEW_PUBLISHED",
+      "head": "f07320eb63a82b58801ead403ca13411ee0e2157"
+    },
+    {
+      "action": "CLOSED",
+      "head": "3f40d2b19592203b862eef9fbe8115aa906c06a8"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ M2b 原请求已从同一个 Planning 会话恢复，Review 通过独立校验�
 - [M2b 四层回执](receipts/m2b-recovery.json) · [只读能力探测](probes/m2b-github-read-native-01.json)
 - [Planning 直发原 Codex 的能力探测](receipts/planning-direct-execution-probe.json)
 - [M0 审计与实际时序](communication_audit.md) · [四条请求的日志摘录](existing_message_trace.json)
+- [三轮触发链路和反向复用审计](three_round_transport_audit.md) · [逐轮日志、Actions 核查及只读复演](receipts/three-round-transport-audit.json)
 - [传输清单](transport_inventory.json) · [能力矩阵](capability_matrix.json) · [Agent 能力](capability_registry.json)
 - [会话路由](agent_registry.json) · [传输实现](native_transport.mjs) · [消息 Schema](communication_protocol.schema.json)
 - [运行方法与边界](communication_architecture.md) · [通信策略](communication_policy.json) · [故障登记](communication_failure_registry.md)
