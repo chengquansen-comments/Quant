@@ -135,6 +135,7 @@ def move(store, args, payload=None, attachments=None, source=None):
         if state["attempt"] >= task["max_attempts"]:
             raise Conflict("attempt budget exhausted; record expiry")
         _dependencies(store, task, require_ready=True)
+        state.pop("reason", None)
         state.update(status="CLAIMED", owner=args.actor, lease=uuid4().hex,
                      lease_until=min(now + task["lease_seconds"], epoch(task["expires_at"])),
                      attempt=state["attempt"] + 1)
@@ -204,12 +205,13 @@ def validate_review(store, task, state, actor, review):
     if review["run_id"] != state["run_id"]:
         raise ValueError("review refers to another run")
     suffix = f"/{task_path(task['project_id'], task['task_id'])}/runs/{state['run_id']}/results.json"
-    refs = [ref for ref in review["evidence_refs"] if ref.endswith(suffix)]
+    repo = r"https://github\.com/chengquansen-comments/Quant/blob/([a-f0-9]{40})"
+    refs = [match[1] for ref in review["evidence_refs"]
+            if (match := re.fullmatch(repo + re.escape(suffix), ref, re.IGNORECASE))]
     current = read_run(store, task, state["run_id"])
     if not refs:
         raise ValueError("review evidence_refs must pin the run's results.json")
-    for ref in refs:
-        revision = ref.split("/blob/", 1)[1].split("/", 1)[0]
+    for revision in refs:
         store.fetch(revision)
         if read_run(store, task, state["run_id"], revision) != current:
             raise ValueError("reviewed package differs from the published run")

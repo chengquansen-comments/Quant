@@ -42,7 +42,7 @@ class Snapshot:
         try:
             git("cat-file", "-e", f"{commit}^{{commit}}")
         except ValueError:
-            git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "--no-tags",
+            git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "--no-tags", "--no-write-fetch-head",
                 self.remote, commit)
 
     def list_paths(self, commit):
@@ -69,7 +69,7 @@ class Snapshot:
             commit = git("commit-tree", tree, "-p", self.head, "-m", message, env=env).decode().strip()
         try:
             git("push", "--porcelain", self.remote, f"{commit}:{self.ref}")
-        except (ValueError, subprocess.TimeoutExpired) as error:
+        except (ValueError, subprocess.TimeoutExpired):
             try:
                 current = self.remote_head()
                 self.fetch(current)

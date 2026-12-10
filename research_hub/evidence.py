@@ -4,7 +4,7 @@ import hashlib
 import io
 import re
 
-from .contracts import FILES, SCHEMAS, decode, document, validate
+from .contracts import FILES, decode, document, validate
 
 LIMIT = 256 * 1024
 SECRET = re.compile(
@@ -50,20 +50,15 @@ def bundle(task, files, seal=False):
     if any(cell.lstrip().startswith(("=", "+", "@")) or re.match(r"^\s*-[^0-9.]", cell)
            for row in rows for cell in row):
         raise ValueError("evidence.csv contains a spreadsheet formula")
+    input_hash = digest({key: files[key] for key in ("protocol.json", "data_manifest.json")})
     result_body = {key: value for key, value in result.items() if key != "output_hash"}
-    hashes = {
-        "input_hash": digest({key: files[key] for key in ("protocol.json", "data_manifest.json")}),
-        "output_hash": digest({**{key: val for key, val in files.items() if key != "results.json"},
-                               "results.json": document(result_body if not seal else {
-                                   **result_body,
-                                   "input_hash": digest({key: files[key] for key in ("protocol.json", "data_manifest.json")}),
-                               })}),
-    }
+    output_hash = digest({**files, "results.json": document({**result_body, "input_hash": input_hash})})
+    hashes = {"input_hash": input_hash, "output_hash": output_hash}
+    if any(result.get(key, val if seal else None) != val for key, val in hashes.items()):
+        raise ValueError("evidence package hash mismatch")
     if seal:
         result.update(hashes)
         files["results.json"] = document(result)
-    elif any(result.get(key) != val for key, val in hashes.items()):
-        raise ValueError("evidence package hash mismatch")
     validate("result", result)
     if any(result[key] != task[key] for key in ("project_id", "task_id", "task_version")):
         raise ValueError("result identity differs from frozen task")

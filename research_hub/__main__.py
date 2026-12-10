@@ -51,9 +51,13 @@ def observer(store, since, keyword=None):
             continue
         if path.endswith("/state.json"):
             root = path.removesuffix("/state.json")
-            if changed is not None and not any(name.startswith(root + "/") for name in changed):
-                continue
             task, state = store.read(f"{root}/task.json"), store.read(path)
+            dependency_states = {f"{task_path(item['project_id'], item['task_id'])}/state.json"
+                                 for item in task["dependency"]}
+            if changed is not None and not changed.intersection(dependency_states) and not any(
+                name.startswith(root + "/") for name in changed
+            ):
+                continue
             dependencies = [
                 {**item, "status": store.read(f"{task_path(item['project_id'], item['task_id'])}/state.json")["status"]}
                 for item in task["dependency"]
@@ -151,7 +155,10 @@ def execute(args):
             raise ValueError("task is not registered")
         return {"head": store.head, "task": store.read(f"{root}/task.json"), "state": state}
     if action == "verify":
-        return read_run(store, store.read(f"{root}/task.json"), args.input)
+        task = store.read(f"{root}/task.json")
+        if task is None:
+            raise ValueError("task is not registered")
+        return read_run(store, task, args.input)
     if action == "review":
         payload, source = input_doc(store, args.input)
         return move(store, args, payload, source=source)
