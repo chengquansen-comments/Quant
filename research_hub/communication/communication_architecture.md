@@ -41,3 +41,5 @@ python -B -m research_hub.communication --ledger-dir H:/Quant/data/local/quant-r
 `export-evidence <原请求号> <新文件.zip>` 从 Git 固定提交逐字节导出八文件，保留原路径，生成逐文件 SHA-256、源提交与输入输出哈希。原有目标路径不会被覆盖。审阅仍由 Planning 自己完成。
 
 当前原生适配器运行在具有桌面工具的 Codex 上下文。独立 Shell 可检验、记录和扫描。原生工具列表没有向独立 Shell 提供 ChatGPT 唤醒接口。未启动持续进程或定时任务。自动轮次为零，研究预算登记为待授权。因子库沿用现有工作区队列，新增通信路由只做回读验证，保持项目通信暂停。
+
+用户选择让 Planning 主动发起对原 Codex 的直接通知。原 Planning 会话在一次无副作用探测中报告 `read_thread` 与 `send_message_to_thread` 的搜索结果为空。原 Execution 会话未发现测试请求或 ACK。插件目录检索未找到暴露这两个工具的可安装项。该回合的直发能力标为 `BLOCKED`，待既有 Planning 会话有可用的受支持发送工具时复测同一条仅 ACK 的路由。正式交接仍使用固定 GitHub 提交。 [探测回执](receipts/planning-direct-execution-probe.json)

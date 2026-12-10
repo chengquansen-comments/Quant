@@ -7,6 +7,7 @@ M2b 原请求已从同一个 Planning 会话恢复，Review 通过独立校验�
 - [Planning 原始 Review](https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json)
 - [Execution 入账状态](https://github.com/chengquansen-comments/Quant/blob/3f40d2b19592203b862eef9fbe8115aa906c06a8/research_hub/projects/crypto-cycle-surface/tasks/v3-m2b-preregistration/state.json)
 - [M2b 四层回执](receipts/m2b-recovery.json) · [只读能力探测](probes/m2b-github-read-native-01.json)
+- [Planning 直发原 Codex 的能力探测](receipts/planning-direct-execution-probe.json)
 - [M0 审计与实际时序](communication_audit.md) · [四条请求的日志摘录](existing_message_trace.json)
 - [传输清单](transport_inventory.json) · [能力矩阵](capability_matrix.json) · [Agent 能力](capability_registry.json)
 - [会话路由](agent_registry.json) · [传输实现](native_transport.mjs) · [消息 Schema](communication_protocol.schema.json)

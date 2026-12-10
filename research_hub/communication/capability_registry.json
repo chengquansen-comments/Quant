@@ -9,6 +9,8 @@
     "research_result_publish": "UNAVAILABLE",
     "research_review_publish": "VERIFIED",
     "conversation_send": "UNVERIFIED",
+    "codex_direct_send": "BLOCKED",
+    "codex_direct_send_probe": "receipts/planning-direct-execution-probe.json",
     "conversation_read": "UNVERIFIED",
     "probe": "probes/m2b-github-read-native-01.json",
     "review_receipt": "receipts/m2b-recovery.json"

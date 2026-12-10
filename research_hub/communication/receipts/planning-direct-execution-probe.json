@@ -1,0 +1,55 @@
+{
+  "request_id": "quant-planning-direct-execution-ack-20261210-v1",
+  "purpose": "Verify original ChatGPT Planning can directly wake original Codex Execution",
+  "planning": {
+    "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+    "probe_turn_id": "1c21d45b-68b1-424c-a1a0-bc424c06fa4c",
+    "reply_id": "5bf674d3-5ac4-41b3-915e-b074205765bd",
+    "probe_started_at": "2026-12-10T15:45:42.435Z",
+    "probe_completed_at": "2026-12-10T15:45:50.371Z",
+    "reported_result": {
+      "request_id": "quant-planning-direct-execution-ack-20261210-v1",
+      "status": "BLOCKED",
+      "stage": "TOOL_DISCOVERY",
+      "tool_discovery": {
+        "method": "functions.exec / ALL_TOOLS",
+        "searched_tools": [
+          "read_thread",
+          "send_message_to_thread"
+        ],
+        "actual_result": [],
+        "read_thread_available": false,
+        "send_message_to_thread_available": false
+      },
+      "source_threadId": "01a26087-8a73-74f2-8cf0-a649fcd2c42b",
+      "target_threadId": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+      "hostId": "local",
+      "authorization_verified": false,
+      "target_route_verified": false,
+      "target_idle_verified": false,
+      "send_attempts": 0,
+      "message_sent": false,
+      "ack_received": false,
+      "error_type": "TOOL_NOT_EXPOSED",
+      "fallback_used": false,
+      "github_write_performed": false,
+      "research_operation_performed": false
+    },
+    "tool_transcript_exposed_in_readback": false
+  },
+  "execution": {
+    "thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "status_at_check": "idle",
+    "latest_turn_id": "01a26098-71a6-7ed0-a545-167a3ac03547",
+    "probe_message_observed": false,
+    "probe_ack_observed": false
+  },
+  "plugin_checks": {
+    "app": "ChatGPT App Tools",
+    "app_permission_lookup": "not_installed",
+    "catalog_search_exposed_required_tools": false,
+    "local_codex_bundle_present": true
+  },
+  "conclusion": "DIRECT_ROUTE_BLOCKED_IN_TESTED_PLANNING_TURN",
+  "fallback_used": false
+}
