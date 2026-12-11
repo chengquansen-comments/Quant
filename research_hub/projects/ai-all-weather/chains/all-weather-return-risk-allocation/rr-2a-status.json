@@ -1,5 +1,7 @@
 {
   "baseline": "ERC100-M4375@1.2.0",
+  "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/evidence_index.md",
+  "evidence_sha": "7f9a47aaeff63dab9cd4a277afce4e7585884bd8",
   "formal_review": null,
   "next_task": null,
   "parent_Evidence": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
@@ -8,6 +10,8 @@
   "registered_protocol": "https://github.com/chengquansen-comments/Quant/blob/6fa5da1177184035cf98099311863a74129f1f42/reports/research/all-weather-return-risk-allocation/rr-2a/protocol.json",
   "research_chain": "all-weather-return-risk-allocation",
   "research_version": "AW-RR@1.2.0",
-  "status": "RUNNING",
+  "result_ready_sha": "256a95d12784ea47ddf1dfad0878f5aead0be5c4",
+  "run_id": "awrr12-rr2a-covariance-only-v1",
+  "status": "RESULT_READY",
   "task_id": "rr-2a-risk-estimation"
 }
