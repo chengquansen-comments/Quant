@@ -1,0 +1,25 @@
+{
+  "abstract": "现货与资金费载荷逐行匹配；30日档案共同76个分离标签，严格共同原点0，正式效果未启动。",
+  "native_message_attempted": false,
+  "policy_path": "research_hub/dispatch-policy.json",
+  "reason": "4 of 4 project request reservations already used; existing policy was preserved.",
+  "request": {
+    "branch": "research/quant-research-hub-v1",
+    "evidence_commit_sha": "930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4",
+    "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/README.md",
+    "expected_review_path": "research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+    "message_type": "REVIEW_REQUEST",
+    "objective_version": "v4.0",
+    "project_id": "crypto-cycle-surface",
+    "repository": "chengquansen-comments/Quant",
+    "request_id": "crypto-v4-m3-review-20261211-v1",
+    "requested_action": "独立审阅 M3。裁决允许且前置满足时，立即发布尚未发布的下一阶段正式 Task，反馈提交 SHA。",
+    "review_schema": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/schemas/review.schema.json",
+    "run_id": "multiscale-v4-m3-01",
+    "task_id": "v4-m3-recovery-clock-preregistration",
+    "task_version": "v1"
+  },
+  "state_commit": "8e63e98095e4ad8330c3a4b7d589ecd5b80458b4",
+  "status": "BLOCKED_BUDGET",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+}

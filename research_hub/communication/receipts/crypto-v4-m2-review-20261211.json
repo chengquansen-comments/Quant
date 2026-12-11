@@ -1,0 +1,19 @@
+{
+  "consumption_commit": "1aa8a53798cbafc3f5f5dc74b7a612b67486d2f9",
+  "evidence_commit": "2b4e690089d9778fd320036da1a250ce7438155b",
+  "native_send_receipt": {
+    "threadId": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+  },
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m3-recovery-clock-preregistration",
+    "task_version": "v1"
+  },
+  "publish_conflict": "First consumption raced an independent M3 state write; fresh snapshot reconciled and original review applied once.",
+  "request_id": "crypto-v4-m2-review-20261211-v1",
+  "review_commit": "ce4f737f3f8fee91cc50f6cefc43271c09029254",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "target_turn_at": "2026-12-11T02:02:48.732Z",
+  "target_turn_id": "a9611acc-3897-4ad4-8b31-940bcc851b65",
+  "verdict": "ACCEPTED"
+}
