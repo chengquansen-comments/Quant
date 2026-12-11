@@ -1,0 +1,16 @@
+{
+  "action": "start",
+  "actor": "codex-execution",
+  "at": 1796952441,
+  "request_hash": "daeef484b3307d0aaa4f8fcba00af42e3c800325de5cce78931d954d3ed37ecf",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "ac7d67f361ff467bb051cc1f73ea5947",
+    "lease_until": 1796957835,
+    "owner": "codex-execution",
+    "revision": 2,
+    "status": "RUNNING"
+  }
+}
