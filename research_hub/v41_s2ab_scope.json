@@ -1,0 +1,38 @@
+{
+  "version": "btc-v41-s2-ab@1.0.0",
+  "task_commit": "22eaa5c299fa4c11ca8cdbad39e8922453f1f02f",
+  "task_path": "research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.v1.json",
+  "run_id": "cycle-scenarios-v4-1-s2-ab-01",
+  "cutoff_utc": "2026-12-11T00:15:00Z",
+  "data_generation": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+  "manifest_sha256": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af",
+  "frozen_receipt_registry_sha256": "fc50a764dc738ff408d1e4a8720f3944312b90ce6a9f6c776b1b876e10113303",
+  "nearby_spot_dates": [
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21"
+  ],
+  "chain_archive": {
+    "commit": "2a195c634d5675f2c3118ef23464d6354fe0f03c",
+    "path": "data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+    "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+    "window_selection": "Two contiguous calendar strata covering the whole frozen archive, split at the UTC start of 2018 to give comparably long eras. Boundary selected before analysis from calendar dates, without using levels, returns or visibility outcomes.",
+    "windows": [
+      [
+        "2010-07-18",
+        "2017-12-31"
+      ],
+      [
+        "2018-01-01",
+        "2026-05-23"
+      ]
+    ],
+    "candidate_budget": 1
+  },
+  "support_scope_commit": "930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4",
+  "reference_only_commit": "aef672b602cc3787eba61cdb295865670e6a4f9e",
+  "external_procurement_budget": 0
+}
