@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": "6fec3941761ca114c2910734a4ea41b184099baba0311a8bb57d7742da8e837b",
-  "lease": "886387223c6643a198b450e934f6bade",
-  "lease_until": 1796972562,
-  "owner": "codex-execution",
-  "revision": 3,
-  "status": "RUNNING"
+  "executor": "codex-execution",
+  "revision": 4,
+  "run_id": "crypto-v4-2-m2-h3-definition-gate-01",
+  "status": "RESULT_READY"
 }
