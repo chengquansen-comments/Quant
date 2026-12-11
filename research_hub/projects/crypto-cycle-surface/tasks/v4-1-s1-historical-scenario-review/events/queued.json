@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796956384,
+  "source": {
+    "commit": "e9c54126990f21ec533e2651fd1adc4c0ad28361",
+    "path": "research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "5cfea688af5a7ea1375ea3c1c3a79d821a68f77fc6ce1ab3f9661c210c7545d0"
+}
