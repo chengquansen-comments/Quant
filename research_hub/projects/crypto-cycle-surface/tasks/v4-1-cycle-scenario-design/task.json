@@ -1,0 +1,76 @@
+{
+  "acceptance_criteria": [
+    "三个完整BTC区间及截断区间均登记，既有回撤事件全集可追溯；逐事件区分当时可知/事后/未知，去重并保留反例。",
+    "八个情景全部登记，空格不填造，出清与修复分离；压力测试仅设计，不推断概率、收益或仓位。",
+    "M1/M2/M3候选缺口及补齐路径逐项列明，公开与严格时钟分开，明确无法通过补采解决的独立周期约束。",
+    "八文件证据包、固定代码/证据SHA、输入哈希与复算；更新UNDER_REVIEW并通过已有Codex→原Planning通路自动发送唯一REVIEW_REQUEST，保存实际送达回执，等待裁决。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "固定四年减半先验、固定96月安慰剂、纯回撤/水下/SMA365、三波动率基线；仅作为机制和未来协议对照，不运行新效果。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m1-macro-clock-and-mechanism",
+      "task_version": "v1"
+    },
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m2-btc-reset-description",
+      "task_version": "v1"
+    },
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m3-recovery-clock-preregistration",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "event-matrix",
+      "method": "只读冻结档案。覆盖三个完整BTC减半区间及两端截断区间；以既有20/40/60回撤事件全集、NBER事后峰谷及可核政策/金融条件事件为索引，预先固定事件定义、去重和观察窗，逐事件记录当时可知与事后事实、宏观方向、BTC状态、出清/修复证据、反例和未知。不得挑选成功案例；同市场/嵌套事件不算独立。区分经济活动、政策、金融条件，不用NBER回填。"
+    },
+    {
+      "experiment_id": "scenario-design",
+      "method": "冻结2×2×2情景：宏观金融条件改善/恶化、BTC风险高/低、修复有/无；未知单列，出清独立标注。每格列经济机制、可观察条件、反证、历史覆盖与空格；设计但不运行反事实压力测试（延迟修复、假底、宏观错位、持续紧缩、流动性突变），不赋概率、不拟合仓位、不生成交易建议。"
+    },
+    {
+      "experiment_id": "evidence-rebuild",
+      "method": "对M1/M2/M3原候选逐项登记缺口、现有可复用数据、所需首版/发布/接收/提交证据、可行来源及成本待核、最早成熟条件和独立周期限制。分别列公开重构与严格实际接收，不把回填冒充前瞻。只设计隔离采集方案，不执行网络补采或生产修改。"
+    },
+    {
+      "experiment_id": "next-gates",
+      "method": "提出有限S1描述性复核协议、反证与停止标准，区分机制可信度与正式效果门槛。保留原365日结案、M1完整周期≥2、M3 32标签/2完整折/5%及统计稳健性要求，前瞻0。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "BTC约四年风险重置与变长宏观周期可能错位；8年仅假设。；出清、修复及宏观改善可分别发生，需保留反例。；情景压力测试可揭示配置机制脆弱性但不能证明预测增量。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.1",
+  "primary_metric": "事件全集覆盖、证据时钟分级、情景覆盖与反证、缺口及后续可识别性可复核。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json"
+  ],
+  "stop_condition": "仅只读既有冻结档案；无新效果、拟合、策略回测、补采、前瞻、生产、交易；不得放宽旧门槛或复开365日。Z2/JM8/V7及停采不变。S0后等待独立Review。",
+  "task_id": "v4-1-cycle-scenario-design",
+  "task_version": "v1"
+}

@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796955608,
+  "source": {
+    "commit": "6fe15947f3d968ab1cc1ca92c9813c51b7b77603",
+    "path": "research_hub/inbox/crypto-v4-1-cycle-scenario-design.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "f845dd5a093d5883235a39018213beb625493e766548fbd2cca703c8de213f21"
+}
