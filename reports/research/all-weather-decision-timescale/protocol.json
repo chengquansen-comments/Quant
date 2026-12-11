@@ -1,0 +1,71 @@
+{
+  "version": "AW-NG-TIME@1.0.0",
+  "stage": "TIME-0",
+  "research_chain": "all-weather-decision-timescale",
+  "baseline": "ERC100-M4375@1.2.0",
+  "baseline_evidence": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "base0_evidence": "74c87553eb82c3f0ee76da07819216d2618554c5",
+  "roll0_archival_state": "888e83cae897e2bb8efe148959afad45898294e7",
+  "history": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "historical_class": "already seen",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "frozen_parameters": {
+    "covariance_days": 210,
+    "shrink": 0.25,
+    "momentum": 0.4375,
+    "gold_shift": 0.05,
+    "rv_budget": 0.1,
+    "dbc_cut": 0.5,
+    "dbc_ma": [
+      20,
+      120
+    ]
+  },
+  "risk_budget": {
+    "SPY": 0.25,
+    "TLT": 0.15,
+    "IEF": 0.1,
+    "GLD": 0.25,
+    "DBC": 0.25
+  },
+  "caps": {
+    "SPY": 0.5,
+    "Treasuries": 0.65,
+    "GLD": 0.3,
+    "DBC": 0.3
+  },
+  "baseline_reproduction": [
+    5,
+    10,
+    20
+  ],
+  "exchanges": "XNYS single calendar; final true week-end regular session as fixed weekly observation",
+  "availability": "frozen adjusted panel through each regular close; no future closes in observation; next open when official engine has a pending target",
+  "daily_scope": "point-in-time unchanged formulas, local target vectors only, no order, return or candidate NAV",
+  "states": "MOM sign; RV10 source eligibility and post-DBC-filter; DBC daily guard; ERC target is continuous and has no binary trade state",
+  "state_spells": "Each observed flip starts a new state spell. Compare future observed states at 1/5/10/21/63 sessions, record continuous duration and censoring. Spells can overlap across assets.",
+  "delay": "A pre-month-end state spell is missed if it ends on/before the month-end close. Reversion means state returns to pre-flip before or at that close. Group weeks/months as support, no iid inference.",
+  "calendar_band": 0.01,
+  "band_purpose": "One percentage point reporting band only, never used as a trading threshold.",
+  "counterfactual": "Compare latest full month-end target and its frozen pre-protection book with current DBC sizing only; independent and sequential input substitutions only. No portfolio path.",
+  "same_day_attribution_order": [
+    "ERC",
+    "MOM",
+    "RV10",
+    "DBC"
+  ],
+  "actual_turnover": "Frozen engine gross equity trades plus BIL funding turnover where charged, and dollar costs",
+  "no_new_candidate_backtests": true,
+  "no_new_data": true,
+  "production_unchanged": true
+}

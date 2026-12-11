@@ -1,0 +1,31 @@
+{
+  "rolling_origin_checks": [
+    {
+      "date": "2009-03-12",
+      "prefix_rows": 451,
+      "max_weight_error": 0.0,
+      "passed": true
+    },
+    {
+      "date": "2018-02-06",
+      "prefix_rows": 2693,
+      "max_weight_error": 0.0,
+      "passed": true
+    },
+    {
+      "date": "2022-06-14",
+      "prefix_rows": 3789,
+      "max_weight_error": 0.0,
+      "passed": true
+    },
+    {
+      "date": "2025-04-09",
+      "prefix_rows": 4496,
+      "max_weight_error": 0.0,
+      "passed": true
+    }
+  ],
+  "frozen_prefix_valid": true,
+  "latest_snapshot": "2026-11-30",
+  "last_complete_week_observation": "2026-11-27"
+}

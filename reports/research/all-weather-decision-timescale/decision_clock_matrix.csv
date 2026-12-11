@@ -1,0 +1,7 @@
+module,input_frequency,formula,calculation_frequency,state_frequency,target_frequency,execution_frequency,risk_check_frequency,source
+ERC,XNYS日总回报,210日协方差+25%对角收缩、正权重ERC与资本上限,月末重算,月末有效ERC资本权重保留,月末参与完整目标,收盘确认，下一 XNYS 常规开盘；一次合并目标,在公式阶段应用组上限，开盘成交受可用资金限制,tools/market/all_weather_p0_dynamic_tuning.py:58
+MOM,XNYS日总回报,日-210至日-21方向，乘1+0.4375*sign，再配平及上限,原系统仅月末算,月末方向冻结,月末进入净目标,收盘确认，下一 XNYS 常规开盘；一次合并目标,资本上限二次校验,tools/market/all_weather_p0_dynamic_tuning.py:72
+GOLD,前序资本权重,按限制从TLT向GLD转移最多5pp,固定规则在月末流水线中计算,不含方向状态,月末，实转受上限与现有TLT权重约束,收盘确认，下一 XNYS 常规开盘；一次合并目标,不足时裁到可用资金/容量,tools/market/all_weather_p0_dynamic_tuning.py:76
+RV10,XNYS日总回报及BIL,126日超BIL、63日实现波动，要求两类排名前二且超额为正,原系统只在月末计算排名,月末筛入，DBC当天保护会挡掉DBC资格,月末从非接收腿至接收腿最多10pp,收盘确认，下一 XNYS 常规开盘；一次合并目标,分配受资金及组上限约束,tools/market/all_weather_relative_strength.py:42
+DBC,XNYS日总回报,日观察SMA20/120，平手沿用上一实际状态,日且月末都观察,日均线翻转,月末以月末目标打折；月中只在状态翻转时按当时持仓和月末参考调整DBC,下一常规开盘。与月末重合按完整合并账本；月中不重新求解所有资产。,恢复受商品上限及当时可用现金约束,tools/market/all_weather_leg_protection.py:55
+BIL,XNYS日账本中BIL调整价,跨夜和日内分别计息，持仓交易按扣费后剩余规模,计息每日；没有预测信号,现金状态随资金和成交实时更新,月末变化及DBC调整的资金差；不设独立择时目标,开盘按股票等风险腿成交的净资金改变BIL；卖后买、资金不足缩放,每个开盘验目标、资金非负、每日账本守恒。BIL资金变动成本计入总交易额。,tools/market/all_weather_v21/engine.py:114
