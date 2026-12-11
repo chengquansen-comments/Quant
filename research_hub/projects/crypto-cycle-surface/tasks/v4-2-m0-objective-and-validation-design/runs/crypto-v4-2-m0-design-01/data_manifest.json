@@ -1,0 +1,74 @@
+{
+  "assets": [
+    "BTC and existing Z2 baseline context"
+  ],
+  "data_window": "M0设计引用固定评审和少量本地代码/规则元数据，没有读取新增行情。",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6aaf97f64942606ca8352107d656c37ca7f2247b/research_hub/inbox/crypto-v4-2-m0-objective-and-validation-design.v1.json",
+      "scope": "Planning 正式 M0 Task",
+      "sha256": "e230b4a58b60ad07539e469a51a0532c18a304e44ba0d9953a11f7a7a44e7bc4"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/fc70598d8d571b6e0059aa5aa3ec60382487c74d/research_hub/projects/crypto-cycle-surface/objectives/v4.2.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "be2cbb890277d2005a3c0b1133e0e5c44cdfe5c1e11e2edabda317aec225a248"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/3f6f49f58564f5589b2a2e6f10c76731a0e71434/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "a9e53c4f4c8069f2905fe3dd5f78e34b6ec8f4c19088ea306b5f7ae8fd5c22b1"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/7051ce569d8a1629cd7428c2a0da7bf300315880/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r1-local-input-feasibility/state.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "74ceab375e556c86d5b27a42a0738463e5e9336b03632c6111e8519f36e59ea0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "6f2bf75d57ba2d61a395dd18fa80935afd32edcc97b1742991b783d84283e249"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "82c50b4711f6fe9fc6925002ec4548691167dd7b7610627d1ddd4c4bea738df7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "6cf5105f21161bd22adfafcde12b3353002317b11b2f428914ecfa3a62ed49f7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "55d635dfb076c95f291ba5bb982976d0dca93ac7a7f7a44ed54ab2ad53068e0e"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "bf2f3761c1e47cebf901961a4ea49c3a7404ca05405ffb7c8a4e4edf09eeddb4"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "36f506f25f390ad2e7307680880611d24e3ebf70a580d840ea54f11eb0e97a53"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+      "scope": "Planning 冻结依赖",
+      "sha256": "f86ffa410980bbf0c7ce3106a32e8cce0aa6f25245cdf018e8ac4a8d797a5cb1"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/d56fa61efce89e3ad1a3276face5c02665184c06/research_hub/v42_m0_local_evidence.json",
+      "scope": "冻结的本地文件哈希与 Z2 研究基准元数据，Git LF 字节",
+      "sha256": "c8d98213ce8ba19f99cad69edac7dffe62e3126aec67e31078524166e8f8fb4e"
+    }
+  ],
+  "visibility": "设计交付。资料等级与批准边界保留。"
+}

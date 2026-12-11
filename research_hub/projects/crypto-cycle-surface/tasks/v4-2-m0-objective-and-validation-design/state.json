@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": "dc96393d9c7809eeec2aac7886e379139e536ec57207c4fe8593e19df885edf9",
-  "lease": "e16105b62859440688af176154181993",
-  "lease_until": 1796970195,
-  "owner": "codex-execution",
-  "revision": 3,
-  "status": "RUNNING"
+  "executor": "codex-execution",
+  "revision": 4,
+  "run_id": "crypto-v4-2-m0-design-01",
+  "status": "RESULT_READY"
 }
