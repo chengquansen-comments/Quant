@@ -2,7 +2,7 @@
   "attempt": 1,
   "checkpoint": "6fec3941761ca114c2910734a4ea41b184099baba0311a8bb57d7742da8e837b",
   "executor": "codex-execution",
-  "revision": 4,
+  "revision": 5,
   "run_id": "crypto-v4-2-m2-h3-definition-gate-01",
-  "status": "RESULT_READY"
+  "status": "UNDER_REVIEW"
 }
