@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-v7-bottom-entry-reproduced_20261211",
+  "title": "Z2 底部试仓分档 `z2-v7-bottom-entry@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "ca48790d3f89e2593567eadac1b895bddaf6eb7081915afe8cbe4afb00682df9",
+  "method_sources": {
+    "协议 · protocol.json": "5a24e3a5bd978ef16d083570e9f70ef6f860a84d6d971b8e5f3f2666af0c13fb",
+    "结果内记录 · results.json": "6907e839dfb92400686ac722cb2a9136b9477a1092755d6874fd9dba7e04d202"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5a24e3a5bd978ef16d083570e9f70ef6f860a84d6d971b8e5f3f2666af0c13fb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5a24e3a5bd978ef16d083570e9f70ef6f860a84d6d971b8e5f3f2666af0c13fb",
+    "report.md": "83532a95c3354b3b8fb69385fbd4794da5e111975a7c5b6c70463e8b5f2d7163",
+    "results.json": "0326a710c185e206b614cc2cb1deb03da1ac0da383b65fe0fdea0b0844386a65"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 10
+}
