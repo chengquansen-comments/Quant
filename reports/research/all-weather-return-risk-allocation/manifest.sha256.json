@@ -4,6 +4,7 @@
     "annual_training_folds.csv": "e6411b645a07d073226a88ee5681f40241b36a23c9de512554db51aa5fae8b35",
     "asset_return_risk_evaluation.csv": "6f78c0651b13f3c24f05f529d66f67c2344e14c2567baab989cdf1a70ae1e1e4",
     "baseline_reproduction.json": "18f87002751180a528563ddda1ea0abb1c85c2a042ace96a83e8f48814d531f3",
+    "black_litterman_research_note.md": "72392e8b704cacbadab56ffeff6ba4632a7519e55415df3ff0f84595160e60c0",
     "bootstrap_uncertainty.csv": "8d7478d0057a6232515dd1e048083f74eb8554b55bdc2129154bb0791feb1533",
     "candidate_selection.md": "bd6eb9699421fa84bf4974c0f7633812e8884bc1959165fac387956e7c8e6642",
     "data_manifest.json": "3efb5fe4a90c7d8c5133a9424ef7adedb284f63f2912f145d3e1b99c6e261638",
@@ -49,7 +50,7 @@
     "signal_overlap_audit.csv": "576204a19f81dce277f5d0d1ed7ee1b5d02239fc1496fed95ad3bcb74f19ff24",
     "spy_qqq_relative_efficiency.csv": "c5524805fe46223fd76d6797458e88ac172f0a3575541135af0a1502bfc87d5d",
     "walk_forward_predictions.csv": "d9decd50d557ebedc20f316ba1e848d2c801ecdcc73e42a2f7213d959fd98349",
-    "evidence_index.md": "383aa23cc11f7f9b9a189f84cc0f8dee31924f920079d2dee19ee3081869efc1"
+    "evidence_index.md": "eb36684150b1904982effa38f9e3819387e1b55060fb2bcd3858b6e065d8ecfd"
   },
   "sources": {
     "tools/market/all_weather_rr.py": "b139ead9d150bc8192c7aed633a75ab2dffcbd7d14418ebb731ecb231a887091",

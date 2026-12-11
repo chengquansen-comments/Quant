@@ -15,6 +15,7 @@
 - [annual_training_folds.csv](annual_training_folds.csv)
 - [asset_return_risk_evaluation.csv](asset_return_risk_evaluation.csv)
 - [baseline_reproduction.json](baseline_reproduction.json)
+- [black_litterman_research_note.md](black_litterman_research_note.md)
 - [bootstrap_uncertainty.csv](bootstrap_uncertainty.csv)
 - [candidate_selection.md](candidate_selection.md)
 - [data_manifest.json](data_manifest.json)
