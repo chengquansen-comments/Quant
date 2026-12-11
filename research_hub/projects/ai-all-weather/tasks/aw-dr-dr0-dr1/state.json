@@ -4,6 +4,6 @@
   "lease": "19b46c3cdfae48e2a443d2b46e525701",
   "lease_until": 1797014159,
   "owner": "codex-aw-dr",
-  "revision": 1,
-  "status": "CLAIMED"
+  "revision": 2,
+  "status": "RUNNING"
 }
