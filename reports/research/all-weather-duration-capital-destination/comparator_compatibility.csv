@@ -1,0 +1,9 @@
+route,archive_case,comparison_node_result,status,mean_tlt_amount_at_relevant_observed_step,included_in_valid_route_set,compatible_four_way_economics_proven,new_route_executed
+D0,NO-GOLD/G0,same original node; zero transfer,VERIFIED_NO_TRANSFER_ANCHOR,0.0,True,False,False
+D1,S0/G50,"original TLT→GLD, caps constrain actual dose",VERIFIED_BASELINE_ANCHOR,0.04507523024670231,True,False,False
+D2,FIX-IEF5,keeps D1 before RV10 and adds separate TLT→IEF after RV10,MISSING_MATCHED_PATH,,False,False,False
+D3,FIX-BIL5,"preserves gold, scales all risk assets; not a one-leg source",MISSING_MATCHED_PATH,,False,False,False
+ARCH-FIX-IEF5,FIX-IEF5,old path already shifts to GLD; additional path not matched,ARCHIVAL_CONTEXT_ONLY,0.046755313624388964,False,False,False
+ARCH-FIX-BIL5,FIX-BIL5,entire post-DBC risk target scaled by .95,ARCHIVAL_CONTEXT_ONLY,,False,False,False
+ARCH-S-CASH,S-CASH,entire risk target scaled to archived R2 reserve mean,ARCHIVAL_CONTEXT_ONLY,,False,False,False
+ARCH-S-CASH-WF,S-CASH-WF,"historical yearly proportional risk matching, not TLT-only",ARCHIVAL_CONTEXT_ONLY,,False,False,False

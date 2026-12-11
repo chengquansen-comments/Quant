@@ -1,0 +1,26 @@
+{
+  "research": "AW-NG-DEST@1.0.0",
+  "files": {
+    "reports/research/all-weather-duration-capital-destination/actual_exposure_comparison.csv": "039eba8514e39c8905772e8dcb86480fa667697a8a53eac0ff190a32810e1ea3",
+    "reports/research/all-weather-duration-capital-destination/baseline_reproduction.json": "e04e30ef6873a9a63e8ca7bc16cea1aed6d229b3f4e8c2477d623574908bdccd",
+    "reports/research/all-weather-duration-capital-destination/candidate_selection.md": "ee60c9de4e5f4e91a1ee9f664fb7015d41c75d49162695294c758dc96f1c5acc",
+    "reports/research/all-weather-duration-capital-destination/comparator_compatibility.csv": "c8aa8c44a2f6e81d71acd171f8bb83b2442268ff1080767c4482004412098b15",
+    "reports/research/all-weather-duration-capital-destination/diagnostic_summary.json": "9e657859a0f7b2184fbc8a61425ac8fb03145c654367625d8d509acff4f51a99",
+    "reports/research/all-weather-duration-capital-destination/evidence_index.md": "e7bdf79037ff3c16af994fee77899530624c645abaeb10d0fb1a8b39592e4d94",
+    "reports/research/all-weather-duration-capital-destination/existing_comparator_registry.csv": "2e9bc4bd8e4a849a880834cd600ce7adcab6185664a78bc82b6df4393ca49720",
+    "reports/research/all-weather-duration-capital-destination/existing_daily_paths_10bp.csv.gz": "4e0e6087def399e251ff814f5ff7ec19f441654dc7db5e18173b7ce0f5abebf5",
+    "reports/research/all-weather-duration-capital-destination/existing_return_risk_comparison.csv": "c0163ace5a562bf2e490bb588b2a9fcde82a1ac520d7bf69d9025ff6e1937479",
+    "reports/research/all-weather-duration-capital-destination/index.html": "8041c889accba91a507c8a4fca75f5a6ec543c5290b87b1b53c27e0e9246c2ff",
+    "reports/research/all-weather-duration-capital-destination/inherited_stage0_uncertainty.csv": "fc8a3159f0f842b602ec3e5ab487fb14099e7538edea7662244cacb4c6567f2f",
+    "reports/research/all-weather-duration-capital-destination/monthly_execution_reconciliation.csv": "f3c572137772577371b795ab28d5d1524cc483f7a6c796ee4f747ef154eb6baf",
+    "reports/research/all-weather-duration-capital-destination/next_experiment_protocol.md": "f2eae4e72df26a806404ec6f35d276395cbf12d4d3a0bda367a1e5249e076b59",
+    "reports/research/all-weather-duration-capital-destination/objective.md": "f4bd0e618f120de234e390507ea9011f2ec37f32c8592d5a2fe7b5a3d92b154b",
+    "reports/research/all-weather-duration-capital-destination/prior_research_inventory.csv": "f93ee975f96fe86f8a24f0f83384e53c27e1880ceccddbf1996433c2ccac65b1",
+    "reports/research/all-weather-duration-capital-destination/protocol.json": "b1c4ac9f7b4d93a3cab512c90564728936129e738ceb702934b9122259d3cd6d",
+    "reports/research/all-weather-duration-capital-destination/regime_attribution.csv": "159343bed20c2d4586fe73a82306bfbd1ef08a7753386cf3c84e3517953276af",
+    "reports/research/all-weather-duration-capital-destination/return_risk_attribution.csv": "838c831a70d81875729a29dc89fa06602c6e44d12a809de50ba0525fcd891777",
+    "reports/research/all-weather-duration-capital-destination/transfer_path_audit.csv": "721ddddebfac2c46cb27787719b11d9bce005bfce0cda2d959dcd08427e6b5c2",
+    "tools/market/all_weather_dest0.py": "6148cd5798f1e22cd8f4db32984dccd0a6f25c21988137d71733058a0f123b17",
+    "tools/market/all_weather_dest0_report.py": "a97f496f6324d5fcdf975614e1ab86b1886669c0dfb5d00395e8653eb65f0ccb"
+  }
+}

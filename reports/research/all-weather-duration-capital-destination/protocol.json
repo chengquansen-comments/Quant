@@ -1,0 +1,120 @@
+{
+  "version": "AW-NG-DEST@1.0.0",
+  "stage": "DEST-0",
+  "research_chain": "all-weather-duration-capital-destination",
+  "time0_evidence": "9578556a82036894a997bc5bee50297958a4492e",
+  "time0_closed": "f586971d78b0876d0180384b59f6dd19f4d52b93",
+  "baseline": "ERC100-M4375@1.2.0",
+  "baseline_evidence": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "stage1_original": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "window": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "history": "already seen",
+  "parameters": {
+    "covariance_days": 210,
+    "shrink": 0.25,
+    "momentum": 0.4375,
+    "gold_shift": 0.05,
+    "rv_budget": 0.1,
+    "dbc_cut": 0.5,
+    "dbc_ma": [
+      20,
+      120
+    ]
+  },
+  "risk_budget": {
+    "SPY": 0.25,
+    "TLT": 0.15,
+    "IEF": 0.1,
+    "GLD": 0.25,
+    "DBC": 0.25
+  },
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "cost_bps": [
+    5,
+    10,
+    20
+  ],
+  "original_windows": {
+    "全期": [
+      "2008-06-02",
+      "2026-11-30"
+    ],
+    "早段": [
+      "2008-06-02",
+      "2015-12-31"
+    ],
+    "中段": [
+      "2016-01-01",
+      "2020-12-31"
+    ],
+    "后段": [
+      "2021-01-01",
+      "2026-11-30"
+    ],
+    "金融危机": [
+      "2008-09-15",
+      "2009-03-09"
+    ],
+    "2013利率冲击": [
+      "2013-05-22",
+      "2013-09-05"
+    ],
+    "商品弱势": [
+      "2015-01-01",
+      "2016-02-11"
+    ],
+    "2018调整": [
+      "2018-09-20",
+      "2018-12-24"
+    ],
+    "疫情急跌": [
+      "2020-02-19",
+      "2020-03-23"
+    ],
+    "疫情反弹": [
+      "2020-03-24",
+      "2020-08-31"
+    ],
+    "2022股债双跌": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "近期股票强势": [
+      "2023-01-01",
+      "2026-11-30"
+    ]
+  },
+  "parent_spec": "keep source data and original policy, next XNYS regular open",
+  "finite_archive_routes": {
+    "D0": "G0",
+    "D1": "S0",
+    "ARCH-FIX-IEF5": "FIX-IEF5",
+    "ARCH-FIX-BIL5": "FIX-BIL5",
+    "ARCH-S-CASH": "S-CASH",
+    "ARCH-S-CASH-WF": "S-CASH-WF"
+  },
+  "missing_routes": [
+    "D2",
+    "D3"
+  ],
+  "scope": "Replicate fixed prior paths only. Never build or execute D2 or D3, and no other size or allocation change.",
+  "expected_node": "after original base momentum and capital caps; before RV10",
+  "common_dose": "Reuse each actual D1 transfer of TLT (capped by 5pp, TLT availability and GLD room) in any future D2/D3 protocol. Do not simulate here.",
+  "causal_boundary": "Marginal PnL is bookkeeping on archived paths. Additional IEF and proportional cash are contextual, not valid matches.",
+  "historical_dates": "fixed windows from Stage 0, grouped nominal/real 21-session and D21 state from frozen MacroRisk archive; no new signals",
+  "risk_method": "Daily actual held weights × 210-day diagonal-shrink covariance (includes BIL), Euler w_i(Cw)_i. Static 15/7/0.14 duration scale from v3 checked only as proxy.",
+  "fee_model": "5, 10 and 20bp archived, annual gross turnover includes BIL financing where charged",
+  "future_scope": "Only D0–D3 for separately authorized DEST-1",
+  "new_candidate_replays": false,
+  "new_market_data": false
+}

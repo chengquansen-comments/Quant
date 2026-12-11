@@ -1,0 +1,9 @@
+id,status,existing_version,reason,actual_path
+D0,已复现,NO-GOLD/G0,零转移；单独无释放对照,有
+D1,已复现,S0/G50,原节点 TLT→GLD；每月实际剂量为未来匹配锚,有
+D2,尚未运行,无合格既有路径,FIX-IEF5 在原 GLD 之上额外从 RV10 后 TLT 转给 IEF,空缺
+D3,尚未运行,无合格既有路径,FIX-BIL5 和 S-CASH 从全组合风险资产供资，且保留 GLD,空缺
+ARCH-FIX-IEF5,已有但不可比，已复现,FIX-IEF5,额外长债转中债，处于不同节点,有，单列
+ARCH-FIX-BIL5,已有但不可比，已复现,FIX-BIL5,按比例缩减全部风险资产，保留原黄金转移,有，单列
+ARCH-S-CASH,已有但不可比，已复现,S-CASH,按R2的BIL实际暴露拟合的全组合现金,有，单列
+ARCH-S-CASH-WF,已有但不可比，已复现,S-CASH-WF,原基线全风险按过去BIL年度匹配缩放,有，单列
