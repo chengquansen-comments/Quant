@@ -245,6 +245,22 @@ def check_older(inputs):
     return details
 
 
+def long_market_archives(inputs):
+    source = json.loads(inputs.read(f"{NEW_INPUTS}/manifest.json"))
+    coverage = {}
+    for asset in ("SPY", "GLD", "TLT", "DBC"):
+        name = f"{asset}.json"
+        raw = inputs.read(f"{NEW_INPUTS}/{name}")
+        expected = source["files"][name]
+        if (len(raw), sha(raw)) != (expected["bytes"], expected["sha256"]):
+            raise ValueError(f"cross-asset archived bytes differ: {asset}")
+        dates = json.loads(raw)["chart"]["result"][0]["timestamp"]
+        coverage[asset] = {"first": stamp(dates[0] * 1000)[:10], "last": stamp(dates[-1] * 1000)[:10],
+                           "price_timestamps": len(dates), "sha256": sha(raw),
+                           "status": "archive-only coverage; adjustment and precise release subject to M1 audit"}
+    return coverage
+
+
 def ancestors(inputs):
     frozen = {}
     for day in ("1205", "1207", "1208"):
@@ -272,6 +288,16 @@ def ancestors(inputs):
     old_counts = (len(old["screen"]), len(shortlist), sum(r["model"] == "M4" for r in v2_comparisons))
     if old_counts != (162, 0, 18):
         raise ValueError("v2 historical counts differ")
+    m2b_path = f"research_hub/projects/{PROJECT}/tasks/v3-m2b-preregistration/runs/m2b-prereg-01/results.json"
+    m2b = json.loads(inputs.fixed("3f1629f2e1d26e029f8fdae9a8304fbc6219c605", m2b_path, "M2b冻结可见性与成熟结果"))
+    m2b_runs = {item["experiment_id"]: item["metrics"] for item in m2b["experiment_results"]}
+    m2b_walcl = m2b_runs["coverage-and-redundancy"]
+    walcl = {"public_asof_days": m2b_walcl["public_asof"]["available_days"],
+             "strict_asof_days": m2b_walcl["strict_asof"]["available_days"],
+             "strict_mature_scorable_origins": m2b_runs["maturity-feasibility"]["windows"]["strict-common"]["scorable_origins"]}
+    if list(walcl.values()) != [5618, 10, 0]:
+        raise ValueError("WALCL prior visibility audit differs")
+    inputs.fixed(V3, f"{CURRENT}/research_ledger.md", "v3 配置与下行负面证据")
     halving = original["halvings"]
     cycle_sizes = {}
     for scope, marks in prices.items():
@@ -294,7 +320,7 @@ def ancestors(inputs):
     return {"cowen": frozen, "v2_single_and_interaction_counts": list(old_counts), "v2_Holm_alpha": v2_thr,
             "v2_interaction_pass": sum(r["gate"]["passed"] for r in v2_comparisons if r["model"] == "M4"),
             "v3_365_stopped": True, "v3_365_separated_vs_required": [8, 12], "btc_halving_spans": cycle_sizes,
-            "mvrv_strict_rows": v3_manifest["chain"]["point_in_time_rows_proven"],
+            "walcl_m2b": walcl, "mvrv_strict_rows": v3_manifest["chain"]["point_in_time_rows_proven"],
             "mvrv_completion_scope": v3_manifest["chain"]["completion_audit"],
             "archived_risk_transfer": risk, "deep_drawdown_60pct": deep, "spot_complete_folds_30d": spot["eligible_complete_folds"],
             "independent_forward_samples": 0}
@@ -304,6 +330,7 @@ def write_pack(output, task, code_commit, inputs, prior, scan, macro, archived):
     manifest = {"sources": list(inputs.pinned.values()), "data_window": project_scope,
                 "assets": ["BTC-REF", "BTCUSDT", "US macro", "SPY", "QQQ", "GLD", "TLT", "DBC", "UUP"],
                 "visibility": "M0。public-as-of、接收提交时点、archive-only 分列，independent-forward=0。"}
+    long_markets = long_market_archives(inputs)
     grade = {
         "public-as-of": "只认可已核发布/版本日期语义的重构，用实际决策截止连接；同日精确时点未知。",
         "strict-as-of": "要有当时实际接收、可用和规范化提交凭证；目录聚合或原始记录近钟只见证接收线索。",
@@ -318,6 +345,7 @@ def write_pack(output, task, code_commit, inputs, prior, scan, macro, archived):
         "source-and-prior": prior,
         "a-macro-inventory": {"macro_series": [row for row in scan["inventory"] if row["line"] == "A"],
                               "nber": macro, "archived_launch_sources": archived, "catalog": scan["snapshot"],
+                              "long_market_archives": long_markets,
                               "unverified_candidates": list(MISSING["A"])},
         "b-btc-identifiability": {"halving_spans": prior["btc_halving_spans"], "mvrv_strict_rows": prior["mvrv_strict_rows"],
                                  "states": "回撤和水下可描述；减半是先验；链上/社会复合时点缺失。",
@@ -379,12 +407,14 @@ def write_pack(output, task, code_commit, inputs, prior, scan, macro, archived):
 
 | 工作线 | M0 结果 | 研究边界 |
 | --- | --- | --- |
-| A 宏观环境 | NBER 事后档案完整美国周期 {macro['complete_trough_to_trough_intervals']} 段，谷到谷最短／中位／最长 {nber_cover[0]}／{nber_cover[1]:g}／{nber_cover[2]} 个月。BTC 参考价同窗 {macro['recessions_in_btc_reference_window']} 次完整衰退、{macro['complete_trough_cycles_in_btc_reference_window']} 段完整谷到谷。 | 约八年仅作固定日历对照。采用发展路径 A1，先排版本、时点与有效宏观周期。 |
+| A 宏观环境 | NBER 事后档案完整美国周期 {macro['complete_trough_to_trough_intervals']} 段，谷到谷最短／中位／最长 {nber_cover[0]}／{nber_cover[1]:g}／{nber_cover[2]} 个月。BTC 参考价同窗 {macro['recessions_in_btc_reference_window']} 次完整衰退、{macro['complete_trough_cycles_in_btc_reference_window']} 段完整谷到谷。 | 约八年仅作固定日历对照。M1 优先核对版本、时点与有效宏观周期。 |
 | B 内生重置 | BTC 参考价档案 {len(prior['btc_halving_spans']['BTC-REF']['complete_halving_date_intervals'])} 段完整减半区间，现货 {len(prior['btc_halving_spans']['BTCUSDT']['complete_halving_date_intervals'])} 段。MVRV 严格实际样本 0。 | 先做价格状态与事件描述；链上和社会风险只按证据级别准入。 |
 | C 出清/修复 | Data Center BTCUSDT 现货报价成交额 {bars['quote_volume_days']} 日，有截点邻近接收 {bars['clock_proximity_days']} 日。BTC 资金费 {fund['unique_observations']} 个观察时点，{fund['clock_proximity_observations']} 个临近结算接收时点。 | 邻近接收仅作审计候选。深跌线 14 个分离标签，最大段剔除后 5 个。 |
 | D/E 组合与配置 | 等预算动态定投与存量再配保留为独立目标。 | 等待 A/B/C 独立证据。无新回测和独立前瞻样本。 |
 
-原 365 日路径 8/12 且已结案。MVRV、WALCL 均未形成正式效果增量，原 30 日趋势跨行情档案、三类波动率基线分别保留负面结论。Cowen 的四年内生重置、宏观跨周期、AI 延长及资金配置为待验证机制。
+原 365 日路径 8/12 且已结案。M2b 的 WALCL 公共重构 5,618 日、严格口径 10 日、成熟原点 0。MVRV、WALCL 均未形成正式效果增量，原 30 日趋势跨行情档案、三类波动率基线分别保留负面结论。
+
+已冻结的跨资产长档案中，SPY 起于 {long_markets['SPY']['first']}，TLT 起于 {long_markets['TLT']['first']}，GLD 起于 {long_markets['GLD']['first']}，DBC 起于 {long_markets['DBC']['first']}。用于长跨资产历史覆盖说明，收益口径和历史可见性须另审。Cowen 的四年内生重置、宏观跨周期、AI 延长及资金配置为待验证机制。
 
 [冻结任务](protocol.json) · [结构化结果](results.json) · [覆盖 CSV](evidence.csv) · [输入清单](data_manifest.json) · [复算](reproduction.md) · [局限](limitations.md) · [原文锚点、方案和门槛](research_ledger.md)
 """
