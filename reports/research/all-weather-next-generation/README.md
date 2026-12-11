@@ -2,7 +2,7 @@
 
 **Stage 0 证据索引 · stage0@1.0.0 · 2026-12-11**
 
-[独立 HTML 研究报告](index.html) · [冻结基线精确复现和机制图](baseline.md) · [研究进度](progress.md)
+[独立 HTML 研究报告](index.html) · [冻结基线精确复现和机制图](baseline.md) · [研究进度](progress.md) · [每轮评审交接](review_handoff.md)
 
 | 交付 | 工件 |
 |---|---|
