@@ -1,9 +1,9 @@
 {
   "attempt": 1,
-  "checkpoint": null,
+  "checkpoint": "7364c463a4a947f6faa8ea5a76bd431b0ec2b96d019382d971855f101b5fbc0f",
   "lease": "45321edb179f4cc480c86fd90b697885",
-  "lease_until": 1796964819,
+  "lease_until": 1796965528,
   "owner": "codex-execution",
-  "revision": 2,
+  "revision": 3,
   "status": "RUNNING"
 }
