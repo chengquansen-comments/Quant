@@ -1,0 +1,75 @@
+{
+  "active_consumer_probes": [
+    {
+      "at": 1796952872,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796952886,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796952902,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796952916,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796952932,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796952955,
+      "state": "CONSUMED"
+    }
+  ],
+  "consumption_commit": "37d06b7e026d082c56abbda27aa8b83f5fe1afd1",
+  "native_send_receipt": {
+    "threadId": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+  },
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m1-macro-clock-and-mechanism",
+    "task_version": "v1"
+  },
+  "next_task_formal_inbox_paths": [],
+  "next_task_registered": false,
+  "request_id": "crypto-v4-m0-review-20261211-v1",
+  "request_started_at": "2026-12-11T01:34:28.182Z",
+  "research_request": {
+    "branch": "research/quant-research-hub-v1",
+    "evidence_commit_sha": "56d336b8c8d0f7c108095ecea8f2bc1e48fcceca",
+    "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/README.md",
+    "expected_review_path": "research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+    "message_type": "REVIEW_REQUEST",
+    "objective_version": "v4.0",
+    "project_id": "crypto-cycle-surface",
+    "repository": "chengquansen-comments/Quant",
+    "request_id": "crypto-v4-m0-review-20261211-v1",
+    "requested_action": "独立审阅 M0 数据和协议设计，判断验收标准及下一阶段计划。",
+    "review_schema": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/schemas/review.schema.json",
+    "run_id": "multiscale-v4-m0-01",
+    "task_id": "v4-m0-evidence-and-design",
+    "task_version": "v1"
+  },
+  "reservation_commit": "02212119aeabe2d77047b6579e36e826ced67d0b",
+  "review_commit": "d910e9f0d8406972ef838b6ee5a05c8e09e07727",
+  "review_id": "crypto-v4-m0-evidence-review-v1",
+  "review_path": "research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+  "scheduler_state": "PAUSED; outbound request and active inbound consumption completed during this run",
+  "target_readback": "target turn contains the exact request_id",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "target_user_turn_at": "2026-12-11T01:34:29.362Z",
+  "target_user_turn_id": "17a314f5-78f1-42b0-972f-593cdafbb83b",
+  "transport": "codex-desktop-native-send-message-to-thread",
+  "under_review_commit": "37dde1865c5f7a42d0f3d3d68a785ece97ac3972",
+  "verdict": "ACCEPTED",
+  "verification": {
+    "byte_identical_local_reproduction": true,
+    "evidence_files": 8,
+    "go_list_passed": true,
+    "go_test_passed": true
+  }
+}
