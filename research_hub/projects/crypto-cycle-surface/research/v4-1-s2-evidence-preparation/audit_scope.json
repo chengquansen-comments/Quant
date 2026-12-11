@@ -1,0 +1,362 @@
+{
+  "version": "btc-v41-s2-preparation@1.0.0",
+  "cutoff_utc": "2026-12-11T00:15:00+00:00",
+  "scope": "本轮只读现有快照。外部网站仅核产品、接口字段及许可文档。",
+  "candidates": [
+    {
+      "priority": "P0",
+      "id": "mvrv",
+      "name": "MVRV",
+      "cadence": "日",
+      "provisional_grade": "C；B待证",
+      "source_documents": [
+        "https://github.com/coinmetrics/data",
+        "https://docs.glassnode.com/data/point-in-time-metrics"
+      ],
+      "cost": "社区档可复用；商业PIT待报价",
+      "complexity": "中",
+      "value": "独立估值风险候选",
+      "limit": "价格输入版本、首次公开、链重组及接收链缺；不增加BTC周期"
+    },
+    {
+      "priority": "P0",
+      "id": "realized",
+      "name": "Realized Cap",
+      "cadence": "日",
+      "provisional_grade": "C同版衍生；B待证",
+      "source_documents": [
+        "https://github.com/coinmetrics/data",
+        "https://docs.glassnode.com/data/point-in-time-metrics"
+      ],
+      "cost": "本地衍生无新增费；直接PIT授权待核",
+      "complexity": "中到高",
+      "value": "核验持有成本估值",
+      "limit": "市值除MVRV只给同版隐含值，与MVRV共享字段，不算独立"
+    },
+    {
+      "priority": "P0",
+      "id": "thermal",
+      "name": "Thermal Cap",
+      "cadence": "日",
+      "provisional_grade": "D；矿工收入只有C线索",
+      "source_documents": [
+        "https://github.com/coinmetrics/data",
+        "https://docs.blocklens.co/metrics/valuation/thermo-cap"
+      ],
+      "cost": "定义公开；直接版次与许可待报价",
+      "complexity": "高",
+      "value": "核验矿工成本与长期估值关系",
+      "limit": "不能把补贴累计当精确Thermal Cap；需手续费估值和区块、价格版次"
+    },
+    {
+      "priority": "P0",
+      "id": "supply",
+      "name": "Supply in Profit/Loss",
+      "cadence": "日",
+      "provisional_grade": "D；B待证",
+      "source_documents": [
+        "https://docs.glassnode.com/basic-api/endpoints/supply",
+        "https://docs.glassnode.com/data/point-in-time-metrics"
+      ],
+      "cost": "商业PIT覆盖与许可待报价",
+      "complexity": "高",
+      "value": "区分持仓盈亏压力",
+      "limit": "UTXO估值价格、版本和实体标签重组证据缺"
+    },
+    {
+      "priority": "P0",
+      "id": "holders",
+      "name": "长短期持有者成本与盈亏",
+      "cadence": "日",
+      "provisional_grade": "D；B待证",
+      "source_documents": [
+        "https://docs.glassnode.com/basic-api/endpoints/supply",
+        "https://docs.glassnode.com/data/point-in-time-metrics"
+      ],
+      "cost": "按指标核订阅、历史深度与内部使用权",
+      "complexity": "高",
+      "value": "区分队列的卖压与重置",
+      "limit": "无实体标签的UTXO年龄重构定义不同，不冒充机构队列"
+    },
+    {
+      "priority": "P0",
+      "id": "quote",
+      "name": "现货成交额",
+      "cadence": "UTC日",
+      "provisional_grade": "C；部分B路径；A未证明",
+      "source_documents": [
+        "https://github.com/binance/binance-public-data"
+      ],
+      "cost": "公共档可访问，历史使用条款待核",
+      "complexity": "低",
+      "value": "刻画出清活动，优先复用",
+      "limit": "次日归档不是00:15可见证据；接收及提交分开"
+    },
+    {
+      "priority": "P0",
+      "id": "funding",
+      "name": "资金费率",
+      "cadence": "常见8小时",
+      "provisional_grade": "C；部分B路径；A未证明",
+      "source_documents": [
+        "https://github.com/binance/binance-public-data",
+        "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History"
+      ],
+      "cost": "公开端点，逐版覆盖与存档权待核",
+      "complexity": "低到中",
+      "value": "资金费回归中性是修复候选",
+      "limit": "结算不等于首发；例外频率、实收与提交需独立核对"
+    },
+    {
+      "priority": "P0",
+      "id": "oi",
+      "name": "未平仓合约",
+      "cadence": "5分钟至日",
+      "provisional_grade": "D本机未证；B待证",
+      "source_documents": [
+        "https://github.com/binance/binance-public-data",
+        "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data"
+      ],
+      "cost": "历史接口窗口有限，长版可能收费",
+      "complexity": "中到高",
+      "value": "辅助定位杠杆释放",
+      "limit": "长版频率、合约标的和源版待核；OI减少不能替代清算事件"
+    },
+    {
+      "priority": "P0",
+      "id": "liquidations",
+      "name": "清算数据",
+      "cadence": "流／事件",
+      "provisional_grade": "D",
+      "source_documents": [
+        "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Liquidation-Order-Streams"
+      ],
+      "cost": "公开流；完整历史可能付费",
+      "complexity": "高",
+      "value": "定位被动去杠杆",
+      "limit": "限流与采样造成缺失；供方旧史也需要许可和完整性口径"
+    },
+    {
+      "priority": "P0",
+      "id": "taker",
+      "name": "主动买卖成交",
+      "cadence": "逐笔／UTC日",
+      "provisional_grade": "C原载荷可审；B可能",
+      "source_documents": [
+        "https://github.com/binance/binance-public-data"
+      ],
+      "cost": "公开档；逐笔存储费工时与许可待核",
+      "complexity": "中",
+      "value": "补充主动买方方向",
+      "limit": "K线内taker字段与逐笔重建使用不同口径；发布修订需核"
+    },
+    {
+      "priority": "P0",
+      "id": "whale",
+      "name": "巨鲸活动及交易所资金流",
+      "cadence": "UTC日",
+      "provisional_grade": "C总量流；D鲸鱼版本",
+      "source_documents": [
+        "https://github.com/coinmetrics/data",
+        "https://docs.glassnode.com/data/point-in-time-metrics"
+      ],
+      "cost": "本地总流可查；巨鲸PIT通常须核合同",
+      "complexity": "高",
+      "value": "了解投降、交易所净流与买盘",
+      "limit": "总流不是鲸鱼活动；保留实体标签版本、首发、实收与提交"
+    },
+    {
+      "priority": "P1",
+      "id": "banks",
+      "name": "主要央行资产负债表",
+      "cadence": "周／月",
+      "provisional_grade": "B单源；C部分",
+      "source_documents": [
+        "https://www.federalreserve.gov/releases/h41/",
+        "https://data.ecb.europa.eu/",
+        "https://www.stat-search.boj.or.jp/index_en.html",
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html"
+      ],
+      "cost": "公开统计；各源内部使用和版本深度待核",
+      "complexity": "中到高",
+      "value": "区分美国单央行与全球流动性结构",
+      "limit": "多国同版汇率与发布时间不齐；单WALCL不能替代全球净流动性"
+    },
+    {
+      "priority": "P1",
+      "id": "tga",
+      "name": "TGA",
+      "cadence": "工作日／周",
+      "provisional_grade": "未见本机；B待证",
+      "source_documents": [
+        "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance",
+        "https://www.federalreserve.gov/releases/h41/"
+      ],
+      "cost": "公共统计；日/周定义及版本待核",
+      "complexity": "中",
+      "value": "分离财政现金管道",
+      "limit": "H.4.1与DTS余额的匹配、首发、修订不能用观察日替代"
+    },
+    {
+      "priority": "P1",
+      "id": "rrp",
+      "name": "RRP",
+      "cadence": "工作日",
+      "provisional_grade": "未见本机；B待证",
+      "source_documents": [
+        "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html"
+      ],
+      "cost": "公开结果；逐日存档和来源条件待核",
+      "complexity": "中",
+      "value": "区分逆回购吸收与央行表变化",
+      "limit": "合约和操作口径不同；节假日并非缺失，实际接收需单列"
+    },
+    {
+      "priority": "P1",
+      "id": "fx",
+      "name": "美元与汇率",
+      "cadence": "工作日",
+      "provisional_grade": "B广义美元有限；同版FX缺",
+      "source_documents": [
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+        "https://data.ecb.europa.eu/"
+      ],
+      "cost": "公共部分，历史FX使用权待核",
+      "complexity": "中",
+      "value": "金融收紧方向与币种转换",
+      "limit": "广义美元不代表各币FX；完整融合窗仍受最短版次限制"
+    },
+    {
+      "priority": "P1",
+      "id": "yields",
+      "name": "国债收益率",
+      "cadence": "工作日",
+      "provisional_grade": "B DGS10；C短端",
+      "source_documents": [
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+        "https://www.federalreserve.gov/releases/h41/"
+      ],
+      "cost": "公开数据，逐系列条款待核",
+      "complexity": "低到中",
+      "value": "利率压力分轴",
+      "limit": "现有DGS2旧史无首发钟，长短端不等同政策预期"
+    },
+    {
+      "priority": "P1",
+      "id": "credit",
+      "name": "信用利差",
+      "cadence": "工作日",
+      "provisional_grade": "B有限；C旧史",
+      "source_documents": [
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html"
+      ],
+      "cost": "ICE上游授权待核，公开展示不自动可再分发",
+      "complexity": "中",
+      "value": "信贷与风险承受压力",
+      "limit": "版次共同窗有限，不替代长期宏观完整周期"
+    },
+    {
+      "priority": "P1",
+      "id": "expectations",
+      "name": "政策利率预期",
+      "cadence": "工作日／公告",
+      "provisional_grade": "C现有DFF；D预期",
+      "source_documents": [
+        "https://www.federalreserve.gov/releases/h41/",
+        "https://www.cmegroup.com/market-data/datamine.html"
+      ],
+      "cost": "政策公告公开，历史期货许可/报价待核",
+      "complexity": "高",
+      "value": "区分预期与实际动作",
+      "limit": "仅凭事后DFF无法识别预期领先；需当时结算版及接收"
+    },
+    {
+      "priority": "P1",
+      "id": "activity",
+      "name": "GDP、CPI及其他经济活动",
+      "cadence": "季／月",
+      "provisional_grade": "B初版；A接收不足",
+      "source_documents": [
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+        "https://www.bls.gov/productivity/"
+      ],
+      "cost": "公开的初值；可复用范围待核",
+      "complexity": "中",
+      "value": "增长/通胀单独分轴",
+      "limit": "用实际发布归位，不回填NBER；工业生产和就业初版另核"
+    },
+    {
+      "priority": "P2",
+      "id": "sentiment",
+      "name": "社会情绪",
+      "cadence": "待定",
+      "provisional_grade": "D",
+      "source_documents": [
+        "https://support.google.com/trends/answer/4365533"
+      ],
+      "cost": "平台API、历史打样和付费许可待核",
+      "complexity": "高",
+      "value": "识别行为重置",
+      "limit": "搜索不是情绪；平台抽样、删帖和算法版次会变化"
+    },
+    {
+      "priority": "P2",
+      "id": "search",
+      "name": "搜索热度",
+      "cadence": "周／日",
+      "provisional_grade": "D",
+      "source_documents": [
+        "https://support.google.com/trends/answer/4365533"
+      ],
+      "cost": "公共UI，持续接入和使用许可另核",
+      "complexity": "中",
+      "value": "参与热度旁证",
+      "limit": "归一化范围和抽样改变过去值，真实初见需隔离留存"
+    },
+    {
+      "priority": "P2",
+      "id": "participation",
+      "name": "投机参与度",
+      "cadence": "日／周",
+      "provisional_grade": "C链上活动代理；参与度D",
+      "source_documents": [
+        "https://github.com/coinmetrics/data",
+        "https://github.com/binance/binance-public-data"
+      ],
+      "cost": "归档已有；市场广度端点权利待核",
+      "complexity": "中到高",
+      "value": "分离参与和价格",
+      "limit": "地址与交易次数不是投资者数；样本域与幸存者偏差需记录"
+    },
+    {
+      "priority": "P2",
+      "id": "capex",
+      "name": "技术资本开支",
+      "cadence": "季",
+      "provisional_grade": "C分散行业/公司证据；同口径缺",
+      "source_documents": [
+        "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+      ],
+      "cost": "原申报公开；商业整理条款待核",
+      "complexity": "高",
+      "value": "技术投资扩张和宏观错位线索",
+      "limit": "冻结公司总体、申报的当时版本及拆分口径，单AI阶段无法验证因果"
+    },
+    {
+      "priority": "P2",
+      "id": "productivity",
+      "name": "生产率",
+      "cadence": "季",
+      "provisional_grade": "未核本机可用版；B待证",
+      "source_documents": [
+        "https://www.bls.gov/productivity/",
+        "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html"
+      ],
+      "cost": "公开；历史修订和系列条件待核",
+      "complexity": "中",
+      "value": "区分资本投入与产出兑现",
+      "limit": "初版、基期及大修订必须分开，不能用最新值回填"
+    }
+  ]
+}
