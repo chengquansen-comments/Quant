@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-execution",
+  "at": 1796956149,
+  "request_hash": "f9d8a5cdf6efb65b02acc9c14a0580fc9d8c301a4da7a609b6060cf3e84336c6",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "revision": 3,
+    "run_id": "cycle-scenarios-v4-1-s0-01",
+    "status": "RESULT_READY"
+  }
+}

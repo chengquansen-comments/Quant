@@ -1,0 +1,855 @@
+{
+  "baseline_results": [
+    "保留纯回撤、SMA365偏离、水下、四年减半先验及固定96月安慰剂。",
+    "Vol30、Down30、EWMA和已失败的价格趋势对照留至合规未来设计。"
+  ],
+  "code_commit": "790cbb8b9b201891aa09b1cb068f3720dffb3a1a",
+  "data_manifest": {
+    "assets": [
+      "BTC-REF",
+      "BTCUSDT",
+      "NBER",
+      "DGS10",
+      "USD",
+      "DFF",
+      "GDP",
+      "CPI"
+    ],
+    "data_window": "BTC到2026-12-09；宏观沿M1冻结月末；NBER战后事后周期。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "bf2f3761c1e47cebf901961a4ea49c3a7404ca05405ffb7c8a4e4edf09eeddb4"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "36f506f25f390ad2e7307680880611d24e3ebf70a580d840ea54f11eb0e97a53"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "f86ffa410980bbf0c7ce3106a32e8cce0aa6f25245cdf018e8ac4a8d797a5cb1"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+        "scope": "固定规划和既有研究裁决",
+        "sha256": "ee25063382c9b5dbd71207cf6c597e2bd0ba5e1c74a5c5c461b255d1346692cf"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/790cbb8b9b201891aa09b1cb068f3720dffb3a1a/research_hub/v41_s0_design.json",
+        "scope": "运行前冻结的事件、时钟、情景和压力测试方案",
+        "sha256": "aa9317e7b42e2d1abd2dee807d0bca5e7a4fd850534c5475d6464a587ac456ce"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "旧时钟、减半与回撤分层",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+        "scope": "BTC两个原冻结价格档案",
+        "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/results.json",
+        "scope": "M1宏观时点与事件结果",
+        "sha256": "4d3f056e2ceac5e82203e4c30d93660960078173a3f53bb82449a15e7ea8fcd7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/evidence.csv",
+        "scope": "M1逐月公开/接收选版",
+        "sha256": "89df7198f83ab4c0b5493b78005ea1687582b1c063bcc48afb62858846657511"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/evidence.csv",
+        "scope": "M2全部20/40/60%回撤随访",
+        "sha256": "76b7ad49f438a3ae5770852eb11532ab640462b21d62f21beca47c307e41b6c2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+        "scope": "M2事前规则与各折反例",
+        "sha256": "fe1c21e1d8f0d6a8bdc0085fb0aa859b5ed481526a0e936b58bdf44a1b3a0d7a"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+        "scope": "M3载荷、接收时点与旧风险证据",
+        "sha256": "202021f22b2c7752eadef9c7a4b2cc8575081f07ec96e02e1276930455381d50"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/risk-lens-transfer-v1/results.json",
+        "scope": "原价格趋势两档案的负面对照",
+        "sha256": "f6ab772839d6687458a1a165f88c68a23358f1ee51caaae26e7164c3d9921d77"
+      }
+    ],
+    "visibility": "E1/E2描述；公开版本、严格接收、事后标签分列；独立前瞻0。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/790cbb8b9b201891aa09b1cb068f3720dffb3a1a/research_hub/v41_s0_design.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/risk-lens-transfer-v1/results.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "event-matrix",
+      "metrics": {
+        "complete_event_matrix": {
+          "file": "evidence.csv",
+          "json_column": "full_event_json",
+          "rows": 102
+        },
+        "deep_and_financial_tightening_cluster_anchors": [],
+        "economic_activity_labels": "NBER separate from GDP/CPI as of.",
+        "historical_policy_expectations_with_clock": 0,
+        "inventory_counts": {
+          "btc_drawdown_cluster": 32,
+          "btc_halving_interval": 5,
+          "financial_public_proxy": 25,
+          "nber_retrospective": 13,
+          "policy_dff_archive": 27
+        },
+        "m2_complete_ref_60_each": [
+          {
+            "censored_followups": 2,
+            "complete_calendar": true,
+            "confirmed_exits_before_end": 12,
+            "end": "2016-07-09",
+            "new_low_fraction": 0.6,
+            "new_lows_90d": 6,
+            "observed_days": 1319,
+            "resolved_followups": 10,
+            "start": "2012-11-28",
+            "starts": 12,
+            "water90_at_entry": 10
+          },
+          {
+            "censored_followups": 1,
+            "complete_calendar": true,
+            "confirmed_exits_before_end": 9,
+            "end": "2020-05-11",
+            "new_low_fraction": 0.625,
+            "new_lows_90d": 5,
+            "observed_days": 1402,
+            "resolved_followups": 8,
+            "start": "2016-07-09",
+            "starts": 9,
+            "water90_at_entry": 8
+          },
+          {
+            "censored_followups": 0,
+            "complete_calendar": true,
+            "confirmed_exits_before_end": 8,
+            "end": "2024-04-20",
+            "new_low_fraction": 0.375,
+            "new_lows_90d": 3,
+            "observed_days": 1440,
+            "resolved_followups": 8,
+            "start": "2020-05-11",
+            "starts": 8,
+            "water90_at_entry": 8
+          }
+        ],
+        "m2_event_member_rows": 150,
+        "m2_event_member_strata": {
+          "BTC-REF/0.2": 32,
+          "BTC-REF/0.4": 28,
+          "BTC-REF/0.6": 33,
+          "BTCUSDT/0.2": 18,
+          "BTCUSDT/0.4": 22,
+          "BTCUSDT/0.6": 17
+        },
+        "nber_complete_cycles_inside_btc": 0,
+        "new_low_cluster_ids": [
+          "DD-03",
+          "DD-04",
+          "DD-06",
+          "DD-09",
+          "DD-10",
+          "DD-11",
+          "DD-14",
+          "DD-17",
+          "DD-18",
+          "DD-19",
+          "DD-21",
+          "DD-22",
+          "DD-23",
+          "DD-25",
+          "DD-26",
+          "DD-27",
+          "DD-29",
+          "DD-30",
+          "DD-32"
+        ],
+        "open_nber_post_2020_overlay": {
+          "halvings": [
+            "2020-05-11",
+            "2024-04-20"
+          ],
+          "reference_trough": "2020-04",
+          "scope": "both fall after latest trough in the frozen label archive; no verified policy or causal regime equivalence"
+        },
+        "public_coverage_anchor_counts": {
+          "CPI": 213,
+          "DGS10": 256,
+          "GDP": 91,
+          "USD": 92,
+          "WALCL": 184
+        },
+        "source_local_digests": {
+          "data/local/data_center/checkpoints/honghao2027/committed.json": "fc50a764dc738ff408d1e4a8720f3944312b90ce6a9f6c776b1b876e10113303",
+          "data/local/data_center/normalized/manifest.json": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af",
+          "data/local/market_research/classic_all_weather/risk-parity-v2_1_0/history_inputs/CPIAUCNS_initial.json": "2dbce3f171ba9df2577892fc6dfb7a2621234c6a425b396f09cb486e31475469",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/gdp_vintage.json": "bc7cbe706b0e8c72c573dcf7d40f5e5f8b7431da0dacad1cc67137f687e31dc6",
+          "data/local/market_research/classic_all_weather/risk-parity-v5_0_0/fred_dff.csv": "7c30c3248db83fe2d9389db3448a0082fe3734498189b5d0f034e00b82d37fd0"
+        }
+      },
+      "outcome": "冻结档案描述或协议设计完成"
+    },
+    {
+      "experiment_id": "scenario-design",
+      "metrics": {
+        "capitulation_separate": true,
+        "cases": [
+          {
+            "A": "improving",
+            "B": "low",
+            "C": "present",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资与需求环境改善",
+              "估值与行为风险已经释放",
+              "新增买方有合格确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "improving-low-present",
+            "shared_A_partial_anchor_count": 18,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "有确认时核查持续及反转",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "improving",
+            "B": "low",
+            "C": "absent",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资与需求环境改善",
+              "估值与行为风险已经释放",
+              "合格完整记录未显示确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "improving-low-absent",
+            "shared_A_partial_anchor_count": 18,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "等待确认，反弹可能再次失败",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "improving",
+            "B": "high",
+            "C": "present",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资与需求环境改善",
+              "估值或拥挤风险仍待释放",
+              "新增买方有合格确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "improving-high-present",
+            "shared_A_partial_anchor_count": 18,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "有确认时核查持续及反转",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "improving",
+            "B": "high",
+            "C": "absent",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资与需求环境改善",
+              "估值或拥挤风险仍待释放",
+              "合格完整记录未显示确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "improving-high-absent",
+            "shared_A_partial_anchor_count": 18,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "等待确认，反弹可能再次失败",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "deteriorating",
+            "B": "low",
+            "C": "present",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资约束增加",
+              "估值与行为风险已经释放",
+              "新增买方有合格确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "deteriorating-low-present",
+            "shared_A_partial_anchor_count": 23,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "有确认时核查持续及反转",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "deteriorating",
+            "B": "low",
+            "C": "absent",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资约束增加",
+              "估值与行为风险已经释放",
+              "合格完整记录未显示确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "deteriorating-low-absent",
+            "shared_A_partial_anchor_count": 23,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "等待确认，反弹可能再次失败",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "deteriorating",
+            "B": "high",
+            "C": "present",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资约束增加",
+              "估值或拥挤风险仍待释放",
+              "新增买方有合格确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "deteriorating-high-present",
+            "shared_A_partial_anchor_count": 23,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "有确认时核查持续及反转",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          },
+          {
+            "A": "deteriorating",
+            "B": "high",
+            "C": "absent",
+            "counterevidence": "M2 退出后再低、M3无严格共同窗，单轴难以解释联合状态。",
+            "failure": "版次断裂、主导事件剔除后支持消失或多轴由同一价格重复编码。",
+            "historical_full_matches": [],
+            "mechanism": [
+              "融资约束增加",
+              "估值或拥挤风险仍待释放",
+              "合格完整记录未显示确认"
+            ],
+            "missing": "独立BTC估值/行为与修复时点；历史空位留空。",
+            "observable_conditions": {
+              "A": "利率与美元同向变化且版本合规",
+              "B": "独立估值/行为代理达到相应高低",
+              "C": "独立合规修复代理，完整负向证据方可记无"
+            },
+            "probability": null,
+            "scenario_id": "deteriorating-high-absent",
+            "shared_A_partial_anchor_count": 23,
+            "support": "A的方向锚共享在相同方向四格；这不是该格的独立联合支持。",
+            "theoretical_path": "等待确认，反弹可能再次失败",
+            "transition": "新周期满足三轴独立时点后转换，缺失则回到未知。"
+          }
+        ],
+        "counterexamples": [
+          [
+            "内生风险重置约四年",
+            "三个完整日期区间仅支持描述；60%档退出后可再创新低",
+            "在事先锁定的状态口径下，留一周期后顺序消失或仅是回撤重述。"
+          ],
+          [
+            "经济活动与 BTC 同步或错位",
+            "两次减半日期可落在同一开放宏观阶段；BTC同窗无完整NBER谷到谷。",
+            "用合规政策与金融条件时钟交叉后错位消失，或只有一个主导事件。"
+          ],
+          [
+            "宏观改善、出清及修复可分开",
+            "近钟成交额是接收线索，不能指认新买方；DFF事后变化不能识别预期。",
+            "加入独立时钟后顺序不能区分，或最大折删除后支持清零。"
+          ],
+          [
+            "技术投资可能延长经济活动",
+            "原文提出技术资本形成的机制，当前缺跨年代的同期资本开支与生产率版次。",
+            "多历史事件中延长未超过金融条件与政策安慰剂。"
+          ],
+          [
+            "有限资金分档可能改善路径",
+            "v3 同等出资和固定资本成绩都未通过。",
+            "等风险与同资金预算扣成本后消失，或改善仅来自单事件。"
+          ]
+        ],
+        "coverage": {
+          "at_least_one_unknown": 102,
+          "full": 0,
+          "partial_A_anchors": {
+            "deteriorating": 23,
+            "improving": 18
+          }
+        },
+        "pressure_design": [
+          {
+            "archive_link": "2020与2024两次减半落在同一开放的NBER事后阶段，仅作为错位索引",
+            "changes": "只推迟金融条件转换",
+            "executed": false,
+            "failure_mode": "等待恢复期的现金拖累及尾部风险",
+            "future_measures": "同资金路径尾损、现金等待、恢复延迟",
+            "holds_fixed": "保留供给日期、BTC内生输入、现金与仓位约束",
+            "id": "P1",
+            "limits": "历史链接只作索引；不推断发生概率、预测增量、预期收益或最优敞口。",
+            "linked_event_ids": [
+              "HALV-3",
+              "HALV-4"
+            ],
+            "scenario": "正常 BTC 四年先验、宏观恶化阶段延长"
+          },
+          {
+            "archive_link": "M2 60%档新低反例",
+            "changes": "使早期修复确认随后失败",
+            "executed": false,
+            "failure_mode": "多次加仓误动作与回补风险",
+            "future_measures": "反复切换次数、最大回撤与资金消耗",
+            "holds_fixed": "保留深跌幅度、供给先验、成本与预算",
+            "id": "P2",
+            "limits": "历史链接只作索引；不推断发生概率、预测增量、预期收益或最优敞口。",
+            "linked_event_ids": [
+              "DD-03",
+              "DD-04",
+              "DD-06",
+              "DD-09",
+              "DD-10",
+              "DD-11",
+              "DD-14",
+              "DD-17",
+              "DD-18",
+              "DD-19",
+              "DD-21",
+              "DD-22",
+              "DD-23",
+              "DD-25",
+              "DD-26",
+              "DD-27",
+              "DD-29",
+              "DD-30",
+              "DD-32"
+            ],
+            "scenario": "深跌反弹后再创新低"
+          },
+          {
+            "archive_link": "M3 成交额证据及无法确认出清的限制",
+            "changes": "拉长出清到宏观改善的间隔",
+            "executed": false,
+            "failure_mode": "把压力释放误作修复所产生的暴露",
+            "future_measures": "维持期下行尾部、无效启动次数、现金储备",
+            "holds_fixed": "保留同一初始出清及被动降杠杆程度、现金预算",
+            "id": "P3",
+            "limits": "历史链接只作索引；不推断发生概率、预测增量、预期收益或最优敞口。",
+            "linked_event_ids": [
+              "DD-32"
+            ],
+            "scenario": "旧风险出清但流动性改善迟到"
+          },
+          {
+            "archive_link": "使用 DFF 降低片段作定位；可交易的宽松与修复时间未被同时确认",
+            "changes": "延迟独立恢复确认",
+            "executed": false,
+            "failure_mode": "预支宏观宽松导致的假反弹",
+            "future_measures": "确认间隔、回撤和过早恢复次数",
+            "holds_fixed": "保留宏观方向、开始时点与 BTC 回撤背景",
+            "id": "P4",
+            "limits": "历史链接只作索引；不推断发生概率、预测增量、预期收益或最优敞口。",
+            "linked_event_ids": [
+              "DFF-01",
+              "DFF-02",
+              "DFF-03",
+              "DFF-04",
+              "DFF-06",
+              "DFF-07",
+              "DFF-09",
+              "DFF-14",
+              "DFF-15",
+              "DFF-16",
+              "DFF-24",
+              "DFF-25",
+              "DFF-26"
+            ],
+            "scenario": "宏观宽松而 BTC 修复推迟"
+          },
+          {
+            "archive_link": "只用深跌代理与金融恶化重叠作为线索，真实低风险留空",
+            "changes": "延长公开金融压力阶段",
+            "executed": false,
+            "failure_mode": "机械分档快速耗尽逆周期资金",
+            "future_measures": "停留深区资金消耗、尾部和恢复",
+            "holds_fixed": "保留 BTC 风险假设、资本约束与原始波动冲击",
+            "id": "P5",
+            "limits": "历史链接只作索引；不推断发生概率、预测增量、预期收益或最优敞口。",
+            "linked_event_ids": [],
+            "scenario": "内生风险低但金融条件持续收紧"
+          },
+          {
+            "archive_link": "金融方向月段转换提供档案索引；实际市场修复留空",
+            "changes": "单独插入金融方向反转",
+            "executed": false,
+            "failure_mode": "分档恢复确认过慢或风险路径反转",
+            "future_measures": "回撤峰谷、压力后风险超支与反复操作",
+            "holds_fixed": "保持同一市场初始恢复进度、现金余额及负担",
+            "id": "P6",
+            "limits": "历史链接只作索引；不推断发生概率、预测增量、预期收益或最优敞口。",
+            "linked_event_ids": [
+              "FIN-01",
+              "FIN-02",
+              "FIN-03",
+              "FIN-04",
+              "FIN-05",
+              "FIN-06",
+              "FIN-07",
+              "FIN-08",
+              "FIN-09",
+              "FIN-10",
+              "FIN-11",
+              "FIN-12",
+              "FIN-13",
+              "FIN-14",
+              "FIN-15",
+              "FIN-16",
+              "FIN-17",
+              "FIN-18",
+              "FIN-19",
+              "FIN-20",
+              "FIN-21",
+              "FIN-22",
+              "FIN-23",
+              "FIN-24",
+              "FIN-25"
+            ],
+            "scenario": "外部金融压力突然逆转既有修复"
+          }
+        ]
+      },
+      "outcome": "冻结档案描述或协议设计完成"
+    },
+    {
+      "experiment_id": "evidence-rebuild",
+      "metrics": {
+        "authorization_required": [
+          "any backfill acquisition",
+          "forward collection",
+          "paid source"
+        ],
+        "capture_schema": [
+          "source",
+          "series",
+          "observation_start_utc",
+          "observation_end_utc",
+          "version",
+          "source_release_utc",
+          "first_received_utc",
+          "raw_sha256",
+          "commit_id",
+          "visible_at_utc"
+        ],
+        "clock_grades": [
+          "public-as-of",
+          "strict-as-of",
+          "archive-only",
+          "independent-forward"
+        ],
+        "collection_started": false,
+        "routes": [
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "M1公开91月与CPI共同；本机严格缺口",
+            "first_possible_maturity": "季度新发布后可用于状态，效果等待两个完整宏观周期",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "GDP初版",
+            "potential_source": "ALFRED初版及BEA发布时间",
+            "reusable": "M1公开91月与CPI共同；本机严格缺口",
+            "version_clock_requirements": "同一版收据及提交、日期/时分和修订台账"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "M1档案214个月初版；严格缺口",
+            "first_possible_maturity": "新月度收据后可用于状态，不增加真实宏观周期",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "CPI初版",
+            "potential_source": "ALFRED／BLS 同版与发布日历",
+            "reusable": "M1档案214个月初版；严格缺口",
+            "version_clock_requirements": "初版时分、接收及规范化提交；期限和季调版本分开"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "M1公开共同92月，四项共同55月，严格0",
+            "first_possible_maturity": "本次只做方向描述，模型暖机及完整周期另计",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "DGS10与广义美元",
+            "potential_source": "ALFRED／Fed 公告及同版数据",
+            "reusable": "M1公开共同92月，四项共同55月，严格0",
+            "version_clock_requirements": "按原始日历确认纽约时点，补实际接收、提交；保留本次公开重构"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "M0 ALFRED利差覆盖有限；ICE来源条款待核",
+            "first_possible_maturity": "周/月完成后可审计，少周期不因更长表格增长",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "信用压力",
+            "potential_source": "FRED／ALFRED 所列发布者及有语料许可供方",
+            "reusable": "M0 ALFRED利差覆盖有限；ICE来源条款待核",
+            "version_clock_requirements": "发布、修订、receipt和取用许可分别核验"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "只有 DFF 事后归档；实际行动和预期时间带缺",
+            "first_possible_maturity": "预期和实际时钟未对齐前无法识别领先",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "政策利率与预期",
+            "potential_source": "Fed 原公告、利率期货结算版与交易所条款",
+            "reusable": "只有 DFF 事后归档；实际行动和预期时间带缺",
+            "version_clock_requirements": "原公告UTC、档案版本、实际可用及规范化提交"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "WALCL公开5618日、严格10日、成熟0；多国同版及TGA/RRP缺",
+            "first_possible_maturity": "同币同周同版且时点可用后才计算，周期仍需自然积累",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "全球净流动性",
+            "potential_source": "Fed/H.4.1、财政部及纽约联储、各国央行与公开FX日历",
+            "reusable": "WALCL公开5618日、严格10日、成熟0；多国同版及TGA/RRP缺",
+            "version_clock_requirements": "各国初版统一发布日期、本机收据和FX合同；不以一家央行替代"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "BTC-REF与现货日档案可复用，E2",
+            "first_possible_maturity": "完整暖机后形成原点；不等于独立长周期",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "回撤／水下／SMA365",
+            "potential_source": "已有关联档案及日线逐时点凭证",
+            "reusable": "BTC-REF与现货日档案可复用，E2",
+            "version_clock_requirements": "完成日线、缺口处理、首版与修订；Z2另用UTC20"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "历史日期及确认可校验",
+            "first_possible_maturity": "已发生的区块确认后可更新先验；非独立资产周期",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "减半时间",
+            "potential_source": "已有区块高度与确认记录",
+            "reusable": "历史日期及确认可校验",
+            "version_clock_requirements": "将UTC次日才生效与市场实际接收区分"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "档案5789日、严格0",
+            "first_possible_maturity": "有同版首笔可做状态，旧365日路径不复开",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "MVRV",
+            "potential_source": "冻结Coin Metrics归档；具合法vintage访问的供方待核",
+            "reusable": "档案5789日、严格0",
+            "version_clock_requirements": "首版、修订、实际接收、提交，不使用指标计算完成代替发布"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "统一版本、实体分类与分母缺",
+            "first_possible_maturity": "必须完成确认与密封，无法重建的历史留空",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "持仓盈亏、热力资本",
+            "potential_source": "链上公开定义与有版本许可的供方",
+            "reusable": "统一版本、实体分类与分母缺",
+            "version_clock_requirements": "链块重组、实体版本、真实接收与提交须留下摘要"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "稳定版本和历史采样缺",
+            "first_possible_maturity": "实际授权收据后累积，旧档重构不升级前瞻",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "社会情绪、投机热度",
+            "potential_source": "已许可搜索/社交来源、可复算规则",
+            "reusable": "稳定版本和历史采样缺",
+            "version_clock_requirements": "原始采样发布时间、样本框架及修改记录"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "M3 3352日载荷匹配，近钟6日，严格共同0",
+            "first_possible_maturity": "至少60完整过去日暖机，30日close-only标签次日起成熟",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "BTC现货成交额",
+            "potential_source": "既有Binance现货和版本化手工隔离收据设计",
+            "reusable": "M3 3352日载荷匹配，近钟6日，严格共同0",
+            "version_clock_requirements": "逐日首见、修订、接收、提交和UTC00:15截止"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "M3 7797条载荷匹配、近结算接收0",
+            "first_possible_maturity": "至少21完整历史日及确认，再等30日标签；严格起点由真实授权决定",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "资金费率",
+            "potential_source": "既有Binance USD-M结算档；仅保留合法未来一次留存设计",
+            "reusable": "M3 7797条载荷匹配、近结算接收0",
+            "version_clock_requirements": "8小时结算时点、首次公开、接收、标准化提交与同日版本"
+          },
+          {
+            "cost_permission": "待核；本轮仅设计，若付费、增量留存或独立前瞻须另行授权。",
+            "current": "鲸鱼私有分数、清算/OI与历史盘口缺位",
+            "first_possible_maturity": "可解释代理先做时点校验，独立深跌事件不足仍阻塞",
+            "independent_cycle_constraint": "合法版本重构只改善覆盖；新增档案不能快速创造独立四年或八年事件。",
+            "input": "巨鲸、杠杆及流动性",
+            "potential_source": "可复算链上流量或合规历史交易所档案，费用/授权待核",
+            "reusable": "鲸鱼私有分数、清算/OI与历史盘口缺位",
+            "version_clock_requirements": "定义、实体或清算方式、同版历史、真实接收与提交"
+          }
+        ]
+      },
+      "outcome": "冻结档案描述或协议设计完成"
+    },
+    {
+      "experiment_id": "next-gates",
+      "metrics": {
+        "M1_complete_cycles_required": 2,
+        "M3_economic_improvement_min": 0.05,
+        "M3_separated_complete_required": [
+          32,
+          2
+        ],
+        "design": "S1 只复核固定历史全集和证据分层：预注册后定格反例；对市场主导事件、最大验证折和减半区间做留一描述；未知保持未知。S2补齐数据/前瞻及S3效果另审；M1两段、M3 32/2/5%门槛原样。",
+        "effect_fitted": false,
+        "independent_forward": 0,
+        "negative_trend_effects": {
+          "reference_longest": [
+            -0.0020386623306225538,
+            -0.003459041578229405,
+            -0.0032161883120025436
+          ],
+          "reference_matched": [
+            -0.06257305705047123,
+            -0.022789276972685624,
+            -0.05500599009813034
+          ],
+          "spot_matched": [
+            -0.029828483317820842,
+            -0.013539116828812592,
+            -0.020851102053339288
+          ]
+        },
+        "prior_365": "CLOSED_8_OF_12"
+      },
+      "outcome": "冻结档案描述或协议设计完成"
+    }
+  ],
+  "failed_experiments": [
+    "v3 365日8<12已结案；M1宏观严格共同和BTC完整NBER同窗为0。",
+    "M2描述不能确认风险底部；M3严格共同0、合格完整折1，正式效果未准入。"
+  ],
+  "input_hash": "f6200264b4ce2e900238361b24b32d07d8c511430d0edc223a782da1dc4ca88a",
+  "limitations": [
+    "M1公共方向只作三月符号观察，不验证 M-C 分数或严格历史金融状态。",
+    "深回撤只说明累计价格位置。90日新低反例是未来档案标签，无法当实时估值或市场底部。",
+    "同一BTC行情、回撤阈值、连续时段及宏观覆盖窗口彼此依赖，全部情景保持未分配概率。",
+    "DFF为已见观察代理，NBER为事后经济活动标签；当前没有对齐政策期货与公告来判断领先。",
+    "固定压力测试只设计；未来输入补齐也需真实独立周期、前瞻与合规时钟。"
+  ],
+  "output_hash": "861b1125d3fb1d424c5d0418c4ada4b8d788bdc8bd901ebda709148ff5911b59",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v41_s0 H:/Quant <empty-output-dir> --code 790cbb8b9b201891aa09b1cb068f3720dffb3a1a",
+  "robustness_results": [
+    "M2全事件而非筛成功个案；合并跨阈值/交易所同日重叠并保留成员。",
+    "最低风险、出清、修复、政策预期没有合规时点时保留未知；不估概率。"
+  ],
+  "run_id": "cycle-scenarios-v4-1-s0-01",
+  "task_id": "v4-1-cycle-scenario-design",
+  "task_version": "v1"
+}
