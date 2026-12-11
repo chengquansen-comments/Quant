@@ -1,0 +1,72 @@
+{
+  "acceptance_criteria": [
+    "本地全窗、基线、风险匹配通过核验。",
+    "报告固定矩阵、成本及延迟。"
+  ],
+  "author": "planning-user-authorized",
+  "baseline": "ERC100-M4375@1.2.0",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [],
+  "experiments": [
+    {
+      "experiment_id": "a0",
+      "method": "冻结组合"
+    },
+    {
+      "experiment_id": "a1",
+      "method": "QQQ替换SPY"
+    },
+    {
+      "experiment_id": "a2",
+      "method": "股票组固定等权"
+    },
+    {
+      "experiment_id": "a3",
+      "method": "组内等风险"
+    },
+    {
+      "experiment_id": "a4",
+      "method": "组内相对动量"
+    },
+    {
+      "experiment_id": "a5",
+      "method": "独立资产25%股票预算"
+    },
+    {
+      "experiment_id": "a6",
+      "method": "独立资产40%股票预算"
+    },
+    {
+      "experiment_id": "benchmarks",
+      "method": "冻结强基准"
+    },
+    {
+      "experiment_id": "matching",
+      "method": "风险及敞口匹配"
+    }
+  ],
+  "expires_at": "2026-12-12T11:34:56Z",
+  "hypothesis": "AW-X X1-QQQ独立固定实验。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "aw-x-excess-return-v1",
+  "primary_metric": "净CAGR超过SPY且最大回撤不大于15.7748%，次级为匹配风险下增量。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b842ead8213883e41ecd462268eede9e873d518/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d16b1de86f664205d8efbaa2387141f277ffab94/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz"
+  ],
+  "stop_condition": "数据缺失即报告并停止；后续风控须另行授权。",
+  "task_id": "x1-qqq",
+  "task_version": "1.0.0"
+}
