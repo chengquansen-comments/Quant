@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796954373,
+  "source": {
+    "commit": "12772763020e8fdf9949117e70a5539647739381",
+    "path": "research_hub/inbox/crypto-v4-m2-btc-reset-description.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "8bed89043cd75329bb112223b7eab07030ac40c82d088695ded554d005e2a98b"
+}
