@@ -1,0 +1,63 @@
+{
+  "acceptance_criteria": [
+    "逐笔时点证据分级，无法核验则明确阻塞。",
+    "主期限30日，7/90仅敏感性；正式效果申请至少32分离标签、2合格完整折、5%经济增量及事前统计稳健性门槛。",
+    "深跌分层及最大事件剔除计数，深侧不足不作正式推断；仅C1/C2，不扩候选。",
+    "完成八文件、固定代码/证据SHA及输入哈希，更新UNDER_REVIEW，通过已有Codex→原ChatGPT Planning通路自动发送唯一REVIEW_REQUEST，包含项目/任务/版本/run、固定证据索引、Schema及目标Review路径，保存实际送达回执；等待独立裁决，不自行推进。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "Vol30、Down30、EWMA；原价格趋势负面对照；出清另对照纯回撤、跌幅和波动率。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m0-evidence-and-design",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "receipt-audit",
+      "method": "仅C1 Binance BTCUSDT现货日成交额及C2资金费率；逐笔核对观察/结算、首次公开、实际接收、规范化提交、截止与缺失，重点核验6个近钟成交额日及资金费0/7797；近钟不等于合格。"
+    },
+    {
+      "experiment_id": "support-count",
+      "method": "冻结UTC完成日线及00:15截止，按原30日close-only MAE标签成熟/隔离及同窗规则计数，不计算效果；7/90日仅预设敏感性。20/40/60%双侧报告原点、分离标签、连续事件、最大集中度、删最大事件及折后的计数。"
+    },
+    {
+      "experiment_id": "preregistration",
+      "method": "C1仅过去完整成交额分位结合深跌，C2仅资金费回归历史中性区域；提出唯一窗口/阈值/持续条件及反例，禁止搜索效果。冻结未来三基线配对MSE、Holm比较族、区块置信区间、跨折方向及最大事件/折剔除规则，待Planning批准。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "出清与修复是不同机制；成交额异常与资金费回归中性仅为待核候选。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.0",
+  "primary_metric": "合格时点、共同成熟原点、独立事件和分离标签支持及可复核预注册。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md"
+  ],
+  "stop_condition": "仅现有冻结资料及只读本地归档；无新效果拟合、仓位优化、补采、生产、交易或前瞻启动；365日路径保持结案。时点或样本不足则降级或阻塞，不换候选、不降门槛。保持Z2/JM8/V7和停采不变。",
+  "task_id": "v4-m3-recovery-clock-preregistration",
+  "task_version": "v1"
+}

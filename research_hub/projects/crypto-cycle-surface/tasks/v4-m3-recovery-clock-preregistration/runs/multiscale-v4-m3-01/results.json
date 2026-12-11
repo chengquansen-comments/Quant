@@ -1,0 +1,2179 @@
+{
+  "baseline_results": [
+    "波动率、下行波动率与EWMA是三个强对照；保留原价格趋势负面证据。"
+  ],
+  "code_commit": "ee7f5b3690d5dcc9a2827385e362eb9a5e124c19",
+  "data_manifest": {
+    "assets": [
+      "BTCUSDT spot",
+      "BTCUSDT USD-M funding"
+    ],
+    "data_window": "原C冻结到2026-12-09；现有活动清单UTC口径。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+        "scope": "Planning 固定依赖",
+        "sha256": "3427102c1f51ee3be1d08468a5d9105d2b0584a598b8cc00bb0cadb70143cf4a"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+        "scope": "Planning 固定依赖",
+        "sha256": "cbe85719fe7b7b56e59c14d0bebf3ef7036886c1c5f261f2bc19e73c760f6d49"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+        "scope": "Planning 固定依赖",
+        "sha256": "562878e832f373af62015ddfbf257ad34716265a662bfef0b5f337d28834b68f"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+        "scope": "Planning 固定依赖",
+        "sha256": "9ae2ef9e56f78783c030cd56b42ac8e61eaa933bf879dc88633752a013923ea4"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+        "scope": "Planning 固定依赖",
+        "sha256": "925e29994f633ac81b5c560dfb1fa2dba362fbf15d6f2ae853ab1f36555388e0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+        "scope": "Planning 固定依赖",
+        "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+        "scope": "Planning 固定依赖",
+        "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+        "scope": "Planning 固定依赖",
+        "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+        "scope": "Planning 固定依赖",
+        "sha256": "6c6a48e8f762834b22c2f65a61bf5802cc08e0593802f440bc9d4fd619888aaf"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/ee7f5b3690d5dcc9a2827385e362eb9a5e124c19/research_hub/v4_m3_scope.json",
+        "scope": "作用域与窗口预冻结",
+        "sha256": "9adf62245fee5d9386b2e79120db681117daa5566474caff06409acd3c8db851"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "原 C 标签、训练与折界",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+        "scope": "BTCUSDT冻结公开日因子",
+        "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+      }
+    ],
+    "visibility": "档案、近钟与严格可用分列。E2；独立前瞻0。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ee7f5b3690d5dcc9a2827385e362eb9a5e124c19/research_hub/v4_m3_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "receipt-audit",
+      "metrics": {
+        "bar_match_rows": 3352,
+        "bar_nearby_rows": [
+          {
+            "close": "2026-10-15T23:59:59.999000+00:00",
+            "date": "2026-10-15",
+            "first_public": null,
+            "joined_commit": null,
+            "nearby": true,
+            "raw_hash": "15ef70e3a083e5c2e28f76a86b3583974ce7cee71cc016887679c03dc9e08196",
+            "raw_match": true,
+            "received": "2026-10-16T00:13:18.432000+00:00",
+            "strict": false
+          },
+          {
+            "close": "2026-10-16T23:59:59.999000+00:00",
+            "date": "2026-10-16",
+            "first_public": null,
+            "joined_commit": null,
+            "nearby": true,
+            "raw_hash": "ddbe79a845223bd7172cd1c87b8f74ef67e5cad86890b2e2a2d2ba78a68af6bd",
+            "raw_match": true,
+            "received": "2026-10-17T00:13:24.377000+00:00",
+            "strict": false
+          },
+          {
+            "close": "2026-10-17T23:59:59.999000+00:00",
+            "date": "2026-10-17",
+            "first_public": null,
+            "joined_commit": null,
+            "nearby": true,
+            "raw_hash": "40c39c958d7c022d4bfa98412ac813c11a6a55da75937c11b6d97999b8f4b704",
+            "raw_match": true,
+            "received": "2026-10-18T00:13:18.344000+00:00",
+            "strict": false
+          },
+          {
+            "close": "2026-10-19T23:59:59.999000+00:00",
+            "date": "2026-10-19",
+            "first_public": null,
+            "joined_commit": null,
+            "nearby": true,
+            "raw_hash": "c46ba30fcf77decbb501dae58f11f2f563ca3bde3e3fda6b9097baf4bc0afea8",
+            "raw_match": true,
+            "received": "2026-10-20T00:13:19.842000+00:00",
+            "strict": false
+          },
+          {
+            "close": "2026-10-20T23:59:59.999000+00:00",
+            "date": "2026-10-20",
+            "first_public": null,
+            "joined_commit": null,
+            "nearby": true,
+            "raw_hash": "e077beccf6d9f6dba4c696693f9a8e3a04bff05a549b136f162446f79671bbd2",
+            "raw_match": true,
+            "received": "2026-10-21T00:13:20.931000+00:00",
+            "strict": false
+          },
+          {
+            "close": "2026-10-21T23:59:59.999000+00:00",
+            "date": "2026-10-21",
+            "first_public": null,
+            "joined_commit": null,
+            "nearby": true,
+            "raw_hash": "d221a4368f55ac29886136c47122070ddb16ea9e435ec3a19bfd58db47ea266d",
+            "raw_match": true,
+            "received": "2026-10-22T00:13:17.129000+00:00",
+            "strict": false
+          }
+        ],
+        "bar_rows": 3352,
+        "bars_commit_qualified_days": 0,
+        "bars_traced_sha256": "2009d02fa7ace4f0d882984813bd1142be69b2abc9cbf8b05e1c508e22f6fe54",
+        "first_funding_received": "2026-10-14T15:54:03.138000+00:00",
+        "funding_commit_qualified_ticks": 0,
+        "funding_match_rows": 7797,
+        "funding_nearby_count": 0,
+        "funding_rows": 7797,
+        "funding_ticks_matching_settlement": 7797,
+        "funding_traced_sha256": "c4e5bea0687dae817d559f04a932e0423fc65fa76067424ffea86d1d94d54b1f",
+        "generation": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+        "local_source_sha256": {
+          "data/local/data_center/checkpoints/honghao2027/committed.json": "fc50a764dc738ff408d1e4a8720f3944312b90ce6a9f6c776b1b876e10113303",
+          "data/local/data_center/normalized/manifest.json": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af",
+          "data/local/data_center/raw/binance/0ec1f97973beede6cac4e40aef682861309e8d56694da4e0efefb784deb0038c.json": "0ec1f97973beede6cac4e40aef682861309e8d56694da4e0efefb784deb0038c",
+          "data/local/data_center/raw/binance/15ef70e3a083e5c2e28f76a86b3583974ce7cee71cc016887679c03dc9e08196.json": "15ef70e3a083e5c2e28f76a86b3583974ce7cee71cc016887679c03dc9e08196",
+          "data/local/data_center/raw/binance/1cf04271ad1e1e8cb5a54c5ff9488e26344d61f28009a35aa751638f7d879ab9.json": "1cf04271ad1e1e8cb5a54c5ff9488e26344d61f28009a35aa751638f7d879ab9",
+          "data/local/data_center/raw/binance/25970056954f7390e40964637f9595e21ad61b0db4e1c9bee7fb6a0ae4cf3e2a.json": "25970056954f7390e40964637f9595e21ad61b0db4e1c9bee7fb6a0ae4cf3e2a",
+          "data/local/data_center/raw/binance/33a5592b8ef151e77093cf93f807d0b18f5d49155108d6c130c252547ecf324a.json": "33a5592b8ef151e77093cf93f807d0b18f5d49155108d6c130c252547ecf324a",
+          "data/local/data_center/raw/binance/3825ad651046ef6183bc7a6d34e95f58ca40ad1b8e668e6bbf668644d76bfcb3.json": "3825ad651046ef6183bc7a6d34e95f58ca40ad1b8e668e6bbf668644d76bfcb3",
+          "data/local/data_center/raw/binance/3d6738cbdfc0f876a98c53698797edc8df3e988d3b5bbc1f09598b07c88560ad.json": "3d6738cbdfc0f876a98c53698797edc8df3e988d3b5bbc1f09598b07c88560ad",
+          "data/local/data_center/raw/binance/40c39c958d7c022d4bfa98412ac813c11a6a55da75937c11b6d97999b8f4b704.json": "40c39c958d7c022d4bfa98412ac813c11a6a55da75937c11b6d97999b8f4b704",
+          "data/local/data_center/raw/binance/423950283f8dd3935c49bcba05b69be1759ed84ae32783a3e3b876e5f87ea2a5.json": "423950283f8dd3935c49bcba05b69be1759ed84ae32783a3e3b876e5f87ea2a5",
+          "data/local/data_center/raw/binance/5049b6566313a4923388791488d968e07c2be595922729fdeedc20869843d251.json": "5049b6566313a4923388791488d968e07c2be595922729fdeedc20869843d251",
+          "data/local/data_center/raw/binance/522f0ac98b690ecbaf95152d93fb65487d33f7e829e9c663dc3ab0f6b1bdb176.json": "522f0ac98b690ecbaf95152d93fb65487d33f7e829e9c663dc3ab0f6b1bdb176",
+          "data/local/data_center/raw/binance/52d55d1c4c5772f7954e13233506d33fc8eeb488261b6d07e5078501f1b02925.json": "52d55d1c4c5772f7954e13233506d33fc8eeb488261b6d07e5078501f1b02925",
+          "data/local/data_center/raw/binance/5a6f11bea5349fece625ca6ffdee9730b243b890f04f0dd68ef24583ffe28975.json": "5a6f11bea5349fece625ca6ffdee9730b243b890f04f0dd68ef24583ffe28975",
+          "data/local/data_center/raw/binance/5baf8680ee285dc8c023ca1608e3052031b417275fa2b690874ae90bf3896d3c.json": "5baf8680ee285dc8c023ca1608e3052031b417275fa2b690874ae90bf3896d3c",
+          "data/local/data_center/raw/binance/5ce9ff0f61a04bfcae0ddd22c8ae8daf0e8f756257389a437b066b13bf8ebedc.json.gz": "d221a4368f55ac29886136c47122070ddb16ea9e435ec3a19bfd58db47ea266d",
+          "data/local/data_center/raw/binance/66c475ae3448aa6222b94e55424f764b107bdb19b4e7d2f61172b1ce67153040.json.gz": "aab9d14492be80a6ace1fc84b41b46d246c775e0bb91080c8dd36ddcb94c6595",
+          "data/local/data_center/raw/binance/8da54b0e5e32ee1a006b7b0c9724c6a5b51c5db41e20f14bff2ee110fcd133e1.json": "8da54b0e5e32ee1a006b7b0c9724c6a5b51c5db41e20f14bff2ee110fcd133e1",
+          "data/local/data_center/raw/binance/a036648d0c3521cdb117c205720fac4d530908d1bedb534915d368a23bb4b62f.json": "a036648d0c3521cdb117c205720fac4d530908d1bedb534915d368a23bb4b62f",
+          "data/local/data_center/raw/binance/abb4aca30a03528dfa17c3d941479af1e6070994f6ea2009b48b617e6795a294.json": "abb4aca30a03528dfa17c3d941479af1e6070994f6ea2009b48b617e6795a294",
+          "data/local/data_center/raw/binance/ad8e1dc58fa8ff789a16ac6d9dd520c9659fd761e697715d1aa863a8b22657d0.json": "ad8e1dc58fa8ff789a16ac6d9dd520c9659fd761e697715d1aa863a8b22657d0",
+          "data/local/data_center/raw/binance/b6bfb4b144809acef8accba135a2eb8d9b9661ae7a34899e7214548af0e0c2ae.json": "b6bfb4b144809acef8accba135a2eb8d9b9661ae7a34899e7214548af0e0c2ae",
+          "data/local/data_center/raw/binance/b907f2372fc9e8daa047a9ca69c0ed82f49d4c09e8c291651e2303268d00b908.json.gz": "18f319f17db76a8e731666f29be006f7aa5f27a2fca1425e28cae689442b5722",
+          "data/local/data_center/raw/binance/bc9e8aeb3414da9b5514087be7e3b37ab4675ace890466fa28c80153b2814a7e.json": "bc9e8aeb3414da9b5514087be7e3b37ab4675ace890466fa28c80153b2814a7e",
+          "data/local/data_center/raw/binance/c37f92626f9294f2ee4ba626aaf34701cee75b5c352db0954bdc812ae7bbdfb4.json": "c37f92626f9294f2ee4ba626aaf34701cee75b5c352db0954bdc812ae7bbdfb4",
+          "data/local/data_center/raw/binance/c46ba30fcf77decbb501dae58f11f2f563ca3bde3e3fda6b9097baf4bc0afea8.json": "c46ba30fcf77decbb501dae58f11f2f563ca3bde3e3fda6b9097baf4bc0afea8",
+          "data/local/data_center/raw/binance/ddbe79a845223bd7172cd1c87b8f74ef67e5cad86890b2e2a2d2ba78a68af6bd.json": "ddbe79a845223bd7172cd1c87b8f74ef67e5cad86890b2e2a2d2ba78a68af6bd",
+          "data/local/data_center/raw/binance/e077beccf6d9f6dba4c696693f9a8e3a04bff05a549b136f162446f79671bbd2.json": "e077beccf6d9f6dba4c696693f9a8e3a04bff05a549b136f162446f79671bbd2",
+          "data/local/data_center/raw/binance/e6c0bbc2412094462649d6104e8dcf51e8725679d6b6e755bf49984ecce429ef.json": "e6c0bbc2412094462649d6104e8dcf51e8725679d6b6e755bf49984ecce429ef"
+        },
+        "quotes_matching_raw": 3352
+      },
+      "outcome": "准入审计完成；正式效果受阻"
+    },
+    {
+      "experiment_id": "support-count",
+      "metrics": {
+        "formal_effect_eligible": false,
+        "independent_forward": 0,
+        "windows": {
+          "30/funding_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 191,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4993,
+                "mature_test": 1409,
+                "mature_train": 161,
+                "scored": 1409,
+                "separated": 46,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1601,
+                "scored": 915,
+                "separated": 30,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 76,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "origins": 771,
+                "separated": 30,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 23,
+                "without_max_fold": 11
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 59,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 33,
+                "without_max_fold": 18
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5291044776119403,
+                "largest_event_start": "2024-01-26",
+                "origins": 1340,
+                "separated": 50,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 26,
+                "without_max_fold": 23
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 37,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 18,
+                "without_max_fold": 6
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5430597771023303,
+                "largest_event_start": "2023-10-15",
+                "origins": 1974,
+                "separated": 67,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 32,
+                "without_max_fold": 30
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 14,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 5,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2324
+          },
+          "30/joint_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 191,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4993,
+                "mature_test": 1409,
+                "mature_train": 161,
+                "scored": 1409,
+                "separated": 46,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1601,
+                "scored": 915,
+                "separated": 30,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 76,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "origins": 771,
+                "separated": 30,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 23,
+                "without_max_fold": 11
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 59,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 33,
+                "without_max_fold": 18
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5291044776119403,
+                "largest_event_start": "2024-01-26",
+                "origins": 1340,
+                "separated": 50,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 26,
+                "without_max_fold": 23
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 37,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 18,
+                "without_max_fold": 6
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5430597771023303,
+                "largest_event_start": "2023-10-15",
+                "origins": 1974,
+                "separated": 67,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 32,
+                "without_max_fold": 30
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 14,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 5,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2324
+          },
+          "30/joint_commit_proxy": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "30/joint_strict_first_public": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "30/parent": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 427,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4993,
+                "mature_test": 1409,
+                "mature_train": 397,
+                "scored": 1409,
+                "separated": 46,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5957,
+                "mature_test": 933,
+                "mature_train": 1837,
+                "scored": 933,
+                "separated": 31,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 77,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "origins": 771,
+                "separated": 30,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 23,
+                "without_max_fold": 11
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5187778485041374,
+                "largest_event_start": "2021-12-03",
+                "origins": 1571,
+                "separated": 59,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 33,
+                "without_max_fold": 18
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5220913107511046,
+                "largest_event_start": "2024-01-26",
+                "origins": 1358,
+                "separated": 51,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 27,
+                "without_max_fold": 23
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 37,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 18,
+                "without_max_fold": 6
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5471887550200804,
+                "largest_event_start": "2023-10-15",
+                "origins": 1992,
+                "separated": 68,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 32,
+                "without_max_fold": 31
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 14,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 5,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2342
+          },
+          "30/quote_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 427,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4993,
+                "mature_test": 1409,
+                "mature_train": 397,
+                "scored": 1409,
+                "separated": 46,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1837,
+                "scored": 915,
+                "separated": 30,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 76,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "origins": 771,
+                "separated": 30,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 23,
+                "without_max_fold": 11
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 59,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 33,
+                "without_max_fold": 18
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5291044776119403,
+                "largest_event_start": "2024-01-26",
+                "origins": 1340,
+                "separated": 50,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 26,
+                "without_max_fold": 23
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 37,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 18,
+                "without_max_fold": 6
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5430597771023303,
+                "largest_event_start": "2023-10-15",
+                "origins": 1974,
+                "separated": 67,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 32,
+                "without_max_fold": 30
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 14,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 5,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2324
+          },
+          "7/funding_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 214,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 5016,
+                "mature_test": 1432,
+                "mature_train": 207,
+                "scored": 1432,
+                "separated": 179,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1647,
+                "scored": 915,
+                "separated": 115,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 294,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2619647355163728,
+                "largest_event_start": "2025-04-19",
+                "origins": 794,
+                "separated": 106,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 80,
+                "without_max_fold": 38
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 204,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 102,
+                "without_max_fold": 56
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5370506236243581,
+                "largest_event_start": "2024-01-26",
+                "origins": 1363,
+                "separated": 181,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 89,
+                "without_max_fold": 84
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 130,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 56,
+                "without_max_fold": 21
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5483224837255883,
+                "largest_event_start": "2023-10-15",
+                "origins": 1997,
+                "separated": 256,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 118,
+                "without_max_fold": 115
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 47,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 13,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2347
+          },
+          "7/joint_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 214,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 5016,
+                "mature_test": 1432,
+                "mature_train": 207,
+                "scored": 1432,
+                "separated": 179,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1647,
+                "scored": 915,
+                "separated": 115,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 294,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2619647355163728,
+                "largest_event_start": "2025-04-19",
+                "origins": 794,
+                "separated": 106,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 80,
+                "without_max_fold": 38
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 204,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 102,
+                "without_max_fold": 56
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5370506236243581,
+                "largest_event_start": "2024-01-26",
+                "origins": 1363,
+                "separated": 181,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 89,
+                "without_max_fold": 84
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 130,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 56,
+                "without_max_fold": 21
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5483224837255883,
+                "largest_event_start": "2023-10-15",
+                "origins": 1997,
+                "separated": 256,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 118,
+                "without_max_fold": 115
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 47,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 13,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2347
+          },
+          "7/joint_commit_proxy": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "7/joint_strict_first_public": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "7/parent": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 450,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 5016,
+                "mature_test": 1432,
+                "mature_train": 443,
+                "scored": 1432,
+                "separated": 179,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5980,
+                "mature_test": 956,
+                "mature_train": 1883,
+                "scored": 956,
+                "separated": 120,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 299,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2619647355163728,
+                "largest_event_start": "2025-04-19",
+                "origins": 794,
+                "separated": 106,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 80,
+                "without_max_fold": 38
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5112923462986199,
+                "largest_event_start": "2021-12-03",
+                "origins": 1594,
+                "separated": 209,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 107,
+                "without_max_fold": 61
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5296671490593343,
+                "largest_event_start": "2024-01-26",
+                "origins": 1382,
+                "separated": 184,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 92,
+                "without_max_fold": 84
+              },
+              {
+                "events": 26,
+                "largest_event_share": 0.588469184890656,
+                "largest_event_start": "2022-04-21",
+                "origins": 1006,
+                "separated": 133,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 59,
+                "without_max_fold": 24
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5574092247301276,
+                "largest_event_start": "2023-10-15",
+                "origins": 2038,
+                "separated": 261,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 118,
+                "without_max_fold": 120
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 47,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 13,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2388
+          },
+          "7/quote_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 450,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 5016,
+                "mature_test": 1432,
+                "mature_train": 443,
+                "scored": 1432,
+                "separated": 179,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1883,
+                "scored": 915,
+                "separated": 115,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 294,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2619647355163728,
+                "largest_event_start": "2025-04-19",
+                "origins": 794,
+                "separated": 106,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 80,
+                "without_max_fold": 38
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 204,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 102,
+                "without_max_fold": 56
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5370506236243581,
+                "largest_event_start": "2024-01-26",
+                "origins": 1363,
+                "separated": 181,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 89,
+                "without_max_fold": 84
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 130,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 56,
+                "without_max_fold": 21
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5483224837255883,
+                "largest_event_start": "2023-10-15",
+                "origins": 1997,
+                "separated": 256,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 118,
+                "without_max_fold": 115
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 47,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 13,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2347
+          },
+          "90/funding_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 131,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4933,
+                "mature_test": 1349,
+                "mature_train": 41,
+                "scored": 1349,
+                "separated": 15,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5897,
+                "mature_test": 873,
+                "mature_train": 1481,
+                "scored": 873,
+                "separated": 10,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 25,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.27807486631016043,
+                "largest_event_start": "2025-04-19",
+                "origins": 748,
+                "separated": 11,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 8,
+                "without_max_fold": 4
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5278154681139756,
+                "largest_event_start": "2021-12-03",
+                "origins": 1474,
+                "separated": 21,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 13,
+                "without_max_fold": 7
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5273752012882448,
+                "largest_event_start": "2024-01-26",
+                "origins": 1242,
+                "separated": 18,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 10,
+                "without_max_fold": 8
+              },
+              {
+                "events": 24,
+                "largest_event_share": 0.6040816326530613,
+                "largest_event_start": "2022-04-21",
+                "origins": 980,
+                "separated": 13,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 6,
+                "without_max_fold": 2
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5181623931623932,
+                "largest_event_start": "2023-10-15",
+                "origins": 1872,
+                "separated": 23,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 12,
+                "without_max_fold": 10
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 6,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 3,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2222
+          },
+          "90/joint_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 131,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4933,
+                "mature_test": 1349,
+                "mature_train": 41,
+                "scored": 1349,
+                "separated": 15,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5897,
+                "mature_test": 873,
+                "mature_train": 1481,
+                "scored": 873,
+                "separated": 10,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 25,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.27807486631016043,
+                "largest_event_start": "2025-04-19",
+                "origins": 748,
+                "separated": 11,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 8,
+                "without_max_fold": 4
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5278154681139756,
+                "largest_event_start": "2021-12-03",
+                "origins": 1474,
+                "separated": 21,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 13,
+                "without_max_fold": 7
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5273752012882448,
+                "largest_event_start": "2024-01-26",
+                "origins": 1242,
+                "separated": 18,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 10,
+                "without_max_fold": 8
+              },
+              {
+                "events": 24,
+                "largest_event_share": 0.6040816326530613,
+                "largest_event_start": "2022-04-21",
+                "origins": 980,
+                "separated": 13,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 6,
+                "without_max_fold": 2
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5181623931623932,
+                "largest_event_start": "2023-10-15",
+                "origins": 1872,
+                "separated": 23,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 12,
+                "without_max_fold": 10
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 6,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 3,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2222
+          },
+          "90/joint_commit_proxy": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "90/joint_strict_first_public": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "90/parent": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 367,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4933,
+                "mature_test": 1349,
+                "mature_train": 277,
+                "scored": 1349,
+                "separated": 15,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5897,
+                "mature_test": 873,
+                "mature_train": 1717,
+                "scored": 873,
+                "separated": 10,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 25,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.27807486631016043,
+                "largest_event_start": "2025-04-19",
+                "origins": 748,
+                "separated": 11,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 8,
+                "without_max_fold": 4
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5278154681139756,
+                "largest_event_start": "2021-12-03",
+                "origins": 1474,
+                "separated": 21,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 13,
+                "without_max_fold": 7
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5273752012882448,
+                "largest_event_start": "2024-01-26",
+                "origins": 1242,
+                "separated": 18,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 10,
+                "without_max_fold": 8
+              },
+              {
+                "events": 24,
+                "largest_event_share": 0.6040816326530613,
+                "largest_event_start": "2022-04-21",
+                "origins": 980,
+                "separated": 13,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 6,
+                "without_max_fold": 2
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5181623931623932,
+                "largest_event_start": "2023-10-15",
+                "origins": 1872,
+                "separated": 23,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 12,
+                "without_max_fold": 10
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 6,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 3,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2222
+          },
+          "90/quote_archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 367,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4933,
+                "mature_test": 1349,
+                "mature_train": 277,
+                "scored": 1349,
+                "separated": 15,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5897,
+                "mature_test": 873,
+                "mature_train": 1717,
+                "scored": 873,
+                "separated": 10,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 25,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.27807486631016043,
+                "largest_event_start": "2025-04-19",
+                "origins": 748,
+                "separated": 11,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 8,
+                "without_max_fold": 4
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5278154681139756,
+                "largest_event_start": "2021-12-03",
+                "origins": 1474,
+                "separated": 21,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 13,
+                "without_max_fold": 7
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5273752012882448,
+                "largest_event_start": "2024-01-26",
+                "origins": 1242,
+                "separated": 18,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 10,
+                "without_max_fold": 8
+              },
+              {
+                "events": 24,
+                "largest_event_share": 0.6040816326530613,
+                "largest_event_start": "2022-04-21",
+                "origins": 980,
+                "separated": 13,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 6,
+                "without_max_fold": 2
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5181623931623932,
+                "largest_event_start": "2023-10-15",
+                "origins": 1872,
+                "separated": 23,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 12,
+                "without_max_fold": 10
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 6,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 3,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2222
+          }
+        }
+      },
+      "outcome": "准入审计完成；正式效果受阻"
+    },
+    {
+      "experiment_id": "preregistration",
+      "metrics": {
+        "bands": [
+          0.2,
+          0.4,
+          0.6
+        ],
+        "effect_gate": {
+          "bootstrap_draws": 499,
+          "complete_folds": 2,
+          "controls": [
+            "Vol30",
+            "Down30",
+            "EWMA",
+            "legacy-negative-trend-control"
+          ],
+          "drop_largest_event": true,
+          "drop_largest_fold": true,
+          "economic_mse_gain": 0.05,
+          "holm_alpha": 0.05,
+          "minimum_block_days": 30,
+          "positive_fold_fraction": 0.6,
+          "spans": 32
+        },
+        "funding": {
+          "confirmation": 2,
+          "formula": "sum signed 08:00, 16:00 and next 00:00 UTC settlements; falls inside expanding fixed 21-day trailing median abs band on two subsequent completed days; earlier out of band",
+          "past_complete_days": 21,
+          "settlement_tolerance_ms": 1000
+        },
+        "main_horizon": 30,
+        "quote_volume": {
+          "confirmation": 1,
+          "past_complete_days": 60,
+          "percentile": 0.9,
+          "proposed_drawdown_focus": 0.4
+        },
+        "scope": "archive and provenance admissibility audit; no fitting",
+        "sensitivity_horizons": [
+          7,
+          90
+        ],
+        "utc_decision": "at close and up to next 00:15 UTC recorded observation buffer for this study",
+        "version": "btc-recovery-clock-prereg@1.0.0"
+      },
+      "outcome": "准入审计完成；正式效果受阻"
+    }
+  ],
+  "failed_experiments": [
+    "严格时点和成熟共同样本不足，正式30日效果未启动。"
+  ],
+  "input_hash": "7b30c99dcec4a4bd52a2b47687fe29a18fda5882ed9c3fefcd95e30d9b16f217",
+  "limitations": [
+    "M0的近钟记录需要相同版本首次公开与提交可见证据；归档可读性不能替代。",
+    "资金费结算及标准化的发布时间字段只是时间代理，真实接收与规范化凭证另列。",
+    "20/40/60 按生成日线的连续事件汇总。同一市场、阈值与重复区间彼此相关，前瞻0。",
+    "本轮只做准入与协议，未拟合候选、算效果、补采或形成价格和仓位。"
+  ],
+  "output_hash": "b71599dcd4227a206277d2f89b10d4f7a78ce8676215a99bf0dedb8bdd403e67",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v4_m3 H:/Quant <empty-output-dir> --code ee7f5b3690d5dcc9a2827385e362eb9a5e124c19",
+  "robustness_results": [
+    "逐阈值双侧、独立时间区间及删最大事件和验证折，并报告7/90日敏感性。"
+  ],
+  "run_id": "multiscale-v4-m3-01",
+  "task_id": "v4-m3-recovery-clock-preregistration",
+  "task_version": "v1"
+}
