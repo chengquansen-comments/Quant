@@ -1,11 +1,25 @@
 {
   "baseline": "ERC100-M4375@1.2.0",
+  "evidence_commit": "9873338b8db2837bebcfa00b0671c8c7ef406940",
+  "executed_stages": [
+    "DR-0",
+    "DR-1"
+  ],
   "main_candidate": null,
   "next_task": null,
+  "preregistered_not_dispatched": [
+    "DR-2",
+    "DR-3",
+    "DR-4",
+    "DR-5"
+  ],
   "project_id": "ai-all-weather",
   "research_chain": "all-weather-drawdown-constrained-return",
   "research_version": "AW-DR@1.0.0",
+  "result_ready_commit": "7eb9d248eef6c6ce8644f606e7cba612f11c66e8",
+  "review": "AWAITING_PLANNING",
+  "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
   "stage": "DR-0/DR-1",
-  "status": "RUNNING",
+  "status": "RESULT_READY",
   "task_id": "aw-dr-dr0-dr1"
 }
