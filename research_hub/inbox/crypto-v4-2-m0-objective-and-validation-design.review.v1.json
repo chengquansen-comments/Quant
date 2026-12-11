@@ -1,0 +1,38 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "review_id": "crypto-v4-2-m0-design-review-v1",
+  "task_id": "v4-2-m0-objective-and-validation-design",
+  "task_version": "v1",
+  "run_id": "crypto-v4-2-m0-design-01",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/598bd700321b33da788d3418f29e17809acbeb76/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/runs/crypto-v4-2-m0-design-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/d56fa61efce89e3ad1a3276face5c02665184c06/research_hub/v42_m0_local_evidence.json",
+    "https://github.com/chengquansen-comments/Quant/blob/fc70598d8d571b6e0059aa5aa3ec60382487c74d/research_hub/projects/crypto-cycle-surface/objectives/v4.2.json"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "request_id=crypto-v4-2-m0-design-review-20261211-v1。G1–G8设计审计ACCEPTED，非效果验收。八文件读取，原Task、Objective、内嵌manifest分别递归一致；解析CSV25行，5假设/5层级/4验证/6基线/5数据门槛，均五字段。",
+    "G1/G2 三决策模块及三尺度分工明确，H1–H5均有机制、变量、控制、反证、设计和证据状态。区分无支持与反证；H1真实利率机制尚需明确实际代理，DGS10名义利率不可直接等同真实利率；H4联合机制仅待L3通过，不能强制全部机制晋级。",
+    "G3 L1–L5与四验证层级分离，C级仅另授权描述探索，旧见历史仍开发样本；标签成熟、净化隔离、事件簇及原生时钟保持。",
+    "G4 固定资本F=0与持续投入逐笔同额同时间，V+=V−+F，TWR分段、XIRR、CAGR、MDD/Calmar、Sharpe、ES、换手定义设计可接受。费用、滑点、融资、现金收益、抵押及名义不双计，训练期风险配平。正式执行前须冻结Sortino公式（本包未单列）、破产/非正NAV停止及损失记录（NA不得掩盖失败）、同收益匹配容忍、主端点和比较族；Sharpe明确超额收益标准差口径，现金收益不重复扣除。",
+    "G5 六基线齐全。固定快照Z2 z2@1.3.0、archive/exploratory、研究ID z2-phase3-downside-correlation@1.0.0、data_version 537ef3bbebac4032567d573529680eaa586111a7f573fe63cbd235cfd647b0c6。原生UTC20与下一根合规日线保留，持续投入无验证适配则NA，混合组合不可当BTC同暴露基线。正式配对前另核原始代码、周日触发/执行、资产袖套及成本，不把元数据当原生实现复验。Calmar+15%、Sharpe+10%仅待批。",
+    "G6 继承365日CLOSED、原M1≥2完整宏观周期、M3≥32分离/2完整折/5%及Holm、499 bootstrap、30日区块、60%正折、删最大事件/折；A/B共同0、前瞻0、宏观共同0，Binance2324/76/1父2342/77/1深侧350/14删5/0；条件上界3544/116/2及2173/71/1不升级。E2暂缓、R1 BLOCKED，四差异保留。",
+    "G7/G8 固定包为设计，无回测或新增行情结果；代码为设计封包，四本地文件哈希与Z2元数据快照可读，未独立访问H:/Quant原字节、重哈希全部来源、执行封包或核验实际运行/生产日志。未见越权证据。",
+    "建议下一步仅H2归档等回撤状态覆盖与反例登记，先冻结现有MVRV/BTC-REF共同窗、回撤分层、事件单位及对照；复用原M2/S1/S2证据，先查增量，若仅重复则停止。无未来收益标签、拟合、回测或新数据；仅L2描述，不重开365日，不晋级L3。须另授权及正式Task。无授权内后续next_task=null。"
+  ],
+  "blockers": [
+    "实际A/B共同、宏观完整共同周期及独立前瞻均0；真实UTXO BLOCKED，E2暂缓。",
+    "正式经济价值阈值、主端点、风险匹配及Sortino/破产处理尚待冻结；Z2原生代码及持续投入适配未独立验证。",
+    "后续描述/探索、正式效果、数据获取及前瞻均须另授权。"
+  ],
+  "next_task": null
+}
