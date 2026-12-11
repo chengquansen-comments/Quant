@@ -1,0 +1,38 @@
+{
+  "blockers": [
+    "公开共同窗无完整经济周期，严格共同0；宏观正式效果阻塞。",
+    "M2/M3独立验收尚未确认，M4及后续未准入。",
+    "实际宏观候选变换与暖机后样本尚未计数，政策预期、全球净流动性及技术周期证据不足。"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/research_ledger.md"
+  ],
+  "findings": [
+    "request_id=crypto-v4-m1-review-20261211-v1。接受M1时点与机制审计，不接受效果。八文件读取，冻结protocol与原Task af5d9554d85b8a24bab6bc7f266ee8f5ebc36521递归比较一致，内嵌manifest与独立manifest一致。",
+    "独立聚合4430行CSV、443个月、五序列双时钟；公开fresh GDP91/CPI213/DGS10 256/USD92/WALCL184，严格fresh均0。共同窗GDP+CPI91、DGS10+USD92、四项55，严格0；完整共同经济周期0，未达2段门槛。",
+    "WALCL及DGS10、USD同日期纽约与芝加哥次日午夜差一小时；采用纽约保守代理，不宣称真实公布小时。NBER事后标签仅评价，六次公告滞后4至20个月；政策DFF仅归档，不能等同政策预期。三段跨资产峰谷月末收益仅事后描述，复权收盘是总回报代理而非完整现金流。BTC共同完整NBER谷到谷0。",
+    "M-A固定1990-01锚点96月安慰剂；M-B GDP初版折年环比及CPI同比三次发布方向分轴；M-C DGS10三月变化与广义美元三月对数变化等权、训练内扩展60月标准化，均仅候选设计。下一次准入须计算实际变换所需滞后和训练暖机后的共同窗，不能用单期fresh计数代替；GDP资料龄以季度起始日计，165日导致55月过龄，保留该口径，不事后放宽。全球净流动性及AI延长因果证据不足。",
+    "M2、M3正式Task已存在，沿用原发布12772763020e8fdf9949117e70a5539647739381及821365137f1fe26d39f66617c9a2c7f0d6d3d029，不重复派发。当前两者state路径404，未见独立验收。next_task指向既有M2；M3仍独立有效。M4须等待M2/M3独立裁决及各线实际准入，M1宏观正式效果当前阻塞；M5/M6等待独立证据，前瞻及晋级另行授权。无满足前置且尚未发布的新Task。",
+    "原365日结案，E2历史，前瞻0。未启动效果、补采、交易；Planning仅核对固定文件、CSV聚合和协议/manifest一致性，未运行本地代码、重哈希原始数据库或独立复算事件收益及公告来源。"
+  ],
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m2-btc-reset-description",
+    "task_version": "v1"
+  },
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "review_id": "crypto-v4-m1-macro-clock-review-v1",
+  "reviewer": "chatgpt-planning",
+  "run_id": "multiscale-v4-m1-01",
+  "task_id": "v4-m1-macro-clock-and-mechanism",
+  "task_version": "v1",
+  "verdict": "ACCEPTED"
+}

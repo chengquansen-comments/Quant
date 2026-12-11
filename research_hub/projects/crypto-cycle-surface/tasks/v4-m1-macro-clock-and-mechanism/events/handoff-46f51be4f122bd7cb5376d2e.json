@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796954325,
+  "request_hash": "5badad44d1b1323e88ef9efc57351338b6d626065f3ed161075efcac5e1b73e9",
+  "source": {
+    "commit": "f9463356c52012bb45fdb7ad5717996ab36649a3",
+    "path": "research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m2-btc-reset-description",
+      "task_version": "v1"
+    },
+    "review_id": "crypto-v4-m1-macro-clock-review-v1",
+    "revision": 5,
+    "run_id": "multiscale-v4-m1-01",
+    "status": "ACCEPTED"
+  }
+}

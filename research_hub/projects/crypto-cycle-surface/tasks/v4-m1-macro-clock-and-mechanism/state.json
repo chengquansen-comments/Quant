@@ -2,7 +2,13 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 4,
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m2-btc-reset-description",
+    "task_version": "v1"
+  },
+  "review_id": "crypto-v4-m1-macro-clock-review-v1",
+  "revision": 5,
   "run_id": "multiscale-v4-m1-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }
