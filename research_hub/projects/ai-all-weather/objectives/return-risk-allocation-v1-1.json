@@ -1,0 +1,26 @@
+{
+  "author": "planning-user-authorized",
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b842ead8213883e41ecd462268eede9e873d518/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/data_manifest.json"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/89b80201a712f501c66d8a1d5444264d6d503b9f/reports/research/all-weather-return-risk-allocation/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/8b842ead8213883e41ecd462268eede9e873d518/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/data_manifest.json"
+  ],
+  "goal": "评估资产、股票组及组合边际的收益风险预测能力与新增配置价值。",
+  "hypotheses": [
+    "相对于原基础动量、RV10及长期历史先验，收益风险质量可能提供独立增量。"
+  ],
+  "objective_id": "return-risk-allocation",
+  "objective_version": "return-risk-allocation-v1-1",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "roadmap": [
+    "RR-0历史查重、数据、固定锚点和局部诊断。",
+    "RR-1成熟标签外推预测与反证。",
+    "向Planning交付后等待评审。"
+  ],
+  "title": "收益风险联合评价与动态风险预算研究"
+}
