@@ -1,0 +1,150 @@
+{
+  "completed_at_utc": "2026-12-11T04:39:50.956082+00:00",
+  "dataset_downloads": 0,
+  "existing_research_components": [
+    {
+      "path": "tools/market/aiyuan_btc_cycle_inputs.py",
+      "scope": "reviewed_research_component",
+      "sha256": "cadecc5af7df3160890ff09b83a63d3524c245ceb29c692d376143a2e91a10ab",
+      "size_bytes": 3202,
+      "status": "PRESENT"
+    },
+    {
+      "path": "tools/market/aiyuan_btc_cycle_aligned.py",
+      "scope": "reviewed_research_component",
+      "sha256": "903b6a90354edfabc2c713aad09a3fb28d3b797455184f16f88fe3d205ece53d",
+      "size_bytes": 17841,
+      "status": "PRESENT"
+    },
+    {
+      "path": "tools/data_center/storage.py",
+      "scope": "reviewed_research_component",
+      "sha256": "d324b846fca32bde2fa0ca2835eb80e248d82ea3f0ffdcd0fc4c75cd7108194f",
+      "size_bytes": 29111,
+      "status": "PRESENT"
+    }
+  ],
+  "explicit_locations": [
+    {
+      "path": "C:/Users/Qsen/AppData/Roaming/Bitcoin",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "C:/Users/Qsen/AppData/Local/Bitcoin",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "H:/Bitcoin",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "H:/BitcoinCore",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "H:/Quant/data/bitcoin",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "H:/Quant/data/local/bitcoin",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "H:/Quant/data/local/bitcoin_core",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    },
+    {
+      "path": "H:/Quant/data/local/chainstate",
+      "scope": "explicit_core_location",
+      "status": "MISSING"
+    }
+  ],
+  "fees_usd": 0,
+  "node_calls": 0,
+  "raw_transaction_parses": 0,
+  "resources": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12600KF",
+    "logical_cpus_available": 16,
+    "measured_at_utc": "2026-12-11T04:39:50.956082+00:00",
+    "methods": "CPU Windows hardware registry and os.cpu_count. RAM GlobalMemoryStatusEx. Disk shutil.disk_usage on fixed-volume roots only.",
+    "physical_available_bytes": 5942575104,
+    "physical_total_bytes": 16886239232,
+    "volumes": [
+      {
+        "free_bytes": 287302483968,
+        "root": "C:/",
+        "status": "PRESENT",
+        "total_bytes": 509721178112
+      },
+      {
+        "free_bytes": 0,
+        "root": "H:/",
+        "status": "PRESENT",
+        "total_bytes": 498073595904
+      }
+    ]
+  },
+  "started_at_utc": "2026-12-11T04:39:49.296445+00:00",
+  "targeted_inventory": [
+    {
+      "entry_limit": 200000,
+      "errors": [],
+      "files_examined": 13625,
+      "match_count": 0,
+      "match_limit": 100,
+      "matches": [],
+      "path": "H:/Quant/data/local/market_research",
+      "scope": "research_data_name_inventory",
+      "skipped_reparse": 0,
+      "status": "PRESENT",
+      "truncated": false
+    },
+    {
+      "entry_limit": 200000,
+      "errors": [],
+      "files_examined": 671,
+      "match_count": 0,
+      "match_limit": 100,
+      "matches": [],
+      "path": "H:/Quant/data/local/data_center/research",
+      "scope": "research_data_name_inventory",
+      "skipped_reparse": 0,
+      "status": "PRESENT",
+      "truncated": false
+    },
+    {
+      "entry_limit": 200000,
+      "errors": [],
+      "files_examined": 32762,
+      "match_count": 0,
+      "match_limit": 100,
+      "matches": [],
+      "path": "H:/Quant/data/local/data_center/normalized",
+      "scope": "research_data_name_inventory",
+      "skipped_reparse": 0,
+      "status": "PRESENT",
+      "truncated": false
+    },
+    {
+      "entry_limit": 200000,
+      "errors": [],
+      "files_examined": 200000,
+      "match_count": 0,
+      "match_limit": 100,
+      "matches": [],
+      "path": "H:/Quant/data",
+      "scope": "research_data_name_inventory",
+      "skipped_reparse": 0,
+      "status": "PRESENT",
+      "truncated": true
+    }
+  ],
+  "workspace": "H:/Quant"
+}
