@@ -1,0 +1,39 @@
+{
+  "blockers": [
+    "H2实际A/B共同0，直接Realized Cap缺失，独立前瞻0；正式预测增量未证。",
+    "DD60+删最大完整区间后仅2事件，未过描述支持。",
+    "后续机制、数据获取、效果及前瞻均须另授权。"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/48ffcfb5180019a080e0af44759055ba62167755/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/runs/crypto-v4-2-m1-h2-coverage-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/71812f943224c2ce47134087476e2b64f5962a13/research_hub/v42_m1_h2_prespec.json",
+    "https://github.com/chengquansen-comments/Quant/blob/441341c63da065417c6461d71db795c2cc947750/research_hub/v42_m1_h2.py"
+  ],
+  "findings": [
+    "request_id=crypto-v4-2-m1-h2-review-20261211-v1。G1–G8 L2描述性审计ACCEPTED，STATE_DIFFERENCE_WARRANTS_FURTHER_TESTING仅为冻结描述规则下结论，不是预测增量或L3准入。八文件、预协议及代码已读，原Task与protocol递归一致，manifest一致。",
+    "G1 五项旧研究对照有明确新增双向跨事件代表及失败行、剔除诊断，非重复门槛可接受；旧高相关与365日负面证据不推翻。未重新独立读取全部旧底层原字节。",
+    "G2 固定协议71812f943224c2ce47134087476e2b64f5962a13至代码441341c63da065417c6461d71db795c2cc947750 ahead1仅新增分析代码，代码至证据48ffcfb5180019a080e0af44759055ba62167755 ahead2。确认Git祖先顺序，不证明实际运行前未预看。冻结DD差≤0.02、MVRV比≥1.25；反向非相邻档DD差≥0.20、MVRV比≤1.10；最少3事件及2完整区间端点。",
+    "G3 5789共同日2010-07-18至2026-05-23，4438分配32簇，1351未分配；四档总1382/880/1624/1903，事件日75/837/1623/1903。完整HALV1/2/3，0/4不完整。事件为回顾性分组，非独立随机样本或实时特征。",
+    "G4 独立逐行复算1583唯一代表的阈值分类、不同事件及C等级，0不一致；等回撤496差异/356未差异/155无匹配，反向199相近/377不相近。84覆盖行、4异常行、21敏感性行。反向按MVRV最近选取，存在性而非频率或预测证据；未独立验证原始日线最近代表最优性。四异常日原DD/MVRV保留，未修复。",
+    "G5 独立由主配对端点复算四档完整区间事件/区间17/3、17/3、6/3、4/3。最大DD-11 1118/4438=25.19%，最大完整HALV-1 1216/4438=27.40%。两种单独剔除报告支持分别16/3、16/3、5/3、3/3及15/2、15/2、4/2、2/2；前三档过，DD60+删区间失败。核代码确实分别重配对；未独立重跑原始日线及剔除代表，剔除逐对未封存仅汇总。两种单独剔除不等于同时剔除；完整区间端点可与不完整区间配对，不能称完整区间内部独立配对。",
+    "G6/G7 仅C级描述，A/B及前瞻0，365日CLOSED，原M1/M3门槛不变。高相关与局部差异可并存；不证明成本基底独立于价格、预测或配置价值。",
+    "G8 固定八文件及复算命令完整；未独立重哈希原始价格/MVRV/事件索引、执行本机代码或核实实际运行时序/日志。未见越权效果或新数据证据。",
+    "建议H2描述路线阶段结案，暂不采购或重复数据工程。下一步若用户另授权，优先H3最小描述性出清/修复状态覆盖与反例设计，先查原M3/S1/S2是否已有同问题；仅新增问题才冻结并执行，禁止未来标签/拟合/回测，原正式门槛不变。无新授权next_task=null。"
+  ],
+  "next_task": null,
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "review_id": "crypto-v4-2-m1-h2-review-v1",
+  "reviewer": "chatgpt-planning",
+  "run_id": "crypto-v4-2-m1-h2-coverage-01",
+  "task_id": "v4-2-m1-h2-state-coverage",
+  "task_version": "v1",
+  "verdict": "ACCEPTED"
+}

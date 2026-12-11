@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796966377,
+  "request_hash": "0c92c06959eca5b5548920a61ed6ab520a230e81adb7f859bfe8700d9f98addc",
+  "source": {
+    "commit": "77410271f36862ef39d923eb46ea678f16f839a8",
+    "path": "research_hub/inbox/crypto-v4-2-m1-h2-state-coverage.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": "7543f168cb054915ef7adee42448879277037247936c55f1c88931d996ec2f3b",
+    "executor": "codex-execution",
+    "next_task": null,
+    "review_id": "crypto-v4-2-m1-h2-review-v1",
+    "revision": 6,
+    "run_id": "crypto-v4-2-m1-h2-coverage-01",
+    "status": "ACCEPTED"
+  }
+}
