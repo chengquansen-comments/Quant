@@ -1,0 +1,64 @@
+{
+  "version": "crypto-sleeve-sample-support@1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "parent_study": "crypto-cycle-risk-recovery-m01@3.0",
+  "source_commit": "2a195c634d5675f2c3118ef23464d6354fe0f03c",
+  "closed_effect_review": "f07320eb63a82b58801ead403ca13411ee0e2157",
+  "purpose": "只复算冻结期限的标签成熟、折支持和回撤两侧样本，不运行预测或仓位实验。",
+  "scope": [
+    {
+      "id": "a-reference",
+      "asset": "BTC-REF",
+      "family": "A",
+      "horizons": [
+        7,
+        30,
+        90,
+        180,
+        365,
+        730
+      ],
+      "reference_comparisons": [
+        "R2-DD",
+        "R2-MA365",
+        "DD+duration-DD"
+      ]
+    },
+    {
+      "id": "c-spot",
+      "asset": "BTCUSDT",
+      "family": "C",
+      "horizons": [
+        7,
+        30,
+        90
+      ],
+      "reference_comparisons": [
+        "Vol30+Trend-Vol30",
+        "Down30+Trend-Down30",
+        "EWMA+Trend-EWMA"
+      ]
+    },
+    {
+      "id": "c-reference-support-only",
+      "asset": "BTC-REF",
+      "family": "C",
+      "horizons": [
+        30
+      ],
+      "reference_comparisons": []
+    }
+  ],
+  "controls": "沿用原各任务共同窗内的完整因子集合、最少30个训练原点、原始减半验证折；C 的 BTC-REF 仅作观察覆盖对照。",
+  "label_clock": "观察日在 UTC 日线开始日期表示，截止于次日 00:15 UTC。标签从下一完成收盘开始；使用 h+2 根连续有效价格覆盖原点至末端。沿用原逐折隔离和标签成熟边界。",
+  "separation": "时间顺序贪心，相邻标签原点间隔至少 h+1 日；完整折须有至少2个分离标签才计入。全局及去除最大折后均重新计算。",
+  "thresholds": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "threshold_source": "原 A 的 price_time_cells.drawdown_edges；用于覆盖敏感性诊断。",
+  "episodes": "按完整日历上同一阈值同侧连续日划段，缺失断段。按共同窗可评分原点计段长度，删除最大段后重新算分离数，同规模取较早段。仅衡量观察集中度。",
+  "effect_policy": "保留固定历史损失、原验收及 365 日停止决定。继续研究不自动选阈值、时距、因子或生产方案。",
+  "source_grade": "E2 已见历史档案；不使用小时线；与 Z2 UTC 20:00 原生决策时钟分开。"
+}
