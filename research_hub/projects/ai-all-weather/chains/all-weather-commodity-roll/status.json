@@ -1,0 +1,23 @@
+{
+  "data_request": "https://github.com/chengquansen-comments/Quant/blob/e8626c26b02db9b8708103b88ccf281cb69c3512/reports/research/all-weather-commodity-roll/minimum_data_request.md",
+  "diagnostic_outcome": "BLOCKED",
+  "evidence_commit": "e8626c26b02db9b8708103b88ccf281cb69c3512",
+  "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/e8626c26b02db9b8708103b88ccf281cb69c3512/reports/research/all-weather-commodity-roll/evidence_index.md",
+  "historical_strategy_pnl": false,
+  "main_candidate": null,
+  "new_task_created": false,
+  "next_task": null,
+  "preferred_for_data_quote_only": "CL",
+  "production_changed": false,
+  "project_id": "ai-all-weather",
+  "proposed_disposition": "STOP_BEFORE_ROLL_1",
+  "protocol": "https://github.com/chengquansen-comments/Quant/blob/e8626c26b02db9b8708103b88ccf281cb69c3512/reports/research/all-weather-commodity-roll/protocol.json",
+  "protocol_version": "1.0.0",
+  "research_chain": "all-weather-commodity-roll",
+  "research_version": "AW-NG-ROLL@1.0.0",
+  "retained_hypothesis": "FIXED-BASKET-COMMODITY-ROLL-SELECTION",
+  "review_required": true,
+  "spend_usd": 0,
+  "stage": "ROLL-0",
+  "status": "RESULT_READY"
+}

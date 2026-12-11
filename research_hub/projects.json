@@ -27,6 +27,10 @@
           "research_version": "AW-NG-BASE@1.0.0",
           "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-base-architecture/status.json"
         },
+        "all-weather-commodity-roll": {
+          "research_version": "AW-NG-ROLL@1.0.0",
+          "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-commodity-roll/status.json"
+        },
         "all-weather-instrument-selection": {
           "research_version": "AW-NG-INSTRUMENT@1.0.0",
           "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-instrument-selection/status.json"
