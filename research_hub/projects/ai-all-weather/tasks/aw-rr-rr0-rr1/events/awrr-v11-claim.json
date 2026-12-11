@@ -1,0 +1,16 @@
+{
+  "action": "claim",
+  "actor": "codex-aw-rr",
+  "at": 1796990797,
+  "request_hash": "776741b9a3fcf0f6d7c9871164b042c893e1d8c92157f50e12c091f41c67d32d",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "89a0c55d0f6e47d49bab2ef5319f2ad3",
+    "lease_until": 1797005197,
+    "owner": "codex-aw-rr",
+    "revision": 1,
+    "status": "CLAIMED"
+  }
+}
