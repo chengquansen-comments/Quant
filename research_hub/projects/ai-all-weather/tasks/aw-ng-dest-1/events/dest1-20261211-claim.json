@@ -1,0 +1,16 @@
+{
+  "action": "claim",
+  "actor": "codex-dest1",
+  "at": 1796977797,
+  "request_hash": "ef6ddcc9d6161c0927e58e5695bc6b2bc6f43929b568066e71f5114d35e226a4",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "cbdbf7695ef34ae6a06a9825e42a2e70",
+    "lease_until": 1796992197,
+    "owner": "codex-dest1",
+    "revision": 1,
+    "status": "CLAIMED"
+  }
+}
