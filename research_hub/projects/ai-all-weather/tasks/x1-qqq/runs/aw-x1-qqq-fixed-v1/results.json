@@ -1,0 +1,368 @@
+{
+  "baseline_results": [
+    "六资产三档成本原账本和A0通用账本逐日复现。"
+  ],
+  "code_commit": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "QQQ",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，共4,654日，另254日预热",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/d16b1de86f664205d8efbaa2387141f277ffab94/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+        "scope": "原冻结六资产面板",
+        "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/qqq_normalized_panel.csv.gz",
+        "scope": "审计后的本地QQQ总回报开收盘",
+        "sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05"
+      }
+    ],
+    "visibility": "本地XNYS常规开盘和收盘。冻结收盘目标，下一常规开盘成交。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/candidate_verdicts.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/effective_frontier.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/reproduce-x1-qqq.zip"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "a0",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.07422138314271454,
+          "cagr_vs_A0": 0.0,
+          "cagr_vs_SPY_buy_hold": -0.03947168654157392,
+          "daily_es95": 0.011948845965145593,
+          "max_drawdown": 0.1572725818326336,
+          "sharpe": 0.759116490391958,
+          "volatility": 0.08165861582583028
+        },
+        "original": {
+          "cagr": 0.07440633784930276,
+          "cagr_vs_A0": 0.0,
+          "cagr_vs_SPY_buy_hold": -0.0392867318349857,
+          "daily_es95": 0.01198627323182488,
+          "max_drawdown": 0.1577476034956149,
+          "sharpe": 0.7591164903919582,
+          "volatility": 0.08191285791023392
+        }
+      },
+      "outcome": "原基线复现 PASS"
+    },
+    {
+      "experiment_id": "a1",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.07812602699669663,
+          "cagr_vs_A0": 0.0039046438539820927,
+          "cagr_vs_SPY_buy_hold": -0.035567042687591824,
+          "daily_es95": 0.011772098369461834,
+          "max_drawdown": 0.15995481708611392,
+          "sharpe": 0.8032530121767406,
+          "volatility": 0.08165861582583027
+        },
+        "original": {
+          "cagr": 0.08226214035358623,
+          "cagr_vs_A0": 0.007855802504283471,
+          "cagr_vs_SPY_buy_hold": -0.031430929330702226,
+          "daily_es95": 0.012546425860410836,
+          "max_drawdown": 0.17010922445755217,
+          "sharpe": 0.8032530121767405,
+          "volatility": 0.08698665756294782
+        }
+      },
+      "outcome": "PROVISIONAL"
+    },
+    {
+      "experiment_id": "a2",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.07802488448948003,
+          "cagr_vs_A0": 0.003803501346765492,
+          "cagr_vs_SPY_buy_hold": -0.035668185194808424,
+          "daily_es95": 0.01182775864989113,
+          "max_drawdown": 0.1590804888061702,
+          "sharpe": 0.8026830700304397,
+          "volatility": 0.08165861582583028
+        },
+        "original": {
+          "cagr": 0.07972650474406302,
+          "cagr_vs_A0": 0.005320166894760267,
+          "cagr_vs_SPY_buy_hold": -0.03396656494022543,
+          "daily_es95": 0.012147293057622226,
+          "max_drawdown": 0.16325732940674909,
+          "sharpe": 0.8026830700304395,
+          "volatility": 0.08385011371152257
+        }
+      },
+      "outcome": "PROVISIONAL"
+    },
+    {
+      "experiment_id": "a3",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.07837605061899743,
+          "cagr_vs_A0": 0.004154667476282889,
+          "cagr_vs_SPY_buy_hold": -0.03531701906529103,
+          "daily_es95": 0.011842248850954975,
+          "max_drawdown": 0.15852264132785077,
+          "sharpe": 0.8066691156134624,
+          "volatility": 0.08165861582583028
+        },
+        "original": {
+          "cagr": 0.07988386019385252,
+          "cagr_vs_A0": 0.005477522344549762,
+          "cagr_vs_SPY_buy_hold": -0.033809209490435935,
+          "daily_es95": 0.012124008887938801,
+          "max_drawdown": 0.1621919530636322,
+          "sharpe": 0.8066691156134624,
+          "volatility": 0.08358900841448262
+        }
+      },
+      "outcome": "PROVISIONAL"
+    },
+    {
+      "experiment_id": "a4",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.0785756344800334,
+          "cagr_vs_A0": 0.004354251337318857,
+          "cagr_vs_SPY_buy_hold": -0.03511743520425506,
+          "daily_es95": 0.011828317402215115,
+          "max_drawdown": 0.15524994665397407,
+          "sharpe": 0.8088867848858493,
+          "volatility": 0.08165861582583031
+        },
+        "original": {
+          "cagr": 0.0808972143111901,
+          "cagr_vs_A0": 0.0064908764618873405,
+          "cagr_vs_SPY_buy_hold": -0.032795855373098357,
+          "daily_es95": 0.012260590938005153,
+          "max_drawdown": 0.1607754515992179,
+          "sharpe": 0.8088867848858495,
+          "volatility": 0.08462229000452569
+        }
+      },
+      "outcome": "PROVISIONAL"
+    },
+    {
+      "experiment_id": "a5",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.07398604339501365,
+          "cagr_vs_A0": -0.0002353397477008884,
+          "cagr_vs_SPY_buy_hold": -0.039707026289274805,
+          "daily_es95": 0.01189895873851585,
+          "max_drawdown": 0.1559697083237782,
+          "sharpe": 0.7557943704279256,
+          "volatility": 0.0816586158258303
+        },
+        "original": {
+          "cagr": 0.07606439763400034,
+          "cagr_vs_A0": 0.001658059784697588,
+          "cagr_vs_SPY_buy_hold": -0.03762867205028811,
+          "daily_es95": 0.012320545003564458,
+          "max_drawdown": 0.16134799953898904,
+          "sharpe": 0.7557943704279255,
+          "volatility": 0.0845335054513142
+        }
+      },
+      "outcome": "NO_QUALIFIED_CANDIDATE"
+    },
+    {
+      "experiment_id": "a6",
+      "metrics": {
+        "equal_risk": {
+          "cagr": 0.07668701363969452,
+          "cagr_vs_A0": 0.0024656304969799814,
+          "cagr_vs_SPY_buy_hold": -0.037006056044593935,
+          "daily_es95": 0.011995412380337061,
+          "max_drawdown": 0.14523792431845828,
+          "sharpe": 0.7864007062650482,
+          "volatility": 0.0816586158258303
+        },
+        "original": {
+          "cagr": 0.08119340111001858,
+          "cagr_vs_A0": 0.00678706326071582,
+          "cagr_vs_SPY_buy_hold": -0.03249966857426988,
+          "daily_es95": 0.012876109948789807,
+          "max_drawdown": 0.15569023983017738,
+          "sharpe": 0.7864007062650481,
+          "volatility": 0.08761265959972214
+        }
+      },
+      "outcome": "STOCK_BUDGET_BOUNDARY_ONLY"
+    },
+    {
+      "experiment_id": "benchmarks",
+      "metrics": {
+        "BAL50": {
+          "equal_risk": {
+            "cagr": 0.06584616123850318,
+            "cagr_vs_A0": -0.00837522190421136,
+            "cagr_vs_SPY_buy_hold": -0.04784690844578528,
+            "daily_es95": 0.012474165919308925,
+            "max_drawdown": 0.2183003167036951,
+            "sharpe": 0.659386461325082,
+            "volatility": 0.08165861582583028
+          },
+          "original": {
+            "cagr": 0.13688429753719603,
+            "cagr_vs_A0": 0.06247795968789327,
+            "cagr_vs_SPY_buy_hold": 0.023191227852907573,
+            "daily_es95": 0.03170216079087408,
+            "max_drawdown": 0.49729191166949027,
+            "sharpe": 0.6593864613250817,
+            "volatility": 0.20711711242176475
+          }
+        },
+        "QQQ": {
+          "equal_risk": {
+            "cagr": 0.07027328980018235,
+            "cagr_vs_A0": -0.003948093342532183,
+            "cagr_vs_SPY_buy_hold": -0.0434197798841061,
+            "daily_es95": 0.01230151584410248,
+            "max_drawdown": 0.20457686518006957,
+            "sharpe": 0.7105371561653957,
+            "volatility": 0.08165861582583028
+          },
+          "original": {
+            "cagr": 0.15900338258223376,
+            "cagr_vs_A0": 0.084597044732931,
+            "cagr_vs_SPY_buy_hold": 0.04531031289794531,
+            "daily_es95": 0.03397791895302966,
+            "max_drawdown": 0.49366836206192166,
+            "sharpe": 0.7105371561653958,
+            "volatility": 0.224788991582481
+          }
+        },
+        "QQQ10": {
+          "equal_risk": {
+            "cagr": 0.08075430338950987,
+            "cagr_vs_A0": 0.006532920246795332,
+            "cagr_vs_SPY_buy_hold": -0.032938766294778585,
+            "daily_es95": 0.012065258218465432,
+            "max_drawdown": 0.15666947284377164,
+            "sharpe": 0.832347662126243,
+            "volatility": 0.0816586158258303
+          },
+          "original": {
+            "cagr": 0.0836419149392499,
+            "cagr_vs_A0": 0.009235577089947142,
+            "cagr_vs_SPY_buy_hold": -0.030051154745038555,
+            "daily_es95": 0.012595567767903035,
+            "max_drawdown": 0.16323512580260924,
+            "sharpe": 0.832347662126243,
+            "volatility": 0.0852227710846243
+          }
+        },
+        "SPY": {
+          "equal_risk": {
+            "cagr": 0.05872673619985746,
+            "cagr_vs_A0": -0.015494646942857078,
+            "cagr_vs_SPY_buy_hold": -0.054966333484430994,
+            "daily_es95": 0.012573638701225274,
+            "max_drawdown": 0.2332732887158837,
+            "sharpe": 0.5772815861032307,
+            "volatility": 0.0816586158258303
+          },
+          "original": {
+            "cagr": 0.11369306968428845,
+            "cagr_vs_A0": 0.0392867318349857,
+            "cagr_vs_SPY_buy_hold": 0.0,
+            "daily_es95": 0.030449039819700156,
+            "max_drawdown": 0.5069909683389411,
+            "sharpe": 0.5772815861032305,
+            "volatility": 0.19743981536227068
+          }
+        },
+        "SPY10": {
+          "equal_risk": {
+            "cagr": 0.07743275579228467,
+            "cagr_vs_A0": 0.003211372649570138,
+            "cagr_vs_SPY_buy_hold": -0.03626031389200378,
+            "daily_es95": 0.012124367462683477,
+            "max_drawdown": 0.15375612534556782,
+            "sharpe": 0.7944920204703598,
+            "volatility": 0.0816586158258303
+          },
+          "original": {
+            "cagr": 0.07895491497488846,
+            "cagr_vs_A0": 0.004548577125585707,
+            "cagr_vs_SPY_buy_hold": -0.03473815470939999,
+            "daily_es95": 0.012420741178296911,
+            "max_drawdown": 0.157364451679055,
+            "sharpe": 0.7944920204703599,
+            "volatility": 0.08364250429124676
+          }
+        },
+        "SPY40": {
+          "equal_risk": {
+            "cagr": 0.07755397965907251,
+            "cagr_vs_A0": 0.0033325965163579774,
+            "cagr_vs_SPY_buy_hold": -0.03613909002521594,
+            "daily_es95": 0.012057374141811801,
+            "max_drawdown": 0.1506612379641441,
+            "sharpe": 0.7968497596379623,
+            "volatility": 0.0816586158258303
+          },
+          "original": {
+            "cagr": 0.07914599183468209,
+            "cagr_vs_A0": 0.00473965398537933,
+            "cagr_vs_SPY_buy_hold": -0.03454707784960637,
+            "daily_es95": 0.012364973440231887,
+            "max_drawdown": 0.1543625316334507,
+            "sharpe": 0.7968497596379623,
+            "volatility": 0.08372653764805138
+          }
+        }
+      },
+      "outcome": "全部强基准完成并扣费"
+    },
+    {
+      "experiment_id": "matching",
+      "metrics": {
+        "actual_ledger_count": 450,
+        "candidate": null
+      },
+      "outcome": "已实现共同波动及事前8%风险，资金及Euler偏差已披露"
+    }
+  ],
+  "failed_experiments": [
+    "A1 PROVISIONAL",
+    "A2 PROVISIONAL",
+    "A3 PROVISIONAL",
+    "A4 PROVISIONAL",
+    "A5 NO_QUALIFIED_CANDIDATE",
+    "A6 STOCK_BUDGET_BOUNDARY_ONLY"
+  ],
+  "input_hash": "922e6d166c5f694483ecc7cde927e29a4c55a9bff2c6fbae2dd1e3fba069843b",
+  "limitations": [
+    "全样本是已见历史。",
+    "总回报复权使用本地存档，ETF实际不同风险暴露只能近似配平。",
+    "QQQ相对SPY不能拆成单独科技、成长、估值或选股因果效应。"
+  ],
+  "output_hash": "211d0dc8947fe188a80e2f26133e54ba95c946570d176979016b59980d6b0d63",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "解压 reproduce-x1-qqq.zip，安装 requirements-x1.txt，运行 python -m tools.market.all_weather_awx1",
+  "robustness_results": [
+    "三档成本和两种延迟、四个前缀、63/21/126日配对2,000次。",
+    "等波动用BIL压低波动，事前使用252日实现波动上限重新成交。"
+  ],
+  "run_id": "aw-x1-qqq-fixed-v1",
+  "task_id": "x1-qqq",
+  "task_version": "1.0.0"
+}

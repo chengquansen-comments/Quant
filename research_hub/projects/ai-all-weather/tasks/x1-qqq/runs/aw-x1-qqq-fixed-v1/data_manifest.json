@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/d16b1de86f664205d8efbaa2387141f277ffab94/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+      "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+      "scope": "原冻结六资产面板"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/qqq_normalized_panel.csv.gz",
+      "sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+      "scope": "审计后的本地QQQ总回报开收盘"
+    }
+  ],
+  "data_window": "2008-06-02至2026-11-30，共4,654日，另254日预热",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "visibility": "本地XNYS常规开盘和收盘。冻结收盘目标，下一常规开盘成交。"
+}
