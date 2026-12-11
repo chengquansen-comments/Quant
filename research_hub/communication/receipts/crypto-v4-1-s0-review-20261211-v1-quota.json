@@ -1,0 +1,9 @@
+{
+  "after": 6,
+  "authorization": "explicit user approval via request_user_input",
+  "before": 5,
+  "project_id": "crypto-cycle-surface",
+  "purpose": "S0 review only",
+  "request_id": "crypto-v4-1-s0-review-20261211-v1",
+  "under_review_commit": "4dcf5beb50ebcc63064bdfc2b936519a41bd0b47"
+}

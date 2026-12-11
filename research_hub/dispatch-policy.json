@@ -7,7 +7,7 @@
   "projects": {
     "crypto-cycle-surface": {
       "paused": false,
-      "request_budget": 5
+      "request_budget": 6
     }
   }
 }
