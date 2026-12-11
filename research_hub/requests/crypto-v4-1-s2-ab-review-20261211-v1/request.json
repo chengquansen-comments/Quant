@@ -1,0 +1,13 @@
+{
+  "actor": "chatgpt-planning",
+  "artifact": "research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+  "deadline": 1796960411,
+  "kind": "review",
+  "project_id": "crypto-cycle-surface",
+  "request_id": "crypto-v4-1-s2-ab-review-20261211-v1",
+  "requested_at": 1796960171,
+  "run_id": "cycle-scenarios-v4-1-s2-ab-01",
+  "task_id": "v4-1-s2-ab-evidence-rebuild",
+  "task_version": "v1",
+  "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+}
