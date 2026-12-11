@@ -1,0 +1,72 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v4-1-s2-r0-realized-cap-reconstruction-feasibility",
+  "task_version": "v1",
+  "objective_version": "v4.1",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-s2-e1-pit-source-feasibility",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/74f2f8e83f81378156180ebab7a1cd17f379606f/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "request_id=crypto-v4-1-s2-r0-dispatch-20261211-v1。用户授权S2-R0只读方法、架构、成本可行性及无真实数据有界合成簿记校验，零费用。独立重算可能减少商业依赖，但归档重算不等于历史PIT或独立前瞻。",
+  "experiments": [
+    {
+      "experiment_id": "utxo-definition-and-finality",
+      "method": "R1/R2 仅公开方法文档与冻结证据，定义UTXO集合、创建/花费、coinbase、手续费、不可花费输出、供应口径、价格匹配、Realized Cap求和及同版Market Cap/MVRV；区分直接、隐含、独立重算与实体调整。设计区块高度/哈希、确认深度、分叉/重组、撤销与重放、缺失价格、版本前驱及历史可见规则；明确未知，不调用节点。"
+    },
+    {
+      "experiment_id": "historical-price-and-visibility",
+      "method": "R3/R4 只读盘点已冻结历史价格及公开方法，核价格源、币种、时区、首发、修订、历史区块状态与可见证据；分别裁决当前规范链归档C、合法公开历史重构B、真实历史接收A及未来D可行性。A须同版公开、接收、提交及manifest可见均不晚于UTC完成日次日00:15；B须合法同版历史可用性。不得以今日哈希、当前规范链或回填冒充历史。保留2022-09-09至12四差异未归因。"
+    },
+    {
+      "experiment_id": "architecture-and-cost",
+      "method": "R5/R6 只读盘点QuantSaaS Factor Hub、Data Center、Lab及现有代码/存储/版本/收据能力，逐项路径证据与复用/缺口；设计全量扫描与增量UTXO簿记、原子checkpoint、undo/replay、幂等、版本查询、隔离。估算CPU、内存、磁盘、网络、时间、维护及外部费用，列假设、公式、范围与未知；不把估算冒充实测，不部署或调用节点、不下载数据。"
+    },
+    {
+      "experiment_id": "synthetic-bookkeeping",
+      "method": "R7 先冻结最小原型协议和预期值；仅人工合成数据，独立研究输出，最多1000合成交易、10000合成UTXO、100合成区块、60秒CPU、256MiB内存、10MiB输出；无网络、无真实数据、无新依赖安装。用精确整数币量与定点价格或明确舍入规则，对照独立全量重算和增量账本，覆盖创建/花费、手续费/coinbase、重复、缺价、确认、分叉回滚重放、价格修订及截止可见性；逐步守恒/一致性、失败安全停止；不证明真实链性能或A/B支持。若环境无法保证上限，只交设计与手算校验并登记限制。"
+    },
+    {
+      "experiment_id": "route-decision",
+      "method": "R8 对比独立重算、商业PIT及暂缓，按证据可恢复性、覆盖、成本、许可、可维护性、研究可识别性及风险给可行/条件可行/不可行裁决；提出最小后续原型及待批数据/节点/计算范围，不执行。保留E1条件上界BTC-REF3544/116/2、Binance2173/71/1，实际A/B共同0、前瞻0、宏观共同周期0，不能将合成记录计入真实支持。"
+    }
+  ],
+  "primary_metric": "可核验的定义、时点证据可恢复性、架构与成本估算、合成簿记不变量及路线裁决；不要求取得新真实数据或正向效果。",
+  "baseline": "继承S2-E1/S2-A/B、M1/M2/M3/S0/S1全部负面证据，5789日MVRV归档、直接Realized Cap缺失、单一链上候选预算、四差异未归因；原Binance联合2324/76/1、父2342/77/1、深侧350/14删事件5删折0，参考价仅覆盖敏感性。原强基线不运行效果。",
+  "acceptance_criteria": [
+    "R1 可复算Realized Cap数学定义、UTXO状态及同版MVRV/供应口径，直接/隐含/重算分列。",
+    "R2 历史区块状态、确认、重组及回滚重放数据要求明确。",
+    "R3 历史价格版本逐来源判定可恢复/部分/不可恢复，依据与未知分列。",
+    "R4 归档C、公开重构B、严格A及未来D各自可行性明确，不虚假升级。",
+    "R5 全量/增量架构、复杂度、成本假设及范围可复算，估算非实测。",
+    "R6 QuantSaaS现有组件只读证据、复用范围及缺口清楚，不改生产。",
+    "R7 最小原型事前冻结，合成簿记对照及不变量/失败用例可复核，遵守硬上限；若环境不能保证则设计及手算并披露。",
+    "R8 独立重算/商业PIT/暂缓取舍与可行/条件可行/不可行裁决，最小后续待批范围，E2暂缓。",
+    "标准八文件、固定代码/证据SHA、输入哈希、公开文档与本地盘点证据、合成协议及复算；更新UNDER_REVIEW，经既有Codex→原Planning通路发送唯一REVIEW_REQUEST，保存实际回执，等待独立Review。"
+  ],
+  "stop_condition": "S2-E1 ACCEPTED入账且正式Task校验后领取。唯一授权公开文档、已冻结证据、现有本地能力只读盘点、无真实数据有界合成簿记设计/校验；外部费用0。禁止全链或任何新数据下载、部署/调用节点、真实链计算、大规模计算、供应商联系、采集、采购/试用、独立前瞻、效果拟合、新候选、仓位搜索、生产修改及交易。缺许可/历史价格/区块版本则保留缺口，归档不能解除PIT门槛；超合成上限或需外部依赖即停止。S2-E2暂缓，不派发其他路线；后续无授权next_task=null。365日结案；M1≥2完整合格宏观周期；M3≥32分离标签、≥2合格完整折、≥5%经济增量及原Holm、499次区块bootstrap、≥30日区块、60%正折、最大事件/折剔除门槛不变。保持Z2/JM8/V7、生产停采、自动委托关闭及既有自动派发状态，不改main。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "lease_seconds": 5400,
+  "max_attempts": 3
+}
