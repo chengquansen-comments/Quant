@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796960390,
+  "request_hash": "0e32c071f33d0f83589f71628606f38892169ccf8c7355c7a62696ef708bf201",
+  "source": {
+    "commit": "6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6",
+    "path": "research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": "7364c463a4a947f6faa8ea5a76bd431b0ec2b96d019382d971855f101b5fbc0f",
+    "executor": "codex-execution",
+    "next_task": null,
+    "review_id": "crypto-v4-1-s2-ab-evidence-review-v1",
+    "revision": 6,
+    "run_id": "cycle-scenarios-v4-1-s2-ab-01",
+    "status": "ACCEPTED"
+  }
+}
