@@ -14,6 +14,7 @@ from ..contracts import decode, document, epoch, identifier
 from ..evidence import sha
 from ..gitstore import Snapshot, git
 from ..handoff import reconcile
+from ..operations import reservation_deadline
 from ..state import validate_new_task
 from .core import published_run
 from .ledger import Ledger
@@ -107,7 +108,34 @@ def formal(store, project, route, path, artifact):
     return kind, task, version, run, evidence, result
 
 
-def notice(store, project, route, path, artifact, now):
+def planning_reservations(store, project, paths):
+    reservations = {}
+    for request_path in sorted(store.paths):
+        if not re.fullmatch(r"research_hub/requests/[a-z0-9][a-z0-9._-]*/request\.json", request_path):
+            continue
+        request = store.read(request_path)
+        if request.get("project_id") != project or request.get("artifact") not in paths:
+            continue
+        if request["request_id"] != request_path.split("/")[-2]:
+            raise ValueError("Planning request ID differs from its reservation path")
+        path = request["artifact"]
+        if path in reservations:
+            raise ValueError("multiple Planning reservations match one GitHub artifact")
+        reservations[path] = request
+    return reservations
+
+
+def matching_reservation(project, route, path, artifact, kind, reservation):
+    foreground = {
+        "project_id": project, "kind": kind, "task_id": artifact["task_id"],
+        "task_version": artifact["task_version"], "run_id": artifact.get("run_id") if kind == "review" else None,
+        "actor": route.get("planning_author", "chatgpt-planning"),
+        "thread_id": route["planning_conversation"], "artifact": path,
+    }
+    return reservation and all(reservation.get(key) == value for key, value in foreground.items())
+
+
+def notice(store, project, route, path, artifact, now, reservation=None):
     kind, task, version, run, evidence, result = formal(store, project, route, path, artifact)
     if result["request_status"] == "CONSUMED" or (kind == "task" and epoch(artifact["expires_at"]) <= now):
         return None
@@ -115,7 +143,12 @@ def notice(store, project, route, path, artifact, now):
         validate_new_task(store, artifact, now)
     commit = result["source"]["commit"]
     identity = [project, route["repository"].lower(), route["branch"], path, commit]
-    request = f"qcl-{sha(document(identity))}"
+    if matching_reservation(project, route, path, artifact, kind, reservation):
+        request = identifier(reservation["request_id"])
+        foreground_until = reservation_deadline(store, reservation)
+    else:
+        request = f"qcl-{sha(document(identity))}"
+        foreground_until = None
     url = f"https://github.com/{route['repository']}/blob/{commit}/{path}"
     prefix = (f"Quant Communication Layer v1.0\nrequest_id={request}\n"
               f"project_id={project}\nrepository={route['repository']}\nbranch={route['branch']}\n"
@@ -129,6 +162,7 @@ def notice(store, project, route, path, artifact, now):
                    "只执行 Task 及当前项目授权范围内的工作，审阅交接沿用现有 Planning 通路。")
     return {
         "request_id": request, "kind": kind, "path": path, "commit": commit,
+        "foreground_until": foreground_until,
         "expires": epoch(artifact["expires_at"]) if kind == "task" else None,
         "prompt": f"{prefix}\n{details}\n核对后请在回复中单独给出一行 ACK {request}。",
     }
@@ -199,12 +233,13 @@ class Watch:
         changed = git("diff", "--name-only", "--diff-filter=A", head, store.head, "--", INBOX).decode().splitlines()
         project = self.ledger.project
         items = []
+        reservations = planning_reservations(store, project, set(changed)) if changed else {}
         for path in changed:
             if not re.fullmatch(r"research_hub/inbox/[a-z0-9][a-z0-9._-]*\.json", path):
                 continue
             artifact = store.read(path)
             if artifact.get("project_id") == project:
-                item = notice(store, project, self.route, path, artifact, now)
+                item = notice(store, project, self.route, path, artifact, now, reservations.get(path))
                 if item:
                     items.append(item)
         consumed = []
@@ -228,7 +263,7 @@ class Watch:
             db.execute("UPDATE watch_cursor SET head=? WHERE singleton=1", (store.head,))
         return "SCANNED"
 
-    def reserve(self, request, sender, now, expected_head=None):
+    def reserve(self, request, sender, now, expected_head=None, *, store=None):
         if str(UUID(sender)) != sender or sender in (self.route["planning_conversation"],
                                                       self.route["execution_conversation"]):
             raise ValueError("a separate native scheduling thread must send the notice")
@@ -248,11 +283,20 @@ class Watch:
             state, attempts, allowed_at, raw = row
             if state not in ("QUEUED", "RETRY_WAIT"):
                 return state
+            envelope = decode(raw)
+            foreground_until = envelope.get("foreground_until")
+            if "foreground_until" not in envelope and store is not None:
+                # Preserve the ID of a queued notice created before foreground ownership existed.
+                path, project = envelope["path"], self.ledger.project
+                reservation = planning_reservations(store, project, {path}).get(path)
+                if matching_reservation(project, self.route, path, store.read(path), envelope["kind"], reservation):
+                    foreground_until = reservation_deadline(store, reservation)
+            if foreground_until is not None and now < foreground_until:
+                return "FOREGROUND_WAIT"
             if now < allowed_at:
                 return "RETRY_WAIT"
             if db.execute("SELECT 1 FROM watch_outbox WHERE state IN ('SENDING','ACCEPTED','DELIVERED')").fetchone():
                 return "INFLIGHT"
-            envelope = decode(raw)
             expires = envelope["expires"]
             if expires is not None and now >= expires:
                 db.execute("UPDATE watch_outbox SET state='EXPIRED' WHERE request=?", (request,))
@@ -346,9 +390,9 @@ def main():
             if args.command in ("scan", "reserve"):
                 with remote_snapshot(ledger, route) as store:
                     status = watch.scan(store, now)
+                    if args.command == "reserve" and status == "SCANNED":
+                        status = watch.reserve(data["request"], data["sender"], int(time.time()), store.head, store=store)
                 if args.command == "reserve":
-                    if status == "SCANNED":
-                        status = watch.reserve(data["request"], data["sender"], int(time.time()), store.head)
                     output[project] = {"status": status}
                     continue
             else:

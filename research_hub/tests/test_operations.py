@@ -31,8 +31,11 @@ class ActiveWaitTests(unittest.TestCase):
         check_times = []
         store = Mock()
         store.read.side_effect = {
-            "research_hub/requests/request-one/request.json": {"project_id": "pilot", "deadline": 280},
+            "research_hub/requests/request-one/request.json": {
+                "request_id": "request-one", "project_id": "pilot", "deadline": 280,
+            },
             "research_hub/requests/request-one/retry.json": None,
+            "research_hub/communication/recoveries/request-one.json": None,
         }.__getitem__
 
         def snapshot(*_):
@@ -62,7 +65,8 @@ class ActiveWaitTests(unittest.TestCase):
         time_now = [100]
         store = Mock()
         store.read.side_effect = [
-            {"project_id": "pilot", "deadline": 115},
+            {"request_id": "request-one", "project_id": "pilot", "deadline": 115},
+            None,
             None,
         ]
 

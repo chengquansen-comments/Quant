@@ -46,7 +46,9 @@ text(await runScheduledTick(tools, nativeTransport, {workdir, stateDir}));
 
 ## Codex 主动请求后的等待
 
-Codex 完成请求预约并发送到 Planning 后，在当前执行回合立即运行 `python -B -m research_hub.operations await <request_id>`。首次立即检查，之后默认每 10 秒检查一次同一请求的 GitHub 回执，最多 16 次。校验消费成功或到达预约截止时结束。短间隔适用于正在等待的这一条请求，桌面定时宿主仍按独立的监听间隔运行。超时请求进入既有迟到回执处理流程。
+Codex 完成请求预约并原生发送到 Planning 后，在当前执行回合立即运行 `python -B -m research_hub.operations await <request_id>`。首次立即检查，之后默认每 10 秒检查一次同一请求的 GitHub 回执，最多 16 次。原生回读按完整原文匹配 Planning 回合，可以查看该回合的状态和是否已有回复。正式入账以校验后的 GitHub 产物为准。
+
+桌面定时宿主发现与预约匹配的产物时，沿用原 `request_id`，将该产物留给前台到预约截止。已获准的重试或恢复窗口也计入截止时间。前台完成消费后，监听器记录消费提交。截止后仍未消费的产物才进入后台通知，项目启用、暂停和发送预算等门槛继续生效。ChatGPT 独立发布的产物沿用后台发现流程。
 
 ## 查询、暂停和恢复
 

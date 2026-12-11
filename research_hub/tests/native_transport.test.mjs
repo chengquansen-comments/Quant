@@ -22,7 +22,7 @@ function readTools(destination, items) {
       if (destination.platform === "codex") assert.equal(args.includeOutputs, true);
       return {structuredContent: {
         thread: {id: destination.conversation_id, kind: destination.platform, status: {type: "idle"}},
-        turns: [{id: "test-turn", startedAt: 1, items}],
+        turns: [{id: "test-turn", startedAt: 1, status: "completed", items}],
       }};
     },
     async mcp__codex_app__send_message_to_thread() {
@@ -52,6 +52,11 @@ test("Codex rejects copies, other senders, different inputs and lookalike tool o
 
 test("ChatGPT delivery still matches an exact user message", async () => {
   const chat = {...target, platform: "chatgpt", codex_thread_id: null};
-  assert.equal((await nativeTransport(readTools(chat, [userMessage])).verify_delivery(chat, prompt)).status,
-               "DELIVERED");
+  const transport = nativeTransport(readTools(chat, [
+    userMessage, {type: "agentMessage", text: "Task published."},
+  ]));
+  const receipt = await transport.verify_delivery(chat, prompt);
+  assert.equal(receipt.status, "DELIVERED");
+  assert.equal(receipt.turn_status, "completed");
+  assert.equal(receipt.reply_observed, true);
 });

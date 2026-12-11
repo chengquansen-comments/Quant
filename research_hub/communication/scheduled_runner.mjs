@@ -104,7 +104,7 @@ export async function runScheduledTick(tools, nativeTransport, {workdir, config,
         for (const row of entry.outbox.filter(row => row.state === "QUEUED" || row.state === "RETRY_WAIT")) {
           await send(row, sender);
           const last = diagnostics.at(-1).status;
-          if (!["BUDGET_EXHAUSTED", "RETRY_WAIT", "EXPIRED", "EXHAUSTED", "CONSUMED"].includes(last)) break;
+          if (!["BUDGET_EXHAUSTED", "RETRY_WAIT", "FOREGROUND_WAIT", "EXPIRED", "EXHAUSTED", "CONSUMED"].includes(last)) break;
         }
       } else {
         report("TARGET_BUSY_OR_UNVERIFIED");

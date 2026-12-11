@@ -65,7 +65,8 @@ export function nativeTransport(tools, {sourceThreadId, allowUnloaded = false} =
       const response = await readResponse(target);
       const turn = findDelivery(response, prompt);
       return turn
-        ? {status: "DELIVERED", thread_id: response.thread.id, turn_id: turn.id, at: turn.startedAt}
+        ? {status: "DELIVERED", thread_id: response.thread.id, turn_id: turn.id, at: turn.startedAt,
+           turn_status: turn.status, reply_observed: turn.items.some(item => item.type === "agentMessage")}
         : {status: "UNCONFIRMED", thread_id: response.thread.id};
     },
     async read_ack(target, turnId, requestId, {exact = false} = {}) {

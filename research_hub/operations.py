@@ -37,6 +37,16 @@ def guard(store, project):
     return limits, settings
 
 
+def reservation_deadline(store, request):
+    request_id = identifier(request["request_id"])
+    retry = store.read(f"{ROOT}/requests/{request_id}/retry.json")
+    recovery = store.read(f"{ROOT}/communication/recoveries/{request_id}.json")
+    deadlines = [request["deadline"]]
+    deadlines.extend(record["deadline"] for record in (retry, recovery)
+                     if record and record["request_id"] == request_id)
+    return max(deadlines)
+
+
 def reserve(store, payload):
     request_id = identifier(payload["request_id"])
     if str(UUID(payload["thread_id"])) != payload["thread_id"]:
@@ -116,8 +126,7 @@ def await_receipt(request_id, interval=ACTIVE_WAIT_INTERVAL, checks=ACTIVE_WAIT_
             limits, _ = guard(store, request["project_id"])
             if interval < limits["min_check_interval_seconds"] or checks > limits["max_checks_per_wait"]:
                 raise ValueError("wait cadence exceeds operating limit")
-            retry = store.read(path.removesuffix("request.json") + "retry.json")
-            deadline = retry["deadline"] if retry else request["deadline"]
+            deadline = reservation_deadline(store, request)
             now = time.time()
             if now >= deadline:
                 break

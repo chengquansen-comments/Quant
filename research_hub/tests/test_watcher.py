@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from common import GitCase
 from research_hub.communication.ledger import Ledger
 from research_hub.communication.watcher import Watch, routes
-from research_hub.contracts import document
+from research_hub.contracts import decode, document
 from research_hub.handoff import reconcile
 
 PLANNING = "6b1a924b-f140-83e8-a510-c2ab829428cb"
@@ -105,3 +105,39 @@ class WatcherTests(GitCase):
         self.assertEqual(self.watch.reserve(request, SENDER, self.now + 30), "SEND_ONCE")
         self.watch.event(unsent, self.now + 30)
         self.assertEqual(self.watch.reserve(request, SENDER, self.now + 90), "EXHAUSTED")
+
+    def test_foreground_request_owns_its_result_until_the_latest_deadline(self):
+        self.watch.scan(self.snapshot(), self.now)
+        paths = {}
+        files = {}
+        for task in ("first", "late"):
+            path = f"research_hub/inbox/{task}.v1.json"
+            paths[task] = path
+            files[path] = document({**self.task, "task_id": task, "hypothesis": f"Distinct {task}"})
+            files[f"research_hub/requests/{task}/request.json"] = document({
+                "request_id": task, "project_id": "pilot", "kind": "task", "task_id": task,
+                "task_version": "v1", "actor": "planning", "thread_id": PLANNING,
+                "artifact": path, "deadline": self.now + 30,
+            })
+        files["research_hub/requests/late/retry.json"] = document({
+            "request_id": "late", "deadline": self.now + 60,
+        })
+        self.snapshot().publish(files, "planning responses tied to active requests")
+        self.watch.scan(self.snapshot(), self.now)
+        self.assertEqual({row["request"] for row in self.watch.report(self.now)["outbox"]},
+                         {"first", "late"})
+        self.watch.capability("AVAILABLE", self.now)
+        self.assertEqual(self.watch.reserve("first", SENDER, self.now), "FOREGROUND_WAIT")
+        with self.ledger.lock() as db:
+            raw, = db.execute("SELECT envelope FROM watch_outbox WHERE request='first'").fetchone()
+            legacy = decode(raw)
+            del legacy["foreground_until"]
+            db.execute("UPDATE watch_outbox SET envelope=? WHERE request='first'", (document(legacy),))
+        self.assertEqual(self.watch.reserve("first", SENDER, self.now, store=self.snapshot()),
+                         "FOREGROUND_WAIT")
+        self.assertEqual(self.watch.reserve("late", SENDER, self.now + 59), "FOREGROUND_WAIT")
+        reconcile(self.snapshot(), "task", "pilot", "first", "v1", paths["first"], "planning", consume=True)
+        self.watch.scan(self.snapshot(), self.now + 59)
+        self.assertEqual(self.watch.reserve("first", SENDER, self.now + 60), "CONSUMED")
+        self.assertEqual(self.watch.reserve("late", SENDER, self.now + 60), "SEND_ONCE")
+        self.assertEqual(self.watch.reserve("late", OTHER, self.now + 60), "SENDING")
