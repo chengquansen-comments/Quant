@@ -1,0 +1,94 @@
+{
+  "version": "AW-NG-INSTRUMENT@1.0.0",
+  "stage": "I0",
+  "decision": "NO_MAIN_CANDIDATE",
+  "asset_rows": 17,
+  "original_baseline": "ERC100-M4375@1.2.0",
+  "prior_inventory_records": 22,
+  "original_stage1r_evidence": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "orig_base0_evidence": "74c87553eb82c3f0ee76da07819216d2618554c5",
+  "original_base0_closure": "87167475e8519c28dfeca9ba2bbf2b75ffde6fe1",
+  "main_candidate": null,
+  "next_task": null,
+  "diagnostic_cases": {
+    "PDBC": {
+      "return_basis": "restated total-return receipt",
+      "common_first": "2014-11-07",
+      "common_last": "2026-11-30",
+      "common_span_years": 12.063218272791364,
+      "common_calendar_dates": 3032,
+      "common_positive_volume_dates": 2999,
+      "zero_volume": 33,
+      "terminal_positive_volume_start": "2015-12-01",
+      "current_mechanism_first_local": "2025-11-10",
+      "current_mechanism_common_span_years": 1.0540941976905753,
+      "missing_tail_to_freeze": 0
+    },
+    "GSG": {
+      "return_basis": "restated total-return receipt",
+      "common_first": "2008-06-02",
+      "common_last": "2026-11-30",
+      "common_span_years": 18.494561832207367,
+      "common_calendar_dates": 4654,
+      "common_positive_volume_dates": 4654,
+      "zero_volume": 0,
+      "terminal_positive_volume_start": "2008-06-02",
+      "current_mechanism_first_local": "2008-06-02",
+      "current_mechanism_common_span_years": 18.494561832207367,
+      "missing_tail_to_freeze": 0
+    },
+    "COMT": {
+      "return_basis": "split only",
+      "common_first": "2016-10-20",
+      "common_last": "2026-10-21",
+      "common_span_years": 10.001574296529018,
+      "common_calendar_dates": 2514,
+      "common_positive_volume_dates": 2514,
+      "zero_volume": 0,
+      "terminal_positive_volume_start": "2016-10-20",
+      "current_mechanism_first_local": "2021-03-01",
+      "current_mechanism_common_span_years": 5.640088434396326,
+      "missing_tail_to_freeze": 27
+    },
+    "QQQ": {
+      "local_TR": true,
+      "status": "EXPOSURE_CONFOUNDED"
+    },
+    "VTI": {
+      "local_TR": false,
+      "status": "ARCHIVE_TR_GAP"
+    },
+    "RSP": {
+      "local_TR": false,
+      "status": "ARCHIVE_TR_GAP"
+    },
+    "VTV": {
+      "local_TR": true,
+      "status": "EXPOSURE_CONFOUNDED"
+    },
+    "QUAL": {
+      "local_TR": false,
+      "status": "ARCHIVE_TR_GAP"
+    },
+    "USMV": {
+      "local_TR": true,
+      "status": "EXPOSURE_CONFOUNDED"
+    },
+    "IAU": {
+      "local_TR": true,
+      "status": "PRIOR_COVERED_REFERENCE"
+    },
+    "SGOV": {
+      "local_TR": true,
+      "status": "SHORT_HISTORY_REFERENCE"
+    }
+  },
+  "market_collector_started": false,
+  "replacement_backtest_run": false,
+  "new_prices_fetched": false,
+  "production_changed": false,
+  "safe_to_run_I1": false,
+  "COMT_max_possible_current_mechanism_years": 5.749604714675866,
+  "market_catalogue_commodity_futures_rows": 0,
+  "prior_pdbc_delta_cagr": -0.0002191153255099998
+}

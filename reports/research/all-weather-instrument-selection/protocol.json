@@ -1,0 +1,63 @@
+{
+  "version": "AW-NG-INSTRUMENT@1.0.0",
+  "stage": "I0",
+  "research_chain": "all-weather-instrument-selection",
+  "baseline": "ERC100-M4375@1.2.0",
+  "baseline_assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "baseline_period": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "baseline_main_cost_bps": 10,
+  "baseline_evidence": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "architecture_evidence": "74c87553eb82c3f0ee76da07819216d2618554c5",
+  "architecture_archive": "87167475e8519c28dfeca9ba2bbf2b75ffde6fe1",
+  "authorized_scope": [
+    "prior archival search",
+    "read-only coverage and timing audit",
+    "mechanism comparison",
+    "I1 protocol draft"
+  ],
+  "equity_candidates": [
+    "QQQ",
+    "VTI",
+    "RSP",
+    "VTV",
+    "QUAL",
+    "USMV"
+  ],
+  "commodity_candidates": [
+    "PDBC",
+    "GSG",
+    "COMT"
+  ],
+  "wrapper_references_only": [
+    "IAU",
+    "SGOV"
+  ],
+  "treasury_terms": [
+    "TLT",
+    "IEF"
+  ],
+  "candidate_screen": "No return ranking. Existing-adjusted regular-session source with verifiable method, sufficient common history, identifiable independent mechanism and a replicable risk-matched control.",
+  "coverage_method": "no pre-inception observation; exact XNYS intersections to 2026-11-30 with baseline; separately filter positive volume and require usable adjusted price. Show gaps and mechanism effective dates.",
+  "history_floor_years": 10,
+  "macro_segments_minimum": 2,
+  "case_selection_maximum": 1,
+  "regime_diagnostics_only": true,
+  "ops": {
+    "new_data_collection": false,
+    "backtests": false,
+    "execution": false,
+    "production": false,
+    "leverage": false,
+    "automatic_next_stage": false
+  }
+}

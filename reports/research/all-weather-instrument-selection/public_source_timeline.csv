@@ -1,0 +1,9 @@
+symbol_or_index,effective_date,audit_treatment,public_source
+DBC 与 PDBC,2025-11-10,共同 DBIQ 改版，沿用旧版本分段,https://www.sec.gov/Archives/edgar/data/1328237/000119312526083563/dbc-20251231.htm
+COMT,2020-01-31,业绩比较基准改为动态 GSCI，并不计作现行被动策略起点,https://www.sec.gov/Archives/edgar/data/1524513/000119312519304412/d815071d497.htm
+COMT,2021-03-01,约此日期转为现行指数跟踪,https://www.sec.gov/Archives/edgar/data/1524513/000119312520324675/d36362d497.htm
+S&P GSCI Dynamic Roll,2011-01-27,正式指数起点，上市基金和指数历史分开,https://www.spglobal.com/spdji/en/documents/commentary/MarketAttributes_Commodities_Apr_2012.pdf#page=10
+QQQ,2025-12-22,信托转开放式，费率 20bp 至 18bp，同一指数,https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html
+VTI 与 VTV,2026-07-29,CRSP 和相关基金更名，目标保持,https://www.sec.gov/Archives/edgar/data/36405/000003640526000386/f45788d1.htm
+QUAL,2015-09-01,普通质量转行业中性质量,https://www.sec.gov/Archives/edgar/data/1100663/000119312516478702/d116649d497.htm
+GLD,2015-03-20,NAV 黄金定价参考从 London PM Fix 迁至 LBMA PM,https://www.ssga.com/us/en/individual/etfs/spdr-gold-shares-gld

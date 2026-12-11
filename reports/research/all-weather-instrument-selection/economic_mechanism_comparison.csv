@@ -1,0 +1,18 @@
+symbol,reference,economic_mechanism,confounding_exposures,diversification_tradeoff,pre_covered_or_novel,I0_verdict
+SPY,SPY,美国大盘宽基权益、分红及资本增值,超大市值和行业占比,权益风险溢价与股债相关变动构成原功能,Stage0及BASE-0已锁定,FROZEN_COMPARATOR
+QQQ,SPY,非金融纳指的大市值科技与成长暴露；2025包装小幅降费,行业、成长估值、巨头权重、β与集中,估值压缩时原股债防御可能变弱,已作AI配置及科技β对照，范围与I1不同,EXPOSURE_CONFOUNDED
+VTI,SPY,低费广义全市场含中小微盘，扩大覆盖,规模、微盘流动性、指数迁移,可能改变衰退或信用紧缩时的权益损失,曾作为全市场权益角色观察，未验证工具独立增益,ARCHIVE_TR_GAP
+RSP,SPY,同股票篮子季度等权，结构性再平衡和减巨头权重,等权规格变化、规模和价值暴露、换手,降低头部集中，同时加大成分中盘风险,与原组合再平衡研究相关，股票内部等权非同一机制,ARCHIVE_TR_GAP
+VTV,SPY,大盘价值风格溢价,行业倾斜、利率敏感、价值周期和β,降低高估值成长集中，可能加大周期股暴露,AI非AI时钟宽篮子成分，未独立证明包装增益,EXPOSURE_CONFOUNDED
+QUAL,SPY,行业中性的盈利质量与杠杆筛选,质量因子、行业内集中、2015切换,防御改善若有，需要看增长和信用压力下的Beta,质量作为经济机制已知，现池缺完整可交易TR,ARCHIVE_TR_GAP
+USMV,SPY,在行业等约束下最小方差配置,低β、行业与利率敏感度、波动率目标,往往降低权益周期风险，可能削弱长期上行捕获,AI非AI时钟已有宽篮子证据，非同窗替换,EXPOSURE_CONFOUNDED
+TLT,IEF,长久期承受利率变动及凸性，叠加票息与曲线滚降,长端关键期限利率、期限溢价和通胀压力,低增长冲击对冲，通胀加息期可能加重同步回撤,固定缩久期、利率诊断、AI同类国债替换均已研究,REUSE_DURATION_EVIDENCE
+IEF,TLT,中期票息、久期及滚降,曲线斜率与中段利率波动,降低长端冲击，也可能降低股票急跌的防御,固定IEF对照及AI VGIT比较已有,REUSE_DURATION_EVIDENCE
+GLD,IAU,实物金价，信托管理费用导致每份黄金持有量下滑,伦敦定价时钟、美元、实际利率、溢折价,保留黄金暴露；主要差异可能仅为持有和执行成本,AI已有GLD/IAU对照,FROZEN_COMPARATOR
+IAU,GLD,同实物黄金包装，费率差是可解释小额效率,信托费口径与执行流动性,功能基本一致，开盘价差会吃掉部分费用,AI固定替换已执行，档案留存,PRIOR_COVERED_REFERENCE
+BIL,SGOV,1至3月T-bills，现金储备和再投资渠道,短端利率、到期桶、分红及滚动节奏,稳定现金仓，利率更新速度与0至3月工具不同,AI BIL与SGOV及SHV已比较，Stage1测试固定BIL,FROZEN_COMPARATOR
+SGOV,BIL,0至3月国库券，短一点的期限窗口与小费差,买卖价差、现金再投资和现金分红节奏,差异通常不改资产大类，但压力行情下流动性仍须验证,AI已有替换对照，2020才上市,SHORT_HISTORY_REFERENCE
+DBC,GSG/PDBC/COMT,指数最佳展期已经内嵌，实际抵押及费用另算,多品种、能源集中、指数2025改权重和合约、利率,保留分散商品通胀冲击功能，能源权重可改变结果,原基线，不把它当朴素近月指数,FROZEN_COMPARATOR
+PDBC,DBC,同DBIQ基准下的主动移仓、抵押工具和包装差异,主动偏离、掉期、税务包装、现金利息、费率、2025改版,宏观暴露近似需要核实逐档合约，而非从名字假设,AI已有SUB-DBC-PDBC同窗结果接近,PRIOR_COVERED_NO_ISOLATION
+GSG,COMT/DBC,GSCI常规滚动的需求对照、指数期货暴露,产量权重偏能源、抵押、跟踪与底层指数期货滚动,对能源型通胀可能更高，对非能源压力并不等价,已有AI长历史中的实际基金/代理证据，未证独立展期,MECHANISM_CONTROL_ONLY
+COMT,GSG/DBC,相对GSCI近月滚动按曲线选期限，适合指数层机制反证,期限β、GSCI权重、实际抵押、基金阶段变化和成本,若降低负roll也可能削弱供给冲击响应，须检验,未发现冻结全天候单一替换；纯机制仍可证伪,CURRENT_REGIME_TOO_SHORT
