@@ -1,0 +1,9 @@
+{
+  "after": 5,
+  "authorization": "explicit user instruction",
+  "before": 4,
+  "policy_path": "research_hub/dispatch-policy.json",
+  "project_id": "crypto-cycle-surface",
+  "request_id": "crypto-v4-m3-review-20261211-v1",
+  "scope": "one additional project reservation for the pending M3 review"
+}
