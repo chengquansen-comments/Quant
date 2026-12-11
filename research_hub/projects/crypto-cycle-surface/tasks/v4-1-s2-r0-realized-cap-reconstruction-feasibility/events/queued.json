@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796962796,
+  "source": {
+    "commit": "61113866cf885c0cf152aebe9e77ed5e26b10d92",
+    "path": "research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "aae5aa1a70594e65e5069c67b3577219d8e93c721c87c368a5604285c52e0580"
+}
