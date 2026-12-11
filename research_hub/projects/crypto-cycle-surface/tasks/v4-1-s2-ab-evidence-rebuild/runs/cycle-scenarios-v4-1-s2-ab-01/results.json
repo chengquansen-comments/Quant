@@ -1,0 +1,2047 @@
+{
+  "baseline_results": [
+    "Binance联合2324/76/1、父样本2342/77/1、BTC-REF覆盖3713/122/2；保留各自适用范围。"
+  ],
+  "code_commit": "2d20dfcf08cb2386e731f64eca6303f0b9d90261",
+  "data_manifest": {
+    "assets": [
+      "Binance BTCUSDT spot",
+      "Binance BTCUSDT USD-M",
+      "BTC chain valuation"
+    ],
+    "data_window": "任务固定 generation 与截止",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/22eaa5c299fa4c11ca8cdbad39e8922453f1f02f/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.v1.json",
+        "scope": "Planning 正式任务",
+        "sha256": "e2e76464b83f7ea77c56c0f61d8a4870a4912f129a25565b7cadbbe4e6355e47"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+        "scope": "执行前公开固定链上分层、版本及窗口",
+        "sha256": "dfdc440e0761bfa372ee39e3c52d3318944c489864d32e4dd1e7c7c5b06a20e0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/README.md",
+        "scope": "Planning 固定来源",
+        "sha256": "cea9ef4782778f770a016e1740b6de69a35be93f5803ad195e082fa2bd90d8e0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.csv",
+        "scope": "Planning 固定来源",
+        "sha256": "a7ac1b939608ad6719b03289da19f452c43b0f4fd61c336db4cc98e9216ea513"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.json",
+        "scope": "Planning 固定来源",
+        "sha256": "d4007be793c8e7c7eeedee38d584906939d2ef8932ac68d3e24251652eeb5b24"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/proposal.md",
+        "scope": "Planning 固定来源",
+        "sha256": "b6adce9bcd7397422a350fe599bfa6eb0d8a29808b0848b8430e053b5fd95281"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/0595f05d75115f752fedd40179284db83b1af43f/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.v1.json",
+        "scope": "Planning 固定来源",
+        "sha256": "25513d34df7d8b0df08f8c87eb19bbf063a0ae5e9ab34eb2ffe8e90886ccdb75"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+        "scope": "Planning 固定来源",
+        "sha256": "6f2bf75d57ba2d61a395dd18fa80935afd32edcc97b1742991b783d84283e249"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/feef1d609847645c771e0be2d2803c5592a00aac/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s1-historical-scenario-review/state.json",
+        "scope": "Planning 固定来源",
+        "sha256": "348374fda596744527309ccb7d74d3ff6d3d7ba43614156bc62f9c3671f2dc23"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+        "scope": "Planning 固定来源",
+        "sha256": "202021f22b2c7752eadef9c7a4b2cc8575081f07ec96e02e1276930455381d50"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+        "scope": "Planning 固定来源",
+        "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+        "scope": "已冻结社区档案，仅本地复算",
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/v4_m3_scope.json",
+        "scope": "M3 冻结样本规则",
+        "sha256": "9adf62245fee5d9386b2e79120db681117daa5566474caff06409acd3c8db851"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "原C标签、训练、隔离与折界",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+        "scope": "冻结 Binance BTCUSDT 日因子档",
+        "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json",
+        "scope": "BTC-REF 只呈列已冻结敏感性",
+        "sha256": "251d8c953a57e6c055934d96487efae3048586dc4873c52768c6949baec59d78"
+      }
+    ],
+    "visibility": "A/B/C/D applies per version and decision origin; forward 0."
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/22eaa5c299fa4c11ca8cdbad39e8922453f1f02f/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.json",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/proposal.md",
+    "https://github.com/chengquansen-comments/Quant/blob/0595f05d75115f752fedd40179284db83b1af43f/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/feef1d609847645c771e0be2d2803c5592a00aac/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s1-historical-scenario-review/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/v4_m3_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "market-payload-audit",
+      "metrics": {
+        "expected_spot_days": 3353,
+        "funding_8h_slots_missing": 0,
+        "funding_actual_spacing_ms": {
+          "28799955": 1,
+          "28799961": 2,
+          "28799966": 1,
+          "28799967": 1,
+          "28799968": 1,
+          "28799969": 3,
+          "28799970": 1,
+          "28799972": 2,
+          "28799973": 1,
+          "28799974": 2,
+          "28799975": 2,
+          "28799976": 1,
+          "28799977": 1,
+          "28799978": 4,
+          "28799979": 11,
+          "28799980": 9,
+          "28799981": 15,
+          "28799982": 24,
+          "28799983": 27,
+          "28799984": 33,
+          "28799985": 38,
+          "28799986": 35,
+          "28799987": 50,
+          "28799988": 56,
+          "28799989": 69,
+          "28799990": 66,
+          "28799991": 94,
+          "28799992": 124,
+          "28799993": 108,
+          "28799994": 138,
+          "28799995": 168,
+          "28799996": 180,
+          "28799997": 192,
+          "28799998": 246,
+          "28799999": 604,
+          "28800000": 3145,
+          "28800001": 631,
+          "28800002": 224,
+          "28800003": 199,
+          "28800004": 199,
+          "28800005": 176,
+          "28800006": 144,
+          "28800007": 127,
+          "28800008": 100,
+          "28800009": 85,
+          "28800010": 79,
+          "28800011": 72,
+          "28800012": 50,
+          "28800013": 52,
+          "28800014": 35,
+          "28800015": 41,
+          "28800016": 28,
+          "28800017": 16,
+          "28800018": 18,
+          "28800019": 9,
+          "28800020": 8,
+          "28800021": 12,
+          "28800022": 3,
+          "28800023": 4,
+          "28800024": 6,
+          "28800025": 8,
+          "28800026": 6,
+          "28800028": 1,
+          "28800030": 2,
+          "28800031": 1,
+          "28800033": 1,
+          "28800036": 1,
+          "28800043": 1,
+          "28800046": 1,
+          "28800047": 1
+        },
+        "funding_max_nominal_deviation_ms": 47,
+        "funding_min_max_actual_spacing_ms": [
+          28799955,
+          28800047
+        ],
+        "generation": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+        "input_sha256_index": {
+          "canonical_sha256": "38f81c8e81829a4bac33c24f9be0398827377884ded92146ec7a30d3097bceea",
+          "source_count": 35
+        },
+        "keys_with_extra_versions_or_duplicates": {
+          "funding": 0,
+          "spot": 0
+        },
+        "market_normalized_rows": {
+          "funding": 7797,
+          "spot": 3353
+        },
+        "matched_distinct_keys": {
+          "funding": 7797,
+          "quote": 3352,
+          "taker": 3352
+        },
+        "missing_spot_days": [],
+        "raw_groups": 28,
+        "raw_spot_timestamp_units": {
+          "ms": 3352
+        },
+        "row_trace": {
+          "bitmask": {
+            "definition": 64,
+            "duplicate": 128,
+            "incomplete_session": 4096,
+            "late_receipt": 4,
+            "mismatch": 32,
+            "missing_record": 1024,
+            "no_commit": 2,
+            "no_direct_cap": 256,
+            "no_payload": 16,
+            "no_public": 1,
+            "no_receipt": 8,
+            "no_revision_history": 2048,
+            "version_conflict": 512
+          },
+          "funding_epoch_ms": 1568073600000,
+          "local_file": "row_trace.jsonl",
+          "public_evidence_sha256": "65352ef45165b69723e7f8b8c8c3292fee70e347926bacd119019468690fc186",
+          "rows": 16939,
+          "sha256": "7364c463a4a947f6faa8ea5a76bd431b0ec2b96d019382d971855f101b5fbc0f"
+        },
+        "settlement_frequency_limit": "Observed interval differences and nominal slot gaps describe only matching rows; official historic schedule and completeness are unverified.",
+        "spot_days_without_a_matched_complete_payload": [
+          {
+            "records": [
+              {
+                "cutoff_utc": "2018-02-09T00:15:00+00:00",
+                "first_manifest_visible_utc": null,
+                "first_public_same_version_utc": null,
+                "foreign_registry_candidate": null,
+                "instrument": "binance:spot:BTCUSDT",
+                "issues": [
+                  "no_public",
+                  "no_commit",
+                  "mismatch",
+                  "incomplete_session",
+                  "definition",
+                  "late_receipt"
+                ],
+                "key": "2018-02-08",
+                "kind": "s",
+                "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+                "matched": false,
+                "nearby": false,
+                "normalization_commit_utc": null,
+                "normalized_file": "compact_f1c3235eb8124da9ba0227a58a05292a_0.parquet",
+                "normalized_quality": "INCOMPLETE_OFFICIAL_SESSION",
+                "normalized_row_available_proxy_utc": "2026-10-14T15:23:21.614000+00:00",
+                "observation_completed_utc": "2018-02-08T00:28:14.789000+00:00",
+                "observation_start_utc": "2018-02-08T00:00:00+00:00",
+                "previous_normalized_revision": null,
+                "provider_previous_version": null,
+                "raw_canonical_sha256": "3825ad651046ef6183bc7a6d34e95f58ca40ad1b8e668e6bbf668644d76bfcb3",
+                "raw_file_sha256": "3825ad651046ef6183bc7a6d34e95f58ca40ad1b8e668e6bbf668644d76bfcb3",
+                "raw_rows_with_key": 1,
+                "raw_timestamp_unit": "ms",
+                "received_utc": "2026-10-14T15:23:21.614000+00:00",
+                "revision": "c17807c6948c6c770327a05a559822d48bbaa98dc6d7031ee665daca2b15a212",
+                "settlement_deviation_ms": null,
+                "settlement_public_proxy_utc": null,
+                "settlement_slot_ms": null,
+                "status": "D",
+                "taker_matched": false,
+                "unit": "USDT"
+              }
+            ],
+            "session": "2018-02-08"
+          }
+        ],
+        "target_file_count": 3
+      },
+      "outcome": "完成冻结证据审计"
+    },
+    {
+      "experiment_id": "market-clock-rebuild",
+      "metrics": {
+        "any_record_in_foreign_receipt_registry": 0,
+        "grades_and_reasons": {
+          "f": {
+            "grades": {
+              "C": 7797
+            },
+            "reasons": {
+              "late_receipt": 7795,
+              "no_commit": 7797,
+              "no_public": 7797
+            }
+          },
+          "s": {
+            "grades": {
+              "C": 3352,
+              "D": 1
+            },
+            "reasons": {
+              "definition": 1,
+              "incomplete_session": 1,
+              "late_receipt": 3347,
+              "mismatch": 1,
+              "no_commit": 3353,
+              "no_public": 3353
+            }
+          }
+        },
+        "near_funding_settlement_rows": 0,
+        "qualified_near_spot": [
+          {
+            "cutoff_utc": "2026-10-16T00:15:00+00:00",
+            "first_manifest_visible_utc": null,
+            "first_public_same_version_utc": null,
+            "foreign_registry_candidate": null,
+            "instrument": "binance:spot:BTCUSDT",
+            "issues": [
+              "no_public",
+              "no_commit"
+            ],
+            "key": "2026-10-15",
+            "kind": "s",
+            "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+            "matched": true,
+            "nearby": true,
+            "normalization_commit_utc": null,
+            "normalized_file": "compact_f1c3235eb8124da9ba0227a58a05292a_0.parquet",
+            "normalized_quality": "PASS",
+            "normalized_row_available_proxy_utc": "2026-10-16T00:13:18.432000+00:00",
+            "observation_completed_utc": "2026-10-16T00:00:00+00:00",
+            "observation_start_utc": "2026-10-15T00:00:00+00:00",
+            "previous_normalized_revision": null,
+            "provider_previous_version": null,
+            "raw_canonical_sha256": "15ef70e3a083e5c2e28f76a86b3583974ce7cee71cc016887679c03dc9e08196",
+            "raw_file_sha256": "15ef70e3a083e5c2e28f76a86b3583974ce7cee71cc016887679c03dc9e08196",
+            "raw_rows_with_key": 1,
+            "raw_timestamp_unit": "ms",
+            "received_utc": "2026-10-16T00:13:18.432000+00:00",
+            "revision": "145d39ce816ea6141fed23723ddb1442af0591442fe2322fdbb4c47457a37efa",
+            "settlement_deviation_ms": null,
+            "settlement_public_proxy_utc": null,
+            "settlement_slot_ms": null,
+            "status": "C",
+            "taker_matched": true,
+            "unit": "USDT"
+          },
+          {
+            "cutoff_utc": "2026-10-17T00:15:00+00:00",
+            "first_manifest_visible_utc": null,
+            "first_public_same_version_utc": null,
+            "foreign_registry_candidate": null,
+            "instrument": "binance:spot:BTCUSDT",
+            "issues": [
+              "no_public",
+              "no_commit"
+            ],
+            "key": "2026-10-16",
+            "kind": "s",
+            "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+            "matched": true,
+            "nearby": true,
+            "normalization_commit_utc": null,
+            "normalized_file": "compact_f1c3235eb8124da9ba0227a58a05292a_0.parquet",
+            "normalized_quality": "PASS",
+            "normalized_row_available_proxy_utc": "2026-10-17T00:13:24.377000+00:00",
+            "observation_completed_utc": "2026-10-17T00:00:00+00:00",
+            "observation_start_utc": "2026-10-16T00:00:00+00:00",
+            "previous_normalized_revision": null,
+            "provider_previous_version": null,
+            "raw_canonical_sha256": "ddbe79a845223bd7172cd1c87b8f74ef67e5cad86890b2e2a2d2ba78a68af6bd",
+            "raw_file_sha256": "ddbe79a845223bd7172cd1c87b8f74ef67e5cad86890b2e2a2d2ba78a68af6bd",
+            "raw_rows_with_key": 1,
+            "raw_timestamp_unit": "ms",
+            "received_utc": "2026-10-17T00:13:24.377000+00:00",
+            "revision": "6bb856951e9f0126a73502c1668312454c372567ff99f898ff0b5bb9c8772277",
+            "settlement_deviation_ms": null,
+            "settlement_public_proxy_utc": null,
+            "settlement_slot_ms": null,
+            "status": "C",
+            "taker_matched": true,
+            "unit": "USDT"
+          },
+          {
+            "cutoff_utc": "2026-10-18T00:15:00+00:00",
+            "first_manifest_visible_utc": null,
+            "first_public_same_version_utc": null,
+            "foreign_registry_candidate": null,
+            "instrument": "binance:spot:BTCUSDT",
+            "issues": [
+              "no_public",
+              "no_commit"
+            ],
+            "key": "2026-10-17",
+            "kind": "s",
+            "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+            "matched": true,
+            "nearby": true,
+            "normalization_commit_utc": null,
+            "normalized_file": "compact_f1c3235eb8124da9ba0227a58a05292a_0.parquet",
+            "normalized_quality": "PASS",
+            "normalized_row_available_proxy_utc": "2026-10-18T00:13:18.344000+00:00",
+            "observation_completed_utc": "2026-10-18T00:00:00+00:00",
+            "observation_start_utc": "2026-10-17T00:00:00+00:00",
+            "previous_normalized_revision": null,
+            "provider_previous_version": null,
+            "raw_canonical_sha256": "40c39c958d7c022d4bfa98412ac813c11a6a55da75937c11b6d97999b8f4b704",
+            "raw_file_sha256": "40c39c958d7c022d4bfa98412ac813c11a6a55da75937c11b6d97999b8f4b704",
+            "raw_rows_with_key": 1,
+            "raw_timestamp_unit": "ms",
+            "received_utc": "2026-10-18T00:13:18.344000+00:00",
+            "revision": "98a9e273920ae607034862935f347c2bec64d3541a6fc9f9eb2ba7f51c819711",
+            "settlement_deviation_ms": null,
+            "settlement_public_proxy_utc": null,
+            "settlement_slot_ms": null,
+            "status": "C",
+            "taker_matched": true,
+            "unit": "USDT"
+          },
+          {
+            "cutoff_utc": "2026-10-20T00:15:00+00:00",
+            "first_manifest_visible_utc": null,
+            "first_public_same_version_utc": null,
+            "foreign_registry_candidate": null,
+            "instrument": "binance:spot:BTCUSDT",
+            "issues": [
+              "no_public",
+              "no_commit"
+            ],
+            "key": "2026-10-19",
+            "kind": "s",
+            "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+            "matched": true,
+            "nearby": true,
+            "normalization_commit_utc": null,
+            "normalized_file": "compact_f1c3235eb8124da9ba0227a58a05292a_0.parquet",
+            "normalized_quality": "PASS",
+            "normalized_row_available_proxy_utc": "2026-10-20T00:13:19.842000+00:00",
+            "observation_completed_utc": "2026-10-20T00:00:00+00:00",
+            "observation_start_utc": "2026-10-19T00:00:00+00:00",
+            "previous_normalized_revision": null,
+            "provider_previous_version": null,
+            "raw_canonical_sha256": "c46ba30fcf77decbb501dae58f11f2f563ca3bde3e3fda6b9097baf4bc0afea8",
+            "raw_file_sha256": "c46ba30fcf77decbb501dae58f11f2f563ca3bde3e3fda6b9097baf4bc0afea8",
+            "raw_rows_with_key": 1,
+            "raw_timestamp_unit": "ms",
+            "received_utc": "2026-10-20T00:13:19.842000+00:00",
+            "revision": "56b2bf6886ecb0c370984d0c5fe4126ca928d908a66e1d5cf5893410a35f1d0e",
+            "settlement_deviation_ms": null,
+            "settlement_public_proxy_utc": null,
+            "settlement_slot_ms": null,
+            "status": "C",
+            "taker_matched": true,
+            "unit": "USDT"
+          },
+          {
+            "cutoff_utc": "2026-10-21T00:15:00+00:00",
+            "first_manifest_visible_utc": null,
+            "first_public_same_version_utc": null,
+            "foreign_registry_candidate": null,
+            "instrument": "binance:spot:BTCUSDT",
+            "issues": [
+              "no_public",
+              "no_commit"
+            ],
+            "key": "2026-10-20",
+            "kind": "s",
+            "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+            "matched": true,
+            "nearby": true,
+            "normalization_commit_utc": null,
+            "normalized_file": "compact_f1c3235eb8124da9ba0227a58a05292a_0.parquet",
+            "normalized_quality": "PASS",
+            "normalized_row_available_proxy_utc": "2026-10-21T00:13:20.931000+00:00",
+            "observation_completed_utc": "2026-10-21T00:00:00+00:00",
+            "observation_start_utc": "2026-10-20T00:00:00+00:00",
+            "previous_normalized_revision": null,
+            "provider_previous_version": null,
+            "raw_canonical_sha256": "e077beccf6d9f6dba4c696693f9a8e3a04bff05a549b136f162446f79671bbd2",
+            "raw_file_sha256": "e077beccf6d9f6dba4c696693f9a8e3a04bff05a549b136f162446f79671bbd2",
+            "raw_rows_with_key": 1,
+            "raw_timestamp_unit": "ms",
+            "received_utc": "2026-10-21T00:13:20.931000+00:00",
+            "revision": "416d2dc9196c3cf1f845c66e20b9ea94555ed75024dd0fb70414f79b8834e392",
+            "settlement_deviation_ms": null,
+            "settlement_public_proxy_utc": null,
+            "settlement_slot_ms": null,
+            "status": "C",
+            "taker_matched": true,
+            "unit": "USDT"
+          },
+          {
+            "cutoff_utc": "2026-10-22T00:15:00+00:00",
+            "first_manifest_visible_utc": null,
+            "first_public_same_version_utc": null,
+            "foreign_registry_candidate": null,
+            "instrument": "binance:spot:BTCUSDT",
+            "issues": [
+              "no_public",
+              "no_commit"
+            ],
+            "key": "2026-10-21",
+            "kind": "s",
+            "manifest_generation_at_audit_cutoff": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+            "matched": true,
+            "nearby": true,
+            "normalization_commit_utc": null,
+            "normalized_file": "compact_0cf9cac60a6d4fdfb5bf9127e7fcf57c_2.parquet",
+            "normalized_quality": "PASS",
+            "normalized_row_available_proxy_utc": "2026-10-22T00:13:17.129000+00:00",
+            "observation_completed_utc": "2026-10-22T00:00:00+00:00",
+            "observation_start_utc": "2026-10-21T00:00:00+00:00",
+            "previous_normalized_revision": null,
+            "provider_previous_version": null,
+            "raw_canonical_sha256": "5ce9ff0f61a04bfcae0ddd22c8ae8daf0e8f756257389a437b066b13bf8ebedc",
+            "raw_file_sha256": "d221a4368f55ac29886136c47122070ddb16ea9e435ec3a19bfd58db47ea266d",
+            "raw_rows_with_key": 1,
+            "raw_timestamp_unit": "ms",
+            "received_utc": "2026-10-22T00:13:17.129000+00:00",
+            "revision": "844c059fa4434bd05de34d27a2d28e3cec1f223bcc7886bd90fbf65c2544ba07",
+            "settlement_deviation_ms": null,
+            "settlement_public_proxy_utc": null,
+            "settlement_slot_ms": null,
+            "status": "C",
+            "taker_matched": true,
+            "unit": "USDT"
+          }
+        ],
+        "same_version_binance_commit_proven": 0,
+        "same_version_public_proven": 0,
+        "unrecoverable_from_current_inputs": "No independently timed first-release or first-manifest receipt for these rows. Retained immutable Parquet membership has no commit timestamp. Current raw payload metadata binds source and request, not historical vendor version release."
+      },
+      "outcome": "完成冻结证据审计"
+    },
+    {
+      "experiment_id": "chain-valuation-audit",
+      "metrics": {
+        "candidate_budget": 1,
+        "commercial_pit_future_gate": {
+          "accept": "Row first release, version predecessors and revision dates; pricing source/vintage; supply, output units, cost basis, reorg and finality method; signed hashes and a reproducible observation-to-decision clock.",
+          "authorized_procurement_budget": 0,
+          "cost": "Vendor quote and spending ceiling unconfirmed; confirm internal, commercial, storage and redistribution terms before any contact or purchase.",
+          "scope": "BTC, MVRV and direct Realized Cap, non-overlapping frozen periods 2010-07-18 through 2026-05-23; initial bounded sample and decisions in both windows",
+          "vendor_contacted": false
+        },
+        "direct_archive_fields": [],
+        "direct_exact_series_in_frozen_normalized_snapshot": [],
+        "implicit_only": "CapMrktCurUSD / CapMVRVCur. Roundtrip is arithmetic, and the implied amount shares inputs and candidate budget with MVRV.",
+        "license": "Coin Metrics community data CC BY-NC 4.0; verify noncommercial internal use and separate commercial, storage and redistribution rights before use. No licensed timeseries copied to this package.",
+        "market_cap_and_supply": "CapMrktCurUSD in USD and SplyCur in BTC; naive PriceUSD times supply is a descriptive same-table check, not a historically versioned price.",
+        "mvrv": "CapMVRVCur; market cap divided by realized cap under vendor definitions.",
+        "realized_cap_direct_status": "BLOCKED",
+        "version_limits": [
+          "No same-version first public, actual receipt or normalized commit evidence for archival rows.",
+          "Historical price version, source finality, chain reorg treatment, cost-basis revisions and publication archive unavailable in frozen bytes."
+        ],
+        "windows_preregistered": [
+          {
+            "A": 0,
+            "B": 0,
+            "archived_supplied": 2724,
+            "expected_days": 2724,
+            "issued_archive_intersection": 2724,
+            "market_cap_supply_price_check_rows": 2724,
+            "market_cap_supply_price_max_relative_gap": 2.220446049250313e-16,
+            "market_cap_supply_price_within_1e-6": 2724,
+            "mvrv_implied_cap_roundtrip_max_abs": 1.7763568394002505e-15,
+            "row_audit_sha256": "c1df5422532e1a76d997566248638d40e775e98c46c54f91f6e5efebd0168988",
+            "window": [
+              "2010-07-18",
+              "2017-12-31"
+            ]
+          },
+          {
+            "A": 0,
+            "B": 0,
+            "archived_supplied": 3065,
+            "expected_days": 3065,
+            "issued_archive_intersection": 3065,
+            "market_cap_supply_price_check_rows": 3065,
+            "market_cap_supply_price_max_relative_gap": 2.195283371764223e-05,
+            "market_cap_supply_price_within_1e-6": 3061,
+            "mvrv_implied_cap_roundtrip_max_abs": 4.440892098500626e-16,
+            "row_audit_sha256": "b111961e277f9c948b30178ce0b4a800887d6d846310102b6c031ad6f4a92f15",
+            "window": [
+              "2018-01-01",
+              "2026-05-23"
+            ]
+          }
+        ]
+      },
+      "outcome": "完成冻结证据审计"
+    },
+    {
+      "experiment_id": "support-recount",
+      "metrics": {
+        "deep_archive": {
+          "events": 14,
+          "largest_event_share": 0.7942857142857143,
+          "largest_event_start": "2022-06-12",
+          "origins": 350,
+          "separated": 14,
+          "side": "ge",
+          "threshold": 0.6,
+          "without_max_event": 5,
+          "without_max_fold": 0
+        },
+        "formal_effect_eligible": false,
+        "frozen_admission": {
+          "bootstrap_draws": 499,
+          "complete_folds": 2,
+          "controls": [
+            "Vol30",
+            "Down30",
+            "EWMA",
+            "legacy-negative-trend-control"
+          ],
+          "drop_largest_event": true,
+          "drop_largest_fold": true,
+          "economic_mse_gain": 0.05,
+          "holm_alpha": 0.05,
+          "minimum_block_days": 30,
+          "positive_fold_fraction": 0.6,
+          "spans": 32
+        },
+        "independent_forward": 0,
+        "old_365_closed": true,
+        "reference_coverage_only": {
+          "after_largest_fold_separated_labels": 76,
+          "archived_comparisons": [],
+          "asset": "BTC-REF",
+          "eligible_complete_folds": 2,
+          "family": "C",
+          "fold_calendar_cap_with_train_min": 122,
+          "folds": [
+            {
+              "calendar_cap_with_train_min": 45,
+              "complete": true,
+              "end_exclusive": "2020-05-11",
+              "first_origin": "2016-07-09",
+              "last_origin": "2020-04-09",
+              "separated_labels": 45,
+              "start": "2016-07-09",
+              "test_mature_origin_count": 1371,
+              "test_scored_origin_count": 1371,
+              "train_origin_count": 1257
+            },
+            {
+              "calendar_cap_with_train_min": 46,
+              "complete": true,
+              "end_exclusive": "2024-04-20",
+              "first_origin": "2020-05-11",
+              "last_origin": "2024-03-19",
+              "separated_labels": 46,
+              "start": "2020-05-11",
+              "test_mature_origin_count": 1409,
+              "test_scored_origin_count": 1409,
+              "train_origin_count": 2659
+            },
+            {
+              "calendar_cap_with_train_min": 31,
+              "complete": false,
+              "end_exclusive": "2026-12-10",
+              "first_origin": "2024-04-20",
+              "last_origin": "2026-11-08",
+              "separated_labels": 31,
+              "start": "2024-04-20",
+              "test_mature_origin_count": 933,
+              "test_scored_origin_count": 933,
+              "train_origin_count": 4099
+            }
+          ],
+          "horizon_days": 30,
+          "largest_fold_origin_share": 0.37947751144626984,
+          "largest_fold_start": "2020-05-11",
+          "min_complete_folds_from_frozen_family": 2,
+          "min_separated_from_frozen_family": 32,
+          "observation_source_days": 5989,
+          "sample_counts_pass": true,
+          "scope": "c-reference-support-only",
+          "scorable_origins": 3713,
+          "separated_labels": 122,
+          "threshold_sides": [
+            {
+              "largest_episode_origin_share": 0.19244935543278086,
+              "largest_episode_start": "2025-04-19",
+              "nonempty_sided_episodes": 37,
+              "remaining_separated_after_largest_episode": 35,
+              "scorable_origins": 1086,
+              "separated_labels": 42,
+              "side": "lt",
+              "threshold": 0.2
+            },
+            {
+              "largest_episode_origin_share": 0.38332698896079176,
+              "largest_episode_start": "2018-01-08",
+              "nonempty_sided_episodes": 38,
+              "remaining_separated_after_largest_episode": 65,
+              "scorable_origins": 2627,
+              "separated_labels": 98,
+              "side": "ge",
+              "threshold": 0.2
+            },
+            {
+              "largest_episode_origin_share": 0.39498607242339834,
+              "largest_episode_start": "2024-01-26",
+              "nonempty_sided_episodes": 33,
+              "remaining_separated_after_largest_episode": 44,
+              "scorable_origins": 1795,
+              "separated_labels": 68,
+              "side": "lt",
+              "threshold": 0.4
+            },
+            {
+              "largest_episode_origin_share": 0.3086548488008342,
+              "largest_episode_start": "2022-04-21",
+              "nonempty_sided_episodes": 33,
+              "remaining_separated_after_largest_episode": 50,
+              "scorable_origins": 1918,
+              "separated_labels": 69,
+              "side": "ge",
+              "threshold": 0.4
+            },
+            {
+              "largest_episode_origin_share": 0.3746992093502922,
+              "largest_episode_start": "2023-10-15",
+              "nonempty_sided_episodes": 29,
+              "remaining_separated_after_largest_episode": 66,
+              "scorable_origins": 2909,
+              "separated_labels": 102,
+              "side": "lt",
+              "threshold": 0.6
+            },
+            {
+              "largest_episode_origin_share": 0.35696517412935325,
+              "largest_episode_start": "2018-07-31",
+              "nonempty_sided_episodes": 28,
+              "remaining_separated_after_largest_episode": 23,
+              "scorable_origins": 804,
+              "separated_labels": 33,
+              "side": "ge",
+              "threshold": 0.6
+            }
+          ]
+        },
+        "windows": {
+          "30/archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 191,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4993,
+                "mature_test": 1409,
+                "mature_train": 161,
+                "scored": 1409,
+                "separated": 46,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1601,
+                "scored": 915,
+                "separated": 30,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 76,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "origins": 771,
+                "separated": 30,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 23,
+                "without_max_fold": 11
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 59,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 33,
+                "without_max_fold": 18
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5291044776119403,
+                "largest_event_start": "2024-01-26",
+                "origins": 1340,
+                "separated": 50,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 26,
+                "without_max_fold": 23
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 37,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 18,
+                "without_max_fold": 6
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5430597771023303,
+                "largest_event_start": "2023-10-15",
+                "origins": 1974,
+                "separated": 67,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 32,
+                "without_max_fold": 30
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 14,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 5,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2324
+          },
+          "30/binance_parent": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 427,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4993,
+                "mature_test": 1409,
+                "mature_train": 397,
+                "scored": 1409,
+                "separated": 46,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5957,
+                "mature_test": 933,
+                "mature_train": 1837,
+                "scored": 933,
+                "separated": 31,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 77,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "origins": 771,
+                "separated": 30,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 23,
+                "without_max_fold": 11
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5187778485041374,
+                "largest_event_start": "2021-12-03",
+                "origins": 1571,
+                "separated": 59,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 33,
+                "without_max_fold": 18
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5220913107511046,
+                "largest_event_start": "2024-01-26",
+                "origins": 1358,
+                "separated": 51,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 27,
+                "without_max_fold": 23
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 37,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 18,
+                "without_max_fold": 6
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5471887550200804,
+                "largest_event_start": "2023-10-15",
+                "origins": 1992,
+                "separated": 68,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 32,
+                "without_max_fold": 31
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 14,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 5,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2342
+          },
+          "30/public_reconstruction": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "30/strict": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "7/archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 214,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 5016,
+                "mature_test": 1432,
+                "mature_train": 207,
+                "scored": 1432,
+                "separated": 179,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5939,
+                "mature_test": 915,
+                "mature_train": 1647,
+                "scored": 915,
+                "separated": 115,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 294,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2619647355163728,
+                "largest_event_start": "2025-04-19",
+                "origins": 794,
+                "separated": 106,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 80,
+                "without_max_fold": 38
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5247907276239536,
+                "largest_event_start": "2021-12-03",
+                "origins": 1553,
+                "separated": 204,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 102,
+                "without_max_fold": 56
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5370506236243581,
+                "largest_event_start": "2024-01-26",
+                "origins": 1363,
+                "separated": 181,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 89,
+                "without_max_fold": 84
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.6016260162601627,
+                "largest_event_start": "2022-04-21",
+                "origins": 984,
+                "separated": 130,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 56,
+                "without_max_fold": 21
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5483224837255883,
+                "largest_event_start": "2023-10-15",
+                "origins": 1997,
+                "separated": 256,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 118,
+                "without_max_fold": 115
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 47,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 13,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2347
+          },
+          "7/binance_parent": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 450,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 5016,
+                "mature_test": 1432,
+                "mature_train": 443,
+                "scored": 1432,
+                "separated": 179,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5980,
+                "mature_test": 956,
+                "mature_train": 1883,
+                "scored": 956,
+                "separated": 120,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 299,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.2619647355163728,
+                "largest_event_start": "2025-04-19",
+                "origins": 794,
+                "separated": 106,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 80,
+                "without_max_fold": 38
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5112923462986199,
+                "largest_event_start": "2021-12-03",
+                "origins": 1594,
+                "separated": 209,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 107,
+                "without_max_fold": 61
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5296671490593343,
+                "largest_event_start": "2024-01-26",
+                "origins": 1382,
+                "separated": 184,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 92,
+                "without_max_fold": 84
+              },
+              {
+                "events": 26,
+                "largest_event_share": 0.588469184890656,
+                "largest_event_start": "2022-04-21",
+                "origins": 1006,
+                "separated": 133,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 59,
+                "without_max_fold": 24
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5574092247301276,
+                "largest_event_start": "2023-10-15",
+                "origins": 2038,
+                "separated": 261,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 118,
+                "without_max_fold": 120
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 47,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 13,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2388
+          },
+          "7/public_reconstruction": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "7/strict": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "90/archive": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 131,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4933,
+                "mature_test": 1349,
+                "mature_train": 41,
+                "scored": 1349,
+                "separated": 15,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5897,
+                "mature_test": 873,
+                "mature_train": 1481,
+                "scored": 873,
+                "separated": 10,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 25,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.27807486631016043,
+                "largest_event_start": "2025-04-19",
+                "origins": 748,
+                "separated": 11,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 8,
+                "without_max_fold": 4
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5278154681139756,
+                "largest_event_start": "2021-12-03",
+                "origins": 1474,
+                "separated": 21,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 13,
+                "without_max_fold": 7
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5273752012882448,
+                "largest_event_start": "2024-01-26",
+                "origins": 1242,
+                "separated": 18,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 10,
+                "without_max_fold": 8
+              },
+              {
+                "events": 24,
+                "largest_event_share": 0.6040816326530613,
+                "largest_event_start": "2022-04-21",
+                "origins": 980,
+                "separated": 13,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 6,
+                "without_max_fold": 2
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5181623931623932,
+                "largest_event_start": "2023-10-15",
+                "origins": 1872,
+                "separated": 23,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 12,
+                "without_max_fold": 10
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 6,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 3,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2222
+          },
+          "90/binance_parent": {
+            "complete_folds": 1,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 367,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": 3585,
+                "last": 4933,
+                "mature_test": 1349,
+                "mature_train": 277,
+                "scored": 1349,
+                "separated": 15,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": 5025,
+                "last": 5897,
+                "mature_test": 873,
+                "mature_train": 1717,
+                "scored": 873,
+                "separated": 10,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 25,
+            "threshold_sides": [
+              {
+                "events": 26,
+                "largest_event_share": 0.27807486631016043,
+                "largest_event_start": "2025-04-19",
+                "origins": 748,
+                "separated": 11,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 8,
+                "without_max_fold": 4
+              },
+              {
+                "events": 27,
+                "largest_event_share": 0.5278154681139756,
+                "largest_event_start": "2021-12-03",
+                "origins": 1474,
+                "separated": 21,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 13,
+                "without_max_fold": 7
+              },
+              {
+                "events": 25,
+                "largest_event_share": 0.5273752012882448,
+                "largest_event_start": "2024-01-26",
+                "origins": 1242,
+                "separated": 18,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 10,
+                "without_max_fold": 8
+              },
+              {
+                "events": 24,
+                "largest_event_share": 0.6040816326530613,
+                "largest_event_start": "2022-04-21",
+                "origins": 980,
+                "separated": 13,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 6,
+                "without_max_fold": 2
+              },
+              {
+                "events": 15,
+                "largest_event_share": 0.5181623931623932,
+                "largest_event_start": "2023-10-15",
+                "origins": 1872,
+                "separated": 23,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 12,
+                "without_max_fold": 10
+              },
+              {
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "origins": 350,
+                "separated": 6,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 3,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 2222
+          },
+          "90/public_reconstruction": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          },
+          "90/strict": {
+            "complete_folds": 0,
+            "folds": [
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2016-07-09"
+              },
+              {
+                "complete": true,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2020-05-11"
+              },
+              {
+                "complete": false,
+                "first": null,
+                "last": null,
+                "mature_test": 0,
+                "mature_train": 0,
+                "scored": 0,
+                "separated": 0,
+                "start": "2024-04-20"
+              }
+            ],
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.2,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.4,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "lt",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              },
+              {
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "origins": 0,
+                "separated": 0,
+                "side": "ge",
+                "threshold": 0.6,
+                "without_max_event": 0,
+                "without_max_fold": 0
+              }
+            ],
+            "total": 0
+          }
+        }
+      },
+      "outcome": "完成冻结证据审计"
+    }
+  ],
+  "failed_experiments": [
+    "未恢复可合格的首次公开和提交链；直接Realized Cap缺口依旧；严格与公开共同均0；不运行正式效果实验。"
+  ],
+  "input_hash": "1dc5cedb2a51db8643d86389a80772eb538f601d4c0e4e1a788201969b0995db",
+  "limitations": [
+    "A 时点须同一版原始公示、真实接收、规范化提交及 manifest 可见均过钟。B 依赖合法的同版公开归档及首发证据，本次输入内无合格市场行。C 可作归档；D 为缺载荷、待后续接收或无法判定的目标。",
+    "近钟六日仅有本机规范化行保留的实际接收线索。快照引用可核，无法用文件修改时间为首版、提交或首次 manifest 可见补钟。资金费 published_at 是结算代理。",
+    "当前源的公开修订、许可与价格版本缺证；直接 Realized Cap 屏障保留。只发布派生审计状态、必要哈希及聚合证据，交易量、费率、成本估值和完整本机账本不上传。",
+    "相同市场的数据替换不增加独立周期；保留 M1 至少两个完整宏观周期及 M3 的 32 标签、两个完整折、5% 和原 Holm/区块/稳健性门槛。365 日结案。"
+  ],
+  "output_hash": "c8d9425d9619cbfa69c6dd176ae1328e3ad4d9213818099dba21c1ec853dae74",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v41_s2ab H:/Quant <empty-output-dir> --code 2d20dfcf08cb2386e731f64eca6303f0b9d90261 --freeze 499c0a3d99bca4da07609be59ca44b07a1b53dd7",
+  "robustness_results": [
+    "核对原始摘要、时间单位、实际资金费间隔、两个预注册区间、双侧阈值和最大事件/折剔除。"
+  ],
+  "run_id": "cycle-scenarios-v4-1-s2-ab-01",
+  "task_id": "v4-1-s2-ab-evidence-rebuild",
+  "task_version": "v1"
+}

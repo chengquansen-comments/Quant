@@ -1,0 +1,91 @@
+{
+  "assets": [
+    "Binance BTCUSDT spot",
+    "Binance BTCUSDT USD-M",
+    "BTC chain valuation"
+  ],
+  "data_window": "任务固定 generation 与截止",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/22eaa5c299fa4c11ca8cdbad39e8922453f1f02f/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.v1.json",
+      "scope": "Planning 正式任务",
+      "sha256": "e2e76464b83f7ea77c56c0f61d8a4870a4912f129a25565b7cadbbe4e6355e47"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+      "scope": "执行前公开固定链上分层、版本及窗口",
+      "sha256": "dfdc440e0761bfa372ee39e3c52d3318944c489864d32e4dd1e7c7c5b06a20e0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/README.md",
+      "scope": "Planning 固定来源",
+      "sha256": "cea9ef4782778f770a016e1740b6de69a35be93f5803ad195e082fa2bd90d8e0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.csv",
+      "scope": "Planning 固定来源",
+      "sha256": "a7ac1b939608ad6719b03289da19f452c43b0f4fd61c336db4cc98e9216ea513"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.json",
+      "scope": "Planning 固定来源",
+      "sha256": "d4007be793c8e7c7eeedee38d584906939d2ef8932ac68d3e24251652eeb5b24"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/proposal.md",
+      "scope": "Planning 固定来源",
+      "sha256": "b6adce9bcd7397422a350fe599bfa6eb0d8a29808b0848b8430e053b5fd95281"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/0595f05d75115f752fedd40179284db83b1af43f/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.v1.json",
+      "scope": "Planning 固定来源",
+      "sha256": "25513d34df7d8b0df08f8c87eb19bbf063a0ae5e9ab34eb2ffe8e90886ccdb75"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+      "scope": "Planning 固定来源",
+      "sha256": "6f2bf75d57ba2d61a395dd18fa80935afd32edcc97b1742991b783d84283e249"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/feef1d609847645c771e0be2d2803c5592a00aac/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s1-historical-scenario-review/state.json",
+      "scope": "Planning 固定来源",
+      "sha256": "348374fda596744527309ccb7d74d3ff6d3d7ba43614156bc62f9c3671f2dc23"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+      "scope": "Planning 固定来源",
+      "sha256": "202021f22b2c7752eadef9c7a4b2cc8575081f07ec96e02e1276930455381d50"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+      "scope": "Planning 固定来源",
+      "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+      "scope": "已冻结社区档案，仅本地复算",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/v4_m3_scope.json",
+      "scope": "M3 冻结样本规则",
+      "sha256": "9adf62245fee5d9386b2e79120db681117daa5566474caff06409acd3c8db851"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+      "scope": "原C标签、训练、隔离与折界",
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+      "scope": "冻结 Binance BTCUSDT 日因子档",
+      "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json",
+      "scope": "BTC-REF 只呈列已冻结敏感性",
+      "sha256": "251d8c953a57e6c055934d96487efae3048586dc4873c52768c6949baec59d78"
+    }
+  ],
+  "visibility": "A/B/C/D applies per version and decision origin; forward 0."
+}

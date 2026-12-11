@@ -1,0 +1,72 @@
+{
+  "acceptance_criteria": [
+    "G1 三组市场数据逐行原始载荷核验，差异明确。",
+    "G2 六近钟日同版时点追溯并判定可恢复或不可恢复。",
+    "G3 资金费结算、公开、实际接收及规范化提交分离。",
+    "G4 MVRV、直接及隐含Realized Cap定义明确，单一链上候选预算。",
+    "G5 至少两个不重叠链上区间分析前冻结并核验，直接指标缺失明确阻塞。",
+    "G6 A/B/C/D逐记录可复算，任何升级有同版证据；历史回填非前瞻。",
+    "G7 原冻结共同窗、完整折、分离标签及深跌事件支持复算，不夸大独立样本。",
+    "G8 最小后续数据需求、成本/许可待核、不可解决的周期约束及停止建议；严格共同仍0可通过审计。",
+    "标准八文件、固定代码/证据SHA、输入哈希、逐记录证据及复算；更新UNDER_REVIEW，通过既有Codex→原Planning通路自动发送唯一REVIEW_REQUEST，保存实际送达回执，等待独立裁决。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "原M1/M2/M3及S1负面证据、Vol30/Down30/EWMA和原趋势负面对照；固定减半、纯回撤、水下、SMA365；仅证据与样本口径，不运行效果。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-s1-historical-scenario-review",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "market-payload-audit",
+      "method": "固定generation 0cf9cac60a6d4fdfb5bf9127e7fcf57c及准备截止2026-12-11 00:15 UTC。逐行核验Binance BTCUSDT现货日总成交额与主动买入成交额各3352/3353日、USD-M资金费7797条，原始哈希、版本、单位、市场、观察起止、缺失重复异常；主动量≤总量，核微秒及实际结算频率。主动量仅字段审计，不新增候选。"
+    },
+    {
+      "experiment_id": "market-clock-rebuild",
+      "method": "逐条追溯2026-10-15/16/17/19/20/21六个近钟日及资金费缺口。分离观察完成、首次公开、实际接收、规范化提交、manifest可见、版本前驱及哈希；UTC完成日线次日00:15，Z2 UTC20独立。结算、代理、批次及文件修改时间不得冒充真实历史可见。逐记录A真实历史/B合法公开重构/C归档/D未来接收或缺证，缺口根因与不可恢复明确。"
+    },
+    {
+      "experiment_id": "chain-valuation-audit",
+      "method": "BTC单资产，冻结5789日MVRV档2010-07-18至2026-05-23；分析前登记至少两个不重叠区间（边界、选择依据、哈希），不得按结果更换。核市值、供应、价格版次、链确认/重组、成本基底、修订、首发、接收、提交及许可。直接Realized Cap缺失则明确阻塞；同版市值/MVRV仅隐含量，不能冒充直接值或独立验证；单一链上候选预算。仅设计商业PIT验收范围及许可/报价待核，不联系供应商或获取样本。"
+    },
+    {
+      "experiment_id": "support-recount",
+      "method": "按原冻结30日close-only MAE成熟/隔离/同窗及31日分离规则，重新计数归档、公开重构、严格共同原点、成熟标签、完整合格折、20/40/60双侧、最大事件集中及删最大事件/折支持；7/90仅原敏感性，不运行效果。Binance联合2324/76/1、父样本2342/77/1、BTC-REF覆盖3713/122/2分别保留；不得迁移参考档支持。深侧350/14、删事件5、删折0及前瞻0保留，任何变化须可追溯。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "request_id=crypto-v4-1-s2-ab-dispatch-20261211-v1；仅现有冻结本地数据只读证据重建，外部采购预算0。存量原始载荷可能改善时点证据，但不创造独立周期或证明效果。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.1",
+  "primary_metric": "逐记录载荷与时钟可追溯、根因定位、同源定义及原冻结样本支持复算；不要求严格样本必然增加。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/inventory.json",
+    "https://github.com/chengquansen-comments/Quant/blob/77a0cc9c56d0a1043941941f52f7b127544aff5f/research_hub/projects/crypto-cycle-surface/research/v4-1-s2-evidence-preparation/proposal.md",
+    "https://github.com/chengquansen-comments/Quant/blob/0595f05d75115f752fedd40179284db83b1af43f/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/feef1d609847645c771e0be2d2803c5592a00aac/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s1-historical-scenario-review/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json"
+  ],
+  "stop_condition": "S1正式ACCEPTED入账且本Task校验后才领取。仅现有冻结本地数据只读，隔离研究输出，外部采购0；禁止新增下载、供应商试用/付费、持续采集、独立前瞻、效果实验、新候选、仓位搜索、生产修改、交易。许可/首版/接收/提交/版本/载荷/截止证据不足则停止对应升级，保留等级；需要外部数据则登记待授权。365日结案；M1≥2合格完整宏观周期，M3≥32分离标签、≥2合格完整折、≥5%经济增量及原Holm、区块置信区间、跨折、最大事件/折剔除门槛不变。保持Z2/JM8/V7、生产停采、自动委托关闭及既有自动派发状态，不改main，不激活后续任务。",
+  "task_id": "v4-1-s2-ab-evidence-rebuild",
+  "task_version": "v1"
+}
