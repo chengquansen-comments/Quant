@@ -1,0 +1,15 @@
+{
+  "action": "open-review",
+  "actor": "codex-receiver",
+  "at": 1796954523,
+  "request_hash": "1118f3f461f336b70b14e34887cdda2f4f399c302acbd8a9cfec8bd285a80f1e",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "revision": 4,
+    "run_id": "multiscale-v4-m2-01",
+    "status": "UNDER_REVIEW"
+  }
+}
