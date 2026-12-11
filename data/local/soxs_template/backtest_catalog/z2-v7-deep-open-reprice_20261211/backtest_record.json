@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-v7-deep-open-reprice_20261211",
+  "title": "Z2 V7 深挂与开盘改单 `z2-v7-deep-open-reprice@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "f21521907fe7de399df72b30cfc0b0eae010aa62cc854ee2297b46cb8d727fe7",
+  "method_sources": {
+    "协议 · protocol.json": "6c4aea95ed6e87598c2cd6311d8083ded204c9aa3243cbe793ee28469fd7382a",
+    "结果内记录 · results.json": "617108b06a48f0fe7c9776a08fac594ae5ea5a8200796597729e224e493192ea"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6c4aea95ed6e87598c2cd6311d8083ded204c9aa3243cbe793ee28469fd7382a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6c4aea95ed6e87598c2cd6311d8083ded204c9aa3243cbe793ee28469fd7382a",
+    "report.md": "bc2992e5b2f25a98713a846683f15ffe04f0b553f0d9f7852fcc5dbfadca42e5",
+    "results.json": "4dcdda04ed030f845b68669e8de782b6d495eb3fae60878222efd850ae337420"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 3
+}
