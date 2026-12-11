@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-joint-order-replay-verified_20261211",
+  "title": "Z2 组合挂单与波动率偏离研究 `z2-joint-order-replay@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "f6b55abd17553f658a03fa2667da16be95f9ed55d431ebbe3b075105f590f8ea",
+  "method_sources": {
+    "协议 · protocol.json": "6580a1f7e6104ba21cf985d0a6fcf0486fdc9b7a0f2c1a6fa214b06476ab8ba2",
+    "结果内记录 · results.json": "5dd8a2ec0567b9f0eff4f06979c95d9ab09883297f39546a94d0cd11fb5782a8"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6580a1f7e6104ba21cf985d0a6fcf0486fdc9b7a0f2c1a6fa214b06476ab8ba2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6580a1f7e6104ba21cf985d0a6fcf0486fdc9b7a0f2c1a6fa214b06476ab8ba2",
+    "report.md": "cf1cc8fa72d299603a2514f5de10d9a215900d94c81da6975bdf2e22500a94d0",
+    "results.json": "fd4d50ef0188ff79cb032248735e9defbb167b2bd7706d7c56e0eae6fe88326e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 7
+}
