@@ -1,0 +1,22 @@
+{
+  "author": "user-authorized-aw-dr",
+  "dependency": [],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/evidence_index.md"
+  ],
+  "goal": "检验提高常态股票预算能否缩小同窗SPY收益差并保持15.7748%回撤上限。",
+  "hypotheses": [
+    "对比战略收益引擎的历史可行边界与风险承担。"
+  ],
+  "objective_id": "all-weather-drawdown-constrained-return",
+  "objective_version": "aw-dr-drawdown-return-v1",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "roadmap": [
+    "DR-0/DR-1独立执行。",
+    "DR-2至DR-5只预注册。"
+  ],
+  "title": "AW-DR 固定回撤约束下的收益最大化"
+}
