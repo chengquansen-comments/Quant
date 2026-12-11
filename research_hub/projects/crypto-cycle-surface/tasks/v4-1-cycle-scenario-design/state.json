@@ -2,7 +2,13 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 4,
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-1-s1-historical-scenario-review",
+    "task_version": "v1"
+  },
+  "review_id": "crypto-v4-1-s0-scenario-review-v1",
+  "revision": 5,
   "run_id": "cycle-scenarios-v4-1-s0-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

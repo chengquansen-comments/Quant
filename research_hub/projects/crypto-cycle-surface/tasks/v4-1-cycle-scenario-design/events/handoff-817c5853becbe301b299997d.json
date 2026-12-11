@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796956318,
+  "request_hash": "67de17db6a839d166d2985a4e67ea80b1147174bc70b80ec89d9655ad68cecf8",
+  "source": {
+    "commit": "3bd73ac9c0bb6dee5fb6a1308d498b6c22987abf",
+    "path": "research_hub/inbox/crypto-v4-1-cycle-scenario-design.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-s1-historical-scenario-review",
+      "task_version": "v1"
+    },
+    "review_id": "crypto-v4-1-s0-scenario-review-v1",
+    "revision": 5,
+    "run_id": "cycle-scenarios-v4-1-s0-01",
+    "status": "ACCEPTED"
+  }
+}
