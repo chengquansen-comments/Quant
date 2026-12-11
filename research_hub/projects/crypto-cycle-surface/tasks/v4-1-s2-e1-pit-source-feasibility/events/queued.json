@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796961326,
+  "source": {
+    "commit": "d59001b84cd329921011f7b724144ba6e90669bb",
+    "path": "research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "6a89fd00278670a0c9738d5362772d145634d68980d85897f2dd1895f6b9e905"
+}
