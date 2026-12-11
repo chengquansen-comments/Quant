@@ -1,0 +1,9 @@
+{
+  "execution_evidence": "a04d29897a86bad67915e8706b3e608f88fd88d5",
+  "saved_bundle_sha256": "48fa07ed463e3cf43084b1f2959ff86cc13eaef137d0edee69fdf2ac6f22abd7",
+  "reproducible_files": 24,
+  "total_archive_result_files": 24,
+  "rendering_only_differences": [],
+  "package_origin": "Stage 1R frozen source ZIP and pinned DEST-1 source, frozen archived inputs",
+  "archived_reports_unchanged": true
+}
