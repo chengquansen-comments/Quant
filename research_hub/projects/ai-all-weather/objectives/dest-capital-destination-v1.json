@@ -1,0 +1,22 @@
+{
+  "author": "planning-user-authorized",
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/13161dc498afecb0ea65dcc3147cf2f3c089c004/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/evidence_index.md"
+  ],
+  "goal": "分离共同缩久期和固定承接资产的收益风险影响。",
+  "hypotheses": [
+    "固定黄金转移不一定具有相对于同剂量中债或短债的稳健独立优势。"
+  ],
+  "objective_id": "capital-destination",
+  "objective_version": "dest-capital-destination-v1",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "roadmap": [
+    "复用DEST-0先验，按用户正式授权运行唯一DEST-1比较。",
+    "冻结生产，等正式评审。"
+  ],
+  "title": "全天候长债减配资金去向"
+}
