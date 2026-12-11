@@ -60,6 +60,17 @@ def submit(store, task, actor, source=None):
     if not files:
         return store.head
     now = int(time.time())
+    validate_new_task(store, task, now)
+    state = {"status": "PENDING", "revision": 0, "attempt": 0, "checkpoint": None}
+    files[f"{root}/state.json"] = document(state)
+    files[f"{root}/events/queued.json"] = document(
+        {"action": "submit", "actor": actor, "at": now, "state": state,
+         "source": source, "task_sha256": sha(document(task))}
+    )
+    return store.publish(files, f"research hub: submit {task['task_id']}")
+
+
+def validate_new_task(store, task, now):
     if epoch(task["expires_at"]) <= now:
         raise ValueError("task has expired")
     if not store.read(f"{project_path(task['project_id'])}/objectives/{identifier(task['objective_version'])}.json"):
@@ -71,13 +82,6 @@ def submit(store, task, actor, source=None):
         if path.startswith(ROOT + "/projects/") and path.endswith("/task.json"):
             if task_fingerprint(store.read(path)) == fingerprint:
                 raise Conflict(f"duplicate research task: {path}")
-    state = {"status": "PENDING", "revision": 0, "attempt": 0, "checkpoint": None}
-    files[f"{root}/state.json"] = document(state)
-    files[f"{root}/events/queued.json"] = document(
-        {"action": "submit", "actor": actor, "at": now, "state": state,
-         "source": source, "task_sha256": sha(document(task))}
-    )
-    return store.publish(files, f"research hub: submit {task['task_id']}")
 
 
 def task_fingerprint(task):
@@ -205,7 +209,7 @@ def validate_review(store, task, state, actor, review):
     if review["run_id"] != state["run_id"]:
         raise ValueError("review refers to another run")
     suffix = f"/{task_path(task['project_id'], task['task_id'])}/runs/{state['run_id']}/results.json"
-    repo = r"https://github\.com/chengquansen-comments/Quant/blob/([a-f0-9]{40})"
+    repo = re.escape(f"https://github.com/{store.repository}/blob/") + r"([a-f0-9]{40})"
     refs = [match[1] for ref in review["evidence_refs"]
             if (match := re.fullmatch(repo + re.escape(suffix), ref, re.IGNORECASE))]
     current = read_run(store, task, state["run_id"])

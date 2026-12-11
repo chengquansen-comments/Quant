@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "enabled": false,
+  "projects": {
+    "crypto-cycle-surface": {
+      "repository": "chengquansen-comments/Quant",
+      "branch": "research/quant-research-hub-v1",
+      "planning_conversation": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+      "execution_conversation": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d"
+    }
+  }
+}

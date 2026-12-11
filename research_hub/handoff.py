@@ -45,7 +45,7 @@ def reconcile(store, kind, project, task, version, artifact, actor, run=None, co
     if kind == "review":
         validate_review(store, existing, state, actor, value)
         if evidence_commit:
-            ref = f"https://github.com/chengquansen-comments/Quant/blob/{evidence_commit}/{root}/runs/{run}/results.json"
+            ref = f"https://github.com/{store.repository}/blob/{evidence_commit}/{root}/runs/{run}/results.json"
             if ref not in value["evidence_refs"]:
                 raise ValueError("review does not bind the request's exact evidence commit")
     source = {"commit": origin, "path": artifact}

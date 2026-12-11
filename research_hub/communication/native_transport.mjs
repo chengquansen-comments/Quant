@@ -1,5 +1,5 @@
 // Run with the documented desktop tools supplied by the calling Codex host.
-export function nativeTransport(tools, {sourceThreadId} = {}) {
+export function nativeTransport(tools, {sourceThreadId, allowUnloaded = false} = {}) {
   async function readResponse(target, turnLimit = 5) {
     const result = await tools.mcp__codex_app__read_thread({
       threadId: target.conversation_id,
@@ -47,7 +47,8 @@ export function nativeTransport(tools, {sourceThreadId} = {}) {
       const before = await readResponse(target);
       const existing = findDelivery(before, prompt);
       if (existing) return {thread_id: before.thread.id, status: "ALREADY_OBSERVED", turn_id: existing.id};
-      if (before.thread.status.type !== "idle") {
+      const status = before.thread.status.type;
+      if (status !== "idle" && !(allowUnloaded && status === "notLoaded")) {
         return {thread_id: before.thread.id, status: "TARGET_BUSY_OR_UNVERIFIED"};
       }
       const result = await tools.mcp__codex_app__send_message_to_thread({
@@ -67,10 +68,12 @@ export function nativeTransport(tools, {sourceThreadId} = {}) {
         ? {status: "DELIVERED", thread_id: response.thread.id, turn_id: turn.id, at: turn.startedAt}
         : {status: "UNCONFIRMED", thread_id: response.thread.id};
     },
-    async read_ack(target, turnId, requestId) {
+    async read_ack(target, turnId, requestId, {exact = false} = {}) {
       const response = await readResponse(target);
       const turn = response.turns.find(item => item.id === turnId);
-      const ack = turn?.items.find(item => item.type === "agentMessage" && item.text?.includes(requestId));
+      const ack = turn?.items.find(item => item.type === "agentMessage" &&
+        (exact ? item.text?.split(/\r?\n/).some(line => line.trim() === `ACK ${requestId}`)
+          : item.text?.includes(requestId)));
       return ack ? {status: "ACKNOWLEDGED", reply_id: ack.id} : {status: "UNCONFIRMED"};
     },
     async check_running(target) {

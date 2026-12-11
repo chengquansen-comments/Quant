@@ -12,6 +12,7 @@ M2b 原请求已从同一个 Planning 会话恢复，Review 通过独立校验�
 - [三轮触发链路和反向复用审计](three_round_transport_audit.md) · [逐轮日志、Actions 核查及只读复演](receipts/three-round-transport-audit.json)
 - [本机桌面定时宿主单次唤醒与 ACK 回执](receipts/scheduled-native-ack-20261211.json)
 - [M2b 历史 Review 单次端到端演练](receipts/scheduled-m2b-review-e2e-20261211.json)
+- [v1.0 持续监听验收](v1_acceptance.md) · [项目登记与运维手册](watch_runbook.md) · [复用 Skill](../../.codex/skills/quant-communication-layer/SKILL.md)
 - [传输清单](transport_inventory.json) · [能力矩阵](capability_matrix.json) · [Agent 能力](capability_registry.json)
 - [会话路由](agent_registry.json) · [传输实现](native_transport.mjs) · [消息 Schema](communication_protocol.schema.json)
 - [运行方法与边界](communication_architecture.md) · [通信策略](communication_policy.json) · [故障登记](communication_failure_registry.md)

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from .contracts import decode, document, identifier
 
 ROOT = "research_hub"
+DEFAULT_REPOSITORY = "chengquansen-comments/Quant"
 
 
 class Conflict(ValueError):
@@ -25,6 +26,9 @@ def git(*args, data=None, env=None):
 class Snapshot:
     def __init__(self, remote, branch):
         self.remote = identifier(remote)
+        url = git("remote", "get-url", self.remote).decode().strip()
+        github = re.fullmatch(r"(?:https://github\.com/|git@github\.com:)([\w.-]+/[\w.-]+?)(?:\.git)?", url)
+        self.repository = github[1] if github else DEFAULT_REPOSITORY
         if not re.fullmatch(r"research/[a-z0-9][a-z0-9-]{0,79}", branch):
             raise ValueError("use an isolated research/ branch")
         self.ref = f"refs/heads/{branch}"
@@ -40,7 +44,7 @@ class Snapshot:
 
     def fetch(self, commit):
         try:
-            git("cat-file", "-e", f"{commit}^{{commit}}")
+            git("cat-file", "-e", f"{commit}^{{commit}}", env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
         except ValueError:
             git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "--no-tags", "--no-write-fetch-head",
                 self.remote, commit)
