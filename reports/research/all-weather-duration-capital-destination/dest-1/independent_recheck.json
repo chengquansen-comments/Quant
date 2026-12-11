@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "sessions_per_ledger": 4654,
+  "ledgers": 72,
+  "official_targets": 223,
+  "max_fill_fee_residual_usd": 1.1368683772161603e-13,
+  "verification": "independently derived NAV/risk and route weights from published CSV, fills from frozen market open, archived D0/D1 NAV, and linked sleeve sums",
+  "primary_10bp": {
+    "D0": {
+      "original": {
+        "cagr": 0.07460663752734686,
+        "volatility": 0.07946675182401372,
+        "daily_es95": 0.011554961645895392,
+        "max_drawdown": 0.16183291129675048,
+        "calmar": 0.4610102909818006,
+        "sharpe": 0.7823274862460267
+      },
+      "BIL_equal": {
+        "cagr": 0.07289603030924052,
+        "volatility": 0.07720360522285652,
+        "daily_es95": 0.011223504374935727,
+        "max_drawdown": 0.15732015536026145,
+        "calmar": 0.463361036876104,
+        "sharpe": 0.7823274862460267
+      }
+    },
+    "D1": {
+      "original": {
+        "cagr": 0.0744063378493025,
+        "volatility": 0.08191285791023391,
+        "daily_es95": 0.011986273231824884,
+        "max_drawdown": 0.157747603495614,
+        "calmar": 0.47167967183331116,
+        "sharpe": 0.7591164903919564
+      },
+      "BIL_equal": {
+        "cagr": 0.07097402285452503,
+        "volatility": 0.07720360522285655,
+        "daily_es95": 0.01129315522171034,
+        "max_drawdown": 0.14891694364023433,
+        "calmar": 0.47660139349884756,
+        "sharpe": 0.7591164903919564
+      }
+    },
+    "D2": {
+      "original": {
+        "cagr": 0.07395362907865555,
+        "volatility": 0.07826957353909039,
+        "daily_es95": 0.011433218251395101,
+        "max_drawdown": 0.15784700440371935,
+        "calmar": 0.46851461868422367,
+        "sharpe": 0.7851728175370705
+      },
+      "BIL_equal": {
+        "cagr": 0.07314410688309181,
+        "volatility": 0.07720360522285655,
+        "daily_es95": 0.01127652534238558,
+        "max_drawdown": 0.1557610877092006,
+        "calmar": 0.46959165449363566,
+        "sharpe": 0.7851728175370707
+      }
+    },
+    "D3": {
+      "original": {
+        "cagr": 0.0724798206212589,
+        "volatility": 0.07720360522285655,
+        "daily_es95": 0.011322437127312152,
+        "max_drawdown": 0.15239579517906732,
+        "calmar": 0.47560249635558544,
+        "sharpe": 0.7771417850537469
+      },
+      "BIL_equal": {
+        "cagr": 0.0724798206212589,
+        "volatility": 0.07720360522285655,
+        "daily_es95": 0.011322437127312152,
+        "max_drawdown": 0.15239579517906732,
+        "calmar": 0.47560249635558544,
+        "sharpe": 0.7771417850537469
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "research_version": "AW-NG-DEST@1.0.0",
+  "stage": "DEST-1",
+  "planning_decision": "AW-NG-DEST-PLANNING-ADVANCE@1.0.0",
+  "authorization_commit": "13161dc498afecb0ea65dcc3147cf2f3c089c004",
+  "prior_evidence": "98fa872b115d2b80f2402c5a2538a03aba5bea04",
+  "time0_closure": "f586971d78b0876d0180384b59f6dd19f4d52b93",
+  "baseline": "ERC100-M4375@1.2.0",
+  "route_versions": {
+    "D0": "NO-GOLD@stage0-1.0.0",
+    "D1": "ERC100-M4375@1.2.0",
+    "D2": "aw-ng-dest1-ief@1.0.0",
+    "D3": "aw-ng-dest1-bil@1.0.0"
+  },
+  "history": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "history_class": "already seen",
+  "original_windows": {
+    "全期": [
+      "2008-06-02",
+      "2026-11-30"
+    ],
+    "早段": [
+      "2008-06-02",
+      "2015-12-31"
+    ],
+    "中段": [
+      "2016-01-01",
+      "2020-12-31"
+    ],
+    "后段": [
+      "2021-01-01",
+      "2026-11-30"
+    ],
+    "金融危机": [
+      "2008-09-15",
+      "2009-03-09"
+    ],
+    "2013利率冲击": [
+      "2013-05-22",
+      "2013-09-05"
+    ],
+    "商品弱势": [
+      "2015-01-01",
+      "2016-02-11"
+    ],
+    "2018调整": [
+      "2018-09-20",
+      "2018-12-24"
+    ],
+    "疫情急跌": [
+      "2020-02-19",
+      "2020-03-23"
+    ],
+    "疫情反弹": [
+      "2020-03-24",
+      "2020-08-31"
+    ],
+    "2022股债双跌": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "近期股票强势": [
+      "2023-01-01",
+      "2026-11-30"
+    ]
+  },
+  "dates": 4654,
+  "targets": 223,
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "start_capital_usd": 100000.0,
+  "frozen_original_parameters": {
+    "covariance_days": 210,
+    "shrink": 0.25,
+    "momentum": 0.4375,
+    "gold_shift": 0.05,
+    "rv_budget": 0.1,
+    "dbc_cut": 0.5,
+    "dbc_ma": [
+      20,
+      120
+    ]
+  },
+  "dose_definition": "D1 original constrained amount before RV10. D2, D3 cannot raise this dose.",
+  "dose_sha256": "932f5b5588122eff528181d542e49e73debaa4f13feee9fc59df17ca42f43763",
+  "exec_modes": [
+    "regular",
+    "delay_A_frozen_requested_shares",
+    "delay_B_frozen_target_resized"
+  ],
+  "frozen_delay_A": "Freeze original regular decision book and requested target shares, then execute one open later subject to the same fill and available cash.",
+  "frozen_delay_B": "Freeze original regular target weights, use pre-delayed-open previous regular close equity/quotes to resize shares. No further policy decisions.",
+  "origin": "XNYS regular close data available, next XNYS regular open for original execution. Cash is BIL and accrues overnight and intraday.",
+  "realized_vol_matching": "Shared full-period minimum feasible volatility for each fee, delay and raw/ex-ante cohort; r=BIL+k*(strategy-BIL), k within [0,1]. Constant scales also evaluated on subwindows.",
+  "ex_ante_matching": "Use own original regular 252-session visible returns shadow; at month-end cap risk capital to min(1, 8% / forecast vol). No cap until 252 observed days. Re-simulate capital & fees; defense/reserve differences may persist.",
+  "funds": "No short or leverage. Posthoc BIL mixing is a diagnostic, not actual account positions or trade fees.",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261211,
+    "blocks": [
+      63,
+      21,
+      126
+    ],
+    "method": "paired common circular moving blocks; full length and same annualization; tail/MDD intervals on primary matched comparison"
+  },
+  "sensitivity": {
+    "years": "all calendar years, including partial edges; 2008-2015/2016-2020/2021-2026",
+    "remove": "exclude maximum signed paired matched log-return contribution year and frozen stress window; remaining realized daily return attribution, not new replay"
+  },
+  "decisions": {
+    "growth": "matched CAGR advantage >= 0.003 at 10bp",
+    "defense": "matched CAGR noninferior, matched drawdown improvement >=0.01 and relative ES improvement >=0.05 at 10bp",
+    "cost_delay_stability": "20bp and both frozen delays preserve direction of primary objective; positive directions in at least two frozen segments; leave-outs keep CAGR direction; no sign reversal in ex-ante8 where meaningful",
+    "recession": "2008 financial crisis and 2020 acute shock. Paired loss is significant when 95% upper bound is negative with at least three 21-session blocks; shorter windows explicitly low-information.",
+    "exposure": "Report actual weights, equal-risk equivalent weights, covariance/Euler, TLT duration proxy, realized risk residual and interaction. Do not infer a risk-independent economic alpha from an unmatched exposure shift.",
+    "uncertainty": "Primary relevant paired 63-day interval must exclude zero for a PASS; at most PROVISIONAL if primary point gates pass but uncertainty crosses zero. D0 evaluated separately."
+  },
+  "no_production_change": true,
+  "no_dest2": true,
+  "no_parameter_search": true
+}

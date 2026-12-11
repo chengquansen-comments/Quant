@@ -1,0 +1,74 @@
+{
+  "D0": {
+    "status": "FAIL",
+    "objective": "主目标均未达标",
+    "stability_diagnostic": "等波动年化收益方向",
+    "criteria": {
+      "primary": false,
+      "cost20": true,
+      "two_segments": true,
+      "leaveout": true,
+      "both_delays": true,
+      "exante8": true,
+      "no_supported_recession_harm": true
+    },
+    "reasons": [
+      "10bp等波动收益及防御主门槛未通过",
+      "主检验63日配对区块区间无法确认优势"
+    ],
+    "recession_harm": [],
+    "matched_cagr_delta": 0.0019220074547159904,
+    "matched_mdd_improvement": -0.008403211720029335,
+    "matched_ES95_relative_improvement": 0.006167527622457425
+  },
+  "D1": {
+    "status": "PASS",
+    "reasons": [
+      "冻结基准及共同剂量锚点复现通过"
+    ]
+  },
+  "D2": {
+    "status": "FAIL",
+    "objective": "主目标均未达标",
+    "stability_diagnostic": "等波动年化收益方向",
+    "criteria": {
+      "primary": false,
+      "cost20": true,
+      "two_segments": true,
+      "leaveout": true,
+      "both_delays": true,
+      "exante8": true,
+      "no_supported_recession_harm": true
+    },
+    "reasons": [
+      "10bp等波动收益及防御主门槛未通过",
+      "主检验63日配对区块区间无法确认优势"
+    ],
+    "recession_harm": [],
+    "matched_cagr_delta": 0.0021700840285672623,
+    "matched_mdd_improvement": -0.006844144068967495,
+    "matched_ES95_relative_improvement": 0.0014725627159349886
+  },
+  "D3": {
+    "status": "FAIL",
+    "objective": "主目标均未达标",
+    "stability_diagnostic": "等波动年化收益方向",
+    "criteria": {
+      "primary": false,
+      "cost20": true,
+      "two_segments": true,
+      "leaveout": true,
+      "both_delays": true,
+      "exante8": true,
+      "no_supported_recession_harm": true
+    },
+    "reasons": [
+      "10bp等波动收益及防御主门槛未通过",
+      "主检验63日配对区块区间无法确认优势"
+    ],
+    "recession_harm": [],
+    "matched_cagr_delta": 0.0015057977667342903,
+    "matched_mdd_improvement": -0.0034788515388334273,
+    "matched_ES95_relative_improvement": -0.0025928896775926358
+  }
+}

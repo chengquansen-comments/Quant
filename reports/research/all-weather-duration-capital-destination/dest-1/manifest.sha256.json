@@ -1,0 +1,35 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "dest1_protocol.json": "5a1c5ea2ae464ef77f08ef699b7e742a6cb7468c0109d5d2d01508e337269705",
+    "common_transfer_schedule.csv": "932f5b5588122eff528181d542e49e73debaa4f13feee9fc59df17ca42f43763",
+    "baseline_reproduction.json": "a586aff2897bdd7e1ecc3b6093602632332c4832dc86d3f854d3ab26bc606c30",
+    "four_route_comparison.csv": "4a523337a2e43701fdcc1a9feeec398361bd91a721a1d176adcfe78c3f86b9dd",
+    "daily_nav_and_holdings.csv.gz": "910b9c14384343d19a48eae8eeae58fd56ea8e7e9caee9f3ae5fc4aef613b18f",
+    "transfer_execution_audit.csv": "0ecba15730aed4bae62cf5c5de701ecb3c4c5e7417df1a67ad0129310e7591fb",
+    "node_quantities_audit.csv": "4eb90a816fe976dc05e97a5b3d60acefc75f249744654268f7b8fa16e9d48030",
+    "exposure_matching.csv": "c4a4e075120d3bdc35f1f166a43a89bd4ee4af515fae1ff159e4757539058e4e",
+    "risk_matching.csv": "0b7ccece9395a21d213f1901295a8283b6cd75fbdfa13e054e2490f7c06f6fee",
+    "ante8_risk_schedule.csv": "f7a62a58fdc83a5031c02300db600e283c179ce6b68434120d4d2ee8973a3e6b",
+    "cost_and_delay_sensitivity.csv": "2ae73ca93bbb44cf5f7621c87ced7a2da4fb1664505df39391363571cf347e01",
+    "attribution.csv": "f5e63ee254c73cd0816a5c198375a15a5eeecbb70d6ce0dd56ed71c139a9dd24",
+    "daily_accounting_bridge_10bp.csv.gz": "2ee807fa4c13469533d52c9d63ac7a5714643c38fa5395ac2e5b0da7b9ecdc48",
+    "regime_comparison.csv": "461f13bff70ea1e8d645ac54349100b2236c512d56e827643c448539bfecd0ac",
+    "bootstrap_uncertainty.csv": "dfdd9f12bcd840a145afa6491fd11dd4da77e3fd6c4cfa95119cfcce959a13e8",
+    "period_influence.csv": "e0f889ad70f6f3001ac05574e4811aca894274609a10b23e004463ee1d97667d",
+    "recession_diagnostic.csv": "43b9c6fb9c82bd31e6ad0ad89746458c1910179499573b8d3f04aa858bfe5163",
+    "prefix_checks.csv": "773734150a36ca84fa896a3a04ab676901e5a7db0d1fe303902c53301df696e5",
+    "ledger_checks.csv": "11629ed1002885547ce276bac4255b651b21ffa711d6268c0bdf73d4b1a8b644",
+    "independent_recheck.json": "db2b9b27353def22297aab0343c14222bb30d4f31a48c32e23352749526d64cd",
+    "candidate_verdicts.md": "f8f71a02b0a6b2cd8cde61bc9a44280979ec92427b9d396818d0b665ffd98f5d",
+    "verdicts.json": "7569a24b274ddce12ce52ab9731638d725dcaffb4e820d1be8995432477a7999",
+    "index.html": "d2697cc489b0672b5d01bad0f72d9a64090b1a6033d978511b353f8d0ba77a06",
+    "evidence_index.md": "3df03a61576a3bbd6f73648a844664422a9215289f06f2e770372352cc68ecba"
+  },
+  "source": {
+    "tools/market/all_weather_dest1.py": "7be6a0a21aeaddae42a9e4460717fcfe54e95ee3b582c867061d93d5c6745d2d",
+    "tools/market/all_weather_dest1_analysis.py": "cbc435fd135f245cd63730f943a1ec278bc97f36d452da86fa6709d29dd02c51",
+    "tools/market/all_weather_dest1_report.py": "c8cd8d579b2d62da15945daef1f0a9ef0a94d5174c4734d3fe399f11839b716b",
+    "tools/market/all_weather_dest1_verify.py": "6d17ef567481ea06bc2a6b7597468cd592f7bf404c0ae018ce089dcac7c10280"
+  }
+}
