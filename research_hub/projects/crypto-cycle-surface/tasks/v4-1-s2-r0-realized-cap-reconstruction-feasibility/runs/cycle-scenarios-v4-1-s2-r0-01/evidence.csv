@@ -1,0 +1,46 @@
+type,name,status,detail
+public_document,https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/coins.h,Bitcoin Core v30.0,Coin 带值、创建高度和 coinbase 标识。活动 UTXO 集须绑定具体链状态。
+public_document,https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/consensus/consensus.h,Bitcoin Core v30.0,真实 coinbase 成熟是共识门槛。报告中的合成补贴是校验输入。
+public_document,https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/doc/design/assumeutxo.md,Bitcoin Core v30.0,UTXO 快照有基块与验证步骤。单一快照无法给出更早观察状态及接收/发布历史。
+public_document,https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/validation.cpp,Bitcoin Core v30.0,链验证、连接和断开块依赖状态及撤销材料。原型只验证簿记。
+public_document,https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0030.mediawiki,BIP 30 固定版,历史 outpoint 重名与异常覆盖要交给共识验证源处理，不能只依裸 txid 做全历史身份。
+public_document,https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki,BIP 50 固定版,历史可见链可能与今天选择的规范链不同。
+public_document,https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0113.mediawiki,BIP 113 固定版,MTP 用于共识锁定时间检查。它是可复算的链时钟，不能替代市场发布或接收时钟。
+public_document,https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md,Coin Metrics 固定版,直接 USD Realized Cap 通用口径按 UTXO 创建日美元收盘价值；另有最后可用区块状态定义。
+public_document,https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md,Coin Metrics 固定版,标准 MVRV 等于同口径市值除以 Realized Cap。
+public_document,https://docs.glassnode.com/data/point-in-time-metrics,公开动态文档,计算时间与发布之间有滞后；覆盖开始按指标。实体调整的同版价格与聚类证据另设门槛。
+public_document,https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information,Windows API 文档,Windows Job Object 的进程用户 CPU 时间上限以100ns为单位。
+public_document,https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information,Windows API 文档,ProcessMemoryLimit 是提交内存上限，PeakProcessMemoryUsed 是实测峰值字段。
+local_component,docs/系统总体拓扑结构.md,2c56587951d3c8831b3f6e930f906cce2e527490b15f70d6d3ffc7f60172b247,现有研究角色与控制面；仅 Lab 可计算，生产与交易分离。
+local_component,docs/策略数学引擎.md,df3e0e0084d0e33c22c747fba5105b7418ee926b2a842d729fdb56b77440af13,原生时钟、时点对齐、量纲及缺失口径。
+local_component,docs/进化计算引擎.md,2cd34c06c043b4b9792bcb8770c7b8db6920140e5e7153751aa905615bbcf28d,冻结协议、时点分类、独立性和效果研究门槛。
+local_component,internal/quant/factorhub/engine.go,e3a8f573620347334233c6fb9c3657a0ec431d83a40d07ca66b02f71ad151d02,复用纯因子边界、因子版本和 observation；无 UTXO 处理需求。
+local_component,internal/quant/factorhub/catalog.go,5c66ae74a4709b1da4a7b41386c703ee25776c53d8d1ee84456f109b7c47b5b1,复用后续定义和目录；本任务不登记生产因子。
+local_component,tools/data_center/storage.py,d324b846fca32bde2fa0ca2835eb80e248d82ea3f0ffdcd0fc4c75cd7108194f,复用不可变 Parquet、读取版本、as-of及原子 manifest 思路；单 available_at 字段需要加证据门槛。
+local_component,tools/data_center/honghao2027_data.py,9a151bf54e2dbbded102ad58ed72bbc4b42e313b14b686ae00169302801f1574,复用研究接收/提交记录模式；原有收据不可用于 BTC。
+local_component,internal/saas/researchauto/service.go,f60e68880358d1da0a176240aa5a12711bf67ed9b78dbdd4c734af2c33756925,复用 Lab 任务、租约、尝试与审计；本任务不加服务与任务类型。
+local_component,internal/saas/store/auto_research.go,88b8cdc7eb566b534bd99cda45feccb65cf0e9a579997d8d7d9a6db72f8e4133,复用现有 GORM 实验元数据；UTXO 状态另放隔离有序KV。
+local_component,internal/saas/researchauto/process_windows.go,e4140d5d62cdb35bc06b19177b86e9086ef9c9f2007af67b08339c72d98affee,现有任务进程的隐藏启动/停止；原型使用已有系统的 Job Object 硬上限。
+synthetic_case,seed,MATCH,"{""case"": ""seed"", ""cutoff"": 1, ""exact_recompute"": true, ""priced_sat"": 100, ""realized_numerator"": 20000, ""supply_sat"": 100, ""tip"": ""seed""}"
+synthetic_case,a_fee_burn_and_coinbase,MATCH,"{""case"": ""a_fee_burn_and_coinbase"", ""cutoff"": 3, ""exact_recompute"": true, ""priced_sat"": 145, ""realized_numerator"": 43500, ""supply_sat"": 145, ""tip"": ""a""}"
+synthetic_case,b_no_price_asof_7,MATCH,"{""case"": ""b_no_price_asof_7"", ""cutoff"": 7, ""exact_recompute"": true, ""priced_sat"": 55, ""realized_numerator"": null, ""supply_sat"": 195, ""tip"": ""b""}"
+synthetic_case,b_first_price_asof_9,MATCH,"{""case"": ""b_first_price_asof_9"", ""cutoff"": 9, ""exact_recompute"": true, ""priced_sat"": 195, ""realized_numerator"": 72500, ""supply_sat"": 195, ""tip"": ""b""}"
+synthetic_case,b_revision_asof_14,MATCH,"{""case"": ""b_revision_asof_14"", ""cutoff"": 14, ""exact_recompute"": true, ""priced_sat"": 195, ""realized_numerator"": 79500, ""supply_sat"": 195, ""tip"": ""b""}"
+synthetic_case,b_replay_old_cutoff_asof_9,MATCH,"{""case"": ""b_replay_old_cutoff_asof_9"", ""cutoff"": 9, ""exact_recompute"": true, ""priced_sat"": 195, ""realized_numerator"": 72500, ""supply_sat"": 195, ""tip"": ""b""}"
+synthetic_case,two_confirmations_asof_7,MATCH,"{""case"": ""two_confirmations_asof_7"", ""cutoff"": 7, ""exact_recompute"": true, ""priced_sat"": 145, ""realized_numerator"": 43500, ""supply_sat"": 145, ""tip"": ""a""}"
+synthetic_case,undo_b,MATCH,"{""case"": ""undo_b"", ""cutoff"": 14, ""exact_recompute"": true, ""priced_sat"": 145, ""realized_numerator"": 43500, ""supply_sat"": 145, ""tip"": ""a""}"
+synthetic_case,fork_revision_asof_14,MATCH,"{""case"": ""fork_revision_asof_14"", ""cutoff"": 14, ""exact_recompute"": true, ""priced_sat"": 193, ""realized_numerator"": 78600, ""supply_sat"": 193, ""tip"": ""fork""}"
+synthetic_case,undo_fork,MATCH,"{""case"": ""undo_fork"", ""cutoff"": 14, ""exact_recompute"": true, ""priced_sat"": 145, ""realized_numerator"": 43500, ""supply_sat"": 145, ""tip"": ""a""}"
+synthetic_case,replay_b_first_price,MATCH,"{""case"": ""replay_b_first_price"", ""cutoff"": 9, ""exact_recompute"": true, ""priced_sat"": 195, ""realized_numerator"": 72500, ""supply_sat"": 195, ""tip"": ""b""}"
+synthetic_guard,same-ID different payload,PASS,
+synthetic_guard,nonparent block,PASS,
+synthetic_guard,missing prevout,PASS,
+synthetic_guard,duplicate input,PASS,
+synthetic_guard,immature coinbase,PASS,
+synthetic_guard,missing price blocks exact valuation,PASS,
+synthetic_guard,late or insufficient confirmations,PASS,
+synthetic_guard,idempotent same block,PASS,
+synthetic_guard,attempt to undo wrong tip,PASS,
+cost_scenario,low,ASSUMPTIONS,"{""assumed_bytes_per_kv"": 64, ""assumed_live_utxo_million"": 100, ""assumed_source_gb"": 700, ""disk_with_twenty_percent_margin_gb"": 964.32, ""kv_amplification"": 2, ""kv_gb"": 12.8, ""mutation_loop_hours"": 1.39, ""mutation_rate_per_second"": 200000, ""mutation_workload_billions"": 1, ""network_mbps"": 200, ""ram_disk_cache_gib"": 1, ""raw_undo_two_states_temp_gb"": 803.6, ""scenario"": ""low"", ""sequential_mib_per_second"": 300, ""sequential_raw_read_hours"": 0.62, ""tmp_decimal_gb"": 8, ""transfer_only_hours"": 7.78, ""undo_source_fraction"": 0.1}"
+cost_scenario,base,ASSUMPTIONS,"{""assumed_bytes_per_kv"": 96, ""assumed_live_utxo_million"": 200, ""assumed_source_gb"": 850, ""disk_with_twenty_percent_margin_gb"": 1307.4, ""kv_amplification"": 2.5, ""kv_gb"": 48.0, ""mutation_loop_hours"": 7.94, ""mutation_rate_per_second"": 70000, ""mutation_workload_billions"": 2, ""network_mbps"": 100, ""ram_disk_cache_gib"": 4, ""raw_undo_two_states_temp_gb"": 1089.5, ""scenario"": ""base"", ""sequential_mib_per_second"": 160, ""sequential_raw_read_hours"": 1.41, ""tmp_decimal_gb"": 16, ""transfer_only_hours"": 18.89, ""undo_source_fraction"": 0.15}"
+cost_scenario,stress,ASSUMPTIONS,"{""assumed_bytes_per_kv"": 128, ""assumed_live_utxo_million"": 300, ""assumed_source_gb"": 1000, ""disk_with_twenty_percent_margin_gb"": 1754.88, ""kv_amplification"": 3, ""kv_gb"": 115.2, ""mutation_loop_hours"": 55.56, ""mutation_rate_per_second"": 20000, ""mutation_workload_billions"": 4, ""network_mbps"": 25, ""ram_disk_cache_gib"": 8, ""raw_undo_two_states_temp_gb"": 1462.4, ""scenario"": ""stress"", ""sequential_mib_per_second"": 80, ""sequential_raw_read_hours"": 3.31, ""tmp_decimal_gb"": 32, ""transfer_only_hours"": 88.89, ""undo_source_fraction"": 0.2}"

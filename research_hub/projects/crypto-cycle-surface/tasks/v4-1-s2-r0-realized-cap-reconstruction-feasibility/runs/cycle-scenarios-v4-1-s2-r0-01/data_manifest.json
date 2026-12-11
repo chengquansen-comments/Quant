@@ -1,0 +1,45 @@
+{
+  "assets": [
+    "BTC research scope",
+    "artificial satoshi bookkeeping only"
+  ],
+  "data_window": "已冻结证据、只读本地架构文件、固定公共文档引用及合成输入",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/61113866cf885c0cf152aebe9e77ed5e26b10d92/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.v1.json",
+      "scope": "Planning 正式 R0 任务",
+      "sha256": "ed4eb522686d228791b055c6baced2058f4c4cc1aa6aa6ad58915303e3078981"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/82bf4a8a48cf04652162c05b0cca3fbe876a4fb6/research_hub/v41_s2r0_synthetic.json",
+      "scope": "执行前固定的合成输入、预期和资源限制",
+      "sha256": "bbd3766624e3118b3de06c0885cbbe81a8470f3dcd56d8284fdca655af9ed4d2"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+      "scope": "继承 Planning 冻结证据",
+      "sha256": "6cf5105f21161bd22adfafcde12b3353002317b11b2f428914ecfa3a62ed49f7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/74f2f8e83f81378156180ebab7a1cd17f379606f/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/state.json",
+      "scope": "继承 Planning 冻结证据",
+      "sha256": "520456865c7b08d1a48b8544377419bb834c2f3a55942c3378cd29da257bd7b7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+      "scope": "继承 Planning 冻结证据",
+      "sha256": "8d5016c9b728b9868d9b4e9012efecca04935632922a919dad3ba25f541f63ce"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+      "scope": "继承 Planning 冻结证据",
+      "sha256": "195547904467a1bf1e22bfa70259a239ee0ca3e6124876abbf74fbe37fd00ddd"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+      "scope": "继承 Planning 冻结证据",
+      "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+    }
+  ],
+  "visibility": "无真实数据补充。归档C、条件公开重构B、真实历史接收A及未来D分别设门槛。"
+}

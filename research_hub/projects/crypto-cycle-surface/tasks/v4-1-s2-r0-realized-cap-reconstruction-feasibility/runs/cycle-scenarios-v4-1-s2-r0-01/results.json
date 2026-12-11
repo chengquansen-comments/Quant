@@ -1,0 +1,555 @@
+{
+  "baseline_results": [
+    "旧归档支持及正式效果门槛继承，未运行实际效果。"
+  ],
+  "code_commit": "0fe6af620f60e47a28d93ef725ac18786a0abb75",
+  "data_manifest": {
+    "assets": [
+      "BTC research scope",
+      "artificial satoshi bookkeeping only"
+    ],
+    "data_window": "已冻结证据、只读本地架构文件、固定公共文档引用及合成输入",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/61113866cf885c0cf152aebe9e77ed5e26b10d92/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.v1.json",
+        "scope": "Planning 正式 R0 任务",
+        "sha256": "ed4eb522686d228791b055c6baced2058f4c4cc1aa6aa6ad58915303e3078981"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/82bf4a8a48cf04652162c05b0cca3fbe876a4fb6/research_hub/v41_s2r0_synthetic.json",
+        "scope": "执行前固定的合成输入、预期和资源限制",
+        "sha256": "bbd3766624e3118b3de06c0885cbbe81a8470f3dcd56d8284fdca655af9ed4d2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+        "scope": "继承 Planning 冻结证据",
+        "sha256": "6cf5105f21161bd22adfafcde12b3353002317b11b2f428914ecfa3a62ed49f7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/74f2f8e83f81378156180ebab7a1cd17f379606f/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/state.json",
+        "scope": "继承 Planning 冻结证据",
+        "sha256": "520456865c7b08d1a48b8544377419bb834c2f3a55942c3378cd29da257bd7b7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+        "scope": "继承 Planning 冻结证据",
+        "sha256": "8d5016c9b728b9868d9b4e9012efecca04935632922a919dad3ba25f541f63ce"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+        "scope": "继承 Planning 冻结证据",
+        "sha256": "195547904467a1bf1e22bfa70259a239ee0ca3e6124876abbf74fbe37fd00ddd"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+        "scope": "继承 Planning 冻结证据",
+        "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+      }
+    ],
+    "visibility": "无真实数据补充。归档C、条件公开重构B、真实历史接收A及未来D分别设门槛。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/61113866cf885c0cf152aebe9e77ed5e26b10d92/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82bf4a8a48cf04652162c05b0cca3fbe876a4fb6/research_hub/v41_s2r0_synthetic.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/74f2f8e83f81378156180ebab7a1cd17f379606f/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "utxo-definition-and-finality",
+      "metrics": {
+        "definition": {
+          "comparable_versions": "同链分支、同覆盖供应、同 UTC 日及价格发布版本的 Market Cap=现价×相同口径供应，MVRV=Market Cap/已完整计价的正 Realized Cap。独立计算、供应商直接字段及代数反推分列。标准 UTXO 与实体调整不混合。",
+          "fee_and_burn": "手续费=普通交易输入之和减输出之和（包括明确烧毁输出）；补贴加手续费是 coinbase 上限，矿工少申领取差保留为实际未发行量。全块余额变化=实际 coinbase − 普通费用 − 明确烧毁。重复标识、缺 prevout、非父块或重组缺撤销立即拒绝并登记。",
+          "historical_corner_cases": "正式适配使用经验证的 Bitcoin Core 版本处理 BIP30 历史例外、genesis、币量上下界、可证明不可花费脚本及共识校验。MTP 的过去 11 块共识语义仅作选定归档约定，不等同于 Coin Metrics 历史时钟或节点接收记录。原型不是共识引擎。",
+          "population": "BTC 可表示且尚未花费的输出，活集以 (txid,vout) 查找。每次创建证据以 (block_hash,txid,vout) 标识，防止分支/历史异常混同。币量整数 sat。可证明不可花费输出从活集移除。未成熟 coinbase 可进供应但不能提前花费。未知私钥或长期休眠不擅自扣除。",
+          "reorg": "从可信共识解码块记录高度、块哈希、父哈希、链工作量、使用的确认深度、观测与发布链。若发生分支转移按块逆序保留 undo，恢复输入、删该块输出并原子回滚状态/供给/队列水位，再按新分支正序接回。深重组超 undo 或快照下界时从可信 checkpoint 重放；暂停发布，不覆盖原已发布行。",
+          "valuation": "UTC 每日观察边界先选当时可证、足够确认的历史分支前缀。归档情景另选当前可证规范链和冻结的创建日 MTP UTC 约定。按 UTXO 创建日同版本 USD 收盘价计值，整数美分/BTC p 与整数 sat q 的乘积先求和后除 1e8 得美分。缺价不填0，不按当前价格重估。报告有价余额和完整度；严格分母缺项则 Realized Cap 与 MVRV 为空。"
+        },
+        "public_references": [
+          [
+            "https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/coins.h",
+            "Bitcoin Core v30.0",
+            "Coin 带值、创建高度和 coinbase 标识。活动 UTXO 集须绑定具体链状态。"
+          ],
+          [
+            "https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/consensus/consensus.h",
+            "Bitcoin Core v30.0",
+            "真实 coinbase 成熟是共识门槛。报告中的合成补贴是校验输入。"
+          ],
+          [
+            "https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/doc/design/assumeutxo.md",
+            "Bitcoin Core v30.0",
+            "UTXO 快照有基块与验证步骤。单一快照无法给出更早观察状态及接收/发布历史。"
+          ],
+          [
+            "https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/validation.cpp",
+            "Bitcoin Core v30.0",
+            "链验证、连接和断开块依赖状态及撤销材料。原型只验证簿记。"
+          ],
+          [
+            "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0030.mediawiki",
+            "BIP 30 固定版",
+            "历史 outpoint 重名与异常覆盖要交给共识验证源处理，不能只依裸 txid 做全历史身份。"
+          ],
+          [
+            "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki",
+            "BIP 50 固定版",
+            "历史可见链可能与今天选择的规范链不同。"
+          ],
+          [
+            "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0113.mediawiki",
+            "BIP 113 固定版",
+            "MTP 用于共识锁定时间检查。它是可复算的链时钟，不能替代市场发布或接收时钟。"
+          ],
+          [
+            "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+            "Coin Metrics 固定版",
+            "直接 USD Realized Cap 通用口径按 UTXO 创建日美元收盘价值；另有最后可用区块状态定义。"
+          ],
+          [
+            "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md",
+            "Coin Metrics 固定版",
+            "标准 MVRV 等于同口径市值除以 Realized Cap。"
+          ],
+          [
+            "https://docs.glassnode.com/data/point-in-time-metrics",
+            "公开动态文档",
+            "计算时间与发布之间有滞后；覆盖开始按指标。实体调整的同版价格与聚类证据另设门槛。"
+          ],
+          [
+            "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information",
+            "Windows API 文档",
+            "Windows Job Object 的进程用户 CPU 时间上限以100ns为单位。"
+          ],
+          [
+            "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information",
+            "Windows API 文档",
+            "ProcessMemoryLimit 是提交内存上限，PeakProcessMemoryUsed 是实测峰值字段。"
+          ]
+        ]
+      },
+      "outcome": "完成可行性分析"
+    },
+    {
+      "experiment_id": "historical-price-and-visibility",
+      "metrics": {
+        "cutoff": "UTC 完成日次日00:15。历史价币种/价格补点、交易所构成、供应定义均保持固定；不得静默修正。",
+        "price_sources": [
+          [
+            "Coin Metrics 已冻结 PriceUSD / 同表市值供应",
+            "部分可恢复",
+            "现存归档字节与公开方法可固定；有效上市窗口有差异。价格历史逐行首次发布、当时取样及修订前驱暂无。免费档非商业。"
+          ],
+          [
+            "Binance BTCUSDT UTC 完成日",
+            "部分可恢复",
+            "既有 USD-T 交易对档仅支持归档 C，不把 USDT 当同源 USD 估值。近钟接收六日缺同版首次公开/提交。Z2 UTC20另计。"
+          ],
+          [
+            "BTC-REF",
+            "部分可恢复",
+            "跨长历史归档可校对覆盖。没有完整历史首发和输入价格版本，禁止替代实际 Binance 折。"
+          ],
+          [
+            "Glassnode 标准与实体调整 PIT",
+            "当前不可恢复",
+            "公开名单和 computed_at 说明非逐日可用/发布证据；标准版精确同窗、早期实体分母和价格版本、许可均待验证。"
+          ]
+        ],
+        "routes": [
+          {
+            "bounds": "若另获合法块与价格数据，可用可复算的现存规范链、固定日界与价格口径重算。前交易年代价格仍可缺，严格值应为空；不得升级到 B。",
+            "feasibility": "条件可行",
+            "grade": "C",
+            "route": "当前规范链归档"
+          },
+          {
+            "bounds": "需要历史时间戳与日期锚定的分支/确认日志（或独立可信公开快照），同版价格首发可用及修订前驱，且许可允许按时点重建。仅保存规范区块的散列不是当时可见证据。",
+            "feasibility": "当前证据下不可启动",
+            "grade": "B",
+            "route": "公开历史重构"
+          },
+          {
+            "bounds": "需记录当时同版发布、实际接收、原始字节 hash、规范化提交、manifest 首次可见，均不晚于完成 UTC 日的次日 00:15；节点接受的时间与矿工写入的时间均不能替代发布时间。",
+            "feasibility": "当前证据未恢复",
+            "grade": "A",
+            "route": "历史真实接收"
+          },
+          {
+            "bounds": "从获批后实际记录多源接收、时间标准和提交回执。后补资料始终标历史回填，前瞻支持为0。",
+            "feasibility": "技术上可设计，单独待批",
+            "grade": "D",
+            "route": "未来受控接收"
+          }
+        ],
+        "unresolved_dates": [
+          "2022-09-09",
+          "2022-09-10",
+          "2022-09-11",
+          "2022-09-12"
+        ]
+      },
+      "outcome": "完成可行性分析"
+    },
+    {
+      "experiment_id": "architecture-and-cost",
+      "metrics": {
+        "candidate_layout": [
+          "经授权的只读区块与带版本价格清单",
+          "按块验证输入及增量 outpoint KV",
+          "创建日聚合和断点/undo 原子提交",
+          "追加原始/修订事实和分支归档",
+          "Parquet与manifest只读投影",
+          "Lab 隔离对照与人工审阅"
+        ],
+        "checkpoint": "幂等键(network, block_hash, input_blobs_digest, rules_version)。KV batch 同时提交 coins、按创建日供给、tip、undo、checkpoint。读取世代在事务提交后单独登记；中断重试使用固定 hash，不增加市场观察记录。先校验状态再切 manifest；大于保留期则从快照+完整块带重放。",
+        "external_spend_usd_this_task": 0,
+        "formulas": {
+          "disk": "1.2*(chain_gb*(1+undo_fraction)+2*kv_gb+temp_gb)",
+          "download_hours": "chain_gb*8000/(network_Mbps*3600)",
+          "kv_gb": "N_million * entry_bytes * amplification / 1000",
+          "mutation_hours": "mutations_billion*1e9/(mutations_per_second*3600)",
+          "scan_hours": "chain_gb*1e9/(read_MiB_s*2^20*3600)"
+        },
+        "full_scan": {
+          "state": "O(live UTXO + undo retained + price cohorts)",
+          "time": "O(validated block bytes + total output and prevout mutations * storage cost)"
+        },
+        "incremental": {
+          "daily_mutation_only_seconds": [
+            2.5,
+            200
+          ],
+          "daily_mutations_assumed": [
+            500000,
+            4000000
+          ],
+          "maintenance_internal_days_per_month_assumed": [
+            0.25,
+            1
+          ],
+          "network_if_separately_approved_daily_gb_assumed": [
+            0.2,
+            1
+          ],
+          "time": "O(new mutations * store cost + affected price cohorts); day snapshots O(number of priced creation cohorts) if not checkpointing a sufficient aggregate"
+        },
+        "local_inventory": {
+          "docs/策略数学引擎.md": {
+            "scope": "原生时钟、时点对齐、量纲及缺失口径。",
+            "sha256": "df3e0e0084d0e33c22c747fba5105b7418ee926b2a842d729fdb56b77440af13"
+          },
+          "docs/系统总体拓扑结构.md": {
+            "scope": "现有研究角色与控制面；仅 Lab 可计算，生产与交易分离。",
+            "sha256": "2c56587951d3c8831b3f6e930f906cce2e527490b15f70d6d3ffc7f60172b247"
+          },
+          "docs/进化计算引擎.md": {
+            "scope": "冻结协议、时点分类、独立性和效果研究门槛。",
+            "sha256": "2cd34c06c043b4b9792bcb8770c7b8db6920140e5e7153751aa905615bbcf28d"
+          },
+          "internal/quant/factorhub/catalog.go": {
+            "scope": "复用后续定义和目录；本任务不登记生产因子。",
+            "sha256": "5c66ae74a4709b1da4a7b41386c703ee25776c53d8d1ee84456f109b7c47b5b1"
+          },
+          "internal/quant/factorhub/engine.go": {
+            "scope": "复用纯因子边界、因子版本和 observation；无 UTXO 处理需求。",
+            "sha256": "e3a8f573620347334233c6fb9c3657a0ec431d83a40d07ca66b02f71ad151d02"
+          },
+          "internal/saas/researchauto/process_windows.go": {
+            "scope": "现有任务进程的隐藏启动/停止；原型使用已有系统的 Job Object 硬上限。",
+            "sha256": "e4140d5d62cdb35bc06b19177b86e9086ef9c9f2007af67b08339c72d98affee"
+          },
+          "internal/saas/researchauto/service.go": {
+            "scope": "复用 Lab 任务、租约、尝试与审计；本任务不加服务与任务类型。",
+            "sha256": "f60e68880358d1da0a176240aa5a12711bf67ed9b78dbdd4c734af2c33756925"
+          },
+          "internal/saas/store/auto_research.go": {
+            "scope": "复用现有 GORM 实验元数据；UTXO 状态另放隔离有序KV。",
+            "sha256": "88b8cdc7eb566b534bd99cda45feccb65cf0e9a579997d8d7d9a6db72f8e4133"
+          },
+          "tools/data_center/honghao2027_data.py": {
+            "scope": "复用研究接收/提交记录模式；原有收据不可用于 BTC。",
+            "sha256": "9a151bf54e2dbbded102ad58ed72bbc4b42e313b14b686ae00169302801f1574"
+          },
+          "tools/data_center/storage.py": {
+            "scope": "复用不可变 Parquet、读取版本、as-of及原子 manifest 思路；单 available_at 字段需要加证据门槛。",
+            "sha256": "d324b846fca32bde2fa0ca2835eb80e248d82ea3f0ffdcd0fc4c75cd7108194f"
+          }
+        },
+        "local_inventory_limit": "H:/Quant 是用户当前工作树。盘点以只读本地文件内容哈希复核，部分文件与其 Git HEAD 有本地差异，未将本地工作区当成发布分支。",
+        "local_inventory_sha256": "3b9361e5d9924285036eb78f1b7cccf0a9c7f407890116262596eb306fc43533",
+        "reuse": "Data Center 可用只读存储、分区 Parquet、manifest、已见版本引用和可见过滤。Lab 可用调度、租约和隔离目录；Factor Hub 可用纯算子和目录。缺 BTC 验证输入、UTXO索引、历史链版本/价格首发保障，不改共享生产流程。",
+        "run_class": "assumption_sensitivity_not_measurement",
+        "scenarios": [
+          {
+            "assumed_bytes_per_kv": 64,
+            "assumed_live_utxo_million": 100,
+            "assumed_source_gb": 700,
+            "disk_with_twenty_percent_margin_gb": 964.32,
+            "kv_amplification": 2,
+            "kv_gb": 12.8,
+            "mutation_loop_hours": 1.39,
+            "mutation_rate_per_second": 200000,
+            "mutation_workload_billions": 1,
+            "network_mbps": 200,
+            "ram_disk_cache_gib": 1,
+            "raw_undo_two_states_temp_gb": 803.6,
+            "scenario": "low",
+            "sequential_mib_per_second": 300,
+            "sequential_raw_read_hours": 0.62,
+            "tmp_decimal_gb": 8,
+            "transfer_only_hours": 7.78,
+            "undo_source_fraction": 0.1
+          },
+          {
+            "assumed_bytes_per_kv": 96,
+            "assumed_live_utxo_million": 200,
+            "assumed_source_gb": 850,
+            "disk_with_twenty_percent_margin_gb": 1307.4,
+            "kv_amplification": 2.5,
+            "kv_gb": 48.0,
+            "mutation_loop_hours": 7.94,
+            "mutation_rate_per_second": 70000,
+            "mutation_workload_billions": 2,
+            "network_mbps": 100,
+            "ram_disk_cache_gib": 4,
+            "raw_undo_two_states_temp_gb": 1089.5,
+            "scenario": "base",
+            "sequential_mib_per_second": 160,
+            "sequential_raw_read_hours": 1.41,
+            "tmp_decimal_gb": 16,
+            "transfer_only_hours": 18.89,
+            "undo_source_fraction": 0.15
+          },
+          {
+            "assumed_bytes_per_kv": 128,
+            "assumed_live_utxo_million": 300,
+            "assumed_source_gb": 1000,
+            "disk_with_twenty_percent_margin_gb": 1754.88,
+            "kv_amplification": 3,
+            "kv_gb": 115.2,
+            "mutation_loop_hours": 55.56,
+            "mutation_rate_per_second": 20000,
+            "mutation_workload_billions": 4,
+            "network_mbps": 25,
+            "ram_disk_cache_gib": 8,
+            "raw_undo_two_states_temp_gb": 1462.4,
+            "scenario": "stress",
+            "sequential_mib_per_second": 80,
+            "sequential_raw_read_hours": 3.31,
+            "tmp_decimal_gb": 32,
+            "transfer_only_hours": 88.89,
+            "undo_source_fraction": 0.2
+          }
+        ],
+        "unpriced_items": "Initial block validation, random I/O, pruning policy, write amplification, actual live set size, full restore, price rights, cloud costs and available disk. Transfer-only not setup time. No hardware or chain benchmark."
+      },
+      "outcome": "完成可行性分析"
+    },
+    {
+      "experiment_id": "synthetic-bookkeeping",
+      "metrics": {
+        "cardinality_pass_bound": 16,
+        "cases": [
+          {
+            "case": "seed",
+            "cutoff": 1,
+            "exact_recompute": true,
+            "priced_sat": 100,
+            "realized_numerator": 20000,
+            "supply_sat": 100,
+            "tip": "seed"
+          },
+          {
+            "case": "a_fee_burn_and_coinbase",
+            "cutoff": 3,
+            "exact_recompute": true,
+            "priced_sat": 145,
+            "realized_numerator": 43500,
+            "supply_sat": 145,
+            "tip": "a"
+          },
+          {
+            "case": "b_no_price_asof_7",
+            "cutoff": 7,
+            "exact_recompute": true,
+            "priced_sat": 55,
+            "realized_numerator": null,
+            "supply_sat": 195,
+            "tip": "b"
+          },
+          {
+            "case": "b_first_price_asof_9",
+            "cutoff": 9,
+            "exact_recompute": true,
+            "priced_sat": 195,
+            "realized_numerator": 72500,
+            "supply_sat": 195,
+            "tip": "b"
+          },
+          {
+            "case": "b_revision_asof_14",
+            "cutoff": 14,
+            "exact_recompute": true,
+            "priced_sat": 195,
+            "realized_numerator": 79500,
+            "supply_sat": 195,
+            "tip": "b"
+          },
+          {
+            "case": "b_replay_old_cutoff_asof_9",
+            "cutoff": 9,
+            "exact_recompute": true,
+            "priced_sat": 195,
+            "realized_numerator": 72500,
+            "supply_sat": 195,
+            "tip": "b"
+          },
+          {
+            "case": "two_confirmations_asof_7",
+            "cutoff": 7,
+            "exact_recompute": true,
+            "priced_sat": 145,
+            "realized_numerator": 43500,
+            "supply_sat": 145,
+            "tip": "a"
+          },
+          {
+            "case": "undo_b",
+            "cutoff": 14,
+            "exact_recompute": true,
+            "priced_sat": 145,
+            "realized_numerator": 43500,
+            "supply_sat": 145,
+            "tip": "a"
+          },
+          {
+            "case": "fork_revision_asof_14",
+            "cutoff": 14,
+            "exact_recompute": true,
+            "priced_sat": 193,
+            "realized_numerator": 78600,
+            "supply_sat": 193,
+            "tip": "fork"
+          },
+          {
+            "case": "undo_fork",
+            "cutoff": 14,
+            "exact_recompute": true,
+            "priced_sat": 145,
+            "realized_numerator": 43500,
+            "supply_sat": 145,
+            "tip": "a"
+          },
+          {
+            "case": "replay_b_first_price",
+            "cutoff": 9,
+            "exact_recompute": true,
+            "priced_sat": 195,
+            "realized_numerator": 72500,
+            "supply_sat": 195,
+            "tip": "b"
+          }
+        ],
+        "fixture_blocks": 3,
+        "fixture_output_rows_with_seed": 9,
+        "fixture_txs": 6,
+        "limits": {
+          "blocks": 100,
+          "cpu_seconds": 60,
+          "output_bytes": 10485760,
+          "process_committed_bytes": 268435456,
+          "transactions": 1000,
+          "utxo": 10000
+        },
+        "network_data_queries": 0,
+        "resource_guard": "Windows Job Object and offline audit hook",
+        "safety_checks": [
+          "same-ID different payload",
+          "nonparent block",
+          "missing prevout",
+          "duplicate input",
+          "immature coinbase",
+          "missing price blocks exact valuation",
+          "late or insufficient confirmations",
+          "idempotent same block",
+          "attempt to undo wrong tip"
+        ],
+        "synthetic_trace_sha256": "ea29b12fe7c87339973908ec46599655de62a98bb5b644787edd107b0c53b95e"
+      },
+      "outcome": "完成可行性分析"
+    },
+    {
+      "experiment_id": "route-decision",
+      "metrics": {
+        "comparisons": [
+          [
+            "独立重算",
+            "定义和异动可复核",
+            "要合法块、时点价格与稳定运维；恢复链旧分支/版本证据是核心门槛",
+            "条件可行，仅归档"
+          ],
+          [
+            "商业 PIT",
+            "若供应方能证明同版时点可减少工程投入",
+            "价格、许可、早窗、版本和发布承诺未获，采购并不创造独立周期",
+            "暂不启动"
+          ],
+          [
+            "暂缓",
+            "零采集、零许可成本，保留现有冻结档",
+            "不增加支持；新的可信历史证据出现才重启",
+            "推荐当前对实际 PIT 采取"
+          ]
+        ],
+        "currently_A_B_common": 0,
+        "existing_capped_coverage": {
+          "BTC-REF": [
+            3544,
+            116,
+            2
+          ],
+          "Binance": [
+            2173,
+            71,
+            1
+          ]
+        },
+        "individual_forward": 0,
+        "macro_joint_complete": 0,
+        "negative_evidence": [
+          "原 Binance联合2324/76/1、父2342/77/1、深侧350/14删事件5删折0。",
+          "M1至少两宏观完整周期。M3至少32标签、两个完整合格折、5%经济增量、Holm、499 bootstrap、30日区块、60%正折并保持剔除门槛。"
+        ],
+        "next_minimum": "若另获授权，先交经共识校验的本地历史断点、资金 UTXO 及创建区块/价版本证明，最多两相邻 UTC 日和 12 个已验证块的概念验证，允许受控分支样例。发布前校对量守恒、hash、确认、价格覆盖和单次恢复。先定输入权限、费用和硬资源上限；价或分支的首发证据未通过则停止追加采集或采购。",
+        "old_365_closed": true,
+        "scope": "独立重算的归档实现条件可行；用当前证据替代商业历史 PIT 或提高实际 A/B 支持不可行。",
+        "verdict": "CONDITIONAL_FEASIBLE"
+      },
+      "outcome": "完成可行性分析"
+    }
+  ],
+  "failed_experiments": [
+    "当前缺真实历史时点和同版价格，无法给出新增 A/B 或真实链运行结论。"
+  ],
+  "input_hash": "6b5c3597e5f2ba4bf1a5a37f3f328db0a6b095a4a324ba9d0790886426641a65",
+  "limitations": [
+    "合成仅校验封闭 fixture 下的簿记及失效处理，不能估计真实链性能、全历史共识边缘或时点合规。",
+    "本机代码/文档按内容哈希盘点。GitHub独立审阅者需有同一份本地素材才能进一步复核其原字节。",
+    "历史发布、接收、价格版本和早期链分支缺口未恢复。工作量以明确假设计算，未测量真实磁盘或网络吞吐。"
+  ],
+  "output_hash": "0247a880694425718f7cb0dc509cd7a5166033773b2431a619a2e5459147ac6d",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v41_s2r0 H:/Quant <trace.json> <empty-output-dir> --code 0fe6af620f60e47a28d93ef725ac18786a0abb75 --freeze 82bf4a8a48cf04652162c05b0cca3fbe876a4fb6",
+  "robustness_results": [
+    "增量余额与独立扫描统一按冻结预期，覆盖重组、价格修订、双花输入失败及截止点保留。"
+  ],
+  "run_id": "cycle-scenarios-v4-1-s2-r0-01",
+  "task_id": "v4-1-s2-r0-realized-cap-reconstruction-feasibility",
+  "task_version": "v1"
+}
