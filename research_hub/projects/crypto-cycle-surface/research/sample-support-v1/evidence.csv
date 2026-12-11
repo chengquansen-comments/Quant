@@ -1,0 +1,11 @@
+scope,asset,horizon_days,scorable_origins,separated_labels,fold_calendar_cap_with_train_min,eligible_complete_folds,min_separated_from_frozen_family,min_complete_folds_from_frozen_family,sample_counts_pass,largest_fold_start,largest_fold_origin_share,after_largest_fold_separated_labels
+a-reference,BTC-REF,7,3782,474,474,2,12,2,True,2020-05-11,0.3786356425171867,295
+a-reference,BTC-REF,30,3713,122,122,2,12,2,True,2020-05-11,0.37947751144626984,76
+a-reference,BTC-REF,90,3533,40,40,2,12,2,True,2020-05-11,0.3818284743843759,25
+a-reference,BTC-REF,180,3263,19,19,2,12,2,True,2020-05-11,0.38584125038308303,12
+a-reference,BTC-REF,365,2708,8,8,2,12,2,False,2020-05-11,0.396602658788774,5
+a-reference,BTC-REF,730,942,2,2,0,12,2,False,2020-05-11,0.7526539278131635,1
+c-spot,BTCUSDT,7,2388,299,299,1,32,2,False,2020-05-11,0.5996649916247906,120
+c-spot,BTCUSDT,30,2342,77,77,1,32,2,False,2020-05-11,0.6016225448334757,31
+c-spot,BTCUSDT,90,2222,25,25,1,32,2,False,2020-05-11,0.6071107110711071,10
+c-reference-support-only,BTC-REF,30,3713,122,122,2,32,2,True,2020-05-11,0.37947751144626984,76

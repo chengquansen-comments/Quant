@@ -1,0 +1,355 @@
+{
+  "code_commit": "2838c7212d69b6c01bec8f67fdd86f728d14de85",
+  "forward_samples": 0,
+  "matched_valid_origins_including_training": 2831,
+  "protocol_sha256": "98d5e3be26d0452f2f4aa6ee8c58ca2b267e65065f006fe3667a6e9e3abeb9eb",
+  "scopes": {
+    "reference_longest": [
+      {
+        "base_mse": 0.010837447490307232,
+        "baseline": "Vol30",
+        "candidate_mse": 0.010859541386265822,
+        "excluding_largest_absolute_block": -0.006037240174409986,
+        "excluding_largest_absolute_fold": 0.006376215465330626,
+        "folds": [
+          {
+            "base_mse": 0.015759669254102385,
+            "candidate_mse": 0.01590616250740718,
+            "origins": 1371,
+            "relative_improvement": -0.009295452267607862,
+            "separated": 45,
+            "start": "2016-07-09",
+            "train_origins": 1257
+          },
+          {
+            "base_mse": 0.008603814043296765,
+            "candidate_mse": 0.008480864106108996,
+            "origins": 1409,
+            "relative_improvement": 0.014290166729435616,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 2659
+          },
+          {
+            "base_mse": 0.006977665591780505,
+            "candidate_mse": 0.007036003048276757,
+            "origins": 933,
+            "relative_improvement": -0.008360597929051083,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 4099
+          }
+        ],
+        "origins": 3713,
+        "paired_block_95_interval": [
+          -0.019685744984126386,
+          0.014291072621448027
+        ],
+        "relative_improvement": -0.0020386623306225538,
+        "separated": 122
+      },
+      {
+        "base_mse": 0.01090588594854394,
+        "baseline": "Down30",
+        "candidate_mse": 0.01094360986148738,
+        "excluding_largest_absolute_block": -0.006321261584606885,
+        "excluding_largest_absolute_fold": 2.9687322316784837e-05,
+        "folds": [
+          {
+            "base_mse": 0.01591614635700095,
+            "candidate_mse": 0.016018716178894107,
+            "origins": 1371,
+            "relative_improvement": -0.006444387956261899,
+            "separated": 45,
+            "start": "2016-07-09",
+            "train_origins": 1257
+          },
+          {
+            "base_mse": 0.00864103645245182,
+            "candidate_mse": 0.008613198742590842,
+            "origins": 1409,
+            "relative_improvement": 0.0032215707009405348,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 2659
+          },
+          {
+            "base_mse": 0.0069638772883073245,
+            "candidate_mse": 0.007005323157693822,
+            "origins": 933,
+            "relative_improvement": -0.005951550791408522,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 4099
+          }
+        ],
+        "origins": 3713,
+        "paired_block_95_interval": [
+          -0.013843172426070716,
+          0.005124837010807932
+        ],
+        "relative_improvement": -0.003459041578229405,
+        "separated": 122
+      },
+      {
+        "base_mse": 0.010747183788556644,
+        "baseline": "EWMA",
+        "candidate_mse": 0.010781748755444341,
+        "excluding_largest_absolute_block": -0.008243171474506594,
+        "excluding_largest_absolute_fold": 0.008888857655342641,
+        "folds": [
+          {
+            "base_mse": 0.015688533028240883,
+            "candidate_mse": 0.01590140907148128,
+            "origins": 1371,
+            "relative_improvement": -0.013568894099735163,
+            "separated": 45,
+            "start": "2016-07-09",
+            "train_origins": 1257
+          },
+          {
+            "base_mse": 0.008456525687485355,
+            "candidate_mse": 0.008300659286954002,
+            "origins": 1409,
+            "relative_improvement": 0.018431493770782903,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 2659
+          },
+          {
+            "base_mse": 0.00694541257398254,
+            "candidate_mse": 0.007005543790617158,
+            "origins": 933,
+            "relative_improvement": -0.008657688221412219,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 4099
+          }
+        ],
+        "origins": 3713,
+        "paired_block_95_interval": [
+          -0.025547346648284362,
+          0.017404440061270187
+        ],
+        "relative_improvement": -0.0032161883120025436,
+        "separated": 122
+      }
+    ],
+    "reference_matched": [
+      {
+        "base_mse": 0.008163998819504614,
+        "baseline": "Vol30",
+        "candidate_mse": 0.008674845183397456,
+        "excluding_largest_absolute_block": -0.05507793656610405,
+        "excluding_largest_absolute_fold": -0.008231715551020313,
+        "folds": [
+          {
+            "base_mse": 0.009110585604327367,
+            "candidate_mse": 0.009922991631218068,
+            "origins": 1409,
+            "relative_improvement": -0.08917165835144814,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 397
+          },
+          {
+            "base_mse": 0.006734480298802301,
+            "candidate_mse": 0.006789916625005991,
+            "origins": 933,
+            "relative_improvement": -0.008231715551020313,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 1837
+          }
+        ],
+        "origins": 2342,
+        "paired_block_95_interval": [
+          -0.10497851259439159,
+          -0.01765648666067251
+        ],
+        "relative_improvement": -0.06257305705047123,
+        "separated": 77
+      },
+      {
+        "base_mse": 0.007952997654993063,
+        "baseline": "Down30",
+        "candidate_mse": 0.008134240721315819,
+        "excluding_largest_absolute_block": -0.017710960762312933,
+        "excluding_largest_absolute_fold": -0.007829763876167517,
+        "folds": [
+          {
+            "base_mse": 0.008770073964840941,
+            "candidate_mse": 0.009036495087551126,
+            "origins": 1409,
+            "relative_improvement": -0.030378435093964207,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 397
+          },
+          {
+            "base_mse": 0.006719063549338545,
+            "candidate_mse": 0.0067716722303988305,
+            "origins": 933,
+            "relative_improvement": -0.007829763876167517,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 1837
+          }
+        ],
+        "origins": 2342,
+        "paired_block_95_interval": [
+          -0.051326220766480746,
+          0.005894201479309099
+        ],
+        "relative_improvement": -0.022789276972685624,
+        "separated": 77
+      },
+      {
+        "base_mse": 0.008081850004830264,
+        "baseline": "EWMA",
+        "candidate_mse": 0.008526400166170534,
+        "excluding_largest_absolute_block": -0.048369060092001925,
+        "excluding_largest_absolute_fold": -0.007842882480049385,
+        "folds": [
+          {
+            "base_mse": 0.008974404004562418,
+            "candidate_mse": 0.00967835116522942,
+            "origins": 1409,
+            "relative_improvement": -0.07843943289260524,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 397
+          },
+          {
+            "base_mse": 0.006733930834816748,
+            "candidate_mse": 0.006786744262982996,
+            "origins": 933,
+            "relative_improvement": -0.007842882480049385,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 1837
+          }
+        ],
+        "origins": 2342,
+        "paired_block_95_interval": [
+          -0.09320574376406278,
+          -0.015175809547852658
+        ],
+        "relative_improvement": -0.05500599009813034,
+        "separated": 77
+      }
+    ],
+    "spot_matched": [
+      {
+        "base_mse": 0.0081853232665562,
+        "baseline": "Vol30",
+        "candidate_mse": 0.008429479045063642,
+        "excluding_largest_absolute_block": -0.025344208849589434,
+        "excluding_largest_absolute_fold": -0.006522297819711476,
+        "folds": [
+          {
+            "base_mse": 0.009055402270898266,
+            "candidate_mse": 0.009431554583408873,
+            "origins": 1409,
+            "relative_improvement": -0.041538995315477445,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 397
+          },
+          {
+            "base_mse": 0.006871345434704137,
+            "candidate_mse": 0.006916162396051392,
+            "origins": 933,
+            "relative_improvement": -0.006522297819711476,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 1837
+          }
+        ],
+        "origins": 2342,
+        "paired_block_95_interval": [
+          -0.05821238461519609,
+          -0.0014911699811161851
+        ],
+        "relative_improvement": -0.029828483317820842,
+        "separated": 77
+      },
+      {
+        "base_mse": 0.008003393972910645,
+        "baseline": "Down30",
+        "candidate_mse": 0.008111752858936897,
+        "excluding_largest_absolute_block": -0.01871913079296572,
+        "excluding_largest_absolute_fold": -0.006698365726356403,
+        "folds": [
+          {
+            "base_mse": 0.008769674533179167,
+            "candidate_mse": 0.008919419637698878,
+            "origins": 1409,
+            "relative_improvement": -0.017075332038055224,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 397
+          },
+          {
+            "base_mse": 0.006846170704509417,
+            "candidate_mse": 0.006892028859713288,
+            "origins": 933,
+            "relative_improvement": -0.006698365726356403,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 1837
+          }
+        ],
+        "origins": 2342,
+        "paired_block_95_interval": [
+          -0.0346287171519542,
+          0.007509487095252999
+        ],
+        "relative_improvement": -0.013539116828812592,
+        "separated": 77
+      },
+      {
+        "base_mse": 0.008079646781086816,
+        "baseline": "EWMA",
+        "candidate_mse": 0.008248116320674192,
+        "excluding_largest_absolute_block": -0.01768621377138868,
+        "excluding_largest_absolute_fold": -0.0062117251952094055,
+        "folds": [
+          {
+            "base_mse": 0.008880423553637499,
+            "candidate_mse": 0.009132189631696274,
+            "origins": 1409,
+            "relative_improvement": -0.02835068356121928,
+            "separated": 46,
+            "start": "2020-05-11",
+            "train_origins": 397
+          },
+          {
+            "base_mse": 0.006870327946656047,
+            "candidate_mse": 0.006913004535861642,
+            "origins": 933,
+            "relative_improvement": -0.0062117251952094055,
+            "separated": 31,
+            "start": "2024-04-20",
+            "train_origins": 1837
+          }
+        ],
+        "origins": 2342,
+        "paired_block_95_interval": [
+          -0.043445820790075605,
+          0.0009213714621089053
+        ],
+        "relative_improvement": -0.020851102053339288,
+        "separated": 77
+      }
+    ]
+  },
+  "source_commit": "2a195c634d5675f2c3118ef23464d6354fe0f03c",
+  "source_sha256": {
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0",
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c",
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580",
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/results.json": "4b6325c1afd79fe08ee3bac0ef0cf7dedb0da9edae905e506c8c36e60b713b59"
+  },
+  "version": "crypto-sleeve-risk-lens-transfer@1.0.0"
+}

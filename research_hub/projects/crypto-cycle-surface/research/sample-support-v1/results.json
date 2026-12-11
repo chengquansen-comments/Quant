@@ -1,0 +1,1553 @@
+{
+  "closed_effect_review": "f07320eb63a82b58801ead403ca13411ee0e2157",
+  "code_commit": "9b8b150d617e48353ca11ec99f5d0089b5cd15eb",
+  "forward_samples": 0,
+  "horizons": [
+    {
+      "after_largest_fold_separated_labels": 295,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "event_ablation",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.007789055613523404,
+          "comparison": "R2-DD"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.03807386162464231,
+          "comparison": "R2-MA365"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.004421564294355943,
+          "comparison": "DD+duration-DD"
+        }
+      ],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 2,
+      "family": "A",
+      "fold_calendar_cap_with_train_min": 474,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 175,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": "2016-07-09",
+          "last_origin": "2020-05-02",
+          "separated_labels": 175,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 1394,
+          "test_scored_origin_count": 1394,
+          "train_origin_count": 1073
+        },
+        {
+          "calendar_cap_with_train_min": 179,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-04-11",
+          "separated_labels": 179,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1432,
+          "test_scored_origin_count": 1432,
+          "train_origin_count": 2475
+        },
+        {
+          "calendar_cap_with_train_min": 120,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-12-01",
+          "separated_labels": 120,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 956,
+          "test_scored_origin_count": 956,
+          "train_origin_count": 3915
+        }
+      ],
+      "horizon_days": 7,
+      "largest_fold_origin_share": 0.3786356425171867,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 12,
+      "observation_source_days": 5989,
+      "sample_counts_pass": true,
+      "scope": "a-reference",
+      "scorable_origins": 3782,
+      "separated_labels": 474,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.1884580703336339,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 37,
+          "remaining_separated_after_largest_episode": 125,
+          "scorable_origins": 1109,
+          "separated_labels": 151,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.38533482977927425,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 38,
+          "remaining_separated_after_largest_episode": 220,
+          "scorable_origins": 2673,
+          "separated_labels": 349,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.40241891148982956,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 33,
+          "remaining_separated_after_largest_episode": 151,
+          "scorable_origins": 1819,
+          "separated_labels": 243,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.30157921548650024,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 34,
+          "remaining_separated_after_largest_episode": 179,
+          "scorable_origins": 1963,
+          "separated_labels": 253,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3839134842852315,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 29,
+          "remaining_separated_after_largest_episode": 238,
+          "scorable_origins": 2959,
+          "separated_labels": 381,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.3487241798298906,
+          "largest_episode_start": "2018-07-31",
+          "nonempty_sided_episodes": 28,
+          "remaining_separated_after_largest_episode": 75,
+          "scorable_origins": 823,
+          "separated_labels": 111,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 76,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "event_ablation",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.04985829568129481,
+          "comparison": "R2-DD"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.1052974946906112,
+          "comparison": "R2-MA365"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.02595471552115383,
+          "comparison": "DD+duration-DD"
+        }
+      ],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 2,
+      "family": "A",
+      "fold_calendar_cap_with_train_min": 122,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 45,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": "2016-07-09",
+          "last_origin": "2020-04-09",
+          "separated_labels": 45,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 1371,
+          "test_scored_origin_count": 1371,
+          "train_origin_count": 1027
+        },
+        {
+          "calendar_cap_with_train_min": 46,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-03-19",
+          "separated_labels": 46,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1409,
+          "test_scored_origin_count": 1409,
+          "train_origin_count": 2429
+        },
+        {
+          "calendar_cap_with_train_min": 31,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-11-08",
+          "separated_labels": 31,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 933,
+          "test_scored_origin_count": 933,
+          "train_origin_count": 3869
+        }
+      ],
+      "horizon_days": 30,
+      "largest_fold_origin_share": 0.37947751144626984,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 12,
+      "observation_source_days": 5989,
+      "sample_counts_pass": true,
+      "scope": "a-reference",
+      "scorable_origins": 3713,
+      "separated_labels": 122,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.19244935543278086,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 37,
+          "remaining_separated_after_largest_episode": 35,
+          "scorable_origins": 1086,
+          "separated_labels": 42,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.38332698896079176,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 38,
+          "remaining_separated_after_largest_episode": 65,
+          "scorable_origins": 2627,
+          "separated_labels": 98,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.39498607242339834,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 33,
+          "remaining_separated_after_largest_episode": 44,
+          "scorable_origins": 1795,
+          "separated_labels": 68,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3086548488008342,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 33,
+          "remaining_separated_after_largest_episode": 50,
+          "scorable_origins": 1918,
+          "separated_labels": 69,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3746992093502922,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 29,
+          "remaining_separated_after_largest_episode": 66,
+          "scorable_origins": 2909,
+          "separated_labels": 102,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.35696517412935325,
+          "largest_episode_start": "2018-07-31",
+          "nonempty_sided_episodes": 28,
+          "remaining_separated_after_largest_episode": 23,
+          "scorable_origins": 804,
+          "separated_labels": 33,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 25,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "event_ablation",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.3269941865355598,
+          "comparison": "R2-DD"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.41701713145782165,
+          "comparison": "R2-MA365"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.04222951154973552,
+          "comparison": "DD+duration-DD"
+        }
+      ],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 2,
+      "family": "A",
+      "fold_calendar_cap_with_train_min": 40,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 15,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": "2016-07-09",
+          "last_origin": "2020-02-09",
+          "separated_labels": 15,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 1311,
+          "test_scored_origin_count": 1311,
+          "train_origin_count": 907
+        },
+        {
+          "calendar_cap_with_train_min": 15,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-01-19",
+          "separated_labels": 15,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1349,
+          "test_scored_origin_count": 1349,
+          "train_origin_count": 2309
+        },
+        {
+          "calendar_cap_with_train_min": 10,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-09-09",
+          "separated_labels": 10,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 873,
+          "test_scored_origin_count": 873,
+          "train_origin_count": 3749
+        }
+      ],
+      "horizon_days": 90,
+      "largest_fold_origin_share": 0.3818284743843759,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 12,
+      "observation_source_days": 5989,
+      "sample_counts_pass": true,
+      "scope": "a-reference",
+      "scorable_origins": 3533,
+      "separated_labels": 40,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.19661335841956726,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 37,
+          "remaining_separated_after_largest_episode": 13,
+          "scorable_origins": 1063,
+          "separated_labels": 16,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.3834008097165992,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 38,
+          "remaining_separated_after_largest_episode": 24,
+          "scorable_origins": 2470,
+          "separated_labels": 36,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.3901131625967838,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 33,
+          "remaining_separated_after_largest_episode": 17,
+          "scorable_origins": 1679,
+          "separated_labels": 25,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3193096008629989,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 32,
+          "remaining_separated_after_largest_episode": 17,
+          "scorable_origins": 1854,
+          "separated_labels": 24,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.35170413343002177,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 29,
+          "remaining_separated_after_largest_episode": 24,
+          "scorable_origins": 2758,
+          "separated_labels": 35,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.37032258064516127,
+          "largest_episode_start": "2018-07-31",
+          "nonempty_sided_episodes": 27,
+          "remaining_separated_after_largest_episode": 11,
+          "scorable_origins": 775,
+          "separated_labels": 14,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 12,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "holm"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.08230053996124426,
+          "comparison": "R2-DD"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.06272325293216109,
+          "comparison": "R2-MA365"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "event_ablation",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.0949625036006031,
+          "comparison": "DD+duration-DD"
+        }
+      ],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 2,
+      "family": "A",
+      "fold_calendar_cap_with_train_min": 19,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 7,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": "2016-07-09",
+          "last_origin": "2019-11-11",
+          "separated_labels": 7,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 1221,
+          "test_scored_origin_count": 1221,
+          "train_origin_count": 727
+        },
+        {
+          "calendar_cap_with_train_min": 7,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2023-10-21",
+          "separated_labels": 7,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1259,
+          "test_scored_origin_count": 1259,
+          "train_origin_count": 2129
+        },
+        {
+          "calendar_cap_with_train_min": 5,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-06-11",
+          "separated_labels": 5,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 783,
+          "test_scored_origin_count": 783,
+          "train_origin_count": 3569
+        }
+      ],
+      "horizon_days": 180,
+      "largest_fold_origin_share": 0.38584125038308303,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 12,
+      "observation_source_days": 5989,
+      "sample_counts_pass": true,
+      "scope": "a-reference",
+      "scorable_origins": 3263,
+      "separated_labels": 19,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.19661335841956726,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 37,
+          "remaining_separated_after_largest_episode": 9,
+          "scorable_origins": 1063,
+          "separated_labels": 10,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.38954545454545453,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 38,
+          "remaining_separated_after_largest_episode": 13,
+          "scorable_origins": 2200,
+          "separated_labels": 18,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.4063275434243176,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 31,
+          "remaining_separated_after_largest_episode": 10,
+          "scorable_origins": 1612,
+          "separated_labels": 14,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.33252574197456086,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 32,
+          "remaining_separated_after_largest_episode": 9,
+          "scorable_origins": 1651,
+          "separated_labels": 12,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3115141955835962,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 27,
+          "remaining_separated_after_largest_episode": 14,
+          "scorable_origins": 2536,
+          "separated_labels": 19,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.3947730398899587,
+          "largest_episode_start": "2018-07-31",
+          "nonempty_sided_episodes": 25,
+          "remaining_separated_after_largest_episode": 5,
+          "scorable_origins": 727,
+          "separated_labels": 7,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 5,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "event_ablation",
+            "holm",
+            "separated"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.22189280854769003,
+          "comparison": "R2-DD"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "event_ablation",
+            "holm",
+            "separated"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.27835547538840444,
+          "comparison": "R2-MA365"
+        },
+        {
+          "archived_failed_checks": [
+            "holm",
+            "separated"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.36882029050178683,
+          "comparison": "DD+duration-DD"
+        }
+      ],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 2,
+      "family": "A",
+      "fold_calendar_cap_with_train_min": 8,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 3,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": "2016-07-09",
+          "last_origin": "2019-05-10",
+          "separated_labels": 3,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 1036,
+          "test_scored_origin_count": 1036,
+          "train_origin_count": 357
+        },
+        {
+          "calendar_cap_with_train_min": 3,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2023-04-19",
+          "separated_labels": 3,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1074,
+          "test_scored_origin_count": 1074,
+          "train_origin_count": 1759
+        },
+        {
+          "calendar_cap_with_train_min": 2,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2025-12-08",
+          "separated_labels": 2,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 598,
+          "test_scored_origin_count": 598,
+          "train_origin_count": 3199
+        }
+      ],
+      "horizon_days": 365,
+      "largest_fold_origin_share": 0.396602658788774,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 12,
+      "observation_source_days": 5989,
+      "sample_counts_pass": false,
+      "scope": "a-reference",
+      "scorable_origins": 2708,
+      "separated_labels": 8,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.19661335841956726,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 37,
+          "remaining_separated_after_largest_episode": 5,
+          "scorable_origins": 1063,
+          "separated_labels": 6,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.4085106382978723,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 38,
+          "remaining_separated_after_largest_episode": 7,
+          "scorable_origins": 1645,
+          "separated_labels": 8,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.3978709248170326,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 22,
+          "remaining_separated_after_largest_episode": 4,
+          "scorable_origins": 1503,
+          "separated_labels": 6,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3941908713692946,
+          "largest_episode_start": "2018-01-21",
+          "nonempty_sided_episodes": 23,
+          "remaining_separated_after_largest_episode": 5,
+          "scorable_origins": 1205,
+          "separated_labels": 6,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.36900726392251815,
+          "largest_episode_start": "2020-04-29",
+          "nonempty_sided_episodes": 9,
+          "remaining_separated_after_largest_episode": 6,
+          "scorable_origins": 2065,
+          "separated_labels": 8,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.4416796267496112,
+          "largest_episode_start": "2018-07-31",
+          "nonempty_sided_episodes": 7,
+          "remaining_separated_after_largest_episode": 2,
+          "scorable_origins": 643,
+          "separated_labels": 3,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 1,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "separated",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -4.466417804530473,
+          "comparison": "R2-DD"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "separated"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.18392837830172004,
+          "comparison": "R2-MA365"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "separated",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -1.4794835174653018,
+          "comparison": "DD+duration-DD"
+        }
+      ],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 0,
+      "family": "A",
+      "fold_calendar_cap_with_train_min": 2,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 0,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": null,
+          "last_origin": null,
+          "separated_labels": 0,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 671,
+          "test_scored_origin_count": 0,
+          "train_origin_count": 0
+        },
+        {
+          "calendar_cap_with_train_min": 1,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2022-04-19",
+          "separated_labels": 1,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 709,
+          "test_scored_origin_count": 709,
+          "train_origin_count": 1029
+        },
+        {
+          "calendar_cap_with_train_min": 1,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2024-12-08",
+          "separated_labels": 1,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 233,
+          "test_scored_origin_count": 233,
+          "train_origin_count": 2469
+        }
+      ],
+      "horizon_days": 730,
+      "largest_fold_origin_share": 0.7526539278131635,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 12,
+      "observation_source_days": 5989,
+      "sample_counts_pass": false,
+      "scope": "a-reference",
+      "scorable_origins": 942,
+      "separated_labels": 2,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.18863636363636363,
+          "largest_episode_start": "2024-09-17",
+          "nonempty_sided_episodes": 17,
+          "remaining_separated_after_largest_episode": 2,
+          "scorable_origins": 440,
+          "separated_labels": 2,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.3665338645418327,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 17,
+          "remaining_separated_after_largest_episode": 2,
+          "scorable_origins": 502,
+          "separated_labels": 2,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.3381712626995646,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 19,
+          "remaining_separated_after_largest_episode": 1,
+          "scorable_origins": 689,
+          "separated_labels": 2,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3241106719367589,
+          "largest_episode_start": "2019-08-10",
+          "nonempty_sided_episodes": 18,
+          "remaining_separated_after_largest_episode": 1,
+          "scorable_origins": 253,
+          "separated_labels": 1,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.7526539278131635,
+          "largest_episode_start": "2020-04-29",
+          "nonempty_sided_episodes": 2,
+          "remaining_separated_after_largest_episode": 1,
+          "scorable_origins": 942,
+          "separated_labels": 2,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": null,
+          "largest_episode_start": null,
+          "nonempty_sided_episodes": 0,
+          "remaining_separated_after_largest_episode": 0,
+          "scorable_origins": 0,
+          "separated_labels": 0,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 120,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.002380246487778685,
+          "comparison": "Vol30+Trend-Vol30"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.0005473135589631345,
+          "comparison": "Down30+Trend-Down30"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.0025758121073241554,
+          "comparison": "EWMA+Trend-EWMA"
+        }
+      ],
+      "asset": "BTCUSDT",
+      "eligible_complete_folds": 1,
+      "family": "C",
+      "fold_calendar_cap_with_train_min": 299,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 0,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": null,
+          "last_origin": null,
+          "separated_labels": 0,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 450,
+          "test_scored_origin_count": 0,
+          "train_origin_count": 0
+        },
+        {
+          "calendar_cap_with_train_min": 179,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-04-11",
+          "separated_labels": 179,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1432,
+          "test_scored_origin_count": 1432,
+          "train_origin_count": 443
+        },
+        {
+          "calendar_cap_with_train_min": 120,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-12-01",
+          "separated_labels": 120,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 956,
+          "test_scored_origin_count": 956,
+          "train_origin_count": 1883
+        }
+      ],
+      "horizon_days": 7,
+      "largest_fold_origin_share": 0.5996649916247906,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 32,
+      "observation_source_days": 3401,
+      "sample_counts_pass": false,
+      "scope": "c-spot",
+      "scorable_origins": 2388,
+      "separated_labels": 299,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.2619647355163728,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 26,
+          "remaining_separated_after_largest_episode": 80,
+          "scorable_origins": 794,
+          "separated_labels": 106,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.5112923462986199,
+          "largest_episode_start": "2021-12-03",
+          "nonempty_sided_episodes": 27,
+          "remaining_separated_after_largest_episode": 107,
+          "scorable_origins": 1594,
+          "separated_labels": 209,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.5296671490593343,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 25,
+          "remaining_separated_after_largest_episode": 92,
+          "scorable_origins": 1382,
+          "separated_labels": 184,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.588469184890656,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 26,
+          "remaining_separated_after_largest_episode": 59,
+          "scorable_origins": 1006,
+          "separated_labels": 133,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.5574092247301276,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 15,
+          "remaining_separated_after_largest_episode": 118,
+          "scorable_origins": 2038,
+          "separated_labels": 261,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.7942857142857143,
+          "largest_episode_start": "2022-06-12",
+          "nonempty_sided_episodes": 14,
+          "remaining_separated_after_largest_episode": 13,
+          "scorable_origins": 350,
+          "separated_labels": 47,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 31,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.029828483317821317,
+          "comparison": "Vol30+Trend-Vol30"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.013539116828813135,
+          "comparison": "Down30+Trend-Down30"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.020851102053339933,
+          "comparison": "EWMA+Trend-EWMA"
+        }
+      ],
+      "asset": "BTCUSDT",
+      "eligible_complete_folds": 1,
+      "family": "C",
+      "fold_calendar_cap_with_train_min": 77,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 0,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": null,
+          "last_origin": null,
+          "separated_labels": 0,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 427,
+          "test_scored_origin_count": 0,
+          "train_origin_count": 0
+        },
+        {
+          "calendar_cap_with_train_min": 46,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-03-19",
+          "separated_labels": 46,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1409,
+          "test_scored_origin_count": 1409,
+          "train_origin_count": 397
+        },
+        {
+          "calendar_cap_with_train_min": 31,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-11-08",
+          "separated_labels": 31,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 933,
+          "test_scored_origin_count": 933,
+          "train_origin_count": 1837
+        }
+      ],
+      "horizon_days": 30,
+      "largest_fold_origin_share": 0.6016225448334757,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 32,
+      "observation_source_days": 3401,
+      "sample_counts_pass": false,
+      "scope": "c-spot",
+      "scorable_origins": 2342,
+      "separated_labels": 77,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.2697795071335927,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 26,
+          "remaining_separated_after_largest_episode": 23,
+          "scorable_origins": 771,
+          "separated_labels": 30,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.5187778485041374,
+          "largest_episode_start": "2021-12-03",
+          "nonempty_sided_episodes": 27,
+          "remaining_separated_after_largest_episode": 33,
+          "scorable_origins": 1571,
+          "separated_labels": 59,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.5220913107511046,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 25,
+          "remaining_separated_after_largest_episode": 27,
+          "scorable_origins": 1358,
+          "separated_labels": 51,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.6016260162601627,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 25,
+          "remaining_separated_after_largest_episode": 18,
+          "scorable_origins": 984,
+          "separated_labels": 37,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.5471887550200804,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 15,
+          "remaining_separated_after_largest_episode": 32,
+          "scorable_origins": 1992,
+          "separated_labels": 68,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.7942857142857143,
+          "largest_episode_start": "2022-06-12",
+          "nonempty_sided_episodes": 14,
+          "remaining_separated_after_largest_episode": 5,
+          "scorable_origins": 350,
+          "separated_labels": 14,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 10,
+      "archived_comparisons": [
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "separated",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.0016969308373971698,
+          "comparison": "Vol30+Trend-Vol30"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycles",
+            "holm",
+            "separated",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": 0.004449396178782165,
+          "comparison": "Down30+Trend-Down30"
+        },
+        {
+          "archived_failed_checks": [
+            "bootstrap",
+            "cycle_ablation",
+            "cycles",
+            "event_ablation",
+            "folds",
+            "holm",
+            "separated",
+            "skill"
+          ],
+          "archived_gate_passed": false,
+          "archived_relative_mse_improvement": -0.0076062324563187286,
+          "comparison": "EWMA+Trend-EWMA"
+        }
+      ],
+      "asset": "BTCUSDT",
+      "eligible_complete_folds": 1,
+      "family": "C",
+      "fold_calendar_cap_with_train_min": 25,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 0,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": null,
+          "last_origin": null,
+          "separated_labels": 0,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 367,
+          "test_scored_origin_count": 0,
+          "train_origin_count": 0
+        },
+        {
+          "calendar_cap_with_train_min": 15,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-01-19",
+          "separated_labels": 15,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1349,
+          "test_scored_origin_count": 1349,
+          "train_origin_count": 277
+        },
+        {
+          "calendar_cap_with_train_min": 10,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-09-09",
+          "separated_labels": 10,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 873,
+          "test_scored_origin_count": 873,
+          "train_origin_count": 1717
+        }
+      ],
+      "horizon_days": 90,
+      "largest_fold_origin_share": 0.6071107110711071,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 32,
+      "observation_source_days": 3401,
+      "sample_counts_pass": false,
+      "scope": "c-spot",
+      "scorable_origins": 2222,
+      "separated_labels": 25,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.27807486631016043,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 26,
+          "remaining_separated_after_largest_episode": 8,
+          "scorable_origins": 748,
+          "separated_labels": 11,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.5278154681139756,
+          "largest_episode_start": "2021-12-03",
+          "nonempty_sided_episodes": 27,
+          "remaining_separated_after_largest_episode": 13,
+          "scorable_origins": 1474,
+          "separated_labels": 21,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.5273752012882448,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 25,
+          "remaining_separated_after_largest_episode": 10,
+          "scorable_origins": 1242,
+          "separated_labels": 18,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.6040816326530613,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 24,
+          "remaining_separated_after_largest_episode": 6,
+          "scorable_origins": 980,
+          "separated_labels": 13,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.5181623931623932,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 15,
+          "remaining_separated_after_largest_episode": 12,
+          "scorable_origins": 1872,
+          "separated_labels": 23,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.7942857142857143,
+          "largest_episode_start": "2022-06-12",
+          "nonempty_sided_episodes": 14,
+          "remaining_separated_after_largest_episode": 3,
+          "scorable_origins": 350,
+          "separated_labels": 6,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    },
+    {
+      "after_largest_fold_separated_labels": 76,
+      "archived_comparisons": [],
+      "asset": "BTC-REF",
+      "eligible_complete_folds": 2,
+      "family": "C",
+      "fold_calendar_cap_with_train_min": 122,
+      "folds": [
+        {
+          "calendar_cap_with_train_min": 45,
+          "complete": true,
+          "end_exclusive": "2020-05-11",
+          "first_origin": "2016-07-09",
+          "last_origin": "2020-04-09",
+          "separated_labels": 45,
+          "start": "2016-07-09",
+          "test_mature_origin_count": 1371,
+          "test_scored_origin_count": 1371,
+          "train_origin_count": 1257
+        },
+        {
+          "calendar_cap_with_train_min": 46,
+          "complete": true,
+          "end_exclusive": "2024-04-20",
+          "first_origin": "2020-05-11",
+          "last_origin": "2024-03-19",
+          "separated_labels": 46,
+          "start": "2020-05-11",
+          "test_mature_origin_count": 1409,
+          "test_scored_origin_count": 1409,
+          "train_origin_count": 2659
+        },
+        {
+          "calendar_cap_with_train_min": 31,
+          "complete": false,
+          "end_exclusive": "2026-12-10",
+          "first_origin": "2024-04-20",
+          "last_origin": "2026-11-08",
+          "separated_labels": 31,
+          "start": "2024-04-20",
+          "test_mature_origin_count": 933,
+          "test_scored_origin_count": 933,
+          "train_origin_count": 4099
+        }
+      ],
+      "horizon_days": 30,
+      "largest_fold_origin_share": 0.37947751144626984,
+      "largest_fold_start": "2020-05-11",
+      "min_complete_folds_from_frozen_family": 2,
+      "min_separated_from_frozen_family": 32,
+      "observation_source_days": 5989,
+      "sample_counts_pass": true,
+      "scope": "c-reference-support-only",
+      "scorable_origins": 3713,
+      "separated_labels": 122,
+      "threshold_sides": [
+        {
+          "largest_episode_origin_share": 0.19244935543278086,
+          "largest_episode_start": "2025-04-19",
+          "nonempty_sided_episodes": 37,
+          "remaining_separated_after_largest_episode": 35,
+          "scorable_origins": 1086,
+          "separated_labels": 42,
+          "side": "lt",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.38332698896079176,
+          "largest_episode_start": "2018-01-08",
+          "nonempty_sided_episodes": 38,
+          "remaining_separated_after_largest_episode": 65,
+          "scorable_origins": 2627,
+          "separated_labels": 98,
+          "side": "ge",
+          "threshold": 0.2
+        },
+        {
+          "largest_episode_origin_share": 0.39498607242339834,
+          "largest_episode_start": "2024-01-26",
+          "nonempty_sided_episodes": 33,
+          "remaining_separated_after_largest_episode": 44,
+          "scorable_origins": 1795,
+          "separated_labels": 68,
+          "side": "lt",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3086548488008342,
+          "largest_episode_start": "2022-04-21",
+          "nonempty_sided_episodes": 33,
+          "remaining_separated_after_largest_episode": 50,
+          "scorable_origins": 1918,
+          "separated_labels": 69,
+          "side": "ge",
+          "threshold": 0.4
+        },
+        {
+          "largest_episode_origin_share": 0.3746992093502922,
+          "largest_episode_start": "2023-10-15",
+          "nonempty_sided_episodes": 29,
+          "remaining_separated_after_largest_episode": 66,
+          "scorable_origins": 2909,
+          "separated_labels": 102,
+          "side": "lt",
+          "threshold": 0.6
+        },
+        {
+          "largest_episode_origin_share": 0.35696517412935325,
+          "largest_episode_start": "2018-07-31",
+          "nonempty_sided_episodes": 28,
+          "remaining_separated_after_largest_episode": 23,
+          "scorable_origins": 804,
+          "separated_labels": 33,
+          "side": "ge",
+          "threshold": 0.6
+        }
+      ]
+    }
+  ],
+  "protocol_sha256": "31ea544ddf5e04fe67e7468ecdce9ba79d45647178a2a666b943ed841d675e07",
+  "source_commit": "2a195c634d5675f2c3118ef23464d6354fe0f03c",
+  "source_sha256": {
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0",
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c",
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580",
+    "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/results.json": "4b6325c1afd79fe08ee3bac0ef0cf7dedb0da9edae905e506c8c36e60b713b59"
+  },
+  "status": "EXPORT_DIAGNOSTIC_ONLY",
+  "version": "crypto-sleeve-sample-support@1.0.0"
+}
