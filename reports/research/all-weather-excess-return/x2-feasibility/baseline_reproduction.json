@@ -1,0 +1,2036 @@
+{
+  "status": "PASS",
+  "source_commit": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "baseline": "ERC100-M4375@1.2.0",
+  "dates": 4654,
+  "months": 223,
+  "variant_cost_mode_checks": 225,
+  "daily_path_checks": 39,
+  "checks": [
+    {
+      "route": "A0",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4687.280603734356,
+      "max_capital_error_usd": 1.645265200120316e-10
+    },
+    {
+      "route": "A0",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4674.257292106229,
+      "max_capital_error_usd": 1.0611096029622402e-10
+    },
+    {
+      "route": "A0",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4804.390460448473,
+      "max_capital_error_usd": 1.3203926840787972e-10
+    },
+    {
+      "route": "A0",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9231.505606563334,
+      "max_capital_error_usd": 1.5370460459962487e-10
+    },
+    {
+      "route": "A0",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9209.985971456279,
+      "max_capital_error_usd": 1.4779288903810084e-10
+    },
+    {
+      "route": "A0",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9461.498852209494,
+      "max_capital_error_usd": 1.2592238363140495e-10
+    },
+    {
+      "route": "A0",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17907.45703628078,
+      "max_capital_error_usd": 1.1805598165715026e-10
+    },
+    {
+      "route": "A0",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17880.831100888317,
+      "max_capital_error_usd": 1.457464498292633e-10
+    },
+    {
+      "route": "A0",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18351.875285022063,
+      "max_capital_error_usd": 1.339657274002093e-10
+    },
+    {
+      "route": "A1",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5317.733833944357,
+      "max_capital_error_usd": 1.5541041196998062e-10
+    },
+    {
+      "route": "A1",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5307.435154812301,
+      "max_capital_error_usd": 1.3449913405239045e-10
+    },
+    {
+      "route": "A1",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5489.309562998399,
+      "max_capital_error_usd": 1.4915713109076023e-10
+    },
+    {
+      "route": "A1",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10465.933998026183,
+      "max_capital_error_usd": 1.4066933728962283e-10
+    },
+    {
+      "route": "A1",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10449.947836555373,
+      "max_capital_error_usd": 1.4097167877480388e-10
+    },
+    {
+      "route": "A1",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10801.98916481539,
+      "max_capital_error_usd": 1.3269407794780363e-10
+    },
+    {
+      "route": "A1",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 20273.509036594947,
+      "max_capital_error_usd": 1.4551915228366852e-10
+    },
+    {
+      "route": "A1",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 20258.75460529609,
+      "max_capital_error_usd": 1.4915713109076023e-10
+    },
+    {
+      "route": "A1",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 20918.88852494426,
+      "max_capital_error_usd": 1.27335031407938e-10
+    },
+    {
+      "route": "A2",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5135.0499010263375,
+      "max_capital_error_usd": 1.618766926059223e-10
+    },
+    {
+      "route": "A2",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5084.687247074544,
+      "max_capital_error_usd": 1.2081682876363686e-10
+    },
+    {
+      "route": "A2",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5228.16692633544,
+      "max_capital_error_usd": 1.5006662579253316e-10
+    },
+    {
+      "route": "A2",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10107.312311486108,
+      "max_capital_error_usd": 1.410897475240258e-10
+    },
+    {
+      "route": "A2",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10012.815754342635,
+      "max_capital_error_usd": 1.3066348003576422e-10
+    },
+    {
+      "route": "A2",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10290.034979757555,
+      "max_capital_error_usd": 1.3964553124967694e-10
+    },
+    {
+      "route": "A2",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19581.946314106972,
+      "max_capital_error_usd": 1.296321522348265e-10
+    },
+    {
+      "route": "A2",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19417.298315516815,
+      "max_capital_error_usd": 1.1645057140796666e-10
+    },
+    {
+      "route": "A2",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19935.81247056487,
+      "max_capital_error_usd": 1.347112768557146e-10
+    },
+    {
+      "route": "A3",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5155.015225881428,
+      "max_capital_error_usd": 1.4216333145411486e-10
+    },
+    {
+      "route": "A3",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5104.5820307053245,
+      "max_capital_error_usd": 1.4434675676966435e-10
+    },
+    {
+      "route": "A3",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5248.770268106077,
+      "max_capital_error_usd": 1.5256474208968918e-10
+    },
+    {
+      "route": "A3",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10145.981005410355,
+      "max_capital_error_usd": 1.337673999346478e-10
+    },
+    {
+      "route": "A3",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10051.565496696614,
+      "max_capital_error_usd": 1.3233147910796106e-10
+    },
+    {
+      "route": "A3",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10330.151017359873,
+      "max_capital_error_usd": 1.548167288811797e-10
+    },
+    {
+      "route": "A3",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19654.78538802499,
+      "max_capital_error_usd": 1.5978120389281703e-10
+    },
+    {
+      "route": "A3",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19490.550820551307,
+      "max_capital_error_usd": 1.3778904472367924e-10
+    },
+    {
+      "route": "A3",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 20012.030512774843,
+      "max_capital_error_usd": 1.345052541568137e-10
+    },
+    {
+      "route": "A5",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5103.286169987758,
+      "max_capital_error_usd": 1.7670801107094736e-10
+    },
+    {
+      "route": "A5",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5073.856944973264,
+      "max_capital_error_usd": 1.0459189070388675e-10
+    },
+    {
+      "route": "A5",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5259.662432398504,
+      "max_capital_error_usd": 1.58135603570142e-10
+    },
+    {
+      "route": "A5",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10042.705057196585,
+      "max_capital_error_usd": 1.2428427731414615e-10
+    },
+    {
+      "route": "A5",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9989.808534599058,
+      "max_capital_error_usd": 1.4059076125505499e-10
+    },
+    {
+      "route": "A5",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10349.173445340079,
+      "max_capital_error_usd": 1.2357324885581278e-10
+    },
+    {
+      "route": "A5",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19448.93344405495,
+      "max_capital_error_usd": 1.1874590200022794e-10
+    },
+    {
+      "route": "A5",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19365.803861805813,
+      "max_capital_error_usd": 1.33696486117332e-10
+    },
+    {
+      "route": "A5",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 20038.774372655444,
+      "max_capital_error_usd": 1.254534254258033e-10
+    },
+    {
+      "route": "A6",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5228.229655018337,
+      "max_capital_error_usd": 1.5013894988369358e-10
+    },
+    {
+      "route": "A6",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5192.625898719261,
+      "max_capital_error_usd": 1.4642871227231774e-10
+    },
+    {
+      "route": "A6",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5397.393544462049,
+      "max_capital_error_usd": 1.3096716062337973e-10
+    },
+    {
+      "route": "A6",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10290.578918900996,
+      "max_capital_error_usd": 1.595008569665879e-10
+    },
+    {
+      "route": "A6",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10225.397236685509,
+      "max_capital_error_usd": 1.4938450476620346e-10
+    },
+    {
+      "route": "A6",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 10621.829915090762,
+      "max_capital_error_usd": 1.863226309350985e-10
+    },
+    {
+      "route": "A6",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19936.252294799946,
+      "max_capital_error_usd": 1.418811734765768e-10
+    },
+    {
+      "route": "A6",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 19828.893579844473,
+      "max_capital_error_usd": 1.1573320080060512e-10
+    },
+    {
+      "route": "A6",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 20573.49898484353,
+      "max_capital_error_usd": 1.6383719619698922e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4793.248090457346,
+      "max_capital_error_usd": 1.0400870442683896e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4788.095218647917,
+      "max_capital_error_usd": 1.3415046851150692e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4921.580861104514,
+      "max_capital_error_usd": 1.2299517307412522e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9440.87464126612,
+      "max_capital_error_usd": 1.3238832252682187e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9434.745496935653,
+      "max_capital_error_usd": 1.1298280713778475e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9692.807318256142,
+      "max_capital_error_usd": 1.2409941130275826e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18315.95258644585,
+      "max_capital_error_usd": 1.5924877388995284e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18319.02740056983,
+      "max_capital_error_usd": 1.247572947726816e-10
+    },
+    {
+      "route": "SPY40",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18801.70647606375,
+      "max_capital_error_usd": 1.495029048476093e-10
+    },
+    {
+      "route": "A4",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 6021.48816782822,
+      "max_capital_error_usd": 1.83398074504737e-10
+    },
+    {
+      "route": "A4",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 5951.579863928588,
+      "max_capital_error_usd": 1.3528733688872308e-10
+    },
+    {
+      "route": "A4",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 6120.711027267164,
+      "max_capital_error_usd": 1.3281305222268003e-10
+    },
+    {
+      "route": "A4",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 11828.967395271055,
+      "max_capital_error_usd": 1.67556926666812e-10
+    },
+    {
+      "route": "A4",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 11697.457335906962,
+      "max_capital_error_usd": 1.2884959765813164e-10
+    },
+    {
+      "route": "A4",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 12023.40307921125,
+      "max_capital_error_usd": 1.443672542622565e-10
+    },
+    {
+      "route": "A4",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 22828.771234278778,
+      "max_capital_error_usd": 1.2644285618534923e-10
+    },
+    {
+      "route": "A4",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 22597.312263054755,
+      "max_capital_error_usd": 1.3336753923454125e-10
+    },
+    {
+      "route": "A4",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 23204.784566599046,
+      "max_capital_error_usd": 1.2823875294998288e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 99.93723441148636,
+      "max_capital_error_usd": 1.0936673788819462e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 99.65797469074988,
+      "max_capital_error_usd": 1.8883615504616813e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 99.95904634278587,
+      "max_capital_error_usd": 1.1550582712516189e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 199.67499330518535,
+      "max_capital_error_usd": 1.127773430198431e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 199.31594938149976,
+      "max_capital_error_usd": 2.027448486874306e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 199.71857363099534,
+      "max_capital_error_usd": 1.0822986951097846e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 398.5544687087563,
+      "max_capital_error_usd": 1.1368683772161603e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 398.6318987629995,
+      "max_capital_error_usd": 2.1580471047319416e-10
+    },
+    {
+      "route": "SPY",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 398.64145573358024,
+      "max_capital_error_usd": 1.148234900155038e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 99.93723441148636,
+      "max_capital_error_usd": 2.2919266484677792e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 99.37587331298066,
+      "max_capital_error_usd": 3.8744407682145265e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 99.95904634278587,
+      "max_capital_error_usd": 2.191882231272757e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 2.3283064365386963e-10,
+      "fees": 199.67499330518535,
+      "max_capital_error_usd": 2.2009771782904863e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 198.75174662596132,
+      "max_capital_error_usd": 3.673606974174959e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 199.71857363099534,
+      "max_capital_error_usd": 2.255546860396862e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 398.5544687087563,
+      "max_capital_error_usd": 2.1827872842550278e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 397.50349325192263,
+      "max_capital_error_usd": 3.337908283107538e-10
+    },
+    {
+      "route": "QQQ",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 398.64145573358024,
+      "max_capital_error_usd": 2.2191682253718475e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 473.5378953962414,
+      "max_capital_error_usd": 3.028617299514112e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 474.723199660839,
+      "max_capital_error_usd": 3.8206836305842984e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 489.83681704967944,
+      "max_capital_error_usd": 4.870534262360615e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 2.3283064365386963e-10,
+      "fees": 945.6086294884511,
+      "max_capital_error_usd": 3.183231456205249e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 948.1080214586694,
+      "max_capital_error_usd": 3.8185581086036535e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 978.060921093042,
+      "max_capital_error_usd": 3.890296201500276e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 1885.5713648291726,
+      "max_capital_error_usd": 3.774403012357652e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 1891.5978446971376,
+      "max_capital_error_usd": 5.03235536575275e-10
+    },
+    {
+      "route": "BAL50",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 1950.0743043408888,
+      "max_capital_error_usd": 3.7380228512188707e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4391.210950031539,
+      "max_capital_error_usd": 1.60676831215123e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4380.566193513705,
+      "max_capital_error_usd": 1.3505996321327984e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4520.666160311643,
+      "max_capital_error_usd": 1.2486270350997586e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 8659.082128665677,
+      "max_capital_error_usd": 1.3346332893016122e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 8641.959924291634,
+      "max_capital_error_usd": 1.2505552149377763e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 8913.232378524282,
+      "max_capital_error_usd": 1.3733369996771216e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 16837.481631605828,
+      "max_capital_error_usd": 1.1373280962845289e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 16817.912918061746,
+      "max_capital_error_usd": 1.225505252833159e-10
+    },
+    {
+      "route": "SPY10",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17328.505643295757,
+      "max_capital_error_usd": 1.3430501155653474e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4780.294349489361,
+      "max_capital_error_usd": 1.3802647913507826e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4770.572071091792,
+      "max_capital_error_usd": 1.3346834748517722e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4925.33251118013,
+      "max_capital_error_usd": 1.3289144784600637e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9420.197590852571,
+      "max_capital_error_usd": 1.5552359400317073e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9405.3206428903,
+      "max_capital_error_usd": 1.61662683240138e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9704.72449047111,
+      "max_capital_error_usd": 1.9690714683773258e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18293.758894265946,
+      "max_capital_error_usd": 1.563020303463336e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18279.927544726306,
+      "max_capital_error_usd": 1.7692339954189507e-10
+    },
+    {
+      "route": "QQQ10",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18842.862882278474,
+      "max_capital_error_usd": 1.3937367861378835e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4631.810161440498,
+      "max_capital_error_usd": 1.2403367222191264e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4641.2111836354625,
+      "max_capital_error_usd": 1.125526390838294e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4792.944074671059,
+      "max_capital_error_usd": 1.0902634350884455e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9121.254710720117,
+      "max_capital_error_usd": 1.1972660861857276e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9142.90240145974,
+      "max_capital_error_usd": 1.1050360626541078e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9437.092601416447,
+      "max_capital_error_usd": 1.3699160902880259e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17689.563791994344,
+      "max_capital_error_usd": 1.1266365618212149e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17743.7405746542,
+      "max_capital_error_usd": 1.0914034057454112e-10
+    },
+    {
+      "route": "CAP-A1",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18297.824966988366,
+      "max_capital_error_usd": 1.1820588952105027e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4682.8665709943325,
+      "max_capital_error_usd": 1.2610848476590775e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4690.690854654797,
+      "max_capital_error_usd": 1.2937562132719904e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4835.468468197945,
+      "max_capital_error_usd": 1.291482476517558e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9220.031330534946,
+      "max_capital_error_usd": 1.1937117960769683e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9238.859528686426,
+      "max_capital_error_usd": 1.2011769356945479e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9519.465426412822,
+      "max_capital_error_usd": 1.2039791386087018e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17874.374199179423,
+      "max_capital_error_usd": 1.3210423905520778e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17923.627230213555,
+      "max_capital_error_usd": 1.3642420526593924e-10
+    },
+    {
+      "route": "RC-A1",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18451.542831288818,
+      "max_capital_error_usd": 1.4282763166617585e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4773.8400537797215,
+      "max_capital_error_usd": 1.1856826631628792e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4738.204225223287,
+      "max_capital_error_usd": 1.1732482002589769e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4873.816220887687,
+      "max_capital_error_usd": 1.2468817818522826e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9399.050924329778,
+      "max_capital_error_usd": 1.2755663192365319e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9333.116733653886,
+      "max_capital_error_usd": 1.1675638234009966e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9595.284880628365,
+      "max_capital_error_usd": 1.057172127616468e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18220.629717247866,
+      "max_capital_error_usd": 1.1974066183029208e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18109.491505647835,
+      "max_capital_error_usd": 1.07775122160092e-10
+    },
+    {
+      "route": "CAP-A2",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18600.69402258072,
+      "max_capital_error_usd": 1.3028511602897197e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4856.8991326051355,
+      "max_capital_error_usd": 1.366209818887132e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4811.081052512176,
+      "max_capital_error_usd": 1.1997514093309292e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4940.269422729183,
+      "max_capital_error_usd": 1.5370460459962487e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9560.579045129381,
+      "max_capital_error_usd": 1.3337958515435844e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9474.708532468929,
+      "max_capital_error_usd": 1.0754774848464876e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9724.375743037239,
+      "max_capital_error_usd": 1.3238207752230835e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18525.988643139597,
+      "max_capital_error_usd": 1.3369572116062045e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18376.51139442235,
+      "max_capital_error_usd": 1.326450060901152e-10
+    },
+    {
+      "route": "RC-A2",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18843.220997917342,
+      "max_capital_error_usd": 1.43195677537733e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4809.712374610676,
+      "max_capital_error_usd": 1.2369127944111824e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4774.053738490784,
+      "max_capital_error_usd": 1.2823840948959424e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4909.495819438325,
+      "max_capital_error_usd": 1.2859949476834442e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9469.02719486351,
+      "max_capital_error_usd": 1.2504648206658475e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9403.281637975564,
+      "max_capital_error_usd": 1.1186784831807017e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9665.100074225977,
+      "max_capital_error_usd": 1.2162452208558383e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18353.979635929867,
+      "max_capital_error_usd": 1.303451062362182e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18243.71698235185,
+      "max_capital_error_usd": 1.2641976354643703e-10
+    },
+    {
+      "route": "CAP-A3",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18734.147994818766,
+      "max_capital_error_usd": 1.400084492786391e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4892.749420426542,
+      "max_capital_error_usd": 1.1123280074798458e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4846.932785852343,
+      "max_capital_error_usd": 1.2028067430946976e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4976.274339243755,
+      "max_capital_error_usd": 1.469731480616132e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9630.388808404743,
+      "max_capital_error_usd": 1.511347366700555e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9544.632324698547,
+      "max_capital_error_usd": 1.106581493104386e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9794.531957315568,
+      "max_capital_error_usd": 1.266676485922602e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18658.543222375563,
+      "max_capital_error_usd": 1.577367646221628e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18509.521890516968,
+      "max_capital_error_usd": 1.2005317642663211e-10
+    },
+    {
+      "route": "RC-A3",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18977.039385607062,
+      "max_capital_error_usd": 1.1601031246755156e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4773.840053779722,
+      "max_capital_error_usd": 1.2738356203190193e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4738.204225223287,
+      "max_capital_error_usd": 1.1937117960769683e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4873.816220887689,
+      "max_capital_error_usd": 1.5054275534498451e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9399.050924329778,
+      "max_capital_error_usd": 1.2755663192365319e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9333.116733653882,
+      "max_capital_error_usd": 1.1800693755503744e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9595.284880628367,
+      "max_capital_error_usd": 1.527705323356443e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18220.629717247866,
+      "max_capital_error_usd": 1.1974066183029208e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18109.491505647835,
+      "max_capital_error_usd": 1.07775122160092e-10
+    },
+    {
+      "route": "CAP-A4",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18600.69402258072,
+      "max_capital_error_usd": 1.3028511602897197e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4868.576154138998,
+      "max_capital_error_usd": 1.5117846384471445e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4810.971662500184,
+      "max_capital_error_usd": 1.1692691259668209e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4942.701200963337,
+      "max_capital_error_usd": 1.2823875294998288e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 9583.436235967303,
+      "max_capital_error_usd": 1.288630174789418e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9474.73379692233,
+      "max_capital_error_usd": 1.0584200182961467e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9729.09941269277,
+      "max_capital_error_usd": 1.7714823531689294e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18569.56951576614,
+      "max_capital_error_usd": 1.4142123583305022e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18377.122931651316,
+      "max_capital_error_usd": 1.0550138540565968e-10
+    },
+    {
+      "route": "RC-A4",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 18851.723865803782,
+      "max_capital_error_usd": 1.0981414323880945e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4434.093914531202,
+      "max_capital_error_usd": 1.3776858646952217e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4424.530167171455,
+      "max_capital_error_usd": 1.0686562745831907e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4582.989375422796,
+      "max_capital_error_usd": 1.0704415479012575e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 8736.983362198143,
+      "max_capital_error_usd": 1.2437340046744794e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 8721.982798099336,
+      "max_capital_error_usd": 1.0672351891116705e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9028.92362876018,
+      "max_capital_error_usd": 1.2005330063402653e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 16963.98678604153,
+      "max_capital_error_usd": 9.956835356206284e-11
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 16949.496715200068,
+      "max_capital_error_usd": 1.0095391189679503e-10
+    },
+    {
+      "route": "CAP-A5",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17527.011039397992,
+      "max_capital_error_usd": 1.3393126191418858e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4551.3374486009,
+      "max_capital_error_usd": 1.3447554181311716e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4541.445397918276,
+      "max_capital_error_usd": 1.3596808399562915e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4696.076623291512,
+      "max_capital_error_usd": 1.6768702225389287e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 8963.959060203311,
+      "max_capital_error_usd": 1.1568271644432637e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 8948.449103273826,
+      "max_capital_error_usd": 1.0913936421275139e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9247.690253895275,
+      "max_capital_error_usd": 1.2922547580618282e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17388.566970108903,
+      "max_capital_error_usd": 1.2904777246802723e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17374.012566520356,
+      "max_capital_error_usd": 1.1681855482947867e-10
+    },
+    {
+      "route": "RC-A5",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17935.93548208745,
+      "max_capital_error_usd": 1.198516841327546e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4412.712928225482,
+      "max_capital_error_usd": 1.568372857800593e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4397.53800418936,
+      "max_capital_error_usd": 1.3142218373848426e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4568.784084652923,
+      "max_capital_error_usd": 1.2506440327797463e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 8698.351655774777,
+      "max_capital_error_usd": 1.20508047984913e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 8672.327838378134,
+      "max_capital_error_usd": 1.37674760480877e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9004.378564702276,
+      "max_capital_error_usd": 1.6911259892449237e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 16902.564504771948,
+      "max_capital_error_usd": 1.2735464766100435e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 16866.749245777617,
+      "max_capital_error_usd": 1.3574208423960954e-10
+    },
+    {
+      "route": "CAP-A6",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17492.48622185351,
+      "max_capital_error_usd": 1.07775122160092e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 5,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4522.444036942352,
+      "max_capital_error_usd": 1.8294874426158514e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4508.376814527995,
+      "max_capital_error_usd": 1.1175416148034856e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 4673.7276458781635,
+      "max_capital_error_usd": 1.2432833929043596e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 10,
+      "mode": "regular",
+      "nav_checked": true,
+      "daily_nav_max_error": 5.820766091346741e-11,
+      "fees": 8911.366710682258,
+      "max_capital_error_usd": 1.1380565934082654e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 8887.680237951326,
+      "max_capital_error_usd": 1.2437340046744794e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 9208.10496891259,
+      "max_capital_error_usd": 1.421750980834524e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 20,
+      "mode": "regular",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17303.284805840507,
+      "max_capital_error_usd": 1.1121414900117088e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17272.805432110516,
+      "max_capital_error_usd": 1.268745108973235e-10
+    },
+    {
+      "route": "RC-A6",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "nav_checked": false,
+      "daily_nav_max_error": null,
+      "fees": 17876.249669854158,
+      "max_capital_error_usd": 1.4223941469104773e-10
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "asset_risk_efficiency.csv": "6e181267fc8fff6e56a282aa2c7c0a172044b09483eb6503a2cc395246a8eb03",
+    "baseline_reproduction.json": "48bde1d552a222e2b50e6a5d97aacd363df4392e327a1f5462d708559362ff2c",
+    "bootstrap_uncertainty.csv": "6f1859f688f12d42c2c20c80c2d6c9c13d317d0af00a685fe1be6e272c0b9433",
+    "cash_matched_controls.csv": "b6650913a388c155e0ef8d7701f6015ff2e3ede1c5ec9f8af0ab479d70bf1f8f",
+    "daily_return_bridge.csv.gz": "9ef0fe42fab01bc52d30fff0e52738b79ec3f7c1dff437ed5671d238fa7cd70c",
+    "data_manifest.json": "300f6d90b89dbbc6da143af56b2d87539df00c3a857210f1e22dade284af1351",
+    "equal_risk_frontier.csv": "ba9c1502292f386cc126ef756b644e533d74810cabf705d9db74d74f0a2c1263",
+    "equity_participation.csv": "20b2c1740d422b02bf819c1753c07ee6757e37b00170d0ae83a032372fcb2df6",
+    "equity_participation_events.csv": "b2d2bd9221fc265a88c58dc89a718719240199ec3c5175bf0da3e4ef51377d38",
+    "executable_frontier.csv": "78e32a2a16e9618d86bca47dac20484f3f56a33433fa7d02eb1f9c447fe48932",
+    "feasibility_verdict.json": "53e06d6aa4292d582928ed666a715ed5ca0b20604598ecf564cd77ee5002d345",
+    "frontier_periods.csv": "0ed290ac35be252fabe904ed6753c6084ae07d6c3c39cde811f2f873ae06a9b9",
+    "hypothesis_verdicts.md": "693351d4a604ff669a2e03e3f257d8952fe623c87a91eeb17e4790ab7bdb3cd4",
+    "independent_recheck.json": "4ae29d090c8fd6f64f813692d3fd257434808feb1a0d958cc67a947dd8817578",
+    "index.html": "605445e37eba67e9ce0c2c82e86e357120ce58e7ea308b26c328497a8a357914",
+    "joint_risk_events.csv": "77b3362232f7a563ec6aac8728a1936485c5ff7fc36f93fd8b7919c3e74783f2",
+    "marginal_asset_contribution.csv": "16ee1de2b84d7cb9ef4e05295da5bf35aa20c3c36008cff6c61cb8f7b1a834ad",
+    "next_experiment_protocol.md": "52ad9dbfae79004023223b25ecb1dd36a33ec4e53f6b637ec5f11e182b0d1bce",
+    "objective.md": "44579ad838a8fbc8f47ae0a767ba73161ea4113f5dbd4072ea9b779884158ac5",
+    "oracle_decisions.csv": "79b6ef2d184c9093538a07c60abffeb001cd0fc2f76c584c0cd3760f9e270801",
+    "oracle_frontier.csv": "5942b8688bc3e595a989064cdaa698affbcb3e2ae0c60a372d9a7bce5521affd",
+    "prior_research_inventory.csv": "490678c65b1ec37b5c549c56618d792c2291328bdca5d87ac863a88a8e05ba68",
+    "protocol.json": "6566cc1cacfae38e9c000ef7b533c03893b277b1a113331d5c199fd10631a90c",
+    "reproduction_validation.json": "3016f6a35f3da4288c1877dee85ed80c670ecb15efa954e792cb409508fbb37b",
+    "research_priority_matrix.csv": "ab6fcd1d4c52c303faab219e1319eff00212fe44d1b11b661b4fc27b8cea6508",
+    "return_gap_attribution.csv": "914e61a587e91d371ef1a3aa11e7d601284fe9f6bec8827e9cdad8b58b178da5",
+    "risk_estimation_lag.csv": "b6ee95533d4ea62a1f57ea003d3507ac537cabd79fc478fe3d089ebd846bd6e6",
+    "risk_estimation_lag_daily.csv.gz": "6a72d740c7bb5e33cfedecd8d35474a6ce4611c4a1d967c2f3bd03a21d10886e",
+    "evidence_index.md": "3be30cefda189cd5f129ec23b64b98a7ed59e5f6866d700b16a12ca32038338c",
+    "reproduce-x2-feasibility.zip": "919fc9ad66d38d935e344234ae277e39a94b408a751e83c2706431e722f6eca8"
+  },
+  "sources": {
+    "tools/market/all_weather_awx2.py": "210f51c1e4aabc54f82ed077a30b9365624f991e4a82ce39d2b03bdab2bc31f3",
+    "tools/market/all_weather_awx2_analysis.py": "0776e874f6fdcc1f779856aac6cb88e95fd1c5d241ed17ab53e828cca72bd2f3",
+    "tools/market/all_weather_awx2_report.py": "48ba7caaf6995302565043837344f6137e497cb7dc00d91d2187b0d9471871fc"
+  }
+}

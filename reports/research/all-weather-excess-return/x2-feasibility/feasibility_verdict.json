@@ -1,0 +1,76 @@
+{
+  "decision": "NO_PROMOTION",
+  "main_candidate": null,
+  "next_task": null,
+  "H1_H5": {
+    "H1": {
+      "verdict": "SUPPORTED_PARTIAL",
+      "detail": "A4 实际股票资金平均 25.56%；固定增配 SPY 的原始年化较 A0 增加 +0.45 个百分点，固定增配 QQQ 增加 +0.92 个百分点。持有不足解释较多缺口，固定增配依然留有差距。"
+    },
+    "H2": {
+      "verdict": "MIXED",
+      "detail": "A4 最大回撤中，主要非股票损失来自 GLD、TLT、DBC。分资产危机正贡献频次、ES贡献、资金来源不同的1pp诊断给出不同结论。单一全期机会成本无法支持撤除防御腿。"
+    },
+    "H3": {
+      "verdict": "INSUFFICIENT_FOR_RECOVERY_MECHANISM",
+      "detail": "股票组非重叠前瞻风险 RMSE，210日 11.40%，21日 9.81%。A4 在 69 个可比较事件中，恢复阶段股票资金较事件前平均偏移 -0.40%。估计误差和恢复参与有独立账本，尚无授权可交易恢复规则及其相对固定增配优势。"
+    },
+    "H4": {
+      "verdict": "SUPPORTED_HISTORICALLY",
+      "detail": "事先定义识别到 70 个合并事件，其中 A0 亏损 35 个，分布在 15 年。股票与国债事件样本相关性由负转正 14 次。相关指标用于解释多腿损失，配置偏离、波动估计及可成交滞后分别列账。"
+    },
+    "H5": {
+      "verdict": "EMPIRICAL_BOUNDARY",
+      "detail": "冻结股票目标上限与回撤线下，最高年化 SPY40 7.91%。严格收盘上限与回撤线同时成立的路径为空。 目标和收盘均符合股票上限的最高收益 F2 为 F2-MIX-45，年化 8.78%、回撤 28.28%。结论限于固定结构与已见历史。"
+    }
+  },
+  "baseline": "A0",
+  "baseline_cagr": 0.07440633784930276,
+  "baseline_drawdown": 0.1577476034956149,
+  "SPY_cagr": 0.11369306968428845,
+  "drawdown_target": 0.157748,
+  "stock_target_cap": 0.5,
+  "completed_fixed_cases": 36,
+  "F2_cases": 8,
+  "F2_strict_close_cap_cases": 6,
+  "F2_best_raw": {
+    "route": "F2-MIX-50",
+    "cagr": 0.09246686482847642,
+    "drawdown": 0.30129628398822883
+  },
+  "F2_best_both_equity_caps": {
+    "route": "F2-MIX-45",
+    "cagr": 0.08780893862163984,
+    "drawdown": 0.28277612337137903
+  },
+  "best_under_target_cap": {
+    "route": "SPY40",
+    "cagr": 0.07914599183468209,
+    "drawdown": 0.1543625316334507
+  },
+  "best_under_strict_close_cap": null,
+  "executable_joint_passes": [],
+  "oracle_monthly_joint_passes": [],
+  "oracle_joint_passes_by_cost": [
+    {
+      "route": "O-JOINT",
+      "bps": 5,
+      "cagr": 0.1741585179004332,
+      "drawdown": 0.1564184549386054
+    }
+  ],
+  "optimistic_daily_CAGR": 3.78941647184889,
+  "optimistic_daily_MDD": 0.0004377894750328126,
+  "oracle_eligible": false,
+  "return_gap_to_SPY": 0.03454707784960637,
+  "annual_cost_or_carry_budget_to_keep_lead": 0.0,
+  "a4_required_annual_lift": 0.032795855373098357,
+  "a4_required_MDD_cut": 0.003027451599217912,
+  "independent_joint_events": 70,
+  "A0_loss_events": 35,
+  "equity_lag_obs": 221,
+  "familywise_63_intervals_positive": 0,
+  "recommended_direction": "战略股票资金与防御融资效率",
+  "automatic_planning_handoff": false,
+  "interpretation": "有限固定集合的已见历史可行性。Oracle只估条件上界，给定滚动约束和信息集以外的全局最优不可识别。"
+}

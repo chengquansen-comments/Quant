@@ -1,0 +1,4 @@
+rank,main,direction,verdict,explained_gap_pp,illustrative_annual_upside_pp,illustrative_drawdown_scope_pp,independent_evidence,independent_events,data,execution,complexity,overfit_risk,prior_overlap,caveat
+1,True,战略股票资金与防御融资效率,RECOMMEND,8.605413551962988,0.473965398537933,0.6412919965767205,冻结SPY10与QQQ10、同现金和同股仓对照，有限固定F2。,70,七资产冻结完整日线,固定资本、资金来源、实际下一开盘与成本,低,中，已见窗口需独立验证,前序QQQ调参与久期优化无关；沿用固定对照。,尺度取已测目标上限与回撤合格点，标记严格上限是否同时成立；收益和回撤尺度分开读。
+2,False,多腿共同风险及资金替代,PROVISIONAL,,11.348236951716009,0.0,同步跌压事件与固定持仓贡献，月度Oracle展示空间，不能执行。,35,价格完整，无可验证独立宏观预警,需要独立前瞻识别才能行动,中,高，尤其是围绕2022选择规则,避免重启R2保护恢复和动态金债。,两个Oracle尺度取极值，可能来自不同反事实路径。
+3,False,危机后风险平价恢复时钟,INSUFFICIENT,,,,预测误差、恢复期参与与固定增股并列；无独立因果对照。,69,价格可用，恢复期有效样本有限,未研究可交易策略,中,高,R3为诊断，不能重启R2方案。,暂无独立收益边界。

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "f1_variants_cost_modes": 225,
+  "joint_gate_matches": true,
+  "oracle_isolation": true,
+  "bridge_checks": [
+    {
+      "route": "A0",
+      "wealth_difference": -3.5571745656446727,
+      "cagr_difference": -0.0392867318349857
+    },
+    {
+      "route": "A4",
+      "wealth_difference": -3.1126596768776995,
+      "cagr_difference": -0.0327958553730983
+    },
+    {
+      "route": "A6",
+      "wealth_difference": -3.0912381107998312,
+      "cagr_difference": -0.0324996685742698
+    }
+  ],
+  "max_daily_residual": 5.876375774871434e-16
+}

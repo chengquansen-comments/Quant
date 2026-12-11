@@ -1,0 +1,20 @@
+{
+  "X1": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "x1_input_manifest_sha256": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631",
+  "x1_inputs": {
+    "data_manifest.json": "75c60600167c43699d6120b114bae46d55edda677aad1fbc8eb452094e781185",
+    "protocol.json": "7d04d471487c3b31a939cbbc2bb2e4a06051d2d86412a1e16e4e4330ed81e76e",
+    "qqq_normalized_panel.csv.gz": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+    "daily_ledger_10bp.csv.gz": "0d98ccc8395be65208e6abfde8525d5f6dc01664398bd54491707e9c3987ab0e",
+    "full_comparison.csv": "8ddc10561b85a18758a9150b808a5d439283f11fcd0a56a2916fea6455d70ac7",
+    "hierarchical_allocation_audit.csv": "c1a39e5bc46c271019352951480326e7cb70a3ac67b9b62d443408595e7a4323",
+    "equity_matching.csv": "90b71bc8db2bcfa18e00746cb247686b551e28c3d61ed8bf31e90e6938903b64",
+    "drawdown_attribution.csv": "e2b0cf09fd2cb1fa292e8879f4b63cc61e186d1eac84880c844fbaf0012bf194",
+    "bootstrap_uncertainty.csv": "d28df56a5d6dc1dd7b86699dcf18c4fd7f820c051042112745fcdb52fc588fe0",
+    "verdicts.json": "491859f2a12222dac2fd752f3c22b3f9bb629b5ec7c119e39495850322acae95"
+  },
+  "frozen_common_panel": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+  "qqq_normalized": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+  "market_downloads": false,
+  "history": "既往已见样本"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "clean_directory_replay": true,
+  "files_source_sha_refrozen": 28,
+  "all_225_reference_paths_passed": true,
+  "bridge_rechecked": true,
+  "core_numeric_and_tables_sha256_identical": true,
+  "readback_rendering_numerically_equivalent": true
+}

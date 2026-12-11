@@ -1,0 +1,164 @@
+{
+  "version": "AW-X-X2@1.0.0",
+  "research_chain": "all-weather-excess-return",
+  "task_id": "x2-feasibility",
+  "baseline": "ERC100-M4375@1.2.0",
+  "evidence_commit": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "planning_review": "5114a6c6d08dda83057b94020c15190035582c5c",
+  "prior_closed_x1": "2770418aed3a5686322862466e9f7a9387136228",
+  "history": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "nyse_sessions": 4654,
+  "months": 223,
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "modes": [
+    "regular",
+    "delay_frozen_shares",
+    "delay_resize_frozen_target"
+  ],
+  "stock_cap": 0.5,
+  "asset_group_caps": [
+    0.5,
+    0.65,
+    0.3,
+    0.3
+  ],
+  "drawdown_limit": 0.157748,
+  "wealth_bridge": "actual ledgers, exact reference-to-strategy return differences and multiplicative link with additive CAGR conversion. Hindsight average core weights only a reporting reference.",
+  "F1": "All frozen original X1 strategies, strong match controls and external hold benchmarks. External references do not qualify under the target stock cap.",
+  "F2": {
+    "F2-SPY-25": {
+      "stock": 0.25,
+      "QQQ_fraction_of_stock": 0.0,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-MIX-25": {
+      "stock": 0.25,
+      "QQQ_fraction_of_stock": 0.5,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-SPY-40": {
+      "stock": 0.4,
+      "QQQ_fraction_of_stock": 0.0,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-MIX-40": {
+      "stock": 0.4,
+      "QQQ_fraction_of_stock": 0.5,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-SPY-45": {
+      "stock": 0.45,
+      "QQQ_fraction_of_stock": 0.0,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-MIX-45": {
+      "stock": 0.45,
+      "QQQ_fraction_of_stock": 0.5,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-SPY-50": {
+      "stock": 0.5,
+      "QQQ_fraction_of_stock": 0.0,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    },
+    "F2-MIX-50": {
+      "stock": 0.5,
+      "QQQ_fraction_of_stock": 0.5,
+      "cash": 0.05,
+      "defensive_mix_TLT_IEF_GLD_DBC": [
+        0.2,
+        0.13333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "DBC_guard": "original"
+    }
+  },
+  "fixed_cash_controls": {
+    "FC-A0": "A0",
+    "FC-A4": "A4",
+    "FC-A6": "A6"
+  },
+  "F2_cap_policy": "Frozen stock target at most 50%; regular monthly next-open and original DBC state only. Also flag postmark actual stock over 50%; strict feasibility counts only paths with no close mark over 50%. No daily stock guard is added.",
+  "F2_cash": "Cash matched fixed-weight controls use the frozen A0/A4/A6 actual daily means; cash-only bisection to match realized lifetime mean BIL at 10bp, other holdings in fixed ratios, monthly trade calendar, intentionally no DBC timing. Retrospective exposure controls, not policy candidates.",
+  "F3": {
+    "O-DEF": "Base 40% 50/50 stocks; replace individually negative future month defensive sleeves with BIL if their mark is below BIL, using actual next-open execution and fee. Existing DBC rule unchanged.",
+    "O-EQ": "Future month open-to-open: choose between frozen 25% and 50% balanced targets, same 50/50 equity split. Score with price realized that month; apply original DBC rule and actual costs.",
+    "O-JOINT": "If future month SPY and combined Treasury or Treasury and GLD or GLD and DBC all fall, use frozen 25% equity balance and move next-month-losing defense components to BIL. Otherwise use 40% balance, fixed 50/50 and original DBC rule.",
+    "O-PATH-ENVELOPE": "Fee-free perfect daily close-to-close selection within aggregate capital caps. Equity package fixed 50/50, bond package fixed TLT/IEF 60/40. Sort five packages including BIL and greedily fill. Allows all-cash. Upper envelope only for the defined relaxed close-return model; no fills and not global achievable upper bound."
+  },
+  "exposure_local": "1pp transfer from BIL or from proportional nonrecipient legs by prior-close weights, constrained by capital and availability; observed-return and covariance diagnostic, no trading.",
+  "events": "Event if at least three of SPY/Treasury/GLD/DBC group 20-session cumulative returns are negative on three consecutive closes. Adjacent qualifying runs merge across gaps at most 10 sessions. 21 sessions before onset and 21 after last event, clipped at nearest event boundary. BIL not a stress leg. Treasury daily package fixed 60/40.",
+  "lags": "Covariance at prior close, 210 day shrink versus 21 day sample forecast. Future realized 21-session vol for diagnostic only, never policy. Use non-overlapping forecast error as a check.",
+  "hierarchy": "Preserve actual A0, A4, A6 and X1 stock group construction. No new R3 guard or recovery path.",
+  "inference": {
+    "seed": 20261211,
+    "draws": 2000,
+    "blocks": [
+      21,
+      63,
+      126
+    ],
+    "method": "paired circular moving blocks within full window; historical multiplicity, signal/body diagnostics noncausal"
+  },
+  "no_production_change": true,
+  "next_task": null,
+  "main_candidate": null,
+  "automated_handoff": false
+}
