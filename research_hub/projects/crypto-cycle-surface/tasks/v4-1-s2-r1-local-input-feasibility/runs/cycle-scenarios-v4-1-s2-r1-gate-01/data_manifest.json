@@ -1,0 +1,59 @@
+{
+  "assets": [
+    "BTC"
+  ],
+  "data_window": "本机检查时点和冻结 R0/E1 证据，未查询网络历史数据",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/fe4e4bca738babf6f9d36624e29fbef6d80672df/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.v1.json",
+      "scope": "Planning 发布并验证的 R1 本地入场任务",
+      "sha256": "b18b69809f6d657ff40610092630b898fbf63ee5075f79722b5ea18f9751d6be"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+      "scope": "Planning 冻结参考",
+      "sha256": "55d635dfb076c95f291ba5bb982976d0dca93ac7a7f7a44ed54ab2ad53068e0e"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/cf9556dd866a600d8184c7cbccfacb5a974fe877/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/state.json",
+      "scope": "Planning 冻结参考",
+      "sha256": "5276c7cdc53ffe743d44b2e1ee61930c5ef90e5a8c6c6231ad8daa4831d25dc1"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/cec8cfd6074b72580ae7561f92ac86fedae5a0d5/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/runs/cycle-scenarios-v4-1-s2-r0-01/results.json",
+      "scope": "R0 的技术可行性、归档假设与数据缺口",
+      "sha256": "71c6ee6252caf537f122c120132ed617445ce8cfdce8fcdb6fae0e1b90363707"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+      "scope": "Planning 冻结参考",
+      "sha256": "6cf5105f21161bd22adfafcde12b3353002317b11b2f428914ecfa3a62ed49f7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+      "scope": "价格及链上数据证据的历史等级",
+      "sha256": "8d5016c9b728b9868d9b4e9012efecca04935632922a919dad3ba25f541f63ce"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+      "scope": "Coin Metrics 冻结 USD 归档",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "scope": "BTC-REF 冻结归档",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+      "scope": "BTCUSDT 冻结归档",
+      "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/66773ae8fcc5096a980501d5b6de2eb5ef920e57/research_hub/v41_s2r1_gate_capture.json",
+      "scope": "时间戳路径检查、组件摘要与资源测量。Git LF 字节。",
+      "sha256": "e4a2004be15da7fc13c8c765654a6f1a6e732377d20ea1327f5d7671f53870a7"
+    }
+  ],
+  "visibility": "当前路径观察仅限指定目录。A/B 共同原点未增加。"
+}

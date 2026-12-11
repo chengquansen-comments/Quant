@@ -1,0 +1,406 @@
+{
+  "baseline_results": [
+    "R0 的归档重算仍为有条件可行，既有研究阈值与样本支持不变。"
+  ],
+  "code_commit": "66773ae8fcc5096a980501d5b6de2eb5ef920e57",
+  "data_manifest": {
+    "assets": [
+      "BTC"
+    ],
+    "data_window": "本机检查时点和冻结 R0/E1 证据，未查询网络历史数据",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/fe4e4bca738babf6f9d36624e29fbef6d80672df/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.v1.json",
+        "scope": "Planning 发布并验证的 R1 本地入场任务",
+        "sha256": "b18b69809f6d657ff40610092630b898fbf63ee5075f79722b5ea18f9751d6be"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+        "scope": "Planning 冻结参考",
+        "sha256": "55d635dfb076c95f291ba5bb982976d0dca93ac7a7f7a44ed54ab2ad53068e0e"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cf9556dd866a600d8184c7cbccfacb5a974fe877/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/state.json",
+        "scope": "Planning 冻结参考",
+        "sha256": "5276c7cdc53ffe743d44b2e1ee61930c5ef90e5a8c6c6231ad8daa4831d25dc1"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cec8cfd6074b72580ae7561f92ac86fedae5a0d5/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/runs/cycle-scenarios-v4-1-s2-r0-01/results.json",
+        "scope": "R0 的技术可行性、归档假设与数据缺口",
+        "sha256": "71c6ee6252caf537f122c120132ed617445ce8cfdce8fcdb6fae0e1b90363707"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+        "scope": "Planning 冻结参考",
+        "sha256": "6cf5105f21161bd22adfafcde12b3353002317b11b2f428914ecfa3a62ed49f7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+        "scope": "价格及链上数据证据的历史等级",
+        "sha256": "8d5016c9b728b9868d9b4e9012efecca04935632922a919dad3ba25f541f63ce"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+        "scope": "Coin Metrics 冻结 USD 归档",
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+        "scope": "BTC-REF 冻结归档",
+        "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+        "scope": "BTCUSDT 冻结归档",
+        "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/66773ae8fcc5096a980501d5b6de2eb5ef920e57/research_hub/v41_s2r1_gate_capture.json",
+        "scope": "时间戳路径检查、组件摘要与资源测量。Git LF 字节。",
+        "sha256": "e4a2004be15da7fc13c8c765654a6f1a6e732377d20ea1327f5d7671f53870a7"
+      }
+    ],
+    "visibility": "当前路径观察仅限指定目录。A/B 共同原点未增加。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/fe4e4bca738babf6f9d36624e29fbef6d80672df/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cf9556dd866a600d8184c7cbccfacb5a974fe877/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cec8cfd6074b72580ae7561f92ac86fedae5a0d5/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/runs/cycle-scenarios-v4-1-s2-r0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/66773ae8fcc5096a980501d5b6de2eb5ef920e57/research_hub/v41_s2r1_gate_capture.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "local-input-inventory",
+      "metrics": {
+        "completed_at_utc": "2026-12-11T04:39:50.956082+00:00",
+        "dataset_downloads": 0,
+        "existing_research_components": [
+          {
+            "path": "tools/market/aiyuan_btc_cycle_inputs.py",
+            "scope": "reviewed_research_component",
+            "sha256": "cadecc5af7df3160890ff09b83a63d3524c245ceb29c692d376143a2e91a10ab",
+            "size_bytes": 3202,
+            "status": "PRESENT"
+          },
+          {
+            "path": "tools/market/aiyuan_btc_cycle_aligned.py",
+            "scope": "reviewed_research_component",
+            "sha256": "903b6a90354edfabc2c713aad09a3fb28d3b797455184f16f88fe3d205ece53d",
+            "size_bytes": 17841,
+            "status": "PRESENT"
+          },
+          {
+            "path": "tools/data_center/storage.py",
+            "scope": "reviewed_research_component",
+            "sha256": "d324b846fca32bde2fa0ca2835eb80e248d82ea3f0ffdcd0fc4c75cd7108194f",
+            "size_bytes": 29111,
+            "status": "PRESENT"
+          }
+        ],
+        "explicit_locations": [
+          {
+            "path": "C:/Users/Qsen/AppData/Roaming/Bitcoin",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "C:/Users/Qsen/AppData/Local/Bitcoin",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "H:/Bitcoin",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "H:/BitcoinCore",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "H:/Quant/data/bitcoin",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "H:/Quant/data/local/bitcoin",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "H:/Quant/data/local/bitcoin_core",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          },
+          {
+            "path": "H:/Quant/data/local/chainstate",
+            "scope": "explicit_core_location",
+            "status": "MISSING"
+          }
+        ],
+        "fees_usd": 0,
+        "node_calls": 0,
+        "raw_transaction_parses": 0,
+        "resources": {
+          "cpu_model": "12th Gen Intel(R) Core(TM) i5-12600KF",
+          "logical_cpus_available": 16,
+          "measured_at_utc": "2026-12-11T04:39:50.956082+00:00",
+          "methods": "CPU Windows hardware registry and os.cpu_count. RAM GlobalMemoryStatusEx. Disk shutil.disk_usage on fixed-volume roots only.",
+          "physical_available_bytes": 5942575104,
+          "physical_total_bytes": 16886239232,
+          "volumes": [
+            {
+              "free_bytes": 287302483968,
+              "root": "C:/",
+              "status": "PRESENT",
+              "total_bytes": 509721178112
+            },
+            {
+              "free_bytes": 0,
+              "root": "H:/",
+              "status": "PRESENT",
+              "total_bytes": 498073595904
+            }
+          ]
+        },
+        "started_at_utc": "2026-12-11T04:39:49.296445+00:00",
+        "targeted_inventory": [
+          {
+            "entry_limit": 200000,
+            "errors": [],
+            "files_examined": 13625,
+            "match_count": 0,
+            "match_limit": 100,
+            "matches": [],
+            "path": "H:/Quant/data/local/market_research",
+            "scope": "research_data_name_inventory",
+            "skipped_reparse": 0,
+            "status": "PRESENT",
+            "truncated": false
+          },
+          {
+            "entry_limit": 200000,
+            "errors": [],
+            "files_examined": 671,
+            "match_count": 0,
+            "match_limit": 100,
+            "matches": [],
+            "path": "H:/Quant/data/local/data_center/research",
+            "scope": "research_data_name_inventory",
+            "skipped_reparse": 0,
+            "status": "PRESENT",
+            "truncated": false
+          },
+          {
+            "entry_limit": 200000,
+            "errors": [],
+            "files_examined": 32762,
+            "match_count": 0,
+            "match_limit": 100,
+            "matches": [],
+            "path": "H:/Quant/data/local/data_center/normalized",
+            "scope": "research_data_name_inventory",
+            "skipped_reparse": 0,
+            "status": "PRESENT",
+            "truncated": false
+          },
+          {
+            "entry_limit": 200000,
+            "errors": [],
+            "files_examined": 200000,
+            "match_count": 0,
+            "match_limit": 100,
+            "matches": [],
+            "path": "H:/Quant/data",
+            "scope": "research_data_name_inventory",
+            "skipped_reparse": 0,
+            "status": "PRESENT",
+            "truncated": true
+          }
+        ],
+        "workspace": "H:/Quant"
+      },
+      "outcome": "已完成入场证据核验"
+    },
+    {
+      "experiment_id": "trusted-checkpoint-and-prevout",
+      "metrics": {
+        "requirements": [
+          [
+            "可信历史断点",
+            "缺失",
+            "范围内未找到可证明高度、块哈希、链工作量及共识验证版本的本地输入。"
+          ],
+          [
+            "初始 UTXO 清单与完整性",
+            "缺失",
+            "无与上述断点绑定的已验证状态承诺或范围声明。"
+          ],
+          [
+            "验证窗口区块及完整 prevout",
+            "缺失",
+            "未发现与连续链前缀对应且可独立复核的 prevout 资料。"
+          ],
+          [
+            "创建时间与初始成本基底",
+            "缺失",
+            "候选没有覆盖既有 UTXO 创建价的可验证清单。价格文件不能替代该映射。"
+          ],
+          [
+            "实际分支与确认",
+            "未知",
+            "无历史分支、确认日志或可绑定块哈希的已验证快照。"
+          ],
+          [
+            "数据许可",
+            "未知",
+            "未知目标输入的提供者、许可、留存、审阅及可发布范围。公开方法文档不授予数据使用权。"
+          ],
+          [
+            "冻结价格",
+            "已知归档，原型口径待定",
+            "USD 至 USDT、估值日界、创建价格版本与缺价处置仍需绑定到已验证区块。"
+          ],
+          [
+            "资源可执行证据",
+            "部分",
+            "CPU、RAM、存储已做只读测量。真实输入体积和届时上限未核，无性能测试。"
+          ]
+        ]
+      },
+      "outcome": "已完成入场证据核验"
+    },
+    {
+      "experiment_id": "price-license-and-pit",
+      "metrics": {
+        "candidate_budget": 1,
+        "candidates": [
+          [
+            "Coin Metrics 已冻结 PriceUSD / 同表市值供应",
+            "部分可恢复",
+            "现存归档字节与公开方法可固定；有效上市窗口有差异。价格历史逐行首次发布、当时取样及修订前驱暂无。免费档非商业。"
+          ],
+          [
+            "Binance BTCUSDT UTC 完成日",
+            "部分可恢复",
+            "既有 USD-T 交易对档仅支持归档 C，不把 USDT 当同源 USD 估值。近钟接收六日缺同版首次公开/提交。Z2 UTC20另计。"
+          ],
+          [
+            "BTC-REF",
+            "部分可恢复",
+            "跨长历史归档可校对覆盖。没有完整历史首发和输入价格版本，禁止替代实际 Binance 折。"
+          ],
+          [
+            "Glassnode 标准与实体调整 PIT",
+            "当前不可恢复",
+            "公开名单和 computed_at 说明非逐日可用/发布证据；标准版精确同窗、早期实体分母和价格版本、许可均待验证。"
+          ]
+        ],
+        "e1_public_route_count": 3,
+        "frozen_price_artifacts": [
+          {
+            "bytes": 2482497,
+            "grade": "C",
+            "path": "data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+            "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+          },
+          {
+            "bytes": 2109867,
+            "grade": "C",
+            "path": "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+            "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+          },
+          {
+            "bytes": 1351909,
+            "grade": "C",
+            "path": "data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+            "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+          }
+        ],
+        "origins": {
+          "A": 0,
+          "B": 0,
+          "C": "仅已见市场及链上归档，不能构成 UTXO 成本表",
+          "D": "未来待证"
+        },
+        "provenance": "以已冻结 S2-E1 与 S2-R0 审计指针为准，未重新拉取历史数据。",
+        "retention_and_review": "Coin Metrics 社区档 CC BY-NC 4.0。实际真实 UTXO/价格的使用许可、留存和 Planning 审阅权均需源文件登记。",
+        "same_day_prices": "USD/USDT 独立；无首发、修订前驱、实际接收、提交与 manifest 上界链。",
+        "same_historical_version_proven": false,
+        "unresolved_dates": [
+          "2022-09-09",
+          "2022-09-10",
+          "2022-09-11",
+          "2022-09-12"
+        ],
+        "utc_cutoff": "每个 UTC 完成日次日00:15；Z2 UTC20:00 独立。"
+      },
+      "outcome": "已完成入场证据核验"
+    },
+    {
+      "experiment_id": "resource-and-entry-decision",
+      "metrics": {
+        "entry_decision": "BLOCKED",
+        "minimum_to_reopen": [
+          "一个可追溯的合法本地历史断点。源、验证器版本、高度、哈希、链工作量、状态承诺须可查。",
+          "同链局部核验所需的完整 prevouts、创建区块和创建价格版本。限定单一冻结价格口径并说明原始许可。",
+          "按实际字节、块、交易及 UTXO 数冻结用量。至多 12 个已验证块，至多两个相邻 UTC 日，局部不作全网指标。",
+          "在独立研究目录事先冻结总 CPU、墙钟、内存、磁盘/输出和零费用界限。保存实际资源回执和独立复算材料。"
+        ],
+        "next_task": null,
+        "note": "先核可信数据和可复核时间范围，再评估是否申请真实原型；盘面空间不能替代数据证明。",
+        "prototype_ran": false,
+        "resource_test_ran": false,
+        "resources": {
+          "cpu_model": "12th Gen Intel(R) Core(TM) i5-12600KF",
+          "logical_cpus_available": 16,
+          "measured_at_utc": "2026-12-11T04:39:50.956082+00:00",
+          "methods": "CPU Windows hardware registry and os.cpu_count. RAM GlobalMemoryStatusEx. Disk shutil.disk_usage on fixed-volume roots only.",
+          "physical_available_bytes": 5942575104,
+          "physical_total_bytes": 16886239232,
+          "volumes": [
+            {
+              "free_bytes": 287302483968,
+              "root": "C:/",
+              "status": "PRESENT",
+              "total_bytes": 509721178112
+            },
+            {
+              "free_bytes": 0,
+              "root": "H:/",
+              "status": "PRESENT",
+              "total_bytes": 498073595904
+            }
+          ]
+        }
+      },
+      "outcome": "已完成入场证据核验"
+    }
+  ],
+  "failed_experiments": [
+    "真实原型入场 BLOCKED，当前缺可信断点、完整 prevout 及创建成本证据。"
+  ],
+  "input_hash": "d23a15fb703f6a6b06f1bffb1ac79a46210c458f20be85c54e74de21a06fdc63",
+  "limitations": [
+    "扫描是指定本地工作区与已知 Core 路径的时点盘点；未查全盘、远程或钱包。目录不存在、访问未核和未发现候选各有不同含义。",
+    "命名匹配只能提示进一步核验。任何同名文件均不能单凭名称被视为共识验证、完整 prevout 或许可。",
+    "RAM 与可用磁盘为本机取样，原型的真实输入大小和性能未知。未运行压力测试、节点或簿记。"
+  ],
+  "output_hash": "f2fae063a6f104c8cee6121957b99799d7afacabb84e9d264d9fc9b95b4f98b5",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v41_s2r1_gate pack <empty-output-dir> --code 66773ae8fcc5096a980501d5b6de2eb5ef920e57",
+  "robustness_results": [
+    "指定路径存在性分列，查询跳过钱包和 Windows reparse point。价格证据与块状态证据分开绑定。"
+  ],
+  "run_id": "cycle-scenarios-v4-1-s2-r1-gate-01",
+  "task_id": "v4-1-s2-r1-local-input-feasibility",
+  "task_version": "v1"
+}
