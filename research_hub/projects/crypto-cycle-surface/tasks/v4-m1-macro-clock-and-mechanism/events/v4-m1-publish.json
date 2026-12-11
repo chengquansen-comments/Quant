@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-execution",
+  "at": 1796954205,
+  "request_hash": "6029c8be0977a049b8d4035c523d62df1e1fc9e0334c23b9c52129ba2fffc023",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "revision": 3,
+    "run_id": "multiscale-v4-m1-01",
+    "status": "RESULT_READY"
+  }
+}

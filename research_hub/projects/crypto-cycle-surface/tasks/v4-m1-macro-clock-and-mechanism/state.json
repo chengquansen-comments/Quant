@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "f92fd3b258e74909b92cfce57e383f9d",
-  "lease_until": 1796959407,
-  "owner": "codex-execution",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-execution",
+  "revision": 3,
+  "run_id": "multiscale-v4-m1-01",
+  "status": "RESULT_READY"
 }

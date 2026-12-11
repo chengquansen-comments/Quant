@@ -1,0 +1,68 @@
+{
+  "assets": [
+    "BTC-REF",
+    "SPY",
+    "TLT",
+    "GLD",
+    "DBC",
+    "GDP",
+    "CPI",
+    "DGS10",
+    "USD",
+    "WALCL"
+  ],
+  "data_window": "1990-01至2026-11决策月，NBER事后标签及已冻结跨资产档案。",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "3427102c1f51ee3be1d08468a5d9105d2b0584a598b8cc00bb0cadb70143cf4a"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "cbe85719fe7b7b56e59c14d0bebf3ef7036886c1c5f261f2bc19e73c760f6d49"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "562878e832f373af62015ddfbf257ad34716265a662bfef0b5f337d28834b68f"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "9ae2ef9e56f78783c030cd56b42ac8e61eaa933bf879dc88633752a013923ea4"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "925e29994f633ac81b5c560dfb1fa2dba362fbf15d6f2ae853ab1f36555388e0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+      "scope": "冻结 Planning 依赖",
+      "sha256": "6c6a48e8f762834b22c2f65a61bf5802cc08e0593802f440bc9d4fd619888aaf"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+      "scope": "BTC UTC 冻结价格",
+      "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+    }
+  ],
+  "visibility": "public-as-of 有保守版本，strict-as-of 另需当时接收与提交。事件收益仅 archive。"
+}
