@@ -1,0 +1,16 @@
+{
+  "action": "claim",
+  "actor": "codex-execution",
+  "at": 1796956389,
+  "request_hash": "65893f91cf976bcf645ec7d2f839cf95228aec9a92e238e7edeb422db88761cc",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "c06d798b447d41778da6bdb42401efa0",
+    "lease_until": 1796961789,
+    "owner": "codex-execution",
+    "revision": 1,
+    "status": "CLAIMED"
+  }
+}
