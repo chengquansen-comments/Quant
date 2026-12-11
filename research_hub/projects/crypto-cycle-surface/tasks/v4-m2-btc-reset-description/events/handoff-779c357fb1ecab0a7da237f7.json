@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796954758,
+  "request_hash": "49c2730c394d645341c79450e68a57f29d8e58ada636b5b3ac59f37428969d84",
+  "source": {
+    "commit": "ce4f737f3f8fee91cc50f6cefc43271c09029254",
+    "path": "research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m3-recovery-clock-preregistration",
+      "task_version": "v1"
+    },
+    "review_id": "crypto-v4-m2-reset-review-v1",
+    "revision": 5,
+    "run_id": "multiscale-v4-m2-01",
+    "status": "ACCEPTED"
+  }
+}

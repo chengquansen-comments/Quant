@@ -2,7 +2,13 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 4,
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m3-recovery-clock-preregistration",
+    "task_version": "v1"
+  },
+  "review_id": "crypto-v4-m2-reset-review-v1",
+  "revision": 5,
   "run_id": "multiscale-v4-m2-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }
