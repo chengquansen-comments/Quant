@@ -1,0 +1,69 @@
+{
+  "acceptance_criteria": [
+    "三份 Cowen 有正文核对及锚点。",
+    "继承负面证据、365 日停止和前瞻零样本。",
+    "A/B/C 数据审计、可识别性、有限实验及停止门槛可复算。",
+    "八文件证据包固定发布并交原 Planning 独立审阅。"
+  ],
+  "author": "user-authorized",
+  "baseline": "A 固定 8 年日历作朴素对照；B 回撤、均线偏离、减半、水下持续；C 波动率、下行波动率与 EWMA，保留无效趋势。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v3-m2b-preregistration",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "source-and-prior",
+      "method": "完整读三篇冻结原文并核对 v2、v3、M2a、M2b、样本支持及 30 日同原点复核。"
+    },
+    {
+      "experiment_id": "a-macro-inventory",
+      "method": "只读盘点宏观和跨资产，分列观测、公开版本和接收时钟；NBER 事后标签复算完整周期。"
+    },
+    {
+      "experiment_id": "b-btc-identifiability",
+      "method": "核对完整 BTC 减半区间和内生候选数据，区分风险重置与时间先验。"
+    },
+    {
+      "experiment_id": "c-market-evidence",
+      "method": "审计 BTC 现货量、资金费及其他候选的覆盖与时点，复核深跌集中；出清和修复单独定义。"
+    },
+    {
+      "experiment_id": "design-and-gates",
+      "method": "提出三条线的有限实验、强基线、阶段门槛和停止条件；不运行新效果回测。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "独立审计宏观、BTC 风险重置、出清及修复的时钟与样本可识别性；用户直接授权 M0，后续任务及独立验收归 Planning。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.0",
+  "primary_metric": "交付每条研究线的可识别边界、时点证据和可复算样本。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md"
+  ],
+  "stop_condition": "未能证明严格时点或独立样本时降级或阻塞；M0 提交后待独立裁决，无正式后续任务则不推进。",
+  "task_id": "v4-m0-evidence-and-design",
+  "task_version": "v1"
+}

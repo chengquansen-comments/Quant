@@ -1,0 +1,13 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796952430,
+  "source": null,
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "cbe85719fe7b7b56e59c14d0bebf3ef7036886c1c5f261f2bc19e73c760f6d49"
+}
