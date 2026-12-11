@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-v7-short-vol-open-reprice_20261211",
+  "title": "Z2 三日振幅首挂的 V7 开盘改单对照 `z2-v7-short-vol-open-reprice@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "696d00b168fb9598db1c45fd5675dce0f4f925ac9b08e91bad96bdc6e82933ab",
+  "method_sources": {
+    "协议 · protocol.json": "7c3e54146075a3ac7d6a5705282996d832997c002a8d96fb3ff0607f59440bb2",
+    "结果内记录 · results.json": "19cb9dd998ad22b187cefe8a943791691ce4690709b15a5849ab575769f0a3af"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7c3e54146075a3ac7d6a5705282996d832997c002a8d96fb3ff0607f59440bb2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7c3e54146075a3ac7d6a5705282996d832997c002a8d96fb3ff0607f59440bb2",
+    "report.md": "c1717951b8b51d671478c18d438ab695eb155577a658eba9ce82f0b1fa061e75",
+    "results.json": "fcd1971f81f6b10e24af6043a0dd5538697b4e62ca8ea55a6af874f62e1b91d5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 3
+}
