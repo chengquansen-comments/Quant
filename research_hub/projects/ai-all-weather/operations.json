@@ -1,0 +1,105 @@
+{
+  "accepted": true,
+  "audit": {
+    "archive_scope": "仅 Research Hub 项目索引与关闭回执",
+    "capture": {
+      "legacy_status": "HISTORICAL_UNREPRODUCIBLE",
+      "note": "后续跨版本比较使用 Stage 1R 月度定义。旧字段差异来源待证。原文件保留。",
+      "reproduced_monthly_pct": {
+        "down": 20.2291,
+        "up": 38.159
+      },
+      "source": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/capture_definition_audit.md",
+      "stage0_published_pct": {
+        "down": 20.3508,
+        "up": 38.2308
+      }
+    },
+    "new_backtests_run": false,
+    "new_research_tasks_created": false,
+    "open_matching_hub_tasks_found": 0,
+    "production_strategy_diff_in_stage1r_evidence": [],
+    "recovery_windows": {
+      "note": "固定窗口用于机制配对。各自完整及右截断周期用于状态机评价。收益按相同窗口复利，费用已含在净值。理想恢复使用事后谷底，仅作历史诊断。",
+      "original_fixed_windows": 14,
+      "sources": [
+        "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/recovery_complete_cycles.csv",
+        "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/recovery_counterfactual_upper_bound.csv"
+      ]
+    },
+    "status_conflict_found": false
+  },
+  "branches": {
+    "ERC100-M4375@1.2.0": "RETAIN",
+    "R-RELEASE": "REJECTED",
+    "R-TIME": "REJECTED",
+    "R-TREND": "REJECTED",
+    "R1-GOLD63": "REJECTED",
+    "R1-HEDGE63": "DIAGNOSTIC ONLY",
+    "R2-SYNC": "REJECTED",
+    "R3-RP-RECOVERY": "HYPOTHESIS REGISTERED, NOT AUTHORIZED",
+    "R8-DURATION-DIAG": "REJECTED",
+    "R8-MACRO-RISK": "INSUFFICIENT",
+    "Stage 1R": "ACCEPTED",
+    "Stage 1R-A": "PASSED",
+    "组合保护恢复": "CLOSED"
+  },
+  "decision_id": "AW-NG-PLANNING-STOP@1.0.0",
+  "evidence_commit": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/stage1r_index.md",
+  "evidence_parent_commit": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "failed_mechanisms": [
+    {
+      "name": "组合保护恢复",
+      "observation": "原 14 个完整周期，减仓至谷底 +0.137 个百分点，谷底至恢复 −0.350 个百分点。事后恢复上界改善 +0.302 个百分点。三条候选在 10bp 和 20bp 下落后于自身同现金敞口静态对照，且未通过 ES95 与延迟门槛。",
+      "source": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/recovery_candidate_verdicts.md"
+    },
+    {
+      "name": "利率预测与动态久期",
+      "observation": "P-NOM 的主目标 MSE 相对纯债券价格模型升高 0.189%，Brier 分数恶化 0.040%。延迟、剔除 2022 年训练及最大贡献事件后，主增量仍为负。",
+      "source": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/duration-diagnostic/duration_candidate_verdicts.md"
+    },
+    {
+      "name": "金债转移与对冲",
+      "observation": "保留原 R1-GOLD63 拒绝裁决。R1-HEDGE63 留在诊断范围。",
+      "source": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/hedge_diagnostic_status.md"
+    }
+  ],
+  "forward_observation": {
+    "forecasts_at_freeze": 0,
+    "frozen_at_utc": "2026-12-11T03:54:49.789471800+00:00",
+    "gate": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/macro-forward/macro_reopen_gate.md",
+    "ledger": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/macro-forward/macro_forward_prediction_ledger.csv",
+    "mature_labels_at_freeze": 0,
+    "note": "保留既有冻结观察。已查的 Hub 路由、Lab 调度及可见自动化中未核实到与本版本绑定的定期采集。首次完整可交易时点依冻结生效和正式发布共同确定，预测先登记，标签成熟后追加。",
+    "receipt": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/macro-forward/macro_forward_freeze_receipt.json",
+    "receipt_sha256": "f9b067398f0ab281af257eb4e695c0c782912ed1ca48a4e1f21ea84d3230ecfb",
+    "schedule_changed": false,
+    "status": "FROZEN_PROTOCOL",
+    "verified_dedicated_scheduler": false
+  },
+  "next_task": null,
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "recorded_at_utc": "2026-12-11T04:34:24+00:00",
+  "research_chain": "all-weather-next-generation",
+  "research_scope": {
+    "closed": [
+      "原 R2-SYNC 参数优化",
+      "R-RELEASE、R-TREND、R-TIME 规则优化",
+      "R1-GOLD63 转移优化",
+      "R8-DURATION-DIAG 当前利率预测扩展",
+      "当前数据与规则下的宏观保护与动态对冲扩展"
+    ],
+    "r3_prerequisites": "先证明低配来自风险估计滞后，再冻结唯一主候选，并对照固定增配 SPY、同实际股票敞口和同波动率。独立危机及恢复事件应支持检验，且证据不应主要依赖 2009 年和 2020 年。",
+    "reopen_paths": [
+      "真实前瞻证据满足原协议的期限、事件数及预测质量门槛。",
+      "获得有可核验首发时间、定义一致且能提供独立样本的新数据。",
+      "有区别于失败机制的新经济假设，并提交独立机制证据、唯一主候选、强基准、独立事件覆盖与预注册协议。"
+    ],
+    "reopen_requires_planning": true,
+    "unapproved_hypothesis": "R3-RP-RECOVERY：危机后风险平价的波动率估计滞后，可能造成股票反弹参与不足。"
+  },
+  "research_version": "AW-NG-stage1R@1.0.0",
+  "status": "CLOSED — BASELINE RETAINED — FORWARD OBSERVATION ONLY"
+}

@@ -1,35 +1,36 @@
 {
-  "protocol_version": "1.0.0",
   "projects": [
     {
-      "project_id": "crypto-cycle-surface",
-      "name": "加密周期风险—市场修复二维仓位响应面",
       "intake": "pilot",
+      "name": "加密周期风险—市场修复二维仓位响应面",
+      "project_id": "crypto-cycle-surface",
       "source": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md"
     },
     {
-      "project_id": "z2",
-      "name": "Z2 策略研究",
       "intake": "registered",
+      "name": "Z2 策略研究",
+      "project_id": "z2",
       "source": "https://github.com/chengquansen-comments/Quant/blob/99ba897a9cffe914767e5982587b4e329c1428e4/docs/策略数学引擎.md"
     },
     {
-      "project_id": "factor-library",
-      "name": "因子库建设",
       "intake": "registered",
+      "name": "因子库建设",
+      "project_id": "factor-library",
       "source": "https://github.com/chengquansen-comments/Quant/blob/99ba897a9cffe914767e5982587b4e329c1428e4/docs/系统总体拓扑结构.md"
     },
     {
-      "project_id": "ai-all-weather",
-      "name": "AI 全天候策略研究",
       "intake": "registered",
-      "source": "https://github.com/chengquansen-comments/Quant/tree/6f22f75e3863081fb1e4dd36a071cfc7178b9042"
+      "name": "AI 全天候策略研究",
+      "project_id": "ai-all-weather",
+      "source": "https://github.com/chengquansen-comments/Quant/tree/6f22f75e3863081fb1e4dd36a071cfc7178b9042",
+      "status_ref": "research_hub/projects/ai-all-weather/operations.json"
     },
     {
-      "project_id": "altcoin-selection",
-      "name": "山寨币筛选研究",
       "intake": "registered",
+      "name": "山寨币筛选研究",
+      "project_id": "altcoin-selection",
       "source": "https://github.com/chengquansen-comments/Quant/tree/a7ed6a0be390633b89808648dc3b931677112f59"
     }
-  ]
+  ],
+  "protocol_version": "1.0.0"
 }
