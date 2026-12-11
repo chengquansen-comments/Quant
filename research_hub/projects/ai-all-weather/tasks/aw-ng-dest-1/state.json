@@ -2,7 +2,9 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-dest1",
-  "revision": 4,
+  "next_task": null,
+  "review_id": "aw-ng-dest-planning-stop-v1-0-0",
+  "revision": 5,
   "run_id": "dest1-fixed-four-routes-v1",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

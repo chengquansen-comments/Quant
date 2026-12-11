@@ -1,0 +1,28 @@
+{
+  "blockers": [],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/57ad4d402cb82555a7e88143f3ab5ec3ce571aea/research_hub/projects/ai-all-weather/tasks/aw-ng-dest-1/runs/dest1-fixed-four-routes-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/candidate_verdicts.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/bootstrap_uncertainty.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d16b1de86f664205d8efbaa2387141f277ffab94/reports/research/all-weather-duration-capital-destination/dest-1/reproduction_package.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a2624d1e15287a5997803cb3744db8ca56d13a59/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json",
+    "https://github.com/chengquansen-comments/Quant/blob/13161dc498afecb0ea65dcc3147cf2f3c089c004/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json"
+  ],
+  "findings": [
+    "Planning 裁决 AW-NG-DEST-PLANNING-STOP@1.0.0。CLOSED — DEST-1 ACCEPTED — BASELINE RETAINED。",
+    "DEST-0 ACCEPTED，DEST-1 ACCEPTED。D0、D2、D3 未通过替代门槛。D1 ERC100-M4375@1.2.0 保留为基线。DEST-2 STOP — NOT AUTHORIZED。main_candidate 与 next_task 均为 null。",
+    "共同剂量、原节点、资本约束、执行及费用账本均核验通过。D0/D1 冻结锚点通过复现，D2/D3 首次同节点同剂量比较完成。",
+    "10bp 等波动 CAGR 相对 D1 的增量依次为 D0 +0.1922、D2 +0.2170、D3 +0.1506 个百分点，均未达到 +0.30 个百分点收益门槛。三组均未通过联合防御门槛，63 日配对区块 95% 区间均跨零。",
+    "保留三档成本、延迟及剔除主要年份后的正向证据，以及未达晋级门槛的结果。D1 是保留的基线。黄金的统计最优性证据不足。"
+  ],
+  "next_task": null,
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "review_id": "aw-ng-dest-planning-stop-v1-0-0",
+  "reviewer": "chatgpt-planning",
+  "run_id": "dest1-fixed-four-routes-v1",
+  "task_id": "aw-ng-dest-1",
+  "task_version": "1.0.0",
+  "verdict": "ACCEPTED"
+}

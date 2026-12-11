@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796988096,
+  "request_hash": "d5de1c3643efa9fc76b734333873047e511d1475386dd9dad2fec28ad2cf63e5",
+  "source": {
+    "commit": "2119d285d5fe70b5caecd2eba85eba5b55ceb318",
+    "path": "research_hub/inbox/aw-ng-dest-planning-stop-v1-0-0.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-dest1",
+    "next_task": null,
+    "review_id": "aw-ng-dest-planning-stop-v1-0-0",
+    "revision": 5,
+    "run_id": "dest1-fixed-four-routes-v1",
+    "status": "ACCEPTED"
+  }
+}
