@@ -1,0 +1,13 @@
+{
+  "baseline": "ERC100-M4375@1.2.0",
+  "formal_review": null,
+  "next_task": null,
+  "parent_Evidence": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
+  "planning_external_handoff": false,
+  "project_id": "ai-all-weather",
+  "registered_protocol": "https://github.com/chengquansen-comments/Quant/blob/6fa5da1177184035cf98099311863a74129f1f42/reports/research/all-weather-return-risk-allocation/rr-2a/protocol.json",
+  "research_chain": "all-weather-return-risk-allocation",
+  "research_version": "AW-RR@1.2.0",
+  "status": "RUNNING",
+  "task_id": "rr-2a-risk-estimation"
+}
