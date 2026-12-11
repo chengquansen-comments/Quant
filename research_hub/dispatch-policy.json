@@ -6,8 +6,7 @@
   "paused": false,
   "projects": {
     "crypto-cycle-surface": {
-      "paused": false,
-      "request_budget": 9
+      "paused": false
     }
   }
 }

@@ -58,25 +58,23 @@ def reserve(store, payload):
         if any(found[key] != value for key, value in identity.items()):
             raise ValueError("request ID already bound to another handoff")
         return {"head": store.head, "request_status": "EXISTING_RESERVATION", "request": found}
-    limits, settings = guard(store, payload["project_id"])
+    limits, _ = guard(store, payload["project_id"])
     if payload["deadline"] - payload["requested_at"] > limits["max_wait_seconds"]:
         raise ValueError("wait exceeds operating limit")
     current = probe(store, payload)
     if current["request_status"] != "WAITING_FOR_ARTIFACT":
         return current
     active = 0
-    project_count = 0
     for path in store.paths:
         if path.startswith(f"{ROOT}/requests/") and path.endswith("/request.json"):
             prior = store.read(path)
             if prior["artifact"] == payload["artifact"]:
                 raise ValueError("artifact already has a reserved request; reconcile the existing ID")
-            if prior["project_id"] == payload["project_id"]:
-                project_count += 1
-            if prior["deadline"] > payload["requested_at"] and prior["artifact"] not in store.paths:
+            if (prior["project_id"] == payload["project_id"] and prior["deadline"] > payload["requested_at"]
+                    and prior["artifact"] not in store.paths):
                 active += 1
-    if active >= limits["max_inflight"] or project_count >= settings["request_budget"]:
-        raise ValueError("dispatch concurrency or request budget exhausted")
+    if active >= limits["max_inflight"]:
+        raise ValueError("dispatch concurrency exhausted")
     head = store.publish({frozen_path: document(payload)}, f"research hub: reserve Planning handoff {request_id}")
     return {"head": head, "request_status": "RESERVED_SEND_ONCE", "request": payload}
 

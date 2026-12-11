@@ -10,7 +10,7 @@ class OperationsTests(GitCase):
     def test_single_reservation_and_retry(self):
         self.snapshot().publish({POLICY: document({
             "paused": False, "max_wait_seconds": 100, "max_inflight": 1,
-            "projects": {"pilot": {"paused": False, "request_budget": 4}},
+            "projects": {"pilot": {"paused": False}},
         })}, "test operations policy")
         # An elapsed deadline lets the second attempt be tested without a live wait.
         request = {"request_id": "request-one", "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
@@ -26,6 +26,23 @@ class OperationsTests(GitCase):
 
 
 class ActiveWaitTests(unittest.TestCase):
+    def test_lifetime_count_does_not_block_a_new_reservation(self):
+        store = Mock()
+        prior = {f"research_hub/requests/old-{i}/request.json": {
+            "project_id": "pilot", "deadline": 10, "artifact": f"research_hub/inbox/old-{i}.json",
+        } for i in range(12)}
+        store.paths = set(prior)
+        store.read.side_effect = prior.get
+        request = {"request_id": "new-review", "project_id": "pilot", "requested_at": 20, "deadline": 30,
+                   "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb", "artifact": "research_hub/inbox/new.json"}
+        with patch("research_hub.operations.guard", return_value=(
+                {"max_wait_seconds": 100, "max_inflight": 1}, {"request_budget": 9})), \
+                patch("research_hub.operations.probe", return_value={"request_status": "WAITING_FOR_ARTIFACT"}):
+            self.assertEqual(reserve(store, request)["request_status"], "RESERVED_SEND_ONCE")
+            prior["research_hub/requests/old-0/request.json"]["deadline"] = 25
+            with self.assertRaisesRegex(ValueError, "dispatch concurrency exhausted"):
+                reserve(store, request)
+
     def test_checks_immediately_then_every_ten_seconds_until_consumed(self):
         time_now = [100]
         check_times = []
