@@ -1,0 +1,30 @@
+{
+  "baseline": "ERC100-M4375@1.2.0",
+  "baseline_reproduction": "PASSED",
+  "decision_basis": "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/candidate_selection.md",
+  "evidence_commit": "98fa872b115d2b80f2402c5a2538a03aba5bea04",
+  "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/evidence_index.md",
+  "main_candidate": null,
+  "matched_paths_missing": [
+    "D2",
+    "D3"
+  ],
+  "matches": [
+    "D0",
+    "D1"
+  ],
+  "new_data": false,
+  "next_task": null,
+  "no_new_candidate_backtests": true,
+  "production_changed": false,
+  "project_id": "ai-all-weather",
+  "proposed_disposition": "DEST-1 CONDITIONAL PROPOSAL — NOT AUTHORIZED",
+  "protocol": "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/protocol.json",
+  "protocol_version": "1.0.0",
+  "research_chain": "all-weather-duration-capital-destination",
+  "research_version": "AW-NG-DEST@1.0.0",
+  "review_required": true,
+  "stage": "DEST-0",
+  "status": "RESULT_READY",
+  "time0_archived_commit": "f586971d78b0876d0180384b59f6dd19f4d52b93"
+}

@@ -35,6 +35,10 @@
           "research_version": "AW-NG-TIME@1.0.0",
           "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-decision-timescale/status.json"
         },
+        "all-weather-duration-capital-destination": {
+          "research_version": "AW-NG-DEST@1.0.0",
+          "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json"
+        },
         "all-weather-instrument-selection": {
           "research_version": "AW-NG-INSTRUMENT@1.0.0",
           "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-instrument-selection/status.json"
