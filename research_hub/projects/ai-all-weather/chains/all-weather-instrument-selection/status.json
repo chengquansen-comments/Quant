@@ -1,27 +1,44 @@
 {
+  "I0": "ACCEPTED",
+  "I1": "STOP — NOT AUTHORIZED",
   "assets_audited": 17,
   "baseline": "ERC100-M4375@1.2.0",
   "commodity_mechanism": "Fixed basket roll-selection hypothesis retained; no substitute fund approved",
+  "commodity_replacements": "NOT QUALIFIED",
   "decision_basis": "https://github.com/chengquansen-comments/Quant/blob/2c2e2e46ecda5581205ee1f0048167856803c4f7/reports/research/all-weather-instrument-selection/candidate_selection.md",
+  "decision_id": "AW-NG-INSTRUMENT-PLANNING-STOP@1.0.0",
+  "decision_recorded_at_utc": "2026-12-11T05:30:46+00:00",
   "evidence_commit": "2c2e2e46ecda5581205ee1f0048167856803c4f7",
   "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/2c2e2e46ecda5581205ee1f0048167856803c4f7/reports/research/all-weather-instrument-selection/evidence_index.md",
   "main_candidate": null,
   "new_market_collector_started": false,
+  "new_task_created": false,
   "next_task": null,
   "previous_closed_chains": [
     "research_hub/projects/ai-all-weather/operations.json",
     "research_hub/projects/ai-all-weather/chains/all-weather-base-architecture/status.json"
   ],
+  "previous_closed_chains_unchanged": true,
   "prior_evidence_entries": 22,
+  "prior_result_ready_commit": "f952d13b8b9b42be077a071c009f89df0bbedb7b",
   "production_changed": false,
   "project_id": "ai-all-weather",
   "proposed_disposition": "STOP_BEFORE_I1",
   "protocol": "https://github.com/chengquansen-comments/Quant/blob/2c2e2e46ecda5581205ee1f0048167856803c4f7/reports/research/all-weather-instrument-selection/protocol.json",
   "protocol_version": "1.0.0",
+  "reopen_requirements": {
+    "economic_scope": "Two distinct conditions; eight complete events across three years if event-dependent. Reject differences explained by composition, energy beta, maturity or collateral, or by few energy events.",
+    "fund_requirement": "Normally at least 10 years of actual tradable shared strategy history and separate Planning authorization",
+    "mechanism": "Verified point-in-time equal-basket weights, actual futures and settlement data, both published roll rules and effective dates, matched notionals and collateral, fees and tracking residuals"
+  },
   "replacement_backtests_run": false,
   "research_chain": "all-weather-instrument-selection",
   "research_version": "AW-NG-INSTRUMENT@1.0.0",
-  "review_required": true,
+  "retained_hypothesis": "FIXED-BASKET-COMMODITY-ROLL-SELECTION",
+  "retained_hypothesis_status": "NOT AUTHORIZED",
+  "review_required": false,
   "stage": "I0",
-  "status": "RESULT_READY"
+  "status": "CLOSED — I0 ACCEPTED — I1 NOT AUTHORIZED",
+  "stock_style_replacements": "NOT QUALIFIED",
+  "treasury_gold_cash_replacements": "PRIOR COVERED"
 }
