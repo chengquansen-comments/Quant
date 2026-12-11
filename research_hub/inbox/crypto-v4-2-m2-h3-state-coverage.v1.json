@@ -1,0 +1,71 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v4-2-m2-h3-state-coverage",
+  "task_version": "v1",
+  "objective_version": "v4.2",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-2-m1-h2-state-coverage",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/77410271f36862ef39d923eb46ea678f16f839a8/research_hub/inbox/crypto-v4-2-m1-h2-state-coverage.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/043415e6ff8e0c584546740a44355c03ddcdfb47/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m1-h2-state-coverage/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/fc70598d8d571b6e0059aa5aa3ec60382487c74d/research_hub/projects/crypto-cycle-surface/objectives/v4.2.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/3bd73ac9c0bb6dee5fb6a1308d498b6c22987abf/research_hub/inbox/crypto-v4-1-cycle-scenario-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b265b2b3321eebca3047636fea81574a7510e2f6/research_hub/inbox/crypto-v4-2-m0-objective-and-validation-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "request_id=crypto-v4-2-m2-dispatch-20261211-v1。仅H3 L2冻结归档描述授权，零费用。等回撤下出清与修复可能不同步；先查非重复及定义门槛。Planning明确：原M3 Review仅接受候选预注册，未批准唯一C1/C2实现；本Task不补授定义批准。当前只允许非重复核验、定义澄清、待批协议及覆盖元数据核对，不执行状态分析。",
+  "experiments": [
+    {
+      "experiment_id": "novelty-gate",
+      "method": "先读取原M3/S0/S1/S2-A/B/M0固定Review及底层结果，逐项比较问题、定义、输入、覆盖、阈值双侧、集中度、负面结果及拟新增状态异步/等回撤反例。重复则NO_INCREMENT，后续未运行，交八文件。"
+    },
+    {
+      "experiment_id": "definition-approval-gate",
+      "method": "原M3 Review明确C1过去60完整日成交额90分位、40%回撤关注、单日确认；C2三次结算1秒容差、过去21日绝对值中位带、双日确认。尚无已批准唯一C1分位算法及边界、C2带宽公式/滞后/连续日与日频确认实现。保留原候选约束，逐项登记歧义、备选语义、依据、缺失及待批项；只用纸面或符号例说明，不读取历史状态结果、不执行候选或选择最佳口径。明确DEFINITION_APPROVAL_REQUIRED；即使提出唯一建议，也须Planning独立Review及用户另授权后另发正式Task，不能本轮自行批准。"
+    },
+    {
+      "experiment_id": "conditional-prespec-and-support",
+      "method": "仅设计待批协议及核对已有覆盖元数据。数据限冻结Binance BTC现货完成日线、原始载荷成交额/主动成交（同源非独立）、资金费率、回撤及原M2/S0/S1事件簇；不新增OI、清算、鲸鱼、社交或链上指标。登记输入版本/哈希、UTC日界、08/16/次日00结算及可见时钟、暖机、共同窗、回撤档、事件/减半区间、未知/缺失、最小支持、配对及最大事件/完整区间剔除规则。未批准定义不得计算状态或暖机后实际候选支持；只列待冻结项。"
+    },
+    {
+      "experiment_id": "conditional-state-description",
+      "method": "本轮标NOT_RUN_DEFINITION_APPROVAL_REQUIRED（若重复则NOT_RUN_NO_INCREMENT）。未来另授权且唯一口径、事前固定协议及支持齐备后，才可登记C1/C2已出现/未出现/未知、等回撤异状态、异步冲突正反例、事件集中度及分别删除最大事件与最大完整区间后的描述支持。缺失不等于不存在；重叠日线/同事件/同源指标不计独立周期。不得本轮执行或自行解锁。"
+    }
+  ],
+  "primary_metric": "非重复性及定义批准门槛的可复核裁决；NO_INCREMENT或DEFINITION_APPROVAL_REQUIRED均为有效交付，状态分析未运行不算失败。",
+  "baseline": "原M3趋势负增量、30日MAE MSE及Vol30/Down30/EWMA强基线保持；Binance归档联合2324/76/1、父2342/77/1、深侧350/14删最大事件5删最大折0，严格共同0；原M1/H2描述结论不升级。",
+  "acceptance_criteria": [
+    "G1 五项旧研究对照，重复则NO_INCREMENT。",
+    "G2 明确唯一批准口径缺失，C1分位算法/边界、C2带宽/滞后/连续日/日频时钟确认逐项澄清并列待批；不自行批准，不依据历史选择。",
+    "G3 仅核已有覆盖元数据及待冻结输入/共同窗/暖机/未知规则；未批准不得运行状态覆盖。",
+    "G4 等回撤反例及异步冲突仅设计登记规范，实际分析标NOT_RUN。",
+    "G5 最大事件及最大完整区间两种单独剔除仅设计，未运行明确标记。",
+    "G6 C级仅L2描述，不升级时点或预测因果。",
+    "G7 NO_INCREMENT或DEFINITION_APPROVAL_REQUIRED结案，保留全部原门槛；后续另授权。",
+    "G8 标准八文件、固定代码/证据SHA、来源哈希或不可核原因、待批协议及复核方法；UNDER_REVIEW，经既有Codex→原Planning通路发送唯一REVIEW_REQUEST，保存实际回执，等待独立Review。"
+  ],
+  "stop_condition": "唯一授权H3 L2冻结归档范围，零费用；本轮无唯一批准C1/C2口径，非重复通过也仅定义澄清、待批协议及已有覆盖元数据核对，停止状态分析。禁止未来收益/风险标签、拟合、回测、阈值搜索、仓位优化、新数据、时点升级、采购/联系、节点、采集、前瞻、其他机制、生产及交易。365日CLOSED；原M1≥2完整合格宏观周期；原M3保持30日MAE MSE、Vol30/Down30/EWMA及趋势负对照、≥32分离标签、≥2合格完整折、≥5%经济增量、Holm0.05、499 bootstrap、≥30日区块、60%正折、最大事件/折剔除；统计实现细节仍待原门槛批准，不切换期限。UTC次日00:15与Z2 UTC20独立。S2-E2暂缓、真实UTXO BLOCKED；无新授权next_task=null。保持Z2/JM8/V7、生产停采、自动委托关闭及既有自动派发状态，不改main。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "lease_seconds": 5400,
+  "max_attempts": 3
+}
