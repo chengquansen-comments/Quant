@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796954626,
+  "source": {
+    "commit": "821365137f1fe26d39f66617c9a2c7f0d6d3d029",
+    "path": "research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "f5e3e2544cc3527ac323bd0cdf1d6b45debaeaed38e52fcf42dc05de13a2081f"
+}
