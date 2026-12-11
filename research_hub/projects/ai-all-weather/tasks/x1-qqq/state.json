@@ -2,7 +2,7 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-aw-x1",
-  "revision": 3,
+  "revision": 4,
   "run_id": "aw-x1-qqq-fixed-v1",
-  "status": "RESULT_READY"
+  "status": "UNDER_REVIEW"
 }

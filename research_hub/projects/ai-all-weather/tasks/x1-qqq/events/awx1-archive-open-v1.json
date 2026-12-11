@@ -1,0 +1,15 @@
+{
+  "action": "open-review",
+  "actor": "chatgpt-planning",
+  "at": 1796992262,
+  "request_hash": "d914575bb74c0547b896e7d69d475eec65a0c9c4947a49ea9cc94c2aed8ae002",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-aw-x1",
+    "revision": 4,
+    "run_id": "aw-x1-qqq-fixed-v1",
+    "status": "UNDER_REVIEW"
+  }
+}
