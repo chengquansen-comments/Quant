@@ -1,0 +1,7 @@
+metric,value
+primary_63_dates,128
+independent_intervals,39
+I5_MSE_gain_vs_E1,-0.24496094273301727
+I5_MSE_gain_vs_I3,-0.21323017164278246
+I5_mean_rank_IC,0.11428571428571427
+I5_rank_IC_edge_vs_I3,-0.048660714285714286

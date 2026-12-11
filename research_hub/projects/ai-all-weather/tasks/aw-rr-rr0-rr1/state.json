@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "89a0c55d0f6e47d49bab2ef5319f2ad3",
-  "lease_until": 1797005197,
-  "owner": "codex-aw-rr",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-aw-rr",
+  "revision": 3,
+  "run_id": "awrr-fixed-evaluation-v1-1",
+  "status": "RESULT_READY"
 }

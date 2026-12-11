@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-aw-rr",
+  "at": 1796992805,
+  "request_hash": "e36659afe4e605de5c1e956fdd2979433284167a596f2197325a88eba2328e2b",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-aw-rr",
+    "revision": 3,
+    "run_id": "awrr-fixed-evaluation-v1-1",
+    "status": "RESULT_READY"
+  }
+}

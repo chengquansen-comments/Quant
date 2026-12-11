@@ -1,0 +1,148 @@
+{
+  "baseline_results": [
+    "ERC100-M4375@1.2.0在5/10/20bp逐日复现，主成本CAGR 7.4406%，最大回撤15.7748%。"
+  ],
+  "code_commit": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "QQQ",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，原始共同面板自2007-05-30，主预测按成熟标签截至2026-08-31。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+        "scope": "原六资产冻结总回报面板",
+        "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/qqq_normalized_panel.csv.gz",
+        "scope": "只读沿用AW-X QQQ共同交易日面板",
+        "sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/hierarchical_allocation_audit.csv",
+        "scope": "固定A0/A2/A5目标锚点",
+        "sha256": "c1a39e5bc46c271019352951480326e7cb70a3ac67b9b62d443408595e7a4323"
+      }
+    ],
+    "visibility": "冻结历史市场数据；月末信号，下一常规开盘标签。年度模型只使用至少五年且标签完成的记录。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/independent_recheck.json",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/reproduction_validation.json",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/candidate_selection.md",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/next_experiment_protocol.md"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "rr-0",
+      "metrics": {
+        "anchor_snapshots": 669,
+        "baseline_cagr": 0.07440633784930276,
+        "baseline_max_drawdown": 0.1577476034956149,
+        "fixed_anchor_dates": 223,
+        "v5_candidates": 184
+      },
+      "outcome": "COMPLETE — 基线、QQQ、184候选查重和固定边际诊断通过。"
+    },
+    {
+      "experiment_id": "rr-1",
+      "metrics": {
+        "I5_MSE_gain_vs_E1": -0.24496094273301727,
+        "I5_MSE_gain_vs_I3": -0.21323017164278246,
+        "I5_mean_rank_IC": 0.11428571428571427,
+        "I5_positive_rank_IC": 0.6484375,
+        "I5_rank_IC_edge_vs_I3": -0.048660714285714286,
+        "candidate": null,
+        "first": "2016-01-29",
+        "gates": {
+          "mse": {
+            "confidence_support": false,
+            "intervals": [
+              {
+                "high": -0.05525035168098623,
+                "low": -0.4978546134190371,
+                "p_one_sided": 0.9910044977511244
+              },
+              {
+                "high": -0.07064005783482034,
+                "low": -0.41526235793700694,
+                "p_one_sided": 0.9960019990004998
+              }
+            ],
+            "p_holm": 1.0,
+            "point_gate": false,
+            "robust": {
+              "delay": false,
+              "enough_intervals": true,
+              "maximal_year_removal": false,
+              "nearby_segments": false,
+              "nonoverlap": false,
+              "without_stock": false
+            },
+            "status": "FAIL"
+          },
+          "rank": {
+            "confidence_support": false,
+            "intervals": [
+              {
+                "high": 0.21652901785714276,
+                "low": 0.01516741071428573,
+                "p_one_sided": 0.014492753623188406
+              },
+              {
+                "high": 0.037946428571428575,
+                "low": -0.14018973214285715,
+                "p_one_sided": 0.8585707146426786
+              }
+            ],
+            "p_holm": 1.0,
+            "point_gate": false,
+            "robust": {
+              "delay": false,
+              "enough_intervals": true,
+              "maximal_year_removal": false,
+              "nearby_segments": false,
+              "nonoverlap": false,
+              "without_stock": false
+            },
+            "status": "FAIL"
+          }
+        },
+        "independent_intervals": 39,
+        "last": "2026-08-31",
+        "primary_63_dates": 128
+      },
+      "outcome": "COMPLETE — 独立收益预测门槛未通过，主候选为空。"
+    }
+  ],
+  "failed_experiments": [
+    "I5在63日MSE及Rank IC独立增量未通过。E4仅为原趋势状态及长期先验的经济诊断。"
+  ],
+  "input_hash": "d5fc5e4be960db5ac7f12b121ba4430aad30d1cd56e45ee54621c5838e052ede",
+  "limitations": [
+    "全部为已见历史。相关的SPY与QQQ按同一时间区块抽样。",
+    "风格归因限于价格型Beta。局部快照不合成为策略净值。"
+  ],
+  "output_hash": "2409de1733a08fe86c1a9f29eca498c6407fd84008c341dce46593faa485fd0e",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -m tools.market.all_weather_rr && python -m tools.market.all_weather_rr --phase report && python -m tools.market.all_weather_rr_verify",
+  "robustness_results": [
+    "配对月度区块1/3/6，2,000次；真实成熟标签、年度purge、延迟和非重叠复核。",
+    "128个主月末、39个非重叠区间。2016—2020与2021—2026有效，2008—2015仅用于预热及训练。"
+  ],
+  "run_id": "awrr-fixed-evaluation-v1-1",
+  "task_id": "aw-rr-rr0-rr1",
+  "task_version": "1.1.0"
+}
