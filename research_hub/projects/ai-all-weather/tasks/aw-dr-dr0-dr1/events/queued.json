@@ -1,0 +1,13 @@
+{
+  "action": "submit",
+  "actor": "codex-aw-dr",
+  "at": 1796999751,
+  "source": null,
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "acb022587a66e46b879968b84ee704d9750fb1d77aa209c77c8d3d17bbd530f9"
+}
