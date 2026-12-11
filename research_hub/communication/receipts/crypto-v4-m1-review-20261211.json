@@ -1,0 +1,43 @@
+{
+  "request_id": "crypto-v4-m1-review-20261211-v1",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "target_turn_id": "bb3beb05-da2f-48eb-9390-2e6f84f56d43",
+  "target_turn_at": "2026-12-11T01:57:30.399Z",
+  "native_send_received": {
+    "threadId": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+  },
+  "evidence_commit": "a9ab7358a12671c92847b96bdbc2e3891380740e",
+  "review_commit": "f9463356c52012bb45fdb7ad5717996ab36649a3",
+  "review_path": "research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+  "consumption_commit": "a96a49761af47ff2f8aba2b81134863eab602122",
+  "verdict": "ACCEPTED",
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m2-btc-reset-description",
+    "task_version": "v1"
+  },
+  "active_consumer_probes": [
+    {
+      "at": 1796954253,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796954268,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796954282,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796954298,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796954322,
+      "state": "CONSUMED"
+    }
+  ],
+  "eight_files_reproduced": true,
+  "go_checks_passed": true
+}

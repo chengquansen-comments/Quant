@@ -1,0 +1,17 @@
+{
+  "version": "btc-reset-description@1.0.0",
+  "thresholds": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "entry_consecutive_closes": 2,
+  "exit_consecutive_closes": 2,
+  "water_duration_context_days": 90,
+  "after_exit_observation_days": 90,
+  "cutoff": "UTC completed daily bar; next day 00:15 UTC audit cutoff",
+  "purpose": "descriptive review, no effect test or position rules",
+  "gap_rule": "retain known running high; reset confirmations and end active descriptive episode as censored; no forward fill",
+  "false_reset": "within 90 calendar days after exit confirmation, a completed close falls below the observed episode's lowest completed close; absence of a low requires complete observed follow-up",
+  "regime_return": "log price ratio to trailing 365 completed close mean, undefined on a gap or insufficient history"
+}
