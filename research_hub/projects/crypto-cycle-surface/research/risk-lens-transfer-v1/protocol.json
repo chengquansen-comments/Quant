@@ -1,0 +1,31 @@
+{
+  "version": "crypto-sleeve-risk-lens-transfer@1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "source_commit": "2a195c634d5675f2c3118ef23464d6354fe0f03c",
+  "dependency_commit": "9b8b150d617e48353ca11ec99f5d0089b5cd15eb",
+  "closed_effect_review": "f07320eb63a82b58801ead403ca13411ee0e2157",
+  "question": "BTCUSDT 的 30 日趋势负增量在同原点 BTC 参考价中是否仍出现？较长参考价历史是否改变描述性结论？",
+  "scope": [
+    "完全匹配训练和测试原点的 BTCUSDT、BTC-REF",
+    "BTC-REF 原 C 共同因子口径的最长样本"
+  ],
+  "horizon_days": 30,
+  "baselines": [
+    "Vol30",
+    "Down30",
+    "EWMA"
+  ],
+  "candidate": "对每组基线仅加入原冻结趋势 T-A，不调整参数、指标及交易规则。",
+  "primary": "原 C 30 日后续收盘路径最大不利波动 MSE，计算 1−候选 MSE/基线 MSE。",
+  "maturity": "原 C 信号为 UTC 完成日线，次日 00:15 UTC 可见；沿用标签路径、原减半折、训练隔离、每折最少 30 个成熟训练原点。",
+  "matching": "两数据源必须在同一日历；匹配要求原 C 全部共同因子及完整标签路径在两源同时有效。分别对本源标签训练，比较均扣同源基线。",
+  "fit": "沿用冻存 C 路径的 Ridge（训练均值、样本标准差、惩罚 0.10、截距免罚、预测剪裁 0 至 1）。",
+  "diagnostics": {
+    "bootstrap_replications": 499,
+    "calendar_block_days": 30,
+    "bootstrap_seed": 630840,
+    "note": "按折重抽相同固定 30 日日历区块的候选/基线配对损失并计算描述性区间，折内缺数保留；逐折、删最大绝对配对损失贡献区块及折后复算。此诊断不运行新的正式显著性验收或挑参数。"
+  },
+  "decision_rule": "沿用原 5% 经济效应要求和强基线边界。较长 BTC 参考价仅为同市场另一观测档案，不能作为独立前瞻或可交易 Z2 报价。诊断不重启已关闭的 365 日检验，不产生仓位建议。",
+  "evidence_level": "E2 已见历史，真实前瞻 0。"
+}
