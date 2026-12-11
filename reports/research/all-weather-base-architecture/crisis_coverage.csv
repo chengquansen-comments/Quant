@@ -1,0 +1,4 @@
+threshold,raw_daily_qualifications,raw_threshold_entries,episodes,complete,left,right,disjoint_complete_years,complete_macro_clusters,repeated_touches_during_active,qualifying_days_within_events
+0.1,783,43,8,7,0,1,6,6,35,2083
+0.15,497,27,5,5,0,0,5,5,22,1691
+0.2,293,13,3,3,0,0,3,3,10,1518

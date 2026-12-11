@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "fixed_capital_anchors": {
+    "P0-RV10": 0.5,
+    "P0-RV10-ERC100": 0.0
+  },
+  "windows": {
+    "train": [
+      "2008-06-02",
+      "2015-12-31"
+    ],
+    "validate": [
+      "2016-01-01",
+      "2020-12-31"
+    ],
+    "review": [
+      "2021-01-01",
+      "2026-11-30"
+    ],
+    "full": [
+      "2008-06-02",
+      "2026-11-30"
+    ],
+    "2008": [
+      "2008-06-02",
+      "2009-03-10"
+    ],
+    "2020": [
+      "2020-02-19",
+      "2020-03-23"
+    ],
+    "2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "2008-calendar": [
+      "2008-06-02",
+      "2008-12-31"
+    ],
+    "2020-calendar": [
+      "2020-01-01",
+      "2020-12-31"
+    ]
+  },
+  "costs": [
+    5,
+    10,
+    20
+  ],
+  "clock": "month-end or commodity protection close, next regular open",
+  "source": {
+    "SPY": "0a4056427d31522e1904b5ead6f13310df900ef67ec6237eb4b06f6d9977d2cc",
+    "TLT": "2bf2fa79ab9879dcdd2120578098a4fdf6b3d9a3537c25ccd3b798a65d80280a",
+    "IEF": "4f57ec070ac2432ed03600d30f40889cf659a4b51158e07ccf9e5df21f4dc4d7",
+    "GLD": "1f9cc9acddb13c334167dc1511581ec398ee10b55c81518e29b63475f1955736",
+    "DBC": "9f91677cb793a11332ac46b01a5db989c862fe21c6d06292edf936730455d4e2",
+    "BIL": "677a723b15aa8c10e7cf36b65723239ebbe837e6d9519be0be14153fa17cc8fa"
+  },
+  "frozen_comparison": "c1a8b9e5394931dbc94cd20e80a2f4f6a440bad34fdfbe54229eb909d68332d8",
+  "script": "eb6bc37e5ae29dd5295cdb1b291f3f0b5b115a0e92f96139a528ddc0bbf8bbc5"
+}

@@ -1,0 +1,72 @@
+{
+  "research": "AW-NG-BASE@1.0.0",
+  "stage": "BASE-0",
+  "frozen": "ERC100-M4375@1.2.0",
+  "archive": "f4628230e6bda2be2085d40ee468b433b18320ea",
+  "evidence": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "window": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "initial_capital": 100000.0,
+  "freeze": {
+    "covariance_days": 210,
+    "shrink": 0.25,
+    "momentum": 0.4375,
+    "gold_shift": 0.05,
+    "rv_budget": 0.1,
+    "dbc_cut": 0.5,
+    "dbc_ma": [
+      20,
+      120
+    ]
+  },
+  "risk_budget": {
+    "SPY": 0.25,
+    "TLT": 0.15,
+    "IEF": 0.1,
+    "GLD": 0.25,
+    "DBC": 0.25
+  },
+  "capital_caps": {
+    "SPY": 0.5,
+    "Treasuries": 0.65,
+    "GLD": 0.3,
+    "DBC": 0.3
+  },
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "timings": "month-end close; next XNYS regular open; observed adjusted total-return prices",
+  "future_labels_sessions": [
+    21,
+    63,
+    126
+  ],
+  "main_drawdown": 0.15,
+  "coverage_sensitivity": [
+    0.1,
+    0.2
+  ],
+  "peak_lookback": 252,
+  "event_grouping": "No repeat until signal trigger peak recovers. Related macro clusters when previous completion and next trigger are <=126 trading sessions apart. Left/right censored excluded from complete tests.",
+  "recovery_weight": "return to the last strictly pre-trigger ERC stock target, assessed at month-end; record before/after the stock trough and before event recovery",
+  "exploratory_correlations": "monthly Pearson and rank, same-date and lagged descriptive evidence, no iid inference",
+  "counterfactuals": "only same-date valid D R D matrices built from prior/current equity volatility, other volatilities, and correlation. All six permutations or Shapley average; fixed previous risk budget equals current. A five-leg equipartition is a diagnostic contrast; chronological risk budgets are identical. The capital reference is the frozen classic allocation.",
+  "attribution": "ordered holdings accounting on observed equity return and dollar PnL, at the window followed by exact compounded reconciliation. No new strategy NAV.",
+  "forward_event_minimum": 8,
+  "minimum_years": 3,
+  "history": "already seen",
+  "next_stage_execution_authorized": false,
+  "candidate_return_backtests": false
+}

@@ -1,0 +1,78 @@
+{
+  "version": "AW-NG-BASE@1.0.0",
+  "scope": "BASE-0",
+  "main_complete": 5,
+  "main_event_years": 5,
+  "macro_clusters": 5,
+  "main_left": 0,
+  "main_right": 0,
+  "gate": false,
+  "crisis_timing_candidate_authorized": false,
+  "months": 223,
+  "covariance_change_correlation": -0.7125382769713472,
+  "rolling_vol_weight_correlation": -0.7420863400780761,
+  "after_trailing_63d_down": {
+    "n": 59,
+    "decreases": 45
+  },
+  "actual_after_month_open_avg": 0.2562006280469445,
+  "actual_daily_avg": 0.256841315143417,
+  "avg_stage_stock": {
+    "B_erc": 0.21792768216254543,
+    "C_caps": 0.21792768216254543,
+    "D_momentum": 0.25576231193288046,
+    "E_gold": 0.25576231193288046,
+    "F_rv10": 0.2563766511146441,
+    "G_final": 0.2563766511146441,
+    "H_held": 0.2562006280469445
+  },
+  "avg_budget_equal_5_difference": 0.029876015272527805,
+  "avg_absolute_sensitivity": {
+    "spy_vol_effect": 0.010106979961702685,
+    "other_vol_effect": 0.004950720358498325,
+    "correlation_effect": 0.0037849342426225317,
+    "cap_change_effect": 2.825567607717178e-17
+  },
+  "top2009": {
+    "start": "2009-03-10",
+    "end": "2009-09-04",
+    "gap": 0.483858009733899,
+    "stage_weights": {
+      "B_erc": 0.13203406598451423,
+      "C_caps": 0.13203406598451423,
+      "D_momentum": 0.08591217708163301,
+      "E_gold": 0.08591217708163301,
+      "F_rv10": 0.11988824670425384,
+      "G_final": 0.11988824670425384,
+      "H_held": 0.12318233693554302
+    },
+    "contributions": {
+      "strategic_stock_underweight": 0.30518371794133237,
+      "risk_parity_vs_classic": 0.07231167197141927,
+      "capital_caps": -6.4626161341211755e-18,
+      "base_momentum": 0.024544534351674068,
+      "rv10": -0.005715102976962216,
+      "compounding_cross_term": 0.0836404765486306,
+      "drift_and_execution": 0.0012950948983303618
+    }
+  },
+  "crisis_recovery_mean": {
+    "spy_minus_portfolio": 0.3368676412374529,
+    "strategic_stock_underweight": 0.2886358782462757,
+    "risk_parity_vs_classic": 0.05231334729704823,
+    "base_momentum": -0.0001884374461981796,
+    "rv10": -0.001889427140352477,
+    "compounding_cross_term": 0.0856514797536126
+  },
+  "recoveries_with_erc_not_restored": 2,
+  "complete_with_positive_portfolio_gap": 5,
+  "complete_with_positive_rp_gap": 5,
+  "positive_gap_excluding_2009_2020": 3,
+  "recoveries_excluding_2009_2020": 3,
+  "mean_gap_excluding_2009_2020": 0.1820641786889976,
+  "spy10_recovery_raw_wins": 5,
+  "spy10_recovery_matched_wins": 5,
+  "spy10_recovery_matched_mean": 0.02560126456538388,
+  "mean_recovery_cap_erc_diff": 5.551115123125783e-18,
+  "effects_scope": "descriptive accounting on observed historical path"
+}

@@ -1,0 +1,34 @@
+{
+  "version": "AW-NG-BASE@1.0.0",
+  "frozen_evidence": "e56aee0e01f7821ebf1567b5612b653063c6a7a7",
+  "files": {
+    "allocation_pipeline.csv": "479a000ae216c1b3ffbff2dde83b8583d6ac0cfdf564967478022385b9973b45",
+    "baseline_reproduction.json": "a9cd2703967542d11e485da0e8c86503fe0d8fd14820753334cd8022e33f7edb",
+    "candidate_selection.md": "9bd600159d213d8c2adb69ad983f54790553e2d497a5e880f191de1b590e2aae",
+    "covariance_sensitivity.csv": "459e8c6fb3998d61e39a964557eeaa2e422090e5c2cd12389f1fc3984ff46531",
+    "crisis_coverage.csv": "e5cd7fd2ef1b6a907aece82f0c9e454804b6cdf66260285cbfdd30337ab4245f",
+    "crisis_recovery_events.csv": "cb2d46e1c37f8b1bce5e09fe22366fc257bcafb1582d80639abfeeb7421f39a9",
+    "diagnostic_summary.json": "45c28d098f171c299ddff4ee8be3907a472daa77fcefa1ffdb6089f9a8219678",
+    "evidence_index.md": "ab99b4c0a8511de4cd3181437af881b4c7370adc49e8a51ad18d3d7bb7dd3bf8",
+    "existing_event_baseline_comparison.csv": "6656e0525fb5ff3b159f384acd9f529e1fc5752ff155919a65dca0817560541b",
+    "existing_strong_baselines.csv": "24751149fb1032eba29c09857ef43eda0cd1d539aa8d8445c054dcfc729bac53",
+    "hypothesis_registry.md": "f5cc5953ae527ebee1a88617e463b8a072c89723577ddb98107f21acffcc9ff7",
+    "index.html": "2a5408771f61dcd9a728f82e9e960c1eb536f8edc172224fb7a74311147acb1a",
+    "next_experiment_protocol.md": "df6e17c9a5608652943d4835048437731c808fcbdb7003c088aac34b2c63b0ce",
+    "objective.md": "8bc517574d1a20596c8502a94722b9ca36688494583694a0046fd7a8a5769306",
+    "opportunity_cost_attribution.csv": "4676ebfaa7a62e1cec7807dbc2b2383c698d799687a2d7298905022372531c74",
+    "prior_research_inventory.csv": "9a86576a650020abd89acfbca53e8bf5f0452419fe8e129f88a0b32706290ff2",
+    "protocol.json": "040e246db60ae7e25d6a99e3425256f5f20ce174751863a12375874ee2fe578b",
+    "recovery_weight_lag.csv": "a880fd70739b2fb55b2d9fa5c985a438600dc11a589b26770fe0c02d65d9a576",
+    "reference/frozen_50_50_comparison.csv": "314f3895a3d26b5e3b2eba818c20a14d0d33b8cb6a09449f3eb0336137954238",
+    "reference/frozen_50_50_protocol.json": "1094ae77a0d1a2f231319fe8550afce36c22785d894e493241284e880bbcb801",
+    "rejected_hypotheses.md": "33d949280c9bc8bc4fc571c6010797a898dbbb9df709f6b91f5912710fa0084b",
+    "risk_budget_attribution.csv": "8cb6de0e8634a82259a37447e7bb7d9290c1bc0add7e85e9f7db7ea1ccbaafa5",
+    "stock_weight_diagnostics.csv": "bff50443dbcabe9c15a48d507a63b5a1a7912b2ccf6a33e05c237b0f00eb4b15",
+    "stock_weight_summary.csv": "bb30e953a2836413fb6a3166a668f6c884ff9ca4743be8645d9bd83731f092e9"
+  },
+  "source_code": {
+    "tools/market/all_weather_base0.py": "e36c75ed0fcb0bba26b850375a77f921b70889abf114ef0a1ae379390be74d94",
+    "tools/market/all_weather_base0_report.py": "fe31fe2cb00b67d927b2757cdf30d9aea95285205a2def53a95ba021952346a6"
+  }
+}
