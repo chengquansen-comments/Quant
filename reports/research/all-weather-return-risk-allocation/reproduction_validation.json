@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "window": "frozen Stage 0 & AW-X data; standalone unpack in clean directory",
+  "compared_files": 46,
+  "byte_exact_files": 46,
+  "differences": [],
+  "archive_sha256": "88f8bf878ada24cb6235b8dd364b8ce6802d054087a20905c6559559ccd71461",
+  "independently_verified": [
+    "labels",
+    "purged training",
+    "18 ridge predictions via alternate solver",
+    "Euler risk accounting"
+  ],
+  "no_market_requests": true,
+  "go_list_passed": true,
+  "go_test_passed": true,
+  "html_viewports": [
+    390,
+    1440
+  ]
+}

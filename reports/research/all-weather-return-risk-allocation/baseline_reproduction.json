@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "version": "AW-RR@1.1.0",
+  "baseline": "ERC100-M4375@1.2.0",
+  "sessions": 4654,
+  "targets": 223,
+  "reproduction": [
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 5,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07585596252972614,
+      "turnover_annual": 2.7104687919434944,
+      "total_cost": 4687.280603734356
+    },
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 10,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07440633784930276,
+      "turnover_annual": 2.709736488192369,
+      "total_cost": 9231.505606563334
+    },
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 20,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07151419293344251,
+      "turnover_annual": 2.708371772003921,
+      "total_cost": 17907.45703628078
+    }
+  ],
+  "baseline_10bp": {
+    "cagr": 0.07440633784930276,
+    "return_total": 2.7716746712874647,
+    "volatility": 0.08191285791023392,
+    "sharpe": 0.7591164903919582,
+    "sortino": 1.0698129224759196,
+    "max_drawdown": 0.1577476034956149,
+    "calmar": 0.4716796718333101,
+    "daily_es95": 0.01198627323182488,
+    "longest_underwater_sessions": 498,
+    "unrecovered_sessions": 139,
+    "excess_vol": 0.08194309589557096,
+    "up_capture": 0.38159018112303106,
+    "down_capture": 0.2022907779280708,
+    "up_months": 148,
+    "down_months": 74
+  },
+  "same_window_SPY_10bp_CAGR": 0.11369306968428908
+}

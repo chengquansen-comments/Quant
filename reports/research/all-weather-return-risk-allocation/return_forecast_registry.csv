@@ -1,0 +1,13 @@
+method,definition,main_gate,label
+E0,零超额收益,False,absolute and ranking for frozen diagnostics
+E1,过去756日每日相对BIL简单超额收益算术均值乘H,False,absolute and ranking for frozen diagnostics
+E2,过去252日每日相对BIL简单超额收益算术均值乘H,False,absolute and ranking for frozen diagnostics
+E3,E1与E2各50%,False,absolute and ranking for frozen diagnostics
+E4,年度训练中按原210至21日收益方向，对单资产、含独立50/50股票篮子估计已成熟同状态收益均值。至少12个月度状态观测且至少4个不重叠同状态整窗，否则回退E1。,False,absolute and ranking for frozen diagnostics
+E5,252日Sharpe，排序专用,False,ranking only
+I0,['hist756_excess_daily'],False,absolute and ranking for frozen diagnostics
+I1,"['base_momentum_sign', 'base_momentum_total']",False,absolute and ranking for frozen diagnostics
+I2,"['rv_excess126', 'rv_vol63', 'rv_momentum_rank', 'rv_vol_rank', 'rv_eligible']",False,absolute and ranking for frozen diagnostics
+I3,"['base_momentum_sign', 'base_momentum_total', 'rv_excess126', 'rv_vol63', 'rv_momentum_rank', 'rv_vol_rank', 'rv_eligible']",False,absolute and ranking for frozen diagnostics
+I4,"['hist756_excess_daily', 'hist252_excess_daily', 'hist252_vol', 'hist252_sharpe', 'hist252_sortino']",False,absolute and ranking for frozen diagnostics
+I5,"['base_momentum_sign', 'base_momentum_total', 'rv_excess126', 'rv_vol63', 'rv_momentum_rank', 'rv_vol_rank', 'rv_eligible', 'hist756_excess_daily', 'hist252_excess_daily', 'hist252_vol', 'hist252_sharpe', 'hist252_sortino']",True,absolute and ranking for frozen diagnostics

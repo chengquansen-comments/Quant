@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "prediction_rows": 5334,
+  "mature_labels": 5082,
+  "verified_ridge_predictions": 18,
+  "max_ridge_solver_residual": 7.632783294297951e-16,
+  "snapshot_dates": 669,
+  "paired_months": 128,
+  "nonoverlap": 39,
+  "checks": [
+    "all label open and mature dates",
+    "annual purge and minimum training",
+    "alternative ridge via augmented least squares",
+    "MSE and IC independently from serialized rows",
+    "Euler and cash normalization",
+    "fixed AW-X anchor equity risk match",
+    "1pp feasibility isolation"
+  ]
+}

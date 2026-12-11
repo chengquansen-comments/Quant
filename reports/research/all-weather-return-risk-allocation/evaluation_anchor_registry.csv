@@ -1,0 +1,4 @@
+anchor,version,reused_awx_route,source,snapshot_count,average_equity_capital,average_equity_euler,cash_fee_model,scope
+RR-B0,ERC100-M4375@1.2.0,A0,cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be,223,0.256376651114644,0.30346038078007337,内层影子收益费前，外层原对照逐腿成交费用,冻结目标和风险快照；本轮只回放六资产原基线
+RR-B1,aw-rr-b1@1.1.0,A2,cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be,223,0.2546277019690141,0.3103210695408514,内层影子收益费前，外层原对照逐腿成交费用,冻结目标和风险快照；本轮只回放六资产原基线
+RR-B2,aw-rr-b2@1.1.0,A5,cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be,223,0.27753833766038544,0.36873379520977934,内层影子收益费前，外层原对照逐腿成交费用,冻结目标和风险快照；本轮只回放六资产原基线

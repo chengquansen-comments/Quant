@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "awx_commit": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "data_version": "same frozen Stage 0 + X1",
+  "raw_market_window": [
+    "1999-03-10",
+    "2026-11-30"
+  ],
+  "frozen_common": [
+    "2007-05-30",
+    "2026-11-30"
+  ],
+  "original_window": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "decision_dates": [
+    "2008-05-30",
+    "2026-11-30"
+  ],
+  "prewarm": 254,
+  "missing_or_duplicate": 0,
+  "warmup_ready": {
+    "63": "2007-08-28",
+    "252": "2008-05-29",
+    "756": "2010-05-28"
+  },
+  "sources": {
+    "qqq_normalized_panel.csv.gz": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+    "data_manifest.json": "75c60600167c43699d6120b114bae46d55edda677aad1fbc8eb452094e781185",
+    "qqq_corporate_actions.csv": "fa0f1c5be0ec79ab2ce464318a3f037e3d72c1506ba1e640a09372b9032c9b64",
+    "hierarchical_allocation_audit.csv": "c1a39e5bc46c271019352951480326e7cb70a3ac67b9b62d443408595e7a4323",
+    "stock_style_regression.csv": "8a31d2c1653429e1bbb167cb72545686aeb67f75bd00abe3aa7cdd5116d3f3d5",
+    "strategy_matrix.csv": "47798baad2a1fb973d0a09bda72bde21efbc603f2c424c57cacc31618f4b790b",
+    "full_comparison.csv": "8ddc10561b85a18758a9150b808a5d439283f11fcd0a56a2916fea6455d70ac7"
+  },
+  "corporate_actions": {
+    "dividends_common": 81,
+    "split_before_common": 1,
+    "local_raw_receipt_sha256": "5cbf4c3a6cf61e8a8a9925424a0a7a4bacaacd6d3c8b9c0918a6b6c2254f3400"
+  },
+  "original_panel_sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+  "qqq_normalized_sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+  "cash": "BIL收盘总回报计超额。快照和基线保留BIL合成开盘、收盘及现金逐段计息。累计标签与基线执行沿已冻结开盘。",
+  "calendar": "XNYS，逐日期、正有限开收盘、0 缺口。复用AW-X分红/拆分核对及归一化总回报，无重复支付分红。",
+  "visibility": "历史供应商总回报序列；采用已知价格比率。无供应商逐日首次接收快照，继续标为已见历史。"
+}

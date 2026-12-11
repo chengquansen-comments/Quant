@@ -1,0 +1,24 @@
+{
+  "v5_candidate_count": 184,
+  "v5_distinct_comparison_routes": 185,
+  "family_counts": {
+    "static": 90,
+    "stock": 30,
+    "dynamic": 21,
+    "execution": 10,
+    "joint": 10,
+    "anchor": 8,
+    "momentum": 8,
+    "marginal": 7
+  },
+  "other_families": 11,
+  "v5_local_archive": {
+    "allocations.csv": "2c4c11fe19ea90c96bde27d35f3c6d64e97e9c567c19fb2d38bff02268fe9462",
+    "comparison.csv": "222c1db95846f073235ec38818551b4df3d3d8d7d3038f557f7d8a2921500a7c",
+    "protocol.json": "96b2ab9ce4aaf493bf859c52a40a16d2552b5c4cb3502387b33eceed799dd63e",
+    "report.md": "071962e22808bef8fb2fe875c15b8d93333ca2af7ddfd6dea05cfc44dfabeddf",
+    "conclusions.md": "f1f0d408dda811f9ad363cec3382d014025b86a579be9468cbbd829758732570"
+  },
+  "earlier_registry": "Stage 0 research_history and archived v2–v5 reports and related fixed chain documents",
+  "version_note": "local v5 raw registry covered by the reproducibility ZIP. Candidate point comparisons are descriptive; modern acceptance is separate."
+}
