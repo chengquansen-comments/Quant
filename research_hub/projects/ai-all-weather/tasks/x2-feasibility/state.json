@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "9828a5bc6fa347dea3aed0b37a3a6414",
-  "lease_until": 1797006679,
-  "owner": "codex-aw-x2",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-aw-x2",
+  "revision": 3,
+  "run_id": "aw-x2-feasibility-v1",
+  "status": "RESULT_READY"
 }

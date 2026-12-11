@@ -1,0 +1,124 @@
+{
+  "baseline_results": [
+    "225套冻结X1策略、档位和执行时钟对账。"
+  ],
+  "code_commit": "441161e9c7c8375a2c3b620117e539532224a9cb",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "QQQ",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，4,654个XNYS交易日，另254日预热。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/manifest.sha256.json",
+        "scope": "X1逐日账本与验证矩阵冻结",
+        "sha256": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/qqq_normalized_panel.csv.gz",
+        "scope": "QQQ含分配开收盘",
+        "sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05"
+      }
+    ],
+    "visibility": "前一收盘决策、下一常规开盘成交。F3仅事后诊断。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/feasibility_verdict.json",
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/reproduce-x2-feasibility.zip",
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/reproduction_validation.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "m0",
+      "metrics": {
+        "reproduced": 225
+      },
+      "outcome": "PASS"
+    },
+    {
+      "experiment_id": "m1",
+      "metrics": {
+        "a4_cagr_gap": 0.032795855373098357,
+        "best_eligible_target_gap": 0.03454707784960637
+      },
+      "outcome": "PASS"
+    },
+    {
+      "experiment_id": "m2",
+      "metrics": {
+        "equity_vs_defense": "risk and opportunity cost conditional",
+        "h2": "MIXED"
+      },
+      "outcome": "MIXED"
+    },
+    {
+      "experiment_id": "m3",
+      "metrics": {
+        "h3": "INSUFFICIENT_FOR_RECOVERY_MECHANISM",
+        "nonoverlap": 221
+      },
+      "outcome": "INSUFFICIENT"
+    },
+    {
+      "experiment_id": "m4",
+      "metrics": {
+        "baseline_loss_events": 35,
+        "events": 70
+      },
+      "outcome": "SUPPORTED HISTORICALLY"
+    },
+    {
+      "experiment_id": "m5",
+      "metrics": {
+        "F2": 8,
+        "best_target": {
+          "cagr": 0.07914599183468209,
+          "drawdown": 0.1543625316334507,
+          "route": "SPY40"
+        },
+        "strict": null,
+        "tested_cases": 36
+      },
+      "outcome": "NO JOINTLY QUALIFIED EXECUTABLE PATH"
+    },
+    {
+      "experiment_id": "m6",
+      "metrics": {
+        "candidate": null,
+        "priority": "战略股票资金与防御融资效率"
+      },
+      "outcome": "NO PROMOTION"
+    }
+  ],
+  "failed_experiments": [
+    "可执行结构前沿无同时达标路径。",
+    "已测按月Oracle在主成本也未同时过线。",
+    "股票目标与实际收盘资本上限不能混用。"
+  ],
+  "input_hash": "38a955a9d9179ae6e0ac6e3d24f89be73655d5f6f7dc1c493cf2600ee7ffe188",
+  "limitations": [
+    "已见历史的固定矩阵，无法证明所有可能配置均不可行。",
+    "Oracle依赖未来信息。",
+    "危机、风险估计与资本风格诊断不构成因果识别。"
+  ],
+  "output_hash": "be4f76509b848b44a9fcefbd8af61d3ef14a1ed465d3cae5b41f66b88baf874c",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "解压离线包、安装 requirements-x2.txt、执行 python -m tools.market.all_weather_awx2",
+  "robustness_results": [
+    "单边5/10/20bp、两种延迟、年度和固定分段。",
+    "配对21/63/126日区块，每项2,000次，报告家族敏感性。"
+  ],
+  "run_id": "aw-x2-feasibility-v1",
+  "task_id": "x2-feasibility",
+  "task_version": "1.0.0"
+}

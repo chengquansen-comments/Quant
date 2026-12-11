@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/manifest.sha256.json",
+      "sha256": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631",
+      "scope": "X1逐日账本与验证矩阵冻结"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/qqq_normalized_panel.csv.gz",
+      "sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+      "scope": "QQQ含分配开收盘"
+    }
+  ],
+  "data_window": "2008-06-02至2026-11-30，4,654个XNYS交易日，另254日预热。",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "visibility": "前一收盘决策、下一常规开盘成交。F3仅事后诊断。"
+}

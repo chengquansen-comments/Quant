@@ -1,0 +1,72 @@
+{
+  "acceptance_criteria": [
+    "复现及对账；在任何新增F2结果之前冻结低自由度矩阵。冻结股票上限50%及其他原资产上限，无杠杆和卖空。",
+    "5/10/20bp、两种执行延迟、配对21/63/126日区块、年度分段、有效样本与多重比较。全窗属于已见历史。",
+    "完整归因、五项假设裁决、可执行与Oracle严格区分，独立离线校验、固定证据及Hub登记。由用户手动转达。"
+  ],
+  "author": "user-authorized-x2",
+  "baseline": "ERC100-M4375@1.2.0；保留X1已有规划结论。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "ai-all-weather",
+      "task_id": "x1-qqq",
+      "task_version": "1.0.0"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "m0",
+      "method": "M0 历史机制盘点，A0/A4/A6、相关强基准、资金和Euler对照复现；失败停止。"
+    },
+    {
+      "experiment_id": "m1",
+      "method": "M1 对SPY的逐日收益桥、复利及不可唯一识别交互；报告年度和已见分段。"
+    },
+    {
+      "experiment_id": "m2",
+      "method": "M2 资金、Euler、收益、尾部与回撤贡献，替代资金来源及边际局部诊断。"
+    },
+    {
+      "experiment_id": "m3",
+      "method": "M3 牛熊参与、危机和恢复期暴露、协方差滞后，复用固定加股对照；R3只做机制诊断。"
+    },
+    {
+      "experiment_id": "m4",
+      "method": "M4 冻结窗口与预注册独立压力事件下的共同下跌、相关性、配置及执行滞后。"
+    },
+    {
+      "experiment_id": "m5",
+      "method": "M5 F1冻结策略，F2低自由度预注册可执行结构与同现金强基准，F3不可交易Oracle；单独标注。"
+    },
+    {
+      "experiment_id": "m6",
+      "method": "M6 裁决H1至H5并排序，最多两条值得评审的方向、唯一优先方向，候选保持null。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:26:55Z",
+  "hypothesis": "AW-X@1.0.0 X2：分别检验股票资金及风险预算、 防御资金机会成本、风险估计滞后、同步损失和约束可行前沿。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "aw-x-excess-return-v1",
+  "primary_metric": "2008-06-02至2026-11-30；以SPY同窗10bp净CAGR 11.3693%和研究基线最大回撤15.7748%诊断可行性。见到终局策略不构成交付必要条件。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/5114a6c6d08dda83057b94020c15190035582c5c/research_hub/projects/ai-all-weather/chains/all-weather-excess-return/planning_review_x1_qqq_20261211.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2770418aed3a5686322862466e9f7a9387136228/research_hub/projects/ai-all-weather/chains/all-weather-excess-return/status.json"
+  ],
+  "stop_condition": "依赖未ACCEPTED不得领取或实验。基线或强基准不能复现即停止。不调参数、不新增资产、不修改生产，后续X3需独立授权。",
+  "task_id": "x2-feasibility",
+  "task_version": "1.0.0"
+}

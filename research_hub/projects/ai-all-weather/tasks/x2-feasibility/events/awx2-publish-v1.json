@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-aw-x2",
+  "at": 1796996587,
+  "request_hash": "d398de2adaf2507fb1069aee670f5dbc0575d3b5625e6dfea60f55efd4870b01",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-aw-x2",
+    "revision": 3,
+    "run_id": "aw-x2-feasibility-v1",
+    "status": "RESULT_READY"
+  }
+}
