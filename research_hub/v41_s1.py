@@ -106,7 +106,7 @@ def compare_clocks(events, inputs):
                         raise ValueError(f"stale or future macro endpoint: {event['event_id']}/{name}")
                     if proof.strftime("%Y-%m-%d %H:%M")!=key["public_cutoff_proxy_utc"]:
                         raise ValueError("archive publication time no longer matches M1")
-        for field in ("valuation_strict","macro_policy_actual","policy_expectations","macro_finance_strict",
+        for field in ("as_of_valuation_strict","macro_policy_actual","policy_expectations","macro_finance_strict",
                       "B_btc_risk","C_repair","capitulation"):
             if event[field]!="unknown":
                 raise ValueError("S0 assigned a state lacking traceable evidence")
