@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-close-order-execution_20261211",
+  "title": "Z2 收盘后挂单与周末续挂研究 `z2-close-order-execution@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "cd71a5904cce55af7a3b23ec9db053fbc3121f33e9439273a531cb8cd9b208ca",
+  "method_sources": {
+    "协议 · protocol.json": "534ff6c0b9accad8eabae6f7e6bd3e1cf234be216a8722880abce4a09065024f",
+    "结果内记录 · results.json": "97e70d9ae3310fc32b2b1185319e527d694de4b8dd8afe6774e558829037d5aa"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "534ff6c0b9accad8eabae6f7e6bd3e1cf234be216a8722880abce4a09065024f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "534ff6c0b9accad8eabae6f7e6bd3e1cf234be216a8722880abce4a09065024f",
+    "report.md": "7576880cc024a13f172b2a48a710c2e352904196c0875ef99322eaa3054ebc9c",
+    "results.json": "ae16fc4e2b63f0edef4a1604885552f62a2566d969c56e9f08bff00a7ba745ec"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
