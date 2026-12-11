@@ -1,0 +1,40 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "objective_id": "crypto-multiscale-cycle",
+  "objective_version": "v4.2",
+  "title": "多尺度周期机制与统一动态资金配置研究",
+  "goal": "构建宏观经济周期、BTC内生风险周期、市场出清与修复驱动的连续资金配置响应面，分别管理新增资金动态定投、存量仓位及现金风险预算；终点为相对强基线的可验证经济价值，而非精确顶底预测或数据工程。request_id=crypto-v4-2-m0-dispatch-20261211-v1；本次仅M0设计与冻结证据只读核对，零费用，不授权回测、拟合、仓位优化、新数据、采购、前瞻、生产或交易。",
+  "hypotheses": [
+    "H1 宏观环境调节BTC周期长度、幅度及风险；允许错位，8年仅假设，须有反例及价格/时间控制。",
+    "H2 BTC内生风险提供回撤之外独立信息；保留MVRV与DD高度相关、365日失败及单一候选预算。",
+    "H3 出清与修复区分相同回撤下后续风险；保留趋势负增量、深跌集中及完整折不足。",
+    "H4 多尺度周期交互提供额外决策价值；不假定同步、线性或必然正增量，未知不等于不存在。",
+    "H5 动态配置在等资金、等风险、扣成本后超越强基线；允许全部假设被证伪，不强制复杂模型晋级。"
+  ],
+  "roadmap": [
+    "M0 目标、H1–H5反证矩阵、L1–L5成功层级、描述/探索/样本外/前瞻分层、双账本及强基线设计；仅本阶段获授权。",
+    "M1以后待独立Review及用户另授权：现有数据优先的描述/探索机制研究，C级仅描述或探索，不作正式PIT。",
+    "正式效果及联合响应面另授权，365日保持结案，原M1/M3门槛不变；Calmar/Sharpe等讨论阈值待批，不自动生效。",
+    "数据补齐按研究价值排序，S2-E2暂缓，真实UTXO原型BLOCKED；新数据、采购、节点、前瞻各独立授权。",
+    "最终双账本、风险配平、成本及现金收益、强基线、样本外和独立前瞻；生产交易另授权。"
+  ],
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/3f6f49f58564f5589b2a2e6f10c76731a0e71434/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7051ce569d8a1629cd7428c2a0da7bf300315880/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r1-local-input-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/3f6f49f58564f5589b2a2e6f10c76731a0e71434/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7051ce569d8a1629cd7428c2a0da7bf300315880/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r1-local-input-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json"
+  ],
+  "author": "chatgpt-planning"
+}
