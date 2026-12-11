@@ -1,7 +1,15 @@
 {
+  "D2_executed": false,
+  "D3_executed": false,
+  "DEST_0": "ACCEPTED",
+  "DEST_1_planning_review": "AUTHORIZED — SINGLE FIXED COMPARISON",
+  "DEST_1_started": false,
+  "authorization_scope": "Fixed D0–D3 only. Preserve original D1 monthly actual amount at the pre-RV10 node. No dynamic switch or production changes.",
   "baseline": "ERC100-M4375@1.2.0",
   "baseline_reproduction": "PASSED",
   "decision_basis": "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/candidate_selection.md",
+  "decision_id": "AW-NG-DEST-PLANNING-ADVANCE@1.0.0",
+  "decision_recorded_at_utc": "2026-12-11T08:14:18+00:00",
   "evidence_commit": "98fa872b115d2b80f2402c5a2538a03aba5bea04",
   "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/evidence_index.md",
   "main_candidate": null,
@@ -14,8 +22,10 @@
     "D1"
   ],
   "new_data": false,
+  "new_task_created": false,
   "next_task": null,
   "no_new_candidate_backtests": true,
+  "prior_result_ready_commit": "7575a016e24b7b1bb83e679cb75b231f41f1310e",
   "production_changed": false,
   "project_id": "ai-all-weather",
   "proposed_disposition": "DEST-1 CONDITIONAL PROPOSAL — NOT AUTHORIZED",
@@ -23,8 +33,9 @@
   "protocol_version": "1.0.0",
   "research_chain": "all-weather-duration-capital-destination",
   "research_version": "AW-NG-DEST@1.0.0",
-  "review_required": true,
+  "review_required": false,
+  "separate_execution_required": true,
   "stage": "DEST-0",
-  "status": "RESULT_READY",
+  "status": "DEST-0 ACCEPTED — DEST-1 AUTHORIZED BY PLANNING, NOT STARTED",
   "time0_archived_commit": "f586971d78b0876d0180384b59f6dd19f4d52b93"
 }
