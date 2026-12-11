@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796967666,
+  "source": {
+    "commit": "7d24f138d132115643907b67db64f8c2540ddbf1",
+    "path": "research_hub/inbox/crypto-v4-2-m2a-h3-state-registration.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "066be00c5c79ff2e6389a6fe7f8d09d55f4409e379b8178408a546919ca0e485"
+}

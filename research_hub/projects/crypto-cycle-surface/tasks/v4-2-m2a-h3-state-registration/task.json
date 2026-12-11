@@ -1,0 +1,69 @@
+{
+  "acceptance_criteria": [
+    "G1 用户批准唯一口径完整落实，输入/来源/哈希/共同窗/精度/事件/配对/异步/支持及剔除规则事前固定提交，冻结先于新增分析。",
+    "G2 合成预期事前冻结，所有边界校验通过才执行真实归档；失败停止并留证。",
+    "G3 逐日九格状态、暖机、缺失及共同有效支持可复算，C级与PIT资格分列。",
+    "G4 等回撤≤2pp无状态选择代表、并列确定性、正反例及事件内异步完整登记。",
+    "G5 最大事件与最大完整区间分别剔除并重配对，主样本及两种逐对证据固定；≥3事件且≥2完整区间强门槛不降，单区间限定描述。",
+    "G6 裁决仅L2，保留全部负面证据，不升级时点、不声称预测或因果。",
+    "G7 零费用、仅冻结旧数据、无未来标签/拟合/回测/阈值搜索/新数据/采购/联系/仓位/前瞻/生产；受控私有分支证据须符合许可。",
+    "G8 标准八文件、固定输入/协议/合成预期/代码/证据SHA、逐日逐对记录或固定引用、复算方法及限制；UNDER_REVIEW，经既有Codex→原Planning通路发送唯一REVIEW_REQUEST，保存实际回执，等待独立Review。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "继承M2定义门槛及原M3负面证据：旧30日归档2324/76/1、父2342/77/1、深侧350/14删事件5删折0、严格共同0、独立前瞻0；旧元数据非新状态支持。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-2-m2-h3-state-coverage",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "freeze-input-and-definition",
+      "method": "在查看新增状态前固定提交输入路径/版本/SHA256、来源快照、许可及受控审阅范围、实际共同UTC窗及覆盖元数据、定点精度（精确十进制，不静默舍入）、合成预期、事件/减半区间、配对/异步/剔除规则。仅既有冻结Binance BTCUSDT完成现货日线、原始报价成交额、同源主动成交、USD-M资金费率、回撤、原M2/S0/S1事件簇；不新增候选。C1前60连续完整UTC日排除当日，最近秩第54顺位，严格大于触发，等号FALSE，单日脉冲；DD≥40%仅关注，不过滤全层。缺当日或完整连续窗/不合格记录UNKNOWN。C2 D日08/16及D+1日00 UTC三槽各唯一同品种记录，±1000ms含边界；缺/重复槽UNKNOWN；f(D)有符号和，B(D)=前21连续完整日|f|中位数，不含当日，每日滚动；|f|>B越界，≤B回带，零带仅精确零。越界武装，持续越界清回带计数，首次回带计1，下一连续完整日回带计2并于第二回带日发单日确认脉冲（研究决策次日00:15，不额外延迟一日），确认后解除武装；无等待上限。缺口/暖机不足清跟踪，初始化或缺口后前序不可确定时UNKNOWN直至新已知越界；该越界日修复脉冲FALSE，随后按状态机。禁止跨缺口确认。C档状态与公开/接收/提交/manifest可见及严格PIT资格分列，Z2 UTC20独立。"
+    },
+    {
+      "experiment_id": "synthetic-boundary-gate",
+      "method": "冻结合成输入及独立预期后才运行有限无真实行情边界测试，覆盖最近秩54/等号/排除当日/连续60日、三槽日期归属/±1000ms/缺重复槽、signed sum、21日滚动带/零带/等号、连续两回带/再越界/缺口/初始化未知/重新武装及C档与PIT分离。逐项对照预期，任何失败停止真实分析；不调整定义寻找历史正向结果。"
+    },
+    {
+      "experiment_id": "state-coverage-and-pairs",
+      "method": "仅冻结协议及合成门槛通过后执行旧归档。输出逐日C1/C2 TRUE/FALSE/UNKNOWN九格、暖机后共同有效日、缺失原因、事件及完整减半区间；按DD[0,20),[20,40),[40,60),≥60%分档，跨不同原事件同档DD绝对差≤0.02；每事件对选DD差最小日期对，禁止用状态选择，等距按左/右日期升序及固定事件ID排序。完整登记异状态、同状态、无匹配、未知；仅双端已知联合状态可计合格差异。事件内异步规则事前冻结，建议按事件内首次已知C1/C2脉冲比较先后/同日/仅一侧/未知，缺口或边界截断不得推断从未出现；不跨事件、不用未来收益风险标签。C1 FALSE/C2 TRUE仅同日不一致，非此前无出清。"
+    },
+    {
+      "experiment_id": "concentration-and-disposition",
+      "method": "按共同有效日数确定最大事件和最大完整减半区间，并列取固定ID最小，分别剔除并按同一规则重新配对，封存主样本及两种剔除逐对记录。强跨周期描述标准至少3不同事件且至少2完整减半区间，主样本及两种单独剔除均满足才称稳健；单完整区间只允许限定样本描述，不降门槛，不把重叠日/配对/同源指标当独立样本。裁决跨周期差异/限定样本差异/高度冗余/支持不足/无新增价值。允许通过固定Git引用在用户授权私有研究分支承载必要受控逐日逐对记录及八文件；先核许可与仓库访问边界，不公开、不提交凭证或无关原始载荷，许可不明停止相应披露并登记阻塞。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "request_id=crypto-v4-2-m2a-dispatch-20261211-v1。用户批准文档61742确定性C1/C2及限定H3 L2运行，零费用。M2非重复门槛已通过；同回撤下可能有异状态及异步，不预设正向结论。仅冻结旧数据描述，不证明预测。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.2",
+  "primary_metric": "合成边界全部通过后的C级状态覆盖、确定性等回撤反例、事件内异步及两种单独剔除可复算；不要求正向结果，不评价未来效果。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/f67978414000fa16ab41f8715ef3cb7990480d32/research_hub/inbox/crypto-v4-2-m2-h3-state-coverage.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/14be5d5a594ae7f03c74d6f7218d0a1c203371b5/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m2-h3-state-coverage/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e3d8b928a7c2f0f9eb172a35ddcf340c99180cd5/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m2-h3-state-coverage/runs/crypto-v4-2-m2-h3-definition-gate-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/v4_m3_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/fc70598d8d571b6e0059aa5aa3ec60382487c74d/research_hub/projects/crypto-cycle-surface/objectives/v4.2.json"
+  ],
+  "stop_condition": "唯一授权M2A H3 L2冻结归档描述及有限合成边界校验，零费用。输入/许可不足、冻结缺失或合成失败即停止对应真实分析；支持不足不降门槛，可限定描述或阻塞结案。禁止未来收益/风险标签、拟合、回测、阈值搜索、仓位优化、新数据、采购/联系、节点、采集、前瞻、时点升级、其他机制、生产及交易。365日CLOSED；原M1≥2完整宏观周期；原M3 30日MAE MSE、Vol30/Down30/EWMA及趋势负对照、≥32分离标签、≥2完整合格折、≥5%经济增量、Holm0.05、499 bootstrap、≥30日区块、60%正折、最大事件/折剔除不变；统计细节仍待正式批准。S2-E2暂缓、真实UTXO BLOCKED。无新授权next_task=null。保持Z2/JM8/V7、生产停采、自动委托关闭及既有自动派发状态，不改main。",
+  "task_id": "v4-2-m2a-h3-state-registration",
+  "task_version": "v1"
+}
