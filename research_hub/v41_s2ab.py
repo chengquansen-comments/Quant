@@ -30,7 +30,7 @@ REASONS = {
     "no_public": 1, "no_commit": 2, "late_receipt": 4, "no_receipt": 8,
     "no_payload": 16, "mismatch": 32, "definition": 64, "duplicate": 128,
     "no_direct_cap": 256, "version_conflict": 512, "missing_record": 1024,
-    "no_revision_history": 2048,
+    "no_revision_history": 2048, "incomplete_session": 4096,
 }
 
 
@@ -184,6 +184,8 @@ def audit_market(inputs, scope, cutoff):
                 issues.append("no_payload")
             elif not match:
                 issues.append("mismatch")
+            if kind == "s" and (quality == "INCOMPLETE_OFFICIAL_SESSION" or close != opened + D - 1):
+                issues.append("incomplete_session")
             if kind == "s" and not taker_ok or kind == "f" and unit != "ratio":
                 issues.append("definition")
             if len(items) > 1:
@@ -203,6 +205,7 @@ def audit_market(inputs, scope, cutoff):
                           complete <= received <= visible <= nearby_deadline)
             group.append({"kind":kind,"key":key,"instrument":instrument,"unit":unit,
                           "status":classification,"issues":issues,"matched":match,"taker_matched":taker_ok,
+                          "normalized_quality":quality,
                           "observation_start_utc":stamp(opened),"observation_completed_utc":stamp(complete),
                           "cutoff_utc":stamp(deadline),"settlement_public_proxy_utc":stamp(proxy),
                           "first_public_same_version_utc":first_public,"received_utc":stamp(received),
@@ -235,6 +238,8 @@ def audit_market(inputs, scope, cutoff):
     near = [r for d in sorted(observed_near) for r in spot_groups[d]]
     summary = {
         "generation":m["generation"],"expected_spot_days":len(expected),"missing_spot_days":missing,
+        "spot_days_without_a_matched_complete_payload":[
+            {"session":d,"records":spot_groups[d]} for d in expected if d not in matched_spot],
         "market_normalized_rows":{"spot":len(spot),"funding":len(funding)},
         "matched_distinct_keys":{"quote":len(matched_spot),"taker":len(matched_taker),"funding":len(matched_funding)},
         "keys_with_extra_versions_or_duplicates":{"spot":sum(len(g)>1 for g in spot_groups.values()),
@@ -242,6 +247,7 @@ def audit_market(inputs, scope, cutoff):
         "raw_groups":len(records),"raw_spot_timestamp_units":dict(Counter(
             row["raw_timestamp_unit"] for g in spot_groups.values() for row in g if row["matched"])),
         "funding_actual_spacing_ms":{str(k):v for k,v in sorted(gaps.items())},
+        "funding_min_max_actual_spacing_ms":[min(gaps),max(gaps)],
         "funding_max_nominal_deviation_ms":max(abs(t-(t+EIGHT//2)//EIGHT*EIGHT) for t in matched_funding),
         "funding_8h_slots_missing":len(set(range(min(slots),max(slots)+1,EIGHT))-slots),
         "settlement_frequency_limit":"Observed interval differences and nominal slot gaps describe only matching rows; official historic schedule and completeness are unverified.",
