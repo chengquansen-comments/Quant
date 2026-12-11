@@ -1,0 +1,241 @@
+{
+  "authorization": "S2-E1 documentation only; zero external cost. No series/API acquisition, provider contact, purchase, effect work or forward work.",
+  "task_commit": "d59001b84cd329921011f7b724144ba6e90669bb",
+  "task_path": "research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.v1.json",
+  "run_id": "cycle-scenarios-v4-1-s2-e1-01",
+  "analysis_review_date_utc": "2026-12-11T03:59:09Z",
+  "anchor_cutoff": "2026-05-23",
+  "evidence_commit": "130fb363fdc006536e28e03a83ff6e0ec57b8ce0",
+  "frozen_sample_design": {
+    "windows": [
+      [
+        "2010-07-18",
+        "2017-12-31"
+      ],
+      [
+        "2018-01-01",
+        "2026-05-23"
+      ]
+    ],
+    "probe_dates": {
+      "2013-03-11": "BIP 50 链分叉重组；若该指标当期不存在，保留负证据。",
+      "2015-01-14": "早期深跌；固定 BTC-REF 回撤约84.5%，仅作选日。",
+      "2017-10-15": "早窗常态；固定 BTC-REF 回撤约1.7%。",
+      "2020-03-12": "后窗深跌；固定 BTC-REF 回撤约74.7%。",
+      "2022-09-09": "S2-A/B 价格乘供应差异待归因。",
+      "2022-09-10": "S2-A/B 价格乘供应差异待归因。",
+      "2022-09-11": "S2-A/B 价格乘供应差异待归因。",
+      "2022-09-12": "S2-A/B 价格乘供应差异待归因。",
+      "2024-09-15": "供应商 computed_at 开始跟踪月份的边界核验；非已知首版。",
+      "2025-07-02": "平台 PIT 扩展月初的边界核验；非承诺有该日。",
+      "2025-08-15": "后窗常态；固定 BTC-REF 回撤约5.0%。"
+    },
+    "limits": {
+      "vendors_per_authorization": 1,
+      "requested_dates": 11,
+      "all_http_requests_including_metadata_and_retry": 36,
+      "max_version_records": 22,
+      "max_metric_values": 66,
+      "total_uncompressed_bytes": 262144,
+      "wall_minutes": 30,
+      "total_usd": 0,
+      "max_versions_per_date": 2
+    },
+    "required_fields": [
+      "BTC",
+      "UTC observation period end",
+      "first_public UTC and provenance",
+      "version and predecessor or explicit immutable-first marker",
+      "reference-price source, time and version",
+      "circulating supply basis/price methodology",
+      "direct Realized Cap, same-vintage MVRV and matching Market Cap",
+      "UTC actual receipt",
+      "UTC normalized commit plus manifest availability",
+      "request fingerprint, local raw SHA-256, provider attestation if offered",
+      "confirmation/finality and reorg/revision policy",
+      "license scope, retention and permitted reviewer access"
+    ],
+    "acceptance": [
+      "在各窗各核至少一个常态和一个深跌日期，确认目标指标在支持期内可复现。至少一条历史修订病例保留初版和修订版；如果冻结源是只追加且不能给修订，记录有证据的无修订语义以及仍无法验证何时修订，不作替代日期。",
+      "逐行 A/B/C/D，首次公开到次日00:15的同版证据才有研究准入；本次获取时间只作新收据。记录早窗不支持直接失败理由。",
+      "每来源若只能提供后修版、无真实首发/合法时点或无法同版比对，则停在 C/D。对四处差异保留原值，待厘清后另登记口径，不静默修复。"
+    ],
+    "stop": [
+      "仅 E2 另行授权之后可以取。未证明免费且合规、需注册试用/供应商联系/付费、越过硬上限或只能下载完整历史，即停止。",
+      "同一轮只核一个已获权的明确来源；零报价不足以授权。任何日期返回超出范围、首次发布版本缺失或只有最新值，留可复核失败状态。"
+    ]
+  },
+  "cards": [
+    {
+      "id": "cm-realized",
+      "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+      "version": "NDP 1.0；固定 Git 文档",
+      "evidence": "方法",
+      "finding": "CapRealUSD；日频 USD。逐 UTXO 取创建日美元收盘价，以当日最后可用块状态汇总。",
+      "checked_at_utc": "2026-12-11T03:57:58.737448Z",
+      "source_sha256": "4070cea15001ea3eddc66153f1bfb1722af1796770851e6949ff453dc29f6e8c"
+    },
+    {
+      "id": "cm-mvrv",
+      "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md",
+      "version": "NDP 1.0；固定 Git 文档",
+      "evidence": "方法",
+      "finding": "CapMVRVCur；日频无量纲，公式 CapMrktCurUSD / CapRealUSD。现有档有前者但没有直接 CapRealUSD。",
+      "checked_at_utc": "2026-12-11T03:57:59.520755Z",
+      "source_sha256": "6122fd958a87e39e56ddd247378c276eac3a021c69b8508e21de5191f41d6cff"
+    },
+    {
+      "id": "cm-time",
+      "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/asset-metrics-overview.md",
+      "version": "固定 Git 文档",
+      "evidence": "接口文档",
+      "finding": "日网路统计的 00:00 UTC 属计算边界。状态字段仅针对部分人工复核指标，逐块 min_confirmations 不代表这两个日频指标的策略时点。",
+      "checked_at_utc": "2026-12-11T03:58:00.331371Z",
+      "source_sha256": "65ad2d5112e06497ef9cb9a0aa3eace37ad9bd0d7d874b13e996d0c8a494669f"
+    },
+    {
+      "id": "cm-catalog",
+      "url": "https://docs.coinmetrics.io/python-api-client/reference/coinmetricsclient/catalog-v2/catalog_asset_metrics_v2",
+      "version": "Catalog v2 文档，页面未列修订日",
+      "evidence": "目录文档",
+      "finding": "目录接口支持时间范围查询，E1 未调用。普通覆盖开始日与 PIT 首发版开始日须分别取得。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cm-status",
+      "url": "https://availability.coinmetrics.io/",
+      "version": "动态状态页",
+      "evidence": "旁证",
+      "finding": "公开日网路状态页列出两指标名称。这是运行可用性状态，不是逐日版本目录或可下载样本承诺。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cm-api",
+      "url": "https://github.com/coinmetrics/product-docs/blob/8489126ae94aff995d01be44f965327f2640f51e/docs/access-our-data/api/README.md",
+      "version": "API v4；固定 Git 版本",
+      "evidence": "产品",
+      "finding": "Community 是非商业免费子集，Pro 用机构凭证。目录文档不承诺社区可免费提供指定历史 PIT 样本。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cm-license",
+      "url": "https://github.com/coinmetrics/data#license",
+      "version": "CC BY-NC 4.0",
+      "evidence": "许可",
+      "finding": "公开归档适用 CC BY-NC 4.0。符合许可的非商业研究/本机留存与再分享须归属和注明更改；商业、授权使用者及研究平台转交在合同授权后决定。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cc-license",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "version": "CC BY-NC 4.0",
+      "evidence": "许可",
+      "finding": "署名、注明改动、非商业用途条件。公司内部使用并非当然等于非商业。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cm-pro",
+      "url": "https://www.talos.com/our-solutions/data/network-data-pro",
+      "version": "动态产品页，页面未列修订日",
+      "evidence": "定价",
+      "finding": "Network Data Pro 公布产品说明，所查页没有标准美元报价或免费合格样本承诺。未询价。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cm-price",
+      "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/market-data/methodologies/coin-metrics-prices-methodology.md",
+      "version": "固定 Git 方法文档",
+      "evidence": "方法",
+      "finding": "参考价格构造与发布方法有公开说明。没有证据将某条当前定义或标称发布时限绑定到目标历史 UTXO 估值版本。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "cm-pro-terms",
+      "url": "https://coinmetrics.io/wp-content/uploads/2023/06/Master-Terms-June-30-2023-.pdf",
+      "version": "2023-06-30 历史条款",
+      "evidence": "许可",
+      "finding": "订单决定授权。示例条款约束内用、第三方与 AI 使用。当前 Talos 合同、留存、衍生物及审阅权限仍须书面确认，不沿用旧条款作授权。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-standard",
+      "url": "https://docs.glassnode.com/basic-api/endpoints/market",
+      "version": "市场 API OpenAPI 1.0.0",
+      "evidence": "接口文档",
+      "finding": "标准 market/mvrv、market/marketcap_realized_usd 已文档化。标准价格方法使用跨市场聚合，可能因迟报变动；历史逐行价格版本及两个标准 PIT 指标精确 ID/起止待核。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-pit",
+      "url": "https://docs.glassnode.com/data/point-in-time-metrics",
+      "version": "公开覆盖规则，起算月份 2025-07",
+      "evidence": "供应商声明",
+      "finding": "平台从 2025-07 扩展 PIT，历史止于各指标开始跟踪；早期清单包括两个实体调整项。2024-09 起部分行有 computed_at，计算至 API 发布有分布滞后，分位数不作逐行保守上限。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-legacy",
+      "url": "https://docs.glassnode.com/basic-api/endpoints/pit",
+      "version": "官方索引中的 PIT 接口说明；直开受限",
+      "evidence": "接口索引",
+      "finding": "旧版 BTC 实体调整 MVRV 与直发实体调整 Realized Cap 分别为 mvrv_account_based_pit、rcap_account_based_pit，后者日频可选；实体内转移排除。同源分母、价格/聚类版本与共同覆盖仍待核。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-reorg",
+      "url": "https://research.glassnode.com/introducing-point-in-time-data/",
+      "version": "2023-03-15",
+      "evidence": "供应商声明",
+      "finding": "公开说明讨论确认、迟到区块、重组以及实体聚类变化；一般处理流程没有本项目每日期指标确认深度、块哈希、修订前驱与初次公开时间。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-pricing",
+      "url": "https://studio.glassnode.com/pricing?billingCycle=yearly",
+      "version": "当日公开标价，页面未列版次",
+      "evidence": "定价",
+      "finding": "Advanced 年付折算 USD 49/月，个人用途，API Light 14 日，PIT 不包含。Professional 年付起价 USD 584/月，未税；PIT 权益按等级/历史和导出额度另核，15+ 年为产品上限而非目标 PIT 保障。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-api-access",
+      "url": "https://docs.glassnode.com/basic-api/api",
+      "version": "公开接口介绍，标注相对更新",
+      "evidence": "产品",
+      "finding": "此页仍标示 Professional API add-on；与价格页较新的数据权益描述一并登记，目标套餐、费用和可免费验收性待确认。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "gn-license",
+      "url": "https://studio.glassnode.com/terms-and-conditions",
+      "version": "2026-05-21",
+      "evidence": "许可",
+      "finding": "Advanced 个人非商业，Professional 商业内部范围，转授权和再分发需额外权利。存档期限、原始二进制、衍生发布及 GitHub/AI 审阅授权未获。条款限制未经授权自动提取。",
+      "checked_at_utc": "2026-12-11T03:59:09Z",
+      "source_sha256": null
+    },
+    {
+      "id": "bip50",
+      "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki",
+      "version": "BIP 50，2013-03-20，固定 Git 文档",
+      "evidence": "独立文档",
+      "finding": "2013 年 3 月链分叉事后报告。用 2013-03-11 核验链重组口径，无供应商当日发布版的证据。",
+      "checked_at_utc": "2026-12-11T03:58:01.098534Z",
+      "source_sha256": "556392738755ea6c71e208e6e8105c73e3a434671ef5b9a03e715a588049836f"
+    }
+  ]
+}
