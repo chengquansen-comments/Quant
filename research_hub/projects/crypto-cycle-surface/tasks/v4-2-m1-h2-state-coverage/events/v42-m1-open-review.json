@@ -1,0 +1,15 @@
+{
+  "action": "open-review",
+  "actor": "codex-execution",
+  "at": 1796966143,
+  "request_hash": "e840267eafd49cd52c92411c92443f1ba16c09580ac99d7d5ad7c902ca833eaa",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": "7543f168cb054915ef7adee42448879277037247936c55f1c88931d996ec2f3b",
+    "executor": "codex-execution",
+    "revision": 5,
+    "run_id": "crypto-v4-2-m1-h2-coverage-01",
+    "status": "UNDER_REVIEW"
+  }
+}
