@@ -1,0 +1,16 @@
+{
+  "action": "start",
+  "actor": "codex-dest1",
+  "at": 1796977814,
+  "request_hash": "a36c828bb72c2804460b1e1f162bbcdbed5f4554ce1288f43bb3426db912a216",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "cbdbf7695ef34ae6a06a9825e42a2e70",
+    "lease_until": 1796992197,
+    "owner": "codex-dest1",
+    "revision": 2,
+    "status": "RUNNING"
+  }
+}
