@@ -1,0 +1,34 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "objective_id": "crypto-multiscale-cycle",
+  "objective_version": "v4.1",
+  "title": "多尺度周期情景研究与数据证据重建",
+  "goal": "在有限独立周期下建立可反驳的机制与情景证据体系，设计数据证据补齐路线；本次用户授权仅历史描述、情景设计与数据缺口审计，不批准效果拟合、采集或交易。",
+  "hypotheses": [
+    "BTC约四年风险重置与变长宏观周期可能错位；8年仅假设。",
+    "出清、修复及宏观改善可分别发生，需保留反例。",
+    "情景压力测试可揭示配置机制脆弱性但不能证明预测增量。"
+  ],
+  "roadmap": [
+    "S0 冻结历史事件矩阵、情景协议及数据证据缺口",
+    "S1 经Planning验收后另行派发描述性情景复核",
+    "S2 数据补齐及独立前瞻需单独授权",
+    "S3 正式效果与配置仍须原门槛，不复开365日"
+  ],
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json"
+  ],
+  "author": "chatgpt-planning"
+}
