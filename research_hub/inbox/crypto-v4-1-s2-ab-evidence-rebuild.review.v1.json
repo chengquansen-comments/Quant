@@ -1,0 +1,36 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "review_id": "crypto-v4-1-s2-ab-evidence-review-v1",
+  "task_id": "v4-1-s2-ab-evidence-rebuild",
+  "task_version": "v1",
+  "run_id": "cycle-scenarios-v4-1-s2-ab-01",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "request_id=crypto-v4-1-s2-ab-review-20261211-v1。G1–G8存量证据审计交付ACCEPTED，不批准正式效果。八文件读取，原Task 22eaa5c299fa4c11ca8cdbad39e8922453f1f02f与protocol递归一致，内嵌manifest一致。",
+    "G1/G6 独立解码16939条逐记录键及十六进制掩码：现货3353唯一日（C3352/D1），资金费7797唯一键（全C），链上5789唯一日（全C）；A/B均0。2018-02-08为不完整官方交易时段、定义及匹配异常，不是无记录。总量和主动量共用现货记录，不重复计独立样本。",
+    "G2/G3 六近钟日均缺同版首发、提交、首次manifest可见；现货3347晚接收、3353缺公开/提交；资金费7795晚于日截止、7797缺公开/提交。独立解码资金费首末2019-09-10 08:00至2026-10-22 00:00:00.007 UTC，7797名义槽，间隔28799955–28800047毫秒；名义无缺槽不证明官方历史完整性。近结算接收0，结算代理非公开时点。",
+    "G4/G5 冻结scope 499c0a3d99bca4da07609be59ca44b07a1b53dd7为证据祖先（ahead7/behind0），明确按日历切分2010-07-18至2017-12-31与2018-01-01至2026-05-23，独立解码2724/3065日。直接Realized Cap缺失；隐含量恒等回算非独立验证，单一候选预算。第二段4条市值/价格供应相对差异>1e-6须保留定义或版次缺口。许可及价格/重组/修订证据不足。",
+    "G7 逐折汇总核对30日归档2324/76/1、父样本2342/77/1、公开重构及严格0/0/0；参考档3713/122/2仅覆盖敏感性。7日归档2347/294/1，90日2222/25/1。深侧350/14、最大段79.4286%、删事件5、删折0。独立前瞻0，365日结案；无新效果。",
+    "G8 本地存量证据追溯已到边界。建议下一步先做单一BTC链上MVRV/直接Realized Cap同源PIT来源可行性与有限样本验收，再决定是否采购；市场六日/永续历史时点样本为独立备选，不能增加现有Binance完整折。任何供应商联系/试用、下载、采购、持续采集、前瞻均待用户明确授权，预算及许可先定；S3另授权且保留M1≥2周期、M3 32标签/2完整折/5%及原Holm、区块、跨折、剔除门槛。当前无授权内新任务，next_task=null。",
+    "Planning未访问本机row_trace.jsonl、原始载荷或Parquet、未重哈希或运行本地复算，未独立核验全部原始数值、样本原点生成、实际执行时间或供应商许可报价；已核固定证据、键/掩码、时间间隔、区间与逐折汇总及冻结祖先关系。无新增数据、效果、生产、仓位或交易操作。"
+  ],
+  "blockers": [
+    "市场与链上A/B均0；六近钟日缺同版首发/提交，直接Realized Cap缺失。",
+    "Binance归档仅1完整合格折，深侧删最大折后0；历史补齐不创造独立周期。",
+    "新增获取、供应商试用/采购、持续采集、独立前瞻及正式效果均未授权。"
+  ],
+  "next_task": null
+}
