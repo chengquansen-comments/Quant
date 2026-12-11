@@ -1,0 +1,66 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v4-1-s2-r1-local-input-feasibility",
+  "task_version": "v1",
+  "objective_version": "v4.1",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-s2-r0-realized-cap-reconstruction-feasibility",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cf9556dd866a600d8184c7cbccfacb5a974fe877/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cec8cfd6074b72580ae7561f92ac86fedae5a0d5/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r0-realized-cap-reconstruction-feasibility/runs/cycle-scenarios-v4-1-s2-r0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "request_id=crypto-v4-1-s2-r1-dispatch-20261211-v1。仅S2-R1本地输入可行性门槛获授权；只读现有本地资料、冻结证据及公开方法说明，零费用。初步文件名盘点有BTC价格/研究资料，常见Core目录未见blocks/chainstate，H盘空闲约2.10GiB，未登记可信断点或完整prevout；均为待核线索，不是最终证据。可能无法满足真实原型入场，允许可复核阻塞结案。",
+  "experiments": [
+    {
+      "experiment_id": "local-input-inventory",
+      "method": "只读限定H:/Quant及已知本地Bitcoin Core数据目录、已登记研究资料与用户明确允许的路径；记录实际检查UTC、路径、存在/缺失/拒绝访问、文件类型/大小、版本及小型证据哈希。不得全盘扫描、读取凭证或钱包、访问远程挂载、调用节点、下载数据或解析真实交易进行簿记。区分未找到与不存在；初步2.10GiB须复核。"
+    },
+    {
+      "experiment_id": "trusted-checkpoint-and-prevout",
+      "method": "核已有文档/manifest是否证明可信历史断点的高度、块哈希、链工作量、共识验证来源及版本、状态完整性、完整prevout及创建区块/日期、初始UTXO成本基底、分支/确认及许可。逐项标已证/缺失/未知；不运行真实链验证或簿记。区分局部与全网状态；若候选存在仅登记路径和拟议范围，最多12个已验证块、最多两相邻UTC日，不把局部块当完整日。"
+    },
+    {
+      "experiment_id": "price-license-and-pit",
+      "method": "核现有冻结价格版本、币种、时间边界、首发/修订/接收/提交/manifest、与创建日及同源市值供应匹配、来源许可/留存/审阅权。C/B/A及未来待证分列；无已核版本不得升级。保留四差异2022-09-09至12、单一候选预算及原研究时钟次日00:15 UTC，Z2 UTC20独立。"
+    },
+    {
+      "experiment_id": "resource-and-entry-decision",
+      "method": "只读获取CPU型号/逻辑核、可用内存、各候选本地盘可用空间、现有输入大小与研究隔离路径；记录时间、单位、测量方法，区分可用与总量。不做压力测试、不安装依赖、不运行真实原型。若输入齐全，提出待批硬上限（输入字节、块/交易/UTXO、总CPU、墙钟、内存、磁盘/输出、零费用）及预冻结协议、资源回执与总CPU限制方案，仍不得执行。若任一必要证据不足，给逐项阻塞、最小解除条件与停止结论。"
+    }
+  ],
+  "primary_metric": "可独立复核的本地输入门槛矩阵及READY_FOR_SEPARATE_AUTHORIZATION或BLOCKED结论；阻塞亦可通过门槛审计，不等于原型准入。",
+  "baseline": "继承R0归档重算条件可行、B/A未恢复、11项合成数值及资源回执缺口；E1实际A/B共同0、前瞻0、宏观共同周期0，BTC-REF3544/116/2与Binance2173/71/1仅条件上界；全部原负面证据不变。",
+  "acceptance_criteria": [
+    "G1 只读路径盘点有时间、范围、存在性、访问限制与可复核证据，不将未找到当全局不存在。",
+    "G2 可信断点、共识证明、完整prevout、创建区块及成本基底逐项核验；缺项明确阻塞，局部与全网分列。",
+    "G3 冻结价格版本、历史可见性及来源许可逐项核验，不虚假升级A/B。",
+    "G4 CPU、内存、磁盘及候选输入大小只读证据与测量口径明确；不进行压力或真实链计算。",
+    "G5 若输入齐全，仅提交待批路径、冻结候选范围与硬资源上限设计；最多12个已验证块、最多两相邻UTC日；不执行原型。",
+    "G6 若任一必要输入未齐，提交可复核BLOCKED结论、最小解除条件并停止；不得以合成或局部数据冒充全网。",
+    "G7 零费用，无数据下载、采购、节点、真实簿记、采集、前瞻、效果或生产变更；E2暂缓，不派发其他路线。",
+    "G8 标准八文件、固定代码/证据SHA、输入证据哈希或明确不可核原因、复算方法、限制及门槛结论；更新UNDER_REVIEW，通过既有Codex→原Planning通路发送唯一REVIEW_REQUEST，保存实际回执并等待独立Review。"
+  ],
+  "stop_condition": "仅本地输入门槛获授权；S2-R0 ACCEPTED入账且正式Task校验后领取。只读现有本地资料、冻结证据及公开方法说明，零费用。禁止任何新数据下载、购买、试用、供应商联系、部署或调用节点、全链计算、真实簿记、扩大研究计算、采集、独立前瞻、效果拟合、仓位搜索、生产及交易变更。缺可信断点、完整prevout、创建成本、价格版本、许可或资源证据即登记阻塞并停步。即使输入齐全也只提交待批方案，真实原型必须另行授权并冻结输入与资源；最多12已验证块、最多两相邻UTC日不放宽。无后续授权next_task=null。S2-E2暂缓。365日结案；M1≥2完整宏观周期；M3≥32分离标签、≥2完整合格折、≥5%经济增量及原Holm、499次区块bootstrap、≥30日区块、60%正折、最大事件/折剔除门槛不变。保持Z2/JM8/V7、生产停采、自动委托关闭、既有自动派发状态，不改main。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "lease_seconds": 5400,
+  "max_attempts": 3
+}
