@@ -1,0 +1,702 @@
+{
+  "baseline_results": [
+    "归档保留 DD、SMA365 偏离、减半年龄、水下持续，按同原点分列，不训练。"
+  ],
+  "code_commit": "a3ddbaffb426109f07e56fbd4bfee98b20d59802",
+  "data_manifest": {
+    "assets": [
+      "BTC-REF",
+      "BTCUSDT"
+    ],
+    "data_window": "冻结至2026-12-09 UTC；三段参考价完整减半周期及现货单段。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+        "scope": "前置 Planning 锚点",
+        "sha256": "3427102c1f51ee3be1d08468a5d9105d2b0584a598b8cc00bb0cadb70143cf4a"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+        "scope": "前置 Planning 锚点",
+        "sha256": "cbe85719fe7b7b56e59c14d0bebf3ef7036886c1c5f261f2bc19e73c760f6d49"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+        "scope": "前置 Planning 锚点",
+        "sha256": "562878e832f373af62015ddfbf257ad34716265a662bfef0b5f337d28834b68f"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+        "scope": "前置 Planning 锚点",
+        "sha256": "9ae2ef9e56f78783c030cd56b42ac8e61eaa933bf879dc88633752a013923ea4"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+        "scope": "前置 Planning 锚点",
+        "sha256": "925e29994f633ac81b5c560dfb1fa2dba362fbf15d6f2ae853ab1f36555388e0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+        "scope": "前置 Planning 锚点",
+        "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+        "scope": "前置 Planning 锚点",
+        "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+        "scope": "前置 Planning 锚点",
+        "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+        "scope": "前置 Planning 锚点",
+        "sha256": "6c6a48e8f762834b22c2f65a61bf5802cc08e0593802f440bc9d4fd619888aaf"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/a3ddbaffb426109f07e56fbd4bfee98b20d59802/research_hub/v4_m2_scope.json",
+        "scope": "运行前冻结的确认与反例口径",
+        "sha256": "d9da8e8b8662cd28a926131dd21f5d850c7b08467bb758e79e842db3725a0c58"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "原减半及回撤阈值",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+        "scope": "链上风险归档限制",
+        "sha256": "1c418056bb9174cd8397f56c3567400f43b3fa6363a415ca2bab2c55a0fe8d80"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+        "scope": "冻结 UTC 完成日线档案",
+        "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+      }
+    ],
+    "visibility": "E2档案描述；无新严格链上或独立前瞻。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a3ddbaffb426109f07e56fbd4bfee98b20d59802/research_hub/v4_m2_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "price-state-design",
+      "metrics": {
+        "after_exit_observation_days": 90,
+        "cutoff": "UTC completed daily bar; next day 00:15 UTC audit cutoff",
+        "entry_consecutive_closes": 2,
+        "exit_consecutive_closes": 2,
+        "false_reset": "within 90 calendar days after exit confirmation, a completed close falls below the observed episode's lowest completed close; absence of a low requires complete observed follow-up",
+        "gap_rule": "retain known running high; reset confirmations and end active descriptive episode as censored; no forward fill",
+        "purpose": "descriptive review, no effect test or position rules",
+        "regime_return": "log price ratio to trailing 365 completed close mean, undefined on a gap or insufficient history",
+        "thresholds": [
+          0.2,
+          0.4,
+          0.6
+        ],
+        "version": "btc-reset-description@1.0.0",
+        "water_duration_context_days": 90
+      },
+      "outcome": "描述与可用性核验完成，未检验效果"
+    },
+    {
+      "experiment_id": "cycle-description",
+      "metrics": {
+        "earliest_or_trailing": "完整减半折外标为截断、其他档案段或未完成，完整折内仍可能发生个别行情缺口。",
+        "records": {
+          "BTC-REF": {
+            "calendar_gaps": 0,
+            "complete_windows": 3,
+            "first": "2010-07-18",
+            "last": "2026-12-09",
+            "thresholds": {
+              "0.2": {
+                "after_dropping_each_cycle": [
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 14,
+                    "excluded": "2012-11-28",
+                    "new_low_fraction": 0.2857142857142857,
+                    "new_lows_90d": 4,
+                    "resolved_followups": 14,
+                    "starts": 14,
+                    "water90_at_entry": 3
+                  },
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 8,
+                    "excluded": "2016-07-09",
+                    "new_low_fraction": 0.25,
+                    "new_lows_90d": 2,
+                    "resolved_followups": 8,
+                    "starts": 8,
+                    "water90_at_entry": 1
+                  },
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 10,
+                    "excluded": "2020-05-11",
+                    "new_low_fraction": 0.2,
+                    "new_lows_90d": 2,
+                    "resolved_followups": 10,
+                    "starts": 10,
+                    "water90_at_entry": 2
+                  }
+                ],
+                "after_dropping_largest_event": {
+                  "censored_followups": 0,
+                  "confirmed_exits_before_end": 15,
+                  "new_low_fraction": 0.26666666666666666,
+                  "new_lows_90d": 4,
+                  "resolved_followups": 15,
+                  "starts": 15,
+                  "water90_at_entry": 3
+                },
+                "complete_window_results": [
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 1,
+                    "end": "2016-07-09",
+                    "new_low_fraction": 0.0,
+                    "new_lows_90d": 0,
+                    "observed_days": 1319,
+                    "resolved_followups": 1,
+                    "start": "2012-11-28",
+                    "starts": 2,
+                    "water90_at_entry": 0
+                  },
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 7,
+                    "end": "2020-05-11",
+                    "new_low_fraction": 0.2857142857142857,
+                    "new_lows_90d": 2,
+                    "observed_days": 1402,
+                    "resolved_followups": 7,
+                    "start": "2016-07-09",
+                    "starts": 8,
+                    "water90_at_entry": 2
+                  },
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 6,
+                    "end": "2024-04-20",
+                    "new_low_fraction": 0.4,
+                    "new_lows_90d": 2,
+                    "observed_days": 1440,
+                    "resolved_followups": 5,
+                    "start": "2020-05-11",
+                    "starts": 6,
+                    "water90_at_entry": 1
+                  }
+                ],
+                "full_archive": {
+                  "censored_followups": 1,
+                  "confirmed_exits_before_end": 31,
+                  "new_low_fraction": 0.3225806451612903,
+                  "new_lows_90d": 10,
+                  "resolved_followups": 31,
+                  "starts": 32,
+                  "water90_at_entry": 7
+                },
+                "largest_event_observation_share": 0.3293078055964654,
+                "largest_segment": {
+                  "complete_until": "2017-03-28",
+                  "dd_at_entry": 0.37992035394496126,
+                  "end": "2016-12-28",
+                  "end_reason": "confirmed_exit",
+                  "followup": "no_new_low",
+                  "halving_age_at_entry": 374,
+                  "lowest_close": 175.637640561075,
+                  "new_low_day": null,
+                  "observations": 1118,
+                  "sma365_log_ratio_at_entry": 1.6069358297710687,
+                  "start": "2013-12-07",
+                  "water90_at_entry": false,
+                  "water_at_entry": 3
+                }
+              },
+              "0.4": {
+                "after_dropping_each_cycle": [
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 14,
+                    "excluded": "2012-11-28",
+                    "new_low_fraction": 0.5,
+                    "new_lows_90d": 7,
+                    "resolved_followups": 14,
+                    "starts": 14,
+                    "water90_at_entry": 9
+                  },
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 16,
+                    "excluded": "2016-07-09",
+                    "new_low_fraction": 0.5,
+                    "new_lows_90d": 8,
+                    "resolved_followups": 16,
+                    "starts": 16,
+                    "water90_at_entry": 7
+                  },
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 10,
+                    "excluded": "2020-05-11",
+                    "new_low_fraction": 0.5,
+                    "new_lows_90d": 5,
+                    "resolved_followups": 10,
+                    "starts": 10,
+                    "water90_at_entry": 4
+                  }
+                ],
+                "after_dropping_largest_event": {
+                  "censored_followups": 0,
+                  "confirmed_exits_before_end": 19,
+                  "new_low_fraction": 0.5263157894736842,
+                  "new_lows_90d": 10,
+                  "resolved_followups": 19,
+                  "starts": 19,
+                  "water90_at_entry": 10
+                },
+                "complete_window_results": [
+                  {
+                    "censored_followups": 2,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 5,
+                    "end": "2016-07-09",
+                    "new_low_fraction": 0.75,
+                    "new_lows_90d": 3,
+                    "observed_days": 1319,
+                    "resolved_followups": 4,
+                    "start": "2012-11-28",
+                    "starts": 6,
+                    "water90_at_entry": 1
+                  },
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 3,
+                    "end": "2020-05-11",
+                    "new_low_fraction": 0.6666666666666666,
+                    "new_lows_90d": 2,
+                    "observed_days": 1402,
+                    "resolved_followups": 3,
+                    "start": "2016-07-09",
+                    "starts": 4,
+                    "water90_at_entry": 3
+                  },
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 10,
+                    "end": "2024-04-20",
+                    "new_low_fraction": 0.5555555555555556,
+                    "new_lows_90d": 5,
+                    "observed_days": 1440,
+                    "resolved_followups": 9,
+                    "start": "2020-05-11",
+                    "starts": 10,
+                    "water90_at_entry": 6
+                  }
+                ],
+                "full_archive": {
+                  "censored_followups": 1,
+                  "confirmed_exits_before_end": 27,
+                  "new_low_fraction": 0.5185185185185185,
+                  "new_lows_90d": 14,
+                  "resolved_followups": 27,
+                  "starts": 28,
+                  "water90_at_entry": 13
+                },
+                "largest_event_observation_share": 0.29642485248177713,
+                "largest_segment": {
+                  "complete_until": "2016-09-12",
+                  "dd_at_entry": 0.423960512250136,
+                  "end": "2016-06-14",
+                  "end_reason": "confirmed_exit",
+                  "followup": "no_new_low",
+                  "halving_age_at_entry": 441,
+                  "lowest_close": 175.637640561075,
+                  "new_low_day": null,
+                  "observations": 854,
+                  "sma365_log_ratio_at_entry": 0.8456546165680232,
+                  "start": "2014-02-12",
+                  "water90_at_entry": false,
+                  "water_at_entry": 70
+                }
+              },
+              "0.6": {
+                "after_dropping_each_cycle": [
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 17,
+                    "excluded": "2012-11-28",
+                    "new_low_fraction": 0.47058823529411764,
+                    "new_lows_90d": 8,
+                    "resolved_followups": 17,
+                    "starts": 17,
+                    "water90_at_entry": 16
+                  },
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 20,
+                    "excluded": "2016-07-09",
+                    "new_low_fraction": 0.45,
+                    "new_lows_90d": 9,
+                    "resolved_followups": 20,
+                    "starts": 20,
+                    "water90_at_entry": 18
+                  },
+                  {
+                    "censored_followups": 0,
+                    "confirmed_exits_before_end": 21,
+                    "excluded": "2020-05-11",
+                    "new_low_fraction": 0.5238095238095238,
+                    "new_lows_90d": 11,
+                    "resolved_followups": 21,
+                    "starts": 21,
+                    "water90_at_entry": 18
+                  }
+                ],
+                "after_dropping_largest_event": {
+                  "censored_followups": 0,
+                  "confirmed_exits_before_end": 28,
+                  "new_low_fraction": 0.5,
+                  "new_lows_90d": 14,
+                  "resolved_followups": 28,
+                  "starts": 28,
+                  "water90_at_entry": 25
+                },
+                "complete_window_results": [
+                  {
+                    "censored_followups": 2,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 12,
+                    "end": "2016-07-09",
+                    "new_low_fraction": 0.6,
+                    "new_lows_90d": 6,
+                    "observed_days": 1319,
+                    "resolved_followups": 10,
+                    "start": "2012-11-28",
+                    "starts": 12,
+                    "water90_at_entry": 10
+                  },
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 9,
+                    "end": "2020-05-11",
+                    "new_low_fraction": 0.625,
+                    "new_lows_90d": 5,
+                    "observed_days": 1402,
+                    "resolved_followups": 8,
+                    "start": "2016-07-09",
+                    "starts": 9,
+                    "water90_at_entry": 8
+                  },
+                  {
+                    "censored_followups": 0,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 8,
+                    "end": "2024-04-20",
+                    "new_low_fraction": 0.375,
+                    "new_lows_90d": 3,
+                    "observed_days": 1440,
+                    "resolved_followups": 8,
+                    "start": "2020-05-11",
+                    "starts": 8,
+                    "water90_at_entry": 8
+                  }
+                ],
+                "full_archive": {
+                  "censored_followups": 1,
+                  "confirmed_exits_before_end": 32,
+                  "new_low_fraction": 0.4375,
+                  "new_lows_90d": 14,
+                  "resolved_followups": 32,
+                  "starts": 33,
+                  "water90_at_entry": 29
+                },
+                "largest_event_observation_share": 0.3010610079575597,
+                "largest_segment": {
+                  "complete_until": "2016-03-15",
+                  "dd_at_entry": 0.6529362018392342,
+                  "end": "2015-12-16",
+                  "end_reason": "confirmed_exit",
+                  "followup": "no_new_low",
+                  "halving_age_at_entry": 660,
+                  "lowest_close": 175.637640561075,
+                  "new_low_day": null,
+                  "observations": 454,
+                  "sma365_log_ratio_at_entry": -0.3374287202083669,
+                  "start": "2014-09-19",
+                  "water90_at_entry": true,
+                  "water_at_entry": 289
+                }
+              }
+            },
+            "windows": [
+              {
+                "complete_calendar": true,
+                "end": "2016-07-09",
+                "observed_days": 1319,
+                "start": "2012-11-28"
+              },
+              {
+                "complete_calendar": true,
+                "end": "2020-05-11",
+                "observed_days": 1402,
+                "start": "2016-07-09"
+              },
+              {
+                "complete_calendar": true,
+                "end": "2024-04-20",
+                "observed_days": 1440,
+                "start": "2020-05-11"
+              }
+            ]
+          },
+          "BTCUSDT": {
+            "calendar_gaps": 1,
+            "complete_windows": 1,
+            "first": "2017-08-17",
+            "last": "2026-12-09",
+            "thresholds": {
+              "0.2": {
+                "after_dropping_each_cycle": [],
+                "after_dropping_largest_event": {
+                  "censored_followups": 0,
+                  "confirmed_exits_before_end": 4,
+                  "new_low_fraction": 0.25,
+                  "new_lows_90d": 1,
+                  "resolved_followups": 4,
+                  "starts": 4,
+                  "water90_at_entry": 1
+                },
+                "complete_window_results": [
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 5,
+                    "end": "2024-04-20",
+                    "new_low_fraction": 0.25,
+                    "new_lows_90d": 1,
+                    "observed_days": 1440,
+                    "resolved_followups": 4,
+                    "start": "2020-05-11",
+                    "starts": 5,
+                    "water90_at_entry": 1
+                  }
+                ],
+                "full_archive": {
+                  "censored_followups": 2,
+                  "confirmed_exits_before_end": 16,
+                  "new_low_fraction": 0.5,
+                  "new_lows_90d": 8,
+                  "resolved_followups": 16,
+                  "starts": 18,
+                  "water90_at_entry": 4
+                },
+                "largest_event_observation_share": 0.8403707518022657,
+                "largest_segment": {
+                  "complete_until": "2024-05-27",
+                  "dd_at_entry": 0.272093804696662,
+                  "end": "2024-02-27",
+                  "end_reason": "confirmed_exit",
+                  "followup": "no_new_low",
+                  "halving_age_at_entry": 572,
+                  "lowest_close": 15781.29,
+                  "new_low_day": null,
+                  "observations": 816,
+                  "sma365_log_ratio_at_entry": 0.07798079816447155,
+                  "start": "2021-12-04",
+                  "water90_at_entry": false,
+                  "water_at_entry": 26
+                }
+              },
+              "0.4": {
+                "after_dropping_each_cycle": [],
+                "after_dropping_largest_event": {
+                  "censored_followups": 0,
+                  "confirmed_exits_before_end": 10,
+                  "new_low_fraction": 0.6,
+                  "new_lows_90d": 6,
+                  "resolved_followups": 10,
+                  "starts": 10,
+                  "water90_at_entry": 6
+                },
+                "complete_window_results": [
+                  {
+                    "censored_followups": 1,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 11,
+                    "end": "2024-04-20",
+                    "new_low_fraction": 0.6,
+                    "new_lows_90d": 6,
+                    "observed_days": 1440,
+                    "resolved_followups": 10,
+                    "start": "2020-05-11",
+                    "starts": 11,
+                    "water90_at_entry": 7
+                  }
+                ],
+                "full_archive": {
+                  "censored_followups": 2,
+                  "confirmed_exits_before_end": 20,
+                  "new_low_fraction": 0.6,
+                  "new_lows_90d": 12,
+                  "resolved_followups": 20,
+                  "starts": 22,
+                  "water90_at_entry": 13
+                },
+                "largest_event_observation_share": 0.7823218997361477,
+                "largest_segment": {
+                  "complete_until": "2024-03-04",
+                  "dd_at_entry": 0.4119408824741584,
+                  "end": "2023-12-05",
+                  "end_reason": "confirmed_exit",
+                  "followup": "no_new_low",
+                  "halving_age_at_entry": 711,
+                  "lowest_close": 15781.29,
+                  "new_low_day": null,
+                  "observations": 593,
+                  "sma365_log_ratio_at_entry": -0.13488466859087053,
+                  "start": "2022-04-22",
+                  "water90_at_entry": true,
+                  "water_at_entry": 165
+                }
+              },
+              "0.6": {
+                "after_dropping_each_cycle": [],
+                "after_dropping_largest_event": {
+                  "censored_followups": 0,
+                  "confirmed_exits_before_end": 7,
+                  "new_low_fraction": 0.42857142857142855,
+                  "new_lows_90d": 3,
+                  "resolved_followups": 7,
+                  "starts": 7,
+                  "water90_at_entry": 7
+                },
+                "complete_window_results": [
+                  {
+                    "censored_followups": 0,
+                    "complete_calendar": true,
+                    "confirmed_exits_before_end": 8,
+                    "end": "2024-04-20",
+                    "new_low_fraction": 0.375,
+                    "new_lows_90d": 3,
+                    "observed_days": 1440,
+                    "resolved_followups": 8,
+                    "start": "2020-05-11",
+                    "starts": 8,
+                    "water90_at_entry": 8
+                  }
+                ],
+                "full_archive": {
+                  "censored_followups": 1,
+                  "confirmed_exits_before_end": 16,
+                  "new_low_fraction": 0.4375,
+                  "new_lows_90d": 7,
+                  "resolved_followups": 16,
+                  "starts": 17,
+                  "water90_at_entry": 17
+                },
+                "largest_event_observation_share": 0.7805555555555556,
+                "largest_segment": {
+                  "complete_until": "2023-06-18",
+                  "dd_at_entry": 0.6669806206010351,
+                  "end": "2023-03-20",
+                  "end_reason": "confirmed_exit",
+                  "followup": "no_new_low",
+                  "halving_age_at_entry": 763,
+                  "lowest_close": 15781.29,
+                  "new_low_day": null,
+                  "observations": 281,
+                  "sma365_log_ratio_at_entry": -0.6626516238105504,
+                  "start": "2022-06-13",
+                  "water90_at_entry": true,
+                  "water_at_entry": 217
+                }
+              }
+            },
+            "windows": [
+              {
+                "complete_calendar": false,
+                "end": "2016-07-09",
+                "observed_days": 0,
+                "start": "2012-11-28"
+              },
+              {
+                "complete_calendar": false,
+                "end": "2020-05-11",
+                "observed_days": 997,
+                "start": "2016-07-09"
+              },
+              {
+                "complete_calendar": true,
+                "end": "2024-04-20",
+                "observed_days": 1440,
+                "start": "2020-05-11"
+              }
+            ]
+          }
+        },
+        "rule": "主表只按相应完整折末可见的后续低点标记；全档和留一表使用可获得的档案后续，互不替代。"
+      },
+      "outcome": "描述与可用性核验完成，未检验效果"
+    },
+    {
+      "experiment_id": "chain-eligibility",
+      "metrics": {
+        "forward_observations": 0,
+        "mvrv_archive_days": 5789,
+        "mvrv_strict_asof_rows": 0,
+        "other_not_available": [
+          "社会情绪历史首版",
+          "热力资本构成与版本",
+          "链上实际接收"
+        ]
+      },
+      "outcome": "描述与可用性核验完成，未检验效果"
+    }
+  ],
+  "failed_experiments": [
+    "MVRV及社会风险时点不足。现货仅一段完整减半区间。365日长期效果仍关闭。"
+  ],
+  "input_hash": "b0731373e6628aebf9e21bf69a57261ffa6633c042d4cb2642666f03dd89a504",
+  "limitations": [
+    "状态和事件统计基于历史完成价格。90日反例用未来价格只用作事后标签。",
+    "档案两数据源是同一市场；阈值和区段也重叠。完整减半区间不等于独立经济事件。",
+    "本轮只统计确定性状态和反例，未拟合价格收益、风险增量或仓位。",
+    "MVRV目前仅可作归档对照；社会风险与热力资本缺具可核时点证据。"
+  ],
+  "output_hash": "cf0ad2b86b50a02270f263772e91a62a570f1db345140a950ee65cd534afb897",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v4_m2 H:/Quant <empty-output-dir> --code a3ddbaffb426109f07e56fbd4bfee98b20d59802",
+  "robustness_results": [
+    "20/40/60%分别保留、逐整周期留一，并检查主导事件排除前后。"
+  ],
+  "run_id": "multiscale-v4-m2-01",
+  "task_id": "v4-m2-btc-reset-description",
+  "task_version": "v1"
+}
