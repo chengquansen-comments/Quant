@@ -1,0 +1,36 @@
+{
+  "blockers": [
+    "严格首版及提交共同原点0；归档合格完整折1<2。",
+    "深跌事件集中，删最大折后60%深侧分离标签0。",
+    "宏观、内生、修复均未取得独立正式效果证据；M4/M5/M6阻塞，前瞻或新数据采集需另行授权。",
+    "候选细节及统计预注册仍需在未来准入前明确，不视为已批准效果协议。"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4/research_hub/projects/crypto-cycle-surface/tasks/v4-m3-recovery-clock-preregistration/runs/multiscale-v4-m3-01/research_ledger.md"
+  ],
+  "findings": [
+    "request_id=crypto-v4-m3-review-20261211-v1。接受M3准入审计及候选预注册交付，不批准效果。八文件读取，原Task 821365137f1fe26d39f66617c9a2c7f0d6d3d029与protocol递归一致，内嵌manifest与独立manifest一致。",
+    "报告原始载荷匹配3352日成交额、7797资金费，严格提交合格均0；独立从CSV六个近钟记录复算接收延迟797.130至804.378秒，均在15分钟内但strict=false，首版及提交缺失。资金费结算时间非首次公开。",
+    "独立核对186行CSV：30日共同归档逐折0+1409+915=2324，分离0+46+30=76，合格完整折1<2；严格及提交代理共同均0。7日归档2347/294/1，90日2222/25/1，严格均0，不切换主期限。",
+    "30日20/40/60双侧原点分别771/1553、1340/984、1974/350；60深侧14分离标签，最大段79.4286%，删最大事件5、删最大折0。分层标签不能相加当独立样本。",
+    "保留C1过去60完整日成交额90分位、40%回撤关注及单日确认；C2三次结算带1秒容差、过去21日绝对值中位带、双日确认。仅候选，不批准正式执行。未来如另获授权须明确C2带宽公式、滞后与连续日定义，C1分位算法及阈值边界，实际候选暖机后共同原点；明确Holm比较族、区块重抽方法/种子及置信下界、最大事件/折定义和剔除后的门槛，不能仅以开关字段代替完整预注册。保留30日MAE MSE、三强基线、原趋势负面对照、32标签、2完整折、5%经济门槛、Holm0.05、499次、至少30日区块、60%正折等原要求。",
+    "M1/M2正式状态已核实ACCEPTED。M1严格共同0且完整宏观周期0；M2仅描述，链上严格0且现货仅1完整减半窗；M3严格0且归档仅1合格完整折。M4无合格正式效果路径，M5/M6不准入，M7/M8需另行授权。当前授权内无满足前置的新任务，next_task=null，停止本轮自动研究链路，不重复派发、不复开365日。",
+    "E2已见历史，独立前瞻0。Planning未访问本机原始载荷、重哈希或运行复算代码；只核对固定八文件、协议/manifest一致性、CSV逐折汇总与近钟算术。无效果、补采、生产或交易操作。"
+  ],
+  "next_task": null,
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "review_id": "crypto-v4-m3-recovery-clock-review-v1",
+  "reviewer": "chatgpt-planning",
+  "run_id": "multiscale-v4-m3-01",
+  "task_id": "v4-m3-recovery-clock-preregistration",
+  "task_version": "v1",
+  "verdict": "ACCEPTED"
+}

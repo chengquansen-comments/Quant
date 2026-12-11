@@ -2,7 +2,9 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 4,
+  "next_task": null,
+  "review_id": "crypto-v4-m3-recovery-clock-review-v1",
+  "revision": 5,
   "run_id": "multiscale-v4-m3-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }
