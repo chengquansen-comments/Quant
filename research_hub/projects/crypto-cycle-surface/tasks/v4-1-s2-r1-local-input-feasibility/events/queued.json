@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796963776,
+  "source": {
+    "commit": "fe4e4bca738babf6f9d36624e29fbef6d80672df",
+    "path": "research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "279989ff58048a8fe2277f976282bbdd7d4f4d9c7641ea5f12f6994de3fa45a9"
+}
