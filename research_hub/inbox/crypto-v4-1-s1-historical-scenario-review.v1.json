@@ -1,0 +1,69 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v4-1-s1-historical-scenario-review",
+  "task_version": "v1",
+  "objective_version": "v4.1",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-cycle-scenario-design",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/3bd73ac9c0bb6dee5fb6a1308d498b6c22987abf/research_hub/inbox/crypto-v4-1-cycle-scenario-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/evidence.csv"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "冻结历史全集可用于反驳简单周期同步、深跌即重置及出清即修复的机制假设；不能证明预测增量。",
+  "experiments": [
+    {
+      "experiment_id": "frozen-event-audit",
+      "method": "仅在S0官方ACCEPTED入账后执行。固定102索引、150原成员、32连通段、5减半窗，不增删事件或调阈值。逐成员核对原M2起止、阈值、退出、随访及再低，按完整折末统一截断；P2的19段任意阈值反例与60%反例分别列。逐事件核对已知/事后/未知、UTC日线00:15与宏观下月首日00:15，A三月两端版本和数据龄；A混合方向与缺失分开，DFF归档/NBER事后不得升级。"
+    },
+    {
+      "experiment_id": "mechanism-falsification",
+      "method": "预先登记S0五项命题的支持、反例、不可识别判定；在固定全集逐项记录证据ID和时钟。按三完整减半区间及两截断段描述，分别报告留一完整周期、删最大连通段（按观察日长度，平局最早）、删最大合格折（按原30日可评分原点，平局最早）后的覆盖与反例计数；同口径分母，重叠不当独立。不得拟合或推断因果。"
+    },
+    {
+      "experiment_id": "scenario-review",
+      "method": "复核八格及未知，分别列A单轴、B价格背景、C档案线索，不用价格代理填B估值、不用成交额填修复、不把缺失当无修复；三轴联合无证据则保持0。六压力情景仅检查历史链接、反证及设计一致性，不运行模拟。"
+    },
+    {
+      "experiment_id": "closure-and-evidence",
+      "method": "复核14条证据重建路线，按可重构/须未来实际接收/无法快速增加独立周期分类，列明最小缺口和是否可识别。S1结束提出继续或停止建议，不自行启动S2/S3。"
+    }
+  ],
+  "primary_metric": "固定全集覆盖、逐事件证据可追溯、统一口径反例计数、机制可识别边界；非收益指标。",
+  "baseline": "S0冻结八格、固定减半/96月日历、原回撤/水下/SMA365及三波动率基线仅作描述对照，不计算效果。",
+  "acceptance_criteria": [
+    "102索引及150成员全部可追溯，逐事件时钟与未知分级，任何差异明确登记不静默修补。",
+    "五命题均有支持/反例/不可识别矩阵；统一截断及三种剔除敏感性，P2任意阈值与60%反例分开。",
+    "八格及六压力链接复核，不虚构联合支持、概率、收益或仓位；14条数据路线及不可识别边界明确。",
+    "八文件固定代码/证据SHA、输入哈希、复算及限制；更新UNDER_REVIEW并通过既有Codex→原Planning通路自动发送唯一REVIEW_REQUEST，保存实际送达回执，等待裁决。"
+  ],
+  "stop_condition": "S0未正式ACCEPTED入账则等待。只读冻结历史，不新增数据、补采、前瞻、效果拟合、模拟回测、仓位、生产或交易；365日结案，原M1≥2周期、M3 32标签/2完整折/5%及统计门槛不变。Z2/JM8/V7及停采不变。S1后等待Review。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "lease_seconds": 5400,
+  "max_attempts": 3
+}
