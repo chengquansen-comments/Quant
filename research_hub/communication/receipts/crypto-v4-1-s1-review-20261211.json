@@ -1,0 +1,45 @@
+{
+  "active_consumer_probes": [
+    {
+      "at": 1796956685,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796956697,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796956716,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796956731,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796956742,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796956765,
+      "state": "CONSUMED"
+    }
+  ],
+  "consumption_commit": "feef1d609847645c771e0be2d2803c5592a00aac",
+  "evidence_commit": "acffe132b737d17fd2cdd80181e6e43d4ddda809",
+  "go_checks_passed": true,
+  "native_send_receipt": {
+    "threadId": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+  },
+  "next_task": null,
+  "quota_commit": "0da05f7e8905779a69db9bb1f2f43b79300d9aaa",
+  "reproduction_byte_identical": true,
+  "request_id": "crypto-v4-1-s1-review-20261211-v1",
+  "request_sent_at": "2026-12-11T02:37:58.437Z",
+  "reservation_commit": "95616e364b1b98a1eaff74819f075e6de8db9b39",
+  "review_commit": "1e05b93dca3ee7a6fc1aebd38aa44d8104df1348",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "target_turn_id": "4b9a147d-0f31-4203-92c9-2fd30a6316c5",
+  "target_user_turn_at": "2026-12-11T02:38:00.443Z",
+  "verdict": "ACCEPTED"
+}
