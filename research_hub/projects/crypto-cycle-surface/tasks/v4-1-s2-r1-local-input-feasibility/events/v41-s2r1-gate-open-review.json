@@ -1,0 +1,15 @@
+{
+  "action": "open-review",
+  "actor": "codex-execution",
+  "at": 1796964056,
+  "request_hash": "e840267eafd49cd52c92411c92443f1ba16c09580ac99d7d5ad7c902ca833eaa",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": "e4a2004be15da7fc13c8c765654a6f1a6e732377d20ea1327f5d7671f53870a7",
+    "executor": "codex-execution",
+    "revision": 5,
+    "run_id": "cycle-scenarios-v4-1-s2-r1-gate-01",
+    "status": "UNDER_REVIEW"
+  }
+}
