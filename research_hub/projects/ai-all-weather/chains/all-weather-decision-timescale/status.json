@@ -1,0 +1,22 @@
+{
+  "baseline": "ERC100-M4375@1.2.0",
+  "baseline_reproduction": "PASSED",
+  "decision_basis": "https://github.com/chengquansen-comments/Quant/blob/9578556a82036894a997bc5bee50297958a4492e/reports/research/all-weather-decision-timescale/candidate_selection.md",
+  "evidence_commit": "9578556a82036894a997bc5bee50297958a4492e",
+  "evidence_index": "https://github.com/chengquansen-comments/Quant/blob/9578556a82036894a997bc5bee50297958a4492e/reports/research/all-weather-decision-timescale/evidence_index.md",
+  "main_candidate": null,
+  "next_task": null,
+  "no_new_candidate_backtests": true,
+  "no_new_data": true,
+  "production_changed": false,
+  "project_id": "ai-all-weather",
+  "proposed_disposition": "STOP_BEFORE_TIME_1",
+  "protocol": "https://github.com/chengquansen-comments/Quant/blob/9578556a82036894a997bc5bee50297958a4492e/reports/research/all-weather-decision-timescale/protocol.json",
+  "protocol_version": "1.0.0",
+  "research_chain": "all-weather-decision-timescale",
+  "research_version": "AW-NG-TIME@1.0.0",
+  "review_required": true,
+  "same_day_trade_netting_exists": true,
+  "stage": "TIME-0",
+  "status": "RESULT_READY"
+}
