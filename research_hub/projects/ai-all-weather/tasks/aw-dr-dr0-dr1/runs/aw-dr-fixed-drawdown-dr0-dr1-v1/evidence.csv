@@ -1,0 +1,7 @@
+experiment,outcome,version
+dr0,PASS,AW-DR@1.0.0
+dr1_capital,FAIL,AW-DR@1.0.0
+dr1_risk,FAIL,AW-DR@1.0.0
+dr1_core,FAIL,AW-DR@1.0.0
+controls,COMPLETE,AW-DR@1.0.0
+prereg,DESIGN_ONLY,AW-DR@1.0.0

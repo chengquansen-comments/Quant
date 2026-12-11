@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/manifest.sha256.json",
+      "sha256": "3ccdebc580fbe851374de11660b4ca9c8c860d17c30a942f3f117f2320102539",
+      "scope": "X2已冻结历史和反事实诊断"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/manifest.sha256.json",
+      "sha256": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631",
+      "scope": "X1与A0冻结逐日账本"
+    }
+  ],
+  "data_window": "2008-06-02至2026-11-30，4,654个NYSE日。",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "visibility": "前收盘决策、下一常规开盘成交。走步只使用过去净值。"
+}

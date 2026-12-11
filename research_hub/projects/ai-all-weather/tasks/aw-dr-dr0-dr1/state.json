@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "19b46c3cdfae48e2a443d2b46e525701",
-  "lease_until": 1797014159,
-  "owner": "codex-aw-dr",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-aw-dr",
+  "revision": 3,
+  "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
+  "status": "RESULT_READY"
 }

@@ -1,0 +1,251 @@
+{
+  "baseline_results": [
+    "90组冻结X1基准成本时钟复现。"
+  ],
+  "code_commit": "9873338b8db2837bebcfa00b0671c8c7ef406940",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "QQQ",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，4,654个NYSE日。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/manifest.sha256.json",
+        "scope": "X2已冻结历史和反事实诊断",
+        "sha256": "3ccdebc580fbe851374de11660b4ca9c8c860d17c30a942f3f117f2320102539"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/manifest.sha256.json",
+        "scope": "X1与A0冻结逐日账本",
+        "sha256": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631"
+      }
+    ],
+    "visibility": "前收盘决策、下一常规开盘成交。走步只使用过去净值。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/verdict.json",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/reproduce-aw-dr.zip",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/reproduction_validation.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "dr0",
+      "metrics": {
+        "actual_SPY": 0.11369306968428845,
+        "best_under_cap": {
+          "CAGR_shortfall": 0.03249966857426988,
+          "cagr": 0.08119340111001858,
+          "mdd": 0.15569023983017738,
+          "route": "A6"
+        },
+        "validated_paths": 90
+      },
+      "outcome": "PASS"
+    },
+    {
+      "experiment_id": "dr1_capital",
+      "metrics": {
+        "primary": {
+          "CAGR_gap_to_SPY": 0.01141539680722417,
+          "ES95": 0.01744409196874939,
+          "adjusted_ci63": [
+            -0.021272973014580514,
+            0.07291918117423817
+          ],
+          "beta_spy": 0.5410564354940486,
+          "calmar": 0.3474736192314323,
+          "delta_to_baseline": 0.027871335027761526,
+          "max_drawdown": 0.2943465840753309,
+          "net_cagr": 0.10227767287706428,
+          "observed_final_threshold": false,
+          "observed_max_close_stock": 0.5853500362352522,
+          "observed_max_order_stock": 0.5745226293759884,
+          "reference_ci63": [
+            -0.010071169534388937,
+            0.06438726533409006
+          ],
+          "robustness": {
+            "ES95": false,
+            "cost20": true,
+            "execution_delays": true,
+            "maximum_year_and_event_leaveout": true,
+            "month_mid_order_cap": true,
+            "nearby_parameters": true,
+            "paired_adjusted_interval": false,
+            "two_folds": true
+          },
+          "status": "FAIL"
+        }
+      },
+      "outcome": "FAIL"
+    },
+    {
+      "experiment_id": "dr1_risk",
+      "metrics": {
+        "nearby": {
+          "CAGR_gap_to_SPY": 0.0270366005133358,
+          "ES95": 0.012709747535368143,
+          "adjusted_ci63": null,
+          "beta_spy": 0.23705009620615522,
+          "calmar": 0.5418856172120358,
+          "delta_to_baseline": 0.012250131321649899,
+          "max_drawdown": 0.15991653297017594,
+          "net_cagr": 0.08665646917095265,
+          "observed_final_threshold": false,
+          "observed_max_close_stock": 0.6550903718843915,
+          "observed_max_order_stock": 0.65,
+          "reference_ci63": null,
+          "robustness": {},
+          "status": "SENSITIVITY_ONLY"
+        },
+        "primary": {
+          "CAGR_gap_to_SPY": 0.021511359613546194,
+          "ES95": 0.0133797812055084,
+          "adjusted_ci63": [
+            0.0021018234840262284,
+            0.03350822811958762
+          ],
+          "beta_spy": 0.28005155411607385,
+          "calmar": 0.5573618313648108,
+          "delta_to_baseline": 0.017775372221439503,
+          "max_drawdown": 0.16538934832515728,
+          "net_cagr": 0.09218171007074226,
+          "observed_final_threshold": false,
+          "observed_max_close_stock": 0.6625059512049472,
+          "observed_max_order_stock": 0.6500000000000001,
+          "reference_ci63": [
+            0.004703044043014563,
+            0.03092809230074657
+          ],
+          "robustness": {
+            "ES95": false,
+            "cost20": true,
+            "execution_delays": true,
+            "maximum_year_and_event_leaveout": true,
+            "month_mid_order_cap": true,
+            "nearby_parameters": true,
+            "paired_adjusted_interval": true,
+            "two_folds": true
+          },
+          "status": "FAIL"
+        }
+      },
+      "outcome": "FAIL"
+    },
+    {
+      "experiment_id": "dr1_core",
+      "metrics": {
+        "primary": {
+          "CAGR_gap_to_SPY": 0.017573826260402492,
+          "ES95": 0.014518788875362796,
+          "adjusted_ci63": [
+            -0.007455256084350313,
+            0.048550675222936886
+          ],
+          "beta_spy": 0.39338832688674896,
+          "calmar": 0.5002814687061593,
+          "delta_to_baseline": 0.021712905574583205,
+          "max_drawdown": 0.19213032949725684,
+          "net_cagr": 0.09611924342388596,
+          "observed_final_threshold": false,
+          "observed_max_close_stock": 0.633220940187085,
+          "observed_max_order_stock": 0.625,
+          "reference_ci63": [
+            -9.01622225824271e-06,
+            0.04256154216951938
+          ],
+          "robustness": {
+            "ES95": false,
+            "cost20": true,
+            "execution_delays": true,
+            "maximum_year_and_event_leaveout": true,
+            "month_mid_order_cap": true,
+            "nearby_parameters": true,
+            "paired_adjusted_interval": false,
+            "two_folds": true
+          },
+          "status": "FAIL"
+        }
+      },
+      "outcome": "FAIL"
+    },
+    {
+      "experiment_id": "controls",
+      "metrics": {
+        "matched_controls": 12,
+        "walkforward": {
+          "CAGR_gap_to_SPY": 0.03519833498506926,
+          "ES95": 0.012956181495322306,
+          "adjusted_ci63": [
+            -0.007464931007762041,
+            0.014486440532050103
+          ],
+          "beta_spy": 0.23259564681517003,
+          "calmar": 0.474605743925522,
+          "delta_to_baseline": 0.004088396849916437,
+          "max_drawdown": 0.1653893483251586,
+          "net_cagr": 0.07849473469921919,
+          "observed_final_threshold": false,
+          "observed_max_close_stock": 0.6584109210781119,
+          "observed_max_order_stock": 0.6500000000000001,
+          "reference_ci63": [
+            -0.004695661577636623,
+            0.012147745316341616
+          ],
+          "robustness": {
+            "ES95": false,
+            "cost20": true,
+            "execution_delays": true,
+            "maximum_year_and_event_leaveout": true,
+            "month_mid_order_cap": true,
+            "paired_adjusted_interval": false,
+            "two_folds": true
+          },
+          "status": "FAIL"
+        }
+      },
+      "outcome": "COMPLETE"
+    },
+    {
+      "experiment_id": "prereg",
+      "metrics": {
+        "execution": false,
+        "stages": [
+          "DR-2",
+          "DR-3",
+          "DR-4",
+          "DR-5"
+        ]
+      },
+      "outcome": "DESIGN_ONLY"
+    }
+  ],
+  "failed_experiments": [
+    "终局及阶段联合验收结果见正式裁决。"
+  ],
+  "input_hash": "bcab8ac05c44f50a4edcc7d3c8063bc6422deddd1faa5f8ca84749065481c3c3",
+  "limitations": [
+    "全部为已见历史。",
+    "资本、Beta、波动和Euler匹配的实际残差已披露。",
+    "既有Oracle使用未来信息。"
+  ],
+  "output_hash": "4b9736d9fc16dd3c65fa6135661bd89ecad0978eab63f294caf638e70af13ff4",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "解压 reproduce-aw-dr.zip，安装 requirements-dr.txt，运行 python -m tools.market.all_weather_awdr",
+  "robustness_results": [
+    "三成本、两延迟、年度走步、参数邻域、最大贡献剔除及多重比较。"
+  ],
+  "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
+  "task_id": "aw-dr-dr0-dr1",
+  "task_version": "1.0.0"
+}

@@ -1,0 +1,62 @@
+{
+  "acceptance_criteria": [
+    "冻结同窗时钟、5/10/20bp和两类延迟、纯历史回撤约束。",
+    "年度走步、分段、邻域、贡献剔除及多重比较。",
+    "后续阶段仅预注册，保留失败对照及复算。"
+  ],
+  "author": "user-authorized-aw-dr",
+  "baseline": "ERC100-M4375@1.2.0",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [],
+  "experiments": [
+    {
+      "experiment_id": "dr0",
+      "method": "复用冻结前沿、基线复现、逐年事前Walk-forward。"
+    },
+    {
+      "experiment_id": "dr1_capital",
+      "method": "固定股票资本预算，保留A0防御相对配置。"
+    },
+    {
+      "experiment_id": "dr1_risk",
+      "method": "固定股票风险预算，SPY和QQQ合组。"
+    },
+    {
+      "experiment_id": "dr1_core",
+      "method": "固定股票核心与多资产卫星，统一成交。"
+    },
+    {
+      "experiment_id": "controls",
+      "method": "固定资本、同Beta、同波动、同Euler及固定现金债券对照。"
+    },
+    {
+      "experiment_id": "prereg",
+      "method": "仅形成DR-2至DR-5协议和优先级。"
+    }
+  ],
+  "expires_at": "2026-12-13T14:35:50Z",
+  "hypothesis": "AW-DR@1.0.0 DR-0/DR-1独立固定收益引擎及回撤约束前沿。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "aw-dr-drawdown-return-v1",
+  "primary_metric": "10bp净CAGR不低于冻结SPY，最大回撤不超过15.7748%，Calmar不低于0.7207。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/evidence_index.md"
+  ],
+  "stop_condition": "基线复现失败停止；仅执行DR-0与DR-1，不修改生产，不执行后续候选。",
+  "task_id": "aw-dr-dr0-dr1",
+  "task_version": "1.0.0"
+}
