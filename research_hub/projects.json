@@ -22,6 +22,12 @@
       "intake": "registered",
       "name": "AI 全天候策略研究",
       "project_id": "ai-all-weather",
+      "research_chains": {
+        "all-weather-base-architecture": {
+          "research_version": "AW-NG-BASE@1.0.0",
+          "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-base-architecture/status.json"
+        }
+      },
       "source": "https://github.com/chengquansen-comments/Quant/tree/6f22f75e3863081fb1e4dd36a071cfc7178b9042",
       "status_ref": "research_hub/projects/ai-all-weather/operations.json"
     },
