@@ -1,0 +1,42 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "review_id": "crypto-v4-m0-evidence-review-v1",
+  "task_id": "v4-m0-evidence-and-design",
+  "task_version": "v1",
+  "run_id": "multiscale-v4-m0-01",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "request_id=crypto-v4-m0-review-20261211-v1。接受M0审计与设计交付，不接受预测效果或策略。八文件及Schema读取，内嵌与独立manifest一致，26行CSV核对关键计数。Cowen三份原文锚点与此前Planning阅读一致；四年风险重置、跨两个BTC周期的经济周期、AI延长及动态DCA是待验证机制。",
+    "独立从13个NBER谷月份复算12段长度48/55/47/34/117/52/64/28/100/128/91/130，中位59.5，4段至少96个月。BTC窗完整谷到谷0、完整衰退1。NBER事后经济活动标签不等于政策或金融条件周期；8年固定日历只作安慰剂，不拟合锚点。",
+    "独立按减半日期差复算BTC-REF三个完整区间1319/1402/1440日；现货仅一个完整区间。区间不等于独立经济冲击。MVRV严格0，WALCL公开5618/严格10/成熟0，365日8<12继续结案；原趋势三基线负面、E2、前瞻0均保留。",
+    "M1/M2/M3应分别立Task，可在独立授权及正式发布后并行；Schema仅容一个next_task，先指向v4-m1-macro-clock-and-mechanism/v1，不代表已发布。M2建议v4-m2-btc-reset-description/v1，M3建议v4-m3-recovery-clock-preregistration/v1，均另行派发。",
+    "M1范围：先分离经济活动、政策、金融条件三种时钟。M-A固定96月单锚点仅安慰剂；M-B GDP初版和CPI初版分轴；M-C仅DGS10变化与广义美元等权训练标准化候选。先冻结频率、变换、方向、数据龄、缺失、发布时区及锚点；核验NBER公布滞后，价格/总回报分列。DGS10公开代理始2005、美元始2019、GDP初版2014，不能用观测起点冒充可用起点。至少2段完整可比较且有真实时点见证的宏观周期才申请跨周期效果；BTC同窗0只做事件描述，政策/金融条件周期另计。全球净流动性缺TGA/RRP/同版汇率等则停用，AI延长不做因果宣称。",
+    "M2范围：仅B1价格回撤/水下状态描述，与纯回撤、SMA365、减半先验、水下单项同窗比较。先冻结状态进入/退出/确认、事件定义和误报标准，逐完整区间留一、报告再创新低和最大事件依赖；至少2段可比较完整区间才申请跨周期验证，仍非独立统计充分性。MVRV仅档案对照，社会风险及热力资本缺时点则阻塞；不重启365日效果。",
+    "M3范围：仅C1现货成交额出清候选及C2资金费中性化修复候选的时点审计与预注册。CSV核对成交额3352日、近钟6日，资金费7797时点近钟0；逐笔核验接收、结算、规范化提交与截止，近钟不等于合格。冻结30日close-only MAE MSE主标签，7/90仅预设敏感性；三波动率基线与原趋势负面对照。正式效果申请须至少32分离标签、2合格完整折、5%经济增量门槛及事前Holm、区块区间、跨折、最大事件/折剔除规则；20/40/60双侧报告，60深侧350原点14标签、最大段79.4%、删段5，深跌正式推断阻塞。不得扩候选或补采。",
+    "M1必须纠正或解释ALFRED纽约次日午夜UTC代理：M0 WALCL首代理2011-07-08 05:00，而M2b保守时钟04:00；夏令时疑点不影响M0覆盖盘点但阻止直接准入。批次receipt_joined行数不是历史逐时接收；按决策原点重新核算。",
+    "D/E等待A/B/C独立证据；不强制各模块均预测收益。前瞻及正式策略晋级另行授权；生产、交易、Z2/JM8/V7、停采保持不变。本回合仅Review，不发布Task。"
+  ],
+  "blockers": [
+    "宏观与BTC共同完整NBER周期0；现有GDP/CPI及金融条件公开版本共同窗和严格接收不足，待M1审计。",
+    "链上、社会风险严格时点缺失；现货仅一个完整减半窗。",
+    "C1/C2接收证据不足，深跌事件集中；正式效果、D/E、独立前瞻均未获准入。",
+    "Planning未访问本地数据库、未运行复算代码或重哈希全部源文件；仅核对固定八文件、关键CSV、日期算术及manifest一致性。ALFRED时区差异待解释。"
+  ],
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m1-macro-clock-and-mechanism",
+    "task_version": "v1"
+  }
+}
