@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-crypto-short-vol-open-reprice_20261211",
+  "title": "Z2 三日振幅首挂的加密余量改单 `z2-crypto-short-vol-open-reprice@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "df814240639d6dd8e73ff20b21582f70acdefd93f298b9c8cc6b6e0eccc722b2",
+  "method_sources": {
+    "协议 · protocol.json": "008f5c7bf3d24950ba162f498b235bce90eb58ba06ea1f81ecb1adcb155fdc66",
+    "结果内记录 · results.json": "8efa78c9f89f6cc21142f3cb58b310d4a54af4657d219be66a19107acfbbb8ab"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "008f5c7bf3d24950ba162f498b235bce90eb58ba06ea1f81ecb1adcb155fdc66"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "008f5c7bf3d24950ba162f498b235bce90eb58ba06ea1f81ecb1adcb155fdc66",
+    "report.md": "d79b8c3b7ac9a572ab942ab648a8694d364287b628cca87eb75542feb75c0231",
+    "results.json": "2ed2cc111f577b31979eae2b3a20a4ab3fe3db4188042bc3fc201c40bd4bef05"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 4
+}
