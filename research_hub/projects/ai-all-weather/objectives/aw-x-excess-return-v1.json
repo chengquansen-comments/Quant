@@ -1,0 +1,22 @@
+{
+  "author": "planning-user-authorized",
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b842ead8213883e41ecd462268eede9e873d518/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d16b1de86f664205d8efbaa2387141f277ffab94/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz"
+  ],
+  "goal": "检验QQQ收益引擎的独立增益。",
+  "hypotheses": [
+    "比较QQQ股票工具、股票组内配比与股票风险预算。"
+  ],
+  "objective_id": "all-weather-excess-return",
+  "objective_version": "aw-x-excess-return-v1",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "roadmap": [
+    "执行唯一固定矩阵。",
+    "后续风控采用独立审批。"
+  ],
+  "title": "AW-X 全天候超额收益研究"
+}
