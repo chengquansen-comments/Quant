@@ -1,0 +1,35 @@
+{
+  "author": "user-authorized",
+  "dependency": [
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md"
+  ],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md"
+  ],
+  "goal": "分别识别宏观环境、BTC 内生风险重置、出清与市场修复，检验其独立价值后才评估动态仓位响应。当前用户授权 M0 数据与证据审计。",
+  "hypotheses": [
+    "变长经济周期可能跨越多个 BTC 内生周期并改变修复表现。",
+    "链上、估值与行为风险的重置可能与减半先验有别。",
+    "出清与买方修复是可区分的机制。",
+    "同资金预算下分档风险配置与现金保留可能改变配置路径。"
+  ],
+  "objective_id": "crypto-multiscale-cycle",
+  "objective_version": "v4.0",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "roadmap": [
+    "M0 证据与数据审计",
+    "M1 宏观、M2 BTC 内生状态、M3 出清与修复由 Planning 派发",
+    "M4 独立实证、M5 交互、M6 配置依次通过门槛",
+    "M7 前瞻与 M8 策略晋级分别授权"
+  ],
+  "title": "BTC 多尺度周期与动态配置研究"
+}
