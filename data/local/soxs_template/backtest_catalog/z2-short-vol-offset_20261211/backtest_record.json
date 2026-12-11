@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-short-vol-offset_20261211",
+  "title": "Z2 08:00 短周期波动率挂单 `z2-short-vol-offset@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "4d2e5f3a407f8ada0fce331d65acb9a5d2bf615cf4b8dfcb6685919dc2b12ee2",
+  "method_sources": {
+    "协议 · protocol.json": "fe848d15aa744fe3ef368ef8e85718e9365f7be0d258d19d836c8e6778333841",
+    "结果内记录 · results.json": "2b1d05148dc74973bcae6b4cd425863ba4ad51773e09505c3dbf57aa80c4935f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "fe848d15aa744fe3ef368ef8e85718e9365f7be0d258d19d836c8e6778333841"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "fe848d15aa744fe3ef368ef8e85718e9365f7be0d258d19d836c8e6778333841",
+    "report.md": "0f93ed26fe962573ea7cccb690c16e38a2c683bbd059b9b94d96262cb9398a4d",
+    "results.json": "1218c1952043b41b15aa4a1e66577622d1ca05e1594e3c76c317f4989f23c93e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 7
+}
