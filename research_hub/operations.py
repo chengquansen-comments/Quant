@@ -11,6 +11,8 @@ from .handoff import reconcile
 BRANCH = "research/quant-research-hub-v1"
 
 POLICY = f"{ROOT}/dispatch-policy.json"
+ACTIVE_WAIT_INTERVAL = 10
+ACTIVE_WAIT_CHECKS = 16
 
 
 def policy(store):
@@ -92,38 +94,44 @@ def reserve_retry(store, request_id, wait_seconds):
     return {"head": head, "request_status": "RETRY_RESERVED_SEND_ONCE", "retry": record}
 
 
-def await_receipt(request_id, interval, checks):
+def await_receipt(request_id, interval=ACTIVE_WAIT_INTERVAL, checks=ACTIVE_WAIT_CHECKS):
+    if interval < 1 or checks < 1:
+        raise ValueError("wait interval and check budget must be positive")
     started = time.time()
     path = f"{ROOT}/requests/{identifier(request_id)}/request.json"
     probes = []
+    deadline = None
     for attempt in range(checks):
+        check_started = time.time()
+        if deadline is not None and check_started >= deadline:
+            break
         try:
             store = Snapshot("origin", BRANCH)
         except (ValueError, OSError, subprocess.TimeoutExpired):
             probes.append({"at": int(time.time()), "state": "REMOTE_UNAVAILABLE"})
-            if attempt + 1 < checks:
-                time.sleep(interval)
-            continue
-        request = store.read(path)
-        if not request:
-            raise ValueError("request has no persisted reservation")
-        limits, _ = guard(store, request["project_id"])
-        if interval < limits["min_check_interval_seconds"] or checks > limits["max_checks_per_wait"]:
-            raise ValueError("wait cadence exceeds operating limit")
-        now = int(time.time())
-        retry = store.read(path.removesuffix("request.json") + "retry.json")
-        deadline = retry["deadline"] if retry else request["deadline"]
-        if now > deadline:
-            break
-        result = probe(store, request, consume=True)
-        probes.append({"at": now, "state": result["request_status"]})
-        if result["request_status"] == "CONSUMED":
-            return {**result, "probes": probes, "consumer_started_at": started}
-        if attempt + 1 < checks:
-            wait = min(interval, deadline - time.time())
-            if wait <= 0:
+        else:
+            request = store.read(path)
+            if not request:
+                raise ValueError("request has no persisted reservation")
+            limits, _ = guard(store, request["project_id"])
+            if interval < limits["min_check_interval_seconds"] or checks > limits["max_checks_per_wait"]:
+                raise ValueError("wait cadence exceeds operating limit")
+            retry = store.read(path.removesuffix("request.json") + "retry.json")
+            deadline = retry["deadline"] if retry else request["deadline"]
+            now = time.time()
+            if now >= deadline:
                 break
-            time.sleep(wait)
+            result = probe(store, request, consume=True)
+            probes.append({"at": int(now), "state": result["request_status"]})
+            if result["request_status"] == "CONSUMED":
+                return {**result, "probes": probes, "consumer_started_at": started}
+        if attempt + 1 < checks:
+            next_check = check_started + interval
+            if deadline is not None and next_check >= deadline:
+                break
+            wait = next_check - time.time()
+            if wait > 0:
+                time.sleep(wait)
     return {"request_status": "AWAITING_MANUAL_OR_LATE_RECEIPT",
             "request_id": request_id, "probes": probes, "consumer_started_at": started}
 
@@ -142,8 +150,8 @@ def main():
     retry.add_argument("--wait", type=int, default=180)
     wait = sub.add_parser("await")
     wait.add_argument("request_id")
-    wait.add_argument("--interval", type=int, default=35)
-    wait.add_argument("--checks", type=int, default=4)
+    wait.add_argument("--interval", type=int, default=ACTIVE_WAIT_INTERVAL)
+    wait.add_argument("--checks", type=int, default=ACTIVE_WAIT_CHECKS)
     args = vars(parser.parse_args())
     command = args.pop("command")
     if command == "reserve":
@@ -156,8 +164,6 @@ def main():
     elif command == "retry-observed-idle":
         result = reserve_retry(Snapshot("origin", BRANCH), args["request_id"], args["wait"])
     else:
-        if args["checks"] < 1:
-            raise ValueError("positive check budget required")
         result = await_receipt(**args)
     print(document(result).decode(), end="")
 

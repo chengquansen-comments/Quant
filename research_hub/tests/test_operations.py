@@ -1,6 +1,9 @@
+import unittest
+from unittest.mock import Mock, patch
+
 from common import GitCase
 from research_hub.contracts import document
-from research_hub.operations import POLICY, reserve, reserve_retry
+from research_hub.operations import POLICY, await_receipt, reserve, reserve_retry
 
 
 class OperationsTests(GitCase):
@@ -20,3 +23,62 @@ class OperationsTests(GitCase):
                          "RETRY_RESERVED_SEND_ONCE")
         self.assertEqual(reserve_retry(self.snapshot(), "request-one", 30)["request_status"],
                          "RETRY_ALREADY_RESERVED")
+
+
+class ActiveWaitTests(unittest.TestCase):
+    def test_checks_immediately_then_every_ten_seconds_until_consumed(self):
+        time_now = [100]
+        check_times = []
+        store = Mock()
+        store.read.side_effect = {
+            "research_hub/requests/request-one/request.json": {"project_id": "pilot", "deadline": 280},
+            "research_hub/requests/request-one/retry.json": None,
+        }.__getitem__
+
+        def snapshot(*_):
+            check_times.append(time_now[0])
+            time_now[0] += 3
+            return store
+
+        def sleep(seconds):
+            time_now[0] += seconds
+
+        with patch("research_hub.operations.Snapshot", side_effect=snapshot), \
+                patch("research_hub.operations.guard", return_value=(
+                    {"min_check_interval_seconds": 10, "max_checks_per_wait": 18}, {})), \
+                patch("research_hub.operations.probe", side_effect=[
+                    {"request_status": "WAITING_FOR_ARTIFACT"}, {"request_status": "CONSUMED"},
+                ]) as probe, \
+                patch("research_hub.operations.time.time", side_effect=lambda: time_now[0]), \
+                patch("research_hub.operations.time.sleep", side_effect=sleep) as sleeper:
+            result = await_receipt("request-one")
+
+        self.assertEqual(check_times, [100, 110])
+        sleeper.assert_called_once_with(7)
+        self.assertEqual(result["request_status"], "CONSUMED")
+        self.assertEqual(probe.call_count, 2)
+
+    def test_known_deadline_also_stops_after_remote_failure(self):
+        time_now = [100]
+        store = Mock()
+        store.read.side_effect = [
+            {"project_id": "pilot", "deadline": 115},
+            None,
+        ]
+
+        def sleep(seconds):
+            time_now[0] += seconds
+
+        with patch("research_hub.operations.Snapshot", side_effect=[store, OSError("unavailable")]) as snapshot, \
+                patch("research_hub.operations.guard", return_value=(
+                    {"min_check_interval_seconds": 10, "max_checks_per_wait": 18}, {})), \
+                patch("research_hub.operations.probe",
+                      return_value={"request_status": "WAITING_FOR_ARTIFACT"}), \
+                patch("research_hub.operations.time.time", side_effect=lambda: time_now[0]), \
+                patch("research_hub.operations.time.sleep", side_effect=sleep) as sleeper:
+            result = await_receipt("request-one")
+
+        self.assertEqual(result["request_status"], "AWAITING_MANUAL_OR_LATE_RECEIPT")
+        self.assertEqual(result["probes"][-1]["state"], "REMOTE_UNAVAILABLE")
+        self.assertEqual(snapshot.call_count, 2)
+        sleeper.assert_called_once_with(10)

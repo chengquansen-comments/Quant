@@ -44,6 +44,10 @@ text(await runScheduledTick(tools, nativeTransport, {workdir, stateDir}));
 
 对已授权项目，宿主检查两个会话的稳定 ID、平台类型和原生工具。它对每个项目最多开始一个新发送。Execution 通过已登记的任务接收或 Review 消费流程处理正式产物，返回独立一行 `ACK <request_id>`。Planning 的后续研究安排继续遵循项目已有通路和正式 Review，`next_task=null` 时结束。
 
+## Codex 主动请求后的等待
+
+Codex 完成请求预约并发送到 Planning 后，在当前执行回合立即运行 `python -B -m research_hub.operations await <request_id>`。首次立即检查，之后默认每 10 秒检查一次同一请求的 GitHub 回执，最多 16 次。校验消费成功或到达预约截止时结束。短间隔适用于正在等待的这一条请求，桌面定时宿主仍按独立的监听间隔运行。超时请求进入既有迟到回执处理流程。
+
 ## 查询、暂停和恢复
 
 下列命令在可信工作树的 PowerShell 执行。协议参数使用十六进制传给 CLI，避免 Shell 改写消息。按单条请求查询时，把 `request` 添加到 JSON。
