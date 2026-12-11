@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-post-close-vol-offset_20261211",
+  "title": "Z2 08:00 盘后波动率挂单 `z2-post-close-vol-offset@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "462bc6bb097e66e509534f78a9fdc7e9f371660ec817e7fbc224259baa653ab7",
+  "method_sources": {
+    "协议 · protocol.json": "f70b1d3c10637e7d9fc574d1d7b4c4f9a260bfc4110d02c00d27a8a8c741218e",
+    "结果内记录 · results.json": "e87494816fdc4c140ce123ca9bbe2afac2120ca401159f9b298cbd220df01de6"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f70b1d3c10637e7d9fc574d1d7b4c4f9a260bfc4110d02c00d27a8a8c741218e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f70b1d3c10637e7d9fc574d1d7b4c4f9a260bfc4110d02c00d27a8a8c741218e",
+    "report.md": "0ebb2ad5e7c4807a3c59ae4311df5a1903272dc6aceb32db72ef16146b59cf99",
+    "results.json": "c61f79442a9b7023fcb100ac887f67ca2c559b481cfdd60d96cbb6c707308670"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 7
+}
