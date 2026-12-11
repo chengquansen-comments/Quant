@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796959389,
+  "source": {
+    "commit": "22eaa5c299fa4c11ca8cdbad39e8922453f1f02f",
+    "path": "research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "e71294bc554c34b7e4fa68c151609b47f418b39bc4ec2e3e85b68ffad2a72529"
+}
