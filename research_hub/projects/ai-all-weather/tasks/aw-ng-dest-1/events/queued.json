@@ -1,0 +1,13 @@
+{
+  "action": "submit",
+  "actor": "codex-dest1",
+  "at": 1796977781,
+  "source": null,
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "e7f9ef8c0994462aa36edbe2fd635e22a75135427ed1eb2ceb777a6e1004cff5"
+}

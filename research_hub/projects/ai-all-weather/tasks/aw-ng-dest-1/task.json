@@ -1,0 +1,54 @@
+{
+  "acceptance_criteria": [
+    "重算并冻结223月目标与共同剂量，原约束逐期核验。",
+    "完成三档成本、两种固定订单延迟、同时刻252日风险限额、冻结窗口和2000次配对区块检验。",
+    "按已授权门槛、费用、衰退防御及敞口残差给裁决。"
+  ],
+  "author": "planning-user-authorized",
+  "baseline": "ERC100-M4375@1.2.0 D1；D0为必要无转移强对照",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [],
+  "experiments": [
+    {
+      "experiment_id": "d0",
+      "method": "同原节点零转移复现"
+    },
+    {
+      "experiment_id": "d1",
+      "method": "原黄金路径和共同实际剂量逐日复现"
+    },
+    {
+      "experiment_id": "d2",
+      "method": "同原节点同实际剂量转IEF"
+    },
+    {
+      "experiment_id": "d3",
+      "method": "同原节点同实际剂量转BIL"
+    }
+  ],
+  "expires_at": "2026-12-12T08:29:37Z",
+  "hypothesis": "AW-NG-DEST DEST-1：同节点同剂量固定GLD/IEF/BIL相对D1的独立优势待证。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "dest-capital-destination-v1",
+  "primary_metric": "10bp同实现波动CAGR及最大回撤、日度ES95的联合防御目标",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/13161dc498afecb0ea65dcc3147cf2f3c089c004/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json",
+    "https://github.com/chengquansen-comments/Quant/blob/98fa872b115d2b80f2402c5a2538a03aba5bea04/reports/research/all-weather-duration-capital-destination/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz"
+  ],
+  "stop_condition": "基线、同剂量、资本、执行和费用对账失败即阻塞；无晋级证据时保留D1。禁止新候选或自动进入DEST-2。",
+  "task_id": "aw-ng-dest-1",
+  "task_version": "1.0.0"
+}
