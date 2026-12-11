@@ -1,0 +1,157 @@
+{
+  "research_version": "stage0@1.0.0",
+  "ids": {
+    "ERC100-M4375": "1.2.0",
+    "SPY": "stage0-compare@1.0.0",
+    "60/40": "stage0-compare@1.0.0",
+    "B0": "1.0.0",
+    "B3": "2.0.0",
+    "ERC": "stage0-compare@1.0.0",
+    "SPY10": "stage0-compare@1.0.0",
+    "NO-ERC": "stage0@1.0.0",
+    "NO-MOM": "stage0@1.0.0",
+    "NO-RV10": "stage0@1.0.0",
+    "NO-GOLD": "stage0@1.0.0",
+    "NO-DBC-SIZING": "stage0@1.0.0",
+    "NO-DBC": "stage0@1.0.0",
+    "NO-MOM-RV10": "stage0@1.0.0",
+    "DELAY1": "stage0@1.0.0"
+  },
+  "ablation": {
+    "NO-ERC": "底仓改用经典权重",
+    "NO-MOM": "基础动量置零",
+    "NO-RV10": "战术额度置零",
+    "NO-GOLD": "关闭固定长债换黄金",
+    "NO-DBC-SIZING": "移除DBC仓位保护，保留增配门槛",
+    "NO-DBC": "移除DBC保护和增配限制",
+    "NO-MOM-RV10": "同时关闭两层动量",
+    "DELAY1": "原信号目标推迟一个常规开盘，以推迟后的前收盘重算份额"
+  },
+  "start": "2008-06-02",
+  "end": "2026-11-30",
+  "fees_bp": [
+    5,
+    10,
+    20
+  ],
+  "params": {
+    "covariance_days": 210,
+    "shrink": 0.25,
+    "momentum": 0.4375,
+    "gold_shift": 0.05,
+    "rv_budget": 0.1,
+    "dbc_cut": 0.5,
+    "dbc_ma": [
+      20,
+      120
+    ]
+  },
+  "equity": 100000.0,
+  "tickers": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "windows": {
+    "全期": [
+      "2008-06-02",
+      "2026-11-30"
+    ],
+    "早段": [
+      "2008-06-02",
+      "2015-12-31"
+    ],
+    "中段": [
+      "2016-01-01",
+      "2020-12-31"
+    ],
+    "后段": [
+      "2021-01-01",
+      "2026-11-30"
+    ],
+    "金融危机": [
+      "2008-09-15",
+      "2009-03-09"
+    ],
+    "2013利率冲击": [
+      "2013-05-22",
+      "2013-09-05"
+    ],
+    "商品弱势": [
+      "2015-01-01",
+      "2016-02-11"
+    ],
+    "2018调整": [
+      "2018-09-20",
+      "2018-12-24"
+    ],
+    "疫情急跌": [
+      "2020-02-19",
+      "2020-03-23"
+    ],
+    "疫情反弹": [
+      "2020-03-24",
+      "2020-08-31"
+    ],
+    "2022股债双跌": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "近期股票强势": [
+      "2023-01-01",
+      "2026-11-30"
+    ]
+  },
+  "code_sha256": {
+    "tools/market/all_weather_stage0.py": "1cd061059f9734c919b18f53ab5706635927c8a5548bd1bf10be7d812cf98749",
+    "tools/market/all_weather_v21/engine.py": "ffcd7194409287a498a6af9bfb39390158be9903491e14dcde24568d4a832747",
+    "tools/market/all_weather_p0_dynamic_tuning.py": "1cdbb7e34928612958c2ff5121636553753f4b554257cac330fb297dff2b2fda",
+    "tools/market/all_weather_leg_protection.py": "e25bb3d78996eb0f59a15728570845bf0043653dc3dd79bec545978b30eb723a",
+    "tools/market/all_weather_relative_strength.py": "a67256ed26cd910dce705b03d5044ebc85f18e9c620275878b58768bf43c97ec"
+  },
+  "data_sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+  "frozen": {
+    "archived_comparison_sha256": "34ed1034c700fd006c3abd11da9ee2d21891abd2cd4e5b27318be4ac36f2cc8b",
+    "archived_protocol_sha256": "518c3dcb7df740a4e81cb783364d5e677dcc189f9e1e4ab1572a685a6a31e9eb",
+    "vendor_sha256": {
+      "SPY": "0a4056427d31522e1904b5ead6f13310df900ef67ec6237eb4b06f6d9977d2cc",
+      "TLT": "2bf2fa79ab9879dcdd2120578098a4fdf6b3d9a3537c25ccd3b798a65d80280a",
+      "IEF": "4f57ec070ac2432ed03600d30f40889cf659a4b51158e07ccf9e5df21f4dc4d7",
+      "GLD": "1f9cc9acddb13c334167dc1511581ec398ee10b55c81518e29b63475f1955736",
+      "DBC": "9f91677cb793a11332ac46b01a5db989c862fe21c6d06292edf936730455d4e2",
+      "BIL": "677a723b15aa8c10e7cf36b65723239ebbe837e6d9519be0be14153fa17cc8fa"
+    },
+    "expected": [
+      {
+        "bps": 5,
+        "cagr": 0.0758559625297262,
+        "max_drawdown": 0.1573155915223666,
+        "volatility": 0.0819162770224978,
+        "sharpe": 0.7755782106066136,
+        "calmar": 0.4821897295471907
+      },
+      {
+        "bps": 10,
+        "cagr": 0.0744063378493028,
+        "max_drawdown": 0.1577476034956134,
+        "volatility": 0.0819128579102339,
+        "sharpe": 0.759116490391964,
+        "calmar": 0.471679671833315
+      },
+      {
+        "bps": 20,
+        "cagr": 0.0715141929334425,
+        "max_drawdown": 0.1586078233556644,
+        "volatility": 0.0819137780304674,
+        "sharpe": 0.7261432199004618,
+        "calmar": 0.4508869198278959
+      }
+    ]
+  },
+  "monthly_sessions": 223,
+  "clock": "美东常规收盘观察，下一常规开盘，延迟组另延一个交易日",
+  "holdout": "所有历史均已见"
+}
