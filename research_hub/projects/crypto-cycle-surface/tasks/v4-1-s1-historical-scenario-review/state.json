@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "c06d798b447d41778da6bdb42401efa0",
-  "lease_until": 1796961789,
-  "owner": "codex-execution",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-execution",
+  "revision": 3,
+  "run_id": "cycle-scenarios-v4-1-s1-01",
+  "status": "RESULT_READY"
 }

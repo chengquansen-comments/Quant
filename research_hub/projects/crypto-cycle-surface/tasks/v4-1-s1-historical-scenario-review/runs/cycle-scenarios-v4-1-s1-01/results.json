@@ -1,0 +1,3160 @@
+{
+  "baseline_results": [
+    "旧减半/96月安慰剂、回撤、均线、水下、三波动率及负面趋势保留。"
+  ],
+  "code_commit": "56aefc9e36c6019b98992b29bccfd2e745a2e0d5",
+  "data_manifest": {
+    "assets": [
+      "BTC-REF",
+      "BTCUSDT",
+      "DGS10",
+      "USD",
+      "GDP",
+      "CPI",
+      "NBER"
+    ],
+    "data_window": "固定S0事件全集；BTC至2026-12-09与M1月末时点",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/3bd73ac9c0bb6dee5fb6a1308d498b6c22987abf/research_hub/inbox/crypto-v4-1-cycle-scenario-design.review.v1.json",
+        "scope": "正式固定前置证据",
+        "sha256": "16ecc596d7e73ef089a49f5887845d41b8396a3fd9db4154120b89fe1118687d"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/README.md",
+        "scope": "正式固定前置证据",
+        "sha256": "6c8b4989d46226c0026335f9796f6a00bc02b76d4a067c0d9fa3cd377e509691"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/protocol.json",
+        "scope": "正式固定前置证据",
+        "sha256": "f845dd5a093d5883235a39018213beb625493e766548fbd2cca703c8de213f21"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/results.json",
+        "scope": "S0 事件/情景覆盖",
+        "sha256": "a09ce5f7188089f38b0ed49efe857925ef26e87065970d4c08543c8584880a2f"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/evidence.csv",
+        "scope": "S0完整冻结事件矩阵",
+        "sha256": "a02d4967edb036017d437e15b459dbabc4579d4de8e70aad4f0331b576ea207f"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/data_manifest.json",
+        "scope": "正式固定前置证据",
+        "sha256": "48c0c6b4980b9ccffc7bc14f64ae4a1cb42c3418c51f4196d085db1f25f998f2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/reproduction.md",
+        "scope": "正式固定前置证据",
+        "sha256": "c359c4be8e7e06f4c3d0777e9aaee3af9298a879b3544c8175cd0820d7880409"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/limitations.md",
+        "scope": "正式固定前置证据",
+        "sha256": "8cc6d2e6cfb74bb4fc29edf7c25188c25cb41fc4235c1b627e8f70cccecba862"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/research_ledger.md",
+        "scope": "正式固定前置证据",
+        "sha256": "1da6582f61a9b39c3f5aafcd79a30150fc34a534c3fad7ea6758ac86e07a1445"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+        "scope": "正式固定前置证据",
+        "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/evidence.csv",
+        "scope": "M2全事件逐成员",
+        "sha256": "76b7ad49f438a3ae5770852eb11532ab640462b21d62f21beca47c307e41b6c2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/56aefc9e36c6019b98992b29bccfd2e745a2e0d5/research_hub/v41_s1_scope.json",
+        "scope": "S1 冻结审计、截断及三种剔除规则",
+        "sha256": "5ae0606a7bc94d02295a63f543ecb8646e9cf7564ea2016bb2d19fbab123e971"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+        "scope": "BTC冻结快照",
+        "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "v3冻结原口径",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+        "scope": "M2冻结阈值及随访设定",
+        "sha256": "fe1c21e1d8f0d6a8bdc0085fb0aa859b5ed481526a0e936b58bdf44a1b3a0d7a"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/results.json",
+        "scope": "M1 时点控制",
+        "sha256": "4d3f056e2ceac5e82203e4c30d93660960078173a3f53bb82449a15e7ea8fcd7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/evidence.csv",
+        "scope": "M1 冻结逐月选版",
+        "sha256": "89df7198f83ab4c0b5493b78005ea1687582b1c063bcc48afb62858846657511"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json",
+        "scope": "原 BTCUSDT C30 合格折评分原点",
+        "sha256": "251d8c953a57e6c055934d96487efae3048586dc4873c52768c6949baec59d78"
+      }
+    ],
+    "visibility": "E1/E2事后与档案描述，严格缺口保留，独立前瞻为0。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/3bd73ac9c0bb6dee5fb6a1308d498b6c22987abf/research_hub/inbox/crypto-v4-1-cycle-scenario-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/56aefc9e36c6019b98992b29bccfd2e745a2e0d5/research_hub/v41_s1_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a9ab7358a12671c92847b96bdbc2e3891380740e/research_hub/projects/crypto-cycle-surface/tasks/v4-m1-macro-clock-and-mechanism/runs/multiscale-v4-m1-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "frozen-event-audit",
+      "metrics": {
+        "a_clock_counts": {
+          "deteriorating": 23,
+          "improving": 18,
+          "missing_endpoints": 48,
+          "mixed_or_zero": 13
+        },
+        "clock": [
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1945-02-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1945-02",
+            "macro_month": "1945-01-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1948-11-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1948-11",
+            "macro_month": "1948-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1953-07-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1953-07",
+            "macro_month": "1953-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1957-08-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1957-08",
+            "macro_month": "1957-07-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1960-04-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1960-04",
+            "macro_month": "1960-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1969-12-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1969-12",
+            "macro_month": "1969-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1973-11-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1973-11",
+            "macro_month": "1973-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1980-01-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1980-01",
+            "macro_month": "1979-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1981-07-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1981-07",
+            "macro_month": "1981-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "1990-07-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-1990-07",
+            "macro_month": "1990-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2001-03-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-2001-03",
+            "macro_month": "2001-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2007-09-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-01",
+            "macro_month": "2007-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2007-12-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "NBER-2007-12",
+            "macro_month": "2007-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-01-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-02",
+            "macro_month": "2007-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-04-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-03",
+            "macro_month": "2008-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-06-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-04",
+            "macro_month": "2008-05-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-07-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-05",
+            "macro_month": "2008-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-08-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-06",
+            "macro_month": "2008-07-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-11-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-07",
+            "macro_month": "2008-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2008-12-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-08",
+            "macro_month": "2008-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2009-01-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-09",
+            "macro_month": "2008-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2010-07-19 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "HALV-0",
+            "macro_month": "2010-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2010-07-24 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-01",
+            "macro_month": "2010-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2010-08-15 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-02",
+            "macro_month": "2010-07-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2010-11-10 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-03",
+            "macro_month": "2010-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2011-01-14 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-04",
+            "macro_month": "2010-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2011-01-20 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-05",
+            "macro_month": "2010-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2011-03-18 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-06",
+            "macro_month": "2011-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2011-03-28 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-07",
+            "macro_month": "2011-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2011-05-22 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-08",
+            "macro_month": "2011-04-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2011-06-13 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-09",
+            "macro_month": "2011-05-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2012-11-29 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "HALV-1",
+            "macro_month": "2012-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2013-04-12 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-10",
+            "macro_month": "2013-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2013-12-08 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-11",
+            "macro_month": "2013-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2016-07-10 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "HALV-2",
+            "macro_month": "2016-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-01-08 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-12",
+            "macro_month": "2016-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-01-26 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-13",
+            "macro_month": "2016-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-03-20 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-14",
+            "macro_month": "2017-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-03-25 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-15",
+            "macro_month": "2017-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-04-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-10",
+            "macro_month": "2017-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-07-12 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-16",
+            "macro_month": "2017-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-09-15 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-17",
+            "macro_month": "2017-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2017-12-23 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-18",
+            "macro_month": "2017-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2018-01-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-11",
+            "macro_month": "2017-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2018-01-10 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DD-19",
+            "macro_month": "2017-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2018-04-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-12",
+            "macro_month": "2018-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2018-10-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-13",
+            "macro_month": "2018-09-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2019-09-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-14",
+            "macro_month": "2019-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2019-11-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-15",
+            "macro_month": "2019-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2020-02-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-01",
+            "macro_month": "2020-01-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2020-02-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "NBER-2020-02",
+            "macro_month": "2020-01-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2020-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-16",
+            "macro_month": "2020-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2020-05-12 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "HALV-3",
+            "macro_month": "2020-04-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2020-07-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-02",
+            "macro_month": "2020-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2021-01-25 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-20",
+            "macro_month": "2020-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2021-03-01 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-21",
+            "macro_month": "2021-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2021-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-03",
+            "macro_month": "2021-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2021-04-26 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-22",
+            "macro_month": "2021-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2021-05-14 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-23",
+            "macro_month": "2021-04-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2021-07-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-04",
+            "macro_month": "2021-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2021-09-09 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-24",
+            "macro_month": "2021-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2021-10-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-05",
+            "macro_month": "2021-09-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2021-12-05 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-25",
+            "macro_month": "2021-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2022-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-06",
+            "macro_month": "2022-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2022-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-17",
+            "macro_month": "2022-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "missing_endpoints",
+            "btc_cutoff": "2022-06-02 00:15 UTC",
+            "endpoints_verified": 0,
+            "event_id": "DFF-18",
+            "macro_month": "2022-05-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2022-07-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-07",
+            "macro_month": "2022-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2022-10-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-08",
+            "macro_month": "2022-09-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2022-10-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-19",
+            "macro_month": "2022-09-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2022-12-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-20",
+            "macro_month": "2022-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2023-02-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-09",
+            "macro_month": "2023-01-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2023-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-10",
+            "macro_month": "2023-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2023-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-21",
+            "macro_month": "2023-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2023-05-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-11",
+            "macro_month": "2023-04-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2023-06-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-12",
+            "macro_month": "2023-05-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2023-06-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-22",
+            "macro_month": "2023-05-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2023-08-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-23",
+            "macro_month": "2023-07-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2023-09-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-13",
+            "macro_month": "2023-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2024-01-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-14",
+            "macro_month": "2023-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2024-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-15",
+            "macro_month": "2024-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2024-04-21 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "HALV-4",
+            "macro_month": "2024-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2024-07-06 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-26",
+            "macro_month": "2024-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2024-08-06 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-27",
+            "macro_month": "2024-07-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2024-09-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-16",
+            "macro_month": "2024-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2024-09-05 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-28",
+            "macro_month": "2024-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2024-10-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-24",
+            "macro_month": "2024-09-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2024-11-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-17",
+            "macro_month": "2024-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2024-12-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-25",
+            "macro_month": "2024-11-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2025-02-28 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-29",
+            "macro_month": "2025-01-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2025-03-11 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-30",
+            "macro_month": "2025-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2025-03-30 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-31",
+            "macro_month": "2025-02-28"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2025-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-18",
+            "macro_month": "2025-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2025-07-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-19",
+            "macro_month": "2025-06-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2025-09-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-20",
+            "macro_month": "2025-08-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2025-11-15 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DD-32",
+            "macro_month": "2025-10-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2026-01-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-21",
+            "macro_month": "2025-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "improving",
+            "btc_cutoff": "2026-01-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-26",
+            "macro_month": "2025-12-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2026-04-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-22",
+            "macro_month": "2026-03-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2026-06-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-23",
+            "macro_month": "2026-05-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2026-08-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-24",
+            "macro_month": "2026-07-31"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "mixed_or_zero",
+            "btc_cutoff": "2026-10-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "DFF-27",
+            "macro_month": "2026-09-30"
+          },
+          {
+            "DFF_label": "archive_only",
+            "NBER_label": "retrospective",
+            "a_status": "deteriorating",
+            "btc_cutoff": "2026-11-02 00:15 UTC",
+            "endpoints_verified": 4,
+            "event_id": "FIN-25",
+            "macro_month": "2026-10-31"
+          }
+        ],
+        "counts": {
+          "drawdown_clusters": 32,
+          "events": 102,
+          "halving_windows": 5,
+          "members": 150
+        },
+        "members": [
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-01",
+            "id": "BTC-REF/0.2/1",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-02",
+            "id": "BTC-REF/0.2/2",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-03",
+            "id": "BTC-REF/0.2/3",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-04",
+            "id": "BTC-REF/0.2/4",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-05",
+            "id": "BTC-REF/0.2/5",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-06",
+            "id": "BTC-REF/0.2/6",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-07",
+            "id": "BTC-REF/0.2/7",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-08",
+            "id": "BTC-REF/0.2/8",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-09",
+            "id": "BTC-REF/0.2/9",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-10",
+            "id": "BTC-REF/0.2/10",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.2/11",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-12",
+            "id": "BTC-REF/0.2/12",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-13",
+            "id": "BTC-REF/0.2/13",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-14",
+            "id": "BTC-REF/0.2/14",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-15",
+            "id": "BTC-REF/0.2/15",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-16",
+            "id": "BTC-REF/0.2/16",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-17",
+            "id": "BTC-REF/0.2/17",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-18",
+            "id": "BTC-REF/0.2/18",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.2/19",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-20",
+            "id": "BTC-REF/0.2/20",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-21",
+            "id": "BTC-REF/0.2/21",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-22",
+            "id": "BTC-REF/0.2/22",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-23",
+            "id": "BTC-REF/0.2/23",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-24",
+            "id": "BTC-REF/0.2/24",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.2/25",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-26",
+            "id": "BTC-REF/0.2/26",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-27",
+            "id": "BTC-REF/0.2/27",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-28",
+            "id": "BTC-REF/0.2/28",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-29",
+            "id": "BTC-REF/0.2/29",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-30",
+            "id": "BTC-REF/0.2/30",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-31",
+            "id": "BTC-REF/0.2/31",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTC-REF",
+            "cluster": "DD-32",
+            "id": "BTC-REF/0.2/32",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-03",
+            "id": "BTC-REF/0.4/1",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-03",
+            "id": "BTC-REF/0.4/2",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-03",
+            "id": "BTC-REF/0.4/3",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-09",
+            "id": "BTC-REF/0.4/4",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-09",
+            "id": "BTC-REF/0.4/5",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-10",
+            "id": "BTC-REF/0.4/6",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-10",
+            "id": "BTC-REF/0.4/7",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-10",
+            "id": "BTC-REF/0.4/8",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.4/9",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.4/10",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.4/11",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.4/12",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.4/13",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.4/14",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.4/15",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.4/16",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-23",
+            "id": "BTC-REF/0.4/17",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-23",
+            "id": "BTC-REF/0.4/18",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-23",
+            "id": "BTC-REF/0.4/19",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.4/20",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.4/21",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.4/22",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.4/23",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.4/24",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.4/25",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-32",
+            "id": "BTC-REF/0.4/26",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-32",
+            "id": "BTC-REF/0.4/27",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTC-REF",
+            "cluster": "DD-32",
+            "id": "BTC-REF/0.4/28",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-09",
+            "id": "BTC-REF/0.6/1",
+            "is_complete_window": false,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-09",
+            "id": "BTC-REF/0.6/2",
+            "is_complete_window": false,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-09",
+            "id": "BTC-REF/0.6/3",
+            "is_complete_window": false,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-0"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-10",
+            "id": "BTC-REF/0.6/4",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-10",
+            "id": "BTC-REF/0.6/5",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/6",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/7",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/8",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/9",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/10",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/11",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/12",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/13",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/14",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-11",
+            "id": "BTC-REF/0.6/15",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-1"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/16",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/17",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/18",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/19",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/20",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/21",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/22",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/23",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-19",
+            "id": "BTC-REF/0.6/24",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/25",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/26",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/27",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/28",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/29",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/30",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/31",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTC-REF",
+            "cluster": "DD-25",
+            "id": "BTC-REF/0.6/32",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTC-REF",
+            "cluster": "DD-32",
+            "id": "BTC-REF/0.6/33",
+            "is_complete_window": false,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-17",
+            "id": "BTCUSDT/0.2/1",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-17",
+            "id": "BTCUSDT/0.2/2",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-18",
+            "id": "BTCUSDT/0.2/3",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-18",
+            "id": "BTCUSDT/0.2/4",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.2/5",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.2/6",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-20",
+            "id": "BTCUSDT/0.2/7",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-22",
+            "id": "BTCUSDT/0.2/8",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-23",
+            "id": "BTCUSDT/0.2/9",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-24",
+            "id": "BTCUSDT/0.2/10",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.2/11",
+            "is_complete_window": true,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-26",
+            "id": "BTCUSDT/0.2/12",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-27",
+            "id": "BTCUSDT/0.2/13",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-28",
+            "id": "BTCUSDT/0.2/14",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-29",
+            "id": "BTCUSDT/0.2/15",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-30",
+            "id": "BTCUSDT/0.2/16",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-31",
+            "id": "BTCUSDT/0.2/17",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTCUSDT",
+            "cluster": "DD-32",
+            "id": "BTCUSDT/0.2/18",
+            "is_complete_window": false,
+            "threshold": 0.2,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/1",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/2",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/3",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/4",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/5",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/6",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/7",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/8",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/9",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.4/10",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-23",
+            "id": "BTCUSDT/0.4/11",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-23",
+            "id": "BTCUSDT/0.4/12",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-23",
+            "id": "BTCUSDT/0.4/13",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.4/14",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.4/15",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.4/16",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.4/17",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.4/18",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.4/19",
+            "is_complete_window": true,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-32",
+            "id": "BTCUSDT/0.4/20",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-32",
+            "id": "BTCUSDT/0.4/21",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTCUSDT",
+            "cluster": "DD-32",
+            "id": "BTCUSDT/0.4/22",
+            "is_complete_window": false,
+            "threshold": 0.4,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/1",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/2",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/3",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/4",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/5",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/6",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/7",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-19",
+            "id": "BTCUSDT/0.6/8",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-2"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/9",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/10",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/11",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/12",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/13",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/14",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/15",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "no_new_low",
+            "asset": "BTCUSDT",
+            "cluster": "DD-25",
+            "id": "BTCUSDT/0.6/16",
+            "is_complete_window": true,
+            "threshold": 0.6,
+            "unified_outcome": "no_new_low",
+            "window": "HALV-3"
+          },
+          {
+            "archive_outcome": "censored",
+            "asset": "BTCUSDT",
+            "cluster": "DD-32",
+            "id": "BTCUSDT/0.6/17",
+            "is_complete_window": false,
+            "threshold": 0.6,
+            "unified_outcome": "censored",
+            "window": "HALV-4"
+          }
+        ],
+        "p2_archive_60_threshold_clusters": [
+          "DD-10",
+          "DD-11",
+          "DD-19",
+          "DD-25"
+        ],
+        "p2_archive_any_threshold_clusters": [
+          "DD-03",
+          "DD-04",
+          "DD-06",
+          "DD-09",
+          "DD-10",
+          "DD-11",
+          "DD-14",
+          "DD-17",
+          "DD-18",
+          "DD-19",
+          "DD-21",
+          "DD-22",
+          "DD-23",
+          "DD-25",
+          "DD-26",
+          "DD-27",
+          "DD-29",
+          "DD-30",
+          "DD-32"
+        ],
+        "validation": "逐成员独立复算并与M2及S0双重逐项核对。M1 A 两期时钟、资料龄与公开版日期重新校验。",
+        "verified_event_clock_rows": 102,
+        "verified_raw_member_rows": 150
+      },
+      "outcome": "S1冻结历史核对完成"
+    },
+    {
+      "experiment_id": "mechanism-falsification",
+      "metrics": {
+        "base": {
+          "a_clock_counts": {
+            "deteriorating": 23,
+            "improving": 18,
+            "missing_endpoints": 48,
+            "mixed_or_zero": 13
+          },
+          "clusters_60_archive_new_low": 4,
+          "clusters_any_archive_new_low": 19,
+          "indices": 102,
+          "raw_members": 150,
+          "ref_60_complete_new_low": 14,
+          "ref_60_complete_resolved": 26,
+          "three_axes_joint_proven": 0
+        },
+        "by_halving_window": [
+          {
+            "a_clock_counts": {
+              "missing_endpoints": 10
+            },
+            "clusters_60_archive_new_low": 0,
+            "clusters_any_archive_new_low": 4,
+            "id": "HALV-0",
+            "indices": 10,
+            "raw_members": 17,
+            "ref_60_complete_new_low": 0,
+            "ref_60_complete_resolved": 0,
+            "three_axes_joint_proven": 0,
+            "window": "left_truncated"
+          },
+          {
+            "a_clock_counts": {
+              "missing_endpoints": 3
+            },
+            "clusters_60_archive_new_low": 2,
+            "clusters_any_archive_new_low": 2,
+            "id": "HALV-1",
+            "indices": 3,
+            "raw_members": 20,
+            "ref_60_complete_new_low": 6,
+            "ref_60_complete_resolved": 10,
+            "three_axes_joint_proven": 0,
+            "window": "complete"
+          },
+          {
+            "a_clock_counts": {
+              "improving": 2,
+              "missing_endpoints": 13,
+              "mixed_or_zero": 3
+            },
+            "clusters_60_archive_new_low": 1,
+            "clusters_any_archive_new_low": 4,
+            "id": "HALV-2",
+            "indices": 18,
+            "raw_members": 43,
+            "ref_60_complete_new_low": 5,
+            "ref_60_complete_resolved": 8,
+            "three_axes_joint_proven": 0,
+            "window": "complete"
+          },
+          {
+            "a_clock_counts": {
+              "deteriorating": 14,
+              "improving": 8,
+              "missing_endpoints": 1,
+              "mixed_or_zero": 5
+            },
+            "clusters_60_archive_new_low": 1,
+            "clusters_any_archive_new_low": 4,
+            "id": "HALV-3",
+            "indices": 28,
+            "raw_members": 45,
+            "ref_60_complete_new_low": 3,
+            "ref_60_complete_resolved": 8,
+            "three_axes_joint_proven": 0,
+            "window": "complete"
+          },
+          {
+            "a_clock_counts": {
+              "deteriorating": 9,
+              "improving": 8,
+              "mixed_or_zero": 5
+            },
+            "clusters_60_archive_new_low": 0,
+            "clusters_any_archive_new_low": 5,
+            "id": "HALV-4",
+            "indices": 22,
+            "raw_members": 22,
+            "ref_60_complete_new_low": 0,
+            "ref_60_complete_resolved": 0,
+            "three_axes_joint_proven": 0,
+            "window": "right_truncated"
+          }
+        ],
+        "premises": [
+          {
+            "counterexample_ids": [
+              "DD-10",
+              "DD-11",
+              "DD-19",
+              "DD-25"
+            ],
+            "partial_support_ids": [
+              "HALV-1",
+              "HALV-2",
+              "HALV-3"
+            ],
+            "question": "约四年内生风险重置",
+            "unidentified": "日期两端可见；风险重置幅度和底部不可从回撤确认。"
+          },
+          {
+            "counterexample_ids": [],
+            "partial_support_ids": [
+              "HALV-3",
+              "HALV-4",
+              "NBER-2020-02"
+            ],
+            "question": "变长宏观周期横跨多个BTC周期",
+            "unidentified": "同一个开放事后标签不是政策、金融和内生条件相同；BTC完整共同宏观周期0。"
+          },
+          {
+            "counterexample_ids": [
+              "DD-03",
+              "DD-04",
+              "DD-06",
+              "DD-09",
+              "DD-10",
+              "DD-11",
+              "DD-14",
+              "DD-17",
+              "DD-18",
+              "DD-19",
+              "DD-21",
+              "DD-22",
+              "DD-23",
+              "DD-25",
+              "DD-26",
+              "DD-27",
+              "DD-29",
+              "DD-30",
+              "DD-32"
+            ],
+            "partial_support_ids": [
+              "HALV-4",
+              "DD-32",
+              "DFF-27"
+            ],
+            "question": "宏观改善、出清与市场修复不同步",
+            "unidentified": "C修复未确认；现有量与资金费无法证明出清、修复顺序。"
+          },
+          {
+            "counterexample_ids": [],
+            "partial_support_ids": [],
+            "question": "技术投资延长经济周期",
+            "unidentified": "多年代可见资本开支及生产率时间带缺失，无可识别因果证据。"
+          },
+          {
+            "counterexample_ids": [
+              "DD-10",
+              "DD-11",
+              "DD-19",
+              "DD-25"
+            ],
+            "partial_support_ids": [],
+            "question": "有限资金风险分档与动态储备",
+            "unidentified": "S1不是资金实验；v3双账本未过，回撤反例仅表明底部不可由深度确认。"
+          }
+        ],
+        "sensitivity": [
+          {
+            "a_clock_counts": {
+              "deteriorating": 23,
+              "improving": 18,
+              "missing_endpoints": 44,
+              "mixed_or_zero": 13
+            },
+            "clusters_60_archive_new_low": 2,
+            "clusters_any_archive_new_low": 16,
+            "drop": "HALV-1",
+            "indices": 98,
+            "raw_members": 124,
+            "ref_60_complete_new_low": 8,
+            "ref_60_complete_resolved": 16,
+            "three_axes_joint_proven": 0
+          },
+          {
+            "a_clock_counts": {
+              "deteriorating": 23,
+              "improving": 16,
+              "missing_endpoints": 34,
+              "mixed_or_zero": 10
+            },
+            "clusters_60_archive_new_low": 2,
+            "clusters_any_archive_new_low": 14,
+            "drop": "HALV-2",
+            "indices": 83,
+            "raw_members": 90,
+            "ref_60_complete_new_low": 4,
+            "ref_60_complete_resolved": 10,
+            "three_axes_joint_proven": 0
+          },
+          {
+            "a_clock_counts": {
+              "deteriorating": 9,
+              "improving": 10,
+              "missing_endpoints": 46,
+              "mixed_or_zero": 8
+            },
+            "clusters_60_archive_new_low": 2,
+            "clusters_any_archive_new_low": 14,
+            "drop": "HALV-3",
+            "indices": 73,
+            "raw_members": 70,
+            "ref_60_complete_new_low": 6,
+            "ref_60_complete_resolved": 10,
+            "three_axes_joint_proven": 0
+          },
+          {
+            "a_clock_counts": {
+              "deteriorating": 23,
+              "improving": 18,
+              "missing_endpoints": 47,
+              "mixed_or_zero": 13
+            },
+            "basis": "max observed BTC-REF date count",
+            "clusters_60_archive_new_low": 3,
+            "clusters_any_archive_new_low": 18,
+            "days": 1118,
+            "drop": "DD-11",
+            "indices": 101,
+            "raw_members": 136,
+            "ref_60_complete_new_low": 9,
+            "ref_60_complete_resolved": 18,
+            "three_axes_joint_proven": 0
+          },
+          {
+            "a_clock_counts": {
+              "deteriorating": 9,
+              "improving": 10,
+              "missing_endpoints": 46,
+              "mixed_or_zero": 8
+            },
+            "clusters_60_archive_new_low": 2,
+            "clusters_any_archive_new_low": 14,
+            "drop": "largest_c30_complete_fold",
+            "end_inclusive": "2024-04-19",
+            "indices": 73,
+            "raw_members": 70,
+            "ref_60_complete_new_low": 6,
+            "ref_60_complete_resolved": 10,
+            "scorable_origins": 1409,
+            "start": "2020-05-11",
+            "three_axes_joint_proven": 0
+          }
+        ]
+      },
+      "outcome": "S1冻结历史核对完成"
+    },
+    {
+      "experiment_id": "scenario-review",
+      "metrics": {
+        "eight_cases": [
+          {
+            "full_joint_evidence": 0,
+            "id": "improving-low-present",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "improving-low-absent",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "improving-high-present",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "improving-high-absent",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "deteriorating-low-present",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "deteriorating-low-absent",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "deteriorating-high-present",
+            "state": "保留未知"
+          },
+          {
+            "full_joint_evidence": 0,
+            "id": "deteriorating-high-absent",
+            "state": "保留未知"
+          }
+        ],
+        "independent_forward": 0,
+        "stress": [
+          {
+            "existing_links": [
+              "HALV-3",
+              "HALV-4"
+            ],
+            "id": "P1",
+            "status": "设计可审计；未运行；历史锚只是片段，不证明联合机制。"
+          },
+          {
+            "existing_links": [
+              "DD-03",
+              "DD-04",
+              "DD-06",
+              "DD-09",
+              "DD-10",
+              "DD-11",
+              "DD-14",
+              "DD-17",
+              "DD-18",
+              "DD-19",
+              "DD-21",
+              "DD-22",
+              "DD-23",
+              "DD-25",
+              "DD-26",
+              "DD-27",
+              "DD-29",
+              "DD-30",
+              "DD-32"
+            ],
+            "id": "P2",
+            "precision": "S0 P2 的19段是任意阈值；另列60%集合与统一折末结果。",
+            "status": "设计可审计；未运行；历史锚只是片段，不证明联合机制。"
+          },
+          {
+            "existing_links": [
+              "DD-32"
+            ],
+            "id": "P3",
+            "status": "设计可审计；未运行；历史锚只是片段，不证明联合机制。"
+          },
+          {
+            "existing_links": [
+              "DFF-01",
+              "DFF-02",
+              "DFF-03",
+              "DFF-04",
+              "DFF-06",
+              "DFF-07",
+              "DFF-09",
+              "DFF-14",
+              "DFF-15",
+              "DFF-16",
+              "DFF-24",
+              "DFF-25",
+              "DFF-26"
+            ],
+            "id": "P4",
+            "status": "设计可审计；未运行；历史锚只是片段，不证明联合机制。"
+          },
+          {
+            "existing_links": [],
+            "id": "P5",
+            "status": "设计可审计；未运行；历史锚只是片段，不证明联合机制。"
+          },
+          {
+            "existing_links": [
+              "FIN-01",
+              "FIN-02",
+              "FIN-03",
+              "FIN-04",
+              "FIN-05",
+              "FIN-06",
+              "FIN-07",
+              "FIN-08",
+              "FIN-09",
+              "FIN-10",
+              "FIN-11",
+              "FIN-12",
+              "FIN-13",
+              "FIN-14",
+              "FIN-15",
+              "FIN-16",
+              "FIN-17",
+              "FIN-18",
+              "FIN-19",
+              "FIN-20",
+              "FIN-21",
+              "FIN-22",
+              "FIN-23",
+              "FIN-24",
+              "FIN-25"
+            ],
+            "id": "P6",
+            "status": "设计可审计；未运行；历史锚只是片段，不证明联合机制。"
+          }
+        ]
+      },
+      "outcome": "S1冻结历史核对完成"
+    },
+    {
+      "experiment_id": "closure-and-evidence",
+      "metrics": {
+        "independent_forward": 0,
+        "local_source_sha256": {
+          "data/local/data_center/checkpoints/honghao2027/committed.json": "fc50a764dc738ff408d1e4a8720f3944312b90ce6a9f6c776b1b876e10113303",
+          "data/local/data_center/normalized/manifest.json": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af",
+          "data/local/market_research/classic_all_weather/risk-parity-v2_1_0/history_inputs/CPIAUCNS_initial.json": "2dbce3f171ba9df2577892fc6dfb7a2621234c6a425b396f09cb486e31475469",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/gdp_vintage.json": "bc7cbe706b0e8c72c573dcf7d40f5e5f8b7431da0dacad1cc67137f687e31dc6",
+          "data/local/market_research/classic_all_weather/risk-parity-v5_0_0/fred_dff.csv": "7c30c3248db83fe2d9389db3448a0082fe3734498189b5d0f034e00b82d37fd0"
+        },
+        "next_authorization": "S2补采及独立前瞻与S3效果各需授权，现有样本门槛不变。",
+        "routes": [
+          {
+            "first_possible_maturity": "季度新发布后可用于状态，效果等待两个完整宏观周期",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "GDP初版",
+            "minimum_gap": "同一版收据及提交、日期/时分和修订台账",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "新月度收据后可用于状态，不增加真实宏观周期",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "CPI初版",
+            "minimum_gap": "初版时分、接收及规范化提交；期限和季调版本分开",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "本次只做方向描述，模型暖机及完整周期另计",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "DGS10与广义美元",
+            "minimum_gap": "按原始日历确认纽约时点，补实际接收、提交；保留本次公开重构",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "周/月完成后可审计，少周期不因更长表格增长",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "信用压力",
+            "minimum_gap": "发布、修订、receipt和取用许可分别核验",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "预期和实际时钟未对齐前无法识别领先",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "政策利率与预期",
+            "minimum_gap": "原公告UTC、档案版本、实际可用及规范化提交",
+            "reconstruction": "缺合规历史版本或时点；先核查来源或未来取得实际收据"
+          },
+          {
+            "first_possible_maturity": "同币同周同版且时点可用后才计算，周期仍需自然积累",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "全球净流动性",
+            "minimum_gap": "各国初版统一发布日期、本机收据和FX合同；不以一家央行替代",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "完整暖机后形成原点；不等于独立长周期",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "回撤／水下／SMA365",
+            "minimum_gap": "完成日线、缺口处理、首版与修订；Z2另用UTC20",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "已发生的区块确认后可更新先验；非独立资产周期",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "减半时间",
+            "minimum_gap": "将UTC次日才生效与市场实际接收区分",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "有同版首笔可做状态，旧365日路径不复开",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "MVRV",
+            "minimum_gap": "首版、修订、实际接收、提交，不使用指标计算完成代替发布",
+            "reconstruction": "可部分重构；须保留原公开/归档等级"
+          },
+          {
+            "first_possible_maturity": "必须完成确认与密封，无法重建的历史留空",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "持仓盈亏、热力资本",
+            "minimum_gap": "链块重组、实体版本、真实接收与提交须留下摘要",
+            "reconstruction": "缺合规历史版本或时点；先核查来源或未来取得实际收据"
+          },
+          {
+            "first_possible_maturity": "实际授权收据后累积，旧档重构不升级前瞻",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "社会情绪、投机热度",
+            "minimum_gap": "原始采样发布时间、样本框架及修改记录",
+            "reconstruction": "缺合规历史版本或时点；先核查来源或未来取得实际收据"
+          },
+          {
+            "first_possible_maturity": "至少60完整过去日暖机，30日close-only标签次日起成熟",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "BTC现货成交额",
+            "minimum_gap": "逐日首见、修订、接收、提交和UTC00:15截止",
+            "reconstruction": "缺合规历史版本或时点；先核查来源或未来取得实际收据"
+          },
+          {
+            "first_possible_maturity": "至少21完整历史日及确认，再等30日标签；严格起点由真实授权决定",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "资金费率",
+            "minimum_gap": "8小时结算时点、首次公开、接收、标准化提交与同日版本",
+            "reconstruction": "缺合规历史版本或时点；先核查来源或未来取得实际收据"
+          },
+          {
+            "first_possible_maturity": "可解释代理先做时点校验，独立深跌事件不足仍阻塞",
+            "future_receipts_required_for_forward": true,
+            "independent_cycle_shortage_not_repaired_by_archive": true,
+            "input": "巨鲸、杠杆及流动性",
+            "minimum_gap": "定义、实体或清算方式、同版历史、真实接收与提交",
+            "reconstruction": "缺合规历史版本或时点；先核查来源或未来取得实际收据"
+          }
+        ]
+      },
+      "outcome": "S1冻结历史核对完成"
+    }
+  ],
+  "failed_experiments": [
+    "完整三轴史证据为0；365日路径继续结案；未做效果检验。"
+  ],
+  "input_hash": "1f6a5ece3be340631a41163084414b8ae4de89188a766db2bc06f9ef037c2965",
+  "limitations": [
+    "任意阈值和深侧反例共用行情且互相重叠，计数不是独立样本。",
+    "A是公开方向观察；混合或零与端点缺失分开。无实际同时点政策期货验证。",
+    "B/C不以价格或成交额替代，修复不存在与未知分开。",
+    "压力仍是协议；无模拟、收益、预测、收集或交易。"
+  ],
+  "output_hash": "523f3097d0a94a180fa5422bcad4dcc74415b785c3ae227fb9f4cef34feeb5a6",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v41_s1 H:/Quant <empty-output-dir> --code 56aefc9e36c6019b98992b29bccfd2e745a2e0d5",
+  "robustness_results": [
+    "留一完整周期、删最大连通段、删原C30最大完整折后用同一规则复算。"
+  ],
+  "run_id": "cycle-scenarios-v4-1-s1-01",
+  "task_id": "v4-1-s1-historical-scenario-review",
+  "task_version": "v1"
+}
