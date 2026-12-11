@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796965733,
+  "source": {
+    "commit": "562b730d043ffd9de4d8f9a50c0f044271c8e3b9",
+    "path": "research_hub/inbox/crypto-v4-2-m1-h2-state-coverage.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "b49176eeb22189fbe0ba9836ae5e647e9178f42e88e44ba3cc1e2ec819fcd177"
+}
