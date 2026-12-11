@@ -1,0 +1,155 @@
+{
+  "version": "v4.2-m1-h2-preanalysis-v1",
+  "task_ref": "https://github.com/chengquansen-comments/Quant/blob/562b730d043ffd9de4d8f9a50c0f044271c8e3b9/research_hub/inbox/crypto-v4-2-m1-h2-state-coverage.v1.json",
+  "run_id": "crypto-v4-2-m1-h2-coverage-01",
+  "novelty": {
+    "decision": "PROCEED_DESCRIPTIVE",
+    "basis": "逐项读取固定 Review 和底层结果的实验与指标。旧研究有相关性、先前收益路径的样本门槛、历史覆盖及回撤事件，但没有在同回撤层、不同固定事件簇之间，按一一代表并带失败行的双向配对，也没有该配对证据逐事件与区间剔除。新问题为可复核的描述性状态差异。",
+    "prior": [
+      {
+        "key": "v3-m2a",
+        "run_ref": "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/results.json",
+        "review_ref": "https://github.com/chengquansen-comments/Quant/blob/7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc/research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json",
+        "method": "日级Pearson/Spearman、按周期相关、log市值与实现市值恒等式、矩阵条件数及365日非重叠上限",
+        "population": "BTC参考价与同源MVRV归档；全控制样本4924",
+        "result": "Pearson −0.82917、Spearman −0.90637；归档高冗余，365日冻结折只有8分离标签，严格0。没有面向具体事件的双向状态配对。",
+        "new_gap": "同负面相关下可以仍有局部反例，需预设控制回撤幅度并按独立事件记录双向正/反配对。"
+      },
+      {
+        "key": "M2",
+        "run_ref": "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+        "review_ref": "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+        "method": "BTC-REF/现货 DD20/40/60 两完成日进出、完整折及事后风险重置描述",
+        "population": "150原始事件；BTC-REF 完整折的60%档29入、26可评价",
+        "result": "极端事件和折集中；MVRV只记录5789归档日/严格0，没有计算同档跨事件MVRV差异。",
+        "new_gap": "保留两完成日事件口径且不读取本阶段未来结局，控制回撤水平后对估值状态登记。"
+      },
+      {
+        "key": "S1",
+        "run_ref": "https://github.com/chengquansen-comments/Quant/blob/acffe132b737d17fd2cdd80181e6e43d4ddda809/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s1-historical-scenario-review/runs/cycle-scenarios-v4-1-s1-01/results.json",
+        "review_ref": "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+        "method": "冻结事件索引和跨档连通段，描述性场景与最大事件/区间剔除",
+        "population": "102事件时钟及150成员；32个由旧M2证据生成的DD簇保留",
+        "result": "深跌退出不等于底部，八格联合0；旧剔除对象是再低结局及情景支持，没有等回撤配对MVRV登记。",
+        "new_gap": "重用簇边界和减半编号，改变被配对对象为当日日线的可追溯归档估值状态。"
+      },
+      {
+        "key": "S2AB",
+        "run_ref": "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+        "review_ref": "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+        "method": "归档字节、同源恒等式、两窗核验、时间及批次提交检查",
+        "population": "16939条轨迹，链上5789日；2724/3065 两候选历史窗",
+        "result": "直接 Realized Cap 缺失、四个价格×供应未归因记录、A/B=0。未在匹配的回撤日选择事件对。",
+        "new_gap": "四日期原值和成本口径警示保留，将其所在历史状态显式标记。"
+      },
+      {
+        "key": "E1",
+        "run_ref": "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+        "review_ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+        "method": "公开文档核验、许可检查及假定覆盖上界",
+        "population": "19文档、3路线、4上界、11样本计划；未取样",
+        "result": "合法零费同版首发未证，实际A/B=0。若假定5789日齐备，BTC-REF 3544/116/2只是旧目标的条件上界。",
+        "new_gap": "不重算理论上界。对已授权C级归档检验现时状态重叠与反例。"
+      }
+    ]
+  },
+  "inputs": {
+    "price": {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c",
+      "fields": [
+        "utc_session",
+        "close",
+        "drawdown"
+      ]
+    },
+    "mvrv": {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+      "fields": [
+        "time",
+        "CapMVRVCur"
+      ]
+    },
+    "event_index": {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/evidence.csv",
+      "sha256": "a02d4967edb036017d437e15b459dbabc4579d4de8e70aad4f0331b576ea207f",
+      "purpose": "S1 指向的原冻结事件/减半索引，仅读簇 ID 与 BTC-REF 成员区间，不读取事后子字段的值作为配对特征。"
+    }
+  },
+  "calendar": {
+    "overlap_start": "2010-07-18",
+    "overlap_end": "2026-05-23",
+    "valid_join_count": 5789,
+    "coverage_only_note": "先核日期及有限正值标志，不查看跨事件状态差异。BTC-REF尾界2026-12-09，日期交集末日2026-05-24因MVRV缺值不纳入。",
+    "utc_boundary": "标签用原 UTC 日。归档按日键配对不代表可在研究决策截止次日00:15看到；Z2 UTC20独立。",
+    "drawdown": "已冻结 BTC-REF 的 DD=1−当日收盘/截至当日已知最高收盘；用原始字段。",
+    "bands": [
+      [
+        0,
+        0.2
+      ],
+      [
+        0.2,
+        0.4
+      ],
+      [
+        0.4,
+        0.6
+      ],
+      [
+        0.6,
+        1
+      ]
+    ],
+    "halvings": [
+      "2012-11-28",
+      "2016-07-09",
+      "2020-05-11",
+      "2024-04-20"
+    ],
+    "complete_intervals": [
+      "HALV-1",
+      "HALV-2",
+      "HALV-3"
+    ],
+    "event_unit": "原 M2 的 BTC-REF DD20/40/60 双完成日进出定义，合并重叠窗口归入原 S0 的稳定 DD 簇ID；只有在对应簇的BTC-REF成员日期上，才赋独立事件。不同档位重复归入同一簇，不按日当事件。空档只计覆盖，不凑事件。",
+    "missing": "日期唯一、close正有限、DD有限在[0,1)且MVRV正有限才匹配。不填充、不重排字段。无事件分组有单列原因。"
+  },
+  "matching": {
+    "same_drawdown": {
+      "scope": "每一回撤档中的每一组不同事件簇",
+      "representative": "在该档以绝对DD差最小的日期对为唯一代表；并列先左事件最早日，再右事件最早日，事件顺序按固定ID。代表选择不使用MVRV。",
+      "max_dd_gap": 0.02,
+      "min_mvrv_ratio": 1.25,
+      "rationale": "2个百分点约束控制相似回撤，保留原20个百分点分层；1.25倍为事先设定的描述显著度，不是策略阈值或估计。"
+    },
+    "different_drawdown": {
+      "scope": "每两非相邻回撤档及位于不同事件簇的日期集合，左为浅档，右为深档",
+      "representative": "min |log(MVRV1/MVRV2)|。并列左最早随后右最早；保留实际DD差至少20个百分点。",
+      "min_dd_gap": 0.2,
+      "max_mvrv_ratio": 1.1,
+      "rationale": "非相邻原分层提供强反例；1.10倍相近规则比1.25倍差异更严格，不以结果选择边界。"
+    },
+    "support": {
+      "min_complete_interval_count": 2,
+      "min_events_in_complete_intervals": 3,
+      "decision_rule": "同一固定档的等回撤异MVRV合格代表双端点覆盖至少3个不同事件、至少2个完整HALV区间；计算只在完整区间的端点归类。基准及原样分别剔除最大事件、最大区间后仍达最低支持，才登记值得进一步验证的状态差异。否则标共同支持不足或集中，不能据此等同冗余。倒向反例专门报告，不替代主判据。",
+      "maximum": "按整个落入BTC-REF事件成员的共同日数最多选事件、以及覆盖日最多的完整区间。相同日数按固定编号最小值。剔除后重做同一预设代表配对。"
+    }
+  },
+  "preserved": {
+    "unattributed": [
+      "2022-09-09",
+      "2022-09-10",
+      "2022-09-11",
+      "2022-09-12"
+    ],
+    "grade": "C archive descriptive L2",
+    "strict_ab_common": 0,
+    "forward": 0,
+    "realized_cap_direct": "missing",
+    "legacy_365d": "CLOSED",
+    "chain_candidate_count": 1
+  }
+}
