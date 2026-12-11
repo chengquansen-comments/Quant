@@ -1,0 +1,65 @@
+{
+  "version": "R8-DURATION-DIAG@1.0.0",
+  "verdict": "REJECTED",
+  "formal_allocation_started": false,
+  "common_n": 3226,
+  "start": "2014-01-02",
+  "end": "2026-10-29",
+  "y1_vs_P": -0.0018917253829933145,
+  "y1_vs_N": -0.01843894342334651,
+  "brier_vs_P": -0.00039584068760456503,
+  "logloss_delta": 0.00020787656992804493,
+  "y2_vs_P": -0.0016691440073057784,
+  "delay_gain": -0.0018619373257420246,
+  "refit_without_2022_gain": -0.002053068155087878,
+  "gains_by_part": {
+    "早段": -0.0024860164628792703,
+    "中段": -0.005550038328577145,
+    "后段": 0.0007113605989259586
+  },
+  "y1_ci": {
+    "target": "Y1 squared error",
+    "block": 63,
+    "draws": 2000,
+    "effective_blocks": 51,
+    "lo": -3.3512033198142897e-06,
+    "hi": 9.752945236849398e-07,
+    "positive": 0.2025
+  },
+  "events": {
+    "shorten": 33,
+    "shorten_years": 13,
+    "restore": 64,
+    "restore_years": 13,
+    "merged_shorten": 49,
+    "merged_restore": 87
+  },
+  "largest_positive_event": {
+    "id": "SHORTEN:2016-07-20",
+    "removed_days": 122,
+    "removed_gain": 0.000563005213651449,
+    "gain_after": -0.0023514250961746545,
+    "method": "fixed forecast evaluation omission"
+  },
+  "largest_contribution_year": {
+    "id": "YEAR:2018",
+    "removed_days": 251,
+    "removed_gain": 0.0006851189316486289,
+    "gain_after": -0.0024251515335849028,
+    "method": "fixed forecast evaluation omission"
+  },
+  "dgs10_dfii10_correlation": 0.760137162918903,
+  "gates": {
+    "y1_vs_P": false,
+    "y1_vs_N": false,
+    "y3_brier": false,
+    "y3_logloss": false,
+    "segments": false,
+    "without_2022_train": false,
+    "without_largest_event": false,
+    "delay": false,
+    "both_event_sides": true,
+    "years_both_sides": true,
+    "prospective_value": false
+  }
+}

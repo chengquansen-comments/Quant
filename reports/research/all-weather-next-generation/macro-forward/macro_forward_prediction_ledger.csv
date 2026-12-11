@@ -1,0 +1,1 @@
+signal_session,recorded_at_utc,data_cutoff_utc,first_tradable_session,model,horizon,info_delay,fold,model_hash,data_snapshot_hash,visibility,probability,training_threshold,alert,label_end_session,label_posted_at_utc,outcome,risk_event,recovery_event,signal_lead_sessions,potential_early_alert_opportunity_cost,evidence_receipt

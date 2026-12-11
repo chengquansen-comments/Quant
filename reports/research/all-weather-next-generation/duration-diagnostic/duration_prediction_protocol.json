@@ -1,0 +1,72 @@
+{
+  "version": "R8-DURATION-DIAG@1.0.0",
+  "pinned_commit": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "source_sha256": "41150332f56677327a30a779eba06147ea30dfe846fd2bccf8f896f523ca8689",
+  "variables": {
+    "N": [],
+    "P": [
+      "TLT21",
+      "TLT_IEF21",
+      "TLT_BIL21",
+      "TLT_VOL63"
+    ],
+    "P-NOM": [
+      "TLT21",
+      "TLT_IEF21",
+      "TLT_BIL21",
+      "TLT_VOL63",
+      "DGS10_BP21"
+    ],
+    "P-REAL": [
+      "TLT21",
+      "TLT_IEF21",
+      "TLT_BIL21",
+      "TLT_VOL63",
+      "DFII10_BP21"
+    ],
+    "P-BOTH": [
+      "TLT21",
+      "TLT_IEF21",
+      "TLT_BIL21",
+      "TLT_VOL63",
+      "DGS10_BP21",
+      "DFII10_BP21"
+    ]
+  },
+  "horizons": [
+    5,
+    21,
+    63
+  ],
+  "alpha": 1,
+  "C": 1,
+  "training_calendar_years": 5,
+  "minimum_train_samples": 1200,
+  "seed": 20261211,
+  "roles": {
+    "primary_model": "P-NOM",
+    "primary_horizon": 21,
+    "primary_target": "Y1"
+  },
+  "target_clock": "next XNYS open through horizon close, net-free underlying total return",
+  "y1": "TLT minus IEF simple total returns",
+  "y2": "TLT minus BIL simple total returns",
+  "y3": "Y1 < 0",
+  "event_rule": "21-session DGS10 / DFII10 change positive or first known nonpositive after positive; join within 10 intervening sessions; no use in trading",
+  "visibility": "first regular XNYS close on strictly later day than original publication; 15 calendar day staleness",
+  "history": "all viewed",
+  "validation": "annual expanding; train label matures before first fold close",
+  "gates": {
+    "y1_mse_gain_p": 0.02,
+    "y1_mse_gain_n_gt_zero": true,
+    "brier_gain_p": 0.02,
+    "log_loss_delta_at_most": 0.0,
+    "positive_sections": 2,
+    "events_per_side": 8,
+    "years_per_side": 3,
+    "omit_2022_train_intersecting_labels_positive": true,
+    "largest_event_removed_positive": true,
+    "extra_information_day_positive": true
+  },
+  "allocation_backtest": false
+}

@@ -1,0 +1,149 @@
+{
+  "version": "R2-RECOVERY@1.0.0",
+  "source": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "baseline": "ERC100-M4375@1.2.0",
+  "cases": {
+    "R-BASE": "R-BASE@1.0.0",
+    "R-RELEASE": "R-RELEASE@1.0.0",
+    "R-TREND": "R-TREND@1.0.0",
+    "R-TIME": "R-TIME@1.0.0"
+  },
+  "controls": [
+    "S0",
+    "R2-SYNC",
+    "S-CASH",
+    "S-CASH-WF",
+    "S-RISK",
+    "FIX-BIL5",
+    "S-DD-NATIVE",
+    "S-VOL-NATIVE"
+  ],
+  "fees_bps": [
+    5,
+    10,
+    20
+  ],
+  "min_oracle_mean_improvement": 0.0015,
+  "entries": {
+    "vol_windows": [
+      20,
+      252
+    ],
+    "vol_ratio": 1.25,
+    "weak_days": 5,
+    "weak_legs": 4,
+    "days": [
+      2,
+      5
+    ],
+    "risk": [
+      1.0,
+      0.95,
+      0.9
+    ],
+    "source": "independent S0 shadow"
+  },
+  "exits": {
+    "R-BASE": {
+      "vol_ratio_lt": 1.05,
+      "weak_lt": 3,
+      "days": 5
+    },
+    "R-RELEASE": {
+      "weak_lt": 3,
+      "days": 3
+    },
+    "R-TREND": {
+      "weak_lt": 3,
+      "days": 3,
+      "shadow_positive_return_window": 5
+    },
+    "R-TIME": {
+      "risk_false_days": 10
+    }
+  },
+  "min_restore_spacing_sessions": 5,
+  "unknown": "reset confirmation; freeze level",
+  "delays": [
+    "regular",
+    "A_frozen_shares",
+    "B_resized_shares"
+  ],
+  "phases": {
+    "全期": [
+      "2008-06-02",
+      "2026-11-30"
+    ],
+    "早段": [
+      "2008-06-02",
+      "2015-12-31"
+    ],
+    "中段": [
+      "2016-01-01",
+      "2020-12-31"
+    ],
+    "后段": [
+      "2021-01-01",
+      "2026-11-30"
+    ],
+    "金融危机": [
+      "2008-09-15",
+      "2009-03-09"
+    ],
+    "2013利率冲击": [
+      "2013-05-22",
+      "2013-09-05"
+    ],
+    "商品弱势": [
+      "2015-01-01",
+      "2016-02-11"
+    ],
+    "2018调整": [
+      "2018-09-20",
+      "2018-12-24"
+    ],
+    "疫情急跌": [
+      "2020-02-19",
+      "2020-03-23"
+    ],
+    "疫情反弹": [
+      "2020-03-24",
+      "2020-08-31"
+    ],
+    "2022股债双跌": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "近期股票强势": [
+      "2023-01-01",
+      "2026-11-30"
+    ],
+    "2025调整及恢复": [
+      "2025-01-01",
+      "2025-12-31"
+    ]
+  },
+  "block_sizes": [
+    21,
+    63,
+    126
+  ],
+  "bootstrap_draws": 2000,
+  "seed": 20261211,
+  "cash_matching": "actual BIL residual only; WF estimate using earlier years and fixed 0/5/10% reserves",
+  "volatility_target": 0.08,
+  "exante_lookback": 252,
+  "common_volatility": "BIL plus k times strategy excess, k in [0,1]",
+  "gates": {
+    "mean_cycle_improvement": 0.0015,
+    "rebound_loss_reduction": 0.3,
+    "positive_cycle_rate": 0.5,
+    "drawdown_improvement": 0.01,
+    "es_improvement": 0.05,
+    "max_cagr_loss": 0.003,
+    "max_up_capture_loss": 0.03,
+    "min_cycles": 8,
+    "min_years": 3
+  },
+  "no_post_hoc_choice": true
+}

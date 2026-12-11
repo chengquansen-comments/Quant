@@ -1,0 +1,321 @@
+{
+  "pinned_commit": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "files": {
+    "reports/research/all-weather-next-generation/macro-risk/conditional_asset_returns.csv": {
+      "git_blob": "c1b26f2f4e1544260b9e2c41dea041ab3d82399c",
+      "sha256": "e464e94b4b6ca498cc326c35d2082c2732a65a8111884847e74029bab310bbb8"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/conditional_hedge_performance.csv": {
+      "git_blob": "32e88032eb93613539c4d46f629b8c067ce1a1f2",
+      "sha256": "120a3a4091a736a7114a985dc2e8302ff8842989624917d1b5bd0ad754a7ef02"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/first_print_receipts.csv.gz": {
+      "git_blob": "e6960d80241af64f5d5e4c111dc2bccf63004a49",
+      "sha256": "41150332f56677327a30a779eba06147ea30dfe846fd2bccf8f896f523ca8689"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/index.html": {
+      "git_blob": "b45d671ba22d9ea9b4772ddb4e6bd83cb475b2d7",
+      "sha256": "05503f5ab7896e83f543a8456d25a039a530708e07276ba86ffa1f35013d2b38"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_candidate_verdicts.md": {
+      "git_blob": "91c7af0ece312128c21987eba4b9c69246297f60",
+      "sha256": "aabae7babac6d9505889055b6b9d103396aed454c7055fb6efdb3cff7241e474"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_data_coverage.csv": {
+      "git_blob": "04c5036fb24c684f98747ec42d22dde3ff3b6cca",
+      "sha256": "01ee9ff7a1cb965c3d051888866734185f47c5f539655e047c04f5d9f2504c97"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_data_registry.csv": {
+      "git_blob": "580800941a1d9d09fb0d51d051b6e7c41356d386",
+      "sha256": "a938c90c73fdc98dabe726003409b5a5c9622b03703230d4c19ac174a2301918"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_event_attribution.csv": {
+      "git_blob": "a5ddeb45ca306110f6e79317172402f03acd7b3f",
+      "sha256": "e5475e20913fb875e8c2239a093b61b2ba0e1eb86ab3d69ad6113f3850962745"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_event_cluster_bootstrap.csv": {
+      "git_blob": "00fc67b680e88db0b738fe5b3d3e3d579200632d",
+      "sha256": "50bc1037b1109bc915cfaecca56ab76a33da4a928ad6fd0af7de35b2e8fbd892"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_event_support.csv": {
+      "git_blob": "ba1b3730a1ce7bd96f8718e37eb35772763172ab",
+      "sha256": "59616c54eba9f75a265f21c5d855e5eda5cc0358f77e78e7f5d0931427631f76"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_factor_ablation.csv": {
+      "git_blob": "7a3b6466ec2d9396cb76d4e13dfd22aa397ada44",
+      "sha256": "4b469ad1de95fa76247feaa45d1440a11135ae2b33d136eb0e01281f8637f0ef"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_factor_covariance_risk.csv": {
+      "git_blob": "734e22248bdd8dd407d2d3475e1c1dcc11b00aae",
+      "sha256": "87b72c5785bb6680c3962e4ee888bd6e1e8f875451aeb62e0a8f5f0a78298484"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_factor_exposure.csv": {
+      "git_blob": "3bdead24319ed418263c6f750845e411d80ea9ca",
+      "sha256": "394caeaf2241254a6b98df5f0217a60401006a66f4d09e3689fb89854ade3f28"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_factor_stability.csv": {
+      "git_blob": "f2d926d4047930f3904a37f12c52b296741e4cfa",
+      "sha256": "1b9c9e79c7f788e600c3784d8919745ed2a416f31865c4867f3d65702967f060"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_incremental_information.csv": {
+      "git_blob": "03ad0113376426cfe8a7a37ead2d0374d1d9f8eb",
+      "sha256": "383cc8e043ac34555a4937605694c6ed8805f24053363010f43ad263346dbfbf"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_model_coefficients.csv": {
+      "git_blob": "b7537a56196d3dfef506624edb5ce956efe26254",
+      "sha256": "7f268cf604874693a760004a5d586d708fac52b34fbcc7f50888061aa1d779a0"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_next_experiment_protocol.md": {
+      "git_blob": "17241f6a7c0cc31d9a448d3a5130a88ccaebec82",
+      "sha256": "4a68f94b3b1291a68bf1da1a66633dcba570d50080f719a59caf40e57428be9b"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_period_influence.csv": {
+      "git_blob": "3c3c5980a96b5fd3edf4eb848f50865c366a5e31",
+      "sha256": "af43402503eae7b89baa12b289db4b40caf96a30a258510a192343d9ebb072d9"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_prediction_protocol.json": {
+      "git_blob": "299f5dfa50a617e11e40523393fc9c41457fc59d",
+      "sha256": "0b7886938aae6830fc4d92288ed128b997ce32195b5b5d2bc1b0eadb01111113"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_prediction_walkforward.csv": {
+      "git_blob": "ebcd5ad7ce52ce90550fb07b35c9b529d9de74ad",
+      "sha256": "cf6820c1ad8dc435624e4fd08896e07bea83993b589d3829a6effcddff6e25dd"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_probability_calibration.csv": {
+      "git_blob": "91e710b7c49d402daad38dbbc2c94477458c4f3d",
+      "sha256": "8710c6e757754cfe008f8a8c7cd2cae9733c9db893a308cd6f08d87c08616cf1"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_recovery_paths.csv": {
+      "git_blob": "60d2526e516deab517131154ccf365f84faf77e3",
+      "sha256": "fe111059791565d7c21074361b5719fcaa8b7dc737fa64b83ace0cee3aa14093"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_regime_daily.csv": {
+      "git_blob": "3f86d647335d2dde586c0d51cd7b496f5c2366aa",
+      "sha256": "4206804637205c7b23afa5a93b77ccb05dd063fce61c48e2e8316c1ccda8149c"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_rejected_hypotheses.md": {
+      "git_blob": "7e33f9e51a896dfd0740f11d66e0b5008e672754",
+      "sha256": "dab08255da0d66f73bf6e029eca9eb6ef934105f7b54f938bf704187f548244a"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_retrained_without_2022.csv": {
+      "git_blob": "9c6264f4bbda8b33b59f48f092b535da889cda41",
+      "sha256": "60aeb4a2a248c5d52ed9c6cd967109b06e1490cf66a3163595c276c263f61cc1"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_sources.md": {
+      "git_blob": "631c5636ddb4fb03f25db2bd860fd607ebcb93c9",
+      "sha256": "157f2a6ef05088900e22d525bf334c9aafd54f61cd7cb79489eea2a45bf55247"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_training_coverage.csv": {
+      "git_blob": "cafe3f10d6bb81ce39176457505e8eb940e11dcc",
+      "sha256": "ad024fae04823afd9fbbfd3bfeef985e9936e22e10a51c25b6f2ba76aba6b685"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_visibility_audit.csv": {
+      "git_blob": "11dc82d2874396694b7eaa61ae8f6c806e574321",
+      "sha256": "a2a7aed051bdb1ce31735219296e9c4d04fde3838b455d0602a02cfe67d327e3"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/macro_warning_events.csv": {
+      "git_blob": "a740fbf17524aaa1e3d594484960fa86fa081f61",
+      "sha256": "69edd1a25357f872dc4449e64cd91011d9b58ca35ff0c69cb23551b4d0a755d9"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/real_yield_usd_quadrants.csv": {
+      "git_blob": "3a53ded2a61920469eba57ee392084c9fb9faa4f",
+      "sha256": "fbfdc12a344affb3ab756c5602cea8f236821fbdefea110c03a4e8f74e371f44"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/stock_bond_joint_drawdown_events.csv": {
+      "git_blob": "4b8b22cf48fe3c681b5c1f285bc1faf1fb0659c0",
+      "sha256": "2e5e9f383a97bce898f4b6cc97c9c86fa8fc1321492017cd984293847c289fc2"
+    },
+    "reports/research/all-weather-next-generation/macro-risk/verdicts.json": {
+      "git_blob": "18e4b39b0d03cbb6cdc66298df6dd71025dd0a36",
+      "sha256": "23d00e7dd62df644d0435404843f9776ce20a7ba3612181fb78acc065aaea375"
+    },
+    "reports/research/all-weather-next-generation/stage0/all_variants_daily_nav.csv.gz": {
+      "git_blob": "b30108099c76081c9c7dc4c7c465a101a8007c8a",
+      "sha256": "16acb3504e8c0fc71caee3db4119ded78f999bf3533fb40dc605904f650c6b36"
+    },
+    "reports/research/all-weather-next-generation/stage0/baseline_daily_ledger.csv.gz": {
+      "git_blob": "54068ed44183c7035ee2a237200bf87d6ac14bfe",
+      "sha256": "6476256b5d983ce3abf0ee0b52441adc2412f6d00ef7593256d5f2f5ead2fd12"
+    },
+    "reports/research/all-weather-next-generation/stage0/bootstrap.csv": {
+      "git_blob": "e5224b90522ed3270c68d9a9971349206eb9b3a4",
+      "sha256": "3495328947441d35e3269c455ffde639544a54f1fb810c0e3f225ba52b0a39de"
+    },
+    "reports/research/all-weather-next-generation/stage0/comparison.csv": {
+      "git_blob": "a89d68c89400c7e77ef1173ba14e345e5dc5b8a2",
+      "sha256": "de8474f072eb1d5a84266a1534d293210efb01b12f48a6b7a8b4cc76d6adb556"
+    },
+    "reports/research/all-weather-next-generation/stage0/drawdown_attribution.csv": {
+      "git_blob": "ef6401541151a0f9af9c6be5a046d5f58c32c2da",
+      "sha256": "b46bf87ba973de63d126b717945ccd8ef202b90ab537ae77b272c0d1d691cd0d"
+    },
+    "reports/research/all-weather-next-generation/stage0/drawdown_episodes.csv": {
+      "git_blob": "7b511e0c0dd16ea84106a94e3528ac4adf008ddb",
+      "sha256": "9193dc326e2e83d4a45ab0ab996d5269aa4db55d705cc58a52cb45d0efc88616"
+    },
+    "reports/research/all-weather-next-generation/stage0/frozen_monthly_target_reference.csv": {
+      "git_blob": "c84c7d34bb2a7f5a28a601f145d23f38610ab8e5",
+      "sha256": "184f76005ff3c06000316eb965802c6d60d6593dcd008004d801c58f2c288f4e"
+    },
+    "reports/research/all-weather-next-generation/stage0/guard_episodes.csv": {
+      "git_blob": "f8f46abfeac94acbe527bace1ff3d02a6745f3e9",
+      "sha256": "9112ad341b6720c98176d8594c34a1ed0963e8c4bde94787906739b53face6de"
+    },
+    "reports/research/all-weather-next-generation/stage0/momentum_rv_interaction.csv": {
+      "git_blob": "75388d73866e55d99d494a6db0d811bfc176e088",
+      "sha256": "6cc2e2f988cc9314f7ddd26146a1a597c37ee36531020f6964a4886edb8465e9"
+    },
+    "reports/research/all-weather-next-generation/stage0/monthly_targets.csv": {
+      "git_blob": "661a01fed22bea559fae510beaf147ab284b8489",
+      "sha256": "2745c0d7b7ef7a19424d431c60012f45b86bb64eac72eab00c38c196508dc018"
+    },
+    "reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz": {
+      "git_blob": "598bbb67d9dd52555c45d1ec8b19a73042df8b74",
+      "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178"
+    },
+    "reports/research/all-weather-next-generation/stage0/opportunity.csv": {
+      "git_blob": "ee8a7a61cc296f7352b56d0af69aea303a9485bb",
+      "sha256": "d0640db1ef91973dc3c2d32f96a8b41bf613e626d4cfddc324226da09eacb798"
+    },
+    "reports/research/all-weather-next-generation/stage0/orders_fills.csv": {
+      "git_blob": "268fe9ec4539ad44dd597ac17a2c52ab777d420b",
+      "sha256": "c758a4167177e0ff61d490758a42927462a68701cd06ebeb9d6186e7567fd28b"
+    },
+    "reports/research/all-weather-next-generation/stage0/period_influence.csv": {
+      "git_blob": "d56aca57a80be1119a6e3dba3e197fc225af1ab0",
+      "sha256": "b39a40714ecb7f05fb086caee7d64f4f3713684d60e92f325f330f98d9ff6cc0"
+    },
+    "reports/research/all-weather-next-generation/stage0/protocol.json": {
+      "git_blob": "0b5881ad7ef3d5b81cd99abb54ca30020e6003ed",
+      "sha256": "2c108aa9dbee426bf7cab4c0ec57c7ca1862730839216bd07d5657c5aff77f02"
+    },
+    "reports/research/all-weather-next-generation/stage0/regime_protection.csv": {
+      "git_blob": "ef424642a8887011cd444f1ec334148454da709d",
+      "sha256": "e9bca4e83cf7d69242d1f41d701464cc1f2feefe3c8f9f07442e64e1ec71c10e"
+    },
+    "reports/research/all-weather-next-generation/stage0/regimes_daily.csv": {
+      "git_blob": "c4587fe8f0f61575b73c636e28f2db309cd7cebb",
+      "sha256": "0ed3bdb9670ae79ec38a6b8ad7fd9acd80c9f69454cac506952149ccc867ff97"
+    },
+    "reports/research/all-weather-next-generation/stage0/signal_support.csv": {
+      "git_blob": "b3a0f993a8f687d390a0645ff740cbcc5eea4905",
+      "sha256": "18026f76f266f29722740e732b9023eb56856bbbbeca866853efb1b8191e27d2"
+    },
+    "reports/research/all-weather-next-generation/stage0/strategy_frontier.csv": {
+      "git_blob": "173e810dacb491ef217f77380266ff371545cec2",
+      "sha256": "e5713caf03da38d994b6dcb2477cb6d47bbe45e08b65b0e3480b7097377eb024"
+    },
+    "reports/research/all-weather-next-generation/stage0/trigger_panel.csv": {
+      "git_blob": "f44b21b0796e3949935273c0c48b2eb98f6dd1a3",
+      "sha256": "c213976f01526f16982f9e94d5608270067d8c345c494d17a6a9cc03e6bc3ea0"
+    },
+    "reports/research/all-weather-next-generation/stage1/all_daily_nav.csv.gz": {
+      "git_blob": "dabf631fca0de809ffd177f72e0c5c572c8d65c0",
+      "sha256": "654b6a32f9dee59a2dcf524cda579c3640025bde868766a29caa771a0d4d5dbe"
+    },
+    "reports/research/all-weather-next-generation/stage1/bootstrap.csv": {
+      "git_blob": "dc5360d222d6eac5e3f3ccad3c4dddcb22f8fe16",
+      "sha256": "631407d1f4e5e6c23a1cfb06a4ab8ecd592e9f3def525f9abd30e50ae1397fd5"
+    },
+    "reports/research/all-weather-next-generation/stage1/build_stage1_reports.py": {
+      "git_blob": "d60d9964120c5c0019587cd46ad4d9f4eb695770",
+      "sha256": "aee20059fb33756a066f5b73870b4df4b0d6f7c68ef7f9003d775cb14426d105"
+    },
+    "reports/research/all-weather-next-generation/stage1/candidate_verdicts.md": {
+      "git_blob": "6509fc5a43b43ea518db3bf809c4a4530cc0cc04",
+      "sha256": "758a1bb0129ce64b688832990709a2b2da977619643b08eccf0cb7dae0ba6451"
+    },
+    "reports/research/all-weather-next-generation/stage1/common_risk_rank.csv": {
+      "git_blob": "7a653515413b5f133cde664659157579ebe4be94",
+      "sha256": "7ca6d93b2d3f644653da174091da720f01f32c36b8fc138eaaf3b5b6ded6618d"
+    },
+    "reports/research/all-weather-next-generation/stage1/comparison.csv": {
+      "git_blob": "6a15965a4854704f1fc464b3f9b1a97fae0c3bf4",
+      "sha256": "aded0eba0aadf6904772adf00ff6441866843e10c2eb466c2f94e5770ede4400"
+    },
+    "reports/research/all-weather-next-generation/stage1/execution_protocol_v1_2_0.md": {
+      "git_blob": "62f6243764102c1d2b538251ddab58c27eea73fa",
+      "sha256": "28fc805e92f6efa07db4e219dfba8fa18545267b53a8a3950dd84f1a6646d452"
+    },
+    "reports/research/all-weather-next-generation/stage1/gold_signals.csv": {
+      "git_blob": "4238421d8486c3d1b5e80a4bec15990d2a6dd7fb",
+      "sha256": "9500f23236ff58d0c3f9308b83762c752e09721acc47f0ac58fb8d97794178be"
+    },
+    "reports/research/all-weather-next-generation/stage1/guard_cycles.csv": {
+      "git_blob": "90813eba7a591b0d06ecde22a28327d61e691c95",
+      "sha256": "a3a03c9b129fc78326971bd68b5afa17cfc62f14267105a54c7872a2e3b65160"
+    },
+    "reports/research/all-weather-next-generation/stage1/guard_event_support.csv": {
+      "git_blob": "283c21bddf3d79bf3ca2d9fcdb349bbff47463a5",
+      "sha256": "0886b4de3128a71fffc30424e50ed5cda3c0f529545c929f3b9ee71c0461e0a9"
+    },
+    "reports/research/all-weather-next-generation/stage1/guard_features.csv": {
+      "git_blob": "c60ff5c097af437952a9737cae7c5308dd547908",
+      "sha256": "db8649cf828378e4e7f99297c5f8786cae6a8be8d9385efd9e2bfd8615cbba1a"
+    },
+    "reports/research/all-weather-next-generation/stage1/guard_state.csv.gz": {
+      "git_blob": "f1d7a9eaa72351bb1b3a6852f33a426df6574250",
+      "sha256": "22206bd4340d290eeaaf85f0953cefe4d3837a3224b5c1df6b4bb48ccd595b3c"
+    },
+    "reports/research/all-weather-next-generation/stage1/hedge_diagnostic.csv": {
+      "git_blob": "50a8afb14b07b5cfe94f85accfceda6caec6cbd3",
+      "sha256": "776ae998003819e14101336f13a17cf3b7dd641658be4d19cf65672f4ae72ef4"
+    },
+    "reports/research/all-weather-next-generation/stage1/hedge_signal_support.csv": {
+      "git_blob": "4a615473da8b2c99c13218a1246eac5f30929da3",
+      "sha256": "31e95fe004bb60af2583bf1f911da8af3c1fce45e9e1be837faa736f87ff0c48"
+    },
+    "reports/research/all-weather-next-generation/stage1/index.html": {
+      "git_blob": "96791249726ece47cdb2c0e192105e003bc4f697",
+      "sha256": "b97f9669b0445e6654a1573cb2e4c2da84ac81b793c331759d7f04f221cbf30c"
+    },
+    "reports/research/all-weather-next-generation/stage1/key_daily_ledger.csv.gz": {
+      "git_blob": "83d649137a7285859f7ca6052555582ad9f4a0f7",
+      "sha256": "375979230e41b90903941cc64d32a50cb292172c33813bbd54cb433f6f5bfd34"
+    },
+    "reports/research/all-weather-next-generation/stage1/match_residuals.csv": {
+      "git_blob": "860c612cfa2d82f314a8f8aff53b8c59c52d6138",
+      "sha256": "012b1c9715f65274cad6741e4ce06878a92e84b1b321f20d7aa9eaacd005b8d6"
+    },
+    "reports/research/all-weather-next-generation/stage1/orders_fills.csv.gz": {
+      "git_blob": "96fdd00230da71650d63c53ee051c0aa0a085015",
+      "sha256": "c18ab2d14f9bb1fe641340f0fa8c9594a029ca74e58c368e38d12bb9ca52c321"
+    },
+    "reports/research/all-weather-next-generation/stage1/paired_comparison.csv": {
+      "git_blob": "a9f8ce676d546e450348981a4f3e4d4917ede2d4",
+      "sha256": "9ea9ccb856ae79b7498ec25d7556ac7acc8d0078d1283a479f0c4e119e8d0e81"
+    },
+    "reports/research/all-weather-next-generation/stage1/period_influence.csv": {
+      "git_blob": "5bebfe40a15aa0b55b66b4cd1d05d33cb4a2a5a5",
+      "sha256": "567a0a1370d955ec5058c73376036481e718a4c82fd55da140a532e10603a12e"
+    },
+    "reports/research/all-weather-next-generation/stage1/protocol.json": {
+      "git_blob": "a85e447efd02a4e6ace7acc129925c73e4c0eec9",
+      "sha256": "e8c4e8829b1565a33ab459764a6b928e3aaebc353f2836acb123ae9427e98d0d"
+    },
+    "reports/research/all-weather-next-generation/stage1/r1_gold_event_attribution.csv": {
+      "git_blob": "ef84b8e41d137f1949b34e4a676f9cbf6b9b56db",
+      "sha256": "9302984f35bf2d7ccaa3770d70487d0b8fe4af369b358264fc66e8ec298f151b"
+    },
+    "reports/research/all-weather-next-generation/stage1/r1_gold_events.csv": {
+      "git_blob": "d7b505f573f282847fe03f118c65dac58b3ac08a",
+      "sha256": "fdc085bf3537eae3b4d1b515694c51cc5bc22304ffe94c9d6d00346e92cff0dc"
+    },
+    "reports/research/all-weather-next-generation/stage1/r1_gold_support.csv": {
+      "git_blob": "cad20b8a6f379e940f53171435a1e0f7f6167e86",
+      "sha256": "d4fae174f2399998b1355adec684e5d199e686b54493f051ff8e7b89c55a5286"
+    },
+    "reports/research/all-weather-next-generation/stage1/reproduce-stage1.zip": {
+      "git_blob": "57fbb239038c009dfa69b0858ea985b7b889d110",
+      "sha256": "e02cd6cc0c635ffef73ecbd2394a44c748fa2b9069d8b1f93cfd478bb0c2a85e"
+    },
+    "reports/research/all-weather-next-generation/stage1/stage1_index.md": {
+      "git_blob": "a696df251cc8d8db31f65ee83a0e6096383482d0",
+      "sha256": "ccf14a62a80edf09c745d6251ca48a09cc1ea473190a8d1702ab7c64ad3e21a8"
+    },
+    "reports/research/all-weather-next-generation/stage1/verdicts.json": {
+      "git_blob": "438d32a19d9628d4b649d3f63ea97c31c9b208ad",
+      "sha256": "2dbc839a9cbdd3290ff1f37d533f092b649d7ec57776698d85e4162f5d185a0a"
+    }
+  }
+}

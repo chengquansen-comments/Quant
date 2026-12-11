@@ -1,0 +1,22 @@
+{
+  "strategy": "R8-MACRO-RISK@1.0.0",
+  "verdict": "INSUFFICIENT",
+  "reference_commit": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "frozen_at_utc": "2026-12-11T03:54:49.789471800+00:00",
+  "earliest_full_xnys_session_calculated": "2026-12-11",
+  "earliest_full_open_utc": "2026-12-11T14:30:00+00:00",
+  "actual_activation": "first full XNYS open strictly after both freeze time and publication of this receipt on official GitHub branch",
+  "historical_end": "2026-11-30",
+  "forward_completed_labels": 0,
+  "forward_recorded_forecasts": 0,
+  "proof": "empty clean append-only ledger at freeze; pre-receipt prices are training or known history only",
+  "hashes": {
+    "macro_prediction_protocol.json": "0b7886938aae6830fc4d92288ed128b997ce32195b5b5d2bc1b0eadb01111113",
+    "macro_training_coverage.csv": "ad024fae04823afd9fbbfd3bfeef985e9936e22e10a51c25b6f2ba76aba6b685",
+    "macro_model_coefficients.csv": "7f268cf604874693a760004a5d586d708fac52b34fbcc7f50888061aa1d779a0",
+    "macro_prediction_walkforward.csv": "cf6820c1ad8dc435624e4fd08896e07bea83993b589d3829a6effcddff6e25dd",
+    "first_print_receipts.csv.gz": "41150332f56677327a30a779eba06147ea30dfe846fd2bccf8f896f523ca8689",
+    "macro_event_support.csv": "59616c54eba9f75a265f21c5d855e5eda5cc0358f77e78e7f5d0931427631f76"
+  },
+  "threshold_csv_sha256": "35da8015b37ac9bc276bd1bd8dbcbb226b49900724de3776ad96b658c33a777d"
+}

@@ -1,0 +1,273 @@
+{
+  "version": "R2-RECOVERY@1.0.0",
+  "oracle_pass": true,
+  "oracle_improvement": 0.003016470297191961,
+  "oracle_positive": 9,
+  "oracle_net": 0.0011135150720963112,
+  "old_cycles": 14,
+  "old_positive": 4,
+  "old_net": -0.0019029552250956496,
+  "old_rebound": -0.0034977829640350892,
+  "old_pre": 0.0013683683410512352,
+  "old_delay": {
+    "restore_gap_sessions": 686.0,
+    "extra_cash_days": 1044.0,
+    "excess_bill_weight_days": 70.26813584784114,
+    "excess_bill_dollar_days": 13797207.80118248,
+    "fee_delta": 636.5206966638622,
+    "repeated_reductions": 0.0,
+    "post_restore_five_sessions": 70.0,
+    "post_restore_five_session_net": 0.016799233438282258,
+    "risk_still_active": 8.0,
+    "vol_not_restored": 332.0,
+    "weak_legs": 138.0,
+    "continuous_confirmation": 152.0,
+    "staged_interval": 11.0,
+    "execution_delay": 21.0,
+    "retrigger": 24.0,
+    "unknown": 0.0,
+    "trend_wait": 0.0
+  },
+  "candidates": {
+    "R-RELEASE": {
+      "verdict": "REJECTED",
+      "layer1": {
+        "matched_cycles_mean": false,
+        "recovery_cost": true,
+        "cycles_positive": false,
+        "repeats_no_increase": true,
+        "cost_no_increase": false
+      },
+      "layer2": {
+        "dd": false,
+        "es": false,
+        "equal10": false,
+        "equal20": false,
+        "raw_cagr": true,
+        "capture": true
+      },
+      "layer3": {
+        "cycles": true,
+        "years": true,
+        "largest_removed": false,
+        "without_2022": true,
+        "delayed": false,
+        "beyond_cash": false
+      },
+      "mean_improvement": 0.00010090648864135561,
+      "rebound_reduction": 0.47058293585958033,
+      "positive_anchor_share": 0.0,
+      "own_comp_cycles": 25,
+      "own_comp_years": 11,
+      "own_mean_cycle": -0.001024619749019229,
+      "own_positive_share": 0.12,
+      "repeats": 0,
+      "orig_repeats": 0,
+      "extra_cost": 576.8298318988018,
+      "early_negative_count": 13,
+      "without_largest_event_net": -0.0019370508060957122,
+      "without_2022_gain": 0.0009197051856305943,
+      "delayed_gain": {
+        "A_frozen_shares": -0.0007158626758889612,
+        "B_resized_shares": -0.0007115853676436068
+      },
+      "delayed_cycle_net": {
+        "A_frozen_shares": -0.0025914274518040793,
+        "B_resized_shares": -0.0025683184743310224
+      },
+      "vs_cash_equal10": -0.0009735557842735915,
+      "vs_base_equal10": -0.0009802320574647805,
+      "vs_cash_equal20": -0.0013478380699955411,
+      "vs_base_equal20": -0.0013651377821732869,
+      "vs_cash_dd": -0.0016899739593847496,
+      "vs_base_dd": -0.0011045141295852323,
+      "vs_cash_es": 0.003345526387976694,
+      "vs_base_es": 0.0069584859455951165,
+      "static_bill_residual": 7.100169556462088e-09,
+      "ci": [
+        {
+          "case": "R-RELEASE",
+          "reference": "S0",
+          "bps": 10,
+          "block": 63,
+          "draws": 2000,
+          "effective_blocks": 73,
+          "lo": -0.0019186643422460085,
+          "hi": -0.00017014003339080544,
+          "positive": 0.008
+        },
+        {
+          "case": "R-RELEASE",
+          "reference": "C6-R-RELEASE",
+          "bps": 10,
+          "block": 63,
+          "draws": 2000,
+          "effective_blocks": 73,
+          "lo": -0.001917357330649083,
+          "hi": -0.0001602110530622554,
+          "positive": 0.0095
+        }
+      ]
+    },
+    "R-TREND": {
+      "verdict": "REJECTED",
+      "layer1": {
+        "matched_cycles_mean": false,
+        "recovery_cost": true,
+        "cycles_positive": false,
+        "repeats_no_increase": false,
+        "cost_no_increase": false
+      },
+      "layer2": {
+        "dd": false,
+        "es": false,
+        "equal10": false,
+        "equal20": false,
+        "raw_cagr": true,
+        "capture": true
+      },
+      "layer3": {
+        "cycles": true,
+        "years": true,
+        "largest_removed": false,
+        "without_2022": true,
+        "delayed": false,
+        "beyond_cash": false
+      },
+      "mean_improvement": 7.69172555504599e-05,
+      "rebound_reduction": 0.3973716994767216,
+      "positive_anchor_share": 0.07142857142857142,
+      "own_comp_cycles": 21,
+      "own_comp_years": 11,
+      "own_mean_cycle": -0.0012272292398436424,
+      "own_positive_share": 0.09523809523809523,
+      "repeats": 2,
+      "orig_repeats": 0,
+      "extra_cost": 419.2204937450424,
+      "early_negative_count": 11,
+      "without_largest_event_net": -0.0019801785794959044,
+      "without_2022_gain": 0.0007595052188592143,
+      "delayed_gain": {
+        "A_frozen_shares": -0.0001906479019716577,
+        "B_resized_shares": -0.00026820188991938084
+      },
+      "delayed_cycle_net": {
+        "A_frozen_shares": -0.002066212677886776,
+        "B_resized_shares": -0.0021249349966067964
+      },
+      "vs_cash_equal10": -0.0008963809768061937,
+      "vs_base_equal10": -0.0008988386458379238,
+      "vs_cash_equal20": -0.0012304140470029284,
+      "vs_base_equal20": -0.0012428595424765487,
+      "vs_cash_dd": -0.00028158345929285566,
+      "vs_base_dd": 0.00044815910515694224,
+      "vs_cash_es": 0.004406177204805739,
+      "vs_base_es": 0.008963724243847171,
+      "static_bill_residual": 7.260272709419535e-09,
+      "ci": [
+        {
+          "case": "R-TREND",
+          "reference": "S0",
+          "bps": 10,
+          "block": 63,
+          "draws": 2000,
+          "effective_blocks": 73,
+          "lo": -0.001915374202122844,
+          "hi": 3.46801292330996e-05,
+          "positive": 0.027
+        },
+        {
+          "case": "R-TREND",
+          "reference": "C6-R-TREND",
+          "bps": 10,
+          "block": 63,
+          "draws": 2000,
+          "effective_blocks": 73,
+          "lo": -0.001912975462675171,
+          "hi": 2.881778062296721e-05,
+          "positive": 0.0285
+        }
+      ]
+    },
+    "R-TIME": {
+      "verdict": "REJECTED",
+      "layer1": {
+        "matched_cycles_mean": false,
+        "recovery_cost": true,
+        "cycles_positive": false,
+        "repeats_no_increase": false,
+        "cost_no_increase": false
+      },
+      "layer2": {
+        "dd": false,
+        "es": false,
+        "equal10": false,
+        "equal20": false,
+        "raw_cagr": true,
+        "capture": true
+      },
+      "layer3": {
+        "cycles": true,
+        "years": true,
+        "largest_removed": false,
+        "without_2022": true,
+        "delayed": false,
+        "beyond_cash": false
+      },
+      "mean_improvement": 0.0002077060238844538,
+      "rebound_reduction": 0.3245835689255784,
+      "positive_anchor_share": 0.14285714285714285,
+      "own_comp_cycles": 20,
+      "own_comp_years": 11,
+      "own_mean_cycle": -0.0011952753940328194,
+      "own_positive_share": 0.15,
+      "repeats": 1,
+      "orig_repeats": 0,
+      "extra_cost": 343.1426559175925,
+      "early_negative_count": 9,
+      "without_largest_event_net": -0.002009195598210183,
+      "without_2022_gain": 0.0005287950483201455,
+      "delayed_gain": {
+        "A_frozen_shares": -0.0001833847029308101,
+        "B_resized_shares": -8.48962794803695e-05
+      },
+      "delayed_cycle_net": {
+        "A_frozen_shares": -0.002058949478845928,
+        "B_resized_shares": -0.001941629386167785
+      },
+      "vs_cash_equal10": -0.0006580477866801188,
+      "vs_base_equal10": -0.0006555708876817279,
+      "vs_cash_equal20": -0.0009779678384975038,
+      "vs_base_equal20": -0.000984371983753493,
+      "vs_cash_dd": 0.0037068956213203164,
+      "vs_base_dd": 0.004660832734989295,
+      "vs_cash_es": 0.0049265979259752735,
+      "vs_base_es": 0.01095528210198049,
+      "static_bill_residual": 8.86256484866621e-11,
+      "ci": [
+        {
+          "case": "R-TIME",
+          "reference": "S0",
+          "bps": 10,
+          "block": 63,
+          "draws": 2000,
+          "effective_blocks": 73,
+          "lo": -0.0018387748006962372,
+          "hi": 0.0005412698920678515,
+          "positive": 0.129
+        },
+        {
+          "case": "R-TIME",
+          "reference": "C6-R-TIME",
+          "bps": 10,
+          "block": 63,
+          "draws": 2000,
+          "effective_blocks": 73,
+          "lo": -0.001847329823859664,
+          "hi": 0.0005530884753088835,
+          "positive": 0.1305
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "version": "R8-MACRO-RISK@1.0.0",
+  "source": "23c615af40a6d3562d9a0ab378cb73d95a206f73",
+  "feature_groups": {
+    "N": [],
+    "P": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5"
+    ],
+    "M": [
+      "real21",
+      "breakeven21",
+      "usd21"
+    ],
+    "PM": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "real21",
+      "breakeven21",
+      "usd21"
+    ],
+    "P+real21": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "real21"
+    ],
+    "P+breakeven21": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "breakeven21"
+    ],
+    "P+usd21": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "usd21"
+    ]
+  },
+  "horizons": [
+    5,
+    21,
+    63
+  ],
+  "primary": 21,
+  "model": "Newton solution fixed L2 C=1, unpenalized intercept; train-only normalization",
+  "training": "history reused; 5 civil years and >=1200 complete labeled sessions; purge every train label ending on/after first test date",
+  "max_input_staleness_calendar_days": 15,
+  "macro_visibility": "ALFRED first print next strictly later XNYS; >30d backfills explanatory only; 0/+1 sessions",
+  "information_delay_sessions": [
+    0,
+    1
+  ],
+  "forecast_label": "unchanged Stage 1M daily SPY and TLT close-to-close total returns both negative over next horizon",
+  "alert_rule": "p >= percentile(training-only fitted probabilities, 0.80), fixed within calendar fold",
+  "tie_rule": "keep ties, track actually realized alert frequency, no percentile from forecast horizon",
+  "event_rule": "original D21 qualifying days joined if separated by at most 10 nonqualifying sessions",
+  "recovery_rule": "full follow-up with both SPY and TLT positive over next 21 sessions",
+  "scoring": [
+    "Brier",
+    "Log Loss",
+    "event recall",
+    "false positive rate",
+    "alert frequency",
+    "lead sessions",
+    "potential extra missed return from early warning"
+  ],
+  "ledger_write": "append dated immutable forecast before the next eligible open; publish label later with separate evidence date",
+  "price_and_macro_manifest": "record source timestamps and hashes by data cut; common availability for all models; UNKNOWN if missing",
+  "annual_update": "recompute coefficients, normalization and frozen thresholds only with past 5-year eligible data and purged labels before new fold",
+  "existing_observations_are_historical": true
+}
