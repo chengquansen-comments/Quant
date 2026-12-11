@@ -9,6 +9,17 @@
   "research_version": "AW-X@1.0.0",
   "result_ready_commit": "9afcb7b8a6c6f101fe160ced7c1478db86957ad4",
   "run_id": "aw-x1-qqq-fixed-v1",
-  "status": "X1-QQQ RESULT_READY — AWAITING PLANNING",
-  "task_id": "x1-qqq"
+  "status": "X1-QQQ CLOSED — RESEARCH ACCEPTED — NO QUALIFIED CANDIDATE",
+  "task_id": "x1-qqq",
+  "planning_review_decision": "AW-X-X1-PLANNING-REVIEW-20261211-v1",
+  "planning_review_path": "research_hub/projects/ai-all-weather/chains/all-weather-excess-return/planning_review_x1_qqq_20261211.md",
+  "candidate_verdicts": {
+    "A1": "PROVISIONAL",
+    "A2": "PROVISIONAL",
+    "A3": "PROVISIONAL",
+    "A4": "PROVISIONAL",
+    "A5": "REJECTED",
+    "A6": "DIAGNOSTIC_ONLY"
+  },
+  "proposed_next_research": "X2 return-gap/risk-budget feasibility diagnostic — NOT AUTHORIZED"
 }
