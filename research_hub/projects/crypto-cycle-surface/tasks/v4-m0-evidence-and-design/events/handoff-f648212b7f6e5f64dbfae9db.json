@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796952957,
+  "request_hash": "1816871b97c0560122153ba85e94afa9e94ce514ab255e92d1cda4e967eda804",
+  "source": {
+    "commit": "d910e9f0d8406972ef838b6ee5a05c8e09e07727",
+    "path": "research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m1-macro-clock-and-mechanism",
+      "task_version": "v1"
+    },
+    "review_id": "crypto-v4-m0-evidence-review-v1",
+    "revision": 5,
+    "run_id": "multiscale-v4-m0-01",
+    "status": "ACCEPTED"
+  }
+}
