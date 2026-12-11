@@ -1,0 +1,73 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "task_id": "v4-2-m0-objective-and-validation-design",
+  "task_version": "v1",
+  "objective_version": "v4.2",
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-s2-r1-local-input-feasibility",
+      "task_version": "v1"
+    }
+  ],
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/fc70598d8d571b6e0059aa5aa3ec60382487c74d/research_hub/projects/crypto-cycle-surface/objectives/v4.2.json",
+    "https://github.com/chengquansen-comments/Quant/blob/3f6f49f58564f5589b2a2e6f10c76731a0e71434/research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7051ce569d8a1629cd7428c2a0da7bf300315880/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-r1-local-input-feasibility/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/02fac0f75f4f24dfa2f010341f846086c4a0a5e1/research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f9463356c52012bb45fdb7ad5717996ab36649a3/research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4cba5e147c205a58c83b371cebac8001bbb51c97/research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json"
+  ],
+  "author": "chatgpt-planning",
+  "hypothesis": "request_id=crypto-v4-2-m0-dispatch-20261211-v1。用户仅授权v4.2-M0目标重构及机制验证设计、冻结证据只读核对，零费用。研究价值优先于数据工程；H1–H5允许证伪，不预设效果。",
+  "experiments": [
+    {
+      "experiment_id": "objective-and-falsification",
+      "method": "设计统一动态资金配置目标及宏观多年、BTC数年、出清日月至季度分工，新增资金/存量/现金风险预算；逐H1–H5列机制、可观测变量、强控制、反证、现有证据与缺口，区分假设/描述/已证，继承原负面证据。不得拟合或回测。"
+    },
+    {
+      "experiment_id": "success-and-evidence-tiers",
+      "method": "设计L1数据计算可信、L2状态描述、L3单机制增量、L4联合交互、L5经济价值，分别定义交付/失败/晋级；描述、探索、正式样本外、独立前瞻分层，C级仅待授权描述探索，不升级PIT；长期跨资产机制、BTC留一周期、短期滚动、交互情景及最终walk-forward分别设计，不执行。"
+    },
+    {
+      "experiment_id": "dual-ledger-and-baselines",
+      "method": "设计固定资本与持续投入双账本，等初始资本或等累计外部投入及时间表、现金储备、风险预算、敞口/杠杆约束、费用滑点、融资及现金收益、风险配平方法仅训练期确定；六类强基线Buy&Hold、固定金额DCA、回撤动态DCA、时间周期DCA、波动率动态仓位、Z2原生版本/时钟；不适用项说明并设计公平对照，不改Z2。定义Calmar/Sharpe/年化/MDD/尾损/周转等计算及经济显著性，讨论稿Calmar+15%、Sharpe+10%等仅待批，不作为生效门槛；双账本不得混用。"
+    },
+    {
+      "experiment_id": "data-gaps-and-roadmap",
+      "method": "只读核对冻结证据，建立假设×数据×等级×独立支持×反证×成本×研究价值矩阵，明确现有数据可做的描述/探索与不可识别正式问题；S2-R1 BLOCKED、E2暂缓、实际A/B共同0、独立前瞻0、宏观共同完整周期0，BTC-REF3544/116/2、Binance2173/71/1仅条件上界；保留四差异及单一候选预算。给最小后续任务建议及授权/停止条件，不执行。"
+    }
+  ],
+  "primary_metric": "可复核的目标—假设—反证—成功层级—验证方法—双账本—强基线—数据缺口—晋级门槛闭环设计；不以正向回测结果为验收。",
+  "baseline": "继承v3/v4/v4.1冻结协议及全部负面证据，365日结案，M1/M3正式门槛不变；原Z2/JM8/V7冻结。",
+  "acceptance_criteria": [
+    "G1 统一动态资金配置目标明确，新增资金、存量、现金风险预算及多尺度机制分工。",
+    "G2 H1–H5逐项可反驳，证据与反证、强控制及不可识别性明确。",
+    "G3 L1–L5成功标准与描述/探索/样本外/前瞻四层级及晋级失败条件明确。",
+    "G4 双账本资金流、现金储备、风险预算、费用/滑点/融资/现金收益、风险配平及评价公式明确。",
+    "G5 六类强基线含Z2，公平比较与不适用项处理；Calmar/Sharpe等讨论数值只列待批，不自动生效。",
+    "G6 数据缺口、独立支持、成本与研究价值优先级、最小后续范围及停止条件明确；保留全部负面证据与原365日/M1/M3门槛。",
+    "G7 仅设计与冻结证据只读核对，零费用；无回测、拟合、仓位优化、新数据、采购、前瞻、生产或交易。",
+    "G8 标准八文件、固定代码/证据SHA、来源哈希或不可核原因、设计复核方法；UNDER_REVIEW并经既有Codex→原Planning通路发送唯一REVIEW_REQUEST、保存实际回执，等待独立Review。"
+  ],
+  "stop_condition": "唯一授权M0设计及既有冻结证据只读核对，零费用。禁止实际回测、效果拟合、仓位优化、新数据获取、供应商联系、采购/试用、节点、采集、独立前瞻、生产或交易变更。缺证据标未知，不补造、不放宽。365日结案；M1≥2完整合格宏观周期；M3≥32分离标签、≥2合格完整折、≥5%经济增量及原Holm、499次区块bootstrap、≥30日区块、60%正折、最大事件/折剔除门槛不变。UTC次日00:15与Z2 UTC20独立。S2-E2暂缓、真实UTXO BLOCKED；无新授权next_task=null。保持Z2/JM8/V7、生产停采、自动委托关闭、既有自动派发状态，不改main。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "lease_seconds": 5400,
+  "max_attempts": 3
+}
