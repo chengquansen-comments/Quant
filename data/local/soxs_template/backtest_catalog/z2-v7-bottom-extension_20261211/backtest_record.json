@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-v7-bottom-extension_20261211",
+  "title": "Z2 底部试仓回测延长 `z2-v7-bottom-extension@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "8dd4ae0998aa75389261cf1094977af56fcdede365bbc836781db8c764324d0b",
+  "method_sources": {
+    "协议 · protocol.json": "c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d",
+    "结果内记录 · results.json": "a943d45c911f18de6d3c185d14623dedadbb7ebea055e92b4c65fdc02eb14504"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d",
+    "report.md": "e7376ee449a539b903fba05922783ee4f26a221385033baca44a66f1e34d7cd4",
+    "results.json": "a9bbf71501754ad75aef1c344da5449dd34f9ac44666f99cee2f99e255b2b91c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 10
+}
