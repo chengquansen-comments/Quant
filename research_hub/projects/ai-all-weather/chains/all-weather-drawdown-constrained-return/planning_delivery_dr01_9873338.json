@@ -1,0 +1,40 @@
+{
+  "clarification": {
+    "corr": "The frozen text provides 63 sessions and previous 252-session 80th percentile. It does not specify the exact group aggregation and scalar correlation statistic. Confirmation of the canonical definition is requested before testing CORR.",
+    "down10": "sqrt(504) * sqrt(sum(min(r,0)^2)/63) over 63 completed RB40 shadow returns. Nonnegative returns contribute zero. Missing returns invalidate a window, not replaced with zero.",
+    "missing_and_warmup": "Before a complete window retain the initial unscaled RB40 state. Subsequent invalid windows retain last valid state. No research results observed.",
+    "parent": "RB40",
+    "preregistered_source": "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/preregister_dr-2.md"
+  },
+  "frozen_evidence_commit": "9873338b8db2837bebcfa00b0671c8c7ef406940",
+  "frozen_results_commit": "7eb9d248eef6c6ce8644f606e7cba612f11c66e8",
+  "frozen_results_url": "https://github.com/chengquansen-comments/Quant/blob/7eb9d248eef6c6ce8644f606e7cba612f11c66e8/research_hub/projects/ai-all-weather/tasks/aw-dr-dr0-dr1/runs/aw-dr-fixed-drawdown-dr0-dr1-v1/results.json",
+  "github_evidence_freeze": "VERIFIED_PINNED",
+  "message_delivery_confirmation": "UNCONFIRMED",
+  "observation": {
+    "browser_chrome_exact_url_found": true,
+    "browser_content_inspection": "attachment error and timeout",
+    "browser_send_attempted": false,
+    "conversation_id_verified": "6b1b607d-ba9c-83ee-8092-4167131f4658",
+    "conversation_read_status": "systemError",
+    "conversation_title_verified": "研究 · 全天候增强基金",
+    "formal_review_visible": false,
+    "request_visible": false,
+    "send_interface_acknowledged_thread": true
+  },
+  "pending_dependency": "Formal Planning review of DR-0/DR-1 and express DR-2 dispatch; then ordinary Hub review and claim transitions.",
+  "planning_conversation": "https://chatgpt.com/g/g-p-6aceef88c06081918f4630a75803e77a-quant/c/6b1b607d-ba9c-83ee-8092-4167131f4658",
+  "planning_destination_source": "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/evidence_index.md",
+  "planning_verdict_consumption": "NOT_CONSUMED_NO_FORMAL_VERDICT",
+  "project_id": "ai-all-weather",
+  "record_type": "REVIEW_REQUEST_DELIVERY_AUDIT",
+  "recorded_at": "2026-12-11T15:31:44+00:00",
+  "request_id": "AW-DR-DR01-9873338",
+  "research_chain": "all-weather-drawdown-constrained-return",
+  "research_completion": {
+    "DR-0/DR-1": "RESULT_READY",
+    "DR-2": "NOT_STARTED_AWAITING_FORMAL_AUTHORIZATION"
+  },
+  "research_version": "AW-DR@1.0.0",
+  "review_request_actual_send": "ATTEMPTED_INTERFACE_ACK_ONLY"
+}
