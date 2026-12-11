@@ -1,0 +1,167 @@
+{
+  "baseline_results": [
+    "D0/D1在5、10和20bp档锚点逐日复现。223个原节点剂量完全固定，平均4.507523个百分点。"
+  ],
+  "code_commit": "a04d29897a86bad67915e8706b3e608f88fd88d5",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，4,654个交易日，含额外预热",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+        "scope": "冻结总回报面板含预热与 BIL",
+        "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage0/all_variants_daily_nav.csv.gz",
+        "scope": "存档 D0 和 D1 对照",
+        "sha256": "16acb3504e8c0fc71caee3db4119ded78f999bf3533fb40dc605904f650c6b36"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/macro-risk/macro_regime_daily.csv",
+        "scope": "冻结的事后宏观标签",
+        "sha256": "4206804637205c7b23afa5a93b77ccb05dd063fce61c48e2e8316c1ccda8149c"
+      }
+    ],
+    "visibility": "月末 XNYS 常规收盘冻结目标，下一常规开盘成交。事前风险由当时已知的252日波动计算。宏观仅为事后诊断。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/independent_recheck.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/candidate_verdicts.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/bootstrap_uncertainty.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/attribution.csv",
+    "https://github.com/chengquansen-comments/Quant/commit/13161dc498afecb0ea65dcc3147cf2f3c089c004"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "d0",
+      "metrics": {
+        "BIL_equal": {
+          "cagr": 0.07289603030924052,
+          "calmar": 0.463361036876104,
+          "daily_es95": 0.011223504374935727,
+          "max_drawdown": 0.15732015536026145,
+          "sharpe": 0.7823274862460267,
+          "volatility": 0.07720360522285652
+        },
+        "matched_63day_cagr_CI": [
+          -0.001910794431667925,
+          0.005515677747189136
+        ],
+        "original": {
+          "cagr": 0.07460663752734686,
+          "calmar": 0.4610102909818006,
+          "daily_es95": 0.011554961645895392,
+          "max_drawdown": 0.16183291129675048,
+          "sharpe": 0.7823274862460267,
+          "volatility": 0.07946675182401372
+        }
+      },
+      "outcome": "FAIL — 10bp等波动收益及防御主门槛未通过；主检验63日配对区块区间无法确认优势"
+    },
+    {
+      "experiment_id": "d1",
+      "metrics": {
+        "BIL_equal": {
+          "cagr": 0.07097402285452503,
+          "calmar": 0.47660139349884756,
+          "daily_es95": 0.01129315522171034,
+          "max_drawdown": 0.14891694364023433,
+          "sharpe": 0.7591164903919564,
+          "volatility": 0.07720360522285655
+        },
+        "original": {
+          "cagr": 0.0744063378493025,
+          "calmar": 0.47167967183331116,
+          "daily_es95": 0.011986273231824884,
+          "max_drawdown": 0.157747603495614,
+          "sharpe": 0.7591164903919564,
+          "volatility": 0.08191285791023391
+        }
+      },
+      "outcome": "PASS — 冻结基准及共同剂量锚点复现通过"
+    },
+    {
+      "experiment_id": "d2",
+      "metrics": {
+        "BIL_equal": {
+          "cagr": 0.07314410688309181,
+          "calmar": 0.46959165449363566,
+          "daily_es95": 0.01127652534238558,
+          "max_drawdown": 0.1557610877092006,
+          "sharpe": 0.7851728175370707,
+          "volatility": 0.07720360522285655
+        },
+        "matched_63day_cagr_CI": [
+          -0.0007849077742050857,
+          0.004735911647177066
+        ],
+        "original": {
+          "cagr": 0.07395362907865555,
+          "calmar": 0.46851461868422367,
+          "daily_es95": 0.011433218251395101,
+          "max_drawdown": 0.15784700440371935,
+          "sharpe": 0.7851728175370705,
+          "volatility": 0.07826957353909039
+        }
+      },
+      "outcome": "FAIL — 10bp等波动收益及防御主门槛未通过；主检验63日配对区块区间无法确认优势"
+    },
+    {
+      "experiment_id": "d3",
+      "metrics": {
+        "BIL_equal": {
+          "cagr": 0.0724798206212589,
+          "calmar": 0.47560249635558544,
+          "daily_es95": 0.011322437127312152,
+          "max_drawdown": 0.15239579517906732,
+          "sharpe": 0.7771417850537469,
+          "volatility": 0.07720360522285655
+        },
+        "matched_63day_cagr_CI": [
+          -0.001329214737265156,
+          0.004037106474475131
+        ],
+        "original": {
+          "cagr": 0.0724798206212589,
+          "calmar": 0.47560249635558544,
+          "daily_es95": 0.011322437127312152,
+          "max_drawdown": 0.15239579517906732,
+          "sharpe": 0.7771417850537469,
+          "volatility": 0.07720360522285655
+        }
+      },
+      "outcome": "FAIL — 10bp等波动收益及防御主门槛未通过；主检验63日配对区块区间无法确认优势"
+    }
+  ],
+  "failed_experiments": [
+    "D0强对照 CAGR较高但回撤更大。D2、D3等波动收益分别增加0.2170和0.1506个百分点，防御与收益门槛均未通过。"
+  ],
+  "input_hash": "2816ee34267b095486359a801110d9070d06e3bfd02952378393ade80248a2cd",
+  "limitations": [
+    "十八年窗口已被多次使用。历史静态剂量和匹配不能证明前瞻有效性。",
+    "BIL匹配实现波动，保留六腿敞口及久期残差。固定久期系数为量级代理。",
+    "疫情急跌总计24个交易日，仅能容纳一个完整21日区块，衰退诊断有限。"
+  ],
+  "output_hash": "6d69c2880904c541999aacb9a8021a6c424fc2ef60e32ae45f45fc219c087845",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -m tools.market.all_weather_dest1 && python -m tools.market.all_weather_dest1_verify",
+  "robustness_results": [
+    "72套账本、48个前缀检查；两类额外一日延迟、三档成本、三分段以及八个固定压力窗。",
+    "63、21及126日配对区块各2,000次。三组主增量63日区间均跨零。"
+  ],
+  "run_id": "dest1-fixed-four-routes-v1",
+  "task_id": "aw-ng-dest-1",
+  "task_version": "1.0.0"
+}

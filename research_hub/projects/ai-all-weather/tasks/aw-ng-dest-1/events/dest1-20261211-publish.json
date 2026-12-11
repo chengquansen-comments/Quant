@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-dest1",
+  "at": 1796978376,
+  "request_hash": "3786b12a3c3f4195459c19138b409072de66bc6c9c8e1d56dbb4f9a977c77c66",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-dest1",
+    "revision": 3,
+    "run_id": "dest1-fixed-four-routes-v1",
+    "status": "RESULT_READY"
+  }
+}

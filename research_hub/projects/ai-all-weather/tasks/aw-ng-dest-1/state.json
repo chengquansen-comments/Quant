@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "cbdbf7695ef34ae6a06a9825e42a2e70",
-  "lease_until": 1796992197,
-  "owner": "codex-dest1",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-dest1",
+  "revision": 3,
+  "run_id": "dest1-fixed-four-routes-v1",
+  "status": "RESULT_READY"
 }

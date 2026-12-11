@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+      "scope": "冻结总回报面板含预热与 BIL",
+      "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage0/all_variants_daily_nav.csv.gz",
+      "scope": "存档 D0 和 D1 对照",
+      "sha256": "16acb3504e8c0fc71caee3db4119ded78f999bf3533fb40dc605904f650c6b36"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/macro-risk/macro_regime_daily.csv",
+      "scope": "冻结的事后宏观标签",
+      "sha256": "4206804637205c7b23afa5a93b77ccb05dd063fce61c48e2e8316c1ccda8149c"
+    }
+  ],
+  "data_window": "2008-06-02至2026-11-30，4,654个交易日，含额外预热",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "visibility": "月末 XNYS 常规收盘冻结目标，下一常规开盘成交。事前风险由当时已知的252日波动计算。宏观仅为事后诊断。"
+}
