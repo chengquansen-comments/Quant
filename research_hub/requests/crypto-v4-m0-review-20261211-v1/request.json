@@ -1,0 +1,13 @@
+{
+  "actor": "chatgpt-planning",
+  "artifact": "research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+  "deadline": 1796953087,
+  "kind": "review",
+  "project_id": "crypto-cycle-surface",
+  "request_id": "crypto-v4-m0-review-20261211-v1",
+  "requested_at": 1796952847,
+  "run_id": "multiscale-v4-m0-01",
+  "task_id": "v4-m0-evidence-and-design",
+  "task_version": "v1",
+  "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+}
