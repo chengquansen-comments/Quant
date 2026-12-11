@@ -2,7 +2,6 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import io
 import json
 import math
@@ -74,7 +73,7 @@ def source_files(inputs,limit):
     receipts=json.loads(inputs.read(ROOT+"/checkpoints/honghao2027/committed.json"))
     names=["CapMVRVCur","CapRealUSD","RealizedCap","ThermoCap","ThermalCap","SplyPrft","SupplyInProfit","LTH","STH",
            "openInterest","open_interest","taker_buy","liquidation","funding_rate","DGS2","DGS10","DTWEXBGS","NFCI",
-           "BAMLH0A0HYM2","WTREGEN","RRPONTSYD","TREAST","INDPRO","UNRATE","PAYEMS","OPHNFB"]
+           "BAMLH0A0HYM2","WALCL","WTREGEN","RRPONTSYD","TREAST","INDPRO","UNRATE","PAYEMS","OPHNFB"]
     upper={name.upper() for name in names}
     with duckdb.connect(":memory:") as db:
         for typ in ("observations","bars"):
@@ -97,7 +96,7 @@ def source_files(inputs,limit):
     groups=defaultdict(list)
     for r in holdings:
         name=r[1].removeprefix("HH2027__").upper()
-        keep=name in upper or "ASSETS" in name or name in {"M2SL","VIX"} or r[0].startswith("honghao2027_sec")
+        keep=name in upper or "ASSETS" in name or name in {"M2SL","VIX"} or r[0].startswith("honghao2027_sec") or r[0]=="honghao2027_ecb_fx"
         if keep and r[3]<=limit and r[8] is not None and r[8]<=limit:
             groups[r[:3]].append(r)
     stats={}
@@ -107,8 +106,19 @@ def source_files(inputs,limit):
         declared="monthly" if any(k in name for k in ("M2","M3")) and "BAML" not in name else "unknown_calendar"
         strict=[max(r[7],r[8],receipts[r[12]]) for r in valid if r[7] and r[8] and r[12] in receipts]
         pub=[r[6] for r in valid if r[6]]
+        settlement_gaps=None
+        if name=="funding_rate" and valid:
+            eight_hours=DAY//3
+            timed={int(round(r[3]/eight_hours)) for r in valid if abs(r[3]-round(r[3]/eight_hours)*eight_hours)<=1000}
+            if timed:
+                expected=max(timed)-min(timed)+1
+                settlement_gaps={"expected_8h_slots":expected,"observed_slots":len(timed),
+                                 "nominal_missing_fraction":1-len(timed)/expected,
+                                 "off_grid_rows":sum(abs(r[3]-round(r[3]/eight_hours)*eight_hours)>1000 for r in valid),
+                                 "interpretation":"按8小时参考时钟，非8小时合约结算安排须另核。"}
         stats[f"{src}/{name}/{ins}"]={
-            **span(days,declared),"rows":len(rec),"valid_rows":len(valid),
+            **span(days,declared),"rows":len(rec),"valid_rows":len(valid),"invalid_row_fraction":1-len(valid)/len(rec),
+            "funding_nominal_grid_check":settlement_gaps,
             "unique_timestamps":len({r[3] for r in valid}),"contained_published_field_rows":len(pub),
             "min_recorded_published_or_proxy":stamp(min(pub,default=None)),
             "first_local_received":stamp(min((r[8] for r in valid),default=None)),
@@ -250,13 +260,22 @@ def main():
         if key in cm:
             extra=cm[key]
         if key in ("quote","taker"):
-            extra=quote["matches_raw_quote" if key=="quote" else "taker_quote_field_matches"]
+            chosen=quote["matches_raw_quote" if key=="quote" else "taker_quote_field_matches"]
+            extra={"coverage":chosen,"first_received":quote["first_received"],
+                   "close_plus15m_near_count":len(quote["close_plus15m_near"]),
+                   "exact_pub_records":quote["exact_pub_records"],
+                   "normalization_receipt_rows_in_matching_registry":quote["normalization_receipt_rows_in_matching_registry"],
+                   "revision_ids":quote["revision_ids"]}
         if key=="funding":
             extra={k:m3["receipt-audit"][k] for k in ("funding_rows","funding_match_rows","funding_nearby_count","first_funding_received","funding_commit_qualified_ticks")}
         if key=="activity":
-            extra=older
+            extra={"frozen_initial_archives":older,
+                   "monthly_public_proxy_clocks":{k:m1["clock-audit"]["series"][k]["first_public_proxy"]
+                                                  for k in ("GDP","CPI")}}
         if key=="expectations":
             extra=older["DFF政策利率"]
+        if key=="capex":
+            extra={"meaning":"已登记公司申报、成本及存货是披露旁证；未核实统一CAPEX量表或原点可查序列。"}
         if key=="banks":
             extra=m1["clock-audit"]["series"]["WALCL"]
         where=bool(sources or any(x.get("observations",0)>0 for x in extra.get("fields",{}).values())
