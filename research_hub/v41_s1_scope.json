@@ -1,0 +1,24 @@
+{
+  "version": "btc-multiscale-s1@4.1.0",
+  "counts": {
+    "events": 102,
+    "members": 150,
+    "drawdown_clusters": 32,
+    "halving_windows": 5
+  },
+  "cutoff": "2026-12-09",
+  "uniform_followup": {
+    "entry": "成员的确认日严格位于完整减半区间",
+    "exit": "确认退出早于该区间终点",
+    "positive": "首次更低完成收盘发生在90日窗及该区间终点之前",
+    "negative": "90天完整观察且未达到更低收盘，并在区间终点前已成熟",
+    "others": "censored"
+  },
+  "sensitivity": {
+    "leave_one_cycle": "移除与被剔除连续区间有实质UTC日重叠的整条事件；成员随所属连通段一并移除。其余定义/分母重算。",
+    "largest_cluster": "按 BTC-REF 实际完成观察日，平局按最早日期",
+    "largest_c30_fold": "原 BTCUSDT C 30日共同窗完整评分折可评分原点最多者，平局按最早日期"
+  },
+  "gates": "历史描述，不否定未知；保留旧门槛，不拟合、不模拟、不采集",
+  "scenario_mapping": "原S0八格与未知；缺失或混合A分开；不得用价格或量来代填B/C"
+}
