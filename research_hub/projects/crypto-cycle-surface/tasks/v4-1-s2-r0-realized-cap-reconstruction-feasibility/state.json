@@ -2,7 +2,9 @@
   "attempt": 1,
   "checkpoint": "ea29b12fe7c87339973908ec46599655de62a98bb5b644787edd107b0c53b95e",
   "executor": "codex-execution",
-  "revision": 5,
+  "next_task": null,
+  "review_id": "crypto-v4-1-s2-r0-reconstruction-review-v1",
+  "revision": 6,
   "run_id": "cycle-scenarios-v4-1-s2-r0-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }
