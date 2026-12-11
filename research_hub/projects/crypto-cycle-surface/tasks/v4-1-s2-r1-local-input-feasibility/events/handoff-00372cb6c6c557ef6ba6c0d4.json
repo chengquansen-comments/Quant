@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796964181,
+  "request_hash": "bfe6567dbc26a61d0e3c5bb069afec8fc6d73453de898ad2c9c6b21704c2005b",
+  "source": {
+    "commit": "3f6f49f58564f5589b2a2e6f10c76731a0e71434",
+    "path": "research_hub/inbox/crypto-v4-1-s2-r1-local-input-feasibility.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": "e4a2004be15da7fc13c8c765654a6f1a6e732377d20ea1327f5d7671f53870a7",
+    "executor": "codex-execution",
+    "next_task": null,
+    "review_id": "crypto-v4-1-s2-r1-gate-review-v1",
+    "revision": 6,
+    "run_id": "cycle-scenarios-v4-1-s2-r1-gate-01",
+    "status": "ACCEPTED"
+  }
+}
