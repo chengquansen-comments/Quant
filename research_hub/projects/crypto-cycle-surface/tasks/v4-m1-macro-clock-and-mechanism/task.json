@@ -1,0 +1,63 @@
+{
+  "acceptance_criteria": [
+    "三类时钟分离，逐月公开/严格证据及纽约时区差异解释。",
+    "复算周期和共同窗，至少2段完整可比较且有真实时点见证的宏观周期才申请跨周期效果；BTC同窗不足只描述。",
+    "候选限定M-A/B/C，冻结建议及反例，禁止效果检验。",
+    "完成八文件、固定代码/证据SHA及输入哈希，更新UNDER_REVIEW，通过已有Codex→原ChatGPT Planning通路自动发送唯一REVIEW_REQUEST，包含项目/任务/版本/run、固定证据索引、Schema及目标Review路径，保存实际送达回执；等待独立裁决，不自行推进。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "固定96月日历、单轴增长、单DGS10、单美元；WALCL单项仅归档对照。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-m0-evidence-and-design",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "clock-audit",
+      "method": "按月末截止重构GDP初版、CPI初版、DGS10及广义美元公开版本和严格接收/提交，逐原点记录数据龄、缺失、修订；核对纽约次日午夜IANA时区，解释WALCL 04/05 UTC差异，批次收据不算历史接收。"
+    },
+    {
+      "experiment_id": "cycle-mechanism",
+      "method": "分别定义经济活动、政策及金融条件时钟，NBER仅事后评价，登记公布滞后。复算完整周期长度及BTC共同窗；跨资产价格/总回报分列，仅事件机制描述，AI延长不作因果结论。"
+    },
+    {
+      "experiment_id": "candidate-freeze",
+      "method": "M-A固定96月单锚点安慰剂，锚点事前固定不得搜索；M-B GDP初版增长/CPI初版压力分轴；M-C仅DGS10变化和广义美元对数变化训练标准化等权候选。提出并登记频率、方向、期限、数据龄、缺失及切换规则，等待Planning批准后才检验。全球净流动性缺TGA/RRP/同版汇率等则停用。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "经济活动、政策和金融条件具有不同且变长的周期，可能跨两个BTC周期；8年不是固定规律。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.0",
+  "primary_metric": "逐决策月可用性、各类完整周期和共同窗计数、机制及候选协议可复核。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d910e9f0d8406972ef838b6ee5a05c8e09e07727/research_hub/inbox/crypto-v4-m0-evidence-and-design.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/research_ledger.md",
+    "https://github.com/chengquansen-comments/Quant/blob/56d336b8c8d0f7c108095ecea8f2bc1e48fcceca/research_hub/projects/crypto-cycle-surface/tasks/v4-m0-evidence-and-design/runs/multiscale-v4-m0-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md"
+  ],
+  "stop_condition": "仅现有冻结资料及只读本地归档；无新效果拟合、仓位优化、补采、生产、交易或前瞻启动；365日路径保持结案。时点或样本不足则降级或阻塞，不换候选、不降门槛。保持Z2/JM8/V7和停采不变。",
+  "task_id": "v4-m1-macro-clock-and-mechanism",
+  "task_version": "v1"
+}

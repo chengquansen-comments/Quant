@@ -1,0 +1,16 @@
+{
+  "action": "submit",
+  "actor": "codex-receiver",
+  "at": 1796954001,
+  "source": {
+    "commit": "af5d9554d85b8a24bab6bc7f266ee8f5ebc36521",
+    "path": "research_hub/inbox/crypto-v4-m1-macro-clock-and-mechanism.v1.json"
+  },
+  "state": {
+    "attempt": 0,
+    "checkpoint": null,
+    "revision": 0,
+    "status": "PENDING"
+  },
+  "task_sha256": "e2345015992344c35de40f48c961d6675aad8873faa7c9dcdd6793218d0a14fa"
+}
