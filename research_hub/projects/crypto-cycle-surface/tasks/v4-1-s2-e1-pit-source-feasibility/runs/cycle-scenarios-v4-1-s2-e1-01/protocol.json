@@ -1,0 +1,68 @@
+{
+  "acceptance_criteria": [
+    "G1 Coin Metrics及Glassnode公开来源矩阵，逐项可追溯URL、文档版次及查阅时间；其他来源须有证据。",
+    "G2 直接/隐含/链上重算Realized Cap及MVRV同源口径明确，单一候选预算，保留4条未归因差异。",
+    "G3 签名/哈希、首发、修订、版本、价格及重组证据逐项区分声明与实证，A/B/C/D不虚假升级。",
+    "G4 仅设计两个冻结区间的有限免费样本验收，日期及硬上限、字段、许可、失败退出明确，不获取样本。",
+    "G5 公开许可及价格信息逐项核验，未知保持未知，外部预算0。",
+    "G6 原冻结共同窗、成熟/分离标签、完整折及事件上界与实际合格支持分列，全部负面证据及门槛不变。",
+    "G7 给出获取/暂缓/停止建议和E2单独待批范围，不自行派发。",
+    "G8 仅公开文档调查，禁止任何实际样本、联系、采购、试用、采集、前瞻、效果或生产交易变更。",
+    "标准八文件，固定代码及证据SHA、来源证据与复算方法；状态UNDER_REVIEW，经既有Codex→原Planning通路发送唯一REVIEW_REQUEST，保存实际回执并等待独立Review。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "继承S2-A/B 16939条审计、MVRV5789日、直接Realized Cap缺失、第二窗口4条未归因差异、原M1/M2/M3/S1及全部负面证据；Vol30/Down30/EWMA及原趋势负面对照仅登记，不运行效果。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "crypto-cycle-surface",
+      "task_id": "v4-1-s2-ab-evidence-rebuild",
+      "task_version": "v1"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "public-source-matrix",
+      "method": "首批Coin Metrics、Glassnode；其他同类来源仅有明确相关公开证据时对照。只读公开方法、目录/文档、许可及公开价格信息，不调用数据端点或获取任何实际样本。记录URL、文档版本/发布日期、实际查阅UTC、必要短引文与哈希（可合法保存的文档），区分明确支持、供应商声明、推断、未知。核BTC指标ID、频率、历史起止、PIT覆盖、免费/付费条件、内部/商业/存储/再分发许可与公开报价；未知不得填造。"
+    },
+    {
+      "experiment_id": "definition-and-clock",
+      "method": "区分直接发布Realized Cap、同版Market Cap/MVRV隐含量、链上原始记录重算量；核MVRV同源、市值/供应/价格版次、成本基底、确认/重组、签名/哈希、首发、修订与版本前驱。单一链上候选预算。保留2018-01-01至2026-05-23第二窗口4条相对差异>1e-6未归因，不静默修复。A/B/C/D按记录及决策原点，A需同版公开、实际接收、提交及可见均过钟，B需合法同版公开历史重构；文档声明非实际记录证据，实际A/B支持必须由已核版本证明；无证据保持0或未知。UTC完成日线次日00:15，Z2 UTC20独立。"
+    },
+    {
+      "experiment_id": "coverage-upper-bound",
+      "method": "依据公开明确覆盖及已有冻结证据估算理论共同窗口、30日成熟/分离标签、合格完整折及深跌事件上界，按原隔离、31日分离、最大事件/折剔除口径；缺具体版本仅给条件上界或未知，不运行效果，不将BTC-REF3713/122/2直接迁移。保留Binance2324/76/1、父2342/77/1、深侧350/14删事件5删折0、实际A/B共同0、独立前瞻0及宏观完整共同周期0。"
+    },
+    {
+      "experiment_id": "bounded-sample-design",
+      "method": "仅设计待批S2-E2有限免费样本验收，不实际下载或联系供应商。沿用冻结2010-07-18至2017-12-31及2018-01-01至2026-05-23，事前指定少量日期、选择依据、请求/行数/字节/时间硬上限、零费用、许可、字段、同版首发/修订/签名/哈希、实际接收与提交、失败退出条件。给出获取/暂缓/停止建议及明确待用户授权范围；不得自行激活E2。"
+    }
+  ],
+  "expires_at": "2026-12-18T12:00:00Z",
+  "hypothesis": "request_id=crypto-v4-1-s2-e1-dispatch-20261211-v1。唯一授权S2-E1公开文档调查，BTC MVRV及同源直接Realized Cap，外部预算0；公开方法与版本文档可能识别可行PIT来源，但不证明实际样本合格。",
+  "lease_seconds": 5400,
+  "max_attempts": 3,
+  "objective_version": "v4.1",
+  "primary_metric": "可核验公开来源矩阵、定义与时点证据缺口、条件覆盖上界及可执行有限样本验收设计；无合格来源亦可通过可行性审计。",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ecfce52f4330f873b86f20b109903003eaef6201/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json"
+  ],
+  "stop_condition": "S2-A/B ACCEPTED且正式Task校验后领取。唯一许可S2-E1只读公开方法、目录/文档、许可及公开价格信息；外部预算0。禁止实际样本下载（包括免费）、数据端点、供应商联系、采购/试用、持续采集、独立前瞻、效果实验、新候选、仓位搜索、生产或交易变更。需要登录试用、样本、联系或费用即停止该路线并登记待批；许可或版本不明不得升级。E2单独授权，不与E1一并下发。365日结案；M1≥2完整合格宏观周期；M3≥32分离标签、≥2合格完整折、≥5%经济增量及原Holm、499次区块bootstrap、≥30日区块、60%正折、最大事件/折剔除门槛不变。保持Z2/JM8/V7、生产停采、自动委托关闭及既有自动派发状态，不改main，不激活后续任务。",
+  "task_id": "v4-1-s2-e1-pit-source-feasibility",
+  "task_version": "v1"
+}

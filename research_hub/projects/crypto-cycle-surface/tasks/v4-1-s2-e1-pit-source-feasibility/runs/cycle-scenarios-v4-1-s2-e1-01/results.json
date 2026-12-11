@@ -1,0 +1,1186 @@
+{
+  "baseline_results": [
+    "Binance联合2324/76/1；父2342/77/1；BTC-REF仅参考3713/122/2；深侧350/14，删最大事件5、删最大折0。"
+  ],
+  "code_commit": "5f9433e1c23b5eb45eb57329cb5024f4f9860e54",
+  "data_manifest": {
+    "assets": [
+      "BTC"
+    ],
+    "data_window": "两历史区间及既有冻结BTC日因子；文档采信时点见来源卡",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/d59001b84cd329921011f7b724144ba6e90669bb/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.v1.json",
+        "scope": "Planning E1 正式任务",
+        "sha256": "48416847cb7c98d3548ff32847b9a0e34bb5c7b805f03a1815ef2ea0cac23479"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+        "scope": "正式 Task 固定引用",
+        "sha256": "82c50b4711f6fe9fc6925002ec4548691167dd7b7610627d1ddd4c4bea738df7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/ecfce52f4330f873b86f20b109903003eaef6201/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/state.json",
+        "scope": "正式 Task 固定引用",
+        "sha256": "36494bbd548498fefae87a5f58395315e48d5f7f3e81a5d8f799c0c714b86f88"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+        "scope": "继承原 A/B 逐行及支持",
+        "sha256": "195547904467a1bf1e22bfa70259a239ee0ca3e6124876abbf74fbe37fd00ddd"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+        "scope": "正式 Task 固定引用",
+        "sha256": "dfdc440e0761bfa372ee39e3c52d3318944c489864d32e4dd1e7c7c5b06a20e0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+        "scope": "正式 Task 固定引用",
+        "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "30日 MAE 原冻结折及时间隔离",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+        "scope": "冻结 Binance C 价格与基线输入",
+        "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+        "scope": "BTC-REF 用于假设边界敏感性",
+        "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+      },
+      {
+        "ref": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+        "scope": "公开文档固定原字节摘要，不含数据样本",
+        "sha256": "4070cea15001ea3eddc66153f1bfb1722af1796770851e6949ff453dc29f6e8c"
+      },
+      {
+        "ref": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md",
+        "scope": "公开文档固定原字节摘要，不含数据样本",
+        "sha256": "6122fd958a87e39e56ddd247378c276eac3a021c69b8508e21de5191f41d6cff"
+      },
+      {
+        "ref": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/asset-metrics-overview.md",
+        "scope": "公开文档固定原字节摘要，不含数据样本",
+        "sha256": "65ad2d5112e06497ef9cb9a0aa3eace37ad9bd0d7d874b13e996d0c8a494669f"
+      },
+      {
+        "ref": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki",
+        "scope": "公开文档固定原字节摘要，不含数据样本",
+        "sha256": "556392738755ea6c71e208e6e8105c73e3a434671ef5b9a03e715a588049836f"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/5f9433e1c23b5eb45eb57329cb5024f4f9860e54/research_hub/v41_s2e1_sources.json",
+        "scope": "结构化文档卡及样本设计，按 Research Hub canonical JSON 计算",
+        "sha256": "6161f3a20b550dabc007cf02d28256817e398cb33c4140337d66641da1bdd589"
+      }
+    ],
+    "visibility": "文档、已冻结归档、假设上界、实际A/B分列"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d59001b84cd329921011f7b724144ba6e90669bb/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ecfce52f4330f873b86f20b109903003eaef6201/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/state.json",
+    "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+    "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+    "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+    "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md",
+    "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/asset-metrics-overview.md",
+    "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki",
+    "https://github.com/chengquansen-comments/Quant/blob/5f9433e1c23b5eb45eb57329cb5024f4f9860e54/research_hub/v41_s2e1_sources.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "public-source-matrix",
+      "metrics": {
+        "canonical_cards_sha256": "dd67a03b9b61e2f853f7e87e41a139f41b45e805c84168f0b15ec1abd146a748",
+        "data_endpoint_requests": 0,
+        "data_rows_received": 0,
+        "document_cards": [
+          {
+            "checked_at_utc": "2026-12-11T03:57:58.737448Z",
+            "evidence": "方法",
+            "finding": "CapRealUSD；日频 USD。逐 UTXO 取创建日美元收盘价，以当日最后可用块状态汇总。",
+            "id": "cm-realized",
+            "source_sha256": "4070cea15001ea3eddc66153f1bfb1722af1796770851e6949ff453dc29f6e8c",
+            "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+            "version": "NDP 1.0；固定 Git 文档"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:57:59.520755Z",
+            "evidence": "方法",
+            "finding": "CapMVRVCur；日频无量纲，公式 CapMrktCurUSD / CapRealUSD。现有档有前者但没有直接 CapRealUSD。",
+            "id": "cm-mvrv",
+            "source_sha256": "6122fd958a87e39e56ddd247378c276eac3a021c69b8508e21de5191f41d6cff",
+            "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md",
+            "version": "NDP 1.0；固定 Git 文档"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:58:00.331371Z",
+            "evidence": "接口文档",
+            "finding": "日网路统计的 00:00 UTC 属计算边界。状态字段仅针对部分人工复核指标，逐块 min_confirmations 不代表这两个日频指标的策略时点。",
+            "id": "cm-time",
+            "source_sha256": "65ad2d5112e06497ef9cb9a0aa3eace37ad9bd0d7d874b13e996d0c8a494669f",
+            "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/asset-metrics-overview.md",
+            "version": "固定 Git 文档"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "目录文档",
+            "finding": "目录接口支持时间范围查询，E1 未调用。普通覆盖开始日与 PIT 首发版开始日须分别取得。",
+            "id": "cm-catalog",
+            "source_sha256": null,
+            "url": "https://docs.coinmetrics.io/python-api-client/reference/coinmetricsclient/catalog-v2/catalog_asset_metrics_v2",
+            "version": "Catalog v2 文档，页面未列修订日"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "旁证",
+            "finding": "公开日网路状态页列出两指标名称。这是运行可用性状态，不是逐日版本目录或可下载样本承诺。",
+            "id": "cm-status",
+            "source_sha256": null,
+            "url": "https://availability.coinmetrics.io/",
+            "version": "动态状态页"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "产品",
+            "finding": "Community 是非商业免费子集，Pro 用机构凭证。目录文档不承诺社区可免费提供指定历史 PIT 样本。",
+            "id": "cm-api",
+            "source_sha256": null,
+            "url": "https://github.com/coinmetrics/product-docs/blob/8489126ae94aff995d01be44f965327f2640f51e/docs/access-our-data/api/README.md",
+            "version": "API v4；固定 Git 版本"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "许可",
+            "finding": "公开归档适用 CC BY-NC 4.0。符合许可的非商业研究/本机留存与再分享须归属和注明更改；商业、授权使用者及研究平台转交在合同授权后决定。",
+            "id": "cm-license",
+            "source_sha256": null,
+            "url": "https://github.com/coinmetrics/data#license",
+            "version": "CC BY-NC 4.0"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "许可",
+            "finding": "署名、注明改动、非商业用途条件。公司内部使用并非当然等于非商业。",
+            "id": "cc-license",
+            "source_sha256": null,
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "version": "CC BY-NC 4.0"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "定价",
+            "finding": "Network Data Pro 公布产品说明，所查页没有标准美元报价或免费合格样本承诺。未询价。",
+            "id": "cm-pro",
+            "source_sha256": null,
+            "url": "https://www.talos.com/our-solutions/data/network-data-pro",
+            "version": "动态产品页，页面未列修订日"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "方法",
+            "finding": "参考价格构造与发布方法有公开说明。没有证据将某条当前定义或标称发布时限绑定到目标历史 UTXO 估值版本。",
+            "id": "cm-price",
+            "source_sha256": null,
+            "url": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/market-data/methodologies/coin-metrics-prices-methodology.md",
+            "version": "固定 Git 方法文档"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "许可",
+            "finding": "订单决定授权。示例条款约束内用、第三方与 AI 使用。当前 Talos 合同、留存、衍生物及审阅权限仍须书面确认，不沿用旧条款作授权。",
+            "id": "cm-pro-terms",
+            "source_sha256": null,
+            "url": "https://coinmetrics.io/wp-content/uploads/2023/06/Master-Terms-June-30-2023-.pdf",
+            "version": "2023-06-30 历史条款"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "接口文档",
+            "finding": "标准 market/mvrv、market/marketcap_realized_usd 已文档化。标准价格方法使用跨市场聚合，可能因迟报变动；历史逐行价格版本及两个标准 PIT 指标精确 ID/起止待核。",
+            "id": "gn-standard",
+            "source_sha256": null,
+            "url": "https://docs.glassnode.com/basic-api/endpoints/market",
+            "version": "市场 API OpenAPI 1.0.0"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "供应商声明",
+            "finding": "平台从 2025-07 扩展 PIT，历史止于各指标开始跟踪；早期清单包括两个实体调整项。2024-09 起部分行有 computed_at，计算至 API 发布有分布滞后，分位数不作逐行保守上限。",
+            "id": "gn-pit",
+            "source_sha256": null,
+            "url": "https://docs.glassnode.com/data/point-in-time-metrics",
+            "version": "公开覆盖规则，起算月份 2025-07"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "接口索引",
+            "finding": "旧版 BTC 实体调整 MVRV 与直发实体调整 Realized Cap 分别为 mvrv_account_based_pit、rcap_account_based_pit，后者日频可选；实体内转移排除。同源分母、价格/聚类版本与共同覆盖仍待核。",
+            "id": "gn-legacy",
+            "source_sha256": null,
+            "url": "https://docs.glassnode.com/basic-api/endpoints/pit",
+            "version": "官方索引中的 PIT 接口说明；直开受限"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "供应商声明",
+            "finding": "公开说明讨论确认、迟到区块、重组以及实体聚类变化；一般处理流程没有本项目每日期指标确认深度、块哈希、修订前驱与初次公开时间。",
+            "id": "gn-reorg",
+            "source_sha256": null,
+            "url": "https://research.glassnode.com/introducing-point-in-time-data/",
+            "version": "2023-03-15"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "定价",
+            "finding": "Advanced 年付折算 USD 49/月，个人用途，API Light 14 日，PIT 不包含。Professional 年付起价 USD 584/月，未税；PIT 权益按等级/历史和导出额度另核，15+ 年为产品上限而非目标 PIT 保障。",
+            "id": "gn-pricing",
+            "source_sha256": null,
+            "url": "https://studio.glassnode.com/pricing?billingCycle=yearly",
+            "version": "当日公开标价，页面未列版次"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "产品",
+            "finding": "此页仍标示 Professional API add-on；与价格页较新的数据权益描述一并登记，目标套餐、费用和可免费验收性待确认。",
+            "id": "gn-api-access",
+            "source_sha256": null,
+            "url": "https://docs.glassnode.com/basic-api/api",
+            "version": "公开接口介绍，标注相对更新"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:59:09Z",
+            "evidence": "许可",
+            "finding": "Advanced 个人非商业，Professional 商业内部范围，转授权和再分发需额外权利。存档期限、原始二进制、衍生发布及 GitHub/AI 审阅授权未获。条款限制未经授权自动提取。",
+            "id": "gn-license",
+            "source_sha256": null,
+            "url": "https://studio.glassnode.com/terms-and-conditions",
+            "version": "2026-05-21"
+          },
+          {
+            "checked_at_utc": "2026-12-11T03:58:01.098534Z",
+            "evidence": "独立文档",
+            "finding": "2013 年 3 月链分叉事后报告。用 2013-03-11 核验链重组口径，无供应商当日发布版的证据。",
+            "id": "bip50",
+            "source_sha256": "556392738755ea6c71e208e6e8105c73e3a434671ef5b9a03e715a588049836f",
+            "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki",
+            "version": "BIP 50，2013-03-20，固定 Git 文档"
+          }
+        ],
+        "external_spend_usd": 0,
+        "matrix": [
+          {
+            "action": "暂停样本；如出现合规免费同版首发归档，按另行授权的小样验证",
+            "cadence": "1d",
+            "docs": [
+              "cm-realized",
+              "cm-mvrv",
+              "cm-time",
+              "cm-catalog",
+              "cm-status",
+              "cm-api",
+              "cm-license",
+              "cc-license",
+              "cm-pro",
+              "cm-price",
+              "cm-pro-terms"
+            ],
+            "first_release": "逐日首次公开与前驱未核；NDP 1.0 是指标发布版次，00:00 是完成/计算边界",
+            "ids": [
+              "CapMVRVCur",
+              "CapRealUSD",
+              "CapMrktCurUSD"
+            ],
+            "license_cost": "社区免费且 CC BY-NC 4.0；机构权益及是否有免费合格配对样本待核，Pro实际报价未公布",
+            "route": "CM 标准日频",
+            "start_end": "MVRV已冻结观察 2010-07-18 至 2026-05-23；直接 Cap 的同版/PIT 首末未知",
+            "status": "归档定义可验，历史 PIT 待证",
+            "version_attestation": "未见目标指标的历史逐点首发档、签名或公开修订链；状态页和一般 review 字段不足"
+          },
+          {
+            "action": "该路线在原历史折几何不足；暂缓，不为对照开试用或购买",
+            "cadence": "评估 24h；标准市场档和 PIT 的套餐频率及到账时间单独核验",
+            "docs": [
+              "gn-standard",
+              "gn-pit",
+              "gn-reorg",
+              "gn-pricing",
+              "gn-api-access",
+              "gn-license"
+            ],
+            "first_release": "computed_at 自2024-09对部分数据可见，和 API 发布之间有滞后，统计分位不做硬时钟",
+            "ids": [
+              "market/mvrv",
+              "market/marketcap_realized_usd"
+            ],
+            "license_cost": "Advanced 49 美元/月年付无 PIT；Professional 584 美元/月起年付未税，目标数据权限/额度/价格待核",
+            "route": "Glassnode 标准市场",
+            "start_end": "普通档和两标准 PIT 精确首末未核。早清单未见标准 pair，若按2025-07扩展，保守起点待逐项确认；上界计算用最早可能月首",
+            "status": "标准定义可验，7月扩展只给有条件边界",
+            "version_attestation": "标准精确 PIT 指标 ID 未在核到的公开目录中确认，逐点 publish/版本/签名未知"
+          },
+          {
+            "action": "保留为明确的同源候选接口，不与标准系列混用、不增加候选预算；有合法零费用时点样本才申请 E2",
+            "cadence": "仅拟用24h，后者文档另列10m/1h",
+            "docs": [
+              "gn-pit",
+              "gn-legacy",
+              "gn-reorg",
+              "gn-pricing",
+              "gn-license"
+            ],
+            "first_release": "只追加的首次计算状态描述不证明首次可用；两条同版、时钟及元数据逐行未核",
+            "ids": [
+              "indicators/mvrv_account_based_pit",
+              "indicators/rcap_account_based_pit"
+            ],
+            "license_cost": "属于专业权限候选，未发现合规免费公开小样承诺；存储、再分发、审阅和价格待确认",
+            "route": "Glassnode 实体调整旧 PIT",
+            "start_end": "都在2025-07以前名单，但各 BTC 日频精确同窗、首尾及此前是否有计算/发布字段未知",
+            "status": "供应商声明有同类直发 PIT，仍待证明同口径版本配对",
+            "version_attestation": "实体聚类、内部转移排除、价格版次和确认/重组另核，未见同版分母承诺或逐日签名"
+          }
+        ]
+      },
+      "outcome": "完成公开文档可行性审计"
+    },
+    {
+      "experiment_id": "definition-and-clock",
+      "metrics": {
+        "C": "当前归档或历史回填，可描述。",
+        "D": "缺记录、版本相关时钟或需未来真实接收；本次无新样本。",
+        "direct": "供应商独立给出的 Realized Cap 字段。标准 UTXO 口径对给定当期状态下全部可计入输出 × 各自创建日期的价格聚合；实体调整另排除估计的实体内转移。",
+        "gaps": "保留币量定义、供应取样、价格源/版次、确认深度、重组/修订、前驱、再分发权限和特定时点证明的未知。",
+        "implicit": "同发布版本的 Market Cap / MVRV。只是恒等式，两变量共享价格及成本基底，不能算独立信息或验证直接值。",
+        "known_unattributed_second_window_dates": [
+          "2022-09-09",
+          "2022-09-10",
+          "2022-09-11",
+          "2022-09-12"
+        ],
+        "public_B": "合法首版及历史实际可用时点可以重构。官方签名或独立的发布日期日志可绑定内容；本机今后计算的哈希只能绑定当前字节。",
+        "reconstructed": "用合法原始链的高度/块哈希、当时确认状态、输出创建时间、当时可见价格版本及修订链独立复算。只有今天的规范链及当前价格归档时仅能作描述级。",
+        "strict_A": "同版发布、历史实际接收、规范化提交和可见均不晚于完成日次日00:15 UTC；交易系统 Z2 原时钟独立。"
+      },
+      "outcome": "完成公开文档可行性审计"
+    },
+    {
+      "experiment_id": "coverage-upper-bound",
+      "metrics": {
+        "actual_verified_A": {
+          "folds": 0,
+          "origins": 0,
+          "separated": 0
+        },
+        "actual_verified_B": {
+          "folds": 0,
+          "origins": 0,
+          "separated": 0
+        },
+        "hypothetical": {
+          "full_existing_archive_envelope_binance": {
+            "bounds": [
+              "2010-07-18",
+              "2026-05-23"
+            ],
+            "common_pre_label": 2662,
+            "complete_halving_intervals_in_calendar_window": 3,
+            "eligible_complete_folds": 1,
+            "first_common_price_origin": "2019-02-08",
+            "folds": [
+              {
+                "begin_index": 2183,
+                "complete_original_fold": true,
+                "end_exclusive": "2020-05-11",
+                "end_index": 3585,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2016-07-09",
+                "test_mature_before_training_gate": 427,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              },
+              {
+                "begin_index": 3585,
+                "complete_original_fold": true,
+                "end_exclusive": "2024-04-20",
+                "end_index": 5025,
+                "qualifies_complete_fold": true,
+                "separated": 46,
+                "start": "2020-05-11",
+                "test_mature_before_training_gate": 1409,
+                "test_scorable_origins": 1409,
+                "training_mature_origins": 397
+              },
+              {
+                "begin_index": 5025,
+                "complete_original_fold": false,
+                "end_exclusive": null,
+                "end_index": 5989,
+                "qualifies_complete_fold": false,
+                "separated": 25,
+                "start": "2024-04-20",
+                "test_mature_before_training_gate": 764,
+                "test_scorable_origins": 764,
+                "training_mature_origins": 1837
+              }
+            ],
+            "hypothetical_calendar_days": 5789,
+            "last_common_price_origin": "2026-05-23",
+            "mature_contiguous_price_before_fold_and_train": 2662,
+            "scorable_origins": 2173,
+            "separated": 71,
+            "threshold_sides": [
+              {
+                "drawdown": 0.2,
+                "events": 26,
+                "largest_event_share": 0.2697795071335927,
+                "largest_event_start": "2025-04-19",
+                "largest_fold_share": 0.6601815823605707,
+                "largest_fold_start": "2024-04-20",
+                "origins": 771,
+                "separated": 30,
+                "separated_after_largest_event": 23,
+                "separated_after_largest_fold": 11,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.2,
+                "events": 27,
+                "largest_event_share": 0.5813124108416547,
+                "largest_event_start": "2021-12-03",
+                "largest_fold_share": 0.81811697574893,
+                "largest_fold_start": "2020-05-11",
+                "origins": 1402,
+                "separated": 54,
+                "separated_after_largest_event": 28,
+                "separated_after_largest_fold": 13,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 24,
+                "largest_event_share": 0.556078431372549,
+                "largest_event_start": "2024-01-26",
+                "largest_fold_share": 0.5443137254901961,
+                "largest_fold_start": "2024-04-20",
+                "origins": 1275,
+                "separated": 48,
+                "separated_after_largest_event": 24,
+                "separated_after_largest_fold": 23,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 24,
+                "largest_event_share": 0.6592427616926503,
+                "largest_event_start": "2022-04-21",
+                "largest_fold_share": 0.9220489977728286,
+                "largest_fold_start": "2020-05-11",
+                "origins": 898,
+                "separated": 34,
+                "separated_after_largest_event": 15,
+                "separated_after_largest_fold": 3,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 15,
+                "largest_event_share": 0.5052111903455841,
+                "largest_event_start": "2023-10-15",
+                "largest_fold_share": 0.5809105869445969,
+                "largest_fold_start": "2020-05-11",
+                "origins": 1823,
+                "separated": 62,
+                "separated_after_largest_event": 32,
+                "separated_after_largest_fold": 25,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 14,
+                "largest_event_share": 0.7942857142857143,
+                "largest_event_start": "2022-06-12",
+                "largest_fold_share": 1.0,
+                "largest_fold_start": "2020-05-11",
+                "origins": 350,
+                "separated": 14,
+                "separated_after_largest_event": 5,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              }
+            ]
+          },
+          "full_existing_archive_envelope_ref_only": {
+            "bounds": [
+              "2010-07-18",
+              "2026-05-23"
+            ],
+            "common_pre_label": 4924,
+            "complete_halving_intervals_in_calendar_window": 3,
+            "eligible_complete_folds": 2,
+            "first_common_price_origin": "2012-11-29",
+            "folds": [
+              {
+                "begin_index": 2183,
+                "complete_original_fold": true,
+                "end_exclusive": "2020-05-11",
+                "end_index": 3585,
+                "qualifies_complete_fold": true,
+                "separated": 45,
+                "start": "2016-07-09",
+                "test_mature_before_training_gate": 1371,
+                "test_scorable_origins": 1371,
+                "training_mature_origins": 1257
+              },
+              {
+                "begin_index": 3585,
+                "complete_original_fold": true,
+                "end_exclusive": "2024-04-20",
+                "end_index": 5025,
+                "qualifies_complete_fold": true,
+                "separated": 46,
+                "start": "2020-05-11",
+                "test_mature_before_training_gate": 1409,
+                "test_scorable_origins": 1409,
+                "training_mature_origins": 2659
+              },
+              {
+                "begin_index": 5025,
+                "complete_original_fold": false,
+                "end_exclusive": null,
+                "end_index": 5989,
+                "qualifies_complete_fold": false,
+                "separated": 25,
+                "start": "2024-04-20",
+                "test_mature_before_training_gate": 764,
+                "test_scorable_origins": 764,
+                "training_mature_origins": 4099
+              }
+            ],
+            "hypothetical_calendar_days": 5789,
+            "last_common_price_origin": "2026-05-23",
+            "mature_contiguous_price_before_fold_and_train": 4924,
+            "scorable_origins": 3544,
+            "separated": 116,
+            "threshold_sides": [
+              {
+                "drawdown": 0.2,
+                "events": 37,
+                "largest_event_share": 0.19244935543278086,
+                "largest_event_start": "2025-04-19",
+                "largest_fold_share": 0.4705340699815838,
+                "largest_fold_start": "2024-04-20",
+                "origins": 1086,
+                "separated": 42,
+                "separated_after_largest_event": 35,
+                "separated_after_largest_fold": 23,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.2,
+                "events": 38,
+                "largest_event_share": 0.4096826688364524,
+                "largest_event_start": "2018-01-08",
+                "largest_fold_share": 0.46867371847030104,
+                "largest_fold_start": "2020-05-11",
+                "origins": 2458,
+                "separated": 93,
+                "separated_after_largest_event": 60,
+                "separated_after_largest_fold": 52,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 32,
+                "largest_event_share": 0.4141355140186916,
+                "largest_event_start": "2024-01-26",
+                "largest_fold_share": 0.40420560747663553,
+                "largest_fold_start": "2024-04-20",
+                "origins": 1712,
+                "separated": 65,
+                "separated_after_largest_event": 41,
+                "separated_after_largest_fold": 41,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 32,
+                "largest_event_share": 0.3231441048034934,
+                "largest_event_start": "2022-04-21",
+                "largest_fold_share": 0.4972707423580786,
+                "largest_fold_start": "2016-07-09",
+                "origins": 1832,
+                "separated": 66,
+                "separated_after_largest_event": 47,
+                "separated_after_largest_fold": 35,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 29,
+                "largest_event_share": 0.3361313868613139,
+                "largest_event_start": "2023-10-15",
+                "largest_fold_share": 0.3864963503649635,
+                "largest_fold_start": "2020-05-11",
+                "origins": 2740,
+                "separated": 96,
+                "separated_after_largest_event": 66,
+                "separated_after_largest_fold": 59,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 28,
+                "largest_event_share": 0.35696517412935325,
+                "largest_event_start": "2018-07-31",
+                "largest_fold_share": 0.5646766169154229,
+                "largest_fold_start": "2016-07-09",
+                "origins": 804,
+                "separated": 33,
+                "separated_after_largest_event": 23,
+                "separated_after_largest_fold": 14,
+                "side": "ge"
+              }
+            ]
+          },
+          "glassnode_standard_binance_optimistic": {
+            "bounds": [
+              "2025-07-01",
+              "2026-05-23"
+            ],
+            "common_pre_label": 327,
+            "complete_halving_intervals_in_calendar_window": 0,
+            "eligible_complete_folds": 0,
+            "first_common_price_origin": "2025-07-01",
+            "folds": [
+              {
+                "begin_index": 2183,
+                "complete_original_fold": true,
+                "end_exclusive": "2020-05-11",
+                "end_index": 3585,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2016-07-09",
+                "test_mature_before_training_gate": 0,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              },
+              {
+                "begin_index": 3585,
+                "complete_original_fold": true,
+                "end_exclusive": "2024-04-20",
+                "end_index": 5025,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2020-05-11",
+                "test_mature_before_training_gate": 0,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              },
+              {
+                "begin_index": 5025,
+                "complete_original_fold": false,
+                "end_exclusive": null,
+                "end_index": 5989,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2024-04-20",
+                "test_mature_before_training_gate": 327,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              }
+            ],
+            "hypothetical_calendar_days": 327,
+            "last_common_price_origin": "2026-05-23",
+            "mature_contiguous_price_before_fold_and_train": 327,
+            "scorable_origins": 0,
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "drawdown": 0.2,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.2,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              }
+            ]
+          },
+          "glassnode_standard_ref_only_optimistic": {
+            "bounds": [
+              "2025-07-01",
+              "2026-05-23"
+            ],
+            "common_pre_label": 327,
+            "complete_halving_intervals_in_calendar_window": 0,
+            "eligible_complete_folds": 0,
+            "first_common_price_origin": "2025-07-01",
+            "folds": [
+              {
+                "begin_index": 2183,
+                "complete_original_fold": true,
+                "end_exclusive": "2020-05-11",
+                "end_index": 3585,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2016-07-09",
+                "test_mature_before_training_gate": 0,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              },
+              {
+                "begin_index": 3585,
+                "complete_original_fold": true,
+                "end_exclusive": "2024-04-20",
+                "end_index": 5025,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2020-05-11",
+                "test_mature_before_training_gate": 0,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              },
+              {
+                "begin_index": 5025,
+                "complete_original_fold": false,
+                "end_exclusive": null,
+                "end_index": 5989,
+                "qualifies_complete_fold": false,
+                "separated": 0,
+                "start": "2024-04-20",
+                "test_mature_before_training_gate": 327,
+                "test_scorable_origins": 0,
+                "training_mature_origins": 0
+              }
+            ],
+            "hypothetical_calendar_days": 327,
+            "last_common_price_origin": "2026-05-23",
+            "mature_contiguous_price_before_fold_and_train": 327,
+            "scorable_origins": 0,
+            "separated": 0,
+            "threshold_sides": [
+              {
+                "drawdown": 0.2,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.2,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.4,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "lt"
+              },
+              {
+                "drawdown": 0.6,
+                "events": 0,
+                "largest_event_share": null,
+                "largest_event_start": null,
+                "largest_fold_share": null,
+                "largest_fold_start": null,
+                "origins": 0,
+                "separated": 0,
+                "separated_after_largest_event": 0,
+                "separated_after_largest_fold": 0,
+                "side": "ge"
+              }
+            ]
+          }
+        },
+        "independent_forward": 0,
+        "inputs": "原C字段、完整30日标签路径、训练标签隔离与原折保留。仅为每一窗口内假定所有候选值同版合格的日历覆盖上界。",
+        "legacy_pit_earliest_both": null,
+        "m3_gate": {
+          "bootstrap_draws": 499,
+          "complete_folds": 2,
+          "controls": [
+            "Vol30",
+            "Down30",
+            "EWMA",
+            "legacy-negative-trend-control"
+          ],
+          "drop_largest_event": true,
+          "drop_largest_fold": true,
+          "economic_mse_gain": 0.05,
+          "holm_alpha": 0.05,
+          "minimum_block_days": 30,
+          "positive_fold_fraction": 0.6,
+          "spans": 32
+        },
+        "macro_joint_complete_periods": 0,
+        "old_365_closed": true,
+        "prior_deep_archive": {
+          "events": 14,
+          "largest_event_share": 0.7942857142857143,
+          "largest_event_start": "2022-06-12",
+          "origins": 350,
+          "separated": 14,
+          "side": "ge",
+          "threshold": 0.6,
+          "without_max_event": 5,
+          "without_max_fold": 0
+        },
+        "prior_reference_only": {
+          "after_largest_fold_separated_labels": 76,
+          "archived_comparisons": [],
+          "asset": "BTC-REF",
+          "eligible_complete_folds": 2,
+          "family": "C",
+          "fold_calendar_cap_with_train_min": 122,
+          "folds": [
+            {
+              "calendar_cap_with_train_min": 45,
+              "complete": true,
+              "end_exclusive": "2020-05-11",
+              "first_origin": "2016-07-09",
+              "last_origin": "2020-04-09",
+              "separated_labels": 45,
+              "start": "2016-07-09",
+              "test_mature_origin_count": 1371,
+              "test_scored_origin_count": 1371,
+              "train_origin_count": 1257
+            },
+            {
+              "calendar_cap_with_train_min": 46,
+              "complete": true,
+              "end_exclusive": "2024-04-20",
+              "first_origin": "2020-05-11",
+              "last_origin": "2024-03-19",
+              "separated_labels": 46,
+              "start": "2020-05-11",
+              "test_mature_origin_count": 1409,
+              "test_scored_origin_count": 1409,
+              "train_origin_count": 2659
+            },
+            {
+              "calendar_cap_with_train_min": 31,
+              "complete": false,
+              "end_exclusive": "2026-12-10",
+              "first_origin": "2024-04-20",
+              "last_origin": "2026-11-08",
+              "separated_labels": 31,
+              "start": "2024-04-20",
+              "test_mature_origin_count": 933,
+              "test_scored_origin_count": 933,
+              "train_origin_count": 4099
+            }
+          ],
+          "horizon_days": 30,
+          "largest_fold_origin_share": 0.37947751144626984,
+          "largest_fold_start": "2020-05-11",
+          "min_complete_folds_from_frozen_family": 2,
+          "min_separated_from_frozen_family": 32,
+          "observation_source_days": 5989,
+          "sample_counts_pass": true,
+          "scope": "c-reference-support-only",
+          "scorable_origins": 3713,
+          "separated_labels": 122,
+          "threshold_sides": [
+            {
+              "largest_episode_origin_share": 0.19244935543278086,
+              "largest_episode_start": "2025-04-19",
+              "nonempty_sided_episodes": 37,
+              "remaining_separated_after_largest_episode": 35,
+              "scorable_origins": 1086,
+              "separated_labels": 42,
+              "side": "lt",
+              "threshold": 0.2
+            },
+            {
+              "largest_episode_origin_share": 0.38332698896079176,
+              "largest_episode_start": "2018-01-08",
+              "nonempty_sided_episodes": 38,
+              "remaining_separated_after_largest_episode": 65,
+              "scorable_origins": 2627,
+              "separated_labels": 98,
+              "side": "ge",
+              "threshold": 0.2
+            },
+            {
+              "largest_episode_origin_share": 0.39498607242339834,
+              "largest_episode_start": "2024-01-26",
+              "nonempty_sided_episodes": 33,
+              "remaining_separated_after_largest_episode": 44,
+              "scorable_origins": 1795,
+              "separated_labels": 68,
+              "side": "lt",
+              "threshold": 0.4
+            },
+            {
+              "largest_episode_origin_share": 0.3086548488008342,
+              "largest_episode_start": "2022-04-21",
+              "nonempty_sided_episodes": 33,
+              "remaining_separated_after_largest_episode": 50,
+              "scorable_origins": 1918,
+              "separated_labels": 69,
+              "side": "ge",
+              "threshold": 0.4
+            },
+            {
+              "largest_episode_origin_share": 0.3746992093502922,
+              "largest_episode_start": "2023-10-15",
+              "nonempty_sided_episodes": 29,
+              "remaining_separated_after_largest_episode": 66,
+              "scorable_origins": 2909,
+              "separated_labels": 102,
+              "side": "lt",
+              "threshold": 0.6
+            },
+            {
+              "largest_episode_origin_share": 0.35696517412935325,
+              "largest_episode_start": "2018-07-31",
+              "nonempty_sided_episodes": 28,
+              "remaining_separated_after_largest_episode": 23,
+              "scorable_origins": 804,
+              "separated_labels": 33,
+              "side": "ge",
+              "threshold": 0.6
+            }
+          ]
+        },
+        "unchanged_binance_archive_counts": {
+          "30/archive": [
+            2324,
+            76,
+            1
+          ],
+          "30/binance_parent": [
+            2342,
+            77,
+            1
+          ],
+          "30/public_reconstruction": [
+            0,
+            0,
+            0
+          ],
+          "30/strict": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcome": "完成公开文档可行性审计"
+    },
+    {
+      "experiment_id": "bounded-sample-design",
+      "metrics": {
+        "acceptance": [
+          "在各窗各核至少一个常态和一个深跌日期，确认目标指标在支持期内可复现。至少一条历史修订病例保留初版和修订版；如果冻结源是只追加且不能给修订，记录有证据的无修订语义以及仍无法验证何时修订，不作替代日期。",
+          "逐行 A/B/C/D，首次公开到次日00:15的同版证据才有研究准入；本次获取时间只作新收据。记录早窗不支持直接失败理由。",
+          "每来源若只能提供后修版、无真实首发/合法时点或无法同版比对，则停在 C/D。对四处差异保留原值，待厘清后另登记口径，不静默修复。"
+        ],
+        "decision": "暂缓 E2 及采购。公开资料不足以证明一个候选来源能合法零费提供覆盖两窗的同版首发样本。若将来确认，再单独向用户申请一来源有限样本，保持样本失败可结案。",
+        "limits": {
+          "all_http_requests_including_metadata_and_retry": 36,
+          "max_metric_values": 66,
+          "max_version_records": 22,
+          "max_versions_per_date": 2,
+          "requested_dates": 11,
+          "total_uncompressed_bytes": 262144,
+          "total_usd": 0,
+          "vendors_per_authorization": 1,
+          "wall_minutes": 30
+        },
+        "probe_dates": {
+          "2013-03-11": "BIP 50 链分叉重组；若该指标当期不存在，保留负证据。",
+          "2015-01-14": "早期深跌；固定 BTC-REF 回撤约84.5%，仅作选日。",
+          "2017-10-15": "早窗常态；固定 BTC-REF 回撤约1.7%。",
+          "2020-03-12": "后窗深跌；固定 BTC-REF 回撤约74.7%。",
+          "2022-09-09": "S2-A/B 价格乘供应差异待归因。",
+          "2022-09-10": "S2-A/B 价格乘供应差异待归因。",
+          "2022-09-11": "S2-A/B 价格乘供应差异待归因。",
+          "2022-09-12": "S2-A/B 价格乘供应差异待归因。",
+          "2024-09-15": "供应商 computed_at 开始跟踪月份的边界核验；非已知首版。",
+          "2025-07-02": "平台 PIT 扩展月初的边界核验；非承诺有该日。",
+          "2025-08-15": "后窗常态；固定 BTC-REF 回撤约5.0%。"
+        },
+        "required_fields": [
+          "BTC",
+          "UTC observation period end",
+          "first_public UTC and provenance",
+          "version and predecessor or explicit immutable-first marker",
+          "reference-price source, time and version",
+          "circulating supply basis/price methodology",
+          "direct Realized Cap, same-vintage MVRV and matching Market Cap",
+          "UTC actual receipt",
+          "UTC normalized commit plus manifest availability",
+          "request fingerprint, local raw SHA-256, provider attestation if offered",
+          "confirmation/finality and reorg/revision policy",
+          "license scope, retention and permitted reviewer access"
+        ],
+        "stop": [
+          "仅 E2 另行授权之后可以取。未证明免费且合规、需注册试用/供应商联系/付费、越过硬上限或只能下载完整历史，即停止。",
+          "同一轮只核一个已获权的明确来源；零报价不足以授权。任何日期返回超出范围、首次发布版本缺失或只有最新值，留可复核失败状态。"
+        ],
+        "windows": [
+          [
+            "2010-07-18",
+            "2017-12-31"
+          ],
+          [
+            "2018-01-01",
+            "2026-05-23"
+          ]
+        ]
+      },
+      "outcome": "完成公开文档可行性审计"
+    }
+  ],
+  "failed_experiments": [
+    "未从公开文档证实任一候选有目标样本可合法零费获取并穿越两历史区间；A/B均0，尚无效果准入。"
+  ],
+  "input_hash": "1203877bf1768b2e3f017ab94f9b881cb5851d93c575d3c8cebf1816d460da2c",
+  "limitations": [
+    "页面声明与文档统计为产品证据，不是实际同版观测。部分页面不公开精确更新日，保存查阅UTC、特定标题/章节口径和归纳摘要；文档原字节哈希仅用于四个公开固定 Git 文档。",
+    "价格为可见公开起价，套餐、额度、权限和合规样本实际情况依书面授权；未联系或试用。",
+    "覆盖上界使用冻结价格/基线，无新增指标、预测或调整。更长历史同源数据不能产生额外独立市场周期；BTC-REF不替代 Binance。",
+    "四个价格乘供应差异仍未归因；直接 Realized Cap 不得由隐含量替代。"
+  ],
+  "output_hash": "4c41ef2b4d53eab02c640bb18cc0908037cf7a0812fbd22224cdd3df489e3bd0",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v41_s2e1 <empty-output-dir> --code 5f9433e1c23b5eb45eb57329cb5024f4f9860e54",
+  "robustness_results": [
+    "沿用30日成熟、31日分离、原训练/折隔离、20/40/60深跌两侧与删最大事件/折，分别显示日历/训练上界。"
+  ],
+  "run_id": "cycle-scenarios-v4-1-s2-e1-01",
+  "task_id": "v4-1-s2-e1-pit-source-feasibility",
+  "task_version": "v1"
+}

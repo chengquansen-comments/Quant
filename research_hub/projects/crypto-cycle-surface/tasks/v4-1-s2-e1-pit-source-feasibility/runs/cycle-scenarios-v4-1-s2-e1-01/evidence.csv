@@ -1,0 +1,38 @@
+type,id,scope,evidence_status,version,checked_at_utc,url,sha256,finding
+document,cm-realized,,方法,NDP 1.0；固定 Git 文档,2026-12-11T03:57:58.737448Z,https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md,4070cea15001ea3eddc66153f1bfb1722af1796770851e6949ff453dc29f6e8c,CapRealUSD；日频 USD。逐 UTXO 取创建日美元收盘价，以当日最后可用块状态汇总。
+document,cm-mvrv,,方法,NDP 1.0；固定 Git 文档,2026-12-11T03:57:59.520755Z,https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md,6122fd958a87e39e56ddd247378c276eac3a021c69b8508e21de5191f41d6cff,CapMVRVCur；日频无量纲，公式 CapMrktCurUSD / CapRealUSD。现有档有前者但没有直接 CapRealUSD。
+document,cm-time,,接口文档,固定 Git 文档,2026-12-11T03:58:00.331371Z,https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/asset-metrics-overview.md,65ad2d5112e06497ef9cb9a0aa3eace37ad9bd0d7d874b13e996d0c8a494669f,日网路统计的 00:00 UTC 属计算边界。状态字段仅针对部分人工复核指标，逐块 min_confirmations 不代表这两个日频指标的策略时点。
+document,cm-catalog,,目录文档,Catalog v2 文档，页面未列修订日,2026-12-11T03:59:09Z,https://docs.coinmetrics.io/python-api-client/reference/coinmetricsclient/catalog-v2/catalog_asset_metrics_v2,,目录接口支持时间范围查询，E1 未调用。普通覆盖开始日与 PIT 首发版开始日须分别取得。
+document,cm-status,,旁证,动态状态页,2026-12-11T03:59:09Z,https://availability.coinmetrics.io/,,公开日网路状态页列出两指标名称。这是运行可用性状态，不是逐日版本目录或可下载样本承诺。
+document,cm-api,,产品,API v4；固定 Git 版本,2026-12-11T03:59:09Z,https://github.com/coinmetrics/product-docs/blob/8489126ae94aff995d01be44f965327f2640f51e/docs/access-our-data/api/README.md,,Community 是非商业免费子集，Pro 用机构凭证。目录文档不承诺社区可免费提供指定历史 PIT 样本。
+document,cm-license,,许可,CC BY-NC 4.0,2026-12-11T03:59:09Z,https://github.com/coinmetrics/data#license,,公开归档适用 CC BY-NC 4.0。符合许可的非商业研究/本机留存与再分享须归属和注明更改；商业、授权使用者及研究平台转交在合同授权后决定。
+document,cc-license,,许可,CC BY-NC 4.0,2026-12-11T03:59:09Z,https://creativecommons.org/licenses/by-nc/4.0/,,署名、注明改动、非商业用途条件。公司内部使用并非当然等于非商业。
+document,cm-pro,,定价,动态产品页，页面未列修订日,2026-12-11T03:59:09Z,https://www.talos.com/our-solutions/data/network-data-pro,,Network Data Pro 公布产品说明，所查页没有标准美元报价或免费合格样本承诺。未询价。
+document,cm-price,,方法,固定 Git 方法文档,2026-12-11T03:59:09Z,https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/market-data/methodologies/coin-metrics-prices-methodology.md,,参考价格构造与发布方法有公开说明。没有证据将某条当前定义或标称发布时限绑定到目标历史 UTXO 估值版本。
+document,cm-pro-terms,,许可,2023-06-30 历史条款,2026-12-11T03:59:09Z,https://coinmetrics.io/wp-content/uploads/2023/06/Master-Terms-June-30-2023-.pdf,,订单决定授权。示例条款约束内用、第三方与 AI 使用。当前 Talos 合同、留存、衍生物及审阅权限仍须书面确认，不沿用旧条款作授权。
+document,gn-standard,,接口文档,市场 API OpenAPI 1.0.0,2026-12-11T03:59:09Z,https://docs.glassnode.com/basic-api/endpoints/market,,标准 market/mvrv、market/marketcap_realized_usd 已文档化。标准价格方法使用跨市场聚合，可能因迟报变动；历史逐行价格版本及两个标准 PIT 指标精确 ID/起止待核。
+document,gn-pit,,供应商声明,公开覆盖规则，起算月份 2025-07,2026-12-11T03:59:09Z,https://docs.glassnode.com/data/point-in-time-metrics,,平台从 2025-07 扩展 PIT，历史止于各指标开始跟踪；早期清单包括两个实体调整项。2024-09 起部分行有 computed_at，计算至 API 发布有分布滞后，分位数不作逐行保守上限。
+document,gn-legacy,,接口索引,官方索引中的 PIT 接口说明；直开受限,2026-12-11T03:59:09Z,https://docs.glassnode.com/basic-api/endpoints/pit,,旧版 BTC 实体调整 MVRV 与直发实体调整 Realized Cap 分别为 mvrv_account_based_pit、rcap_account_based_pit，后者日频可选；实体内转移排除。同源分母、价格/聚类版本与共同覆盖仍待核。
+document,gn-reorg,,供应商声明,2023-03-15,2026-12-11T03:59:09Z,https://research.glassnode.com/introducing-point-in-time-data/,,公开说明讨论确认、迟到区块、重组以及实体聚类变化；一般处理流程没有本项目每日期指标确认深度、块哈希、修订前驱与初次公开时间。
+document,gn-pricing,,定价,当日公开标价，页面未列版次,2026-12-11T03:59:09Z,https://studio.glassnode.com/pricing?billingCycle=yearly,,Advanced 年付折算 USD 49/月，个人用途，API Light 14 日，PIT 不包含。Professional 年付起价 USD 584/月，未税；PIT 权益按等级/历史和导出额度另核，15+ 年为产品上限而非目标 PIT 保障。
+document,gn-api-access,,产品,公开接口介绍，标注相对更新,2026-12-11T03:59:09Z,https://docs.glassnode.com/basic-api/api,,此页仍标示 Professional API add-on；与价格页较新的数据权益描述一并登记，目标套餐、费用和可免费验收性待确认。
+document,gn-license,,许可,2026-05-21,2026-12-11T03:59:09Z,https://studio.glassnode.com/terms-and-conditions,,Advanced 个人非商业，Professional 商业内部范围，转授权和再分发需额外权利。存档期限、原始二进制、衍生发布及 GitHub/AI 审阅授权未获。条款限制未经授权自动提取。
+document,bip50,,独立文档,BIP 50，2013-03-20，固定 Git 文档,2026-12-11T03:58:01.098534Z,https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki,556392738755ea6c71e208e6e8105c73e3a434671ef5b9a03e715a588049836f,2013 年 3 月链分叉事后报告。用 2013-03-11 核验链重组口径，无供应商当日发布版的证据。
+route,CM 标准日频,BTC broad or entity variant,归档定义可验，历史 PIT 待证,,,,,暂停样本；如出现合规免费同版首发归档，按另行授权的小样验证
+route,Glassnode 标准市场,BTC broad or entity variant,标准定义可验，7月扩展只给有条件边界,,,,,该路线在原历史折几何不足；暂缓，不为对照开试用或购买
+route,Glassnode 实体调整旧 PIT,BTC broad or entity variant,供应商声明有同类直发 PIT，仍待证明同口径版本配对,,,,,保留为明确的同源候选接口，不与标准系列混用、不增加候选预算；有合法零费用时点样本才申请 E2
+ceiling,glassnode_standard_binance_optimistic,,,,,,,"{""hypothetical_calendar_days"": 327, ""common_pre_label"": 327, ""mature_contiguous_price_before_fold_and_train"": 327, ""scorable_origins"": 0, ""separated"": 0, ""eligible_complete_folds"": 0}"
+ceiling,glassnode_standard_ref_only_optimistic,,,,,,,"{""hypothetical_calendar_days"": 327, ""common_pre_label"": 327, ""mature_contiguous_price_before_fold_and_train"": 327, ""scorable_origins"": 0, ""separated"": 0, ""eligible_complete_folds"": 0}"
+ceiling,full_existing_archive_envelope_binance,,,,,,,"{""hypothetical_calendar_days"": 5789, ""common_pre_label"": 2662, ""mature_contiguous_price_before_fold_and_train"": 2662, ""scorable_origins"": 2173, ""separated"": 71, ""eligible_complete_folds"": 1}"
+ceiling,full_existing_archive_envelope_ref_only,,,,,,,"{""hypothetical_calendar_days"": 5789, ""common_pre_label"": 4924, ""mature_contiguous_price_before_fold_and_train"": 4924, ""scorable_origins"": 3544, ""separated"": 116, ""eligible_complete_folds"": 2}"
+sample_design,2013-03-11,BTC,待授权，未获取,,,,,BIP 50 链分叉重组；若该指标当期不存在，保留负证据。
+sample_design,2015-01-14,BTC,待授权，未获取,,,,,早期深跌；固定 BTC-REF 回撤约84.5%，仅作选日。
+sample_design,2017-10-15,BTC,待授权，未获取,,,,,早窗常态；固定 BTC-REF 回撤约1.7%。
+sample_design,2020-03-12,BTC,待授权，未获取,,,,,后窗深跌；固定 BTC-REF 回撤约74.7%。
+sample_design,2022-09-09,BTC,待授权，未获取,,,,,S2-A/B 价格乘供应差异待归因。
+sample_design,2022-09-10,BTC,待授权，未获取,,,,,S2-A/B 价格乘供应差异待归因。
+sample_design,2022-09-11,BTC,待授权，未获取,,,,,S2-A/B 价格乘供应差异待归因。
+sample_design,2022-09-12,BTC,待授权，未获取,,,,,S2-A/B 价格乘供应差异待归因。
+sample_design,2024-09-15,BTC,待授权，未获取,,,,,供应商 computed_at 开始跟踪月份的边界核验；非已知首版。
+sample_design,2025-07-02,BTC,待授权，未获取,,,,,平台 PIT 扩展月初的边界核验；非承诺有该日。
+sample_design,2025-08-15,BTC,待授权，未获取,,,,,后窗常态；固定 BTC-REF 回撤约5.0%。

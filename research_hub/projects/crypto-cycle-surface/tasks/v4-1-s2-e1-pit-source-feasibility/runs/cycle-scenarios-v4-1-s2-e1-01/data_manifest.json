@@ -1,0 +1,79 @@
+{
+  "assets": [
+    "BTC"
+  ],
+  "data_window": "两历史区间及既有冻结BTC日因子；文档采信时点见来源卡",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/d59001b84cd329921011f7b724144ba6e90669bb/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.v1.json",
+      "scope": "Planning E1 正式任务",
+      "sha256": "48416847cb7c98d3548ff32847b9a0e34bb5c7b805f03a1815ef2ea0cac23479"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+      "scope": "正式 Task 固定引用",
+      "sha256": "82c50b4711f6fe9fc6925002ec4548691167dd7b7610627d1ddd4c4bea738df7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/ecfce52f4330f873b86f20b109903003eaef6201/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/state.json",
+      "scope": "正式 Task 固定引用",
+      "sha256": "36494bbd548498fefae87a5f58395315e48d5f7f3e81a5d8f799c0c714b86f88"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+      "scope": "继承原 A/B 逐行及支持",
+      "sha256": "195547904467a1bf1e22bfa70259a239ee0ca3e6124876abbf74fbe37fd00ddd"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/499c0a3d99bca4da07609be59ca44b07a1b53dd7/research_hub/v41_s2ab_scope.json",
+      "scope": "正式 Task 固定引用",
+      "sha256": "dfdc440e0761bfa372ee39e3c52d3318944c489864d32e4dd1e7c7c5b06a20e0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/25b4b10d43d662537583b14a49f9bb682ccb2572/research_hub/projects/crypto-cycle-surface/objectives/v4.1.json",
+      "scope": "正式 Task 固定引用",
+      "sha256": "0187ff6a20e9f37994509ec96d8fc7a194d277c5e4f9e2844e4cc8511f81bab3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+      "scope": "30日 MAE 原冻结折及时间隔离",
+      "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTCUSDT.csv",
+      "scope": "冻结 Binance C 价格与基线输入",
+      "sha256": "0605d89452c8cfb4cb77cc7ac11df55326d2066f72667fcb001203ede16f0580"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "scope": "BTC-REF 用于假设边界敏感性",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    {
+      "ref": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+      "scope": "公开文档固定原字节摘要，不含数据样本",
+      "sha256": "4070cea15001ea3eddc66153f1bfb1722af1796770851e6949ff453dc29f6e8c"
+    },
+    {
+      "ref": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md",
+      "scope": "公开文档固定原字节摘要，不含数据样本",
+      "sha256": "6122fd958a87e39e56ddd247378c276eac3a021c69b8508e21de5191f41d6cff"
+    },
+    {
+      "ref": "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/asset-metrics-overview.md",
+      "scope": "公开文档固定原字节摘要，不含数据样本",
+      "sha256": "65ad2d5112e06497ef9cb9a0aa3eace37ad9bd0d7d874b13e996d0c8a494669f"
+    },
+    {
+      "ref": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki",
+      "scope": "公开文档固定原字节摘要，不含数据样本",
+      "sha256": "556392738755ea6c71e208e6e8105c73e3a434671ef5b9a03e715a588049836f"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/5f9433e1c23b5eb45eb57329cb5024f4f9860e54/research_hub/v41_s2e1_sources.json",
+      "scope": "结构化文档卡及样本设计，按 Research Hub canonical JSON 计算",
+      "sha256": "6161f3a20b550dabc007cf02d28256817e398cb33c4140337d66641da1bdd589"
+    }
+  ],
+  "visibility": "文档、已冻结归档、假设上界、实际A/B分列"
+}
