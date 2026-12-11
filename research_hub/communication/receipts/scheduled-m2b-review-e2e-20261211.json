@@ -1,0 +1,83 @@
+{
+  "request_id": "quant-scheduled-m2b-review-e2e-20261211-v1",
+  "scope": "Historical Review discovery from the remote research branch, read-only validation, and one native ACK",
+  "timezone": "Asia/Shanghai",
+  "automation": {
+    "id": "7ed8a5eb-f036-4384-af9d-950c873ad0d6",
+    "kind": "cron",
+    "execution_environment": "local",
+    "scheduled_at": "2026-12-11T00:23:00.000Z",
+    "scheduled_occurrences": 1,
+    "final_status": "PAUSED"
+  },
+  "scheduled_run": {
+    "thread_source": "automation",
+    "thread_id": "01a2627b-b20e-7652-b725-57340806e16d",
+    "turn_id": "01a2627b-b33b-7df2-b5c5-21b753833984",
+    "rollout": "rollout-2026-12-11T08-23-23-01a2627b-b20e-7652-b725-57340806e16d.jsonl",
+    "started_at": "2026-12-11T00:23:23.691Z",
+    "completed_at": "2026-12-11T00:24:43.000Z"
+  },
+  "github_validation": {
+    "tool": "Git Snapshot + Research Hub observer and review_receipt",
+    "command_receipt_id": "exec-0a54e7b8-9a0c-4200-beb7-1f8cd8cb2173",
+    "rollout_line": 26,
+    "confirmed_at": "2026-12-11T00:23:48.116Z",
+    "exit_code": 0,
+    "review_blob_sha": "af5e65e8cd9603259588fc02e8e4e493bd040e1f",
+    "consumption_commit": "3f40d2b19592203b862eef9fbe8115aa906c06a8",
+    "cursor": "21227b86e369ecf9b39131e572016cbe1186cfaf",
+    "discovered_review": "research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "evidence_commit_sha": "3f1629f2e1d26e029f8fdae9a8304fbc6219c605",
+    "github_ref": "refs/heads/research/quant-research-hub-v1",
+    "head": "040f72b2921cf5c4962a265dec48f1035f1ebf15",
+    "request_status": "CONSUMED",
+    "source": {
+      "commit": "f07320eb63a82b58801ead403ca13411ee0e2157",
+      "path": "research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json"
+    },
+    "state": {
+      "attempt": 1,
+      "checkpoint": null,
+      "executor": "codex-execution",
+      "next_task": null,
+      "review_id": "crypto-v3-m2b-preregistration-review-v1",
+      "revision": 5,
+      "run_id": "m2b-prereg-01",
+      "status": "ACCEPTED"
+    },
+    "validation": "PASS"
+  },
+  "dispatch": {
+    "tool": "codex_app.send_message_to_thread",
+    "tool_receipt": "exec-c56d9bab-e1ae-4bb3-b8be-2f01962b879c",
+    "rollout_line": 57,
+    "sent_at": "2026-12-11T00:24:24.402Z",
+    "status": "completed",
+    "attempts": 1,
+    "host_id": "local",
+    "thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "acceptance": [
+      {
+        "type": "text",
+        "text": "{\"threadId\":\"01a2602a-0b3d-74d3-8832-9cb1c1ceae3d\"}"
+      }
+    ],
+    "mode": "ACK_TEST"
+  },
+  "execution": {
+    "thread_id": "01a2602a-0b3d-74d3-8832-9cb1c1ceae3d",
+    "turn_id": "01a2627c-9ff1-7ae2-9af1-ece53b5263c6",
+    "completed_at": "2026-12-11T00:24:27.000Z",
+    "delegation_id": "fco_01a2627c-9ff2-7b33-b139-239a8dc3bfa1",
+    "source_thread_id": "01a2627b-b20e-7652-b725-57340806e16d",
+    "delivery": "DELIVERED",
+    "reply_id": "msg_02b1f0864f54f094016b1b42bb16ac87d0a6b95210b61eb6d4",
+    "reply": "ACK quant-scheduled-m2b-review-e2e-20261211-v1"
+  },
+  "research_policy": {
+    "automatic_runs_enabled": false,
+    "verified_review_state": "CONSUMED",
+    "next_task": null
+  }
+}

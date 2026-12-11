@@ -19,7 +19,9 @@
     "factor_library_project_pause_preserved": "VERIFIED",
     "factor_library_new_formal_github_cycle": "UNVERIFIED",
     "scheduled_unattended_desktop_transport": "VERIFIED_SINGLE_ACK",
-    "scheduled_native_ack_receipt": "receipts/scheduled-native-ack-20261211.json"
+    "scheduled_native_ack_receipt": "receipts/scheduled-native-ack-20261211.json",
+    "scheduled_historical_review_e2e": "VERIFIED_SINGLE_ACK",
+    "scheduled_historical_review_e2e_receipt": "receipts/scheduled-m2b-review-e2e-20261211.json"
   },
   "failure_paths": {
     "duplicate_envelope": "TESTED",
