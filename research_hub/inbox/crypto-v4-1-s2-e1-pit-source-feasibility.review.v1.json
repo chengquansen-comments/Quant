@@ -1,0 +1,38 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "review_id": "crypto-v4-1-s2-e1-pit-source-review-v1",
+  "task_id": "v4-1-s2-e1-pit-source-feasibility",
+  "task_version": "v1",
+  "run_id": "cycle-scenarios-v4-1-s2-e1-01",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/research_ledger.md",
+    "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/caprealusd.md",
+    "https://github.com/coinmetrics/docs-website/blob/094bd5886c055d3c5a3bde82acadd9d693ff5d78/asset-metrics/market/capmvrvcur.md"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "request_id=crypto-v4-1-s2-e1-review-20261211-v1。G1–G8公开文档可行性审计ACCEPTED，非数据或效果验收。八文件已读，原Task与protocol递归一致，内嵌manifest一致；CSV计19文档、3路线、4上界、11样本设计。",
+    "G1/G2 独立通过GitHub读取固定Coin Metrics两方法文档，确认CapRealUSD日频USD、UTXO创建日收盘价及最后可用块，CapMVRVCur=CapMrktCurUSD/CapRealUSD。直接、隐含、重算分列，单一候选预算；四个未归因日期2022-09-09至12保留。",
+    "G3 独立重开Glassnode官方PIT文档，确认2025-07扩展、此前名单含mvrv_account_based_pit与rcap_account_based_pit，2024-09起部分computed_at及发布滞后（99分位9:42非上界）。标准pair精确历史及实体调整同版分母未知。不能将计算时点当发布；实际A/B均0。",
+    "G5 独立重开Glassnode价格及2026-05-21条款、CC BY-NC 4.0摘要：Advanced年付49美元/月无PIT，Professional年付584美元/月起未税，权益与数据credits另核；个人/商业及再分发限制明确。免费合格样本未证，实际报价未获。Coin Metrics社区许可适用范围仍须按用途核定。",
+    "G6 核对四路线逐折原点汇总：假设5789日完整链上覆盖，Binance2173/71/1、BTC-REF3544/116/2仅条件上界；假设标准PIT自2025-07-01至2026-05-23仅327日，原冻结训练门槛下0/0/0。此为条件场景非已核实际覆盖或普遍不可用结论。原负面证据、365日结案、M1/M3门槛保持。",
+    "G4/G7 11预设日期跨两窗，单来源、36请求含重试、22版本记录、66指标值、262144解压字节、30分钟、0美元；含四差异日、重组、常态、深跌和时点边界。只设计未执行。建议暂缓E2与采购，只有明确合法零费且同版首发能力后另授权；供应商联系/试用/付费另授权。",
+    "G8 报告数据端点请求0、数据行0、外部支出0；未见越权证据。无授权内后续，next_task=null。建议消费Review后暂停本链，不重复无增量公开调查。",
+    "审阅限制：未独立运行本机代码、重哈希文档或全部输入、重建逐日原点/剔除逻辑、核对全部19文档原字节或实际网络日志。Glassnode旧PIT接口直开失败，使用官方PIT名单佐证而非确认接口参数；价格及条款为公开页面，非合同。"
+  ],
+  "blockers": [
+    "无已核合法零费同版首发样本覆盖两窗，实际A/B共同0。",
+    "标准PIT晚起条件场景无合格完整折，早期实体调整路线精确起止、同源口径及发布版本未证。",
+    "E2、供应商联系、试用采购、采集、独立前瞻及效果均未授权。"
+  ],
+  "next_task": null
+}
