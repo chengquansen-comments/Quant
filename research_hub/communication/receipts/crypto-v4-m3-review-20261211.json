@@ -1,0 +1,41 @@
+{
+  "active_consumer_probes": [
+    {
+      "at": 1796955018,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796955032,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796955047,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796955062,
+      "state": "WAITING_FOR_ARTIFACT"
+    },
+    {
+      "at": 1796955084,
+      "state": "CONSUMED"
+    }
+  ],
+  "consumer_commit": "1786a2aa7ffef6eb67a70cf3192200025d28c77b",
+  "evidence_commit": "930260efe6d0b727877fc1b2fb7ebfd2fe31f6c4",
+  "native_send_receipt": {
+    "threadId": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+  },
+  "next_task": null,
+  "next_task_disposition": "No eligible follow-on task; Planning withheld M4 until independent evidence and approvals.",
+  "quota_commit": "4dd83cceea7b9690514aa6c8a2d160d9882abd88",
+  "request_id": "crypto-v4-m3-review-20261211-v1",
+  "request_sent_at": "2026-12-11T02:10:13.165Z",
+  "reservation_commit": "7b68fbcef638d29bd043f0cc9efaaa5720c78bc1",
+  "review_commit": "4cba5e147c205a58c83b371cebac8001bbb51c97",
+  "review_path": "research_hub/inbox/crypto-v4-m3-recovery-clock-preregistration.review.v1.json",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "target_turn_at": "2026-12-11T02:10:14.850Z",
+  "target_turn_id": "9c6f86e1-e23c-440e-8c2c-67fcf3a01fbd",
+  "verdict": "ACCEPTED"
+}
