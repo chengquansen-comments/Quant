@@ -2,7 +2,9 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-aw-x1",
-  "revision": 4,
+  "next_task": null,
+  "review_id": "aw-x-x1-planning-review-20261211-v1",
+  "revision": 5,
   "run_id": "aw-x1-qqq-fixed-v1",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

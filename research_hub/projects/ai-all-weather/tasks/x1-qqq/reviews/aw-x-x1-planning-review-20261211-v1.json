@@ -1,0 +1,22 @@
+{
+  "blockers": [],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/9afcb7b8a6c6f101fe160ced7c1478db86957ad4/research_hub/projects/ai-all-weather/tasks/x1-qqq/runs/aw-x1-qqq-fixed-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/5114a6c6d08dda83057b94020c15190035582c5c/research_hub/projects/ai-all-weather/chains/all-weather-excess-return/planning_review_x1_qqq_20261211.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2770418aed3a5686322862466e9f7a9387136228/research_hub/projects/ai-all-weather/chains/all-weather-excess-return/status.json"
+  ],
+  "findings": [
+    "按原裁决 AW-X-X1-PLANNING-REVIEW-20261211-v1 补录。仅验收研究交付，无晋级策略。",
+    "A0 RETAIN，A1–A4 PROVISIONAL，A5 REJECTED，A6 DIAGNOSTIC_ONLY。正式候选保持 null。",
+    "X1 正式裁决的 next_task 保持 null。X2 另有用户授权和单独任务。"
+  ],
+  "next_task": null,
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "review_id": "aw-x-x1-planning-review-20261211-v1",
+  "reviewer": "chatgpt-planning",
+  "run_id": "aw-x1-qqq-fixed-v1",
+  "task_id": "x1-qqq",
+  "task_version": "1.0.0",
+  "verdict": "ACCEPTED"
+}
