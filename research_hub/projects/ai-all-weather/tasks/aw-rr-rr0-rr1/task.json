@@ -1,0 +1,45 @@
+{
+  "acceptance_criteria": [
+    "复现基线及冻结QQQ，查重v5 184候选，报告63/252/756日质量。",
+    "记录分层边际及1pp快照，保留全部预测反证。"
+  ],
+  "author": "planning-user-authorized",
+  "baseline": "ERC100-M4375@1.2.0；RR-B1和RR-B2采用AW-X固定A2、A5目标。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [],
+  "experiments": [
+    {
+      "experiment_id": "rr-0",
+      "method": "历史查重、七资产质量、股票组及固定局部1pp边际快照。"
+    },
+    {
+      "experiment_id": "rr-1",
+      "method": "E0-E5与I0-I5，逐年扩展、主63日、按成熟标签Purge、联合日期区块检验。"
+    }
+  ],
+  "expires_at": "2026-12-12T12:06:03Z",
+  "hypothesis": "AW-RR@1.1.0 RR-0/RR-1：检验收益风险评价是否拥有超过已有先验、动量和RV10的预测能力。固定七资产、仅局部反事实。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "return-risk-allocation-v1-1",
+  "primary_metric": "P-A 63日联合资产MSE及固定横截面Rank IC；I5相对E1和I3的阈值见预注册。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/89b80201a712f501c66d8a1d5444264d6d503b9f/reports/research/all-weather-return-risk-allocation/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/8b842ead8213883e41ecd462268eede9e873d518/research_hub/projects/ai-all-weather/chains/all-weather-duration-capital-destination/status.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/data_manifest.json"
+  ],
+  "stop_condition": "成熟标签和数据无法核验，或预注册独立收益预测缺乏支持。禁止自动进入RR-2或更改AW-X。",
+  "task_id": "aw-rr-rr0-rr1",
+  "task_version": "1.1.0"
+}
