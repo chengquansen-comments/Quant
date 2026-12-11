@@ -2,7 +2,7 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-execution",
-  "revision": 3,
+  "revision": 4,
   "run_id": "multiscale-v4-m0-01",
-  "status": "RESULT_READY"
+  "status": "UNDER_REVIEW"
 }
