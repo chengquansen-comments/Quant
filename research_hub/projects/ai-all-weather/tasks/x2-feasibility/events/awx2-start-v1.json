@@ -1,0 +1,16 @@
+{
+  "action": "start",
+  "actor": "codex-aw-x2",
+  "at": 1796992286,
+  "request_hash": "d2bf1b6afadd829b7554f6e0733268309e29f9ec4f715b037f2f2d7cbce8c5e3",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "9828a5bc6fa347dea3aed0b37a3a6414",
+    "lease_until": 1797006679,
+    "owner": "codex-aw-x2",
+    "revision": 2,
+    "status": "RUNNING"
+  }
+}
