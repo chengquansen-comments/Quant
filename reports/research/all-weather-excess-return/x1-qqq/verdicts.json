@@ -1,0 +1,167 @@
+{
+  "variants": {
+    "A1": {
+      "status": "PROVISIONAL",
+      "level1": false,
+      "level2": true,
+      "conditions_level2": {
+        "main": true,
+        "cap": true,
+        "cost20": true,
+        "segments": true,
+        "remove_best_year": true,
+        "both_delay": true
+      },
+      "equal_delta": 0.0039046438539820927,
+      "capital_matched_delta": 0.007857645878409009,
+      "same_euler_delta": 0.007060551171234691,
+      "ci63": [
+        -0.005982878034108489,
+        0.014010206050597315
+      ],
+      "equal_spy_control_ci63": [
+        -0.0008201027274650629,
+        0.01662635382925164
+      ],
+      "spy_cagr_gap": 0.031430929330702226,
+      "drawdown_gap": 0.012361224457552167,
+      "maximum_return_drag_to_keep_spy_lead": 0.0
+    },
+    "A2": {
+      "status": "PROVISIONAL",
+      "level1": false,
+      "level2": true,
+      "conditions_level2": {
+        "main": true,
+        "cap": true,
+        "cost20": true,
+        "segments": true,
+        "remove_best_year": true,
+        "both_delay": true
+      },
+      "equal_delta": 0.003803501346765492,
+      "capital_matched_delta": 0.004683091862651562,
+      "same_euler_delta": 0.005060890729097378,
+      "ci63": [
+        -0.0018791895347910093,
+        0.009346222548424985
+      ],
+      "equal_spy_control_ci63": [
+        3.259339546408884e-05,
+        0.00931083018496052
+      ],
+      "spy_cagr_gap": 0.03396656494022543,
+      "drawdown_gap": 0.005509329406749086,
+      "maximum_return_drag_to_keep_spy_lead": 0.0
+    },
+    "A3": {
+      "status": "PROVISIONAL",
+      "level1": false,
+      "level2": true,
+      "conditions_level2": {
+        "main": true,
+        "cap": true,
+        "cost20": true,
+        "segments": true,
+        "remove_best_year": true,
+        "both_delay": true
+      },
+      "equal_delta": 0.004154667476282889,
+      "capital_matched_delta": 0.004559597564106385,
+      "same_euler_delta": 0.004999115788026309,
+      "ci63": [
+        -0.0010015199391051382,
+        0.009208442969676937
+      ],
+      "equal_spy_control_ci63": [
+        0.0003451825980887127,
+        0.00871861510941783
+      ],
+      "spy_cagr_gap": 0.033809209490435935,
+      "drawdown_gap": 0.004443953063632211,
+      "maximum_return_drag_to_keep_spy_lead": 0.0
+    },
+    "A4": {
+      "status": "PROVISIONAL",
+      "level1": false,
+      "level2": true,
+      "conditions_level2": {
+        "main": true,
+        "cap": true,
+        "cost20": true,
+        "segments": true,
+        "remove_best_year": true,
+        "both_delay": true
+      },
+      "equal_delta": 0.004354251337318857,
+      "capital_matched_delta": 0.005233841853205051,
+      "same_euler_delta": 0.005814315930023503,
+      "ci63": [
+        -0.0022624694573816968,
+        0.010878653998728453
+      ],
+      "equal_spy_control_ci63": [
+        -0.0008371756627165014,
+        0.011357484639471128
+      ],
+      "spy_cagr_gap": 0.032795855373098357,
+      "drawdown_gap": 0.003027451599217912,
+      "maximum_return_drag_to_keep_spy_lead": 0.0
+    },
+    "A5": {
+      "status": "NO_QUALIFIED_CANDIDATE",
+      "level1": false,
+      "level2": false,
+      "conditions_level2": {
+        "main": false,
+        "cap": true,
+        "cost20": false,
+        "segments": true,
+        "remove_best_year": false,
+        "both_delay": false
+      },
+      "equal_delta": -0.0002353397477008884,
+      "capital_matched_delta": 0.0045553228344845514,
+      "same_euler_delta": 0.004936806445184114,
+      "ci63": [
+        -0.008263290046449982,
+        0.007808598914868813
+      ],
+      "equal_spy_control_ci63": [
+        -0.0004719940623233699,
+        0.009679405027044683
+      ],
+      "spy_cagr_gap": 0.03762867205028811,
+      "drawdown_gap": 0.0035999995389890405,
+      "maximum_return_drag_to_keep_spy_lead": 0.0
+    },
+    "A6": {
+      "status": "STOCK_BUDGET_BOUNDARY_ONLY",
+      "level1": false,
+      "level2": false,
+      "conditions_level2": {
+        "main": false,
+        "cap": true,
+        "cost20": true,
+        "segments": true,
+        "remove_best_year": false,
+        "both_delay": true
+      },
+      "equal_delta": 0.0024656304969799814,
+      "capital_matched_delta": 0.004516606511572402,
+      "same_euler_delta": 0.004723180879287067,
+      "ci63": [
+        -0.00838189750891646,
+        0.012743462962742608
+      ],
+      "equal_spy_control_ci63": [
+        -0.0010830645933469752,
+        0.010249917032334653
+      ],
+      "spy_cagr_gap": 0.03249966857426988,
+      "drawdown_gap": 0.0,
+      "maximum_return_drag_to_keep_spy_lead": 0.0
+    }
+  },
+  "candidate": null
+}

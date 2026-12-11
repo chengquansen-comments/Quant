@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "baseline": "ERC100-M4375@1.2.0",
+  "source": "d16b1de86f664205d8efbaa2387141f277ffab94",
+  "sessions": 4654,
+  "targets": 223,
+  "checks": [
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 5,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07585596252972614,
+      "turnover_annual": 2.7104687919434944,
+      "total_cost": 4687.280603734356
+    },
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 10,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07440633784930276,
+      "turnover_annual": 2.709736488192369,
+      "total_cost": 9231.505606563334
+    },
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 20,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07151419293344251,
+      "turnover_annual": 2.708371772003921,
+      "total_cost": 17907.45703628078
+    }
+  ]
+}

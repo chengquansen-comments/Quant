@@ -1,0 +1,26 @@
+route,version,definition
+A0,ERC100-M4375@1.2.0,原冻结基线
+A1,aw-x1-a1@1.0.0,QQQ替代SPY
+A2,aw-x1-a2@1.0.0,外层股票组，SPY与QQQ固定各半
+A3,aw-x1-a3@1.0.0,外层股票组，SPY与QQQ内层ERC
+A4,aw-x1-a4@1.0.0,A2外层，组内相对动量
+A5,aw-x1-a5@1.0.0,SPY和QQQ独立入池，各12.5%风险预算
+A6,aw-x1-a6@1.0.0,SPY和QQQ独立入池，各20%风险预算
+SPY,aw-x1-spy@1.0.0,SPY买入持有
+QQQ,aw-x1-qqq@1.0.0,QQQ买入持有
+BAL50,aw-x1-bal50@1.0.0,SPY/QQQ固定50/50，每月再平衡
+SPY10,aw-x1-spy10@1.0.0,90%旧目标+10pp SPY
+QQQ10,aw-x1-qqq10@1.0.0,90%旧目标+10pp QQQ
+SPY40,aw-x1-spy40@1.0.0,只用SPY，40%股票目标风险预算
+CAP-A1,aw-x1-cap-a1@1.0.0,用SPY替换QQQ并匹配目标股票资金
+RC-A1,aw-x1-rc-a1@1.0.0,用SPY替换QQQ并匹配目标股票Euler风险份额
+CAP-A2,aw-x1-cap-a2@1.0.0,用SPY替换QQQ并匹配目标股票资金
+RC-A2,aw-x1-rc-a2@1.0.0,用SPY替换QQQ并匹配目标股票Euler风险份额
+CAP-A3,aw-x1-cap-a3@1.0.0,用SPY替换QQQ并匹配目标股票资金
+RC-A3,aw-x1-rc-a3@1.0.0,用SPY替换QQQ并匹配目标股票Euler风险份额
+CAP-A4,aw-x1-cap-a4@1.0.0,用SPY替换QQQ并匹配目标股票资金
+RC-A4,aw-x1-rc-a4@1.0.0,用SPY替换QQQ并匹配目标股票Euler风险份额
+CAP-A5,aw-x1-cap-a5@1.0.0,用SPY替换QQQ并匹配目标股票资金
+RC-A5,aw-x1-rc-a5@1.0.0,用SPY替换QQQ并匹配目标股票Euler风险份额
+CAP-A6,aw-x1-cap-a6@1.0.0,用SPY替换QQQ并匹配目标股票资金
+RC-A6,aw-x1-rc-a6@1.0.0,用SPY替换QQQ并匹配目标股票Euler风险份额

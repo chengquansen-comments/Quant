@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "market_source": "data/local/ai_all_weather/market/raw/QQQ.json.gz",
+  "local_receipt_sha256": "5cbf4c3a6cf61e8a8a9925424a0a7a4bacaacd6d3c8b9c0918a6b6c2254f3400",
+  "qqq_normalized_sha256": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+  "original_panel_sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+  "raw_date_range": [
+    "1999-03-10",
+    "2026-11-30"
+  ],
+  "raw_rows": 6975,
+  "common_panel": [
+    "2007-05-30",
+    "2026-11-30"
+  ],
+  "warmup_sessions": 254,
+  "comparison_dates": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "comparison_sessions": 4654,
+  "duplicate_dates": 0,
+  "missing_or_invalid": 0,
+  "corporate_actions_in_common": {
+    "dividends": 81
+  },
+  "split_events_before_common": 1,
+  "adjustment_step_without_distribution": 0,
+  "formula": "Yahoo split-adjusted quoted open times dividend total-return close/quoted close. Normalize both by first adjusted close. Distributions and splits reconcile factors; do not add a second cash distribution.",
+  "visibility": "Exchange local XNYS dates. Relative returns of observed bars only. Restated total-return estimates and synthetic adjusted share units, with previous close signal and next real regular open ratio.",
+  "raw_local_used_only": true
+}

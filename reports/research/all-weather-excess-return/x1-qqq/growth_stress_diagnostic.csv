@@ -1,0 +1,14 @@
+route,definition,months,days,mean_daily_return,mean_daily_delta_to_A0
+A0,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-7.21050496135579e-06,0.0
+A1,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00024037341538279196,-0.00023316291042143619
+A2,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00012449451549550832,-0.00011728401053415251
+A3,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00010860242993943413,-0.00010139192497807834
+A4,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00015227959497747417,-0.00014506909001611837
+A5,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00020520531597785559,-0.00019799481101649978
+A6,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00028722359362711645,-0.0002800130886657606
+SPY,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.0011224391191360465,-0.0011152286141746907
+QQQ,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.0020197397677619864,-0.0020125292628006305
+BAL50,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.0015722000218334157,-0.00156498951687206
+SPY10,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00012293212411688162,-0.00011572161915552584
+QQQ10,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-0.00020888327767930393,-0.00020167277271794816
+SPY40,"ex-post QQQ negative and lagging SPY calendar months, not a candidate gate",60,1256,-6.903480500199767e-05,-6.182430004064188e-05

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "direct_local_vendor_receipt_verified": true,
+  "independent_offline_replay": true,
+  "byte_identical_files": 36,
+  "numerically_identical_files": [
+    "bootstrap_uncertainty.csv",
+    "verdicts.json"
+  ],
+  "numeric_tolerance": 3e-12,
+  "source_ancestry_verified": true,
+  "staged_from": "complete standalone replay with verified fixed inputs"
+}
