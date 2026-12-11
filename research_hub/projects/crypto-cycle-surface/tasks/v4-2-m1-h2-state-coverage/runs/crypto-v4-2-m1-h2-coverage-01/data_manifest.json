@@ -1,0 +1,100 @@
+{
+  "assets": [
+    "BTC-REF",
+    "Coin Metrics CapMVRVCur"
+  ],
+  "data_window": "2010-07-18 / 2026-05-23，C级BTC参考档",
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/71812f943224c2ce47134087476e2b64f5962a13/research_hub/v42_m1_h2_prespec.json",
+      "scope": "结果前冻结的增量核验、日期、事件、阈值、配对及剔除",
+      "sha256": "65ad66ec2f96441f9783646393633871471dc3b4b3d58e609153ab41acf187a4"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/562b730d043ffd9de4d8f9a50c0f044271c8e3b9/research_hub/inbox/crypto-v4-2-m1-h2-state-coverage.v1.json",
+      "scope": "Planning 正式 Task",
+      "sha256": "8ee91b2b3b7d2a86b7f61d73634e5d3eb347641d358357d302be8b611cabf3d1"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/b265b2b3321eebca3047636fea81574a7510e2f6/research_hub/inbox/crypto-v4-2-m0-objective-and-validation-design.review.v1.json",
+      "scope": "Planning 固定输入或既有 Review",
+      "sha256": "d113bbed067670b4932dccc1b4a2dfdb0951e2aa11d6bcc3b58820620ab14acf"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/dd92a19bbd12a2857bf4e4132f26f86bf2ed08d1/research_hub/projects/crypto-cycle-surface/tasks/v4-2-m0-objective-and-validation-design/state.json",
+      "scope": "Planning 固定输入或既有 Review",
+      "sha256": "375729041f3ef4c2b2973c4f1fafc2f6929f36a96395d025fd02459eedeafd50"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/fc70598d8d571b6e0059aa5aa3ec60382487c74d/research_hub/projects/crypto-cycle-surface/objectives/v4.2.json",
+      "scope": "Planning 固定输入或既有 Review",
+      "sha256": "be2cbb890277d2005a3c0b1133e0e5c44cdfe5c1e11e2edabda317aec225a248"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/ce4f737f3f8fee91cc50f6cefc43271c09029254/research_hub/inbox/crypto-v4-m2-btc-reset-description.review.v1.json",
+      "scope": "M2 固定裁决",
+      "sha256": "36f506f25f390ad2e7307680880611d24e3ebf70a580d840ea54f11eb0e97a53"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/1e05b93dca3ee7a6fc1aebd38aa44d8104df1348/research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json",
+      "scope": "S1 固定裁决",
+      "sha256": "6f2bf75d57ba2d61a395dd18fa80935afd32edcc97b1742991b783d84283e249"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6b4b5a24964c26b9b4aef467ea8b5cb81adc12d6/research_hub/inbox/crypto-v4-1-s2-ab-evidence-rebuild.review.v1.json",
+      "scope": "S2AB 固定裁决",
+      "sha256": "82c50b4711f6fe9fc6925002ec4548691167dd7b7610627d1ddd4c4bea738df7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/6971196661d4623bdefe7892431698e03d5c239a/research_hub/inbox/crypto-v4-1-s2-e1-pit-source-feasibility.review.v1.json",
+      "scope": "E1 固定裁决",
+      "sha256": "6cf5105f21161bd22adfafcde12b3353002317b11b2f428914ecfa3a62ed49f7"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/7ecfee2dc972f6d3c905bdf9e3f3fde9c4e2b5bc/research_hub/inbox/crypto-v3-m2a-preregistration.review.v1.json",
+      "scope": "v3-m2a 固定裁决",
+      "sha256": "b1e540cc9f5ca8d9646d89997d01425795184ff93454ec7073b81ec4081c538a"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/aiyuan_btc_cycle_aligned_inputs/coinmetrics.csv",
+      "scope": "C级冻结归档 mvrv",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/factors/BTC-REF.csv",
+      "scope": "C级冻结归档 price",
+      "sha256": "56b5dcc0dc863ba0127e708fdd9672a3e5e9d4f96cff07877919f654951c8c5c"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/78ce5b4bbe17d8386f95902d9daed802d08c8f4b/research_hub/projects/crypto-cycle-surface/tasks/v3-m2a-preregistration/runs/m2a-prereg-01/results.json",
+      "scope": "v3-m2a 原底层结果",
+      "sha256": "b54b66be51562129bfd78ef87d1b1847cd859ea6a7d831ed061f2ff0bfd7d913"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+      "scope": "M2 原底层结果",
+      "sha256": "fe1c21e1d8f0d6a8bdc0085fb0aa859b5ed481526a0e936b58bdf44a1b3a0d7a"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/acffe132b737d17fd2cdd80181e6e43d4ddda809/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s1-historical-scenario-review/runs/cycle-scenarios-v4-1-s1-01/results.json",
+      "scope": "S1 原底层结果",
+      "sha256": "d4feece6b737e8f79abe403f8635ea1eb34999cf86af16d891ea4c787c1c1e5a"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/130fb363fdc006536e28e03a83ff6e0ec57b8ce0/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-ab-evidence-rebuild/runs/cycle-scenarios-v4-1-s2-ab-01/results.json",
+      "scope": "S2AB 原底层结果",
+      "sha256": "195547904467a1bf1e22bfa70259a239ee0ca3e6124876abbf74fbe37fd00ddd"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/de685b299722ed7ab21d1bb0024219ba15f2f165/research_hub/projects/crypto-cycle-surface/tasks/v4-1-s2-e1-pit-source-feasibility/runs/cycle-scenarios-v4-1-s2-e1-01/results.json",
+      "scope": "E1 原底层结果",
+      "sha256": "8d5016c9b728b9868d9b4e9012efecca04935632922a919dad3ba25f541f63ce"
+    },
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/57e842321cc9fe5e8e5fe654391a575b77c5b40c/research_hub/projects/crypto-cycle-surface/tasks/v4-1-cycle-scenario-design/runs/cycle-scenarios-v4-1-s0-01/evidence.csv",
+      "scope": "S1 指向的原冻结事件/减半索引，仅读簇 ID 与 BTC-REF 成员区间，不读取事后子字段的值作为配对特征。",
+      "sha256": "a02d4967edb036017d437e15b459dbabc4579d4de8e70aad4f0331b576ea207f"
+    }
+  ],
+  "visibility": "C级档案 L2 描述。没有已证 A/B 或前瞻原点。"
+}

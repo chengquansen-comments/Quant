@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-execution",
+  "at": 1796966134,
+  "request_hash": "d1a07c720cade0c35957d5e732f4442d8e843acba1d2ad8127d9d874b3093eed",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": "7543f168cb054915ef7adee42448879277037247936c55f1c88931d996ec2f3b",
+    "executor": "codex-execution",
+    "revision": 4,
+    "run_id": "crypto-v4-2-m1-h2-coverage-01",
+    "status": "RESULT_READY"
+  }
+}
