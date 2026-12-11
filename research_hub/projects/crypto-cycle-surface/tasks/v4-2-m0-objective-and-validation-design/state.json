@@ -2,7 +2,9 @@
   "attempt": 1,
   "checkpoint": "dc96393d9c7809eeec2aac7886e379139e536ec57207c4fe8593e19df885edf9",
   "executor": "codex-execution",
-  "revision": 5,
+  "next_task": null,
+  "review_id": "crypto-v4-2-m0-design-review-v1",
+  "revision": 6,
   "run_id": "crypto-v4-2-m0-design-01",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

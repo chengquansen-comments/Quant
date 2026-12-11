@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796964932,
+  "request_hash": "d96dc01513878a430dc29c3e21dcf4a16b41ef059efc7aa3ca20cfdb5b92e969",
+  "source": {
+    "commit": "b265b2b3321eebca3047636fea81574a7510e2f6",
+    "path": "research_hub/inbox/crypto-v4-2-m0-objective-and-validation-design.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": "dc96393d9c7809eeec2aac7886e379139e536ec57207c4fe8593e19df885edf9",
+    "executor": "codex-execution",
+    "next_task": null,
+    "review_id": "crypto-v4-2-m0-design-review-v1",
+    "revision": 6,
+    "run_id": "crypto-v4-2-m0-design-01",
+    "status": "ACCEPTED"
+  }
+}
