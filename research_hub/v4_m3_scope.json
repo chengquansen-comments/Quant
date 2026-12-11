@@ -1,0 +1,44 @@
+{
+  "version": "btc-recovery-clock-prereg@1.0.0",
+  "scope": "archive and provenance admissibility audit; no fitting",
+  "utc_decision": "at close and up to next 00:15 UTC recorded observation buffer for this study",
+  "main_horizon": 30,
+  "sensitivity_horizons": [
+    7,
+    90
+  ],
+  "bands": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "quote_volume": {
+    "past_complete_days": 60,
+    "percentile": 0.9,
+    "proposed_drawdown_focus": 0.4,
+    "confirmation": 1
+  },
+  "funding": {
+    "past_complete_days": 21,
+    "settlement_tolerance_ms": 1000,
+    "confirmation": 2,
+    "formula": "sum signed 08:00, 16:00 and next 00:00 UTC settlements; falls inside expanding fixed 21-day trailing median abs band on two subsequent completed days; earlier out of band"
+  },
+  "effect_gate": {
+    "spans": 32,
+    "complete_folds": 2,
+    "economic_mse_gain": 0.05,
+    "holm_alpha": 0.05,
+    "bootstrap_draws": 499,
+    "minimum_block_days": 30,
+    "positive_fold_fraction": 0.6,
+    "drop_largest_event": true,
+    "drop_largest_fold": true,
+    "controls": [
+      "Vol30",
+      "Down30",
+      "EWMA",
+      "legacy-negative-trend-control"
+    ]
+  }
+}
