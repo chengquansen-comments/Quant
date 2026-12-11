@@ -1,0 +1,13 @@
+{
+  "actor": "chatgpt-planning",
+  "artifact": "research_hub/inbox/crypto-v4-2-m0-objective-and-validation-design.review.v1.json",
+  "deadline": 1796965053,
+  "kind": "review",
+  "project_id": "crypto-cycle-surface",
+  "request_id": "crypto-v4-2-m0-design-review-20261211-v1",
+  "requested_at": 1796964813,
+  "run_id": "crypto-v4-2-m0-design-01",
+  "task_id": "v4-2-m0-objective-and-validation-design",
+  "task_version": "v1",
+  "thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+}
