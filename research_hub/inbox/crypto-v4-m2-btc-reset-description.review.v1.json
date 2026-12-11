@@ -1,0 +1,39 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "crypto-cycle-surface",
+  "review_id": "crypto-v4-m2-reset-review-v1",
+  "task_id": "v4-m2-btc-reset-description",
+  "task_version": "v1",
+  "run_id": "multiscale-v4-m2-01",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/evidence.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/reproduction.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/limitations.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2b4e690089d9778fd320036da1a250ce7438155b/research_hub/projects/crypto-cycle-surface/tasks/v4-m2-btc-reset-description/runs/multiscale-v4-m2-01/research_ledger.md"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "request_id=crypto-v4-m2-review-20261211-v1。接受描述性审计，不接受效果或风险重置预测。八文件读取，protocol与原Task 12772763020e8fdf9949117e70a5539647739381递归一致，内嵌manifest与独立manifest一致。",
+    "独立聚合150行事件CSV，按完整折末截断随访：BTC-REF 20/40/60档分别16/20/29次进入，13/16/26次可评价，4/10/14次再创新低；现货5/11/8次进入，4/10/8次可评价，1/6/3次再创新低。全档参考价分别10/31、14/27、14/32，现货8/16、12/20、7/16；不可混用分母。",
+    "60%参考价三个完整折分别6/10、5/8、3/8再创新低。留一表使用全档可得随访而非折末截断，分别8/17、9/20、11/21；删最大段14/28。该表不是严格同口径留一效果检验，后续如需比较须统一截断规则。现货完整折仅1，60%最大段占78.06%观察，不能宣称独立跨周期支持。",
+    "固定20/40/60及双日进入退出，累计已知高点、SMA365、水下90日背景、减半年龄；缺口截断不填充。90日再创新低是事后评价标签，不是实时特征。回撤退出不等于底部，不能证明Cowen私有指标有效。当前仅描述回撤事件并登记其他基线入口值，未完成独立基线增量比较，不得据此晋级。",
+    "MVRV归档5789日、严格0，社会情绪/热力资本缺时点，前瞻0，E2；365日路径维持结案。",
+    "M3已发布821365137f1fe26d39f66617c9a2c7f0d6d3d029，state路径404，未见独立验收。next_task指向既有M3，不重复派发。M4等待M3裁决及各线实际准入；M1正式效果阻塞，M2仅描述。无满足前置且未发布的新Task；不启动效果、交易或生产。",
+    "Planning未运行本地复算代码、重哈希源数据或核验规则冻结时间的独立提交顺序；仅固定八文件、协议/manifest及事件CSV计数核对。"
+  ],
+  "blockers": [
+    "现货仅一完整减半区间，阈值及事件重叠；参考价三个区间不等于独立经济冲击。",
+    "MVRV及社会风险严格时点不足，原价格状态无独立增量证据。",
+    "M3独立审阅待完成；M4及后续未准入。"
+  ],
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-m3-recovery-clock-preregistration",
+    "task_version": "v1"
+  }
+}
