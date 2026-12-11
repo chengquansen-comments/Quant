@@ -320,10 +320,14 @@ def write_pack(inputs, output, code, task, data):
             "同一BTC行情、回撤阈值、连续时段及宏观覆盖窗口彼此依赖，全部情景保持未分配概率。",
             "DFF为已见观察代理，NBER为事后经济活动标签；当前没有对齐政策期货与公告来判断领先。",
             "固定压力测试只设计；未来输入补齐也需真实独立周期、前瞻与合规时钟。"]
+    full_event_data=data["event-matrix"]
+    compact={key:value for key,value in full_event_data.items() if key!="records"}
+    compact["complete_event_matrix"]={"file":"evidence.csv","json_column":"full_event_json","rows":len(full_event_data["records"])}
+    result_metrics={**data,"event-matrix":compact}
     report={**{k:task[k] for k in ("protocol_version","project_id","task_id","task_version")},
             "run_id":RUN,"code_commit":code,"data_manifest":manifest,
             "experiment_results":[{"experiment_id":x["experiment_id"],"outcome":"冻结档案描述或协议设计完成",
-                                    "metrics":data[x["experiment_id"]]} for x in task["experiments"]],
+                                    "metrics":result_metrics[x["experiment_id"]]} for x in task["experiments"]],
             "baseline_results":["保留纯回撤、SMA365偏离、水下、四年减半先验及固定96月安慰剂。",
                                 "Vol30、Down30、EWMA和已失败的价格趋势对照留至合规未来设计。"],
             "failed_experiments":["v3 365日8<12已结案；M1宏观严格共同和BTC完整NBER同窗为0。",
@@ -338,7 +342,7 @@ def write_pack(inputs, output, code, task, data):
     rows_out=io.StringIO(newline="")
     writer=csv.writer(rows_out,lineterminator="\n")
     writer.writerow(("kind","id","start","end_inclusive","btc_halving_intervals","dd","fin_a","btc_risk_b","repair_c",
-                     "capitulation","nber_retro_context","m2_members","evidence_grade"))
+                     "capitulation","nber_retro_context","m2_members","evidence_grade","full_event_json"))
     for r in evidence["records"]:
         fin=r["macro_finance_public"]
         members=r["retrospective"]["event_detail"].get("members",[])
@@ -346,7 +350,8 @@ def write_pack(inputs, output, code, task, data):
                          (r["as_of_btc_archive"] or {}).get("drawdown"),
                          fin.get("direction") if isinstance(fin,dict) else U,r["B_btc_risk"],r["C_repair"],
                          r["capitulation"],"|".join(r["retrospective"]["nber_overlaps"]),
-                         "|".join(m["key"] for m in members),r["evidence_grade"]))
+                         "|".join(m["key"] for m in members),r["evidence_grade"],
+                         json.dumps(r,ensure_ascii=False,separators=(",",":"),sort_keys=True)))
     readme=f"""# BTC v4.1 S0 多尺度周期情景
 
 {TASK}/v1，运行 {RUN}。只读固定档案。事件矩阵、八格情景、六项压力设计和逐项证据补齐路线见下列产物。
@@ -356,7 +361,7 @@ def write_pack(inputs, output, code, task, data):
 - 八种情景中确认有三轴联合历史事件的格子为 {sum(bool(r['historical_full_matches']) for r in matrix['cases'])}。B 内生估值与 C 修复均保持未知；A 的公开方向或现金市场回看不能补齐。保留 {len(evidence['new_low_cluster_ids'])} 个含原随访再低反例的重叠连通段。
 - 压力测试只设计。S1仅在正式Planning Task和限定历史复核范围内进行，新增数据、前瞻及正式效果另行授权或验收。
 
-[Task 协议](protocol.json) · [机器可读全部事件、情景和压力](results.json) · [逐事件 CSV](evidence.csv) · [来源](data_manifest.json) · [复算](reproduction.md) · [局限](limitations.md) · [研究账本](research_ledger.md)
+[Task 协议](protocol.json) · [情景、压力和覆盖摘要](results.json) · [逐事件完整矩阵 CSV](evidence.csv) · [来源](data_manifest.json) · [复算](reproduction.md) · [局限](limitations.md) · [研究账本](research_ledger.md)
 """
     ledger="""# S0 研究账本
 
@@ -370,7 +375,7 @@ S1 须在固定全集下验证机制能否被反例推翻。M1 至少两段完�
 """
     files={"README.md":readme.encode(),"results.json":document(report),"protocol.json":document(task),
            "evidence.csv":rows_out.getvalue().encode(),"data_manifest.json":document(manifest),
-           "reproduction.md":f"# 复算\n\n签出代码 {code}、准备 Python、DuckDB、Research Hub 依赖。以原冻结本机归档运行\n\n    {command}\n\n脚本逐项对照本地宏观源与 M1 哈希。".encode(),
+           "reproduction.md":f"# 复算\n\n签出代码 {code}、准备 Python、DuckDB、Research Hub 依赖。以原冻结本机归档运行\n\n    {command}\n\n脚本逐项对照本地宏观源与 M1 哈希。evidence.csv 的 full_event_json 列含每一事件的完整结构化记录，包含成员、可见时点与事后标签。".encode(),
            "limitations.md":("# 局限\n\n"+"".join(f"- {x}\n" for x in limits)).encode(),"research_ledger.md":ledger.encode()}
     verified,_=bundle(task,files,seal=True)
     output.mkdir(parents=True,exist_ok=False)
