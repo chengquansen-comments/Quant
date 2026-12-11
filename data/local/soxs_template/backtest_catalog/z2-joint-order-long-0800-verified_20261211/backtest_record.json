@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-joint-order-long-0800-verified_20261211",
+  "title": "Z2 长窗挂单因子对照 `z2-joint-order-long@0.1.0`",
+  "status": "有结构化结果",
+  "methodology_sha256": "a1a26808c7952bc519c282026ca9df6429c80122f7f59c7b4badc26782d44759",
+  "method_sources": {
+    "协议 · protocol.json": "6be1227141b028bce97d17b6b14b14eaadacd3ddaf6c6ecb59101d99d55adf35",
+    "结果内记录 · results.json": "b5894e41b74a9d04a12274a6812289a1c4813e427918c96226805bef97ae0678"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6be1227141b028bce97d17b6b14b14eaadacd3ddaf6c6ecb59101d99d55adf35"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6be1227141b028bce97d17b6b14b14eaadacd3ddaf6c6ecb59101d99d55adf35",
+    "report.md": "033832491f7e6b087c51d732e98b74d045cf984806e9b9f400fb89ba0d086e71",
+    "results.json": "166d6b8eddfda8da950af00a5a90afd6dc4ca379f4b5a1aaa99e24ee9be707ba"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 9
+}
