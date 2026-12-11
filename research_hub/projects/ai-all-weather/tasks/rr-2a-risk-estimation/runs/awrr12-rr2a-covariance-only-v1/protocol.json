@@ -1,0 +1,56 @@
+{
+  "acceptance_criteria": [
+    "复验RR0/RR1与A0。",
+    "完成四种正式风险估计、强控、两类延迟、费用、归因及局部邻域。"
+  ],
+  "author": "user-authorized",
+  "baseline": "ERC100-M4375@1.2.0 六资产",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [],
+  "experiments": [
+    {
+      "experiment_id": "a0",
+      "method": "原210日25%对角收缩基线"
+    },
+    {
+      "experiment_id": "a1",
+      "method": "EWMA"
+    },
+    {
+      "experiment_id": "a2",
+      "method": "长短组合"
+    },
+    {
+      "experiment_id": "a3",
+      "method": "短缺矩阵"
+    },
+    {
+      "experiment_id": "a4",
+      "method": "Ledoit-Wolf"
+    }
+  ],
+  "expires_at": "2026-12-12T13:54:57Z",
+  "hypothesis": "RR-2A只替换风险平价协方差估计，核实是否提供组合效用增量。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "return-risk-allocation-v1-2",
+  "primary_metric": "10bp同波动扣费CAGR增量及点估计和多重比较门槛。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/6fa5da1177184035cf98099311863a74129f1f42/reports/research/all-weather-return-risk-allocation/rr-2a/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/evidence_index.md"
+  ],
+  "stop_condition": "到达本轮RR-2A证据冻结，RR-2B至RR-3须另行授权。",
+  "task_id": "rr-2a-risk-estimation",
+  "task_version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-rr-2a",
+  "at": 1796998492,
+  "request_hash": "981c736998f2f3e04c5ff083e445b2f83d90c1705da69abf166d99a9bf127560",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-rr-2a",
+    "revision": 3,
+    "run_id": "awrr12-rr2a-covariance-only-v1",
+    "status": "RESULT_READY"
+  }
+}

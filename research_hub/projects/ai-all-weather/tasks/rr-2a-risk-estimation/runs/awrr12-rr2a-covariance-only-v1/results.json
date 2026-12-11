@@ -1,0 +1,225 @@
+{
+  "baseline_results": [
+    "RR-0/RR-1历史证据与结果复核通过。原六资产基线5/10/20bp逐日复现。"
+  ],
+  "code_commit": "7f9a47aaeff63dab9cd4a277afce4e7585884bd8",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，共4,654个完整交易日，预热254日。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+        "scope": "冻结六资产总回报与BIL现金序列",
+        "sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178"
+      }
+    ],
+    "visibility": "月末收盘生成决策，下一XNYS常规开盘成交；已见历史回溯。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/candidate_verdicts.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/independent_recheck.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/reproduction_validation.json"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "a0",
+      "metrics": {
+        "cagr": 0.07440633784930276,
+        "calmar": 0.4716796718333101,
+        "daily_es95": 0.01198627323182488,
+        "down_capture": 0.2022907779280775,
+        "down_months": 74,
+        "excess_vol": 0.08194309589557096,
+        "longest_underwater_sessions": 498,
+        "max_drawdown": 0.1577476034956149,
+        "return_total": 2.7716746712874647,
+        "sharpe": 0.7591164903919582,
+        "sortino": 1.0698129224759196,
+        "unrecovered_sessions": 139,
+        "up_capture": 0.38159018112303933,
+        "up_months": 148,
+        "volatility": 0.08191285791023392
+      },
+      "outcome": "基线逐日复现通过"
+    },
+    {
+      "experiment_id": "a1",
+      "metrics": {
+        "actual_CAGR_at_20bp": 0.07429329877960686,
+        "adjusted_family_interval": [
+          -0.0013060430140755385,
+          0.00874380696128005
+        ],
+        "checks": {
+          "cost20": true,
+          "delays": true,
+          "matched_static": true,
+          "neighbor": true,
+          "positive": true,
+          "remove_top_year_and_event": true,
+          "two_historical_folds": true
+        },
+        "equal_risk_ci": [
+          -0.0001519584338775427,
+          0.007807371067150858
+        ],
+        "equal_risk_delta": 0.0037863201334541463,
+        "equal_risk_vs_fixed_cash_match": 0.015511717952717968,
+        "equal_risk_vs_fixed_spy_cashless_trend": 0.0027276466763233587,
+        "equal_risk_vs_preregistered_walkforward_static": 0.016371245997647887,
+        "level_1": "PROVISIONAL",
+        "level_2": false,
+        "level_3": false,
+        "original_delta": 0.002984531460912085,
+        "point_neighbor_delta": 0.0039043181068269678,
+        "raw_CAGR": 0.07739086931021484,
+        "raw_MDD": 0.16500296060489006,
+        "raw_ann_vol": 0.08053913970336185,
+        "unseen_holdout": false
+      },
+      "outcome": "PROVISIONAL"
+    },
+    {
+      "experiment_id": "a2",
+      "metrics": {
+        "actual_CAGR_at_20bp": 0.07225651463802049,
+        "adjusted_family_interval": [
+          -0.001303466064180651,
+          0.0036614164358128513
+        ],
+        "checks": {
+          "cost20": true,
+          "delays": true,
+          "matched_static": true,
+          "neighbor": true,
+          "positive": true,
+          "remove_top_year_and_event": true,
+          "two_historical_folds": true
+        },
+        "equal_risk_ci": [
+          -0.000687708099793306,
+          0.003239191765689553
+        ],
+        "equal_risk_delta": 0.0011974130997749743,
+        "equal_risk_vs_fixed_cash_match": 0.013498078437488188,
+        "equal_risk_vs_fixed_spy_cashless_trend": 0.0001387396426441867,
+        "equal_risk_vs_preregistered_walkforward_static": 0.01470957919614986,
+        "level_1": "PROVISIONAL",
+        "level_2": false,
+        "level_3": false,
+        "original_delta": 0.0008027915102901823,
+        "point_neighbor_delta": 0.0008486558526323296,
+        "raw_CAGR": 0.07520912935959294,
+        "raw_MDD": 0.163364959189083,
+        "raw_ann_vol": 0.08126777599093875,
+        "unseen_holdout": false
+      },
+      "outcome": "PROVISIONAL"
+    },
+    {
+      "experiment_id": "a3",
+      "metrics": {
+        "actual_CAGR_at_20bp": 0.06986208099502828,
+        "adjusted_family_interval": [
+          -0.006443284278852428,
+          0.00028329141340557406
+        ],
+        "checks": {
+          "cost20": false,
+          "delays": false,
+          "matched_static": true,
+          "neighbor": false,
+          "positive": false,
+          "remove_top_year_and_event": false,
+          "two_historical_folds": false
+        },
+        "equal_risk_ci": [
+          -0.0056629240462029995,
+          -0.0005593670083859918
+        ],
+        "equal_risk_delta": -0.0030271926612312344,
+        "equal_risk_vs_fixed_cash_match": 0.009822791399486566,
+        "equal_risk_vs_fixed_spy_cashless_trend": -0.004085866118362022,
+        "equal_risk_vs_preregistered_walkforward_static": 0.01259348243269609,
+        "level_1": "FAIL",
+        "level_2": false,
+        "level_3": false,
+        "original_delta": -0.0016600852658713167,
+        "point_neighbor_delta": -0.0022367070137602058,
+        "raw_CAGR": 0.07274625258343144,
+        "raw_MDD": 0.16069249775580452,
+        "raw_ann_vol": 0.08422026922272097,
+        "unseen_holdout": false
+      },
+      "outcome": "FAIL"
+    },
+    {
+      "experiment_id": "a4",
+      "metrics": {
+        "actual_CAGR_at_20bp": 0.07358282744612467,
+        "adjusted_family_interval": [
+          -0.0007784316900774735,
+          0.0022920663372843846
+        ],
+        "checks": {
+          "cost20": true,
+          "delays": true,
+          "matched_static": true,
+          "neighbor": true,
+          "positive": true,
+          "remove_top_year_and_event": true,
+          "two_historical_folds": true
+        },
+        "equal_risk_ci": [
+          -0.0003849842596919246,
+          0.0020369853039018393
+        ],
+        "equal_risk_delta": 0.000785006333707941,
+        "equal_risk_vs_fixed_cash_match": 0.01301302872450582,
+        "equal_risk_vs_fixed_spy_cashless_trend": -0.0002736671234228466,
+        "equal_risk_vs_preregistered_walkforward_static": 0.0161742324718738,
+        "level_1": "PROVISIONAL",
+        "level_2": false,
+        "level_3": false,
+        "original_delta": 0.0020816881471470844,
+        "point_neighbor_delta": 0.0011045592305486546,
+        "raw_CAGR": 0.07648802599644984,
+        "raw_MDD": 0.15772198645315583,
+        "raw_ann_vol": 0.08359541621829898,
+        "unseen_holdout": false
+      },
+      "outcome": "PROVISIONAL"
+    }
+  ],
+  "failed_experiments": [
+    "下行共同短缺方案未通过一级。EWMA、多时间尺度及Ledoit–Wolf属PROVISIONAL。",
+    "无候选达到实质年化+1个百分点与回撤门槛。"
+  ],
+  "input_hash": "2025b3bd7064b791ee3388a171c5d66ffe08d499eefa97a7dbf7a1320eed8667",
+  "limitations": [
+    "全历史均已见，真正前瞻独立样本待有授权时采集。",
+    "事后BIL缩放仅作诊断。A3短缺风险与传统波动直接分开，组合效用同口径比较。"
+  ],
+  "output_hash": "4fc46a975be457fc91315670986a6b2bb59f9442348ed4231ce359202e4ab404",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -m tools.market.all_weather_rr2a && python -m tools.market.all_weather_rr2a --phase report && python -m tools.market.all_weather_rr2a_verify",
+  "robustness_results": [
+    "原始及事前风险限额，三档费用、两类冻结延迟、现金与风险匹配、单项邻域、三分段及八压力窗。",
+    "A1等波动点估计改善，四候选校正区间仍跨零；独立对账161套账本。"
+  ],
+  "run_id": "awrr12-rr2a-covariance-only-v1",
+  "task_id": "rr-2a-risk-estimation",
+  "task_version": "1.0.0"
+}

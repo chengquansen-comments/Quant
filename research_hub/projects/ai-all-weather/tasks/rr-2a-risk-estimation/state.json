@@ -1,9 +1,8 @@
 {
   "attempt": 1,
   "checkpoint": null,
-  "lease": "843126deadc34fc1b269f1bd41ff4b49",
-  "lease_until": 1797011708,
-  "owner": "codex-rr-2a",
-  "revision": 2,
-  "status": "RUNNING"
+  "executor": "codex-rr-2a",
+  "revision": 3,
+  "run_id": "awrr12-rr2a-covariance-only-v1",
+  "status": "RESULT_READY"
 }
