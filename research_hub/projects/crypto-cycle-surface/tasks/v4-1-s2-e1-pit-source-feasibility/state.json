@@ -1,6 +1,9 @@
 {
-  "attempt": 0,
+  "attempt": 1,
   "checkpoint": null,
-  "revision": 0,
-  "status": "PENDING"
+  "lease": "3a36182f94304d19a72056860141d1c8",
+  "lease_until": 1796966734,
+  "owner": "codex-execution",
+  "revision": 1,
+  "status": "CLAIMED"
 }
