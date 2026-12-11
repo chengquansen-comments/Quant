@@ -1,0 +1,42 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "attribution_matrix.csv": "6f80cab2dd31a2c5c039e33ff62355231139be794d5223314c580679de936bde",
+    "baseline_reproduction.json": "23191a59c71ee8d3b7f7278fed6d615f7c1a4d8e93d1a27a1305a7ccd23ef4cd",
+    "bootstrap_uncertainty.csv": "e4cd83443d752afcb3698001529d38007e02526f05eebe5d4de9fa76387b7de6",
+    "contribution_leaveouts.csv": "ff9e23c5ed2dbf5972e8435d3037fad51be546d01bc692fc63d6ca8ddb25f31d",
+    "daily_attribution_bridge.csv.gz": "9419ea6167d4e465d25c88704a9bbbdcc09f95eaab66e558508c41457ae95165",
+    "daily_nav_all.csv.gz": "079b35ca8c0eb7363c141c25ada8592ec6cfc73bd1efed3a9a0015f2d08e7c5c",
+    "daily_positions_10bp.csv.gz": "af4a0155595e72ea71f410ae4aebd14f52ba220de9dcb0328beb748449d9867c",
+    "data_manifest.json": "09327abd5de3c11f84d77fd81c48281b0a007e234a42707cf8bf9ff92e2907ee",
+    "equal_vol_comparison.csv": "2718c3744f7f1ef0309fe59d92f225d318d8803c328121879e35db7b9b7e4c59",
+    "failure_evidence.md": "f76fa1a22f3cb977684a5b6f6be20223ba19bae4773c846b90e734e44bc5f67a",
+    "historical_frontier.csv": "ff3ae20f1a54115bbef87933f9c122cc14263c742965a72a7ea28822bcef82b7",
+    "independent_recheck.json": "2a2fd2a48cf273141d6a895d16d3576830c0ef9fbb22c7d2334a7969f3c51d80",
+    "index.html": "e27d72cbd2fdf7954b9b093dbb613ef61bf30bdda14a68781f24302f756c7bda",
+    "ledger_checks.csv": "bbef82dc225dde727415014036a98fe265e5637f758eb54f2ca17a7963c23f36",
+    "matched_static_controls.csv": "84a6fee1b30186410b4854ee306954f188e8a966e7a6d580c591fdea4d8a17d4",
+    "next_stage_priority.csv": "c136d85ccf618762f5460dd076b052134b55615f9882cdab0e90e40c2d4ef4d7",
+    "objective.md": "ca9354a465dbac53a230376d3cb28ac966e35329d66cec7141dad77f0e34a2c5",
+    "oracle_frontier_reused.csv": "9d026c7aa60152814c8d64de47752266d12c4d34a081e0f92ab352e36c758ba5",
+    "prefix_checks.csv": "22df811e399dfb4d3ff2f20c812e516b57b28a830411bcf732a02b2434db6e98",
+    "preregister_dr-2.md": "1852e7a745c5535c3e2463cb9a04aa96bcecba276149b7837f83530da9da49cc",
+    "preregister_dr-3.md": "d6b4e29178a5eb9347a93cbd6584c7a817247fe563c27d4895c411af9e0b048d",
+    "preregister_dr-4.md": "8ebb4f29e7d070626f9f96e08f779f49e5b335112e4fde705aed344ca380c1fd",
+    "preregister_dr-5.md": "5252a080faccba6cad2c38b1479a7e8cb0f5f64a1710c1d2f29acd545b5bb209",
+    "prior_research_inventory.csv": "77ef17e225d0312944f7189f9c00a3a3dbae11e76789b38e6d005256ae85bc84",
+    "protocol.json": "41922185d0d1074df81bfb235802f62ee017f26768361eb08182d68e0a2722a5",
+    "reproduction_validation.json": "db9566764b72fc388e181bea1d8abcd6d458834b684dd4aba525c4f7c02582e6",
+    "strategy_comparison.csv": "c07148cb019bf8eaf1c882e7861bd6cbbb7ee8d352754b0f0582be1b0952096a",
+    "verdict.json": "b27967d3c6b04a5c5f8c57a0f97b6c6c05c47a664854fff6d8e27c9696f24d7e",
+    "walk_forward_frontier.csv": "a45a91a25170a3c85f77931a6798cb9915f20400228db50438e74a09a5ff7053",
+    "walk_forward_selection.csv": "e409149944ae8c9607a1320d961b15382c9cd9c248b50454b77483e5cd15f70b",
+    "evidence_index.md": "e1ed0dc74205fe91eac5e47f2c6ca6773a71ac5274f0e73713ec5a9a047e70ff",
+    "reproduce-aw-dr.zip": "d1fd58d781dffb099a59334ec7fc3028f34a0829fa616b56758fca9580fd99c1"
+  },
+  "sources": {
+    "tools/market/all_weather_awdr.py": "f3dca76c5f1041513b3517a0694e9d61b4b382e8854ef900819c236ad1869435",
+    "tools/market/all_weather_awdr_analysis.py": "bc68ef02a5c7a6dd40efaef7c7607196584d30ee991bea37e955fb4ce5e22c12",
+    "tools/market/all_weather_awdr_report.py": "3a2910d2b3fe40a3c17756472111c4c61e0742d9ffd5467bbcfa6959e6d7d851"
+  }
+}

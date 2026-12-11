@@ -1,0 +1,9 @@
+study,coverage,status,reuse,evidence
+AW-X X1,QQQ与股票载体,PROVISIONAL,单腿收益、同股资金及风险的SPY对照已尽；复用确定回放版本。,https://github.com/chengquansen-comments/Quant/blob/cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be/reports/research/all-weather-excess-return/x1-qqq/evidence_index.md
+AW-X X2,含原50%股票限制的固定前沿,NO PROMOTION,复用固定40/45/50压力对照和F3事后Oracle。DR只变战略融资结构和显式研究上限。,https://github.com/chengquansen-comments/Quant/blob/441161e9c7c8375a2c3b620117e539532224a9cb/reports/research/all-weather-excess-return/x2-feasibility/evidence_index.md
+AW-X MA200,QQQ跌破后半仓,NOT PROMOTED,相同风险下的收益弱于固定减配。DR-2和DR-3预注册避开重复该参数组合。,https://github.com/chengquansen-comments/Quant/blob/cdc8b727bfd2138369f0cd7a54fd7504e3acba8e/reports/research/all-weather-excess-return/qqq-ma200-diagnostic/evidence_index.md
+AW-RR 0/1,资产收益和边际预测,NO I5,预测结果不用于本轮配置，保留原预测裁决。,https://github.com/chengquansen-comments/Quant/blob/17e4cc2c795a2ba4b32fbf37da75d3cd4456408c/reports/research/all-weather-return-risk-allocation/evidence_index.md
+AW-RR 2A,纯协方差和风险估计,PROVISIONAL,RR-2A已完成协方差消融。本轮保留原估计口径，不重复换估计器。,https://github.com/chengquansen-comments/Quant/blob/7f9a47aaeff63dab9cd4a277afce4e7585884bd8/reports/research/all-weather-return-risk-allocation/rr-2a/candidate_verdicts.md
+AW-ER,收益引擎既有结果核对,NO_PINNED_ARTIFACT,本地报告、工具、Hub目录及匹配GitHub分支未确认可复算的冻结证据。未用同名替代结果。,
+Stage 1R,净值保护及恢复,REJECTED,既有恢复规则未跑赢同现金冻结基准，后续只建议带独立假设的预注册。,https://github.com/chengquansen-comments/Quant/blob/e56aee0e01f7821ebf1567b5612b653063c6a7a7/reports/research/all-weather-next-generation/stage1-recovery/recovery_candidate_verdicts.md
+DEST-1,黄金对比中债和短债,NO REPLACEMENT,维持原A0黄金转移。DR-4需先隔离防御规则及机会成本。,https://github.com/chengquansen-comments/Quant/blob/a04d29897a86bad67915e8706b3e608f88fd88d5/reports/research/all-weather-duration-capital-destination/dest-1/candidate_verdicts.md

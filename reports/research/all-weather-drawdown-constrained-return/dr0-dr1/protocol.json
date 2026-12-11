@@ -1,0 +1,105 @@
+{
+  "version": "AW-DR@1.0.0",
+  "initial": "DR-0 & DR-1",
+  "baseline": "ERC100-M4375@1.2.0",
+  "history": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "dates": 4654,
+  "warmup": 254,
+  "prior_data": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "prior_x2": "441161e9c7c8375a2c3b620117e539532224a9cb",
+  "asset_slots": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "decisions": {
+    "CAP50": "aw-dr-cap50@1.0.0",
+    "CAP55": "aw-dr-cap55@1.0.0",
+    "CAP60": "aw-dr-cap60@1.0.0",
+    "CAP65": "aw-dr-cap65@1.0.0",
+    "RB40": "aw-dr-rb40@1.0.0",
+    "RB50": "aw-dr-rb50@1.0.0",
+    "RB55": "aw-dr-rb55@1.0.0",
+    "RB60": "aw-dr-rb60@1.0.0",
+    "CORE20": "aw-dr-core20@1.0.0",
+    "CORE25": "aw-dr-core25@1.0.0",
+    "CORE30": "aw-dr-core30@1.0.0",
+    "SPY-C55": "aw-dr-spy-c55@1.0.0",
+    "SPY-B55": "aw-dr-spy-b55@1.0.0",
+    "EQ-C55": "aw-dr-eq-c55@1.0.0",
+    "EQ-B55": "aw-dr-eq-b55@1.0.0",
+    "TREND55": "aw-dr-trend55@1.0.0",
+    "VOLA8": "aw-dr-vola8@1.0.0",
+    "WF-PRIMARY": "aw-dr-wf-primary@1.0.0",
+    "M-CAP55-CAPITAL": "aw-dr-m-cap55-capital@1.0.0",
+    "M-CAP55-BETA": "aw-dr-m-cap55-beta@1.0.0",
+    "M-CAP55-VOL": "aw-dr-m-cap55-vol@1.0.0",
+    "M-CAP55-EULER": "aw-dr-m-cap55-euler@1.0.0",
+    "M-RB55-CAPITAL": "aw-dr-m-rb55-capital@1.0.0",
+    "M-RB55-BETA": "aw-dr-m-rb55-beta@1.0.0",
+    "M-RB55-VOL": "aw-dr-m-rb55-vol@1.0.0",
+    "M-RB55-EULER": "aw-dr-m-rb55-euler@1.0.0",
+    "M-CORE25-CAPITAL": "aw-dr-m-core25-capital@1.0.0",
+    "M-CORE25-BETA": "aw-dr-m-core25-beta@1.0.0",
+    "M-CORE25-VOL": "aw-dr-m-core25-vol@1.0.0",
+    "M-CORE25-EULER": "aw-dr-m-core25-euler@1.0.0"
+  },
+  "main_cost": 10,
+  "costs": [
+    5,
+    10,
+    20
+  ],
+  "modes": [
+    "regular",
+    "delay_frozen_shares",
+    "delay_resize_frozen_target"
+  ],
+  "official_gate": {
+    "min_CAGR": "SPY own 10bp frozen net CAGR",
+    "max_MDD": 0.157748,
+    "min_calmar": 0.7207
+  },
+  "max_ES_deterioration_relative": 0.05,
+  "structure": "Cash long-only. Test stock target caps to 65% as a separately identified change from X2 50%. Original bond cap 65%, GLD and DBC caps 30% for target construction. Actual drift is disclosed and new rules with inherited month-mid breach are marked.",
+  "capital": "50/55/60/65% fixed stock capital. SPY/QQQ equal. Preserve contemporaneously known A0 proportions of the four defensive risky sleeves and allocate 5% BIL before the original 20/120 DBC guard.",
+  "risk": "40/50/55/60% fixed stock variance budget in the A2-style shadow SPY/QQQ 50/50 group, other budgets proportional to A0. Inherited 210-day sample shrink 25%, 43.75% momentum, up to 5pp TLT→GLD, RV10 and DBC. Expanded 65% research cap explicit.",
+  "core_satellite": "20/25/30% fixed equal-stock core, residual funded by the original A2 equal-equity all-weather target as satellite. Trade total net target once.",
+  "references": "Retain X1 and X2 as read-only historic evidence. Same 55% SPY-only and split equity with BIL / IEF. TREND55 monthly SPY close above trailing200 or hold BIL. VOLA8 monthly min(55%, .08 / annual252 SPY risk), no leverage.",
+  "comparison": "For each of CAP55/RB55/CORE25, hold fixed 50/50 stock split and fixed defensive composition from average actual positions. Separately match actual average capital, full-period SPY beta, realized volatility and average covariance-implied equity Euler risk. One frozen 1001-point exposure-only grid and one executed order path for each. Never fit returns. Report actual residual. Static historically matched controls are diagnostics outside candidate/WF selection.",
+  "walkforward": "Use one predeclared selector over A0 and three primary books only. Require 1260 consecutive past date returns. At year-end, choose highest historical CAGR among paths with MDD <=15.7748%, exact feasible path history through decision close and stable ID tie. New choice applies to the scheduled next open. Freeze year choices from 10bp training simulations and replay one genuine portfolio at all costs/delays.",
+  "failure_tests": "For a historical stage candidate require positive full and at20bp increment, at least two positive historical folds, both additional opening delay paths positive, positive influence after removing maximal year and frozen pressure episode, ES95 <= 105% of A0, compatible nearest neighbors, max MDD cap. The neighbor gate allows the other neighbor to be below A0 by no more than 0.15pp CAGR, at least one must preserve positive return. Paired family-adjusted lower bound positive for stage promotion. No optimization.",
+  "inference": {
+    "seed": 20261211,
+    "bootstrap": [
+      21,
+      63,
+      126
+    ],
+    "draws": 2000,
+    "primary_family": [
+      "CAP55",
+      "RB55",
+      "CORE25",
+      "WF-PRIMARY"
+    ]
+  },
+  "held_caps": "Monthly target is constrained. Check all executed target packets and actual daily marks independently. Inherited month-mid DBC only events retain earlier stock holdings; a resulting 65% executed target breach disqualifies DR-1 admission. Daily drift vs target cap is reported separately.",
+  "future_stages": [
+    "DR-2",
+    "DR-3",
+    "DR-4",
+    "DR-5"
+  ],
+  "future_execution": false,
+  "no_production_change": true,
+  "no_leverage": true,
+  "history_status": "所有历史均已见，Walk-forward只指决策时点验证。"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "full_ledger_checks": 360,
+  "max_daily_attribution_error": 5.126107871511465e-16,
+  "X1_validated": 90
+}

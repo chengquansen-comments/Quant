@@ -1,0 +1,5 @@
+rank,stage,mechanism,explanation,hypothesized_gain,research_cost,status
+1,DR-2,非对称下行风险收缩,业务约束本身允许正常上涨波动。优先验证下行专用缩仓能否保留收益引擎的风险溢价。,高,中,PREREGISTERED_NOT_EXECUTED
+2,DR-4,防御资产效率,既有证据表明持有成本和危机保护随事件变化，先在等股票目标下明确改配置的代价。,中,中,PREREGISTERED_NOT_EXECUTED
+3,DR-3,动态回撤预算,恢复滞后及低位减仓风险曾导致假设失效。先找可反证的预案并保留同现金强基准。,中,高,PREREGISTERED_NOT_EXECUTED
+4,DR-5,有限杠杆独立研究,借款、保证金和对手方路径缺少同窗实证，杠杆压力可能扩大尾部。以真实数据可用性为首要关口。,不确定,高,PREREGISTERED_NOT_EXECUTED

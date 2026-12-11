@@ -1,0 +1,640 @@
+{
+  "status": "PASS",
+  "source": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "baseline": "ERC100-M4375@1.2.0",
+  "sessions": 4654,
+  "ticks": 223,
+  "cases_checked": 90,
+  "archive_reference_checks": [
+    {
+      "route": "A0",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A0",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A2",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A4",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "A6",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 2.3283064365386963e-10,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY10",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "QQQ10",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 5.820766091346741e-11,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "SPY40",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 5,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 10,
+      "mode": "regular",
+      "daily_nav_max_usd": 2.3283064365386963e-10,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 20,
+      "mode": "regular",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "daily_nav_max_usd": null,
+      "validated": true
+    },
+    {
+      "route": "BAL50",
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "daily_nav_max_usd": null,
+      "validated": true
+    }
+  ]
+}

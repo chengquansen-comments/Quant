@@ -1,0 +1,10 @@
+{
+  "X1": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "X2": "441161e9c7c8375a2c3b620117e539532224a9cb",
+  "X1_manifest_sha": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631",
+  "X2_manifest_sha": "3ccdebc580fbe851374de11660b4ca9c8c860d17c30a942f3f117f2320102539",
+  "trading_days": 4654,
+  "historical_visibility": "frozen past replay only",
+  "source_pinned": true,
+  "new_market_download": false
+}
