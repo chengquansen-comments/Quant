@@ -1,0 +1,32 @@
+{
+  "version": "AW-A4-QQQ-MA200-HALF@1.0.0",
+  "anchor": "aw-x1-a4@1.0.0",
+  "source": "441161e9c7c8375a2c3b620117e539532224a9cb",
+  "comparators": {
+    "A4": "aw-x1-a4@1.0.0",
+    "MA200": "AW-A4-QQQ-MA200-HALF@1.0.0",
+    "STATIC": "AW-A4-QQQ-SLEEVE-MATCH@1.0.0"
+  },
+  "dates": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "modes": [
+    "regular",
+    "delay_frozen_shares",
+    "delay_resize_frozen_target"
+  ],
+  "signal": "QQQ adjusted total-return close < trailing 200 completed regular closes including current close; equality carries the previous state. Restoration above the same average.",
+  "month_end": "Preserve A4 with QQQ target multiplied by 0.5 below SMA and full above. Differences remain in BIL; same open calendar.",
+  "intramonth": "On first below state, halve existing QQQ shares at the next regular open. On first above state, restore to the monthly full QQQ target if cash and stock cap permit. On joint events original DBC restoration is sized first; a simultaneous sale releases cash.",
+  "DBC": "Preserve A4 DBC regime, original threshold, target and next-open execution. Same-day target is pooled with QQQ and filled once.",
+  "static": "Monthly A4 proportional QQQ sleeve reduction funded into BIL. Use bisection on actual historical average stock-sleeve exposure at 10bp only. Keep frozen for all costs and delays. Hindsight matching diagnostic, not a proposed trading rule.",
+  "exposure": "Raw outcomes, actual QQQ/BIL weights, equal realized volatility by excess returns over BIL (only de-risk).",
+  "events": "QQQ protection windows start on first executable regular open and end before restoring at the next open. Benchmark differences use the same execution date windows. Daily accounting includes prior holding overnight. <=5-session episodes reported separately.",
+  "stats": "63-session paired moving block, 2,000 draws, fixed seed inherited from X1. Seen history only. Single fixed window and cut; no production changes."
+}

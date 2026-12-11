@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "sessions": 4654,
+  "x1_A4_error_USD": 5.820766091346741e-11,
+  "max_QQQ_match_residual": 6.630565407839129e-08,
+  "fixed_QQQ_fraction": 0.9403481483459473,
+  "capital_checks": [
+    {
+      "bps": 5,
+      "mode": "regular",
+      "max_wealth_residual": 1.4415491023100913e-10
+    },
+    {
+      "bps": 5,
+      "mode": "delay_frozen_shares",
+      "max_wealth_residual": 1.446096575818956e-10
+    },
+    {
+      "bps": 5,
+      "mode": "delay_resize_frozen_target",
+      "max_wealth_residual": 1.4233592082746327e-10
+    },
+    {
+      "bps": 10,
+      "mode": "regular",
+      "max_wealth_residual": 1.5052137314341962e-10
+    },
+    {
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "max_wealth_residual": 1.4870238373987377e-10
+    },
+    {
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "max_wealth_residual": 1.3369572116062045e-10
+    },
+    {
+      "bps": 20,
+      "mode": "regular",
+      "max_wealth_residual": 1.2369127944111824e-10
+    },
+    {
+      "bps": 20,
+      "mode": "delay_frozen_shares",
+      "max_wealth_residual": 1.206217348226346e-10
+    },
+    {
+      "bps": 20,
+      "mode": "delay_resize_frozen_target",
+      "max_wealth_residual": 1.348325895378366e-10
+    }
+  ],
+  "prefix_checks": [
+    {
+      "through": "2009-03-12",
+      "days": 197
+    },
+    {
+      "through": "2018-02-06",
+      "days": 2439
+    },
+    {
+      "through": "2022-06-14",
+      "days": 3535
+    },
+    {
+      "through": "2025-04-09",
+      "days": 4242
+    }
+  ]
+}

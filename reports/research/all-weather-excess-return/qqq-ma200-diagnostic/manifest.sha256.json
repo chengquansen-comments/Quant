@@ -1,0 +1,17 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "baseline_and_accounting_check.json": "8986ea318a3c6e36ead35fc36f346de7ebca894d0e307670623ec80cfca66df9",
+    "bootstrap.csv": "fb6855d73ed7f42246e91517298c5a67102f921ac78adb268ef8082f636e7b1c",
+    "comparison.csv": "406c18d934094a8d46a603b2ca35eb23405577eeeb094981eec2fdd1ee05b047",
+    "daily_ledger_10bp.csv.gz": "8502b5c989d78b6bd4f7575f27957466e1a482a5271ba3d64831226e86fb6d70",
+    "evidence_index.md": "913604ddcba36d69a485ac0a3f7312e858a22fcc453dd374713c06abd55420d6",
+    "protection_events.csv": "044613c25e47a2b1b234df92347ae03f2d8d213acc3d4526bc6ac66ff58bbe6e",
+    "protocol.json": "74a7f7accf381c8e94552a025764d6a4ab9d5783790f18ce21ed450ed43323ef",
+    "result.json": "a12ce954911d68362df17b4170133a3a0ff464f4492989a4db77cba821f790fd",
+    "signals.csv": "fc5dfb174f82a62b1b20d9488d7d8c2d30286e53c70bcd2c1278e28d725b40a2"
+  },
+  "source": {
+    "tools/market/all_weather_qqq_ma200.py": "444e609c600b0bfa2bdddc53c53a356124ba639d69fc8c463e00a3c9003adf10"
+  }
+}
