@@ -1,0 +1,54 @@
+{
+  "version": "AW-RR@1.2.0",
+  "task": "rr-2a-risk-estimation",
+  "task_version": "1.0.0",
+  "project": "ai-all-weather",
+  "parent_evidence": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
+  "baseline": "ERC100-M4375@1.2.0",
+  "assets": ["SPY","TLT","IEF","GLD","DBC","BIL"],
+  "universe_scope": "六资产原可交易基线。原v1.1 QQQ及I5、E4为评价证据，本轮不用它们改变收益评价或资产池。",
+  "history": ["2008-06-02","2026-11-30"],
+  "costs_bps": [5,10,20],
+  "primary_bps": 10,
+  "sessions": 4654,
+  "capital": 100000,
+  "policy": "只替换ERC原节点协方差。保留原风险预算25/15/10/25/25、动量210至21日与43.75%倾斜、原资本上限、TLT至GLD最多5pp、RV10、DBC SMA20/120半仓和月内原保护、BIL实际计息。月末收盘冻结，下一常规开盘成交。无杠杆或做空。",
+  "variants": {
+    "A0": {"label":"原210日样本协方差，25%收缩至自身对角","method":"baseline","parameter":210,"version":"ERC100-M4375@1.2.0"},
+    "A1": {"label":"210日指数衰减协方差","method":"ewma","parameter":0.97,"version":"rr2a-ewma@1.0.0"},
+    "A2": {"label":"63日与210日协方差各半，25%对角收缩","method":"blend","parameter":0.5,"version":"rr2a-multiscale@1.0.0"},
+    "A3": {"label":"相对BIL的210日下行共同短缺矩阵","method":"downside","parameter":210,"version":"rr2a-downside@1.0.0"},
+    "A4": {"label":"210日Ledoit–Wolf强度，向同均值对角目标收缩","method":"ledoit_wolf","parameter":210,"version":"rr2a-shrinkage@1.0.0"}
+  },
+  "neighbor": {"A1":0.965,"A2":0.3333333333333333,"A3":189,"A4":189},
+  "neighbors": "一项上下文邻域，10bp正常成交，点估计与原方案并列；任何邻域均不参与排序或替代预注册主候选。",
+  "downside": "日超额短缺d=min(r-rBIL,0)，二阶矩D=dᵀd/n，保留25%自身对角收缩。ERC风险分母为sqrt(wᵀDw)，Euler为其导数，不解释为实际组合波动或精确组合半方差。风险预测并列展示同口径未来短缺与普通波动。每日普通风险贡献以统一210日波动协方差核对。",
+  "prior": "v2.1已实现EWMA、长短混合和Ledoit–Wolf，但基线为50%经典锚且观察时期、动量及保护不同。用原算法检验冻结全动态ERC100錨上配置增量。",
+  "controls": {
+    "SPY":"原扣费持有；复现归档三档。",
+    "STATIC":"经典固定资金权重，原时钟和成交，BIL计息。",
+    "ERC":"A0风险预算及协方差求解，保留同一资本约束；去除战术倾斜及DBC状态用于消融。",
+    "TREND":"经典静态底仓加冻结原动量、金债转移、RV10和DBC保护；检验无动态协方差的朴素趋势配置。",
+    "MATCH":"各A候选同平均六腿资金曝险静态账本。按10bp实际收盘均值作目标，验证其自筹资本；全窗均值仅作事后归因，另作早段校准、2016起冻结目标的同原时钟可执行验证。"
+  },
+  "risk_matching": {
+    "equal_vol":"同费用同执行模式，以全部A0至A4及正式强控中的最低可行资产波动为共同水平，BIL混合k不大于1。仅事后诊断。",
+    "ex_ante":"各策略正常原始收益的此前252日实现波动率，月末向下降风险至8%上限，继续真实成交并扣费。预热全程记录。",
+    "same_return":"统一尝试向BIL缩减匹配A0和同期SPY原始净CAGR，固定k不大于1。报告可行状态、回撤、ES95和残差。属事后同收益诊断。"
+  },
+  "windows": {"historical_folds":["2008-2015","2016-2020","2021-2026"],"stress":"原Stage 0八固定窗口","cash_matched_fit_end":"2015-12-31","truly_unseen":false,"neighbor_selection":false},
+  "validation": {
+    "delays":"固定原请求份额延迟一开盘；固定原目标，延迟前收盘重算份额。均不重选信号。",
+    "paired_blocks":[63,21,126],
+    "draws":2000,
+    "seed":20261211,
+    "family_size":4,
+    "statistics":"主效应为10bp同实现波动CAGR差；四候选族Bonferroni区间。剔除配对日对数差贡献最高的年份及固定压力事件，保留原路径。记录处置窗口和配平残差。",
+    "level_1":"主点估计为正，20bp与两类10bp延迟不反转，至少两个历史分段为正，去最高贡献年和事件后保持正，单一邻域不反转，超过关键同暴露静态对照；确认性族95%区间跨零时最多PROVISIONAL。朴素趋势与固定ERC亦披露。如缺少真正未见样本，正式样本外接受仍待前瞻。",
+    "level_2":"10bp原始CAGR比基线提高至少1.0个百分点、MDD不超过15.7748%、Sharpe与Calmar均不劣、20bp保持方向、通过一级及跨期归因。",
+    "level_3":"原始扣费CAGR不低于同窗SPY，MDD不超过15.7748%，通过前述证据、分散及约束核验和独立复验。"
+  },
+  "reference_mdd_ceiling": 0.157748,
+  "communications": {"delivery":"原执行对话与固定GitHub证据","external_planning_handoff":false,"reason":"遵循用户直接设定的后续无需回传。研究执行与正式裁决分开。"},
+  "scope": {"RR-2B":false,"RR-2C":false,"RR-2D":false,"RR-3":false,"production":false,"new_market_collection":false}
+}
