@@ -1,0 +1,17 @@
+﻿case,asset,qualification,continuous,confirmed_entry,confirmed_exit,years,switch_count
+H1,TLT,153,21,14,14,13,53
+H1,GLD,39,20,11,11,8,53
+H1,DBC,31,13,8,8,7,53
+H1,BIL,0,0,0,0,0,53
+H2,TLT,55,24,11,11,10,65
+H2,GLD,71,29,17,17,13,65
+H2,DBC,69,27,17,17,14,65
+H2,BIL,0,0,0,0,0,65
+H3,TLT,95,27,16,16,13,61
+H3,GLD,52,27,15,15,10,61
+H3,DBC,48,22,11,11,9,61
+H3,BIL,0,0,0,0,0,61
+H4,TLT,0,0,0,0,0,0
+H4,GLD,0,0,0,0,0,0
+H4,DBC,0,0,0,0,0,0
+H4,BIL,6,4,1,1,1,0

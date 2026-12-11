@@ -1,0 +1,11 @@
+﻿case,observations,unknown,continuous,merged_10,confirmed_changes,actual_changes,restored,right_censored
+R2-SYNC,135,505,59,29,42,42,14,False
+S-CORR,1505,188,61,31,86,86,20,False
+S-CORR-NATIVE,1505,188,61,31,66,66,16,False
+S-DD,332,253,32,11,20,20,5,False
+S-DD-NATIVE,332,253,32,11,22,22,5,False
+S-NEAR115,173,505,80,39,46,46,15,False
+S-NEAR135,108,505,46,25,38,38,13,False
+S-SYNC,858,4,369,138,192,191,65,True
+S-VOL,618,505,47,30,85,84,19,True
+S-VOL-NATIVE,618,505,47,30,105,104,26,True

@@ -1,0 +1,84 @@
+{
+  "version": "AW-NG-stage1@1.2.0",
+  "source_commit": "70292ed4c0d57d661928a8c76f2431316e005925",
+  "panel_sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+  "ids": {
+    "SPY": "SPY@1.2.0",
+    "60-40": "60-40@1.2.0",
+    "B0": "B0@1.2.0",
+    "ERC": "ERC@1.2.0",
+    "B3": "B3@1.2.0",
+    "SPY10": "SPY10@1.2.0",
+    "FIX-BIL5": "FIX-BIL5@1.2.0",
+    "FIX-IEF5": "FIX-IEF5@1.2.0",
+    "S0": "ERC100-M4375@1.2.0",
+    "G0": "G0@1.2.0",
+    "G25": "G25@1.2.0",
+    "G50": "G50@1.2.0",
+    "G-DIRECT": "G-DIRECT@1.2.0",
+    "G-MATCH": "G-MATCH@1.2.0",
+    "G-MATCH-WF": "G-MATCH-WF@1.2.0",
+    "R1-GOLD63": "R1-GOLD63@1.2.0",
+    "G-NEAR0": "G-NEAR0@1.2.0",
+    "G-NEAR4": "G-NEAR4@1.2.0",
+    "S-DD": "S-DD@1.2.0",
+    "S-VOL": "S-VOL@1.2.0",
+    "S-CORR": "S-CORR@1.2.0",
+    "S-SYNC": "S-SYNC@1.2.0",
+    "R2-SYNC": "R2-SYNC@1.2.0",
+    "S-CASH": "S-CASH@1.2.0",
+    "S-CASH-WF": "S-CASH-WF@1.2.0",
+    "S-RISK": "S-RISK@1.2.0",
+    "S-DD-NATIVE": "S-DD-NATIVE@1.2.0",
+    "S-VOL-NATIVE": "S-VOL-NATIVE@1.2.0",
+    "S-CORR-NATIVE": "S-CORR-NATIVE@1.2.0",
+    "S-NEAR115": "S-NEAR115@1.2.0",
+    "S-NEAR135": "S-NEAR135@1.2.0"
+  },
+  "fees": [
+    5,
+    10,
+    20
+  ],
+  "thresholds": {
+    "gold": [
+      0,
+      0.02,
+      0.04
+    ],
+    "gold_steps": [
+      0,
+      0.025,
+      0.05
+    ],
+    "sync": [
+      1.15,
+      1.25,
+      1.35
+    ],
+    "recovery": [
+      1.05,
+      3,
+      5
+    ],
+    "protection": [
+      1.0,
+      0.95,
+      0.9
+    ]
+  },
+  "benchmark_cash_rule": "only reduce positions; 8% forecast target using past252 days",
+  "execution_delay": "one XNYS open; frozen original target shares from signal close",
+  "detector": "63d stock correlation mean, historical 252d 75th percentile shifted; min126",
+  "delay_cancellation": "delay-only fixed-order sensitivity: preserves the frozen decision; no second signal selection while order is pending",
+  "anchor": "all history seen",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261211,
+    "blocks": [
+      21,
+      63,
+      126
+    ]
+  }
+}

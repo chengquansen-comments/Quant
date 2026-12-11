@@ -1,0 +1,92 @@
+{
+  "research": "R8-MACRO-RISK@1.0.0",
+  "protocol": "AW-NG-stage1@1.2.0",
+  "baseline": "ERC100-M4375@1.2.0",
+  "model": "Newton solution fixed L2 C=1, unpenalized intercept; train-only normalization",
+  "feature_groups": {
+    "N": [],
+    "P": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5"
+    ],
+    "M": [
+      "real21",
+      "breakeven21",
+      "usd21"
+    ],
+    "PM": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "real21",
+      "breakeven21",
+      "usd21"
+    ],
+    "P+real21": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "real21"
+    ],
+    "P+breakeven21": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "breakeven21"
+    ],
+    "P+usd21": [
+      "spy21",
+      "tlt21",
+      "corr63",
+      "vol20over252",
+      "weak5",
+      "usd21"
+    ]
+  },
+  "threshold": "training 80th percentile; diagnostic fixed top20% OOS frequency, fixed50% event recall",
+  "labels": [
+    5,
+    21,
+    63
+  ],
+  "primary": 21,
+  "asset_window": [
+    5,
+    21,
+    63
+  ],
+  "max_input_staleness_calendar_days": 15,
+  "holdout": "history reused; 5 civil years and >=1200 complete labeled sessions; purge every train label ending on/after first test date",
+  "macro_visibility": "ALFRED first print next strictly later XNYS; >30d backfills explanatory only; 0/+1 sessions",
+  "horizons": "start=next full XNYS; no macro portfolio rule in this Stage",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261211,
+    "blocks": [
+      21,
+      63,
+      126
+    ]
+  },
+  "recovery_definition": "full follow-up with both SPY and TLT positive over next 21 sessions",
+  "gate": {
+    "relative_brier_improvement": 0.02,
+    "nonworse_logloss": true,
+    "two_historical_segments": true,
+    "positive_after_remove2022": true,
+    "positive_after_remove_largest_event": true,
+    "risk_events": 8,
+    "recovery_events": 8,
+    "event_years": 3,
+    "improved_recall_or_lead": true
+  }
+}

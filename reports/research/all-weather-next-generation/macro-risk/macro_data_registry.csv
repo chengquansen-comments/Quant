@@ -1,0 +1,62 @@
+﻿series,source_file,query_start,format,rows,receipt_sha256,error,unit,approval
+DFII10,DFII10.json,2007-01-01,ALFRED first release only output_type=4,784,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10.json,2010-01-01,ALFRED first release only output_type=4,782,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10.json,2013-01-01,ALFRED first release only output_type=4,783,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10.json,2016-01-01,ALFRED first release only output_type=4,782,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10.json,2019-01-01,ALFRED first release only output_type=4,784,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10.json,2022-01-01,ALFRED first release only output_type=4,782,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10.json,2025-01-01,ALFRED first release only output_type=4,0,fd69b7a7179e8f3741a9eebd9a336a5f17f25210358a2fe8ca27ab43bbae1417,RuntimeErrorHTTP_400,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10-2025-retry.json,2025-01-01,ALFRED first release only output_type=4,261,ab87317d87b212f5232fe814b5a40dfdbc2ab261434021a11b3da2f6fa0b90f6,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10-2026-retry.json,2026-01-01,ALFRED first release only output_type=4,238,983ea29156a8b6eaa2215963bb3ef0215e0bfcbacac201e37121cdb16397fb5a,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10_initial.json,2009-01-01,ALFRED first release only output_type=4,782,367c1089907bd37d819383b7db917ebc79e143d5574f80b551ec4bbcaa2140ad,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10_initial.json,2012-01-01,ALFRED first release only output_type=4,783,367c1089907bd37d819383b7db917ebc79e143d5574f80b551ec4bbcaa2140ad,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10_initial.json,2015-01-01,ALFRED first release only output_type=4,782,367c1089907bd37d819383b7db917ebc79e143d5574f80b551ec4bbcaa2140ad,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10_initial.json,2018-01-01,ALFRED first release only output_type=4,784,367c1089907bd37d819383b7db917ebc79e143d5574f80b551ec4bbcaa2140ad,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10_initial.json,2021-01-01,ALFRED first release only output_type=4,781,367c1089907bd37d819383b7db917ebc79e143d5574f80b551ec4bbcaa2140ad,,百分比,仅研究取数，日历日期精度保守对齐
+DFII10,DFII10_initial.json,2024-01-01,ALFRED first release only output_type=4,761,367c1089907bd37d819383b7db917ebc79e143d5574f80b551ec4bbcaa2140ad,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2007-01-01,ALFRED first release only output_type=4,784,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2010-01-01,ALFRED first release only output_type=4,782,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2013-01-01,ALFRED first release only output_type=4,0,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,RuntimeError,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2016-01-01,ALFRED first release only output_type=4,782,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2019-01-01,ALFRED first release only output_type=4,784,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2022-01-01,ALFRED first release only output_type=4,782,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10.json,2025-01-01,ALFRED first release only output_type=4,0,813720a3b3e3452c0827b1f1c94bfbe2255f191f12438c1ced674b7024f109d3,RuntimeErrorHTTP_400,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10-2013-retry.json,2013-01-01,ALFRED first release only output_type=4,261,ce02d993d1eb97d38e3e6753e3365b77ad4eef04e1766c4bca6dea87ae414dfb,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10-2014-retry.json,2014-01-01,ALFRED first release only output_type=4,261,0f9d971af096132d692bab16a344a3a76ddff27705f6d941017199ef963a7e2c,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10-2015-retry.json,2015-01-01,ALFRED first release only output_type=4,261,f49f5c3a9b4878e5b459f4993dbe019f6d353609ba60efdb95493130c38ef3f3,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10-2025-retry.json,2025-01-01,ALFRED first release only output_type=4,261,96709718155f2dbbd9f17150975b82fd2c1df7d551c19cf160fedfa23b4113ec,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10-2026-retry.json,2026-01-01,ALFRED first release only output_type=4,238,0b22ed83acf3bb8eaeb81ee0c23edd988c6e8507447aec6f9fbced207d68d028,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10_initial.json,2015-01-01,ALFRED first release only output_type=4,782,40dadbcdc683903ca1d5fb24b4eabd24142c6665bda7de66d55d5141fa787ed2,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10_initial.json,2018-01-01,ALFRED first release only output_type=4,784,40dadbcdc683903ca1d5fb24b4eabd24142c6665bda7de66d55d5141fa787ed2,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10_initial.json,2021-01-01,ALFRED first release only output_type=4,781,40dadbcdc683903ca1d5fb24b4eabd24142c6665bda7de66d55d5141fa787ed2,,百分比,仅研究取数，日历日期精度保守对齐
+DGS10,DGS10_initial.json,2024-01-01,ALFRED first release only output_type=4,761,40dadbcdc683903ca1d5fb24b4eabd24142c6665bda7de66d55d5141fa787ed2,,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2007-01-01,ALFRED first release only output_type=4,0,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,RuntimeErrorHTTP_400,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2010-01-01,ALFRED first release only output_type=4,0,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,RuntimeErrorHTTP_400,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2013-01-01,ALFRED first release only output_type=4,504,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2016-01-01,ALFRED first release only output_type=4,782,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2019-01-01,ALFRED first release only output_type=4,784,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2022-01-01,ALFRED first release only output_type=4,782,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE.json,2025-01-01,ALFRED first release only output_type=4,0,aa0b347f557fc166a5152cb3fb8129f991062453e2570aa89a92832f3e070494,RuntimeErrorHTTP_400,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE-2025-retry.json,2025-01-01,ALFRED first release only output_type=4,261,274207c470c4f9c6279c3cae32c587c87074c0edb75e82c7970df761887995d6,,百分比,仅研究取数，日历日期精度保守对齐
+T10YIE,T10YIE-2026-retry.json,2026-01-01,ALFRED first release only output_type=4,238,acf1594067ae675b5599a4161654122b1fcbd936511b59e9bf3fd636957827b8,,百分比,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2007-01-01,ALFRED first release only output_type=4,0,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,RuntimeErrorHTTP_400,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2010-01-01,ALFRED first release only output_type=4,0,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,RuntimeErrorHTTP_400,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2013-01-01,ALFRED first release only output_type=4,0,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,RuntimeErrorHTTP_400,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2016-01-01,ALFRED first release only output_type=4,0,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2019-01-01,ALFRED first release only output_type=4,0,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,RuntimeError,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2022-01-01,ALFRED first release only output_type=4,782,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS.json,2025-01-01,ALFRED first release only output_type=4,0,3b0a15c22c88c7e1073906d2d409ca2e752518350f35e35ef37e9d6bc88f528e,RuntimeErrorHTTP_400,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS-2019-retry.json,2019-01-01,ALFRED first release only output_type=4,237,1bf5d29590ab715576018dbd921139ce602e90050c70bfc138d4a0528df714a7,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS-2020-retry.json,2020-01-01,ALFRED first release only output_type=4,262,ca7b17f9c169b2dadd05d2a25b3808d922da8d9f1b0553eb7ce7bd588ea78bf6,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS-2021-retry.json,2021-01-01,ALFRED first release only output_type=4,261,8e8a7688fcd0a9788d56c6a10f2c1a22f377de26db2e4d5875ecbb82c22199b7,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS-2025-retry.json,2025-01-01,ALFRED first release only output_type=4,261,2e1a4e7b50e61a5c29786992c543e319717086b7e3135d6c1dcce147fd573e60,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS-2026-retry.json,2026-01-01,ALFRED first release only output_type=4,238,d8f58af12fd88fa5a3009228446bc7d5b508953ea93f6dacb3026eec1f7cb56f,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS_initial.json,2019-01-01,ALFRED first release only output_type=4,760,3e9051ad9146f2d61a7684c6e7f0542507f44e27d409378f312b30c1ef21fd53,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS_initial.json,2022-01-01,ALFRED first release only output_type=4,782,3e9051ad9146f2d61a7684c6e7f0542507f44e27d409378f312b30c1ef21fd53,,指数点,仅研究取数，日历日期精度保守对齐
+DTWEXBGS,DTWEXBGS_initial.json,2025-01-01,ALFRED first release only output_type=4,498,3e9051ad9146f2d61a7684c6e7f0542507f44e27d409378f312b30c1ef21fd53,,指数点,仅研究取数，日历日期精度保守对齐
+DGS2,FRED / New York Fed / Chicago Fed,,2年名义国债收益率,,,,,仅登记
+T10Y2Y,FRED / New York Fed / Chicago Fed,,10年减2年,,,,,仅登记
+DFF,FRED / New York Fed / Chicago Fed,,有效联邦基金利率,,,,,仅登记
+BAMLH0A0HYM2,FRED / New York Fed / Chicago Fed,,信用利差,,,,,仅登记
+ACMTP10,FRED / New York Fed / Chicago Fed,,期限溢价,,,,,仅登记
+NFCI,FRED / New York Fed / Chicago Fed,,芝加哥联储金融条件指数,,,,,仅登记

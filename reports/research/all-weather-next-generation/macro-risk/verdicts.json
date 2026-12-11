@@ -1,0 +1,16 @@
+{
+  "macro": "R8-MACRO-RISK@1.0.0",
+  "status": "INSUFFICIENT",
+  "brier_rel_improvement": -0.037021677047102575,
+  "model_brier": 0.14916360622263394,
+  "price_brier": 0.14383846502358,
+  "model_logloss": 0.47548816184445636,
+  "price_logloss": 0.46559697751615226,
+  "n": 458,
+  "sufficient_history_segments": 1,
+  "complete_risk_events": 7,
+  "complete_recovery_events": 3,
+  "event_years": 2,
+  "best_event_removed_positive": false,
+  "train_2022_removed_positive": false
+}
