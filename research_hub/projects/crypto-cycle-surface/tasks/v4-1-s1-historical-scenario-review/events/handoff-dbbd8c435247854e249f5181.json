@@ -1,0 +1,20 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1796956767,
+  "request_hash": "b27144f84509d64e564f5e73b20bac5dd234476e516b495b58882f81ef52768c",
+  "source": {
+    "commit": "1e05b93dca3ee7a6fc1aebd38aa44d8104df1348",
+    "path": "research_hub/inbox/crypto-v4-1-s1-historical-scenario-review.review.v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-execution",
+    "next_task": null,
+    "review_id": "crypto-v4-1-s1-historical-review-v1",
+    "revision": 5,
+    "run_id": "cycle-scenarios-v4-1-s1-01",
+    "status": "ACCEPTED"
+  }
+}
