@@ -2,7 +2,7 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-dest1",
-  "revision": 3,
+  "revision": 4,
   "run_id": "dest1-fixed-four-routes-v1",
-  "status": "RESULT_READY"
+  "status": "UNDER_REVIEW"
 }
