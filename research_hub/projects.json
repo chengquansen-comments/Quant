@@ -26,6 +26,10 @@
         "all-weather-base-architecture": {
           "research_version": "AW-NG-BASE@1.0.0",
           "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-base-architecture/status.json"
+        },
+        "all-weather-instrument-selection": {
+          "research_version": "AW-NG-INSTRUMENT@1.0.0",
+          "status_ref": "research_hub/projects/ai-all-weather/chains/all-weather-instrument-selection/status.json"
         }
       },
       "source": "https://github.com/chengquansen-comments/Quant/tree/6f22f75e3863081fb1e4dd36a071cfc7178b9042",
