@@ -1,11 +1,14 @@
 {
   "baseline": "ERC100-M4375@1.2.0",
+  "evidence_commit": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
   "last_closed_chain": "8b842ead8213883e41ecd462268eede9e873d518",
   "main_candidate": null,
   "next_task": null,
   "project_id": "ai-all-weather",
   "research_chain": "all-weather-excess-return",
   "research_version": "AW-X@1.0.0",
-  "status": "X1-QQQ RUNNING",
+  "result_ready_commit": "9afcb7b8a6c6f101fe160ced7c1478db86957ad4",
+  "run_id": "aw-x1-qqq-fixed-v1",
+  "status": "X1-QQQ RESULT_READY — AWAITING PLANNING",
   "task_id": "x1-qqq"
 }
