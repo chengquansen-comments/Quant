@@ -1,0 +1,1060 @@
+{
+  "baseline_results": [
+    "A 固定8年仅安慰剂，并列单轴；B 原回撤/SMA/减半/水下；C 原 Vol30/Down30/EWMA 与趋势负面。",
+    "365日原效果路径受8<12约束继续停止。后续预测结论及仓位验证暂未启动。"
+  ],
+  "code_commit": "629b9dfdd5de1ff97640042d39ebaff2de45747f",
+  "data_manifest": {
+    "assets": [
+      "BTC-REF",
+      "BTCUSDT",
+      "US macro",
+      "SPY",
+      "QQQ",
+      "GLD",
+      "TLT",
+      "DBC",
+      "UUP"
+    ],
+    "data_window": "2026-12-09 UTC BTC 冻结日线；本地 Factor Hub 证据截止 2026-12-10T00:15:00+00:00。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+        "scope": "固定前置研究与原文",
+        "sha256": "61b080d4fc0d97c94941f9684dc36458d2db658b5fb50e12dafeed9463d55eca"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+        "scope": "M2b 独立裁决",
+        "sha256": "ee25063382c9b5dbd71207cf6c597e2bd0ba5e1c74a5c5c461b255d1346692cf"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+        "scope": "固定前置研究与原文",
+        "sha256": "6c6a48e8f762834b22c2f65a61bf5802cc08e0593802f440bc9d4fd619888aaf"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md",
+        "scope": "固定前置研究与原文",
+        "sha256": "e812205ba4902d4d806b0336d6bfa52281f4f8edabd59c9c29fdf79f1c8052a7"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+        "scope": "Cowen 原文",
+        "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+        "scope": "Cowen 原文",
+        "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+        "scope": "Cowen 原文",
+        "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/629b9dfdd5de1ff97640042d39ebaff2de45747f/research_hub/v4_m0_design.md",
+        "scope": "v4 候选设计与原文锚点",
+        "sha256": "9ae2ef9e56f78783c030cd56b42ac8e61eaa933bf879dc88633752a013923ea4"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/results.json",
+        "scope": "v2 冻结检验",
+        "sha256": "08bacd5d67f1e4092da73000a3196e9bf6e43661d1cfd8f377a711c6c6b35567"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+        "scope": "v3 原限制",
+        "sha256": "719ba0e24a65b194dcdcfebbe0987561c66b422a19f31248b4f64e686293bff0"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+        "scope": "v3 链上原始证据",
+        "sha256": "1c418056bb9174cd8397f56c3567400f43b3fa6363a415ca2bab2c55a0fe8d80"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json",
+        "scope": "样本及深跌敏感性",
+        "sha256": "251d8c953a57e6c055934d96487efae3048586dc4873c52768c6949baec59d78"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/risk-lens-transfer-v1/results.json",
+        "scope": "30 日风险转移复核",
+        "sha256": "f6ab772839d6687458a1a165f88c68a23358f1ee51caaae26e7164c3d9921d77"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+        "scope": "冻结 BTC 日档案",
+        "sha256": "3f3f3a4b59672db57a0dcb2e5483de67bffb050029ae1b1ab78658ba97447be2"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/3f1629f2e1d26e029f8fdae9a8304fbc6219c605/research_hub/projects/crypto-cycle-surface/tasks/v3-m2b-preregistration/runs/m2b-prereg-01/results.json",
+        "scope": "M2b冻结可见性与成熟结果",
+        "sha256": "aeda1ce1058d9ec04f516d4bc5d4868229cb3c3f2334fae1c7344bb4f5cd1721"
+      },
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_ledger.md",
+        "scope": "v3 配置与下行负面证据",
+        "sha256": "5202bec5a030766a2061237aaa9ab313fc072f7b0a56b2df8bc3ffd60e58ed79"
+      }
+    ],
+    "visibility": "M0。public-as-of、接收提交时点、archive-only 分列，independent-forward=0。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/bff945bec2e1a98b92ebec555f43bab63c5942de/research_hub/projects/crypto-cycle-surface/objectives/v3.0.json",
+    "https://github.com/chengquansen-comments/Quant/blob/f07320eb63a82b58801ead403ca13411ee0e2157/research_hub/inbox/crypto-v3-m2b-preregistration.review.v1.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/docs/research/crypto-cycle-risk-recovery-v3.0/README.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1205.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1207.md",
+    "https://github.com/chengquansen-comments/Quant/blob/684ef04b0603795e9346810d1030267bbb66d239/docs/research/cowen/cowen1208.md",
+    "https://github.com/chengquansen-comments/Quant/blob/629b9dfdd5de1ff97640042d39ebaff2de45747f/research_hub/v4_m0_design.md",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v2.0-m012-20261210/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/data_manifest.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/sample-support-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/aef672b602cc3787eba61cdb295865670e6a4f9e/research_hub/projects/crypto-cycle-surface/research/risk-lens-transfer-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/artifacts/btc_prices.json",
+    "https://github.com/chengquansen-comments/Quant/blob/3f1629f2e1d26e029f8fdae9a8304fbc6219c605/research_hub/projects/crypto-cycle-surface/tasks/v3-m2b-preregistration/runs/m2b-prereg-01/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/2a195c634d5675f2c3118ef23464d6354fe0f03c/data/local/market_research/crypto_position_trend_surface/v3.0-cycle-risk-recovery/research_ledger.md"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "source-and-prior",
+      "metrics": {
+        "archived_risk_transfer": {
+          "reference_longest": {
+            "Down30": -0.003459041578229405,
+            "EWMA": -0.0032161883120025436,
+            "Vol30": -0.0020386623306225538
+          },
+          "reference_matched": {
+            "Down30": -0.022789276972685624,
+            "EWMA": -0.05500599009813034,
+            "Vol30": -0.06257305705047123
+          },
+          "spot_matched": {
+            "Down30": -0.013539116828812592,
+            "EWMA": -0.020851102053339288,
+            "Vol30": -0.029828483317820842
+          }
+        },
+        "btc_halving_spans": {
+          "BTC-REF": {
+            "calendar_gaps": 0,
+            "complete_halving_date_intervals": [
+              {
+                "end_exclusive": "2016-07-09",
+                "observations": 1319,
+                "start": "2012-11-28"
+              },
+              {
+                "end_exclusive": "2020-05-11",
+                "observations": 1402,
+                "start": "2016-07-09"
+              },
+              {
+                "end_exclusive": "2024-04-20",
+                "observations": 1440,
+                "start": "2020-05-11"
+              }
+            ],
+            "first": "2010-07-18",
+            "last": "2026-12-09",
+            "observations": 5989
+          },
+          "BTCUSDT": {
+            "calendar_gaps": 1,
+            "complete_halving_date_intervals": [
+              {
+                "end_exclusive": "2024-04-20",
+                "observations": 1440,
+                "start": "2020-05-11"
+              }
+            ],
+            "first": "2017-08-17",
+            "last": "2026-12-09",
+            "observations": 3401
+          }
+        },
+        "cowen": {
+          "1205": {
+            "bytes": 14888,
+            "lines": 39,
+            "sha256": "2c598f930760fb2a2bf476a5cb5bdcfc174ad5aa83d144d35428da2d45e9dd41"
+          },
+          "1207": {
+            "bytes": 14900,
+            "lines": 366,
+            "sha256": "9ed47706e7e7f7127e3bb0894a080a2956836962bd598de433bb298163e62540"
+          },
+          "1208": {
+            "bytes": 43246,
+            "lines": 690,
+            "sha256": "7fea1b69439b785879a8085f90edd15d7baeaf920590ad4cc5256fa976b16f89"
+          }
+        },
+        "deep_drawdown_60pct": {
+          "largest_episode_origin_share": 0.7942857142857143,
+          "largest_episode_start": "2022-06-12",
+          "nonempty_sided_episodes": 14,
+          "remaining_separated_after_largest_episode": 5,
+          "scorable_origins": 350,
+          "separated_labels": 14,
+          "side": "ge",
+          "threshold": 0.6
+        },
+        "independent_forward_samples": 0,
+        "mvrv_completion_scope": {
+          "completed_on_or_before_0015_utc": 0,
+          "completed_over_one_day_after_observation_close": 3882,
+          "count": 5789,
+          "distinct_completion_timestamps": 4541,
+          "first_row_asset_eod_completion": "2021-02-26T10:28:34Z",
+          "first_row_observation_day": "2010-07-18",
+          "latest_row_asset_eod_completion": "2026-05-24T03:25:56Z",
+          "note": "Clock comparison is descriptive only. Completion timestamp is not a receipt or an attestation of that value's first release.",
+          "scope": "Coin Metrics rows with all three positive component values for the stated proxy"
+        },
+        "mvrv_strict_rows": 0,
+        "spot_complete_folds_30d": 1,
+        "v2_Holm_alpha": 0.05,
+        "v2_interaction_pass": 0,
+        "v2_single_and_interaction_counts": [
+          162,
+          0,
+          18
+        ],
+        "v3_365_separated_vs_required": [
+          8,
+          12
+        ],
+        "v3_365_stopped": true,
+        "walcl_m2b": {
+          "public_asof_days": 5618,
+          "strict_asof_days": 10,
+          "strict_mature_scorable_origins": 0
+        }
+      },
+      "outcome": "M0 数据审计或方案设计完成"
+    },
+    {
+      "experiment_id": "a-macro-inventory",
+      "metrics": {
+        "archived_launch_sources": {
+          "CPI初版": {
+            "dates_with_vintage_record": 214,
+            "first": "2009-01-01",
+            "historical_receipts_verified": 0,
+            "last": "2026-10-01",
+            "path": "data/local/market_research/classic_all_weather/risk-parity-v2_1_0/history_inputs/CPIAUCNS_initial.json",
+            "rows": 214,
+            "sha256": "2dbce3f171ba9df2577892fc6dfb7a2621234c6a425b396f09cb486e31475469"
+          },
+          "DFF政策利率": {
+            "dates_with_vintage_record": 0,
+            "first": "2007-05-29",
+            "historical_receipts_verified": 0,
+            "last": "2026-11-30",
+            "path": "data/local/market_research/classic_all_weather/risk-parity-v5_0_0/fred_dff.csv",
+            "rows": 7126,
+            "sha256": "7c30c3248db83fe2d9389db3448a0082fe3734498189b5d0f034e00b82d37fd0"
+          },
+          "GDP先发": {
+            "dates_with_vintage_record": 49,
+            "first": "2014-07-01",
+            "historical_receipts_verified": 0,
+            "last": "2026-07-01",
+            "path": "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/gdp_vintage.json",
+            "rows": 49,
+            "sha256": "bc7cbe706b0e8c72c573dcf7d40f5e5f8b7431da0dacad1cc67137f687e31dc6"
+          }
+        },
+        "catalog": {
+          "counts": {
+            "assets": 35093,
+            "bars": 20168129,
+            "observations": 513805
+          },
+          "generation": "0cf9cac60a6d4fdfb5bf9127e7fcf57c",
+          "manifest_sha256": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af",
+          "read_cutoff_utc": "2026-12-10T00:15:00+00:00",
+          "stop_marker_present": true
+        },
+        "long_market_archives": {
+          "DBC": {
+            "first": "2006-02-06",
+            "last": "2026-11-30",
+            "price_timestamps": 5237,
+            "sha256": "9f91677cb793a11332ac46b01a5db989c862fe21c6d06292edf936730455d4e2",
+            "status": "archive-only coverage; adjustment and precise release subject to M1 audit"
+          },
+          "GLD": {
+            "first": "2004-11-18",
+            "last": "2026-11-30",
+            "price_timestamps": 5542,
+            "sha256": "1f9cc9acddb13c334167dc1511581ec398ee10b55c81518e29b63475f1955736",
+            "status": "archive-only coverage; adjustment and precise release subject to M1 audit"
+          },
+          "SPY": {
+            "first": "1993-01-29",
+            "last": "2026-11-30",
+            "price_timestamps": 8517,
+            "sha256": "0a4056427d31522e1904b5ead6f13310df900ef67ec6237eb4b06f6d9977d2cc",
+            "status": "archive-only coverage; adjustment and precise release subject to M1 audit"
+          },
+          "TLT": {
+            "first": "2002-07-30",
+            "last": "2026-11-30",
+            "price_timestamps": 6124,
+            "sha256": "2bf2fa79ab9879dcdd2120578098a4fdf6b3d9a3537c25ccd3b798a65d80280a",
+            "status": "archive-only coverage; adjustment and precise release subject to M1 audit"
+          }
+        },
+        "macro_series": [
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:34:56.387000+00:00",
+            "first_observation": "2016-10-06T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-19T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "e9cbc93a8b5a84412d317baf4d89e412bc5c4e01159dddd4e8ece6d430deb191",
+            "rows": 39174,
+            "series": "DGS2",
+            "source": "fred",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 2507,
+            "valid_rows": 37520
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:36:38.028000+00:00",
+            "first_observation": "2016-10-06T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-19T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "f202e8a69632e701c210c8893e2349b2de39849ff85638a2477c75f87ff24794",
+            "rows": 39176,
+            "series": "DGS10",
+            "source": "fred",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 2507,
+            "valid_rows": 37522
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:28:40.727000+00:00",
+            "first_observation": "2016-10-06T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-16T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "85fb654d25024355244972e0e1b13de4e8a8d58320e1956fec5c480334fe5528",
+            "rows": 30576,
+            "series": "DTWEXBGS",
+            "source": "fred",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 2534,
+            "valid_rows": 29655
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:28:15.430000+00:00",
+            "first_observation": "2016-10-07T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-16T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "ba4d5c938ca56e357b7076718ef8145e508d1a4afd6b240142568298873b775e",
+            "rows": 120086,
+            "series": "NFCI",
+            "source": "fred",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 524,
+            "valid_rows": 120086
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:27:40.470000+00:00",
+            "first_observation": "2023-10-16T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-19T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "00f16b07ddb26ae2c6be0945fe4fd9ae152ba8d2bc99d656dad71abffd73f7bc",
+            "rows": 6349,
+            "series": "BAMLH0A0HYM2",
+            "source": "fred",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 789,
+            "valid_rows": 6285
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:39:23.386000+00:00",
+            "first_observation": "2016-10-06T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-14T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "6fde7842890ed8e8941d528d44fbb9872c16025df5061822d2fc062e73d602c4",
+            "rows": 39192,
+            "series": "DCOILWTICO",
+            "source": "fred",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 2523,
+            "valid_rows": 37545
+          },
+          {
+            "distinct_public_vintage_dates": 5149,
+            "first_commit_gated_utc": "2026-11-16T03:47:55.888000+00:00",
+            "first_local_collection_utc": "2026-11-16T03:25:04.453000+00:00",
+            "first_observation": "1990-01-02T00:00:00+00:00",
+            "first_public_proxy_utc": "2005-06-29T05:00:00+00:00",
+            "last_observation": "2026-11-12T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 9226,
+            "receipt_joined_rows_by_cutoff": 9226,
+            "row_sha256": "d8205f76fe560998d339e8463322ade9db9e16fca23a40326271f3ffbdb09aa3",
+            "rows": 9624,
+            "series": "HH2027__DGS10",
+            "source": "honghao2027_alfred",
+            "source_visibility": [
+              "ALFRED_DATE_ONLY_CONSERVATIVE"
+            ],
+            "unique_observations": 9222,
+            "valid_rows": 9226
+          },
+          {
+            "distinct_public_vintage_dates": 406,
+            "first_commit_gated_utc": "2026-11-16T03:47:55.888000+00:00",
+            "first_local_collection_utc": "2026-11-16T03:24:17.187000+00:00",
+            "first_observation": "2006-01-02T00:00:00+00:00",
+            "first_public_proxy_utc": "2019-02-05T06:00:00+00:00",
+            "last_observation": "2026-11-06T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 21903,
+            "receipt_joined_rows_by_cutoff": 21903,
+            "row_sha256": "0ea72a011e8cc65fa72a26ec892d34108a292f4f6c7193fcaa19aa0ba56c453f",
+            "rows": 22117,
+            "series": "HH2027__DTWEXBGS",
+            "source": "honghao2027_alfred",
+            "source_visibility": [
+              "ALFRED_DATE_ONLY_CONSERVATIVE"
+            ],
+            "unique_observations": 5357,
+            "valid_rows": 21903
+          },
+          {
+            "distinct_public_vintage_dates": 801,
+            "first_commit_gated_utc": "2026-11-16T03:47:55.888000+00:00",
+            "first_local_collection_utc": "2026-11-16T03:24:08.455000+00:00",
+            "first_observation": "2002-12-18T00:00:00+00:00",
+            "first_public_proxy_utc": "2011-07-08T05:00:00+00:00",
+            "last_observation": "2026-11-11T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 1787,
+            "receipt_joined_rows_by_cutoff": 1787,
+            "row_sha256": "f05c95db190989267dde3753ec06f6a80d8135fba7b6cfed32256c83a89c4e29",
+            "rows": 1787,
+            "series": "HH2027__WALCL",
+            "source": "honghao2027_alfred",
+            "source_visibility": [
+              "ALFRED_DATE_ONLY_CONSERVATIVE"
+            ],
+            "unique_observations": 1248,
+            "valid_rows": 1787
+          },
+          {
+            "distinct_public_vintage_dates": 1472,
+            "first_commit_gated_utc": "2026-11-16T03:47:55.888000+00:00",
+            "first_local_collection_utc": "2026-11-16T03:23:58.957000+00:00",
+            "first_observation": "1990-01-01T00:00:00+00:00",
+            "first_public_proxy_utc": "1990-02-16T06:00:00+00:00",
+            "last_observation": "2026-09-01T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 21777,
+            "receipt_joined_rows_by_cutoff": 21777,
+            "row_sha256": "387d0c0cae5fdbf21a407ac9beba765a4ac9bbfd1fd695e877ee726a3438fdb2",
+            "rows": 21777,
+            "series": "HH2027__M2SL",
+            "source": "honghao2027_alfred",
+            "source_visibility": [
+              "ALFRED_DATE_ONLY_CONSERVATIVE"
+            ],
+            "unique_observations": 441,
+            "valid_rows": 21777
+          },
+          {
+            "distinct_public_vintage_dates": 785,
+            "first_commit_gated_utc": "2026-11-16T03:47:55.888000+00:00",
+            "first_local_collection_utc": "2026-11-16T03:24:11.233000+00:00",
+            "first_observation": "2023-11-14T00:00:00+00:00",
+            "first_public_proxy_utc": "2023-11-15T06:00:00+00:00",
+            "last_observation": "2026-11-12T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 785,
+            "receipt_joined_rows_by_cutoff": 785,
+            "row_sha256": "728bdc4820f63623621a211f9595dcf4e6da1a48e1213d87438ab252795c1886",
+            "rows": 793,
+            "series": "HH2027__BAMLH0A0HYM2",
+            "source": "honghao2027_alfred",
+            "source_visibility": [
+              "ALFRED_DATE_ONLY_CONSERVATIVE"
+            ],
+            "unique_observations": 785,
+            "valid_rows": 785
+          },
+          {
+            "distinct_public_vintage_dates": 150,
+            "first_commit_gated_utc": "2026-11-16T04:19:04.402000+00:00",
+            "first_local_collection_utc": "2026-11-16T04:19:04.023000+00:00",
+            "first_observation": "1990-01-01T00:00:00+00:00",
+            "first_public_proxy_utc": "2015-02-19T06:00:00+00:00",
+            "last_observation": "2026-09-01T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 4704,
+            "receipt_joined_rows_by_cutoff": 4704,
+            "row_sha256": "4b6bcf048b0474917e007b6dadbcc645273f9a3359e6a673041f70a267f41879",
+            "rows": 4704,
+            "series": "HH2027__IPG3344S",
+            "source": "honghao2027_alfred",
+            "source_visibility": [
+              "ALFRED_DATE_ONLY_CONSERVATIVE"
+            ],
+            "unique_observations": 441,
+            "valid_rows": 4704
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": "2026-11-16T04:18:42.339000+00:00",
+            "first_local_collection_utc": "2026-11-16T04:18:27.351000+00:00",
+            "first_observation": "2003-01-10T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-11-06T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 1243,
+            "row_sha256": "043693b5dcf45edf7139a1b40cdec98d3918efd904adcd12c42775dbf67d6605",
+            "rows": 1243,
+            "series": "HH2027__EUROSYSTEM_ASSETS",
+            "source": "honghao2027_ecb_assets",
+            "source_visibility": [
+              "CAPTURED_LATEST"
+            ],
+            "unique_observations": 1243,
+            "valid_rows": 1243
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": "2026-11-16T04:12:38.994000+00:00",
+            "first_local_collection_utc": "2026-11-16T04:12:37.806000+00:00",
+            "first_observation": "2003-01-31T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-31T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 286,
+            "row_sha256": "03fa5cf2fb7271d1d05be7cb984ad0c76578c479f36c80e735677437a94f49e8",
+            "rows": 286,
+            "series": "HH2027__BOJ_TOTAL_ASSETS",
+            "source": "honghao2027_boj_bs01",
+            "source_visibility": [
+              "CAPTURED_LATEST"
+            ],
+            "unique_observations": 286,
+            "valid_rows": 286
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": "2026-11-16T04:18:42.339000+00:00",
+            "first_local_collection_utc": "2026-11-16T04:18:38.111000+00:00",
+            "first_observation": "2025-01-31T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-31T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 22,
+            "row_sha256": "fee7cb932e3088228e42dc38d4f8a41f56c2b0219e6a06be6e3ad2d204f7ac40",
+            "rows": 22,
+            "series": "HH2027__PBOC_TOTAL_ASSETS",
+            "source": "honghao2027_pbc_assets",
+            "source_visibility": [
+              "CAPTURED_LATEST"
+            ],
+            "unique_observations": 22,
+            "valid_rows": 22
+          },
+          {
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:19:13.471000+00:00",
+            "first_observation": "2016-10-06T00:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-21T00:00:00+00:00",
+            "line": "A",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "a2b67d01204cccb7b7f071b49d9f0317726aa5ee651fc3844a3b833260c04d9a",
+            "rows": 2557,
+            "series": "VIX",
+            "source": "cboe",
+            "source_visibility": [
+              "FIRST_OBSERVED_PUBLICATION_TIME_UNKNOWN"
+            ],
+            "unique_observations": 2557,
+            "valid_rows": 2557
+          }
+        ],
+        "nber": {
+          "complete_since_1990": 3,
+          "complete_trough_cycles_in_btc_reference_window": 0,
+          "complete_trough_to_trough_intervals": 12,
+          "label_use": "仅事后评价；发布滞后表需下一阶段独立归档，不能回填成交易输入。",
+          "min_median_max_months": [
+            28,
+            59.5,
+            130
+          ],
+          "post_1945_recessions": [
+            {
+              "peak": "1945-02",
+              "trough": "1945-10"
+            },
+            {
+              "peak": "1948-11",
+              "trough": "1949-10"
+            },
+            {
+              "peak": "1953-07",
+              "trough": "1954-05"
+            },
+            {
+              "peak": "1957-08",
+              "trough": "1958-04"
+            },
+            {
+              "peak": "1960-04",
+              "trough": "1961-02"
+            },
+            {
+              "peak": "1969-12",
+              "trough": "1970-11"
+            },
+            {
+              "peak": "1973-11",
+              "trough": "1975-03"
+            },
+            {
+              "peak": "1980-01",
+              "trough": "1980-07"
+            },
+            {
+              "peak": "1981-07",
+              "trough": "1982-11"
+            },
+            {
+              "peak": "1990-07",
+              "trough": "1991-03"
+            },
+            {
+              "peak": "2001-03",
+              "trough": "2001-11"
+            },
+            {
+              "peak": "2007-12",
+              "trough": "2009-06"
+            },
+            {
+              "peak": "2020-02",
+              "trough": "2020-04"
+            }
+          ],
+          "recessions_in_btc_reference_window": 1,
+          "trough_to_trough_months": [
+            48,
+            55,
+            47,
+            34,
+            117,
+            52,
+            64,
+            28,
+            100,
+            128,
+            91,
+            130
+          ]
+        },
+        "unverified_candidates": [
+          "INDPRO",
+          "UNRATE/PAYEMS",
+          "美国PMI/ISM",
+          "PCE首发档",
+          "TGA和RRP同版本",
+          "政策预期时间带",
+          "跨技术世代同期资本开支"
+        ]
+      },
+      "outcome": "M0 数据审计或方案设计完成"
+    },
+    {
+      "experiment_id": "b-btc-identifiability",
+      "metrics": {
+        "halving_spans": {
+          "BTC-REF": {
+            "calendar_gaps": 0,
+            "complete_halving_date_intervals": [
+              {
+                "end_exclusive": "2016-07-09",
+                "observations": 1319,
+                "start": "2012-11-28"
+              },
+              {
+                "end_exclusive": "2020-05-11",
+                "observations": 1402,
+                "start": "2016-07-09"
+              },
+              {
+                "end_exclusive": "2024-04-20",
+                "observations": 1440,
+                "start": "2020-05-11"
+              }
+            ],
+            "first": "2010-07-18",
+            "last": "2026-12-09",
+            "observations": 5989
+          },
+          "BTCUSDT": {
+            "calendar_gaps": 1,
+            "complete_halving_date_intervals": [
+              {
+                "end_exclusive": "2024-04-20",
+                "observations": 1440,
+                "start": "2020-05-11"
+              }
+            ],
+            "first": "2017-08-17",
+            "last": "2026-12-09",
+            "observations": 3401
+          }
+        },
+        "mvrv_strict_rows": 0,
+        "states": "回撤和水下可描述；减半是先验；链上/社会复合时点缺失。",
+        "unverified_candidates": [
+          "完整链上风险首版",
+          "热力资本/盈利供给可核版本",
+          "逐点社会情绪/投机热度档案"
+        ]
+      },
+      "outcome": "M0 数据审计或方案设计完成"
+    },
+    {
+      "experiment_id": "c-market-evidence",
+      "metrics": {
+        "archived_trend": {
+          "reference_longest": {
+            "Down30": -0.003459041578229405,
+            "EWMA": -0.0032161883120025436,
+            "Vol30": -0.0020386623306225538
+          },
+          "reference_matched": {
+            "Down30": -0.022789276972685624,
+            "EWMA": -0.05500599009813034,
+            "Vol30": -0.06257305705047123
+          },
+          "spot_matched": {
+            "Down30": -0.013539116828812592,
+            "EWMA": -0.020851102053339288,
+            "Vol30": -0.029828483317820842
+          }
+        },
+        "bars": {
+          "mark/BTCUSDT": {
+            "clock_proximity_days": 0,
+            "first": "2019-12-23",
+            "last": "2026-10-21",
+            "market": "mark",
+            "native_volume_days": 0,
+            "passing_dates": 2495,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "20eed70a62b6c11ea5b9d0f91081137b83b627ee5295bca6b43b5882ae1d37ed",
+            "rows": 2495,
+            "source": "binance",
+            "symbol": "BTCUSDT"
+          },
+          "spot/BTCUSDT": {
+            "clock_proximity_days": 6,
+            "first": "2017-08-17",
+            "last": "2026-10-21",
+            "market": "spot",
+            "native_volume_days": 3352,
+            "passing_dates": 3352,
+            "quote_volume_days": 3352,
+            "row_metadata_sha256": "11f0b5640b9ae83c6a2d7723912f1b4c72ce30fe1f38724d70f5c7a1394a5589",
+            "rows": 3353,
+            "source": "binance",
+            "symbol": "BTCUSDT"
+          },
+          "us_equity/DBC": {
+            "clock_proximity_days": 0,
+            "first": "2016-10-20",
+            "last": "2026-10-21",
+            "market": "us_equity",
+            "native_volume_days": 2514,
+            "passing_dates": 2514,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "0a7d7cf218df20cf037775273f0cac3661e12a6292ca51150eee47be96155be3",
+            "rows": 2514,
+            "source": "alpaca",
+            "symbol": "DBC"
+          },
+          "us_equity/GLD": {
+            "clock_proximity_days": 0,
+            "first": "2016-10-20",
+            "last": "2026-10-21",
+            "market": "us_equity",
+            "native_volume_days": 2514,
+            "passing_dates": 2514,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "648c93d72dc20aa48e1163b7853c1712154493a497ec7637e7ffe3ae220f0e9e",
+            "rows": 2514,
+            "source": "alpaca",
+            "symbol": "GLD"
+          },
+          "us_equity/QQQ": {
+            "clock_proximity_days": 0,
+            "first": "2016-10-13",
+            "last": "2026-10-21",
+            "market": "us_equity",
+            "native_volume_days": 2519,
+            "passing_dates": 2519,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "cf3acdce181a6e31dc0514f69fe4fd3f167bbc43534042a506419e64ddb09462",
+            "rows": 2523,
+            "source": "alpaca",
+            "symbol": "QQQ"
+          },
+          "us_equity/SPY": {
+            "clock_proximity_days": 0,
+            "first": "2016-10-13",
+            "last": "2026-10-21",
+            "market": "us_equity",
+            "native_volume_days": 2519,
+            "passing_dates": 2519,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "471569a420ae1c29273d7c661e53398d9ad16bbc338d186780ee0bd7e4a0194f",
+            "rows": 2523,
+            "source": "alpaca",
+            "symbol": "SPY"
+          },
+          "us_equity/TLT": {
+            "clock_proximity_days": 0,
+            "first": "2016-10-20",
+            "last": "2026-10-20",
+            "market": "us_equity",
+            "native_volume_days": 2513,
+            "passing_dates": 2513,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "56263b5474b46f8813d17b0bb75a76a5bd7e98ad795fd1c222c7d7c83e950c15",
+            "rows": 2513,
+            "source": "alpaca",
+            "symbol": "TLT"
+          },
+          "us_equity/UUP": {
+            "clock_proximity_days": 0,
+            "first": "2016-10-20",
+            "last": "2026-10-20",
+            "market": "us_equity",
+            "native_volume_days": 2513,
+            "passing_dates": 2513,
+            "quote_volume_days": 0,
+            "row_metadata_sha256": "2fe3672b63a62cf87629d6c9d409e23d69993c5e46e3141f6f887ca73d326109",
+            "rows": 2513,
+            "source": "alpaca",
+            "symbol": "UUP"
+          }
+        },
+        "deep": {
+          "largest_episode_origin_share": 0.7942857142857143,
+          "largest_episode_start": "2022-06-12",
+          "nonempty_sided_episodes": 14,
+          "remaining_separated_after_largest_episode": 5,
+          "scorable_origins": 350,
+          "separated_labels": 14,
+          "side": "ge",
+          "threshold": 0.6
+        },
+        "funding_receipt": {
+          "funding_mark_price": {
+            "clock_proximity_days": 0,
+            "clock_proximity_observations": 0,
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:54:39.754000+00:00",
+            "first_observation": "2023-10-31T08:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-22T00:00:00.007000+00:00",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "643b69f4c67932f37fadf07d705894f8791b44f2cc1d8bd025a035f34fe36c65",
+            "rows": 7797,
+            "source_visibility": [
+              "FIRST_OBSERVED"
+            ],
+            "unique_observations": 3261,
+            "valid_rows": 3261
+          },
+          "funding_rate": {
+            "clock_proximity_days": 0,
+            "clock_proximity_observations": 0,
+            "distinct_public_vintage_dates": 0,
+            "first_commit_gated_utc": null,
+            "first_local_collection_utc": "2026-10-14T15:54:03.138000+00:00",
+            "first_observation": "2019-09-10T08:00:00+00:00",
+            "first_public_proxy_utc": null,
+            "last_observation": "2026-10-22T00:00:00.007000+00:00",
+            "public_version_rows_by_cutoff": 0,
+            "receipt_joined_rows_by_cutoff": 0,
+            "row_sha256": "3bfff387eaa41798538a02a46e2bbfea6ae332ea89a6c3e2ae27846eeedf5340",
+            "rows": 7797,
+            "source_visibility": [
+              "FIRST_OBSERVED"
+            ],
+            "unique_observations": 7797,
+            "valid_rows": 7797
+          }
+        },
+        "unverified_candidates": [
+          "巨鲸综合分数及权重",
+          "未平仓量与清算首版",
+          "可追溯历史主动买卖/订单簿深度",
+          "同意口径的市场广度版本"
+        ]
+      },
+      "outcome": "M0 数据审计或方案设计完成"
+    },
+    {
+      "experiment_id": "design-and-gates",
+      "metrics": {
+        "coverage": {
+          "related_seed_ids": [
+            "basket.drawdown",
+            "drawdown.acceleration",
+            "drawdown.duration",
+            "drawdown.losing_streak",
+            "drawdown.peak",
+            "drawdown.recovery",
+            "drawdown.relative",
+            "drawdown.rolling",
+            "drawdown.shock",
+            "drawdown.speed",
+            "product.vol_drag",
+            "risk.downside_vol",
+            "risk.realized_vol",
+            "risk.vol_change",
+            "risk.vol_percentile",
+            "risk.vol_term",
+            "trend.agreement",
+            "trend.breakout_distance",
+            "trend.duration",
+            "trend.efficiency",
+            "trend.ema",
+            "trend.ma_distance",
+            "trend.ma_slope",
+            "trend.sma"
+          ],
+          "seed_factor_definitions": 45
+        },
+        "grades": {
+          "archive-only": "最新/归档行情、链上及版本不全的宏观仅作描述或已见历史诊断。",
+          "independent-forward": "M0未采集、未预测、未评分，样本0。",
+          "public-as-of": "只认可已核发布/版本日期语义的重构，用实际决策截止连接；同日精确时点未知。",
+          "strict-as-of": "要有当时实际接收、可用和规范化提交凭证；目录聚合或原始记录近钟只见证接收线索。"
+        },
+        "local_source_sha256": {
+          "data/local/data_center/checkpoints/honghao2027/committed.json": "fc50a764dc738ff408d1e4a8720f3944312b90ce6a9f6c776b1b876e10113303",
+          "data/local/data_center/checkpoints/scheduler_stop.json": "03b967ed8ba2aa3be21dbb518621f3a39b04ba9ed6c7a886070fe8a88fba4350",
+          "data/local/data_center/control.json": "6ec13a7cf1e80f0c7af1f40ab9e87ce116ed69296e2bf333d7663b04d1082e82",
+          "data/local/data_center/normalized/manifest.json": "bec407a5ecdd059dd7fe103767466bd7573c7faea3564683df2403e783da12af",
+          "data/local/market_research/classic_all_weather/risk-parity-v2_1_0/history_inputs/CPIAUCNS_initial.json": "2dbce3f171ba9df2577892fc6dfb7a2621234c6a425b396f09cb486e31475469",
+          "data/local/market_research/classic_all_weather/risk-parity-v2_1_0/history_inputs/manifest.json": "629e91055e67c8a19823a197b15f727288e69021ac0033af727087395fc49fbf",
+          "data/local/market_research/classic_all_weather/risk-parity-v2_1_0/history_inputs/nber_cycles.html": "6355239620bd9a76eb3ea17312ae316fdce9c8278126a967012a492949083967",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/DBC.json": "9f91677cb793a11332ac46b01a5db989c862fe21c6d06292edf936730455d4e2",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/GLD.json": "1f9cc9acddb13c334167dc1511581ec398ee10b55c81518e29b63475f1955736",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/SPY.json": "0a4056427d31522e1904b5ead6f13310df900ef67ec6237eb4b06f6d9977d2cc",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/TLT.json": "2bf2fa79ab9879dcdd2120578098a4fdf6b3d9a3537c25ccd3b798a65d80280a",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/gdp_vintage.json": "bc7cbe706b0e8c72c573dcf7d40f5e5f8b7431da0dacad1cc67137f687e31dc6",
+          "data/local/market_research/classic_all_weather/risk-parity-v4_0_0/inputs/manifest.json": "e4dfefda39d1867da5158f97bd62d84276805468021b2f04987c075cb294d889",
+          "data/local/market_research/classic_all_weather/risk-parity-v5_0_0/fred_dff.csv": "7c30c3248db83fe2d9389db3448a0082fe3734498189b5d0f034e00b82d37fd0",
+          "internal/quant/factorhub/catalog.go": "5c66ae74a4709b1da4a7b41386c703ee25776c53d8d1ee84456f109b7c47b5b1"
+        },
+        "research_gates": {
+          "A": "长档案机制可描述，BTC 同窗可比较经济周期不足。",
+          "B": "冻结价格和减半可进行描述性重置对照；完整链上和社会候选阻塞。",
+          "C": "量、资金费时点另行核验；当前保持描述性与预注册，正式效果不启动。",
+          "D/E": "WAIT_FOR_A_B_C",
+          "forward": "USER_AUTH_REQUIRED"
+        },
+        "stages": {
+          "A": "月/季状态、整经济周期事件复核；BTC样本留作错位描述。",
+          "B": "日线状态变化、整BTC周期留一及风险重置事件；不重启365日收益。",
+          "C": "7/30/90日候选、先冻结主期限，以事件和验证折判断支持。",
+          "D/E": "A/B/C 独立成立之后才登记模型交互或两类资金配置。"
+        },
+        "status": "M0_AUDIT_AND_DESIGN_ONLY"
+      },
+      "outcome": "M0 数据审计或方案设计完成"
+    }
+  ],
+  "failed_experiments": [
+    "v2 单因子及交互未通过；v3 MVRV/WALCL 缺正式预测增量；旧30日价格趋势两档案在强基线下为负。",
+    "v3 等预算配置及固定资本各自未通过，深跌样本集中、前瞻为0。"
+  ],
+  "input_hash": "2894813f2af663bc40153bc28c6f6499d315ec2143e123f4b45ac0c87c796c44",
+  "limitations": [
+    "原 365 日路径结案。较短期限仅适用既定任务与独立批准的主标签。",
+    "相同 BTC 市场的现货和参考档案不增加独立样本。NBER 回顾标签及事后确认周期仅供评价。",
+    "MVRV/WALCL 无正式预测增量。批量回填、公布代理、近钟接收不等价；没有逐日原始收据核验的变量保持降级。",
+    "原趋势各强基线负增量，深跌样本集中。八年、AI 延长周期及私有鲸鱼档位尚不能被当前材料正式检验。",
+    "M0 不生产新的效果统计、时点回测、交易执行与前瞻收据。"
+  ],
+  "output_hash": "4a87ab3335840821d882cdf234b3896443fd2bb77788cb4e63643981d8980490",
+  "project_id": "crypto-cycle-surface",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "python -B -m research_hub.v4_m0 H:/Quant <empty-output-dir> --code 629b9dfdd5de1ff97640042d39ebaff2de45747f",
+  "robustness_results": [
+    "保留原20/40/60%回撤两侧、去最大事件/折与跨周期方法；本轮仅复核已见证据。"
+  ],
+  "run_id": "multiscale-v4-m0-01",
+  "task_id": "v4-m0-evidence-and-design",
+  "task_version": "v1"
+}
