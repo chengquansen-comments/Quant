@@ -1,0 +1,8 @@
+subject,source,first,last,coverage_verification,type,historical_missingness
+five CME products,Databento GLBX.MDP3,2010-06 per vendor,2026-11-30,"in-principle dataset span, not acquired or independently validated",REAL_DATED_CONTRACT_SCHEMA_ONLY,Unknown per contract and original publication
+five CME products,CME DataMine,not independently verified,2026-11-30,official route commercial history,LICENSED_NO_LOCAL_PANEL,Unknown
+CL only,FinzData offer,2007-01-02,2026-11-10,"limited published claim and package ceiling, not acquired",DECLARED_DATED_OHLC_NOT_VERIFIED_SETTLEMENT,Unknown
+CLK20 only,CFTC field receipt,2020-04-20,2020-04-20,"one sample trade session, no contemporaneous timestamp",REAL_DATED_SAMPLE_ONLY,not measurable
+M1 method change regime,published rule boundary only,2017-01-06 after close,2026-11-30,less than ten years after documented eligibility change. Full-window earlier matrices unverified,HISTORICAL_MATRIX_GAP,not measurable
+five products,local DuckDB,none verified,none verified,read-only qualified catalogue query,NO_DATED_CONTRACT_PANEL,not measurable
+GC=F,archived Yahoo chart,2000-08-30,2026-11-30,source metadata: continuous not enough,LOCAL_CONTINUOUS_ONLY,zero per-expiry observations

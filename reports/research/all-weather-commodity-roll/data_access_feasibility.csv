@@ -1,0 +1,13 @@
+source_id,access_test,access_budget_and_cost,redistribution,reproducibility_gap,disposition,source_url,checked_date_china,actual_authorized_spend_usd,sample_sha256,ten_year_complete_local_receipt
+CME_WEB,已核文档与样式；未批量拉行情,网页公开参考，无费用；下载完整历史另查DataMine,官网行情为参考，授权及历史重分发未核,当日报价不可倒置成原结算时点已知；版本、理论结算与成交须分开,PARTIAL_PUBLIC_REFERENCE,https://www.cmegroup.com/trading/about-settlements.html,2026-12-11,0,,False
+CME_DATAMINE,产品文档可核；未订购,历史授权/付费，精确总价未报价，实际支出0,按用途和许可，不发布原始报价，待证,需要逐月结算、定义、量与OI以及时点文件完整核验,CONDITIONAL_AUTHORIZED_PURCHASE_ONLY,https://www.cmegroup.com/market-data/datamine-historical-data.html,2026-12-11,0,,False
+ICE_EOD,已核公开文件、订购及字段说明,年订阅/一次性历史包，品种费用和许可未核实,托管授权及使用条件要确认,ICE WTI与NYMEX CL不是同一交易账本，不用其自动补缺,SUPPLEMENT_NOT_TARGET_PRIMARY,https://www.ice.com/report-center/data-subscription,2026-12-11,0,,False
+DATABENTO,官方说明已核，未下载授权历史,按用量历史定价，新用户宣传125美元抵扣不等于免费访问；本轮未开账户/未估单，精确费用未核,受原发布方许可及历史用途限制,GLBX覆盖起点不担保每个月/字段、历史公告或FND完整；开盘窗口冲击另核,FIRST_QUOTE_CANDIDATE_UNAUTHORIZED,https://databento.com/docs/datasets/glbx-mdp3,2026-12-11,0,,False
+NASDAQ_CHRIS,核对系列识别，未证明指数可下载或全窗覆盖,未验证通用免费端点；按系列许可、不订阅,逐系列核当时授权；未取得原数据,缺同日各备选远月、真正持仓量和原次序,NOT_A_CONTRACT_PANEL,https://data.nasdaq.com/data/CHRIS/CME_CL1-crude-oil-futures-continuous-contract-1-cl1-front-month,2026-12-11,0,,False
+CFTC_COT,文档核对，无批次下载,公开报告不付费,官方站点文档公开查看,周度视图不能回填日度逐月OI,CONTEXT_ONLY,https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm,2026-12-11,0,,False
+CFTC_WTI,本轮实际核验三字段样例,公开免费；摘字段并保留散列,保留数值事实与来源，不转载文档全文,一日单月，不能复建地平线、全曲线或交易成本,VERIFIED_SMALL_SAMPLE,https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download#page=26,2026-12-11,0,6338fa2f19d38408dd6dfdefbfcd7f5d794dd1abf10f96f284bf2d56f7dd2ff0,False
+EIA,官方档案日期与顺位口径已核；未批量下载,公开参考，未批量获取,政府统计公开入口；带第三方内容不自动分发,4期限档仍不足13月适格候选、交割及Q值,CROSS_CHECK_ONLY,https://www.eia.gov/dnav/pet/pet_pri_fut_s1_d.htm,2026-12-11,0,,False
+SPDJI,核对公开方法和目录,文档公开；数据许可/年度历史公告全量尚未证实,指数值/名单使用权限须确认,不能倒推出实际换仓时间和执行价,RULES_PARTIAL_POINT_IN_TIME,https://www.spglobal.com/spdji/en/indices/commodities/sp-gsci-dynamic-roll/,2026-12-11,0,,False
+DBIQ,已核前后披露,公开SEC条款；完整月度历史权重与规则数据牌照未知,SEC公开阅读，完整指数数据另核,缺历史规则和逐月合同选择收据,REFERENCE_ONLY_NO_OWN_BACKTEST,https://www.sec.gov/Archives/edgar/data/1328237/000119312525270307/dbc-20250930.htm,2026-12-11,0,,False
+FINZ,查看产品报价和字段，无付款,CL历史页面标价49美元，只是该单品供应商报价，非研究最小完整包；未购买,许可需独立核验,close不是已验证settle，且缺读数时点、合约规则与即时成本,PRICE_INDICATION_ONLY,https://finzdata.com/futures/cl,2026-12-11,0,,False
+FRED,只核定义,公开基准，未新增行情缓存,公开序列按FRED来源标注及版本,须以规范利率变现、实际账户现金计息，不把折现率直接当总回报,COLLATERAL_REFERENCE_ONLY,https://fred.stlouisfed.org/series/DTB3,2026-12-11,0,,False

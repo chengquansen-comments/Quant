@@ -1,0 +1,2 @@
+symbol,source,classification,mark_count,first,last,exchange_metadata,source_sha256,raw_ref
+GC=F,archived Yahoo chart,continuous; no back-adjustment independently verified,6671,2000-08-30,2026-11-30,CMX,e2275d91675a7784c30508b007fcb411f26c8eb8e19873a2734e0ad4a3f0af18,data/local/ai_all_weather/history/raw/GC-F.json.gz

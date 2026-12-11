@@ -1,0 +1,6 @@
+symbol,instrument,venue,multiplier,price_quote,roll_mapping,screen_limitation,official_contract_source,main_candidate,local_dated_marks_detected,check_result,ten_year_common_rule_evidence,same_notional_collateral_frame_ready
+CL,WTI轻质低硫原油,NYMEX,1000桶,美元/桶,S&P GSCI CL，现行k=3,优先调查。交割库欣和近到期负价尤其需要逐月期限、结算flags与实时收据；FND及平台强制平仓以原期次核对,https://www.cmegroup.com/markets/energy/wti-crude-oil-futures.contractSpecs.html,False,0,PREFERRED_FOR_BOUNDED_DATA_REQUEST_ONLY,False,synthetic only
+GC,黄金期货,COMEX,100金衡盎司,美元/金衡盎司,S&P GSCI GC，现行k=1,本地连续GC=F不保留同日逐月价格；交割期前需核对FND和最后交易日,https://www.cmegroup.com/markets/metals/metals-product-guide,False,0,BLOCKED_CONTINUOUS_ONLY,False,synthetic only
+HG,铜期货,COMEX,25000磅,美元/磅,COMEX HG 与 S&P方法中的铜 MCU（LME）不自动等价,需确认交易所交割点、币种、规格和LME日历。不能用COMEX HG替代原规则历史,https://www.cmegroup.com/markets/metals/metals-product-guide,False,0,BLOCKED_LME_MAPPING_AND_DATED_PANEL,False,synthetic only
+ZC,玉米期货,CBOT,5000蒲式耳,美分/蒲式耳,S&P方法 Chicago Corn C，现行k=1；Globex ZC,季节性挂牌与FND交割，报价先美分转换美元，按每期活跃月份,https://www.cmegroup.com/markets/agriculture/grains/corn/contractSpecs.html,False,0,BLOCKED_DATED_PANEL_AND_CALENDAR,False,synthetic only
+NG,Henry Hub天然气,NYMEX,10000 MMBtu,美元/MMBtu,S&P GSCI NG，现行k=1,季节性与远月流动性，物理交割期需核对，按2017后矩阵及旧规则分别验证,https://www.cmegroup.com/markets/energy/natural-gas/natural-gas/contractSpecs.html,False,0,BLOCKED_DATED_PANEL_AND_LIQUIDITY,False,synthetic only

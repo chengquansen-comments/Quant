@@ -1,0 +1,126 @@
+{
+  "synthetic_only": true,
+  "all_passed": true,
+  "cases": {
+    "contango_at_settle": {
+      "ending_cash": "10000",
+      "prior_position_mark_pnl": "0",
+      "trade_to_mark_pnl": "0",
+      "explicit_fees": "0",
+      "collateral_pnl": "0",
+      "marked_gross_notional": "8000",
+      "stress_notional": "8000",
+      "encumbered_margin": "3000",
+      "free_cash": "7000",
+      "turnover_notional": "16000",
+      "positions": {
+        "OLD": "0",
+        "FAR": "8"
+      }
+    },
+    "fee_and_slippage": {
+      "ending_cash": "9979.50",
+      "prior_position_mark_pnl": "0",
+      "trade_to_mark_pnl": "-18.0",
+      "explicit_fees": "4.50",
+      "collateral_pnl": "2",
+      "marked_gross_notional": "8000",
+      "stress_notional": "8000",
+      "encumbered_margin": "3000",
+      "free_cash": "6979.50",
+      "turnover_notional": "15998.0",
+      "positions": {
+        "OLD": "0",
+        "NEAR": "8"
+      }
+    },
+    "dynamic_initial": {
+      "ending_cash": "9979.50",
+      "prior_position_mark_pnl": "0",
+      "trade_to_mark_pnl": "-18.0",
+      "explicit_fees": "4.50",
+      "collateral_pnl": "2",
+      "marked_gross_notional": "8000",
+      "stress_notional": "8000",
+      "encumbered_margin": "3000",
+      "free_cash": "6979.50",
+      "turnover_notional": "15998.0",
+      "positions": {
+        "OLD": "0",
+        "FAR": "8"
+      }
+    },
+    "standard_next": {
+      "ending_cash": "10221.50",
+      "prior_position_mark_pnl": "240",
+      "trade_to_mark_pnl": "0",
+      "explicit_fees": "0",
+      "collateral_pnl": "2",
+      "marked_gross_notional": "8240",
+      "stress_notional": "8240",
+      "encumbered_margin": "3000",
+      "free_cash": "7221.50",
+      "turnover_notional": "0",
+      "positions": {
+        "OLD": "0",
+        "NEAR": "8"
+      }
+    },
+    "dynamic_next": {
+      "ending_cash": "10381.50",
+      "prior_position_mark_pnl": "400",
+      "trade_to_mark_pnl": "0",
+      "explicit_fees": "0",
+      "collateral_pnl": "2",
+      "marked_gross_notional": "8400",
+      "stress_notional": "8400",
+      "encumbered_margin": "3000",
+      "free_cash": "7381.50",
+      "turnover_notional": "0",
+      "positions": {
+        "OLD": "0",
+        "FAR": "8"
+      }
+    },
+    "negative_mark": {
+      "ending_cash": "9500",
+      "prior_position_mark_pnl": "-500",
+      "trade_to_mark_pnl": "0",
+      "explicit_fees": "0",
+      "collateral_pnl": "0",
+      "marked_gross_notional": "300",
+      "stress_notional": "2500",
+      "encumbered_margin": "500",
+      "free_cash": "9000",
+      "turnover_notional": "0",
+      "positions": {
+        "OLD": "1"
+      }
+    },
+    "intraday_rebalance": {
+      "ending_cash": "10175.50",
+      "prior_position_mark_pnl": "200",
+      "trade_to_mark_pnl": "-20",
+      "explicit_fees": "4.50",
+      "collateral_pnl": "0",
+      "marked_gross_notional": "8240",
+      "stress_notional": "8240",
+      "encumbered_margin": "3000",
+      "free_cash": "7175.50",
+      "turnover_notional": "16260",
+      "positions": {
+        "OLD": "0",
+        "FAR": "8"
+      }
+    },
+    "rejected": [
+      "MARK_NOT_KNOWN",
+      "DELIVERY_RISK",
+      "NOTIONAL_CAP",
+      "MARGIN_CAP"
+    ]
+  },
+  "exact_pair_ending_cash_difference_usd": 160,
+  "unit": "USD, Decimal values serialized as strings",
+  "truth": "synthetic arithmetic only"
+}

@@ -1,0 +1,41 @@
+{
+  "version": "AW-NG-ROLL@1.0.0",
+  "stage": "ROLL-0",
+  "research_chain": "all-weather-commodity-roll",
+  "i0_evidence": "2c2e2e46ecda5581205ee1f0048167856803c4f7",
+  "i0_closure": "6a679ffa3ff44dd427a583e36f86016b4bb1c5ba",
+  "baseline": "ERC100-M4375@1.2.0",
+  "cutoff": "2026-11-30",
+  "review_scope": [
+    "ROLL-0A rule vintages",
+    "ROLL-0B existing local data and bounded public sample evidence",
+    "ROLL-0C five-instrument selection by documented quality only",
+    "ROLL-0D synthetic ledger checks"
+  ],
+  "methods": [
+    "M0 S&P GSCI standard",
+    "M1 S&P GSCI Dynamic Roll",
+    "M2 DBC DBIQ Optimum Yield as reference only"
+  ],
+  "candidate_symbols": [
+    "CL",
+    "GC",
+    "HG",
+    "ZC",
+    "NG"
+  ],
+  "priority": "CL first for feasibility, no return ranking",
+  "minimum_years": 10,
+  "minimum_conditions": 2,
+  "contango_and_backwardation_min_each": 8,
+  "event_years": 3,
+  "external_budget_usd": 0,
+  "paid_orders": false,
+  "new_production_collection": false,
+  "bulk_download": false,
+  "historical_strategy_pnl": false,
+  "portfolio_replacement": false,
+  "roll_1_authorized": false,
+  "time_rule": "Compare documented effective_at, first receipt and decision clock. Date-only public notices conservatively available next eligible full trading session.",
+  "synthetic_tests": "Signed settlement differences and independent trade-to-mark legs, nonnegative cash/fully collateralized notional, separate margin, fees, collateral, delivery, timing. Neither real prices nor returns enter tests."
+}

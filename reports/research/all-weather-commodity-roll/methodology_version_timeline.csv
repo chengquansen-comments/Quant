@@ -1,0 +1,9 @@
+event_id,method,source_document_date,effective_date_or_bound,time_precision,status,what_changes,source_url
+GSCI_PUBLIC,M0,2025-10,2025-10 public document only,month,DOCUMENT_VERSION,现行指数方法。月内披露日和逐条生效日未完全重建，不外推早期,https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-gsci.pdf
+DR_LAUNCH,M1,current provider metadata,2011-01-26,date,VERIFIED_LAUNCH_METADATA,官方当前索引及方法比较表为1月26。2012评论写1月27收盘起点，首个有效观测/发布时间仍需同期公告，两个口径不混用,https://www.spglobal.com/spdji/en/indices/commodities/sp-gsci-dynamic-roll/
+DR_INTRO_CONFLICT,M1,2012-04,2011-01-27 close as cited,retrospective,CROSS_SOURCE_DATE_OFFSET,旧评论中的起点与当前metadata不同。禁止计为基金可用历史,https://www.spglobal.com/spdji/en/documents/commentary/MarketAttributes_Commodities_Apr_2012.pdf#page=10
+DR_LIQ,M1,date-indexed in Appendix C,2017-01-06 after close,date/close,EFFECTIVE_DATE_ONLY,年度合约资格审查增设公式化流动性规则。历史逐月矩阵与原始发布时点尚未取得,https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-gsci-dynamic-roll.pdf
+DBC_OY,M2,October 2026 retrospective digest,2006-05-24 / 2009-10-19,retrospective dates,REFERENCE_LINEAGE,DBC从非Optimum Yield进入择月版本，2009-10-19再换多元商品中间基准。历史仅作血缘,https://www.invesco.com/us-rest/contentdetail?contentId=e7b43972-ca85-4aad-9e44-9e3971ccc0ed#page=10
+DBC_CHANGE,M2,2025-11-06 signed Form 10-Q,2025-11-10,filing date and known effective date,VERIFIED_BOUNDARY,扩大候选，剔除低流动合约、年审权重、板块与品种上下限及月度偏离校正；不能视为仅改变展期,https://www.sec.gov/Archives/edgar/data/1328237/000119312525270307/dbc-20250930.htm
+DBC_CONFIRM,M2,2026 Form 10-K for 2025,2025-11-10,retrospective,CONFIRMATION_ONLY,确认规则结构及日期，不能充当切换日之前的实时可见收据,https://www.sec.gov/Archives/edgar/data/1328237/000119312526083563/dbc-20251231.htm
+DR_PUBLIC_REFERENCE,M1,2024-12,version cover month only,month,DOCUMENT_VERSION,2026-12-11核对的主方法版本，正文与第3日确定口径、附录适格变更均来自该版。不能外推至全部早期历史,https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-gsci-dynamic-roll.pdf

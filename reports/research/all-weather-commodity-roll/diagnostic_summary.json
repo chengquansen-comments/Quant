@@ -1,0 +1,30 @@
+{
+  "version": "AW-NG-ROLL@1.0.0",
+  "stage": "ROLL-0",
+  "outcome": "BLOCKED",
+  "initial_baseline": "ERC100-M4375@1.2.0",
+  "audited_instruments": [
+    "CL",
+    "GC",
+    "HG",
+    "ZC",
+    "NG"
+  ],
+  "method_rows": 4,
+  "source_rows": 12,
+  "required_field_rows": 18,
+  "locally_detected_candidate_contract_marks": 0,
+  "local_catalogue_scan_rows": 0,
+  "local_continuous_sources": 1,
+  "controlled_public_sample_fields": 3,
+  "sample_sha256": "6338fa2f19d38408dd6dfdefbfcd7f5d794dd1abf10f96f284bf2d56f7dd2ff0",
+  "local_complete_ten_year_joint_window": false,
+  "historical_rule_vintage_complete": false,
+  "main_candidate": null,
+  "preferred_if_data_cleared": "CL",
+  "provider_pricing": "Databento exact bounded history quote pending authorization. CME DataMine quote/licence not obtained. FinzData CL USD49 product indication excludes unverified required fields.",
+  "spend_usd": 0,
+  "historical_strategy_pnl": false,
+  "roll_1_started": false,
+  "production_modified": false
+}

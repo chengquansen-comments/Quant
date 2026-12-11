@@ -1,0 +1,9 @@
+record,value,verified_clock,gap,policy
+M0,"CPW, contract schedule, event exclusions","pre-announced, actual archived calendar unverified",Missing old matrices and notice receipt,Require before applicable roll window
+M1,third-day close DCRP and matrix,information beyond third-day close only when received,No original receipt or historical rule matrix,"At least next permissible execution after decision, versioned exception path"
+M2,2025 DBIQ switch,filing date precedes official effective date,Full earlier methodology editions and timestamps not obtained,"Use change boundary only, not intraday signal proof"
+CME public,settlements with midnight delayed publication,"midnight CT public version, not exchange settlement instant",Initial exchange distribution is not identical to public webpage time,Never backdate a webpage download to trade-date close
+Databento,ts_event vs ts_recv vs ts_ref,"separate exchange event, vendor arrival, observation reference","No actual entitled archive retrieved. Need flags, revision and missing settlements","Use as-of timestamps and correction precedence, not today-vintage fill"
+CFTC COT,Tuesday reference normally Friday release,market report timing,Exceptional release timestamp and no tenor-level OI,Macro/position context only
+CFTC special case,trade session CLK20 2020-04-20,published later in retrospective report,Actual market announcement timestamp unknown,"Historical sample verification, not executable input"
+Local catalogue,FIRST_OBSERVED,"QuantSaaS local receipt, not contemporaneous exchange release",Directly dated futures not verified,Do not infer a historical trading timestamp from seeing later archives

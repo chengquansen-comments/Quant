@@ -1,0 +1,4 @@
+"venue","root","contract_month","derived_symbol","trade_session","field","value_usd_per_barrel","public_report","observation_clock","release_precision"
+"NYMEX","CL","2020-05","CLK20","2020-04-20","opening_trade_reference","17.73","https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download#page=26","trade session label, not UTC midnight","retrospective, not source receive timestamp"
+"NYMEX","CL","2020-05","CLK20","2020-04-20","intraday_low_reference","-40.32","https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download#page=26","trade session label, not UTC midnight","retrospective, not source receive timestamp"
+"NYMEX","CL","2020-05","CLK20","2020-04-20","settlement","-37.63","https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download#page=26","trade session label, not UTC midnight","retrospective, not source receive timestamp"
