@@ -1,0 +1,272 @@
+{
+  "protocol_id": "btc-realized-cap-r0-synthetic@1.0.0",
+  "task_commit": "61113866cf885c0cf152aebe9e77ed5e26b10d92",
+  "task_path": "research_hub/inbox/crypto-v4-1-s2-r0-realized-cap-reconstruction-feasibility.v1.json",
+  "run_id": "cycle-scenarios-v4-1-s2-r0-01",
+  "source": "人工固定合成簿记，单位为整数 sat 与整数美分每 BTC 。报价和截止取人工顺序钟，与任何真实市场无关。",
+  "limits": {
+    "transactions": 1000,
+    "utxo": 10000,
+    "blocks": 100,
+    "cpu_seconds": 60,
+    "process_committed_bytes": 268435456,
+    "output_bytes": 10485760
+  },
+  "rules": {
+    "cap_numerator": "Sum(live sat times selected integer cents per BTC); exact division by 100000000 yields USD cents. No rounding inside arithmetic.",
+    "supply": "All live representable sat, incl immature coinbase; explicit burn removed; immature coinbase cannot be spent within 100 blocks. Subsidy supplied by fixture only.",
+    "visibility": "Version available only after public, receipt, commit and manifest. Confirmations n=known tip height - candidate height + 1. Synthetic values are monotone ordinal timestamps."
+  },
+  "seed": {
+    "tip": "seed",
+    "height": 1000,
+    "coin": [
+      "old:0",
+      100,
+      "d0",
+      900,
+      false
+    ]
+  },
+  "prices": {
+    "d0": [
+      {
+        "version": "d0-v1",
+        "cents": 200,
+        "clocks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "d1": [
+      {
+        "version": "d1-v1",
+        "cents": 300,
+        "clocks": [
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    ],
+    "d2": [
+      {
+        "version": "d2-v1",
+        "cents": 400,
+        "clocks": [
+          6,
+          7,
+          7,
+          8
+        ]
+      },
+      {
+        "version": "d2-v2",
+        "predecessor": "d2-v1",
+        "cents": 450,
+        "clocks": [
+          10,
+          12,
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "a",
+      "prev": "seed",
+      "height": 1001,
+      "day": "d1",
+      "clocks": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "subsidy_sat": 50,
+      "coinbase": [
+        [
+          "coin-a:0",
+          55,
+          true
+        ]
+      ],
+      "transactions": [
+        {
+          "inputs": [
+            "old:0"
+          ],
+          "outputs": [
+            [
+              "a-output:0",
+              90,
+              true
+            ],
+            [
+              "a-burn:0",
+              5,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prev": "a",
+      "height": 1002,
+      "day": "d2",
+      "clocks": [
+        4,
+        5,
+        6,
+        6
+      ],
+      "subsidy_sat": 50,
+      "coinbase": [
+        [
+          "coin-b:0",
+          53,
+          true
+        ]
+      ],
+      "transactions": [
+        {
+          "inputs": [
+            "a-output:0"
+          ],
+          "outputs": [
+            [
+              "b-output:0",
+              87,
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "prev": "a",
+      "height": 1002,
+      "day": "d2",
+      "clocks": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "subsidy_sat": 50,
+      "coinbase": [
+        [
+          "coin-fork:0",
+          54,
+          true
+        ]
+      ],
+      "transactions": [
+        {
+          "inputs": [
+            "a-output:0"
+          ],
+          "outputs": [
+            [
+              "fork-output:0",
+              84,
+              true
+            ],
+            [
+              "fork-burn:0",
+              2,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "seed",
+      100,
+      100,
+      20000
+    ],
+    [
+      "a_fee_burn_and_coinbase",
+      145,
+      145,
+      43500
+    ],
+    [
+      "b_no_price_asof_7",
+      195,
+      55,
+      null
+    ],
+    [
+      "b_first_price_asof_9",
+      195,
+      195,
+      72500
+    ],
+    [
+      "b_revision_asof_14",
+      195,
+      195,
+      79500
+    ],
+    [
+      "b_replay_old_cutoff_asof_9",
+      195,
+      195,
+      72500
+    ],
+    [
+      "two_confirmations_asof_7",
+      145,
+      145,
+      43500
+    ],
+    [
+      "undo_b",
+      145,
+      145,
+      43500
+    ],
+    [
+      "fork_revision_asof_14",
+      193,
+      193,
+      78600
+    ],
+    [
+      "undo_fork",
+      145,
+      145,
+      43500
+    ],
+    [
+      "replay_b_first_price",
+      195,
+      195,
+      72500
+    ]
+  ],
+  "failures": [
+    "same-ID different payload",
+    "missing prevout",
+    "duplicate input",
+    "immature coinbase",
+    "nonparent block",
+    "attempt to undo wrong tip",
+    "missing same-version market price/partial realized cap",
+    "block not yet visible or under-confirmed"
+  ]
+}
