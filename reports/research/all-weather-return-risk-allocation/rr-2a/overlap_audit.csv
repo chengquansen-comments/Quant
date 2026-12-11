@@ -1,0 +1,4 @@
+source,records,overlap,decision,evidence
+AW-RR@1.1.0,768,成熟收益预测、资产评价及固定1pp，无正式动态净值,独立核验I5/E4定义及I5主负面裁决,17e4cc2c795a2ba4b32fbf37da75d3cd4456408c
+v2.1管线A,8,既有EWMA、长短混合、Ledoit–Wolf；旧50%静态锚,复用风险算法，冻结ERC100其余层后做独立配置比较,tools/market/all_weather_v21/pipe_a.py
+DEST-1,4,同节点固定金债转移比较及统一费用,复用D1金债、成交、现金及两种延迟,a04d29897a86bad67915e8706b3e608f88fd88d5

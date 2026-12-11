@@ -1,0 +1,16 @@
+route,state,dates,mean_daily_return,daily_mean_SPY_weight,daily_mean_euler_SPY,diagnostic
+A0,股债负相关,3599,0.0003132175296906051,0.2538241335262096,0.30870509516845934,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A0,股债正相关,1055,0.0002487600965774389,0.26713405129538825,0.29388845191267593,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A0,股债相关≥0.3,304,0.00023039066960902968,0.2672662914475074,0.26338078562702133,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A1,股债负相关,3599,0.00033136602551889834,0.27213158876298316,0.34425230971359966,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A1,股债正相关,1055,0.0002335379309699209,0.2766339811480761,0.3049135746285396,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A1,股债相关≥0.3,304,0.0002549933344139415,0.2733444996001568,0.26958295589323517,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A2,股债负相关,3599,0.0003196713545330126,0.2567795126063351,0.31518347061091123,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A2,股债正相关,1055,0.00023891852931312647,0.26900162973146563,0.2945758341594922,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A2,股债相关≥0.3,304,0.00023643147102589998,0.2653784488680589,0.2596436227661575,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A3,股债负相关,3599,0.00030473460537272344,0.2508758719757468,0.2943282755479303,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A3,股债正相关,1055,0.00025394144841237314,0.2783893686329657,0.30522373868285446,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A3,股债相关≥0.3,304,0.00023201741317623986,0.2785764131503187,0.27242590064592476,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A4,股债负相关,3599,0.0003206794612999744,0.2672539348306276,0.3270140752494921,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A4,股债正相关,1055,0.0002596951456880228,0.2791223017646715,0.308270691552442,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary
+A4,股债相关≥0.3,304,0.0002306291824785229,0.27680283117244875,0.27243273580076394,prior close trailing 63d SPY/bond return correlation; noncontiguous state summary

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "comparison": "clean directory bundle replay without Git or network",
+  "compared": 32,
+  "byte_identical": 32,
+  "differences": [],
+  "artifact_sha256": "8b382419ff13be0987dad1708994e249deaa4ed4243cd7ff46fb20d3752b7bb8",
+  "ledgers": 161,
+  "independent_trade_reconciliation": true,
+  "go_list_passed": true,
+  "go_test_passed": true,
+  "html_viewports": [
+    390,
+    1440
+  ]
+}

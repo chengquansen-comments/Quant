@@ -1,0 +1,141 @@
+{
+  "baseline": "A0",
+  "level_1_historically_supported": [],
+  "main_candidate": null,
+  "verdicts": {
+    "A1": {
+      "level_1": "PROVISIONAL",
+      "level_2": false,
+      "level_3": false,
+      "checks": {
+        "positive": true,
+        "cost20": true,
+        "delays": true,
+        "two_historical_folds": true,
+        "remove_top_year_and_event": true,
+        "neighbor": true,
+        "matched_static": true
+      },
+      "raw_CAGR": 0.07739086931021484,
+      "raw_MDD": 0.16500296060489006,
+      "raw_ann_vol": 0.08053913970336185,
+      "original_delta": 0.002984531460912085,
+      "equal_risk_delta": 0.0037863201334541463,
+      "point_neighbor_delta": 0.0039043181068269678,
+      "equal_risk_ci": [
+        -0.0001519584338775427,
+        0.007807371067150858
+      ],
+      "adjusted_family_interval": [
+        -0.0013060430140755385,
+        0.00874380696128005
+      ],
+      "equal_risk_vs_fixed_cash_match": 0.015511717952717968,
+      "equal_risk_vs_preregistered_walkforward_static": 0.016371245997647887,
+      "equal_risk_vs_fixed_spy_cashless_trend": 0.0027276466763233587,
+      "unseen_holdout": false,
+      "actual_CAGR_at_20bp": 0.07429329877960686
+    },
+    "A2": {
+      "level_1": "PROVISIONAL",
+      "level_2": false,
+      "level_3": false,
+      "checks": {
+        "positive": true,
+        "cost20": true,
+        "delays": true,
+        "two_historical_folds": true,
+        "remove_top_year_and_event": true,
+        "neighbor": true,
+        "matched_static": true
+      },
+      "raw_CAGR": 0.07520912935959294,
+      "raw_MDD": 0.163364959189083,
+      "raw_ann_vol": 0.08126777599093875,
+      "original_delta": 0.0008027915102901823,
+      "equal_risk_delta": 0.0011974130997749743,
+      "point_neighbor_delta": 0.0008486558526323296,
+      "equal_risk_ci": [
+        -0.000687708099793306,
+        0.003239191765689553
+      ],
+      "adjusted_family_interval": [
+        -0.001303466064180651,
+        0.0036614164358128513
+      ],
+      "equal_risk_vs_fixed_cash_match": 0.013498078437488188,
+      "equal_risk_vs_preregistered_walkforward_static": 0.01470957919614986,
+      "equal_risk_vs_fixed_spy_cashless_trend": 0.0001387396426441867,
+      "unseen_holdout": false,
+      "actual_CAGR_at_20bp": 0.07225651463802049
+    },
+    "A3": {
+      "level_1": "FAIL",
+      "level_2": false,
+      "level_3": false,
+      "checks": {
+        "positive": false,
+        "cost20": false,
+        "delays": false,
+        "two_historical_folds": false,
+        "remove_top_year_and_event": false,
+        "neighbor": false,
+        "matched_static": true
+      },
+      "raw_CAGR": 0.07274625258343144,
+      "raw_MDD": 0.16069249775580452,
+      "raw_ann_vol": 0.08422026922272097,
+      "original_delta": -0.0016600852658713167,
+      "equal_risk_delta": -0.0030271926612312344,
+      "point_neighbor_delta": -0.0022367070137602058,
+      "equal_risk_ci": [
+        -0.0056629240462029995,
+        -0.0005593670083859918
+      ],
+      "adjusted_family_interval": [
+        -0.006443284278852428,
+        0.00028329141340557406
+      ],
+      "equal_risk_vs_fixed_cash_match": 0.009822791399486566,
+      "equal_risk_vs_preregistered_walkforward_static": 0.01259348243269609,
+      "equal_risk_vs_fixed_spy_cashless_trend": -0.004085866118362022,
+      "unseen_holdout": false,
+      "actual_CAGR_at_20bp": 0.06986208099502828
+    },
+    "A4": {
+      "level_1": "PROVISIONAL",
+      "level_2": false,
+      "level_3": false,
+      "checks": {
+        "positive": true,
+        "cost20": true,
+        "delays": true,
+        "two_historical_folds": true,
+        "remove_top_year_and_event": true,
+        "neighbor": true,
+        "matched_static": true
+      },
+      "raw_CAGR": 0.07648802599644984,
+      "raw_MDD": 0.15772198645315583,
+      "raw_ann_vol": 0.08359541621829898,
+      "original_delta": 0.0020816881471470844,
+      "equal_risk_delta": 0.000785006333707941,
+      "point_neighbor_delta": 0.0011045592305486546,
+      "equal_risk_ci": [
+        -0.0003849842596919246,
+        0.0020369853039018393
+      ],
+      "adjusted_family_interval": [
+        -0.0007784316900774735,
+        0.0022920663372843846
+      ],
+      "equal_risk_vs_fixed_cash_match": 0.01301302872450582,
+      "equal_risk_vs_preregistered_walkforward_static": 0.0161742324718738,
+      "equal_risk_vs_fixed_spy_cashless_trend": -0.0002736671234228466,
+      "unseen_holdout": false,
+      "actual_CAGR_at_20bp": 0.07358282744612467
+    }
+  },
+  "approved_review": null,
+  "next_task": null
+}

@@ -1,0 +1,25 @@
+{
+  "source_sha256": "bc415c325cbc1f5c7165dd3dd5bcd66fdf28acabc27790174c90ecec495c7178",
+  "source_repo_commit": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
+  "calendar": "XNYS",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "BIL"
+  ],
+  "warmup_sessions": 254,
+  "training_history_span": [
+    "2007-05-30",
+    "2026-11-30"
+  ],
+  "window": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "source_file": "reports/research/all-weather-next-generation/stage0/normalized_total_return_panel.csv.gz",
+  "cash": "原BIL开收盘计息、费用、份额与持仓漂移",
+  "visibility": "已归档归一化总回报。全部区间曾用于历史研究，推断阶段不构成真正前瞻或未见留出。"
+}

@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "baseline": "ERC100-M4375@1.2.0",
+  "period": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "sessions": 4654,
+  "targets": 223,
+  "legacy": {
+    "status": "PASS",
+    "source": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
+    "source_files": {
+      "baseline_reproduction.json": "18f87002751180a528563ddda1ea0abb1c85c2a042ace96a83e8f48814d531f3",
+      "prediction_verdict.json": "bae6b472e87b86cfc4ede02920c93cf1387d74038acc03125e9738d9ba3d9213",
+      "walk_forward_predictions.csv": "d9decd50d557ebedc20f316ba1e848d2c801ecdcc73e42a2f7213d959fd98349",
+      "prior_inventory_receipt.json": "5dfdc35ac90b9792083f1a4cd8f46babef207e1c6dda56187d39c08ea2d74aa0",
+      "protocol.json": "0e2dcb9d2dc3b0aa453ce05b89676aed18933630e37fd0b004281fbd1e125dd6",
+      "forecast_comparison.csv": "f0fcc056e00f2fe4d4e17f4c5ac20a985b9838d50409421c2c99703d5c27fbe5",
+      "marginal_efficiency_forecast.csv": "fa83bcf801face0bef873faa8e8d8187032c51a04adee1ca4132a0b4780c8192"
+    },
+    "independent_forecast_intervals": 39,
+    "paired_monthly_origins": 128,
+    "I5_vs_E1": -0.24496094273301683,
+    "I5_vs_I3": -0.21323017164278246,
+    "I5_IC": 0.11428571428571427,
+    "I3_IC": 0.16294642857142855,
+    "prior_I5_candidate": null
+  },
+  "checks": [
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 5,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07585596252972614,
+      "turnover_annual": 2.7104687919434944,
+      "total_cost": 4687.280603734356
+    },
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 10,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07440633784930276,
+      "turnover_annual": 2.709736488192369,
+      "total_cost": 9231.505606563334
+    },
+    {
+      "route": "D1",
+      "archive_case": "S0",
+      "bps": 20,
+      "orders": 269,
+      "max_nav_error_usd": 5.005858838558197e-09,
+      "verified_targets": true,
+      "sessions": 4654,
+      "cagr": 0.07151419293344251,
+      "turnover_annual": 2.708371772003921,
+      "total_cost": 17907.45703628078
+    }
+  ],
+  "primary": {
+    "cagr": 0.07440633784930276,
+    "return_total": 2.7716746712874647,
+    "volatility": 0.08191285791023392,
+    "sharpe": 0.7591164903919582,
+    "sortino": 1.0698129224759196,
+    "max_drawdown": 0.1577476034956149,
+    "calmar": 0.4716796718333101,
+    "daily_es95": 0.01198627323182488,
+    "longest_underwater_sessions": 498,
+    "unrecovered_sessions": 139,
+    "excess_vol": 0.08194309589557096,
+    "up_capture": 0.38159018112303933,
+    "down_capture": 0.2022907779280775,
+    "up_months": 148,
+    "down_months": 74
+  },
+  "same_scope_SPY_CAGR": 0.11369306968428845,
+  "level_2_CAGR": 0.08440633784930275
+}

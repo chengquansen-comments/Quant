@@ -1,0 +1,13 @@
+route,label,method,parameter,version
+A0,原210日样本协方差，25%收缩至自身对角,baseline,210.0,ERC100-M4375@1.2.0
+A1,210日指数衰减协方差,ewma,0.97,rr2a-ewma@1.0.0
+A2,63日与210日协方差各半，25%对角收缩,blend,0.5,rr2a-multiscale@1.0.0
+A3,相对BIL的210日下行共同短缺矩阵,downside,210.0,rr2a-downside@1.0.0
+A4,210日Ledoit–Wolf强度，向同均值对角目标收缩,ledoit_wolf,210.0,rr2a-shrinkage@1.0.0
+A1-N,210日指数衰减协方差（邻域）,ewma,0.965,rr2a-a1-neighbor@1.0.0
+A2-N,63日与210日协方差各半，25%对角收缩（邻域）,blend,0.3333333333333333,rr2a-a2-neighbor@1.0.0
+A3-N,相对BIL的210日下行共同短缺矩阵（邻域）,downside,189.0,rr2a-a3-neighbor@1.0.0
+A4-N,210日Ledoit–Wolf强度，向同均值对角目标收缩（邻域）,ledoit_wolf,189.0,rr2a-a4-neighbor@1.0.0
+TREND,TREND,,,rr2a-trend@1.0.0
+STATIC,STATIC,,,rr2a-static@1.0.0
+ERC,冻结的纯风险配置,,,rr2a-erc-control@1.0.0

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "ledgers": 161,
+  "trades": 40343,
+  "anchor": "ERC100-M4375@1.2.0",
+  "dates_per_ledger": 4654,
+  "max_NAV_reconstruction_error_USD": 4.0745362639427185e-10,
+  "max_cash_reconstruction_error_USD": 4.9254822442890145e-11,
+  "max_fill_fee_error_USD": 1.1368683772161603e-13,
+  "risk_contribution_days": 23270,
+  "linked_attribution_windows": 124,
+  "verification": "independent share changes, prices and BIL interest from serialized ledger; yearly primary metrics and archived A0"
+}
