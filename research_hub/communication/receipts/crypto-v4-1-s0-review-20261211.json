@@ -1,0 +1,23 @@
+{
+  "consumption_commit": "09ab7f1a9111dedfcfc2cdf6e5861367cc33bae7",
+  "eight_files_byte_identical": true,
+  "evidence_commit": "57e842321cc9fe5e8e5fe654391a575b77c5b40c",
+  "go_checks_passed": true,
+  "native_send_receipt": {
+    "threadId": "6b1a924b-f140-83e8-a510-c2ab829428cb"
+  },
+  "next_task": {
+    "project_id": "crypto-cycle-surface",
+    "task_id": "v4-1-s1-historical-scenario-review",
+    "task_version": "v1"
+  },
+  "next_task_published": "e9c54126990f21ec533e2651fd1adc4c0ad28361",
+  "quota_commit": "076c0f02d1a81fd0ba362047464d09650d1f47a1",
+  "request_id": "crypto-v4-1-s0-review-20261211-v1",
+  "reservation_commit": "77da3dc16e7f5cdf03336f49537b84cd3ff0fb0c",
+  "review_commit": "3bd73ac9c0bb6dee5fb6a1308d498b6c22987abf",
+  "target_thread_id": "6b1a924b-f140-83e8-a510-c2ab829428cb",
+  "target_turn_at": "2026-12-11T02:30:10.853Z",
+  "target_turn_id": "fb4c547f-c6b7-432d-a4c5-464fe44f9348",
+  "verdict": "ACCEPTED"
+}

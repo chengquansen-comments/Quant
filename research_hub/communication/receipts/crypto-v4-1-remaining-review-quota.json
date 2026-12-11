@@ -1,0 +1,11 @@
+{
+  "after": 9,
+  "authorization": "explicit user approval to add remaining review capacity together",
+  "before": 6,
+  "collection_and_effects_authorization_changed": false,
+  "global_dispatch_changed": false,
+  "objective_version": "v4.1",
+  "project_id": "crypto-cycle-surface",
+  "scope": "one review reservation each for the three remaining authorized v4.1 stages, S1-S3",
+  "used_at_grant": 6
+}
