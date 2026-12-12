@@ -1,0 +1,46 @@
+{
+  "version": "AW-RR-MIXGRID@1.0.0",
+  "parent": "845ea7326ec98436987fa3f32ca9b1df37cbcc5e",
+  "sample": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "initial": 100000,
+  "signal": "month-end close, next regular open; archived DBC guard daily",
+  "cost_bps": [
+    5,
+    10,
+    20
+  ],
+  "delays": "10bp +1 open, frozen shares / resize frozen target",
+  "budget": [
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60
+  ],
+  "qqq": [
+    0,
+    25,
+    50,
+    60,
+    70,
+    75,
+    100,
+    "ERC",
+    "MOM",
+    "MA200"
+  ],
+  "sleeve": "Use archived monthly 50/50 shadow to compute outer DR risk budget; allocate stock capital at final target. Non-equity risk weights TLT/IEF/GLD/DBC = 3:2:5:5. Use fixed S95 actual monthly gross capital vector (188 x 95%, 34 x 100%). Preserve group caps 65/65/30/30.",
+  "dynamic": "ERC: X1 inner 210d equal risk. MOM: stronger 210 to 21d return gets 71.875%, tie equal. MA200: when only one ETF above 200d SMA, move 5pp per month toward that ETF, max 10pp. Otherwise restore 5pp per month toward equal. Exploratory due to sparse events.",
+  "support": "Before PnL, MA200 SPY-only / QQQ-only above: 6/10 runs in 4/8 years. 180d: 7/9, 220d: 6/6. MOM QQQ leads in 166 months, 38 side changes. ERC QQQ weight above 50% in 16 months with only 2 side changes.",
+  "variants": {
+    "raw": "Diagnostic fixed grid, flag Euler breaches. No exemption for promotion.",
+    "safe": "Post DBC equity Euler share among non-BIL contributions <= max(55%, frozen RB40 monthly share)+2e-9 or revert to entire archived S95-RB40 monthly target. No retrospective choice of split."
+  },
+  "testing": "Historical screen only. Aggregate stock cap 65% at scheduled targets. Max drawdown <=15.7748%, ES95 <=1.05*A0 per cost and clock. Economic reference S95-RB40. Report equal vol, Beta, yearly, stress, annualized log interaction, raw and safe. 63d paired circular bootstrap, 10000 repetitions, seed 4080, simultaneous centered max deviation across nonduplicate contrasts to B, seen history. No production change."
+}

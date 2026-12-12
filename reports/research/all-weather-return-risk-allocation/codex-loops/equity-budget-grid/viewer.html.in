@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股票风险预算 × QQQ 占比｜QuantSaaS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#123044;font:15px/1.65 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}header{background:#0b2a39;color:#fff;padding:27px 0}main,header div{width:min(1180px,95%);margin:auto}h1{font-size:clamp(23px,3vw,34px);margin:8px 0}header small{color:#97dfd2;letter-spacing:1px}section{background:white;padding:20px 23px;margin:18px auto;border:1px solid #dae2e5;border-radius:13px}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0;color:#455867}select{border:1px solid #89a4b3;color:#14384b;padding:7px;background:#fff;border-radius:5px;font-size:14px;margin:3px 14px 8px 4px}.scroll{overflow-x:auto}table{width:100%;border-spacing:3px;white-space:nowrap;text-align:right;font-size:14px}th{background:#edf3f4}td,th{padding:6px 8px}td{border-bottom:1px solid #ecf0f2}td:first-child,th:first-child{text-align:left}button{font:inherit;display:block;width:100%;min-width:75px;padding:9px 4px;cursor:pointer;color:#0e3942;border:0;border-radius:4px}button:hover,button.sel{outline:2px solid #173652;outline-offset:-2px}#grid td{padding:0;border:0}small{font-size:13px}b{color:#006953}#callout{padding:11px 14px;border-left:4px solid #008770;background:#eff8f6}svg{width:100%;min-width:620px;display:block}footer{padding-bottom:35px;color:#526a78} .bad{color:#aa4135}
+</style>
+<header><div><small>QUANTSAAS　/　AW-RR　/　历史复验</small><h1>股票风险预算 × QQQ 组内占比</h1>2008-06-02 至 2026-11-30　·　4,654 个交易日　·　初始 10 万美元　·　月末决策，下一开盘成交</div></header>
+<main><section><h2>把两种决策分开看</h2><p>行决定股票组承担多少战略风险，列决定股票资金中多少投向 QQQ，剩余投向 SPY。股票风险预算 60% 不等于把资金的 60% 买入股票。</p>
+<p id="callout">10bp 下，遵守股票风险上限且满足回撤与日 ES95 限制的最高净年化为 <b>8.75%</b>。该组合只有 64 个月采用 60% 股票风险预算和全 QQQ，其余 158 个月回到原母本。若一直按申请比例执行，最大回撤达 18.59%。</p>
+<label>执行规则<select id="policy"><option value="safe">超限回到母本</option><option value="raw">原比例诊断</option></select></label>
+<label>指标<select id="metric"><option value="cagr">净年化</option><option value="max_drawdown">最大回撤</option><option value="daily_es95">日 ES95</option><option value="equal_risk_delta_cagr">等波动年化差</option><option value="sharpe">Sharpe</option><option value="capital_stock">平均股票仓位</option><option value="capital_qqq">平均 QQQ 仓位</option><option value="breaches">申请超限月数</option></select></label>
+<label>成交场景<select id="clock"><option>10bp</option><option>20bp</option><option>5bp</option><option>10bp 延迟原份额</option><option>10bp 延迟重算份额</option></select></label>
+<div class="scroll"><table id="grid"></table></div><p><small>点选单元格查看详情。绿色表示满足该场景的两项风险限制与股票上限，红色表示至少一项不满足。颜色深度表示所选指标的数值大小。等波动年化差以百分点计。ERC 为组内等风险，MOM 为相对动量，MA200 为均线规则。</small></p></section>
+<section><h2 id="title"></h2><p id="line"></p><div class="scroll"><table id="stats"></table></div>
+<p id="audit"></p><h2>年末净值走势 · 10bp 常规开盘</h2><div class="scroll" id="plot"></div>
+<p id="note"></p><details><summary>展开年度净收益 · 10bp 常规开盘</summary><div class="scroll"><table id="annual"></table></div></details></section>
+<section><h2>如何解释结果</h2>
+<p>每月以原 SPY、QQQ 各半的股票组合估计外层协方差和趋势，调整战略预算后，在最终股票资金内做分配。保留原 S95 月度总仓位系数，188 个月用 95%，34 个月用 100%。DBC 日频保护独立保留。</p>
+<p>月末股票 Euler 份额上限取 55% 和当月原 RB40 份额的较大者。原比例模式用于测量超限代价。回退模式在触线超限时改用整套 S95-RB40 目标。日内成交与持有期允许漂移。最大回撤上限 15.7748%，日 ES95 上限为同成本同执行时钟 A0 的 105%。</p>
+<p>同波动比较仅用 BIL 事后向下缩放。63 日配对区块重复抽样 10,000 次，对全表相对母本的年化差按最大绝对偏差校正。4 个原比例组合的校正下界为正，但全部超出回撤、尾损与股票风险上限。所有结果均来自已见历史，未改变生产策略。</p></section><footer>AW-RR-MIXGRID@1.0.0　·　2008 年从 6 月 2 日计，2026 年截至 11 月 30 日。</footer></main>
+<script>
+const {rows,checks,annual}=/*PAYLOAD*/;
+const $=id=>document.getElementById(id),pct=(v,n=2)=>(v*100).toFixed(n)+'%',pp=v=>(v*100).toFixed(3)+' 个百分点',budget=[25,30,35,40,45,50,55,60],mix=['0','25','50','60','70','75','100','ERC','MOM','MA200'];
+let current='R60-Q100';
+const tr=(a,h=false)=>'<tr>'+a.map(s=>h?'<th>'+s+'</th>':'<td>'+s+'</td>').join('')+'</tr>';
+function show(){
+ const policy=$('policy').value, idx=$('clock').selectedIndex, field=$('metric').value, ref='raw-R40-Q50', sel=policy+'-'+current;
+ const value=k=>rows[k][idx], cells=Object.keys(rows).filter(k=>k.startsWith(policy)).map(k=>value(k)[field]),min=Math.min(...cells),max=Math.max(...cells);
+ let html=tr(['预算 / QQQ',...mix.map(q=>isNaN(+q)?q:q+'%')],true);
+ for(const b of budget)html+=tr([b+'%',...mix.map(q=>{
+   const k='R'+b+'-Q'+q,r=value(policy+'-'+k),v=r[field],a=.08+.36*(v-min)/(max-min||1);
+   const text=field==='sharpe'?v.toFixed(3):field==='breaches'?v:field==='equal_risk_delta_cagr'?(100*v).toFixed(3):pct(v,field==='daily_es95'?3:2);
+   return '<button class="'+(current===k?'sel':'')+'" style="background:rgba('+(r.admissible?'24,166,134':'236,131,104')+','+a+')" data-key="'+k+'">'+text+'</button>'})]);
+ $('grid').innerHTML=html;
+ const r=value(sel),t=checks[sel],other=(policy==='safe'?'raw':'safe')+'-'+current;
+ $('title').textContent='股票预算 '+r.budget+'% · '+(isNaN(+r.qqq)?r.qqq:'申请 QQQ '+r.qqq+'%')+' · '+$('clock').value;
+ $('line').textContent='222 个目标月中，申请超限 '+r.breaches+' 次，实际回退 '+r.fallback+' 次。平均股票仓位 '+pct(r.capital_stock)+'，其中 QQQ 占组合 '+pct(r.capital_qqq)+'，SPY 占 '+pct(r.capital_stock-r.capital_qqq)+'。';
+ $('stats').innerHTML=tr(['路径','净年化','最大回撤','日 ES95','Sharpe','Calmar','股票 Beta','年化波动','等波动年化差'],true)+[['所选组合',sel],['另一执行规则',other],['原母本',ref]].map(([label,k])=>{let z=value(k);return tr([label,pct(z.cagr),pct(z.max_drawdown),pct(z.daily_es95,3),z.sharpe.toFixed(3),z.calmar.toFixed(3),z.beta.toFixed(3),pct(z.volatility),pp(z.equal_risk_delta_cagr)])}).join('');
+ $('audit').textContent='本场景日 ES95 上限 '+pct(r.es_limit,3)+'。'+(r.admissible?'符合回撤、尾损和股票风险限制。':'未满足以下限制　'+[r.max_drawdown>.157748?'最大回撤':'',r.daily_es95>r.es_limit?'日 ES95':'',r.breaches>r.fallback?'股票风险贡献':''].filter(Boolean).join('、'));
+ const years=Object.keys(annual[sel]),nav=k=>years.reduce((a,y)=>[...a,a.at(-1)*(1+annual[k][y])],[1]),vals=[nav(ref),nav(sel)],top=Math.ceil(Math.max(...vals.flat()));
+ let svg='<svg viewBox="0 0 980 230">',x=i=>55+46*i,y=v=>200-164*v/top;
+ for(let i=0;i<=top;i++)svg+='<path d="M55 '+y(i)+'H932" stroke="#e3e9ec"/><text x="22" y="'+(y(i)+4)+'" font-size="12">'+i+'×</text>';
+ years.forEach((a,i)=>{if(i%2===0)svg+='<text x="'+(x(i+1)-14)+'" y="222" font-size="12">'+a+'</text>'});
+ vals.forEach((a,i)=>{const color=i?'#008475':'#b95624';svg+='<text x="'+(60+170*i)+'" y="18" fill="'+color+'">'+(i?'所选组合':'原母本')+' '+a.at(-1).toFixed(2)+'×</text><polyline points="'+a.map((v,j)=>x(j)+','+y(v)).join(' ')+'" stroke="'+color+'" stroke-width="2.8" fill="none"/>'});
+ $('plot').innerHTML=svg+'</svg>';
+ $('note').textContent='10bp 常规开盘相对母本年化差 '+pp(t.delta)+'，多重比较校正后 95% 区间为 '+pp(t.sim_lo)+' 至 '+pp(t.sim_hi)+'。';
+ $('annual').innerHTML=tr(['年度','所选组合','母本','差值'],true)+years.map(y=>tr([y,pct(annual[sel][y]),pct(annual[ref][y]),pp(annual[sel][y]-annual[ref][y])])).join('');
+}
+$('grid').onclick=e=>{if(e.target.dataset.key){current=e.target.dataset.key;show()}};
+for(const k of ['policy','metric','clock'])$(k).onchange=show;show();
+</script></html>

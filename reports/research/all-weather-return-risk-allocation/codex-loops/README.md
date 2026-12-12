@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**股票配置联合复验**　[股票风险预算 × SPY、QQQ 配比](equity-budget-grid/README.md) · [交互热力图](equity-budget-grid/index.html) · [全部场景](equity-budget-grid/comparison.csv)
+
 **默认回测窗口**　[2008 年 6 月起的 31 个账户](history-2008/README.md) · [离线交互报告](history-2008/index.html) · [逐年收益和回撤](history-2008/annual.csv)
 
 沿用原始口径，2008 年 5 月 30 日收盘生成首笔目标，6 月 2 日开盘从 10 万美元起账。更早数据只用于预热。[2012 年起的复验](history-2012/README.md)保留作窗口敏感性对照，历次裁决不变。
