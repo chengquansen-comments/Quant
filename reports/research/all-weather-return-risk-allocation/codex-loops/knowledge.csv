@@ -1,0 +1,3 @@
+work_item,hypothesis,verdict,finding,scope,reopen_if,evidence_commit,review_path
+AW-RR-LOOP-001,同档均值方差配置能否稳定优于RB40,INSUFFICIENT,10bp净年化差+0.0269个百分点且等波动校正区间跨零,RR-2C已见历史与95%请求比例,独立新样本或能隔离股票与现金暴露的证据,35995dfa8db253df5bfbea1b6fcf1d464569d6e4,001_evaluation.md
+AW-RR-LOOP-002,10%小额月末过滤能否显著节省费用并提高净收益,REJECTED,净年化增量0.0261个百分点且费用解释30.69%,S95-RB40常规时钟与10及20bp,新执行条件能实质改变可节省费用的量级,95fdfafca19f08887a4e7d63f8c0c90be9f4d2ce,002_evaluation.md
