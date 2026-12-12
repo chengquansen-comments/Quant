@@ -1,0 +1,20 @@
+{
+  "plan": "4a1aa0895a8f1d1ea6c7eeeb8549ecc5c2280af5",
+  "inputs": {
+    "006_plan.md": "2cb18e4686ccece52346c45515bd810dcd21c53e73413690f309856f089531c0",
+    "006/versions.csv": "f057bc945826458299be65cefbaa94eb3f6d641f4e1a08cd1200b4142e0a5d51",
+    "004/decisions.csv": "7b140de291a906bb68651d4b35dace9bab576fd72e86def4eb933bcde2e59d5e",
+    "004/observations.csv": "d8a4864642dcbe203ce58e4f02c909d58b3ccccfd5efe9bdf880c8c91f08f34e"
+  },
+  "prior_003": {
+    "input_checks.json": "573aaae23a9b39a7d6d880f2c837d9e5389fd3342dd10d32f548c1f1b75ffd2b",
+    "eligibility.csv": "f615a3e2558f61b7e0694b542e3cd7782fb18817701a909aabd0a1c3603430c1",
+    "daily.csv.gz": "f03cea408f20a86cf087933c2a1f9c701f6ccc5bf30f118887591c98ee4addc3",
+    "comparison.csv": "552deaac1f4a0b320a674cbcfb06884427ae49c72d3ac5da2e124277e6141db4",
+    "contrasts.csv": "c65ba4608187d47636052cc45fddd13abf12c93c0b1dd0328631ad98e00da71c"
+  },
+  "decisions": 222,
+  "prefix_checks": 221,
+  "max_identity_error": 1.29881999252901e-15,
+  "frozen_choices_sha": "bdb87e9b907202cbdf909ecfaae461c0951eabb2492358d0e3e2c53b86d8bf2c"
+}

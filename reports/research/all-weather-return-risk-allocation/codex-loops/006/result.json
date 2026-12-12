@@ -1,0 +1,54 @@
+{
+  "version": "RR006-SESSION@1.0.0",
+  "prediction": {
+    "status": "FAIL",
+    "scored_months": 197,
+    "session_minus_total": -0.00012672164452751908,
+    "session_minus_neutral": -0.0002678931847880909,
+    "main_interval": [
+      -0.0008089987783380952,
+      0.000507432896026469
+    ],
+    "neutral_interval": [
+      -0.0006581831499009633,
+      0.00011899876568612122
+    ],
+    "seed": 6006,
+    "block_length": 6,
+    "draws": 10000
+  },
+  "account": {
+    "status": "FAIL",
+    "gates": {
+      "gain_10bp": false,
+      "positive_20bp": false,
+      "drawdown": false,
+      "tail": true,
+      "segments": false,
+      "leaveouts": false
+    },
+    "excluded": [
+      {
+        "bps": 10,
+        "reference": "B",
+        "window": "2020",
+        "sessions": 253,
+        "category": "calendar_year",
+        "log_edge": 0.025561244642713865,
+        "surviving_log_edge": -0.10889025323074178
+      },
+      {
+        "bps": 10,
+        "reference": "B",
+        "window": "疫情急跌",
+        "sessions": 24,
+        "category": "stress",
+        "log_edge": 0.021532737102455842,
+        "surviving_log_edge": -0.10486174569048376
+      }
+    ]
+  },
+  "disposition": "STOP",
+  "promoted": false,
+  "sample": "seen"
+}
