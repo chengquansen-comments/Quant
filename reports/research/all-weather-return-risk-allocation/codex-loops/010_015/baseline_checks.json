@@ -1,0 +1,59 @@
+{
+  "parent": [
+    {
+      "route": "B",
+      "bps": 10,
+      "mode": "regular",
+      "orders_count": 269,
+      "nav_cash_fees": 6.402842700481415e-10,
+      "holdings": 1.6167622796103842e-15,
+      "amounts": 1.382431946694851e-09,
+      "orders": 2.6193447411060333e-10
+    },
+    {
+      "route": "B",
+      "bps": 20,
+      "mode": "regular",
+      "orders_count": 269,
+      "nav_cash_fees": 8.149072527885437e-10,
+      "holdings": 1.7763568394002505e-15,
+      "amounts": 1.469743438065052e-09,
+      "orders": 2.2373569663614035e-10
+    },
+    {
+      "route": "B",
+      "bps": 5,
+      "mode": "regular",
+      "orders_count": 269,
+      "nav_cash_fees": 6.984919309616089e-10,
+      "holdings": 1.4710455076283324e-15,
+      "amounts": 1.6152625903487206e-09,
+      "orders": 3.637978807091713e-10
+    },
+    {
+      "route": "B",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "orders_count": 269,
+      "nav_cash_fees": 7.566995918750763e-10,
+      "holdings": 1.8665624601510444e-15,
+      "amounts": 1.3533281162381172e-09,
+      "orders": 2.6193447411060333e-10
+    },
+    {
+      "route": "B",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "orders_count": 269,
+      "nav_cash_fees": 6.984919309616089e-10,
+      "holdings": 1.547373340571312e-15,
+      "amounts": 6.83940015733242e-10,
+      "orders": 2.3646862246096134e-10
+    }
+  ],
+  "verified_references": [
+    "A0",
+    "SPY"
+  ],
+  "accounts": 81
+}

@@ -1,0 +1,10 @@
+{
+  "low_minus_high": 0.0024599249632000384,
+  "expanding_months": 159,
+  "mse": {
+    "base": 0.0004607176578412877,
+    "augmented": 0.00046321506153696563
+  },
+  "relative_error_reduction": -0.005420681524080484,
+  "passed": false
+}

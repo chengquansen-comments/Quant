@@ -1,0 +1,117 @@
+{
+  "stages": {
+    "010": "MEASURED",
+    "011": "FAIL",
+    "012": {
+      "account": "FAIL",
+      "prediction": false
+    },
+    "013": "FAIL",
+    "014": {
+      "GLOBAL": "FAIL",
+      "BLEND": "FAIL"
+    },
+    "015": {
+      "10": {
+        "beat_spy": false,
+        "dd_ok": true,
+        "es_ok": true,
+        "calmar_ok": false,
+        "numeric_pass": false
+      },
+      "20": {
+        "beat_spy": false,
+        "dd_ok": true,
+        "es_ok": true,
+        "calmar_ok": false,
+        "numeric_pass": false
+      }
+    }
+  },
+  "comparisons": {
+    "STYLE": {
+      "gates": {
+        "raw": false,
+        "equal": false,
+        "cost20": false,
+        "delays": false,
+        "periods": false,
+        "leaveouts": false,
+        "adjusted_lower": false,
+        "half_point": false,
+        "beat_EQUAL": false
+      },
+      "status": "FAIL"
+    },
+    "CREDIT": {
+      "gates": {
+        "raw": false,
+        "equal": true,
+        "cost20": false,
+        "delays": false,
+        "periods": false,
+        "leaveouts": false,
+        "adjusted_lower": false
+      },
+      "status": "FAIL"
+    },
+    "TREND": {
+      "gates": {
+        "raw": false,
+        "equal": false,
+        "cost20": false,
+        "delays": false,
+        "periods": false,
+        "leaveouts": false,
+        "adjusted_lower": false,
+        "beat_PASSIVE": false
+      },
+      "status": "FAIL"
+    },
+    "GLOBAL": {
+      "gates": {
+        "raw": false,
+        "equal": false,
+        "cost20": false,
+        "delays": false,
+        "periods": false,
+        "leaveouts": false,
+        "adjusted_lower": false
+      },
+      "status": "FAIL"
+    },
+    "BLEND": {
+      "gates": {
+        "raw": false,
+        "equal": false,
+        "cost20": false,
+        "delays": false,
+        "periods": false,
+        "leaveouts": false,
+        "adjusted_lower": false,
+        "beat_GLOBAL": false,
+        "beat_TREND": false
+      },
+      "status": "FAIL"
+    },
+    "JOINT": {
+      "gates": {
+        "raw": false,
+        "equal": false,
+        "cost20": false,
+        "delays": false,
+        "periods": false,
+        "leaveouts": false,
+        "adjusted_lower": false
+      },
+      "status": "FAIL"
+    }
+  },
+  "MF": "SHORT_HISTORY_DIAGNOSTIC_ONLY",
+  "independent": "PENDING_NO_SEALED_NEW_DATA",
+  "sealed_observations": 0,
+  "matured_months": 0,
+  "main_candidate": null,
+  "next_task": null,
+  "promotion": "NO_PROMOTION"
+}
