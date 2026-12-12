@@ -1,0 +1,16 @@
+{
+  "action": "claim",
+  "actor": "codex-aw-dr4",
+  "at": 1797039535,
+  "request_hash": "d7c20dbe970f8a3596da90fa1d7b3eac2cc806ffc8721a46a059f334a3bcd4c7",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "f63338a14f444858abf16309c95d1762",
+    "lease_until": 1797053935,
+    "owner": "codex-aw-dr4",
+    "revision": 1,
+    "status": "CLAIMED"
+  }
+}
