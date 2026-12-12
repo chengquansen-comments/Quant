@@ -1,0 +1,16 @@
+{
+  "plan": "3cccf08012234db977fe0dab95df50f3952c0b09",
+  "plan_hash": "b6fbb4eb388462d6c239cc0e830ecdcf43ee7bbd8a82598db06d97721e1a60c7",
+  "versions": "2c32a45dcc9760d309a5c9154c48e5cbf63f1e0d42c8fc8f28cf532dd2e68402",
+  "data": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2",
+  "source_manifest": "1f8790dd9c3d34a75de8d98177c97077cdbab9a8f54f403a12009561abc8b5db",
+  "files": {
+    "fixed-scale/scale_audit.csv": "0739d7caa28e48c829765a7f05f267d8c3086bdeb3df168f7f12d32afa0a28a8",
+    "paths/RB40-targets.csv": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954",
+    "fixed-scale/paths/S95-RB40-targets.csv": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+    "fixed-scale/paths/S95-RB40.csv.gz": "4d33393ebc28bdf6aae4f273099b8f65bcb67df1ca5294564254bd32a165183b",
+    "fixed-scale/paths/S95-RB40-orders.csv.gz": "1898bee84a0c54c2cd5ba892859a27bf3e002d4f256bdb04d108ca3bd081ab9e",
+    "paths/A0.csv.gz": "5476304564ad3f18516288095ffb265e4a46ef63206c3e8875711deb46ccc087",
+    "paths/SPY.csv.gz": "e97e49732e2c817a0f0a2500155067e58c2255b6931472e0d8d5b235d9597365"
+  }
+}

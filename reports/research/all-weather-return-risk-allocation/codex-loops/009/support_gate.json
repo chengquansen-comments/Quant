@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "main": {
+    "design": "main",
+    "window": 21,
+    "threshold": 0.0,
+    "entry": 3,
+    "STRESS_groups": 58,
+    "STRESS_segments": 3,
+    "STRESS_runs": 131,
+    "STRESS_early": 21,
+    "STRESS_middle": 12,
+    "STRESS_late": 25,
+    "CLEAR_groups": 56,
+    "CLEAR_segments": 3,
+    "CLEAR_runs": 132,
+    "CLEAR_early": 20,
+    "CLEAR_middle": 12,
+    "CLEAR_late": 24,
+    "complete_cycles": 42,
+    "merged": 31,
+    "deep": 25,
+    "segments": 3,
+    "right_censored": 0,
+    "early": 10,
+    "middle": 7,
+    "late": 14
+  }
+}

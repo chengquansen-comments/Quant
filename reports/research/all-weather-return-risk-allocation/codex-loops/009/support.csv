@@ -1,0 +1,8 @@
+design,window,threshold,entry,STRESS_groups,STRESS_segments,STRESS_runs,STRESS_early,STRESS_middle,STRESS_late,CLEAR_groups,CLEAR_segments,CLEAR_runs,CLEAR_early,CLEAR_middle,CLEAR_late,complete_cycles,merged,deep,segments,right_censored,early,middle,late
+main,21,0,3,58,3,131,21,12,25,56,3,132,20,12,24,42,31,25,3,0,10,7,14
+short,20,0,3,55,3,139,20,12,23,53,3,140,19,12,22,46,32,26,3,0,11,6,15
+long,22,0,3,52,3,129,21,9,22,49,3,130,20,8,21,46,34,25,3,0,11,8,15
+lower,21,-0.001,3,56,3,122,19,12,25,55,3,123,19,12,24,44,31,25,3,0,10,7,14
+higher,21,0.001,3,58,3,143,21,12,25,57,3,144,20,12,25,43,33,25,3,0,11,7,15
+early,21,0,2,58,3,131,21,12,25,56,3,132,20,12,24,51,36,31,3,0,13,7,16
+late,21,0,4,58,3,131,21,12,25,56,3,132,20,12,24,38,33,25,3,0,10,8,15

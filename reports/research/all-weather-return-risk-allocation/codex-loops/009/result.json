@@ -1,0 +1,69 @@
+{
+  "work_item": "AW-RR-LOOP-009",
+  "decision": {
+    "protection": "FAIL",
+    "incremental": "FAIL",
+    "recovery": "FAIL",
+    "terminal_10": "FAIL",
+    "terminal_20": "FAIL"
+  },
+  "protection": {
+    "10": {
+      "dd_reduction": true,
+      "ES_reduction": false,
+      "return_floor": true,
+      "drawdown": true,
+      "tail": true,
+      "funding_and_caps": true
+    },
+    "20": {
+      "dd_reduction": true,
+      "ES_reduction": true,
+      "return_floor": true,
+      "drawdown": true,
+      "tail": true,
+      "funding_and_caps": true
+    }
+  },
+  "incremental": {
+    "year": false,
+    "stress": false,
+    "event": false,
+    "two_periods": true,
+    "cash_10": false,
+    "equal_vol_10": false,
+    "cash_20": false,
+    "equal_vol_20": false,
+    "delays": false
+  },
+  "interval_lower_positive": false,
+  "recovery": {
+    "10": {
+      "net_positive": false,
+      "no_worse_drawdown": true,
+      "no_worse_ES": true
+    },
+    "20": {
+      "net_positive": false,
+      "no_worse_drawdown": true,
+      "no_worse_ES": true
+    }
+  },
+  "terminal": {
+    "10": {
+      "beat_SPY": false,
+      "drawdown": true,
+      "ES": true,
+      "calmar": false
+    },
+    "20": {
+      "beat_SPY": false,
+      "drawdown": true,
+      "ES": true,
+      "calmar": false
+    }
+  },
+  "main_candidate": null,
+  "sample": "seen history",
+  "next_task": null
+}
