@@ -1,0 +1,5 @@
+{
+  "note": "After coarse and first local search, add one check across nearby boundary points. Same version and unchanged target criteria.",
+  "centers": "All 5-point portfolios with CAGR >=7.1% and MDD <=17.2748%; reallocate up to 3 points around each in 1pp steps; then check local 1pp transfers.",
+  "scope": "Seen history diagnostic, no claim of globally optimal solution."
+}

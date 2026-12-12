@@ -1,0 +1,15 @@
+{
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/annual.csv": "7b9558f9c0f51cce731bcb15129c6083aa9746a51355aba73e91b6c5e614d957",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/daily/F7-W0-0-0-0-0-100-0@1.0.0.csv.gz": "a892395f8723980470b8da2167754e86eb91b25d7133257e844eb3d03bd65712",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/daily/F7-W1-0-22-25-0-24-28@1.0.0.csv.gz": "7471b73d77baf96a427a7849ef0b402acd54ed395247438b29c4fee24be2193a",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/daily/F7-W5-0-25-25-0-20-25@1.0.0.csv.gz": "1e96daff4bf65445beab083995121ed3c89d05301bf7a142b08faa3d167b06f8",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/grid.csv.gz": "11bb86687515646dbc37df8f3139685ce253da1fbf6be667425ccc862947f5c2",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/orders/F7-W0-0-0-0-0-100-0@1.0.0.csv.gz": "2613f569e600dc2e6720393bb14fd1c17f42cd8a97d2ad4788a7086ac6928057",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/orders/F7-W1-0-22-25-0-24-28@1.0.0.csv.gz": "2bf1664189c5b8301a55efdd9b6140fcf062110f66b7f1d6435c91372e0926f7",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/orders/F7-W5-0-25-25-0-20-25@1.0.0.csv.gz": "ea4443e65e5e8799fd8b679231af74bc44aac6ff09a91f03ece6db9ce5d52971",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/protocol.json": "4085a33d33bad3ba0a29aab22f72ae366f8da411f612549eafd101dbc3e46578",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/README.md": "3232bbeee8a82ed64c14cae848d81958ae42a509b0c55cea0b95fc4fd0d15e54",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/refinement.json": "5a70d46ea4a398e913d729c4182363a5787b9cd44089d2eff9510e41938c8de5",
+  "reports/research/all-weather-return-risk-allocation/codex-loops/fixed-weights-2008/results.csv": "040891ad2239d65c2bd269cb284b5074c32d87807365906390bcefb44d2890c7",
+  "tools/market/all_weather_awrr_fixedweights.py": "af69de8b782600ee44c52e91f12c590e9f0307a7afe3f0ef52c46f7f7eb3dd5f"
+}

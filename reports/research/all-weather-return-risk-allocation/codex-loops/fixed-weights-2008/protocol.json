@@ -1,0 +1,24 @@
+{
+  "id": "AW-FIXED7@1.0.0",
+  "source": "4617adead79a0b27b7df8594949f56ef23510d21",
+  "sample": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "initial": 100000,
+  "order": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "clock": "Use frozen ETF total return panel, first signal 2008-05-30; reset target weights at month end, size with signal NAV and close, fill at next regular open with commission on each trade and reserve change. BIL has its own target and earns its total return on the actual reserve including any fill residual. No tactical overlays, DBC guard, leverage, or shorting.",
+  "versions": "F7-W{SPY}-{TLT}-{IEF}-{GLD}-{DBC}-{QQQ}-{BIL}@1.0.0, integer % each. Version determined before each batch using holdings; same ID for reruns.",
+  "scope": "Seven independent ETFs including BIL. No minimums or group limits. Long only 100% capital, any 0% allowed.",
+  "primary": "Highest after-cost CAGR at 10bp with no risk or group limits. Separately show the maximum CAGR under original portfolio outcome gates of MDD <=15.7748%, daily ES95 <=105% of same-window A0.",
+  "refinement": "Entire 5pp simplex, then 1pp mesh within 5pp total reallocated capital around the winning coarse weights for each objective (or min-DD if no feasible). Check the nearest single 1pp transfers iteratively until no improvement. No claim of continuous global optimum.",
+  "tests": "Reconcile finalists via single-account engine and check 5/10/20bp plus both 10bp delays. No holdout claim. No new research loop or change to production."
+}

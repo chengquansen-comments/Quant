@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**固定资金比例**　[七只 ETF 独立配比，含 BIL](fixed-weights-2008/README.md)
+
 **动量与股票风险预算**　[资金倾斜和风险预算迁移](momentum-budget/README.md) · [月末决策交互图](momentum-budget/index.html) · [全部回测](momentum-budget/replay.csv)
 
 **动态切换**　[股票风险预算与 QQQ 配比](equity-switch/README.md) · [月度交互报告](equity-switch/index.html) · [市场状态诊断](equity-switch/conditions.csv)
