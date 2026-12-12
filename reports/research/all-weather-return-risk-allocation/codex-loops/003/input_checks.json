@@ -1,0 +1,84 @@
+{
+  "plan": "8058537b993b1562838e44bda50a97918c59b650",
+  "source": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2",
+  "manifest_sha256": "1f8790dd9c3d34a75de8d98177c97077cdbab9a8f54f403a12009561abc8b5db",
+  "files": {
+    "fixed-scale/scale_audit.csv": "0739d7caa28e48c829765a7f05f267d8c3086bdeb3df168f7f12d32afa0a28a8",
+    "paths/RB40-targets.csv": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954",
+    "comparison.csv": "ee606645af74d9470df1feb58cce82e86a8ee675d9facf5f3ac2b64e1a88f486",
+    "fixed-scale/paths/S95-RB40-targets.csv": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+    "fixed-scale/paths/S95-RB40.csv.gz": "4d33393ebc28bdf6aae4f273099b8f65bcb67df1ca5294564254bd32a165183b",
+    "fixed-scale/paths/S95-RB40-orders.csv.gz": "1898bee84a0c54c2cd5ba892859a27bf3e002d4f256bdb04d108ca3bd081ab9e",
+    "fixed-scale/paths/S95-J-MV-targets.csv": "cd0a06426171cef65e850b2d4e86599384f362ab0c98fe7423066e095dabca84",
+    "fixed-scale/paths/S95-J-MV.csv.gz": "a589f285f9c041e580608d8f35adb2a25ce8f92b628e3642562cc38d8b758980",
+    "fixed-scale/paths/S95-J-MV-orders.csv.gz": "4aa661722d2337022e47775fecf3ac22e3e0ef9717e936b01570155e077f5955",
+    "fixed-scale/paths/S90-J-TREND-targets.csv": "e47c83a66e87367cbddec375d094ff2ff8b9ae4067a8ab80130c6749d9e5cffc",
+    "fixed-scale/paths/S90-J-TREND.csv.gz": "b4f92974eb83b6c3ca75b7873b63dd35bef1fcfca638b6378eb70e6edae7c853",
+    "fixed-scale/paths/S90-J-TREND-orders.csv.gz": "06de519a80969745906c6fe9cbc1d5643a917e60c234d801d40f3e2cd5b35046",
+    "paths/SPY.csv.gz": "e97e49732e2c817a0f0a2500155067e58c2255b6931472e0d8d5b235d9597365",
+    "paths/A0.csv.gz": "5476304564ad3f18516288095ffb265e4a46ef63206c3e8875711deb46ccc087"
+  },
+  "market": "AW-X load_frozen, original seven-asset total-return panel",
+  "account_checks": [
+    {
+      "path": "S95-RB40",
+      "bps": 10,
+      "sessions": 4654,
+      "fills": 269,
+      "max_account_error": 1.4830403571863826e-10,
+      "max_nav_error": 6.984919309616089e-10
+    },
+    {
+      "path": "S95-RB40",
+      "bps": 20,
+      "sessions": 4654,
+      "fills": 269,
+      "max_account_error": 1.4505019407806685e-10,
+      "max_nav_error": 8.149072527885437e-10
+    },
+    {
+      "path": "S95-J-MV",
+      "bps": 10,
+      "sessions": 4654,
+      "fills": 258,
+      "max_account_error": 1.4455237007382493e-10,
+      "max_nav_error": 8.149072527885437e-10
+    },
+    {
+      "path": "S95-J-MV",
+      "bps": 20,
+      "sessions": 4654,
+      "fills": 258,
+      "max_account_error": 1.6470291797077152e-10,
+      "max_nav_error": 7.566995918750763e-10
+    },
+    {
+      "path": "S90-J-TREND",
+      "bps": 10,
+      "sessions": 4654,
+      "fills": 258,
+      "max_account_error": 1.2992629194741312e-10,
+      "max_nav_error": 6.402842700481415e-10
+    },
+    {
+      "path": "S90-J-TREND",
+      "bps": 20,
+      "sessions": 4654,
+      "fills": 258,
+      "max_account_error": 1.7348611436318606e-10,
+      "max_nav_error": 7.566995918750763e-10
+    }
+  ],
+  "eligible_sets": {
+    "BMT": 159,
+    "BM": 9,
+    "BT": 41,
+    "B": 13
+  },
+  "versions": {
+    "B": "S95-RB40@1.0.0",
+    "M": "RR003-M@1.0.0",
+    "T": "RR003-T@1.0.0",
+    "O": "RR003-ORACLE@1.0.0"
+  }
+}

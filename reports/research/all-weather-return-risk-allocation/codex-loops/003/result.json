@@ -1,0 +1,38 @@
+{
+  "experiment": "RR003-ORACLE@1.0.0",
+  "hindsight_only": true,
+  "checks": {
+    "half_gap": true,
+    "beats_controls": true,
+    "drawdown": true,
+    "es95": true,
+    "segments": true,
+    "concentration": true
+  },
+  "opportunity": "SUPPORTED_FOR_FURTHER_STUDY",
+  "selection_counts": {
+    "B": 105,
+    "T": 68,
+    "M": 49
+  },
+  "selected_sequence_max_nav_error": 0.0,
+  "biggest_contributors": [
+    {
+      "bps": 10,
+      "reference": "B",
+      "window": "2015",
+      "kind": "calendar_year",
+      "log_edge": 0.05841818768492499,
+      "surviving_log_edge": 0.47258905277409957
+    },
+    {
+      "bps": 10,
+      "reference": "B",
+      "window": "近期股票强势",
+      "kind": "stress",
+      "log_edge": 0.11211423748580171,
+      "surviving_log_edge": 0.4188930029732229
+    }
+  ],
+  "eligible_for_promotion": false
+}
