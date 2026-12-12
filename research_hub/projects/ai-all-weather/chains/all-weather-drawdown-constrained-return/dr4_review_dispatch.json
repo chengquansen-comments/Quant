@@ -1,6 +1,6 @@
 {
   "branch": "research/quant-research-hub-v1",
-  "delivery": "PENDING",
+  "delivery": "CONFIRMED_MESSAGE_VISIBLE",
   "evidence_commit": "82ca69bf2bd88aae548ba2850348e6de5ce12bfd",
   "hub_result_commit": "ed855868c3bb3c419454fc405f0d414a7ffe8a53",
   "planning": "https://chatgpt.com/g/g-p-6aceef88c06081918f4630a75803e77a-quant/c/6b1bf2f2-1f44-83e8-ba44-d601172efd19",
@@ -21,6 +21,8 @@
   "research_chain": "all-weather-drawdown-constrained-return",
   "research_status": "RESULT_READY",
   "reservation_method": "USER_AUTHORIZED_SINGLE_FOREGROUND_REVIEW",
-  "review": "AWAITING_ARTIFACT",
-  "send": "RESERVED"
+  "review": "PENDING_FORMAL_DECISION",
+  "review_artifact": "research_hub/inbox/aw-dr-dr4-review-v1.json",
+  "send": "SENT_VIA_CHATGPT_DESKTOP",
+  "visible_turn": "1095a48f-9e3d-4b71-9daa-7d064e7fccc1"
 }
