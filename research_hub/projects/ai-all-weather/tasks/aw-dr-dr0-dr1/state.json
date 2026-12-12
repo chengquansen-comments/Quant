@@ -2,7 +2,13 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-aw-dr",
-  "revision": 4,
+  "next_task": {
+    "project_id": "ai-all-weather",
+    "task_id": "aw-dr-dr2",
+    "task_version": "1.0.0"
+  },
+  "review_id": "aw-dr-dr01-review-9873338-v1",
+  "revision": 5,
   "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
-  "status": "UNDER_REVIEW"
+  "status": "ACCEPTED"
 }

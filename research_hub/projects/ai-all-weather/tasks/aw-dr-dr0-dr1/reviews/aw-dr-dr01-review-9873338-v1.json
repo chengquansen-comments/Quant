@@ -1,0 +1,24 @@
+{
+  "blockers": [],
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/7eb9d248eef6c6ce8644f606e7cba612f11c66e8/research_hub/projects/ai-all-weather/tasks/aw-dr-dr0-dr1/runs/aw-dr-fixed-drawdown-dr0-dr1-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/preregister_dr-2.md"
+  ],
+  "findings": [
+    "DR-0、DR-1交付验收通过。终局和阶段候选均为空。A6仅诊断，RB40仅压力母本。",
+    "DR-2已授权。补充研究协议1.0.1冻结DOWN10和CORR。正式裁决全文见研究链planning_dr01_review.md。"
+  ],
+  "next_task": {
+    "project_id": "ai-all-weather",
+    "task_id": "aw-dr-dr2",
+    "task_version": "1.0.0"
+  },
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "review_id": "aw-dr-dr01-review-9873338-v1",
+  "reviewer": "chatgpt-planning",
+  "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
+  "task_id": "aw-dr-dr0-dr1",
+  "task_version": "1.0.0",
+  "verdict": "ACCEPTED"
+}
