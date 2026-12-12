@@ -1,6 +1,6 @@
 # 全天候研究的规划与执行 Loop
 
-**独立研究 AW-RR-TQQQ**　[波动配平、联合调参与滚动验证](tqqq-retune/README.md) · [交互报告](tqqq-retune/index.html) · [分窗对照](tqqq-retune/comparison.csv) · [年度选档](tqqq-retune/selection.csv)
+**独立研究 AW-RR-TQQQ**　[波动配平、联合调参与滚动验证](tqqq-retune/README.md) · [交互报告](tqqq-retune/index.html) · [分窗对照](tqqq-retune/comparison.csv) · [年度选档](tqqq-retune/selection.csv) · [独立复核与延迟口径限制](tqqq-retune/review.md) · [知识索引](knowledge.csv)
 
 **阈值再平衡**　[七只 ETF 固定配比与偏离阈值](fixed-threshold-2008/README.md)
 
