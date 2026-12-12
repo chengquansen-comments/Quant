@@ -1,0 +1,7 @@
+key,version,role,retain,entry,restore
+B,S95-RB40@1.0.0,shadow,1,none,none
+STAGED,RR009-STAGED@1.0.0,candidate,1/0.95/0.85,3/6,3/6
+FAST,RR009-FAST@1.0.0,control,1/0.95/0.85,3/6,3
+CASH,RR009-CASH@1.0.0,retrospective_match,fit_mean_BIL_10bp,none,none
+A0,ERC100-M4375@1.2.0,archived,original,none,none
+SPY,aw-x1-spy@1.0.0,archived,original,none,none

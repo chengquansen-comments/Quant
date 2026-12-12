@@ -17,9 +17,9 @@
   "knowledge_owner": "planning",
   "knowledge_index": "knowledge.csv",
   "handoff": "one consolidated result per work item, keyed by work item and evidence commit",
-  "current_work_item": null,
+  "current_work_item": "AW-RR-LOOP-009",
   "last_closed_work_item": "AW-RR-LOOP-008",
   "execution_evidence": "03492bca29b101a9a2649fe0d411e38e0d6d2396",
   "latest_evaluation": "INTERACTION_SUPPORTED_ALLOCATION_FAIL",
-  "next_owner": "planning"
+  "next_owner": "execution"
 }
