@@ -1,0 +1,67 @@
+{
+  "work_item": "AW-RR-LOOP-002",
+  "protocol_commit": "a3f629e5fe05a9c4720b0326018d8d031e19eecf",
+  "verdict": "REJECTED",
+  "gates": {
+    "drawdown_10bp": true,
+    "ES95_10bp": true,
+    "turnover_reduction_10pct": false,
+    "cagr_gain_0_05pp": false,
+    "fees_explain_half": false,
+    "leaveouts_positive": true,
+    "drawdown_20bp": true,
+    "ES95_20bp": true,
+    "20bp_gain_positive": true
+  },
+  "observed": {
+    "10": {
+      "net_cagr_delta": 0.0002611259162556001,
+      "relative_turnover_reduction": 0.02842530822396916,
+      "cumulative_fee_savings_usd": 342.73662909342966,
+      "fee_share_positive_log_edge": 0.30694238751119995,
+      "skipped": 28,
+      "headline_small_prevented": 39,
+      "largest_contribution_removals": [
+        {
+          "bps": 10,
+          "group": "year",
+          "label": "2022",
+          "log_edge": 0.0030396326227135,
+          "remaining_log_edge": 0.0014176165473237
+        },
+        {
+          "bps": 10,
+          "group": "stress",
+          "label": "2022股债双跌",
+          "log_edge": 0.0030396326227135,
+          "remaining_log_edge": 0.0014176165473237
+        }
+      ]
+    },
+    "20": {
+      "net_cagr_delta": 0.00033987373631960693,
+      "relative_turnover_reduction": 0.02840235762867327,
+      "cumulative_fee_savings_usd": 647.2169382657012,
+      "fee_share_positive_log_edge": 0.4700342515440506,
+      "skipped": 28,
+      "headline_small_prevented": 39,
+      "largest_contribution_removals": [
+        {
+          "bps": 20,
+          "group": "year",
+          "label": "2022",
+          "log_edge": 0.0031680505458066,
+          "remaining_log_edge": 0.002648779467818
+        },
+        {
+          "bps": 20,
+          "group": "stress",
+          "label": "2022股债双跌",
+          "log_edge": 0.0031680505458066,
+          "remaining_log_edge": 0.002648779467818
+        }
+      ]
+    }
+  },
+  "formal_candidate": null
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "bps": 10,
+    "dates": 4654,
+    "matched_fills": 269,
+    "NAV_usd": 6.984919309616089e-10,
+    "actual_weight": 1.5959455978986625e-15,
+    "fee_and_notional_usd": 1.4406396076083183e-09,
+    "trade_and_planned_shares": 2.4010660126805305e-10
+  },
+  {
+    "bps": 20,
+    "dates": 4654,
+    "matched_fills": 269,
+    "NAV_usd": 8.149072527885437e-10,
+    "actual_weight": 1.734723475976807e-15,
+    "fee_and_notional_usd": 1.4115357771515846e-09,
+    "trade_and_planned_shares": 2.2009771782904863e-10
+  }
+]

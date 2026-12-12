@@ -1,0 +1,45 @@
+{
+  "candidate": "S95-RB40-SKIP10@0.1.0",
+  "reference": "S95-RB40@1.0.0",
+  "input_commit": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2",
+  "input_manifest": "1f8790dd9c3d34a75de8d98177c97077cdbab9a8f54f403a12009561abc8b5db",
+  "inputs": {
+    "fixed-scale/paths/S95-RB40.csv.gz": "4d33393ebc28bdf6aae4f273099b8f65bcb67df1ca5294564254bd32a165183b",
+    "fixed-scale/paths/S95-RB40-targets.csv": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+    "paths/RB40-targets.csv": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954"
+  },
+  "clock": "10bp parent regular close, next open",
+  "eligible_months": 104,
+  "sample_months": 221,
+  "skip_months": 27,
+  "excluded": {
+    "first_entry": "2008-05-30",
+    "last_no_next_open": "2026-11-30"
+  },
+  "counts": [
+    {
+      "threshold": 0.1,
+      "scope": "constrained",
+      "side": "small",
+      "months": 27,
+      "events": 21,
+      "segments": 3,
+      "early": 6,
+      "mid": 4,
+      "late": 11
+    },
+    {
+      "threshold": 0.1,
+      "scope": "constrained",
+      "side": "large",
+      "months": 77,
+      "events": 54,
+      "segments": 3,
+      "early": 21,
+      "mid": 20,
+      "late": 13
+    }
+  ],
+  "pass_gate": true,
+  "rule": "At 10%, both constraint-qualified sides require >=6 runs each, event starts in >=2 frozen segments. Ineligible months break constrained runs; segments do not split a continuing run. Raw counts are diagnostic."
+}
