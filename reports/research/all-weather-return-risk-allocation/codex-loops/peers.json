@@ -10,6 +10,8 @@
     "evaluation": "01a2682a-b5ed-77b2-892a-953fe46d7267",
     "knowledge": "01a2682a-bffd-7273-96f9-d85691aea644"
   },
-  "work_item": "AW-RR-LOOP-001",
-  "evidence_parent": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2"
+  "last_closed_work_item": "AW-RR-LOOP-002",
+  "execution_evidence": "95fdfafca19f08887a4e7d63f8c0c90be9f4d2ce",
+  "latest_evaluation": "REJECTED",
+  "next_owner": "planning"
 }
