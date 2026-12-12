@@ -1,0 +1,27 @@
+{
+  "study": "AW-RR-ROOM-TUNE@1.0.0",
+  "pin": "2ca42dbf51c187a4e18cbdb77511c138d81ad127",
+  "files": {
+    "reports/research/all-weather-return-risk-allocation/codex-loops/room-tuning/plan.md": "c951f9b59609a478d959ed8c960db597f7392073e2659e0f4c61ba1451bbaf7e",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/reproduce-rr2c.zip": "7e1af4ff3229760823e1dfa44028ffe508631dc08b43bf9039b99b3310c2dcb9",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/manifest.sha256.json": "1f8790dd9c3d34a75de8d98177c97077cdbab9a8f54f403a12009561abc8b5db",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/fixed-scale/paths/S95-RB40-targets.csv": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/paths/RB40-targets.csv": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/paths/A0-targets.csv": "57c3fa4bc4c68fdb70bf0edbe3ebe3f17bf94ecca47088b389e1a433b5c8f6d6",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/fixed-scale/scale_audit.csv": "0739d7caa28e48c829765a7f05f267d8c3086bdeb3df168f7f12d32afa0a28a8",
+    "tools/market/all_weather_awrr_skip_support.py": "cf03b90ba39b4e7f5a44a0aa8595ebe3bdac90f0765c1b07cda8f72411c442ee",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/equity-budget-grid/book/targets60.csv.gz": "bc10e3358e6d2f92f908089175f187f87b895ab6d2123206d39512609c18173d",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/equity-budget-grid/book/nav60.npz": "9fe1f43a8a67c9bda110eef79fe444f95f9b3fa11db5804bea433dbe9d049621",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/equity-budget-grid/book/weights60.npz": "ddf3ba1328241cb054430d8d358207ad4147f0286b41ebbc2779c4c363108a02",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/equity-switch/months/B.csv": "4cf8bb4ff295ec50fc8c7e73ad000f0e7819e4b008d5cadd62ae18a388566014",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/equity-switch/months/ROOM.csv": "08ac1e0792f65955c6b7978e70ca7ad50a3e75f8bc9c80bf8b2f9e0e6faa1ae2",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/equity-switch/daily/ROOM.csv.gz": "a6602b3e1b829a756eaf28aa7df978db311ce01e07be1095d75caa0792783787",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2008/daily/A0.csv.gz": "f64d6666e08615378ef6ff4de64dbf9fedf3de3f96ba9654a735e8e853786239",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2008/daily/SPY.csv.gz": "b96ba460f657de68497648b89d90709bba3aec19a1915893163a503ef9854190",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2008/daily/B.csv.gz": "054ed25c180704f212246723c74bac91a60ef9937871305291e2c8439bcf0372"
+  },
+  "versions": "ae3ce5790ff4282237783269c6501e51bd93f813068ede4e3b55857a2f8a3c04",
+  "anchor_note": "ROOM 20bp NAV stored in equity-budget-grid. Holdings for 20bp are reconstructed from archived raw-target file using unmodified x1.replay, then compared with independent ledger. No published 20bp holding fields in the archived ROOM daily ledger.",
+  "execution": "Fixed shares delay uses regular monthly packets. Resize monthly packets using later close, original weights. In both modes a DBC adjustment uses its own account, cap sales at available DBC, all non-DBC shares frozen; changes not merged into routine orders. Effects aggregated by pre-fill open to pre-fill open. Actual signal state is always based on current holding-month rules.",
+  "entry": "python -B -m tools.market.all_weather_awrr_roomtune then all_weather_awrr_roomstats and all_weather_awrr_roomreport; verify.py rebuilds with archive"
+}
