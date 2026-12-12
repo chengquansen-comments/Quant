@@ -1,0 +1,6 @@
+{
+  "purpose": "Separate timing from lower average exposure with an unchanged RB40 composition path.",
+  "design": "Constant gross scalar using full-sample 10bp mean cash of DOWN10. Fit cash only, keep the same scalar in all three costs and delays. CASH is an exact alias of GROSS.",
+  "timing": "Added as a descriptive isolation check after initial tabulation. The authorized mechanisms, thresholds and promotion gates are unchanged.",
+  "statistics": "One fixed RB40-scale contrast replaces the duplicate CASH alias in the eight-contrast family."
+}

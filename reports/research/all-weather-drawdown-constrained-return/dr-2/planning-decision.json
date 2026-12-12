@@ -1,0 +1,112 @@
+{
+  "message_type": "REVIEW_DECISION",
+  "request_id": "AW-DR-DR01-9873338",
+  "review_id": "AW-DR-DR01-REVIEW-9873338-v1",
+  "project_id": "ai-all-weather",
+  "research_chain": "all-weather-drawdown-constrained-return",
+  "research_version": "AW-DR@1.0.0",
+  "task_id": "aw-dr-dr0-dr1",
+  "task_version": "1.0.0",
+  "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
+  "evidence_commit_sha": "9873338b8db2837bebcfa00b0671c8c7ef406940",
+  "hub_results_commit_sha": "7eb9d248eef6c6ce8644f606e7cba612f11c66e8",
+  "decision": "ACCEPTED",
+  "delivery_accepted": true,
+  "dr0": "ACCEPTED",
+  "dr1": "ACCEPTED",
+  "strategy_hypothesis": "FAIL",
+  "final_candidate": null,
+  "stage_candidate": null,
+  "main_candidate": null,
+  "production_baseline": "ERC100-M4375@1.2.0",
+  "A6": "DIAGNOSTIC_ONLY",
+  "RB40": "STRESS_PARENT_ONLY",
+  "next_task": {
+    "task_id": "aw-dr-dr2",
+    "task_version": "1.0.0",
+    "protocol_version": "1.0.1",
+    "run_id": "aw-dr-fixed-drawdown-dr2-v1",
+    "authorization": "AUTHORIZED",
+    "parent": "aw-dr-rb40@1.0.0",
+    "baseline": "A0",
+    "primary": "DOWN10",
+    "primary_neighbors": [
+      "DOWN9",
+      "DOWN11"
+    ],
+    "exploratory_only": [
+      "TV10",
+      "ASYM",
+      "SHOCK",
+      "TREND",
+      "CORR"
+    ],
+    "downside_volatility": {
+      "window": 63,
+      "denominator": 63,
+      "nonnegative_returns": "ZERO",
+      "demean": false,
+      "annualization": "sqrt(504)",
+      "threshold": 0.1,
+      "zero_volatility_scale": 1,
+      "missing_return_imputation": false,
+      "initial_state": "PARENT",
+      "subsequent_missing_state": "LAST_VALID_SCALE",
+      "signal_source": "INDEPENDENT_RB40_SHADOW"
+    },
+    "corr": {
+      "sleeves": [
+        "EQ50_SPY_QQQ",
+        "TLT",
+        "IEF",
+        "GLD",
+        "DBC"
+      ],
+      "equity_sleeve": "0.5*SPY_daily_return+0.5*QQQ_daily_return",
+      "exclude": [
+        "BIL"
+      ],
+      "method": "PEARSON",
+      "window": 63,
+      "aggregation": "SIGNED_EQUAL_WEIGHT_MEAN_UPPER_TRIANGLE",
+      "pair_count": 10,
+      "threshold_lookback": 252,
+      "threshold_quantile": 0.8,
+      "quantile_method": "linear",
+      "exclude_current_observation": true,
+      "trigger": "C_t>Q_t",
+      "protected_scale": 0.75,
+      "recovery": "3_CONSECUTIVE_SESSIONS_C_t<Q_t",
+      "recovery_threshold": "CONTEMPORANEOUS",
+      "initial_state": "PARENT",
+      "missing_state": "LAST_VALID_STATE",
+      "missing_recovery_counter": "RESET"
+    },
+    "execution": "NEXT_REGULAR_OPEN",
+    "released_capital": "BIL",
+    "cost_bps": [
+      5,
+      10,
+      20
+    ],
+    "primary_cost_bps": 10,
+    "max_drawdown_gate": 0.157748,
+    "cagr_gate": "MATCH_OR_EXCEED_FROZEN_NET_SPY",
+    "es95_relative_limit": 1.05,
+    "minimum_complete_events": 8,
+    "leverage": false,
+    "mechanism_fusion": false,
+    "production_change": false,
+    "auto_next_stage": false
+  },
+  "DR-3": "NOT_AUTHORIZED",
+  "DR-4": "NOT_AUTHORIZED",
+  "DR-5": "NOT_AUTHORIZED",
+  "DR-6": "NOT_AUTHORIZED",
+  "planning_review_required_after_execution": true,
+  "communication": {
+    "current_conversation_is_planning": true,
+    "legacy_requests": "COMMUNICATION_RECORD_ONLY",
+    "duplicate_dispatch": false
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "research_version": "AW-DR@1.0.0",
+  "execution_protocol": "1.0.1",
+  "decision": {
+    "message_type": "REVIEW_DECISION",
+    "request_id": "AW-DR-DR01-9873338",
+    "review_id": "AW-DR-DR01-REVIEW-9873338-v1",
+    "project_id": "ai-all-weather",
+    "research_chain": "all-weather-drawdown-constrained-return",
+    "research_version": "AW-DR@1.0.0",
+    "task_id": "aw-dr-dr0-dr1",
+    "task_version": "1.0.0",
+    "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
+    "evidence_commit_sha": "9873338b8db2837bebcfa00b0671c8c7ef406940",
+    "hub_results_commit_sha": "7eb9d248eef6c6ce8644f606e7cba612f11c66e8",
+    "decision": "ACCEPTED",
+    "delivery_accepted": true,
+    "dr0": "ACCEPTED",
+    "dr1": "ACCEPTED",
+    "strategy_hypothesis": "FAIL",
+    "final_candidate": null,
+    "stage_candidate": null,
+    "main_candidate": null,
+    "production_baseline": "ERC100-M4375@1.2.0",
+    "A6": "DIAGNOSTIC_ONLY",
+    "RB40": "STRESS_PARENT_ONLY",
+    "next_task": {
+      "task_id": "aw-dr-dr2",
+      "task_version": "1.0.0",
+      "protocol_version": "1.0.1",
+      "run_id": "aw-dr-fixed-drawdown-dr2-v1",
+      "authorization": "AUTHORIZED",
+      "parent": "aw-dr-rb40@1.0.0",
+      "baseline": "A0",
+      "primary": "DOWN10",
+      "primary_neighbors": [
+        "DOWN9",
+        "DOWN11"
+      ],
+      "exploratory_only": [
+        "TV10",
+        "ASYM",
+        "SHOCK",
+        "TREND",
+        "CORR"
+      ],
+      "downside_volatility": {
+        "window": 63,
+        "denominator": 63,
+        "nonnegative_returns": "ZERO",
+        "demean": false,
+        "annualization": "sqrt(504)",
+        "threshold": 0.1,
+        "zero_volatility_scale": 1,
+        "missing_return_imputation": false,
+        "initial_state": "PARENT",
+        "subsequent_missing_state": "LAST_VALID_SCALE",
+        "signal_source": "INDEPENDENT_RB40_SHADOW"
+      },
+      "corr": {
+        "sleeves": [
+          "EQ50_SPY_QQQ",
+          "TLT",
+          "IEF",
+          "GLD",
+          "DBC"
+        ],
+        "equity_sleeve": "0.5*SPY_daily_return+0.5*QQQ_daily_return",
+        "exclude": [
+          "BIL"
+        ],
+        "method": "PEARSON",
+        "window": 63,
+        "aggregation": "SIGNED_EQUAL_WEIGHT_MEAN_UPPER_TRIANGLE",
+        "pair_count": 10,
+        "threshold_lookback": 252,
+        "threshold_quantile": 0.8,
+        "quantile_method": "linear",
+        "exclude_current_observation": true,
+        "trigger": "C_t>Q_t",
+        "protected_scale": 0.75,
+        "recovery": "3_CONSECUTIVE_SESSIONS_C_t<Q_t",
+        "recovery_threshold": "CONTEMPORANEOUS",
+        "initial_state": "PARENT",
+        "missing_state": "LAST_VALID_STATE",
+        "missing_recovery_counter": "RESET"
+      },
+      "execution": "NEXT_REGULAR_OPEN",
+      "released_capital": "BIL",
+      "cost_bps": [
+        5,
+        10,
+        20
+      ],
+      "primary_cost_bps": 10,
+      "max_drawdown_gate": 0.157748,
+      "cagr_gate": "MATCH_OR_EXCEED_FROZEN_NET_SPY",
+      "es95_relative_limit": 1.05,
+      "minimum_complete_events": 8,
+      "leverage": false,
+      "mechanism_fusion": false,
+      "production_change": false,
+      "auto_next_stage": false
+    },
+    "DR-3": "NOT_AUTHORIZED",
+    "DR-4": "NOT_AUTHORIZED",
+    "DR-5": "NOT_AUTHORIZED",
+    "DR-6": "NOT_AUTHORIZED",
+    "planning_review_required_after_execution": true,
+    "communication": {
+      "current_conversation_is_planning": true,
+      "legacy_requests": "COMMUNICATION_RECORD_ONLY",
+      "duplicate_dispatch": false
+    }
+  },
+  "versions": {
+    "TV10": "awdr2-tv10@1.0.0",
+    "DOWN10": "awdr2-down10@1.0.0",
+    "ASYM": "awdr2-asym@1.0.0",
+    "SHOCK": "awdr2-shock@1.0.0",
+    "TREND": "awdr2-trend@1.0.0",
+    "CORR": "awdr2-corr@1.0.0",
+    "DOWN9": "awdr2-down9@1.0.0",
+    "DOWN11": "awdr2-down11@1.0.0"
+  },
+  "history": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "shadow": "Frozen RB40 regular 10bp ledger for all risk signals. No variant NAV feedback. First realized shadow observation is at the start of the comparison.",
+  "scheduling": "Freeze the next-open packet at the signal close. First update RB40 scheduled targets and original commodity guard, then multiply all noncash weights by the overlay. Between parent orders a changed scale uses prior-close frozen shadow holdings. Unchanged scale and no parent order imply no additional transaction. No rounding band.",
+  "risk": "Total volatility uses the sample 63-day standard deviation times sqrt(252). DOWN uses the full-window non-demeaned loss square average and sqrt(504). Equity order targets capped at 65% with proportional scaling of the two equity holdings. Actual close weights audited separately.",
+  "state_machines": "SHOCK enters on strict 5-day loss and restores on strict 10-day positive return. For an already protected interval restoration takes precedence. TREND compares completed NAV to its including-current 126 close mean, equality/missing reset consecutive counters. CORR follows Planning exactly. ASYM retains last valid exposure on an invalid window.",
+  "static": "One frozen retrospective stock/gross/cash/Beta/vol comparator per mechanism. Monthly fixed capital weights in RB40 full-history mean risky composition, with BIL receiving the residual. Same actual beta and volatility are matched independently and residuals disclosed. Fits minimize exposure error only. GROSS and CASH are algebraic complements.",
+  "events": "A complete episode joins contiguous settings below one. 5-session non-overlapping pre and post windows clipped by adjacent episodes. Compare at the entry and recovery opens, with explicit overnight PnL. Loss avoided and upside missed use the signed gross risky sleeve difference conditioned on the shadow risky PnL sign. Beta/vol matches are descriptive.",
+  "episode_labels": "Success: positive net episode contribution and positive losses avoided. Wrong cut: negative net contribution. Low entry: opening level within 1% of the episode low. Fast rebound: parent gains at least 3% in the first five reduced-risk sessions. Long cut: at least 21 sessions. Labels can overlap.",
+  "inference": "Only DOWN10 can be a candidate. Paired 21/63/126 day blocks, 2,000 draws and inherited seed. Bonferroni descriptive intervals for eight DOWN10 contrasts. Annual prior-known policies have no refitting. Max contributor removal is accounting, with no spliced drawdowns."
+}
