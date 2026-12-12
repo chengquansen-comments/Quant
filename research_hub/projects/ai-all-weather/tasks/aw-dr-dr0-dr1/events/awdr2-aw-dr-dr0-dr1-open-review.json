@@ -1,0 +1,15 @@
+{
+  "action": "open-review",
+  "actor": "codex-aw-dr2",
+  "at": 1797037624,
+  "request_hash": "63f101cca00abb568c54fa6a6f0a670ab65efdde708e5a3f71ea8a3d7307e15b",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-aw-dr",
+    "revision": 4,
+    "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
+    "status": "UNDER_REVIEW"
+  }
+}

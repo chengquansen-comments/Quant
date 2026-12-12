@@ -2,7 +2,7 @@
   "attempt": 1,
   "checkpoint": null,
   "executor": "codex-aw-dr",
-  "revision": 3,
+  "revision": 4,
   "run_id": "aw-dr-fixed-drawdown-dr0-dr1-v1",
-  "status": "RESULT_READY"
+  "status": "UNDER_REVIEW"
 }
