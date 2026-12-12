@@ -1,0 +1,16 @@
+{
+  "action": "start",
+  "actor": "codex-aw-dr4",
+  "at": 1797039541,
+  "request_hash": "7e62f8908c07bbfd4219d45e95e2e9eeb4d5e79feba34983418574a6ca1e32c3",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "lease": "f63338a14f444858abf16309c95d1762",
+    "lease_until": 1797053935,
+    "owner": "codex-aw-dr4",
+    "revision": 2,
+    "status": "RUNNING"
+  }
+}
