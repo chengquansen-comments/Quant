@@ -1,0 +1,13 @@
+{
+  "study":"AW-RR-HISTORY-2012@1.0.0",
+  "source":"a3fb56acd0e677eab147c043ac67c67f18efa4f8",
+  "first_signal":"2011-12-30",
+  "first_open":"2012-01-03",
+  "end":"2026-11-30",
+  "initial_USD":100000,
+  "regular_cost_bps":[10,20],
+  "versions":"versions.csv",
+  "rules":"Replay all distinct 010-021 ETF routes from zero positions. Archive targets and merged DBC guard apply once. Use prior monthly state history for signal warm-up, next regular open for fills, BIL net transfers and invested balances. No borrowed capital or short positions.",
+  "availability":"Use S95-RB40 until the five style ETFs have 252 completed sessions, then apply actual style targets from the first eligible monthly execution. MF uses B through January 2022 and the original two-fund diagnostic from 2022-02-01. Also show standalone returns from eligible starts. Never trade a fund before it is eligible.",
+  "comparisons":"Preserve independent account paths, the original maximum drawdown, daily ES95 and Calmar hurdles, and the aligned SPY return. Report yearly returns and within-year drawdowns, 2022 influence and matched realized volatility. Preserve the excluded individual stock screen and distinct short-window evidence. Seen-history recheck only."
+}
