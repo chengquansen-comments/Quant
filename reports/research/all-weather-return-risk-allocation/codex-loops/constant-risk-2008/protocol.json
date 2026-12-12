@@ -1,0 +1,22 @@
+{
+  "version": "AW-CONST-RC6@1.0.0",
+  "source": "6ecef4ecf30f5ccb27c01582206f8443da977f2a",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "sample": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "capital": 100000,
+  "clock": "Month-end close using last 210 completed daily total returns, sample covariance with 25% diagonal shrink, solve normalized Euler fractions b, scale to fully invested weights. Fixed b over time. Zero excludes a risk leg. Orders sized on closing NAV and close, sold before bought next open with funding restriction. User override: BIL risk and capital targets zero, only unavoidable settlement residual receives BIL carry under original engine. Solve six active ETFs individually. No asset or group caps, signals, leverage, shorting or daily overlays.",
+  "versions": "RC6-{SPY}-{TLT}-{IEF}-{GLD}-{DBC}-{QQQ}@1.0.0 in integer percentage points, plus RC6-EQUAL@1.0.0. IDs fixed before each evaluation batch, BIL zero for all.",
+  "selection": "Highest net CAGR at 10bp. Separately require MDD <=15.7748% and ES95 <=105% same-window A0. Allow zero. Strict ex-post diagnostic only. Reconcile leaders with original engine at 5,10,20bp & 2 delayed opens. Track 2008-2015 fixed selection for 2016-2026 historical recheck. Use no future returns to compute dated covariance.",
+  "search": "All 53,130 points on 5pp six-asset simplex plus equal-risk. Local 1pp grid by transferring at most 4pp total around each top 8 coarse winners passing both risk gates, unfiltered winner, and minimum drawdown if infeasible. Check local neighbors by transferring up to 2pp at a time until stable. If no feasible solution disclose. Full-sample and restricted leaders are historical diagnostics. For 2008-15 coarse-only identification use A0 tail threshold on training dates, choose best feasible or minimum drawdown, keep unchanged after 2015."
+}

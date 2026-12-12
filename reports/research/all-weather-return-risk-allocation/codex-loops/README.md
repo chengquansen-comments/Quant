@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**恒定风险预算**　[六只 ETF 独立配置，BIL 目标为零](constant-risk-2008/README.md)
+
 **固定资金比例**　[七只 ETF 独立配比，含 BIL](fixed-weights-2008/README.md)
 
 **动量与股票风险预算**　[资金倾斜和风险预算迁移](momentum-budget/README.md) · [月末决策交互图](momentum-budget/index.html) · [全部回测](momentum-budget/replay.csv)
