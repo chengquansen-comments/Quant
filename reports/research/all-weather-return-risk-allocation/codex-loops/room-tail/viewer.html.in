@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOM 第二批｜共同损失能否预警？</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#143446;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#0e2d3d;color:white;padding:28px 0}main,header div{width:min(1250px,95%);margin:auto}small{color:#97dac8;letter-spacing:.1em}h1{font-size:clamp(22px,4vw,35px);margin:8px 0}h2{font-size:20px;margin:0 0 10px}section{background:white;border:1px solid #d8e5e6;border-radius:12px;margin:16px 0;padding:21px}select{font:inherit;border-radius:5px;border:1px solid #acc4c7;color:#104356;background:white;padding:6px;margin:3px 9px 3px 0}p{color:#435d6d}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}th,td{padding:7px 8px;border-bottom:1px solid #e6edee}td:first-child,th:first-child{text-align:left}th{background:#eef4f5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(194px,1fr));gap:10px;margin:12px 0}.cards div{border:1px solid #d9e5e5;border-radius:9px;padding:14px}.cards b{display:block;font-size:24px}.note,.primary{background:#e3f5f0}.note{padding:11px;border-left:4px solid #148571}.neg{color:#b33e21}.pos{color:#057361}svg{width:100%;min-width:680px;display:block}input{width:100%;accent-color:#087865}#monthInfo{padding:12px;background:#eaf1f5}footer{padding:10px 0 26px}
+</style>
+<header><div><small>QUANTSAAS　/　AW-RR-ROOM-TAIL　/　STOP</small><h1>共同损失预警未改善 ROOM 的尾部表现</h1>单一信号 · 两层样本 · 三条独立回放 · 2008 年 6 月至 2026 年 11 月</div></header>
+<main><section><p class="note">原定验证段 10bp 下，RTL-STEP 三项比率都低于 ROOM，日 ES95 增加 1.58 个基点。即使只在原进攻月收缩，少亏的幅度也没有抵消少赚的收益。</p>
+<label>区间 <select id="win"></select></label><label>成本与时钟 <select id="scenario"><option value="10regular">10bp 常规</option><option value="20regular">20bp 常规</option><option value="10delay_frozen_shares">10bp 延迟 · 冻结股数</option><option value="10delay_resize_frozen_target">10bp 延迟 · 重算股数</option></select></label><label>查看 <select id="key"></select></label>
+<div id="cards" class="cards"></div><div id="chart" class="scroll"></div><div class="scroll"><table id="table"></table></div><p id="cap"></p><p>三项比率均列绝对值和相对同窗同成本 ROOM 的差值。表内年化、回撤、尾损括号内为差值，单位为百分点。短压力窗年化仅为机械换算。图表按所选时段重设峰值，交易账户始终连续。</p></section>
+<section><h2>预警改变了哪几个月的配置？</h2><p>只有原进攻 64 个月或额外保留四分之一差额的 72 个月参与判断。将同一组 F25 与 B 目标投影到过去 210 天，最近 21 天共同损失均值更高时减一档。保持 100%、75%、50% 三档。蓝绿色为正常，橙色为压力，灰色为没有进攻增量。</p>
+<div id="strip" class="scroll"></div><input id="month" type="range" min="0" max="221" value="221" aria-label="查看月度目标"><div id="monthInfo"></div></section>
+<section><h2>预测与账户结论分开判断</h2><p>两层标准化后的共同损失差为 +0.463，12 个月循环区块 95% 区间为 −0.119 至 +0.914。原进攻层剔除贡献最大的压力段后转负。末月没有下一次开盘标签，仅纳入连续账户。</p>
+<p>RTL-ROOM 只调整原进攻月。RTL-MEAN 在两层分别使用全期平均保留比例，属于事后对照。F25 为上轮已见历史诊断，RT-WF 来自旧账户。B 为 S95-RB40，A0 为生产基准，SPY 只回放常规成交。</p>
+<p>10bp 验证段，RTL-STEP 相对 MEAN 在下跌日少亏约 0.75 个累计对数百分点，上涨日少赚 1.14 个，费用再损失 0.05 个。所有结果为历史复验，无生产变更。</p></section><footer>AW-RR-ROOM-TAIL@1.0.0　·　账户初始本金 100,000 美元</footer></main>
+<script>
+const {rows,nav,dates,signals}=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=(x,n=4)=>x==null?'—':x.toFixed(n),signed=(x,n=4)=>x==null?'—':(x>0?'+':'')+fmt(x,n),pc=x=>x==null?'—':fmt(x*100,3)+'%',pretty=k=>k==='RT-M4375-R10-F25'?'F25':k;
+const ratios=['sortino','calmar','sharpe'],cols=['cagr',...ratios,'max_drawdown','daily_es95'],names=['净年化','Sortino','Calmar','Sharpe','最大回撤','日 ES95'];
+for(const k of Object.keys(rows))$('win').add(new Option(({full:'全窗 2008–2026',validation:'验证段 2014–2026','2022-end':'2022 至期末'})[k]||k,k));
+$('win').value='validation';
+const tr=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(v=>h?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>';
+function render(){
+ const sc=$('scenario').value,set=rows[$('win').value][sc],k=set[$('key').value]?$('key').value:'RTL-STEP';
+ $('key').innerHTML='';for(const id of Object.keys(set))$('key').add(new Option(pretty(id),id));$('key').value=k;
+ const v=set[k],diff=i=>v['vs_ROOM_'+i],i=dates.indexOf(v.first),j=dates.indexOf(v.last);
+ $('cards').innerHTML=ratios.map((a,l)=>'<div>'+names[l+1]+' · '+pretty(k)+'<b>'+fmt(v[a],6)+'</b><span class="'+(diff(a)<0?'neg':'pos')+'">对 ROOM '+signed(diff(a),6)+'</span></div>').join('');
+ $('table').innerHTML=tr(['账户',...names,'换手率','费用 USD','Beta'],true)+Object.keys(set).map(t=>{let z=set[t];return tr([pretty(t),...cols.map(n=>{let d=z['vs_ROOM_'+n];return ratios.includes(n)?fmt(z[n])+' ('+signed(d)+')':pc(z[n])+' ('+signed(d*100,3)+')'}),pc(z.turnover),fmt(z.fees,0),fmt(z.beta,3)],false,t==k?'primary':'')}).join('');
+ $('cap').textContent=v.first+' 至 '+v.last+'　回撤上限 15.7748%，日 ES95 上限 '+fmt(v.es_limit*100,4)+'%。'+pretty(k)+(v.risk_ok?' 满足这两项风险限制。':' 未满足两项风险限制。');
+ const keys=[...new Set([k,'ROOM','RTL-MEAN'])],colors=['#007c68','#c45a28','#5364b0'];
+ const curves=keys.map(t=>{const q=nav[sc][t],n=[1,...q.slice(i,j+1).map(x=>x/(i?q[i-1]:1))];let h=1;return {n,d:n.map(x=>{h=Math.max(h,x);return 1-x/h})}});
+ const mx=Math.max(...curves.flatMap(q=>q.n)),mn=Math.min(...curves.flatMap(q=>q.n)),low=Math.max(.0001,...curves.flatMap(q=>q.d)),x=n=>63+n*880/(j-i+1),y=v=>195-145*(v-mn)/(mx-mn||1),z=v=>222+80*v/low;
+ let svg='<svg viewBox="0 0 990 338">';
+ for(let [lab,h] of [[fmt(mx,2)+'×',50],[fmt(mn,2)+'×',195],['0%',222],['−'+fmt(low*100,1)+'%',302]])svg+='<path d="M63 '+h+'H943" stroke="#d9e3e4"/><text x="3" y="'+(h+4)+'" font-size="13">'+lab+'</text>';
+ curves.forEach((q,t)=>{svg+='<text x="'+(63+295*t)+'" y="24" fill="'+colors[t]+'">'+pretty(keys[t])+'</text>';for(let [vals,fn] of [[q.n,y],[q.d,z]])svg+='<polyline fill="none" stroke-width="1.7" stroke="'+colors[t]+'" points="'+vals.map((v,l)=>x(l)+','+fn(v)).join(' ')+'"/>'});
+ for(let n=0;n<=5;n++){let u=Math.round((j-i)*n/5);svg+='<text x="'+(x(u)-30)+'" y="329" font-size="12">'+dates[i+u]+'</text>'}
+ $('chart').innerHTML=svg+'</svg>'
+}
+let bar='<svg viewBox="0 0 1000 90">';signals.forEach((v,i)=>{const h=v.layer==='none'?8:v.actual*58;bar+='<rect x="'+(15+i*4.35)+'" y="'+(61-h)+'" width="3.9" height="'+h+'" fill="'+(v.layer==='none'?'#d1dde1':v.pressure?'#d66d38':'#068575')+'"/>';if(i%24===0)bar+='<text x="'+(3+i*4.35)+'" y="82" font-size="12">'+v.execution.slice(0,4)+'</text>'});$('strip').innerHTML=bar+'</svg>';
+function detail(){let v=signals[+$('month').value];$('monthInfo').textContent=v.signal+' 收盘 → '+v.execution+' 开盘　'+({attack:'原进攻月',extra:'额外月',none:'无增量，重置档位'})[v.layer]+(v.layer==='none'?'':(v.pressure?' · 压力':' · 正常')+'　短期 / 长期损失均值（×10⁶） '+fmt(v.short*1e6,3)+' / '+fmt(v.long*1e6,3)+'　实际保留 '+pc(v.actual))+'　股票目标 '+pc(v.stock)}
+for(let id of ['key','win','scenario'])$(id).onchange=render;$('month').oninput=detail;render();detail()
+</script></html>

@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**ROOM 第二批尾损预警**　[预测、三比率和停止结论](room-tail/README.md) · [交互报告](room-tail/index.html) · [逐窗与成本比较](room-tail/comparison.csv) · [年度与压力窗口](room-tail/windows.csv)
+
 **ROOM 第一批调优**　[消融、滚动验证和停止结论](room-tuning/README.md) · [参数热力图](room-tuning/index.html) · [选档](room-tuning/selection.csv) · [账户比较](room-tuning/comparison.csv) · [独立复核与风险筛选](room-tuning/review.md) · [知识索引](knowledge.csv)
 
 **独立研究 AW-RR-TQQQ**　[波动配平、联合调参与滚动验证](tqqq-retune/README.md) · [交互报告](tqqq-retune/index.html) · [分窗对照](tqqq-retune/comparison.csv) · [年度选档](tqqq-retune/selection.csv) · [独立复核与延迟口径限制](tqqq-retune/review.md) · [知识索引](knowledge.csv)

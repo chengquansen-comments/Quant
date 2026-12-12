@@ -1,0 +1,30 @@
+{
+  "status": "STOP",
+  "strategy": "RTL-STEP",
+  "main": {
+    "risk": false,
+    "returns": false,
+    "tail": false,
+    "ratios": false,
+    "timing": false
+  },
+  "stress": {
+    "prediction": false,
+    "delays": false,
+    "segments": true,
+    "exclusions": false,
+    "ci": false
+  },
+  "previous": {
+    "full9": false,
+    "delta25": false,
+    "equal": false,
+    "beats_B": true
+  },
+  "terminal": {
+    "SPY": false,
+    "calmar": false
+  },
+  "candidate": null,
+  "production_change": false
+}
