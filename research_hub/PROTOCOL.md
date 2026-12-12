@@ -1,14 +1,16 @@
-# 研究协议 v1.0.0
+# Research Hub 数据契约 v1.0.0
 
-五类信封都包含 `protocol_version` 和 `project_id`。目标由项目和 `objective_version` 定位。任务与其 ID 永久绑定，变更实验、门槛或时间边界需要新 ID。结果由项目、任务和 `run_id` 定位。审阅由项目、任务和 `review_id` 定位。知识由项目、`knowledge_id` 和 `knowledge_version` 定位。[Schema](schemas/) 可用 `python -B -m research_hub schema task` 重建。CLI 在校验 Schema 后还检查版本引用、唯一性及状态条件。
+研究协作按 v3.0 运作。Task 粒度为独立工作包，包内授权的常规实验可连续开展。阶段进展使用非阻塞 BRIEFING，正式审阅用于实质性决策。 [自主研究与通信协议 v3.0](communication/research_interaction_v3.md)
 
-## 两个 Loop
+五类信封都包含 `protocol_version` 和 `project_id`。目标由项目和 `objective_version` 定位。工作包与其冻结 Task ID 永久绑定，变更该冻结定义须遵循现有版本规则。授权范围内的探索变体属于原工作包。结果由项目、任务和 `run_id` 定位。审阅由项目、任务和 `review_id` 定位。知识由项目、`knowledge_id` 和 `knowledge_version` 定位。[Schema](schemas/) 可用 `python -B -m research_hub schema task` 重建。CLI 在校验 Schema 后还检查版本引用、唯一性及状态条件。
+
+## 正式工作包的两个 Loop
 
 1. Planning 把目标和任务写入 `research_hub/inbox/`，使用唯一文件名，附带冻结的项目引用。使用 GitHub 连接器可直接写研究分支。如连接器只读，在 ChatGPT 输出结构化任务，由接收 Skill 提交。
 2. 接收 Skill 运行 `objective @research_hub/inbox/<objective>.json` 和 `submit @research_hub/inbox/<task>.json --actor codex`。如果目标已经登记，仅提交任务。CLI 命令前缀均为 `python -B -m research_hub`。
 3. 查询 `status <project> <task>`，然后 `claim <project> <task> --version <version> --rev <revision> --op <unique-operation> --actor <worker>`。领取回执的 `lease` 是围栏标识。用当前版本、修订号、唯一操作 ID、执行者和 `--lease` 来 start、checkpoint、heartbeat、fail 或 publish。
 4. 在独立目录执行冻结实验。命令需由执行方按任务设计选择，并服从租约期限及 stop condition。checkpoint 先原子写本地检查点，再传 SHA-256。恢复者核对摘要后从上一个完成边界继续，缺少文件时报告缺口并从允许的实验边界重试。每段在执行前读租约状态，运行时间限制短于剩余租约。
-5. `publish <project> <task> <bundle-dir> ...` 以同一提交发布八个文件与 RESULT_READY。接收方核验 `verify <project> <task> <run>` 后，由协调者以 `open-review` 转入 UNDER_REVIEW。
+5. 工作包内按授权推进，常规进展可批量归档和发 BRIEFING。正式阶段成果用 `publish <project> <task> <bundle-dir> ...` 同批发布八份文件并进入 RESULT_READY。接收方用 `verify <project> <task> <run>` 核验。在需要实质性裁决的正式节点，由协调者以 `open-review` 转入 UNDER_REVIEW。
 6. Planning 从固定 GitHub 提交读取八份证据，审阅中的引用必须包括已读的 `results.json`。写唯一 inbox 审阅 JSON。协调者运行 `review <project> <task> @research_hub/inbox/<review>.json --version ... --rev ... --op ... --actor <reviewer>`。执行者和审阅者使用不同身份标签。审阅保存为决策，`next_task` 指向拟提交的下一任务，`null` 表示没有续项。作者如另有下一任务，需仍提交完整定义。
 
 ## 状态与恢复

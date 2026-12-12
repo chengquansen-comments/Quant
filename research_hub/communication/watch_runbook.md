@@ -1,5 +1,7 @@
 # Quant Communication Layer v1.0
 
+研究交接遵循 [自主研究与通信协议 v3.0](research_interaction_v3.md)。本手册管理正式 Task、Review 的传输和回执。常规 BRIEFING 可以批量同步，执行方继续授权范围内的研究。
+
 本机 Codex 桌面定时宿主负责 GitHub 到原 Execution 会话的通知。它每次执行一个有界扫描，使用桌面原生发送和回读接口。Execution 到 Planning 的审阅申请仍使用项目既有的原生通路。GitHub 保留研究状态的正式记录，SQLite 保存通信运行状态。
 
 ## 登记项目
