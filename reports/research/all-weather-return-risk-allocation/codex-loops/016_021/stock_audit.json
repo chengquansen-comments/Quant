@@ -1,0 +1,18 @@
+{
+  "snapshot": "2015-12-31",
+  "rows": 502,
+  "status": "BLOCKED",
+  "raw_status": {
+    "available": 392,
+    "HTTP_404": 94,
+    "identity_or_bar_invalid": 16
+  },
+  "quarter_pairs": 43,
+  "full_membership_verified": false,
+  "permanent_identifier_map": false,
+  "all_exit_proceeds_verified": false,
+  "minimum_stocks": 50,
+  "minimum_selected": 10,
+  "qualified": 0,
+  "price_only": "Conditional on observed ticker and price coverage. No investable return."
+}

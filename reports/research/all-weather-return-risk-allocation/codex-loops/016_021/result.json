@@ -1,0 +1,109 @@
+{
+  "work_items": "016-021",
+  "primary": {
+    "FACTOR_vs_B": {
+      "status": "FAIL",
+      "criteria": {
+        "positive_net": false,
+        "positive_equal": false,
+        "positive_20bp": false,
+        "delays": false,
+        "two_segments": false,
+        "leaveouts": false
+      },
+      "lower_positive": false
+    },
+    "ROT_vs_FACTOR": {
+      "status": "INSUFFICIENT",
+      "criteria": {
+        "positive_net": true,
+        "positive_equal": true,
+        "positive_20bp": true,
+        "delays": true,
+        "two_segments": true,
+        "leaveouts": true
+      },
+      "lower_positive": false
+    },
+    "CARRY_vs_CASH": {
+      "status": "FAIL",
+      "criteria": {
+        "positive_net": true,
+        "positive_equal": false,
+        "positive_20bp": true,
+        "delays": true,
+        "two_segments": true,
+        "leaveouts": false
+      },
+      "lower_positive": false
+    },
+    "TREND_vs_HOLD": {
+      "status": "FAIL",
+      "criteria": {
+        "positive_net": false,
+        "positive_equal": true,
+        "positive_20bp": false,
+        "delays": false,
+        "two_segments": false,
+        "leaveouts": false
+      },
+      "lower_positive": false
+    },
+    "RISK_vs_FIX": {
+      "status": "FAIL",
+      "criteria": {
+        "positive_net": false,
+        "positive_equal": false,
+        "positive_20bp": false,
+        "delays": false,
+        "two_segments": false,
+        "leaveouts": false
+      },
+      "lower_positive": false
+    },
+    "RISK_vs_B": {
+      "status": "FAIL",
+      "criteria": {
+        "positive_net": false,
+        "positive_equal": false,
+        "positive_20bp": false,
+        "delays": false,
+        "two_segments": false,
+        "leaveouts": false
+      },
+      "lower_positive": false
+    }
+  },
+  "terminal_version": "RR020-RISK@1.0.0",
+  "terminal": {
+    "10": {
+      "return_ok": false,
+      "dd_ok": true,
+      "es_ok": true,
+      "calmar_ok": false,
+      "numeric_terminal": false,
+      "milestone_9": false,
+      "milestone_10": false,
+      "milestone_11_3693": false
+    },
+    "20": {
+      "return_ok": false,
+      "dd_ok": true,
+      "es_ok": true,
+      "calmar_ok": false,
+      "numeric_terminal": false,
+      "milestone_9": false,
+      "milestone_10": false,
+      "milestone_11_3693": false
+    }
+  },
+  "incremental_gate": false,
+  "stock": "BLOCKED",
+  "stock_price_diagnostic": "CONDITIONAL_ONLY",
+  "managed_futures": "SHORT_WINDOW_ONLY",
+  "independent": "PENDING_NO_SEALED_SAMPLE",
+  "matured_new_months": 0,
+  "main_candidate": null,
+  "promotion": "NO_PROMOTION",
+  "next_task": null
+}
