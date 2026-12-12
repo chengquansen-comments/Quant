@@ -1,0 +1,15 @@
+{
+  "project_id": "ai-all-weather",
+  "research_chain": "all-weather-return-risk-allocation",
+  "coordination": "codex-only",
+  "codex_project_id": "local-79933a6b7873325737c232b2e42cd0bd",
+  "host_id": "local",
+  "roles": {
+    "execution": "01a24895-6fbd-7242-bbb1-51196209f9e2",
+    "planning": "01a2682a-a6dd-7c81-93d2-30ddb2381203",
+    "evaluation": "01a2682a-b5ed-77b2-892a-953fe46d7267",
+    "knowledge": "01a2682a-bffd-7273-96f9-d85691aea644"
+  },
+  "work_item": "AW-RR-LOOP-001",
+  "evidence_parent": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2"
+}
