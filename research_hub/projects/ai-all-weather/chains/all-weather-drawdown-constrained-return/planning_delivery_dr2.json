@@ -1,0 +1,18 @@
+{
+  "dr4_authorization": "AUTHORIZED_NOT_DISPATCHED",
+  "github_evidence_freeze": "45676560ae93fe288f516021f8d1e7135b9a613e",
+  "hub_result_ready": "ae3f19d2ed159b74761cd0f848741b81d6dc460d",
+  "message_delivery_confirmation": "CONFIRMED",
+  "observed_turn": "a187a93d-d147-4ad5-845e-f033f556d554",
+  "planning_conversation": "https://chatgpt.com/g/g-p-6aceef88c06081918f4630a75803e77a-quant/c/6b1bf2f2-1f44-83e8-ba44-d601172efd19",
+  "planning_verdict_consumption": "ACCEPTED_AND_CONSUMED",
+  "project_id": "ai-all-weather",
+  "request_id": "AW-DR-DR2-REVIEW-v1",
+  "research_chain": "all-weather-drawdown-constrained-return",
+  "research_completion": "COMPLETE",
+  "research_version": "AW-DR@1.0.0",
+  "review_commit": "400809414ec1e26fae0434d383e76329dfe3f863",
+  "review_id": "AW-DR-DR2-REVIEW-4567656-v1",
+  "review_request_actual_send": "SENT_VIA_CHATGPT_DESKTOP",
+  "task_id": "aw-dr-dr2"
+}

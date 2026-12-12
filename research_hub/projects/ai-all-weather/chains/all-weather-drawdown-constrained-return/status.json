@@ -6,8 +6,14 @@
     "DR-1",
     "DR-2"
   ],
+  "execution_protocol": "1.0.1",
   "main_candidate": null,
-  "next_task": null,
+  "next_authorized_not_dispatched": "DR-4",
+  "next_task": {
+    "project_id": "ai-all-weather",
+    "task_id": "aw-dr-dr4",
+    "task_version": "1.0.0"
+  },
   "planning_conversation": "https://chatgpt.com/g/g-p-6aceef88c06081918f4630a75803e77a-quant/c/6b1bf2f2-1f44-83e8-ba44-d601172efd19",
   "preregistered_not_dispatched": [
     "DR-3",
@@ -19,9 +25,10 @@
   "research_chain": "all-weather-drawdown-constrained-return",
   "research_version": "AW-DR@1.0.0",
   "result_ready_commit": "ae3f19d2ed159b74761cd0f848741b81d6dc460d",
-  "review": "AWAITING_PLANNING",
+  "review": "CONSUMED",
+  "review_commit": "400809414ec1e26fae0434d383e76329dfe3f863",
   "run_id": "aw-dr-fixed-drawdown-dr2-v1",
   "stage": "DR-2",
-  "status": "RESULT_READY",
+  "status": "ACCEPTED",
   "task_id": "aw-dr-dr2"
 }
