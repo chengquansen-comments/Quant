@@ -1,0 +1,26 @@
+{
+  "plan": "4d7e2992dae88dc53e23196509cc62a4f9599d72",
+  "source": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2",
+  "source_manifest": "1f8790dd9c3d34a75de8d98177c97077cdbab9a8f54f403a12009561abc8b5db",
+  "versions": {
+    "B": "S95-RB40@1.0.0",
+    "SR": "RR007-SR@1.0.0",
+    "SO": "RR007-SO@1.0.0",
+    "CVAR": "RR007-CVAR@1.0.0",
+    "CDAR": "RR007-CDAR@1.0.0"
+  },
+  "sha256": {
+    "fixed-scale/paths/S95-RB40-targets.csv": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+    "fixed-scale/paths/S95-RB40.csv.gz": "4d33393ebc28bdf6aae4f273099b8f65bcb67df1ca5294564254bd32a165183b",
+    "fixed-scale/paths/S95-RB40-orders.csv.gz": "1898bee84a0c54c2cd5ba892859a27bf3e002d4f256bdb04d108ca3bd081ab9e",
+    "paths/RB40-targets.csv": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954",
+    "fixed-scale/scale_audit.csv": "0739d7caa28e48c829765a7f05f267d8c3086bdeb3df168f7f12d32afa0a28a8",
+    "comparison.csv": "ee606645af74d9470df1feb58cce82e86a8ee675d9facf5f3ac2b64e1a88f486",
+    "joint_forecasts.csv": "992111bfac180615bbb215bf58fbbf24911aceba86cf17936bb6659761d316ae"
+  },
+  "annualization": 252,
+  "lookback": 210,
+  "tail_count": 11,
+  "months": 222,
+  "clock": "XNYS monthly close to regular next open; original daily DBC guard and BIL reserve"
+}

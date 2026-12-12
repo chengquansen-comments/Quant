@@ -1,0 +1,52 @@
+{
+  "work_item": "AW-RR-LOOP-007",
+  "results": {
+    "SO": {
+      "direct": "INSUFFICIENT",
+      "changed_months": 73,
+      "gates": {
+        "gains_10bp": false,
+        "equal_positive": false,
+        "positive_20bp": false,
+        "periods": false,
+        "leaveouts": false,
+        "dd_ok": false,
+        "es_ok": true
+      },
+      "allocation": "FAIL",
+      "status": "NOT_SUPPORTED"
+    },
+    "CVAR": {
+      "direct": "FAIL",
+      "changed_months": 28,
+      "gates": {
+        "gains_10bp": false,
+        "equal_positive": false,
+        "positive_20bp": false,
+        "periods": false,
+        "leaveouts": false,
+        "dd_ok": false,
+        "es_ok": true
+      },
+      "allocation": "FAIL",
+      "status": "NOT_SUPPORTED"
+    },
+    "CDAR": {
+      "direct": "INSUFFICIENT",
+      "changed_months": 71,
+      "gates": {
+        "gains_10bp": false,
+        "equal_positive": false,
+        "positive_20bp": false,
+        "periods": false,
+        "leaveouts": false,
+        "dd_ok": true,
+        "es_ok": true
+      },
+      "allocation": "FAIL",
+      "status": "NOT_SUPPORTED"
+    }
+  },
+  "sample": "seen",
+  "promoted": false
+}
