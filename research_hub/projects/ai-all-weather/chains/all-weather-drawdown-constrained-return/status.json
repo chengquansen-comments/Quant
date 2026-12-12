@@ -1,34 +1,31 @@
 {
   "baseline": "ERC100-M4375@1.2.0",
-  "evidence_commit": "45676560ae93fe288f516021f8d1e7135b9a613e",
+  "defense_protocol_review": "AW-DR-DR2-REVIEW-4567656-v1",
+  "evidence_commit": "82ca69bf2bd88aae548ba2850348e6de5ce12bfd",
   "executed_stages": [
     "DR-0",
     "DR-1",
-    "DR-2"
+    "DR-2",
+    "DR-4"
   ],
-  "execution_protocol": "1.0.1",
+  "execution_protocol": "1.0.2",
   "main_candidate": null,
   "next_authorized_not_dispatched": "DR-4",
-  "next_task": {
-    "project_id": "ai-all-weather",
-    "task_id": "aw-dr-dr4",
-    "task_version": "1.0.0"
-  },
+  "next_task": null,
   "planning_conversation": "https://chatgpt.com/g/g-p-6aceef88c06081918f4630a75803e77a-quant/c/6b1bf2f2-1f44-83e8-ba44-d601172efd19",
   "preregistered_not_dispatched": [
     "DR-3",
-    "DR-4",
     "DR-5"
   ],
   "prior_dr01_review": "aw-dr-dr01-review-9873338-v1",
   "project_id": "ai-all-weather",
   "research_chain": "all-weather-drawdown-constrained-return",
   "research_version": "AW-DR@1.0.0",
-  "result_ready_commit": "ae3f19d2ed159b74761cd0f848741b81d6dc460d",
-  "review": "CONSUMED",
+  "result_ready_commit": "ed855868c3bb3c419454fc405f0d414a7ffe8a53",
+  "review": "AWAITING_PLANNING",
   "review_commit": "400809414ec1e26fae0434d383e76329dfe3f863",
-  "run_id": "aw-dr-fixed-drawdown-dr2-v1",
-  "stage": "DR-2",
-  "status": "ACCEPTED",
-  "task_id": "aw-dr-dr2"
+  "run_id": "aw-dr-fixed-drawdown-dr4-v1",
+  "stage": "DR-4",
+  "status": "RESULT_READY",
+  "task_id": "aw-dr-dr4"
 }
