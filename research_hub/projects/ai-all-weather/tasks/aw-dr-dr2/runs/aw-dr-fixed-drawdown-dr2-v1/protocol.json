@@ -1,0 +1,76 @@
+{
+  "acceptance_criteria": [
+    "冻结5/10/20bp和两类额外延迟。",
+    "阶段门槛继承原协议并进行多重比较。",
+    "合格事件至少8个方可支持重复性解释。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "A0；风险影子为冻结aw-dr-rb40@1.0.0。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "ai-all-weather",
+      "task_id": "aw-dr-dr0-dr1",
+      "task_version": "1.0.0"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "down10",
+      "method": "唯一确认性主检验及9%和11%邻域。"
+    },
+    {
+      "experiment_id": "tv10",
+      "method": "63日总波动率对照。"
+    },
+    {
+      "experiment_id": "asym",
+      "method": "总风险与下行平方占比触发。"
+    },
+    {
+      "experiment_id": "shock",
+      "method": "冻结急跌状态机。"
+    },
+    {
+      "experiment_id": "trend",
+      "method": "126日RB40影子净值趋势。"
+    },
+    {
+      "experiment_id": "corr",
+      "method": "五袖套点时相关性状态机。"
+    },
+    {
+      "experiment_id": "controls",
+      "method": "冻结A0、A6、RB40、SPY与五种历史风险匹配。"
+    },
+    {
+      "experiment_id": "attribution",
+      "method": "隔夜执行、事件、尾部、稳健性、有效前沿及独立离线复现。"
+    }
+  ],
+  "expires_at": "2026-12-14T01:07:16Z",
+  "hypothesis": "AW-DR DR-2 研究协议1.0.1。下行风险仓位调整相对TV10和配平静态对照有独立价值。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "aw-dr-drawdown-return-v1",
+  "primary_metric": "唯一主检验DOWN10，比较净CAGR、最大回撤、ES95和事件净贡献。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/7eb9d248eef6c6ce8644f606e7cba612f11c66e8/research_hub/projects/ai-all-weather/tasks/aw-dr-dr0-dr1/runs/aw-dr-fixed-drawdown-dr0-dr1-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/preregister_dr-2.md",
+    "https://github.com/chengquansen-comments/Quant/blob/694c318623795d6ed708db6495f4c65589aacd95/research_hub/projects/ai-all-weather/chains/all-weather-drawdown-constrained-return/planning_dr01_decision.json"
+  ],
+  "stop_condition": "母本无法复现即停止。当前只执行DR-2。",
+  "task_id": "aw-dr-dr2",
+  "task_version": "1.0.0"
+}

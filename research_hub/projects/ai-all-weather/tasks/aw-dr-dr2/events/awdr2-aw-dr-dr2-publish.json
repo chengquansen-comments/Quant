@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "actor": "codex-aw-dr2",
+  "at": 1797038485,
+  "request_hash": "1e6591692d8920f47bb21cdb708b5b59d3831349bc60986e6592790876a172a7",
+  "source": null,
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-aw-dr2",
+    "revision": 3,
+    "run_id": "aw-dr-fixed-drawdown-dr2-v1",
+    "status": "RESULT_READY"
+  }
+}

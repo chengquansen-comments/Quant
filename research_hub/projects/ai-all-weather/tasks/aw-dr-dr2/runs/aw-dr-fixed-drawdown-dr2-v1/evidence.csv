@@ -1,0 +1,9 @@
+experiment,outcome
+down10,STAGE_NOT_PASSED
+tv10,EXPLORATORY
+asym,EXPLORATORY
+shock,EXPLORATORY
+trend,EXPLORATORY
+corr,EXPLORATORY
+controls,COMPLETE
+attribution,COMPLETE
