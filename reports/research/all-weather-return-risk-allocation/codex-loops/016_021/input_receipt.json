@@ -1,0 +1,46 @@
+{
+  "registered": "AW-RR-LOOP-016-021",
+  "upstream": "4962c8ff160005fa4a1b1bb90e800d6d206f32d7",
+  "first_signal": "2015-12-31",
+  "first_open": "2016-01-04",
+  "end": "2026-11-30",
+  "warmup": 503,
+  "dates": 2743,
+  "seen": true,
+  "cohort_sources": {
+    "sp500": {
+      "symbol": "sp500",
+      "url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv",
+      "sha256": "36326709d46d6cd25834de5df457b16f5f96fad3a06b9beac28f7b88aa0b0d54",
+      "utc": "2026-12-12T07:10:34.976528+00:00"
+    },
+    "pit.parquet": {
+      "url": "https://huggingface.co/datasets/bitemporal/sec-xbrl-gaap-fundamentals-pit/resolve/2448d4e964e19bd3de133a395e1df3de8b502656/data/train.parquet",
+      "sha256": "758e63e0b1ccd4ed25b03ccbdd2ac3f4f6a07fcd413833ff3eccb228ded890d6",
+      "utc": "2026-12-12T07:08:31.032894+00:00"
+    },
+    "annual.parquet": {
+      "url": "https://huggingface.co/datasets/FinzData/sec-financial-statements/resolve/c69c38fa56136bcb1e8ad7f00895a83b29963cdb/data/annual_statements.parquet",
+      "sha256": "2231f5c797dacbf5b717725113c0f7c11d556816ed545e93cc31919629faa2e2",
+      "utc": "2026-12-12T07:08:32.238390+00:00"
+    }
+  },
+  "data_gaps": [
+    "No complete effective-date and permanent-ID history for the 502-symbol snapshot.",
+    "SEC company facts, submissions and quarterly archive requests returned HTTP 403.",
+    "Annual parquet lacks filing dates and prior-year versions; PIT sample lacks a verifiable security map.",
+    "Historical fund sector holdings and duration/credit decomposition absent."
+  ],
+  "files": {
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021_plan.md": "86edf910b0ca5a12958ef3b8a0ce89a07cc086a2f38917b0e2eb4141ee4c4500",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/versions.csv": "6c6b21e0ceab7f42ec776247cebb1c49e1b2e804f915d91e19aa224a9b4e0ecf",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/data_protocol.md": "10786ecd87738835adbcb3a4faf9b21b06f822839cfae87787f9136ca88e377a",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/cohort.csv": "4e5ab55d6b4a60023f1553850cd76328c788ad35ea819b8c30afff674dd28e8c",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/factor_prices.csv.gz": "d0575d6a4760293096dcf2dc6a02e5f460e0dff3e6f5c7d596c14c9d4d616077",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/factor_sources.csv": "487d7cae38f1c6d6bf4a3b37cb4022f83eea06cdc6acc314b790ada73e5762f8",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/price_actions.csv": "5d2ac108fd13c894f0c2c218e85c0ab6742ba7c36a70748f76007d9422ca6fc2",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/010_015/panel.csv.gz": "8e9ca0c8f616b983ec266184e2c3229745352a0dc16019171cc462915dc02ff0",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/010_015/base_targets.csv": "baf96669b253fce1056b7eb10d865bd3015831bd8255bf3452b71f0cd3eeddc3",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/010_015/inputs.json": "1ab451c70a8df07e7f0faccd8a58eeafa25c30339aa856a4adcfc45159bc25c7"
+  }
+}

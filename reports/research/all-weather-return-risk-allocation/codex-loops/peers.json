@@ -17,15 +17,14 @@
   "knowledge_owner": "planning",
   "knowledge_index": "knowledge.csv",
   "handoff": "one consolidated result per work item, keyed by work item and evidence commit",
-  "current_work_item": null,
+  "current_work_item": "AW-RR-LOOP-016-021",
   "last_closed_work_item": "AW-RR-LOOP-015",
   "execution_evidence": "c49acdf09c59c9f9896fc85f4d135f4b0a6e5708",
   "latest_evaluation": "NO_PROMOTION",
-  "status": "CLOSED",
-  "closeout": "015_closeout.md",
-  "previous_closeout": "009_closeout.md",
+  "status": "RUNNING",
+  "previous_closeout": "015_closeout.md",
   "baseline": "ERC100-M4375@1.2.0",
   "main_candidate": null,
   "next_task": null,
-  "next_owner": null
+  "next_owner": "execution"
 }
