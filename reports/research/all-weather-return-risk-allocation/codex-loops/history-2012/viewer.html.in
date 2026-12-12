@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全天候研究 · 2012 年起统一回测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#132e39;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:24px 3vw 50px}header{background:#112f3a;color:white;padding:35px max(4vw,calc((100vw - 1110px)/2)) 31px}
+header p{color:#cde3e2;margin:0}h1{font-size:clamp(25px,4vw,39px);margin:7px 0}h2{font-size:21px;margin:0 0 8px}section{background:white;border:1px solid #dce5e3;padding:21px;margin:0 0 18px;border-radius:10px}
+p{margin:8px 0;color:#455f6b}select{padding:8px;border:1px solid #aabdbd;color:#173941;background:#fff;border-radius:5px;font:inherit;max-width:100%}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.legend{display:flex;gap:18px;flex-wrap:wrap}.legend span:before{content:'';display:inline-block;width:14px;height:3px;background:currentColor;vertical-align:middle;margin-right:5px}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #e6eeeb}th{background:#edf3f1;color:#31535b}th:first-child,td:first-child{text-align:left}
+tr.chosen{background:#e1f3ee}button{font:inherit;border:0;background:none;color:#0f665b;cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-underline-offset:4px}
+canvas{display:block;width:100%;height:430px}#readout{min-height:25px;color:#38535d;font-size:14px}#asof{color:#8f4d20;font-weight:500}.pos{color:#097058}.neg{color:#b34132}
+@media(max-width:630px){section{padding:14px}canvas{height:340px}main{padding:14px 9px}header{padding:24px 17px}table{font-size:13px}}
+</style></head><body>
+<header><p>QuantSaaS · AW-RR 历史复验</p><h1>从 2012 年起看全天候组合</h1><p>2012-01-03 至 2026-11-30 · 3,749 个交易日 · 各账户初始 100,000 美元</p></header>
+<main>
+<section><div class="bar"><label>对比路径 <select id="route"></select></label><label>单边成本 <select id="fee"><option value="10">10bp</option><option value="20">20bp</option></select></label></div>
+<div class="scroll"><table id="summary"></table></div><p id="asof"></p>
+<div class="legend" id="legend"></div><canvas id="chart" aria-label="累计净值与逐日回撤，净值从一开始"></canvas>
+<div id="readout" aria-live="polite"></div><p>上图为从 1 起算的复利净值，下图为相对历史最高净值的回撤。两图共享日期。移动指针可查看日值。</p></section>
+<section><h2>长债在不同年份的作用</h2><p id="finding"></p>
+<div class="scroll"><table id="years"></table></div><p>各年沿用同一账户，2026 年统计截至 11 月 30 日。差值为所选路径减母本。</p></section>
+<section><h2>31 条同日起账路径</h2><p>点击路径名查看净值与逐年收益。启用日期晚于起账日的路径，在启用前持有 S95-RB40。</p><div class="scroll"><table id="all"></table></div></section>
+<section><h2>计算口径</h2><p>使用 2011 年及此前已完成日线预热。2011 年 12 月 30 日收盘形成首笔目标，2012 年 1 月 3 日常规开盘成交。按实际买卖及 BIL 净变动计费，现金受限，无外部资金流。SPY 为同期开盘买入持有。股票风格基金的完整预热截至 2014 年 7 月末，管理期货沿用 2022 年 2 月起的共同窗口。</p>
+<p>每个策略都按自然日复利计算年化，回撤峰值含初始本金，日 ES95 为最差 188 个交易日的平均净损失。此前历史已多次用于研究。本次改变观察窗口，全部结果属于历史复验。</p></section>
+</main><script>
+const data=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), pct=v=>(v*100).toFixed(2)+'%', pp=v=>(v>=0?'+':'')+(v*100).toFixed(3)+' 个百分点';
+const palette=['#087866','#cd692a','#4055a1','#707c88'];
+const title=k=>data.names[k]+' · '+k;
+for(const k of Object.keys(data.names)) $('route').add(new Option(title(k),k));
+$('route').value='NO-TLT';
+let lines=[], selected, lastHover=null;
+function row(k,link){
+ const v=data.values[$('fee').value][k], name=link?'<button data-key="'+k+'">'+title(k)+'</button>':title(k);
+ return '<tr class="'+(k===selected?'chosen':'')+'"><td>'+name+'</td><td>'+pct(v.cagr)+'</td><td>'+pct(v.dd)+'</td><td>'+pct(v.vol)+'</td><td>'+pct(v.es)+'</td><td>'+v.sharpe.toFixed(3)+'</td><td>'+v.calmar.toFixed(3)+'</td><td>'+Math.round(v.nav.at(-1)*100000).toLocaleString()+'</td>'+(link?'<td>'+v.start+'</td>':'')+'</tr>';
+}
+function render(){
+ selected=$('route').value;
+ const fee=$('fee').value, vals=data.values[fee], years=data.annual[fee];
+ const keys=[...new Set(['B',selected,'SPY'])], head='<tr><th>路径</th><th>净年化</th><th>最大回撤</th><th>波动率</th><th>日 ES95</th><th>Sharpe</th><th>Calmar</th><th>期末美元</th>';
+ $('summary').innerHTML=head+'</tr>'+keys.map(k=>row(k,false)).join('');
+ $('all').innerHTML=head+'<th>策略启用</th></tr>'+Object.keys(vals).map(k=>row(k,true)).join('');
+ $('asof').textContent=vals[selected].start>data.dates[0]?'该账户先持有母本，'+vals[selected].start+' 开盘起使用所选策略。':'';
+ $('legend').innerHTML=keys.map((k,i)=>'<span style="color:'+palette[i]+'">'+title(k)+'</span>').join('');
+ lines=keys.map((k,i)=>{const nav=[1,...vals[k].nav];let high=1;const dd=nav.map(v=>{high=Math.max(high,v);return v/high-1});return {k,color:palette[i],nav,dd}});
+ let ex=0;
+ for(const year in years) if(year!=='2022') ex+=Math.log1p(years[year]['NO-TLT'])-Math.log1p(years[year].B);
+ $('finding').textContent='移除 TLT 后，净年化变化 '+pp(vals['NO-TLT'].cagr-vals.B.cagr)+'，最大回撤收窄 '+pp(vals.B.dd-vals['NO-TLT'].dd).slice(1)+'。从原路径中扣除 2022 年后，剩余累计相对财富变化 '+pct(Math.expm1(ex))+'。';
+ $('years').innerHTML='<tr><th>年度</th>'+keys.map(k=>'<th>'+title(k)+'</th>').join('')+'<th>差值（百分点）</th></tr>'+Object.keys(years).map(y=>'<tr><td>'+y+(y==='2026'?' 至 11 月':'')+'</td>'+keys.map(k=>'<td class="'+(years[y][k]<0?'neg':'pos')+'">'+pct(years[y][k])+'</td>').join('')+'<td>'+((years[y][selected]-years[y].B)*100).toFixed(2)+'</td></tr>').join('');
+ draw(lastHover);
+}
+function draw(idx){
+ const canvas=$('chart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const l=47,r=w-12,n=data.dates.length,x=i=>l+(r-l)*i/n;
+ const max=Math.ceil(Math.max(...lines.flatMap(s=>s.nav))),bottom=-Math.max(.1,Math.ceil(-Math.min(...lines.flatMap(s=>s.dd))*10)/10);
+ const yn=v=>h*.57-(h*.57-14)*v/max, yd=v=>h*.66+(h*.92-h*.66)*v/bottom;
+ ctx.font='11px system-ui';ctx.textAlign='right';ctx.fillStyle='#536974';
+ for(const [v,y] of [[0,yn(0)],[max/2,yn(max/2)],[max,yn(max)],['0%',yd(0)],[pct(bottom/2),yd(bottom/2)],[pct(bottom),yd(bottom)]]){
+   ctx.strokeStyle='#dae5e4';ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.fillText(v,l-5,y+4);
+ }
+ ctx.textAlign='center';
+ data.dates.forEach((v,i)=>{if(i===0||(v.slice(0,4)!==data.dates[i-1].slice(0,4)&&(+v.slice(0,4)-2012)%(w<550?4:2)===0))ctx.fillText(v.slice(0,4),x(i+1),h-6)});
+ for(const s of [...lines].reverse()){
+   ctx.strokeStyle=s.color;ctx.lineWidth=s.k===selected?1.65:1.12;
+   for(const [values,fn] of [[s.nav,yn],[s.dd,yd]]){ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),fn(v)):ctx.moveTo(x(i),fn(v)));ctx.stroke()}
+ }
+ const j=idx||n;
+ if(idx){ctx.beginPath();ctx.strokeStyle='#809695';ctx.moveTo(x(j),8);ctx.lineTo(x(j),h*.92);ctx.stroke()}
+ $('readout').textContent=data.dates[j-1]+'　'+lines.map(s=>s.k+'  '+s.nav[j].toFixed(3)+' / '+pct(s.dd[j])).join('　');
+}
+$('route').onchange=$('fee').onchange=render;
+$('all').onclick=e=>{if(e.target.dataset.key){$('route').value=e.target.dataset.key;render();window.scrollTo(0,0)}};
+$('chart').onpointermove=e=>{lastHover=Math.max(1,Math.min(data.dates.length,Math.round((e.offsetX-47)/($('chart').clientWidth-59)*data.dates.length)));draw(lastHover)};
+$('chart').onpointerleave=()=>{lastHover=null;draw(null)};
+window.addEventListener('resize',()=>draw(lastHover));render();
+</script></body></html>

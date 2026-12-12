@@ -1,0 +1,15 @@
+{
+  "protocol": "c242df9ad273422ed945ad3f683e8aa94f51ae99",
+  "prior_commit": "a3fb56acd0e677eab147c043ac67c67f18efa4f8",
+  "source_files": {
+    "reports/research/all-weather-return-risk-allocation/codex-loops/010_015/panel.csv.gz": "8e9ca0c8f616b983ec266184e2c3229745352a0dc16019171cc462915dc02ff0",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/010_015/base_targets.csv": "baf96669b253fce1056b7eb10d865bd3015831bd8255bf3452b71f0cd3eeddc3",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/factor_prices.csv.gz": "d0575d6a4760293096dcf2dc6a02e5f460e0dff3e6f5c7d596c14c9d4d616077",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/016_021/targets.csv": "8ea87be63447c6adb6768493d10e5d179bb215cff98555583578aeb9d9bde57d",
+    "reports/research/all-weather-return-risk-allocation/rr-2c/paths/A0-targets.csv": "57c3fa4bc4c68fdb70bf0edbe3ebe3f17bf94ecca47088b389e1a433b5c8f6d6",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2012/protocol.json": "a5c1de4cc75fc1df74257c9a066d9682fc76dc94bf9d33777a12943ecef30781",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2012/versions.csv": "70cabbf9e534e960843a6d4dbe2c1db709f077aca36a37d8b7f3ca4476ad490f",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2012/factor_data.csv.gz": "a92fc7ddbb5d1ef7bb0a6d63cb120e960e60675a26c47e1184f7f71b24313f03",
+    "reports/research/all-weather-return-risk-allocation/codex-loops/history-2012/factor_sources.csv": "825a0aec3a851b7452bfee2eee863262f70b5c5244b2e9a7bdc6df28494bcb2a"
+  }
+}
