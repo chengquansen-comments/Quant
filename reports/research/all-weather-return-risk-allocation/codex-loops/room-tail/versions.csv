@@ -1,0 +1,10 @@
+key,version,role
+ROOM,SW-ROOM@1.0.0,reference
+B,SW-B@1.0.0,reference
+RT-M4375-R10-F25,RT-M4375-R10-F25@1.0.0,reference
+A0,ERC100-M4375@1.2.0,reference
+SPY,aw-x1-spy@1.0.0,reference
+RTL-STEP,RTL-STEP@1.0.0,primary
+RTL-ROOM,RTL-ROOM@1.0.0,attack-only
+RTL-MEAN,RTL-MEAN@1.0.0,ex-post
+RT-WF,RT-WF@1.0.0,archived metrics only
