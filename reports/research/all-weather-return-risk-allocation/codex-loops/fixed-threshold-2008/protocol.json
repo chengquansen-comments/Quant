@@ -1,0 +1,31 @@
+{
+  "version": "AW-F7-BAND@1.0.0",
+  "source": "6ecef4ecf30f5ccb27c01582206f8443da977f2a",
+  "history": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "capital": 100000,
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "reference": [
+    1,
+    0,
+    22,
+    25,
+    0,
+    24,
+    28
+  ],
+  "versions": "F7B-{D or M}{gap percentage points}-W{7 integer percentages in asset order, hyphen separated}@1.0.0. Immutable rule before screen. M0 always monthly. D0 not tested.",
+  "signal": "First order 2008-05-30 close. D daily close, M month-end close. Max absolute target deviation across seven actual close weights >= 1,2,3,4,5pp. If hit rebalance whole account to target using prior-close shares at next open, cash constrained, BIL earns return and pays reserve turnover costs. No grouping, no overlays, no leverage.",
+  "support": "Frictionless reset count precheck original target D1..5: 307/92/43/30/17, span 19/19/19/18/13 years. M1..5: 125/55/30/22/14 spanning 19/19/17/16/12 years.",
+  "screen": "Original mix first, M0 and M1..5 vs D1..5. Search D1..5 separately using 5pp full simplex. Refine +/-5pp reallocation with 1pp mesh around each risk winner and original target. Repeat 1pp single transfers to local peak. Risk: MDD <=15.7748%, ES95 <=105% of frozen A0. Report highest CAGR with and without gates and original weights. Compare screen winners to their own M0. Confirm selected rows in scalar engine incl 5/10/20bp and both one-open delays. Seen history only."
+}

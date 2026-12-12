@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**阈值再平衡**　[七只 ETF 固定配比与偏离阈值](fixed-threshold-2008/README.md)
+
 **恒定风险预算**　[六只 ETF 独立配置，BIL 目标为零](constant-risk-2008/README.md)
 
 **固定资金比例**　[七只 ETF 独立配比，含 BIL](fixed-weights-2008/README.md)

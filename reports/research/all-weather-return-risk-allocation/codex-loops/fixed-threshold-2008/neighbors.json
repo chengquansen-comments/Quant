@@ -1,0 +1,5 @@
+{
+  "id": "AW-F7-BAND-CHECK@1.0.0",
+  "purpose": "Post-screen stability only. No change of winners.",
+  "spec": "For original and daily risk leader at their selected threshold, perturb +/-0.25 and +/-0.5 percentage points. Same F7B version formula with decimal points allowed. No additional optimization."
+}
