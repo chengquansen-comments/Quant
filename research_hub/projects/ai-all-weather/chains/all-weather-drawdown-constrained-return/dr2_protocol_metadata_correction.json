@@ -1,0 +1,14 @@
+{
+  "both_confirmatory_conclusions": "DOWN10 lower bound vs A0 is negative",
+  "corr_warmup_audit": "First normalized market return row is a zero sentinel. Marking it unavailable in a separate sensitivity check produced identical CORR scales at every row, hence the released trade path and conclusion are unaffected.",
+  "dr4_authorized_research_protocol": "1.0.2",
+  "editing_frozen_evidence": false,
+  "executed_research_protocol": "1.0.1",
+  "frozen_evidence_commit": "45676560ae93fe288f516021f8d1e7135b9a613e",
+  "frozen_hub_result_commit": "ae3f19d2ed159b74761cd0f848741b81d6dc460d",
+  "hub_envelope_schema": "1.0.0",
+  "initial_executed_family_size": 7,
+  "original_family_csv": "dr2_original_cagr_family.csv",
+  "post_result_matched_control": "Same BIL and constant RB40 scale is supplementary exploratory evidence only.",
+  "supplementary_report_family_size": 8
+}
