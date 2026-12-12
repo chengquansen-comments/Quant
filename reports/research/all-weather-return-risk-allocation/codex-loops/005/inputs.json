@@ -1,0 +1,30 @@
+{
+  "plan": "b6ddd05b2bc57e96bf10c8fda4762cfb7f1b06a9",
+  "plan_sha256": "0e87c5825247ca52502c6c1c2b80c767b7d36b87ff01c4b0f17e6f62f738dfad",
+  "version_sha256": "5314697da7e8ca4bd7b8453d10a364bf318b742395e00050116c6b8cccf2e6e3",
+  "source_commit": "738e4eb816ed9fbdadbc63bad28aec06f887a2e2",
+  "manifest_sha256": "1f8790dd9c3d34a75de8d98177c97077cdbab9a8f54f403a12009561abc8b5db",
+  "files": {
+    "fixed-scale/paths/S95-RB40-targets.csv": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+    "fixed-scale/paths/S95-RB40.csv.gz": "4d33393ebc28bdf6aae4f273099b8f65bcb67df1ca5294564254bd32a165183b",
+    "fixed-scale/paths/S95-RB40-orders.csv.gz": "1898bee84a0c54c2cd5ba892859a27bf3e002d4f256bdb04d108ca3bd081ab9e",
+    "paths/RB40-targets.csv": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954",
+    "paths/RB40.csv.gz": "7001382941da6f84471086e680beb5b0cb30c7541d047acbdc247c3818387818",
+    "paths/RB40-orders.csv.gz": "42a706768a1238310345322f137ba7a1954e5542521472cc9f5e2f7ed8d53302",
+    "fixed-scale/scale_audit.csv": "0739d7caa28e48c829765a7f05f267d8c3086bdeb3df168f7f12d32afa0a28a8",
+    "comparison.csv": "ee606645af74d9470df1feb58cce82e86a8ee675d9facf5f3ac2b64e1a88f486"
+  },
+  "scaled_months": 188,
+  "original_months": 34,
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "sessions": 4654,
+  "market": "AW-X load_frozen with archived source and data checksums"
+}

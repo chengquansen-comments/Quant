@@ -1,0 +1,56 @@
+{
+  "work_item": "AW-RR-LOOP-005",
+  "modules": {
+    "M": {
+      "criteria": {
+        "raw_positive": true,
+        "equal_positive": true,
+        "cost20_positive": true,
+        "segments": true,
+        "leaveouts": true,
+        "shapley_positive": true
+      },
+      "direction_stable": true,
+      "verdict": "INSUFFICIENT"
+    },
+    "G": {
+      "criteria": {
+        "raw_positive": true,
+        "equal_positive": true,
+        "cost20_positive": true,
+        "segments": true,
+        "leaveouts": true,
+        "shapley_positive": true
+      },
+      "direction_stable": true,
+      "verdict": "INSUFFICIENT"
+    },
+    "R": {
+      "criteria": {
+        "raw_positive": true,
+        "equal_positive": true,
+        "cost20_positive": true,
+        "segments": true,
+        "leaveouts": true,
+        "shapley_positive": true
+      },
+      "direction_stable": true,
+      "verdict": "INSUFFICIENT"
+    },
+    "D": {
+      "criteria": {
+        "raw_positive": false,
+        "equal_positive": true,
+        "cost20_positive": false,
+        "segments": false,
+        "leaveouts": false,
+        "shapley_positive": false
+      },
+      "direction_stable": false,
+      "verdict": "INSUFFICIENT"
+    }
+  },
+  "evidence": "seen history",
+  "promotion": null,
+  "stop": "factorial matrix complete"
+}
