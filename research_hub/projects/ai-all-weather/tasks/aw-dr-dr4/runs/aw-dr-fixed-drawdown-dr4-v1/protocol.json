@@ -1,0 +1,67 @@
+{
+  "acceptance_criteria": [
+    "三成本及实际两种延迟。",
+    "保留全时点及历史匹配残差。",
+    "阶段门槛沿用。"
+  ],
+  "author": "chatgpt-planning",
+  "baseline": "A0与RB40冻结母本。",
+  "deliverables": [
+    "README.md",
+    "results.json",
+    "protocol.json",
+    "evidence.csv",
+    "data_manifest.json",
+    "reproduction.md",
+    "limitations.md",
+    "research_ledger.md"
+  ],
+  "dependency": [
+    {
+      "project_id": "ai-all-weather",
+      "task_id": "aw-dr-dr2",
+      "task_version": "1.0.0"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "def_cond",
+      "method": "唯一确认性下跌条件相关性，126日，邻域105和147日。"
+    },
+    {
+      "experiment_id": "exploratory",
+      "method": "独立冻结DEF-TREND、DEF-EULER、DEF-BIL。"
+    },
+    {
+      "experiment_id": "matching",
+      "method": "逐日母本复现、同现金【统一及逐腿】、同股票BIL/IEF、同波动率和同Beta。"
+    },
+    {
+      "experiment_id": "attribution",
+      "method": "防御三种价值、现金/配置/股票/费用归因和联合证据定位。"
+    },
+    {
+      "experiment_id": "robustness",
+      "method": "三成本、两类延迟、年度及压力、21/63/126日区块和离线复跑。"
+    },
+    {
+      "experiment_id": "cross_chain",
+      "method": "M1至M5证据映射和C/D协议草案。"
+    }
+  ],
+  "expires_at": "2026-12-14T01:38:46Z",
+  "hypothesis": "实施研究协议1.0.2。在RB40固定股票目标下检验条件防御资产效率。",
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "objective_version": "aw-dr-drawdown-return-v1",
+  "primary_metric": "唯一确认性主检验DEF-COND。正式A0及冻结SPY、15.7748%回撤、Calmar和ES95门槛。",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "source_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/d00d272ef87db35596a2d5b0ca11ff96bd354fe5/research_hub/projects/ai-all-weather/chains/all-weather-drawdown-constrained-return/planning_dr2_decision.json",
+    "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/preregister_dr-4.md"
+  ],
+  "stop_condition": "仅运行DR-4；C、D仅设计；发现母本差异先诊断。",
+  "task_id": "aw-dr-dr4",
+  "task_version": "1.0.0"
+}

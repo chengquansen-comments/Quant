@@ -1,0 +1,7 @@
+experiment,outcome
+def_cond,STAGE_NOT_PASSED
+exploratory,COMPLETE
+matching,COMPLETE
+attribution,COMPLETE
+robustness,COMPLETE
+cross_chain,DELIVERED

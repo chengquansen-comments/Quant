@@ -1,0 +1,151 @@
+{
+  "baseline_results": [
+    "A0、RB40、SPY共27条冻结基准逐日复现。"
+  ],
+  "code_commit": "82ca69bf2bd88aae548ba2850348e6de5ce12bfd",
+  "data_manifest": {
+    "assets": [
+      "SPY",
+      "TLT",
+      "IEF",
+      "GLD",
+      "DBC",
+      "QQQ",
+      "BIL"
+    ],
+    "data_window": "2008-06-02至2026-11-30，共4654个已见NYSE日。",
+    "sources": [
+      {
+        "ref": "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/manifest.sha256.json",
+        "scope": "冻结A0、RB40与SPY证据",
+        "sha256": "5f1465cdbf841f141b79e8875e54bde0ba8d260f450146f3f64a7c85643ee925"
+      }
+    ],
+    "visibility": "完成收盘后生成信号，下一常规开盘。"
+  },
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/index.html",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/verdict.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/manifest.sha256.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/reproduce-awdr-dr4.zip",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/aw_rr_evidence_mapping.csv"
+  ],
+  "experiment_results": [
+    {
+      "experiment_id": "def_cond",
+      "metrics": {
+        "gates": {
+          "ES95": true,
+          "adjusted_lower_bound": false,
+          "cagr": true,
+          "cost20": true,
+          "drawdown": true,
+          "leaveouts": true,
+          "neighborhood": true,
+          "orders": true,
+          "segments": true,
+          "two_delays": true
+        },
+        "metrics": {
+          "BIL": 0.08572403954219628,
+          "cagr": 0.08268156049477503,
+          "calmar": 0.5913199045926408,
+          "daily_es95": 0.011780058917519688,
+          "max_drawdown": 0.13982543095980204,
+          "spy_beta": 0.22760885354348437,
+          "stock_weight": 0.3155236231190425,
+          "volatility": 0.08084437426359418
+        }
+      },
+      "outcome": "STAGE_NOT_PASSED"
+    },
+    {
+      "experiment_id": "exploratory",
+      "metrics": {
+        "DEF-BIL": {
+          "BIL": 0.04058616008279951,
+          "cagr": 0.08650507775593899,
+          "calmar": 0.5911301691019558,
+          "daily_es95": 0.01255503411087697,
+          "max_drawdown": 0.14633845856210892,
+          "spy_beta": 0.23566142521091174,
+          "stock_weight": 0.3154283266030951,
+          "volatility": 0.0858925318525904
+        },
+        "DEF-EULER": {
+          "BIL": 0.1138994005970787,
+          "cagr": 0.0801690348572345,
+          "calmar": 0.579987530681081,
+          "daily_es95": 0.011737017921122847,
+          "max_drawdown": 0.13822544557654848,
+          "spy_beta": 0.23685689131729343,
+          "stock_weight": 0.3155067528515135,
+          "volatility": 0.08000916895556504
+        },
+        "DEF-TREND": {
+          "BIL": 0.08236781999773762,
+          "cagr": 0.08561168345226518,
+          "calmar": 0.6074295715371578,
+          "daily_es95": 0.012273538994254249,
+          "max_drawdown": 0.14094092132461833,
+          "spy_beta": 0.23232069726191584,
+          "stock_weight": 0.3154414022565839,
+          "volatility": 0.08343317760971257
+        }
+      },
+      "outcome": "COMPLETE"
+    },
+    {
+      "experiment_id": "matching",
+      "metrics": {
+        "actual_residuals": true,
+        "controls": 6
+      },
+      "outcome": "COMPLETE"
+    },
+    {
+      "experiment_id": "attribution",
+      "metrics": {
+        "complete_events": 3,
+        "positive": 1
+      },
+      "outcome": "COMPLETE"
+    },
+    {
+      "experiment_id": "robustness",
+      "metrics": {
+        "checked_paths": 144,
+        "remaining_spy_gap": 0.031011509189513425
+      },
+      "outcome": "COMPLETE"
+    },
+    {
+      "experiment_id": "cross_chain",
+      "metrics": {
+        "additional_experiments": false,
+        "mapping": "M1-M5"
+      },
+      "outcome": "DELIVERED"
+    }
+  ],
+  "failed_experiments": [
+    "adjusted_lower_bound"
+  ],
+  "input_hash": "68a77726f27c911487dece7642e4cb7c2de79a63dcaabf85ae6e1f3576c312f3",
+  "limitations": [
+    "全历史已见。",
+    "事后匹配披露实际残差。",
+    "相对风险预算因果效应为NOT_IDENTIFIED。"
+  ],
+  "output_hash": "1ac98b479e609468d73d6a4822dde410ba2d5deed31a37eb26649744a12b726d",
+  "project_id": "ai-all-weather",
+  "protocol_version": "1.0.0",
+  "reproduction_command": "解压独立包，安装requirements-dr4.txt，运行python -m tools.market.all_weather_awdr4",
+  "robustness_results": [
+    "三成本、两延迟、固定分段、逐年、邻域、八对照配对校正、贡献剔除和前缀检查。"
+  ],
+  "run_id": "aw-dr-fixed-drawdown-dr4-v1",
+  "task_id": "aw-dr-dr4",
+  "task_version": "1.0.0"
+}

@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "ref": "https://github.com/chengquansen-comments/Quant/blob/9873338b8db2837bebcfa00b0671c8c7ef406940/reports/research/all-weather-drawdown-constrained-return/dr0-dr1/manifest.sha256.json",
+      "sha256": "5f1465cdbf841f141b79e8875e54bde0ba8d260f450146f3f64a7c85643ee925",
+      "scope": "冻结A0、RB40与SPY证据"
+    }
+  ],
+  "data_window": "2008-06-02至2026-11-30，共4654个已见NYSE日。",
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "visibility": "完成收盘后生成信号，下一常规开盘。"
+}
