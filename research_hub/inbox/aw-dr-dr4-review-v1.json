@@ -1,0 +1,33 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "ai-all-weather",
+  "review_id": "aw-dr-dr4-review-82ca69b-v1",
+  "task_id": "aw-dr-dr4",
+  "task_version": "1.0.0",
+  "run_id": "aw-dr-fixed-drawdown-dr4-v1",
+  "reviewer": "chatgpt-planning",
+  "evidence_refs": [
+    "https://github.com/chengquansen-comments/Quant/blob/ed855868c3bb3c419454fc405f0d414a7ffe8a53/research_hub/projects/ai-all-weather/tasks/aw-dr-dr4/runs/aw-dr-fixed-drawdown-dr4-v1/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/evidence_index.md",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/protocol.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/verdict.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/bootstrap.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/reproduction_validation.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/independent_recheck.json",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/aw_rr_evidence_mapping.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/reallocation_protocol_draft.md",
+    "https://github.com/chengquansen-comments/Quant/blob/82ca69bf2bd88aae548ba2850348e6de5ce12bfd/reports/research/all-weather-drawdown-constrained-return/dr-4/information_diagnostics.csv"
+  ],
+  "verdict": "ACCEPTED",
+  "findings": [
+    "请求 aw-dr-dr4-review-v1；研究链 all-weather-drawdown-constrained-return，AW-DR@1.0.0，执行协议1.0.2，授权 AW-DR-DR2-REVIEW-4567656-v1。Hub schema protocol_version=1.0.0 与研究执行协议分层，不改冻结结果。",
+    "研究交付 ACCEPTED：27条冻结基准复现、144条账本回读、32项工件独立解压复跑一致的记录已核对；Planning只读审计，未亲自运行离线包。",
+    "唯一确认性主检验 DEF-COND FAIL：10bp CAGR 8.2682%，MDD 13.9825%，ES95 1.1780%；相对A0年化+0.8275pp，63日八对照Bonferroni区间[-0.6385,+2.1303]pp，统计门槛失败。相对RB40年化-0.3975pp，距SPY 3.1012pp；3个完整非重叠事件仅1个净正，机制重复性不足。",
+    "阶段候选=null；终局候选=null；主候选=null；生产基线 ERC100-M4375@1.2.0 不变。DEF-TREND、DEF-EULER、DEF-BIL及邻域不晋级；RB40仅压力母本，历史前沿仅描述。",
+    "DEF-COND 对同现金统一/逐腿缩放年化较低，回撤点估计较浅；63日校正收益与回撤差均跨零。对RB40及统一缩放ES95相对改善区间为正，逐腿对照跨零。独立择时收益与资产选择增量未建立；相对普通相关、波动和Euler的独立信息价值及M3同整体风险再分配效应均NOT_IDENTIFIED。",
+    "接受M1-M5证据映射及C/D设计草案；批准只读转交AW-RR Planning作协议评审，不授权执行或派发。C先归RR-2B/RR-2C范围评审，要求同事前风险口径、可行性/残差、固定预算和静态匹配强对照、先验证触发信号独立价值；D待C及独立M5验收，完整交互须补A+M5对照。RR-2A当前RESULT_READY，正式评审未登记，不越级授权。",
+    "AW-DR暂停独立新增实验；DR-3、DR-5、DR-6及C/D均NOT_AUTHORIZED；不修改生产、仓位、原冻结证据或AW-RR状态。next_task=null；仅登记本次Review，后续由Execution消费并确认。"
+  ],
+  "blockers": [],
+  "next_task": null
+}
