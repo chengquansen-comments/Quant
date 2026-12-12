@@ -1,0 +1,24 @@
+{
+  "work_item": "AW-RR-LOOP-008",
+  "interaction": "SUPPORTED",
+  "tests": {
+    "main_positive": true,
+    "interval_positive": true,
+    "cost20_positive": true,
+    "both_delays": true,
+    "two_segments": true,
+    "leaveouts": true
+  },
+  "allocation": "FAIL",
+  "gates": {
+    "both_gain_10": true,
+    "both_gain_20": true,
+    "target_cap": true,
+    "drawdown": false,
+    "tail": false
+  },
+  "strict_close_ok": false,
+  "sample": "seen",
+  "promotion": null,
+  "disposition": "STOP"
+}

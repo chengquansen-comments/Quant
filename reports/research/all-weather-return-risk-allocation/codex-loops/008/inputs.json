@@ -1,0 +1,50 @@
+{
+  "versions": "fbbf67c869941025589c24de8be89c1024bc33221959f2dbc5a758a0c53639ec",
+  "plan": "409841d61f6f980fb4a28c6ace1069ad8271dbcf",
+  "documents": {
+    "008_plan.md": "07907620439101848f618c88085d4674a24bc455bf2fd3191d1e83c703e20161",
+    "X2_review.md": "723ebdac40bc3fbe7bf4743393607cb582cbb67a22df64c9d82cc3861c0ce57d"
+  },
+  "X1": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+  "X2": "441161e9c7c8375a2c3b620117e539532224a9cb",
+  "hashes": {
+    "x1-qqq": {
+      "manifest": "7d735a5d89e2347717fb3964d2dfbd2d02003d490f67478a24eb906ed4025631",
+      "files": {
+        "data_manifest.json": "75c60600167c43699d6120b114bae46d55edda677aad1fbc8eb452094e781185",
+        "protocol.json": "7d04d471487c3b31a939cbbc2bb2e4a06051d2d86412a1e16e4e4330ed81e76e",
+        "qqq_normalized_panel.csv.gz": "25c06f6416f91f1915851cc884e947f8b1686430b97ae00ea4435d7622fdaa05",
+        "daily_ledger_10bp.csv.gz": "0d98ccc8395be65208e6abfde8525d5f6dc01664398bd54491707e9c3987ab0e",
+        "full_comparison.csv": "8ddc10561b85a18758a9150b808a5d439283f11fcd0a56a2916fea6455d70ac7",
+        "hierarchical_allocation_audit.csv": "c1a39e5bc46c271019352951480326e7cb70a3ac67b9b62d443408595e7a4323",
+        "equity_matching.csv": "90b71bc8db2bcfa18e00746cb247686b551e28c3d61ed8bf31e90e6938903b64",
+        "drawdown_attribution.csv": "e2b0cf09fd2cb1fa292e8879f4b63cc61e186d1eac84880c844fbaf0012bf194",
+        "bootstrap_uncertainty.csv": "d28df56a5d6dc1dd7b86699dcf18c4fd7f820c051042112745fcdb52fc588fe0",
+        "verdicts.json": "491859f2a12222dac2fd752f3c22b3f9bb629b5ec7c119e39495850322acae95",
+        "executions.csv.gz": "f29ff6b01f1b5299e17b8ad0a1a912dff313a983a4269b31b70159ce505371c3",
+        "daily_risk_ledger_10bp.csv.gz": "09cdd28115634756324327519ac77db1202474d729620e3280317abd400af064"
+      }
+    },
+    "x2-feasibility": {
+      "manifest": "3ccdebc580fbe851374de11660b4ca9c8c860d17c30a942f3f117f2320102539",
+      "files": {
+        "protocol.json": "6566cc1cacfae38e9c000ef7b533c03893b277b1a113331d5c199fd10631a90c",
+        "baseline_reproduction.json": "48bde1d552a222e2b50e6a5d97aacd363df4392e327a1f5462d708559362ff2c",
+        "executable_frontier.csv": "78e32a2a16e9618d86bca47dac20484f3f56a33433fa7d02eb1f9c447fe48932"
+      }
+    }
+  },
+  "assets": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "capital": 100000.0,
+  "sessions": 4654,
+  "sample": "seen",
+  "E42_used": false
+}

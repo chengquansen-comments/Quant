@@ -1,0 +1,144 @@
+{
+  "target_errors": {
+    "00": 0.0,
+    "01": 0.0,
+    "10": 0.0
+  },
+  "checks": [
+    {
+      "cell": "00",
+      "bps": 10,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": 0.0,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "00",
+      "bps": 5,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "00",
+      "bps": 20,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "00",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "00",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "01",
+      "bps": 10,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": 0.0,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "01",
+      "bps": 5,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "01",
+      "bps": 20,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "01",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "01",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "10",
+      "bps": 10,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": 0.0,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "10",
+      "bps": 5,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "10",
+      "bps": 20,
+      "mode": "regular",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "10",
+      "bps": 10,
+      "mode": "delay_frozen_shares",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    },
+    {
+      "cell": "10",
+      "bps": 10,
+      "mode": "delay_resize_frozen_target",
+      "metric_error": 0.0,
+      "order_error": 0.0,
+      "daily_error": null,
+      "fee_error": 0.0
+    }
+  ]
+}
