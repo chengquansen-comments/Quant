@@ -1,0 +1,6 @@
+version,role,score,fee_bps
+RR006-SESSION@1.0.0,candidate,delta_w_dot_intraday_minus_overnight,10|20
+RR006-TOTAL@1.0.0,control,delta_w_dot_intraday_plus_overnight,10|20
+S95-RB40@1.0.0,B,frozen_reference,10|20
+RR003-M@1.0.0,M,frozen_priority,10|20
+RR003-T@1.0.0,T,frozen_priority,10|20
