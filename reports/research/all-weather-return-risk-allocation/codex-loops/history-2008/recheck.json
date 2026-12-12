@@ -1,0 +1,19 @@
+{
+  "paths": 124,
+  "distinct_routes": 31,
+  "sessions": 4654,
+  "max_absolute_metric_error": 4.73232564246473e-15,
+  "same_initial_capital": 100000,
+  "first_signal": "2008-05-30",
+  "first_open": "2008-06-02",
+  "unlevered": true,
+  "NO_TLT_minus_B_exploratory_CAGR_interval": {
+    "block": 63,
+    "replications": 10000,
+    "seed": 2008,
+    "lower": -0.01281752216685247,
+    "upper": 0.006622893224761922,
+    "positive_fraction": 0.2891
+  },
+  "terminal_routes_regular_10": []
+}
