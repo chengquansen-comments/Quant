@@ -1,6 +1,6 @@
 # 全天候研究的规划与执行 Loop
 
-**ROOM 第二批尾损预警**　[预测、三比率和停止结论](room-tail/README.md) · [交互报告](room-tail/index.html) · [逐窗与成本比较](room-tail/comparison.csv) · [年度与压力窗口](room-tail/windows.csv)
+**ROOM 第二批尾损预警**　[预测、三比率和停止结论](room-tail/README.md) · [交互报告](room-tail/index.html) · [逐窗与成本比较](room-tail/comparison.csv) · [年度与压力窗口](room-tail/windows.csv) · [2008 年起三比率独立复核](room-tail/review.md) · [知识索引](knowledge.csv)
 
 **ROOM 第一批调优**　[消融、滚动验证和停止结论](room-tuning/README.md) · [参数热力图](room-tuning/index.html) · [选档](room-tuning/selection.csv) · [账户比较](room-tuning/comparison.csv) · [独立复核与风险筛选](room-tuning/review.md) · [知识索引](knowledge.csv)
 
