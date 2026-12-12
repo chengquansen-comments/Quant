@@ -1,0 +1,46 @@
+{
+  "version": "AW-RR-RR-2B@1.0.0",
+  "sample": ["2008-06-02", "2026-11-30"],
+  "sample_class": "seen historical",
+  "inputs": {
+    "RR-1": "17e4cc2c795a2ba4b32fbf37da75d3cd4456408c",
+    "RR-2A": "7f9a47aaeff63dab9cd4a277afce4e7585884bd8",
+    "DR-1": "9873338b8db2837bebcfa00b0671c8c7ef406940",
+    "DR-2": "45676560ae93fe288f516021f8d1e7135b9a613e",
+    "DR-4": "82ca69bf2bd88aae548ba2850348e6de5ce12bfd",
+    "AW-X-X1": "cd8e2be4ddf7e458e1cfa70bc4c7f878a059c1be",
+    "AW-X-X2": "441161e9c7c8375a2c3b620117e539532224a9cb"
+  },
+  "anchors": {"A0": "ERC100-M4375@1.2.0", "A": "aw-dr-rb40@1.0.0", "B": "awdr4-def-cond@1.0.0", "SPY": "frozen DR-1 10bp net benchmark"},
+  "cost_bps": [5, 10, 20],
+  "clock": "Frozen RB40 end-of-month close and next regular open. DBC retains original daily protection and intervening order handling. Both inherited one-open delay modes.",
+  "initial_capital_usd": 100000,
+  "covariance": "Trailing 210 completed daily simple total returns, sample covariance, 25% diagonal shrink. Five-risky-asset ERC uses frozen RB40 synthetic equity sleeve. Final six-group covariance uses fixed 50/50 stock order sleeve, TLT, IEF, GLD, DBC, BIL (cash-inclusive).",
+  "strategic_budget": [0.40, 0.12, 0.08, 0.20, 0.20],
+  "capital_caps": {"equity": 0.65, "treasury": 0.65, "gold": 0.30, "commodity": 0.30},
+  "budget_caps": {"equity": 0.55, "effective_equity": "max(55%, parent's effective equity risk share): never increase an existing breach"},
+  "candidates": {
+    "C-COND": {"signal": "COND", "scope": "all", "cut": 0.25, "days": 126},
+    "C-DEF": {"signal": "COND", "scope": "defense", "cut": 0.25, "days": 126},
+    "C-PREM": {"signal": "PREM", "scope": "all", "cut": 0.25, "days": 756},
+    "C-TREND": {"signal": "TREND", "scope": "all", "cut": 0.25, "days": 210},
+    "C-MRC": {"signal": "MRC", "scope": "all", "cut": 0.25, "days": 12},
+    "C-COND105": {"signal": "COND", "scope": "all", "cut": 0.25, "days": 105},
+    "C-COND147": {"signal": "COND", "scope": "all", "cut": 0.25, "days": 147}
+  },
+  "version_ids": "rr2b-{lowercase-route}@1.0.0 for every new path, including matches and frozen-neighborhood trials",
+  "signals": {
+    "COND": "Frozen DR-4 downside correlation, computed on negative equal-stock returns with at least 20 negative closes. Positive defense correlation flags a donor, nonpositive and known is a defense recipient. Stock can receive only in all-asset scope, never a donor for this signal.",
+    "PREM": "756-day completed logarithmic total growth above BIL; negative is a donor. This is one persistent historical premium proxy, with 756-day warmup.",
+    "TREND": "Frozen 210-to-21-day log price change. Negative is a donor. Original capital tilt remains frozen and is recorded as exact sign overlap.",
+    "MRC": "Trailing covariance marginal annual volatility of the unaltered final parent target, positive and above its own median of 12 prior monthly signals is a donor. It is derived from the same risk matrix, with no independent input claim."
+  },
+  "transfer": "Simultaneous 25% cut of flagged original sleeve budgets. Distribute in original proportions to known, unflagged recipients, enforce strategic equity cap. Require at least one eligible defense sleeve even for all-asset reallocation. Missing data, absent eligible defense recipient, budget cap breach, or infeasible final solve reverts to exact A. No repeated cuts on an already reduced strategic budget.",
+  "final_risk_solve": "Use frozen ERC and subsequent tactical transforms on proposed M3 budget as solve starting point. Preserve the parent's realized tactical Euler displacement by requiring final noncash Euler share e_C = e_A + (budget_C - budget_anchor) rather than requiring the original tactics to create zero budget displacement. Estimate full risk including BIL. Keep stock split 50/50. SLSQP reconciles to nearest original candidate in capital weights; require nonnegative dollar weights, funded BIL residual, original caps, final annualized variance at A, and equity share bound. Ex-post disclosed effect on tactical capital moves. No new risk targeting signal. Failure leaves parent unchanged. Accept risk residual <=0.1bp annualized and each Euler residual <=0.01bp (share), plus nonnegative weights/caps within 1e-9.",
+  "event_definition": "Nonoverlapping maximal contiguous successfully reallocated holding blocks on exchange sessions starting at actual next-open execution. Open-ended final block excluded from completed count. Fixed stress windows and chronological calendar years audited separately.",
+  "matches": "For all main variants, static mean of applied strategic budgets replayed with same final-risk solver; executable counterpart estimates it using at least 12 completed prior monthly decisions at year boundaries. For C-COND also match stock capital, SPY beta, mean BIL and realized volatility separately to fixed risky composition of A, with 10bp exposure-only fitting and actual residuals. Executable counterparts use expanding historical calendar-year 10bp data, prior mean A composition, one year prehistory minimum; at year boundaries solve exposures on completed prefixes, then replay through the next year. Reuse fixed RB50/55/60 and higher stock capital from DR-1.",
+  "predictions": "Compare score rankings and donor/recipient groups with independent next-open to following-month-next-open returns and downside-day defense returns, with no overlap and complete labels only. Compare risk diagnostics with existing momentum, ordinary correlation, volatility and the same covariance. Inference keeps prediction outcome separate from strategy evaluation.",
+  "inference": {"blocks_sessions": [21, 63, 126], "main_block": 63, "draws": 10000, "seed": 20261212, "family": "Five main dynamic variants each vs A and their own hindsight same-budget static reference, plus C-COND vs B, VOL-MATCH and WF-VOL. Apply Bonferroni two-sided per specified block length. Report raw and BIL-only equal-realized-vol differences. Leave out greatest positive calendar-year and complete event by paired daily net log wealth; report remaining log-growth direction, not an executable altered drawdown."},
+  "gates": {"stage_min_delta_vs_A0": 0.01, "max_drawdown": 0.157748, "max_es_ratio_vs_A0": 1.05, "final_min_net_cagr": 0.113693, "final_min_calmar": 0.7207},
+  "allowed_scope": "M3 research only. No new M1 model, M2 estimator, M5 mechanism, production change or cross-chat review."
+}
