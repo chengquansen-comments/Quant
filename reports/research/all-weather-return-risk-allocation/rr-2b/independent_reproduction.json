@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "exact_outputs": 40,
+  "verified_from_daily_ledger": [
+    "A0",
+    "A",
+    "B",
+    "C-COND",
+    "C-DEF",
+    "C-PREM",
+    "C-TREND",
+    "C-MRC",
+    "SPY"
+  ],
+  "max_absolute_metric_error": 2.220446049250313e-15,
+  "package_integrity": true,
+  "pre_registered_protocol_sha256": "234c605da3728c9fdaee30a35ebc5176b6af0e25f5baae5e4e923a598b867d4c"
+}

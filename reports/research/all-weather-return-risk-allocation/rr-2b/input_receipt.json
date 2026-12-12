@@ -1,0 +1,10 @@
+{
+  "DR4": "82ca69bf2bd88aae548ba2850348e6de5ce12bfd",
+  "source": {
+    "daily_nav_holdings_10bp.csv.gz": "7da04085c529e32d6b3441ee88d14e73609b64985594532a38630d7bbee6df0c",
+    "daily_nav_holdings_20bp.csv.gz": "b5a7e2415132f1ca3c1ba6cd8250137798b39c9bed609d9302e12d081ae191a8",
+    "daily_nav_holdings_5bp.csv.gz": "11bc2d66281f63b7244dd445611be6c9898d2530f3089ee271eaa95ce7ce6b9f"
+  },
+  "frozen_def_cond_sha256": "1863331e83d58177b0ce8da561b8e7009ab2b97bec70448d5a881fbcce4833e6",
+  "rule": "Filter the pinned DR-4 daily ledgers to DEF-COND and rename route to B. The source file name supplies bps."
+}

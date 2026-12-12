@@ -1,0 +1,210 @@
+{
+  "official_baseline": "ERC100-M4375@1.2.0",
+  "history": "seen",
+  "strategy": {
+    "C-COND": {
+      "history": "FAIL",
+      "stage_pass": false,
+      "final_pass": false,
+      "stage_gates": {
+        "cagr_delta": true,
+        "max_drawdown": false,
+        "es95": false,
+        "sharpe": true,
+        "calmar": true
+      },
+      "mechanism_gates": {
+        "equal_risk_positive": false,
+        "cost_20bp": false,
+        "two_segments": false,
+        "both_delays": false,
+        "leaveouts": false,
+        "neighbors": false,
+        "adjusted_positive": false
+      },
+      "comparison_references": [
+        "A",
+        "S-C-COND",
+        "VOL-MATCH",
+        "WF-VOL"
+      ],
+      "raw_cagr": 0.08649996692595892,
+      "max_drawdown": 0.16035310236467404,
+      "equal_vol_vs_A": -0.00013180475751344012,
+      "equal_vol_vs_B": -0.0008916290995581028,
+      "equal_vol_vs_static": -0.0001146409457144365,
+      "spy_gap": 0.027193102758329535,
+      "supported_events": 16,
+      "months_by_disposition": {
+        "SOLVE_FALLBACK": 87,
+        "EFFECTIVE_EQUITY_CAP": 70,
+        "EXECUTABLE": 28,
+        "NO_DEFENSIVE_RECEIVER": 19,
+        "NO_SIGNAL": 18
+      },
+      "raw_cagr_vs_A0": 0.012093629076656162
+    },
+    "C-DEF": {
+      "history": "FAIL",
+      "stage_pass": false,
+      "final_pass": false,
+      "stage_gates": {
+        "cagr_delta": true,
+        "max_drawdown": false,
+        "es95": false,
+        "sharpe": true,
+        "calmar": true
+      },
+      "mechanism_gates": {
+        "equal_risk_positive": false,
+        "cost_20bp": false,
+        "two_segments": false,
+        "both_delays": false,
+        "leaveouts": false,
+        "neighbors": false,
+        "adjusted_positive": false
+      },
+      "comparison_references": [
+        "A",
+        "S-C-DEF"
+      ],
+      "raw_cagr": 0.08601973717774976,
+      "max_drawdown": 0.1646317136811427,
+      "equal_vol_vs_A": -0.0004556866258209266,
+      "equal_vol_vs_B": -0.0012155109678655893,
+      "equal_vol_vs_static": -0.0005940663340632882,
+      "spy_gap": 0.027673332506538695,
+      "supported_events": 17,
+      "months_by_disposition": {
+        "SOLVE_FALLBACK": 157,
+        "EXECUTABLE": 28,
+        "NO_DEFENSIVE_RECEIVER": 19,
+        "NO_SIGNAL": 18
+      },
+      "raw_cagr_vs_A0": 0.011613399328447002
+    },
+    "C-PREM": {
+      "history": "PROVISIONAL",
+      "stage_pass": false,
+      "final_pass": false,
+      "stage_gates": {
+        "cagr_delta": true,
+        "max_drawdown": false,
+        "es95": false,
+        "sharpe": true,
+        "calmar": true
+      },
+      "mechanism_gates": {
+        "equal_risk_positive": true,
+        "cost_20bp": true,
+        "two_segments": true,
+        "both_delays": true,
+        "leaveouts": true,
+        "neighbors": false,
+        "adjusted_positive": false
+      },
+      "comparison_references": [
+        "A",
+        "S-C-PREM"
+      ],
+      "raw_cagr": 0.08733302465675764,
+      "max_drawdown": 0.15991653297017616,
+      "equal_vol_vs_A": 0.0004141547781040533,
+      "equal_vol_vs_B": -0.0003456695639406093,
+      "equal_vol_vs_static": 0.000435855225850143,
+      "spy_gap": 0.02636004502753081,
+      "supported_events": 16,
+      "months_by_disposition": {
+        "SOLVE_FALLBACK": 79,
+        "EFFECTIVE_EQUITY_CAP": 61,
+        "NO_SIGNAL": 40,
+        "UNKNOWN": 24,
+        "EXECUTABLE": 18
+      },
+      "raw_cagr_vs_A0": 0.012926686807454887
+    },
+    "C-TREND": {
+      "history": "PROVISIONAL",
+      "stage_pass": false,
+      "final_pass": false,
+      "stage_gates": {
+        "cagr_delta": true,
+        "max_drawdown": false,
+        "es95": false,
+        "sharpe": true,
+        "calmar": true
+      },
+      "mechanism_gates": {
+        "equal_risk_positive": true,
+        "cost_20bp": true,
+        "two_segments": true,
+        "both_delays": true,
+        "leaveouts": true,
+        "neighbors": false,
+        "adjusted_positive": false
+      },
+      "comparison_references": [
+        "A",
+        "S-C-TREND"
+      ],
+      "raw_cagr": 0.08706214366276269,
+      "max_drawdown": 0.15795752353455395,
+      "equal_vol_vs_A": 0.00027404832052088657,
+      "equal_vol_vs_B": -0.0004857760215237761,
+      "equal_vol_vs_static": 0.0002541179006980143,
+      "spy_gap": 0.026630926021525766,
+      "supported_events": 6,
+      "months_by_disposition": {
+        "SOLVE_FALLBACK": 101,
+        "EFFECTIVE_EQUITY_CAP": 61,
+        "NO_SIGNAL": 33,
+        "NO_DEFENSIVE_RECEIVER": 20,
+        "EXECUTABLE": 7
+      },
+      "raw_cagr_vs_A0": 0.01265580581345993
+    },
+    "C-MRC": {
+      "history": "FAIL",
+      "stage_pass": false,
+      "final_pass": false,
+      "stage_gates": {
+        "cagr_delta": true,
+        "max_drawdown": false,
+        "es95": false,
+        "sharpe": true,
+        "calmar": true
+      },
+      "mechanism_gates": {
+        "equal_risk_positive": false,
+        "cost_20bp": false,
+        "two_segments": false,
+        "both_delays": false,
+        "leaveouts": false,
+        "neighbors": false,
+        "adjusted_positive": false
+      },
+      "comparison_references": [
+        "A",
+        "S-C-MRC"
+      ],
+      "raw_cagr": 0.08625191514221049,
+      "max_drawdown": 0.1579403342238871,
+      "equal_vol_vs_A": -0.00025457577277789717,
+      "equal_vol_vs_B": -0.0010144001148225598,
+      "equal_vol_vs_static": -0.000251145174648075,
+      "spy_gap": 0.02744115454207796,
+      "supported_events": 20,
+      "months_by_disposition": {
+        "SOLVE_FALLBACK": 117,
+        "EXECUTABLE": 40,
+        "EFFECTIVE_EQUITY_CAP": 25,
+        "NO_DEFENSIVE_RECEIVER": 18,
+        "UNKNOWN": 12,
+        "NO_SIGNAL": 10
+      },
+      "raw_cagr_vs_A0": 0.011845577292907736
+    }
+  },
+  "stage_candidate": null,
+  "final_candidate": null
+}
