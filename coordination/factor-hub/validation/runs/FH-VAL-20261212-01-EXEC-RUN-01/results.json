@@ -1,0 +1,441 @@
+{
+  "run_id": "FH-VAL-20261212-01-EXEC-RUN-01",
+  "receipt_id": "FH-VAL-20261212-01-R1",
+  "criteria_version": "v1.0.0",
+  "worktree_git_head": "d36c1264c6d0e87c37d8e04b5a1fe21e06476a3b",
+  "manual_market_requests": 0,
+  "production_operations": 0,
+  "scheduler_mutations": 0,
+  "worktree_source_hashes": {
+    "scripts/research-ops.ps1": "0695e8a36cb95a400ea3408e992574f55a93143485794d216beb86a8c41ca7a2",
+    "tools/researchops/btc_spot.py": "685aea17ae23979227c072bebe295dc65fb8a83722f527c1e43f27d474252e14",
+    "tools/factorhub/check_reference.py": "a36b4faeb524fad7ee659a0e27a7241053787ab5ca35e5feea9c940c5fa11694",
+    "tools/data_center/factor_hub.py": "cc2405229930733e5cbe0980057f04bb406c286f9d973d11c09317dd9d9f826b",
+    "tools/data_center/factor_hub_visibility.py": "46c77c4e6bb8aa34f56596c6051f1ef79c7df86be5293c7ebec7e1d4081614ab",
+    "internal/quant/factorhub/factorhub_test.go": "adbce7a69db00bf62ab80fcb42a4789d303c38aee98578b47aec970bd45dd784",
+    "internal/quant/factorhub/engine.go": "e3a8f573620347334233c6fb9c3657a0ec431d83a40d07ca66b02f71ad151d02",
+    "internal/quant/factorhub/operator_catalog.go": "d7ea49804ca404a5491e2c60944876b22ab1bae76fff528a2b5b28271cafb661",
+    "internal/saas/api/handler_factors.go": "38ace5f93887a7e30858d9025da1cd6b67c205145556de8f3a7adca2bf9a3309",
+    "internal/saas/factors/service.go": "302aa273a9ff45ba4fa5e6d7ed323f95d2d6c4f10c804fd78ffed5d830e81835",
+    "internal/saas/researchauto/census_forward.go": "55bf52e4e9e001b8ddcd38466ad9251ec09678901e544b7745dcd535e3922601",
+    "internal/saas/researchauto/census_forward_math.go": "1c3bfdd35de92d893a5561bff4c3040a5329e9f4f40efe3cafc06866d37289ed",
+    "internal/saas/researchops/ops.go": "1b4e2d3b17797b97e4b8a1f09f6542629c02b227517cc1cb0c154224c5dab27d",
+    "internal/strategies/donchian/step.go": "db9b5d2fdf10afb17920e9588be4a8d1398d1406b47ed793d0f45db7d6062324"
+  },
+  "coverage": {
+    "definitions": 51,
+    "operators": 22,
+    "dag_edges": 39,
+    "unknown_versions_rejected": 51,
+    "out_of_range_cases_rejected": 102
+  },
+  "commands": {
+    "go_list": {
+      "exit": 0,
+      "packages": 201
+    },
+    "go_test_p1_parallel1": {
+      "exit": 0,
+      "passed_packages": 80,
+      "failed": 0
+    },
+    "go_targeted_fixture": {
+      "exit": 0,
+      "factor_prefix_incremental": 51,
+      "donchian_tests_in_full_suite": true
+    },
+    "python_unittest": {
+      "exit": 0,
+      "tests": 21
+    },
+    "extra_overlay": {
+      "exit": 1,
+      "failed_subchecks": [
+        "unordered_panel",
+        "identical_evaluation_POST"
+      ]
+    },
+    "formulas": {
+      "exit": 0
+    },
+    "strict_cutoffs": {
+      "exit": 0
+    },
+    "ledger_checks": {
+      "exit": 0
+    },
+    "local_proxy_and_tls": {
+      "exit": 0,
+      "btc_tests": 8
+    },
+    "candidate_ast_and_apply_check": {
+      "exit": 0
+    }
+  },
+  "scheduler": {
+    "ready": true,
+    "enabled": true,
+    "action_file_exists": false,
+    "working_directory_exists": true,
+    "stable_interpreter_exists": true,
+    "lab_process_visible": false,
+    "last_task_exit": "0x80070002",
+    "last_task_run_beijing": "2026-12-12T01:30:37+08:00",
+    "supervisor_new_child_beijing": "2026-12-10T20:00:18.909+08:00",
+    "last_system_boot_beijing": "2026-12-12T01:30:04+08:00",
+    "kernel_power_41_beijing": "2026-12-10T20:57:59+08:00",
+    "unexpected_shutdown_6008_beijing": "2026-12-10T20:58:05+08:00",
+    "scheduler_event_channel_enabled": false,
+    "recovery_applied": false,
+    "windows_ps_default_file_exit": 1,
+    "candidate_with_process_remotesigned_test_exit": 0
+  },
+  "api": {
+    "single_points": 92,
+    "multi_points": 92,
+    "pagination": [
+      25,
+      1
+    ],
+    "concurrent_clients": 2,
+    "elapsed": "56.1515ms",
+    "heap_sys_max_endpoint_bytes": 16515072,
+    "test_process_peak_working_set_bytes": 38526976,
+    "probed_exit": 1,
+    "unordered_example": {
+      "first": "2024-01-03",
+      "following": "2024-01-02",
+      "emitted_value": true
+    },
+    "retry_example": {
+      "http_statuses": [
+        201,
+        201
+      ],
+      "distinct_rows": 2
+    },
+    "cross_account_records_seen": 0
+  },
+  "independent_archive": {
+    "btc_version": "099a3af7ac02ad55029bdc2c7928b0595cd8b48e763e85fe872316355a1f3bc6",
+    "btc": [
+      {
+        "id": "return.log",
+        "sessions": 2211,
+        "finite": 2190,
+        "mask_differences": 0,
+        "max_error": 1.7763568394002505e-15,
+        "status": "pass"
+      },
+      {
+        "id": "risk.realized_vol",
+        "sessions": 2211,
+        "finite": 2190,
+        "mask_differences": 0,
+        "max_error": 9.71445146547012e-15,
+        "status": "pass"
+      },
+      {
+        "id": "trend.breakout_distance",
+        "sessions": 2211,
+        "finite": 2181,
+        "mask_differences": 0,
+        "max_error": 1.1102230246251565e-16,
+        "status": "pass"
+      },
+      {
+        "id": "drawdown.rolling",
+        "sessions": 2211,
+        "finite": 2149,
+        "mask_differences": 0,
+        "max_error": 0.0,
+        "status": "pass"
+      }
+    ],
+    "holdout": [
+      {
+        "id": "return.log",
+        "horizon": 5,
+        "n": 1019,
+        "count_match": true,
+        "error": 0.0,
+        "pass_value": true
+      },
+      {
+        "id": "return.log",
+        "horizon": 21,
+        "n": 1003,
+        "count_match": true,
+        "error": 6.938893903907228e-18,
+        "pass_value": true
+      },
+      {
+        "id": "risk.realized_vol",
+        "horizon": 5,
+        "n": 1019,
+        "count_match": true,
+        "error": 6.938893903907228e-18,
+        "pass_value": true
+      },
+      {
+        "id": "risk.realized_vol",
+        "horizon": 21,
+        "n": 1003,
+        "count_match": true,
+        "error": 6.938893903907228e-18,
+        "pass_value": true
+      },
+      {
+        "id": "trend.breakout_distance",
+        "horizon": 5,
+        "n": 1019,
+        "count_match": true,
+        "error": 1.734723475976807e-18,
+        "pass_value": true
+      },
+      {
+        "id": "trend.breakout_distance",
+        "horizon": 21,
+        "n": 1003,
+        "count_match": true,
+        "error": 0.0,
+        "pass_value": true
+      },
+      {
+        "id": "drawdown.rolling",
+        "horizon": 5,
+        "n": 1019,
+        "count_match": true,
+        "error": 0.0,
+        "pass_value": true
+      },
+      {
+        "id": "drawdown.rolling",
+        "horizon": 21,
+        "n": 1003,
+        "count_match": true,
+        "error": 3.469446951953614e-18,
+        "pass_value": true
+      }
+    ],
+    "tail_points": 292,
+    "us": [
+      {
+        "id": "relation.correlation",
+        "first": "2025-10-20",
+        "last": "2026-10-20",
+        "asset": "SPY",
+        "data_version": "331a16eb58e653c318fcb592907ec9f8802af3bfce20b555c466029c5c311154",
+        "sessions": 252,
+        "finite": 252,
+        "mask_differences": 0,
+        "max_error": 1.6708856520608606e-14,
+        "status": "pass"
+      },
+      {
+        "id": "macro.us_curve_10y2y",
+        "first": "2025-10-20",
+        "last": "2026-10-20",
+        "asset": "SPY",
+        "data_version": "51fe5bb844b547bf4c74f5bbeb3568e7f21e48b55b643ee0d19f725db65d2ace",
+        "sessions": 252,
+        "finite": 4,
+        "mask_differences": 0,
+        "max_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "id": "product.leveraged_path",
+        "first": "2025-10-20",
+        "last": "2026-10-20",
+        "asset": "QQQ",
+        "data_version": "5e3f20a4eb7f55bb2129b357688161ff466eb885999f615b431027971012a4b5",
+        "sessions": 252,
+        "finite": 252,
+        "mask_differences": 0,
+        "max_error": 0.0,
+        "status": "pass"
+      }
+    ]
+  },
+  "strict_cutoffs": [
+    {
+      "case": "local_XNYS_early_close_fixture",
+      "day": "2025-11-28",
+      "close_utc": "2025-11-28T18:00:00+00:00",
+      "available_before_close": 0
+    },
+    {
+      "case": "synthetic_latency",
+      "latency_ms": 900000,
+      "status": "strict",
+      "strict_rows": 1
+    },
+    {
+      "case": "synthetic_latency",
+      "latency_ms": 900001,
+      "status": "observed_late",
+      "strict_rows": 0
+    },
+    {
+      "case": "pending_explicit_lab_scope",
+      "requests": 0,
+      "database_created": false
+    },
+    {
+      "case": "disk_space_insufficient",
+      "requests": 0,
+      "database_created": false
+    }
+  ],
+  "natural_ledger": {
+    "days": [
+      {
+        "date_beijing": "2026-12-08",
+        "session_utc": "2026-12-07",
+        "slots": 5,
+        "strict": 0,
+        "received": [],
+        "response_hashes": [],
+        "phase5": [
+          {
+            "status": "missed_capture",
+            "logged_at": "2026-12-08 00:46:02.4168034 +0000 UTC"
+          }
+        ]
+      },
+      {
+        "date_beijing": "2026-12-09",
+        "session_utc": "2026-12-08",
+        "slots": 1,
+        "strict": 1,
+        "received": [
+          "2026-12-09T08:00:04.593+08:00"
+        ],
+        "response_hashes": [
+          "7eae28b29b443ea2785b0dd9369e85741a0a99bdca7f0373c5e61215edfd6eda"
+        ],
+        "phase5": [
+          {
+            "status": "missed_capture",
+            "logged_at": "2026-12-09 00:47:02.4386794 +0000 UTC"
+          }
+        ]
+      },
+      {
+        "date_beijing": "2026-12-10",
+        "session_utc": "2026-12-09",
+        "slots": 1,
+        "strict": 1,
+        "received": [
+          "2026-12-10T08:00:04.053+08:00"
+        ],
+        "response_hashes": [
+          "fc605ef44f93907732517c1f328144c36efe58672ada335a528012b0731269d1"
+        ],
+        "phase5": [
+          {
+            "status": "missed_capture",
+            "logged_at": "2026-12-10 00:46:02.4254936 +0000 UTC"
+          }
+        ]
+      },
+      {
+        "date_beijing": "2026-12-11",
+        "session_utc": "2026-12-10",
+        "slots": 0,
+        "strict": 0,
+        "received": [],
+        "response_hashes": [],
+        "phase5": []
+      },
+      {
+        "date_beijing": "2026-12-12",
+        "session_utc": "2026-12-11",
+        "slots": 0,
+        "strict": 0,
+        "received": [],
+        "response_hashes": [],
+        "phase5": []
+      }
+    ],
+    "archive_bars": 22,
+    "strict_in_last_22": 2,
+    "consecutive_tail": 0,
+    "counts": {
+      "captures": 0,
+      "missed": 3,
+      "mature": 0,
+      "nonoverlap": 0,
+      "scoring_eligible": null,
+      "independent_market_information": null
+    },
+    "labels": 0,
+    "frozen": 24,
+    "published": 21,
+    "last_heartbeat_utc": "2026-12-10T12:42:07.1982463Z",
+    "last_lease_until_utc": "2026-12-10 12:52:02.0199663 +0000 UTC",
+    "last_heartbeat_lanes": 7,
+    "integrity_copies": [
+      {
+        "shard": "receipt",
+        "quick_check": "ok",
+        "tables": 2,
+        "same_selected_rows": true
+      },
+      {
+        "shard": "phase3",
+        "quick_check": "ok",
+        "tables": 1,
+        "same_selected_rows": true
+      },
+      {
+        "shard": "phase4",
+        "quick_check": "ok",
+        "tables": 1,
+        "same_selected_rows": true
+      },
+      {
+        "shard": "phase5",
+        "quick_check": "ok",
+        "tables": 3,
+        "same_selected_rows": true
+      },
+      {
+        "shard": "phase6-to9",
+        "quick_check": "ok",
+        "tables": 4,
+        "same_selected_rows": true
+      },
+      {
+        "shard": "governance",
+        "quick_check": "ok",
+        "tables": 1,
+        "same_selected_rows": true
+      }
+    ],
+    "daily_budgets": [
+      {
+        "case": "utc_cap",
+        "retained_reservations": 10,
+        "eleventh": "daily_budget_exhausted",
+        "external_fetch_calls": 0
+      },
+      {
+        "case": "beijing_cap",
+        "retained_reservations": 10,
+        "eleventh": "daily_budget_exhausted",
+        "external_fetch_calls": 0
+      }
+    ]
+  },
+  "passes": {
+    "A": "FAIL",
+    "B": "PASS",
+    "C": "FAIL_WITH_NUMERIC_PASS_AND_MACRO_COVERAGE_LIMIT",
+    "D": "FAIL_DUPLICATE_WRITE",
+    "E": "ISOLATED_PASS_REAL_PROCESS_TAKEOVER_PENDING",
+    "F": "FAILED_ORIGINAL_WEEK",
+    "G": "WAITING_FOR_NATURAL_DATA"
+  }
+}

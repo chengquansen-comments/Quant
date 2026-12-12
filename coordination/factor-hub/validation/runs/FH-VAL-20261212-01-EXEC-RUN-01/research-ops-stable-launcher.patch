@@ -1,0 +1,15 @@
+--- a/scripts/research-ops.ps1
++++ b/scripts/research-ops.ps1
+@@ -7,9 +7,10 @@
+ $opsBinary = Join-Path $opsRoot 'research-ops.exe'
+ if (-not (Test-Path -LiteralPath $opsBinary -PathType Leaf)) { throw 'Build the isolated research supervisor first.' }
+ if ($InstallLogon) {
+-    $opsShell = (Get-Process -Id $PID).Path
++    $opsShell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
++    if (-not (Test-Path -LiteralPath $opsShell -PathType Leaf)) { throw 'Windows PowerShell is unavailable.' }
+     $opsSelf = Join-Path $PSScriptRoot 'research-ops.ps1'
+-    $opsArguments = '-NoProfile -NonInteractive -WindowStyle Hidden -File "' + $opsSelf + '"'
++    $opsArguments = '-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -WindowStyle Hidden -File "' + $opsSelf + '"'
+     $opsTask = 'QuantSaaS Research Lab'
+     try {
+         $action = New-ScheduledTaskAction -Execute $opsShell -Argument $opsArguments -WorkingDirectory $opsRepo

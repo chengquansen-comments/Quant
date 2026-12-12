@@ -1,0 +1,441 @@
+package api
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"math"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"reflect"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"quantsaas/internal/quant/factorhub"
+	"quantsaas/internal/saas/auth"
+	saasconfig "quantsaas/internal/saas/config"
+	"quantsaas/internal/saas/factors"
+	"quantsaas/internal/saas/store"
+)
+
+func fhFixture(q factors.DataQuery) factorhub.Panel {
+	p := factorhub.Panel{Bars: map[string][]factorhub.Bar{}, Frequency: "1d", PeriodsPerYear: 365.25}
+	start, _ := time.Parse(time.DateOnly, q.Start)
+	end, _ := time.Parse(time.DateOnly, q.End)
+	for d, i := start, 0; !d.After(end); d, i = d.AddDate(0, 0, 1), i+1 {
+		closeAt := d.UnixMilli() + 86399999
+		p.Sessions = append(p.Sessions, factorhub.Session{Day: d.Format(time.DateOnly), CloseAt: closeAt, InformationCutoffAt: closeAt + 900000})
+		for j, a := range q.Assets {
+			v := 83 + float64(i)*.4 + float64(j*9) + math.Sin(float64(i)*.39+float64(j))*2
+			bar := factorhub.Bar{Open: v, High: v, Low: v, Close: v, AvailableAt: closeAt, Revision: "fixture"}
+			if a == "GAPUSDT" && i == 40 {
+				bar = factorhub.Bar{}
+			}
+			p.Bars[a] = append(p.Bars[a], bar)
+		}
+	}
+	return p
+}
+func fhSpec(id string, params map[string]float64) factorhub.Spec {
+	return factorhub.Spec{Reference: factorhub.Reference{ID: id, Version: "1.0.0"}, Params: params}
+}
+func fhNear(t *testing.T, actual, want float64) {
+	t.Helper()
+	if math.IsNaN(want) && math.IsNaN(actual) {
+		return
+	}
+	if math.IsNaN(actual) || math.IsNaN(want) || math.Abs(actual-want) > 1e-12 {
+		t.Fatalf("got %.17g want %.17g", actual, want)
+	}
+}
+
+func TestFHVALCatalog(t *testing.T) {
+	defs := factorhub.Catalog()
+	ops := factorhub.OperatorCatalog()
+	if len(defs) != 51 || len(ops) != 22 {
+		t.Fatalf("definitions=%d operators=%d", len(defs), len(ops))
+	}
+	type S = factorhub.Reference
+	found := map[S]factorhub.Definition{}
+	for _, d := range defs {
+		if _, ok := found[d.Reference]; ok {
+			t.Errorf("repeated %s@%s", d.ID, d.Version)
+		}
+		found[d.Reference] = d
+		if len(d.Inputs) == 0 || d.MinHistory == "" || d.Missing == "" || d.Version == "" {
+			t.Errorf("incomplete %s", d.ID)
+		}
+	}
+	active, done := map[S]bool{}, map[S]bool{}
+	edgeCount := 0
+	var visit func(S)
+	visit = func(r S) {
+		if active[r] {
+			t.Errorf("cycle %v", r)
+			return
+		}
+		if done[r] {
+			return
+		}
+		active[r] = true
+		for _, x := range found[r].Dependencies {
+			edgeCount++
+			if _, ok := found[x]; !ok {
+				t.Errorf("unregistered exact-version dependency %v", x)
+				continue
+			}
+			visit(x)
+		}
+		delete(active, r)
+		done[r] = true
+	}
+	q := factors.DataQuery{Assets: []string{"BTCUSDT", "ETHUSDT"}, Start: "2024-01-01", End: "2024-01-04"}
+	missing := fhFixture(q)
+	for _, bars := range missing.Bars {
+		clear(bars)
+	}
+	boundCount := 0
+	for _, d := range defs {
+		t.Run(d.ID, func(t *testing.T) {
+			visit(d.Reference)
+			good, err := factorhub.Normalize([]factorhub.Spec{{Reference: d.Reference}}, "1d")
+			if err != nil || good[0].Reference != d.Reference {
+				t.Fatalf("default version changed: %v", err)
+			}
+			wrong := d.Reference
+			wrong.Version = "0.0.0"
+			if _, err := factorhub.Normalize([]factorhub.Spec{{Reference: wrong}}, "1d"); err == nil {
+				t.Error("accepted nonexistent version")
+			}
+			for _, p := range d.Parameters {
+				for _, v := range []float64{math.Nextafter(p.Min, math.Inf(-1)), math.Nextafter(p.Max, math.Inf(1))} {
+					boundCount++
+					if _, err := factorhub.Normalize([]factorhub.Spec{{Reference: d.Reference, Params: map[string]float64{p.Name: v}}}, "1d"); err == nil {
+						t.Errorf("accepted %s=%g", p.Name, v)
+					}
+				}
+			}
+			results, err := factorhub.Compute(missing, q.Assets, q.Assets[0], []float64{.5, .5}, good, nil, 0)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, series := range results {
+				for _, v := range series.Values {
+					if !math.IsNaN(v) {
+						t.Errorf("all-inputs-missing emitted %v on %s", v, series.Asset)
+						break
+					}
+				}
+			}
+		})
+	}
+	t.Logf("definitions=%d operators=%d DAG_edges=%d parameter_outside_bounds=%d unknown_versions=%d", len(defs), len(ops), edgeCount, boundCount, len(defs))
+	if name := os.Getenv("FH_VAL_CATALOG_OUT"); name != "" {
+		b, err := json.MarshalIndent(map[string]any{"definitions": defs, "operators": ops}, "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(name, b, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestFHVALOperators(t *testing.T) {
+	values := []float64{-2, 1, 4}
+	gap := []float64{-2, math.NaN(), 4}
+	rolling := map[string]float64{"mean": 1, "median": 1, "stddev": 3, "max": 4, "min": -2, "quantile": -.5, "percentile": 5.0 / 6, "zscore": 1, "slope": 3, "downside_semivariance": 4.0 / 3, "upside_semivariance": 17.0 / 3}
+	for id, want := range rolling {
+		t.Run(id, func(t *testing.T) {
+			x, e := factorhub.Rolling(id, values, 2, 3, 3, .25)
+			if e != nil {
+				t.Fatal(e)
+			}
+			fhNear(t, x, want)
+			x, e = factorhub.Rolling(id, gap, 2, 3, 3, .25)
+			if e != nil {
+				t.Fatal(e)
+			}
+			fhNear(t, x, math.NaN())
+		})
+	}
+	for id, want := range map[string]float64{"lag": 1, "difference": 3, "change": 3} {
+		t.Run(id, func(t *testing.T) {
+			x, e := factorhub.Rolling(id, values, 2, 1, 1, 0)
+			if e != nil {
+				t.Fatal(e)
+			}
+			fhNear(t, x, want)
+			x, _ = factorhub.Rolling(id, gap, 2, 1, 1, 0)
+			fhNear(t, x, math.NaN())
+			if id == "change" {
+				x, _ = factorhub.Rolling(id, []float64{0, 2}, 1, 1, 1, 0)
+				fhNear(t, x, math.NaN())
+			}
+		})
+	}
+	for id, want := range map[string]float64{"covariance": 18, "correlation": 1, "beta": .5} {
+		t.Run(id, func(t *testing.T) {
+			x, e := factorhub.RollingPair(id, values, []float64{2, 8, 14}, 2, 3, 3)
+			if e != nil {
+				t.Fatal(e)
+			}
+			fhNear(t, x, want)
+			x, _ = factorhub.RollingPair(id, gap, []float64{2, 8, 14}, 2, 3, 3)
+			fhNear(t, x, math.NaN())
+			if id != "covariance" {
+				x, _ = factorhub.RollingPair(id, values, []float64{5, 5, 5}, 2, 3, 3)
+				fhNear(t, x, math.NaN())
+			}
+		})
+	}
+	t.Run("rank", func(t *testing.T) {
+		r := factorhub.CrossSectionRanks([]float64{2, 1, 2, math.NaN()})
+		fhNear(t, r[0], 2.5)
+		fhNear(t, r[1], 1)
+		fhNear(t, r[3], math.NaN())
+	})
+	t.Run("conditional_mean", func(t *testing.T) {
+		mask := []bool{true, false, true}
+		fhNear(t, factorhub.ConditionalMean(values, mask, 2, 3, 2), 1)
+		fhNear(t, factorhub.ConditionalMean(values, mask, 2, 3, 3), math.NaN())
+	})
+	t.Run("event_distance", func(t *testing.T) {
+		x := factorhub.EventDistance([]float64{1, 0, 0, math.NaN(), 0, 1})
+		fhNear(t, x[2], 2)
+		fhNear(t, x[4], math.NaN())
+		fhNear(t, x[5], 0)
+	})
+	t.Run("ema", func(t *testing.T) {
+		q := factors.DataQuery{Assets: []string{"BTCUSDT"}, Start: "2024-01-01", End: "2024-01-05"}
+		p := fhFixture(q)
+		for i, v := range []float64{10, 13, 0, 19, 22} {
+			p.Bars["BTCUSDT"][i].Close = v
+		}
+		x, e := factorhub.Compute(p, q.Assets, q.Assets[0], []float64{1}, []factorhub.Spec{fhSpec("trend.ema", map[string]float64{"window": 2})}, nil, 0)
+		if e != nil {
+			t.Fatal(e)
+		}
+		for i, w := range []float64{math.NaN(), 12, math.NaN(), math.NaN(), 21} {
+			fhNear(t, x[0].Values[i], w)
+		}
+	})
+	t.Run("weekly", func(t *testing.T) {
+		q := factors.DataQuery{Assets: []string{"BTCUSDT"}, Start: "2024-01-01", End: "2024-01-07"}
+		p := fhFixture(q)
+		p.Sessions[0].WeekStart = true
+		p.Sessions[2].WeekEnd = true
+		p.Sessions[3].WeekStart = true
+		p.Sessions[5].WeekEnd = true
+		p.Sessions[6].WeekStart = true
+		p.Bars["BTCUSDT"][4] = factorhub.Bar{}
+		x := factorhub.Weekly(p)
+		if len(x.Sessions) != 2 || x.Sessions[1].Day != "2024-01-06" || x.Bars["BTCUSDT"][1].Close != 0 {
+			t.Fatal("incomplete week or gapped series accepted")
+		}
+		fhNear(t, x.Bars["BTCUSDT"][0].Close, p.Bars["BTCUSDT"][2].Close)
+	})
+}
+
+func TestFHVALUnsortedDirectPanel(t *testing.T) {
+	q := factors.DataQuery{Assets: []string{"BTCUSDT"}, Start: "2024-01-01", End: "2024-01-04"}
+	p := fhFixture(q)
+	p.Sessions[1], p.Sessions[2] = p.Sessions[2], p.Sessions[1]
+	p.Bars["BTCUSDT"][1], p.Bars["BTCUSDT"][2] = p.Bars["BTCUSDT"][2], p.Bars["BTCUSDT"][1]
+	values, e := factorhub.Compute(p, q.Assets, q.Assets[0], []float64{1}, []factorhub.Spec{fhSpec("return.log", map[string]float64{"window": 1})}, nil, 0)
+	if e == nil && len(values) > 0 && !math.IsNaN(values[0].Values[2]) {
+		t.Errorf("reversed session accepted: emitted return for %s after %s", p.Sessions[2].Day, p.Sessions[1].Day)
+	}
+}
+
+func TestFHVALHTTP(t *testing.T) {
+	db, err := store.NewDB(saasconfig.DatabaseConfig{DSN: "sqlite:" + filepath.ToSlash(filepath.Join(t.TempDir(), "verify.db"))})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err = auth.Configure("factor-val-loopback-test", time.Hour, "fhval-test"); err != nil {
+		t.Fatal(err)
+	}
+	owner, _ := auth.SignToken(701, "user")
+	other, _ := auth.SignToken(702, "user")
+	local := factors.New(func(_ context.Context, q factors.DataQuery) (factors.Input, error) {
+		return factors.Input{Panel: fhFixture(q), Version: "fhval-fixture-v1", Policy: "test-only", DataMode: q.Mode}, nil
+	})
+	makeServer := func(role saasconfig.AppRole) *httptest.Server {
+		w := gin.New()
+		w.Use(injectAppRole(role))
+		g := w.Group("/api/v1")
+		g.Use(AuthRequired())
+		l := g.Group("/")
+		l.Use(AppRoleRequired(saasconfig.AppRoleLab))
+		factorHandler{local, db}.register(g, l)
+		return httptest.NewServer(w)
+	}
+	lab, saas := makeServer(saasconfig.AppRoleLab), makeServer(saasconfig.AppRoleSaaS)
+	defer lab.Close()
+	defer saas.Close()
+	begin := time.Now()
+	var mem0, mem1 runtime.MemStats
+	runtime.ReadMemStats(&mem0)
+	call := func(s *httptest.Server, method, path, token string, body any) (int, []byte, error) {
+		b, e := json.Marshal(body)
+		if e != nil {
+			return 0, nil, e
+		}
+		req, e := http.NewRequest(method, s.URL+"/api/v1/factors"+path, bytes.NewReader(b))
+		if e != nil {
+			return 0, nil, e
+		}
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
+		rsp, e := s.Client().Do(req)
+		if e != nil {
+			return 0, nil, e
+		}
+		defer rsp.Body.Close()
+		data, e := io.ReadAll(rsp.Body)
+		return rsp.StatusCode, data, e
+	}
+	must := func(s *httptest.Server, method, path, token string, body any, status int) []byte {
+		t.Helper()
+		code, b, e := call(s, method, path, token, body)
+		if e != nil || code != status {
+			t.Fatalf("%s %s got status=%d want %d body=%.350s err=%v", method, path, code, status, b, e)
+		}
+		return b
+	}
+	must(lab, "GET", "/catalog", "", nil, 401)
+	var catalogue struct{ Factors []factorhub.Definition }
+	if e := json.Unmarshal(must(saas, "GET", "/catalog", owner, nil, 200), &catalogue); e != nil || len(catalogue.Factors) != 51 {
+		t.Fatalf("catalogue %d: %v", len(catalogue.Factors), e)
+	}
+	ref := must(saas, "GET", "/strategy-references?factor_id=trend.breakout_distance", owner, nil, 200)
+	if !bytes.Contains(ref, []byte("donchian-vol-btc-spot@0.1.0")) {
+		t.Error("missing frozen Donchian reference")
+	}
+	must(saas, "POST", "/query", owner, nil, 403)
+	data := factors.DataQuery{Dataset: "crypto_spot", Assets: []string{"BTCUSDT"}, Start: "2024-01-01", End: "2024-04-01", Mode: "archive", AsOf: 1700000000000 + 100*86400000}
+	original := factors.Request{DataQuery: data, Factors: []factorhub.Spec{fhSpec("return.log", map[string]float64{"window": 5})},
+		Evaluation: &factorhub.EvaluationSpec{Target: "return", TestStart: "2024-03-01", Horizons: []int{5}}}
+	cold := must(lab, "POST", "/query", owner, original, 200)
+	if !bytes.Equal(cold, must(lab, "POST", "/query", owner, original, 200)) {
+		t.Fatal("warm result differed")
+	}
+	var result factors.Result
+	if e := json.Unmarshal(cold, &result); e != nil || len(result.Points) != 92 || len(result.Assessments) != 1 {
+		t.Fatalf("bad single asset run: %v", e)
+	}
+	inc := result.Protocol
+	inc.After = "2024-03-01"
+	inc.Evaluation = nil
+	var tail factors.Result
+	if e := json.Unmarshal(must(lab, "POST", "/query", owner, inc, 200), &tail); e != nil || !reflect.DeepEqual(tail.Points, result.Points[61:]) {
+		t.Fatal("pinned increment failed", e)
+	}
+	wrong := inc
+	wrong.DataVersion = "other-v1"
+	must(lab, "POST", "/query", owner, wrong, 409)
+	wrong = inc
+	wrong.EngineVersion = "other-v1"
+	must(lab, "POST", "/query", owner, wrong, 409)
+	wrong = original
+	wrong.Factors = []factorhub.Spec{fhSpec("return.log", map[string]float64{"window": 0})}
+	must(lab, "POST", "/query", owner, wrong, 400)
+	wrong = original
+	wrong.Factors = []factorhub.Spec{{Reference: factorhub.Reference{ID: "return.log", Version: "0.0.0"}}}
+	must(lab, "POST", "/query", owner, wrong, 400)
+	multi := factors.Request{DataQuery: data, Factors: []factorhub.Spec{fhSpec("relation.correlation", map[string]float64{"window": 10})}}
+	multi.Assets = []string{"BTCUSDT", "GAPUSDT"}
+	multi.Mode = "strict"
+	type response struct {
+		code  int
+		bytes []byte
+		err   error
+	}
+	out := make(chan response, 2)
+	var both sync.WaitGroup
+	for _, token := range []string{owner, other} {
+		both.Add(1)
+		go func(token string) {
+			defer both.Done()
+			c, b, e := call(lab, "POST", "/query", token, multi)
+			out <- response{c, b, e}
+		}(token)
+	}
+	both.Wait()
+	a, b := <-out, <-out
+	if a.code != 200 || b.code != 200 || a.err != nil || b.err != nil || !bytes.Equal(a.bytes, b.bytes) {
+		t.Fatalf("concurrent readers disagree: %d/%d %v %v", a.code, b.code, a.err, b.err)
+	}
+	var parsed factors.Result
+	if err = json.Unmarshal(a.bytes, &parsed); err != nil {
+		t.Fatal(err)
+	}
+	p := fhFixture(multi.DataQuery)
+	pure, err := factorhub.Compute(p, multi.Assets, multi.Assets[0], []float64{.5, .5}, multi.Factors, nil, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(parsed.Points) != 92 {
+		t.Fatal("truncated multi result")
+	}
+	for i, point := range parsed.Points {
+		for j, v := range point.Values {
+			if !reflect.DeepEqual(v, factorhub.Null(pure[j].Values[i])) {
+				t.Errorf("service/pure mismatch %d/%d", i, j)
+			}
+		}
+	}
+	if parsed.Points[40].Values[0] != nil || parsed.Points[41].Values[0] != nil || parsed.Points[55].Values[0] == nil {
+		t.Error("missing window did not propagate")
+	}
+	must(lab, "POST", "/coverage", owner, multi.DataQuery, 200)
+	for i := 0; i < 26; i++ {
+		record := factorResearchRequest{Title: fmt.Sprintf("Fixture %d", i), Conclusion: "Synthetic validation only", Kind: "hypothesis", Outcome: "pending", Protocol: original}
+		must(lab, "POST", "/research", owner, record, 201)
+	}
+	var list []store.FactorResearch
+	if e := json.Unmarshal(must(lab, "GET", "/research", owner, nil, 200), &list); e != nil || len(list) != 25 {
+		t.Fatalf("first page len=%d %v", len(list), e)
+	}
+	cursor := fmt.Sprintf("/research?before=%d", list[24].ID)
+	if e := json.Unmarshal(must(lab, "GET", cursor, owner, nil, 200), &list); e != nil || len(list) != 1 {
+		t.Fatalf("tail page len=%d %v", len(list), e)
+	}
+	must(lab, "GET", "/research/1", other, nil, 404)
+	must(lab, "GET", "/research?before=garbage", owner, nil, 400)
+	if b := must(lab, "GET", "/research", other, nil, 200); string(b) != "[]" {
+		t.Fatal("cross-account list exposure")
+	}
+	runtime.ReadMemStats(&mem1)
+	t.Logf("single_points=92 multi_points=92 pages=25+1 concurrent_readers=2 elapsed=%s process_heap_sys_max_of_endpoints=%d", time.Since(begin), max(mem0.HeapSys, mem1.HeapSys))
+	duplicate := factorResearchRequest{Title: "Identical submission", Conclusion: "Synthetic", Kind: "evaluation", Outcome: "inconclusive", Protocol: result.Protocol}
+	x := must(lab, "POST", "/research", owner, duplicate, 201)
+	code, y, e := call(lab, "POST", "/research", owner, duplicate)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if code == 201 {
+		var first, second store.FactorResearch
+		if e := json.Unmarshal(x, &first); e != nil {
+			t.Fatal(e)
+		}
+		if e := json.Unmarshal(y, &second); e != nil {
+			t.Fatal(e)
+		}
+		if first.ID != second.ID {
+			t.Errorf("identical evaluation POST created two records: %d and %d, statuses 201/201", first.ID, second.ID)
+		}
+	} else if code != 200 && code != 409 {
+		t.Errorf("unexpected duplicate status %d", code)
+	}
+}

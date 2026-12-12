@@ -1,0 +1,1525 @@
+{
+  "factors": [
+    {
+      "id": "price.close",
+      "version": "1.0.0",
+      "name": "收盘价",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 1 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "return.one",
+      "version": "1.0.0",
+      "name": "单周期对数收益",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 2 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "return.log",
+      "version": "1.0.0",
+      "name": "多周期对数收益",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.sma",
+      "version": "1.0.0",
+      "name": "简单移动均线",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 50 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 50,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.ema",
+      "version": "1.0.0",
+      "name": "指数移动均线",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 50,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.ma_distance",
+      "version": "1.0.0",
+      "name": "均线偏离率",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "trend.sma",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 50 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 50,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.ma_slope",
+      "version": "1.0.0",
+      "name": "均线斜率",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "trend.sma",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 55 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 50,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "lag",
+          "default": 5,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.duration",
+      "version": "1.0.0",
+      "name": "均线同侧持续期",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "trend.ma_distance",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 50,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.agreement",
+      "version": "1.0.0",
+      "name": "多周期趋势一致性",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "long",
+          "default": 63,
+          "min": 3,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.efficiency",
+      "version": "1.0.0",
+      "name": "趋势效率",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "trend.breakout_distance",
+      "version": "1.0.0",
+      "name": "前通道突破距离",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 56 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 55,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "side",
+          "default": 1,
+          "min": -1,
+          "max": 1,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "momentum.risk_adjusted",
+      "version": "1.0.0",
+      "name": "风险调整动量",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.log",
+          "version": "1.0.0"
+        },
+        {
+          "id": "risk.realized_vol",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.peak",
+      "version": "1.0.0",
+      "name": "距历史前高回撤",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.rolling",
+      "version": "1.0.0",
+      "name": "滚动前高回撤",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 63 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.speed",
+      "version": "1.0.0",
+      "name": "回撤速度",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "drawdown.rolling",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 66 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "lag",
+          "default": 3,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.acceleration",
+      "version": "1.0.0",
+      "name": "回撤加速度",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "drawdown.speed",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 69 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "lag",
+          "default": 3,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.duration",
+      "version": "1.0.0",
+      "name": "回撤持续期",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "drawdown.peak",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.recovery",
+      "version": "1.0.0",
+      "name": "回撤恢复比例",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "drawdown.peak",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.losing_streak",
+      "version": "1.0.0",
+      "name": "连续下跌强度",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.shock",
+      "version": "1.0.0",
+      "name": "急跌异常程度",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 65 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "drawdown.relative",
+      "version": "1.0.0",
+      "name": "相对基准超额回撤",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "drawdown.rolling",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 63 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.realized_vol",
+      "version": "1.0.0",
+      "name": "实现波动率",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.downside_vol",
+      "version": "1.0.0",
+      "name": "下行波动率",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.atr",
+      "version": "1.0.0",
+      "name": "平均真实波幅",
+      "inputs": [
+        "high",
+        "low",
+        "close"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 15 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 14,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.atr_ratio",
+      "version": "1.0.0",
+      "name": "标准化平均真实波幅",
+      "inputs": [
+        "high",
+        "low",
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "risk.atr",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 15 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 14,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.vol_change",
+      "version": "1.0.0",
+      "name": "波动率变化率",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "risk.realized_vol",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 27 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "lag",
+          "default": 5,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.vol_percentile",
+      "version": "1.0.0",
+      "name": "波动率历史分位",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "risk.realized_vol",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 147 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "lookback",
+          "default": 126,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.vol_term",
+      "version": "1.0.0",
+      "name": "波动率期限结构",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "long",
+          "default": 63,
+          "min": 3,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "risk.tail_loss",
+      "version": "1.0.0",
+      "name": "滚动尾部损失",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 127 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 126,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "tail",
+          "default": 0.05,
+          "min": 0.01,
+          "max": 0.25,
+          "integer": false
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "relation.strength",
+      "version": "1.0.0",
+      "name": "相对强弱",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.log",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "relation.risk_adjusted",
+      "version": "1.0.0",
+      "name": "风险调整相对强弱",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "relation.correlation",
+      "version": "1.0.0",
+      "name": "资产收益相关性",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "relation.beta",
+      "version": "1.0.0",
+      "name": "收益 Beta",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "basket.momentum",
+      "version": "1.0.0",
+      "name": "资产篮子动量",
+      "inputs": [
+        "close",
+        "weights"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "basket.drawdown",
+      "version": "1.0.0",
+      "name": "资产篮子回撤",
+      "inputs": [
+        "close",
+        "weights"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "market.advance",
+      "version": "1.0.0",
+      "name": "上涨资产比例",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.log",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 2 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 1,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "market.above_ma",
+      "version": "1.0.0",
+      "name": "站上均线资产比例",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "trend.ma_distance",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 120 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 120,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "market.dispersion",
+      "version": "1.0.0",
+      "name": "市场收益离散度",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.log",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 2 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 1,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "market.correlation_cluster",
+      "version": "1.0.0",
+      "name": "市场相关性聚集",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "portfolio.risk_contribution",
+      "version": "1.0.0",
+      "name": "组合方差风险贡献",
+      "inputs": [
+        "close",
+        "weights"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 64 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 63,
+          "min": 2,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "product.leveraged_path",
+      "version": "1.0.0",
+      "name": "理论杠杆ETF净值",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "连续历史，从查询起点或最后缺口开始预热",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "leverage",
+          "default": -3,
+          "min": -5,
+          "max": 5,
+          "integer": false
+        }
+      ],
+      "frequencies": [
+        "1d"
+      ]
+    },
+    {
+      "id": "product.path_drag",
+      "version": "1.0.0",
+      "name": "杠杆ETF路径差",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "leverage",
+          "default": -3,
+          "min": -5,
+          "max": 5,
+          "integer": false
+        }
+      ],
+      "frequencies": [
+        "1d"
+      ]
+    },
+    {
+      "id": "product.vol_drag",
+      "version": "1.0.0",
+      "name": "杠杆ETF波动损耗近似",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "leverage",
+          "default": -3,
+          "min": -5,
+          "max": 5,
+          "integer": false
+        }
+      ],
+      "frequencies": [
+        "1d"
+      ]
+    },
+    {
+      "id": "product.tracking_gap",
+      "version": "1.0.0",
+      "name": "实际相对理论净值偏差",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.one",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        },
+        {
+          "name": "leverage",
+          "default": -3,
+          "min": -5,
+          "max": 5,
+          "integer": false
+        }
+      ],
+      "frequencies": [
+        "1d"
+      ]
+    },
+    {
+      "id": "product.short_exposure",
+      "version": "1.0.0",
+      "name": "固定空头名义暴露变动",
+      "inputs": [
+        "close"
+      ],
+      "dependencies": [
+        {
+          "id": "return.log",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 22 个完整周期；按参数重算",
+      "missing_policy": "预热不足、窗口缺失或分母为零时返回 null；路径状态遇缺口重置",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 21,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "macro.us10y",
+      "version": "1.0.0",
+      "name": "美国十年期国债利率",
+      "inputs": [
+        "macro:DGS10"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 1 个完整周期；按参数重算",
+      "missing_policy": "缺失、无效或早于该收盘 10 个自然日的宏观观测返回 null",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "macro.high_yield_spread",
+      "version": "1.0.0",
+      "name": "美国高收益债信用利差",
+      "inputs": [
+        "macro:BAMLH0A0HYM2"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 1 个完整周期；按参数重算",
+      "missing_policy": "缺失、无效或早于该收盘 10 个自然日的宏观观测返回 null",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "macro.broad_dollar",
+      "version": "1.0.0",
+      "name": "广义美元指数",
+      "inputs": [
+        "macro:DTWEXBGS"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 1 个完整周期；按参数重算",
+      "missing_policy": "缺失、无效或早于该收盘 10 个自然日的宏观观测返回 null",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "macro.us_curve_10y2y",
+      "version": "1.0.0",
+      "name": "美债十年二年利差",
+      "inputs": [
+        "macro:DGS10",
+        "macro:DGS2"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 1 个完整周期；按参数重算",
+      "missing_policy": "缺失、无效或早于该收盘 10 个自然日的宏观观测返回 null",
+      "parameters": [],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "macro.us10y_change",
+      "version": "1.0.0",
+      "name": "美国十年期国债利率变化",
+      "inputs": [
+        "macro:DGS10"
+      ],
+      "dependencies": [
+        {
+          "id": "macro.us10y",
+          "version": "1.0.0"
+        }
+      ],
+      "minimum_history": "默认至少 6 个完整周期；按参数重算",
+      "missing_policy": "缺失、无效或早于该收盘 10 个自然日的宏观观测返回 null",
+      "parameters": [
+        {
+          "name": "window",
+          "default": 5,
+          "min": 1,
+          "max": 730,
+          "integer": true
+        }
+      ],
+      "frequencies": [
+        "1d",
+        "1w"
+      ]
+    },
+    {
+      "id": "derivatives.funding_rate",
+      "version": "1.0.0",
+      "name": "最近结算资金费率",
+      "inputs": [
+        "funding:rate"
+      ],
+      "dependencies": [],
+      "minimum_history": "默认至少 1 个完整周期；按参数重算",
+      "missing_policy": "缺失、无对应合约、无效或观测已逾 24 小时返回 null",
+      "parameters": [],
+      "frequencies": [
+        "1d"
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "id": "lag",
+      "name": "滞后",
+      "definition": "指定已完成周期距离"
+    },
+    {
+      "id": "difference",
+      "name": "差分",
+      "definition": "当前值减滞后值"
+    },
+    {
+      "id": "change",
+      "name": "变化率",
+      "definition": "当前值除以滞后值减一"
+    },
+    {
+      "id": "mean",
+      "name": "滚动均值",
+      "definition": "右对齐窗口中有限值均值"
+    },
+    {
+      "id": "median",
+      "name": "滚动中位数",
+      "definition": "线性插值分位数 0.5"
+    },
+    {
+      "id": "stddev",
+      "name": "滚动标准差",
+      "definition": "样本标准差，分母 n−1"
+    },
+    {
+      "id": "max",
+      "name": "滚动最大值",
+      "definition": "窗口内最大有限值"
+    },
+    {
+      "id": "min",
+      "name": "滚动最小值",
+      "definition": "窗口内最小有限值"
+    },
+    {
+      "id": "quantile",
+      "name": "滚动分位数",
+      "definition": "线性插值，位置 p(n−1)"
+    },
+    {
+      "id": "percentile",
+      "name": "滚动百分位",
+      "definition": "当前值的经验中秩"
+    },
+    {
+      "id": "ema",
+      "name": "指数均线",
+      "definition": "2/(n+1) 衰减，首值播种，缺口重启"
+    },
+    {
+      "id": "zscore",
+      "name": "滚动 Z 分数",
+      "definition": "使用同窗均值和样本标准差"
+    },
+    {
+      "id": "rank",
+      "name": "截面排名",
+      "definition": "同一观察时点有限值排名，平局平均"
+    },
+    {
+      "id": "covariance",
+      "name": "滚动协方差",
+      "definition": "只使用同一周期均有效的样本对"
+    },
+    {
+      "id": "correlation",
+      "name": "滚动相关系数",
+      "definition": "只使用同一周期均有效的样本对"
+    },
+    {
+      "id": "beta",
+      "name": "滚动 Beta",
+      "definition": "协方差除以基准方差"
+    },
+    {
+      "id": "slope",
+      "name": "滚动线性回归斜率",
+      "definition": "使用实际周期位置，窗口须完整"
+    },
+    {
+      "id": "downside_semivariance",
+      "name": "下行半方差",
+      "definition": "全窗口分母，零以下平方偏差"
+    },
+    {
+      "id": "upside_semivariance",
+      "name": "上行半方差",
+      "definition": "全窗口分母，零以上平方偏差"
+    },
+    {
+      "id": "conditional_mean",
+      "name": "条件均值",
+      "definition": "仅纳入同时满足条件的有限值"
+    },
+    {
+      "id": "weekly",
+      "name": "交易周聚合",
+      "definition": "只聚合预期完整周，缺一完成日则整周缺失"
+    },
+    {
+      "id": "event_distance",
+      "name": "距上次确认事件",
+      "definition": "给定事件标记，统计距上次已确认事件的周期数"
+    }
+  ]
+}
