@@ -1,0 +1,15 @@
+{
+  "leading_historical_route": "J-RISK",
+  "raw_stage_screen": false,
+  "historical_robustness": false,
+  "statistical_gate": false,
+  "positive_vs_A0_all_costs_delays": true,
+  "final_numerical_routes": [],
+  "stage_evidence": null,
+  "final_candidate": null,
+  "baseline": "ERC100-M4375@1.2.0",
+  "main_gap_to_spy": 0.03629524640436016,
+  "n_exploratory_paths": 19,
+  "evaluated_history": "seen",
+  "selection": "predeclared historical risk-feasible priority"
+}

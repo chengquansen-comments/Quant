@@ -1,0 +1,40 @@
+{
+  "version": "AW-RR-2C-FIXED-SCALE@1.0.0",
+  "classification": "Post-screen seen-history diagnostic. Designed after the 19 L1 results. No independent confirmation or change to L1 selection.",
+  "versions": [
+    "S95-J-TREND@1.0.0",
+    "S95-J-MV@1.0.0",
+    "S95-RB40@1.0.0",
+    "S90-J-TREND@1.0.0",
+    "S90-J-MV@1.0.0",
+    "S90-RB40@1.0.0"
+  ],
+  "source_targets": {
+    "J-TREND": "41a6193a55e6a0b6ff1d750bf582abe6c1928e46f0550e14675f702b48ecc7e3",
+    "J-MV": "6ea76761c918a6fa54c31c3b547d9e0b92b0a72f648b54e20b3cc8d8fc2656d1",
+    "RB40": "425bb0912472c794c8362348a9959607877020f9ff5ae27d4de2a232c71b8954"
+  },
+  "preexisting_inputs": "Use frozen L1 source monthly final targets, undo the contemporaneous DBC half to recover its pre-guard opening target, multiply all noncash capital targets by dose, and replay the same DBC daily overlay, fills and cash carry. No new timing signal.",
+  "constraints": "Check max(55%,RB40 current normalized noncash equity Euler share) at every month-end post-guard target. If the scaled target exceeds it, try unchanged source, then RB40. Keep and disclose fallback months. Equation tolerance 2e-9 of risk share. Original capital caps.",
+  "costs": [
+    5,
+    10,
+    20
+  ],
+  "modes": [
+    "regular",
+    "delay_frozen_shares",
+    "delay_resize_frozen_target"
+  ],
+  "population": "same completed 4654 sessions",
+  "evaluation": "Full sample and three fixed segments under all costs and both delay clocks. Use consistent cost/clock reference in each comparison; raw and pairwise equal realized risk.",
+  "bootstrap": {
+    "pairs": "each path against A0 and B; each non-RB40 vs same-dose RB40; J-TREND vs same-dose J-MV; each vs own unscaled source.",
+    "block": 63,
+    "draws": 10000,
+    "seed": 20261275,
+    "selection_family": 25,
+    "definition": "Synchronized circular moving daily-return blocks at 10bp regular. Report nominal and selection-adjusted 95% intervals for each contrast; fixed pairwise BIL-only scaling coefficients in equal-risk resamples. Multiplicity across doses plus L1 selection remains exploratory."
+  },
+  "evidence": "Highest positive year and frozen stress event removed separately from historical paired log contribution, with surviving direction. No new trading simulation on deleted windows."
+}

@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "independent_nav_metrics": {
+    "comparison_rows": 1599,
+    "routes": 41,
+    "oracle_daily_paths": 48,
+    "independently_executed_static_oracle_recipes": 899,
+    "fixed_scale": {
+      "routes": 6,
+      "comparison_rows": 216,
+      "paired_contrasts": 1728
+    },
+    "dates_per_path": 4654,
+    "maximum_absolute_errors": {
+      "cagr": 5.662137425588298e-15,
+      "return_total": 5.46229728115577e-14,
+      "volatility": 4.996003610813204e-16,
+      "max_drawdown": 4.773959005888173e-15,
+      "sharpe": 1.3655743202889425e-14,
+      "sortino": 1.9984014443252818e-14,
+      "calmar": 1.758593271006248e-13,
+      "daily_es95": 4.3021142204224816e-16,
+      "excess_vol": 4.996003610813204e-16,
+      "longest_underwater_sessions": 0.0,
+      "unrecovered_sessions": 0.0,
+      "equal_pair_CAGR": 6.050715484207103e-15,
+      "equal_parent_CAGR": 5.828670879282072e-15,
+      "costs_usd": 5.093170329928398e-11,
+      "annual_turnover": 4.796163466380676e-14,
+      "fee_usd": 4.656612873077393e-10,
+      "spy_gap": 1.5833688526978307e-15,
+      "delta_A0": 9.400032835449323e-16,
+      "fees": 4.9112713895738125e-11,
+      "turnover": 4.884981308350689e-15,
+      "stock": 4.996003610813204e-16,
+      "cash": 4.996003610813204e-16,
+      "cagr_delta": 2.039817967314228e-15
+    },
+    "coverage": "All published dated NAV paths, full windows, reported subperiods, cash-diluted return, turnover and fee totals, and independent accounting of all feasible hindsight fixed recipes."
+  },
+  "offline_reproduction": {
+    "rebuilt": "J-RISK",
+    "from_extracted_inputs": true,
+    "costs": [
+      5,
+      10,
+      20
+    ],
+    "execution_modes": [
+      "regular",
+      "delay_frozen_shares",
+      "delay_resize_frozen_target"
+    ],
+    "checked_files": {
+      "J-RISK.csv.gz": {
+        "rows": 41886,
+        "byte_exact": true
+      },
+      "J-RISK-targets.csv": {
+        "rows": 223,
+        "byte_exact": true
+      },
+      "J-RISK-orders.csv.gz": {
+        "rows": 2421,
+        "byte_exact": true
+      }
+    },
+    "source_assets_sha_verified": true,
+    "original_run_outputs_used_for_comparison_only": true
+  },
+  "zip_bytes": 94034806,
+  "zip_sha256": "7e1af4ff3229760823e1dfa44028ffe508631dc08b43bf9039b99b3310c2dcb9"
+}

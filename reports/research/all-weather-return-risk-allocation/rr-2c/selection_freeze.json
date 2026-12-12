@@ -1,0 +1,33 @@
+{
+  "selected": "J-RISK",
+  "selection_scope": "seen history, predeclared L1 selection rule",
+  "family": [
+    "F-EXACT-EQ",
+    "F-EXACT-CAP",
+    "F-EXACT-RANGE",
+    "F-BAND-EQ",
+    "F-BAND-CAP",
+    "F-BAND-RANGE",
+    "F-PENALTY-EQ",
+    "F-PENALTY-CAP",
+    "F-PENALTY-RANGE",
+    "J-ANCHOR",
+    "J-RETURN",
+    "J-RISK",
+    "J-MV",
+    "J-TREND",
+    "J-TAIL",
+    "J-SHARPE",
+    "J-BL",
+    "J-MV2",
+    "J-MV4"
+  ],
+  "sha256": {
+    "all_weather_rr2c.py": "4ca7192d42be6ade280ee672de007d94ff0020c7a27cdf0efdd32a49b564cd3c",
+    "all_weather_rr2c_results.py": "feb9dc699114dbbccceb81c567aa43e0a21ef2638b2017194cb05ded6b347ef5",
+    "all_weather_rr2c_joint.py": "cb7152bf7b8c9417b34b180beb714859608318447cb0da3d82423d065dc7972c",
+    "all_weather_rr2c_feasibility.py": "1011c441d0d97f77f90e8669170e20677b5be12596019b03306b122c3f3c8c6e"
+  },
+  "monthly_target_sha256": "66f40f94278e5c559fac0a49e11bc8b2be3c78c041fa34d5c214924d23ceca64",
+  "validation": "fixed three cost levels, original segments, two delays, five separately matched controls, 21/63/126 blocks, both nominal and equal risk, leaveouts"
+}

@@ -1,0 +1,12 @@
+{
+  "screened": 19,
+  "post_screen_counterfactuals": 6,
+  "first_screen": "J-RISK",
+  "best_supplement_meeting_dd_es": "S95-J-MV",
+  "best_supplement_cagr": 0.0837945931445118,
+  "best_supplement_gap_to_SPY": 0.0298984765397766,
+  "numerical_terminal": 0,
+  "oracle_numeric_passes_10bp": 7,
+  "production_candidate": null,
+  "classification": "Fixed haircuts were designed after seeing J-TREND; same seen period and family-adjusted paired comparisons."
+}

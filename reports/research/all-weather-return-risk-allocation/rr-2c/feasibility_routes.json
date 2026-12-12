@@ -1,0 +1,11 @@
+[
+  "F-EXACT-EQ",
+  "F-EXACT-CAP",
+  "F-EXACT-RANGE",
+  "F-BAND-EQ",
+  "F-BAND-CAP",
+  "F-BAND-RANGE",
+  "F-PENALTY-EQ",
+  "F-PENALTY-CAP",
+  "F-PENALTY-RANGE"
+]

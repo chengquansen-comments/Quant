@@ -1,0 +1,14 @@
+{
+  "work_package": "AW-RR@1.2.0 / RR-2C",
+  "run_version": "rr2c@1.0.0",
+  "parent_evidence": "0c5c27980a68670dc7e17c9d57eb5785675c083f",
+  "population": "4654 completed XNYS sessions between 2008-06-02 and 2026-11-30, previously seen",
+  "universe": ["SPY","TLT","IEF","GLD","DBC","QQQ","BIL"],
+  "constraints": "Long-only, cash-funded; SPY and QQQ form one risk group. New executable targets respect group capital caps (65%,65%,30%,30%) and max(55%, contemporaneous RB40 noncash equity Euler share) after original DBC guard. A pre-existing excess cannot expand. Passive and old frozen benchmarks keep their original definitions.",
+  "clock": "Completed month-end closes followed by next regular open and original daily DBC overlay. Transaction fees 5/10/20bp charged by the original fill engine incl BIL changes. Additional one-open delay freezes either quantities or target weights.",
+  "selection": "Exclude all hindsight and matching routes. Screen tradable L1 paths on 10bp CAGR descending, restricted to drawdown <=0.157748 and ES95 <=1.05*A0 first; if none pass both, prefer DD-feasible, then highest CAGR. Stable lexical ties. Freeze the leading route, its parameterization, source digests, reference set and tests before running its selection-adjusted and exposure-matched diagnostics. L1 paths are exploratory.",
+  "historical_validation": "For strongest route compare paired log-wealth blocks 21/63/126 days, 10000 replications seeded 20261212+block. Bonferroni covers all new executable L1 routes for a reference; a gate requires positive against all designated references. Fit stock capital, stock Euler, BIL, SPY beta and realized volatility separately on realized exposure and replay controls. Report achieved residuals. Equal realized risk scales excess returns over BIL down only. Apply original three periods, pressure windows, two delays, highest-year and highest-stress-window removal. The same history was used to select candidates. No independent future evidence.",
+  "stage_proxy": "At least 1pp net CAGR over A0 and higher than archived DR-4 cash replacement and previously disclosed DR-2 CORR 8.5168% within DD cap, ES95 and statistical support against parent and matched risk/beta. Report negative tradeoffs.",
+  "terminal": {"reference":"SPY own net CAGR","max_drawdown":0.157748,"min_calmar":0.7207,"max_daily_ES95_over_A0":1.05},
+  "scope": "L1 exploration and frozen historical sensitivity. Each route ID in its generating module plus @1.0.0 is its version. No production or trading changes."
+}
