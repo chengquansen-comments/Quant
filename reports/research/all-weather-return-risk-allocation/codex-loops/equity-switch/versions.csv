@@ -1,0 +1,49 @@
+key,version,label,kind
+B,SW-B@1.0.0,原冠军 S95-RB40,strategy
+FIX-B,SW-FIX-B@1.0.0,固定平均实仓对照原冠军 S95-RB40,FIX
+SPLIT-B,SW-SPLIT-B@1.0.0,同股票路径固定比例对照原冠军 S95-RB40,SPLIT
+ROOM,SW-ROOM@1.0.0,上轮 R60-Q100 超限回退,strategy
+FIX-ROOM,SW-FIX-ROOM@1.0.0,固定平均实仓对照上轮 R60-Q100 超限回退,FIX
+SPLIT-ROOM,SW-SPLIT-ROOM@1.0.0,同股票路径固定比例对照上轮 R60-Q100 超限回退,SPLIT
+M50,SW-M50@1.0.0,上轮 R50 组内动量回退,strategy
+FIX-M50,SW-FIX-M50@1.0.0,固定平均实仓对照上轮 R50 组内动量回退,FIX
+SPLIT-M50,SW-SPLIT-M50@1.0.0,同股票路径固定比例对照上轮 R50 组内动量回退,SPLIT
+Q,SW-Q@1.0.0,仅相对强弱,strategy
+FIX-Q,SW-FIX-Q@1.0.0,固定平均实仓对照仅相对强弱,FIX
+SPLIT-Q,SW-SPLIT-Q@1.0.0,同股票路径固定比例对照仅相对强弱,SPLIT
+R,SW-R@1.0.0,仅大盘均线,strategy
+FIX-R,SW-FIX-R@1.0.0,固定平均实仓对照仅大盘均线,FIX
+SPLIT-R,SW-SPLIT-R@1.0.0,同股票路径固定比例对照仅大盘均线,SPLIT
+J,SW-J@1.0.0,大盘均线与相对强弱,strategy
+FIX-J,SW-FIX-J@1.0.0,固定平均实仓对照大盘均线与相对强弱,FIX
+SPLIT-J,SW-SPLIT-J@1.0.0,同股票路径固定比例对照大盘均线与相对强弱,SPLIT
+REV,SW-REV@1.0.0,仅逆向调配,strategy
+FIX-REV,SW-FIX-REV@1.0.0,固定平均实仓对照仅逆向调配,FIX
+SPLIT-REV,SW-SPLIT-REV@1.0.0,同股票路径固定比例对照仅逆向调配,SPLIT
+JR,SW-JR@1.0.0,大盘均线与逆向调配,strategy
+FIX-JR,SW-FIX-JR@1.0.0,固定平均实仓对照大盘均线与逆向调配,FIX
+SPLIT-JR,SW-SPLIT-JR@1.0.0,同股票路径固定比例对照大盘均线与逆向调配,SPLIT
+J42,SW-J42@1.0.0,相对强弱 42 日,strategy
+FIX-J42,SW-FIX-J42@1.0.0,固定平均实仓对照相对强弱 42 日,FIX
+SPLIT-J42,SW-SPLIT-J42@1.0.0,同股票路径固定比例对照相对强弱 42 日,SPLIT
+J84,SW-J84@1.0.0,相对强弱 84 日,strategy
+FIX-J84,SW-FIX-J84@1.0.0,固定平均实仓对照相对强弱 84 日,FIX
+SPLIT-J84,SW-SPLIT-J84@1.0.0,同股票路径固定比例对照相对强弱 84 日,SPLIT
+J180,SW-J180@1.0.0,大盘均线 180 日,strategy
+FIX-J180,SW-FIX-J180@1.0.0,固定平均实仓对照大盘均线 180 日,FIX
+SPLIT-J180,SW-SPLIT-J180@1.0.0,同股票路径固定比例对照大盘均线 180 日,SPLIT
+J220,SW-J220@1.0.0,大盘均线 220 日,strategy
+FIX-J220,SW-FIX-J220@1.0.0,固定平均实仓对照大盘均线 220 日,FIX
+SPLIT-J220,SW-SPLIT-J220@1.0.0,同股票路径固定比例对照大盘均线 220 日,SPLIT
+GQ,SW-GQ@1.0.0,风险允许时只提高 QQQ,strategy
+FIX-GQ,SW-FIX-GQ@1.0.0,固定平均实仓对照风险允许时只提高 QQQ,FIX
+SPLIT-GQ,SW-SPLIT-GQ@1.0.0,同股票路径固定比例对照风险允许时只提高 QQQ,SPLIT
+GR,SW-GR@1.0.0,风险允许时只提高预算,strategy
+FIX-GR,SW-FIX-GR@1.0.0,固定平均实仓对照风险允许时只提高预算,FIX
+SPLIT-GR,SW-SPLIT-GR@1.0.0,同股票路径固定比例对照风险允许时只提高预算,SPLIT
+FILTER,SW-FILTER@1.0.0,风险允许且大盘向上、QQQ 领先,strategy
+FIX-FILTER,SW-FIX-FILTER@1.0.0,固定平均实仓对照风险允许且大盘向上、QQQ 领先,FIX
+SPLIT-FILTER,SW-SPLIT-FILTER@1.0.0,同股票路径固定比例对照风险允许且大盘向上、QQQ 领先,SPLIT
+STEP,SW-STEP@1.0.0,风险允许时分档加减,strategy
+FIX-STEP,SW-FIX-STEP@1.0.0,固定平均实仓对照风险允许时分档加减,FIX
+SPLIT-STEP,SW-SPLIT-STEP@1.0.0,同股票路径固定比例对照风险允许时分档加减,SPLIT

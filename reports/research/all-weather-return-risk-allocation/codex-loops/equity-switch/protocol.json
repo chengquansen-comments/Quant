@@ -1,0 +1,14 @@
+{
+  "name": "AW-RR-SWITCH@1.0.0",
+  "parent": "b1a3f13e660a99527b8ccbaa9bea05ff9f4890b2",
+  "sample": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "costs": "5/10/20 bp and two 10bp one-open delays; no production change",
+  "base": "Frozen 50/50 outer signals as in the grid. S95 archived schedule, daily DBC and BIL, 65/65/30/30 capital, equity Euler <= max(55%, current RB40). Fall back to entire B on breach. All simulated orders next open after completed close.",
+  "primary": "J vs B. R: SPY above trailing SMA200 requests 50% risk else 30%, moving 5pp monthly from 40%. Q: 63-day QQQ/SPY total-return ratio up requests 75% QQQ else 25%, moving 12.5pp monthly from half. Signal states, not filled weights, carry across fallback. REV and JR invert Q direction. J42/84 and J180/220 change one lookback.",
+  "support": "Before return labels: 180/200/220 SMA below runs 14/15/15 vs 14/15/15 above. 42/63/84 relative below runs 38/24/25 vs 38/24/25 above. SMA200 weak+lag/lead 12/11 runs in 8/9 years, strong+lag/lead 22/25 runs in 14/16 years. R60Q100 room active 20 runs / 12 years, absent 20 / 11 years.",
+  "exploratory": "GQ/GR: use the old ROOM 60/100 eligibility for the single split/budget leg, same fallback rule. FILTER: require both SMA and relative trend in addition to ROOM. STEP: on ROOM raise one step (10 budget pp and 25 split pp) up to two steps, otherwise reduce one, any limit failure overrides. Neutral exact equality for Q or R.",
+  "diagnostics": "For each route, monthly constant six-risk-asset weights matched to mean actual close weights by iterative residual adjustment, without timing or DBC. Also same path with fixed QQQ share matched to average actual equity split, retaining DBC. Ex-post controls only. Report exposure errors and breaches. Decision-state forward labels next open to next rebalance open, last month marked truncated. Attribute full ledger using open-to-open net values immediately before fills. Use 3 original segments, stress dates, annual exclusions, joint log effects. 63-day paired circular blocks 10000 draws seed 6173; max centered absolute error across routes vs B, 21/126 sensitivity. Exploratory seen history."
+}

@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**动态切换**　[股票风险预算与 QQQ 配比](equity-switch/README.md) · [月度交互报告](equity-switch/index.html) · [市场状态诊断](equity-switch/conditions.csv)
+
 **股票配置联合复验**　[股票风险预算 × SPY、QQQ 配比](equity-budget-grid/README.md) · [交互热力图](equity-budget-grid/index.html) · [全部场景](equity-budget-grid/comparison.csv)
 
 **默认回测窗口**　[2008 年 6 月起的 31 个账户](history-2008/README.md) · [离线交互报告](history-2008/index.html) · [逐年收益和回撤](history-2008/annual.csv)

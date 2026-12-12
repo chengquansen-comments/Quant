@@ -1,0 +1,22 @@
+{
+  "added_after": "Observed initial replay and SPLIT control breaches. No change to primary or existing strategies.",
+  "method": "Additional ex-post identification control for each route: same actual target stock, defense and BIL path. Fit one constant requested QQQ fraction to average achieved QQQ / equity, using only exposure errors. Project to feasible segment from original accepted split when necessary. Up to 12 bisection steps, preserve bound and log residual. Only 10bp regular, same engine. Not investable.",
+  "versions": [
+    "CAP-B@1.0.0",
+    "CAP-ROOM@1.0.0",
+    "CAP-M50@1.0.0",
+    "CAP-Q@1.0.0",
+    "CAP-R@1.0.0",
+    "CAP-J@1.0.0",
+    "CAP-REV@1.0.0",
+    "CAP-JR@1.0.0",
+    "CAP-J42@1.0.0",
+    "CAP-J84@1.0.0",
+    "CAP-J180@1.0.0",
+    "CAP-J220@1.0.0",
+    "CAP-GQ@1.0.0",
+    "CAP-GR@1.0.0",
+    "CAP-FILTER@1.0.0",
+    "CAP-STEP@1.0.0"
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>何时调整 QQQ｜QuantSaaS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#17384a;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header{background:#102f40;color:white;padding:30px 0}header div,main{width:min(1140px,94%);margin:auto}small{color:#9bd8cc;letter-spacing:.1em}h1{margin:6px 0;font-size:clamp(24px,4vw,36px)}h2{font-size:20px;margin:0 0 10px}section{padding:22px;background:#fff;border:1px solid #dde5e6;border-radius:14px;margin:18px 0}p{color:#4e6471;margin:8px 0}.scroll{overflow:auto}table{font-size:14px;white-space:nowrap;text-align:right;border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #e1ebef}th{background:#f0f6f7}td:first-child,th:first-child{text-align:left}b{color:#007663}select,button{background:white;border:1px solid #bdd3d6;padding:6px 10px;color:#0c5163;border-radius:6px;cursor:pointer;font:inherit}button{padding:2px 6px}tr.hi{background:#e2f5ed}.k{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}.k div{flex:1;min-width:148px;background:#eff8f6;padding:10px 15px;border-radius:9px}.k b{display:block;font-size:24px}svg{display:block;min-width:670px;width:100%}input{width:100%;accent-color:#00856d}#detail{background:#edf5f6;padding:10px 14px;border-radius:8px}footer{padding:10px 0 30px}
+</style>
+<header><div><small>QUANTSAAS　/　AW-RR　/　动态股票配置</small><h1>何时提高 QQQ 的比重？</h1>2008-06-02 至 2026-11-30　·　4,654 个交易日　·　222 个调仓月　·　单边 10bp</div></header>
+<main><section><h2>先看收益从哪里来</h2>
+<p>上轮领先方案 ROOM 只在股票风险贡献允许时增配 QQQ 并提高股票预算。相对冠军，净年化增加 <b>0.401 个百分点</b>。保留它的股票总仓位、匹配平均 QQQ 占比并施加相同风险上限后，主动选择配比的剩余增量仅 <b>0.016 个百分点</b>。</p>
+<p>对比方案　<select id="key"></select></p><div class="k" id="cards"></div><div class="scroll" id="plot"></div>
+<p>上图为日净值，下图为股票组内 QQQ 月末目标。实线点位对应各月首个可交易开盘，成交后实际权重会漂移。拖动下方滑块核对单月。</p>
+<input id="month" type="range" min="0" max="221" value="0" aria-label="目标月"><div id="detail"></div>
+<p id="risk"></p></section>
+<section><h2>市场状态与随后一个月的收益</h2><p>按月末可见信息划分，未来收益从下一开盘算到再下一次月初开盘。排除末期不完整月份。差值是两只 ETF 的总回报之差，未扣切换成本。<select id="segment"><option value="all">全期</option><option value="1">2008–2015</option><option value="2">2016–2020</option><option value="3">2021–2026</option></select></p>
+<div class="scroll"><table id="cond"></table></div><p>大盘强指 SPY 高于 200 日均线。领先指 QQQ/SPY 复权价格比高于 63 个交易日前。领先时胜率较高，落后时偶尔出现幅度较大的反弹。切换分段查看方向是否一致。</p></section>
+<section><h2>完整账户对比</h2><div class="scroll"><table id="rank"></table></div><p>点击名称切换图表。差值以百分点计。守限对照沿用相同的股票总目标、其他资产和风险上限，拟合一个固定组内占比，超限时收回至可行范围。拟合使用全期仓位，只供事后归因。</p></section>
+<section><h2>执行和边界</h2><p>主实验 J 以 SPY 对 200 日均线的位置决定股票预算向 50% 或 30% 逐月移动 5 个百分点。QQQ 领先时组内目标向 75% 移动，否则向 25% 移动，每月最多 12.5 个百分点。超出股票风险上限时，当月执行母本。信号状态持续独立更新。</p><p>ROOM 检验股票预算 60%、股票全配 QQQ 的目标。若预计股票风险贡献超过 55% 与原 RB40 当月份额中的较大值，恢复 40% 预算、股票各半的母本。STEP 在同样资格下分两档调整。所有收益均来自已见历史，未发现可稳定取代母本的规则。</p></section><footer>AW-RR-SWITCH@1.0.0　·　初始资金 100,000 美元　·　每月决策，商品保护沿用日频时钟</footer></main>
+<script>
+const {items,states,days}=/*DATA*/;
+const $=id=>document.getElementById(id),pct=(x,n=2)=>(100*x).toFixed(n)+'%',pp=x=>(100*x).toFixed(3),label={'up-lead':'大盘强 · QQQ 领先','up-lag':'大盘强 · QQQ 落后','down-lead':'大盘弱 · QQQ 领先','down-lag':'大盘弱 · QQQ 落后'};
+const tr=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(t=>h?'<th>'+t+'</th>':'<td>'+t+'</td>').join('')+'</tr>';
+for(let [k,v] of Object.entries(items))$('key').add(new Option(k+' · '+v.label,k));
+$('key').value='J';
+function detail(){
+ const v=items[$('key').value],t=v.months[+$('month').value];
+ $('detail').textContent=t.date+' 收盘 → '+t.open+' 开盘　'+label[t.state]+'　股票风险预算 '+t.budget+'%　组内 QQQ '+pct(t.split,1)+'　组合目标 SPY '+pct(t.SPY)+'、QQQ '+pct(t.QQQ)+'。'+(t.blocked?'本月超限回退。':'')+(t.room?'高预算目标可行。':'高预算目标超限。')
+}
+function render(){
+ const k=$('key').value,v=items[k],s=v.stats;
+ $('cards').innerHTML=[['净年化',pct(s.cagr)],['最大回撤',pct(s.max_drawdown)],['高于冠军（百分点）',pp(s.delta)],['相对守限对照（百分点）',pp(s.active_minus_control)]].map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('');
+ let svg='<svg viewBox="0 0 1040 400"><text x="55" y="20" fill="#00816a">所选策略</text><text x="160" y="20" fill="#b45b24">原冠军</text>',x=i=>56+960*i/(days.length-1);
+ for(let j=0;j<=5;j++)svg+='<path stroke="#e2e9ed" d="M56 '+(250-j*42)+'h960"/><text x="16" y="'+(255-j*42)+'">'+j+'×</text>';
+ for(const [series,color] of [[items.B.nav,'#b45b24'],[v.nav,'#00816a']])svg+='<polyline fill="none" stroke="'+color+'" stroke-width="1.6" points="'+series.map((n,i)=>x(i)+','+(250-n*42)).join(' ')+'"/>';
+ svg+='<path stroke="#9ab1c1" stroke-dasharray="4" d="M56 322h960"/><text x="10" y="327">50%</text>';
+ const a=v.months;
+ svg+='<path fill="none" stroke="#3566a1" stroke-width="2" d="M56 '+(367-90*a[0].split)+a.map((t,i)=>'H'+x(i+1<a.length?a[i+1].i:days.length-1)+(i+1<a.length?'V'+(367-90*a[i+1].split):'')).join('')+'"/>';
+ days.forEach((d,i)=>{if(!i||(days[i-1].slice(0,4)!=d.slice(0,4)&&+d.slice(0,4)%2==0))svg+='<text x="'+(x(i)-16)+'" y="392">'+d.slice(0,4)+'</text>'});
+ $('plot').innerHTML=svg+'</svg>';detail();
+ $('risk').textContent=k=='B'?'原冠军的股票组保持各半。':'对原冠军的年化差经本批多重比较校正后，95% 区间为 '+pp(s.sim_lo)+' 至 '+pp(s.sim_hi)+' 个百分点。';
+ $('rank').innerHTML=tr(['策略','净年化','最大回撤','日 ES95','Sharpe','平均股票','平均 QQQ','守限对照年化','相对守限对照'],true)+Object.entries(items).sort((a,b)=>b[1].stats.cagr-a[1].stats.cagr).map(([n,z])=>{let r=z.stats;return tr(['<button data-k="'+n+'">'+n+' · '+z.label+'</button>',pct(r.cagr),pct(r.max_drawdown),pct(r.daily_es95,3),r.sharpe.toFixed(3),pct(r.stock),pct(r.qqq),pct(r.cagr-r.active_minus_control),pp(r.active_minus_control)],false,n==k?'hi':'')}).join('')
+}
+function cond(){$('cond').innerHTML=tr(['月末状态','月份','连续段','QQQ 月均','SPY 月均','均值差','中位数差','QQQ 胜率'],true)+states.filter(v=>v.segment==$('segment').value).map(v=>tr([label[v.state],v.months,v.runs,pct(v.qqq),pct(v.spy),pp(v.avg_spread),pp(v.median),pct(v.win,1)])).join('')}
+$('rank').onclick=e=>{if(e.target.dataset.k){$('key').value=e.target.dataset.k;render();window.scrollTo(0,0)}};
+$('key').onchange=render;$('segment').onchange=cond;$('month').oninput=detail;render();cond();
+</script></html>
