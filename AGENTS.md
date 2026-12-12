@@ -27,6 +27,12 @@ Anything not defined there stays out of scope.
 5. API keys live only in `config.agent.yaml`.
 6. Researching a new strategy must not change historical strategies' default parameters, runtime state, or `Step()` behavior unless the user explicitly asks for a migration of that existing strategy.
 
+### Z2 Position Reviews and Order Reports
+
+- In the proposed-order table, show the estimated order notional in USDT as quantity multiplied by limit price. Include the estimate for each proposed V7 limit stage.
+- In position reviews and execution reports, show each relevant order's executed quantity, cumulative filled notional in USDT, and outstanding quantity and estimated outstanding notional. Use the exchange's cumulative quote amount or sum verified fills. Use zero for confirmed unfilled orders and mark an unverified amount as pending. Include Z2 orders that reached a terminal state since the last review and state the review interval.
+- In batch totals, count each execution once across the original and replacement order IDs. Keep the estimated outstanding notional based on the current order's limit price distinct from realized fill amounts.
+
 ## Directory Responsibilities
 
 - `cmd/saas/`: boot and shutdown of the SaaS app
