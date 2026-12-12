@@ -1,0 +1,6 @@
+route,version,objective,additional_constraint
+B,S95-RB40@1.0.0,frozen_parent,none
+SR,RR007-SR@1.0.0,expected_sharpe,none
+SO,RR007-SO@1.0.0,expected_sortino,positive_downside
+CVAR,RR007-CVAR@1.0.0,expected_sharpe,mean_11_worst_daily_losses_lte_B
+CDAR,RR007-CDAR@1.0.0,expected_sharpe,mean_11_deepest_drawdowns_lte_B
