@@ -1,0 +1,24 @@
+{
+  "action": "review",
+  "actor": "chatgpt-planning",
+  "at": 1797038683,
+  "request_hash": "abb018a0513c9031485b7ac1876abb2f371c5b26e6411f955155cec38d77cc32",
+  "source": {
+    "commit": "8891dca6e96d43c5530d2a3ab725188f273bed34",
+    "path": "research_hub/inbox/aw-dr-dr2-review-4567656-v1.json"
+  },
+  "state": {
+    "attempt": 1,
+    "checkpoint": null,
+    "executor": "codex-aw-dr2",
+    "next_task": {
+      "project_id": "ai-all-weather",
+      "task_id": "aw-dr-dr4",
+      "task_version": "1.0.0"
+    },
+    "review_id": "aw-dr-dr2-review-4567656-v1",
+    "revision": 5,
+    "run_id": "aw-dr-fixed-drawdown-dr2-v1",
+    "status": "ACCEPTED"
+  }
+}
