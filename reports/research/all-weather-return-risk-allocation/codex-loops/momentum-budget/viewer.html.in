@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动量与股票风险预算 | QuantSaaS</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#16384a;font:15px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102d40;color:white;padding:28px 0}header div,main{width:min(1120px,94%);margin:auto}h1{font-size:clamp(24px,4vw,34px);margin:6px 0}small{color:#83d9c2}section{background:white;border:1px solid #d8e6e8;border-radius:14px;padding:20px;margin:16px 0}h2{font-size:19px;margin:0 0 8px}.scroll{overflow:auto}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #dfe9ed}th{background:#edf3f6}td:first-child,th:first-child{text-align:left}b{color:#007560}p{color:#455e6a}select,button{background:white;border:1px solid #aac4ca;border-radius:6px;color:#164554;padding:6px;font:inherit;cursor:pointer}select{max-width:100%}svg{min-width:610px;width:100%}input{width:100%;accent-color:#007963}#note,.pick{background:#e5f6f2}#note{padding:10px}#chart{margin-top:16px}.fail{color:#a53526}
+</style><header><div><small>QUANTSAAS　 /　 AW-RR-BUDGET　 /　 历史复验</small><h1>动量放在哪一层？股票预算何时上调？</h1>2008-06-02 至 2026-11-30　·　4,654 个交易日　·　单边 10bp　·　本金 10 万美元</div></header>
+<main><section><h2>保留资金动量，在组合预测波动不升时提高股票预算</h2><p>W-EQ 在 222 个月中有 39 个月加档，净年化 <b>8.504%</b>，比原冠军高 0.152 个百分点，低于 ROOM。U-DUAL 把基础动量和 RV10 同时移入风险预算，净年化 8.006%，回撤超限。两种试验均未达到替换标准。</p>
+<select id="key"></select><div class="scroll" id="chart"></div><div class="scroll"><table id="comparison"></table></div>
+<p id="ci"></p></section>
+<section><h2>逐月核对战略预算、求解输入和最终风险</h2><p>下图依次给出所选策略的战略股票预算、动量调整后输入求解器的预算、最终目标的股票风险贡献。资金权重型动量不改变求解输入。移动滑块查看当月。</p>
+<div class="scroll" id="rc"></div><input id="idx" type="range" min="0" max="221" value="212" aria-label="目标月"><div id="note"></div>
+<p>2026 年 2 月末，W-EQ 提到 60% 后预测波动从 7.24% 降至 7.18%。3 月末 60% 档会提高波动，改用 55%。10 月末股票风险贡献仍有空间，但组合波动不允许提高预算，维持 40%。</p></section>
+<section><h2>全部动态路径和均值预算对照</h2><p>点击名称查看对比。红色表示主成本下回撤或日 ES95 超限。最后一列为实际波动率配平后的年化差，单位为百分点。5 个静态资金对照另见汇总表。</p><div class="scroll"><table id="all"></table></div></section>
+<section><h2>如何解读</h2><p>原冠军股票组内 SPY 与 QQQ 各半。ROOM 在 64 个月同时提高预算并改为全 QQQ，其他月份恢复原冠军。其余试验全部保持股票内部各半。战略风险预算不等于股票资金仓位，实际 Euler 风险贡献还受资本约束、金债转移、商品保护和 BIL 影响。</p><p>原基础动量采用第 210 日前至第 21 日前的累计收益方向，以 43.75% 修正求解后的资金。迁移版本先修正风险预算再求解，原资金倾斜关闭。RV10 迁移也只作用一次。平方换算属于追加诊断。所有历史均已见，预测不构成风险保证。</p></section></main>
+<script>
+const data=/*DATA*/, $=k=>document.getElementById(k), pct=(v,n=2)=>(100*v).toFixed(n)+'%',pp=v=>(v*100).toFixed(3), colors=['#067e6d','#c26826','#455aac'];
+const row=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(v=>h?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>';
+function plot(lines,top,percentage){
+ let s='<svg viewBox="0 0 970 240">',x=u=>60+876*u,low=percentage?Math.min(0,...lines[2][1]):0,y=v=>210-162*(v-low)/(top-low);
+ for(let i=0;i<=4;i++){let v=low+(top-low)*i/4;s+='<path stroke="#e2e9ee" d="M60 '+y(v)+'H936"/><text x="6" y="'+(y(v)+4)+'">'+(percentage?pct(v,0):v.toFixed(2)+'×')+'</text>'}
+ lines.forEach(([label,arr],i)=>{s+='<text x="'+(60+280*i)+'" y="24" fill="'+colors[i]+'">'+label+'</text><polyline points="'+arr.map((v,j)=>x(j/(arr.length-1))+','+y(v)).join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="1.8"/>'});
+ for(let yr=2010;yr<=2026;yr+=2)s+='<text x="'+(x((yr-2008.42)/18.5)-16)+'" y="232">'+yr+'</text>';
+ return s+'</svg>'
+}
+function note(){let v=data[$('key').value].m[+$('idx').value];$('note').textContent=v.signal+' 收盘 → '+v.execution+' 开盘　战略预算 '+v.chosen.toFixed(1)+'%，求解输入 '+pct(v.budget_EQ)+'，股票风险贡献 '+pct(v.rc)+'，上限 '+pct(v.limit)+'。目标仓位 SPY '+pct(v.SPY)+'、QQQ '+pct(v.QQQ)+'。预测波动 '+pct(v.vol,3)+'，同期冠军 '+pct(v.B_vol,3)+'。'}
+for(let [k,v] of Object.entries(data))$('key').add(new Option(k+' · '+v.label,k));$('key').value='W-EQ';
+function render(){
+ const k=$('key').value,d=data[k],keys=[...new Set([k,'W-FIX','ROOM'])];
+ $('chart').innerHTML=plot(keys.map(t=>[t+' 净值',data[t].nav]),6,false);
+ $('rc').innerHTML=plot([['战略预算',d.m.map(r=>r.chosen/100)],['求解输入',d.m.map(r=>r.budget_EQ)],['实际股票风险贡献',d.m.map(r=>r.rc)]],1,true);
+ const head=row(['策略','净年化','回撤','日 ES95','Sharpe','股票仓位','20bp 年化','等波动差'],true);
+ function item(t){let v=data[t].stats;return row(['<button data-k="'+t+'">'+t+' · '+data[t].label+'</button>',pct(v.cagr,3),pct(v.max_drawdown,3),pct(v.daily_es95,3),v.sharpe.toFixed(3),pct(v.stock),pct(v.at20),pp(v.equal_risk_delta_cagr)],false,(v.risk_ok?'':'fail ')+(t==k?'pick':''))}
+ $('comparison').innerHTML=head+keys.map(item).join('');
+ $('all').innerHTML=head+Object.keys(data).sort((a,b)=>data[b].stats.cagr-data[a].stats.cagr).map(item).join('');
+ $('ci').textContent=k=='W-FIX'?'原冠军 S95-RB40 是本轮优先基准。':'相对冠军年化差 '+pp(d.stats.delta)+' 个百分点。63 日配对区块 95% 区间为 '+pp(d.stats.lo)+' 至 '+pp(d.stats.hi)+' 个百分点，校正后为 '+pp(d.stats.adj_lo)+' 至 '+pp(d.stats.adj_hi)+' 个百分点。';note()
+}
+$('all').onclick=$('comparison').onclick=e=>{if(e.target.dataset.k){$('key').value=e.target.dataset.k;render();window.scrollTo(0,0)}};
+$('idx').oninput=note;$('key').onchange=render;render();
+</script></html>

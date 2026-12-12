@@ -1,0 +1,14 @@
+{
+  "posthoc": true,
+  "why": "Approximate capital tilt strength under diagonal covariance: w proportional to sqrt(budget)/sigma, so risk budget multipliers are squared, not linear. Real covariance and caps need not replicate. No fitted strength.",
+  "rules": [
+    "FIX",
+    "EQ",
+    "DUAL"
+  ],
+  "architectures": {
+    "S": "primary momentum squared in budget, RV10 in capital",
+    "T": "primary momentum squared plus RV10 in budget"
+  },
+  "family": "Include in multiplicity and report as exploratory."
+}

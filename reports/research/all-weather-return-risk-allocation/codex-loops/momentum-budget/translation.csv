@@ -1,0 +1,7 @@
+key,version,architecture,rule,threshold
+S-FIX,BUD-S-FIX@1.0.0,S,FIX,0.1
+S-EQ,BUD-S-EQ@1.0.0,S,EQ,0.1
+S-DUAL,BUD-S-DUAL@1.0.0,S,DUAL,0.1
+T-FIX,BUD-T-FIX@1.0.0,T,FIX,0.1
+T-EQ,BUD-T-EQ@1.0.0,T,EQ,0.1
+T-DUAL,BUD-T-DUAL@1.0.0,T,DUAL,0.1

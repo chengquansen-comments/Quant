@@ -1,0 +1,27 @@
+{
+  "id": "AW-RR-BUDGET@1.0.0",
+  "parent": "29bb44a2feda69adf43a44aac4460f5e53ed4ae6",
+  "sample": [
+    "2008-06-02",
+    "2026-11-30"
+  ],
+  "base": "B and ROOM. All other routes keep SPY:QQQ=1:1, outer shadow, 210d / 25% covariance, original group capital caps, S95 actual monthly scaling, 5pp bond-to-gold and daily DBC guard. Signals through prior close, next regular open. $100000. 5/10/20bp, 10bp delay shares/target. No new live exposure.",
+  "support": "222 actionable targets. B postguard equity Euler headroom >= 2.5/5/7.5/10/15/20pp: 143/139/133/131/108/80 months, 23/25/24/25/26/26 runs. B predicted vol >9/10/11%: 48/32/14 months in 8/5/5 runs. 210:21 positive/negative runs by sleeve EQ 12/12, TLT 16/16, IEF 15/15, GLD 16/16, DBC 23/23. 45/50/55/60 stock budget requests at unchanged W pass Euler in 143/138/122/95 months.",
+  "architectures": {
+    "W": "Original 43.75% capital overlay + RV10 capital transfer",
+    "M": "Only move basis to risk before ERC: normalize b*(1+.4375*sign(log(P[t-21]/P[t-210]))). RV10 remains capital.",
+    "V": "Only RV10 in risk space: move <=10pp from unselected budgets pro rata to eligible equally before ERC, retain original capital basis",
+    "U": "Both in risk space: basis, then RV10, then solve once",
+    "N": "Neither momentum tilt. Keep common constraints."
+  },
+  "rules": {
+    "FIX": "Request 40.",
+    "MAX": "Largest Euler-feasible strategic budget up to 60. Diagnostic upper utilization, not a staged signal.",
+    "EQ": "Largest Euler-feasible with final forecast volatility <= B. If none use B.",
+    "UP": "Staged expansion, +5pp when the next level is Euler feasible and vol <=10%. Return toward 40 by 5 otherwise.",
+    "DOWN": "Only de-risk from 40 in 5pp steps to 30 when B sigma>10%, recover 5 to 40.",
+    "DUAL": "As UP plus DOWN. If B sigma>10% reduce prior by 5pp toward 30. Otherwise recover 5pp if below 40, raise up to 60 if next feasible, else revert 5 toward 40."
+  },
+  "limits": "5pp strategic stock steps 25..60; non-stock TLT,IEF,GLD,DBC=3:2:5:5. Post-guard monthly stock Euler <=max(55%, unscaled RB40 share) +2e-9. For failed requests step down to nearest feasible lower level, if none B and record. 10% is a trigger not a guarantee. State prior = accepted strategic budget (floor 30). First month prior 40. Gate uses B volatility for all families. EQ may choose a lower budget. Do not reuse any migrated signal after solver.",
+  "testing": "Primary U-DUAL vs B and ROOM. M-DUAL, W-DUAL and single overlays as ablations. U and W DUAL neighbors trigger 9/11%. For each DUAL compare constant request equal to its ex-post average accepted strategic budget, trimming to feasible lower steps if needed. Static matched capital diagnostic with same mean holdings and no signals. Report residuals. Pairwise same volatility via BIL only. Matched circular daily bootstrap 10000 at 63,21,126, seed 6102, family centered maximum for comparisons to both anchors. Original 3 periods, annual and stress influence. Measure net first-open to next-open contribution using prior holdings and all fees. No outcome selection or new strategy release."
+}
