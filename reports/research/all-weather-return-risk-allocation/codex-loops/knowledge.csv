@@ -2,3 +2,4 @@ work_item,hypothesis,verdict,finding,scope,reopen_if,evidence_commit,review_path
 AW-RR-LOOP-001,同档均值方差配置能否稳定优于RB40,INSUFFICIENT,10bp净年化差+0.0269个百分点且等波动校正区间跨零,RR-2C已见历史与95%请求比例,独立新样本或能隔离股票与现金暴露的证据,35995dfa8db253df5bfbea1b6fcf1d464569d6e4,001_evaluation.md
 AW-RR-LOOP-002,10%小额月末过滤能否显著节省费用并提高净收益,REJECTED,净年化增量0.0261个百分点且费用解释30.69%,S95-RB40常规时钟与10及20bp,新执行条件能实质改变可节省费用的量级,95fdfafca19f08887a4e7d63f8c0c90be9f4d2ce,002_evaluation.md
 AW-RR-LOOP-003,合格三路径逐月事后选择能否填补至少一半SPY缺口,SUPPORTED_FOR_FURTHER_STUDY,10bp与20bp分别填补104.60%和94.08%且均通过风险门槛,七资产已见历史与事后逐月贪心选择,用收盘已知信息独立检验预测与连续账户价值,5da1245d4aee1558bd413ab308ee1f1bb9f9fbd4,003_review.md
+AW-RR-LOOP-004,上月合格配置的扣费优势能否延续一个月,REJECTED,197月预测增量−0.9583bp/月且10bp与20bp净年化分别落后B 0.1474和0.1893个百分点,RR004-LAST@1.0.0与七资产已见历史,仅凭事前可核验的独立信号及跨期支持重启三路径研究,2ad335de61715d2193d96a516567ef76d53a227b,004_review.md
