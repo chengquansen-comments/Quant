@@ -1,0 +1,23 @@
+{
+  "status": "STOP",
+  "primary": "RT-WF",
+  "tests": {
+    "full_9": false,
+    "validation_25bp": false,
+    "equal_positive": false,
+    "cost20": false,
+    "both_costs_vs_B": true,
+    "four_risk_checks": false
+  },
+  "robustness": {
+    "delays": false,
+    "segments": false,
+    "exclusions": false,
+    "interval": false
+  },
+  "gap_full10": 0.012739257493318376,
+  "gap_fullSPY": 0.026432327177606796,
+  "gap_full_calmar": 0.1482855050062074,
+  "main_candidate": null,
+  "production_changed": false
+}

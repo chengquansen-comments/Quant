@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROOM 第一批调优 · QuantSaaS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#153547;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102b3b;color:white;padding:28px 0}header div,main{width:min(1140px,94%);margin:auto}small{color:#88d8ce}h1{font-size:clamp(22px,4vw,34px);margin:6px 0}h2{font-size:19px;margin:0 0 10px}p{color:#415769}section{padding:22px;background:white;border-radius:14px;border:1px solid #d9e2e8;margin:18px 0}.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:7px 9px;border-bottom:1px solid #e3e9ed}td:first-child,th:first-child{text-align:left}th{background:#edf4f6}button,select{font:inherit;background:#fff;padding:6px;border-radius:6px;border:1px solid #b6cbd3;color:#144158;cursor:pointer;margin:3px}button{width:100%;margin:0;border:0}.sel{outline:2px solid #153547}.hot{background:#e0f5ed}.bad{color:#ae3f2b}svg{display:block;width:100%;min-width:680px}.heat{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;min-width:850px}.heat td{padding:4px}.heat th{font-size:12px}.heat h3{font-size:15px}.note{padding:12px;background:#e8f5ef;border-left:4px solid #198071}
+</style>
+<header><div><small>QUANTSAAS　/　AW-RR-ROOM-TUNE@1.0.0　/　STOP</small><h1>调参没有让 ROOM 稳定增收</h1>2008-06-02 至 2026-11-30　·　222 个调仓月　·　2014 年起逐年验证</div></header>
+<main><section><h2>唯一主策略 RT-WF 未通过</h2><p class="note">10bp 全窗净年化 8.726%，低于 9% 目标。2014 年起，滚动选档比 ROOM 低 0.039 个百分点，两者都超过验证段的日 ES95 限制。以下固定格仅供归因。</p>
+<select id="win"><option value="validation">2014 年起验证段</option><option value="full">2008 年起全窗</option></select><select id="fee"><option value="10">单边 10bp</option><option value="20">单边 20bp</option></select>
+<div class="scroll"><table id="summary"></table></div><p id="cap"></p><div class="scroll" id="chart"></div></section>
+<section><h2>参数热力图 · 27 个固定格</h2><p>三张表代表回退时最多保留的进攻差额。行是资金动量幅度，列是 RV 转移额度。颜色越深，所选值越大。红色标出回撤或日尾损超限。点选单元格查看具体结果。</p>
+<select id="metric"><option value="cagr">净年化</option><option value="max_drawdown">最大回撤</option><option value="daily_es95">日 ES95</option><option value="delta">相对 ROOM 年化差（百分点）</option><option value="turnover">年化换手</option></select>
+<div class="scroll"><div class="heat" id="cells"></div></div><p id="cell"></p></section>
+<section><h2>模块消融 · 全开减关闭该项</h2><p>收益、回撤和尾损的差值以百分点表示。回撤、尾损列为负代表全开路径的损失较小。Shapley 按年化对数收益归因，包含改变进攻资格的影响。</p><div class="scroll"><table id="ab"></table></div></section>
+<section><h2>年度选档与实际收益 · 10bp</h2><p>每年末使用此前五个完整自然年选择次年配置。2022–2025 年无合格正分，按协议回到 ROOM，ROOM 自身也未通过对应训练窗风险限制。</p><div class="scroll"><table id="year"></table></div></section>
+<section><h2>反证及执行</h2><p>主比较 63 日配对区块 95% 区间为 −0.518 至 +0.410 个百分点。三段仅第一段跑赢。剔除最大正贡献连续偏离段后，累计对数差为 −0.03058。两种延迟均落后原 ROOM，且未通过日 ES95 门槛。月内 DBC 交易只调整商品与 BIL。</p><p>全样本已见。所有账户以 10 万美元起步，次开盘执行并计费。图表按所选时段重新归一，不重置账户。B 为 S95-RB40，A0 为正式基线。无生产变更。</p></section></main>
+<script>
+const {scores,grid,annual,selections,series,dates,abl}=/*DATA*/;
+const $=id=>document.getElementById(id),pct=(n,k=3)=>(100*n).toFixed(k)+'%',pp=n=>(100*n).toFixed(3),tr=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(n=>h?'<th>'+n+'</th>':'<td>'+n+'</td>').join('')+'</tr>';
+let chosen='RT-M4375-R10-F25';
+function render(){
+ const win=$('win').value,b=$('fee').value,field=$('metric').value,tag=win+b,score=scores[tag];
+ $('summary').innerHTML=tr(['账户','净年化','最大回撤','日 ES95','Calmar','相对 ROOM','等波动差','费用 USD'],true)+['RT-WF','ROOM','B','A0','SPY'].map(k=>{const v=score[k];return tr([k,pct(v.cagr),pct(v.max_drawdown),pct(v.daily_es95,4),v.calmar.toFixed(3),pp(v.delta),pp(v.equal_risk_delta_cagr),v.fees.toFixed(0)],false,k==='RT-WF'?'hot':'')}).join('');
+ $('cap').textContent='本段回撤上限 15.7748%，日 ES95 上限 '+pct(score.ROOM.es_limit,4)+'。下图为净值与回撤。';
+ const i=win==='full'?0:dates.findIndex(d=>d.startsWith('2014'));
+ const keys=['RT-WF','ROOM','B'],colors=['#007f73','#cd621f','#535fa6'];
+ const lines=keys.map(k=>{let p=series[b][k],high=1;const n=[1,...p.slice(i).map(a=>a/(i?p[i-1]:1))];return {n,dd:n.map(a=>{high=Math.max(high,a);return 1-a/high})}});
+ const max=Math.ceil(Math.max(...lines.flatMap(r=>r.n))),x=j=>55+j*880/(dates.length-i),y=a=>202-a*164/max,z=a=>225+460*a;
+ let svg='<svg viewBox="0 0 970 350">';
+ for(let [name,h] of [[max+'×',y(max)],[max/2+'×',y(max/2)],['0%',225],['−20%',317]])svg+='<path d="M55 '+h+'h880" stroke="#dbe3e9"/><text font-size="13" x="6" y="'+(h+4)+'">'+name+'</text>';
+ lines.forEach((r,l)=>{svg+='<text x="'+(55+l*160)+'" y="18" fill="'+colors[l]+'">'+keys[l]+'</text>';for(let [a,fn] of [[r.n,y],[r.dd,z]])svg+='<polyline stroke="'+colors[l]+'" stroke-width="1.6" fill="none" points="'+a.map((v,j)=>x(j)+','+fn(v)).join(' ')+'"/>'});
+ dates.slice(i).forEach((d,j)=>{if(!j||d.slice(0,4)!=dates[i+j-1].slice(0,4)&&+d.slice(0,4)%2==0)svg+='<text font-size="12" x="'+(x(j)-12)+'" y="342">'+d.slice(0,4)+'</text>'});
+ $('chart').innerHTML=svg+'</svg>';
+ const vals=grid.map(k=>score[k][field]),min=Math.min(...vals),mx=Math.max(...vals);
+ $('cells').innerHTML=['00','25','50'].map(f=>'<div><h3>F'+f+' · '+(+f)+'%</h3><table>'+tr(['M / R','5pp','10pp','15pp'],true)+[3125,4375,5625].map(m=>tr([m/100+'%',...['05','10','15'].map(r=>{let name='RT-M'+m+'-R'+r+'-F'+f;if(name==='RT-M4375-R10-F00')name='ROOM';const v=score[name],u=v[field],alpha=.09+.36*(u-min)/(mx-min||1);return '<button data-key="'+name+'" class="'+(name===chosen?'sel':'')+'" style="background:rgba('+(v.risk_ok?'19,158,129':'235,115,77')+','+alpha+')">'+(field==='delta'?pp(u):pct(u,field==='turnover'?0:2))+'</button>'})])).join('')+'</table></div>').join('');
+ const v=score[chosen];$('cell').textContent=chosen+'　净年化 '+pct(v.cagr)+'，最大回撤 '+pct(v.max_drawdown)+'，日 ES95 '+pct(v.daily_es95,4)+'，相对 ROOM '+pp(v.delta)+' 个百分点。';
+ $('ab').innerHTML=tr(['模块','年化差','等波动差','回撤差','尾损差','进攻月变化','强制回 B 月','Shapley'],true)+abl[tag].map(v=>tr([v.module,pp(v.cagr),pp(v.equal_vol),pp(v.dd),pp(v.es),v.attack_full-v.attack_without,v.forced_B,pp(v.annual_log)])).join('');
+}
+$('year').innerHTML=tr(['年度','所选格','合格格数','正分数','RT-WF','ROOM','B'],true)+selections.map(a=>tr([a.year,a.key,a.eligible,a.positive,...['RT-WF','ROOM','B'].map(k=>pct(annual[a.year][k],2))],false,a.unqualified_room_used?'bad':'')).join('');
+$('cells').onclick=e=>{if(e.target.dataset.key){chosen=e.target.dataset.key;render()}};
+for(const k of ['win','fee','metric'])$(k).onchange=render;render();
+</script></html>
