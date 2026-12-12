@@ -1,0 +1,13 @@
+{
+  "study": "AW-RR-HISTORY-2006@1.0.0",
+  "source": "a3fb56acd0e677eab147c043ac67c67f18efa4f8",
+  "window": ["2006-01-03","2026-11-30"],
+  "capital": 100000,
+  "costs_bps": [10,20],
+  "variants": {"A0":"H06-A0@1.0.0","B":"H06-B@1.0.0","SPY":"H06-SPY@1.0.0","HALF-SPY":"H06-HALF-SPY@1.0.0","FACTOR":"H06-FACTOR@1.0.0","ROT":"H06-ROT@1.0.0","NO-TLT":"H06-NO-TLT@1.0.0","NO-IEF":"H06-NO-IEF@1.0.0","NO-GLD":"H06-NO-GLD@1.0.0","NO-DBC":"H06-NO-DBC@1.0.0","CASH":"H06-CASH@1.0.0","CARRY":"H06-CARRY@1.0.0","RATES":"H06-RATES@1.0.0","TREND":"H06-TREND@1.0.0","HOLD":"H06-HOLD@1.0.0","FIX":"H06-FIX@1.0.0","RISK":"H06-RISK@1.0.0","NO-CARRY":"H06-NO-CARRY@1.0.0","NO-TREND":"H06-NO-TREND@1.0.0","NO-FACTOR":"H06-NO-FACTOR@1.0.0"},
+  "clock": "December 2005 completed close to first regular January 2006 open. Original month-end sizing, DBC overlay, next-open fills and BIL cost. No retraining or parameter search.",
+  "coverage": "PCRIX adjusted close warm-up for missing DBC history, transition by returns at first common close. No positions in the proxy. Park unavailable commodity target in the reserve until the first regular month-end with DBC. Archive L4 BILL accrual through 2007-05-31 and actual BIL thereafter. Original targets from 2008-05-30 verified and reused.",
+  "phased": "Use B until a late-launch allocation has 252 complete return observations on each required input. Apply each archived formula only from the next eligible monthly order. Describe staged history separately from standalone inception. Do not infer a synthetic ETF return.",
+  "checks": ["Independent restart 2008-06-02 for the core and defensive legs","Independent common-window restart when all ETFs have 252 observations","Reproduce the 2016 common-window study","Remove 2022 by subtracting paired daily log contributions on the original path","Annual returns, within-year drawdowns and stress periods, raw and paired equal-vol returns","Repeat 2006 core with no reserve yield before the BIL bridge"],
+  "sample": "seen; retrospective extension only"
+}
