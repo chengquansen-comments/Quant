@@ -1,0 +1,17 @@
+key,fee,mode,max_nav_diff,max_target_diff
+B,10,regular,6.40284270048141e-10,
+B,20,regular,5.82076609134674e-10,
+B,10,delay_frozen_shares,6.98491930961609e-10,
+B,10,delay_resize_frozen_target,6.40284270048141e-10,
+ROOM,10,regular,,4.9960036108132e-16
+ROOM,20,regular,,4.9960036108132e-16
+ROOM,10,delay_frozen_shares,,4.9960036108132e-16
+ROOM,10,delay_resize_frozen_target,,4.9960036108132e-16
+A0,10,regular,5.23868948221207e-10,
+A0,20,regular,5.23868948221207e-10,
+A0,10,delay_frozen_shares,5.82076609134674e-10,
+A0,10,delay_resize_frozen_target,5.23868948221207e-10,
+SPY,10,regular,5.23868948221207e-10,
+SPY,20,regular,5.23868948221207e-10,
+SPY,10,delay_frozen_shares,5.23868948221207e-10,
+SPY,10,delay_resize_frozen_target,5.23868948221207e-10,

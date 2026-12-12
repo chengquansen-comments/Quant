@@ -1,0 +1,19 @@
+{
+  "version": "AW-RR-TQQQ@1.0.0",
+  "status": "NO_PROMOTION",
+  "checks": {
+    "outperform_B": false,
+    "equal_vol_B": true,
+    "outperform_third": true,
+    "outperform_QQ_match": false,
+    "cost20": false,
+    "both_delays": false,
+    "risk_regular": true,
+    "exceed_spy": false,
+    "calmar": false
+  },
+  "selection_rebuilt": true,
+  "planning_review": "pending",
+  "main_candidate": null,
+  "production_changed": false
+}

@@ -1,5 +1,7 @@
 # 全天候研究的规划与执行 Loop
 
+**独立研究 AW-RR-TQQQ**　[波动配平、联合调参与滚动验证](tqqq-retune/README.md) · [交互报告](tqqq-retune/index.html) · [分窗对照](tqqq-retune/comparison.csv) · [年度选档](tqqq-retune/selection.csv)
+
 **阈值再平衡**　[七只 ETF 固定配比与偏离阈值](fixed-threshold-2008/README.md)
 
 **恒定风险预算**　[六只 ETF 独立配置，BIL 目标为零](constant-risk-2008/README.md)

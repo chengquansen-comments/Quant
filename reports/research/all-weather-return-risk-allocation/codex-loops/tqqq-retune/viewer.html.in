@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 TQQQ 替换 QQQ｜QuantSaaS</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f4;color:#19394b;font:15px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{padding:30px 0;background:#102e3e;color:white}header div,main{width:min(1140px,94%);margin:auto}h1{font-size:clamp(24px,4vw,35px);margin:7px 0}small{color:#8bdcca}section{background:white;border:1px solid #d5e1e4;border-radius:14px;padding:21px;margin:18px 0}h2{margin:0 0 12px;font-size:20px}.scroll{overflow:auto}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid #dae6e6}th{background:#eff4f5}td:first-child,th:first-child{text-align:left}select,button{border:1px solid #95b2bc;border-radius:5px;background:white;font:inherit;padding:5px;color:#14505e;cursor:pointer}p{color:#445f70}.em{background:#e3f5ef}.bad{color:#a64933}#decision{padding:12px;background:#edf5f7}svg{width:100%;min-width:650px}input{width:100%;accent-color:#047264}
+</style>
+<header><div><small>QUANTSAAS　/　AW-RR-TQQQ@1.0.0　/　杠杆 ETF 历史研究</small><h1>调低 TQQQ 仓位后，能跑赢原组合吗？</h1>2012-01-03 至 2026-11-30　·　月末决策，下一开盘成交　·　单边 10bp</div></header>
+<main><section><h2>未通过 · 保留 QQQ</h2>
+<p>2017 年起，滚动选档的净年化为 10.188%，原母本为 10.368%。两者在相同实际波动下的差距只有约 0.002 个百分点，统计区间跨零。两类延迟的最大回撤都超过 15.7748%。</p>
+<select id="win"><option value="rolling">2017 年起滚动验证</option><option value="full">2012 年起全窗</option><option value="initial">2012–2016 初始段</option></select>　<select id="other"></select>
+<div class="scroll" id="chart"></div><div class="scroll"><table id="summary"></table></div>
+<p>上图按所选时段重新将期初净值设为 1，下图为期内回撤。账户持仓跨年延续。QQ-WF-MATCH 为同申请预算的 QQQ 对照。该对照在滚动段有 29 个月超出股票风险上限，仅用于诊断。</p></section>
+<section><h2>逐月核对实际降档</h2><input id="month" type="range" min="0" max="178" value="178" aria-label="查看目标月"><div id="decision"></div>
+<p>用此前五个完整年度筛选 16 档。年末按 10bp、20bp 两档都满足风险门槛的方案中较低的年化排序。每月如股票风险贡献超限，先下调波动倍率 k，再降低股票风险预算。</p>
+<div class="scroll"><table id="year"></table></div></section>
+<section><h2>固定档位 · 仅事后对照</h2><div class="scroll"><table id="grid"></table></div><p>各格为净年化和最大回撤，红色表示回撤或日 ES95 超限。点击对比相应固定档。所有固定档均包含月末风险检查与降档。</p></section>
+<section><h2>风险与样本边界</h2><p>账户不借款。TQQQ 内含每日杠杆，持有多日的结果取决于价格路径。只有 QQQ 的原定资金乘波动比与 k 才转入 TQQQ，其余进入 BIL。使用真实复权行情，无理论倍数回填。滚动段有 119 个调仓月，已见历史不能充当未经接触的验证数据。未授权用于实盘。</p></section></main>
+<script>
+const {data,dates,annual,pick,targets}=/*DATA*/;
+const $=k=>document.getElementById(k),pct=(n,z=2)=>(100*n).toFixed(z)+'%',row=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(v=>h?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>';
+for(const k of Object.keys(data))$('other').add(new Option(k,k));$('other').value='TQ-THIRD';
+function render(){
+ const win=$('win').value,keys=[...new Set(['TQ-WF','B',$('other').value])],colors=['#007968','#ba5423','#465bbc'],stat=k=>data[k].metrics[win];
+ const left=dates.indexOf(stat('B').first),right=dates.indexOf(stat('B').last);
+ const curves=keys.map(k=>{const nav=[1,...data[k].nav.slice(left,right+1).map(v=>v/(left?data[k].nav[left-1]:1))];let hi=1;return {nav,dd:nav.map(v=>{hi=Math.max(hi,v);return 1-v/hi})}});
+ const max=Math.ceil(Math.max(...curves.flatMap(v=>v.nav))),floor=Math.ceil(10*Math.max(...curves.flatMap(v=>v.dd)))/10,
+ x=i=>52+892*i/(right-left+1),y=v=>224-178*v/max,z=v=>246+94*v/floor;
+ let svg='<svg viewBox="0 0 980 370">';
+ for(const [name,h] of [[max+'×',y(max)],[max/2+'×',y(max/2)],['0%',246],['−'+pct(floor,0),340]])svg+='<path d="M52 '+h+'H944" stroke="#d4e2e4"/><text x="0" y="'+(h+4)+'" font-size="13">'+name+'</text>';
+ curves.forEach((c,i)=>{svg+='<text x="'+(54+270*i)+'" y="20" fill="'+colors[i]+'">'+keys[i]+'</text>';for(const [v,fn] of [[c.nav,y],[c.dd,z]])svg+='<polyline stroke="'+colors[i]+'" stroke-width="1.65" fill="none" points="'+v.map((n,j)=>x(j)+','+fn(n)).join(' ')+'"/>'});
+ dates.slice(left,right+1).forEach((d,i)=>{if(!i||d.slice(0,4)!=dates[left+i-1].slice(0,4))svg+='<text x="'+(x(i)-13)+'" y="362" font-size="12">'+d.slice(0,4)+'</text>'});$('chart').innerHTML=svg+'</svg>';
+ $('summary').innerHTML=row(['路径','净年化','最大回撤','日 ES95','Calmar','换手率','TQQQ 均重','BIL 均重','SPY Beta'],true)+[...new Set([...keys,'QQ-WF-MATCH','ROOM','A0','SPY'])].map(k=>{const v=stat(k);return row([k,pct(v.cagr,3),pct(v.max_drawdown),pct(v.daily_es95,3),v.calmar.toFixed(3),pct(v.turnover,1),pct(v.tqqq),pct(v.bill),v.beta_spy.toFixed(3)],false,k==='TQ-WF'?'em':'')}).join('');
+ $('year').innerHTML=row(['年份','年度申请','主方案','B','固定 1/3','同预算 QQQ','选中对照'],true)+Object.keys(annual).map(y=>row([y+(y==='2026'?' 至11月':''),pick[y],...['TQ-WF','B','TQ-THIRD','QQ-WF-MATCH',$('other').value].map(k=>pct(annual[y][k]))])).join('');
+ $('grid').innerHTML=row(['预算 / k','0.75','1.00','1.25','1.50'],true)+[35,40,45,50].map(b=>row([b+'%',...[75,100,125,150].map(t=>{const k='TQ-B'+b+'-K'+String(t).padStart(3,'0'),v=stat(k);return '<button data-k="'+k+'" class="'+(v.risk_ok?'':'bad')+'">'+pct(v.cagr)+' / '+pct(v.max_drawdown)+'</button>'})])).join('')
+}
+function detail(){const m=targets[+$('month').value];$('decision').textContent=m.date+' → '+m.execution+'　申请 '+m.chosen+'　实际股票预算 '+m.actual_b+'%，k = '+m.actual_k+'。原 QQQ '+pct(m.q_before)+'，改投 TQQQ '+pct(m.TQQQ)+'，最终 BIL '+pct(m.BIL)+'。股票风险贡献 '+pct(m.rc)+'，上限 '+pct(m.limit)+'。'}
+$('grid').onclick=e=>{if(e.target.dataset.k){$('other').value=e.target.dataset.k;render();window.scrollTo(0,0)}};
+$('win').onchange=$('other').onchange=render;$('month').oninput=detail;render();detail()
+</script></html>

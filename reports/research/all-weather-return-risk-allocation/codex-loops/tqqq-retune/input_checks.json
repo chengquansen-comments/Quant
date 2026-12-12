@@ -1,0 +1,30 @@
+{
+  "plan": "1a4aead5ab34f4a35d1dea6cc38e3983e85b3c6e7580533982a1746259f011f4",
+  "preregistration": "7a00ca42c6f3b2b9300df6f4c8bf6fc2b4dab0e6",
+  "receipt": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "utc": "2026-12-12T10:48:03.703662+00:00",
+    "sha256": "52130d236b0a2348bcea19cdbfdcf535a2e86dabe7aaa90d9d6b25db092f71e0"
+  },
+  "market": "20b81714d3f3163483375e1fc47f5acdbddb02ed0c90abf7d8e51110dcacf726",
+  "first": "2010-02-11",
+  "last": "2026-11-30",
+  "sessions": 4226,
+  "warmup": 477,
+  "start": "2012-01-03",
+  "end": "2026-11-30",
+  "splits": 8,
+  "distributions": 22,
+  "max_split_gap": 0.0584707184982769,
+  "max_adjustment_error": 8.320086033464236e-07,
+  "min_volume": 6912000,
+  "missing": 0,
+  "max_qqq3_gap": 0.06457193062690081,
+  "largest_date": "2020-03-17",
+  "monthly_count": 179,
+  "ratio_min": 0.3301655337755689,
+  "ratio_max": 0.3448012675676437,
+  "ratio_mean": 0.33636885669061534,
+  "baseline_targets": "560bebedcc1377632846631da1574ff1025060ac1c9c270f7959420e1968bafc",
+  "prefix_checks": 179
+}

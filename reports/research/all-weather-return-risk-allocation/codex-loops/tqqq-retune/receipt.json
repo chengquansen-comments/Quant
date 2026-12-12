@@ -1,0 +1,5 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+  "utc": "2026-12-12T10:48:03.703662+00:00",
+  "sha256": "52130d236b0a2348bcea19cdbfdcf535a2e86dabe7aaa90d9d6b25db092f71e0"
+}
