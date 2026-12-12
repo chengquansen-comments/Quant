@@ -1,0 +1,6 @@
+module,aw_dr_evidence,classification,support_or_refutation,limits,next_hypothesis
+M1 收益评价,defense_value_matrix.csv,探索性证据,逐腿持有收益和正负股票状态下的贡献。,同一段历史难区分结构性风险溢价。,独立窗口验证点时风险溢价。
+M2 风险评价,monthly_information.csv / information_diagnostics.csv,探索性证据,条件相关、普通相关、波动、Euler与边际风险。,相对普通相关和波动的独立增量为 NOT_IDENTIFIED。,预设控制项，独立验证信息增量。
+M3 相对风险预算,matching_residuals.csv / attribution_matrix.csv,尚不可识别,主方案相对同现金固定逐腿年化差 -0.054 个百分点。,本轮削减额进入BIL，总风险预算随之变化。,获准后采用同整体预算测试资产间接力。
+M4 权重求解,executions.csv.gz / daily_nav_holdings_10bp.csv.gz,已确认,股票月末指令目标等于母本，防御调整日股票股数保持。,验证范围为冻结指令和资金约束。,另验等风险重求解残差、集中度和交易代价。
+M5 整体风险预算,DR-2 正式裁决及逐日账本,失败证据,DOWN10改善回撤点估计，确认性收益检验失败。,两层预算的交互为 NOT_IDENTIFIED。,按独立授权做整体预算消融。
