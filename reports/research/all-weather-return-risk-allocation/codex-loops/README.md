@@ -13,7 +13,9 @@
 
 每个决策月共用一组收益预测与可选资金配置。比较最大 Sharpe、最大 Sortino，以及在最大 Sharpe 上分别添加 CVaR 或 CDaR 上限的结果。
 
-[研究单](007_plan.md) · [版本表](007/versions.csv)
+10bp 下，加入 CDaR 上限相对最大 Sharpe 提高净年化 0.3504 个百分点，回撤收窄 1.8030 个百分点。与 S95-RB40 相比，净年化低 0.5499 个百分点。三个直接检验的校正区间均跨零，三项配置检验均未通过。
+
+[研究单](007_plan.md) · [版本表](007/versions.csv) · [报告与证据索引](007/report.md) · [全部回放指标](007/comparison.csv) · [尾部集中度](007/constraint_concentration.csv) · [独立复核](007_review.md)
 
 ## AW-RR-LOOP-006 盘中和隔夜收益能否区分配置优势
 
