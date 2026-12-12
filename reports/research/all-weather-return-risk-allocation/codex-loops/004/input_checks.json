@@ -1,0 +1,58 @@
+{
+  "plan": "5b43f14ad5f84e6d971bd41fc80ddbf19b240e01",
+  "prior_commit": "5da1245d4aee1558bd413ab308ee1f1bb9f9fbd4",
+  "files": {
+    "input_checks.json": "573aaae23a9b39a7d6d880f2c837d9e5389fd3342dd10d32f548c1f1b75ffd2b",
+    "eligibility.csv": "f615a3e2558f61b7e0694b542e3cd7782fb18817701a909aabd0a1c3603430c1",
+    "daily.csv.gz": "f03cea408f20a86cf087933c2a1f9c701f6ccc5bf30f118887591c98ee4addc3",
+    "comparison.csv": "552deaac1f4a0b320a674cbcfb06884427ae49c72d3ac5da2e124277e6141db4",
+    "contrasts.csv": "c65ba4608187d47636052cc45fddd13abf12c93c0b1dd0328631ad98e00da71c"
+  },
+  "snapshot_max_errors": {
+    "nav": 5.820766091346741e-10,
+    "cash": 6.984919309616089e-10,
+    "w_SPY": 1.1102230246251565e-15,
+    "w_TLT": 8.326672684688674e-16,
+    "w_IEF": 9.992007221626409e-16,
+    "w_GLD": 9.43689570931383e-16,
+    "w_DBC": 8.881784197001252e-16,
+    "w_QQQ": 1.1518563880486e-15
+  },
+  "prefix": [
+    {
+      "close": "2008-06-30",
+      "checked_decisions": 2,
+      "exact": true
+    },
+    {
+      "close": "2010-05-28",
+      "checked_decisions": 25,
+      "exact": true
+    },
+    {
+      "close": "2014-05-30",
+      "checked_decisions": 73,
+      "exact": true
+    },
+    {
+      "close": "2018-05-31",
+      "checked_decisions": 121,
+      "exact": true
+    },
+    {
+      "close": "2022-05-31",
+      "checked_decisions": 169,
+      "exact": true
+    },
+    {
+      "close": "2026-05-29",
+      "checked_decisions": 217,
+      "exact": true
+    },
+    {
+      "close": "2026-10-30",
+      "checked_decisions": 222,
+      "exact": true
+    }
+  ]
+}

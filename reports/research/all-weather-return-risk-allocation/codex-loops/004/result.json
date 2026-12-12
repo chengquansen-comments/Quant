@@ -1,0 +1,45 @@
+{
+  "version": "RR004-LAST@1.0.0",
+  "prediction": {
+    "status": "FAIL",
+    "months": 197,
+    "mean_log_edge": -9.583236280771103e-05,
+    "low95": -0.0005474299659017301,
+    "high95": 0.0003052270610844723,
+    "seed": 4004,
+    "block_months": 6,
+    "draws": 10000
+  },
+  "account": {
+    "status": "FAIL",
+    "gates": {
+      "gain_10bp": false,
+      "positive_20bp": false,
+      "drawdown": true,
+      "tail": true,
+      "segments": false,
+      "leaveouts": false
+    },
+    "largest_contributors": [
+      {
+        "bps": 10,
+        "window": "2015",
+        "kind": "calendar_year",
+        "log_edge": 0.03762988839346465,
+        "remaining_log_edge": -0.06281532630926166,
+        "sessions": 252
+      },
+      {
+        "bps": 10,
+        "window": "商品弱势",
+        "kind": "stress",
+        "log_edge": 0.030673875508077788,
+        "remaining_log_edge": -0.055859313423874825,
+        "sessions": 280
+      }
+    ]
+  },
+  "disposition": "STOP",
+  "sample": "seen",
+  "promoted": false
+}
