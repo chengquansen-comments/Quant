@@ -1920,5 +1920,37 @@
     "outcome": "REJECTED",
     "path": "r158/scores.csv",
     "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r159-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r159/state.md"
+  },
+  {
+    "id": "WEEK-RANGE-VENUE-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.2067434239477942,
+    "metric": "USD_log_range_MSE",
+    "n": 1024,
+    "outcome": "HISTORICAL_TRANSFER_ONLY",
+    "path": "r160/results.json"
+  },
+  {
+    "id": "WEEK-RANGE-VENUE-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.11641034857594423,
+    "metric": "USD_log_range_MSE",
+    "n": 1024,
+    "outcome": "HISTORICAL_TRANSFER_ONLY",
+    "path": "r160/results.json"
+  },
+  {
+    "id": "r161-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r161/state.md"
   }
 ]

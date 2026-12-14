@@ -38,6 +38,7 @@ def reconcile():
                 r=r[asset]
             assert r["n"]==out["n"]
     for asset in ("BTCUSDT","ETHUSDT"):
+        result["R160-"+asset]=compare(160,asset,"C X HAR Hplus")
         data=compare(147,asset,"C Cq Cn Cqn HAR HARq HARn HARqn")
         delayed=pd.read_csv(f".local/lag147-{asset}.csv",index_col=0)
         ref=pd.read_csv(f".local/review147-{asset}.csv",index_col=0)

@@ -1,0 +1,166 @@
+{
+  "BTCUSDT": {
+    "freeze": "6fdfdbfa6bbc3376728378ba60da09d46d644d42",
+    "status": "HISTORICAL_TRANSFER_ONLY",
+    "n": 1024,
+    "weekend_n": 292,
+    "tests": {
+      "C": {
+        "skill": 0.20674342394779419,
+        "years": {
+          "2024": 0.216389992599056,
+          "2025": 0.1953558502203809,
+          "2026": 0.208700625296845
+        },
+        "weekday": 0.0853377522847909,
+        "weekend": 0.33169310923833756,
+        "min_year": 0.2011575819945929,
+        "min28": 0.2014451891581523,
+        "omit_two": 0.19619926763853696,
+        "bootstrap": {
+          "28": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          },
+          "84": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          }
+        },
+        "passed": true,
+        "beaten_by": []
+      },
+      "HAR": {
+        "skill": 0.2019380314567965,
+        "years": {
+          "2024": 0.21155090335512378,
+          "2025": 0.190642554665391,
+          "2026": 0.20382876254979382
+        },
+        "weekday": 0.07387575118780602,
+        "weekend": 0.33091760612432,
+        "min_year": 0.1963606452869925,
+        "min28": 0.1966244740098474,
+        "omit_two": 0.19116045927441852,
+        "bootstrap": {
+          "28": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          },
+          "84": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          }
+        },
+        "passed": true,
+        "beaten_by": []
+      }
+    },
+    "mse": {
+      "today": 0.43413616720124854,
+      "mean7": 0.2996332397355578,
+      "ema": 0.30986981782508305,
+      "U": 0.4257185111442401,
+      "calendar": 0.3571771599062717,
+      "C": 0.28101291709431375,
+      "X": 0.22291534444067773,
+      "HAR": 0.28153035990031944,
+      "Hplus": 0.22467867322672547
+    },
+    "audit": {
+      "chunks": {
+        "btcusd95-1580255999.json": "b3948caf9b5b4dead5cbdefe0820bc8a47c1bba084b8cae099df4eb15ad26430",
+        "btcusd95-1665791999.json": "20a192a09b4630b665f4cf7f5e27385daf61e2c57864e3628892e8597623d393",
+        "btcusd95.json": "68addadabcb8ae8fe37c08eb69eb5f0fd1f571c13c0cb1902f7f08e97b338d80",
+        "btcusd95-1792627199.json": "1cd6f307cd35cf2ce9a3f9034b8f9ab2f90e41bc6d36d9a6c65fd140b18c6281"
+      },
+      "overlap": 542,
+      "days": 3458,
+      "sha256": "96448845867778ddcff0bfa3391c5fcb67828db1f3588a36e5b11238da3d66bb"
+    },
+    "forecast_sha256": "facb4872888a4f4595b8f594fdd8b51bb4aa6850c8d854359cf982a4497cdb7b",
+    "method": "Independent Agent, fixed R30 predictions, raw USD candles and explicit circular blocks"
+  },
+  "ETHUSDT": {
+    "freeze": "6fdfdbfa6bbc3376728378ba60da09d46d644d42",
+    "status": "HISTORICAL_TRANSFER_ONLY",
+    "n": 1024,
+    "weekend_n": 292,
+    "tests": {
+      "C": {
+        "skill": 0.11641034857594393,
+        "years": {
+          "2024": 0.13810876221447416,
+          "2025": 0.10778885197183836,
+          "2026": 0.10265209080649582
+        },
+        "weekday": 0.040867682136573796,
+        "weekend": 0.2262718814277333,
+        "min_year": 0.10544456047086062,
+        "min28": 0.11113238636830584,
+        "omit_two": 0.10677661987010836,
+        "bootstrap": {
+          "28": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          },
+          "84": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          }
+        },
+        "passed": true,
+        "beaten_by": []
+      },
+      "HAR": {
+        "skill": 0.11297072929929486,
+        "years": {
+          "2024": 0.1349372755855711,
+          "2025": 0.10490517280944148,
+          "2026": 0.09825236188555908
+        },
+        "weekday": 0.037113711256506754,
+        "weekend": 0.22308939517900347,
+        "min_year": 0.10186871714210996,
+        "min28": 0.10771068922661348,
+        "omit_two": 0.10341724794946769,
+        "bootstrap": {
+          "28": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          },
+          "84": {
+            "p": 5e-05,
+            "adjusted": 0.0004
+          }
+        },
+        "passed": true,
+        "beaten_by": []
+      }
+    },
+    "mse": {
+      "today": 0.3910145114306599,
+      "mean7": 0.2870533106506059,
+      "ema": 0.28806108846221723,
+      "U": 0.35686370011380025,
+      "calendar": 0.3186476371768843,
+      "C": 0.26119661945783357,
+      "X": 0.23079062993988897,
+      "HAR": 0.26182017853453415,
+      "Hplus": 0.23224216202021625
+    },
+    "audit": {
+      "chunks": {
+        "ethusd95-1580255999.json": "371fa00b16eeb7d76636bc44097c51e51e6fd21ac0b46c61f022ef453189cc32",
+        "ethusd95-1665791999.json": "2460eda46f672563d0878ca99819ce17c5f5fad704afc0c755f1507aeafaa04e",
+        "ethusd95.json": "f37c45fb99026df08e92bb2562fa481b3d962b60038f9776b3bab28dff0a2cbe",
+        "ethusd95-1792627199.json": "5b12af09a5d7839f8389688b1936efc011ad826cf82e21f89dbaffd1573a67f9"
+      },
+      "overlap": 542,
+      "days": 3354,
+      "sha256": "b2b85236f9894c4712075d30e2828d01587f0bccfb8f382ab97d1fff4739597b"
+    },
+    "forecast_sha256": "2241f3059bc8c4f03bc2b9eb90ff5e3a60838213b3f1129485becb7bd0211714",
+    "method": "Independent Agent, fixed R30 predictions, raw USD candles and explicit circular blocks"
+  }
+}

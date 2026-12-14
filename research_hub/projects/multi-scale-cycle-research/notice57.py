@@ -26,7 +26,12 @@ def attach():
 
 这一段是冻结前已发生的历史，沿用季度初参数。以下原验收结论限原窗口。
 """
-        p.write_text(header+"\n"+warning+body,encoding="utf8")
+        venue={"BTCUSDT":"原 1,024 日在 Bitstamp 改善 20.67%，新段 Kraken −2.60%、Bitstamp −2.01%。",
+               "ETHUSDT":"原 1,024 日在 Bitstamp 改善 11.64%，新段 Kraken −0.82%。",
+               "SOLUSDT":"新段 Kraken +0.70%，去最强一周 −2.00%。",
+               "BNBUSDT":"新段 Kraken +0.43%，去最强一周 −2.16%。"}[k]
+        extra="\n[美元市场复核](../r160/state.md)与[近期反证](../r161/stress.csv)使用相同预测，仅换实际标签。"+venue+"市场相关，不能重复计数。\n"
+        p.write_text(header+"\n"+warning+extra+body,encoding="utf8")
     put("application.json",app)
 if __name__=="__main__":
     attach()

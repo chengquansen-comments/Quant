@@ -6,6 +6,8 @@
 
 这一段是冻结前已发生的历史，沿用季度初参数。以下原验收结论限原窗口。
 
+[美元市场复核](../r160/state.md)与[近期反证](../r161/stress.csv)使用相同预测，仅换实际标签。原 1,024 日在 Bitstamp 改善 20.67%，新段 Kraken −2.60%、Bitstamp −2.01%。市场相关，不能重复计数。
+
 **HISTORICAL_PREDICTIVE · L2 历史通过 · 当前读数 UNKNOWN**
 仅适用 Binance BTCUSDT 现货 UTC 日线。独立前瞻 0，未进入 L3。未给出仓位或交易建议。
 
