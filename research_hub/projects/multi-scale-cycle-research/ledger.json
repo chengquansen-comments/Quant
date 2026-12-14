@@ -340,5 +340,74 @@
     "n": 1018,
     "outcome": "REJECTED",
     "path": "r23/results.json"
+  },
+  {
+    "id": "r24-SECTOR",
+    "asset": "SECTOR",
+    "stage": "L1",
+    "skill": 0.0050134863675,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r24/scores.csv"
+  },
+  {
+    "id": "r25-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00788590893005,
+    "n": 1180,
+    "outcome": "REJECTED",
+    "path": "r25/scores.csv"
+  },
+  {
+    "id": "r25-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00347087204551,
+    "n": 1180,
+    "outcome": "REJECTED",
+    "path": "r25/scores.csv"
+  },
+  {
+    "id": "r25-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L1",
+    "skill": 0.0027971199372,
+    "n": 881,
+    "outcome": "BLOCKED",
+    "path": "r25/scores.csv"
+  },
+  {
+    "id": "r25-RATIOUSDT",
+    "asset": "RATIOUSDT",
+    "stage": "L1",
+    "skill": -0.00276249606251,
+    "n": 881,
+    "outcome": "REJECTED",
+    "path": "r25/scores.csv"
+  },
+  {
+    "id": "r26-SECTOR",
+    "asset": "SECTOR",
+    "stage": "L1",
+    "skill": -2.63372145114,
+    "n": 14,
+    "outcome": "BLOCKED",
+    "path": "r26/scores.csv"
+  },
+  {
+    "id": "r26-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.164117567001,
+    "n": 14,
+    "outcome": "BLOCKED",
+    "path": "r26/scores.csv"
+  },
+  {
+    "id": "r27-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r27/state.md"
   }
 ]
