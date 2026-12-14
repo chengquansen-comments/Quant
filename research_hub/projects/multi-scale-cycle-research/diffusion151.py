@@ -1,7 +1,7 @@
 from flow144 import ROOT,connect,pd,np,Path,write,gzip,hashlib,json,lock,prices
 from participation24 import score
 from clock51 import matrix
-def feature():
+def feature(include_source=False):
     d=connect("bars")
     a=d.sql("""select symbol,open_time,close_time,close,quote_volume,raw_ref from bars where market='spot'
       and source='binance' and adjustment='raw' and interval='1d' and quality='PASS'
@@ -73,6 +73,8 @@ def feature():
     print(summary.to_string())
     write(summary.rename_axis("year").reset_index(),"r150/coverage.csv")
     z.index+=pd.Timedelta(days=1)
+    if include_source:
+        return z,n,q,good
     return z
 if __name__=="__main__":
     for folder in ("r150","r151"):
