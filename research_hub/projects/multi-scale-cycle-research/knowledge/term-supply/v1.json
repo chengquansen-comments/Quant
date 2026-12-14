@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "term-supply",
+  "assets": [
+    "SOXX"
+  ],
+  "claim": "逐季可核的银行标准、贷款需求和两年期利率共 66 季，SOXX 后期探索仅余 16 个分离窗口。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/08db9ba0f2b7098453c84663b626376f5a8ae989/research_hub/projects/multi-scale-cycle-research/design188.md",
+    "https://github.com/chengquansen-comments/Quant/blob/08db9ba0f2b7098453c84663b626376f5a8ae989/research_hub/projects/multi-scale-cycle-research/r188/vintages.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/08db9ba0f2b7098453c84663b626376f5a8ae989/research_hub/projects/multi-scale-cycle-research/r189/diagnosis.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "季度末档案与保守会话滞后"
+  ],
+  "counterexamples": [
+    "后段 MSE 略好，MAE 和去最强两次发布后均负"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2010Q2..2026Q3",
+  "dependency": []
+}

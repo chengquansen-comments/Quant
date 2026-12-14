@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "rv-missing",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "BTC 和 ETH 每币两个分钟缺口在连续波动输入和评分中各影响 62 个原点。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8bf816aa05bccea482128934d431df13e5b1f948/research_hub/projects/multi-scale-cycle-research/r202/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/8bf816aa05bccea482128934d431df13e5b1f948/research_hub/projects/multi-scale-cycle-research/r203/comparison.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8bf816aa05bccea482128934d431df13e5b1f948/research_hub/projects/multi-scale-cycle-research/r204/omission.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "输入连续 30 日，另需未来一日"
+  ],
+  "counterexamples": [
+    "一组日档可完整复原但不能据此修改冻结模型"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01..2026-10",
+  "dependency": []
+}

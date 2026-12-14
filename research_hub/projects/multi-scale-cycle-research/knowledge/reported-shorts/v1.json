@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "reported-shorts",
+  "assets": [
+    "SOXS",
+    "SOXL",
+    "SOXX"
+  ],
+  "claim": "SOXS 212 个空头报告读数中回补天数字段有 211 个为一。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/bf031d2fbf9565b1cfdede3baeaebf2b82a9f639/research_hub/projects/multi-scale-cycle-research/r217/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/bf031d2fbf9565b1cfdede3baeaebf2b82a9f639/research_hub/projects/multi-scale-cycle-research/r218/diagnosis.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "用报告持股数与日均成交量重建连续比例"
+  ],
+  "counterexamples": [
+    "缓冲后的 142 个原点未见跨期稳定改善"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-12..2026-10",
+  "dependency": []
+}

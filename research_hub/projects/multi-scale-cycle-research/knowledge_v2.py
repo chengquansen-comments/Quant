@@ -145,3 +145,37 @@ store("original-pre",v,"存续一日后盘前更新明显改善前夜估计，�
 store("cot-overlap",w,"ETH 持仓对 B 的复核改善同时伴随对 U 和 T 的失利。",["ETHUSDT"],
     "2026-01..2026-10",["r131/state.md","r131/independent.json","r132/delta.csv"],
     ["只用修正隔离期后的 39 个周度原点"],["8 个事件且杠杆净多侧没有原点，不能确认稳定优势"],"insufficient_evidence",True)
+
+x="77da9faea065f4d09a63a0d8c6d47840dc0cbc47"
+y="5c72e3edc7db434486af9907e1a0d5afa3fb9ee6"
+z="08db9ba0f2b7098453c84663b626376f5a8ae989"
+aa="8bf816aa05bccea482128934d431df13e5b1f948"
+ab="8235af81b63e5589107624376b7c1d9096e28556"
+ac="bf031d2fbf9565b1cfdede3baeaebf2b82a9f639"
+store("late-intraday",x,"15 个原档之后的盘前更新日有 12 个触及，但仅分布在 5 天和 2 组。",["SOXS"],
+    "2026-10-16..2026-11-05",["r136/checks.json","r137/extension.csv","r138/dates.csv"],
+    ["季度初训练不变","新旧价差核对"],["更新改善 Brier 但仍严重低估绝对触及率"])
+store("usd-label-transfer",y,"Bitstamp 美元计价下原历史改善保持，新增目标窗在 Kraken 同样发生逆转。",["BTCUSDT","ETHUSDT"],
+    "2024-01..2026-12",["freeze160.md","r160/independent.json","r161/stress.csv"],
+    ["只替换评分标签","独立核验限原窗口"],["跨市场高度相关，不能视为额外独立样本"],"seen_rolling_validation",True)
+store("cash-market-share","3031f975dd66137310d50d0141dbb1e4c0119513","交易对数不等于成交额的有效分散程度。",["BTCUSDT","ETHUSDT"],
+    "2019..2025",["design152.md","r153/concentration.csv"],
+    ["USDT 报价交易对去掉 BTC 和 ETH"],["稳定币互换在部分日期主导交易"])
+store("term-supply",z,"逐季可核的银行标准、贷款需求和两年期利率共 66 季，SOXX 后期探索仅余 16 个分离窗口。",["SOXX"],
+    "2010Q2..2026Q3",["design188.md","r188/vintages.csv","r189/diagnosis.csv"],["季度末档案与保守会话滞后"],
+    ["后段 MSE 略好，MAE 和去最强两次发布后均负"],"insufficient_evidence")
+store("m2-invalid",z,"把后来 M2 值放回原发布日期会反转 ETH 波动与价格基线的误差比较。",["ETHUSDT"],
+    "2020-07..2026-09",["r190/revisions.csv","r192/attribution.csv","r193/invalid.csv"],
+    ["正确输入取同一时刻观察两端","末版只演示错误"],["即使假设末版可得也没有证明额外交易收益"])
+store("loan-standards",aa,"2007Q3 至 2009Q2 的五个短端下降季度都同时出现贷款标准收紧。",["DGS2","DRTSCILM","DRSDCILM"],
+    "2006Q1..2010Q2",["r198/sources.csv","r199/direction.csv"],["18 次当期图表，危机切片事后确定"],
+    ["其他五个下降季度只有一次收紧"])
+store("rv-missing",aa,"BTC 和 ETH 每币两个分钟缺口在连续波动输入和评分中各影响 62 个原点。",["BTCUSDT","ETHUSDT"],
+    "2024-01..2026-10",["r202/independent.json","r203/comparison.csv","r204/omission.csv"],
+    ["输入连续 30 日，另需未来一日"],["一组日档可完整复原但不能据此修改冻结模型"],"historical_description",True)
+store("price-at-close",ab,"SOXS 16:00 起始柱开更常匹配日线收盘，无法直接替换末柱。",["SOXS","SOXL"],
+    "2017-01..2026-10",["r212/matching.csv","r213/crisis.csv"],
+    ["仅限指定 SIP 存档，16:00 柱在观测时尚未完成"],["2020-03-16 极端差异并未因选择下一柱开盘而消失"])
+store("reported-shorts",ac,"SOXS 212 个空头报告读数中回补天数字段有 211 个为一。",["SOXS","SOXL","SOXX"],
+    "2017-12..2026-10",["r217/coverage.csv","r218/diagnosis.csv"],
+    ["用报告持股数与日均成交量重建连续比例"],["缓冲后的 142 个原点未见跨期稳定改善"])

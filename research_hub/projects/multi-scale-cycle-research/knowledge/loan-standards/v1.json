@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "loan-standards",
+  "assets": [
+    "DGS2",
+    "DRTSCILM",
+    "DRSDCILM"
+  ],
+  "claim": "2007Q3 至 2009Q2 的五个短端下降季度都同时出现贷款标准收紧。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8bf816aa05bccea482128934d431df13e5b1f948/research_hub/projects/multi-scale-cycle-research/r198/sources.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8bf816aa05bccea482128934d431df13e5b1f948/research_hub/projects/multi-scale-cycle-research/r199/direction.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "18 次当期图表，危机切片事后确定"
+  ],
+  "counterexamples": [
+    "其他五个下降季度只有一次收紧"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2006Q1..2010Q2",
+  "dependency": []
+}

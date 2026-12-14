@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "late-intraday",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "15 个原档之后的盘前更新日有 12 个触及，但仅分布在 5 天和 2 组。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/77da9faea065f4d09a63a0d8c6d47840dc0cbc47/research_hub/projects/multi-scale-cycle-research/r136/checks.json",
+    "https://github.com/chengquansen-comments/Quant/blob/77da9faea065f4d09a63a0d8c6d47840dc0cbc47/research_hub/projects/multi-scale-cycle-research/r137/extension.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/77da9faea065f4d09a63a0d8c6d47840dc0cbc47/research_hub/projects/multi-scale-cycle-research/r138/dates.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "季度初训练不变",
+    "新旧价差核对"
+  ],
+  "counterexamples": [
+    "更新改善 Brier 但仍严重低估绝对触及率"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-10-16..2026-11-05",
+  "dependency": []
+}

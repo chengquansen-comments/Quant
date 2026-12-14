@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "price-at-close",
+  "assets": [
+    "SOXS",
+    "SOXL"
+  ],
+  "claim": "SOXS 16:00 起始柱开更常匹配日线收盘，无法直接替换末柱。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8235af81b63e5589107624376b7c1d9096e28556/research_hub/projects/multi-scale-cycle-research/r212/matching.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8235af81b63e5589107624376b7c1d9096e28556/research_hub/projects/multi-scale-cycle-research/r213/crisis.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "仅限指定 SIP 存档，16:00 柱在观测时尚未完成"
+  ],
+  "counterexamples": [
+    "2020-03-16 极端差异并未因选择下一柱开盘而消失"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-01..2026-10",
+  "dependency": []
+}

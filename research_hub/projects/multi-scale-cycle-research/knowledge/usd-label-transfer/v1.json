@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "usd-label-transfer",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "Bitstamp 美元计价下原历史改善保持，新增目标窗在 Kraken 同样发生逆转。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/5c72e3edc7db434486af9907e1a0d5afa3fb9ee6/research_hub/projects/multi-scale-cycle-research/freeze160.md",
+    "https://github.com/chengquansen-comments/Quant/blob/5c72e3edc7db434486af9907e1a0d5afa3fb9ee6/research_hub/projects/multi-scale-cycle-research/r160/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/5c72e3edc7db434486af9907e1a0d5afa3fb9ee6/research_hub/projects/multi-scale-cycle-research/r161/stress.csv"
+  ],
+  "category": "seen_rolling_validation",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "只替换评分标签",
+    "独立核验限原窗口"
+  ],
+  "counterexamples": [
+    "跨市场高度相关，不能视为额外独立样本"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01..2026-12",
+  "dependency": []
+}

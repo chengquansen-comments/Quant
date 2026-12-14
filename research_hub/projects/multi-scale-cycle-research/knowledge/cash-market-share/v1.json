@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cash-market-share",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "交易对数不等于成交额的有效分散程度。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/3031f975dd66137310d50d0141dbb1e4c0119513/research_hub/projects/multi-scale-cycle-research/design152.md",
+    "https://github.com/chengquansen-comments/Quant/blob/3031f975dd66137310d50d0141dbb1e4c0119513/research_hub/projects/multi-scale-cycle-research/r153/concentration.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "USDT 报价交易对去掉 BTC 和 ETH"
+  ],
+  "counterexamples": [
+    "稳定币互换在部分日期主导交易"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2019..2025",
+  "dependency": []
+}

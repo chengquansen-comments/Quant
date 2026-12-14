@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "m2-invalid",
+  "assets": [
+    "ETHUSDT"
+  ],
+  "claim": "把后来 M2 值放回原发布日期会反转 ETH 波动与价格基线的误差比较。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/08db9ba0f2b7098453c84663b626376f5a8ae989/research_hub/projects/multi-scale-cycle-research/r190/revisions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/08db9ba0f2b7098453c84663b626376f5a8ae989/research_hub/projects/multi-scale-cycle-research/r192/attribution.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/08db9ba0f2b7098453c84663b626376f5a8ae989/research_hub/projects/multi-scale-cycle-research/r193/invalid.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "正确输入取同一时刻观察两端",
+    "末版只演示错误"
+  ],
+  "counterexamples": [
+    "即使假设末版可得也没有证明额外交易收益"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020-07..2026-09",
+  "dependency": []
+}
