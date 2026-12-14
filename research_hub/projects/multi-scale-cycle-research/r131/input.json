@@ -1,0 +1,50 @@
+{
+  "sha256": "7a12ad0aa5eaca1007f175fdbb7a6dcf189682c32a7ae0313b85db4f933a7fcf",
+  "valid": {
+    "open_interest_all": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "asset_mgr_positions_long": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "asset_mgr_positions_short": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "lev_money_positions_long": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "lev_money_positions_short": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "tot_rept_positions_long_all": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "tot_rept_positions_short": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "nonrept_positions_long_all": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ],
+    "nonrept_positions_short_all": [
+      "2026-01-06",
+      "2026-10-20",
+      42
+    ]
+  }
+}
