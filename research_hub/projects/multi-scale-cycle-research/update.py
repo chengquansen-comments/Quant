@@ -21,6 +21,8 @@ def append_screens(ledger,folder):
                path=folder+"/scores.csv"))
             if folder=="r98" or (folder in ("r101","r107") and row["id"]=="remaining"):
                 ledger[-1]["metric"]="log_ratio_MSE"
+            if folder=="r155":
+                ledger[-1]["metric"]="cross_section_fraction_MSE"
             if folder=="r51":
                 ledger[-1]["metric"]="absolute_log_return_MSE_vs_weekend"
             if folder=="r45":

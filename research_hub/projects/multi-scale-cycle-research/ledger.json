@@ -1851,5 +1851,43 @@
     "n": 881,
     "outcome": "REJECTED",
     "path": "r151/scores.csv"
+  },
+  {
+    "id": "r152-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r152/state.md"
+  },
+  {
+    "id": "r153-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r153/state.md"
+  },
+  {
+    "id": "r154-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r154/state.md"
+  },
+  {
+    "id": "r155-lower",
+    "asset": "USDT_COHORT",
+    "stage": "L1",
+    "skill": -0.000444554663842,
+    "n": 1180,
+    "outcome": "REJECTED",
+    "path": "r155/scores.csv",
+    "metric": "cross_section_fraction_MSE"
+  },
+  {
+    "id": "r155-upper",
+    "asset": "USDT_COHORT",
+    "stage": "L1",
+    "skill": -0.000549502352779,
+    "n": 1180,
+    "outcome": "REJECTED",
+    "path": "r155/scores.csv",
+    "metric": "cross_section_fraction_MSE"
   }
 ]
