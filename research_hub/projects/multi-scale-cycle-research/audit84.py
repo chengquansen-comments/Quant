@@ -12,7 +12,7 @@ def audit():
     rows=[]
     checks=[]
     for r in read("ledger.json"):
-        n=int(r["path"][1:3])
+        n=int(r["path"].split("/")[0][1:])
         if n>83:
             continue
         if r["stage"]=="L2":
