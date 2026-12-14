@@ -30,6 +30,8 @@ def reconcile():
             if asset:
                 r=r[asset]
             assert r["n"]==out["n"]
+    for j in range(1,5):
+        result[f"R74-age{j}"]=compare(74,str(j),"B S C Splus Cplus curve Down EWMA U")
     put("reconciliation.json",result)
     print("Rows matched across implementations",sum(x["n"] for x in result.values()))
 if __name__=="__main__":

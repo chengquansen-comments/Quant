@@ -33,6 +33,17 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r74/results.json":
+            age=r["id"].split("-")[-1]
+            row=g[age]
+            other=read("r74/independent.json")[age]
+            assert row["status"]==other["status"]==r["outcome"]
+            assert row["separated_events"]==other["separated_events"]
+            for model in ["S","C"]:
+                assert math.isclose(row["tests"][model]["skill"],other["tests"][model]["skill"],abs_tol=1e-10)
+                for b in ["28","84"]:
+                    assert row["tests"][model][b]["p"]==other["tests"][model]["bootstrap"][b]["p"]
+            continue
         if r["path"]=="r70/results.json":
             other=read("r70/independent.json")
             assert g["status"]==other["status"]==r["outcome"]=="REJECTED"
@@ -103,11 +114,18 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==8419
+    assert sum(x["n"] for x in audit.values())==11707
     assert all(r["label_max"]<1e-13 and max(r["model_max"].values())<1e-9 for r in audit.values())
     cards=read("application.json")["historical_predictive"]
     assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}
     assert all((home/x["card"]).is_file() for x in cards)
+    import hashlib,csv
+    receipt=read("r75/receipt.json")
+    payload=(home/"r75/predictions.csv").read_bytes().replace(b"\r\n",b"\n")
+    assert hashlib.sha256(payload).hexdigest()==receipt["sha256_lf"]
+    points=list(csv.DictReader(payload.decode().splitlines()))
+    assert len({(r["asset"],r["target"]) for r in points})==len(points)==28
+    assert all(r["training_through"]<r["feature_day"]<receipt["recorded_utc"][:10]<r["target"] for r in points)
     from update import extend
     assert ledger==extend(ledger[:29])
     print("OK", count, "checkpoints,",len(records),"records,",len(ledger),"ledger rows")

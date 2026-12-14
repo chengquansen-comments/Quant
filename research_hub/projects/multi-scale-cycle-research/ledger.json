@@ -943,5 +943,95 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r71/state.md"
+  },
+  {
+    "id": "r72-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r72/state.md"
+  },
+  {
+    "id": "r73-age1",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000489451293677,
+    "n": 911,
+    "outcome": "REJECTED",
+    "path": "r73/scores.csv"
+  },
+  {
+    "id": "r73-age2",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00439200222792,
+    "n": 841,
+    "outcome": "REJECTED",
+    "path": "r73/scores.csv"
+  },
+  {
+    "id": "r73-age3",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0296057185505,
+    "n": 787,
+    "outcome": "BLOCKED",
+    "path": "r73/scores.csv"
+  },
+  {
+    "id": "r73-age4",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0292739135714,
+    "n": 695,
+    "outcome": "BLOCKED",
+    "path": "r73/scores.csv"
+  },
+  {
+    "id": "LIVE-BARRIER-age1",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.025031193191030754,
+    "metric": "Brier_vs_original_distance",
+    "n": 906,
+    "outcome": "REJECTED",
+    "path": "r74/results.json"
+  },
+  {
+    "id": "LIVE-BARRIER-age2",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.024146366913183392,
+    "metric": "Brier_vs_original_distance",
+    "n": 844,
+    "outcome": "BLOCKED",
+    "path": "r74/results.json"
+  },
+  {
+    "id": "LIVE-BARRIER-age3",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.031867124081991105,
+    "metric": "Brier_vs_original_distance",
+    "n": 790,
+    "outcome": "BLOCKED",
+    "path": "r74/results.json"
+  },
+  {
+    "id": "LIVE-BARRIER-age4",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.031786912949647306,
+    "metric": "Brier_vs_original_distance",
+    "n": 748,
+    "outcome": "BLOCKED",
+    "path": "r74/results.json"
+  },
+  {
+    "id": "WEEK-DIRECT",
+    "stage": "FORWARD_RECORD",
+    "n": 28,
+    "origins": 1,
+    "outcome": "PENDING_LABELS",
+    "path": "r75/predictions.csv"
   }
 ]
