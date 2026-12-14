@@ -1,0 +1,47 @@
+{
+  "2010": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2010-01-01,auction_date:lte:2011-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 570,
+    "sha256": "12b87c58fe6f0b977850cd6ed53ac46a7e350708dee94bbf6e93e28c0f0d8802"
+  },
+  "2012": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2012-01-01,auction_date:lte:2013-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 531,
+    "sha256": "8ef3082ee1301144921c7772382b39da42cde180ace9fda49d713b0e49ebaa0f"
+  },
+  "2014": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2014-01-01,auction_date:lte:2015-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 542,
+    "sha256": "9b7f5edd56dc634f1dc1742ba032672107a01c84e03e949c737d997d59d0833b"
+  },
+  "2016": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2016-01-01,auction_date:lte:2017-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 543,
+    "sha256": "4f1e633029e9de14ef815c0d511bf0d3d73941eddbc5ef2086104acf3001a572"
+  },
+  "2018": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2018-01-01,auction_date:lte:2019-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 609,
+    "sha256": "242704e8d309cd336cf7cac61354b7b35a09e42bcc282b9b8cd6a2adb30b3ef1"
+  },
+  "2020": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2020-01-01,auction_date:lte:2021-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 948,
+    "sha256": "a1e668c9d90003ec55124312ec30c7176e1795ef8ab331bd697e62dc5597ae97"
+  },
+  "2022": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2022-01-01,auction_date:lte:2023-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 812,
+    "sha256": "5a10b0e2e613a3be71fa9635f58fdbf057eb741a0645628ff772564ee8c84b2f"
+  },
+  "2024": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2024-01-01,auction_date:lte:2025-12-31&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 884,
+    "sha256": "d4b6ede9bd1b786cb12047dbf48ea5dd4801a27396d3c2d5ada949925e90154c"
+  },
+  "2026": {
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=cusip,record_date,security_type,security_term,original_security_term,auction_date,issue_date,announcemt_date,closing_time_comp,bid_to_cover_ratio,comp_accepted,direct_bidder_accepted,indirect_bidder_accepted,primary_dealer_accepted,inflation_index_security,floating_rate&filter=auction_date:gte:2026-01-01,auction_date:lte:2026-10-21&sort=auction_date,cusip&page%5Bsize%5D=5000",
+    "rows": 345,
+    "sha256": "47dd5152d720c7a28ddce71abd0bfa289bbc9b07636f5ab0a172c711d6cdf6fc"
+  }
+}
