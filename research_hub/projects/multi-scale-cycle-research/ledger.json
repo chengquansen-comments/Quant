@@ -2788,5 +2788,29 @@
     "n": 942,
     "outcome": "REJECTED",
     "path": "r257/scores.csv"
+  },
+  {
+    "id": "r258-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r258/state.md"
+  },
+  {
+    "id": "r259-signed",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000637208389637,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r259/scores.csv"
+  },
+  {
+    "id": "r259-absolute",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00188762855813,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r259/scores.csv"
   }
 ]
