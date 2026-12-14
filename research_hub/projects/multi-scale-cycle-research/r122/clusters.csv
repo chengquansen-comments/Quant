@@ -1,0 +1,5 @@
+unit,model,n,all,any,none,equal_weight
+hit_day,Down,130,56,57,73,0.435897435897
+hit_day,DG,130,44,73,57,0.442179487179
+episode,Down,52,9,17,35,0.257549048174
+episode,DG,52,5,29,23,0.315813353313
