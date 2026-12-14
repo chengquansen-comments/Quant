@@ -20,7 +20,7 @@ def verify():
     assert len(records)>=5
     for path in records:
         validate("knowledge",read(path))
-    for path in [home/"README.md",*home.glob("cards/*.md")]:
+    for path in [home/"README.md",home/"EVIDENCE.md",home/"REPLAY.md",*home.glob("cards/*.md")]:
         for link in re.findall(r"\]\(([^)]+)\)",path.read_text(encoding="utf8")):
             assert link.startswith("https://") or (path.parent/link).exists(),link
     ledger=read("ledger.json")
@@ -192,6 +192,8 @@ def verify():
         assert review.get("max_error",review.get("max_probability_error"))<6e-9
         n+=r["n"]
     assert n==5560
+    assert read("r205/counts.json")["reviewed_by_agent"]==23239
+    assert {c["id"] for c in read("application.json")["historical_updates"]}=={r["id"] for r in ledger if r["outcome"]=="HISTORICAL_UPDATE_ONLY"}
     audit=read("reconciliation.json")
     assert sum(x["n"] for x in audit.values())==23239
     assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119" and not k.startswith("R202-"))
