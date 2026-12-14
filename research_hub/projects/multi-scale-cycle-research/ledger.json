@@ -1964,5 +1964,47 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r163/state.md"
+  },
+  {
+    "id": "r164-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r164/state.md"
+  },
+  {
+    "id": "r165-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r165/state.md"
+  },
+  {
+    "id": "r166-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r166/state.md"
+  },
+  {
+    "id": "r167-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r167/state.md"
+  },
+  {
+    "id": "r168-close",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0153343675725,
+    "n": 941,
+    "outcome": "REJECTED",
+    "path": "r168/scores.csv"
+  },
+  {
+    "id": "r168-premarket",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0103344304525,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r168/scores.csv"
   }
 ]
