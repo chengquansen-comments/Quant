@@ -1,0 +1,3 @@
+asset,source_rows,first,last,non_session,missing,empty,out_of_tolerance,valid,usable_dates,first_available
+BTC,713,2024-01-11,2026-10-21,16,0,0,0,697,670,2024-02-21
+ETH,575,2024-07-23,2026-10-21,10,0,0,0,565,538,2024-08-29
