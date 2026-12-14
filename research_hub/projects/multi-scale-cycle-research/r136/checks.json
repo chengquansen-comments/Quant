@@ -1,0 +1,22 @@
+{
+  "source": "1eb196e8c110497a14d950711a8860f0f457aea98a2aef2d9111aba432c303f8",
+  "overlap": 15,
+  "max_diff": {
+    "open": 0.0,
+    "high": 0.0,
+    "close": 0.0
+  },
+  "different": {
+    "open": 0,
+    "high": 0,
+    "close": 0
+  },
+  "new_sessions": 17,
+  "last": "2026-11-13",
+  "last_training_label": "2026-09-30",
+  "n_train": 2237,
+  "max_error": 8.326672684688674e-17,
+  "old_origins": 11,
+  "last_premarket": "2026-11-05",
+  "new_origins": 15
+}
