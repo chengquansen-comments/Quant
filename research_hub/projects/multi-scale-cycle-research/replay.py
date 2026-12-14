@@ -1,0 +1,87 @@
+"""One manual, finite replay of the R18–187 archive from cached materials. No scheduler."""
+import argparse,hashlib,os,runpy,subprocess,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+LOCAL=Path("H:/Quant/data/local")
+CALC=LOCAL/"data_center/.venv/Scripts/python.exe"
+DEPS=LOCAL/"ai_all_weather/.deps"
+JOBS={
+    "18-38":"""industry18 drift19 revision20 signals21 conditional23 review23 participation24 phase27
+        calendar28 opening29 validate30 review30 stress31 transfer33 review33 policy35 validate36 review36 preopen38""",
+    "39-89":"""oi39 residual40 separate42 block43 quantile45 specific48 closure50 clock51 activity53
+        validate54 review54 extend56 drift57 venues58 money60 options61 options62 validate63 review63
+        spend64 relative65 sip67 anchor69 validate70 review70 cluster71 barrier73 validate74 review74
+        forward75 test_score76 weeks78 weight79 coverage81 common83 audit84 shape85 validate86 review86 error87 state89""",
+    "90-132":"""delivery90 basis92 blockspace94 venue95 segment96 half98 premarket99 morning101
+        validate102 review102 attribute103 delay105 taiwan107 update109 stock111 shared113 comparator114
+        foundry116 severity118 validate119 review119 ranking120 miss122 first123 survive125 validate126 review126
+        distance127 overlap128 tff130 eth131 validate131 review131 weights132""",
+    "133-187":"""clocks134 trace135 extension137 episodes138 clip140 odds142 flow144 counts146 validate147
+        review147 fund149 diffusion151 composition153 cascade155 release158 transfer160 review160 outside161
+        upper163 decompose164 fees166 skew168 lineage170 transmit172 minute173 continuous175 overnight177
+        hazard179 validate180 review180 ranking181 evidence184 simulation185 credit187""",
+    "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
+}
+SYSTEM=set("review23 review70 review74 review86 review102 review119 review126 review131 review180 verify test_score76 knowledge_v2 catalog index_outputs".split())
+def tracked():
+    data=subprocess.check_output(["git","ls-files","-z","--","."],cwd=HERE).decode().split("\0")
+    return [f for f in data if f and not f.startswith(".local/")]
+def digest(p):
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+def fingerprints():
+    return {s:digest(HERE/s) for s in tracked()}
+def preflight():
+    for name in set(" ".join(JOBS.values()).split()):
+        assert (HERE/(name+".py")).is_file(),name
+    assert CALC.is_file() and DEPS.is_dir()
+    for name in ["bars.csv","obs.csv","range.csv","soxs.csv","basket.csv","ebp.csv","BTC148.csv","ETH148.csv"]:
+        assert (HERE/".local"/name).exists(),name
+    for s in tracked():
+        if s.endswith(".py"):
+            compile((HERE/s).read_bytes(),s,"exec")
+    assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no","--","."],cwd=HERE).strip(), "Resolve local tracked changes before regenerating evidence"
+def execute(name):
+    allowed=set(" ".join(JOBS.values()).split())
+    if name not in allowed:
+        raise ValueError("unknown step")
+    def offline(event,args):
+        if event in {"socket.connect","socket.getaddrinfo","socket.sendto"}:
+            raise PermissionError("offline replay requires cached inputs")
+    sys.addaudithook(offline)
+    sys.argv=[name+".py"]
+    runpy.run_path(str(HERE/(name+".py")),run_name="__main__")
+def replay(blocks):
+    preflight()
+    before=fingerprints()
+    root=HERE/".local"/"replay_logs"
+    root.mkdir(exist_ok=True)
+    for block in blocks:
+        for name in JOBS[block].split():
+            exe=sys.executable if name in SYSTEM else str(CALC)
+            env=os.environ.copy()
+            env.update(PYTHONUTF8="1",OPENBLAS_NUM_THREADS="1",PYTHONPATH=str(DEPS) if name in SYSTEM else "")
+            log=root/(name+".log")
+            print("running",block,name,flush=True)
+            with log.open("w",encoding="utf8") as out:
+                run=subprocess.run([exe,"-B",__file__,"--step",name],cwd=HERE,env=env,stdout=out,stderr=subprocess.STDOUT)
+            if run.returncode:
+                print(log.read_text(encoding="utf8",errors="replace")[-1400:])
+                raise SystemExit(run.returncode)
+    after=fingerprints()
+    changed=[s for s in set(before)|set(after) if before.get(s)!=after.get(s)]
+    if changed:
+        raise RuntimeError("Reproduction differences: "+str(changed))
+    print("OK",len(before),"tracked files unchanged after newline normalization")
+if __name__=="__main__":
+    os.chdir(HERE)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--step",help=argparse.SUPPRESS)
+    parser.add_argument("--run",choices=list(JOBS)+["all"])
+    opts=parser.parse_args()
+    if opts.step:
+        execute(opts.step)
+    elif opts.run:
+        replay(list(JOBS) if opts.run=="all" else [opts.run])
+    else:
+        for block,value in JOBS.items():
+            print(block," ".join(value.split()))
