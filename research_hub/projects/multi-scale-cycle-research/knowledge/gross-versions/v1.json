@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "gross-versions",
+  "assets": [
+    "SOXX",
+    "NVDA",
+    "AMD"
+  ],
+  "claim": "7 家半导体公司的 325 份可对照同季毛利中有 20 份与首次申报不一致。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r241/filing_status.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r242/pairs.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r243/compare.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r243/fourth.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "原报资产作分母，只换同一季度毛利"
+  ],
+  "counterexamples": [
+    "同比变化符号未变，6 个第四季由累计数相减和逐季相减存在差异"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2009..2026-10",
+  "dependency": []
+}

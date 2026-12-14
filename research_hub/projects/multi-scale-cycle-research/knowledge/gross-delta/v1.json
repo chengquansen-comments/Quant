@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "gross-delta",
+  "assets": [
+    "SOXX",
+    "SOXS",
+    "QQQ"
+  ],
+  "claim": "在行业盈利和库存中位数、最新库存变化上，最新毛利变化未改善五日触及和行业相对收益主指标。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/design243.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r245/diagnostic.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r245/omit.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "七公司，报告生效日合并"
+  ],
+  "counterexamples": [
+    "相对收益分离后有微小改善，只有 64 个分离样本"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2019-10..2026-10",
+  "dependency": []
+}

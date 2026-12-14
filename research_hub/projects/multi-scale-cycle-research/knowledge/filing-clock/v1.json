@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "filing-clock",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "七家公司经营结果 8-K 在发现期披露子组内的局部改善没有在后段保持。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/freeze240.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r240/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r240/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "前日 16:00 至当日 08:20 的 SEC 接收记录，纽约时间"
+  ],
+  "counterexamples": [
+    "79 个分离原点只有 21 次阳性，去两段后两对手均转负"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01-25..2026-10-01",
+  "dependency": []
+}

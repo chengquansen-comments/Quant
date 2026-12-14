@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "size-count-eth",
+  "assets": [
+    "ETHUSDT"
+  ],
+  "claim": "ETH 仓位与人数多空比的分歧只改善已含人数的弱对手，直接给价格和费率模型加分歧后误差上升。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/freeze235.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r235/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b9e45974b7af4fe0c05320731e562afb341fcb8e/research_hub/projects/multi-scale-cycle-research/r235/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "132 个周五，未核历史接收时间"
+  ],
+  "counterexamples": [
+    "相对已含人数的复杂对手改善 2.40%，多重校正不支持"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-04-05..2026-10-09",
+  "dependency": []
+}

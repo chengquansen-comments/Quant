@@ -190,3 +190,17 @@ store("partition-overlap",ad,"相邻周度原点按每四次报告抽取，仍�
 store("cash-liability",ad,"24 笔分配使 60 个跨除息日窗口的正部峰值升高，新增一个触及。",["SOXS"],
     "2016-10-13..2026-10-14",["design229.md","r229/exdates.csv","r230/paths.csv","r230/changes.csv"],
     ["年化借费 5%，五个常规会话，按除息日应计"],["只取十笔发行方匹配子集则没有触及时间改变"])
+
+ae="b9e45974b7af4fe0c05320731e562afb341fcb8e"
+store("size-count-eth",ae,"ETH 仓位与人数多空比的分歧只改善已含人数的弱对手，直接给价格和费率模型加分歧后误差上升。",["ETHUSDT"],
+    "2024-04-05..2026-10-09",["freeze235.md","r235/results.json","r235/independent.json"],
+    ["132 个周五，未核历史接收时间"],["相对已含人数的复杂对手改善 2.40%，多重校正不支持"],"insufficient_evidence",True)
+store("filing-clock",ae,"七家公司经营结果 8-K 在发现期披露子组内的局部改善没有在后段保持。",["SOXS"],
+    "2023-01-25..2026-10-01",["freeze240.md","r240/results.json","r240/independent.json"],
+    ["前日 16:00 至当日 08:20 的 SEC 接收记录，纽约时间"],["79 个分离原点只有 21 次阳性，去两段后两对手均转负"],"insufficient_evidence",True)
+store("gross-versions",ae,"7 家半导体公司的 325 份可对照同季毛利中有 20 份与首次申报不一致。",["SOXX","NVDA","AMD"],
+    "2009..2026-10",["r241/filing_status.csv","r242/pairs.csv","r243/compare.csv","r243/fourth.csv"],
+    ["原报资产作分母，只换同一季度毛利"],["同比变化符号未变，6 个第四季由累计数相减和逐季相减存在差异"])
+store("gross-delta",ae,"在行业盈利和库存中位数、最新库存变化上，最新毛利变化未改善五日触及和行业相对收益主指标。",["SOXX","SOXS","QQQ"],
+    "2019-10..2026-10",["design243.md","r245/diagnostic.csv","r245/omit.csv"],
+    ["七公司，报告生效日合并"],["相对收益分离后有微小改善，只有 64 个分离样本"],"insufficient_evidence")

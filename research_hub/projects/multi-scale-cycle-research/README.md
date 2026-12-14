@@ -1,6 +1,6 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 · R01–R245**　四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。独立前瞻已评分 0，应用候选 0。未修改生产策略、下单或创建自动唤醒。
+**2026-12-14 · R01–R251**　四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。独立前瞻已评分 0，应用候选 0。未修改生产策略、下单或创建自动唤醒。
 
 [全部证据与脚本](INDEX.md) · [分主题实验记录](EVIDENCE.md) · [分主题比较](research-evidence.html) · [当前队列](state.json) · [台账](ledger.json) · [复算](REPLAY.md)
 
@@ -52,11 +52,13 @@ BTC 的 30 日方差模型加入滞后 DVOL，复杂模型的对数方差均方�
 
 [七家公司原申报](r241/state.md)有 399 份可重建毛利、资产与库存。[披露日新增毛利变化](r245/state.md)没有稳定改善行业相对回报或 SOXS 风险。
 
+[两场所资金费率](r247/state.md)不支持方向判断。[冻结篮子](r250/state.md)的变频敏感性虽在弱对手下通过多重校正，但未胜单独价格，改善来自[训练样本削弱原对手](r251/state.md)。
+
 ## 如何读本项目的证据
 
 [WEEK-DIRECT 1.0](r75/state.md) 已于 12 月 14 日将 [12 月 15–21 日的预测](https://github.com/chengquansen-comments/Quant/blob/63f6a74649f7a49d82e0ee7188e80407ea7be880/research_hub/projects/multi-scale-cycle-research/r75/predictions.csv)事先提交。四币七期限共用一个信息原点。未取得成熟标签，不能作为前瞻成绩。[凭据](r75/receipt.json) · [成熟校验](r76/state.md)
 
-截至 R204，32 项 L2 决策涉及 20 份冻结协议。共 28,799 行，5,560 行独立代码自审、23,239 行独立 Agent 复核。按资产、目标和原始窗口合并场所后只有 17,588 个键，仍有时间重叠。[谱系](r205/commits.csv) · [计数](r205/counts.json) · [逐行对账](reconciliation.json) · [浮点核验](r119/precision.json)
+截至 R245，36 项 L2 裁决涉及 24 份冻结协议。共 30,597 行，5,560 行独立代码自审、25,037 行独立 Agent 复核。按资产、目标和原始窗口合并场所后只有 19,149 个键，仍有时间重叠。[谱系](r245/commits.csv) · [计数](r245/scope.json) · [逐行对账](reconciliation.json) · [浮点核验](r119/precision.json)
 
 [历史边界](audit.md) · [机制与因子](mechanisms.md) · [知识与反证](knowledge/) · [应用登记](application.json) · [离线复算记录](replay-audit.json)
 
