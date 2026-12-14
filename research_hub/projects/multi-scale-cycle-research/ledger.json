@@ -2462,5 +2462,39 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r218/state.md"
+  },
+  {
+    "id": "r219-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r219/state.md"
+  },
+  {
+    "id": "r220-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r220/state.md"
+  },
+  {
+    "id": "r221-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r221/state.md"
+  },
+  {
+    "id": "IV-30D-BTC",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.20735417689995528,
+    "metric": "log_variance_MSE",
+    "n": 669,
+    "outcome": "BLOCKED",
+    "path": "r222/results.json"
+  },
+  {
+    "id": "r223-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r223/state.md"
   }
 ]
