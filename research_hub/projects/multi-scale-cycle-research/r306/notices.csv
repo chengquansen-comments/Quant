@@ -1,0 +1,165 @@
+type,month_notice,year_explicit,target,zone,line,source
+Consumer Price Index,October,2026,2026-11-10,ET,302,https://www.bls.gov/news.release/archives/cpi_10142026.htm
+Consumer Price Index,September,2026,2026-10-14,ET,307,https://www.bls.gov/news.release/archives/cpi_09112026.htm
+Consumer Price Index,August,2026,2026-09-11,ET,304,https://www.bls.gov/news.release/archives/cpi_08122026.htm
+Consumer Price Index,July,2026,2026-08-12,ET,309,https://www.bls.gov/news.release/archives/cpi_07142026.htm
+Consumer Price Index,June,2026,2026-07-14,ET,305,https://www.bls.gov/news.release/archives/cpi_06102026.htm
+Consumer Price Index,May,2026,2026-06-10,ET,308,https://www.bls.gov/news.release/archives/cpi_05122026.htm
+Consumer Price Index,April,2026,2026-05-12,ET,308,https://www.bls.gov/news.release/archives/cpi_04102026.htm
+Consumer Price Index,March,2026,2026-04-10,ET,311,https://www.bls.gov/news.release/archives/cpi_03112026.htm
+Consumer Price Index,February,2026,2026-03-11,ET,300,https://www.bls.gov/news.release/archives/cpi_02132026.htm
+Consumer Price Index,January,2026,2026-02-11,ET,306,https://www.bls.gov/news.release/archives/cpi_01132026.htm
+Consumer Price Index,December,2025,2026-01-13,ET,282,https://www.bls.gov/news.release/archives/cpi_12182025.htm
+Consumer Price Index,,,,,,https://www.bls.gov/news.release/archives/cpi_10242025.htm
+Consumer Price Index,September,2025,2025-10-15,ET,304,https://www.bls.gov/news.release/archives/cpi_09112025.htm
+Consumer Price Index,August,2025,2025-09-11,ET,320,https://www.bls.gov/news.release/archives/cpi_08122025.htm
+Consumer Price Index,July,2025,2025-08-12,ET,310,https://www.bls.gov/news.release/archives/cpi_07152025.htm
+Consumer Price Index,June,2025,2025-07-15,ET,308,https://www.bls.gov/news.release/archives/cpi_06112025.htm
+Consumer Price Index,May,2025,2025-06-11,ET,317,https://www.bls.gov/news.release/archives/cpi_05132025.htm
+Consumer Price Index,April,2025,2025-05-13,ET,306,https://www.bls.gov/news.release/archives/cpi_04102025.htm
+Consumer Price Index,March,2025,2025-04-10,ET,305,https://www.bls.gov/news.release/archives/cpi_03122025.htm
+Consumer Price Index,February,2025,2025-03-12,ET,323,https://www.bls.gov/news.release/archives/cpi_02122025.htm
+Consumer Price Index,January,2025,2025-02-12,ET,311,https://www.bls.gov/news.release/archives/cpi_01152025.htm
+Consumer Price Index,December,2024,2025-01-15,ET,312,https://www.bls.gov/news.release/archives/cpi_12112024.htm
+Consumer Price Index,November,2024,2024-12-11,ET,322,https://www.bls.gov/news.release/archives/cpi_11132024.htm
+Consumer Price Index,October,2024,2024-11-13,ET,310,https://www.bls.gov/news.release/archives/cpi_10102024.htm
+Consumer Price Index,September,2024,2024-10-10,ET,313,https://www.bls.gov/news.release/archives/cpi_09112024.htm
+Consumer Price Index,August,2024,2024-09-11,ET,315,https://www.bls.gov/news.release/archives/cpi_08142024.htm
+Consumer Price Index,July,2024,2024-08-14,ET,319,https://www.bls.gov/news.release/archives/cpi_07112024.htm
+Consumer Price Index,June,2024,2024-07-11,ET,317,https://www.bls.gov/news.release/archives/cpi_06122024.htm
+Consumer Price Index,May,2024,2024-06-12,ET,318,https://www.bls.gov/news.release/archives/cpi_05152024.htm
+Consumer Price Index,April,2024,2024-05-15,ET,320,https://www.bls.gov/news.release/archives/cpi_04102024.htm
+Consumer Price Index,March,2024,2024-04-10,ET,318,https://www.bls.gov/news.release/archives/cpi_03122024.htm
+Consumer Price Index,February,2024,2024-03-12,ET,314,https://www.bls.gov/news.release/archives/cpi_02132024.htm
+Consumer Price Index,January,2024,2024-02-13,ET,321,https://www.bls.gov/news.release/archives/cpi_01112024.htm
+Consumer Price Index,December,2023,2024-01-11,ET,323,https://www.bls.gov/news.release/archives/cpi_12122023.htm
+Consumer Price Index,November,2023,2023-12-12,ET,326,https://www.bls.gov/news.release/archives/cpi_11142023.htm
+Consumer Price Index,October,2023,2023-11-14,ET,316,https://www.bls.gov/news.release/archives/cpi_10122023.htm
+Consumer Price Index,September,2023,2023-10-12,ET,320,https://www.bls.gov/news.release/archives/cpi_09132023.htm
+Consumer Price Index,August,2023,2023-09-13,ET,323,https://www.bls.gov/news.release/archives/cpi_08102023.htm
+Consumer Price Index,July,2023,2023-08-10,ET,326,https://www.bls.gov/news.release/archives/cpi_07122023.htm
+Consumer Price Index,June,2023,2023-07-12,ET,328,https://www.bls.gov/news.release/archives/cpi_06132023.htm
+Consumer Price Index,May,2023,2023-06-13,ET,314,https://www.bls.gov/news.release/archives/cpi_05102023.htm
+Consumer Price Index,April,2023,2023-05-10,ET,319,https://www.bls.gov/news.release/archives/cpi_04122023.htm
+Consumer Price Index,March,2023,2023-04-12,ET,319,https://www.bls.gov/news.release/archives/cpi_03142023.htm
+Consumer Price Index,February,2023,2023-03-14,ET,318,https://www.bls.gov/news.release/archives/cpi_02142023.htm
+Consumer Price Index,January,2023,2023-02-14,ET,323,https://www.bls.gov/news.release/archives/cpi_01122023.htm
+Consumer Price Index,December,2022,2023-01-12,ET,321,https://www.bls.gov/news.release/archives/cpi_12132022.htm
+Consumer Price Index,November,2022,2022-12-13,ET,326,https://www.bls.gov/news.release/archives/cpi_11102022.htm
+Consumer Price Index,October,2022,2022-11-10,ET,319,https://www.bls.gov/news.release/archives/cpi_10132022.htm
+Consumer Price Index,September,2022,2022-10-13,ET,331,https://www.bls.gov/news.release/archives/cpi_09132022.htm
+Consumer Price Index,August,2022,2022-09-13,ET,327,https://www.bls.gov/news.release/archives/cpi_08102022.htm
+Consumer Price Index,July,2022,2022-08-10,ET,333,https://www.bls.gov/news.release/archives/cpi_07132022.htm
+Consumer Price Index,June,2022,2022-07-13,ET,330,https://www.bls.gov/news.release/archives/cpi_06102022.htm
+Consumer Price Index,May,2022,2022-06-10,ET,335,https://www.bls.gov/news.release/archives/cpi_05112022.htm
+Consumer Price Index,April,2022,2022-05-11,ET,336,https://www.bls.gov/news.release/archives/cpi_04122022.htm
+Consumer Price Index,March,2022,2022-04-12,ET,345,https://www.bls.gov/news.release/archives/cpi_03102022.htm
+Consumer Price Index,February,2022,2022-03-10,ET,332,https://www.bls.gov/news.release/archives/cpi_02102022.htm
+Consumer Price Index,January,2022,2022-02-10,ET,350,https://www.bls.gov/news.release/archives/cpi_01122022.htm
+Consumer Price Index,December,2021,2022-01-12,ET,355,https://www.bls.gov/news.release/archives/cpi_12102021.htm
+Consumer Price Index,November,2021,2021-12-10,ET,343,https://www.bls.gov/news.release/archives/cpi_11102021.htm
+Consumer Price Index,October,2021,2021-11-10,ET,346,https://www.bls.gov/news.release/archives/cpi_10132021.htm
+Consumer Price Index,September,2021,2021-10-13,ET,340,https://www.bls.gov/news.release/archives/cpi_09142021.htm
+Consumer Price Index,August,2021,2021-09-14,ET,345,https://www.bls.gov/news.release/archives/cpi_08112021.htm
+Consumer Price Index,July,2021,2021-08-11,ET,346,https://www.bls.gov/news.release/archives/cpi_07132021.htm
+Consumer Price Index,June,2021,2021-07-13,ET,360,https://www.bls.gov/news.release/archives/cpi_06102021.htm
+Consumer Price Index,May,2021,2021-06-10,ET,343,https://www.bls.gov/news.release/archives/cpi_05122021.htm
+Consumer Price Index,April,2021,2021-05-12,ET,335,https://www.bls.gov/news.release/archives/cpi_04132021.htm
+Consumer Price Index,March,2021,2021-04-13,ET,330,https://www.bls.gov/news.release/archives/cpi_03102021.htm
+Consumer Price Index,February,2021,2021-03-10,ET,341,https://www.bls.gov/news.release/archives/cpi_02102021.htm
+Consumer Price Index,January,2021,2021-02-10,ET,409,https://www.bls.gov/news.release/archives/cpi_01132021.htm
+Consumer Price Index,December,2020,2021-01-13,ET,340,https://www.bls.gov/news.release/archives/cpi_12102020.htm
+Consumer Price Index,November,2020,2020-12-10,ET,336,https://www.bls.gov/news.release/archives/cpi_11122020.htm
+Consumer Price Index,October,2020,2020-11-12,ET,343,https://www.bls.gov/news.release/archives/cpi_10132020.htm
+Consumer Price Index,September,2020,2020-10-13,ET,345,https://www.bls.gov/news.release/archives/cpi_09112020.htm
+Consumer Price Index,August,2020,2020-09-11,ET,344,https://www.bls.gov/news.release/archives/cpi_08122020.htm
+Consumer Price Index,July,2020,2020-08-12,EDT,334,https://www.bls.gov/news.release/archives/cpi_07142020.htm
+Consumer Price Index,June,2020,2020-07-14,EDT,340,https://www.bls.gov/news.release/archives/cpi_06102020.htm
+Consumer Price Index,May,2020,2020-06-10,EDT,342,https://www.bls.gov/news.release/archives/cpi_05122020.htm
+Consumer Price Index,April,2020,2020-05-12,EDT,332,https://www.bls.gov/news.release/archives/cpi_04102020.htm
+Consumer Price Index,March,2020,2020-04-10,EDT,343,https://www.bls.gov/news.release/archives/cpi_03112020.htm
+Consumer Price Index,February,2020,2020-03-11,EDT,334,https://www.bls.gov/news.release/archives/cpi_02132020.htm
+Consumer Price Index,January,2020,2020-02-13,EST,389,https://www.bls.gov/news.release/archives/cpi_01142020.htm
+Consumer Price Index,December,2019,2020-01-14,EST,337,https://www.bls.gov/news.release/archives/cpi_12112019.htm
+Employment Situation,October,2026,2026-11-06,ET,281,https://www.bls.gov/news.release/archives/empsit_10022026.htm
+Employment Situation,September,2026,2026-10-02,ET,297,https://www.bls.gov/news.release/archives/empsit_09042026.htm
+Employment Situation,August,2026,2026-09-04,ET,285,https://www.bls.gov/news.release/archives/empsit_08072026.htm
+Employment Situation,July,2026,2026-08-07,ET,284,https://www.bls.gov/news.release/archives/empsit_07022026.htm
+Employment Situation,June,,2026-07-02,ET,298,https://www.bls.gov/news.release/archives/empsit_06052026.htm
+Employment Situation,May,,2026-06-05,ET,298,https://www.bls.gov/news.release/archives/empsit_05082026.htm
+Employment Situation,April,,2026-05-08,ET,296,https://www.bls.gov/news.release/archives/empsit_04032026.htm
+Employment Situation,March,,2026-04-03,ET,304,https://www.bls.gov/news.release/archives/empsit_03062026.htm
+Employment Situation,February,,2026-03-06,ET,303,https://www.bls.gov/news.release/archives/empsit_02112026.htm
+Employment Situation,January,,2026-02-06,ET,306,https://www.bls.gov/news.release/archives/empsit_01092026.htm
+Employment Situation,December,,2026-01-09,ET,309,https://www.bls.gov/news.release/archives/empsit_12162025.htm
+Employment Situation,November,2025,2025-12-16,ET,223,https://www.bls.gov/news.release/archives/empsit_11202025.htm
+Employment Situation,September,,2025-10-03,ET,287,https://www.bls.gov/news.release/archives/empsit_09052025.htm
+Employment Situation,August,,2025-09-05,ET,283,https://www.bls.gov/news.release/archives/empsit_08012025.htm
+Employment Situation,July,,2025-08-01,ET,284,https://www.bls.gov/news.release/archives/empsit_07032025.htm
+Employment Situation,June,,2025-07-03,ET,288,https://www.bls.gov/news.release/archives/empsit_06062025.htm
+Employment Situation,May,,2025-06-06,ET,303,https://www.bls.gov/news.release/archives/empsit_05022025.htm
+Employment Situation,April,,2025-05-02,ET,294,https://www.bls.gov/news.release/archives/empsit_04042025.htm
+Employment Situation,March,,2025-04-04,ET,290,https://www.bls.gov/news.release/archives/empsit_03072025.htm
+Employment Situation,February,,2025-03-07,ET,306,https://www.bls.gov/news.release/archives/empsit_02072025.htm
+Employment Situation,January,,2025-02-07,ET,314,https://www.bls.gov/news.release/archives/empsit_01102025.htm
+Employment Situation,December,,2025-01-10,ET,301,https://www.bls.gov/news.release/archives/empsit_12062024.htm
+Employment Situation,November,,2024-12-06,ET,303,https://www.bls.gov/news.release/archives/empsit_11012024.htm
+Employment Situation,October,,2024-11-01,ET,306,https://www.bls.gov/news.release/archives/empsit_10042024.htm
+Employment Situation,September,,2024-10-04,ET,291,https://www.bls.gov/news.release/archives/empsit_09062024.htm
+Employment Situation,August,,2024-09-06,ET,311,https://www.bls.gov/news.release/archives/empsit_08022024.htm
+Employment Situation,July,,2024-08-02,ET,294,https://www.bls.gov/news.release/archives/empsit_07052024.htm
+Employment Situation,June,,2024-07-05,ET,290,https://www.bls.gov/news.release/archives/empsit_06072024.htm
+Employment Situation,May,,2024-06-07,ET,295,https://www.bls.gov/news.release/archives/empsit_05032024.htm
+Employment Situation,April,,2024-05-03,ET,297,https://www.bls.gov/news.release/archives/empsit_04052024.htm
+Employment Situation,March,,2024-04-05,ET,311,https://www.bls.gov/news.release/archives/empsit_03082024.htm
+Employment Situation,February,,2024-03-08,ET,331,https://www.bls.gov/news.release/archives/empsit_02022024.htm
+Employment Situation,January,,2024-02-02,ET,329,https://www.bls.gov/news.release/archives/empsit_01052024.htm
+Employment Situation,December,,2024-01-05,ET,300,https://www.bls.gov/news.release/archives/empsit_12082023.htm
+Employment Situation,November,,2023-12-08,ET,303,https://www.bls.gov/news.release/archives/empsit_11032023.htm
+Employment Situation,October,,2023-11-03,ET,301,https://www.bls.gov/news.release/archives/empsit_10062023.htm
+Employment Situation,September,,2023-10-06,ET,302,https://www.bls.gov/news.release/archives/empsit_09012023.htm
+Employment Situation,August,,2023-09-01,ET,309,https://www.bls.gov/news.release/archives/empsit_08042023.htm
+Employment Situation,July,,2023-08-04,ET,316,https://www.bls.gov/news.release/archives/empsit_07072023.htm
+Employment Situation,June,,2023-07-07,ET,316,https://www.bls.gov/news.release/archives/empsit_06022023.htm
+Employment Situation,May,,2023-06-02,ET,310,https://www.bls.gov/news.release/archives/empsit_05052023.htm
+Employment Situation,April,,2023-05-05,ET,312,https://www.bls.gov/news.release/archives/empsit_04072023.htm
+Employment Situation,March,,2023-04-07,ET,314,https://www.bls.gov/news.release/archives/empsit_03102023.htm
+Employment Situation,February,,2023-03-10,ET,329,https://www.bls.gov/news.release/archives/empsit_02032023.htm
+Employment Situation,January,,2023-02-03,ET,335,https://www.bls.gov/news.release/archives/empsit_01062023.htm
+Employment Situation,December,,2023-01-06,ET,335,https://www.bls.gov/news.release/archives/empsit_12022022.htm
+Employment Situation,November,,2022-12-02,ET,321,https://www.bls.gov/news.release/archives/empsit_11042022.htm
+Employment Situation,October,,2022-11-04,ET,347,https://www.bls.gov/news.release/archives/empsit_10072022.htm
+Employment Situation,September,,2022-10-07,ET,341,https://www.bls.gov/news.release/archives/empsit_09022022.htm
+Employment Situation,August,,2022-09-02,ET,364,https://www.bls.gov/news.release/archives/empsit_08052022.htm
+Employment Situation,July,,2022-08-05,ET,339,https://www.bls.gov/news.release/archives/empsit_07082022.htm
+Employment Situation,June,,2022-07-08,ET,364,https://www.bls.gov/news.release/archives/empsit_06032022.htm
+Employment Situation,May,,2022-06-03,ET,341,https://www.bls.gov/news.release/archives/empsit_05062022.htm
+Employment Situation,April,,2022-05-06,ET,351,https://www.bls.gov/news.release/archives/empsit_04012022.htm
+Employment Situation,March,,2022-04-01,ET,367,https://www.bls.gov/news.release/archives/empsit_03042022.htm
+Employment Situation,February,,2022-03-04,ET,363,https://www.bls.gov/news.release/archives/empsit_02042022.htm
+Employment Situation,January,,2022-02-04,ET,359,https://www.bls.gov/news.release/archives/empsit_01072022.htm
+Employment Situation,December,,2022-01-07,ET,354,https://www.bls.gov/news.release/archives/empsit_12032021.htm
+Employment Situation,November,,2021-12-03,ET,370,https://www.bls.gov/news.release/archives/empsit_11052021.htm
+Employment Situation,October,,2021-11-05,ET,365,https://www.bls.gov/news.release/archives/empsit_10082021.htm
+Employment Situation,September,,2021-10-08,ET,372,https://www.bls.gov/news.release/archives/empsit_09032021.htm
+Employment Situation,August,,2021-09-03,ET,381,https://www.bls.gov/news.release/archives/empsit_08062021.htm
+Employment Situation,July,,2021-08-06,ET,392,https://www.bls.gov/news.release/archives/empsit_07022021.htm
+Employment Situation,June,,2021-07-02,ET,372,https://www.bls.gov/news.release/archives/empsit_06042021.htm
+Employment Situation,May,,2021-06-04,ET,373,https://www.bls.gov/news.release/archives/empsit_05072021.htm
+Employment Situation,April,,2021-05-07,ET,374,https://www.bls.gov/news.release/archives/empsit_04022021.htm
+Employment Situation,March,,2021-04-02,ET,377,https://www.bls.gov/news.release/archives/empsit_03052021.htm
+Employment Situation,February,,2021-03-05,ET,396,https://www.bls.gov/news.release/archives/empsit_02052021.htm
+Employment Situation,January,,2021-02-05,ET,395,https://www.bls.gov/news.release/archives/empsit_01082021.htm
+Employment Situation,December,,2021-01-08,ET,366,https://www.bls.gov/news.release/archives/empsit_12042020.htm
+Employment Situation,November,,2020-12-04,ET,359,https://www.bls.gov/news.release/archives/empsit_11062020.htm
+Employment Situation,October,,2020-11-06,ET,391,https://www.bls.gov/news.release/archives/empsit_10022020.htm
+Employment Situation,September,,2020-10-02,ET,377,https://www.bls.gov/news.release/archives/empsit_09042020.htm
+Employment Situation,August,,2020-09-04,ET,368,https://www.bls.gov/news.release/archives/empsit_08072020.htm
+Employment Situation,July,,2020-08-07,ET,381,https://www.bls.gov/news.release/archives/empsit_07022020.htm
+Employment Situation,June,,2020-07-02,EDT,389,https://www.bls.gov/news.release/archives/empsit_06052020.htm
+Employment Situation,May,,2020-06-05,EDT,335,https://www.bls.gov/news.release/archives/empsit_05082020.htm
+Employment Situation,April,,2020-05-08,EDT,345,https://www.bls.gov/news.release/archives/empsit_04032020.htm
+Employment Situation,March,,2020-04-03,EDT,309,https://www.bls.gov/news.release/archives/empsit_03062020.htm
+Employment Situation,February,,2020-03-06,EST,316,https://www.bls.gov/news.release/archives/empsit_02072020.htm
+Employment Situation,January,,2020-02-07,EST,312,https://www.bls.gov/news.release/archives/empsit_01102020.htm
+Employment Situation,December,,2020-01-10,EST,301,https://www.bls.gov/news.release/archives/empsit_12062019.htm

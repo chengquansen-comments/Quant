@@ -1,0 +1,8 @@
+name,day,period,target,actual,url
+jobs,2025-09-05,2025-08,2025-10-03,2025-11-20,https://www.bls.gov/news.release/archives/empsit_09052025.htm
+cpi,2025-09-11,2025-08,2025-10-15,2025-10-24,https://www.bls.gov/news.release/archives/cpi_09112025.htm
+cpi,2025-10-24,2025-09,,2025-12-18,https://www.bls.gov/news.release/archives/cpi_10242025.htm
+jobs,2026-01-09,2025-12,2026-02-06,2026-02-11,https://www.bls.gov/news.release/archives/empsit_01092026.htm
+cpi,2026-01-13,2025-12,2026-02-11,2026-02-13,https://www.bls.gov/news.release/archives/cpi_01132026.htm
+jobs,2026-10-02,2026-09,2026-11-06,,https://www.bls.gov/news.release/archives/empsit_10022026.htm
+cpi,2026-10-14,2026-09,2026-11-10,,https://www.bls.gov/news.release/archives/cpi_10142026.htm
