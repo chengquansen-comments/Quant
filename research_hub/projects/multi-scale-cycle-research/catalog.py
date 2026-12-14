@@ -92,3 +92,6 @@ put("application.json",app)
 
 from cards267 import register
 register()
+
+from cards295 import register as meetings
+meetings()

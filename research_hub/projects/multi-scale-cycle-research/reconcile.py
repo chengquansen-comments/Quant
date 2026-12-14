@@ -67,6 +67,8 @@ def reconcile():
         cols="U latest priorweek S C Sfull Cfull Sweekend Cweekend"
         result[code]=compare(267,k,cols)
         result[code]["delayed"]=compare(267,k+"-lag",cols)
+    for k in ("BTCUSDT","ETHUSDT","SOXS"):
+        result["R295-"+k]=compare(295,k,"scheduled U W A S C Sx Cx")
     result["R250"]=compare(250,"","U T EWMA S0 C0 S C Sx Cx Sy Cy alt_U alt_T alt_EWMA alt_S0 alt_C0 alt_S alt_C alt_Sx alt_Cx alt_Sy alt_Cy")
     result["R240"]=compare(240,"","U UE gap raw_S raw_C S C Splus Cplus")
     result["R235"]=compare(235,"","U T S0 C0 S C Sx Cx Sp Cp Sw Cw")

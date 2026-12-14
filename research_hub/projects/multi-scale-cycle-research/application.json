@@ -131,6 +131,22 @@
       "version": "1.1",
       "reading": "UNKNOWN",
       "card": "cards/CO-RISK-Q.md"
+    },
+    {
+      "id": "MEETING-RANGE-ETHUSDT",
+      "asset": "ETHUSDT",
+      "version": "1.0",
+      "status": "HISTORICAL_LIMITED",
+      "reading": "UNKNOWN",
+      "card": "cards/MEETING-RANGE-ETHUSDT.md"
+    },
+    {
+      "id": "MEETING-RANGE-SOXS",
+      "asset": "SOXS",
+      "version": "1.0",
+      "status": "HISTORICAL_LIMITED",
+      "reading": "UNKNOWN",
+      "card": "cards/MEETING-RANGE-SOXS.md"
     }
   ]
 }

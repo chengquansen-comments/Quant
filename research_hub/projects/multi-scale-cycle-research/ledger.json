@@ -3115,5 +3115,65 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r291/state.md"
+  },
+  {
+    "id": "r292-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r292/state.md"
+  },
+  {
+    "id": "r293-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r293/state.md"
+  },
+  {
+    "id": "r294-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r294/state.md"
+  },
+  {
+    "id": "MEETING-RANGE-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.08506320288771252,
+    "n": 1128,
+    "metric": "NY1345_1530_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r295/results.json"
+  },
+  {
+    "id": "MEETING-RANGE-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.07366292770521665,
+    "n": 1122,
+    "metric": "NY1345_1530_log_range_MSE",
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r295/results.json"
+  },
+  {
+    "id": "MEETING-RANGE-SOXS",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.11018715646325772,
+    "n": 1134,
+    "metric": "NY1345_1530_log_range_MSE",
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r295/results.json"
+  },
+  {
+    "id": "r296-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r296/state.md"
+  },
+  {
+    "id": "r297-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r297/state.md"
   }
 ]
