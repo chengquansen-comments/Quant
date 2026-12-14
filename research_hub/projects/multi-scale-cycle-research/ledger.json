@@ -3373,5 +3373,41 @@
     "metric": "NY0815_0845_log_range_MSE",
     "outcome": "BLOCKED",
     "path": "r309/results.json"
+  },
+  {
+    "id": "r310-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r310/state.md"
+  },
+  {
+    "id": "r311-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r311/state.md"
+  },
+  {
+    "id": "r312-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r312/state.md"
+  },
+  {
+    "id": "r313-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r313/state.md"
+  },
+  {
+    "id": "r314-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r314/state.md"
+  },
+  {
+    "id": "r315-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r315/state.md"
   }
 ]

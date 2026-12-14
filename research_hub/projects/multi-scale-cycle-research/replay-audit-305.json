@@ -1,0 +1,26 @@
+{
+  "commit": "6253836af12424e0e6f2b076b603ff1c2944b35c",
+  "date": "2026-12-14",
+  "range": "R284-R305",
+  "exit_code": 0,
+  "tracked_files": 1411,
+  "normalization": "CRLF to LF",
+  "steps": [
+    "triangle284",
+    "triangle286",
+    "ticks287",
+    "policy289",
+    "separate291",
+    "meeting292",
+    "meeting294",
+    "validate295",
+    "review295",
+    "new297",
+    "placebo298",
+    "exposure300",
+    "validate301",
+    "review301",
+    "counts302",
+    "expiry305"
+  ]
+}

@@ -304,6 +304,8 @@ def verify():
     assert {r["id"] for r in read("application.json")["historical_limited"]}=={r["id"] for r in ledger if r["outcome"]=="HISTORICAL_LIMITED"}
     from score274 import verify as verify_issued
     verify_issued()
+    from score313 import verify as verify_clock
+    verify_clock()
     import hashlib,csv
     receipt=read("r75/receipt.json")
     payload=(home/"r75/predictions.csv").read_bytes().replace(b"\r\n",b"\n")
