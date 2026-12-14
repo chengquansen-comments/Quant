@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–283 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–305 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -31,6 +31,8 @@ JOBS={
         dealer260 support261 award262 effects263""",
     "264-283":"""joint264 joint265 validate267 review267 precision267 stress268 effect269 spot270 parts271
         forward272 week273 test_score274 semi275 semi277 pair278 usd279 activity281 masked283""",
+    "284-305":"""triangle284 triangle286 ticks287 policy289 separate291 meeting292 meeting294
+        validate295 review295 new297 placebo298 exposure300 validate301 review301 counts302 expiry305""",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
 }
 SYSTEM=set("test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())

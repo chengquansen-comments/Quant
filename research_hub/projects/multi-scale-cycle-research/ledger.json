@@ -3265,5 +3265,41 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r303/state.md"
+  },
+  {
+    "id": "r304-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r304/state.md"
+  },
+  {
+    "id": "r305-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000697224124814,
+    "n": 680,
+    "outcome": "REJECTED",
+    "path": "r305/scores.csv",
+    "metric": "NY1500_1600_log_range_MSE"
+  },
+  {
+    "id": "r305-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -7.16084514569e-05,
+    "n": 674,
+    "outcome": "REJECTED",
+    "path": "r305/scores.csv",
+    "metric": "NY1500_1600_log_range_MSE"
+  },
+  {
+    "id": "r305-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0014245271303,
+    "n": 684,
+    "outcome": "REJECTED",
+    "path": "r305/scores.csv",
+    "metric": "NY1500_1600_log_range_MSE"
   }
 ]
