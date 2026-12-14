@@ -1,0 +1,35 @@
+"""Run after both prediction engines. Persist aggregate checks, never per-row files."""
+from update import put,read
+from pathlib import Path
+import pandas as pd
+import numpy as np
+
+def compare(n,asset,columns):
+    suffix="-"+asset if asset else ""
+    a,b=[pd.read_csv(f".local/{prefix}{n}{suffix}.csv",index_col="day") for prefix in ["r","review"]]
+    assert a.index.equals(b.index) and a.index.is_unique and a.index.is_monotonic_increasing
+    assert np.allclose(a.y,b.y,rtol=0,atol=1e-13)
+    names=columns.split()
+    err=(a[names]-b[names]).abs()
+    assert np.isfinite(err.values).all() and err.max().max()<1e-9
+    return dict(n=len(a),first=a.index.min(),last=a.index.max(),
+        label_max=float((a.y-b.y).abs().max()),model_max=err.max().to_dict())
+
+def reconcile():
+    result={}
+    for n,keys,cols in [(23,[""],"U T TD TDV EWMA EWMAx Down Downx B Bx fast control"),
+        (30,["BTCUSDT","ETHUSDT"],"C X HAR Hplus"),
+        (33,["SOLUSDT","BNBUSDT"],"C X HAR Hplus full Hfull"),
+        (36,[""],"C Cplus HAR HARplus")]:
+        for asset in keys:
+            out=compare(n,asset,cols)
+            key=f"R{n}"+("-"+asset if asset else "")
+            result[key]=out
+            r=read(f"r{n}/results.json")
+            if asset:
+                r=r[asset]
+            assert r["n"]==out["n"]
+    put("reconciliation.json",result)
+    print("Rows matched across implementations",sum(x["n"] for x in result.values()))
+if __name__=="__main__":
+    reconcile()
