@@ -813,5 +813,80 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r57/state.md"
+  },
+  {
+    "id": "r58-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r58/state.md"
+  },
+  {
+    "id": "r59-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r59/state.md"
+  },
+  {
+    "id": "r60-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00211307002192,
+    "n": 876,
+    "outcome": "REJECTED",
+    "path": "r60/scores.csv"
+  },
+  {
+    "id": "r60-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00949223336792,
+    "n": 1546,
+    "outcome": "REJECTED",
+    "path": "r60/scores.csv"
+  },
+  {
+    "id": "r60-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00790847481225,
+    "n": 1546,
+    "outcome": "REJECTED",
+    "path": "r60/scores.csv"
+  },
+  {
+    "id": "r61-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r61/state.md"
+  },
+  {
+    "id": "r62-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00797879127825,
+    "n": 1095,
+    "outcome": "REJECTED",
+    "path": "r62/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r62-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0124514263457,
+    "n": 1095,
+    "outcome": "EXPLORATORY",
+    "path": "r62/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "DVOL-ETH",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.009555685178545326,
+    "metric": "log_range_MSE_vs_weekday",
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r63/results.json"
   }
 ]

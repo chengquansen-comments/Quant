@@ -17,7 +17,7 @@ def compare(n,asset,columns):
 
 def reconcile():
     result={}
-    for n,keys,cols in [(23,[""],"U T TD TDV EWMA EWMAx Down Downx B Bx fast control"),
+    for n,keys,cols in [(63,[""],"C Civ Crv HAR HARiv HARrv"),(23,[""],"U T TD TDV EWMA EWMAx Down Downx B Bx fast control"),
         (30,["BTCUSDT","ETHUSDT"],"C X HAR Hplus"),
         (33,["SOLUSDT","BNBUSDT"],"C X HAR Hplus full Hfull"),
         (36,[""],"C Cplus HAR HARplus"),

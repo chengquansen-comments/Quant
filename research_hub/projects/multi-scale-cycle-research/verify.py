@@ -43,10 +43,13 @@ def verify():
                 for b in ["28","84"]:
                     assert other["tests"][base]["bootstrap"][b]["p"]==row["tests"][base][b]["p"]
             continue
-        if r["path"]=="r36/results.json":
-            other=read("r36/independent.json")
+        if r["path"] in ("r36/results.json","r63/results.json"):
+            other=read(Path(r["path"]).parent/"independent.json")
             assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
-            assert other["meetings"]==g["meetings"]==22
+            if r["path"].startswith("r36"):
+                assert other["meetings"]==g["meetings"]==22
+            else:
+                assert other["n"]==g["n"]==293
             for base in ["C","HAR"]:
                 assert math.isclose(other["tests"][base]["skill"],g["tests"][base]["skill"],abs_tol=1e-10)
                 for b in ["28","84"]:
@@ -92,7 +95,7 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==7185
+    assert sum(x["n"] for x in audit.values())==7478
     assert all(r["label_max"]<1e-13 and max(r["model_max"].values())<1e-9 for r in audit.values())
     cards=read("application.json")["historical_predictive"]
     assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}
