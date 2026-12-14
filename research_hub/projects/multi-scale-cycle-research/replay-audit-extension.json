@@ -1,0 +1,32 @@
+{
+  "commit": "955ba2d3671f78389cd4cfa2d363cfdee6613ea4",
+  "date": "2026-12-14",
+  "range": "R188-R218",
+  "exit_code": 0,
+  "tracked_files": 989,
+  "normalization": "CRLF to LF",
+  "steps": [
+    "survey188",
+    "survey189",
+    "money191",
+    "attribution193",
+    "extend194",
+    "session196",
+    "concentration197",
+    "historical199",
+    "timing201",
+    "validate202",
+    "review202",
+    "gaps204",
+    "scope205",
+    "attention208",
+    "sync210",
+    "validate211",
+    "review211",
+    "closing213",
+    "finra214",
+    "short215",
+    "facility216",
+    "positions218"
+  ]
+}
