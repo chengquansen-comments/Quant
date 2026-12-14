@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "sip-early",
+  "assets": [
+    "SOXS",
+    "SOXX"
+  ],
+  "claim": "完整日内路径的 515 个首次越线窗口中 231 个在 10:00 前触及，双收盘代理都漏了其中 70 个。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r66/checks.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r67/timing.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r68/checks.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r71/sessions.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "主成本",
+    "完整未来五会话",
+    "日收锚定，纽约时间"
+  ],
+  "counterexamples": [
+    "日收和末柱收经常不同，严格完全匹配子集仅三行"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-01-03..2026-10-21",
+  "dependency": []
+}

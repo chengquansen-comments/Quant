@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "rv15-rejected",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "完整 15 分钟路径估计的实现波动没有在直接风险复核中击败简单方向波动和当日区间。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/freeze70.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r70/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r70/independent.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "仅原点当天完整性过滤"
+  ],
+  "counterexamples": [
+    "2024、2025 年相对 B 均有改善"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-10",
+  "dependency": []
+}

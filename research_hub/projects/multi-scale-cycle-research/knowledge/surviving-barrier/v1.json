@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "surviving-barrier",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "更新风险时重置损失线会错计剩余风险，加入原线距离能减少预测误差。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/63f6a74649f7a49d82e0ee7188e80407ea7be880/research_hub/projects/multi-scale-cycle-research/r72/reset.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/63f6a74649f7a49d82e0ee7188e80407ea7be880/research_hub/projects/multi-scale-cycle-research/r74/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/63f6a74649f7a49d82e0ee7188e80407ea7be880/research_hub/projects/multi-scale-cycle-research/r74/independent.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "未触及的存量路径",
+    "每个年龄单独估计"
+  ],
+  "counterexamples": [
+    "波动标准化的额外信息未通过两套基线检验"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10-13..2026-10-21",
+  "dependency": []
+}

@@ -64,3 +64,26 @@ store("split-volume",g,"SOXS 拆股成交量出现 421 个零记录，不适合�
     "2016-10..2026-10",["r52/quality.csv","r52/revisions.csv","r53/scores.csv"],
     ["同源拆股行情，最早存档值"],["SOXL 没有零值，但增量未达到 1%"])
 
+
+h="221ec1c88f222be86fa0071e2f319774661a7312"
+i="5788a78eaca336f2e0a4296aa7cbbd9933d42bae"
+j="a4a20d96b53dcb31269b73863afe0baf5dd99108"
+k="63f6a74649f7a49d82e0ee7188e80407ea7be880"
+store("calendar-extension",h,"原档案之后 52 个目标日，BTC 与 ETH 的周末增量转负，另两币删最佳周后转负。",["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT"],
+    "2026-10-22..2026-12-12",["r55/checks.csv","r56/extension.csv","r57/summary.csv"],
+    ["季初训练截止固定","后段也发生在首次提交之前"],["删除 11-14 后 BTC 与 ETH 小幅为正，不能择日"])
+store("eth-option-control",i,"ETH DVOL 的后段增量对简单对手较好，未通过复杂模型的全套门槛。",["ETHUSDT"],
+    "2026-01-01..2026-10-20",["freeze63.md","r63/results.json","r63/independent.json"],["期权指数滞后一日","仅一个测试年"],
+    ["HAR 改善 1.66%，两种区块检验均通过"],"insufficient_evidence",True)
+store("capex-cumulative",j,"同一申报的累计资本支出同比变化未改进公司相对行业收益预测。",
+    ["ADI","AMD","AVGO","MU","NVDA","ON","TXN"],"2016-10..2026-10",["design64.md","r64/coverage.csv","r65/diagnosis.csv"],
+    ["累计财年口径","仅七个固定发行人"],["2022 和 2026 的复杂模型改善为正"],"insufficient_evidence")
+store("sip-early",j,"完整日内路径的 515 个首次越线窗口中 231 个在 10:00 前触及，双收盘代理都漏了其中 70 个。",["SOXS","SOXX"],
+    "2017-01-03..2026-10-21",["r66/checks.json","r67/timing.csv","r68/checks.json","r71/sessions.csv"],
+    ["主成本","完整未来五会话","日收锚定，纽约时间"],["日收和末柱收经常不同，严格完全匹配子集仅三行"])
+store("rv15-rejected",j,"完整 15 分钟路径估计的实现波动没有在直接风险复核中击败简单方向波动和当日区间。",["SOXS"],
+    "2023-01..2026-10",["freeze70.md","r70/results.json","r70/independent.json"],
+    ["仅原点当天完整性过滤"],["2024、2025 年相对 B 均有改善"],"falsified_hypothesis",True)
+store("surviving-barrier",k,"更新风险时重置损失线会错计剩余风险，加入原线距离能减少预测误差。",["SOXS"],
+    "2016-10-13..2026-10-21",["r72/reset.csv","r74/results.json","r74/independent.json"],
+    ["未触及的存量路径","每个年龄单独估计"],["波动标准化的额外信息未通过两套基线检验"],"historical_description",True)

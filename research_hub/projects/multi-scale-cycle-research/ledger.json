@@ -1033,5 +1033,23 @@
     "origins": 1,
     "outcome": "PENDING_LABELS",
     "path": "r75/predictions.csv"
+  },
+  {
+    "id": "r76-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r76/state.md"
+  },
+  {
+    "id": "r77-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r77/state.md"
+  },
+  {
+    "id": "r78-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r78/state.md"
   }
 ]

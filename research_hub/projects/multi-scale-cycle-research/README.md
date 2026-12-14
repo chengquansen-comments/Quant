@@ -1,6 +1,6 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 研究快照**　完成 R01–R75。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
+**2026-12-14 研究快照**　完成 R01–R78。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
 [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
@@ -9,6 +9,10 @@
 [WEEK-DIRECT 1.0](r75/state.md) · [首次提交](https://github.com/chengquansen-comments/Quant/blob/63f6a74649f7a49d82e0ee7188e80407ea7be880/research_hub/projects/multi-scale-cycle-research/r75/predictions.csv) · [冻结](freeze75.md) · [校验](forward75.py)
 
 四个资产共同使用 12 月 12 日收盘状态，预测 2026-12-15 至 21 各 UTC 日的对数振幅。七个期限、一个信息原点，不能视为 28 个独立事件。没有调度或自动采集。
+
+[R76 成熟边界](r76/state.md) · [R77 原提交重算](r77/checks.csv) · [R78 同期限历史参照](r78/comparison.csv) · [分位](r78/quantiles.csv) · [协议](design77.md) · [计算](weeks78.py)
+
+152 个历史周只用于说明同期限误差分布。完整星期相对周末二分的改善，BTC 与 ETH 分别为 3.55%、1.75%，SOL 与 BNB 为 0.04%、−0.60%。不能算新增独立验证。
 
 ## SOXS 的真实盘中风险
 

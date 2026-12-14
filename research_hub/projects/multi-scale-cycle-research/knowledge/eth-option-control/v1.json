@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "eth-option-control",
+  "assets": [
+    "ETHUSDT"
+  ],
+  "claim": "ETH DVOL 的后段增量对简单对手较好，未通过复杂模型的全套门槛。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/5788a78eaca336f2e0a4296aa7cbbd9933d42bae/research_hub/projects/multi-scale-cycle-research/freeze63.md",
+    "https://github.com/chengquansen-comments/Quant/blob/5788a78eaca336f2e0a4296aa7cbbd9933d42bae/research_hub/projects/multi-scale-cycle-research/r63/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/5788a78eaca336f2e0a4296aa7cbbd9933d42bae/research_hub/projects/multi-scale-cycle-research/r63/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "期权指数滞后一日",
+    "仅一个测试年"
+  ],
+  "counterexamples": [
+    "HAR 改善 1.66%，两种区块检验均通过"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-01-01..2026-10-20",
+  "dependency": []
+}

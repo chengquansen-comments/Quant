@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "calendar-extension",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "claim": "原档案之后 52 个目标日，BTC 与 ETH 的周末增量转负，另两币删最佳周后转负。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/221ec1c88f222be86fa0071e2f319774661a7312/research_hub/projects/multi-scale-cycle-research/r55/checks.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/221ec1c88f222be86fa0071e2f319774661a7312/research_hub/projects/multi-scale-cycle-research/r56/extension.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/221ec1c88f222be86fa0071e2f319774661a7312/research_hub/projects/multi-scale-cycle-research/r57/summary.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "季初训练截止固定",
+    "后段也发生在首次提交之前"
+  ],
+  "counterexamples": [
+    "删除 11-14 后 BTC 与 ETH 小幅为正，不能择日"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-10-22..2026-12-12",
+  "dependency": []
+}

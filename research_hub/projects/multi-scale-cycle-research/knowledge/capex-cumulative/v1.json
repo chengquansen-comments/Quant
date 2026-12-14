@@ -1,0 +1,33 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "capex-cumulative",
+  "assets": [
+    "ADI",
+    "AMD",
+    "AVGO",
+    "MU",
+    "NVDA",
+    "ON",
+    "TXN"
+  ],
+  "claim": "同一申报的累计资本支出同比变化未改进公司相对行业收益预测。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/design64.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r64/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a4a20d96b53dcb31269b73863afe0baf5dd99108/research_hub/projects/multi-scale-cycle-research/r65/diagnosis.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "累计财年口径",
+    "仅七个固定发行人"
+  ],
+  "counterexamples": [
+    "2022 和 2026 的复杂模型改善为正"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10..2026-10",
+  "dependency": []
+}

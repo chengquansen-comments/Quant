@@ -46,3 +46,12 @@
 |F18|VXSMH 对 VXN 的相对信息|[R48](r48/state.md) 退两个会话后样本不足|
 |F19|预排美国休市和 UTC 20 时日历迁移|[R50](r50/state.md)、[R54](r54/state.md) 未达到全窗或时长条件|
 |F20|SOXL 相对成交活动|[R52](r52/state.md)、[R53](r53/state.md) 无法代表净持仓|
+
+|族|后续证据|结论|
+|---|---|---|
+|F21|[纽约联储利率](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates) 有担保与无担保隔夜差|[R60](r60/state.md) 各资产未通过|
+|F22|[Deribit](https://insights.deribit.com/exchange-updates/deribit-launches-volatility-index/) 期权信息相对已含日历的模型|[R63](r63/state.md) ETH 在复杂对手上改善不足|
+|F23|[申报内比较](design64.md)的累计资本开支|[R65](r65/state.md) 不能从固定样本推断产能投资收益|
+|F24|[逐柱实现方差](design68.md)与开盘前后越线|[R70](r70/state.md) 未优于 Down 或当日区间，[R71](r71/state.md) 早触及显著影响口径|
+|F25|滚动观察已存续空头离原始损失线的距离|[R74](r74/state.md) 账户状态有用，标准化额外信息不通过|
+|F26|一次信息原点直接预测未来 3–9 日的典型振幅|[R75](r75/state.md) 仅前置记录，[R78](r78/state.md) 为历史参照|
