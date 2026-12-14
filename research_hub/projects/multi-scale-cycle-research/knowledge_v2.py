@@ -105,3 +105,20 @@ store("shape-misses",m,"按原点 EWMA 对历史不利路径归一化，BTC 与 
 store("state-coverage",m,"扩窗和近年上四分位定义在 BTC 复核段分别标高 52、307 次。",["BTCUSDT","ETHUSDT","SMH","SOXS","SOXX"],
     "2024-01..2026-10",["r88/coverage.csv","r89/bias.csv"],["使用已经成熟的训练行，不重新校准"],
     ["SOXS 两定义标高总数仅差一行，但 51 行归属不同"])
+
+n="ddbb35b72f05f310dddd353f2dccbb3ae69df73b"
+o="bf6a5d9561e17e34196a7cb431d10013ddf2ea88"
+p="497b3e996487573edb0858d3f5d2b0811101377b"
+store("delivery-missing",n,"按固定剩余期限切换的两币交割日档均有 143 日缺口，七日方向未见改善。",["BTCUSDT","ETHUSDT"],
+    "2021-04..2026-10",["r90/coverage.csv","r90/roll.csv","r92/scores.csv"],
+    ["至少 21 天剩余期限","不跨空档延用旧约"],["不能凭月度数据空档断言合约当时不可用"])
+store("pre-state",o,"历史盘前位移使 SOXS 五日事件 Brier 评分降低，不能提前到前一晚。",["SOXS"],
+    "2023-01-03..2026-10-15",["freeze102.md","r102/results.json","r102/independent.json","r103/contribution.csv"],
+    ["纽约 09:20 观察，09:15 前末价","沿用前日收盘名义和主成本情景"],
+    ["2026 年 Down 更新后仍低估 6.40 个百分点","未触及组损失反而变大"],"historical_description",True)
+store("pre-sparse",p,"共同覆盖的 948 个原点里三个盘前更新时间的 B 误差改善接近。",["SOXS"],
+    "2023-01..2026-10",["r104/delay.csv","r104/cutoffs.csv","r104/coverage.csv"],
+    ["三组相同原点、各以当季前成熟标签重估"],["低于训练笔数下四分位的复核样本为零，不能证明稀疏期可靠"])
+store("stable-denominator","59c509b2c3131bd46f9eee7189b64017713f4247","稳定币存量对 BTC/ETH 方向虽胜 B，却不如固定 0.5 与训练均值。",
+    ["BTCUSDT","ETHUSDT"],"2024-01..2025-12",["design110.md","r110/coverage.csv","r111/scores.csv"],
+    ["不同链覆盖不完整","滞后七日的回补代理"],["两年相对 B 都正，无法替代同日简单对手"],"falsified_hypothesis")

@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "stable-denominator",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "稳定币存量对 BTC/ETH 方向虽胜 B，却不如固定 0.5 与训练均值。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/59c509b2c3131bd46f9eee7189b64017713f4247/research_hub/projects/multi-scale-cycle-research/design110.md",
+    "https://github.com/chengquansen-comments/Quant/blob/59c509b2c3131bd46f9eee7189b64017713f4247/research_hub/projects/multi-scale-cycle-research/r110/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/59c509b2c3131bd46f9eee7189b64017713f4247/research_hub/projects/multi-scale-cycle-research/r111/scores.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "不同链覆盖不完整",
+    "滞后七日的回补代理"
+  ],
+  "counterexamples": [
+    "两年相对 B 都正，无法替代同日简单对手"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01..2025-12",
+  "dependency": []
+}

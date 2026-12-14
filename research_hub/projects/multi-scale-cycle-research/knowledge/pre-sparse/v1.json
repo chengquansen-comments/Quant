@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "pre-sparse",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "共同覆盖的 948 个原点里三个盘前更新时间的 B 误差改善接近。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/497b3e996487573edb0858d3f5d2b0811101377b/research_hub/projects/multi-scale-cycle-research/r104/delay.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/497b3e996487573edb0858d3f5d2b0811101377b/research_hub/projects/multi-scale-cycle-research/r104/cutoffs.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/497b3e996487573edb0858d3f5d2b0811101377b/research_hub/projects/multi-scale-cycle-research/r104/coverage.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "三组相同原点、各以当季前成熟标签重估"
+  ],
+  "counterexamples": [
+    "低于训练笔数下四分位的复核样本为零，不能证明稀疏期可靠"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-10",
+  "dependency": []
+}

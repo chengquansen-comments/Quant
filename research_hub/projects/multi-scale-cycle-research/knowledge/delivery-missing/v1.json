@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "delivery-missing",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "按固定剩余期限切换的两币交割日档均有 143 日缺口，七日方向未见改善。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ddbb35b72f05f310dddd353f2dccbb3ae69df73b/research_hub/projects/multi-scale-cycle-research/r90/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ddbb35b72f05f310dddd353f2dccbb3ae69df73b/research_hub/projects/multi-scale-cycle-research/r90/roll.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ddbb35b72f05f310dddd353f2dccbb3ae69df73b/research_hub/projects/multi-scale-cycle-research/r92/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "至少 21 天剩余期限",
+    "不跨空档延用旧约"
+  ],
+  "counterexamples": [
+    "不能凭月度数据空档断言合约当时不可用"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2021-04..2026-10",
+  "dependency": []
+}

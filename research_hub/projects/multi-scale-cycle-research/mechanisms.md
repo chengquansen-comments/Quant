@@ -61,3 +61,11 @@
 |F27|[投资与现金流](https://www.nber.org/papers/w26060)相关的营业利润利息覆盖变化|[R81](r81/state.md) 只有六公司，未胜原模型|
 |F28|[平均相关](https://www.sciencedirect.com/science/article/abs/pii/S0304405X10000437)反映个体共同波动|[R83](r83/state.md) 价格短期风险目标不支持稳定增量|
 |F29|用当时波动单位重放训练期历史不利路径分布|[R86](r86/state.md) 后段反向，[R89](r89/state.md) 高波动组长期参照失衡|
+
+|族|独立状态或来源|边界|
+|---|---|---|
+|F30|[季度基差](design90.md)与[链上费用](design93.md)|R90–94 不把合约换月缺口补成可交易价格|
+|F31|[跨市场分割](https://mitsloan.mit.edu/cfi/trading-and-arbitrage-cryptocurrency-markets)与 USDT 计价差|[R96](r96/state.md) 日末并非同步报价|
+|F32|[盘前状态](freeze102.md)、[同钟 VWAP](design104.md)、[亚洲市场](design106.md)|R102 只验证时钟推进，后两项不通过|
+|F33|既有外推误差再校准|[R109](r109/state.md) 平均偏差改善但整体损失变差|
+|F34|[稳定币结算需求](https://www.bis.org/publications/working-paper-1219-stablecoins-money-market-funds-and-monetary-policy)|[R111](r111/state.md) 两年样本与弱对手均限制解释|

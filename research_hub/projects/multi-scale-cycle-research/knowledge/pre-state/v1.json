@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "pre-state",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "历史盘前位移使 SOXS 五日事件 Brier 评分降低，不能提前到前一晚。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/bf6a5d9561e17e34196a7cb431d10013ddf2ea88/research_hub/projects/multi-scale-cycle-research/freeze102.md",
+    "https://github.com/chengquansen-comments/Quant/blob/bf6a5d9561e17e34196a7cb431d10013ddf2ea88/research_hub/projects/multi-scale-cycle-research/r102/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/bf6a5d9561e17e34196a7cb431d10013ddf2ea88/research_hub/projects/multi-scale-cycle-research/r102/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/bf6a5d9561e17e34196a7cb431d10013ddf2ea88/research_hub/projects/multi-scale-cycle-research/r103/contribution.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "纽约 09:20 观察，09:15 前末价",
+    "沿用前日收盘名义和主成本情景"
+  ],
+  "counterexamples": [
+    "2026 年 Down 更新后仍低估 6.40 个百分点",
+    "未触及组损失反而变大"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01-03..2026-10-15",
+  "dependency": []
+}
