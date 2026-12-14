@@ -2637,5 +2637,17 @@
     "n": 105,
     "outcome": "BLOCKED",
     "path": "r240/results.json"
+  },
+  {
+    "id": "r241-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r241/state.md"
+  },
+  {
+    "id": "r242-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r242/state.md"
   }
 ]
