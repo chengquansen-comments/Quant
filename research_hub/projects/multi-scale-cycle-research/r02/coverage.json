@@ -1,0 +1,11 @@
+{
+  "weeks": 520,
+  "different": 519,
+  "sign_change_including_zero": 130,
+  "opposite": 114,
+  "median_abs_diff": 0.024700000000000003,
+  "credit_start": "2023-12-14",
+  "credit_end": "2026-10-21",
+  "credit_dates": 711,
+  "max_disjoint_5d": 142
+}
