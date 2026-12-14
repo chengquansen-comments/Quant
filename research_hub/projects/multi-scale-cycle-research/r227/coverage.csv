@@ -1,0 +1,4 @@
+experiment,asset,n,old_union,old_intersection,old_min,old_max,groups,min_size,max_size
+R191,BTCUSDT,326,113,64,80,80,5,63,66
+R191,ETHUSDT,326,113,64,80,80,5,63,66
+R222,BTCUSDT,669,122,19,22,23,30,22,23
