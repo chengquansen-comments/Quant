@@ -13,7 +13,7 @@
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
 |L2|REJECTED|10|
-|OBSERVATIONAL|DESCRIPTIVE|92|
+|OBSERVATIONAL|DESCRIPTIVE|94|
 
 ## 入口与恢复
 
@@ -193,6 +193,8 @@
 |[R159 Bitstamp 目标对账](r159/state.md)|[labels.csv](r159/labels.csv)|
 |[R160 双对数振幅跨场所独立复核](r160/state.md)|[freeze160.md](freeze160.md) · [independent.json](r160/independent.json) · [results.json](r160/results.json)|
 |[R161 外延反证跨市场](r161/state.md)|[design161.md](design161.md) · [stress.csv](r161/stress.csv)|
+|[R162 意外大幅的事后切片](r162/state.md)|[design162.md](design162.md) · [slices.csv](r162/slices.csv)|
+|[R163 条件分位压力](r163/state.md)|[pinball.csv](r163/pinball.csv)|
 
 ## 知识与反证
 
@@ -287,15 +289,15 @@
 
 [taiwan107.py](taiwan107.py) · [test_score76.py](test_score76.py) · [tff130.py](tff130.py) · [trace135.py](trace135.py) · [transfer.py](transfer.py)
 
-[transfer160.py](transfer160.py) · [transfer33.py](transfer33.py) · [update.py](update.py) · [update109.py](update109.py) · [validate102.py](validate102.py)
+[transfer160.py](transfer160.py) · [transfer33.py](transfer33.py) · [update.py](update.py) · [update109.py](update109.py) · [upper163.py](upper163.py)
 
-[validate119.py](validate119.py) · [validate126.py](validate126.py) · [validate131.py](validate131.py) · [validate147.py](validate147.py) · [validate30.py](validate30.py)
+[validate102.py](validate102.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py) · [validate131.py](validate131.py) · [validate147.py](validate147.py)
 
-[validate36.py](validate36.py) · [validate54.py](validate54.py) · [validate63.py](validate63.py) · [validate70.py](validate70.py) · [validate74.py](validate74.py)
+[validate30.py](validate30.py) · [validate36.py](validate36.py) · [validate54.py](validate54.py) · [validate63.py](validate63.py) · [validate70.py](validate70.py)
 
-[validate86.py](validate86.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py) · [venues58.py](venues58.py) · [verify.py](verify.py)
+[validate74.py](validate74.py) · [validate86.py](validate86.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py) · [venues58.py](venues58.py)
 
-[vintages.py](vintages.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py)
+[verify.py](verify.py) · [vintages.py](vintages.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py)
 
 
 ## 基础协议与输入指纹
