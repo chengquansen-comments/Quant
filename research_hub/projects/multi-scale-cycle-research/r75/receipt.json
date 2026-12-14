@@ -1,0 +1,13 @@
+{
+  "freeze": "4f638a879de7f588d902b1d69f96183c73fa6efa",
+  "recorded_utc": "2026-12-14T03:17:17.669033+00:00",
+  "sha256_lf": "39c6955844d70673ac2a596c96c1962503e756eb5ac67ce46b05334323606530",
+  "model": "WEEK-DIRECT 1.0",
+  "last_input": "2026-12-12",
+  "rows": 28,
+  "origins": 1,
+  "first_target": "2026-12-15",
+  "last_target": "2026-12-21",
+  "scored": 0,
+  "status": "PENDING_LABELS"
+}
