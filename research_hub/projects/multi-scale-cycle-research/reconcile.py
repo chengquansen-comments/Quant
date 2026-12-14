@@ -37,6 +37,7 @@ def reconcile():
             if asset:
                 r=r[asset]
             assert r["n"]==out["n"]
+    result["R131"]=compare(131,"","U T TD TDV Down EWMA B X fast control")
     result["R126"]=compare(126,"","U S C SG CG P PZ")
     result["R119"]=compare(119,"","structural SG CG U S C scaled gap")
     result["R102"]=compare(102,"","U gap B BG Down DG")

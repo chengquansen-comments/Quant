@@ -1591,5 +1591,60 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r127/state.md"
+  },
+  {
+    "id": "r128-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r128/state.md"
+  },
+  {
+    "id": "r129-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r129/state.md"
+  },
+  {
+    "id": "r130-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0167843363915,
+    "n": 267,
+    "outcome": "REJECTED",
+    "path": "r130/scores.csv"
+  },
+  {
+    "id": "r130-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0187820892145,
+    "n": 137,
+    "outcome": "EXPLORATORY",
+    "path": "r130/scores.csv"
+  },
+  {
+    "id": "r130-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00046497716181,
+    "n": 306,
+    "outcome": "REJECTED",
+    "path": "r130/scores.csv"
+  },
+  {
+    "id": "COT-ETH",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.05785420871363378,
+    "metric": "Brier",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r131/results.json"
+  },
+  {
+    "id": "r132-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r132/state.md"
   }
 ]

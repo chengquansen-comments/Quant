@@ -23,6 +23,11 @@ def extend(s,t):
     assert not (s.notna()&new.notna()).any()
     return s.combine_first(new)
 df,h=frame(k,extend(x,v),extend(c,mgr))
+# The old training window is bounded by label maturity, including carried inputs.
+crossing=df.index.to_series().lt("2026-01-01") & df.end.ge(pd.Timestamp(stop))
+assert df.loc[crossing].dropna().shape[0]==18
+df=df.loc[~crossing]
+assert df.loc[:"2025-12-31"].dropna().end.max()<pd.Timestamp(stop)
 pred=evaluate(df,"2026","2027")
 g=pred[pred.index.isin(v.index)]
 g.to_csv(".local/r131.csv",lineterminator="\n")
@@ -32,7 +37,7 @@ q=loss.groupby(g.index.to_period("Q")).sum()
 annual=1-q.X/q.B
 best=(loss.B-loss.X).rolling(4).sum().idxmax()
 rest=loss[(loss.index>best)|(loss.index<=best-pd.Timedelta(days=28))]
-out=dict(n=len(g),events=int(g.y.sum()),first=g.index[0].date().isoformat(),last=g.index[-1].date().isoformat(),
+out=dict(training={str(q):int(t.n_train.iloc[0]) for q,t in g.groupby(g.index.to_period("Q"))},n=len(g),events=int(g.y.sum()),first=g.index[0].date().isoformat(),last=g.index[-1].date().isoformat(),
     brier=loss.mean().to_dict(),skill=1-loss.X.mean()/loss.B.mean(),quarters={str(i):v for i,v in annual.items()},
     omit4=1-rest.X.mean()/rest.B.mean(),bootstrap={},status="BLOCKED",freeze=freeze)
 rejected=["years","separated","publication_version"]

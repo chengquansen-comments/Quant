@@ -33,6 +33,14 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r131/results.json":
+            other=read("r131/independent.json")
+            assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
+            assert list(g["training"].values())==[v for k,v in other["training"].items() if k.startswith("2026-")]==[1494,1562,1653,1745]
+            assert math.isclose(g["skill"],other["skill"],abs_tol=1e-10)
+            for b in ("4","12"):
+                assert other["bootstrap"][b]["p"]==g["bootstrap"][b]["p"]
+            continue
         if r["path"]=="r126/results.json":
             other=read("r126/independent.json")
             assert other["status"]==g["status"]==r["outcome"]=="HISTORICAL_UPDATE_ONLY"
@@ -149,7 +157,7 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==16230
+    assert sum(x["n"] for x in audit.values())==16269
     assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119")
     assert all(max(r["model_max"].values())<1e-9 for r in audit.values())
     precision=read("r119/precision.json")
