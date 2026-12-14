@@ -1,0 +1,127 @@
+{
+  "99a66a32fa8d1ae5bb81f4e30ae97bdee3dfb3724d8ca852947ee1f66769a30d.json.gz": {
+    "CIK0000006281-submissions-001.json": {
+      "symbol": "ADI",
+      "sha": "551fd8128add1ede2be6e74f73b81ef8438f2f3b88f92c0adac37c31c91d1738",
+      "first": "1994-02-07",
+      "last": "2019-02-20",
+      "n": 1800
+    },
+    "submissions": {
+      "symbol": "ADI",
+      "sha": "2412d1aa158a495d788c59d4126d4c32f4cdff8d03e1a5385b41197f7f52d8ea",
+      "first": "2019-02-25",
+      "last": "2026-11-09",
+      "n": 1000
+    }
+  },
+  "260f38e449172e8377431a5f0b72498a3726fd6b1e10af4665520aca12e9e050.json.gz": {
+    "CIK0000002488-submissions-001.json": {
+      "symbol": "AMD",
+      "sha": "da0bd804bef932deaf701b97f212686a6d6e3e4551d4d1344b3796375e60a626",
+      "first": "2003-09-22",
+      "last": "2017-12-18",
+      "n": 2000
+    },
+    "submissions": {
+      "symbol": "AMD",
+      "sha": "42ed7e8637892f710dc2a8b572502c36cb099bceff0ae22d7a443c53df37eeb5",
+      "first": "2017-12-28",
+      "last": "2026-11-16",
+      "n": 1009
+    }
+  },
+  "9246223a7d86150b0c57ce2034e3e1324549619ac5426ede54163f3bb4cf20b6.json.gz": {
+    "submissions": {
+      "symbol": "AMD",
+      "sha": "093b16f313df99a0ea49a120b78517ce575717bd71ad0d64fc1d45872dc910c7",
+      "first": "2017-12-28",
+      "last": "2026-11-13",
+      "n": 1004
+    }
+  },
+  "b414bb00bc99829c120bab97f2be89ee47fa2aed8d8a574a0aeafbd1bd0c3ab8.json.gz": {
+    "submissions": {
+      "symbol": "AVGO",
+      "sha": "41ec85346d2b5ffbd8358ab2d3ef9400598660be94281edacf784da984097866",
+      "first": "2018-02-06",
+      "last": "2026-10-27",
+      "n": 999
+    }
+  },
+  "69be5b99d4609055f713e2798effac5c4f91b35207b8639f3d0fb7b79d882e4b.json.gz": {
+    "submissions": {
+      "symbol": "MU",
+      "sha": "515dd342068a593add3ee48f35aea70d5bf178c3ab600e06dd986a47346842cd",
+      "first": "2017-10-19",
+      "last": "2026-11-12",
+      "n": 1000
+    }
+  },
+  "9c641bd8828cf99e3e47f474f1f121858b0e652f615f40bc07ec6303d58f94ca.json.gz": {
+    "CIK0000723125-submissions-001.json": {
+      "symbol": "MU",
+      "sha": "72ba98b43018e581ddd6853e5ae2d1eacf11495f9dbb5ab1e72c8bbda4bd45fa",
+      "first": "1994-01-06",
+      "last": "2017-10-18",
+      "n": 1799
+    },
+    "submissions": {
+      "symbol": "MU",
+      "sha": "515dd342068a593add3ee48f35aea70d5bf178c3ab600e06dd986a47346842cd",
+      "first": "2017-10-19",
+      "last": "2026-11-12",
+      "n": 1000
+    }
+  },
+  "31e3db09c16d72345fc3c4e617489b2076beea0971f4b82413e9f3d373389049.json.gz": {
+    "submissions": {
+      "symbol": "NVDA",
+      "sha": "7cbfb234acae4a666ed049cd86157c2a7daf5a89dd4083af31a1da6831793096",
+      "first": "2020-09-18",
+      "last": "2026-11-12",
+      "n": 1000
+    }
+  },
+  "b52b2bcff888b711a13c54d194ca85a23bb51cb2d41b3597cb7a16b7b2aa7ee5.json.gz": {
+    "CIK0001045810-submissions-001.json": {
+      "symbol": "NVDA",
+      "sha": "b93ba441edc3e41b1ed7489ff08582cdfda23a3bd0b4bbd3acbbd8d1ecd444e5",
+      "first": "1998-03-06",
+      "last": "2020-09-17",
+      "n": 1491
+    },
+    "submissions": {
+      "symbol": "NVDA",
+      "sha": "84d40a550596382bc042628d4fa11620b6feec9f588003ac1b4ec2307b97e3fc",
+      "first": "2020-09-18",
+      "last": "2026-11-16",
+      "n": 1001
+    }
+  },
+  "3a0a38891848391bc9742e7976d931f5b882cd57afd7f64199c527d346583073.json.gz": {
+    "submissions": {
+      "symbol": "ON",
+      "sha": "faffd0b68f0a546ea0311d92386a0654862948c6316c024d680969678f603cbf",
+      "first": "2016-09-02",
+      "last": "2026-11-12",
+      "n": 1000
+    }
+  },
+  "2598bd41277d5e73ac7046a203e0505c9ab7f8fa82e7cdde7614e48a5aa1c19c.json.gz": {
+    "CIK0000097476-submissions-001.json": {
+      "symbol": "TXN",
+      "sha": "d65b926b1e4c8739bdd629f53622f385f861947e8cf35c2a61c3223d75119bbd",
+      "first": "2003-02-14",
+      "last": "2017-01-30",
+      "n": 2001
+    },
+    "submissions": {
+      "symbol": "TXN",
+      "sha": "7400115d6a6d7208ea93ed4ca45c785ca937a317fd9ed6a4d0276dca05f2d329",
+      "first": "2017-02-02",
+      "last": "2026-11-13",
+      "n": 1002
+    }
+  }
+}
