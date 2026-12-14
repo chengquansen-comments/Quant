@@ -2018,5 +2018,118 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r170/state.md"
+  },
+  {
+    "id": "r171-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r171/state.md"
+  },
+  {
+    "id": "r172-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00213058384098,
+    "n": 1644,
+    "outcome": "REJECTED",
+    "path": "r172/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r172-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00162915042487,
+    "n": 1644,
+    "outcome": "REJECTED",
+    "path": "r172/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r172-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L1",
+    "skill": -0.00655616091089,
+    "n": 887,
+    "outcome": "REJECTED",
+    "path": "r172/scores.csv",
+    "metric": "absolute_log_return_MSE"
+  },
+  {
+    "id": "r173-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r173/state.md"
+  },
+  {
+    "id": "r174-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r174/state.md"
+  },
+  {
+    "id": "r175-BTCUSDT-rv",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00727696259381,
+    "n": 905,
+    "outcome": "REJECTED",
+    "path": "r175/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r175-BTCUSDT-bv",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00322919948035,
+    "n": 905,
+    "outcome": "REJECTED",
+    "path": "r175/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r175-ETHUSDT-rv",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00890520295611,
+    "n": 909,
+    "outcome": "REJECTED",
+    "path": "r175/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r175-ETHUSDT-bv",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00146358609903,
+    "n": 909,
+    "outcome": "REJECTED",
+    "path": "r175/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r176-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r176/state.md"
+  },
+  {
+    "id": "r177-risk",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.000436034544719,
+    "n": 671,
+    "outcome": "REJECTED",
+    "path": "r177/scores.csv"
+  },
+  {
+    "id": "r177-remaining",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00608769213003,
+    "n": 674,
+    "outcome": "REJECTED",
+    "path": "r177/scores.csv",
+    "metric": "log_ratio_MSE"
   }
 ]
