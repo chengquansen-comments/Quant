@@ -1,0 +1,10 @@
+{
+  "original": 669,
+  "greedy_rows": 673,
+  "distinct": 122,
+  "common": 19,
+  "unused": 547,
+  "covered_by_every_phase": 19,
+  "calendar_min": 22,
+  "calendar_max": 23
+}
