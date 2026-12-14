@@ -1,0 +1,29 @@
+{
+  "commit": "f24d4c668e7b885f5c8d120c5c4ec504264f77b2",
+  "date": "2026-12-14",
+  "range": "R236-R251",
+  "exit_code": 0,
+  "tracked_files": 1159,
+  "normalization": "CRLF to LF",
+  "steps": [
+    "volume236",
+    "volume237",
+    "filing238",
+    "filing239",
+    "validate240",
+    "review240",
+    "gross241",
+    "pairs242",
+    "comparatives243",
+    "event244",
+    "predict245",
+    "scope245",
+    "fund246",
+    "fund247",
+    "basket248",
+    "basket249",
+    "validate250",
+    "review250",
+    "train251"
+  ]
+}
