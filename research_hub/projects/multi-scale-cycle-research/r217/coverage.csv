@@ -1,0 +1,4 @@
+asset,n,eligible,split,revised,chain_mismatch,unflagged,reported_one,reconstructed_under_one,median_reconstructed,common_days,corr_stock_volume
+SOXS,212,204,6,2,2,0,211,211,0.143621934976,19,0.153785361409
+SOXL,212,206,1,5,5,0,212,212,0.199271425631,20,0.457261112482
+SOXX,212,207,1,4,4,0,26,26,1.82496707207,21,0.0253659383724

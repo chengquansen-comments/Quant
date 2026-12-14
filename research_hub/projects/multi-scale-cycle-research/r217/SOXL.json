@@ -1,0 +1,35 @@
+{
+  "sha256": "7c40c132c97df816a7ab4e840837aff8718ff1856b5bf285d57afa9b3c9a709d",
+  "valid": {
+    "currentShortPositionQuantity": [
+      "2017-12-29",
+      "2026-10-15",
+      212
+    ],
+    "previousShortPositionQuantity": [
+      "2017-12-29",
+      "2026-10-15",
+      212
+    ],
+    "averageDailyVolumeQuantity": [
+      "2017-12-29",
+      "2026-10-15",
+      212
+    ],
+    "daysToCoverQuantity": [
+      "2017-12-29",
+      "2026-10-15",
+      212
+    ],
+    "stockSplitFlag": [
+      "2021-03-15",
+      "2021-03-15",
+      1
+    ],
+    "revisionFlag": [
+      "2021-06-15",
+      "2025-12-15",
+      5
+    ]
+  }
+}
