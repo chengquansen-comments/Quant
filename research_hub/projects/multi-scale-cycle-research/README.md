@@ -18,6 +18,10 @@
 
 [R29 开盘越线](r29/touch.csv) · [解释](r29/state.md)　SOXS 主情景 532 个触及窗口中 116 个首次触及日开盘已越线。
 
+## 独立实现逐行核对
+
+[R23、R30、R33、R36 对账](reconciliation.json)共 5,817 行，按币种和目标分别比对，原点与标签一致。重复历史、关联资产不能把这些行当作相互独立。可在完成独立复算后运行 [reconcile.py](reconcile.py)。
+
 ## 跨市场风险
 
 [R34 原始日程](r34/tentative.csv) · [R35 评分](r35/scores.csv) · [R36 独立复核](r36/state.md) · [R37 日期审计](r37/coverage.csv) · [R38 开盘前结果](r38/scores.csv)

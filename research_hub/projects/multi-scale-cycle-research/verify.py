@@ -81,6 +81,12 @@ def verify():
         assert review.get("max_error",review.get("max_probability_error"))<6e-9
         n+=r["n"]
     assert n==5560
+    audit=read("reconciliation.json")
+    assert sum(x["n"] for x in audit.values())==5817
+    assert all(r["label_max"]<1e-13 and max(r["model_max"].values())<1e-9 for r in audit.values())
+    cards=read("application.json")["historical_predictive"]
+    assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}
+    assert all((home/x["card"]).is_file() for x in cards)
     from update import extend
     assert ledger==extend(ledger[:29])
     print("OK", count, "checkpoints,",len(records),"records,",len(ledger),"ledger rows")

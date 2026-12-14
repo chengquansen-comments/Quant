@@ -97,5 +97,10 @@
       "action": "先数正负支持，再做残差诊断"
     }
   ],
-  "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。"
+  "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。",
+  "in_progress": {
+    "R39": "oi39.py，恢复时复用本地按周下载的压缩包",
+    "R40": "分析脚本 residual40.py 已冻结，等待 R39",
+    "R41-R43": "并行完成，见各自 state.md、design41.md、design43.md。待 R39–40 完成后合并顺序索引"
+  }
 }
