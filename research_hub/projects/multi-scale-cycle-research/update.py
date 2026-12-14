@@ -19,6 +19,10 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
+            if folder in ["r265","r266"]:
+                assert row["pass_screen"]=="False"
+                ledger[-1]["outcome"]="BLOCKED"
+                ledger[-1]["metric"]="Fisher_z_MSE" if folder=="r265" else "log_relative_RV_MSE"
             if folder=="r98" or (folder in ("r101","r107","r158","r239","r177","r210") and row["id"]=="remaining"):
                 ledger[-1]["metric"]="log_ratio_MSE"
             if folder=="r201":
@@ -40,6 +44,11 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==267:
+            for key,r in read("r267/results.json").items():
+                ledger.append(dict(id="CO-RISK-"+key,asset="BTCETHUSDT",stage="L2",skill=r["tests"]["C_28"]["skill"],
+                   metric="Fisher_z_MSE" if key.startswith("z") else "log_relative_RV_MSE",
+                   n=r["n"],outcome=r["status"],path="r267/results.json"))
         elif n==250:
             r=read("r250/results.json")
             ledger.append(dict(id="BASKET-FUND",asset="Z2ALTUSDT",stage="L2",skill=r["tests"]["C_28"]["skill"],

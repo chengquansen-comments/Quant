@@ -2851,5 +2851,109 @@
     "n": 186,
     "outcome": "REJECTED",
     "path": "r262/scores.csv"
+  },
+  {
+    "id": "r263-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r263/state.md"
+  },
+  {
+    "id": "r264-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r264/state.md"
+  },
+  {
+    "id": "r265-z-full",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": 0.0812501578821,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r265/scores.csv",
+    "metric": "Fisher_z_MSE"
+  },
+  {
+    "id": "r265-z-weekend",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": 0.0356587859517,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r265/scores.csv",
+    "metric": "Fisher_z_MSE"
+  },
+  {
+    "id": "r266-q-full",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": 0.113410892478,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r266/scores.csv",
+    "metric": "log_relative_RV_MSE"
+  },
+  {
+    "id": "r266-q-weekend",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": 0.0886028639389,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r266/scores.csv",
+    "metric": "log_relative_RV_MSE"
+  },
+  {
+    "id": "CO-RISK-z-full",
+    "asset": "BTCETHUSDT",
+    "stage": "L2",
+    "skill": 0.11053776585311692,
+    "metric": "Fisher_z_MSE",
+    "n": 962,
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r267/results.json"
+  },
+  {
+    "id": "CO-RISK-z-weekend",
+    "asset": "BTCETHUSDT",
+    "stage": "L2",
+    "skill": 0.056631350677298076,
+    "metric": "Fisher_z_MSE",
+    "n": 962,
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r267/results.json"
+  },
+  {
+    "id": "CO-RISK-q-full",
+    "asset": "BTCETHUSDT",
+    "stage": "L2",
+    "skill": 0.178952390517923,
+    "metric": "log_relative_RV_MSE",
+    "n": 962,
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r267/results.json"
+  },
+  {
+    "id": "CO-RISK-q-weekend",
+    "asset": "BTCETHUSDT",
+    "stage": "L2",
+    "skill": 0.12064822408813536,
+    "metric": "log_relative_RV_MSE",
+    "n": 962,
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r267/results.json"
+  },
+  {
+    "id": "r268-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r268/state.md"
+  },
+  {
+    "id": "r269-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r269/state.md"
   }
 ]

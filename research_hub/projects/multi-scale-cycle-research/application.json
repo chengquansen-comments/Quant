@@ -98,5 +98,39 @@
       "reading": "UNKNOWN",
       "card": "cards/ORIGINAL-PRE-SOXS.md"
     }
+  ],
+  "historical_limited": [
+    {
+      "id": "CO-RISK-z-full",
+      "asset": "BTCETHUSDT",
+      "status": "HISTORICAL_LIMITED",
+      "version": "1.1",
+      "reading": "UNKNOWN",
+      "card": "cards/CO-RISK-Z.md"
+    },
+    {
+      "id": "CO-RISK-z-weekend",
+      "asset": "BTCETHUSDT",
+      "status": "HISTORICAL_LIMITED",
+      "version": "1.1",
+      "reading": "UNKNOWN",
+      "card": "cards/CO-RISK-Z.md"
+    },
+    {
+      "id": "CO-RISK-q-full",
+      "asset": "BTCETHUSDT",
+      "status": "HISTORICAL_LIMITED",
+      "version": "1.1",
+      "reading": "UNKNOWN",
+      "card": "cards/CO-RISK-Q.md"
+    },
+    {
+      "id": "CO-RISK-q-weekend",
+      "asset": "BTCETHUSDT",
+      "status": "HISTORICAL_LIMITED",
+      "version": "1.1",
+      "reading": "UNKNOWN",
+      "card": "cards/CO-RISK-Q.md"
+    }
   ]
 }

@@ -1,0 +1,17 @@
+target,clock,model,version,n,gain
+z,original,S,full,960,0.107318763356
+z,original,S,weekend,960,0.0589211029064
+z,original,C,full,960,0.110556053607
+z,original,C,weekend,960,0.0566920387398
+z,delayed,S,full,960,0.110474422335
+z,delayed,S,weekend,960,0.0891008771465
+z,delayed,C,full,960,0.104775956609
+z,delayed,C,weekend,960,0.0845071385265
+q,original,S,full,960,0.180098323179
+q,original,S,weekend,960,0.109878163903
+q,original,C,full,960,0.179415445914
+q,original,C,weekend,960,0.121090867968
+q,delayed,S,full,960,0.177424971422
+q,delayed,S,weekend,960,0.156847575618
+q,delayed,C,full,960,0.165349042169
+q,delayed,C,weekend,960,0.147778471583

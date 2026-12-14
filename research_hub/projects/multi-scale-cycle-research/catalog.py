@@ -89,3 +89,6 @@ put("application.json",app)
 app["historical_updates"].append(dict(id="ORIGINAL-PRE-SOXS",asset="SOXS",version="1.0",
     status="HISTORICAL_UPDATE_ONLY",reading="UNKNOWN",card="cards/ORIGINAL-PRE-SOXS.md"))
 put("application.json",app)
+
+from cards267 import register
+register()
