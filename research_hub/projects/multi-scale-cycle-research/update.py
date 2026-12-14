@@ -1,0 +1,35 @@
+"""Append-only checkpoints. Keep R01-17 catalog generation separate."""
+from pathlib import Path
+import json,csv
+def put(file,x):
+    Path(file).write_text(json.dumps(x,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf8")
+def read(file):
+    return json.loads(Path(file).read_bytes())
+def checkpoint(titles,queue):
+    s=read("state.json")
+    for n,t in titles.items():
+        assert n==len(s["completed"])+1
+        assert Path(f"r{n:02}/state.md").exists()
+        s["completed"].append(f"R{n:02} "+t)
+    s["next"]=[dict(id=f"R{i:02}",hypothesis=h,action=a) for i,h,a in queue]
+    put("state.json",s)
+def append_screens(ledger,folder):
+    with open(folder+"/scores.csv",encoding="utf8") as f:
+        for row in csv.DictReader(f):
+            ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
+               n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
+               path=folder+"/scores.csv"))
+def extend(ledger):
+    for n in range(18,1+len(read("state.json")["completed"])):
+        folder=f"r{n:02}"
+        if Path(folder+"/scores.csv").exists():
+            append_screens(ledger,folder)
+        elif n==23:
+            r=read("r23/results.json")
+            ledger.append(dict(id="FEE-CONDITIONAL",asset="ETHUSDT",stage="L2",skill=r["comparisons"]["EWMA"]["skill"],
+                n=r["n"],outcome=r["status"],path="r23/results.json"))
+        else:
+            ledger.append(dict(id=folder+"-audit",stage="OBSERVATIONAL",outcome="DESCRIPTIVE",path=folder+"/state.md"))
+    return ledger
+if __name__=="__main__":
+    put("ledger.json",extend(read("ledger.json")[:29]))

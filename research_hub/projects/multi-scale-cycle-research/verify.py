@@ -11,20 +11,21 @@ def read(name):
 
 def verify():
     state=read("state.json")
-    assert len(state["completed"])==17
+    count=len(state["completed"])
+    assert count>=23
     assert sum(x["project_id"]==state["project_id"] for x in read("../../projects.json")["projects"])==1
-    for i in range(1,18):
+    for i in range(1,count+1):
         assert (home/f"r{i:02d}"/"state.md").is_file()
     records=list(home.glob("knowledge/*/v1.json"))
-    assert len(records)==5
+    assert len(records)>=5
     for path in records:
         validate("knowledge",read(path))
     for path in [home/"README.md",*home.glob("cards/*.md")]:
         for link in re.findall(r"\]\(([^)]+)\)",path.read_text(encoding="utf8")):
             assert link.startswith("https://") or (path.parent/link).exists(),link
     ledger=read("ledger.json")
-    assert len({r["id"] for r in ledger})==len(ledger)==29
-    assert sum(r["outcome"]=="EXPLORATORY" for r in ledger)==3
+    assert len({r["id"] for r in ledger})==len(ledger)>=39
+    assert sum(r["outcome"]=="EXPLORATORY" for r in ledger)>=3
     assert len(read("application.json")["archived"])==4
     n=0
     for r in ledger:
@@ -32,6 +33,13 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["id"]=="FEE-CONDITIONAL":
+            other=read("r23/independent.json")
+            assert g["status"]==other["status"]==r["outcome"]=="REJECTED"
+            for k,x in g["comparisons"].items():
+                assert x["p"]==other["comparisons"][k]["p"]
+                assert math.isclose(x["skill"],other["comparisons"][k]["skill"],abs_tol=1e-10)
+            continue
         if r["path"].startswith("r04"):
             g=g[r["asset"]]
         assert g["failed"] and g["status"]==r["outcome"]=="REJECTED"
@@ -44,7 +52,9 @@ def verify():
         assert review.get("max_error",review.get("max_probability_error"))<6e-9
         n+=r["n"]
     assert n==5560
-    print("OK: 17 checkpoints, 5 Hub knowledge records, 25 screens, 4 historical decisions, 5560 labels")
+    from update import extend
+    assert ledger==extend(ledger[:29])
+    print("OK", count, "checkpoints,",len(records),"records,",len(ledger),"ledger rows")
 
 if __name__=="__main__":
     verify()

@@ -259,5 +259,86 @@
     "n": 3213,
     "outcome": "REJECTED",
     "path": "r10/results.json"
+  },
+  {
+    "id": "r18-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r18/state.md"
+  },
+  {
+    "id": "r19-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r19/state.md"
+  },
+  {
+    "id": "r20-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r20/state.md"
+  },
+  {
+    "id": "r21-tech",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00598225364855,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r21/scores.csv"
+  },
+  {
+    "id": "r21-term",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0050251916099,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r21/scores.csv"
+  },
+  {
+    "id": "r21-volvol",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00677523463349,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r21/scores.csv"
+  },
+  {
+    "id": "r22-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000587841840998,
+    "n": 907,
+    "outcome": "REJECTED",
+    "path": "r22/scores.csv"
+  },
+  {
+    "id": "r22-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0139554844135,
+    "n": 907,
+    "outcome": "REJECTED",
+    "path": "r22/scores.csv"
+  },
+  {
+    "id": "r22-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.0140574184335,
+    "n": 907,
+    "outcome": "REJECTED",
+    "path": "r22/scores.csv"
+  },
+  {
+    "id": "FEE-CONDITIONAL",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": -0.004139179035954399,
+    "n": 1018,
+    "outcome": "REJECTED",
+    "path": "r23/results.json"
   }
 ]

@@ -67,7 +67,8 @@ for key,asset,r,idea,formula,target,feed,reading,model,pval,script in specs:
 """
     Path("cards").mkdir(exist_ok=True)
     Path("cards",key+".md").write_text(title,encoding="utf8")
-put("ledger.json",ledger)
+from update import extend
+put("ledger.json",extend(ledger))
 put("application.json",dict(production=False,orders=False,confirmed=[],application_candidates=[],watch=[],
     archived=[dict(id=k,version="1.0",asset=s,status="REJECTED",reading="UNKNOWN",card=f"cards/{k}.md") for k,s,*_ in specs],
     l3="未启动。须有新增可信预测增量，按同一账户路径核验净收益、回撤、波动调整后收益、尾损、误漏报、提前量、反弹机会与换手成本。"))
