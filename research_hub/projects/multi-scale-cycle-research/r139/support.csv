@@ -1,0 +1,5 @@
+model,period,n,max_z,beyond,beyond_events,outside,outside_events,clipped,clipped_events,g_clip,g_clip_events,g_tail,g_tail_events
+BG,R102,950,7.02310479092,12,6,101,37,25,6,2,1,46,23
+BG,R137,15,4.6821394123,0,0,5,5,0,0,0,0,3,3
+DG,R102,950,5.76819336524,0,0,46,23,2,1,2,1,46,23
+DG,R137,15,4.6821394123,0,0,3,3,0,0,0,0,3,3
