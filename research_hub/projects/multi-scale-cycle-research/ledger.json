@@ -1515,5 +1515,81 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r120/state.md"
+  },
+  {
+    "id": "r121-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r121/state.md"
+  },
+  {
+    "id": "r122-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r122/state.md"
+  },
+  {
+    "id": "r123-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r123/state.md"
+  },
+  {
+    "id": "r124-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r124/state.md"
+  },
+  {
+    "id": "r125-age1",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.10074413468,
+    "n": 714,
+    "outcome": "EXPLORATORY",
+    "path": "r125/scores.csv"
+  },
+  {
+    "id": "r125-age2",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0907239866767,
+    "n": 650,
+    "outcome": "BLOCKED",
+    "path": "r125/scores.csv"
+  },
+  {
+    "id": "r125-age3",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.178962495364,
+    "n": 603,
+    "outcome": "BLOCKED",
+    "path": "r125/scores.csv"
+  },
+  {
+    "id": "r125-age4",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.124181321615,
+    "n": 526,
+    "outcome": "BLOCKED",
+    "path": "r125/scores.csv"
+  },
+  {
+    "id": "ORIGINAL-PRE-SOXS",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.1191088417425673,
+    "metric": "Brier_time_update",
+    "n": 906,
+    "outcome": "HISTORICAL_UPDATE_ONLY",
+    "path": "r126/results.json"
+  },
+  {
+    "id": "r127-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r127/state.md"
   }
 ]

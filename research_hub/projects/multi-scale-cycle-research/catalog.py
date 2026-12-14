@@ -86,3 +86,6 @@ app=load("application.json")
 app["historical_updates"]=[dict(id="PRE-UPDATE-SOXS",asset="SOXS",version="1.0",
     status="HISTORICAL_UPDATE_ONLY",reading="UNKNOWN",card="cards/PRE-UPDATE-SOXS.md")]
 put("application.json",app)
+app["historical_updates"].append(dict(id="ORIGINAL-PRE-SOXS",asset="SOXS",version="1.0",
+    status="HISTORICAL_UPDATE_ONLY",reading="UNKNOWN",card="cards/ORIGINAL-PRE-SOXS.md"))
+put("application.json",app)

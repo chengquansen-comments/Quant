@@ -89,6 +89,14 @@
       "status": "HISTORICAL_UPDATE_ONLY",
       "reading": "UNKNOWN",
       "card": "cards/PRE-UPDATE-SOXS.md"
+    },
+    {
+      "id": "ORIGINAL-PRE-SOXS",
+      "asset": "SOXS",
+      "version": "1.0",
+      "status": "HISTORICAL_UPDATE_ONLY",
+      "reading": "UNKNOWN",
+      "card": "cards/ORIGINAL-PRE-SOXS.md"
     }
   ]
 }
