@@ -667,5 +667,49 @@
     "outcome": "REJECTED",
     "path": "r45/scores.csv",
     "metric": "pinball_0.90"
+  },
+  {
+    "id": "r46-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r46/state.md"
+  },
+  {
+    "id": "r47-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r47/state.md"
+  },
+  {
+    "id": "r48-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r48/state.md"
+  },
+  {
+    "id": "r49-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r49/state.md"
+  },
+  {
+    "id": "r50-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0064028895614,
+    "n": 1552,
+    "outcome": "REJECTED",
+    "path": "r50/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r50-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00483108926623,
+    "n": 1552,
+    "outcome": "REJECTED",
+    "path": "r50/scores.csv",
+    "metric": "log_range_MSE"
   }
 ]

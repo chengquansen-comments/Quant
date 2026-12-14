@@ -23,7 +23,7 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="pinball_0.90"
             if folder=="r38":
                 ledger[-1]["metric"]="log_ratio_MSE"
-            if folder in ("r28","r35"):
+            if folder in ("r28","r35","r50"):
                 ledger[-1]["metric"]="log_range_MSE"
 def extend(ledger):
     for n in range(18,1+len(read("state.json")["completed"])):
