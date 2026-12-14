@@ -87,3 +87,21 @@ store("rv15-rejected",j,"完整 15 分钟路径估计的实现波动没有在直
 store("surviving-barrier",k,"更新风险时重置损失线会错计剩余风险，加入原线距离能减少预测误差。",["SOXS"],
     "2016-10-13..2026-10-21",["r72/reset.csv","r74/results.json","r74/independent.json"],
     ["未触及的存量路径","每个年龄单独估计"],["波动标准化的额外信息未通过两套基线检验"],"historical_description",True)
+
+l="a3d03fa7197c636c428ab3d64d7da6e5992b792c"
+m="e643bc6cb802df91ef535c8f1e04633cb88339b0"
+store("week-direct-history",l,"周六状态向后 3–9 日的参照里，完整星期对周末二分的增量未普遍迁移。",["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT"],
+    "2024-01-09..2026-12-07",["r77/checks.csv","r78/comparison.csv","r78/quantiles.csv"],
+    ["152 个不重叠目标周","不同步长分别重估"],["BTC、ETH 有正改善，但 SOL 几乎不变，BNB 反向"])
+store("interest-coverage",m,"营业利润利息覆盖率的同比变化未改善预测下一月行业相对风险。",["ADI","AMD","AVGO","MU","NVDA","ON"],
+    "2020..2026",["r80/coverage.csv","r81/issuers.csv","r81/diagnosis.csv"],
+    ["同申报同口径，未来 21 会话相对风险"],["MU 在复杂模型为正但简单模型负"],"insufficient_evidence")
+store("correlation-breadth",m,"动态交易对和固定芯片组平均相关没有稳定的尾部概率增量。",["BTCUSDT","ETHUSDT","SOXS","SOXX"],
+    "2019..2023",["design82.md","r82/coverage.csv","r83/scores.csv"],["原市场与交易对样本相互依赖"],
+    ["BTC 整体略好但删最佳年和 28 日区块后均不保留"],"falsified_hypothesis")
+store("shape-misses",m,"按原点 EWMA 对历史不利路径归一化，BTC 与 SMH 的发现增量在后段均反向。",["SMH","BTCUSDT"],
+    "2024-01..2026-10",["freeze86.md","r86/results.json","r86/independent.json"],
+    ["历史复核分离阳性不足 30 个"],["SMH 在 2024 和 2026 仍小幅为正"],"insufficient_evidence",True)
+store("state-coverage",m,"扩窗和近年上四分位定义在 BTC 复核段分别标高 52、307 次。",["BTCUSDT","ETHUSDT","SMH","SOXS","SOXX"],
+    "2024-01..2026-10",["r88/coverage.csv","r89/bias.csv"],["使用已经成熟的训练行，不重新校准"],
+    ["SOXS 两定义标高总数仅差一行，但 51 行归属不同"])

@@ -1,0 +1,201 @@
+# 研究证据总索引
+
+从固定提交打开本页，所有相对链接均定位到同一版。历史复核和真实前瞻分开记录。以下计数包括跨资产、跨年龄的相关记录，不能作为独立试验次数。
+
+|记录类型|结论|项数|
+|---|---|---:|
+|FORWARD_RECORD|PENDING_LABELS|1|
+|L1|BLOCKED|8|
+|L1|EXPLORATORY|10|
+|L1|REJECTED|61|
+|L2|BLOCKED|10|
+|L2|HISTORICAL_PREDICTIVE|4|
+|L2|REJECTED|7|
+|OBSERVATIONAL|DESCRIPTIVE|43|
+
+## 入口与恢复
+
+[README.md](README.md) · [state.json](state.json) · [ledger.json](ledger.json) · [application.json](application.json) · [mechanisms.md](mechanisms.md)
+
+[reconciliation.json](reconciliation.json)
+
+
+## 历史信号与拒绝卡片
+
+[DOW-TRANSFER-BNB.md](cards/DOW-TRANSFER-BNB.md) · [DOW-TRANSFER-SOL.md](cards/DOW-TRANSFER-SOL.md) · [RANGE5-SMH.md](cards/RANGE5-SMH.md) · [RANGE5-SOXX.md](cards/RANGE5-SOXX.md) · [SOXS-EXCURSION.md](cards/SOXS-EXCURSION.md)
+
+[SOXX-DOWN30.md](cards/SOXX-DOWN30.md) · [WEEK-RANGE-BTC.md](cards/WEEK-RANGE-BTC.md) · [WEEK-RANGE-ETH.md](cards/WEEK-RANGE-ETH.md)
+
+## 每轮协议和证据
+
+|轮次和结论入口|该轮登记文件与证据|
+|---|---|
+|[R01 五项筛选](r01/state.md)|[annual.csv](r01/annual.csv) · [scores.csv](r01/scores.csv)|
+|[R02 宏观及信用覆盖](r02/state.md)|[design02.md](design02.md) · [annual.csv](r02/annual.csv) · [coverage.json](r02/coverage.json) · [scores.csv](r02/scores.csv)|
+|[R03 日内振幅](r03/state.md)|[design03.md](design03.md) · [annual.csv](r03/annual.csv) · [scores.csv](r03/scores.csv)|
+|[R04 两只 ETF 确认性历史复核](r04/state.md)|[freeze04.md](freeze04.md) · [results.json](r04/results.json) · [self_review.json](r04/self_review.json)|
+|[R05 Z2 冻结篮子](r05/state.md)|[design05.md](design05.md) · [annual.csv](r05/annual.csv) · [scores.csv](r05/scores.csv)|
+|[R06 空头风险度量](r06/state.md)|[design06.md](design06.md) · [labels.json](r06/labels.json)|
+|[R07 SOXS 预筛](r07/state.md)|[design07.md](design07.md) · [annual.csv](r07/annual.csv) · [scores.csv](r07/scores.csv)|
+|[R08 SOXS 复核](r08/state.md)|[freeze08.md](freeze08.md) · [results.json](r08/results.json) · [self_review.json](r08/self_review.json)|
+|[R09 对手归因](r09/state.md)|[attribution.csv](r09/attribution.csv)|
+|[R10 跨期迁移](r10/state.md)|[freeze10.md](freeze10.md) · [results.json](r10/results.json) · [self_review.json](r10/self_review.json)|
+|[R11 修订归因](r11/state.md)|[vintages.csv](r11/vintages.csv)|
+|[R12 同版本复验](r12/state.md)|[design12.md](design12.md) · [annual.csv](r12/annual.csv) · [scores.csv](r12/scores.csv) · [versus_first.json](r12/versus_first.json)|
+|[R13 HY 归档](r13/state.md)|[design13.md](design13.md) · [coverage.json](r13/coverage.json)|
+|[R14 信用与脆弱上涨](r14/state.md)|[annual.csv](r14/annual.csv) · [scores.csv](r14/scores.csv)|
+|[R15 WSTS 版本](r15/state.md)|[wsts.csv](r15/wsts.csv)|
+|[R16 EBP 时点审计](r16/state.md)|见该轮记录|
+|[R17 风险概率校准诊断](r17/state.md)|[calibration.csv](r17/calibration.csv)|
+|[R18 SIA 公告与产出配对](r18/state.md)|[pairs.csv](r18/pairs.csv) · [sia.csv](r18/sia.csv)|
+|[R19 季度分层与前瞻登记](r19/state.md)|[drift.csv](r19/drift.csv)|
+|[R20 EBP 跨报告修订](r20/state.md)|[revisions.csv](r20/revisions.csv) · [sources.csv](r20/sources.csv)|
+|[R21 期权期限与科技溢价](r21/state.md)|[design21.md](design21.md) · [annual.csv](r21/annual.csv) · [input.json](r21/input.json) · [scores.csv](r21/scores.csv)|
+|[R22 相对资金费率](r22/state.md)|[annual.csv](r22/annual.csv) · [input.json](r22/input.json) · [scores.csv](r22/scores.csv)|
+|[R23 ETH 条件增量独立反证](r23/state.md)|[freeze23.md](freeze23.md) · [independent.json](r23/independent.json) · [results.json](r23/results.json)|
+|[R24 销售缺口与相对风险](r24/state.md)|[design24.md](design24.md) · [annual.csv](r24/annual.csv) · [scores.csv](r24/scores.csv)|
+|[R25 动态成交参与度](r25/state.md)|[annual.csv](r25/annual.csv) · [coverage.csv](r25/coverage.csv) · [input.json](r25/input.json) · [scores.csv](r25/scores.csv)|
+|[R26 七公司库存](r26/state.md)|[annual.csv](r26/annual.csv) · [coverage.csv](r26/coverage.csv) · [input.json](r26/input.json) · [scores.csv](r26/scores.csv)|
+|[R27 季度位置反证](r27/state.md)|[design27.md](design27.md) · [positions.csv](r27/positions.csv)|
+|[R28 次日振幅日历效应](r28/state.md)|[design28.md](design28.md) · [scores.csv](r28/scores.csv)|
+|[R29 SOXS 开盘首次越线](r29/state.md)|[design29.md](design29.md) · [input.json](r29/input.json) · [touch.csv](r29/touch.csv)|
+|[R30 WEEK-RANGE 独立复核](r30/state.md)|[freeze30.md](freeze30.md) · [BTCUSDT-effects.csv](r30/BTCUSDT-effects.csv) · [ETHUSDT-effects.csv](r30/ETHUSDT-effects.csv) · [independent.json](r30/independent.json) · [results.json](r30/results.json)|
+|[R31 完整星期与行情延迟](r31/state.md)|[design31.md](design31.md) · [lag.csv](r31/lag.csv)|
+|[R32 高振幅支持度](r32/state.md)|[BTCUSDT-support.csv](r32/BTCUSDT-support.csv) · [ETHUSDT-support.csv](r32/ETHUSDT-support.csv) · [scores.csv](r32/scores.csv)|
+|[R33 完整星期跨资产复核](r33/state.md)|[freeze33.md](freeze33.md) · [BNBUSDT.json](r33/BNBUSDT.json) · [SOLUSDT.json](r33/SOLUSDT.json) · [independent.json](r33/independent.json) · [results.json](r33/results.json)|
+|[R34 FOMC 初定日程](r34/state.md)|[design34.md](design34.md) · [soxs.json](r34/soxs.json) · [support.csv](r34/support.csv) · [tentative.csv](r34/tentative.csv)|
+|[R35 公告日历跨市场](r35/state.md)|[scores.csv](r35/scores.csv)|
+|[R36 SOXS 独立反证](r36/state.md)|[freeze36.md](freeze36.md) · [independent.json](r36/independent.json) · [results.json](r36/results.json)|
+|[R37 BTC 日界与 US 会话重叠](r37/state.md)|[design37.md](design37.md) · [coverage.csv](r37/coverage.csv)|
+|[R38 SOXS 开盘与冲高分解](r38/state.md)|[scores.csv](r38/scores.csv)|
+|[R39 未平仓量日档质量](r39/state.md)|[design39.md](design39.md) · [files.csv](r39/files.csv)|
+|[R40 周度未平仓变化与概率残差](r40/state.md)|[BTCUSDT-support.csv](r40/BTCUSDT-support.csv) · [ETHUSDT-support.csv](r40/ETHUSDT-support.csv) · [residuals.csv](r40/residuals.csv)|
+|[R41 评级差与短端分离](r41/state.md)|[design41.md](design41.md) · [cells.csv](r41/cells.csv) · [largest.csv](r41/largest.csv)|
+|[R42 意外触及与信用残差](r42/state.md)|[betas.csv](r42/betas.csv) · [residual.csv](r42/residual.csv)|
+|[R43 整段删除压力](r43/state.md)|[design43.md](design43.md) · [stress.csv](r43/stress.csv)|
+|[R44 振幅覆盖误差](r44/state.md)|[design44.md](design44.md) · [support.csv](r44/support.csv)|
+|[R45 滚动分位损失](r45/state.md)|[scores.csv](r45/scores.csv)|
+|[R46 周历错位诊断](r46/state.md)|[design46.md](design46.md) · [shifts.csv](r46/shifts.csv)|
+|[R47 行业期权覆盖](r47/state.md)|[coverage.csv](r47/coverage.csv)|
+|[R48 VXSMH 相对波动压力](r48/state.md)|[phases.csv](r48/phases.csv)|
+|[R49 事前休市表](r49/state.md)|[design49.md](design49.md) · [dates.csv](r49/dates.csv) · [other.csv](r49/other.csv) · [support.csv](r49/support.csv)|
+|[R50 加密交易与美股休市](r50/state.md)|[paired.csv](r50/paired.csv) · [scores.csv](r50/scores.csv)|
+|[R51 冻结篮子时钟迁移](r51/state.md)|[design51.md](design51.md) · [scores.csv](r51/scores.csv)|
+|[R52 拆股量版本](r52/state.md)|[close.json](r52/close.json) · [quality.csv](r52/quality.csv) · [revisions.csv](r52/revisions.csv) · [volume.json](r52/volume.json)|
+|[R53 SOXL 参与度](r53/state.md)|[SOXS-annual.csv](r53/SOXS-annual.csv) · [SOXS-scores.csv](r53/SOXS-scores.csv) · [SOXX-annual.csv](r53/SOXX-annual.csv) · [SOXX-scores.csv](r53/SOXX-scores.csv) · [scores.csv](r53/scores.csv)|
+|[R54 20 时日历独立复核](r54/state.md)|[freeze54.md](freeze54.md) · [independent.json](r54/independent.json) · [results.json](r54/results.json)|
+|[R55 公共现货包交叉核验](r55/state.md)|[design55.md](design55.md) · [checks.csv](r55/checks.csv) · [inputs.csv](r55/inputs.csv)|
+|[R56 固定 Q4 模型外延](r56/state.md)|[extension.csv](r56/extension.csv)|
+|[R57 同段反证与周末低估](r57/state.md)|[design57.md](design57.md) · [segments.csv](r57/segments.csv) · [summary.csv](r57/summary.csv)|
+|[R58 跨平台日线与小时聚合](r58/state.md)|[design58.md](design58.md) · [venues.csv](r58/venues.csv)|
+|[R59 纽约联储时点](r59/state.md)|[design59.md](design59.md) · [coverage.csv](r59/coverage.csv) · [input.json](r59/input.json)|
+|[R60 隔夜利差](r60/state.md)|[annual.csv](r60/annual.csv) · [scores.csv](r60/scores.csv)|
+|[R61 DVOL 发布时间](r61/state.md)|[design61.md](design61.md) · [BTC.json](r61/BTC.json) · [ETH.json](r61/ETH.json) · [coverage.csv](r61/coverage.csv)|
+|[R62 隐含波动筛查](r62/state.md)|[scores.csv](r62/scores.csv)|
+|[R63 ETH DVOL 独立反证](r63/state.md)|[freeze63.md](freeze63.md) · [independent.json](r63/independent.json) · [results.json](r63/results.json)|
+|[R64 SEC 同申报资本支出](r64/state.md)|[design64.md](design64.md) · [coverage.csv](r64/coverage.csv) · [releases.csv](r64/releases.csv)|
+|[R65 芯片相对回报](r65/state.md)|[diagnosis.csv](r65/diagnosis.csv) · [input.json](r65/input.json) · [support.csv](r65/support.csv)|
+|[R66 SOXS 常规会话 15 分钟审计](r66/state.md)|[design66.md](design66.md) · [by_year.csv](r66/by_year.csv) · [checks.json](r66/checks.json)|
+|[R67 分时首次越线](r67/state.md)|[timing.csv](r67/timing.csv)|
+|[R68 锚点对账](r68/state.md)|[design68.md](design68.md) · [checks.json](r68/checks.json)|
+|[R69 实现方差风险初筛](r69/state.md)|[annual.csv](r69/annual.csv) · [scores.csv](r69/scores.csv)|
+|[R70 SOXS 独立反证](r70/state.md)|[freeze70.md](freeze70.md) · [independent.json](r70/independent.json) · [results.json](r70/results.json)|
+|[R71 日期分组与反应时段](r71/state.md)|[design71.md](design71.md) · [clusters.csv](r71/clusters.csv) · [sessions.csv](r71/sessions.csv)|
+|[R72 原始损失线与重置偏差](r72/state.md)|[design72.md](design72.md) · [reset.csv](r72/reset.csv)|
+|[R73 距离标准化](r73/state.md)|[scores.csv](r73/scores.csv)|
+|[R74 四个更新时点独立复核](r74/state.md)|[freeze74.md](freeze74.md) · [independent.json](r74/independent.json) · [results.json](r74/results.json)|
+|[R75 提前登记未成熟预测](r75/state.md)|[freeze75.md](freeze75.md) · [predictions.csv](r75/predictions.csv) · [receipt.json](r75/receipt.json)|
+|[R76 未成熟评分拒绝与校验](r76/state.md)|见该轮记录|
+|[R77 前置批次的历史参照边界](r77/state.md)|[design77.md](design77.md) · [checks.csv](r77/checks.csv)|
+|[R78 多期限周误差分布](r78/state.md)|[comparison.csv](r78/comparison.csv) · [quantiles.csv](r78/quantiles.csv)|
+|[R79 事件权重敏感性](r79/state.md)|[design79.md](design79.md) · [weights.csv](r79/weights.csv)|
+|[R80 利息可比口径](r80/state.md)|[design80.md](design80.md) · [coverage.csv](r80/coverage.csv) · [events.csv](r80/events.csv)|
+|[R81 相对风险](r81/state.md)|[diagnosis.csv](r81/diagnosis.csv) · [issuers.csv](r81/issuers.csv)|
+|[R82 共同波动归档](r82/state.md)|[design82.md](design82.md) · [coverage.csv](r82/coverage.csv) · [crypto.json](r82/crypto.json) · [semi.json](r82/semi.json)|
+|[R83 动态相关拒绝](r83/state.md)|[annual.csv](r83/annual.csv) · [scores.csv](r83/scores.csv)|
+|[R84 筛选与独立审核完整性](r84/state.md)|[design84.md](design84.md) · [reviews.csv](r84/reviews.csv) · [screens.csv](r84/screens.csv)|
+|[R85 波动单位路径估计](r85/state.md)|[scores.csv](r85/scores.csv)|
+|[R86 SMH 与 BTC 独立反证](r86/state.md)|[freeze86.md](freeze86.md) · [independent.json](r86/independent.json) · [results.json](r86/results.json)|
+|[R87 误差分解](r87/state.md)|[design87.md](design87.md) · [error.csv](r87/error.csv)|
+|[R88 长期和局部波动组](r88/state.md)|[design88.md](design88.md) · [coverage.csv](r88/coverage.csv)|
+|[R89 状态覆盖诊断](r89/state.md)|[bias.csv](r89/bias.csv)|
+
+## 知识与反证
+
+- [原档案之后 52 个目标日，BTC 与 ETH 的周末增量转负，另两币删最佳周后转负。](knowledge/calendar-extension/v1.json)
+- [按训练波动组占比重加权后，SOXX 的 Down 仍低估约 7.60 个百分点。](knowledge/calibration-composition/v1.json)
+- [同一申报的累计资本支出同比变化未改进公司相对行业收益预测。](knowledge/capex-cumulative/v1.json)
+- [冻结篮子在 UTC 20 时绝对收益目标下，周末效应未满足冻结复核。](knowledge/clock20/v1.json)
+- [动态交易对和固定芯片组平均相关没有稳定的尾部概率增量。](knowledge/correlation-breadth/v1.json)
+- [30 日下行波动单变量跨期优越性未通过，仍可作对手。](knowledge/downside-transfer/v1.json)
+- [六次报告截面之间，相邻报告的 186 个重叠月对照中有 7 次水平反号。](knowledge/ebp-fsr/v1.json)
+- [ETH DVOL 的后段增量对简单对手较好，未通过复杂模型的全套门槛。](knowledge/eth-option-control/v1.json)
+- [相对费率在 ETH 发现期改善 B，后段未改善任何一个主要对手。](knowledge/fee-conditional/v1.json)
+- [532 个 SOXS 触及窗口中，116 个首次触及日开盘已达到损失线。](knowledge/first-touch-open/v1.json)
+- [营业利润利息覆盖率的同比变化未改善预测下一月行业相对风险。](knowledge/interest-coverage/v1.json)
+- [库存的季首风险改善依赖位置，前 20 个交易日分位置比较的两段中位改善均负。](knowledge/inventory-phase/v1.json)
+- [四周变化首版拼接与同一发布日期的历史版本在 520 周中 86 周反号。](knowledge/nfci-vintage/v1.json)
+- [未平仓数量变化和 BTC 下跌概率残差的相关在三套对手下约为 0.10，支持不足。](knowledge/oi-week/v1.json)
+- [缩短分位校准窗口至一年未能稳定降低分位损失。](knowledge/quantile-history/v1.json)
+- [在已有价格状态上叠加五日振幅没有通过两只行业 ETF 的冻结门槛。](knowledge/range-conditional/v1.json)
+- [剔除两年期共同变化后，SOXS 风险残差的方向仍因相位和年份而异。](knowledge/rate-credit/v1.json)
+- [完整 15 分钟路径估计的实现波动没有在直接风险复核中击败简单方向波动和当日区间。](knowledge/rv15-rejected/v1.json)
+- [预排政策会议在 SOXS 的发现期改善没有跨期维持。](knowledge/schedule-transfer/v1.json)
+- [行业相对隐含波动和意外触及同向，时段不足一年，无法判断独立信息。](knowledge/sector-iv/v1.json)
+- [按原点 EWMA 对历史不利路径归一化，BTC 与 SMH 的发现增量在后段均反向。](knowledge/shape-misses/v1.json)
+- [完整日内路径的 515 个首次越线窗口中 231 个在 10:00 前触及，双收盘代理都漏了其中 70 个。](knowledge/sip-early/v1.json)
+- [冲高回落因子未通过真实 SOXS 高点风险的冻结检验。](knowledge/soxs-excursion/v1.json)
+- [SOXX 收盘下跌不能完整覆盖真实 SOXS 盘中空头风险，主情景漏 162/532。](knowledge/soxs-intraday/v1.json)
+- [SOXS 拆股成交量出现 421 个零记录，不适合直接代表历日资金参与。](knowledge/split-volume/v1.json)
+- [扩窗和近年上四分位定义在 BTC 复核段分别标高 52、307 次。](knowledge/state-coverage/v1.json)
+- [更新风险时重置损失线会错计剩余风险，加入原线距离能减少预测误差。](knowledge/surviving-barrier/v1.json)
+- [周六状态向后 3–9 日的参照里，完整星期对周末二分的增量未普遍迁移。](knowledge/week-direct-history/v1.json)
+- [在无日历的两类对手上加周末项，BTC、ETH 次日典型振幅误差均下降。](knowledge/week-range/v1.json)
+- [相对周末模型，完整星期令 SOL、BNB 次日对数振幅均方误差下降 4.10%、2.84%。](knowledge/weekday-transfer/v1.json)
+
+## 计算与独立复核脚本
+
+[activity53.py](activity53.py) · [anchor69.py](anchor69.py) · [archive.py](archive.py) · [archives55.py](archives55.py) · [audit84.py](audit84.py)
+
+[barrier73.py](barrier73.py) · [basket.py](basket.py) · [basket_extract.py](basket_extract.py) · [block43.py](block43.py) · [calendar28.py](calendar28.py)
+
+[calibration.py](calibration.py) · [cards30.py](cards30.py) · [cards33.py](cards33.py) · [catalog.py](catalog.py) · [clock51.py](clock51.py)
+
+[closure50.py](closure50.py) · [cluster71.py](cluster71.py) · [common.py](common.py) · [common83.py](common83.py) · [conditional23.py](conditional23.py)
+
+[confirm.py](confirm.py) · [coverage81.py](coverage81.py) · [diagnostic.py](diagnostic.py) · [direct.py](direct.py) · [drift19.py](drift19.py)
+
+[drift57.py](drift57.py) · [error87.py](error87.py) · [extend56.py](extend56.py) · [extract.py](extract.py) · [forward75.py](forward75.py)
+
+[index_outputs.py](index_outputs.py) · [industry18.py](industry18.py) · [knowledge_v2.py](knowledge_v2.py) · [macro.py](macro.py) · [money60.py](money60.py)
+
+[notice57.py](notice57.py) · [oi39.py](oi39.py) · [opening29.py](opening29.py) · [options61.py](options61.py) · [options62.py](options62.py)
+
+[participation24.py](participation24.py) · [phase27.py](phase27.py) · [policy35.py](policy35.py) · [preopen38.py](preopen38.py) · [quantile45.py](quantile45.py)
+
+[ranges.py](ranges.py) · [reconcile.py](reconcile.py) · [relative65.py](relative65.py) · [residual40.py](residual40.py) · [review.py](review.py)
+
+[review23.py](review23.py) · [review30.py](review30.py) · [review33.py](review33.py) · [review36.py](review36.py) · [review54.py](review54.py)
+
+[review63.py](review63.py) · [review70.py](review70.py) · [review74.py](review74.py) · [review86.py](review86.py) · [review_short.py](review_short.py)
+
+[review_transfer.py](review_transfer.py) · [revision20.py](revision20.py) · [score76.py](score76.py) · [screen.py](screen.py) · [separate42.py](separate42.py)
+
+[shape85.py](shape85.py) · [signals21.py](signals21.py) · [sip67.py](sip67.py) · [source18.py](source18.py) · [soxs.py](soxs.py)
+
+[specific48.py](specific48.py) · [spend64.py](spend64.py) · [state89.py](state89.py) · [stress31.py](stress31.py) · [test_score76.py](test_score76.py)
+
+[transfer.py](transfer.py) · [transfer33.py](transfer33.py) · [update.py](update.py) · [validate30.py](validate30.py) · [validate36.py](validate36.py)
+
+[validate54.py](validate54.py) · [validate63.py](validate63.py) · [validate70.py](validate70.py) · [validate74.py](validate74.py) · [validate86.py](validate86.py)
+
+[validate_short.py](validate_short.py) · [venues58.py](venues58.py) · [verify.py](verify.py) · [vintages.py](vintages.py) · [weeks78.py](weeks78.py)
+
+[weight79.py](weight79.py)
+
+
+## 基础协议与输入指纹
+
+[audit.md](audit.md) · [basket.json](basket.json) · [design90.md](design90.md) · [design93.md](design93.md) · [range.sha256](range.sha256)
+
+[snapshot.json](snapshot.json) · [soxs.sha256](soxs.sha256)

@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "interest-coverage",
+  "assets": [
+    "ADI",
+    "AMD",
+    "AVGO",
+    "MU",
+    "NVDA",
+    "ON"
+  ],
+  "claim": "营业利润利息覆盖率的同比变化未改善预测下一月行业相对风险。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e643bc6cb802df91ef535c8f1e04633cb88339b0/research_hub/projects/multi-scale-cycle-research/r80/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e643bc6cb802df91ef535c8f1e04633cb88339b0/research_hub/projects/multi-scale-cycle-research/r81/issuers.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e643bc6cb802df91ef535c8f1e04633cb88339b0/research_hub/projects/multi-scale-cycle-research/r81/diagnosis.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同申报同口径，未来 21 会话相对风险"
+  ],
+  "counterexamples": [
+    "MU 在复杂模型为正但简单模型负"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020..2026",
+  "dependency": []
+}

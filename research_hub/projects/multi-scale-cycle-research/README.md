@@ -2,7 +2,7 @@
 
 **2026-12-14 研究快照**　完成 R01–R89。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
-[恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
+[全部证据与脚本索引](INDEX.md) · [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
 ## 尚未评分的事前记录
 

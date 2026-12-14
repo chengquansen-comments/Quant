@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "week-direct-history",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "claim": "周六状态向后 3–9 日的参照里，完整星期对周末二分的增量未普遍迁移。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a3d03fa7197c636c428ab3d64d7da6e5992b792c/research_hub/projects/multi-scale-cycle-research/r77/checks.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a3d03fa7197c636c428ab3d64d7da6e5992b792c/research_hub/projects/multi-scale-cycle-research/r78/comparison.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a3d03fa7197c636c428ab3d64d7da6e5992b792c/research_hub/projects/multi-scale-cycle-research/r78/quantiles.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "152 个不重叠目标周",
+    "不同步长分别重估"
+  ],
+  "counterexamples": [
+    "BTC、ETH 有正改善，但 SOL 几乎不变，BNB 反向"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01-09..2026-12-07",
+  "dependency": []
+}

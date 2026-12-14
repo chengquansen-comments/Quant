@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "shape-misses",
+  "assets": [
+    "SMH",
+    "BTCUSDT"
+  ],
+  "claim": "按原点 EWMA 对历史不利路径归一化，BTC 与 SMH 的发现增量在后段均反向。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e643bc6cb802df91ef535c8f1e04633cb88339b0/research_hub/projects/multi-scale-cycle-research/freeze86.md",
+    "https://github.com/chengquansen-comments/Quant/blob/e643bc6cb802df91ef535c8f1e04633cb88339b0/research_hub/projects/multi-scale-cycle-research/r86/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e643bc6cb802df91ef535c8f1e04633cb88339b0/research_hub/projects/multi-scale-cycle-research/r86/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "历史复核分离阳性不足 30 个"
+  ],
+  "counterexamples": [
+    "SMH 在 2024 和 2026 仍小幅为正"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01..2026-10",
+  "dependency": []
+}

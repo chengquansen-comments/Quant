@@ -134,6 +134,12 @@ def verify():
     points=list(csv.DictReader(payload.decode().splitlines()))
     assert len({(r["asset"],r["target"]) for r in points})==len(points)==28
     assert all(r["training_through"]<r["feature_day"]<receipt["recorded_utc"][:10]<r["target"] for r in points)
+    index=home/"INDEX.md"
+    if index.is_file():
+        names=set(re.findall(r"\]\(([^)]+)\)",index.read_text(encoding="utf8")))
+        assert all((home/name).is_file() for name in names)
+        assert all(r["path"] in names for r in ledger)
+        assert all(f"r{j:02}/state.md" in names for j in range(1,count+1))
     from update import extend
     assert ledger==extend(ledger[:29])
     print("OK", count, "checkpoints,",len(records),"records,",len(ledger),"ledger rows")
