@@ -34,6 +34,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==119:
+            r=read("r119/results.json")
+            ledger.append(dict(id="STRUCTURAL-L",asset="SOXS",stage="L2",skill=r["tests"]["SG"]["skill"],
+                metric="MAE_vs_SG",n=r["n"],outcome=r["status"],path="r119/results.json"))
         elif n==102:
             r=read("r102/results.json")
             ledger.append(dict(id="PRE-UPDATE-SOXS",asset="SOXS",stage="L2",skill=r["tests"]["B"]["skill"],

@@ -8,7 +8,14 @@ def compare(n,asset,columns):
     suffix="-"+asset if asset else ""
     a,b=[pd.read_csv(f".local/{prefix}{n}{suffix}.csv",index_col="day") for prefix in ["r","review"]]
     assert a.index.equals(b.index) and a.index.is_unique and a.index.is_monotonic_increasing
-    assert np.allclose(a.y,b.y,rtol=0,atol=1e-13)
+    if n==119:
+        from precision119 import measure
+        measure()
+        diagnostic=read("r119/precision.json")
+        assert (a.y-b.y).abs().max()<=diagnostic["main_max"]+1e-13
+        assert a.y.ge(.15).equals(b.y.ge(.15))
+    else:
+        assert np.allclose(a.y,b.y,rtol=0,atol=1e-13)
     names=columns.split()
     err=(a[names]-b[names]).abs()
     assert np.isfinite(err.values).all() and err.max().max()<1e-9
@@ -30,6 +37,7 @@ def reconcile():
             if asset:
                 r=r[asset]
             assert r["n"]==out["n"]
+    result["R119"]=compare(119,"","structural SG CG U S C scaled gap")
     result["R102"]=compare(102,"","U gap B BG Down DG")
     for k in ("SMH","BTCUSDT"):
         result["R86-"+k]=compare(86,k,"B shape Down EWMA U T TD TDV")

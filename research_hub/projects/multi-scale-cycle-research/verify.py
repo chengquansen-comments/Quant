@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r119/results.json":
+            other=read("r119/independent.json")
+            assert other["status"]==g["status"]==r["outcome"]=="REJECTED"
+            for model in ("SG","CG"):
+                for key in ("skill","mse_gain"):
+                    assert math.isclose(g["tests"][model][key],other["tests"][model][key],abs_tol=1e-10)
+                for b in ("28","84"):
+                    assert other["tests"][model]["bootstrap"][b]["p"]==g["tests"][model]["bootstrap"][b]["p"]
+            continue
         if r["path"]=="r102/results.json":
             other=read("r102/independent.json")
             assert other["status"]==g["status"]==r["outcome"]=="HISTORICAL_UPDATE_ONLY"
@@ -131,8 +140,13 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==14374
-    assert all(r["label_max"]<1e-13 and max(r["model_max"].values())<1e-9 for r in audit.values())
+    assert sum(x["n"] for x in audit.values())==15324
+    assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119")
+    assert all(max(r["model_max"].values())<1e-9 for r in audit.values())
+    precision=read("r119/precision.json")
+    assert precision["independent_max"]<1e-13 and precision["main_max"]<1e-9
+    assert audit["R119"]["label_max"]<=precision["main_max"]+1e-13
+    assert precision["barrier_disagreements"]==0
     cards=read("application.json")["historical_predictive"]
     assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}
     assert all((home/x["card"]).is_file() for x in cards)

@@ -1475,5 +1475,45 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r114/state.md"
+  },
+  {
+    "id": "r115-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r115/state.md"
+  },
+  {
+    "id": "r116-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r116/state.md"
+  },
+  {
+    "id": "r117-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r117/state.md"
+  },
+  {
+    "id": "r118-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r118/state.md"
+  },
+  {
+    "id": "STRUCTURAL-L",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": -0.006516802787313258,
+    "metric": "MAE_vs_SG",
+    "n": 950,
+    "outcome": "REJECTED",
+    "path": "r119/results.json"
+  },
+  {
+    "id": "r120-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r120/state.md"
   }
 ]

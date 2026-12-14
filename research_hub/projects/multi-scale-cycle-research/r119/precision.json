@@ -1,0 +1,8 @@
+{
+  "n": 950,
+  "main_max": 4.4988634963583533e-11,
+  "independent_max": 4.570226059058193e-16,
+  "worst_main": "2026-06-26",
+  "barrier_disagreements": 0,
+  "reference_digits": 50
+}
