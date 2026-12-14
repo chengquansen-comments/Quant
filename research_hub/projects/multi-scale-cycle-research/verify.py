@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r180/results.json":
+            other=read("r180/independent.json")
+            assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
+            assert other["clusters"]==g["episodes"]==19
+            for base in ("C","S"):
+                assert math.isclose(g["tests"][base]["skill"],other["tests"][base]["skill"],abs_tol=1e-10)
+                for b in ("28","84"):
+                    assert g["tests"][base]["bootstrap"][b]["p"]==other["tests"][base]["bootstrap"][b]["p"]
+            continue
         if r["path"]=="r160/results.json":
             other=read("r160/independent.json")[r["asset"]]
             row=g[r["asset"]]
@@ -175,7 +184,7 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==20365
+    assert sum(x["n"] for x in audit.values())==21315
     assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119")
     assert all(max(r["model_max"].values())<1e-9 for r in audit.values())
     precision=read("r119/precision.json")

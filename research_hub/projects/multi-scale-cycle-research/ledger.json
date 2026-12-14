@@ -2131,5 +2131,45 @@
     "outcome": "REJECTED",
     "path": "r177/scores.csv",
     "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r178-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r178/state.md"
+  },
+  {
+    "id": "r179-S",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00265748952861,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r179/scores.csv"
+  },
+  {
+    "id": "r179-C",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000179221524639,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r179/scores.csv"
+  },
+  {
+    "id": "FIRST-DAY-POOL",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": -0.05174186072112774,
+    "metric": "Brier_first_day",
+    "n": 950,
+    "outcome": "BLOCKED",
+    "path": "r180/results.json"
+  },
+  {
+    "id": "r181-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r181/state.md"
   }
 ]

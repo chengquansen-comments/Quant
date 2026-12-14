@@ -48,6 +48,7 @@ def reconcile():
             assert err<1e-9
             data["model_max"]["lag_"+model]=err
         result["R147-"+asset]=data
+    result["R180"]=compare(180,"","Sdirect Shazard Cdirect Chazard")
     result["R131"]=compare(131,"","U T TD TDV Down EWMA B X fast control")
     result["R126"]=compare(126,"","U S C SG CG P PZ")
     result["R119"]=compare(119,"","structural SG CG U S C scaled gap")
