@@ -3085,5 +3085,35 @@
     "outcome": "BLOCKED",
     "path": "r286/scores.csv",
     "metric": "log_relative_RV_MSE"
+  },
+  {
+    "id": "r287-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r287/state.md"
+  },
+  {
+    "id": "r288-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r288/state.md"
+  },
+  {
+    "id": "r289-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r289/state.md"
+  },
+  {
+    "id": "r290-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r290/state.md"
+  },
+  {
+    "id": "r291-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r291/state.md"
   }
 ]
