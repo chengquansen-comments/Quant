@@ -1,0 +1,25 @@
+{
+  "commit": "1f7962ca6e9b124180c027f72f1990536d968a1d",
+  "date": "2026-12-14",
+  "range": "R219-R235",
+  "exit_code": 0,
+  "tracked_files": 1068,
+  "normalization": "CRLF to LF",
+  "steps": [
+    "impact219",
+    "implied221",
+    "validate222",
+    "review222",
+    "spot223",
+    "month225",
+    "phase226",
+    "partition228",
+    "actions229",
+    "cash230",
+    "cash231",
+    "mix232",
+    "size233",
+    "validate235",
+    "review235"
+  ]
+}

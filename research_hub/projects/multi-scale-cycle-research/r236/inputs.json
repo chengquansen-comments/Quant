@@ -1,0 +1,10 @@
+{
+  "SOXX": {
+    "sha": "a44d94c4175d15e18763ab7cead023eb6639c23f7f075319a3d737e9abd95f70",
+    "url": "https://www.cboe.com/us/options/market_statistics/historical_data/download/class/?reportType=volume&volumeType=sum&volumeAggType=daily&symbolType=underlying&symbol=SOXX&startDate=2016-10-13&endDate=2026-10-14&exchanges=CBOE&exchanges=BATS&exchanges=C2&exchanges=EDGX"
+  },
+  "QQQ": {
+    "sha": "1b7b55ab854cb73087f4b27ebb8b630a48d02b381b8e39648f1f7cc3ba8df82d",
+    "url": "https://www.cboe.com/us/options/market_statistics/historical_data/download/class/?reportType=volume&volumeType=sum&volumeAggType=daily&symbolType=underlying&symbol=QQQ&startDate=2016-10-13&endDate=2026-10-14&exchanges=CBOE&exchanges=BATS&exchanges=C2&exchanges=EDGX"
+  }
+}

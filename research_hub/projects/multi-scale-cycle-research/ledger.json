@@ -2587,5 +2587,20 @@
     "n": 132,
     "outcome": "BLOCKED",
     "path": "r235/results.json"
+  },
+  {
+    "id": "r236-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r236/state.md"
+  },
+  {
+    "id": "r237-OPTION-SHARE",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0032266384189,
+    "n": 689,
+    "outcome": "REJECTED",
+    "path": "r237/scores.csv"
   }
 ]
