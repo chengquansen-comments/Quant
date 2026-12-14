@@ -2740,5 +2740,17 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r251/state.md"
+  },
+  {
+    "id": "r252-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r252/state.md"
+  },
+  {
+    "id": "r253-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r253/state.md"
   }
 ]
