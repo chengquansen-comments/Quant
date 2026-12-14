@@ -30,6 +30,9 @@ def register():
                 parts.append(f'|{tag} · {m}|{v["loss"][m]:.6f}|{v["loss"][m+tag]:.6f}|{u["skill"]:.2%}|{u["drop"]:.2%}|{u["lag_skill"]:.2%}|{p:.4f}|{float(row["gain"]):.2%}|{float(row["omit7"]):.2%}|')
         parts+=["","发现期只有 2022、2023 两个评分年份，低于三年门槛。后段独立实现通过冻结的条件，但仍是同一星期机制的历史证据。近期目标日为 2026-10-22 至 12-12，沿用季初参数。独立前瞻已评分 0，无 L3，不进入应用候选。","",
             "[冻结协议](../freeze267.md) · [后段](../r267/results.json) · [独立复核](../r267/independent.json) · [精度](../r267/precision.json) · [近期压力](../r268/stress.csv) · [采样压力](../r268/measurement.csv) · [同日对照](../r269/common.csv) · [星期效应](../r269/weekday.csv)"]
+        parts+=["","[测量与来源](../r270/state.md) · [星期贡献](../r273/state.md) · [前置记录](../r272/state.md)","",
+            "完整星期 C 相对周末二分在原段多改善 5.71%，去掉周六后只剩 1.25%。" if k=="z" else
+            "完整星期 C 相对周末二分在原段多改善 6.63%，去掉周六后为 4.45%。[拆分两腿与同步度](../r271/state.md)时，同步项在间接合成中反向增加误差。"]
         Path(card).write_text("\n".join(parts)+"\n",encoding="utf8")
     put("application.json",app)
 if __name__=="__main__":register()

@@ -2955,5 +2955,29 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r269/state.md"
+  },
+  {
+    "id": "r270-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r270/state.md"
+  },
+  {
+    "id": "r271-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r271/state.md"
+  },
+  {
+    "id": "r272-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r272/state.md"
+  },
+  {
+    "id": "r273-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r273/state.md"
   }
 ]
