@@ -1,0 +1,16 @@
+{
+  "five": 2291,
+  "n": 2260,
+  "different_first_day": 0,
+  "daily_open": 115,
+  "bar_open": 114,
+  "different_at_open": 1,
+  "median_bp": 8.620689655172153,
+  "p95_bp": 29.49852507374562,
+  "largest_bp": 889.8301316916579,
+  "worst": "2020-03-16",
+  "original": 512,
+  "bar_anchor": 513,
+  "original_only": 1,
+  "bar_only": 2
+}
