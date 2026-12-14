@@ -1,0 +1,17 @@
+period,field,n,positive,negative,positive_events,negative_events
+all,pair,209,49,160,10,58
+all,market,209,113,96,34,34
+2025,pair,11,6,5,0,0
+2025,market,11,4,7,0,0
+2026,pair,198,43,155,10,58
+2026,market,198,109,89,34,34
+phase0,pair,42,12,30,4,11
+phase0,market,42,19,23,7,8
+phase1,pair,42,10,32,1,10
+phase1,market,42,24,18,6,5
+phase2,pair,42,11,31,4,10
+phase2,market,42,27,15,8,6
+phase3,pair,42,6,36,0,15
+phase3,market,42,23,19,6,9
+phase4,pair,41,10,31,1,12
+phase4,market,41,20,21,7,6
