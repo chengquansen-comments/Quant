@@ -46,7 +46,9 @@
       "version": "1.0",
       "status": "HISTORICAL_PREDICTIVE",
       "reading": "UNKNOWN",
-      "card": "cards/WEEK-RANGE-BTC.md"
+      "card": "cards/WEEK-RANGE-BTC.md",
+      "extension": "SHORT_HISTORY_UNSTABLE",
+      "extension_ref": "r56/extension.csv"
     },
     {
       "id": "WEEK-RANGE-ETH",
@@ -54,7 +56,9 @@
       "version": "1.0",
       "status": "HISTORICAL_PREDICTIVE",
       "reading": "UNKNOWN",
-      "card": "cards/WEEK-RANGE-ETH.md"
+      "card": "cards/WEEK-RANGE-ETH.md",
+      "extension": "SHORT_HISTORY_UNSTABLE",
+      "extension_ref": "r56/extension.csv"
     },
     {
       "id": "DOW-TRANSFER-SOL",
@@ -62,7 +66,9 @@
       "version": "1.0",
       "status": "HISTORICAL_PREDICTIVE",
       "reading": "UNKNOWN",
-      "card": "cards/DOW-TRANSFER-SOL.md"
+      "card": "cards/DOW-TRANSFER-SOL.md",
+      "extension": "SHORT_HISTORY_UNSTABLE",
+      "extension_ref": "r56/extension.csv"
     },
     {
       "id": "DOW-TRANSFER-BNB",
@@ -70,7 +76,9 @@
       "version": "1.0",
       "status": "HISTORICAL_PREDICTIVE",
       "reading": "UNKNOWN",
-      "card": "cards/DOW-TRANSFER-BNB.md"
+      "card": "cards/DOW-TRANSFER-BNB.md",
+      "extension": "SHORT_HISTORY_UNSTABLE",
+      "extension_ref": "r56/extension.csv"
     }
   ]
 }

@@ -78,3 +78,6 @@ put("application.json",deliver(load("application.json")))
 
 from cards33 import deliver as deliver33
 put("application.json",deliver33(load("application.json")))
+
+from notice57 import attach
+attach()

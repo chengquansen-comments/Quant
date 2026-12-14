@@ -1,0 +1,32 @@
+"""Attach immutable recent counterevidence to historical cards, without changing verdicts."""
+from update import read,put,Path
+import csv
+def load_rows(file):
+    with open(file,encoding="utf8") as f:
+        return {r["asset"]:r for r in csv.DictReader(f) if r["model"]=="C"}
+def attach():
+    latest=load_rows("r56/extension.csv")
+    summary=load_rows("r57/summary.csv")
+    app=read("application.json")
+    for row in app["historical_predictive"]:
+        k=row["asset"]
+        a,b=latest[k],summary[k]
+        row["extension"]="SHORT_HISTORY_UNSTABLE"
+        row["extension_ref"]="r56/extension.csv"
+        p=Path(row["card"])
+        original=p.read_text(encoding="utf8")
+        marker="## 新增 52 日反证"
+        if marker in original:
+            continue
+        header,body=original.split("\n",1)
+        warning=f"""
+{marker}
+
+**近期不稳，暂不用于配置。** [外延窗口](../r56/extension.csv)的目标日为 2026-10-22 至 12-12。按下文相同的复杂基线，改善 {float(a['skill']):+.2%}，周末子集 {float(a['weekend']):+.2%}，去贡献最高一周 {float(a['omit_week']):+.2%}。去最差单日则为 {float(b['omit_worst']):+.2%}。15 个周末目标仅 {b['weekend_wins']} 个优于对手。去除只是敏感性核算，原始全段结果优先。[对账](../r55/checks.csv) · [同长度分段](../r57/summary.csv) · [归因限制](../r57/state.md)
+
+这一段是冻结前已发生的历史，沿用季度初参数。以下原验收结论限原窗口。
+"""
+        p.write_text(header+"\n"+warning+body,encoding="utf8")
+    put("application.json",app)
+if __name__=="__main__":
+    attach()
