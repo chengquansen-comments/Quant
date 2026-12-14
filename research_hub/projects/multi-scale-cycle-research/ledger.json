@@ -1889,5 +1889,36 @@
     "outcome": "REJECTED",
     "path": "r155/scores.csv",
     "metric": "cross_section_fraction_MSE"
+  },
+  {
+    "id": "r156-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r156/state.md"
+  },
+  {
+    "id": "r157-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r157/state.md"
+  },
+  {
+    "id": "r158-risk",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00225448747541,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r158/scores.csv"
+  },
+  {
+    "id": "r158-remaining",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000609695257709,
+    "n": 747,
+    "outcome": "REJECTED",
+    "path": "r158/scores.csv",
+    "metric": "log_ratio_MSE"
   }
 ]
