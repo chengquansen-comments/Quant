@@ -1,7 +1,7 @@
 from flow144 import ROOT,connect,pd,np,Path,write,gzip,hashlib,json,lock,prices
 from participation24 import score
 from clock51 import matrix
-def feature(include_source=False):
+def feature(include_source=False,include_paths=False):
     d=connect("bars")
     a=d.sql("""select symbol,open_time,close_time,close,quote_volume,raw_ref from bars where market='spot'
       and source='binance' and adjustment='raw' and interval='1d' and quality='PASS'
@@ -9,6 +9,8 @@ def feature(include_source=False):
       order by symbol,open_time""").df()
     assert a.close_time.sub(a.open_time).eq(86400000-1).all()
     assert not a.duplicated(["symbol","open_time"]).any()
+    if include_paths:
+        quote_buy=np.zeros(len(a))
     counts=np.full(len(a),-1,dtype=np.int64)
     sums=hashlib.sha256()
     for ref,g in a.groupby("raw_ref"):
@@ -36,7 +38,12 @@ def feature(include_source=False):
             assert len(v)==12 and v[6]==r.close_time and float(v[4])==r.close
             assert abs(float(v[7])-r.quote_volume)<=max(1e-8,1e-12*r.quote_volume)
             counts[r.Index]=int(v[8])
+            if include_paths:
+                assert 0<=float(v[10])<=r.quote_volume
+                quote_buy[r.Index]=float(v[10])
     assert counts.min()>=0
+    if include_paths:
+        a["buy"]=quote_buy
     a["n"]=counts
     a["day"]=pd.to_datetime(a.open_time,unit="ms")
     assert a.day.eq(a.day.dt.normalize()).all()
@@ -73,6 +80,8 @@ def feature(include_source=False):
     print(summary.to_string())
     write(summary.rename_axis("year").reset_index(),"r150/coverage.csv")
     z.index+=pd.Timedelta(days=1)
+    if include_paths:
+        return wide("close"),q,wide("buy"),good
     if include_source:
         return z,n,q,good
     return z
