@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "clock20",
+  "assets": [
+    "BTC20USDT",
+    "Z2ALTUSDT",
+    "RATIOUSDT"
+  ],
+  "claim": "冻结篮子在 UTC 20 时绝对收益目标下，周末效应未满足冻结复核。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/93dec7d1a13402e9e3049a6b27383eb0ad8c261c/research_hub/projects/multi-scale-cycle-research/freeze54.md",
+    "https://github.com/chengquansen-comments/Quant/blob/93dec7d1a13402e9e3049a6b27383eb0ad8c261c/research_hub/projects/multi-scale-cycle-research/r54/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/93dec7d1a13402e9e3049a6b27383eb0ad8c261c/research_hub/projects/multi-scale-cycle-research/r54/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "冻结三腿阶段仅两个年份"
+  ],
+  "counterexamples": [
+    "BTC 增量通过除年份外的检验"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2025-09-04..2026-12-03",
+  "dependency": []
+}

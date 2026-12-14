@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "quantile-history",
+  "assets": [
+    "SOXS",
+    "SOXX",
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "缩短分位校准窗口至一年未能稳定降低分位损失。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/design44.md",
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/r45/scores.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "预测下一完整日对数振幅第 90 百分位"
+  ],
+  "counterexamples": [
+    "ETH 整体经验覆盖更接近目标，但 C 的损失更高"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020..2023",
+  "dependency": []
+}

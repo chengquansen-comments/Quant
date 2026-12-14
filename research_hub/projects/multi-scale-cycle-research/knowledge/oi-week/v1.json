@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "oi-week",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "未平仓数量变化和 BTC 下跌概率残差的相关在三套对手下约为 0.10，支持不足。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/design39.md",
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/r39/files.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/r40/residuals.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "周三 23:55 UTC 存量快照，周五收盘后复盘",
+    "仅 BTC 合约存量"
+  ],
+  "counterexamples": [
+    "下降侧只有 13 次 BTC 阳性",
+    "2022 和 2025 年反向，ETH 整体微负"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2021-12..2026-10",
+  "dependency": []
+}

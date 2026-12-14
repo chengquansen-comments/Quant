@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "sector-iv",
+  "assets": [
+    "SOXS",
+    "VXSMH",
+    "VXN"
+  ],
+  "claim": "行业相对隐含波动和意外触及同向，时段不足一年，无法判断独立信息。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/cde2bb3513bcaa3fb8f7456ebd4de27af8f93c7a/research_hub/projects/multi-scale-cycle-research/r47/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/cde2bb3513bcaa3fb8f7456ebd4de27af8f93c7a/research_hub/projects/multi-scale-cycle-research/r48/phases.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "方法修订日截断后再退两个会话"
+  ],
+  "counterexamples": [
+    "剔除两条贡献后 Down 在第三号相位反向"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2025-11..2026-10",
+  "dependency": []
+}

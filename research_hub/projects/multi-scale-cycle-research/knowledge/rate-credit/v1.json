@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "rate-credit",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "剔除两年期共同变化后，SOXS 风险残差的方向仍因相位和年份而异。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/r42/residual.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/04c391ea2686830d2041961d7c088dbf49439c7d/research_hub/projects/multi-scale-cycle-research/r43/stress.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "至少两会话延迟",
+    "评级差非 EBP"
+  ],
+  "counterexamples": [
+    "相位 1 至 4 两套模型删块后仍为正"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-07..2026-10",
+  "dependency": []
+}

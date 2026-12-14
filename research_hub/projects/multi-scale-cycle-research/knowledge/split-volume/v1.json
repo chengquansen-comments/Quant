@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "split-volume",
+  "assets": [
+    "SOXS",
+    "SOXL",
+    "SOXX"
+  ],
+  "claim": "SOXS 拆股成交量出现 421 个零记录，不适合直接代表历日资金参与。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/93dec7d1a13402e9e3049a6b27383eb0ad8c261c/research_hub/projects/multi-scale-cycle-research/r52/quality.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/93dec7d1a13402e9e3049a6b27383eb0ad8c261c/research_hub/projects/multi-scale-cycle-research/r52/revisions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/93dec7d1a13402e9e3049a6b27383eb0ad8c261c/research_hub/projects/multi-scale-cycle-research/r53/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同源拆股行情，最早存档值"
+  ],
+  "counterexamples": [
+    "SOXL 没有零值，但增量未达到 1%"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10..2026-10",
+  "dependency": []
+}

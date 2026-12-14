@@ -40,3 +40,27 @@ store("first-touch-open",c,"532 个 SOXS 触及窗口中，116 个首次触及�
 store("schedule-transfer",d,"预排政策会议在 SOXS 的发现期改善没有跨期维持。",["SOXS"],"2024-01..2026-10",
     ["r35/scores.csv","r36/results.json","r36/independent.json"],["提前公布的暂定日程，控制星期"],
     ["后段会议日子集改善约 4%，仅 22 个日期，整体窗口反向"],"insufficient_evidence",True)
+
+e="04c391ea2686830d2041961d7c088dbf49439c7d"
+f="cde2bb3513bcaa3fb8f7456ebd4de27af8f93c7a"
+g="93dec7d1a13402e9e3049a6b27383eb0ad8c261c"
+store("oi-week",e,"未平仓数量变化和 BTC 下跌概率残差的相关在三套对手下约为 0.10，支持不足。",
+    ["BTCUSDT","ETHUSDT"],"2021-12..2026-10",["design39.md","r39/files.csv","r40/residuals.csv"],
+    ["周三 23:55 UTC 存量快照，周五收盘后复盘","仅 BTC 合约存量"],
+    ["下降侧只有 13 次 BTC 阳性","2022 和 2025 年反向，ETH 整体微负"],"insufficient_evidence")
+store("rate-credit",e,"剔除两年期共同变化后，SOXS 风险残差的方向仍因相位和年份而异。",["SOXS"],
+    "2024-07..2026-10",["r42/residual.csv","r43/stress.csv"],["至少两会话延迟","评级差非 EBP"],
+    ["相位 1 至 4 两套模型删块后仍为正"],"insufficient_evidence")
+store("quantile-history",e,"缩短分位校准窗口至一年未能稳定降低分位损失。",["SOXS","SOXX","BTCUSDT","ETHUSDT"],
+    "2020..2023",["design44.md","r45/scores.csv"],["预测下一完整日对数振幅第 90 百分位"],
+    ["ETH 整体经验覆盖更接近目标，但 C 的损失更高"],"falsified_hypothesis")
+store("sector-iv",f,"行业相对隐含波动和意外触及同向，时段不足一年，无法判断独立信息。",["SOXS","VXSMH","VXN"],
+    "2025-11..2026-10",["r47/coverage.csv","r48/phases.csv"],["方法修订日截断后再退两个会话"],
+    ["剔除两条贡献后 Down 在第三号相位反向"],"insufficient_evidence")
+store("clock20",g,"冻结篮子在 UTC 20 时绝对收益目标下，周末效应未满足冻结复核。",["BTC20USDT","Z2ALTUSDT","RATIOUSDT"],
+    "2025-09-04..2026-12-03",["freeze54.md","r54/results.json","r54/independent.json"],
+    ["冻结三腿阶段仅两个年份"],["BTC 增量通过除年份外的检验"],"insufficient_evidence",True)
+store("split-volume",g,"SOXS 拆股成交量出现 421 个零记录，不适合直接代表历日资金参与。",["SOXS","SOXL","SOXX"],
+    "2016-10..2026-10",["r52/quality.csv","r52/revisions.csv","r53/scores.csv"],
+    ["同源拆股行情，最早存档值"],["SOXL 没有零值，但增量未达到 1%"])
+
