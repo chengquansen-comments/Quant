@@ -1266,5 +1266,111 @@
     "n": 1638,
     "outcome": "REJECTED",
     "path": "r94/scores.csv"
+  },
+  {
+    "id": "r95-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r95/state.md"
+  },
+  {
+    "id": "r96-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000156430424509,
+    "n": 1089,
+    "outcome": "BLOCKED",
+    "path": "r96/scores.csv"
+  },
+  {
+    "id": "r96-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00110630199059,
+    "n": 1089,
+    "outcome": "REJECTED",
+    "path": "r96/scores.csv"
+  },
+  {
+    "id": "r96-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.000113479393165,
+    "n": 1089,
+    "outcome": "REJECTED",
+    "path": "r96/scores.csv"
+  },
+  {
+    "id": "r97-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r97/state.md"
+  },
+  {
+    "id": "r98-opening",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000509595258335,
+    "n": 938,
+    "outcome": "REJECTED",
+    "path": "r98/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r98-total",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00305956288262,
+    "n": 938,
+    "outcome": "REJECTED",
+    "path": "r98/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r99-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r99/state.md"
+  },
+  {
+    "id": "r100-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r100/state.md"
+  },
+  {
+    "id": "r101-risk",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.000327586800615,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r101/scores.csv"
+  },
+  {
+    "id": "r101-remaining",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00566551545135,
+    "n": 747,
+    "outcome": "REJECTED",
+    "path": "r101/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "PRE-UPDATE-SOXS",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.08828677227131776,
+    "metric": "Brier_time_update",
+    "n": 950,
+    "outcome": "HISTORICAL_UPDATE_ONLY",
+    "path": "r102/results.json"
+  },
+  {
+    "id": "r103-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r103/state.md"
   }
 ]

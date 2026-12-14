@@ -30,6 +30,7 @@ def reconcile():
             if asset:
                 r=r[asset]
             assert r["n"]==out["n"]
+    result["R102"]=compare(102,"","U gap B BG Down DG")
     for k in ("SMH","BTCUSDT"):
         result["R86-"+k]=compare(86,k,"B shape Down EWMA U T TD TDV")
     for j in range(1,5):

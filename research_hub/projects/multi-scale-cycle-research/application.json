@@ -80,5 +80,15 @@
       "extension": "SHORT_HISTORY_UNSTABLE",
       "extension_ref": "r56/extension.csv"
     }
+  ],
+  "historical_updates": [
+    {
+      "id": "PRE-UPDATE-SOXS",
+      "asset": "SOXS",
+      "version": "1.0",
+      "status": "HISTORICAL_UPDATE_ONLY",
+      "reading": "UNKNOWN",
+      "card": "cards/PRE-UPDATE-SOXS.md"
+    }
   ]
 }
