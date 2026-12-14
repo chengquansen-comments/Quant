@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–187 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–218 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -20,6 +20,9 @@ JOBS={
         review147 fund149 diffusion151 composition153 cascade155 release158 transfer160 review160 outside161
         upper163 decompose164 fees166 skew168 lineage170 transmit172 minute173 continuous175 overnight177
         hazard179 validate180 review180 ranking181 evidence184 simulation185 credit187""",
+    "188-218":"""survey188 survey189 money191 attribution193 extend194 session196 concentration197
+        historical199 timing201 validate202 review202 gaps204 scope205 attention208 sync210 validate211
+        review211 closing213 finra214 short215 facility216 positions218""",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
 }
 SYSTEM=set("review23 review70 review74 review86 review102 review119 review126 review131 review180 verify test_score76 knowledge_v2 catalog index_outputs".split())

@@ -13,7 +13,7 @@ python replay.py
 python replay.py --run all
 ```
 
-[复算入口](replay.py)依次运行 R18–187 的主计算和独立代码，最后重新核对预测、知识、卡片和索引。它使用系统 Python 运行含 SciPy 的复核，数据中心解释器运行主计算。若只需检查，执行 python verify.py 和 python test_score76.py。只重放校验阶段可用 python replay.py --run verify。R01–17 的输入提取与原组复算见 [README](README.md)。R188 起的外部月季版本采集单列，不能用今天的版本覆盖旧版。
+[复算入口](replay.py)依次运行 R18–218 的主计算和独立代码，最后重新核对预测、知识、卡片和索引。它使用系统 Python 运行含 SciPy 的复核，数据中心解释器运行主计算。若只需检查，执行 python verify.py 和 python test_score76.py。只重放校验阶段可用 python replay.py --run verify。R01–17 的输入提取与原组复算见 [README](README.md)。R188 起的外部月季版本采集需事先完成，不能用今天的版本覆盖旧版。
 
 复算会在当前检出目录重生成各轮统计、在忽略目录写日志，并比对运行前后的已跟踪文件内容（统一换行符）。有已跟踪改动时不直接开始这项覆盖式复算。逐步日志放在 .local/replay_logs。检查失败会保留差异，不能把变更的输出提交为原版。
 
@@ -28,6 +28,9 @@ R75 只核验已固定的时间戳与预测，不发出新记录。R76 仅做边
 - [R188](survey188.py) 首次按 [design188](design188.md) 请求指定 ALFRED 季度末截面。登记完成之后只复核登记为 OK 的原始版本，校验失败则停止，[R189](survey189.py) 只用三序列同版本完整的季度。
 - [R190–191](money191.py) 逐周重建当时的 WALCL 和 M2，随后执行 [R192–193](attribution193.py)。r193 仅供识别错用末版造成的偏差。
 - [R194](extend194.py) 的新增分钟资料保存在 .local/hours194，按月份或日使用交易所校验文件。随后运行 [session196](session196.py) 与 [concentration197](concentration197.py)。所有中间文件仅存本机。
+
+- [R198–199](historical199.py) 使用本地按当期原页转录的图表列，条件见 [R198](r198/state.md)。[R202](validate202.py) 需要 R173 的原始分钟包，R203 另需本地日档。
+- R206–218 使用 Wikimedia、FINRA 的冻结汇总和本机 SIP 半小时记录，核对后分别运行 [阅读需求](attention208.py)、[同步市场](sync210.py)、[异常复核](validate211.py)、[收盘](closing213.py)、[FINRA](finra214.py)、[设施](facility216.py)和[报告存量](positions218.py)。滚动查询窗口改变后不得把不同期间的响应替换入旧版。
 
 ## 时间审计
 
