@@ -299,5 +299,10 @@
     "status": "PENDING_LABELS",
     "last_target_utc": "2026-12-21",
     "no_scheduler": true
+  },
+  "in_progress": {
+    "R186-187": "两阶段评级利差反证已写入 r186 与 r187，待顺序索引。",
+    "R188": "已按 design188.md 启动 303 个历史季度版本核对。中断后可在本地复用 .local/survey188 文件运行 survey188.py。按请求季度末核验表头，不接收替代版本。",
+    "R189": "只在第一轮请求完整且复核失败值后运行 survey189.py，严禁以回填表填充缺口。"
   }
 }

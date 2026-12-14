@@ -22,11 +22,13 @@ def history():
 
 def vintage(x):
     rows=[]
-    for y in (2008,2018,2020,2024,2025):
+    target=Path("r186/snapshots.csv")
+    for y in (2018,2020,2024,2025):
         for k in ("DAAA","DBAA"):
             p=Path(".local",k+str(y)+"-04-30.csv")
             if not p.exists():
-                continue
+                url=f"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={k}&vintage_date={y}-04-30&cosd={y}-01-01&coed={y}-04-30"
+                p.write_bytes(urllib.request.urlopen(url,timeout=45).read())
             a=pd.read_csv(p,index_col=0,parse_dates=[0])
             if a.empty or list(a)!=[k+f"_{y}0430"]:
                 continue
@@ -38,7 +40,10 @@ def vintage(x):
             rows.append(dict(vintage=f"{y}-04-30",series=k,n=len(a),last=a.index.max().date(),
                 different=int(e.gt(1e-10).sum()),max_diff=e.max(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
     z=pd.DataFrame(rows)
-    write(z,"r186/snapshots.csv")
+    assert len(z)==8
+    if target.exists():
+        assert pd.read_csv(target).sha256.tolist()==z.sha256.tolist()
+    write(z,target)
     print(z.drop(columns="sha256").to_string(index=False))
 
 def make(data,k):
