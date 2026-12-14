@@ -1,0 +1,4 @@
+asset,rows,off_session,missing,split_ratio,changes,max_unchanged,peak,peak_date,prior_max_bps,prior_gt_one_bp,prior_worst,rounding_abs,rounding_rel,five_hidden
+SOXX,3661,1142,0,0.979002624672,2043,6,0.405465108108,2018-10-26,,,,,,
+USD,2519,0,0,,828,54,0.233614851182,2017-07-25,77.7777777778,1,2019-06-17,7.45058059692e-09,2.05930917549e-16,0
+SSG,2519,0,0,,426,66,1.18568680072,2016-12-01,0,0,,4.99875,0.272661151014,135

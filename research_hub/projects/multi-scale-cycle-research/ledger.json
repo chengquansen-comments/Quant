@@ -2764,5 +2764,29 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r255/state.md"
+  },
+  {
+    "id": "r256-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r256/state.md"
+  },
+  {
+    "id": "r257-fund",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00183277680927,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r257/scores.csv"
+  },
+  {
+    "id": "r257-pair",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000749625980179,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r257/scores.csv"
   }
 ]

@@ -1,0 +1,14 @@
+{
+  "SOXX": {
+    "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appSubType=ISHARES&appType=PRODUCT_PAGE&component=fundDownload&locale=en_US&portfolioId=239705&targetSite=us-ishares&userType=individual",
+    "sha": "ec7e058f65962928ca35396675f0dd10d61d87723ca49dc55b54268dfbe9f713"
+  },
+  "USD": {
+    "url": "https://accounts.profunds.com/etfdata/ByFund/USD-historical_nav.csv",
+    "sha": "1c2c8bf73aedcb7dc5aaafaa93f26a6cb6363efd43e485cc9fc944ab2ce90e56"
+  },
+  "SSG": {
+    "url": "https://accounts.profunds.com/etfdata/ByFund/SSG-historical_nav.csv",
+    "sha": "628c1834c65652082989217d3be367265000977dfa12317a32c931e0328240c8"
+  }
+}
