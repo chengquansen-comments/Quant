@@ -3175,5 +3175,95 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r297/state.md"
+  },
+  {
+    "id": "r298-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r298/state.md"
+  },
+  {
+    "id": "r299-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r299/state.md"
+  },
+  {
+    "id": "r300-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r300/state.md"
+  },
+  {
+    "id": "MEETING-PRE-BTCUSDT-am",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.0006387023843467121,
+    "n": 1128,
+    "metric": "NY_pre_event_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r301/results.json"
+  },
+  {
+    "id": "MEETING-PRE-BTCUSDT-mid",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": -0.0034507562200205566,
+    "n": 1128,
+    "metric": "NY_pre_event_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r301/results.json"
+  },
+  {
+    "id": "MEETING-PRE-ETHUSDT-am",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.0059748672274171355,
+    "n": 1122,
+    "metric": "NY_pre_event_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r301/results.json"
+  },
+  {
+    "id": "MEETING-PRE-ETHUSDT-mid",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": -0.0007771991168552539,
+    "n": 1122,
+    "metric": "NY_pre_event_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r301/results.json"
+  },
+  {
+    "id": "MEETING-PRE-SOXS-am",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.011227896711921148,
+    "n": 1134,
+    "metric": "NY_pre_event_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r301/results.json"
+  },
+  {
+    "id": "MEETING-PRE-SOXS-mid",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.004297273173499705,
+    "n": 1134,
+    "metric": "NY_pre_event_log_range_MSE",
+    "outcome": "REJECTED",
+    "path": "r301/results.json"
+  },
+  {
+    "id": "r302-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r302/state.md"
+  },
+  {
+    "id": "r303-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r303/state.md"
   }
 ]
