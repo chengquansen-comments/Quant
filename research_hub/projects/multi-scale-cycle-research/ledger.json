@@ -455,5 +455,49 @@
     "n": 1024,
     "outcome": "HISTORICAL_PREDICTIVE",
     "path": "r30/results.json"
+  },
+  {
+    "id": "r31-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r31/state.md"
+  },
+  {
+    "id": "r32-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00945285646204,
+    "n": 1024,
+    "outcome": "BLOCKED",
+    "path": "r32/scores.csv"
+  },
+  {
+    "id": "r32-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00266968873252,
+    "n": 1024,
+    "outcome": "BLOCKED",
+    "path": "r32/scores.csv"
+  },
+  {
+    "id": "DOW-TRANSFER-SOL",
+    "asset": "SOLUSDT",
+    "stage": "L2",
+    "skill": 0.040993761165108,
+    "metric": "log_range_MSE_vs_weekend",
+    "n": 1024,
+    "outcome": "HISTORICAL_PREDICTIVE",
+    "path": "r33/results.json"
+  },
+  {
+    "id": "DOW-TRANSFER-BNB",
+    "asset": "BNBUSDT",
+    "stage": "L2",
+    "skill": 0.028374287508509566,
+    "metric": "log_range_MSE_vs_weekend",
+    "n": 1024,
+    "outcome": "HISTORICAL_PREDICTIVE",
+    "path": "r33/results.json"
   }
 ]

@@ -35,7 +35,10 @@
     "R27 季度位置反证",
     "R28 次日振幅日历效应",
     "R29 SOXS 开盘首次越线",
-    "R30 WEEK-RANGE 独立复核"
+    "R30 WEEK-RANGE 独立复核",
+    "R31 完整星期与行情延迟",
+    "R32 高振幅支持度",
+    "R33 完整星期跨资产复核"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -45,7 +48,8 @@
     "2026 SOXX Down 按训练波动组占比标准化仍低估约 7.60 个百分点，分组稀疏",
     "六份 EBP 报告的 186 个跨版本月对照有 7 次水平反号",
     "SOXS 库存发现段季首表面改善 16.41%，后段季首反向，前 20 会话位置两段中位改善均负",
-    "周末项令 BTC、ETH 次日对数振幅 MSE 降低 20.27%、11.61%，仅历史预测证据"
+    "周末项令 BTC、ETH 次日对数振幅 MSE 降低 20.27%、11.61%，仅历史预测证据",
+    "完整星期对周末项相对改善 SOL 4.10%、BNB 2.84%。BTC、ETH 高振幅事件证据不足"
   ],
   "failed": [
     "R01–03、R05、R07、R12 未入围项见 ledger.json",
@@ -61,7 +65,9 @@
     "archived_cards": 4,
     "historical_predictive": [
       "WEEK-RANGE-BTC",
-      "WEEK-RANGE-ETH"
+      "WEEK-RANGE-ETH",
+      "DOW-TRANSFER-SOL",
+      "DOW-TRANSFER-BNB"
     ]
   },
   "constraints": [
@@ -75,14 +81,14 @@
   ],
   "next": [
     {
-      "id": "R31",
-      "hypothesis": "提前一天与完整星期",
-      "action": "design31.md"
+      "id": "R34",
+      "hypothesis": "预排政策会议能否解释异常波动",
+      "action": "按上年原公告冻结与核对"
     },
     {
-      "id": "R32",
-      "hypothesis": "典型振幅与尾部",
-      "action": "先计高振幅日"
+      "id": "R35",
+      "hypothesis": "跨市场事件分解",
+      "action": "从可见日历评估，不取事后会议结果"
     }
   ],
   "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。"

@@ -33,6 +33,16 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r33/results.json":
+            row=g[r["asset"]]
+            other=read("r33/independent.json")[r["asset"]]
+            assert other["status"]==row["status"]==r["outcome"]=="HISTORICAL_PREDICTIVE"
+            assert not row["failed"] and math.isclose(1-row["loss"]["full"]/row["loss"]["X"],r["skill"])
+            for base in ["C","HAR"]:
+                assert math.isclose(other["tests"][base]["skill"],row["tests"][base]["skill"],abs_tol=1e-10)
+                for b in ["28","84"]:
+                    assert other["tests"][base]["bootstrap"][b]["p"]==row["tests"][base][b]["p"]
+            continue
         if r["path"]=="r30/results.json":
             row=g[r["asset"]]
             other=read("r30/independent.json")[r["asset"]]

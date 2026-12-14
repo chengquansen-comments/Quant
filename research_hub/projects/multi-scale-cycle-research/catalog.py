@@ -75,3 +75,6 @@ put("application.json",dict(production=False,orders=False,confirmed=[],applicati
 
 from cards30 import deliver
 put("application.json",deliver(load("application.json")))
+
+from cards33 import deliver as deliver33
+put("application.json",deliver33(load("application.json")))

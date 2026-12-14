@@ -55,6 +55,22 @@
       "status": "HISTORICAL_PREDICTIVE",
       "reading": "UNKNOWN",
       "card": "cards/WEEK-RANGE-ETH.md"
+    },
+    {
+      "id": "DOW-TRANSFER-SOL",
+      "asset": "SOLUSDT",
+      "version": "1.0",
+      "status": "HISTORICAL_PREDICTIVE",
+      "reading": "UNKNOWN",
+      "card": "cards/DOW-TRANSFER-SOL.md"
+    },
+    {
+      "id": "DOW-TRANSFER-BNB",
+      "asset": "BNBUSDT",
+      "version": "1.0",
+      "status": "HISTORICAL_PREDICTIVE",
+      "reading": "UNKNOWN",
+      "card": "cards/DOW-TRANSFER-BNB.md"
     }
   ]
 }
