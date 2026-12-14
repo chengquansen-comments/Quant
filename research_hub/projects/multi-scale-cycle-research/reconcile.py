@@ -30,6 +30,8 @@ def reconcile():
             if asset:
                 r=r[asset]
             assert r["n"]==out["n"]
+    for k in ("SMH","BTCUSDT"):
+        result["R86-"+k]=compare(86,k,"B shape Down EWMA U T TD TDV")
     for j in range(1,5):
         result[f"R74-age{j}"]=compare(74,str(j),"B S C Splus Cplus curve Down EWMA U")
     put("reconciliation.json",result)

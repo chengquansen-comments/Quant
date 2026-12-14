@@ -33,6 +33,14 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r86/results.json":
+            row=g[r["asset"]]
+            other=read("r86/independent.json")[r["asset"]]
+            assert row["status"]==other["status"]==r["outcome"]=="BLOCKED"
+            assert math.isclose(row["skill"],other["skill"],abs_tol=1e-10)
+            for b in ["28","84"]:
+                assert row["bootstrap"][b]["p"]==other["bootstrap"][b]["p"]
+            continue
         if r["path"]=="r74/results.json":
             age=r["id"].split("-")[-1]
             row=g[age]
@@ -114,7 +122,7 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==11707
+    assert sum(x["n"] for x in audit.values())==13424
     assert all(r["label_max"]<1e-13 and max(r["model_max"].values())<1e-9 for r in audit.values())
     cards=read("application.json")["historical_predictive"]
     assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}

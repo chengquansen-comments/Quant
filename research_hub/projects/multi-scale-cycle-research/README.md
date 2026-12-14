@@ -1,6 +1,6 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 研究快照**　完成 R01–R78。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
+**2026-12-14 研究快照**　完成 R01–R89。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
 [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
@@ -43,6 +43,14 @@
 
 [规则](design55.md) · [R55 数据核验](r55/checks.csv) · [R57 归因](r57/state.md) · [归档下载](archives55.py) · [外延复算](extend56.py) · [分段核算](drift57.py)
 
+## 归因、内部结构与状态覆盖
+
+[R79 日期加权](r79/weights.csv) · [R80 利息披露](r80/coverage.csv) · [R81 相对风险](r81/diagnosis.csv) · [R82 动态成分](r82/coverage.csv) · [R83 相关筛查](r83/scores.csv) · [R84 账本审计](r84/state.md)
+
+[R85 路径频率](r85/scores.csv) · [R86 独立复核](r86/state.md) · [R87 误差归因](r87/error.csv) · [R88 状态覆盖](r88/coverage.csv) · [R89 条件偏差](r89/bias.csv)
+
+按长期训练波动上四分位划组，BTC 1,018 个预测原点只选入 52 个。最近一年参照选入 307 个，但归属变化组内分离阳性不足。复算依次用 [日期](weight79.py)、[利息](coverage81.py)、[相关](common83.py)、[账本](audit84.py)、[路径](shape85.py)、[确认](validate86.py)、[独立复核](review86.py)、[归因](error87.py)、[覆盖](state89.py)。
+
 ## 交叉核对、货币市场与期权
 
 [R58 跨交易所](r58/venues.csv) · [R59 隔夜价格](r59/coverage.csv) · [R60 风险筛选](r60/scores.csv) · [R61 上线日期](r61/state.md) · [R62 DVOL](r62/scores.csv) · [R63 独立复核](r63/state.md)
@@ -83,7 +91,7 @@
 
 ## 独立实现逐行核对
 
-[R23、R30、R33、R36、R54、R63、R70、R74 对账](reconciliation.json)共 11,707 行，按币种和目标分别比对，原点与标签一致。重复历史、关联资产不能把这些行当作相互独立。可在完成独立复算后运行 [reconcile.py](reconcile.py)。
+[R23、R30、R33、R36、R54、R63、R70、R74、R86 对账](reconciliation.json)共 13,424 行，按币种和目标分别比对，原点与标签一致。重复历史、关联资产不能把这些行当作相互独立。可在完成独立复算后运行 [reconcile.py](reconcile.py)。
 
 ## 跨市场风险
 

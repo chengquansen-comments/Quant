@@ -1111,5 +1111,94 @@
     "n": 1180,
     "outcome": "REJECTED",
     "path": "r83/scores.csv"
+  },
+  {
+    "id": "r84-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r84/state.md"
+  },
+  {
+    "id": "r85-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0255394457316,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r85/scores.csv"
+  },
+  {
+    "id": "r85-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0260236715982,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r85/scores.csv"
+  },
+  {
+    "id": "r85-SMH",
+    "asset": "SMH",
+    "stage": "L1",
+    "skill": 0.029936655128,
+    "n": 1192,
+    "outcome": "EXPLORATORY",
+    "path": "r85/scores.csv"
+  },
+  {
+    "id": "r85-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0237646605633,
+    "n": 1638,
+    "outcome": "EXPLORATORY",
+    "path": "r85/scores.csv"
+  },
+  {
+    "id": "r85-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0327480550776,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r85/scores.csv"
+  },
+  {
+    "id": "SHAPE-EW-SMH",
+    "asset": "SMH",
+    "stage": "L2",
+    "skill": -0.009715596352472433,
+    "metric": "Brier",
+    "n": 699,
+    "outcome": "BLOCKED",
+    "path": "r86/results.json"
+  },
+  {
+    "id": "SHAPE-EW-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": -0.0154732258832464,
+    "metric": "Brier",
+    "n": 1018,
+    "outcome": "BLOCKED",
+    "path": "r86/results.json"
+  },
+  {
+    "id": "r87-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r87/state.md"
+  },
+  {
+    "id": "r88-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r88/state.md"
+  },
+  {
+    "id": "r89-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r89/state.md"
   }
 ]
