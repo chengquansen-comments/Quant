@@ -1,0 +1,12 @@
+{
+  "first_rows": 950,
+  "first_hits": 226,
+  "lost_first_day": 43,
+  "surviving_outside_anchor": 1,
+  "missing_next_update": 0,
+  "common": 906,
+  "common_events": 183,
+  "common_hit_dates": 109,
+  "separated": 187,
+  "separated_events": 38
+}

@@ -1,0 +1,4 @@
+asset,contract,first,last,n,invalid,other_weekday,excluded_periods,before_market,eligible,positive,negative,median,first_eligible
+BTCUSDT,133741,2018-04-10,2025-08-26,386,0,4,30,0,354,12,342,-0.390872457873,2018-04-20
+ETHUSDT,146021,2021-04-06,2025-08-26,230,0,1,13,0,216,12,204,-0.336673779624,2021-04-16
+SOXS,209742,2016-01-05,2025-08-26,504,0,5,30,39,432,84,348,-0.0930391401169,2016-10-14

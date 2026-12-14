@@ -1,0 +1,50 @@
+{
+  "sha256": "d459f4f66e0f68ec1ff7cb27f44c197f36636020412b7efdd4836a7309370e53",
+  "valid": {
+    "open_interest_all": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "asset_mgr_positions_long": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "asset_mgr_positions_short": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "lev_money_positions_long": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "lev_money_positions_short": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "tot_rept_positions_long_all": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "tot_rept_positions_short": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "nonrept_positions_long_all": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ],
+    "nonrept_positions_short_all": [
+      "2018-04-10",
+      "2025-08-26",
+      386
+    ]
+  }
+}
