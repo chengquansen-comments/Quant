@@ -27,13 +27,17 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="pinball_0.90"
             if folder=="r38":
                 ledger[-1]["metric"]="log_ratio_MSE"
-            if folder in ("r28","r35","r50","r62"):
+            if folder in ("r28","r35","r50","r62","r146"):
                 ledger[-1]["metric"]="log_range_MSE"
 def extend(ledger):
     for n in range(18,1+len(read("state.json")["completed"])):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==147:
+            for asset,r in read("r147/results.json").items():
+                ledger.append(dict(id="QUOTE-VOLUME-"+asset,asset=asset,stage="L2",skill=r["tests"]["C"]["skill"],
+                    metric="log_range_MSE",n=r["n"],outcome=r["status"],path="r147/results.json"))
         elif n==131:
             r=read("r131/results.json")
             ledger.append(dict(id="COT-ETH",asset="ETHUSDT",stage="L2",skill=r["skill"],

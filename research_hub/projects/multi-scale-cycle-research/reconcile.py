@@ -37,6 +37,16 @@ def reconcile():
             if asset:
                 r=r[asset]
             assert r["n"]==out["n"]
+    for asset in ("BTCUSDT","ETHUSDT"):
+        data=compare(147,asset,"C Cq Cn Cqn HAR HARq HARn HARqn")
+        delayed=pd.read_csv(f".local/lag147-{asset}.csv",index_col=0)
+        ref=pd.read_csv(f".local/review147-{asset}.csv",index_col=0)
+        assert delayed.index.equals(ref.index)
+        for model in ("C","Cq","Cn","Cqn","HAR","HARq","HARn","HARqn"):
+            err=(delayed[model]-ref["lag_"+model]).abs().max()
+            assert err<1e-9
+            data["model_max"]["lag_"+model]=err
+        result["R147-"+asset]=data
     result["R131"]=compare(131,"","U T TD TDV Down EWMA B X fast control")
     result["R126"]=compare(126,"","U S C SG CG P PZ")
     result["R119"]=compare(119,"","structural SG CG U S C scaled gap")

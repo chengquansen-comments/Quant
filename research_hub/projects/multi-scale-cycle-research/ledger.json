@@ -1682,5 +1682,108 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r138/state.md"
+  },
+  {
+    "id": "r139-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r139/state.md"
+  },
+  {
+    "id": "r140-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r140/state.md"
+  },
+  {
+    "id": "r141-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r141/state.md"
+  },
+  {
+    "id": "r142-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r142/state.md"
+  },
+  {
+    "id": "r143-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r143/state.md"
+  },
+  {
+    "id": "r144-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0102491740098,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r144/scores.csv"
+  },
+  {
+    "id": "r144-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.000577433464987,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r144/scores.csv"
+  },
+  {
+    "id": "r144-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.00372037855925,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r144/scores.csv"
+  },
+  {
+    "id": "r145-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r145/state.md"
+  },
+  {
+    "id": "r146-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000631563528849,
+    "n": 1644,
+    "outcome": "REJECTED",
+    "path": "r146/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r146-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00038691319292,
+    "n": 1644,
+    "outcome": "REJECTED",
+    "path": "r146/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "QUOTE-VOLUME-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.006651232561578069,
+    "metric": "log_range_MSE",
+    "n": 1024,
+    "outcome": "REJECTED",
+    "path": "r147/results.json"
+  },
+  {
+    "id": "QUOTE-VOLUME-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.01603280421797526,
+    "metric": "log_range_MSE",
+    "n": 1024,
+    "outcome": "REJECTED",
+    "path": "r147/results.json"
   }
 ]
