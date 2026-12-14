@@ -37,6 +37,8 @@ def attach():
         extra="\n[美元市场复核](../r160/state.md)与[近期反证](../r161/stress.csv)使用相同预测，仅换实际标签。"+venue+"市场相关，不能重复计数。\n"
         q=load_quantiles(k)
         note=f"\n[90% 条件分位压力检验](../r163/state.md)的全样本分位损失改善为原段 {q[0]:+.2%}、新增 52 日 {q[1]:+.2%}。原版本只针对典型振幅，不用于放宽尾部限制。\n"
+        if k=="BNBUSDT":
+            note+="\n[最低改善审计](../r184/margins.csv)中，改为检验改善超过 1% 后，原族调整 p 最大 0.1384，不能确认这一幅度。\n"
         p.write_text(header+"\n"+warning+extra+note+body,encoding="utf8")
     put("application.json",app)
 if __name__=="__main__":
