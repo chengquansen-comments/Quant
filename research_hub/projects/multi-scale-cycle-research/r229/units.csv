@@ -1,0 +1,7 @@
+pair,field,n,diff_gt_1e_10,max_abs_bps,worst
+raw_scaled_split,open,2711,3,0.835654596101,2026-07-01
+raw_scaled_split,high,2711,5,0.293276633183,2026-05-04
+raw_scaled_split,close,2711,0,2.22044604925e-12,
+split_R06,open,2514,0,0,
+split_R06,high,2514,0,0,
+split_R06,close,2514,0,0,
