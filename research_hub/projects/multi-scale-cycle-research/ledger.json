@@ -1785,5 +1785,71 @@
     "n": 1024,
     "outcome": "REJECTED",
     "path": "r147/results.json"
+  },
+  {
+    "id": "r148-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r148/state.md"
+  },
+  {
+    "id": "r149-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0382459599867,
+    "n": 379,
+    "outcome": "BLOCKED",
+    "path": "r149/scores.csv"
+  },
+  {
+    "id": "r149-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0147032879849,
+    "n": 197,
+    "outcome": "BLOCKED",
+    "path": "r149/scores.csv"
+  },
+  {
+    "id": "r149-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.0642824015437,
+    "n": 197,
+    "outcome": "BLOCKED",
+    "path": "r149/scores.csv"
+  },
+  {
+    "id": "r150-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r150/state.md"
+  },
+  {
+    "id": "r151-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.0114475039746,
+    "n": 1272,
+    "outcome": "REJECTED",
+    "path": "r151/scores.csv"
+  },
+  {
+    "id": "r151-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L1",
+    "skill": -0.00363668340044,
+    "n": 881,
+    "outcome": "BLOCKED",
+    "path": "r151/scores.csv"
+  },
+  {
+    "id": "r151-RATIOUSDT",
+    "asset": "RATIOUSDT",
+    "stage": "L1",
+    "skill": -0.00849533543829,
+    "n": 881,
+    "outcome": "REJECTED",
+    "path": "r151/scores.csv"
   }
 ]
