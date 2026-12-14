@@ -272,6 +272,9 @@ def verify():
     cards=read("application.json")["historical_predictive"]
     assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}
     assert all((home/x["card"]).is_file() for x in cards)
+    assert {r["id"] for r in read("application.json")["historical_limited"]}=={r["id"] for r in ledger if r["outcome"]=="HISTORICAL_LIMITED"}
+    from score274 import verify as verify_issued
+    verify_issued()
     import hashlib,csv
     receipt=read("r75/receipt.json")
     payload=(home/"r75/predictions.csv").read_bytes().replace(b"\r\n",b"\n")

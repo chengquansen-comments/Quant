@@ -1,0 +1,3 @@
+period,asset,runs,max_bins,boundary,within,flat,closer,error_full_bps,error_last_bps
+old,ETHBTC,231,3,0,231,231,129,2.28596954801,2.58217416124
+recent,ETHBTC,37,2,0,37,37,22,2.45861489167,2.75061776051

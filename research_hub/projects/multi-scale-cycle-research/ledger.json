@@ -2979,5 +2979,49 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r273/state.md"
+  },
+  {
+    "id": "r274-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r274/state.md"
+  },
+  {
+    "id": "r275-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r275/state.md"
+  },
+  {
+    "id": "r276-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r276/state.md"
+  },
+  {
+    "id": "r277-semi-z",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.000256635420526,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r277/scores.csv",
+    "metric": "Fisher_z_MSE"
+  },
+  {
+    "id": "r277-semi-q",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": 8.01775798694e-05,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r277/scores.csv",
+    "metric": "log_relative_RV_MSE"
+  },
+  {
+    "id": "r278-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r278/state.md"
   }
 ]
