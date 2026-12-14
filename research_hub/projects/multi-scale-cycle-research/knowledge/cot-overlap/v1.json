@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cot-overlap",
+  "assets": [
+    "ETHUSDT"
+  ],
+  "claim": "ETH 持仓对 B 的复核改善同时伴随对 U 和 T 的失利。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b1a77115f31c634be0992deeb177f98fdef3b288/research_hub/projects/multi-scale-cycle-research/r131/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b1a77115f31c634be0992deeb177f98fdef3b288/research_hub/projects/multi-scale-cycle-research/r131/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b1a77115f31c634be0992deeb177f98fdef3b288/research_hub/projects/multi-scale-cycle-research/r132/delta.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "只用修正隔离期后的 39 个周度原点"
+  ],
+  "counterexamples": [
+    "8 个事件且杠杆净多侧没有原点，不能确认稳定优势"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-01..2026-10",
+  "dependency": []
+}

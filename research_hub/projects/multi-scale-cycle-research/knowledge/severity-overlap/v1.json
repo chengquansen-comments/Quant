@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "severity-overlap",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "盘前 DG 与 SG 对 SOXS 触及和严重度的风险排序相关约 0.99934。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/17f4388769359b25749f32c5baf4c01675b6b524/research_hub/projects/multi-scale-cycle-research/r119/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/17f4388769359b25749f32c5baf4c01675b6b524/research_hub/projects/multi-scale-cycle-research/r120/groups.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/17f4388769359b25749f32c5baf4c01675b6b524/research_hub/projects/multi-scale-cycle-research/r120/rank.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同为 Down 与前一收盘至盘前价的变动"
+  ],
+  "counterexamples": [
+    "排序相近仍有 11 个原点分组不同，不可假设定量预测相同"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-10",
+  "dependency": []
+}

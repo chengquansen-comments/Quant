@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "early-trigger",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "17 个第一会话早触及原点也全部落在未建模的原始盘前位移高组。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a7bbdaadbc92d4abc269eec617ebe947364a4073/research_hub/projects/multi-scale-cycle-research/design123.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a7bbdaadbc92d4abc269eec617ebe947364a4073/research_hub/projects/multi-scale-cycle-research/r123/coverage.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按季初前外推 80% 分位作事后分组"
+  ],
+  "counterexamples": [
+    "17 个原点只来自 11 组，原始位移组另含 196 个未早触及原点"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-10",
+  "dependency": []
+}

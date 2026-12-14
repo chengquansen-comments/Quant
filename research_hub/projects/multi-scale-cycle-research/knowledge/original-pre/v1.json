@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "original-pre",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "存续一日后盘前更新明显改善前夜估计，未胜同钟标准化剩余距离。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a7bbdaadbc92d4abc269eec617ebe947364a4073/research_hub/projects/multi-scale-cycle-research/freeze126.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a7bbdaadbc92d4abc269eec617ebe947364a4073/research_hub/projects/multi-scale-cycle-research/r126/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a7bbdaadbc92d4abc269eec617ebe947364a4073/research_hub/projects/multi-scale-cycle-research/r126/independent.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "仅一个会话存活后的原始损失线",
+    "当前 09:20 的假设更新"
+  ],
+  "counterexamples": [
+    "同一时刻 SG 与 CG 均略劣于 PZ"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-10",
+  "dependency": []
+}

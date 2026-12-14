@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "training-support",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "BTC/ETH 方向的共同测试原点不能消除各输入的训练覆盖差异。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c1ea4a13a2566c4f81bc51c39e30576e72a02304/research_hub/projects/multi-scale-cycle-research/r112/intervals.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c1ea4a13a2566c4f81bc51c39e30576e72a02304/research_hub/projects/multi-scale-cycle-research/r113/components.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c1ea4a13a2566c4f81bc51c39e30576e72a02304/research_hub/projects/multi-scale-cycle-research/r114/comparison.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "相同标签、相同季度成熟约束"
+  ],
+  "counterexamples": [
+    "三类资料交集 2024Q1 仅 491 条，无法按 500 行训练"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01..2025-12",
+  "dependency": []
+}

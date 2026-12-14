@@ -1,0 +1,22 @@
+{
+  "raw_sha": "855e5b4c0226b16add4824424078c54e29e08f539110243f7dd24c5f053af3fb",
+  "actions_sha": "2cf76a7c69679162c7639147e11cfe2ad0c8421a14c7fd54e5541c2e36498329",
+  "SOXS_actions": [],
+  "max_diff": {
+    "open": 0.0,
+    "high": 0.0,
+    "close": 0.0
+  },
+  "disagreements": 0,
+  "origins": 15,
+  "events": 12,
+  "distinct_days": 5,
+  "episodes": 2,
+  "phases": [
+    2,
+    1,
+    3,
+    3,
+    3
+  ]
+}

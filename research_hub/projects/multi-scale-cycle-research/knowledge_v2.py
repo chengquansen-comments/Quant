@@ -122,3 +122,26 @@ store("pre-sparse",p,"共同覆盖的 948 个原点里三个盘前更新时间�
 store("stable-denominator","59c509b2c3131bd46f9eee7189b64017713f4247","稳定币存量对 BTC/ETH 方向虽胜 B，却不如固定 0.5 与训练均值。",
     ["BTCUSDT","ETHUSDT"],"2024-01..2025-12",["design110.md","r110/coverage.csv","r111/scores.csv"],
     ["不同链覆盖不完整","滞后七日的回补代理"],["两年相对 B 都正，无法替代同日简单对手"],"falsified_hypothesis")
+
+s="c1ea4a13a2566c4f81bc51c39e30576e72a02304"
+u="17f4388769359b25749f32c5baf4c01675b6b524"
+v="a7bbdaadbc92d4abc269eec617ebe947364a4073"
+w="b1a77115f31c634be0992deeb177f98fdef3b288"
+store("training-support",s,"BTC/ETH 方向的共同测试原点不能消除各输入的训练覆盖差异。",["BTCUSDT","ETHUSDT"],
+    "2024-01..2025-12",["r112/intervals.csv","r113/components.csv","r114/comparison.csv"],
+    ["相同标签、相同季度成熟约束"],["三类资料交集 2024Q1 仅 491 条，无法按 500 行训练"])
+store("foundry-dating",u,"台积电月度同比速度未胜下一月 SOXX 相对 QQQ 收益为零的假设。",["SOXX","QQQ"],
+    "2020-04..2026-07",["r115/coverage.csv","r116/diagnosis.csv","r116/support.csv"],
+    ["公告日之后预留两个完整会话","首发金额时点未核实"],["相对 C 略正但删除单年可反向"],"insufficient_evidence")
+store("severity-overlap",u,"盘前 DG 与 SG 对 SOXS 触及和严重度的风险排序相关约 0.99934。",["SOXS"],
+    "2023-01..2026-10",["r119/results.json","r120/groups.csv","r120/rank.csv"],
+    ["同为 Down 与前一收盘至盘前价的变动"],["排序相近仍有 11 个原点分组不同，不可假设定量预测相同"])
+store("early-trigger",v,"17 个第一会话早触及原点也全部落在未建模的原始盘前位移高组。",["SOXS"],
+    "2023-01..2026-10",["design123.md","r123/coverage.csv"],["按季初前外推 80% 分位作事后分组"],
+    ["17 个原点只来自 11 组，原始位移组另含 196 个未早触及原点"],"insufficient_evidence")
+store("original-pre",v,"存续一日后盘前更新明显改善前夜估计，未胜同钟标准化剩余距离。",["SOXS"],
+    "2023-01..2026-10",["freeze126.md","r126/results.json","r126/independent.json"],
+    ["仅一个会话存活后的原始损失线","当前 09:20 的假设更新"],["同一时刻 SG 与 CG 均略劣于 PZ"],"historical_description",True)
+store("cot-overlap",w,"ETH 持仓对 B 的复核改善同时伴随对 U 和 T 的失利。",["ETHUSDT"],
+    "2026-01..2026-10",["r131/state.md","r131/independent.json","r132/delta.csv"],
+    ["只用修正隔离期后的 39 个周度原点"],["8 个事件且杠杆净多侧没有原点，不能确认稳定优势"],"insufficient_evidence",True)
