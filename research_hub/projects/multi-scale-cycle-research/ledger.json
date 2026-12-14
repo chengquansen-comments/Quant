@@ -888,5 +888,60 @@
     "n": 293,
     "outcome": "BLOCKED",
     "path": "r63/results.json"
+  },
+  {
+    "id": "r64-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r64/state.md"
+  },
+  {
+    "id": "r65-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r65/state.md"
+  },
+  {
+    "id": "r66-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r66/state.md"
+  },
+  {
+    "id": "r67-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r67/state.md"
+  },
+  {
+    "id": "r68-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r68/state.md"
+  },
+  {
+    "id": "r69-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0107074187591,
+    "n": 934,
+    "outcome": "EXPLORATORY",
+    "path": "r69/scores.csv"
+  },
+  {
+    "id": "SOXS-RV15",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.005345458039344275,
+    "metric": "Brier",
+    "n": 941,
+    "outcome": "REJECTED",
+    "path": "r70/results.json"
+  },
+  {
+    "id": "r71-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r71/state.md"
   }
 ]
