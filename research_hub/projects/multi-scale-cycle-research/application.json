@@ -38,5 +38,23 @@
       "card": "cards/SOXX-DOWN30.md"
     }
   ],
-  "l3": "未启动。须有新增可信预测增量，按同一账户路径核验净收益、回撤、波动调整后收益、尾损、误漏报、提前量、反弹机会与换手成本。"
+  "l3": "未启动。须有新增可信预测增量，按同一账户路径核验净收益、回撤、波动调整后收益、尾损、误漏报、提前量、反弹机会与换手成本。",
+  "historical_predictive": [
+    {
+      "id": "WEEK-RANGE-BTC",
+      "asset": "BTCUSDT",
+      "version": "1.0",
+      "status": "HISTORICAL_PREDICTIVE",
+      "reading": "UNKNOWN",
+      "card": "cards/WEEK-RANGE-BTC.md"
+    },
+    {
+      "id": "WEEK-RANGE-ETH",
+      "asset": "ETHUSDT",
+      "version": "1.0",
+      "status": "HISTORICAL_PREDICTIVE",
+      "reading": "UNKNOWN",
+      "card": "cards/WEEK-RANGE-ETH.md"
+    }
+  ]
 }

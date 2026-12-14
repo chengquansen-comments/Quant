@@ -19,11 +19,17 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
+            if folder=="r28":
+                ledger[-1]["metric"]="log_range_MSE"
 def extend(ledger):
     for n in range(18,1+len(read("state.json")["completed"])):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==30:
+            for asset,r in read("r30/results.json").items():
+                ledger.append(dict(id="WEEK-RANGE-"+asset[:-4],asset=asset,stage="L2",skill=r["C_skill"],metric="log_range_MSE",
+                    n=r["n"],outcome=r["status"],path="r30/results.json"))
         elif n==23:
             r=read("r23/results.json")
             ledger.append(dict(id="FEE-CONDITIONAL",asset="ETHUSDT",stage="L2",skill=r["comparisons"]["EWMA"]["skill"],
