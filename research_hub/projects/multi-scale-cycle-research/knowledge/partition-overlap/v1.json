@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "partition-overlap",
+  "assets": [
+    "ETHUSDT",
+    "BTCUSDT"
+  ],
+  "claim": "相邻周度原点按每四次报告抽取，仍可能让标签重合。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r227/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r228/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/partition228.py"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按标签实际截止日分组"
+  ],
+  "counterexamples": [
+    "五组内各自分离，组间不能作为独立复现"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "R191 与 R222",
+  "dependency": []
+}

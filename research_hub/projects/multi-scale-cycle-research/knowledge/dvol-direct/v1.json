@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "dvol-direct",
+  "assets": [
+    "BTCUSDT"
+  ],
+  "claim": "BTC 同期限隐含方差相对历史复杂模型误差下降，但扩展模型未胜直接隐含方差。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/freeze222.md",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r222/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r222/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "30 日标记价格实现方差，滞后一天的 DVOL 平方"
+  ],
+  "counterexamples": [
+    "分离仅 23 行且 2026 年 QLIKE 反向"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "R222, 669 个可评分日",
+  "dependency": []
+}

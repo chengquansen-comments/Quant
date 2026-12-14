@@ -179,3 +179,14 @@ store("price-at-close",ab,"SOXS 16:00 起始柱开更常匹配日线收盘，无
 store("reported-shorts",ac,"SOXS 212 个空头报告读数中回补天数字段有 211 个为一。",["SOXS","SOXL","SOXX"],
     "2017-12..2026-10",["r217/coverage.csv","r218/diagnosis.csv"],
     ["用报告持股数与日均成交量重建连续比例"],["缓冲后的 142 个原点未见跨期稳定改善"])
+
+ad="c73322e7261fa4b201c3fa6e4be835de73d761c9"
+store("dvol-direct",ad,"BTC 同期限隐含方差相对历史复杂模型误差下降，但扩展模型未胜直接隐含方差。",["BTCUSDT"],
+    "R222, 669 个可评分日",["freeze222.md","r222/results.json","r222/independent.json"],
+    ["30 日标记价格实现方差，滞后一天的 DVOL 平方"],["分离仅 23 行且 2026 年 QLIKE 反向"],"insufficient_evidence",True)
+store("partition-overlap",ad,"相邻周度原点按每四次报告抽取，仍可能让标签重合。",["ETHUSDT","BTCUSDT"],
+    "R191 与 R222",["r227/coverage.csv","r228/summary.csv","partition228.py"],
+    ["按标签实际截止日分组"],["五组内各自分离，组间不能作为独立复现"])
+store("cash-liability",ad,"24 笔分配使 60 个跨除息日窗口的正部峰值升高，新增一个触及。",["SOXS"],
+    "2016-10-13..2026-10-14",["design229.md","r229/exdates.csv","r230/paths.csv","r230/changes.csv"],
+    ["年化借费 5%，五个常规会话，按除息日应计"],["只取十笔发行方匹配子集则没有触及时间改变"])

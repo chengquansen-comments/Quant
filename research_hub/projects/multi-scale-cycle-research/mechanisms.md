@@ -69,3 +69,21 @@
 |F32|[盘前状态](freeze102.md)、[同钟 VWAP](design104.md)、[亚洲市场](design106.md)|R102 只验证时钟推进，后两项不通过|
 |F33|既有外推误差再校准|[R109](r109/state.md) 平均偏差改善但整体损失变差|
 |F34|[稳定币结算需求](https://www.bis.org/publications/working-paper-1219-stablecoins-money-market-funds-and-monetary-policy)|[R111](r111/state.md) 两年样本与弱对手均限制解释|
+
+|族|新增信息与关键对照|证据与边界|
+|---|---|---|
+|F35|[台积电公告日期与营收](r115/state.md)|[R116](r116/state.md) 相对收益未胜零预测|
+|F36|[初始损失线与剩余距离](r126/state.md)|进到次日仍需保留原锚，未胜同刻 PZ|
+|F37|[CFTC 杠杆头寸](r130/state.md)|[R131](r131/state.md) 周报后段仅八个阳性，保留隔离期纠错|
+|F38|[主动成交、笔数与金额](r143/state.md)|[R147](r147/state.md) ETH 增量延迟后收缩|
+|F39|[美国现货产品流量](r149/state.md)|BTC 去最佳年反向，ETH 样本短|
+|F40|[交易对集中度](r153/state.md)与等权主动方向|[R155](r155/state.md) 给成员缺失设上下界，复杂对手均负|
+|F41|[CPI 与就业发布](r158/state.md)|已知星期及盘前价格后未见额外信息|
+|F42|[分钟波动与连续分量](r175/state.md)|[R202](r202/state.md) 时段分解也未通过|
+|F43|[信用供需分离](r188/state.md)和[央行资产与货币数量](r190/state.md)|[R193](r193/state.md) 末版反例，[R228](r228/state.md) 重叠相位|
+|F44|[英文百科阅读](r206/state.md)|[R207](r207/state.md) 直接风险与[R208](r208/state.md) 相对方向均负|
+|F45|[同一盘前时刻 ETF](r210/state.md)|[R211](r211/state.md) 去两个区块后反向|
+|F46|[FINRA 成交标志](r214/state.md)与[报告存量](r217/state.md)|[R218](r218/state.md) 连续回补比例仍不稳|
+|F47|[30 日隐含方差](r222/state.md)|BTC 复杂对手有改善，未胜直接报价，只有 23 个分离窗口|
+|F48|[备选现金应计标签](r230/state.md)|集中两次除息，只作结算敏感性，禁作提前量|
+|F49|[仓位与人数比值](design232.md)|仅聚合档案，无法识别同一账户的行为|

@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cash-liability",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "24 笔分配使 60 个跨除息日窗口的正部峰值升高，新增一个触及。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/design229.md",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r229/exdates.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r230/paths.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c73322e7261fa4b201c3fa6e4be835de73d761c9/research_hub/projects/multi-scale-cycle-research/r230/changes.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "年化借费 5%，五个常规会话，按除息日应计"
+  ],
+  "counterexamples": [
+    "只取十笔发行方匹配子集则没有触及时间改变"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10-13..2026-10-14",
+  "dependency": []
+}
