@@ -1,0 +1,15 @@
+symbol,increase,n
+ADI,False,12
+ADI,True,17
+AMD,False,4
+AMD,True,25
+AVGO,False,12
+AVGO,True,17
+MU,False,11
+MU,True,18
+NVDA,False,2
+NVDA,True,2
+ON,False,16
+ON,True,13
+TXN,False,14
+TXN,True,15
