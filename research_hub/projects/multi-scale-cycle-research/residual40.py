@@ -54,7 +54,7 @@ def stats(k,z):
         y=z.y-z[name]
         x=z.x
         def cov(g):
-            return g.x.cov(g.y)
+            return g.x.cov(g.y) if len(g)>1 else np.nan
         g=pd.DataFrame(dict(x=x,y=y))
         years=g.groupby(g.index.year).apply(cov)
         contrib=(x-x.mean())*(y-y.mean())
@@ -64,7 +64,7 @@ def stats(k,z):
         # Four-week blocks on the calendar, including gaps.
         group=(g.index-g.index[0]).days//28
         blocks=contrib.groupby(group).sum()
-        sign=cov(g)>0 and (years>0).mean()>.5 and two>0
+        sign=cov(g)>0 and (years.dropna()>0).mean()>.5 and two>0
         out.append(dict(asset=k,baseline=name,n=len(g),events=int(z.y.sum()),cov=cov(g),correlation=x.corr(y),
             min_drop_one=min(minus),drop_top_two=two,min_drop_four_weeks=min(four),
             blocks=len(blocks),positive_blocks=int(blocks.gt(0).sum()),enough=bool(enough),sign_pass=bool(sign),
@@ -84,3 +84,4 @@ if __name__=="__main__":
     b=pd.DataFrame(rows)
     print(b[["asset","baseline","n","events","correlation","drop_top_two","enough","sign_pass"]].to_string(index=False))
     write(b,"r40/residuals.csv")
+

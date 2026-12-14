@@ -19,6 +19,8 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
+            if folder=="r45":
+                ledger[-1]["metric"]="pinball_0.90"
             if folder=="r38":
                 ledger[-1]["metric"]="log_ratio_MSE"
             if folder in ("r28","r35"):

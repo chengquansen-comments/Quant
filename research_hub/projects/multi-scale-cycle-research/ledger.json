@@ -591,5 +591,81 @@
     "outcome": "REJECTED",
     "path": "r38/scores.csv",
     "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r39-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r39/state.md"
+  },
+  {
+    "id": "r40-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r40/state.md"
+  },
+  {
+    "id": "r41-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r41/state.md"
+  },
+  {
+    "id": "r42-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r42/state.md"
+  },
+  {
+    "id": "r43-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r43/state.md"
+  },
+  {
+    "id": "r44-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r44/state.md"
+  },
+  {
+    "id": "r45-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00104738918745,
+    "n": 1278,
+    "outcome": "REJECTED",
+    "path": "r45/scores.csv",
+    "metric": "pinball_0.90"
+  },
+  {
+    "id": "r45-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00180000463109,
+    "n": 1278,
+    "outcome": "REJECTED",
+    "path": "r45/scores.csv",
+    "metric": "pinball_0.90"
+  },
+  {
+    "id": "r45-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00199533866969,
+    "n": 943,
+    "outcome": "REJECTED",
+    "path": "r45/scores.csv",
+    "metric": "pinball_0.90"
+  },
+  {
+    "id": "r45-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.000225929426303,
+    "n": 943,
+    "outcome": "REJECTED",
+    "path": "r45/scores.csv",
+    "metric": "pinball_0.90"
   }
 ]
