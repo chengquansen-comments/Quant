@@ -1,0 +1,12 @@
+{
+  "decisions": 41,
+  "protocols": 26,
+  "comparison_rows": 35235,
+  "shared_version_rows": 1924,
+  "primary_paths": 33311,
+  "reviewed_by_agent": 27751,
+  "self_review": 5560,
+  "lag_checks_excluded": 1924,
+  "with_venue": 23911,
+  "ignoring_venue": 21863
+}

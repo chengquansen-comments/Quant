@@ -204,3 +204,23 @@ store("gross-versions",ae,"7 家半导体公司的 325 份可对照同季毛利�
 store("gross-delta",ae,"在行业盈利和库存中位数、最新库存变化上，最新毛利变化未改善五日触及和行业相对收益主指标。",["SOXX","SOXS","QQQ"],
     "2019-10..2026-10",["design243.md","r245/diagnostic.csv","r245/omit.csv"],
     ["七公司，报告生效日合并"],["相对收益分离后有微小改善，只有 64 个分离样本"],"insufficient_evidence")
+
+af="ff79b12958dc8c73ff17a3e8acab43261f877079"
+store("funding-artifact",af,"保留变频期时跨所结算差改善含单场所费率的对手，但未胜严格价格模型。",["BTCUSDT","Z2ALTUSDT"],
+    "2023-07-01..2025-08-28",["freeze250.md","r250/results.json","r250/independent.json"],
+    ["UTC 20:00，ETH 与 SOL 两腿冻结"],["变频模型相对各自弱对手的多重检验通过，113 个分离窗口仅 26 个阳性"],"insufficient_evidence",True)
+store("opening-discrimination",af,"第一天盘前位移在五个分离相位都改善区分度，但并不保证误校准降低。",["SOXS"],
+    "2023-01..2026-10",["design252.md","r252/score.csv","r254/months.csv","r255/weights.csv"],
+    ["五日保持原始损失线，事后单调投影"],["2026 年逐删两个月仍低估，按最强事件整窗删除可翻号"])
+store("treasury-small",af,"两次小额国债操作都令扩展模型对 BTC 未来七日下跌的概率大幅上升，实际没有触发。",["BTCUSDT"],
+    "2019-07-01..2026-10-05",["r260/exceptions.csv","r262/scores.csv","r263/events.csv","r263/steps.csv"],
+    ["提前确定的三个期限处理版本"],["同时重建训练与历史参照后仍弱于控制模型"],"falsified_hypothesis")
+store("joint-calendar",af,"原历史后段完整星期模型相对复杂基线，对两币同步度与相对波动的 MSE 降低约 11.05% 与 17.90%。",["BTCUSDT","ETHUSDT"],
+    "2024-01-01..2026-10-20",["freeze267.md","r267/results.json","r267/independent.json","r267/precision.json"],
+    ["同一星期机制，288 个同步五分钟段，标记价格"],["发现只覆盖两个年份，维持 HISTORICAL_LIMITED"],"insufficient_evidence",True)
+store("paired-quote-selection",af,"按直接 ETH/BTC 是否每五分钟都有交易筛选后，最近 52 行的完整星期相对波动优势翻转。",["BTCUSDT","ETHUSDT","ETHBTC"],
+    "2026-10-22..2026-12-12",["r278/target.csv","r281/runs.csv","r282/summary.csv","r283/mechanical.csv"],
+    ["只改评分标签，样本事后分组"],["按星期重加权仍反向，模拟价格停更并未复现全部差距"])
+store("venue-resolution",af,"同期 Bitstamp USD 十五分钟标签下双币两项近期 MSE 仍略好，平均绝对误差均更差。",["BTCUSDT","ETHUSDT"],
+    "2026-10-22..2026-12-12",["r279/quality.csv","r280/labels.csv"],
+    ["目标日两币每根均有成交"],["删最强七日后两个 MSE 都转负"])

@@ -3053,5 +3053,37 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r283/state.md"
+  },
+  {
+    "id": "r284-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r284/state.md"
+  },
+  {
+    "id": "r285-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r285/state.md"
+  },
+  {
+    "id": "r286-triangle-z",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.0158304852932,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r286/scores.csv",
+    "metric": "Fisher_z_MSE"
+  },
+  {
+    "id": "r286-triangle-q",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.021862406439,
+    "n": 617,
+    "outcome": "BLOCKED",
+    "path": "r286/scores.csv",
+    "metric": "log_relative_RV_MSE"
   }
 ]

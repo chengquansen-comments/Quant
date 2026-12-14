@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "opening-discrimination",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "第一天盘前位移在五个分离相位都改善区分度，但并不保证误校准降低。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/design252.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r252/score.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r254/months.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r255/weights.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "五日保持原始损失线，事后单调投影"
+  ],
+  "counterexamples": [
+    "2026 年逐删两个月仍低估，按最强事件整窗删除可翻号"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-10",
+  "dependency": []
+}

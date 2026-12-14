@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "joint-calendar",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "原历史后段完整星期模型相对复杂基线，对两币同步度与相对波动的 MSE 降低约 11.05% 与 17.90%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/freeze267.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r267/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r267/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r267/precision.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "同一星期机制，288 个同步五分钟段，标记价格"
+  ],
+  "counterexamples": [
+    "发现只覆盖两个年份，维持 HISTORICAL_LIMITED"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01-01..2026-10-20",
+  "dependency": []
+}

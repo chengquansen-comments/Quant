@@ -5,7 +5,7 @@
 |记录类型|结论|项数|
 |---|---|---:|
 |FORWARD_RECORD|PENDING_LABELS|1|
-|L1|BLOCKED|28|
+|L1|BLOCKED|30|
 |L1|EXPLORATORY|12|
 |L1|REJECTED|125|
 |L2|BLOCKED|16|
@@ -14,7 +14,7 @@
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
 |L2|REJECTED|13|
-|OBSERVATIONAL|DESCRIPTIVE|185|
+|OBSERVATIONAL|DESCRIPTIVE|187|
 
 ## 入口与恢复
 
@@ -317,7 +317,10 @@
 |[R280 异场所十五分钟目标替换](r280/state.md)|[labels.csv](r280/labels.csv)|
 |[R281 直盘停更与成交日](r281/state.md)|[design281.md](design281.md) · [counts.csv](r281/counts.csv) · [runs.csv](r281/runs.csv)|
 |[R282 全成交日误差贡献](r282/state.md)|[parts.csv](r282/parts.csv) · [summary.csv](r282/summary.csv)|
-|[R283 直接报价停更的合成反例](r283/state.md)|[design283.md](design283.md) · [mechanical.csv](r283/mechanical.csv)|
+|[R283 直接报价停更的合成反例](r283/state.md)|[design283.md](design283.md) · [commits.csv](r283/commits.csv) · [mechanical.csv](r283/mechanical.csv) · [scope.json](r283/scope.json)|
+|[R284 三条五分钟报价的时间完整性](r284/state.md)|[design284.md](design284.md) · [files.csv](r284/files.csv) · [input.json](r284/input.json) · [quality.csv](r284/quality.csv)|
+|[R285 成交与报价偏离关系](r285/state.md)|[attributes.csv](r285/attributes.csv)|
+|[R286 控制完整星期后的报价增量](r286/state.md)|[checks.csv](r286/checks.csv) · [scores.csv](r286/scores.csv)|
 
 ## 知识与反证
 
@@ -339,16 +342,20 @@
 - [七家公司经营结果 8-K 在发现期披露子组内的局部改善没有在后段保持。](knowledge/filing-clock/v1.json)
 - [532 个 SOXS 触及窗口中，116 个首次触及日开盘已达到损失线。](knowledge/first-touch-open/v1.json)
 - [台积电月度同比速度未胜下一月 SOXX 相对 QQQ 收益为零的假设。](knowledge/foundry-dating/v1.json)
+- [保留变频期时跨所结算差改善含单场所费率的对手，但未胜严格价格模型。](knowledge/funding-artifact/v1.json)
 - [在行业盈利和库存中位数、最新库存变化上，最新毛利变化未改善五日触及和行业相对收益主指标。](knowledge/gross-delta/v1.json)
 - [7 家半导体公司的 325 份可对照同季毛利中有 20 份与首次申报不一致。](knowledge/gross-versions/v1.json)
 - [营业利润利息覆盖率的同比变化未改善预测下一月行业相对风险。](knowledge/interest-coverage/v1.json)
 - [库存的季首风险改善依赖位置，前 20 个交易日分位置比较的两段中位改善均负。](knowledge/inventory-phase/v1.json)
+- [原历史后段完整星期模型相对复杂基线，对两币同步度与相对波动的 MSE 降低约 11.05% 与 17.90%。](knowledge/joint-calendar/v1.json)
 - [15 个原档之后的盘前更新日有 12 个触及，但仅分布在 5 天和 2 组。](knowledge/late-intraday/v1.json)
 - [2007Q3 至 2009Q2 的五个短端下降季度都同时出现贷款标准收紧。](knowledge/loan-standards/v1.json)
 - [把后来 M2 值放回原发布日期会反转 ETH 波动与价格基线的误差比较。](knowledge/m2-invalid/v1.json)
 - [四周变化首版拼接与同一发布日期的历史版本在 520 周中 86 周反号。](knowledge/nfci-vintage/v1.json)
 - [未平仓数量变化和 BTC 下跌概率残差的相关在三套对手下约为 0.10，支持不足。](knowledge/oi-week/v1.json)
+- [第一天盘前位移在五个分离相位都改善区分度，但并不保证误校准降低。](knowledge/opening-discrimination/v1.json)
 - [存续一日后盘前更新明显改善前夜估计，未胜同钟标准化剩余距离。](knowledge/original-pre/v1.json)
+- [按直接 ETH/BTC 是否每五分钟都有交易筛选后，最近 52 行的完整星期相对波动优势翻转。](knowledge/paired-quote-selection/v1.json)
 - [相邻周度原点按每四次报告抽取，仍可能让标签重合。](knowledge/partition-overlap/v1.json)
 - [共同覆盖的 948 个原点里三个盘前更新时间的 B 误差改善接近。](knowledge/pre-sparse/v1.json)
 - [历史盘前位移使 SOXS 五日事件 Brier 评分降低，不能提前到前一晚。](knowledge/pre-state/v1.json)
@@ -373,7 +380,9 @@
 - [更新风险时重置损失线会错计剩余风险，加入原线距离能减少预测误差。](knowledge/surviving-barrier/v1.json)
 - [逐季可核的银行标准、贷款需求和两年期利率共 66 季，SOXX 后期探索仅余 16 个分离窗口。](knowledge/term-supply/v1.json)
 - [BTC/ETH 方向的共同测试原点不能消除各输入的训练覆盖差异。](knowledge/training-support/v1.json)
+- [两次小额国债操作都令扩展模型对 BTC 未来七日下跌的概率大幅上升，实际没有触发。](knowledge/treasury-small/v1.json)
 - [Bitstamp 美元计价下原历史改善保持，新增目标窗在 Kraken 同样发生逆转。](knowledge/usd-label-transfer/v1.json)
+- [同期 Bitstamp USD 十五分钟标签下双币两项近期 MSE 仍略好，平均绝对误差均更差。](knowledge/venue-resolution/v1.json)
 - [周六状态向后 3–9 日的参照里，完整星期对周末二分的增量未普遍迁移。](knowledge/week-direct-history/v1.json)
 - [在无日历的两类对手上加周末项，BTC、ETH 次日典型振幅误差均下降。](knowledge/week-range/v1.json)
 - [相对周末模型，完整星期令 SOL、BNB 次日对数振幅均方误差下降 4.10%、2.84%。](knowledge/weekday-transfer/v1.json)
@@ -450,45 +459,47 @@
 
 [review74.py](review74.py) · [review86.py](review86.py) · [review_short.py](review_short.py) · [review_transfer.py](review_transfer.py) · [revision20.py](revision20.py)
 
-[rounding256.py](rounding256.py) · [scope205.py](scope205.py) · [scope245.py](scope245.py) · [score274.py](score274.py) · [score76.py](score76.py)
+[rounding256.py](rounding256.py) · [scope205.py](scope205.py) · [scope245.py](scope245.py) · [scope283.py](scope283.py) · [score274.py](score274.py)
 
-[screen.py](screen.py) · [segment96.py](segment96.py) · [semi275.py](semi275.py) · [semi277.py](semi277.py) · [separate42.py](separate42.py)
+[score76.py](score76.py) · [screen.py](screen.py) · [segment96.py](segment96.py) · [semi275.py](semi275.py) · [semi277.py](semi277.py)
 
-[session196.py](session196.py) · [severity118.py](severity118.py) · [shape85.py](shape85.py) · [shared113.py](shared113.py) · [shares256.py](shares256.py)
+[separate42.py](separate42.py) · [session196.py](session196.py) · [severity118.py](severity118.py) · [shape85.py](shape85.py) · [shared113.py](shared113.py)
 
-[shares257.py](shares257.py) · [short215.py](short215.py) · [signals21.py](signals21.py) · [simulation185.py](simulation185.py) · [sip67.py](sip67.py)
+[shares256.py](shares256.py) · [shares257.py](shares257.py) · [short215.py](short215.py) · [signals21.py](signals21.py) · [simulation185.py](simulation185.py)
 
-[size233.py](size233.py) · [skew168.py](skew168.py) · [source18.py](source18.py) · [soxs.py](soxs.py) · [specific48.py](specific48.py)
+[sip67.py](sip67.py) · [size233.py](size233.py) · [skew168.py](skew168.py) · [source18.py](source18.py) · [soxs.py](soxs.py)
 
-[spend64.py](spend64.py) · [spot223.py](spot223.py) · [spot270.py](spot270.py) · [state89.py](state89.py) · [stock111.py](stock111.py)
+[specific48.py](specific48.py) · [spend64.py](spend64.py) · [spot223.py](spot223.py) · [spot270.py](spot270.py) · [state89.py](state89.py)
 
-[stress268.py](stress268.py) · [stress31.py](stress31.py) · [support261.py](support261.py) · [survey188.py](survey188.py) · [survey189.py](survey189.py)
+[stock111.py](stock111.py) · [stress268.py](stress268.py) · [stress31.py](stress31.py) · [support261.py](support261.py) · [survey188.py](survey188.py)
 
-[survive125.py](survive125.py) · [sync210.py](sync210.py) · [taiwan107.py](taiwan107.py) · [test_score274.py](test_score274.py) · [test_score76.py](test_score76.py)
+[survey189.py](survey189.py) · [survive125.py](survive125.py) · [sync210.py](sync210.py) · [taiwan107.py](taiwan107.py) · [test_score274.py](test_score274.py)
 
-[tff130.py](tff130.py) · [timing201.py](timing201.py) · [trace135.py](trace135.py) · [train251.py](train251.py) · [transfer.py](transfer.py)
+[test_score76.py](test_score76.py) · [tff130.py](tff130.py) · [timing201.py](timing201.py) · [trace135.py](trace135.py) · [train251.py](train251.py)
 
-[transfer160.py](transfer160.py) · [transfer33.py](transfer33.py) · [transmit172.py](transmit172.py) · [update.py](update.py) · [update109.py](update109.py)
+[transfer.py](transfer.py) · [transfer160.py](transfer160.py) · [transfer33.py](transfer33.py) · [transmit172.py](transmit172.py) · [triangle284.py](triangle284.py)
 
-[upper163.py](upper163.py) · [usd279.py](usd279.py) · [validate102.py](validate102.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py)
+[triangle286.py](triangle286.py) · [update.py](update.py) · [update109.py](update109.py) · [upper163.py](upper163.py) · [usd279.py](usd279.py)
 
-[validate131.py](validate131.py) · [validate147.py](validate147.py) · [validate180.py](validate180.py) · [validate202.py](validate202.py) · [validate211.py](validate211.py)
+[validate102.py](validate102.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py) · [validate131.py](validate131.py) · [validate147.py](validate147.py)
 
-[validate222.py](validate222.py) · [validate235.py](validate235.py) · [validate240.py](validate240.py) · [validate250.py](validate250.py) · [validate267.py](validate267.py)
+[validate180.py](validate180.py) · [validate202.py](validate202.py) · [validate211.py](validate211.py) · [validate222.py](validate222.py) · [validate235.py](validate235.py)
 
-[validate30.py](validate30.py) · [validate36.py](validate36.py) · [validate54.py](validate54.py) · [validate63.py](validate63.py) · [validate70.py](validate70.py)
+[validate240.py](validate240.py) · [validate250.py](validate250.py) · [validate267.py](validate267.py) · [validate30.py](validate30.py) · [validate36.py](validate36.py)
 
-[validate74.py](validate74.py) · [validate86.py](validate86.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py) · [venues58.py](venues58.py)
+[validate54.py](validate54.py) · [validate63.py](validate63.py) · [validate70.py](validate70.py) · [validate74.py](validate74.py) · [validate86.py](validate86.py)
 
-[verify.py](verify.py) · [vintages.py](vintages.py) · [volume236.py](volume236.py) · [volume237.py](volume237.py) · [week273.py](week273.py)
+[validate_short.py](validate_short.py) · [venue95.py](venue95.py) · [venues58.py](venues58.py) · [verify.py](verify.py) · [vintages.py](vintages.py)
 
-[weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py) · [windows254.py](windows254.py)
+[volume236.py](volume236.py) · [volume237.py](volume237.py) · [week273.py](week273.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py)
+
+[weights132.py](weights132.py) · [windows254.py](windows254.py)
 
 
 ## 基础协议与输入指纹
 
-[EVIDENCE.md](EVIDENCE.md) · [REPLAY.md](REPLAY.md) · [audit.md](audit.md) · [basket.json](basket.json) · [design284.md](design284.md)
+[EVIDENCE.md](EVIDENCE.md) · [REPLAY.md](REPLAY.md) · [audit.md](audit.md) · [basket.json](basket.json) · [design287.md](design287.md)
 
-[range.sha256](range.sha256) · [replay-audit-235.json](replay-audit-235.json) · [replay-audit-251.json](replay-audit-251.json) · [replay-audit-extension.json](replay-audit-extension.json) · [replay-audit.json](replay-audit.json)
+[range.sha256](range.sha256) · [replay-audit-235.json](replay-audit-235.json) · [replay-audit-251.json](replay-audit-251.json) · [replay-audit-283.json](replay-audit-283.json) · [replay-audit-extension.json](replay-audit-extension.json)
 
-[research-evidence.html](research-evidence.html) · [snapshot.json](snapshot.json) · [soxs.sha256](soxs.sha256)
+[replay-audit.json](replay-audit.json) · [research-evidence.html](research-evidence.html) · [snapshot.json](snapshot.json) · [soxs.sha256](soxs.sha256)

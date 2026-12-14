@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "funding-artifact",
+  "assets": [
+    "BTCUSDT",
+    "Z2ALTUSDT"
+  ],
+  "claim": "保留变频期时跨所结算差改善含单场所费率的对手，但未胜严格价格模型。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/freeze250.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r250/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r250/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "UTC 20:00，ETH 与 SOL 两腿冻结"
+  ],
+  "counterexamples": [
+    "变频模型相对各自弱对手的多重检验通过，113 个分离窗口仅 26 个阳性"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-07-01..2025-08-28",
+  "dependency": []
+}

@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "treasury-small",
+  "assets": [
+    "BTCUSDT"
+  ],
+  "claim": "两次小额国债操作都令扩展模型对 BTC 未来七日下跌的概率大幅上升，实际没有触发。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r260/exceptions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r262/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r263/events.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r263/steps.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "提前确定的三个期限处理版本"
+  ],
+  "counterexamples": [
+    "同时重建训练与历史参照后仍弱于控制模型"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2019-07-01..2026-10-05",
+  "dependency": []
+}

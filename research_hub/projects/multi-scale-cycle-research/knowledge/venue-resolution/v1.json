@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "venue-resolution",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "同期 Bitstamp USD 十五分钟标签下双币两项近期 MSE 仍略好，平均绝对误差均更差。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r279/quality.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r280/labels.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "目标日两币每根均有成交"
+  ],
+  "counterexamples": [
+    "删最强七日后两个 MSE 都转负"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-10-22..2026-12-12",
+  "dependency": []
+}

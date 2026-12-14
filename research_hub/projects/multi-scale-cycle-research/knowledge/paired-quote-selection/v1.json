@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "paired-quote-selection",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "ETHBTC"
+  ],
+  "claim": "按直接 ETH/BTC 是否每五分钟都有交易筛选后，最近 52 行的完整星期相对波动优势翻转。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r278/target.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r281/runs.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r282/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff79b12958dc8c73ff17a3e8acab43261f877079/research_hub/projects/multi-scale-cycle-research/r283/mechanical.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "只改评分标签，样本事后分组"
+  ],
+  "counterexamples": [
+    "按星期重加权仍反向，模拟价格停更并未复现全部差距"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-10-22..2026-12-12",
+  "dependency": []
+}
