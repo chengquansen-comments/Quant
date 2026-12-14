@@ -1,0 +1,12 @@
+{
+  "SOXX": {
+    "labels_verified": 699,
+    "max_probability_error": 2.84576867626285e-09,
+    "bootstrap_p": 0.289
+  },
+  "SMH": {
+    "labels_verified": 699,
+    "max_probability_error": 2.7205736274904524e-09,
+    "bootstrap_p": 0.5084
+  }
+}

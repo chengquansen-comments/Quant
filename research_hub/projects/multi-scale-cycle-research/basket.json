@@ -1,0 +1,15 @@
+{
+  "registration": "54e2731af2a8c5e406025e95af1f45c19db93ce558d067694017b1411b774ac7",
+  "parameter_sha": "3ea1a478797b7ac3b781d387ee7e00354bcfbd86a047dada39fe537e10958aa8",
+  "seam": "2025-09-04",
+  "verified_inputs": 18,
+  "first": "2021-09-01",
+  "last": "2026-12-04",
+  "days": 1921,
+  "panel_sha": "adb98f9791d754f1b2dfc703d676fa52336a4bbbff1efbc0aea95c911325bf89",
+  "source": {
+    "z2_crypto_drawdown_rebound_distribution.py": "ba6e6e833d00633d8a81022deb8b0821fe6119c703218cb42eeafdd5f9e86b9f",
+    "z2_crypto_higher_timeframe_context.py": "4b3f4c3cfedb38f74bf57942869e91cd4659df6f93c06c4b6e7ef62718248400",
+    "extension_market.json": "b685450c164b22e8476d671231e0f43fef008d221d90bd18db0418cab9da4c54"
+  }
+}
