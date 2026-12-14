@@ -68,6 +68,7 @@ def reconcile():
         result[code]=compare(267,k,cols)
         result[code]["delayed"]=compare(267,k+"-lag",cols)
     for k in ("BTCUSDT","ETHUSDT","SOXS"):
+        result["R309-"+k]=compare(309,k,"scheduled U W A S C Sx Cx")
         result["R295-"+k]=compare(295,k,"scheduled U W A S C Sx Cx")
     for key in read("r301/results.json"):
         result["R301-"+key]=compare(301,key,"scheduled U W A S C Sx Cx")

@@ -3301,5 +3301,77 @@
     "outcome": "REJECTED",
     "path": "r305/scores.csv",
     "metric": "NY1500_1600_log_range_MSE"
+  },
+  {
+    "id": "r306-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r306/state.md"
+  },
+  {
+    "id": "r307-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r307/state.md"
+  },
+  {
+    "id": "r308-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.173943654946,
+    "n": 681,
+    "outcome": "EXPLORATORY",
+    "path": "r308/scores.csv",
+    "metric": "NY0815_0845_log_range_MSE"
+  },
+  {
+    "id": "r308-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.156239060526,
+    "n": 675,
+    "outcome": "EXPLORATORY",
+    "path": "r308/scores.csv",
+    "metric": "NY0815_0845_log_range_MSE"
+  },
+  {
+    "id": "r308-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.316795153421,
+    "n": 623,
+    "outcome": "EXPLORATORY",
+    "path": "r308/scores.csv",
+    "metric": "NY0815_0845_log_range_MSE"
+  },
+  {
+    "id": "BLS-ADVANCE-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.1289586428224342,
+    "n": 390,
+    "metric": "NY0815_0845_log_range_MSE",
+    "outcome": "BLOCKED",
+    "path": "r309/results.json"
+  },
+  {
+    "id": "BLS-ADVANCE-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.1410640149661878,
+    "n": 390,
+    "metric": "NY0815_0845_log_range_MSE",
+    "outcome": "BLOCKED",
+    "path": "r309/results.json"
+  },
+  {
+    "id": "BLS-ADVANCE-SOXS",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.21411152983222015,
+    "n": 388,
+    "metric": "NY0815_0845_log_range_MSE",
+    "outcome": "BLOCKED",
+    "path": "r309/results.json"
   }
 ]
