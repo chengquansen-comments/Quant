@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–251 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–283 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -27,9 +27,13 @@ JOBS={
         actions229 cash230 cash231 mix232 size233 validate235 review235""",
     "236-251":"""volume236 volume237 filing238 filing239 validate240 review240 gross241 pairs242 comparatives243
         event244 predict245 scope245 fund246 fund247 basket248 basket249 validate250 review250 train251""",
+    "252-263":"""corp252 cluster253 windows254 mix255 shares256 rounding256 shares257 nav258 nav259
+        dealer260 support261 award262 effects263""",
+    "264-283":"""joint264 joint265 validate267 review267 precision267 stress268 effect269 spot270 parts271
+        forward272 week273 test_score274 semi275 semi277 pair278 usd279 activity281 masked283""",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
 }
-SYSTEM=set("review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())
+SYSTEM=set("test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())
 def tracked():
     data=subprocess.check_output(["git","ls-files","-z","--","."],cwd=HERE).decode().split("\0")
     return [f for f in data if f and not f.startswith(".local/")]
