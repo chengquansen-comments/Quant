@@ -1,8 +1,8 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 研究快照**　完成 R01–R103。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
+**2026-12-14 研究快照**　完成 R01–R107。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
-[全部证据与脚本索引](INDEX.md) · [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
+[分主题比较](research-evidence.html) · [全部证据与脚本索引](INDEX.md) · [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
 ## SOXS · 盘前状态更新
 
@@ -11,6 +11,8 @@
 [状态更新卡](cards/PRE-UPDATE-SOXS.md) · [R99 覆盖](r99/quality.csv) · [R100 发现](r100/risk.csv) · [R101 振幅拒绝](r101/scores.csv) · [R102 独立结果](r102/independent.json) · [R103 归因](r103/contribution.csv)
 
 [R95 计价审计](r95/gaps.csv) · [R96 风险](r96/scores.csv) · [R97 半小时分量](r97/targets.csv) · [R98 VXN](r98/scores.csv)。跨平台报价和滞后期权信号均未胜强对手。
+
+[R104 延迟情景](r104/delay.csv) · [R105 VWAP](r105/scores.csv) · [R106 时钟](r106/coverage.csv) · [R107 亚洲信息](r107/scores.csv)。948 个共同日期在三个截止时点均改善，低笔数组缺可比样本。盘前柱成交重心与台湾三股相对表现均未提供独立增量。
 
 ## 尚未评分的事前记录
 

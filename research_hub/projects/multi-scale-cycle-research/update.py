@@ -19,7 +19,7 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
-            if folder=="r98" or (folder=="r101" and row["id"]=="remaining"):
+            if folder=="r98" or (folder in ("r101","r107") and row["id"]=="remaining"):
                 ledger[-1]["metric"]="log_ratio_MSE"
             if folder=="r51":
                 ledger[-1]["metric"]="absolute_log_return_MSE_vs_weekend"

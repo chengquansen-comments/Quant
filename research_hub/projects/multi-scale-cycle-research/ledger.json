@@ -1372,5 +1372,45 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r103/state.md"
+  },
+  {
+    "id": "r104-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r104/state.md"
+  },
+  {
+    "id": "r105-weighted",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000958315845132,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r105/scores.csv"
+  },
+  {
+    "id": "r106-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r106/state.md"
+  },
+  {
+    "id": "r107-risk",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00434881073716,
+    "n": 646,
+    "outcome": "REJECTED",
+    "path": "r107/scores.csv"
+  },
+  {
+    "id": "r107-remaining",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0162899369821,
+    "n": 650,
+    "outcome": "REJECTED",
+    "path": "r107/scores.csv",
+    "metric": "log_ratio_MSE"
   }
 ]
