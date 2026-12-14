@@ -1,0 +1,42 @@
+{
+  "production": false,
+  "orders": false,
+  "confirmed": [],
+  "application_candidates": [],
+  "watch": [],
+  "archived": [
+    {
+      "id": "RANGE5-SOXX",
+      "version": "1.0",
+      "asset": "SOXX",
+      "status": "REJECTED",
+      "reading": "UNKNOWN",
+      "card": "cards/RANGE5-SOXX.md"
+    },
+    {
+      "id": "RANGE5-SMH",
+      "version": "1.0",
+      "asset": "SMH",
+      "status": "REJECTED",
+      "reading": "UNKNOWN",
+      "card": "cards/RANGE5-SMH.md"
+    },
+    {
+      "id": "SOXS-EXCURSION",
+      "version": "1.0",
+      "asset": "SOXS",
+      "status": "REJECTED",
+      "reading": "UNKNOWN",
+      "card": "cards/SOXS-EXCURSION.md"
+    },
+    {
+      "id": "SOXX-DOWN30",
+      "version": "1.0",
+      "asset": "SOXX",
+      "status": "REJECTED",
+      "reading": "UNKNOWN",
+      "card": "cards/SOXX-DOWN30.md"
+    }
+  ],
+  "l3": "未启动。须有新增可信预测增量，按同一账户路径核验净收益、回撤、波动调整后收益、尾损、误漏报、提前量、反弹机会与换手成本。"
+}

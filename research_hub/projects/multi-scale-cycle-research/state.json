@@ -1,0 +1,70 @@
+{
+  "project_id": "multi-scale-cycle-research",
+  "as_of": "2026-12-14",
+  "status": "CHECKPOINT",
+  "host": "current Codex session only",
+  "external_coordination": false,
+  "scheduler_created": false,
+  "completed": [
+    "R01 五项筛选",
+    "R02 宏观及信用覆盖",
+    "R03 日内振幅",
+    "R04 两只 ETF 确认性历史复核",
+    "R05 Z2 冻结篮子",
+    "R06 空头风险度量",
+    "R07 SOXS 预筛",
+    "R08 SOXS 复核",
+    "R09 对手归因",
+    "R10 跨期迁移",
+    "R11 修订归因",
+    "R12 同版本复验",
+    "R13 HY 归档",
+    "R14 信用与脆弱上涨",
+    "R15 WSTS 版本",
+    "R16 EBP 时点审计",
+    "R17 风险概率校准诊断"
+  ],
+  "findings": [
+    "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
+    "NFCI 同版与末版四周变动 97/520 反号",
+    "Down 是重要对手，但未证明跨期优越",
+    "Down 在 2026 已评分部分低估 SOXX 事件率 9.59 个百分点，五种分离相位同向"
+  ],
+  "failed": [
+    "R01–03、R05、R07、R12 未入围项见 ledger.json",
+    "R04 振幅、R08 冲高回落、R10 单变量跨期优势关闭",
+    "同档 NFCI 变体停止",
+    "R14 三项信用代理未通过"
+  ],
+  "delivered": {
+    "confirmed": [],
+    "application_candidates": [],
+    "archived_cards": 4
+  },
+  "constraints": [
+    "已见历史，严格前瞻零",
+    "独立选币项目指针失效，Z2 原生篮子已单独恢复",
+    "信用首版共同可用期短",
+    "SOXS 逐日融券、分配、召回与原账户核对不足",
+    "WSTS 只有 2026 年四个历史捕获时点",
+    "EBP 逐月原始版本未核实"
+  ],
+  "next": [
+    {
+      "id": "R18",
+      "hypothesis": "销售与产出背离是否改变行业相对风险",
+      "action": "取得独立逐月 WSTS 发布记录后按真实可用时刻与 IPG3344S 配对，先计可用周期。"
+    },
+    {
+      "id": "R19",
+      "hypothesis": "同一资产自身波动能否解释校准漂移",
+      "action": "登记新时段的固定季度预测与分块校准检验，在新标签成熟前不把当前历史重复当作确认。"
+    },
+    {
+      "id": "R20",
+      "hypothesis": "金融中介信用冲击能否独立于政策利率解释风险",
+      "action": "若有更早的 EBP 发布档案，复核时点和修订链后再分解信用与短端利率。"
+    }
+  ],
+  "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。"
+}

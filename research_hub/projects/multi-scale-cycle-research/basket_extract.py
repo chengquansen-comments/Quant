@@ -50,4 +50,3 @@ else:
     lock.write_text(json.dumps(info,indent=2)+"\n")
 local.replace(".local/basket.csv")
 print(info)
-

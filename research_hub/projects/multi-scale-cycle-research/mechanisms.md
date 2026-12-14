@@ -1,0 +1,25 @@
+# 机制库与因子注册表
+
+## 经济问题
+
+技术能力和采用率的提升可以先推动软件、组织和设备投入。互补投资的入账、交付与生产率兑现并不同步。[生产率 J 曲线](https://www.nber.org/papers/w25148) 提示要把投入和效率拆开度量。半导体销售、实物产出、库存和设备开支各有自己的时钟。R02 使用的 [IPG3344S](https://fred.stlouisfed.org/series/IPG3344S) 还覆盖其他电子元件，不能识别 AI 最终需求或单独证明技术革命。下一步分别标注下单、交付、确认收入和可见日期，避免预设各产业轮动顺序。
+
+增长与通胀影响政策和贴现率，信用供给另受中介风险承受能力制约。[美联储的超额债券溢价研究](https://www.federalreserve.gov/econresdata/notes/feds-notes/2016/recession-risk-and-the-excess-bond-premium-20160408.html) 启发拆分预期违约与剩余溢价。HY−IG 为评级差，不能充当 EBP。DGS2 和信用不能互换。保留增长与通胀四象限作为宏观条件之一。以后检验同一政策环境里信用收缩是否伴随更重的左尾，必须比较新增信息与价格已反映的预期。
+
+[脆弱增长](https://www.newyorkfed.org/research/staff_reports/sr794.html) 研究经济增长的条件分布。这里借鉴其左尾视角，将目标改为未来路径损失概率，属于跨领域假设，没有复现论文的 GDP 结果。[芝加哥联储说明](https://www.chicagofed.org/research/data/nfci/current-data) 提醒 NFCI 会修订。R11 将变量定义拆成首版序列、共同发布版本和事后版本，R12 仅让可见信息进入模型。
+
+[Parkinson 的区间估计](https://www.cmegroup.com/trading/fx/files/michael_parkinson.pdf) 和[后续区间波动率研究](https://www.nber.org/papers/w8162) 提供 R03 的方差特征。即使波动估计更有效，仍可能无法降低路径事件的概率误差，R04 为实际反例。[发行方的 SOXS 说明](https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs) 将目标限定于单日。R06 对实际产品按逐日高点核算，不能将误差全部归因于每日重置，盘中与收盘、基准差异和费用也会造成差异。
+
+## 因子与假设索引
+
+|族|输入和假设|证据与边界|
+|---|---|---|
+|F1|首版 HY OAS−IG OAS 的 21 个共同观测变化|仅覆盖审计，R02，不足以声称独立增量|
+|F2|DGS2 首版差与广义美元 21 期对数变化|R01、02 均未入围。广义美元不等于 DXY|
+|F3|篮子中 7 日跑赢 BTC 的比例代表相对参与度|R05 对 BTC 未通过，仅两腿发现期|
+|F4|NFCI 四周变化衡量金融收紧|R02、11、12，严禁事后末版快照|
+|F5|BTC 七日资金费率和、ETH/BTC 相对趋势、BTC 21 日趋势|R01、05，资金费率须每天三笔。相对方向不支持转仓|
+|F6|SOXX/QQQ 21 日趋势、IPG3344S 三个月变化、五日振幅、SOXS 上影风险|R01–04、06–10，三项盘中相关候选失败|
+|F7|VIX 对数水平、QQQ 与 TLT 的 63 会话对数收益相关性|R01、02，VIX 至少滞后一日，相关性不使用含息收益|
+
+经济机制、增量预测和扣费后的策略优势分别记账。无预测增量不能否定整套经济机制，发现经济机制也不得直接形成交易结论。公式、样本、失败判据以各轮设计和可执行代码为准。

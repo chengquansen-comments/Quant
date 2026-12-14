@@ -49,5 +49,3 @@ if __name__=="__main__":
     Path("r10").mkdir(exist_ok=True)
     Path("r10/results.json").write_text(out+"\n")
     print(out)
-
-

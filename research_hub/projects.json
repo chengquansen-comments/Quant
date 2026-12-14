@@ -52,6 +52,13 @@
       "name": "山寨币筛选研究",
       "project_id": "altcoin-selection",
       "source": "https://github.com/chengquansen-comments/Quant/tree/a7ed6a0be390633b89808648dc3b931677112f59"
+    },
+    {
+      "intake": "registered",
+      "name": "多尺度周期与资产定价",
+      "project_id": "multi-scale-cycle-research",
+      "source": "https://github.com/chengquansen-comments/Quant/tree/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research",
+      "status_ref": "research_hub/projects/multi-scale-cycle-research/state.json"
     }
   ],
   "protocol_version": "1.0.0"

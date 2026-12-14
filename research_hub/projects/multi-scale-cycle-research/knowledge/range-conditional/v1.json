@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "range-conditional",
+  "assets": [
+    "SOXX",
+    "SMH"
+  ],
+  "claim": "在已有价格状态上叠加五日振幅没有通过两只行业 ETF 的冻结门槛。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/freeze04.md",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r04/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r04/self_review.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "五日收盘路径触及负 5%"
+  ],
+  "counterexamples": [
+    "2025 年两项均正"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01-02..2026-10-14",
+  "dependency": []
+}

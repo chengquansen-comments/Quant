@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "soxs-intraday",
+  "assets": [
+    "SOXS",
+    "SOXX"
+  ],
+  "claim": "SOXX 收盘下跌不能完整覆盖真实 SOXS 盘中空头风险，主情景漏 162/532。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r06/labels.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/design06.md",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r08/self_review.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "五日路径，5% 年化借券情景，回补 3.6bp，固定股数"
+  ],
+  "counterexamples": [
+    "即使换用 SOXS 自身收盘仍漏掉 150 个窗口"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10-13..2026-10-21",
+  "dependency": []
+}

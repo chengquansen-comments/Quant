@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "nfci-vintage",
+  "assets": [
+    "NFCI",
+    "BTC",
+    "SOXX"
+  ],
+  "claim": "四周变化首版拼接与同一发布日期的历史版本在 520 周中 86 周反号。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r11/vintages.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r12/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "首发日期次日起，依赖本地版本档案"
+  ],
+  "counterexamples": [
+    "共同版本仍未优于风险基线"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10..2026-10",
+  "dependency": []
+}

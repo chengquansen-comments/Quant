@@ -1,0 +1,263 @@
+[
+  {
+    "id": "r01-fund7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.03140699448,
+    "n": 998,
+    "outcome": "REJECTED",
+    "path": "r01/scores.csv"
+  },
+  {
+    "id": "r01-ethbtc",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.003851235064,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r01/scores.csv"
+  },
+  {
+    "id": "r01-vix",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.002315610853,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r01/scores.csv"
+  },
+  {
+    "id": "r01-relative",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.002793593044,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r01/scores.csv"
+  },
+  {
+    "id": "r01-dgs2",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.02470679023,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r01/scores.csv"
+  },
+  {
+    "id": "r02-nfci_btc",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.005034494705,
+    "n": 1631,
+    "outcome": "REJECTED",
+    "path": "r02/scores.csv"
+  },
+  {
+    "id": "r02-nfci_soxx",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0329738814,
+    "n": 1188,
+    "outcome": "REJECTED",
+    "path": "r02/scores.csv"
+  },
+  {
+    "id": "r02-ip",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00347050685,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r02/scores.csv"
+  },
+  {
+    "id": "r02-usd",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.01489478679,
+    "n": 1272,
+    "outcome": "REJECTED",
+    "path": "r02/scores.csv"
+  },
+  {
+    "id": "r02-corr",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.01591202681,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r02/scores.csv"
+  },
+  {
+    "id": "r03-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0009536999956,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r03/scores.csv"
+  },
+  {
+    "id": "r03-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.002839266471,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r03/scores.csv"
+  },
+  {
+    "id": "r03-SMH",
+    "asset": "SMH",
+    "stage": "L1",
+    "skill": 0.01188438428,
+    "n": 1192,
+    "outcome": "EXPLORATORY",
+    "path": "r03/scores.csv"
+  },
+  {
+    "id": "r03-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.01174772106,
+    "n": 1192,
+    "outcome": "EXPLORATORY",
+    "path": "r03/scores.csv"
+  },
+  {
+    "id": "r05-breadth",
+    "asset": "BTC20USDT",
+    "stage": "L1",
+    "skill": -0.004390428925,
+    "n": 881,
+    "outcome": "REJECTED",
+    "path": "r05/scores.csv"
+  },
+  {
+    "id": "r05-btc_trend",
+    "asset": "Z2ALTUSDT",
+    "stage": "L1",
+    "skill": -0.0002423288176,
+    "n": 881,
+    "outcome": "REJECTED",
+    "path": "r05/scores.csv"
+  },
+  {
+    "id": "r05-lead_direction",
+    "asset": "RATIOUSDT",
+    "stage": "L1",
+    "skill": 0.01203453985,
+    "n": 881,
+    "outcome": "REJECTED",
+    "path": "r05/scores.csv"
+  },
+  {
+    "id": "r07-excursion",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.01117854208,
+    "n": 942,
+    "outcome": "EXPLORATORY",
+    "path": "r07/scores.csv"
+  },
+  {
+    "id": "r07-sector_down",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.001864481412,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r07/scores.csv"
+  },
+  {
+    "id": "r07-tracking",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.005191427002,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r07/scores.csv"
+  },
+  {
+    "id": "r12-nfci_btc",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0100428524,
+    "n": 1631,
+    "outcome": "REJECTED",
+    "path": "r12/scores.csv"
+  },
+  {
+    "id": "r12-nfci_soxx",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.007882410191,
+    "n": 1188,
+    "outcome": "REJECTED",
+    "path": "r12/scores.csv"
+  },
+  {
+    "id": "r14-hy_btc",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.001734606406,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r14/scores.csv"
+  },
+  {
+    "id": "r14-hy_soxx",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0004740197825,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r14/scores.csv"
+  },
+  {
+    "id": "r14-fragile",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.002288571938,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r14/scores.csv"
+  },
+  {
+    "id": "RANGE5-SOXX",
+    "asset": "SOXX",
+    "stage": "L2",
+    "skill": 0.008829729540246412,
+    "n": 699,
+    "outcome": "REJECTED",
+    "path": "r04/results.json"
+  },
+  {
+    "id": "RANGE5-SMH",
+    "asset": "SMH",
+    "stage": "L2",
+    "skill": -0.0016443168188859936,
+    "n": 699,
+    "outcome": "REJECTED",
+    "path": "r04/results.json"
+  },
+  {
+    "id": "SOXS-EXCURSION",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": -0.0038361294100770493,
+    "n": 949,
+    "outcome": "REJECTED",
+    "path": "r08/results.json"
+  },
+  {
+    "id": "SOXX-DOWN30",
+    "asset": "SOXX",
+    "stage": "L2",
+    "skill": -0.0015354496350792335,
+    "n": 3213,
+    "outcome": "REJECTED",
+    "path": "r10/results.json"
+  }
+]

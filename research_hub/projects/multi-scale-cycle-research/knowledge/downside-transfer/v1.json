@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "downside-transfer",
+  "assets": [
+    "SOXX"
+  ],
+  "claim": "30 日下行波动单变量跨期优越性未通过，仍可作对手。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r09/attribution.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/r10/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4967841966d7aa0e2376b103abbe9e877ca7532b/research_hub/projects/multi-scale-cycle-research/freeze10.md"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "历史时段反向迁移"
+  ],
+  "counterexamples": [
+    "2024—2026 单变量逐年优于 B"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2004-01-02..2016-10-05",
+  "dependency": []
+}

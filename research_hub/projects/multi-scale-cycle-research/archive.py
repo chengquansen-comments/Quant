@@ -31,4 +31,3 @@ if __name__=="__main__":
     run(dict(hy_btc=("BTCUSDT",align(delta,prices["BTCUSDT"].index)),hy_soxx=("SOXX",us),
         fragile=("SOXX",us.clip(lower=0)*np.log(prices["SOXX"]).diff(21).clip(lower=0))),"r14")
     coverage(Path(sys.argv[1])/"data_center")
-
