@@ -1,6 +1,6 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 研究快照**　完成 R01–R33。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，独立前瞻 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
+**2026-12-14 研究快照**　完成 R01–R38。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，独立前瞻 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
 [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
@@ -18,6 +18,12 @@
 
 [R29 开盘越线](r29/touch.csv) · [解释](r29/state.md)　SOXS 主情景 532 个触及窗口中 116 个首次触及日开盘已越线。
 
+## 跨市场风险
+
+[R34 原始日程](r34/tentative.csv) · [R35 评分](r35/scores.csv) · [R36 独立复核](r36/state.md) · [R37 日期审计](r37/coverage.csv) · [R38 开盘前结果](r38/scores.csv)
+
+预排会议日和 BTC 前一完整日收益均未能稳定改善 SOXS 的预测。最早的预告日期取当年之前公布的暂定日历，不以事后结果回写。开盘前的跨市场更新与前收盘时的预警需区别记录。
+
 ## 新证据与复现
 
 |轮次|独立问题与结论|
@@ -31,6 +37,22 @@
 |[26 申报](r26/coverage.csv) · [评分](r26/scores.csv) · [27 位置](r27/positions.csv) · [反证](r27/state.md)|库存的季首正值未跨期维持。|
 
 在下方原始归档复现后，按顺序用同一 $calc 运行 [industry18](industry18.py)、[drift19](drift19.py)、[revision20](revision20.py)、[signals21](signals21.py)、[conditional23](conditional23.py)、[participation24](participation24.py)、[phase27](phase27.py)。[输入](source18.py)锁定数据中心清单。R18 使用 [SIA 公告转录](r18/sia.csv)。R20 按[报告索引](r20/sources.csv)转录每表末 48 月到本地，列名见脚本。R21 首次运行读取 Cboe 公开 CSV，仅对研究窗内的输入核验哈希。R23 在下方 SciPy 环境另跑 [review23](review23.py)，最后执行 [update](update.py) 和 [verify](verify.py)。[完整代码目录](./)
+
+第二阶段复算按 [design28](design28.md)、[design29](design29.md)、[freeze30](freeze30.md)、[design31](design31.md)、[freeze33](freeze33.md)、[design34](design34.md)、[freeze36](freeze36.md)、[design37](design37.md) 的测试族分开。
+
+```powershell
+foreach ($file in 'calendar28','opening29','validate30','stress31','transfer33','policy35','validate36','preopen38') {
+    & $calc "$file.py"
+    if ($LASTEXITCODE) { throw $file }
+}
+foreach ($file in 'review30','review33','review36') {
+    & $calc "$file.py"
+    if ($LASTEXITCODE) { throw $file }
+}
+python knowledge_v2.py
+python catalog.py
+python verify.py
+```
 
 ## R01–17 的三个发现
 

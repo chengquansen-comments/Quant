@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "inventory-phase",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "库存的季首风险改善依赖位置，前 20 个交易日分位置比较的两段中位改善均负。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4370d615099dc4bfb584dcfbbcafe8efa8fab1aa/research_hub/projects/multi-scale-cycle-research/r26/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4370d615099dc4bfb584dcfbbcafe8efa8fab1aa/research_hub/projects/multi-scale-cycle-research/r27/positions.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "事后固定七企业，至少四家同时有效"
+  ],
+  "counterexamples": [
+    "前段季首有 16.41% 改善但只有五个阳性窗口"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020-07..2026-10",
+  "dependency": []
+}

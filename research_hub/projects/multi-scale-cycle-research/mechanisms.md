@@ -23,3 +23,18 @@
 |F7|VIX 对数水平、QQQ 与 TLT 的 63 会话对数收益相关性|R01、02，VIX 至少滞后一日，相关性不使用含息收益|
 
 经济机制、增量预测和扣费后的策略优势分别记账。无预测增量不能否定整套经济机制，发现经济机制也不得直接形成交易结论。公式、样本、失败判据以各轮设计和可执行代码为准。
+
+## 第二阶段机制与反证索引
+
+|族|额外信息|边界与反证|
+|---|---|---|
+|F8|[Cboe](https://www.cboe.com/tradable-products/vix/vix-historical-data/) 科技相对波动、近期和季度期限比、波动率的不确定性|[R21](r21/scores.csv) 真实 SOXS 标签，三者均未通过|
+|F9|[Crypto carry](https://www.bis.org/publications/working-paper-1087-crypto-carry) 启发比较两币持有压力，永续结算费率差不等于到期基差|[R23](r23/state.md) 换简单对手后仍无独立增量|
+|F10|全球销售三月同比与同版美国产出三月同比的差，另考察 [SEC](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) 申报库存变化|[R24](r24/state.md) 仅一个相对风险阳性，[R27](r27/state.md) 季首位置不稳|
+|F11|[加密共同因子](https://www.nber.org/papers/w25882) 提示控制市场共同变化，成交活跃交易对占比另比总量|[R25](r25/state.md) 仅交易所归档，不能证明历日全币覆盖|
+|F12|[周内周期](https://academic.oup.com/jfec/article-abstract/22/1/224/6759403) 区分典型振幅与极端路径|[R30](r30/state.md)、[R33](r33/state.md) 两个版本有历史增量，[R32](r32/state.md) 高振幅证据不足|
+|F13|[宏观公告风险](https://www.federalreserve.gov/econres/ifdp/files/ifdp1376.pdf) 启发用预排会议日，先控制完整星期|[R36](r36/state.md) 会议子集与全窗结论不同|
+|F14|[隔夜与盘中分解](https://conference.nber.org/confer/2015/APf15/Lou_Polk_Skouras.pdf) 启发拆开 SOXS 前收至高点，BTC 已完成日线作开盘前更新|[R37](r37/state.md)、[R38](r38/state.md) 日期重叠，三项均未通过|
+|F15|[币安公开归档](https://github.com/binance/binance-public-data) 中未平仓原币数量变化|[登记](design39.md)，不替代账户杠杆或清算数据|
+
+论文和官方资料仅提供机制或来源。原论文的目标与这里的条件预测检验不同，各项结论限于本项目的冻结模型和样本。

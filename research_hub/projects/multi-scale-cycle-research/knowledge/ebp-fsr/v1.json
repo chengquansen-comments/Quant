@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "ebp-fsr",
+  "assets": [
+    "EBP"
+  ],
+  "claim": "六次报告截面之间，相邻报告的 186 个重叠月对照中有 7 次水平反号。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/r20/revisions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/r20/sources.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一个月可存在于多组对照，早期表精度有限"
+  ],
+  "counterexamples": [
+    "差分方向反号只有 2 次，不能推断首版方向"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2018-04..2026-09",
+  "dependency": []
+}

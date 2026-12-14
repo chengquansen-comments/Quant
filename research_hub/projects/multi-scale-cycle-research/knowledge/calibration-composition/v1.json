@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "calibration-composition",
+  "assets": [
+    "SOXX",
+    "SOXS"
+  ],
+  "claim": "按训练波动组占比重加权后，SOXX 的 Down 仍低估约 7.60 个百分点。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/r19/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/r19/drift.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "季度内两组均有支持时的描述分解"
+  ],
+  "counterexamples": [
+    "SOXS 重加权偏差较小，但 2026Q2 低组只有 5 个原点"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-01-01..2026-10-14",
+  "dependency": []
+}

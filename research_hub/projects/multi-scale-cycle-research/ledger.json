@@ -555,5 +555,41 @@
     "n": 703,
     "outcome": "BLOCKED",
     "path": "r36/results.json"
+  },
+  {
+    "id": "r37-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r37/state.md"
+  },
+  {
+    "id": "r38-gap",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000636339057608,
+    "n": 1070,
+    "outcome": "REJECTED",
+    "path": "r38/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r38-rise",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000528326752296,
+    "n": 1070,
+    "outcome": "REJECTED",
+    "path": "r38/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "r38-peak",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.000583875838992,
+    "n": 1070,
+    "outcome": "REJECTED",
+    "path": "r38/scores.csv",
+    "metric": "log_ratio_MSE"
   }
 ]

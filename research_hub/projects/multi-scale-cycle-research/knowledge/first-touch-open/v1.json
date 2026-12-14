@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "first-touch-open",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "532 个 SOXS 触及窗口中，116 个首次触及日开盘已达到损失线。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/design29.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/r29/touch.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "R06 主情景，重叠窗口"
+  ],
+  "counterexamples": [
+    "第一天触及的 80 个窗口中开盘仅 10 个"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10-13..2026-10-21",
+  "dependency": []
+}

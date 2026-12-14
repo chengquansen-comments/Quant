@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "week-range",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "在无日历的两类对手上加周末项，BTC、ETH 次日典型振幅误差均下降。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/freeze30.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/r30/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/r30/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/r32/scores.csv"
+  ],
+  "category": "seen_rolling_validation",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "UTC 日线，log(log(H/L)) 均方误差",
+    "相同历史的两币相关"
+  ],
+  "counterexamples": [
+    "二元模型不如完整星期",
+    "高振幅事件样本不足"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01-01..2026-10-20",
+  "dependency": []
+}

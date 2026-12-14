@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "weekday-transfer",
+  "assets": [
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "claim": "相对周末模型，完整星期令 SOL、BNB 次日对数振幅均方误差下降 4.10%、2.84%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/freeze33.md",
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/r33/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/cc828f24e901e58b26a74fd8afc066e83beaa539/research_hub/projects/multi-scale-cycle-research/r33/independent.json"
+  ],
+  "category": "seen_rolling_validation",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "同一交易所、UTC 日、两种基线"
+  ],
+  "counterexamples": [
+    "BNB 在 2026 年部分区间仅改善 0.92%"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01-01..2026-10-20",
+  "dependency": []
+}

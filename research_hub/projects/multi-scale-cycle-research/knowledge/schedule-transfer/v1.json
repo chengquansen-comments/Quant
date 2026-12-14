@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "schedule-transfer",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "预排政策会议在 SOXS 的发现期改善没有跨期维持。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/fdea7591b424152ae2f3008628eeaca794693a9e/research_hub/projects/multi-scale-cycle-research/r35/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/fdea7591b424152ae2f3008628eeaca794693a9e/research_hub/projects/multi-scale-cycle-research/r36/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/fdea7591b424152ae2f3008628eeaca794693a9e/research_hub/projects/multi-scale-cycle-research/r36/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "提前公布的暂定日程，控制星期"
+  ],
+  "counterexamples": [
+    "后段会议日子集改善约 4%，仅 22 个日期，整体窗口反向"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01..2026-10",
+  "dependency": []
+}

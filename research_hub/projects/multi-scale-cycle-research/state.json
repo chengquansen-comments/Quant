@@ -41,7 +41,9 @@
     "R33 完整星期跨资产复核",
     "R34 FOMC 初定日程",
     "R35 公告日历跨市场",
-    "R36 SOXS 独立反证"
+    "R36 SOXS 独立反证",
+    "R37 BTC 日界与 US 会话重叠",
+    "R38 SOXS 开盘与冲高分解"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -85,14 +87,14 @@
   ],
   "next": [
     {
-      "id": "R37",
-      "hypothesis": "隔夜价格发现",
-      "action": "冻结美股开盘前信息边界"
+      "id": "R39",
+      "hypothesis": "未平仓数量的窗口和质量",
+      "action": "按 design39.md 获取周中定点"
     },
     {
-      "id": "R38",
-      "hypothesis": "加密与半导体跨市场冲击",
-      "action": "比较前收至开盘风险与盘中延续"
+      "id": "R40",
+      "hypothesis": "杠杆积累与意外风险",
+      "action": "先数正负支持，再做残差诊断"
     }
   ],
   "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。"

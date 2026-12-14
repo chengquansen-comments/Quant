@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "fee-conditional",
+  "assets": [
+    "ETHUSDT",
+    "BTCUSDT"
+  ],
+  "claim": "相对费率在 ETH 发现期改善 B，后段未改善任何一个主要对手。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/freeze23.md",
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/r23/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/16f183fd69fa907b1154c2116cfd9204c79b154d/research_hub/projects/multi-scale-cycle-research/r23/independent.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "七日任一收盘相对原点跌至少 7%",
+    "前一完整周的 ETH 减 BTC 结算费率"
+  ],
+  "counterexamples": [
+    "发现期 B +1.396%，但不如 EWMA"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-01-01..2026-10-14",
+  "dependency": []
+}
