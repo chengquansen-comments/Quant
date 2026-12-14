@@ -711,5 +711,89 @@
     "outcome": "REJECTED",
     "path": "r50/scores.csv",
     "metric": "log_range_MSE"
+  },
+  {
+    "id": "r51-BTC20USDT",
+    "asset": "BTC20USDT",
+    "stage": "L1",
+    "skill": 0.00590629570363,
+    "n": 887,
+    "outcome": "REJECTED",
+    "path": "r51/scores.csv",
+    "metric": "absolute_log_return_MSE_vs_weekend"
+  },
+  {
+    "id": "r51-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L1",
+    "skill": -0.003734758727,
+    "n": 887,
+    "outcome": "REJECTED",
+    "path": "r51/scores.csv",
+    "metric": "absolute_log_return_MSE_vs_weekend"
+  },
+  {
+    "id": "r51-RATIOUSDT",
+    "asset": "RATIOUSDT",
+    "stage": "L1",
+    "skill": -0.014179593459,
+    "n": 887,
+    "outcome": "REJECTED",
+    "path": "r51/scores.csv",
+    "metric": "absolute_log_return_MSE_vs_weekend"
+  },
+  {
+    "id": "r52-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r52/state.md"
+  },
+  {
+    "id": "r53-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00786746606385,
+    "n": 942,
+    "outcome": "REJECTED",
+    "path": "r53/scores.csv"
+  },
+  {
+    "id": "r53-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00344361057388,
+    "n": 1192,
+    "outcome": "REJECTED",
+    "path": "r53/scores.csv"
+  },
+  {
+    "id": "CLOCK20-WEEKEND-BTC20USDT",
+    "asset": "BTC20USDT",
+    "stage": "L2",
+    "skill": 0.06872194255347919,
+    "metric": "absolute_log_return_MSE",
+    "n": 456,
+    "outcome": "BLOCKED",
+    "path": "r54/results.json"
+  },
+  {
+    "id": "CLOCK20-WEEKEND-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L2",
+    "skill": 0.03639598512016484,
+    "metric": "absolute_log_return_MSE",
+    "n": 456,
+    "outcome": "BLOCKED",
+    "path": "r54/results.json"
+  },
+  {
+    "id": "CLOCK20-WEEKEND-RATIOUSDT",
+    "asset": "RATIOUSDT",
+    "stage": "L2",
+    "skill": 0.013158967599803506,
+    "metric": "absolute_log_return_MSE",
+    "n": 456,
+    "outcome": "BLOCKED",
+    "path": "r54/results.json"
   }
 ]

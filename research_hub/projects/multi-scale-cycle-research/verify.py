@@ -33,6 +33,16 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r54/results.json":
+            row=g[r["asset"]]
+            other=read("r54/independent.json")[r["asset"]]
+            assert other["status"]==row["status"]==r["outcome"]=="BLOCKED"
+            assert row["n"]==other["n"]==456
+            for base in ["C","HAR"]:
+                assert math.isclose(other["tests"][base]["skill"],row["tests"][base]["skill"],abs_tol=1e-10)
+                for b in ["28","84"]:
+                    assert other["tests"][base]["bootstrap"][b]["p"]==row["tests"][base][b]["p"]
+            continue
         if r["path"]=="r36/results.json":
             other=read("r36/independent.json")
             assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
@@ -82,7 +92,7 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==5817
+    assert sum(x["n"] for x in audit.values())==7185
     assert all(r["label_max"]<1e-13 and max(r["model_max"].values())<1e-9 for r in audit.values())
     cards=read("application.json")["historical_predictive"]
     assert {x["id"] for x in cards}=={x["id"] for x in ledger if x["outcome"]=="HISTORICAL_PREDICTIVE"}

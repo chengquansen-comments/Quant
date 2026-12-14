@@ -20,7 +20,8 @@ def reconcile():
     for n,keys,cols in [(23,[""],"U T TD TDV EWMA EWMAx Down Downx B Bx fast control"),
         (30,["BTCUSDT","ETHUSDT"],"C X HAR Hplus"),
         (33,["SOLUSDT","BNBUSDT"],"C X HAR Hplus full Hfull"),
-        (36,[""],"C Cplus HAR HARplus")]:
+        (36,[""],"C Cplus HAR HARplus"),
+        (54,["BTC20USDT","Z2ALTUSDT","RATIOUSDT"],"C Cweekend HAR HARweekend")]:
         for asset in keys:
             out=compare(n,asset,cols)
             key=f"R{n}"+("-"+asset if asset else "")

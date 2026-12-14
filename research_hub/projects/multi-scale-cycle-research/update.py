@@ -19,6 +19,8 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
+            if folder=="r51":
+                ledger[-1]["metric"]="absolute_log_return_MSE_vs_weekend"
             if folder=="r45":
                 ledger[-1]["metric"]="pinball_0.90"
             if folder=="r38":
@@ -30,6 +32,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==54:
+            for asset,r in read("r54/results.json").items():
+                ledger.append(dict(id="CLOCK20-WEEKEND-"+asset,asset=asset,stage="L2",skill=r["tests"]["C"]["skill"],
+                    metric="absolute_log_return_MSE",n=r["n"],outcome=r["status"],path="r54/results.json"))
         elif n==36:
             r=read("r36/results.json")
             ledger.append(dict(id="FOMC-DATE-SOXS",asset="SOXS",stage="L2",skill=r["tests"]["C"]["skill"],
