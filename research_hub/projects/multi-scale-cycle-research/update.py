@@ -21,6 +21,8 @@ def append_screens(ledger,folder):
                path=folder+"/scores.csv"))
             if folder=="r98" or (folder in ("r101","r107","r158","r177") and row["id"]=="remaining"):
                 ledger[-1]["metric"]="log_ratio_MSE"
+            if folder=="r201":
+                ledger[-1]["metric"]="next_day_log_RV_MSE"
             if folder=="r172":
                 ledger[-1]["metric"]="absolute_log_return_MSE" if row["asset"]=="Z2ALTUSDT" else "log_range_MSE"
             if folder=="r155":
@@ -38,6 +40,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==202:
+            for asset,r in read("r202/results.json").items():
+                ledger.append(dict(id="RV-BLOCKS-"+asset,asset=asset,stage="L2",skill=r["tests"]["C"]["skill"],
+                    metric="next_day_log_RV_MSE",n=r["n"],outcome=r["status"],path="r202/results.json"))
         elif n==180:
             r=read("r180/results.json")
             ledger.append(dict(id="FIRST-DAY-POOL",asset="SOXS",stage="L2",skill=r["tests"]["C"]["skill"],

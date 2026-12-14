@@ -2267,5 +2267,75 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r197/state.md"
+  },
+  {
+    "id": "r198-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r198/state.md"
+  },
+  {
+    "id": "r199-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r199/state.md"
+  },
+  {
+    "id": "r200-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r200/state.md"
+  },
+  {
+    "id": "r201-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0143252982963,
+    "n": 636,
+    "outcome": "REJECTED",
+    "path": "r201/scores.csv",
+    "metric": "next_day_log_RV_MSE"
+  },
+  {
+    "id": "r201-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00703437148728,
+    "n": 727,
+    "outcome": "REJECTED",
+    "path": "r201/scores.csv",
+    "metric": "next_day_log_RV_MSE"
+  },
+  {
+    "id": "RV-BLOCKS-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.008496109596119128,
+    "metric": "next_day_log_RV_MSE",
+    "n": 962,
+    "outcome": "REJECTED",
+    "path": "r202/results.json"
+  },
+  {
+    "id": "RV-BLOCKS-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.008245689913811804,
+    "metric": "next_day_log_RV_MSE",
+    "n": 962,
+    "outcome": "REJECTED",
+    "path": "r202/results.json"
+  },
+  {
+    "id": "r203-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r203/state.md"
+  },
+  {
+    "id": "r204-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r204/state.md"
   }
 ]

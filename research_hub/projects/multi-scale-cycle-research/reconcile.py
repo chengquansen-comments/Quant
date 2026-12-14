@@ -6,7 +6,7 @@ import numpy as np
 
 def compare(n,asset,columns):
     suffix="-"+asset if asset else ""
-    a,b=[pd.read_csv(f".local/{prefix}{n}{suffix}.csv",index_col="day") for prefix in ["r","review"]]
+    a,b=[pd.read_csv(f".local/{prefix}{n}{suffix}.csv",index_col=0) for prefix in ["r","review"]]
     assert a.index.equals(b.index) and a.index.is_unique and a.index.is_monotonic_increasing
     if n==119:
         from precision119 import measure
@@ -14,6 +14,12 @@ def compare(n,asset,columns):
         diagnostic=read("r119/precision.json")
         assert (a.y-b.y).abs().max()<=diagnostic["main_max"]+1e-13
         assert a.y.ge(.15).equals(b.y.ge(.15))
+    elif n==202:
+        rv=pd.read_csv(f".local/mark173/{asset}.csv",index_col=0,parse_dates=[0]).rv
+        reference=rv.loc[pd.to_datetime(a.index)+pd.Timedelta(days=1)].values
+        assert np.allclose(a.y,reference,atol=1e-13,rtol=0)
+        bound=read("r202/independent.json")[asset]["audit"]["max_rv_difference"]
+        assert bound<1e-10 and np.max(abs(b.y.values-reference))<=bound+1e-14
     else:
         assert np.allclose(a.y,b.y,rtol=0,atol=1e-13)
     names=columns.split()
@@ -38,6 +44,7 @@ def reconcile():
                 r=r[asset]
             assert r["n"]==out["n"]
     for asset in ("BTCUSDT","ETHUSDT"):
+        result["R202-"+asset]=compare(202,asset,"C Call HAR HARall")
         result["R160-"+asset]=compare(160,asset,"C X HAR Hplus")
         data=compare(147,asset,"C Cq Cn Cqn HAR HARq HARn HARqn")
         delayed=pd.read_csv(f".local/lag147-{asset}.csv",index_col=0)

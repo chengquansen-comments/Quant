@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r202/results.json":
+            other=read("r202/independent.json")[r["asset"]]
+            row=g[r["asset"]]
+            assert other["status"]==row["status"]==r["outcome"]=="REJECTED"
+            for base in ("C","HAR"):
+                assert math.isclose(row["tests"][base]["skill"],other["tests"][base]["skill"],abs_tol=1e-10)
+                for b in ("28","84"):
+                    assert row["tests"][base]["bootstrap"][b]["p"]==other["tests"][base]["bootstrap"][b]["p"]
+            continue
         if r["path"]=="r180/results.json":
             other=read("r180/independent.json")
             assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
@@ -184,8 +193,11 @@ def verify():
         n+=r["n"]
     assert n==5560
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==21315
-    assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119")
+    assert sum(x["n"] for x in audit.values())==23239
+    assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119" and not k.startswith("R202-"))
+    for asset,data in read("r202/independent.json").items():
+        limit=data["audit"]["max_rv_difference"]
+        assert limit<1e-10 and audit["R202-"+asset]["label_max"]<=limit+1e-14
     assert all(max(r["model_max"].values())<1e-9 for r in audit.values())
     precision=read("r119/precision.json")
     assert precision["independent_max"]<1e-13 and precision["main_max"]<1e-9

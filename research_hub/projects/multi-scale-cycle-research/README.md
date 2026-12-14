@@ -1,6 +1,6 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 研究快照**　完成 R01–R197。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
+**2026-12-14 研究快照**　完成 R01–R204。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
 [分主题比较](research-evidence.html) · [全部证据与脚本索引](INDEX.md) · [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
@@ -183,6 +183,12 @@ BTC 零费率前后，交易笔数及成交额相对 ETH 发生明显变化，�
 - [R41 方向计数](r41/cells.csv) · [R42 分解](r42/residual.csv) · [R43 删块](r43/stress.csv)。两年期变化不等同于政策冲击，信用残差分方向事件不足。按 [设计](design41.md) 和[删除规则](design43.md)，依次运行 [separate42.py](separate42.py)、[block43.py](block43.py)。
 - [R44 超限计数](r44/support.csv) · [R45 分位损失](r45/scores.csv)。缩短校准历史没有稳定改善。按[设计](design44.md)运行 [quantile45.py](quantile45.py)。
 
+## 银行信贷与分钟数据的覆盖
+
+[R198 早期调查](r198/sources.csv) · [R199 供求](r199/direction.csv) · [R200 分段](r200/contributions.csv) · [R201 末段占比](r201/scores.csv) · [R202 复核](r202/independent.json) · [R203 日档冲突](r203/comparison.csv) · [R204 传播](r204/omission.csv)
+
+融资标准并非短端收益率的替代。2007Q3 至 2009Q2，5 个两年期利率下降季度均有银行标准净收紧。把日内实现波动分成三段，在 BTC 和 ETH 复核期未通过。
+
 ## 信用版本与数据修订
 
 [R186 历史截面](r186/snapshots.csv) · [R187 评级差](r187/comparison.csv) · [R188 季度来源](r188/vintages.csv) · [R189 行业损失](r189/diagnosis.csv) · [R190 货币修订](r190/revisions.csv) · [R191 波动](r191/diagnostic.csv) · [R192 贡献拆分](r192/attribution.csv) · [R193 无效版本](r193/state.md)
@@ -205,7 +211,7 @@ BTC 零费率前后，交易笔数及成交额相对 ETH 发生明显变化，�
 
 ## 独立实现逐行核对
 
-[R23、R30、R33、R36、R54、R63、R70、R74、R86、R102、R119、R126、R131、R147、R160、R180 对账](reconciliation.json)共 21,315 行，按币种和目标分别比对，原点一致，R119 连续标签有浮点差异，见[高精度核对](r119/precision.json)。重复历史、关联资产不能把这些行当作相互独立。可在完成独立复算后运行 [reconcile.py](reconcile.py)。
+[R23、R30、R33、R36、R54、R63、R70、R74、R86、R102、R119、R126、R131、R147、R160、R180、R202 对账](reconciliation.json)共 23,239 行，按币种和目标分别比对，原点一致，R119 与 R202 的连续标签有浮点差异，见[高精度核对](r119/precision.json)。重复历史、关联资产不能把这些行当作相互独立。可在完成独立复算后运行 [reconcile.py](reconcile.py)。
 
 ## 跨市场风险
 
