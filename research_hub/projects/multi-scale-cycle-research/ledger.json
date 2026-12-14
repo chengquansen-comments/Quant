@@ -1200,5 +1200,71 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r89/state.md"
+  },
+  {
+    "id": "r90-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r90/state.md"
+  },
+  {
+    "id": "r91-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00462793684768,
+    "n": 1056,
+    "outcome": "BLOCKED",
+    "path": "r91/scores.csv"
+  },
+  {
+    "id": "r91-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00226989574612,
+    "n": 1056,
+    "outcome": "REJECTED",
+    "path": "r91/scores.csv"
+  },
+  {
+    "id": "r92-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.0004642072126,
+    "n": 1056,
+    "outcome": "REJECTED",
+    "path": "r92/scores.csv"
+  },
+  {
+    "id": "r93-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r93/state.md"
+  },
+  {
+    "id": "r94-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00423003749681,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r94/scores.csv"
+  },
+  {
+    "id": "r94-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00442840816632,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r94/scores.csv"
+  },
+  {
+    "id": "r94-BTCETHUSDT",
+    "asset": "BTCETHUSDT",
+    "stage": "L1",
+    "skill": -0.00277405337462,
+    "n": 1638,
+    "outcome": "REJECTED",
+    "path": "r94/scores.csv"
   }
 ]

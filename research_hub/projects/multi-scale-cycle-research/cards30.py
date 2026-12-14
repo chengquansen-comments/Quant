@@ -19,7 +19,7 @@ def deliver(app):
         ci=r["C_test"]["84"]["ci"]
         Path(card).write_text(f"""# {key} 1.0 · {asset} 次日振幅
 
-**HISTORICAL_PREDICTIVE · L2 历史通过 · 当前读数 UNKNOWN**  
+**HISTORICAL_PREDICTIVE · L2 历史通过 · 当前读数 UNKNOWN**
 仅适用 Binance {k} 现货 UTC 日线。独立前瞻 0，未进入 L3。未给出仓位或交易建议。
 
 ## 预测什么

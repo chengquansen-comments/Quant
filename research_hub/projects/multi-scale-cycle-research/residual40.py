@@ -84,4 +84,3 @@ if __name__=="__main__":
     b=pd.DataFrame(rows)
     print(b[["asset","baseline","n","events","correlation","drop_top_two","enough","sign_pass"]].to_string(index=False))
     write(b,"r40/residuals.csv")
-
