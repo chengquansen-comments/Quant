@@ -2602,5 +2602,40 @@
     "n": 689,
     "outcome": "REJECTED",
     "path": "r237/scores.csv"
+  },
+  {
+    "id": "r238-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r238/state.md"
+  },
+  {
+    "id": "r239-risk",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00169010306866,
+    "n": 743,
+    "outcome": "REJECTED",
+    "path": "r239/scores.csv"
+  },
+  {
+    "id": "r239-remaining",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00131192331285,
+    "n": 747,
+    "outcome": "REJECTED",
+    "path": "r239/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "INDUSTRY-FILING",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": -0.0008392444214642136,
+    "metric": "Brier_filing_days",
+    "n": 105,
+    "outcome": "BLOCKED",
+    "path": "r240/results.json"
   }
 ]
