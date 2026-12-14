@@ -1,0 +1,15 @@
+asset,task,models,rows,per_market,merged_market,distinct_clocks,max_repeats
+BNBUSDT,range,1,1024,1024,1024,1024,1
+BTC20USDT,absolute_20UTC,1,456,456,456,456,1
+BTCUSDT,close_event,1,1018,1018,1018,1018,1
+BTCUSDT,range,3,3072,2048,1024,1024,3
+ETHUSDT,close_event,2,1057,1018,1018,1018,2
+ETHUSDT,range,4,3365,2048,1024,1024,4
+RATIOUSDT,absolute_20UTC,1,456,456,456,456,1
+SMH,close_event,2,1398,699,699,699,2
+SOLUSDT,range,1,1024,1024,1024,1024,1
+SOXS,range,1,703,703,703,703,1
+SOXS,short_event,8,7034,950,950,951,8
+SOXS,short_severity,1,950,950,950,950,1
+SOXX,close_event,2,3912,3912,3912,3912,1
+Z2ALTUSDT,absolute_20UTC,1,456,456,456,456,1
