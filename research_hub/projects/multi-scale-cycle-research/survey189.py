@@ -1,4 +1,4 @@
-from survey188 import pd,np,Path,cache,keys,quarters,run,write
+from survey188 import pd,np,Path,cache,keys,quarters,run,write,get
 from calendar28 import prices,ridge
 import json,hashlib,gzip
 
@@ -10,6 +10,15 @@ def verified():
         assert len(a)==len(quarters)*len(keys)
         assert not a.duplicated(["quarter","series"]).any()
         assert set(a.quarter)==set(str(q) for q in quarters)
+        for idx,v in a[a.status!="OK"].iterrows():
+            if v.status!="network_error" and not (cache/f"{v.quarter}-{v.series}.csv").exists():
+                continue
+            retry=get((pd.Period(v.quarter),v.series))
+            if retry["status"]!="OK":
+                a.loc[idx,"status"]=retry["status"]
+                continue
+            for field,value in retry.items():
+                a.loc[idx,field]=str(value)
         write(a.drop(columns=["value"]),registry)
     a=run()
     f=a.pivot(index="quarter",columns="series",values="value").dropna()

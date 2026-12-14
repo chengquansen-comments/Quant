@@ -1,6 +1,6 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-14 研究快照**　完成 R01–R185。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
+**2026-12-14 研究快照**　完成 R01–R197。历史预测信号 2 个版本 4 卡，前瞻确认 0，应用候选 0。研究使用本地冻结历史，前置记录 1 批，已评分 0。仅持久化派生证据、研究说明和代码。未改历史策略、生产服务、采集或订单。
 
 [分主题比较](research-evidence.html) · [全部证据与脚本索引](INDEX.md) · [恢复状态与队列](state.json) · [继承审计](audit.md) · [机制与因子库](mechanisms.md) · [逐项实验账本](ledger.json) · [反证库](knowledge/) · [研究卡与应用状态](application.json)
 
@@ -182,6 +182,16 @@ BTC 零费率前后，交易笔数及成交额相对 ETH 发生明显变化，�
 - [R39 文件覆盖](r39/files.csv) · [R40 残差](r40/residuals.csv) · [支持限制](r40/state.md)。BTC 未平仓数量变化和意外下跌方向有弱关联，分方向事件不足。按 [协议](design39.md) 使用 [oi39.py](oi39.py) 读取币安公开归档，再用 [residual40.py](residual40.py) 核对哈希并复算。
 - [R41 方向计数](r41/cells.csv) · [R42 分解](r42/residual.csv) · [R43 删块](r43/stress.csv)。两年期变化不等同于政策冲击，信用残差分方向事件不足。按 [设计](design41.md) 和[删除规则](design43.md)，依次运行 [separate42.py](separate42.py)、[block43.py](block43.py)。
 - [R44 超限计数](r44/support.csv) · [R45 分位损失](r45/scores.csv)。缩短校准历史没有稳定改善。按[设计](design44.md)运行 [quantile45.py](quantile45.py)。
+
+## 信用版本与数据修订
+
+[R186 历史截面](r186/snapshots.csv) · [R187 评级差](r187/comparison.csv) · [R188 季度来源](r188/vintages.csv) · [R189 行业损失](r189/diagnosis.csv) · [R190 货币修订](r190/revisions.csv) · [R191 波动](r191/diagnostic.csv) · [R192 贡献拆分](r192/attribution.csv) · [R193 无效版本](r193/state.md)
+
+银行供给、需求和短端共同可核对 66 季，尚无稳定增量。误用 M2 末版会使 ETH 误差与价格对手的相对关系反转。
+
+[R194 延伸核对](r194/checks.csv) · [R195 时间分解](r195/difference.csv) · [R196 共同异常日](r196/shock.csv) · [R197 集中度](r197/state.md)。12 月 5 日是新增周末方差最大日，日历项相对对手失误最大日则是 11 月 14 日。
+
+[离线复算](REPLAY.md) · [缓存复算记录](replay-audit.json)核验 R18–187 版本的 858 个项目跟踪文件。
 
 ## 校正范围与最低改善
 
