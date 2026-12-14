@@ -499,5 +499,61 @@
     "n": 1024,
     "outcome": "HISTORICAL_PREDICTIVE",
     "path": "r33/results.json"
+  },
+  {
+    "id": "r34-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r34/state.md"
+  },
+  {
+    "id": "r35-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0111173629312,
+    "n": 1196,
+    "outcome": "EXPLORATORY",
+    "path": "r35/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r35-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00871512716907,
+    "n": 1196,
+    "outcome": "REJECTED",
+    "path": "r35/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r35-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0020647613496,
+    "n": 1644,
+    "outcome": "REJECTED",
+    "path": "r35/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "r35-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00104325325454,
+    "n": 1644,
+    "outcome": "REJECTED",
+    "path": "r35/scores.csv",
+    "metric": "log_range_MSE"
+  },
+  {
+    "id": "FOMC-DATE-SOXS",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": -0.0002939996275559409,
+    "metric": "log_range_MSE_vs_weekday",
+    "n": 703,
+    "outcome": "BLOCKED",
+    "path": "r36/results.json"
   }
 ]

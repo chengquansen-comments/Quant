@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r36/results.json":
+            other=read("r36/independent.json")
+            assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
+            assert other["meetings"]==g["meetings"]==22
+            for base in ["C","HAR"]:
+                assert math.isclose(other["tests"][base]["skill"],g["tests"][base]["skill"],abs_tol=1e-10)
+                for b in ["28","84"]:
+                    assert other["tests"][base]["bootstrap"][b]["p"]==g["tests"][base][b]["p"]
+            continue
         if r["path"]=="r33/results.json":
             row=g[r["asset"]]
             other=read("r33/independent.json")[r["asset"]]
