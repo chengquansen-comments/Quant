@@ -2385,5 +2385,52 @@
     "n": 1638,
     "outcome": "REJECTED",
     "path": "r208/scores.csv"
+  },
+  {
+    "id": "r209-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r209/state.md"
+  },
+  {
+    "id": "r210-risk",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00696950879013,
+    "n": 740,
+    "outcome": "REJECTED",
+    "path": "r210/scores.csv"
+  },
+  {
+    "id": "r210-remaining",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0232366941037,
+    "n": 744,
+    "outcome": "REJECTED",
+    "path": "r210/scores.csv",
+    "metric": "log_ratio_MSE"
+  },
+  {
+    "id": "SYNC-0900",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.005938460901909082,
+    "metric": "log_ratio_MSE",
+    "n": 892,
+    "outcome": "REJECTED",
+    "path": "r211/results.json"
+  },
+  {
+    "id": "r212-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r212/state.md"
+  },
+  {
+    "id": "r213-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r213/state.md"
   }
 ]

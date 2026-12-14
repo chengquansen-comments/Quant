@@ -61,7 +61,7 @@ def main():
     overview=dict(labels=len(a),with_venue=len(a.drop_duplicates(strict)),ignoring_venue=len(a.drop_duplicates(keys)),
         decisions=len(records),protocols=int(hist.freeze.nunique()),reviewed_by_agent=int(hist.loc[hist["round"]>10,"n"].sum()),
         l1_positive=int(stages.loc[stages.stage.eq("L1"),"skill"].gt(0).sum()))
-    assert overview["reviewed_by_agent"]==sum(g["n"] for g in read("reconciliation.json").values())
+    assert overview["reviewed_by_agent"]==sum(g["n"] for k,g in read("reconciliation.json").items() if int(k.split("-")[0][1:])<=204)
     put("r205/counts.json",overview)
     print(overview)
 if __name__=="__main__":
