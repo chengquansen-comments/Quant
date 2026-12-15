@@ -1,0 +1,16 @@
+{
+  "decisions": 61,
+  "protocols": 34,
+  "comparison_rows": 52347,
+  "shared_versions": 1924,
+  "primary_rows": 50423,
+  "reviewed_by_agent": 44863,
+  "self_review": 5560,
+  "with_venue": 40075,
+  "ignoring_venue": 38027,
+  "extra_lag_checks": 1924,
+  "extra_common_checks": 948,
+  "ordinary_origins": 1,
+  "ordinary_rows": 4,
+  "through": 384
+}
