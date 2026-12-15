@@ -1,0 +1,42 @@
+{
+  "commit": "ae128dc430cc3034881fc43510ef9d9fe10632a7",
+  "blocks": [
+    "418-432",
+    "433-451",
+    "452-457",
+    "458-470",
+    "471-478",
+    "479-484",
+    "485-491",
+    "492-497",
+    "498-513",
+    "514-518",
+    "519-527",
+    "528-533",
+    "534-542",
+    "543-549",
+    "550-557",
+    "558-565",
+    "566-571",
+    "572-578",
+    "579-583",
+    "584-592",
+    "593-600",
+    "601-607",
+    "608-615",
+    "616-621",
+    "622-629",
+    "630-636"
+  ],
+  "script_runs": 77,
+  "checked_files_per_block": 2647,
+  "mechanism": "sequential offline replay from cached archives; compare after newline normalization",
+  "divergent_tracked_files": 0,
+  "ending_integrity": {
+    "rounds": 636,
+    "records": 85,
+    "ledger_rows": 1219
+  },
+  "same_checkout_go_list": 0,
+  "same_checkout_go_test": 0
+}

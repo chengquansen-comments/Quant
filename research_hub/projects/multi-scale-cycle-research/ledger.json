@@ -10326,5 +10326,189 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r636/state.md"
+  },
+  {
+    "id": "r637-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r637/state.md"
+  },
+  {
+    "id": "r638-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r638/state.md"
+  },
+  {
+    "id": "r639-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r639/state.md"
+  },
+  {
+    "id": "r640-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r640/state.md"
+  },
+  {
+    "id": "r641-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r641/state.md"
+  },
+  {
+    "id": "r642-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r642/state.md"
+  },
+  {
+    "id": "r643-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r643/state.md"
+  },
+  {
+    "id": "r644-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r644/state.md"
+  },
+  {
+    "id": "r645-unemployment",
+    "asset": "unemployment",
+    "stage": "L1",
+    "skill": 0.0163217939696,
+    "n": 221,
+    "outcome": "REJECTED",
+    "path": "r645/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r646-jobs",
+    "asset": "jobs",
+    "stage": "L1",
+    "skill": -0.00365880277957,
+    "n": 227,
+    "outcome": "REJECTED",
+    "path": "r646/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r647-sahm",
+    "asset": "sahm",
+    "stage": "L1",
+    "skill": -0.0465147351786,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r647/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r648-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0308738407915,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r648/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r648-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.00293500193042,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r648/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r648-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.011005069876,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r648/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r648-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0275638338461,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r648/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r648-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.00867211665395,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r648/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r648-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0444323469008,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r648/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r649-daily_vol",
+    "asset": "daily_vol",
+    "stage": "L1",
+    "skill": -0.0272818803979,
+    "n": 231,
+    "outcome": "REJECTED",
+    "path": "r649/scores.csv",
+    "metric": "labor_breadth_MSE"
+  },
+  {
+    "id": "r650-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r650/state.md"
+  },
+  {
+    "id": "r651-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r651/state.md"
+  },
+  {
+    "id": "r652-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r652/state.md"
+  },
+  {
+    "id": "r653-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r653/state.md"
+  },
+  {
+    "id": "r654-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r654/state.md"
+  },
+  {
+    "id": "r655-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r655/state.md"
   }
 ]

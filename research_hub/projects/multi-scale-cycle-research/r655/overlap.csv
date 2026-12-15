@@ -1,0 +1,13 @@
+method,basis,key,n,same,opposite,zero,status
+new,move,G,9,3,6,0,BLOCKED
+new,move,P,9,5,4,0,BLOCKED
+new,move,M,9,3,6,0,BLOCKED
+new,apparent,G,9,3,6,0,BLOCKED
+new,apparent,P,9,5,4,0,BLOCKED
+new,apparent,M,9,2,7,0,BLOCKED
+old,move,G,81,36,45,0,DESCRIPTIVE
+old,move,P,81,46,35,0,DESCRIPTIVE
+old,move,M,81,50,31,0,DESCRIPTIVE
+old,apparent,G,81,39,42,0,DESCRIPTIVE
+old,apparent,P,81,42,39,0,DESCRIPTIVE
+old,apparent,M,81,40,41,0,DESCRIPTIVE

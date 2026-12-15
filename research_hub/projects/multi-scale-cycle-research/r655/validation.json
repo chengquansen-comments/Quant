@@ -1,0 +1,7 @@
+{
+  "scope": "decimal code self-check; no new periods",
+  "files": 195,
+  "annual_pairs": 390,
+  "bridge_rows": 384,
+  "max_abs": 2e-15
+}

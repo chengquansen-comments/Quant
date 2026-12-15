@@ -65,3 +65,9 @@ R385–410 使用此前锁定的行情与调查版本，R405 从交易所日历�
 * .local/spf426 存放费城联储、FRED-MD 历史和月档、French 因子，指纹见 [R426](r426/inputs.json)、[R432](r432/archives.json)、[R437](r437/months.csv)、[R444](r444/inputs.json)、[R485](r485/inputs.json)、[R498](r498/inputs.json)、[R550](r550/inputs.json)与[R584](r584/editions.csv)。复算 R432 还需保留 fred.html 页面映射。逐月实际版本先后可能与原始发布日期有差异。
 * .local/macro418 为 [R463 分期文件](r463/index.csv)；.local/nber558 的 [来源登记](r558/inputs.json)与 [信用评级月档](r527/inputs.json)分开。.local/sf464.xlsx 和 sf464.csv 为[FOMC 档案](r464/inputs.json)。中国宏观资料按[数据中心原件](r543/registry.csv)及[补充 HTML](r549/supplement.json)复算，不将较新资料视为更早可用。
 * [价格和时钟](r423/assets.csv)、[ACM](r492/inputs.json)、R05 冻结篮子和利率行只读已有数据中心版本及指定本机快照。R526 对照支持另列。R579 的对账不改写早期 reconciliation.json，R592 等后续独立文件另按轮次核验。
+
+## 连续重放 R418–636 和补充档案
+
+[固定提交记录](restore636.json)覆盖 26 个顺序执行的离线区段、77 次脚本运行。每个区段在同一工作区均核对 2,647 份跟踪文件，按换行归一化没有差异。该轮复算真实依赖本机原始档案，仓库本身不能代替原件。独立检验与复算原模型分开计数。
+
+接续区段为 601-607、608-615、616-621、622-629、630-636、637-655。ECB 需要 [.local/uk608](r613/inputs.json) 下已指定的逐时点历史档，欧洲资料以 [BIS 和 Eurostat 原始指纹](r622/inputs.json) 及 [补充本币分母](r630/sources.json) 为准，R629 需要同一批接口响应。美国偿债率须保留 .local/debt637 初次响应状态及原 CSV、后续整理版、RCON 首报档。禁止把过期 CDSP 记录作为完整当期数据。R637–655 中 house_run637 同时输出各版本的四轴分解，随后执行就业面板与十进制核对。

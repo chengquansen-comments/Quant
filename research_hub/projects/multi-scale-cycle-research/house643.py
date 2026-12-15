@@ -20,7 +20,10 @@ def read(q,k,latest=False):
     assert s.index.is_monotonic_increasing and s.index.is_unique and s.index.is_quarter_start.all()
     s.index=s.index.to_period("Q")
     assert (s.index<q).all() and s.gt(0).all()
-    if not latest:assert (s.index>=q-8).all()
+    if not latest and (s.index<q-8).any():
+        # Old discontinued CDSP vintages sometimes ignore the requested
+        # range and return a series ending in 2003. Keep only as STALE.
+        assert (q-s.index.max()).n>2, "unexpected older history for a currently updated series"
     return s,hashlib.sha256(p.read_bytes()).hexdigest()
 def regime(q):return "old" if q<new else "new"
 def change(s,t):
