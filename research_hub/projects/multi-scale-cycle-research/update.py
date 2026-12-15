@@ -63,6 +63,8 @@ def append_screens(ledger,folder):
             if folder in ("r657","r658","r660","r661"):
                 ledger[-1]["metric"]={"r657":"next_revision_MSE","r658":"annual_revision_MSE",
                  "r660":"first_minus_survey_MSE","r661":"quarter_return_MSE"}[folder]
+            if folder in ("r663","r664","r665","r667","r668"):
+                ledger[-1]["metric"]={"r667":"energy_sector_return_MSE","r668":"energy_sector_vol_MSE"}.get(folder,"CPI_3m_MSE")
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -104,6 +106,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==670:
+            g=read("r670/results.json")
+            ledger.append(dict(id="US-ENERGY-OIL",asset="Oil",stage="L2",metric="sector_log_relative_MSE",
+                  skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r670/results.json"))
         elif n==592:
             g=read("r592/results.json")
             ledger.append(dict(id="US-COMPONENTS-RCON",asset="RCON",stage="L2",metric="turn_Brier_vs_F",

@@ -10642,5 +10642,193 @@
     "outcome": "REJECTED",
     "path": "r661/scores.csv",
     "metric": "quarter_return_MSE"
+  },
+  {
+    "id": "r662-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r662/state.md"
+  },
+  {
+    "id": "r663-core",
+    "asset": "core",
+    "stage": "L1",
+    "skill": -0.00628827958475,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r663/scores.csv",
+    "metric": "CPI_3m_MSE"
+  },
+  {
+    "id": "r664-headline",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": -0.0189211460467,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r664/scores.csv",
+    "metric": "CPI_3m_MSE"
+  },
+  {
+    "id": "r665-core",
+    "asset": "core",
+    "stage": "L1",
+    "skill": 0.00218875923559,
+    "n": 218,
+    "outcome": "REJECTED",
+    "path": "r665/scores.csv",
+    "metric": "CPI_3m_MSE"
+  },
+  {
+    "id": "r665-headline",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": -0.00860355475274,
+    "n": 218,
+    "outcome": "REJECTED",
+    "path": "r665/scores.csv",
+    "metric": "CPI_3m_MSE"
+  },
+  {
+    "id": "r666-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r666/state.md"
+  },
+  {
+    "id": "r667-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": 0.0778875398082,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r667/scores.csv",
+    "metric": "energy_sector_return_MSE"
+  },
+  {
+    "id": "r667-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": 0.0132515394339,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r667/scores.csv",
+    "metric": "energy_sector_return_MSE"
+  },
+  {
+    "id": "r667-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.055162578025,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r667/scores.csv",
+    "metric": "energy_sector_return_MSE"
+  },
+  {
+    "id": "r667-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": 0.0523086073962,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r667/scores.csv",
+    "metric": "energy_sector_return_MSE"
+  },
+  {
+    "id": "r667-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0425819877913,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r667/scores.csv",
+    "metric": "energy_sector_return_MSE"
+  },
+  {
+    "id": "r667-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0784229372051,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r667/scores.csv",
+    "metric": "energy_sector_return_MSE"
+  },
+  {
+    "id": "r668-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": 0.0405227298538,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r668/scores.csv",
+    "metric": "energy_sector_vol_MSE"
+  },
+  {
+    "id": "r668-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.024463924297,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r668/scores.csv",
+    "metric": "energy_sector_vol_MSE"
+  },
+  {
+    "id": "r668-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.00631623237443,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r668/scores.csv",
+    "metric": "energy_sector_vol_MSE"
+  },
+  {
+    "id": "r668-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0148264394957,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r668/scores.csv",
+    "metric": "energy_sector_vol_MSE"
+  },
+  {
+    "id": "r668-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0402739088465,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r668/scores.csv",
+    "metric": "energy_sector_vol_MSE"
+  },
+  {
+    "id": "r668-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.00873686333824,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r668/scores.csv",
+    "metric": "energy_sector_vol_MSE"
+  },
+  {
+    "id": "r669-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r669/state.md"
+  },
+  {
+    "id": "US-ENERGY-OIL",
+    "asset": "Oil",
+    "stage": "L2",
+    "metric": "sector_log_relative_MSE",
+    "skill": 0.052308607396182386,
+    "n": 228,
+    "outcome": "REJECTED",
+    "path": "r670/results.json"
   }
 ]

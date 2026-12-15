@@ -666,7 +666,16 @@
     "R658 四季修订",
     "R659 修订集中度",
     "R660 首报与已知调查",
-    "R661 跨资产修订反证"
+    "R661 跨资产修订反证",
+    "R662 能源价格的时钟",
+    "R663 核心价格未来三个完整月",
+    "R664 整体价格未来三个完整月",
+    "R665 第二段价格",
+    "R666 同步与传导",
+    "R667 能源和行业回报",
+    "R668 能源和相对风险",
+    "R669 危机归因",
+    "R670 石油相对收益独立反证"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -807,47 +816,42 @@
   ],
   "next": [
     {
-      "id": "R662",
-      "hypothesis": "能源",
-      "action": "可用时钟"
+      "id": "R671",
+      "hypothesis": "电子元件与总量",
+      "action": "可见版本"
     },
     {
-      "id": "R663",
-      "hypothesis": "核心 CPI",
-      "action": "新增三个月"
+      "id": "R672",
+      "hypothesis": "同一观察月",
+      "action": "历史重估"
     },
     {
-      "id": "R664",
-      "hypothesis": "整体 CPI",
-      "action": "新增三个月"
+      "id": "R673",
+      "hypothesis": "市场领先实物",
+      "action": "三个月窗口"
     },
     {
-      "id": "R665",
-      "hypothesis": "第二段",
-      "action": "未来第 4–6 月"
+      "id": "R674",
+      "hypothesis": "实物领先市场",
+      "action": "行业相对收益"
     },
     {
-      "id": "R666",
-      "hypothesis": "阶段变化",
-      "action": "持续性"
+      "id": "R675",
+      "hypothesis": "ETF 对照",
+      "action": "SOXX/SPY"
     },
     {
-      "id": "R667",
-      "hypothesis": "资产",
-      "action": "累计回报"
+      "id": "R676",
+      "hypothesis": "经济含义",
+      "action": "共同周期"
     },
     {
-      "id": "R668",
-      "hypothesis": "波动",
-      "action": "月度跨度"
-    },
-    {
-      "id": "R669",
-      "hypothesis": "信息与冲击",
-      "action": "分解"
+      "id": "R677",
+      "hypothesis": "共同时间",
+      "action": "样本支持"
     }
   ],
-  "resume": "按 design662.md 继续实际时间能源和物价传导。修订信息没有通过筛选。",
+  "resume": "US-ENERGY 独立核对未通过。按 design671.md 评估生产和资产之间两个预测方向。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
