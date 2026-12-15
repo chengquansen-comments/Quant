@@ -682,7 +682,12 @@
     "R674 实体领先市场",
     "R675 ETF 对照",
     "R676 重估月贡献",
-    "R677 独立时钟"
+    "R677 独立时钟",
+    "R678 同一生产终点",
+    "R679 价格与下一次重估",
+    "R680 一年修订",
+    "R681 同一预测对照晚期档案",
+    "R682 两种重估之间的重合"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -823,32 +828,42 @@
   ],
   "next": [
     {
-      "id": "R678",
-      "hypothesis": "行业历史版",
-      "action": "原始口径"
+      "id": "R683",
+      "hypothesis": "利润历史",
+      "action": "版本"
     },
     {
-      "id": "R679",
-      "hypothesis": "下一版重估",
-      "action": "市场信息"
+      "id": "R684",
+      "hypothesis": "统计方法",
+      "action": "动量反转"
     },
     {
-      "id": "R680",
-      "hypothesis": "年度重估",
-      "action": "贡献"
+      "id": "R685",
+      "hypothesis": "增长与利润",
+      "action": "相同经济终点"
     },
     {
-      "id": "R681",
-      "hypothesis": "同一预测",
-      "action": "初报与一年后"
+      "id": "R686",
+      "hypothesis": "实际利润",
+      "action": "预期信息"
     },
     {
-      "id": "R682",
-      "hypothesis": "重叠路径",
-      "action": "一致性"
+      "id": "R687",
+      "hypothesis": "首报增量",
+      "action": "利润预期"
+    },
+    {
+      "id": "R688",
+      "hypothesis": "成长与行业",
+      "action": "资产价格"
+    },
+    {
+      "id": "R689",
+      "hypothesis": "贡献",
+      "action": "时期和集中度"
     }
   ],
-  "resume": "根据 design678.md 将 3344 同终点重估和实际新增月份区分。所有生产策略保持不变。",
+  "resume": "接续 design683.md，宏观税后利润和调查 2007 年断点分开。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

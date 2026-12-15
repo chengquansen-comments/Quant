@@ -10894,5 +10894,63 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r677/state.md"
+  },
+  {
+    "id": "r678-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r678/state.md"
+  },
+  {
+    "id": "r679-net",
+    "asset": "IPG3344S",
+    "stage": "L1",
+    "skill": -0.00911172097378,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r679/scores.csv",
+    "metric": "industry_revision_net_MSE"
+  },
+  {
+    "id": "r679-size",
+    "asset": "IPG3344S",
+    "stage": "L1",
+    "skill": -0.0202625141418,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r679/scores.csv",
+    "metric": "industry_revision_size_MSE"
+  },
+  {
+    "id": "r680-net",
+    "asset": "IPG3344S",
+    "stage": "L1",
+    "skill": -0.125023769952,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r680/scores.csv",
+    "metric": "industry_revision_net_MSE"
+  },
+  {
+    "id": "r680-size",
+    "asset": "IPG3344S",
+    "stage": "L1",
+    "skill": -0.315667857436,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r680/scores.csv",
+    "metric": "industry_revision_size_MSE"
+  },
+  {
+    "id": "r681-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r681/state.md"
+  },
+  {
+    "id": "r682-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r682/state.md"
   }
 ]
