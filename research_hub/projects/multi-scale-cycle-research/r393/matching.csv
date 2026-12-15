@@ -1,0 +1,10 @@
+reference,column,n,n_diff,max_bps
+R06,open,15,0,0
+R06,high,15,0,0
+R06,close,15,0,0
+R136,open,32,0,0
+R136,high,32,0,0
+R136,close,32,0,0
+raw,open,52,0,0
+raw,high,52,0,0
+raw,close,52,0,0

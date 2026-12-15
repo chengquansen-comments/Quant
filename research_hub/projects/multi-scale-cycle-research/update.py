@@ -58,6 +58,11 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==389:
+            r=read("r389/results.json")
+            for key in ["scale","Down","B","DG","BG"]:
+                ledger.append(dict(id="INDUSTRY-BARRIER-"+key,asset="SOXS",stage="L2",skill=r["tests"][key+("_42" if key=="scale" else "_28")]["skill"],
+                    n=r["scale_n"] if key=="scale" else r["n"],metric="log_21d_vol_MSE" if key=="scale" else "Brier_half_mix",outcome=r["status"],path="r389/results.json"))
         elif n in (378,382):
             r=read(f"r{n}/results.json")
             ledger.append(dict(id="MINUTES-CLOCK" if n==378 else "BEFORE-AFTER",asset="SOXS",stage="L2",skill=r["tests"]["C_28"]["skill"],

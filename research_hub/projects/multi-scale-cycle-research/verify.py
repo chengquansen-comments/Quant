@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r389/results.json":
+            other=read("r389/independent.json")
+            assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
+            assert g["scale_n"]==other["mature"]==254 and g["n"]==other["n"]==270
+            for k,v in g["tests"].items():
+                assert v["adjusted"]==other["tests"][k]["adjusted"]
+                for key in ("skill","drop"):
+                    assert math.isclose(v[key],other["tests"][k][key],abs_tol=1e-10)
+            continue
         if r["path"] in ("r378/results.json","r382/results.json"):
             other=read(r["path"].replace("results","independent"))
             assert g["status"]==other["status"]==r["outcome"]
@@ -319,7 +328,7 @@ def verify():
     assert read("r205/counts.json")["reviewed_by_agent"]==23239
     assert {c["id"] for c in read("application.json")["historical_updates"]}=={r["id"] for r in ledger if r["outcome"]=="HISTORICAL_UPDATE_ONLY"}
     audit=read("reconciliation.json")
-    assert sum(x["n"] for x in audit.values())==44863
+    assert sum(x["n"] for x in audit.values())==45133
     assert all(r["label_max"]<1e-13 for k,r in audit.items() if k!="R119" and not k.startswith(("R202-","R267-")))
     for asset,data in read("r202/independent.json").items():
         limit=data["audit"]["max_rv_difference"]

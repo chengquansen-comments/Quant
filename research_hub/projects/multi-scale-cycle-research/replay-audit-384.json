@@ -1,0 +1,21 @@
+{
+  "commit": "c9b8063d9e820abdb4d5b434b451b9c3e847602c",
+  "date": "2026-12-15",
+  "range": "R373-R384",
+  "exit_code": 0,
+  "tracked_files": 1752,
+  "normalization": "CRLF to LF",
+  "steps": [
+    "validate373",
+    "review373",
+    "issue374",
+    "test_score375",
+    "minutes377",
+    "validate378",
+    "review378",
+    "timing381",
+    "validate382",
+    "review382",
+    "clock384"
+  ]
+}
