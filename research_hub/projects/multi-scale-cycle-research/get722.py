@@ -18,6 +18,12 @@ def fetch(job):
         return str(getattr(e,"code",type(e).__name__))
 def main():
     root.mkdir(exist_ok=True)
+    if Path("r728/registry.csv").exists():
+        locked=pd.read_csv("r728/registry.csv")
+        for row in locked[locked.status=="OK"].itertuples():
+            t=pd.Period(row.quarter)
+            assert fetch((t,row.key))=="ok"
+        return
     jobs=[(q,k) for q in reversed(pd.period_range("1999Q1","2026Q3",freq="Q")) for k in series]
     with ThreadPoolExecutor(3) as pool,open(root/"progress.csv","w",newline="") as fp:
         writer=csv.writer(fp)

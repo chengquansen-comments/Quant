@@ -732,7 +732,15 @@
     "R724 汇率波动",
     "R725 美元反向",
     "R726 共同冲击",
-    "R727 行业与美元"
+    "R727 行业与美元",
+    "R728 Z.1 版本",
+    "R729 两部门存量",
+    "R730 修订",
+    "R731 名义增速",
+    "R732 供需分离",
+    "R733 全年首报",
+    "R734 行业影响",
+    "R735 最新信用重估"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -873,47 +881,37 @@
   ],
   "next": [
     {
-      "id": "R728",
-      "hypothesis": "Z.1",
-      "action": "两部门发布档"
+      "id": "R736",
+      "hypothesis": "调查利差",
+      "action": "按人取差"
     },
     {
-      "id": "R729",
-      "hypothesis": "余额与速度",
-      "action": "连续转向"
+      "id": "R737",
+      "hypothesis": "预期修订",
+      "action": "与当期关系"
     },
     {
-      "id": "R730",
-      "hypothesis": "信用重估",
-      "action": "重算过往"
+      "id": "R738",
+      "hypothesis": "宏观尾部",
+      "action": "条件分位"
     },
     {
-      "id": "R731",
-      "hypothesis": "名义分母",
-      "action": "信用量"
-    },
-    {
-      "id": "R732",
-      "hypothesis": "五种信用",
-      "action": "供需约束"
-    },
-    {
-      "id": "R733",
-      "hypothesis": "经济增量",
-      "action": "年度首报"
-    },
-    {
-      "id": "R734",
-      "hypothesis": "市场检验",
+      "id": "R739",
+      "hypothesis": "股票下侧",
       "action": "行业"
     },
     {
-      "id": "R735",
-      "hypothesis": "读数",
-      "action": "同版同钟"
+      "id": "R740",
+      "hypothesis": "覆盖",
+      "action": "极端期"
+    },
+    {
+      "id": "R741",
+      "hypothesis": "误差",
+      "action": "方向"
     }
   ],
-  "resume": "继续 design728.md，用部门历史版本区分增速和余额。",
+  "resume": "从 design736.md 开始，按已知预期测分布尾部。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

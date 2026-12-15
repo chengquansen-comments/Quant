@@ -1,0 +1,9 @@
+key,status,regime,n
+BCNSDODNS,NO_FILE,instruments,45
+BCNSDODNS,OK,instruments,35
+BCNSDODNS,OK,millions,3
+BCNSDODNS,OK,renamed,28
+CMDEBT,NO_FILE,instruments,1
+CMDEBT,OK,instruments,79
+CMDEBT,OK,millions,3
+CMDEBT,OK,renamed,28

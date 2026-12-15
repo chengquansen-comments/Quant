@@ -1,0 +1,10 @@
+{
+  "CMDEBT": {
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CMDEBT&vintage_date=2026-12-15&cosd=2024-10-01&coed=2026-12-15",
+    "sha256": "8ec4fa5bfcef705606e42f6ec245eac91fbf69b1cb6c7effb7f178e071a6d270"
+  },
+  "BCNSDODNS": {
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=BCNSDODNS&vintage_date=2026-12-15&cosd=2024-10-01&coed=2026-12-15",
+    "sha256": "726ff35aa8e8f7f465c7d76689a028ce83cf11f22f1064a28dda615554f0630f"
+  }
+}
