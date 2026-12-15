@@ -715,7 +715,14 @@
     "R707 首报预测",
     "R708 放慢概率",
     "R709 行业预测",
-    "R710 利率与开工"
+    "R710 利率与开工",
+    "R711 按揭传导",
+    "R712 按揭时滞",
+    "R713 开工预测",
+    "R714 开工基数",
+    "R715 两季后增长",
+    "R716 首报方向",
+    "R717 危机贡献"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -856,42 +863,17 @@
   ],
   "next": [
     {
-      "id": "R711",
-      "hypothesis": "按揭",
-      "action": "报价与国债"
+      "id": "R718",
+      "hypothesis": "独立核对",
+      "action": "锁定两季增量"
     },
     {
-      "id": "R712",
-      "hypothesis": "时滞",
-      "action": "两段H"
-    },
-    {
-      "id": "R713",
-      "hypothesis": "利率",
-      "action": "按揭增量"
-    },
-    {
-      "id": "R714",
-      "hypothesis": "自身",
-      "action": "分母重叠"
-    },
-    {
-      "id": "R715",
-      "hypothesis": "两季",
-      "action": "首报"
-    },
-    {
-      "id": "R716",
-      "hypothesis": "下行概率",
-      "action": "预期"
-    },
-    {
-      "id": "R717",
-      "hypothesis": "集中检验",
-      "action": "增量来源"
+      "id": "R719",
+      "hypothesis": "时钟审计",
+      "action": "重复标签"
     }
   ],
-  "resume": "按 design711.md 分开按揭传导和已见两季增长线索。",
+  "resume": "执行 freeze718.md 后复核跨轮重复，继续检验四周期信息和投资品种。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

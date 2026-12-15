@@ -1,0 +1,6 @@
+{
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US",
+  "sha256": "0c69897af82da8d7c43a63c4af416847c319f070097f78d3f4425e1cbf31b769",
+  "edition": "2026-12-16",
+  "redistribute": false
+}

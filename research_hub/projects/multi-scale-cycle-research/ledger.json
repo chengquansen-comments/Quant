@@ -11406,5 +11406,93 @@
     "outcome": "REJECTED",
     "path": "r710/scores.csv",
     "metric": "financial_housing_MSE"
+  },
+  {
+    "id": "r711-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r711/state.md"
+  },
+  {
+    "id": "r712-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r712/state.md"
+  },
+  {
+    "id": "r713-delay4",
+    "asset": "housing",
+    "stage": "L1",
+    "skill": -0.183366699427,
+    "n": 546,
+    "outcome": "REJECTED",
+    "path": "r713/scores.csv",
+    "metric": "mortgage_housing_MSE"
+  },
+  {
+    "id": "r713-delay7",
+    "asset": "housing",
+    "stage": "L1",
+    "skill": -0.0864589061653,
+    "n": 538,
+    "outcome": "REJECTED",
+    "path": "r713/scores.csv",
+    "metric": "mortgage_housing_MSE"
+  },
+  {
+    "id": "r714-lag",
+    "asset": "housing",
+    "stage": "L1",
+    "skill": -0.00331827015781,
+    "n": 551,
+    "outcome": "REJECTED",
+    "path": "r714/scores.csv",
+    "metric": "housing_lag_MSE"
+  },
+  {
+    "id": "r715-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.0171607493818,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r715/scores.csv",
+    "metric": "housing_h2_MSE"
+  },
+  {
+    "id": "r715-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0180875765562,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r715/scores.csv",
+    "metric": "housing_h2_MSE"
+  },
+  {
+    "id": "r716-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": -0.00966399331546,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r716/scores.csv",
+    "metric": "housing_h2_Brier"
+  },
+  {
+    "id": "r716-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.031709645789,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r716/scores.csv",
+    "metric": "housing_h2_Brier"
+  },
+  {
+    "id": "r717-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r717/state.md"
   }
 ]
