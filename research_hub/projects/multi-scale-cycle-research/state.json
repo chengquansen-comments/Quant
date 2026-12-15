@@ -903,6 +903,6 @@
   },
   "pending_archive": {
     "R637": "ALFRED 2004Q1–2026Q3 初次分期请求，落地 .local/debt637，待检验。无定时调度。",
-    "R644": "独立月度劳动力数据按 design644.md 在档案收集期间准备。"
+    "R644": "按 design644.md 已并行完成 R644–650 的计算待登记，重跑 python labor650.py 使用 data_center 环境。"
   }
 }
