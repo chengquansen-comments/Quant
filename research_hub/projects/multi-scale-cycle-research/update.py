@@ -19,6 +19,8 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
+            if folder in ("r328","r329"):
+                ledger[-1]["metric"]="open_log_range_MSE" if folder=="r328" else "open_positive_MSE"
             if folder=="r318":
                 ledger[-1]["metric"]="positive_log_excursion_MSE"
             if folder in ("r305","r308"):
@@ -50,6 +52,14 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==330:
+            r=read("r330/results.json")
+            ledger.append(dict(id="OPEN-DISPERSION",asset="SOXS",stage="L2",skill=r["tests"]["C_28"]["skill"],
+                n=r["n"],metric="open_positive_MSE",outcome=r["status"],path="r330/results.json"))
+        elif n==326:
+            for key,r in read("r326/results.json").items():
+                ledger.append(dict(id="NEWS-COMOVE-"+key,asset=key,stage="L2",skill=r["tests"]["C_28"]["skill"],
+                    n=r["n"],metric="Brier_opposite_SOXS",outcome=r["status"],path="r326/results.json"))
         elif n==309:
             for key,r in read("r309/results.json").items():
                 ledger.append(dict(id="BLS-ADVANCE-"+key,asset=key,stage="L2",skill=r["tests"]["C_28"]["skill"],

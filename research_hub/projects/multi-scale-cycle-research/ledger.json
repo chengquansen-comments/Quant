@@ -3461,5 +3461,125 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r323/state.md"
+  },
+  {
+    "id": "r324-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r324/state.md"
+  },
+  {
+    "id": "r325-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r325/state.md"
+  },
+  {
+    "id": "NEWS-COMOVE-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "skill": 0.008363624053816299,
+    "n": 948,
+    "metric": "Brier_opposite_SOXS",
+    "outcome": "REJECTED",
+    "path": "r326/results.json"
+  },
+  {
+    "id": "NEWS-COMOVE-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "skill": 0.007236185306278675,
+    "n": 948,
+    "metric": "Brier_opposite_SOXS",
+    "outcome": "REJECTED",
+    "path": "r326/results.json"
+  },
+  {
+    "id": "r327-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r327/state.md"
+  },
+  {
+    "id": "r328-range-1",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00210782532231,
+    "n": 683,
+    "outcome": "REJECTED",
+    "path": "r328/scores.csv",
+    "metric": "open_log_range_MSE"
+  },
+  {
+    "id": "r328-range-2",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.0121650915573,
+    "n": 683,
+    "outcome": "REJECTED",
+    "path": "r328/scores.csv",
+    "metric": "open_log_range_MSE"
+  },
+  {
+    "id": "r328-range-3",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00594596217839,
+    "n": 683,
+    "outcome": "REJECTED",
+    "path": "r328/scores.csv",
+    "metric": "open_log_range_MSE"
+  },
+  {
+    "id": "r329-rise-1",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0113027751087,
+    "n": 683,
+    "outcome": "REJECTED",
+    "path": "r329/scores.csv",
+    "metric": "open_positive_MSE"
+  },
+  {
+    "id": "r329-rise-2",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00168071138576,
+    "n": 683,
+    "outcome": "REJECTED",
+    "path": "r329/scores.csv",
+    "metric": "open_positive_MSE"
+  },
+  {
+    "id": "r329-rise-3",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00146369445484,
+    "n": 683,
+    "outcome": "REJECTED",
+    "path": "r329/scores.csv",
+    "metric": "open_positive_MSE"
+  },
+  {
+    "id": "OPEN-DISPERSION",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.012835350366730447,
+    "n": 327,
+    "metric": "open_positive_MSE",
+    "outcome": "BLOCKED",
+    "path": "r330/results.json"
+  },
+  {
+    "id": "r331-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r331/state.md"
+  },
+  {
+    "id": "r332-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r332/state.md"
   }
 ]
