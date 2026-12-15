@@ -14038,5 +14038,235 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r901/state.md"
+  },
+  {
+    "id": "r902-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r902/state.md"
+  },
+  {
+    "id": "r903-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r903/state.md"
+  },
+  {
+    "id": "r904-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r904/state.md"
+  },
+  {
+    "id": "r905-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r905/state.md"
+  },
+  {
+    "id": "r906-ip-ratio",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.107457111542,
+    "n": 55,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-ip-direct",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.104040577901,
+    "n": 55,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-infl-ratio",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.0308021424435,
+    "n": 55,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-infl-direct",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.0420675930239,
+    "n": 55,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-business-ratio",
+    "asset": "business",
+    "stage": "L1",
+    "skill": -0.00459182410815,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-business-direct",
+    "asset": "business",
+    "stage": "L1",
+    "skill": 0.0013326814044,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-c-ratio",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.0329135310395,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r906-c-direct",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.0138824624194,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r906/scores.csv",
+    "metric": "direct_vs_implied_sales_MSE"
+  },
+  {
+    "id": "r907-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r907/state.md"
+  },
+  {
+    "id": "r908-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r908/state.md"
+  },
+  {
+    "id": "r909-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r909/state.md"
+  },
+  {
+    "id": "r910-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r910/state.md"
+  },
+  {
+    "id": "r911-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r911/state.md"
+  },
+  {
+    "id": "r912-ipt",
+    "asset": "ipt",
+    "stage": "L1",
+    "skill": -0.0517794222167,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r912/scores.csv",
+    "metric": "turn_revision_survival_Brier"
+  },
+  {
+    "id": "r912-pcpi",
+    "asset": "pcpi",
+    "stage": "L1",
+    "skill": -0.0583906069096,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r912/scores.csv",
+    "metric": "turn_revision_survival_Brier"
+  },
+  {
+    "id": "r912-pcpix",
+    "asset": "pcpix",
+    "stage": "L1",
+    "skill": -0.00358858557338,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r912/scores.csv",
+    "metric": "turn_revision_survival_Brier"
+  },
+  {
+    "id": "r913-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r913/state.md"
+  },
+  {
+    "id": "r914-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r914/state.md"
+  },
+  {
+    "id": "r915-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r915/state.md"
+  },
+  {
+    "id": "r916-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r916/state.md"
+  },
+  {
+    "id": "r917-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r917/state.md"
+  },
+  {
+    "id": "r918-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r918/state.md"
+  },
+  {
+    "id": "r919-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r919/state.md"
+  },
+  {
+    "id": "r920-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r920/state.md"
+  },
+  {
+    "id": "r921-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r921/state.md"
+  },
+  {
+    "id": "r922-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r922/state.md"
+  },
+  {
+    "id": "r923-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r923/state.md"
   }
 ]

@@ -906,7 +906,29 @@
     "R898 信用利率",
     "R899 市场",
     "R900 集中度",
-    "R901 版本重估"
+    "R901 版本重估",
+    "R902 销售实测",
+    "R903 取整范围",
+    "R904 经营状态",
+    "R905 影响",
+    "R906 销售比较",
+    "R907 市场分组",
+    "R908 精度",
+    "R909 同一端点",
+    "R910 等待和覆盖",
+    "R911 误报来源",
+    "R912 保留概率",
+    "R913 次月延续",
+    "R914 价格反应",
+    "R915 金融条件",
+    "R916 最新未决",
+    "R917 首次生命周期",
+    "R918 净新增",
+    "R919 延迟损失",
+    "R920 相邻配对",
+    "R921 三种时钟",
+    "R922 同趋势对照",
+    "R923 共同市场窗口"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1047,42 +1069,47 @@
   ],
   "next": [
     {
-      "id": "R902",
-      "hypothesis": "直接销售",
-      "action": "版本"
+      "id": "R924",
+      "hypothesis": "劳动力",
+      "action": "失业持续时间"
     },
     {
-      "id": "R903",
-      "hypothesis": "取整区间",
-      "action": "误差"
+      "id": "R925",
+      "hypothesis": "方向",
+      "action": "四轴竞争"
     },
     {
-      "id": "R904",
-      "hypothesis": "库存与销售",
-      "action": "方向"
+      "id": "R926",
+      "hypothesis": "转折",
+      "action": "独立支持"
     },
     {
-      "id": "R905",
-      "hypothesis": "影响",
-      "action": "首发窗口"
+      "id": "R927",
+      "hypothesis": "就业",
+      "action": "预测"
     },
     {
-      "id": "R906",
-      "hypothesis": "对照",
-      "action": "实测和比例"
+      "id": "R928",
+      "hypothesis": "传导",
+      "action": "宏观"
     },
     {
-      "id": "R907",
-      "hypothesis": "市场",
-      "action": "独立周期"
+      "id": "R929",
+      "hypothesis": "行业",
+      "action": "定价"
     },
     {
-      "id": "R908",
-      "hypothesis": "时钟",
-      "action": "结论"
+      "id": "R930",
+      "hypothesis": "去冲击",
+      "action": "基线"
+    },
+    {
+      "id": "R931",
+      "hypothesis": "限制",
+      "action": "判断"
     }
   ],
-  "resume": "继续 design902.md，核查 ALFRED 月末与 FRED-MD 对端点的影响。",
+  "resume": "继续 design924.md。r924 至 r926 已在本机生成初始输出，核对后再登记。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

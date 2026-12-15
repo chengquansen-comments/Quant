@@ -1,12 +1,18 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-16 · R01–R901**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
+**2026-12-16 · R01–R923**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
 
 四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。已评分 1 个普通日前置样本（4 行），应用候选 0。未修改生产策略、下单或创建自动唤醒。仅[只读监控及行情校验](RELEASE.md)已合入 GitHub 主线。
 
 [全部证据与脚本](INDEX.md) · [分主题实验记录](EVIDENCE.md) · [分主题比较](research-evidence.html) · [项目状态](state.json) · [台账](ledger.json) · [复算](REPLAY.md)
 
 ## 宏观周期
+
+[早报与漏报](r917/state.md) · [延迟权衡](r919/state.md) · [失业持续时间](design924.md)
+
+[等待成本](r910/state.md) · [版本误报](r911/state.md) · [最新候选](r916/state.md)
+
+[实际销售](r903/state.md) · [工业误差](r906/state.md) · [离线重放](restore901.json)
 
 **[如何读四周期拐点](FIELD-GUIDE.md)** · [最新同版端点](r735/state.md) · [中国 PPI](r803/state.md) · [美国 CPI](r837/state.md) · [半导体产出](r888/state.md) · [核查范围](audit901.json)
 
