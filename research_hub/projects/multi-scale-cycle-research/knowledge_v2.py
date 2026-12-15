@@ -250,3 +250,13 @@ store("same-sign",ag,"预告日两币分别 71 天与 SOXS 反向，交集达 67
 store("positive-peak",ag,"SOXS 盘前自身振幅对开盘后正部上行幅度的增量在删除两个区块后反向。",["SOXS"],
     "2025-01..2026-07",["freeze330.md","r330/results.json","r330/independent.json","r332/parts.csv"],
     ["09:05 观察，原始 08:30 柱收盘起算"],["只有两年，复杂扩展没有胜过简单未扩展对手"],"insufficient_evidence",True)
+
+am="6dcc498a5c29ccbd3887823e20f73c795c66c4ea"
+store("us-credit-growth",am,"大中型企业贷款标准未能稳定改善下一季实际增长的首报预测。",["US_REAL_GDP","DRTSCILM"],
+    "2010Q2..2026Q3",["design411.md","r411/states.csv","r412/calendar.csv","r413/comparison.csv"],
+    ["按调查可见季度，目标首报在再下一季度末确认。38 次评分，政策史按现档重建。"],
+    ["简单和复杂基线均方误差上升 24.83% 和 30.37%，去掉目标或滞后含 2020 的样本仍恶化。"],"falsified_hypothesis")
+store("us-phase-revisions",am,"241 个可比季度中 99 个增长和产出价格阶段与后续重估不同。",["ROUTPUT","P"],
+    "1965Q3..2026Q2",["design414.md","r414/quarterly.csv","r415/revision.csv","r417/check.json"],
+    ["用相邻两个半年的同版折年率之差，同一终点对照 2026Q4 版本。"],
+    ["最新共同版和下一版修订不同。缺失三版，阶段持续只有相关窗口的描述意义。"])

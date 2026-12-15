@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-phase-revisions",
+  "assets": [
+    "ROUTPUT",
+    "P"
+  ],
+  "claim": "241 个可比季度中 99 个增长和产出价格阶段与后续重估不同。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/design414.md",
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/r414/quarterly.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/r415/revision.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/r417/check.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "用相邻两个半年的同版折年率之差，同一终点对照 2026Q4 版本。"
+  ],
+  "counterexamples": [
+    "最新共同版和下一版修订不同。缺失三版，阶段持续只有相关窗口的描述意义。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1965Q3..2026Q2",
+  "dependency": []
+}

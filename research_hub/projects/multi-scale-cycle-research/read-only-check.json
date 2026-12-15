@@ -1,0 +1,14 @@
+{
+  "windows": 2551,
+  "first": "2016-10-13",
+  "through": "2026-12-14",
+  "hits": 558,
+  "close_missed": 154,
+  "close_later": 111,
+  "max_abs_error": 0.0,
+  "first_day_errors": 0,
+  "sources": {
+    "soxs_monitor_indicators.py": "afd29bb2332660a03c55727dd89bdab5672355b30a85058d3f931ea395b25374",
+    "soxs_forward_bridge.py": "592aa3d6b6453f9b7d9dad3820f1788df014d30d28de311cf42136e1f830e858"
+  }
+}

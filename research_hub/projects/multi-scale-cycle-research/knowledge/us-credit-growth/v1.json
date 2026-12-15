@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-credit-growth",
+  "assets": [
+    "US_REAL_GDP",
+    "DRTSCILM"
+  ],
+  "claim": "大中型企业贷款标准未能稳定改善下一季实际增长的首报预测。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/design411.md",
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/r411/states.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/r412/calendar.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/6dcc498a5c29ccbd3887823e20f73c795c66c4ea/research_hub/projects/multi-scale-cycle-research/r413/comparison.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按调查可见季度，目标首报在再下一季度末确认。38 次评分，政策史按现档重建。"
+  ],
+  "counterexamples": [
+    "简单和复杂基线均方误差上升 24.83% 和 30.37%，去掉目标或滞后含 2020 的样本仍恶化。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2010Q2..2026Q3",
+  "dependency": []
+}

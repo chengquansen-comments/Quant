@@ -1,0 +1,9 @@
+{
+  "method": "independent code self-review, upper target bound and unscaled QR",
+  "counts": {
+    "clean": 32,
+    "full": 38
+  },
+  "comparisons": 490,
+  "max_abs_difference": 4.977351863999502e-11
+}
