@@ -306,6 +306,10 @@ def verify():
     verify_issued()
     from score313 import verify as verify_clock
     verify_clock()
+    from score321 import verify as verify_second
+    from audit320 import check
+    verify_second()
+    assert check()==read("r320/audit.json")
     import hashlib,csv
     receipt=read("r75/receipt.json")
     payload=(home/"r75/predictions.csv").read_bytes().replace(b"\r\n",b"\n")

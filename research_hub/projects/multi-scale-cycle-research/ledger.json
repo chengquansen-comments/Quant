@@ -3409,5 +3409,57 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r315/state.md"
+  },
+  {
+    "id": "r316-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r316/state.md"
+  },
+  {
+    "id": "r317-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r317/state.md"
+  },
+  {
+    "id": "r318-up",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.0184009301604,
+    "n": 623,
+    "outcome": "REJECTED",
+    "path": "r318/scores.csv",
+    "metric": "positive_log_excursion_MSE"
+  },
+  {
+    "id": "r319-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r319/state.md"
+  },
+  {
+    "id": "r320-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r320/state.md"
+  },
+  {
+    "id": "r321-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r321/state.md"
+  },
+  {
+    "id": "r322-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r322/state.md"
+  },
+  {
+    "id": "r323-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r323/state.md"
   }
 ]

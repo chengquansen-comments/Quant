@@ -1,6 +1,6 @@
 {
   "project_id": "multi-scale-cycle-research",
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "status": "CHECKPOINT",
   "host": "current Codex session only",
   "external_coordination": false,
@@ -320,7 +320,15 @@
     "R312 普通日双时段前置记录",
     "R313 完整日与时区防护",
     "R314 早盘高点触及",
-    "R315 同星期预告日峰值变化"
+    "R315 同星期预告日峰值变化",
+    "R316 发布前价格和峰值分解",
+    "R317 同钟幅度与跨日间隔",
+    "R318 SOXS 早盘不利幅度",
+    "R319 独立核验低点和收盘差异",
+    "R320 12 月 14 日首次普通日前置评分",
+    "R321 12 月 15 日下午真实前置记录",
+    "R322 所有预告日的个体方向",
+    "R323 未知日期的发布情况"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -351,7 +359,8 @@
     "R222 的贪心 30 起点只覆盖 122 个独特原点，日历分组覆盖全部 669 个，删两条后对直接期权优势大幅收缩",
     "R230 全档 24 次现金分配改变三处触及时点，集中于 2023 年两次除息。",
     "CO-RISK 1.1 两张历史受限卡。同步度与相对波动的星期机制后段四项同族通过，发现期仅两年，未达原三年门槛。近期相对波动变弱。",
-    "R295 MEETING-RANGE 1.0 SOXS 与 ETH 仅下午时段振幅受限历史通过。BTC 拒绝。共 36 个预排日，不能视为真实损失触及或方向信号。"
+    "R295 MEETING-RANGE 1.0 SOXS 与 ETH 仅下午时段振幅受限历史通过。BTC 拒绝。共 36 个预排日，不能视为真实损失触及或方向信号。",
+    "R320 第一个普通日前置评分，四行中复杂对手加日程改善三行，简单对手改善一行。只有一个原点，不评价事件效用。"
   ],
   "failed": [
     "R01–03、R05、R07、R12 未入围项见 ledger.json",
@@ -417,30 +426,25 @@
     ]
   },
   "constraints": [
-    "已见历史，严格前瞻零",
+    "历史样本不能重作前瞻。已评分仅一个普通日，事件日前瞻仍为零",
     "独立选币项目指针失效，Z2 原生篮子已单独恢复",
     "信用首版共同可用期短",
     "SOXS 逐日融券、分配、召回与原账户核对不足",
     "EBP 逐月原始版本未核实",
     "SIA 90 月配对，全球销售和美国产出不可直接等同",
     "2027 季度前瞻只登记，未创建采集任务",
-    "冻结前已发生的外延历史不足一个季度，正式前瞻仍为零"
+    "已见外延不纳入前瞻评分"
   ],
   "next": [
     {
-      "id": "R316",
-      "hypothesis": "公告前价格贡献",
-      "action": "以持仓锚价做恒等分解"
+      "id": "R324",
+      "hypothesis": "同一时钟的双向行业基金",
+      "action": "逐柱对账"
     },
     {
-      "id": "R317",
-      "hypothesis": "同钟方向与集中度",
-      "action": "检查次段与原前收的区别"
-    },
-    {
-      "id": "R318",
-      "hypothesis": "预告与不利幅度",
-      "action": "保留早窗，不以振幅推方向"
+      "id": "R325",
+      "hypothesis": "公告后变化与共同风险",
+      "action": "与 SPY 和两币方向对比"
     }
   ],
   "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。",
@@ -462,5 +466,33 @@
     "protocols": 20,
     "reviewed_by_agent": 23239,
     "l1_positive": 61
+  },
+  "forward_batches": {
+    "R75": {
+      "version": "WEEK-DIRECT 1.0",
+      "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
+      "origin_count": 1,
+      "targets": 28,
+      "scored": 0,
+      "status": "PENDING_LABELS",
+      "last_target_utc": "2026-12-21",
+      "no_scheduler": true
+    },
+    "R272": {
+      "status": "PENDING_LABELS",
+      "origin_count": 1,
+      "scored": 0
+    },
+    "R312": {
+      "status": "ORDINARY_DAY_ONLY",
+      "origin_count": 1,
+      "scored": 4,
+      "results": "r320/scored.json"
+    },
+    "R321": {
+      "status": "PENDING_LABELS",
+      "origin_count": 1,
+      "scored": 0
+    }
   }
 }

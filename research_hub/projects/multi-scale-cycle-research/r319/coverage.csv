@@ -1,0 +1,5 @@
+period,group,n,unique,real,vwap_outside,min_trades,min_volume,zero_volume
+early,event,54,54,54,0,1564,74,0
+early,control,108,108,0,0,244,3,0
+late,event,30,30,30,0,1763,2311,0
+late,control,60,60,0,0,248,132,0

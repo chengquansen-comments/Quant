@@ -28,10 +28,11 @@ def register():
             p=max(x["adjusted"] for key,x in r["tests"].items() if key.startswith(m))
             lines.append(f'|{m}|{r["loss"][m]:.6f}|{r["loss"][m+"x"]:.6f}|{t["skill"]:.2%}|{r["tests"][m+"_3"]["skill"]:.2%}|{t["ordinary"]:.2%}|{t["trim"]:.2%}|{p:.4f}|')
         lines+=["",f'已见外延共 {extended["n"]} 日，仅 {extended["meetings"]} 个会议。复杂模型全体改善 {float(extended["gain"]):.2%}。会议数不足以判断持续性。',"",
-            "实际会议样本已在 R293 用于发现，日历测试重用了对应日期，不能计作独立时间确认。跨资产共享同一组会议。BTC 的会议子集校正未通过。原全天日历拒绝不变。缺档、会期变更或数据接收时刻无法证实时保持未知。没有前瞻成绩或仓位应用。","",
+            "实际会议样本已在 R293 用于发现，日历测试重用了对应日期，不能计作独立时间确认。跨资产共享同一组会议。BTC 的会议子集校正未通过。原全天日历拒绝不变。缺档、会期变更或数据接收时刻无法证实时保持未知。没有会议日前瞻成绩或仓位应用。","",
             "[初定日程与公告](../r34/tentative.csv) · [冻结条件](../freeze295.md) · [原始结果](../r295/results.json) · [独立复核](../r295/independent.json) · [季度影响](../r296/effects.csv) · [外延](../r297/scores_by_period.csv) · [实际触及](../r293/touches.csv)"]
         lines+=["","[上午和午间六项反证](../r301/state.md)全部拒绝。下午结论经[跨时段校正](../r303/state.md)不变。"]
         if k=="SOXS":lines+=["","[逐年龄核算](../r299/state.md)的 238 行共享 53 场会议，窗内仅 1 次首触。[峰值损失](../r300/state.md)受个别会议影响明显。"]
+        if k=="ETHUSDT":lines+=["","[普通日实测](../r320/state.md)已评分一天。下午 Cx 仍高估当日振幅，未检验会议日。"]
         Path(path).write_text("\n".join(lines)+"\n",encoding="utf8")
     put("application.json",app)
 if __name__=="__main__":register()
