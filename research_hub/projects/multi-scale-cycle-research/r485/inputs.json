@@ -1,0 +1,38 @@
+{
+  "ipt": {
+    "source": "iptMvMd.xlsx",
+    "sha256": "8bb59c9c1632fe78f2c6910abe38295adba288ae6f7e0f074189c3da8996eaa4",
+    "first_file": "ipt_first_second_third.xlsx",
+    "first_sha": "a271b9311ca478d2396a1358c9aa633811135b1048c19152b76b3469daac4c40",
+    "start": "1962-11",
+    "last": "2026-11",
+    "editions": 769,
+    "first_compared": 766,
+    "over_001": 0,
+    "max_gap": 4.9989757112456346e-05
+  },
+  "pcpi": {
+    "source": "pcpiMvMd.xlsx",
+    "sha256": "fb53489950fd362a4f23174d3ccd338c29552cf31f978608ed81997656032f79",
+    "first_file": "pcpi_first_second_third.xlsx",
+    "first_sha": "e6b88f4a50c03fbdbcba80f26e3e35d53ee615b13accede109857a78d5b21660",
+    "start": "1998-11",
+    "last": "2026-11",
+    "editions": 337,
+    "first_compared": 335,
+    "over_001": 0,
+    "max_gap": 4.939968940398387e-05
+  },
+  "pcpix": {
+    "source": "pcpixMvMd.xlsx",
+    "sha256": "ed01de0c69b991f09dcb1d4d6317663c8163e3a69e08533c91b0a1acbac9c9a7",
+    "first_file": "pcpix_first_second_third.xlsx",
+    "first_sha": "d3236015afefab668f4400a8912a7b6b09d05019a3840212f5757284278eefee",
+    "start": "1998-11",
+    "last": "2026-11",
+    "editions": 337,
+    "first_compared": 335,
+    "over_001": 0,
+    "max_gap": 4.9801222625101005e-05
+  }
+}
