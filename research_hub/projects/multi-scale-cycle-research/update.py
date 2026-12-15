@@ -60,6 +60,9 @@ def append_screens(ledger,folder):
             if folder in ("r594","r595","r596"):ledger[-1]["metric"]="monthly_complete_window_MSE"
             if folder in ("r645","r646","r647","r648","r649"):
                 ledger[-1]["metric"]="labor_breadth_MSE"
+            if folder in ("r657","r658","r660","r661"):
+                ledger[-1]["metric"]={"r657":"next_revision_MSE","r658":"annual_revision_MSE",
+                 "r660":"first_minus_survey_MSE","r661":"quarter_return_MSE"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

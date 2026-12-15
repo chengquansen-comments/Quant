@@ -660,7 +660,13 @@
     "R652 四轴重估",
     "R653 发布和方向重估",
     "R654 完整时点",
-    "R655 同钟方向与独立算术检查"
+    "R655 同钟方向与独立算术检查",
+    "R656 首发实际版本核对",
+    "R657 下一版修订",
+    "R658 四季修订",
+    "R659 修订集中度",
+    "R660 首报与已知调查",
+    "R661 跨资产修订反证"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -801,37 +807,47 @@
   ],
   "next": [
     {
-      "id": "R656",
-      "hypothesis": "季度修订",
-      "action": "端点"
+      "id": "R662",
+      "hypothesis": "能源",
+      "action": "可用时钟"
     },
     {
-      "id": "R657",
-      "hypothesis": "下一版",
-      "action": "新信息"
+      "id": "R663",
+      "hypothesis": "核心 CPI",
+      "action": "新增三个月"
     },
     {
-      "id": "R658",
-      "hypothesis": "一年后",
-      "action": "累计修订"
+      "id": "R664",
+      "hypothesis": "整体 CPI",
+      "action": "新增三个月"
     },
     {
-      "id": "R659",
-      "hypothesis": "批量修订",
-      "action": "集中度"
+      "id": "R665",
+      "hypothesis": "第二段",
+      "action": "未来第 4–6 月"
     },
     {
-      "id": "R660",
-      "hypothesis": "调查误差",
-      "action": "信号"
+      "id": "R666",
+      "hypothesis": "阶段变化",
+      "action": "持续性"
     },
     {
-      "id": "R661",
+      "id": "R667",
       "hypothesis": "资产",
-      "action": "增量"
+      "action": "累计回报"
+    },
+    {
+      "id": "R668",
+      "hypothesis": "波动",
+      "action": "月度跨度"
+    },
+    {
+      "id": "R669",
+      "hypothesis": "信息与冲击",
+      "action": "分解"
     }
   ],
-  "resume": "R655 已完成，固定版本连续离线重放至 R636 见 restore636.json。按 design656.md 验证当时的修订能否提供有关未来首报的信息。",
+  "resume": "按 design662.md 继续实际时间能源和物价传导。修订信息没有通过筛选。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
