@@ -1,0 +1,17 @@
+quantity,case,clock,n,years,tight,weak,median_standard,median_demand
+bank,both_tight,as_of,1,1,1,1,50.8,-51.6
+bank,both_tight,next_release,1,1,1,1,33.9,-30.5
+bank,both_easy,as_of,21,11,11,10,1.4,0
+bank,both_easy,next_release,21,11,12,9,1.5,0
+bank,spread_only,as_of,16,10,8,7,0.65,2.9
+bank,spread_only,next_release,16,10,9,9,5.1,-8.5
+bank,quantity_only,as_of,10,6,6,9,5.45,-16.35
+bank,quantity_only,next_release,10,6,5,7,2.75,-11.1
+bill,both_tight,as_of,4,4,2,1,-1.55,9.35
+bill,both_tight,next_release,4,4,3,3,5.5,-8.55
+bill,both_easy,as_of,19,10,8,11,-2.8,-6.9
+bill,both_easy,next_release,19,10,6,13,-2.8,-7
+bill,spread_only,as_of,13,10,7,7,2.8,-7
+bill,spread_only,next_release,13,10,7,7,7.4,-8.7
+bill,quantity_only,as_of,12,7,9,8,7.5,-9.9
+bill,quantity_only,next_release,12,7,11,3,7.2,4.55

@@ -606,7 +606,13 @@
     "R598 条件系数符号",
     "R599 尺度归因",
     "R600 目标与输入时间核验",
-    "R601 四轴比较与跨轮知识整理"
+    "R601 四轴比较与跨轮知识整理",
+    "R602 高贡献月份的重合",
+    "R603 不同可见月份",
+    "R604 票据和信贷分母",
+    "R605 价格和数量异向",
+    "R606 需求与信贷标准",
+    "R607 未来三月工业表现"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -745,37 +751,42 @@
   ],
   "next": [
     {
-      "id": "R602",
-      "hypothesis": "损失贡献",
-      "action": "去少数连续月份"
+      "id": "R608",
+      "hypothesis": "结构份额",
+      "action": "端点代数"
     },
     {
-      "id": "R603",
-      "hypothesis": "数据时钟",
-      "action": "同季末先后"
+      "id": "R609",
+      "hypothesis": "反事实",
+      "action": "无记忆增长"
     },
     {
-      "id": "R604",
-      "hypothesis": "信用来源",
-      "action": "三组材料"
+      "id": "R610",
+      "hypothesis": "相同标签",
+      "action": "时间因果评分"
     },
     {
-      "id": "R605",
-      "hypothesis": "信用方向",
-      "action": "逐季度"
+      "id": "R611",
+      "hypothesis": "无重叠标签",
+      "action": "对照"
     },
     {
-      "id": "R606",
-      "hypothesis": "需求和标准",
-      "action": "区分经济时点"
+      "id": "R612",
+      "hypothesis": "修订和变化",
+      "action": "经济含义"
     },
     {
-      "id": "R607",
-      "hypothesis": "未来工业增长",
-      "action": "条件关系"
+      "id": "R613",
+      "hypothesis": "外部资料",
+      "action": "英欧"
+    },
+    {
+      "id": "R614",
+      "hypothesis": "卡片限制",
+      "action": "机制含义"
     }
   ],
-  "resume": "R601 汇总见 LEADS.md，按 design602.md 继续反证。四轴条件检验未稳定通过，R457 仍仅历史受限。",
+  "resume": "按 design608.md 对机械窗口做无记忆反证。控制组不是新的经济数据。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

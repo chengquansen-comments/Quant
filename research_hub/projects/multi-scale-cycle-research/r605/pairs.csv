@@ -1,0 +1,7 @@
+left,right,n,same,opposite,zero,rank
+spread,bank,65,31,32,2,-0.353611579373
+spread,bill,50,23,25,2,-0.0608261358131
+spread,supply,65,30,31,4,-0.0710762792382
+bank,bill,50,27,23,0,-0.170900360144
+bank,supply,65,35,28,2,0.0359515693305
+bill,supply,51,28,20,3,-0.0409105312183

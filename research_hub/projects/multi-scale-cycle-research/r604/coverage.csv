@@ -1,0 +1,6 @@
+series,n,first,last,positive,negative,zero
+supply,66,2010Q2,2026Q3,28,35,3
+demand,66,2010Q2,2026Q3,32,31,3
+spread,65,2010Q2,2026Q2,22,41,2
+bank,65,2010Q2,2026Q2,15,50,0
+bill,51,2014Q1,2026Q3,18,33,0
