@@ -1,0 +1,10 @@
+early,sample,scheduled,n,outside,soxs,soxl,spy,all_three,actual,missed,matched_missed
+False,False,-1,57,0,57,57,57,57,6,0,0
+False,False,0,3,0,1,3,3,1,0,0,0
+False,False,1,1,0,1,1,1,1,1,0,0
+False,True,0,353,54,299,299,299,299,0,0,0
+False,True,1,35,6,29,29,29,29,33,2,2
+True,False,0,568,0,561,558,568,553,0,0,0
+True,False,1,58,0,58,58,58,58,58,0,0
+True,True,0,564,0,564,564,564,564,0,0,0
+True,True,1,59,0,59,59,59,59,59,0,0
