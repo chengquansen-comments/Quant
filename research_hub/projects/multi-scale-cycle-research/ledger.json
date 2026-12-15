@@ -13304,5 +13304,255 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r852/state.md"
+  },
+  {
+    "id": "r853-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r853/state.md"
+  },
+  {
+    "id": "r854-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r854/state.md"
+  },
+  {
+    "id": "r855-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r855/state.md"
+  },
+  {
+    "id": "r856-ALT-two",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0121875645243,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-BTC-all",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": 0.0402921875968,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-ETH-all",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": -0.059827288421,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-ETH_BTC-all",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0448113684549,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-GLD-all",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0488199736093,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-HYG-all",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.038062148962,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-IEF-all",
+    "asset": "IEF",
+    "stage": "L1",
+    "skill": -0.00707277720695,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-SOXX-all",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0333217606581,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-SOXX_SPY-all",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00575688116297,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-SPY-all",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0282345567461,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r856-TLT-all",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.007608134907,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r856/scores.csv",
+    "metric": "post_CPI_five_return_MSE"
+  },
+  {
+    "id": "r857-ALT-two",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0399991771379,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-BTC-all",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": -2.32345958362e-06,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-ETH-all",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": -0.0610916870358,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-ETH_BTC-all",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.059992377526,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-GLD-all",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0868069247846,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-HYG-all",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0211714115943,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-IEF-all",
+    "asset": "IEF",
+    "stage": "L1",
+    "skill": -0.037613831429,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-SOXX-all",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0398675064907,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-SOXX_SPY-all",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0327684544837,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-SPY-all",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0573405590874,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r857-TLT-all",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0449518236845,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r857/scores.csv",
+    "metric": "post_CPI_five_risk_MSE"
+  },
+  {
+    "id": "r858-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r858/state.md"
+  },
+  {
+    "id": "r859-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r859/state.md"
   }
 ]

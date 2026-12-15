@@ -857,7 +857,14 @@
     "R849 误差修正",
     "R850 月末到公告",
     "R851 债券与股票",
-    "R852 证据边界"
+    "R852 证据边界",
+    "R853 公布日时区",
+    "R854 债券联动",
+    "R855 延迟窗口",
+    "R856 收益",
+    "R857 风险",
+    "R858 集中度",
+    "R859 结论"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -998,42 +1005,47 @@
   ],
   "next": [
     {
-      "id": "R853",
-      "hypothesis": "美国 CPI",
-      "action": "公告时钟"
+      "id": "R860",
+      "hypothesis": "信用配置",
+      "action": "商业银行余额"
     },
     {
-      "id": "R854",
-      "hypothesis": "方向",
-      "action": "当日和随后"
+      "id": "R861",
+      "hypothesis": "四轴配置",
+      "action": "实际经济时间"
     },
     {
-      "id": "R855",
-      "hypothesis": "时差",
-      "action": "延迟一日"
+      "id": "R862",
+      "hypothesis": "提前事件",
+      "action": "工业生产"
     },
     {
-      "id": "R856",
-      "hypothesis": "收益",
-      "action": "五个日收"
+      "id": "R863",
+      "hypothesis": "工业和通胀",
+      "action": "真实三月"
     },
     {
-      "id": "R857",
-      "hypothesis": "风险",
-      "action": "五个日收"
+      "id": "R864",
+      "hypothesis": "货币和利差",
+      "action": "传导"
     },
     {
-      "id": "R858",
-      "hypothesis": "稳健",
-      "action": "日期"
+      "id": "R865",
+      "hypothesis": "市场",
+      "action": "行业"
     },
     {
-      "id": "R859",
-      "hypothesis": "限制",
-      "action": "市场共识"
+      "id": "R866",
+      "hypothesis": "冲击",
+      "action": "稳健性"
+    },
+    {
+      "id": "R867",
+      "hypothesis": "判断",
+      "action": "数据边界"
     }
   ],
-  "resume": "按 design853.md 区分公告后收益和事件日。",
+  "resume": "转到 design860.md，按历史版本检验信贷配置。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
