@@ -6722,5 +6722,189 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r463/state.md"
+  },
+  {
+    "id": "r464-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r464/state.md"
+  },
+  {
+    "id": "r465-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r465/state.md"
+  },
+  {
+    "id": "r466-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r466/state.md"
+  },
+  {
+    "id": "r467-ip",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.00561652386061,
+    "n": 203,
+    "outcome": "REJECTED",
+    "path": "r467/scores.csv",
+    "metric": "monthly_macro_MSE"
+  },
+  {
+    "id": "r467-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": 0.00425265873889,
+    "n": 203,
+    "outcome": "REJECTED",
+    "path": "r467/scores.csv",
+    "metric": "monthly_macro_MSE"
+  },
+  {
+    "id": "r467-m",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.00221430851525,
+    "n": 203,
+    "outcome": "REJECTED",
+    "path": "r467/scores.csv",
+    "metric": "monthly_macro_MSE"
+  },
+  {
+    "id": "r467-c",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.0144829474935,
+    "n": 203,
+    "outcome": "REJECTED",
+    "path": "r467/scores.csv",
+    "metric": "monthly_macro_MSE"
+  },
+  {
+    "id": "r468-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": -0.0196407939965,
+    "n": 100,
+    "outcome": "REJECTED",
+    "path": "r468/scores.csv",
+    "metric": "quarter_first_MSE"
+  },
+  {
+    "id": "r468-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0189184243041,
+    "n": 100,
+    "outcome": "REJECTED",
+    "path": "r468/scores.csv",
+    "metric": "quarter_first_MSE"
+  },
+  {
+    "id": "r469-SMB",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.0202767439482,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-HML",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": 0.00697825939732,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": 0.0473942746187,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-CMA",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": -0.0264137017922,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.00979143815193,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0161238391113,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0140065249885,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0284341786306,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": 0.0312106433083,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r469-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0151021924502,
+    "n": 101,
+    "outcome": "REJECTED",
+    "path": "r469/scores.csv",
+    "metric": "quarter_asset_MSE"
+  },
+  {
+    "id": "r470-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r470/state.md"
   }
 ]

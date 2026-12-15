@@ -1,0 +1,5 @@
+test,overlap,n,missing,tolerance,larger,max_bp,opposite
+Surprise,102,102,0,0.0050001,97,4.71402118342,0
+MPS_vintage,323,322,1,1e-08,322,4.75402118342,3
+Orthogonalized Surprise,102,90,12,0.0050001,90,5.26628816237,12
+MPS_ORTH_vintage,323,322,1,1e-08,322,4.84341107024,6

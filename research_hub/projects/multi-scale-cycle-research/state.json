@@ -468,7 +468,14 @@
     "R460 转向和长期资产收益",
     "R461 转向和长期资产风险",
     "R462 ETF 与加密转移",
-    "R463 ALFRED 逐季度时间核对"
+    "R463 ALFRED 逐季度时间核对",
+    "R464 公告意外数据版本核验",
+    "R465 定期会议等权时钟",
+    "R466 公告后工业价格响应",
+    "R467 公告与完整经济窗口",
+    "R468 政策新闻与首报",
+    "R469 公告与风格及行业",
+    "R470 利率和公告意外背离"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -604,42 +611,42 @@
   ],
   "next": [
     {
-      "id": "R464",
-      "hypothesis": "政策新闻",
-      "action": "官方源核对"
+      "id": "R471",
+      "hypothesis": "利率与信用时钟",
+      "action": "不跨版本"
     },
     {
-      "id": "R465",
-      "hypothesis": "预期差",
-      "action": "固定权重和原研究"
+      "id": "R472",
+      "hypothesis": "短端差",
+      "action": "六个月变化"
     },
     {
-      "id": "R466",
-      "hypothesis": "滞后反应",
-      "action": "偏秩相关和局部回归"
+      "id": "R473",
+      "hypothesis": "货币数量",
+      "action": "贷款、M2"
     },
     {
-      "id": "R467",
-      "hypothesis": "政策和经济",
-      "action": "完整未来三月"
+      "id": "R474",
+      "hypothesis": "转向概率",
+      "action": "六个月"
     },
     {
-      "id": "R468",
-      "hypothesis": "首报",
-      "action": "公告新闻"
+      "id": "R475",
+      "hypothesis": "状态支持",
+      "action": "相位"
     },
     {
-      "id": "R469",
-      "hypothesis": "资产",
-      "action": "公告新闻"
+      "id": "R476",
+      "hypothesis": "短端传导收益",
+      "action": "资产"
     },
     {
-      "id": "R470",
-      "hypothesis": "政策背离",
-      "action": "贡献"
+      "id": "R477",
+      "hypothesis": "短端传导风险",
+      "action": "资产"
     }
   ],
-  "resume": "R457 的增长动量路径卡仅为历史受限；R459 有校准和修订限制，R460–462 资产迁移不通过。接续 design464.md 政策时钟，不改变生产。",
+  "resume": "见 LEADS.md、design471.md 及最新状态。宏观信号卡正式读数未知。禁止将政策新闻全样本调整值作为历史预测特征。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -702,5 +709,5 @@
     "live_run_verified": false,
     "orders": false
   },
-  "macro_checkpoint": "MACRO.md"
+  "macro_checkpoint": "LEADS.md"
 }
