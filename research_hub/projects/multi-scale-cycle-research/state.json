@@ -801,7 +801,14 @@
     "R793 真正前置",
     "R794 共同月份",
     "R795 资产",
-    "R796 支持不足"
+    "R796 支持不足",
+    "R797 PPI 公告时间",
+    "R798 方向对照",
+    "R799 同月估计",
+    "R800 CPI 反证",
+    "R801 直接转折",
+    "R802 11 月状态",
+    "R803 独立核验"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -942,37 +949,37 @@
   ],
   "next": [
     {
-      "id": "R797",
-      "hypothesis": "公告前",
-      "action": "剩余天数"
+      "id": "R804",
+      "hypothesis": "历史转载",
+      "action": "日期来源"
     },
     {
-      "id": "R798",
-      "hypothesis": "方向",
-      "action": "价格状态"
+      "id": "R805",
+      "hypothesis": "原表",
+      "action": "制造业价格"
     },
     {
-      "id": "R799",
-      "hypothesis": "价格估计",
-      "action": "扩窗"
+      "id": "R806",
+      "hypothesis": "早期重合",
+      "action": "可用日"
     },
     {
-      "id": "R800",
-      "hypothesis": "反证",
-      "action": "CPI"
+      "id": "R807",
+      "hypothesis": "方向核验",
+      "action": "覆盖"
     },
     {
-      "id": "R801",
-      "hypothesis": "转折",
-      "action": "公布前"
+      "id": "R808",
+      "hypothesis": "简单估计",
+      "action": "基线"
     },
     {
-      "id": "R802",
-      "hypothesis": "快照",
-      "action": "历史边界"
+      "id": "R809",
+      "hypothesis": "同比",
+      "action": "经济含义"
     }
   ],
-  "resume": "继续 design797.md，估算同月未公告的价格并保留支持门槛。",
+  "resume": "执行 design804.md。保留 R803 样本阻塞，早期材料不得改写原样本。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

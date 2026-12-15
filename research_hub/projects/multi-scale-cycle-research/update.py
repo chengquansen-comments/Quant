@@ -130,6 +130,10 @@ def extend(ledger):
             g=read("r768/results.json")
             ledger.append(dict(id="US-SPF-ANNUAL-TIMING",asset="ROUTPUT",stage="L2",metric="annual_turn_Brier",
                   skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r768/results.json"))
+        elif n==803:
+            g=read("r803/results.json")
+            ledger.append(dict(id="CN-PPI-CURRENT",asset="CN_PPI",stage="L2",metric="same_month_PPI_MSE",
+                  skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r803/results.json"))
         elif n==670:
             g=read("r670/results.json")
             ledger.append(dict(id="US-ENERGY-OIL",asset="Oil",stage="L2",metric="sector_log_relative_MSE",

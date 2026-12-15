@@ -1,0 +1,92 @@
+{
+  "n": 26,
+  "status": "BLOCKED",
+  "minimum": 60,
+  "eligible": 44,
+  "first": "2024-10",
+  "final": "2026-11",
+  "days_before_publication": [
+    2,
+    12
+  ],
+  "tests": {
+    "S": {
+      "skill": 0.6143252079410584,
+      "mae_gain": 0.3864246396772124,
+      "drop": 0.5537731906037512,
+      "block": 0.6130150423541805,
+      "year": 0.362916431913412,
+      "p3": 0.01155,
+      "p6": 0.02,
+      "adj3": 0.0924,
+      "adj6": 0.16,
+      "top": [
+        "2026-09",
+        "2026-08"
+      ],
+      "block_months": [
+        "2026-03",
+        "2026-04",
+        "2026-05"
+      ]
+    },
+    "C": {
+      "skill": 0.5848076196202716,
+      "mae_gain": 0.3598384397430251,
+      "drop": 0.5900152247652,
+      "block": 0.52966095667086,
+      "year": 0.1409162069706555,
+      "p3": 0.02625,
+      "p6": 0.0366,
+      "adj3": 0.21,
+      "adj6": 0.2928,
+      "top": [
+        "2026-04",
+        "2026-05"
+      ],
+      "block_months": [
+        "2026-03",
+        "2026-04",
+        "2026-05"
+      ]
+    }
+  },
+  "mse": {
+    "U": 0.3573541177353794,
+    "hold": 0.2603846153846154,
+    "zero": 0.3092307692307692,
+    "S": 0.2462694115841259,
+    "C": 0.23871280342154766,
+    "Sx": 0.09497990410318571,
+    "Cx": 0.09911173707971054
+  },
+  "mae": {
+    "U": 0.43412382909279784,
+    "hold": 0.3576923076923077,
+    "zero": 0.4,
+    "S": 0.3706789073704394,
+    "C": 0.35330516370444554,
+    "Sx": 0.22743944415387454,
+    "Cx": 0.2261723848438838
+  },
+  "coverage": {
+    "total": 180,
+    "sources": {
+      "web_extract": 129,
+      "html": 9,
+      "alternate_date_only": 1,
+      "archived_html": 41
+    },
+    "timely": {
+      "CPI": 48,
+      "PMI": 48,
+      "PPI": 48
+    },
+    "directories": 180,
+    "signed_monthly_text": 120,
+    "monthly_price_tables": 118,
+    "manufacturing_rows": 60,
+    "manufacturing_html_headers": 23,
+    "note": "37 PMI excerpts use the same manufacturing table 2 column order as the 23 HTML releases. 2023-11 has an alternate date-only PMI source. CPI 2026-01 and 2026-02 use body text only."
+  }
+}

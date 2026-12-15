@@ -12666,5 +12666,51 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r796/state.md"
+  },
+  {
+    "id": "r797-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r797/state.md"
+  },
+  {
+    "id": "r798-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r798/state.md"
+  },
+  {
+    "id": "r799-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r799/state.md"
+  },
+  {
+    "id": "r800-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r800/state.md"
+  },
+  {
+    "id": "r801-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r801/state.md"
+  },
+  {
+    "id": "r802-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r802/state.md"
+  },
+  {
+    "id": "CN-PPI-CURRENT",
+    "asset": "CN_PPI",
+    "stage": "L2",
+    "metric": "same_month_PPI_MSE",
+    "skill": 0.5848076196196943,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r803/results.json"
   }
 ]
