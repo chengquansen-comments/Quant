@@ -1,0 +1,11 @@
+pair,n,rank
+one_bill_m,326,0.391561115711
+one_bill_c,326,0.193872989343
+one_bill_money,326,-0.252087244042
+one_bill_loans,326,0.168462635849
+one_bill_slope,326,0.421867824653
+bill_funds_m,326,0.326111860328
+bill_funds_c,326,-0.0725861153867
+bill_funds_money,326,-0.209583187615
+bill_funds_loans,326,-0.100449185743
+bill_funds_slope,326,0.170795890061
