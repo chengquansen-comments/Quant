@@ -413,7 +413,9 @@
     "R405 六种标签独立核验",
     "R406 早期价格源与后段对齐",
     "R407 代理与实测分开",
-    "R408 早期参考库未改善"
+    "R408 早期参考库未改善",
+    "R409 真实风险预测偏差与方差分解",
+    "R410 合成历史迁移收束"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -539,17 +541,22 @@
   ],
   "next": [
     {
-      "id": "R409",
-      "hypothesis": "真实历史迁移为何不稳",
-      "action": "误差变化与预测移动分解"
+      "id": "R411",
+      "hypothesis": "政策动作与贷款标准能否分离",
+      "action": "按两个时钟识别供需状态"
     },
     {
-      "id": "R410",
-      "hypothesis": "支持跨期一致性",
-      "action": "真实日历分层与共同权重"
+      "id": "R412",
+      "hypothesis": "实际增长支持度",
+      "action": "GDP首报与可见日"
+    },
+    {
+      "id": "R413",
+      "hypothesis": "下一季增长",
+      "action": "双基线逐季扩窗"
     }
   ],
-  "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。",
+  "resume": "按用户指令转入直接宏观周期研究，先读 design411.md。SOXS 迁移研究已收束。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
