@@ -8154,5 +8154,89 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r506/state.md"
+  },
+  {
+    "id": "r507-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r507/state.md"
+  },
+  {
+    "id": "r508-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r508/state.md"
+  },
+  {
+    "id": "r509-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0101425557814,
+    "n": 193,
+    "outcome": "BLOCKED",
+    "path": "r509/scores.csv",
+    "metric": "stock_bond_reversal_Brier"
+  },
+  {
+    "id": "r509-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00174594165768,
+    "n": 139,
+    "outcome": "BLOCKED",
+    "path": "r509/scores.csv",
+    "metric": "stock_bond_reversal_Brier"
+  },
+  {
+    "id": "r510-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00646155239436,
+    "n": 179,
+    "outcome": "BLOCKED",
+    "path": "r510/scores.csv",
+    "metric": "stock_bond_reversal_Brier"
+  },
+  {
+    "id": "r510-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0219605668652,
+    "n": 141,
+    "outcome": "BLOCKED",
+    "path": "r510/scores.csv",
+    "metric": "stock_bond_reversal_Brier"
+  },
+  {
+    "id": "r511-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.016710545613,
+    "n": 78,
+    "outcome": "BLOCKED",
+    "path": "r511/scores.csv",
+    "metric": "stock_bond_reversal_Brier"
+  },
+  {
+    "id": "r511-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0643416282734,
+    "n": 78,
+    "outcome": "BLOCKED",
+    "path": "r511/scores.csv",
+    "metric": "stock_bond_reversal_Brier"
+  },
+  {
+    "id": "r512-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r512/state.md"
+  },
+  {
+    "id": "r513-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r513/state.md"
   }
 ]

@@ -46,6 +46,7 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="ACM_estimate_MSE" if folder!="r497" else "GS10_change_MSE"
             if folder in ("r500","r501","r502","r503","r504","r505"):
                 ledger[-1]["metric"]="stock_bond_fisher_MSE" if folder<"r503" else "stock_bond_sign_Brier"
+            if folder in ("r509","r510","r511"):ledger[-1]["metric"]="stock_bond_reversal_Brier"
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
