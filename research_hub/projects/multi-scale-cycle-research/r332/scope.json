@@ -1,0 +1,15 @@
+{
+  "decisions": 56,
+  "protocols": 31,
+  "comparison_rows": 48778,
+  "primary_rows": 46854,
+  "reviewed_by_agent": 41294,
+  "self_review": 5560,
+  "shared_version_rows": 1924,
+  "lag_checks_excluded": 1924,
+  "with_venue": 37454,
+  "ignoring_venue": 35406,
+  "independent_forward_ordinary": 1,
+  "forward_rows": 4,
+  "covered_through": 332
+}

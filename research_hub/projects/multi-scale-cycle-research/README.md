@@ -90,7 +90,7 @@ BTC 的 30 日方差模型加入滞后 DVOL，复杂模型的对数方差均方�
 
 [WEEK-DIRECT 1.0](r75/state.md) 已于 12 月 14 日将 [12 月 15–21 日的预测](https://github.com/chengquansen-comments/Quant/blob/63f6a74649f7a49d82e0ee7188e80407ea7be880/research_hub/projects/multi-scale-cycle-research/r75/predictions.csv)事先提交。四币七期限共用一个信息原点。未取得成熟标签，不能作为前瞻成绩。[凭据](r75/receipt.json) · [成熟校验](r76/state.md)
 
-截至 R283，41 项 L2 裁决来自 26 份冻结协议。35,235 行模型比较中，两组 CO-RISK 版本共用 1,924 行，合并后有 33,311 行主评估，其中 27,751 行经独立 Agent 复核、5,560 行自审。再按资产、目标与原始窗口合并场所，剩 21,863 个键，仍有时间重叠。[谱系](r283/commits.csv) · [计数](r283/scope.json) · [逐行对账](reconciliation.json) · [浮点核验](r119/precision.json)
+截至 R332，56 项 L2 裁决来自 31 份冻结协议。48,778 行模型比较中，两组 CO-RISK 版本共用 1,924 行，合并后有 46,854 行主评估，其中 41,294 行经独立 Agent 复核、5,560 行自审。按资产、目标和原始窗口合并场所后剩 35,406 个键，仍有时间重叠。首次普通日另计。[谱系](r332/commits.csv) · [计数](r332/scope.json) · [逐行对账](reconciliation.json) · [浮点核验](r119/precision.json)
 
 [历史边界](audit.md) · [机制与因子](mechanisms.md) · [知识与反证](knowledge/) · [应用登记](application.json) · [离线复算记录](replay-audit.json)
 

@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "same-sign",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOXS"
+  ],
+  "claim": "预告日两币分别 71 天与 SOXS 反向，交集达 67 天。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/freeze326.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r326/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r326/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r331/parts.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "只比较公告后同步变化概率"
+  ],
+  "counterexamples": [
+    "全体仅改善 0.78%，普通日恶化"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2022-07..2026-07",
+  "dependency": []
+}

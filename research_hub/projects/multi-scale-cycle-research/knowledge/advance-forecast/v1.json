@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "advance-forecast",
+  "assets": [
+    "ETHUSDT"
+  ],
+  "claim": "上次公告的预告对 ETH 的纽约 08:15 至 08:45 振幅有局部增量。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/freeze309.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r309/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r309/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r310/fallback.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "联合日历完整时段 390 行"
+  ],
+  "counterexamples": [
+    "只有两年，错期的两次可评分预告都使预测变差"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2025-01..2026-10",
+  "dependency": []
+}

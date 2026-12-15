@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "positive-peak",
+  "assets": [
+    "SOXS"
+  ],
+  "claim": "SOXS 盘前自身振幅对开盘后正部上行幅度的增量在删除两个区块后反向。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/freeze330.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r330/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r330/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r332/parts.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "09:05 观察，原始 08:30 柱收盘起算"
+  ],
+  "counterexamples": [
+    "只有两年，复杂扩展没有胜过简单未扩展对手"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2025-01..2026-07",
+  "dependency": []
+}

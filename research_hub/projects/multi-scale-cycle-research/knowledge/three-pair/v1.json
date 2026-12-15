@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "three-pair",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "ETHBTC"
+  ],
+  "claim": "同一交易所三角价格偏离在控制成交与相对波动后，两个目标的误差均变大。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/design284.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r285/attributes.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r286/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r287/grid.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "五分钟各段末笔，不能认为严格同时"
+  ],
+  "counterexamples": [
+    "直接市场可见价格间隔改变了最小偏离"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020-01..2023-12",
+  "dependency": []
+}

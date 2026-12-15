@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "afternoon-risk",
+  "assets": [
+    "SOXS",
+    "ETHUSDT"
+  ],
+  "claim": "预排会议指示改善 SOXS 和 ETH 在纽约 13:45–15:30 的典型振幅预测。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/freeze295.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r295/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r295/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r303/combined.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "同族 36 个预排日，时间窗口按已见事件选定"
+  ],
+  "counterexamples": [
+    "BTC 子组未通过，双向振幅不能充当空头触及概率"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2022-04..2026-10",
+  "dependency": []
+}

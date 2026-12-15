@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "first-ordinary",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "claim": "首个普通日的两个币种、两个时段共有四个真实前置结果，复杂扩展改善三行，简单扩展只改善一行。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/freeze312.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r312/predictions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r320/scored.json",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r320/independent.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "真实前置普通日，独立 Agent 复核",
+  "conditions": [
+    "同一个非事件信息原点，先固定再核实完整日档"
+  ],
+  "counterexamples": [
+    "不能代表事件日或独立时间确认"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-12-14",
+  "dependency": []
+}

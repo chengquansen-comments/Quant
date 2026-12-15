@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "fomc-window",
+  "assets": [
+    "UST2Y",
+    "SP500"
+  ],
+  "claim": "93 场带记者会的定期会议中，35 场两段短端收益率变化方向相反。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/design289.md",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r290/windows.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/ff25622306d26cd10757bb7a1a5d13218e806231/research_hub/projects/multi-scale-cycle-research/r291/summary.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "只作事后窗口归因，不把研究数据库当日内输入"
+  ],
+  "counterexamples": [
+    "同期首版信用仅有 22 个会前截面"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1994..2026-10",
+  "dependency": []
+}

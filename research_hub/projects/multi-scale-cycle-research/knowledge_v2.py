@@ -7,7 +7,7 @@ def store(key,sha,claim,assets,dates,refs,conditions,exceptions,category="histor
     Path(put_dir).mkdir(exist_ok=True)
     put(put_dir+"/v1.json",dict(protocol_version="1.0.0",project_id="multi-scale-cycle-research",knowledge_version="v1",
         knowledge_id=key,assets=assets,claim=claim,sources=[base+x for x in refs],category=category,
-        evidence_grade="已见历史，独立 Agent 复核" if agent else "已见历史，自审",conditions=conditions,
+        evidence_grade="真实前置普通日，独立 Agent 复核" if key=="first-ordinary" else "已见历史，独立 Agent 复核" if agent else "已见历史，自审",conditions=conditions,
         counterexamples=exceptions,experiment_version="v1.0.0",data_window=dates,dependency=[]))
 
 a="16f183fd69fa907b1154c2116cfd9204c79b154d"
@@ -224,3 +224,29 @@ store("paired-quote-selection",af,"按直接 ETH/BTC 是否每五分钟都有交
 store("venue-resolution",af,"同期 Bitstamp USD 十五分钟标签下双币两项近期 MSE 仍略好，平均绝对误差均更差。",["BTCUSDT","ETHUSDT"],
     "2026-10-22..2026-12-12",["r279/quality.csv","r280/labels.csv"],
     ["目标日两币每根均有成交"],["删最强七日后两个 MSE 都转负"])
+
+ag="ff25622306d26cd10757bb7a1a5d13218e806231"
+store("three-pair",ag,"同一交易所三角价格偏离在控制成交与相对波动后，两个目标的误差均变大。",["BTCUSDT","ETHUSDT","ETHBTC"],
+    "2020-01..2023-12",["design284.md","r285/attributes.csv","r286/scores.csv","r287/grid.csv"],
+    ["五分钟各段末笔，不能认为严格同时"],["直接市场可见价格间隔改变了最小偏离"],"falsified_hypothesis")
+store("fomc-window",ag,"93 场带记者会的定期会议中，35 场两段短端收益率变化方向相反。",["UST2Y","SP500"],
+    "1994..2026-10",["design289.md","r290/windows.csv","r291/summary.csv"],
+    ["只作事后窗口归因，不把研究数据库当日内输入"],["同期首版信用仅有 22 个会前截面"])
+store("afternoon-risk",ag,"预排会议指示改善 SOXS 和 ETH 在纽约 13:45–15:30 的典型振幅预测。",["SOXS","ETHUSDT"],
+    "2022-04..2026-10",["freeze295.md","r295/results.json","r295/independent.json","r303/combined.csv"],
+    ["同族 36 个预排日，时间窗口按已见事件选定"],["BTC 子组未通过，双向振幅不能充当空头触及概率"],"insufficient_evidence",True)
+store("morning-range",ag,"预排 FOMC 的会前两个等长时段均未通过三资产联合检验。",["BTCUSDT","ETHUSDT","SOXS"],
+    "2022-04..2026-10",["freeze301.md","r301/results.json","r301/independent.json","r302/bounds.csv"],
+    ["原钟日历，目标各 105 分钟"],["上午 SOXS 复杂基线的三会议块校正 p 近 0.066"],"falsified_hypothesis",True)
+store("advance-forecast",ag,"上次公告的预告对 ETH 的纽约 08:15 至 08:45 振幅有局部增量。",["ETHUSDT"],
+    "2025-01..2026-10",["freeze309.md","r309/results.json","r309/independent.json","r310/fallback.csv"],
+    ["联合日历完整时段 390 行"],["只有两年，错期的两次可评分预告都使预测变差"],"insufficient_evidence",True)
+store("first-ordinary",ag,"首个普通日的两个币种、两个时段共有四个真实前置结果，复杂扩展改善三行，简单扩展只改善一行。",["BTCUSDT","ETHUSDT"],
+    "2026-12-14",["freeze312.md","r312/predictions.csv","r320/scored.json","r320/independent.json"],
+    ["同一个非事件信息原点，先固定再核实完整日档"],["不能代表事件日或独立时间确认"],"insufficient_evidence",True)
+store("same-sign",ag,"预告日两币分别 71 天与 SOXS 反向，交集达 67 天。",["BTCUSDT","ETHUSDT","SOXS"],
+    "2022-07..2026-07",["freeze326.md","r326/results.json","r326/independent.json","r331/parts.csv"],
+    ["只比较公告后同步变化概率"],["全体仅改善 0.78%，普通日恶化"],"falsified_hypothesis",True)
+store("positive-peak",ag,"SOXS 盘前自身振幅对开盘后正部上行幅度的增量在删除两个区块后反向。",["SOXS"],
+    "2025-01..2026-07",["freeze330.md","r330/results.json","r330/independent.json","r332/parts.csv"],
+    ["09:05 观察，原始 08:30 柱收盘起算"],["只有两年，复杂扩展没有胜过简单未扩展对手"],"insufficient_evidence",True)
