@@ -1,0 +1,13 @@
+{
+  "freeze": "2bb74db51673e3ca4c0bc2f5ec7fad6097b8f06a",
+  "recorded_utc": "2026-12-15T13:52:22.506893+00:00",
+  "recorded_ny": "2026-12-15T08:52:22.506893-05:00",
+  "inputs": {
+    "BTCUSDT": "51669cdb981ed0889d945efb1469f8bb2a1851b4a746b721927de7c3c1f1d774",
+    "ETHUSDT": "99f771ad7cfe6f277302f7ff2518af458df29d7547cb2618212908c5a1f1d381"
+  },
+  "sha256_lf": "679f8bbd6eec8ec8faa2adbd8613dd2b657ea5f8f0f27aa9d5542d9a2d08ed07",
+  "origins": 1,
+  "scored": 0,
+  "status": "PENDING_LABELS"
+}
