@@ -1,0 +1,259 @@
+{
+  "status": "BLOCKED",
+  "a": {
+    "status": "BLOCKED",
+    "n": 5,
+    "years": 5,
+    "positive": 5,
+    "unmatched": 0,
+    "mean_prior": 0.6890542727354871,
+    "events": [
+      {
+        "origin": "2009-05",
+        "y": 1,
+        "n": 3,
+        "prior": 1.0
+      },
+      {
+        "origin": "2013-01",
+        "y": 1,
+        "n": 17,
+        "prior": 0.6470588235294118
+      },
+      {
+        "origin": "2016-06",
+        "y": 1,
+        "n": 22,
+        "prior": 0.3181818181818182
+      },
+      {
+        "origin": "2019-07",
+        "y": 1,
+        "n": 31,
+        "prior": 0.7419354838709677
+      },
+      {
+        "origin": "2024-03",
+        "y": 1,
+        "n": 42,
+        "prior": 0.7380952380952381
+      }
+    ]
+  },
+  "b": {
+    "C-": {
+      "market": {
+        "n": 9,
+        "years": 9,
+        "absolute_positive": 9,
+        "mean": 7.519361386357259,
+        "a": {
+          "n": 9,
+          "higher": 9,
+          "mean_control": -2.401388193456117,
+          "mean_difference": 9.920749579813377,
+          "omit_best_two": 8.045560069260949
+        },
+        "b": {
+          "n": 9,
+          "higher": 8,
+          "mean_control": 0.4805755752750947,
+          "mean_difference": 7.038785811082164,
+          "omit_best_two": 5.176910686520993
+        },
+        "c": {
+          "n": 9,
+          "higher": 8,
+          "mean_control": 0.9331416085831796,
+          "mean_difference": 6.58621977777408,
+          "omit_best_two": 4.723035268296252
+        },
+        "d": {
+          "n": 9,
+          "higher": 8,
+          "mean_control": 0.6694849342565588,
+          "mean_difference": 6.8498764521007,
+          "omit_best_two": 4.99792221806642
+        },
+        "status": "BLOCKED"
+      },
+      "Chips": {
+        "n": 9,
+        "years": 9,
+        "absolute_positive": 8,
+        "mean": 6.08613607713642,
+        "a": {
+          "n": 9,
+          "higher": 9,
+          "mean_control": -5.438052783056019,
+          "mean_difference": 11.524188860192439,
+          "omit_best_two": 8.904378959569955
+        },
+        "b": {
+          "n": 9,
+          "higher": 9,
+          "mean_control": -1.8899894051456485,
+          "mean_difference": 7.976125482282068,
+          "omit_best_two": 5.365700012596697
+        },
+        "c": {
+          "n": 9,
+          "higher": 8,
+          "mean_control": -0.41546194654214763,
+          "mean_difference": 6.501598023678568,
+          "omit_best_two": 3.940233236158082
+        },
+        "d": {
+          "n": 9,
+          "higher": 9,
+          "mean_control": -1.868049406832598,
+          "mean_difference": 7.954185483969018,
+          "omit_best_two": 5.3198307276463925
+        },
+        "status": "BLOCKED"
+      },
+      "market_rms": {
+        "n": 9,
+        "years": 9,
+        "absolute_positive": 9,
+        "mean": 0.8485088289974959,
+        "a": {
+          "n": 9,
+          "higher": 0,
+          "mean_control": 1.3931396275757373,
+          "mean_difference": -0.5446307985782414,
+          "omit_best_two": -0.6191069064140985
+        },
+        "b": {
+          "n": 9,
+          "higher": 1,
+          "mean_control": 1.175553117579607,
+          "mean_difference": -0.32704428858211115,
+          "omit_best_two": -0.4195653415017292
+        },
+        "c": {
+          "n": 9,
+          "higher": 2,
+          "mean_control": 1.1410287100247583,
+          "mean_difference": -0.2925198810272622,
+          "omit_best_two": -0.4296893681762536
+        },
+        "d": {
+          "n": 9,
+          "higher": 1,
+          "mean_control": 1.1733509552981896,
+          "mean_difference": -0.3248421263006936,
+          "omit_best_two": -0.4183934071371024
+        },
+        "status": "BLOCKED"
+      }
+    },
+    "C+": {
+      "market": {
+        "n": 10,
+        "years": 10,
+        "absolute_positive": 6,
+        "mean": 3.2936191630320466,
+        "a": {
+          "n": 9,
+          "higher": 4,
+          "mean_control": 2.913150696362143,
+          "mean_difference": 0.7509501519001376,
+          "omit_best_two": -1.2901471436439016
+        },
+        "b": {
+          "n": 9,
+          "higher": 6,
+          "mean_control": 1.1184272201145786,
+          "mean_difference": 2.5456736281477017,
+          "omit_best_two": 0.3861550534630385
+        },
+        "c": {
+          "n": 9,
+          "higher": 5,
+          "mean_control": 2.294798792182144,
+          "mean_difference": 1.3693020560801366,
+          "omit_best_two": -1.084128081195674
+        },
+        "d": {
+          "n": 9,
+          "higher": 6,
+          "mean_control": 1.1888988689176474,
+          "mean_difference": 2.475201979344633,
+          "omit_best_two": 0.3188080026313543
+        },
+        "status": "BLOCKED"
+      },
+      "Chips": {
+        "n": 10,
+        "years": 10,
+        "absolute_positive": 9,
+        "mean": 1.5684011788432575,
+        "a": {
+          "n": 9,
+          "higher": 8,
+          "mean_control": 0.020275918581796074,
+          "mean_difference": 4.377489393405512,
+          "omit_best_two": 2.773998471422398
+        },
+        "b": {
+          "n": 9,
+          "higher": 9,
+          "mean_control": -1.3217295170068277,
+          "mean_difference": 5.719494828994136,
+          "omit_best_two": 4.153912798918603
+        },
+        "c": {
+          "n": 9,
+          "higher": 8,
+          "mean_control": 0.4320079154375617,
+          "mean_difference": 3.965757396549746,
+          "omit_best_two": 2.5975990618064317
+        },
+        "d": {
+          "n": 9,
+          "higher": 9,
+          "mean_control": -1.2667717903075655,
+          "mean_difference": 5.664537102294874,
+          "omit_best_two": 4.093196718966959
+        },
+        "status": "BLOCKED"
+      },
+      "market_rms": {
+        "n": 10,
+        "years": 10,
+        "absolute_positive": 10,
+        "mean": 0.9725244203874504,
+        "a": {
+          "n": 9,
+          "higher": 4,
+          "mean_control": 0.8946219354375595,
+          "mean_difference": 0.04867409491547925,
+          "omit_best_two": -0.04199116235256569
+        },
+        "b": {
+          "n": 9,
+          "higher": 3,
+          "mean_control": 1.126246861333493,
+          "mean_difference": -0.18295083098045423,
+          "omit_best_two": -0.28393885642137306
+        },
+        "c": {
+          "n": 9,
+          "higher": 4,
+          "mean_control": 1.0397776992915417,
+          "mean_difference": -0.0964816689385029,
+          "omit_best_two": -0.21320810716927177
+        },
+        "d": {
+          "n": 9,
+          "higher": 3,
+          "mean_control": 1.1291331084995717,
+          "mean_difference": -0.18583707814653286,
+          "omit_best_two": -0.28536375181541523
+        },
+        "status": "BLOCKED"
+      }
+    }
+  }
+}

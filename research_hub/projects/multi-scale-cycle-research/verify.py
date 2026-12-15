@@ -33,6 +33,14 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r526/results.json":
+            other=read("r526/independent.json")
+            pairs=read("r526/pairs.json")
+            assert g["status"]==r["outcome"]==other["status"]=="BLOCKED"
+            assert g["industry"]==pairs["a"]["n"]==other["a"]["n"]==5
+            assert g["n"]==pairs["b"]["n"]==57
+            assert all(max(v["max_error"].values())<1e-10 for v in pairs.values())
+            continue
         if r["path"]=="r491/results.json":
             other=read("r491/independent.json")
             pairs=read("r491/pairs.json")

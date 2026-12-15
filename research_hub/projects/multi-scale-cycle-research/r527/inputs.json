@@ -1,0 +1,10 @@
+{
+  "BAA": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA",
+    "sha256": "fbc4eed17b66f32488122be12b3622a486f31300f9d55ea4a1269134a94fb5b6"
+  },
+  "AAA": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA",
+    "sha256": "0496eb93dd282998a7cea7bc83f143f99e74397703b6f774f7c6294190ef1dd4"
+  }
+}
