@@ -570,7 +570,13 @@
     "R562 金融与失业率实际提前",
     "R563 转向概率与经济衰退",
     "R564 触发后市场分布",
-    "R565 复苏时钟"
+    "R565 复苏时钟",
+    "R566 剔除已经衰退的时点",
+    "R567 倒挂解除和右删失",
+    "R568 股市与官方确认前的路径",
+    "R569 历史均值和重叠校验",
+    "R570 债券期限近似",
+    "R571 公告前利率档复查"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -708,37 +714,42 @@
   ],
   "next": [
     {
-      "id": "R566",
-      "hypothesis": "收缩期内提示",
-      "action": "时点分母"
+      "id": "R572",
+      "hypothesis": "月度版本",
+      "action": "核对收益率曲线"
     },
     {
-      "id": "R567",
-      "hypothesis": "利差恢复",
-      "action": "经济窗口"
+      "id": "R573",
+      "hypothesis": "倒挂样本",
+      "action": "收益和回撤"
     },
     {
-      "id": "R568",
-      "hypothesis": "持有期回撤",
-      "action": "官宣前后"
+      "id": "R574",
+      "hypothesis": "负回报概率",
+      "action": "期限差"
     },
     {
-      "id": "R569",
-      "hypothesis": "多资产对照",
-      "action": "不重叠"
+      "id": "R575",
+      "hypothesis": "月末回撤",
+      "action": "期限差"
     },
     {
-      "id": "R570",
-      "hypothesis": "固定久期",
-      "action": "事后代理"
+      "id": "R576",
+      "hypothesis": "负回报概率",
+      "action": "四轴"
     },
     {
-      "id": "R571",
-      "hypothesis": "版本佐证",
-      "action": "交叉核对"
+      "id": "R577",
+      "hypothesis": "月末回撤",
+      "action": "四轴"
+    },
+    {
+      "id": "R578",
+      "hypothesis": "集中度",
+      "action": "危机和非危机"
     }
   ],
-  "resume": "继续检验可能已经处在收缩期内的历史提示与分母口径。NBER 月份绝不作历史决策点。",
+  "resume": "按 design572.md 分开收益率倒挂、连续期限差和资产风险。前瞻没有自动唤醒。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
