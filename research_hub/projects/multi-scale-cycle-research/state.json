@@ -562,7 +562,15 @@
     "R554 不同首报口径",
     "R555 货币数量与反转",
     "R556 货币与资产方向",
-    "R557 货币与风险"
+    "R557 货币与风险",
+    "R558 官方经济日期与公告滞后",
+    "R559 失业率实时和修订",
+    "R560 金融信号独立触发",
+    "R561 调查收缩概率",
+    "R562 金融与失业率实际提前",
+    "R563 转向概率与经济衰退",
+    "R564 触发后市场分布",
+    "R565 复苏时钟"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -700,47 +708,37 @@
   ],
   "next": [
     {
-      "id": "R558",
-      "hypothesis": "NBER 时钟",
-      "action": "公告与经济月"
+      "id": "R566",
+      "hypothesis": "收缩期内提示",
+      "action": "时点分母"
     },
     {
-      "id": "R559",
-      "hypothesis": "失业率",
-      "action": "实时和修订"
+      "id": "R567",
+      "hypothesis": "利差恢复",
+      "action": "经济窗口"
     },
     {
-      "id": "R560",
-      "hypothesis": "利率与信用",
-      "action": "事后版"
+      "id": "R568",
+      "hypothesis": "持有期回撤",
+      "action": "官宣前后"
     },
     {
-      "id": "R561",
-      "hypothesis": "调查",
-      "action": "固定阈值"
+      "id": "R569",
+      "hypothesis": "多资产对照",
+      "action": "不重叠"
     },
     {
-      "id": "R562",
-      "hypothesis": "历史提前",
-      "action": "独立周期"
+      "id": "R570",
+      "hypothesis": "固定久期",
+      "action": "事后代理"
     },
     {
-      "id": "R563",
-      "hypothesis": "对照",
-      "action": "阶段与衰退"
-    },
-    {
-      "id": "R564",
-      "hypothesis": "投资含义",
-      "action": "触发后反应"
-    },
-    {
-      "id": "R565",
-      "hypothesis": "复苏",
-      "action": "信用和产出"
+      "id": "R571",
+      "hypothesis": "版本佐证",
+      "action": "交叉核对"
     }
   ],
-  "resume": "继续 design558.md。区分增长动量和总量峰谷，不将事后 NBER 日期放入实时预测。",
+  "resume": "继续检验可能已经处在收缩期内的历史提示与分母口径。NBER 月份绝不作历史决策点。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
