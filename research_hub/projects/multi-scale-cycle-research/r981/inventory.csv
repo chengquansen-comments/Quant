@@ -1,0 +1,12 @@
+kind,regime,outcome,n
+cumulative,fast,BLOCKED,54
+cumulative,fast,EXPLORATORY,2
+cumulative,fast,REJECTED,400
+cumulative,slow,BLOCKED,54
+cumulative,slow,EXPLORATORY,5
+cumulative,slow,REJECTED,397
+segment,fast,BLOCKED,36
+segment,fast,REJECTED,234
+segment,slow,BLOCKED,36
+segment,slow,EXPLORATORY,1
+segment,slow,REJECTED,233

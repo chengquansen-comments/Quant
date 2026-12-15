@@ -1,0 +1,17 @@
+event,asset,period,mode,h,regime
+FOMC,DGS2,2020-07-29,base,5,slow
+FOMC,DGS2,2020-07-29,base,5,fast
+FOMC,DGS2,2020-12-16,base,5,slow
+FOMC,DGS2,2020-12-16,delay,5,slow
+FOMC,DGS2,2020-12-16,base,5,fast
+FOMC,DGS2,2020-12-16,delay,5,fast
+FOMC,DGS2,2021-04-28,base,5,slow
+FOMC,DGS2,2021-04-28,base,5,fast
+MBOS,DGS2,2013-05,base,5,slow
+MBOS,DGS2,2013-05,base,5,fast
+PAID,DGS2,2013-05,base,5,slow
+PAID,DGS2,2013-05,base,5,fast
+MBOS,DGS2,2020-12,base,5,slow
+MBOS,DGS2,2020-12,base,5,fast
+PAID,DGS2,2020-12,base,5,slow
+PAID,DGS2,2020-12,base,5,fast
