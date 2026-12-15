@@ -37,6 +37,8 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="carry_vol_MSE" if folder=="r461" or row["id"].endswith("-vol") else "carry_return_MSE"
             if folder in ("r467","r468","r469"):
                 ledger[-1]["metric"]={"r467":"monthly_macro_MSE","r468":"quarter_first_MSE","r469":"quarter_asset_MSE"}[folder]
+            if folder in ("r472","r473","r474","r476","r477"):
+                ledger[-1]["metric"]={"r474":"6m_change_Brier","r476":"monthly_return_MSE","r477":"monthly_vol_MSE"}.get(folder,"6m_change_MSE")
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -78,6 +80,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==478:
+            g=read("r478/results.json")
+            ledger.append(dict(id="US-CURVE-DIRECT",asset="FEDFUNDS",stage="L2",metric="6m_MSE_vs_C",
+                 skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r478/results.json"))
         elif n in (456,457):
             for key,r in read(f"r{n}/results.json").items():
                 name=("US-ROLL-CARRY-" if n==457 else "US-PATH-DISTRIBUTION-")+key

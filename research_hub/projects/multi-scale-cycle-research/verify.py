@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r478/results.json":
+            other=read("r478/independent.json")
+            pairs=read("r478/pairs.json")
+            assert pairs["n"]==g["n"]==other["n"]==r["n"]==223 and g["status"]==r["outcome"]=="REJECTED"
+            assert pairs["clock_mismatches"]==0 and max(pairs["maximum_differences"].values())<1e-9 and pairs["bootstrap_checks"]==8
+            for k in ["S","C","Z","W"]:
+                a,b=g["tests"][k],other["tests"][k]
+                assert abs(a["skill"]-b["skill"])<1e-10 and a["p12"]==b["p12"] and a["p24"]==b["p24"]
+            continue
         if r["path"] in ("r456/results.json","r457/results.json"):
             folder=r["path"].split("/")[0]
             carry=folder=="r457"
