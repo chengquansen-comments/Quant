@@ -787,7 +787,14 @@
     "R779 四轴增量",
     "R780 行业传导",
     "R781 错误时钟",
-    "R782 集中度"
+    "R782 集中度",
+    "R783 早期发行档",
+    "R784 季调与接缝",
+    "R785 延长历史",
+    "R786 行业",
+    "R787 共同原点",
+    "R788 时差",
+    "R789 审计与切换"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -928,42 +935,42 @@
   ],
   "next": [
     {
-      "id": "R783",
-      "hypothesis": "历史原件",
-      "action": "早期字段"
+      "id": "R790",
+      "hypothesis": "中国月报",
+      "action": "首次公告"
     },
     {
-      "id": "R784",
-      "hypothesis": "季调差",
-      "action": "旧样本"
+      "id": "R791",
+      "hypothesis": "表内核对",
+      "action": "生产需求"
     },
     {
-      "id": "R785",
-      "hypothesis": "全国",
-      "action": "早期训练"
+      "id": "R792",
+      "hypothesis": "时点",
+      "action": "经济月"
     },
     {
-      "id": "R786",
-      "hypothesis": "行业",
-      "action": "早期训练"
+      "id": "R793",
+      "hypothesis": "领先",
+      "action": "供需和价格"
     },
     {
-      "id": "R787",
-      "hypothesis": "共同窗口",
-      "action": "训练和样本"
+      "id": "R794",
+      "hypothesis": "信用货币",
+      "action": "共同点"
     },
     {
-      "id": "R788",
-      "hypothesis": "时间差",
-      "action": "对齐月份"
+      "id": "R795",
+      "hypothesis": "行业与美元",
+      "action": "实际时钟"
     },
     {
-      "id": "R789",
-      "hypothesis": "复核",
-      "action": "版本"
+      "id": "R796",
+      "hypothesis": "样本",
+      "action": "方法限制"
     }
   ],
-  "resume": "按 design783.md 核查早期原件和相同时钟。",
+  "resume": "按 design790.md 用新版目录重建月报时钟，旧样本不补。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
