@@ -780,7 +780,14 @@
     "R772 方向",
     "R773 分段贡献",
     "R774 独有预警",
-    "R775 机械基数"
+    "R775 机械基数",
+    "R776 制造业原始发布",
+    "R777 年度季调",
+    "R778 区域与全国",
+    "R779 四轴增量",
+    "R780 行业传导",
+    "R781 错误时钟",
+    "R782 集中度"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -921,42 +928,42 @@
   ],
   "next": [
     {
-      "id": "R776",
-      "hypothesis": "制造业调查",
-      "action": "月度原件"
+      "id": "R783",
+      "hypothesis": "历史原件",
+      "action": "早期字段"
     },
     {
-      "id": "R777",
-      "hypothesis": "修订",
-      "action": "季调与原版"
+      "id": "R784",
+      "hypothesis": "季调差",
+      "action": "旧样本"
     },
     {
-      "id": "R778",
-      "hypothesis": "传导",
-      "action": "订单和价格"
+      "id": "R785",
+      "hypothesis": "全国",
+      "action": "早期训练"
     },
     {
-      "id": "R779",
-      "hypothesis": "宏观预测",
-      "action": "四轴增量"
+      "id": "R786",
+      "hypothesis": "行业",
+      "action": "早期训练"
     },
     {
-      "id": "R780",
-      "hypothesis": "市场预测",
-      "action": "行业"
+      "id": "R787",
+      "hypothesis": "共同窗口",
+      "action": "训练和样本"
     },
     {
-      "id": "R781",
-      "hypothesis": "季调反证",
-      "action": "事后偏差"
+      "id": "R788",
+      "hypothesis": "时间差",
+      "action": "对齐月份"
     },
     {
-      "id": "R782",
-      "hypothesis": "集中度",
-      "action": "大事件"
+      "id": "R789",
+      "hypothesis": "复核",
+      "action": "版本"
     }
   ],
-  "resume": "按 design776.md 独立提取逐月发行文件。",
+  "resume": "按 design783.md 核查早期原件和相同时钟。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

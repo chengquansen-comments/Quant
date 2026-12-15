@@ -1,0 +1,1147 @@
+{
+  "bos_dif.csv": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/Historical-Data/Diffusion-Indexes/bos_dif.csv?sc_lang=en",
+    "sha256": "94e4da9f44cc6f4137c4cb173190f512697fcfdd31ff4b6214db73268998115a",
+    "initial": "ok"
+  },
+  "bos_history.csv": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/Historical-Data/Data-Series/bos_history.csv?sc_lang=en",
+    "sha256": "3bdc12e523fb7849e5ee617e1476f422fb2880ea991cf3c505576d9e5ff87305",
+    "initial": "ok"
+  },
+  "2026-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos1126.pdf?sc_lang=en",
+    "sha256": "d51be6bd74b3641e79488932744dbbe81941b6c00b451e8d997bd7db4c80e2a1",
+    "initial": "ok"
+  },
+  "2026-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos1026.pdf?sc_lang=en",
+    "sha256": "10c4ec6bb260732a98c5b244a79a21eb88ab0461f298ba3f92c6e4a4bdda8e3d",
+    "initial": "ok"
+  },
+  "2026-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0926.pdf?sc_lang=en",
+    "sha256": "cfed55a83c69c1eacc74bc79eff3411bb7b7c9e8d923c61f127a56bcbeaabc0f",
+    "initial": "ok"
+  },
+  "2026-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0826.pdf?sc_lang=en",
+    "sha256": "c1374d953c0b299151697f454ad673815d31bbc6d4d3254e057d87b4d5d6ff8e",
+    "initial": "ok"
+  },
+  "2026-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0726.pdf?sc_lang=en",
+    "sha256": "0066331a9af42f96169823d9ac5fda4db5c47141451a310aec5fb2933ca0212e",
+    "initial": "ok"
+  },
+  "2026-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0626.pdf?sc_lang=en",
+    "sha256": "34fc7168e6f04ce1f66b6de7913f53005a92a9f8250fb59ac8e656ff1c7a7bb5",
+    "initial": "ok"
+  },
+  "2026-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0526.pdf?sc_lang=en",
+    "sha256": "e4f66ae1b8303aaa2ad80698a3987689bbffe827550d4146b4177e2e0155a896",
+    "initial": "ok"
+  },
+  "2026-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0426.pdf?sc_lang=en",
+    "sha256": "d372d63b527b8cf9ccbe14cb768a3c69ac1c4e351b894966e7f6dd7061fc75e3",
+    "initial": "ok"
+  },
+  "2026-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0326.pdf?sc_lang=en",
+    "sha256": "4b0fa044fd4f3232243bdc5801ba132a951c91bac0879fb9e90ef7b5b337feff",
+    "initial": "ok"
+  },
+  "2026-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0226.pdf?sc_lang=en",
+    "sha256": "ad2f69e97f2d9c84f02091923b6762d783402612e6189a3c3a84a20b901e3abd",
+    "initial": "ok"
+  },
+  "2026-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos0126.pdf?sc_lang=en",
+    "sha256": "0dd6b3c267dadfcd45f1d6fa482a898f37ffbbf68dbc9538719fdc1e36cc167d",
+    "initial": "ok"
+  },
+  "2025-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos1225.pdf?sc_lang=en",
+    "sha256": "88ab98d469fff0ed5632feefc6733bbabc33118779c2c7ad6605fbd612eea4f5",
+    "initial": "ok"
+  },
+  "2025-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos1125.pdf?sc_lang=en",
+    "sha256": "332e790b052e488bb40d31b9d925199d9feca3aa519ae5ab81a4a740dd2802f6",
+    "initial": "ok"
+  },
+  "2025-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos1025.pdf?sc_lang=en",
+    "sha256": "7afc27aff6f5adbb7ac7d1adf65ef2d5b3586f62829f0dc0ebe6a538d0307e7a",
+    "initial": "ok"
+  },
+  "2025-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0925.pdf?sc_lang=en",
+    "sha256": "03de36a712db743d2a9926f0e526544a3acacd30bc90e81d14f374fe03602847",
+    "initial": "ok"
+  },
+  "2025-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0825.pdf?sc_lang=en",
+    "sha256": "5b1475f9f28927d686186e3324b363b91737caef23b5d00df41e111739c6f200",
+    "initial": "ok"
+  },
+  "2025-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0725.pdf?sc_lang=en",
+    "sha256": "8b039792ef8f003daf8d6a797d44b97cc72fdf41ec5e3766276b32c2c4120fcb",
+    "initial": "ok"
+  },
+  "2025-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0625.pdf?sc_lang=en",
+    "sha256": "c00e27ced84990c4bd3ead4186edb8f6e7edeab5fb2df1128ee3983019b9bbd5",
+    "initial": "ok"
+  },
+  "2025-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0525.pdf",
+    "sha256": "237e909214f43e1753db8ba6969a56b0d1a8d65b2e4a4e0b0edf4c3796702856",
+    "initial": "ok"
+  },
+  "2025-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0425.pdf?sc_lang=en",
+    "sha256": "beed33e36454ae461fcf0f94e38a2eed6fb6831d77b7b799a60363ba81216a59",
+    "initial": "ok"
+  },
+  "2025-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0325.pdf",
+    "sha256": "be85f0a9c562ac53a9a649aee82affbb56fec1bff40c1e23ac3042d086731131",
+    "initial": "ok"
+  },
+  "2025-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0225.pdf",
+    "sha256": "739079d99e4ec4cc608f657b3f373d9a5aa5ab4bd800c6ae784af0c8924c0046",
+    "initial": "ok"
+  },
+  "2025-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2025/bos0125.pdf?sc_lang=en",
+    "sha256": "43e11926cf862b72d585632ac7382846bd3f12f85a6e8a3da60cf92e57d2f5ed",
+    "initial": "ok"
+  },
+  "2024-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos1224.pdf?sc_lang=en",
+    "sha256": "d36c8f8021bfc9fed56a9a3be06afeca6ef2ebf302c5b304520d6641445a0e11",
+    "initial": "ok"
+  },
+  "2024-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos1124.pdf?sc_lang=en",
+    "sha256": "abbe0082f7eceb751bd4554619b9d2afae65a6e5eb5ff054c1606cfc6c312c15",
+    "initial": "ok"
+  },
+  "2024-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos1024.pdf",
+    "sha256": "ead49dc6a971d75f5340a26ca0558db0308e876933f09193da5e44c1f09aec46",
+    "initial": "ok"
+  },
+  "2024-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0924.pdf",
+    "sha256": "e8996d1081e923a8801454ad421b98f8cbde9099b898c2b8620fba703f17ce4a",
+    "initial": "ok"
+  },
+  "2024-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0824.pdf?sc_lang=en",
+    "sha256": "de94836338005490bd6823511775db8ee182cbbfabe4a36d733c5bb3133d3d57",
+    "initial": "ok"
+  },
+  "2024-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0724.pdf?sc_lang=en",
+    "sha256": "9baad8d08b7fd4f3352642579c5378424f21806814f5a6c85dbcf929b282d664",
+    "initial": "ok"
+  },
+  "2024-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0624.pdf?sc_lang=en",
+    "sha256": "0d229843b6f491892073d3b7d658304ef25eb0886786da84c2fd004bce1311f6",
+    "initial": "ok"
+  },
+  "2024-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0524.pdf?sc_lang=en",
+    "sha256": "808ed762dd7a7aeebae43572d300adaad67dd6353638bd8d775fd0c9ebdeaad9",
+    "initial": "ok"
+  },
+  "2024-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0424.pdf?sc_lang=en",
+    "sha256": "8321b181abe93baeee7a4ae4b5b5f68a8a7a03f2a65281b7e644f3c0b40f46d2",
+    "initial": "ok"
+  },
+  "2024-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0324.pdf?sc_lang=en",
+    "sha256": "6a92bcadb3baaad2b9158071bb9e4613b4157b2eeba2ca6f27d0785be83d6c54",
+    "initial": "ok"
+  },
+  "2024-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0224.pdf?sc_lang=en",
+    "sha256": "96163c83db985b213bfe8fe6c48fd64e4b946090bdc90599dd5c55114d52d94e",
+    "initial": "TimeoutError"
+  },
+  "2024-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2024/bos0124.pdf",
+    "sha256": "e280deb910af967e1f026635a2d63eb2eabf68a756c9e0a9633cd3073c2abf16",
+    "initial": "ok"
+  },
+  "2023-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos1223.pdf?sc_lang=en",
+    "sha256": "a0eb6b4a95258e9422b1cf93092df6b5c307939975596a0978ad42e8d805344e",
+    "initial": "ok"
+  },
+  "2023-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos1123.pdf?sc_lang=en",
+    "sha256": "ab7420f44f0d8ec7432a49e858c343fd9bfc56ffa2d7d72f91f67fb774b757d5",
+    "initial": "ok"
+  },
+  "2023-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos1023.pdf?sc_lang=en",
+    "sha256": "16a1674db9604988f36ee60960d8ce3ac604f859b837205596cc98ba2771de04",
+    "initial": "ok"
+  },
+  "2023-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0923.pdf?sc_lang=en",
+    "sha256": "9d32da93470dcc35cfd47b29715bd3c116df5a0030724e09be3ff35c4dfdc23b",
+    "initial": "ok"
+  },
+  "2023-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0823.pdf?sc_lang=en",
+    "sha256": "a32f770867af30ac1afae30c782094425a1499a907639bc2755a5be31512c805",
+    "initial": "ok"
+  },
+  "2023-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0723.pdf?sc_lang=en",
+    "sha256": "c9a2424dd13d6bb3ca080c8cf2d3349e7cdda3ae2bf535dda2ac7edfa54c8c64",
+    "initial": "ok"
+  },
+  "2023-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0623.pdf",
+    "sha256": "065df7f523f9133ea3391ba09da2a4b56e9c4f0282b741292f87932ee7369132",
+    "initial": "ok"
+  },
+  "2023-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0523.pdf",
+    "sha256": "020395b55a45168874783887ed34cbb6eaa49291d4a621c027de9c4f82c473c2",
+    "initial": "ok"
+  },
+  "2023-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0423.pdf?sc_lang=en",
+    "sha256": "1757a68e64ab96f4bdf6a1dfa28d745b73e878bb2a8162209530359ab0421bcd",
+    "initial": "ok"
+  },
+  "2023-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0323.pdf",
+    "sha256": "c5cd7e1d60897f890cadd057fbc74fe95910528331e05232c7042c9595b83061",
+    "initial": "ok"
+  },
+  "2023-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0223.pdf",
+    "sha256": "8a136058155b2d6606ff4f6348b06dba6cf51b543377da934e21a55fe9e7c986",
+    "initial": "ok"
+  },
+  "2023-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2023/bos0123.pdf?sc_lang=en",
+    "sha256": "99fb2016bd2c7e4ff7e56083925838bb1a03da3b724b945cc4ef99a39018bf86",
+    "initial": "ok"
+  },
+  "2022-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos1222.pdf?sc_lang=en",
+    "sha256": "33c60c81979712ff26543148a01f534a3a3d43e10143e3cf97cbb28595f6e122",
+    "initial": "ok"
+  },
+  "2022-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos1122.pdf?sc_lang=en",
+    "sha256": "abb150967a3904d77cf774a1b3a3e9d3ff6143119880a501deaf50c06d5aea52",
+    "initial": "ok"
+  },
+  "2022-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos1022.pdf?sc_lang=en",
+    "sha256": "133fbe98a61aa423c9e7b231ba48b7189ae7b1e6e77f76581364860bcc606f2c",
+    "initial": "ok"
+  },
+  "2022-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0922.pdf?sc_lang=en",
+    "sha256": "63a3ae14bd68c47e72458c51ac0b2ed6856afc6f8f9770f05c8712a85829b811",
+    "initial": "ok"
+  },
+  "2022-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0822.pdf?sc_lang=en",
+    "sha256": "299bfca6134808ae63e48b94a3eae36ca14452271bf76656d1e7cbc0ed8c23c3",
+    "initial": "ok"
+  },
+  "2022-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0722.pdf?sc_lang=en",
+    "sha256": "dfe30539f910777cd75e63cef0623835e8a2bfa468e3ed7e23a216bf620c6a42",
+    "initial": "ok"
+  },
+  "2022-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0622.pdf?sc_lang=en",
+    "sha256": "0b1519c88ea4be93892624c0a5c9dde5d4a44faaf061b62d32cb20a1f7289de8",
+    "initial": "ok"
+  },
+  "2022-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0522.pdf?sc_lang=en",
+    "sha256": "9e40983bf9f8a1a8ccb20d21de92d8fda2672f1b80f5312802da6aefcff77386",
+    "initial": "ok"
+  },
+  "2022-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0422.pdf",
+    "sha256": "9580b62f00485e3d6cb811e03646f1c036c11629e8dbde74a83c25f44b117780",
+    "initial": "ok"
+  },
+  "2022-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0322.pdf",
+    "sha256": "ecd38c4dcd4de41c46265899a1cce2985ee86a99ed22805dd7eca679f88e2311",
+    "initial": "ok"
+  },
+  "2022-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0222.pdf?sc_lang=en",
+    "sha256": "9ce90f1d9127dbd032cccfd4223cabc9f481908c45015433a86cb3e4aa59fa6e",
+    "initial": "ok"
+  },
+  "2022-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2022/bos0122.pdf",
+    "sha256": "6ff095ce3b63011334533f8cd6ef96a7d01316fa1b5b495ee933a630b7e0ae77",
+    "initial": "ok"
+  },
+  "2021-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos1221.pdf",
+    "sha256": "af48842bd3e48cfc0bb26ec64556f858dfe57dd1a71fd3e5e48555e4bac3b250",
+    "initial": "ok"
+  },
+  "2021-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos1121.pdf?sc_lang=en",
+    "sha256": "907f07864c461b597d53c4443ed88f2d9ec26316a6ae136bb64bfd8bf43b5f12",
+    "initial": "ok"
+  },
+  "2021-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos1021.pdf?sc_lang=en",
+    "sha256": "91ca20a20c40633a02a8db79e1bba41d6b659edc837da58241b4e83507fa6716",
+    "initial": "ok"
+  },
+  "2021-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0921.pdf",
+    "sha256": "8eb945be7ff61175fe87f16e48a3082e4f18df19668189f9e74152a8c075664a",
+    "initial": "ok"
+  },
+  "2021-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0821.pdf?sc_lang=en",
+    "sha256": "6d952677a51f3865afedc73b66ca034f5b37621ceef21e99e2d0aa81b31d6f91",
+    "initial": "ok"
+  },
+  "2021-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0721.pdf?sc_lang=en",
+    "sha256": "72599f30cffdd4093288c45cc6d80f89973acf254ab97cb1a516cb53b89e8162",
+    "initial": "ok"
+  },
+  "2021-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0621.pdf?sc_lang=en",
+    "sha256": "be75a0b2028c7ac8672e8b10e7e6eb91a000463b0825e3ae51a9e64e6ff63922",
+    "initial": "ok"
+  },
+  "2021-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0521.pdf",
+    "sha256": "45e6ec209cee59dd472e17743c82518185cee295df5eeefb15d49d50fd81df7f",
+    "initial": "ok"
+  },
+  "2021-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0421.pdf",
+    "sha256": "6c3a87d91e0a8628a86aba9d732a6d270ac7bb0276d18ca0cc7c4fbd92a7a2bf",
+    "initial": "ok"
+  },
+  "2021-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0321.pdf?sc_lang=en",
+    "sha256": "822b5246dc54878b0cca7d3a73b168d781ac6c7331f31c9bff4a527882350912",
+    "initial": "ok"
+  },
+  "2021-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0221.pdf?sc_lang=en",
+    "sha256": "86ce28447026bf40eb25b9c0b72b065344aca20e0a0c489f2d2489eed6697a45",
+    "initial": "ok"
+  },
+  "2021-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2021/bos0121.pdf?sc_lang=en",
+    "sha256": "a9e9a33d6305843cc8728d5a8093397c52e8e038235e7851f40fab94098c65e7",
+    "initial": "ok"
+  },
+  "2020-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos1220.pdf?sc_lang=en",
+    "sha256": "f70f0966b591cc58abdac1a0a37cadb5f1dfaaf32d55bf10100d42f424231e76",
+    "initial": "ok"
+  },
+  "2020-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos1120.pdf",
+    "sha256": "0cd3cb4600d8c960e2cfe4134f08f57a4ff19065c81e208003a7e38d610210c7",
+    "initial": "ok"
+  },
+  "2020-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos1020.pdf?sc_lang=en",
+    "sha256": "de198b189dfd9dc944f4170cf22a45b21e78132c0861cfce2d100200fdf208be",
+    "initial": "ok"
+  },
+  "2020-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0920.pdf",
+    "sha256": "bf32f7bf719a17fffa9bdc4602a788d2526b93491fb4cfa64ba7ad16f855f349",
+    "initial": "ok"
+  },
+  "2020-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0820.pdf?sc_lang=en",
+    "sha256": "d6e971a4f86ebdfc114aba59f49795bfb1b5ed69a48d8e0e0d2dc7680fe289a2",
+    "initial": "ok"
+  },
+  "2020-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0720.pdf?sc_lang=en",
+    "sha256": "bbdcc16c93584ad87ee24fc38ee21157ae5bc3457986b9643a1b2d618d569e27",
+    "initial": "ok"
+  },
+  "2020-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0620.pdf?sc_lang=en",
+    "sha256": "c650ac14589d535bb310492157408f98de4cd33a3da126b99a37f5311f755e2d",
+    "initial": "ok"
+  },
+  "2020-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0520.pdf?sc_lang=en",
+    "sha256": "89f8efd3d0b9861a16a682de75630f1fbe1290d70be7e0e02347d443cfecd409",
+    "initial": "ok"
+  },
+  "2020-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0420.pdf?sc_lang=en",
+    "sha256": "dde7db6241b737252de659c8a5d0c50fbde0ca65599fd7c5cb1b6fc4a1314f38",
+    "initial": "ok"
+  },
+  "2020-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0320.pdf?sc_lang=en",
+    "sha256": "45ec09d82b86aec5f8510d16e3ac999ed2e88c4cc0e431a82849725c9a32108c",
+    "initial": "ok"
+  },
+  "2020-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0220.pdf?sc_lang=en",
+    "sha256": "5d8a8ee008f5d404bf201f219c13a14f3cdf1dc1211f8407ef944323df6dbcf0",
+    "initial": "ok"
+  },
+  "2020-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2020/bos0120.pdf?sc_lang=en",
+    "sha256": "d9f09afdd2e76d21d6e2fa68059e0aa5c1605a6d5900b21c70faf388285db481",
+    "initial": "ok"
+  },
+  "2019-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos1219.pdf",
+    "sha256": "e7aa270138a638d4902864d2cb1f174c2614830b0dbbaa591bae92a22c933b06",
+    "initial": "ok"
+  },
+  "2019-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos1119.pdf",
+    "sha256": "41eccdd639248be3ff7e1ac549b437896ac0f9bf94fb8e73a1f1ad6fb3f8f300",
+    "initial": "ok"
+  },
+  "2019-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos1019.pdf",
+    "sha256": "be5031bafa1f0515cb0242664c6fcfd485e36f59bf2b2637dffc125724f22c0d",
+    "initial": "ok"
+  },
+  "2019-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0919.pdf",
+    "sha256": "2ef63809fe24fbf0f6fb3f5772b090d3054849a9249341efc01c210decc32ac7",
+    "initial": "ok"
+  },
+  "2019-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0819.pdf",
+    "sha256": "63c87a4efa44c92265fbd22800bfb3a91b9eccca1b1ff820fa7435e01df02d4f",
+    "initial": "ok"
+  },
+  "2019-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0719.pdf",
+    "sha256": "4ff180ab8f6316689e5b2ee39fe6670fc73d1c9a259b2dd43e1484591f1a2171",
+    "initial": "ok"
+  },
+  "2019-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0619.pdf",
+    "sha256": "0f6ff7a9192c05b94aebc6c438a3b96122be1ea2f237952b012ce47a5c47d589",
+    "initial": "ok"
+  },
+  "2019-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0519.pdf",
+    "sha256": "fb9a88db88496b315d9c34fe7af8d630f9e020068ce1f84a1d15edfc218f936b",
+    "initial": "ok"
+  },
+  "2019-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0419.pdf",
+    "sha256": "3ef7f9cfff265f9cfb33b55b66411735475b01417d149cc3581f50f935aaa17b",
+    "initial": "ok"
+  },
+  "2019-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0319.pdf",
+    "sha256": "4aec80290b864c5dbb60bda8be6cd1cc12bfa1a926c3101152eae7afdf49da72",
+    "initial": "ok"
+  },
+  "2019-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0219.pdf",
+    "sha256": "c882788a9694b633b2f7e0b95b6f1b8147e0974b785aab7c939915ac4754347f",
+    "initial": "ok"
+  },
+  "2019-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2019/bos0119.pdf",
+    "sha256": "750e83d4bd3e6a21805a046ad18c8c7cdd7191daa6f01c7d734f553c7a0687c5",
+    "initial": "ok"
+  },
+  "2018-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos1218.pdf",
+    "sha256": "4e953c9f535cf0a5ab8c868b54b332ddfb033d4689dae2a9ee4ec8e2836252f5",
+    "initial": "ok"
+  },
+  "2018-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos1118.pdf",
+    "sha256": "59c3d7a4d3faf09d509c558e9154b96733acb26d30c3ec0a608c54e2648c7daa",
+    "initial": "ok"
+  },
+  "2018-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos1018.pdf",
+    "sha256": "2eeeea1a0db0a082b83af6828996dd0724578b5cc13187b48acd99ab6af05793",
+    "initial": "ok"
+  },
+  "2018-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0918.pdf",
+    "sha256": "f7d3e5957c60ec094bd955d1499b659a1fa34e0f81a239b2ef66afb26044bb95",
+    "initial": "ok"
+  },
+  "2018-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0818.pdf",
+    "sha256": "e5cfb76f4984b96e9c685fa26bb5b2afc8b952901c0fef76ddc4107efb743214",
+    "initial": "ok"
+  },
+  "2018-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0718.pdf",
+    "sha256": "e42980e2fcb988ec0d669bffd5ded08b7d02b858502b65d3cdb1f77cafbf7eb8",
+    "initial": "ok"
+  },
+  "2018-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0618.pdf",
+    "sha256": "3f5f33640fcbdbbc1b897b3f9e149e4545fa50c7b8f1bc759693dc225df1d4f8",
+    "initial": "ok"
+  },
+  "2018-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0518.pdf",
+    "sha256": "3387e5d8a1f0a07acb006a2262c30e39ee16e1431dcd71b90f7faae117dd2f05",
+    "initial": "ok"
+  },
+  "2018-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0418.pdf",
+    "sha256": "8d01501c54eea7fc1c38d8a33e8a16da18d5cf3331dd46a1093dd9885dd03243",
+    "initial": "ok"
+  },
+  "2018-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0318.pdf",
+    "sha256": "8df90aadd03bf6ca40a20a491fc332ec9df555ffe3d3ec149bcb41327e35bad5",
+    "initial": "ok"
+  },
+  "2018-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0218.pdf",
+    "sha256": "d0fd7daf6ee95b95e1904c5e1643539fa27016bc63bccb10ca716b0b73543d9e",
+    "initial": "ok"
+  },
+  "2018-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2018/bos0118.pdf",
+    "sha256": "bc5b49eb7f33ad90c6ea01b23f40ebafd77c14e34691bbaceaca8c1340b78a7a",
+    "initial": "ok"
+  },
+  "2017-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos1217.pdf",
+    "sha256": "3768b31fa46523d9f1db73f02111cc1dbc515cb6f1678f6edb81b4ed422596b1",
+    "initial": "ok"
+  },
+  "2017-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos1117.pdf",
+    "sha256": "341e4bd1193e16e1257ab909f18ac9fb2cc2c18da3cdaeffc5a64d145aa3219f",
+    "initial": "ok"
+  },
+  "2017-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos1017.pdf",
+    "sha256": "cbc3869c1a320625fe4a0c90794f94fb79881aded6f71d72f379bf26dd39e838",
+    "initial": "ok"
+  },
+  "2017-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0917.pdf",
+    "sha256": "11d0d37f6871fbb80daf359809c551fa6ce81139f8e064aab87003c6d46b3544",
+    "initial": "ok"
+  },
+  "2017-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0817.pdf",
+    "sha256": "5ebafa4f62986d58a0839c67846e325e50ccdab929840edc26aa76a486f783af",
+    "initial": "ok"
+  },
+  "2017-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0717.pdf",
+    "sha256": "71f50736868c3e2c6fdedfb9cd1335b964473ee9fdd8e6e915a78ee31328a423",
+    "initial": "ok"
+  },
+  "2017-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0617.pdf",
+    "sha256": "114c2605973fd1d3b88fc4231b05b07db24691e40e9ddc7194bcba8c60abc94c",
+    "initial": "ok"
+  },
+  "2017-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0517.pdf",
+    "sha256": "f6a2ed022e1ab5d35efefa1a0d1d02f82ff16c3eff40a7598822856d225cd02e",
+    "initial": "ok"
+  },
+  "2017-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0417.pdf",
+    "sha256": "89a01054bac286f70df1745cc6ef3cabeadaac4f07f479523396575d20d197b5",
+    "initial": "ok"
+  },
+  "2017-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0317.pdf",
+    "sha256": "26ef8d463946a61685365833b929e89332d0bcb955df35e56d2953eb0cd5acca",
+    "initial": "ok"
+  },
+  "2017-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0217.pdf",
+    "sha256": "e08ace8cd49d28603c5b0cdc1dc9d3489799594bd1f3d0f4f24da13a32b38fd4",
+    "initial": "ok"
+  },
+  "2017-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2017/bos0117.pdf",
+    "sha256": "db3c7081dd6bb7122f9aa647d7c64d8d3b0afd55d3c55d931ced90ae45d4e731",
+    "initial": "ok"
+  },
+  "2016-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos1216.pdf",
+    "sha256": "9167824a7cc7f6d5de57f2559a910266add84ef7efbd7fdd631772522ab541c0",
+    "initial": "ok"
+  },
+  "2016-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos1116.pdf",
+    "sha256": "36b85ac52a2c1061d1895479d3067bfe91cb910e3602d629dc499eb70e2c586e",
+    "initial": "ok"
+  },
+  "2016-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos1016.pdf",
+    "sha256": "e6e22f512606ad1a8e91778f5e4eda55533a79f030ee0053e786747a7b5d4407",
+    "initial": "ok"
+  },
+  "2016-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0916.pdf",
+    "sha256": "e45846d2df9871828b19b2117982d8af3604c6f321cfcec72815a2802c34450e",
+    "initial": "ok"
+  },
+  "2016-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0816.pdf",
+    "sha256": "7cea9f610fcba2ad58416d3d2e2ea8e11d36c149962142d786fe5cee723c1b8c",
+    "initial": "ok"
+  },
+  "2016-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0716.pdf",
+    "sha256": "168126221eb93240c17d1baa4ee3c9c3dcd204561a84fb8fd0627c4b1436b7f4",
+    "initial": "ok"
+  },
+  "2016-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0616.pdf",
+    "sha256": "f359334e813941dac616292d403cbd50c664f2674660a3726e3fee6d968fe9b9",
+    "initial": "ok"
+  },
+  "2016-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0516.pdf",
+    "sha256": "ddce9f74f8ce4284928a8168fa346e71dd12941e3a5a2a0f865e22fe7e6e0c4e",
+    "initial": "ok"
+  },
+  "2016-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0416.pdf",
+    "sha256": "0af04fea6b844d2d9b34d11a4c81e2ed349f6d719ba5a0043a78d984c769d834",
+    "initial": "ok"
+  },
+  "2016-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0316.pdf",
+    "sha256": "67721981d25e33aca260eae3d6e4b35c7e436e05ef1dd657aa1d328503b1b614",
+    "initial": "ok"
+  },
+  "2016-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0216.pdf",
+    "sha256": "2feb28b462275a3880c804285176705142c03334a9be96067c4b75033486b5ad",
+    "initial": "ok"
+  },
+  "2016-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2016/bos0116.pdf",
+    "sha256": "42dde6efb46bd46ce959dc3dc3a6292d634c43b704540f688520c25adc45f015",
+    "initial": "ok"
+  },
+  "2015-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos1215.pdf",
+    "sha256": "d5f8c4c970a7488463d1b18d33d4d1a22ea2f703457f0bc2bcb5fc2d99a58b7d",
+    "initial": "ok"
+  },
+  "2015-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos1115.pdf",
+    "sha256": "37deaef5e001a8003200b83c272c119fa2b2be80622c4f40e75c16d8c74168ad",
+    "initial": "ok"
+  },
+  "2015-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos1015.pdf",
+    "sha256": "afae424487b7c97faffb78badf0878ed6747af74f812054833347c60eb1219f8",
+    "initial": "ok"
+  },
+  "2015-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0915.pdf",
+    "sha256": "28bdc664cffa0bed0f6a489f47692f4c9bf735b3e6d0de077dc45f87b8e4c0f3",
+    "initial": "ok"
+  },
+  "2015-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0815.pdf",
+    "sha256": "a36ad78dac0ac14eca91ed7bc3a1288221928cba54ec55bcb364a41357223b5e",
+    "initial": "ok"
+  },
+  "2015-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0715.pdf",
+    "sha256": "57fe624c1c819c671dae8fe1251cedc9c953cfccba2d2ef557c225543c0e8f74",
+    "initial": "ok"
+  },
+  "2015-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0615.pdf",
+    "sha256": "567b301bec5ce636130aa685ef8c0689e09f50b439f4e605b835ac9035c026de",
+    "initial": "ok"
+  },
+  "2015-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0515.pdf",
+    "sha256": "3f61000bd52414ba9ea8f3211a784688b06062b81856f2bd1831afe9211f927b",
+    "initial": "ok"
+  },
+  "2015-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0415.pdf",
+    "sha256": "159a06b29cdd5b91ffa3d90160d5fa33c64a80c545d304b43ec6f010e16ffa6e",
+    "initial": "ok"
+  },
+  "2015-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0315.pdf",
+    "sha256": "f8d3b9a9ff2c43d95bc5eeea41b006655d3a1052efd59602e8e5ac72e19f7f17",
+    "initial": "ok"
+  },
+  "2015-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0215.pdf",
+    "sha256": "b6777aa30f3ae049311c3d48ef71a370d804fb3c920a3a5c7c9720551ba2875b",
+    "initial": "ok"
+  },
+  "2015-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2015/bos0115.pdf",
+    "sha256": "0ae7cdb54a66413bd939497020a85d1925cea0d92a1aaddc9733decba6849a57",
+    "initial": "ok"
+  },
+  "2014-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos1214.pdf?sc_lang=en",
+    "sha256": "7fcd78ad7f3f52b25442713655b6fa05d7b7b0e41be7b27e927b7a258b946c65",
+    "initial": "ok"
+  },
+  "2014-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos1114.pdf?sc_lang=en",
+    "sha256": "86255b32f46428a404c2cbd1c626648d8be374d479fa9546475d984d5b607550",
+    "initial": "ok"
+  },
+  "2014-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos1014.pdf?sc_lang=en",
+    "sha256": "4a120c33ca5ed2a6eda90b853968b5508590684d0229a52b20d26dbaa26b7166",
+    "initial": "ok"
+  },
+  "2014-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0914.pdf?sc_lang=en",
+    "sha256": "68f40ef10682c1fb7dbf0a8548cabf0b6de8559033baafb1fa61ffae001703ec",
+    "initial": "ok"
+  },
+  "2014-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0814.pdf?sc_lang=en",
+    "sha256": "bfeb17946aca0c84075ae3a6fba448030f248bf1c51dad7b22ce39402ab9fa8d",
+    "initial": "ok"
+  },
+  "2014-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0714.pdf?sc_lang=en",
+    "sha256": "1940be9d2c0dc70a9bd6e2421380b624265229808ee555dca86f9049f1fd2058",
+    "initial": "ok"
+  },
+  "2014-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0614.pdf?sc_lang=en",
+    "sha256": "721292e637a01843eb2b409f3c49cfc56f9ec40b9614ffc89ec92928de600567",
+    "initial": "ok"
+  },
+  "2014-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0514.pdf?sc_lang=en",
+    "sha256": "ebf036fc0bb6f51687fb4d36f606f0ff7a113872d6231a62f911fe455b85bd8b",
+    "initial": "ok"
+  },
+  "2014-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0414.pdf?sc_lang=en",
+    "sha256": "e0ef93d9e898c84542eeb99da8560a7bf960b1beeb855ce1874a6a713f88d0b8",
+    "initial": "ok"
+  },
+  "2014-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0314.pdf?sc_lang=en",
+    "sha256": "7bc456c991eb8c288ad9e18fb0d1d06335cad3c5bb189d54efbc917dc13d6754",
+    "initial": "ok"
+  },
+  "2014-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0214.pdf?sc_lang=en",
+    "sha256": "a824fee844ab979ae31c5f947f5955d4f32b5c3ca7a6bb8283a2d2c851020188",
+    "initial": "ok"
+  },
+  "2014-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2014/bos0114.pdf?sc_lang=en",
+    "sha256": "c2d0944d4233aec28a45fdd8f116ed87acc90c7fad0c867fa9180fa622ed187f",
+    "initial": "ok"
+  },
+  "2013-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos1213.pdf?sc_lang=en",
+    "sha256": "344dfc1885aa501b19bb1497c8c285ec68896ec7f167e40b1d0859d9070150b3",
+    "initial": "ok"
+  },
+  "2013-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos1113.pdf?sc_lang=en",
+    "sha256": "ac3d47bf59aea19654e1ac0f9127d0575eb72365a879ffcbec0eec45d158de37",
+    "initial": "ok"
+  },
+  "2013-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos1013.pdf?sc_lang=en",
+    "sha256": "abad932199cd1c0d0a6612b8a4f5ebef89548cfec8bcf993a1ed6a06f60ab6cb",
+    "initial": "ok"
+  },
+  "2013-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0913.pdf?sc_lang=en",
+    "sha256": "a04a9d1cb19b7d59cdccf5e3101892d24b5ca76c66f5d1cba3c3adeb3ddbca47",
+    "initial": "ok"
+  },
+  "2013-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0813.pdf?sc_lang=en",
+    "sha256": "249d0b0fa5a47a24626e965bfe10c2d254d607da25421b3cee978139695c7997",
+    "initial": "ok"
+  },
+  "2013-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0713.pdf?sc_lang=en",
+    "sha256": "d97745bc2e41a5ec8f9cb6ec186911ffeeef7b60d761aa7e31004e8dcaf9c478",
+    "initial": "ok"
+  },
+  "2013-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0613.pdf?sc_lang=en",
+    "sha256": "e7503e1d5a8122aba112a648d4d51619c2f2d44962a7f0ea6f6274887038e315",
+    "initial": "ok"
+  },
+  "2013-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0513.pdf?sc_lang=en",
+    "sha256": "738003a760aefad9eb2ebed8185de2032f8bed7f2b2dab986662a87dc112d06d",
+    "initial": "ok"
+  },
+  "2013-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0413.pdf?sc_lang=en",
+    "sha256": "58f077de502b1c4d0b32d96852f9789aa51aa84c8fc4b43af123519ea489a364",
+    "initial": "ok"
+  },
+  "2013-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0313.pdf?sc_lang=en",
+    "sha256": "a57e065a035974882aaf3818aa723745140e743a945c40c2e0ec8c973609d321",
+    "initial": "ok"
+  },
+  "2013-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0213.pdf?sc_lang=en",
+    "sha256": "5506219fa828544a97f216657a1bf2dedc01caf1f3313e270eb038d6f81de88e",
+    "initial": "ok"
+  },
+  "2013-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2013/bos0113.pdf?sc_lang=en",
+    "sha256": "ca5675dd9b64c8c7e6c6e3ebfd9ccf29d2d6dd922494564e7aa086d1675b195b",
+    "initial": "ok"
+  },
+  "2012-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/BOS1212.pdf?sc_lang=en",
+    "sha256": "1e6a0fced0d2bbaee95047b62cd0eb2ec91a9f5ad82b05497d9e3e3ee02475eb",
+    "initial": "ok"
+  },
+  "2012-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos1112.pdf?sc_lang=en",
+    "sha256": "52e946a3d71a193d3db151dd5a45c215de2a74fa372a9119fae16bdcfd9d7ea8",
+    "initial": "ok"
+  },
+  "2012-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos1012.pdf?sc_lang=en",
+    "sha256": "823d08bdff5d0d2d5efc0102130c979f424d42a07a26e9339a5bc31a22103d1f",
+    "initial": "ok"
+  },
+  "2012-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0912.pdf?sc_lang=en",
+    "sha256": "d78d73cbeba7160836a8243817a1a31e429020cb1659c961ce3a197a12f6fc1e",
+    "initial": "ok"
+  },
+  "2012-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0812.pdf?sc_lang=en",
+    "sha256": "df785e6937a7b772c05a80c2f6d7ef6aabaa1613e914dd2b083d022ea57a1d51",
+    "initial": "ok"
+  },
+  "2012-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0712.pdf?sc_lang=en",
+    "sha256": "24c711c125b823ff7ed469f21585dcfd58ff6787af7c54d6d4111f987dba3e75",
+    "initial": "ok"
+  },
+  "2012-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0612.pdf?sc_lang=en",
+    "sha256": "59be551c9f3f8434044c4e57506edd7b76ce49488905b469dea112b4c12f3c9b",
+    "initial": "ok"
+  },
+  "2012-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0512.pdf?sc_lang=en",
+    "sha256": "fa366645fe3f8adb5268f277f97e6bac64f379fc3ebfd040deb6b6a43afe63bc",
+    "initial": "ok"
+  },
+  "2012-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0412.pdf?sc_lang=en",
+    "sha256": "d9a817db8ac7f0ec2d2f8e293ce1e7dcc73b88503e7f1803ff50396a00b2f9b1",
+    "initial": "ok"
+  },
+  "2012-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0312.pdf?sc_lang=en",
+    "sha256": "899d99d078f883a0cdeba722d6f4f562f610c2277536daebac7697fe43789c4a",
+    "initial": "ok"
+  },
+  "2012-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0212.pdf?sc_lang=en",
+    "sha256": "4a893086db2e1066b421ecf4ac23ca51d36f32709a15b06e87d3e76c075f90e2",
+    "initial": "ok"
+  },
+  "2012-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2012/bos0112.pdf?sc_lang=en",
+    "sha256": "e0be4aad2ad5e15a589f04029101ead84427f4cfe1f762f8879aec2134ebfa01",
+    "initial": "ok"
+  },
+  "2011-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos1211.pdf?sc_lang=en",
+    "sha256": "8b6d737648b9ec95b32b28b8b20e20de73828b51393424ad52bdf05e285270e2",
+    "initial": "ok"
+  },
+  "2011-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos1111.pdf?sc_lang=en",
+    "sha256": "13ddeabd92ea65f1adcad6ed002f5637050e30e7cf4cbef3549844cb11125f4e",
+    "initial": "ok"
+  },
+  "2011-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos1011.pdf?sc_lang=en",
+    "sha256": "54eb95e55ccd6d08985a95cf5377bdaff3286430c206d687122f49f63237d206",
+    "initial": "ok"
+  },
+  "2011-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0911.pdf?sc_lang=en",
+    "sha256": "311a1ac2bb1c6b454ae79228c63162e1758a28add4a253030c18dfbbfa5e1d9b",
+    "initial": "ok"
+  },
+  "2011-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0811.pdf?sc_lang=en",
+    "sha256": "66563b18a588c55c70acc6624d9995e9832c8ffc2d8929a7caf58addf1754b95",
+    "initial": "ok"
+  },
+  "2011-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0711.pdf?sc_lang=en",
+    "sha256": "3652b4309c9a7a21702720a8a6bd8b810f047f6d68b34b21dd9c485f3832694e",
+    "initial": "ok"
+  },
+  "2011-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0611.pdf?sc_lang=en",
+    "sha256": "e8202afa2f7e9cbf592c326a0b15f9d7a69ba981755c0232cdf629c6ae8a942d",
+    "initial": "ok"
+  },
+  "2011-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0511.pdf?sc_lang=en",
+    "sha256": "5694b23b7b061e819d1d536e086d09a46c452b33feec9b818783f3e5404ef6e5",
+    "initial": "ok"
+  },
+  "2011-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0411.pdf?sc_lang=en",
+    "sha256": "3716ad831c3dcd4042a94f53b036962c7b5b64b6bea88fcc5aea7c76a79a9454",
+    "initial": "ok"
+  },
+  "2011-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0311.pdf?sc_lang=en",
+    "sha256": "2ae23df1d369ffcc72c2b614e492204e3b798d4d2b873254980e1b1a7a9b7cf6",
+    "initial": "ok"
+  },
+  "2011-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0211.pdf?sc_lang=en",
+    "sha256": "6d5efd84590ceea71cab178e9346914a871ed2ae589fb3d1fcae1ce0f274eead",
+    "initial": "ok"
+  },
+  "2011-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2011/bos0111.pdf?sc_lang=en",
+    "sha256": "37d35c26231d11a1eac2aa62e96b56b23d1194948fb883ddffc808ab7aa54f18",
+    "initial": "ok"
+  },
+  "2010-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos1210.pdf?sc_lang=en",
+    "sha256": "25050c03a9d9122fcee88b298ba7027d335807c5ffcd07cdb254340db37e3499",
+    "initial": "ok"
+  },
+  "2010-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos1110.pdf?sc_lang=en",
+    "sha256": "6eae4a052db09f8e858aaba1952ffd43f8e7aa931c1e00a3b8ffefe8a5cebeec",
+    "initial": "ok"
+  },
+  "2010-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos1010.pdf?sc_lang=en",
+    "sha256": "63d9d5c33b6e1f48e28b9a467e92a6f35cbb7b2f3361eb90597115fe2de2c8fb",
+    "initial": "ok"
+  },
+  "2010-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0910.pdf?sc_lang=en",
+    "sha256": "fc2a0f0013aa888626638a7ae2bb944ad5779ffb4f24478cb1b632d3595b5745",
+    "initial": "ok"
+  },
+  "2010-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0810.pdf?sc_lang=en",
+    "sha256": "fc3adca1338edb8a2887f37a395f080c66be4346fb64227d7382d188827cc863",
+    "initial": "ok"
+  },
+  "2010-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0710.pdf?sc_lang=en",
+    "sha256": "6380c985baf43c7ca71ee4e4cc27f5d903f07f6ca60df46caa24d97e88bdc805",
+    "initial": "ok"
+  },
+  "2010-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0610.pdf?sc_lang=en",
+    "sha256": "f6bb17b2a382784d1688f7786e20cd7adc0d7a52151c1c08747f94cc455f14d1",
+    "initial": "ok"
+  },
+  "2010-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0510.pdf?sc_lang=en",
+    "sha256": "4a9c60478125ab4177ffa8346793d9939c8059050b90b8fa1f7d001f3acbc5a3",
+    "initial": "ok"
+  },
+  "2010-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0410.pdf?sc_lang=en",
+    "sha256": "8396d5af5880abf29be5e04746eea90666494a49caf7bd6f1e088f64c4a401bc",
+    "initial": "ok"
+  },
+  "2010-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0310.pdf?sc_lang=en",
+    "sha256": "7db37efe8cdec5b55294578b537e6bea074208e96c9161f12b6a1a1ae85bc23b",
+    "initial": "ok"
+  },
+  "2010-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0210.pdf?sc_lang=en",
+    "sha256": "16a069719086db5a5235b4409fb7b3e64469a1632d840d3ed74b0648fa73db4b",
+    "initial": "ok"
+  },
+  "2010-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2010/bos0110.pdf?sc_lang=en",
+    "sha256": "e062d6024a098df2ac22de7c999bbddaced002d87187ddcd842b5977e21efb99",
+    "initial": "ok"
+  },
+  "2009-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos1209.pdf?sc_lang=en",
+    "sha256": "0dc551adc1f09f40d67010331029ecb2124b8b6d7f558dcd1b8c5676f38ef434",
+    "initial": "ok"
+  },
+  "2009-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos1109.pdf?sc_lang=en",
+    "sha256": "f5c89b170ffe66d7d1c17a8d36fceea00e96782d092cfa98c8cc38e253298aac",
+    "initial": "ok"
+  },
+  "2009-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos1009.pdf?sc_lang=en",
+    "sha256": "870716ca3aa6004eddd1152ebee99cd967d8f7f9c08589aefe77bbb231484bd3",
+    "initial": "ok"
+  },
+  "2009-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0909.pdf?sc_lang=en",
+    "sha256": "519a493fa08832f099aa1895eda662b825c0f92e5aba87918dd10cb362226f56",
+    "initial": "ok"
+  },
+  "2009-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0809.pdf?sc_lang=en",
+    "sha256": "953266e946e79d4b0d58b58b4fe22e3f79dcb54ec6a1c5be677c0460d34b156c",
+    "initial": "ok"
+  },
+  "2009-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0709.pdf?sc_lang=en",
+    "sha256": "1c84e5add88b24d5c7c0b3e8072da5384e67032a92941db8f24385e7396370ca",
+    "initial": "ok"
+  },
+  "2009-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0609.pdf?sc_lang=en",
+    "sha256": "e91bec0d90892b6aee73a6f8b13f2d3d194a8e0a76e12edddd0c9b84c8f0b11a",
+    "initial": "ok"
+  },
+  "2009-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0509.pdf?sc_lang=en",
+    "sha256": "10a71eaba481755fdbd43b45be51664da6e304afb7646aa5fae55fbb5938f479",
+    "initial": "ok"
+  },
+  "2009-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0409.pdf?sc_lang=en",
+    "sha256": "64913e9955a93d34abe5f96becfae2a1579e1c87ebc6396b3a90699f878a24f4",
+    "initial": "ok"
+  },
+  "2009-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0309.pdf?sc_lang=en",
+    "sha256": "3802df99d2363b7a1b92fd4f68b03eab12c523512c616abcef323b92d69a931e",
+    "initial": "ok"
+  },
+  "2009-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0209.pdf?sc_lang=en",
+    "sha256": "409dd7366b6812b4b50c83f93a1b250562fcd1369a603b56bddd783e402c1060",
+    "initial": "ok"
+  },
+  "2009-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2009/bos0109.pdf?sc_lang=en",
+    "sha256": "fa42eaa394922bb0f094c386e510189dad46d33209418d2454094b99daf37fd4",
+    "initial": "ok"
+  },
+  "2008-12.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos1208.pdf?sc_lang=en",
+    "sha256": "6aa57b7bb7239a30c4de20a1c1dda1f7ddf0956f35d0761dcfe3e62aef32220c",
+    "initial": "ok"
+  },
+  "2008-11.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos1108.pdf?sc_lang=en",
+    "sha256": "dbc351b009d9dec7682d5ffede9f84eb33a5cfaa443a5fa229bd708defea6396",
+    "initial": "ok"
+  },
+  "2008-10.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos1008.pdf?sc_lang=en",
+    "sha256": "e91ff3b276827ffcf41dece358d8c8c4e1b0d89a06fb9953eb23cdfa5a51dfdb",
+    "initial": "ok"
+  },
+  "2008-09.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0908.pdf?sc_lang=en",
+    "sha256": "a7bc66cbee04495e44d6af3749ad68586657637712fe441dabb3cb489f30b443",
+    "initial": "ok"
+  },
+  "2008-08.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0808.pdf?sc_lang=en",
+    "sha256": "66e7e14d7a8d7408831947516fca1683774a25128a1fa07aa023662554538c97",
+    "initial": "ok"
+  },
+  "2008-07.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0708.pdf?sc_lang=en",
+    "sha256": "91a9f6f7c4d930f83f8150687c3ab44ff1a9ab001f5fc0c75cd2fe527238f9b0",
+    "initial": "ok"
+  },
+  "2008-06.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0608.pdf?sc_lang=en",
+    "sha256": "f8fb82f1dce7efd586c7a758dfba516c369ac24b2492699fef0a37e1a977f238",
+    "initial": "ok"
+  },
+  "2008-05.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0508.pdf?sc_lang=en",
+    "sha256": "adcec7357ac91110fc2688b14b4b055c5c4059d71cc515b25cf4c62d8ba29344",
+    "initial": "ok"
+  },
+  "2008-04.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0408.pdf?sc_lang=en",
+    "sha256": "cc06115dd81837bb499a3f7a9b16cf954c2b38178ebd8fca91451eab528d1a70",
+    "initial": "ok"
+  },
+  "2008-03.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0308.pdf?sc_lang=en",
+    "sha256": "f8db5968baa11d40bfaaa35b982488cfd2e07cc34a7930efa4a1f2367aefa0ae",
+    "initial": "ok"
+  },
+  "2008-02.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0208.pdf?sc_lang=en",
+    "sha256": "cf95f07e8674b9ecf83effe5ae43f5c4672305312b34215893e323850cfcc112",
+    "initial": "ok"
+  },
+  "2008-01.pdf": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2008/bos0108.pdf?sc_lang=en",
+    "sha256": "6fad44adb708c78964bee82e1e518e8f8a97ec929540a2555a06fbaac7ca31e8",
+    "initial": "ok"
+  }
+}

@@ -12384,5 +12384,125 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r775/state.md"
+  },
+  {
+    "id": "r776-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r776/state.md"
+  },
+  {
+    "id": "r777-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r777/state.md"
+  },
+  {
+    "id": "r778-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r778/state.md"
+  },
+  {
+    "id": "r779-ip",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.050231672321,
+    "n": 137,
+    "outcome": "REJECTED",
+    "path": "r779/scores.csv",
+    "metric": "mbos_macro_MSE"
+  },
+  {
+    "id": "r779-infl",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.144948009221,
+    "n": 137,
+    "outcome": "REJECTED",
+    "path": "r779/scores.csv",
+    "metric": "mbos_macro_MSE"
+  },
+  {
+    "id": "r779-m",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.0223186922282,
+    "n": 139,
+    "outcome": "REJECTED",
+    "path": "r779/scores.csv",
+    "metric": "mbos_macro_MSE"
+  },
+  {
+    "id": "r779-c",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.061260478387,
+    "n": 139,
+    "outcome": "REJECTED",
+    "path": "r779/scores.csv",
+    "metric": "mbos_macro_MSE"
+  },
+  {
+    "id": "r780-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.10469384545,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r780/scores.csv",
+    "metric": "mbos_asset_MSE"
+  },
+  {
+    "id": "r780-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0164080301374,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r780/scores.csv",
+    "metric": "mbos_asset_MSE"
+  },
+  {
+    "id": "r780-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0338327119812,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r780/scores.csv",
+    "metric": "mbos_asset_MSE"
+  },
+  {
+    "id": "r780-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0573625533262,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r780/scores.csv",
+    "metric": "mbos_asset_MSE"
+  },
+  {
+    "id": "r780-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.106465444618,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r780/scores.csv",
+    "metric": "mbos_asset_MSE"
+  },
+  {
+    "id": "r781-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r781/state.md"
+  },
+  {
+    "id": "r782-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r782/state.md"
   }
 ]
