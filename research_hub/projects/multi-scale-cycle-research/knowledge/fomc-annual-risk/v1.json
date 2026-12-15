@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "fomc-annual-risk",
+  "assets": [
+    "Market",
+    "Banks"
+  ],
+  "claim": "美国预定政策调整对银行和大盘一年期风险的改善未在近期通过对照。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/freeze981.md",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r981/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r981/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r981/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "两种档案控制及 252 日对数日均方根，8 与 16 会议块检验。"
+  ],
+  "counterexamples": [
+    "近期主组恶化，快速对照未胜历史均值。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1994-02..2026-09",
+  "dependency": []
+}

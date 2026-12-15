@@ -68672,5 +68672,35 @@
     "outcome": "BLOCKED",
     "path": "r987/scores.csv",
     "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r988-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r988/state.md"
+  },
+  {
+    "id": "r989-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r989/state.md"
+  },
+  {
+    "id": "r990-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r990/state.md"
+  },
+  {
+    "id": "r991-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r991/state.md"
+  },
+  {
+    "id": "r992-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r992/state.md"
   }
 ]

@@ -374,3 +374,19 @@ store("foundry-release-timing",batch901,"合并营收能早于美国行业产出
 store("us-stock-sales-rounding",batch901,"用库存和两位小数的库存销售比反推销售，方向对取整误差敏感。",["BUSINVx","ISRATIOx"],
     "1999-09..2026-11",["r895/states.csv","r896/lead.csv","r900/impact.csv","r901/revisions.csv"],
     ["t−1 历史版的最新共同经济期 t−3。"],["105 个比率上升的窗口里，48 个无法在取整范围内确定销售变化方向。"],"insufficient_evidence")
+batch987="c6bf224d05a98051ab3f62da0915cfab904733f1"
+store("revision-recheck-vs-filter",batch987,"工业首报后一个月重查所有月份的稳定转向覆盖，高于只保留初版转向。",["INDPRO"],
+    "755 个共同经济月份",["r910/state.md","r910/calendar.csv","r919/state.md"],
+    ["一年后同月同方向为稳定性参照。"],["等待成本改变优先顺序，不能将一年后版本当成最终真值。"])
+store("release-forward-segments",batch987,"美国 CPI 后 SOXX 相对 SPY 全年累计改善没有延续到最后半年。",["SOXX","SPY"],
+    "2020-07..2025-09",["r957/comparisons.csv","r974/common.csv","r975/state.md"],
+    ["相同 63 个公告从第一可用收盘形成预测。"],["仅五个整年窗口互不重叠。"],"insufficient_evidence")
+store("cpi-error-economic-tenors",batch987,"加入美国 CPI 首报偏差后，四个期限未来消费价格的复杂模型均方误差均上升。",["CPIAUCSL"],
+    "2016-10..2026-11",["design962.md","r965/scores.csv","r967/common.csv"],
+    ["月末形成，1、3、6、12 个完整月。"],["长端支持不足，偏差基准为克利夫兰联储模型。"],"insufficient_evidence")
+store("fomc-annual-risk",batch987,"美国预定政策调整对银行和大盘一年期风险的改善未在近期通过对照。",["Market","Banks"],
+    "1994-02..2026-09",["freeze981.md","r981/results.json","r981/independent.json","r981/pairs.json"],
+    ["两种档案控制及 252 日对数日均方根，8 与 16 会议块检验。"],["近期主组恶化，快速对照未胜历史均值。"],"falsified_hypothesis",True)
+store("quarter-turn-publication-vs-onset",batch987,"未来四季内确认的增长转折多数已经开始。",["ROUTPUT","CMDEBT","M2","P"],
+    "2007Q3..2024Q4",["r986/state.md","r986/common.csv","r987/scores.csv"],
+    ["同样的 70 个季度原点。"],["信用到增长两季增量未通过去冲击和较快数据时钟。"],"insufficient_evidence")

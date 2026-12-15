@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "revision-recheck-vs-filter",
+  "assets": [
+    "INDPRO"
+  ],
+  "claim": "工业首报后一个月重查所有月份的稳定转向覆盖，高于只保留初版转向。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r910/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r910/calendar.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r919/state.md"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "一年后同月同方向为稳定性参照。"
+  ],
+  "counterexamples": [
+    "等待成本改变优先顺序，不能将一年后版本当成最终真值。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "755 个共同经济月份",
+  "dependency": []
+}

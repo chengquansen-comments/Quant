@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "quarter-turn-publication-vs-onset",
+  "assets": [
+    "ROUTPUT",
+    "CMDEBT",
+    "M2",
+    "P"
+  ],
+  "claim": "未来四季内确认的增长转折多数已经开始。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r986/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r986/common.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r987/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同样的 70 个季度原点。"
+  ],
+  "counterexamples": [
+    "信用到增长两季增量未通过去冲击和较快数据时钟。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007Q3..2024Q4",
+  "dependency": []
+}

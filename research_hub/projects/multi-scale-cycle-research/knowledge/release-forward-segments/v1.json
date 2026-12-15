@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "release-forward-segments",
+  "assets": [
+    "SOXX",
+    "SPY"
+  ],
+  "claim": "美国 CPI 后 SOXX 相对 SPY 全年累计改善没有延续到最后半年。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r957/comparisons.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r974/common.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r975/state.md"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "相同 63 个公告从第一可用收盘形成预测。"
+  ],
+  "counterexamples": [
+    "仅五个整年窗口互不重叠。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020-07..2025-09",
+  "dependency": []
+}

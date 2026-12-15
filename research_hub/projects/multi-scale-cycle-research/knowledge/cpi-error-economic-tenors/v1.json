@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cpi-error-economic-tenors",
+  "assets": [
+    "CPIAUCSL"
+  ],
+  "claim": "加入美国 CPI 首报偏差后，四个期限未来消费价格的复杂模型均方误差均上升。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/design962.md",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r965/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/c6bf224d05a98051ab3f62da0915cfab904733f1/research_hub/projects/multi-scale-cycle-research/r967/common.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "月末形成，1、3、6、12 个完整月。"
+  ],
+  "counterexamples": [
+    "长端支持不足，偏差基准为克利夫兰联储模型。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10..2026-11",
+  "dependency": []
+}
