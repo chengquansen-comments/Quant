@@ -1,0 +1,17 @@
+event,measure,outcome,n
+CN_PRICE,direction,BLOCKED,115
+CN_PRICE,return,BLOCKED,115
+FOMC,direction,BLOCKED,120
+FOMC,return,BLOCKED,120
+MBOS,direction,BLOCKED,104
+MBOS,direction,REJECTED,40
+MBOS,return,BLOCKED,104
+MBOS,return,REJECTED,40
+SLOOS,direction,BLOCKED,84
+SLOOS,return,BLOCKED,84
+TSMC,direction,BLOCKED,144
+TSMC,return,BLOCKED,144
+US_CPI,direction,BLOCKED,104
+US_CPI,direction,REJECTED,40
+US_CPI,return,BLOCKED,104
+US_CPI,return,REJECTED,40
