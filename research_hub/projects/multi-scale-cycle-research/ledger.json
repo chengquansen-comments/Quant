@@ -5678,5 +5678,273 @@
     "outcome": "REJECTED",
     "path": "r443/scores.csv",
     "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r444-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r444/state.md"
+  },
+  {
+    "id": "r445-US_contraction",
+    "asset": "US_contraction",
+    "stage": "L1",
+    "skill": 0.195001820383,
+    "n": 182,
+    "outcome": "BLOCKED",
+    "path": "r445/scores.csv",
+    "metric": "contraction_Brier"
+  },
+  {
+    "id": "r446-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.147661153616,
+    "n": 174,
+    "outcome": "EXPLORATORY",
+    "path": "r446/scores.csv",
+    "metric": "survey_error_log_magnitude_MSE"
+  },
+  {
+    "id": "r446-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": 0.00268998389454,
+    "n": 174,
+    "outcome": "REJECTED",
+    "path": "r446/scores.csv",
+    "metric": "survey_error_log_magnitude_MSE"
+  },
+  {
+    "id": "r447-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r447/state.md"
+  },
+  {
+    "id": "r448-SMB",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.0175610819006,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-HML",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": 0.0334241715474,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -0.0344902455407,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-CMA",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": -0.0382884336035,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0666308172705,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0493704695932,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0194924114575,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0966600203183,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0338986979423,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r448-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": 0.00432538191934,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r448/scores.csv",
+    "metric": "return_MSE"
+  },
+  {
+    "id": "r449-SMB",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.0625237096978,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-HML",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": -0.0476077452579,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -5.46622558986e-05,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-CMA",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": -0.0339987629252,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0197139039835,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0971842516436,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0130593920434,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0068200620716,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.127101357274,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r449-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0512475677328,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r449/scores.csv",
+    "metric": "log_vol_MSE"
+  },
+  {
+    "id": "r450-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r450/state.md"
+  },
+  {
+    "id": "US-SPF-WIDTH-g",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "survey_error_log_magnitude_MSE",
+    "skill": 0.14766115361638696,
+    "n": 174,
+    "outcome": "REJECTED",
+    "path": "r451/results.json"
+  },
+  {
+    "id": "US-SPF-WIDTH-p",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "survey_error_log_magnitude_MSE",
+    "skill": 0.0026899838945354604,
+    "n": 174,
+    "outcome": "REJECTED",
+    "path": "r451/results.json"
   }
 ]
