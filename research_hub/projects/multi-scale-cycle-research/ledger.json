@@ -5946,5 +5946,183 @@
     "n": 174,
     "outcome": "REJECTED",
     "path": "r451/results.json"
+  },
+  {
+    "id": "r452-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r452/state.md"
+  },
+  {
+    "id": "r453-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.226997082287,
+    "n": 181,
+    "outcome": "EXPLORATORY",
+    "path": "r453/scores.csv",
+    "metric": "turn_Brier_vs_C"
+  },
+  {
+    "id": "r453-g-2",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.0668153445382,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r453/scores.csv",
+    "metric": "turn_Brier_vs_C"
+  },
+  {
+    "id": "r453-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": 0.0891758766109,
+    "n": 181,
+    "outcome": "EXPLORATORY",
+    "path": "r453/scores.csv",
+    "metric": "turn_Brier_vs_C"
+  },
+  {
+    "id": "r453-p-2",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": 0.0613017087939,
+    "n": 178,
+    "outcome": "EXPLORATORY",
+    "path": "r453/scores.csv",
+    "metric": "turn_Brier_vs_C"
+  },
+  {
+    "id": "r454-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r454/state.md"
+  },
+  {
+    "id": "r455-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r455/state.md"
+  },
+  {
+    "id": "US-PATH-DISTRIBUTION-g-1",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_C",
+    "skill": 0.22699708228656829,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r456/results.json"
+  },
+  {
+    "id": "US-PATH-DISTRIBUTION-g-2",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_C",
+    "skill": 0.06681534453817675,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r456/results.json"
+  },
+  {
+    "id": "US-PATH-DISTRIBUTION-p-1",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_C",
+    "skill": 0.08917587661093411,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r456/results.json"
+  },
+  {
+    "id": "US-PATH-DISTRIBUTION-p-2",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_C",
+    "skill": 0.06130170879386578,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r456/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-g-1-S",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": 0.17651126143730678,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-g-1-C",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": -0.006334512558656331,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-g-2-S",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": 0.1787851610581575,
+    "n": 178,
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-g-2-C",
+    "asset": "US_g",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": 0.10298033170628183,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-p-1-S",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": -0.3820828713919244,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-p-1-C",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": 0.09055956553283938,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-p-2-S",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": -0.026543522951847667,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
+  },
+  {
+    "id": "US-ROLL-CARRY-p-2-C",
+    "asset": "US_p",
+    "stage": "L2",
+    "metric": "turn_Brier_vs_F",
+    "skill": 0.008230041857785322,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r457/results.json"
   }
 ]

@@ -32,6 +32,7 @@ def append_screens(ledger,folder):
             if folder in ("r445","r446","r448","r449"):
                 ledger[-1]["metric"]={"r445":"contraction_Brier","r446":"survey_error_log_magnitude_MSE",
                   "r448":"return_MSE","r449":"log_vol_MSE"}[folder]
+            if folder=="r453":ledger[-1]["metric"]="turn_Brier_vs_C"
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -73,6 +74,11 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n in (456,457):
+            for key,r in read(f"r{n}/results.json").items():
+                name=("US-ROLL-CARRY-" if n==457 else "US-PATH-DISTRIBUTION-")+key
+                ledger.append(dict(id=name,asset="US_"+key[0],stage="L2",metric="turn_Brier_vs_F" if n==457 else "turn_Brier_vs_C",
+                    skill=r["tests"]["F" if n==457 else "C"]["skill"],n=r["n"],outcome=r["status"],path=f"r{n}/results.json"))
         elif n==451:
             for name,r in read("r451/results.json").items():
                 ledger.append(dict(id="US-SPF-WIDTH-"+name,asset="US_"+name,stage="L2",metric="survey_error_log_magnitude_MSE",

@@ -33,6 +33,23 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"] in ("r456/results.json","r457/results.json"):
+            folder=r["path"].split("/")[0]
+            carry=folder=="r457"
+            k=r["id"].split("CARRY-" if carry else "DISTRIBUTION-")[1]
+            u=g[k]
+            other=read(folder+"/independent.json")[k]
+            pairs=read(folder+"/pairs.json")
+            assert pairs["n"]==718 and pairs["clock_mismatches"]==0 and max(pairs["maximum_differences"].values())<1e-9
+            assert pairs["bootstrap_checks"]==(32 if carry else 16)
+            assert other["n"]==u["n"]==r["n"] and u["status"]==r["outcome"]
+            assert u["status"]==("HISTORICAL_LIMITED" if carry and k=="g-2-S" else "REJECTED")
+            assert u["tests"]["F" if carry else "C"]["skill"]==r["skill"]
+            for b in (["B","F"] if carry else ["S","C"]):
+                x=u["tests"][b]
+                v=other["tests"][b]
+                assert abs(x["skill"]-v["skill"])<1e-10 and x["p4"]==v["p4"] and x["p12"]==v["p12"]
+            continue
         if r["path"]=="r451/results.json":
             key=r["id"][-1]
             v=read("r451/independent.json")[key]

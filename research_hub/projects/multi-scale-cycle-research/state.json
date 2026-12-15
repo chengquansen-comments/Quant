@@ -456,7 +456,13 @@
     "R448 预期分歧与市场收益",
     "R449 分歧与市场风险",
     "R450 事后意外归因",
-    "R451 分歧独立复核"
+    "R451 分歧独立复核",
+    "R452 宏观滚动和重估",
+    "R453 联合残差路径概率",
+    "R454 共同窗口对照",
+    "R455 调查当季归因",
+    "R456 调查路径独立复算",
+    "R457 机械转向历史受限信号"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -496,7 +502,8 @@
     "R415 同一终点用更新版重算，241 期中有 99 期增长或产出价格动量改变方向。",
     "R417 2026Q2 增长动量因重估由负变正，最新半年两轴同向加速。",
     "R430–431 原件独立核对 1072 行和 40 个 p 值全部一致，六组历史候选均被拒绝。",
-    "R441 工业持续反向的 63 个阳性原点中有 28 个在观测空档已有反向读数。"
+    "R441 工业持续反向的 63 个阳性原点中有 28 个在观测空档已有反向读数。",
+    "R457 US-ROLL-CARRY 1.0 增长 h=2 零路径历史受限。178 期、45 次，Brier 对 B 和 F 改善 28.35% 和 17.88%。"
   ],
   "failed": [
     "R01–03、R05、R07、R12 未入围项见 ledger.json",
@@ -574,7 +581,8 @@
       "CO-RISK-q-weekend",
       "MEETING-RANGE-ETHUSDT",
       "MEETING-RANGE-SOXS",
-      "ANNOUNCEMENT-SHARE-RATIOUSDT"
+      "ANNOUNCEMENT-SHARE-RATIOUSDT",
+      "US-ROLL-CARRY-g-2-S"
     ]
   },
   "constraints": [
@@ -589,27 +597,37 @@
   ],
   "next": [
     {
-      "id": "R452",
-      "hypothesis": "动量路径",
-      "action": "滚动和版本修订"
+      "id": "R458",
+      "hypothesis": "去除调查依赖",
+      "action": "真实原点函数"
     },
     {
-      "id": "R453",
-      "hypothesis": "概率化",
-      "action": "同版联合残差"
+      "id": "R459",
+      "hypothesis": "校准",
+      "action": "相位和分期"
     },
     {
-      "id": "R454",
-      "hypothesis": "发布领先",
-      "action": "时序归因"
+      "id": "R460",
+      "hypothesis": "资产收益",
+      "action": "长期"
     },
     {
-      "id": "R455",
-      "hypothesis": "当季信息",
-      "action": "分解"
+      "id": "R461",
+      "hypothesis": "资产风险",
+      "action": "长期"
+    },
+    {
+      "id": "R462",
+      "hypothesis": "资产迁移",
+      "action": "ETF 与加密"
+    },
+    {
+      "id": "R463",
+      "hypothesis": "评级差重建",
+      "action": "ALFRED 逐期核对"
     }
   ],
-  "resume": "已复核 R430–431，月度与季度的长期历史覆盖见各轮结果。研究分歧、增长意外和资产暴露。",
+  "resume": "从 design458.md 继续。R457 只通过历史阶段判断，未验证任何资产配置效果。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
