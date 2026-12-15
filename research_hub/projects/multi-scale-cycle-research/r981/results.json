@@ -1,0 +1,557 @@
+{
+  "n": 792,
+  "status": {
+    "Banks": "REJECTED",
+    "Market": "REJECTED"
+  },
+  "draws": 499999,
+  "family": 17496,
+  "summaries": [
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "n": 202,
+      "independent": 24,
+      "S_gain": 0.0797016248295,
+      "C_gain": 0.116458704086,
+      "recent_n": 70,
+      "recent_C_gain": 0.020929769014432886,
+      "recent_S_gain": 0.047972362387483036,
+      "recent": {
+        "U": 0.11126630891200731,
+        "hold": 0.30866355674889756,
+        "S": 0.13652793203088925,
+        "C": 0.13880591058259295,
+        "Sx": 0.12997836459948978,
+        "Cx": 0.13590073493626126
+      },
+      "loss": {
+        "U": 0.24731983216858633,
+        "hold": 0.24012432647622456,
+        "S": 0.17472546256320554,
+        "C": 0.2001189690167488,
+        "Sx": 0.16079955929783185,
+        "Cx": 0.1768133732221164
+      },
+      "ok": false
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "n": 202,
+      "independent": 24,
+      "S_gain": 0.0994808743135,
+      "C_gain": 0.144173976879,
+      "recent_n": 70,
+      "recent_C_gain": -0.04016513284455292,
+      "recent_S_gain": -0.06858596895012914,
+      "recent": {
+        "U": 0.11126630891200731,
+        "hold": 0.29569097836664987,
+        "S": 0.1311950597538292,
+        "C": 0.13631240401279057,
+        "Sx": 0.14019320004851565,
+        "Cx": 0.14178740982832466
+      },
+      "loss": {
+        "U": 0.24731983216858633,
+        "hold": 0.30549783834019867,
+        "S": 0.21050911418668172,
+        "C": 0.24021053335972847,
+        "Sx": 0.1895674834564279,
+        "Cx": 0.20557842547703467
+      },
+      "ok": false
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "n": 194,
+      "independent": 23,
+      "S_gain": 0.0681110275016,
+      "C_gain": 0.0710814527314,
+      "recent_n": 70,
+      "recent_C_gain": 0.03434785038504384,
+      "recent_S_gain": 0.02793942516974246,
+      "recent": {
+        "U": 0.13204319997448202,
+        "hold": 0.3764981523943952,
+        "S": 0.14805327282742572,
+        "C": 0.1532887291811993,
+        "Sx": 0.1439167494901284,
+        "Cx": 0.14802359084556996
+      },
+      "loss": {
+        "U": 0.16140188401236358,
+        "hold": 0.2548369417849785,
+        "S": 0.14751469508917628,
+        "C": 0.1576514419049853,
+        "Sx": 0.13746731763506842,
+        "Cx": 0.14644534838917775
+      },
+      "ok": false
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "n": 194,
+      "independent": 23,
+      "S_gain": 0.104632802036,
+      "C_gain": 0.108346483192,
+      "recent_n": 70,
+      "recent_C_gain": -0.021221224133587402,
+      "recent_S_gain": -0.06596826173728765,
+      "recent": {
+        "U": 0.13204319997448202,
+        "hold": 0.4019974682407727,
+        "S": 0.14569205355450737,
+        "C": 0.16676796778507702,
+        "Sx": 0.15530310507643405,
+        "Cx": 0.170306988207747
+      },
+      "loss": {
+        "U": 0.16140188401236358,
+        "hold": 0.29894788298280284,
+        "S": 0.16407648517074663,
+        "C": 0.1786953573268378,
+        "Sx": 0.14690870277912862,
+        "Cx": 0.15933434379774722
+      },
+      "ok": false
+    }
+  ],
+  "tests": [
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "S",
+      "L": 8,
+      "p": 0.075834,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "S",
+      "L": 16,
+      "p": 0.093558,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "U",
+      "L": 8,
+      "p": 0.07251,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "U",
+      "L": 16,
+      "p": 0.086778,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.026552,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.036484,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "C",
+      "L": 8,
+      "p": 0.086632,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "C",
+      "L": 16,
+      "p": 0.1002,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "U",
+      "L": 8,
+      "p": 0.106916,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "U",
+      "L": 16,
+      "p": 0.106404,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.066946,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.090446,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "S",
+      "L": 8,
+      "p": 0.117594,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "S",
+      "L": 16,
+      "p": 0.146122,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "U",
+      "L": 8,
+      "p": 0.111678,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "U",
+      "L": 16,
+      "p": 0.13261,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.006618,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.002694,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "C",
+      "L": 8,
+      "p": 0.109252,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "C",
+      "L": 16,
+      "p": 0.125894,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "U",
+      "L": 8,
+      "p": 0.202672,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "U",
+      "L": 16,
+      "p": 0.187604,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.005674,
+      "adjusted": 1
+    },
+    {
+      "asset": "Banks",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.0054,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "S",
+      "L": 8,
+      "p": 0.12802,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "S",
+      "L": 16,
+      "p": 0.13291,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "U",
+      "L": 8,
+      "p": 0.087052,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "U",
+      "L": 16,
+      "p": 0.085066,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.002786,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Sx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.008064,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "C",
+      "L": 8,
+      "p": 0.10595,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "C",
+      "L": 16,
+      "p": 0.124646,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "U",
+      "L": 8,
+      "p": 0.205008,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "U",
+      "L": 16,
+      "p": 0.189616,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.005546,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "fast",
+      "model": "Cx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.013658,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "S",
+      "L": 8,
+      "p": 0.124966,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "S",
+      "L": 16,
+      "p": 0.15044,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "U",
+      "L": 8,
+      "p": 0.244626,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "U",
+      "L": 16,
+      "p": 0.24529,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "hold",
+      "L": 8,
+      "p": 8.2e-05,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Sx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.000234,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "C",
+      "L": 8,
+      "p": 0.099724,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "C",
+      "L": 16,
+      "p": 0.125506,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "U",
+      "L": 8,
+      "p": 0.45578,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "U",
+      "L": 16,
+      "p": 0.455654,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "hold",
+      "L": 8,
+      "p": 0.000118,
+      "adjusted": 1
+    },
+    {
+      "asset": "Market",
+      "regime": "slow",
+      "model": "Cx",
+      "control": "hold",
+      "L": 16,
+      "p": 0.000254,
+      "adjusted": 1
+    }
+  ]
+}

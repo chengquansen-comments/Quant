@@ -143,6 +143,20 @@ def extend(ledger):
             g=read("r768/results.json")
             ledger.append(dict(id="US-SPF-ANNUAL-TIMING",asset="ROUTPUT",stage="L2",metric="annual_turn_Brier",
                   skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r768/results.json"))
+        elif n in (973,979,980):
+            table=f"r{n}/comparisons.csv"
+            with open(table,encoding="utf8") as fp:
+                for row in csv.DictReader(fp):
+                    name=f"r{n}-"+"-".join(row[x] for x in ["event","asset","regime","h","measure"])
+                    ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
+                       skill=float(row["C_gain"]),metric=("SEGMENT_" if n!=979 else "LONG_")+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
+                       path=table))
+        elif n==981:
+            g=read("r981/results.json")
+            for r in g["summaries"]:
+                if r["regime"]=="slow":
+                    ledger.append(dict(id="LONG-FOMC-252-"+r["asset"],asset=r["asset"],stage="L2",n=r["n"],outcome=g["status"][r["asset"]],
+                       skill=r["C_gain"],metric="annual_log_RMS_MSE",path="r981/results.json"))
         elif n==957:
             with open("r957/comparisons.csv",encoding="utf8") as fp:
                 for row in csv.DictReader(fp):

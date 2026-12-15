@@ -51,6 +51,15 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r981/results.json":
+            other=read("r981/independent.json")
+            pairs=read("r981/pairs.json")
+            assert pairs["n"]==g["n"]==792 and g["status"][r["asset"]]==r["outcome"]=="REJECTED"
+            assert pairs["clock_mismatches"]==0 and max(pairs["maximum_differences"].values())<1e-8
+            def by_case(z):
+                return {tuple(t[j] for j in ["asset","regime","model","control","L"]):t["p"] for t in z["tests"]}
+            assert pairs["bootstrap_checks"]==len(by_case(g))==48 and by_case(g)==by_case(other)
+            continue
         if r["path"]=="r961/results.json":
             other=read("r961/independent.json")
             pairs=read("r961/pairs.json")
