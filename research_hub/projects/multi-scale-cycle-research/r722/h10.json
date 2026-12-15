@@ -1,0 +1,22 @@
+{
+  "JPY": {
+    "file": "DEXJPUS.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS",
+    "sha256": "4de50776ad2ae6bcae6197cd7c6782808d3f4a5ae95f7db9cbe0aa914aefc996"
+  },
+  "CAD": {
+    "file": "DEXCAUS.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS",
+    "sha256": "2a12df4dec7117fb762bda6266b70922a153b1f863fade4f05b303a4d2f8e2f9"
+  },
+  "GBP": {
+    "file": "DEXUSUK.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK",
+    "sha256": "7e9c2c37d9279a59e30933c6e4e86239afb52470d0826e8405d8705372a59dd0"
+  },
+  "CHF": {
+    "file": "DEXSZUS.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXSZUS",
+    "sha256": "ca9316bd1d505d9ec39ceeffae7d2aa4e24e01e27d9e9aaa3d41f97d75dd1c03"
+  }
+}

@@ -11522,5 +11522,163 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r721/state.md"
+  },
+  {
+    "id": "r722-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r722/state.md"
+  },
+  {
+    "id": "r723-JPY",
+    "asset": "JPY",
+    "stage": "L1",
+    "skill": -0.0509269588681,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r723/scores.csv",
+    "metric": "FX_change_MSE"
+  },
+  {
+    "id": "r723-CAD",
+    "asset": "CAD",
+    "stage": "L1",
+    "skill": -0.0117578925951,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r723/scores.csv",
+    "metric": "FX_change_MSE"
+  },
+  {
+    "id": "r723-GBP",
+    "asset": "GBP",
+    "stage": "L1",
+    "skill": -0.0213040808684,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r723/scores.csv",
+    "metric": "FX_change_MSE"
+  },
+  {
+    "id": "r723-CHF",
+    "asset": "CHF",
+    "stage": "L1",
+    "skill": -0.101485671392,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r723/scores.csv",
+    "metric": "FX_change_MSE"
+  },
+  {
+    "id": "r723-USD4",
+    "asset": "USD4",
+    "stage": "L1",
+    "skill": -0.111637351154,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r723/scores.csv",
+    "metric": "FX_change_MSE"
+  },
+  {
+    "id": "r724-JPY",
+    "asset": "JPY",
+    "stage": "L1",
+    "skill": -0.00116038334662,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r724/scores.csv",
+    "metric": "FX_vol_MSE"
+  },
+  {
+    "id": "r724-CAD",
+    "asset": "CAD",
+    "stage": "L1",
+    "skill": -0.444979684694,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r724/scores.csv",
+    "metric": "FX_vol_MSE"
+  },
+  {
+    "id": "r724-GBP",
+    "asset": "GBP",
+    "stage": "L1",
+    "skill": -0.160075338407,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r724/scores.csv",
+    "metric": "FX_vol_MSE"
+  },
+  {
+    "id": "r724-CHF",
+    "asset": "CHF",
+    "stage": "L1",
+    "skill": -0.0390196904814,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r724/scores.csv",
+    "metric": "FX_vol_MSE"
+  },
+  {
+    "id": "r724-USD4",
+    "asset": "USD4",
+    "stage": "L1",
+    "skill": -0.127990328224,
+    "n": 230,
+    "outcome": "REJECTED",
+    "path": "r724/scores.csv",
+    "metric": "FX_vol_MSE"
+  },
+  {
+    "id": "r725-ip",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0125382217424,
+    "n": 222,
+    "outcome": "REJECTED",
+    "path": "r725/scores.csv",
+    "metric": "FX_macro_MSE"
+  },
+  {
+    "id": "r725-infl",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0387632884167,
+    "n": 222,
+    "outcome": "REJECTED",
+    "path": "r725/scores.csv",
+    "metric": "FX_macro_MSE"
+  },
+  {
+    "id": "r725-m",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.0416806002915,
+    "n": 224,
+    "outcome": "REJECTED",
+    "path": "r725/scores.csv",
+    "metric": "FX_macro_MSE"
+  },
+  {
+    "id": "r725-c",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.05903884224,
+    "n": 224,
+    "outcome": "REJECTED",
+    "path": "r725/scores.csv",
+    "metric": "FX_macro_MSE"
+  },
+  {
+    "id": "r726-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r726/state.md"
+  },
+  {
+    "id": "r727-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r727/state.md"
   }
 ]
