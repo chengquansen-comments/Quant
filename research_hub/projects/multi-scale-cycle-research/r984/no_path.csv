@@ -1,0 +1,13 @@
+sector,lag,band,target,h,mode,source
+Corp,1,0,C,8,report,I
+Corp,1,0,C,8,report,P
+Corp,1,0,C,8,report,M
+Corp,1,0,M,8,report,I
+Corp,1,0,M,8,report,P
+Corp,1,0,M,8,report,C
+Corp,1,0.1,M,8,report,I
+Corp,1,0.1,M,8,report,P
+Corp,1,0.1,M,8,report,C
+Corp,2,0,M,8,report,I
+Corp,2,0,M,8,report,P
+Corp,2,0,M,8,report,C

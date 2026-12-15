@@ -66752,5 +66752,1925 @@
     "skill": 0.108346483192,
     "metric": "annual_log_RMS_MSE",
     "path": "r981/results.json"
+  },
+  {
+    "id": "r982-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r982/state.md"
+  },
+  {
+    "id": "r983-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r983/state.md"
+  },
+  {
+    "id": "r984-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r984/state.md"
+  },
+  {
+    "id": "r985-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r985/state.md"
+  },
+  {
+    "id": "r986-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r986/state.md"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-1-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0906477513218,
+    "n": 30,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-1-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0196821493688,
+    "n": 30,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-1-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.146187096359,
+    "n": 30,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-1-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0783230814155,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-1-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0385467284703,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-1-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.255034809186,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-2-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.173720377718,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-2-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.107166658476,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-2-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0756915011174,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-2-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0589723681622,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-2-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.141556859359,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-2-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0504176007443,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-4-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.349171671878,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-4-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0575432079989,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-4-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.537421824984,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-4-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.096040440231,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-4-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.102618295082,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-4-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.146509693657,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-8-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.574288195412,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-8-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.011204736229,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-8-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0994506443795,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-C-8-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0889027581988,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-C-8-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.240323109903,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-C-8-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.299889228413,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-1-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.295129965925,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-1-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0725799671209,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-1-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0452852209054,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-1-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.288581658063,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-1-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.029476283266,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-1-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.137288766819,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-2-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0444208026854,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-2-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.153289855478,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-2-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0195256045149,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-2-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0993925952223,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-2-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0878361485948,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-2-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0220130209884,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-4-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.14414362008,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-4-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0931772600998,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-4-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.179129813467,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-4-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.413247310677,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-4-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0827662446658,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-4-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.10309337141,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-8-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.208099488948,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-8-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.168632451643,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-8-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0671434753786,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-I-8-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.243947252714,
+    "n": 19,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-I-8-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.120777460393,
+    "n": 19,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-I-8-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.221982510958,
+    "n": 19,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-1-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.122868623545,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-1-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0575001514196,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-1-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.261467751068,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-1-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.192738342434,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-1-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.737820936921,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-1-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.148040451401,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-2-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0669471833697,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-2-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.491224954103,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-2-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0312364870445,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-2-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.194536759212,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-2-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.492056105252,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-2-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.059087779147,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-4-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.240048525074,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-4-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.616621403056,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-4-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0940658924807,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-4-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0017722544712,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-4-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.25638783312,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-4-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0590331233199,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-M-8-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.133197175579,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-P-M-8-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.37816105247,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-M-8-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.245497592619,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-1-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.504683356584,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-1-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.174874031023,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-1-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.00448669063282,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-1-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0377394744213,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-1-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.220447658381,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-1-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00807456241035,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-2-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.130035253007,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-2-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.115390409679,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-2-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0113227930466,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-2-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.428381617286,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-2-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.12230996075,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-2-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.142403588849,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-4-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.272119211943,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-4-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.193325041359,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-4-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0414159479119,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-4-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.410856643103,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-4-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.87320366739,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-4-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.594331557498,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-8-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -1.19779214494,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-8-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0298017620343,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-8-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.894206694063,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-I-P-8-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.447731302266,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-M-P-8-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.191357813052,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-Corp-C-P-8-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0788194974495,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-1-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.138115363904,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-1-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0942175207877,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-1-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0465122032046,
+    "n": 57,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-1-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0339963738431,
+    "n": 78,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-1-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.110922100814,
+    "n": 78,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-1-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0911231098973,
+    "n": 78,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-2-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.302110393398,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-2-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.222149074272,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-2-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0788357653251,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-2-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0633763392722,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-2-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.172694246716,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-2-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0934707378225,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-4-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.177715883324,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-4-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.13246087982,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-4-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.199516818585,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-4-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.138808831692,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-4-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0699712485483,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-4-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.00485940240801,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-8-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0763479173084,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-8-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.169657982708,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-8-early",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.00131516076508,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-C-8-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.172721575725,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-C-8-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0371056122925,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-C-8-report",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.107619376344,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-1-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0242141657539,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-1-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.17398490911,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-1-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0528759311091,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-1-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0597413409792,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-1-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.108118562446,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-1-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0684573267535,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-2-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0511973426632,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-2-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.173401911264,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-2-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0526737841225,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-2-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0515610207897,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-2-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0984850601706,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-2-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.121659421244,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-4-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0523171648802,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-4-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.201425028082,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-4-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0560408806911,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-4-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.111174711973,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-4-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.054607859776,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-4-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0711539697123,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-8-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0101531344818,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-8-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0894345967556,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-8-early",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00209410867793,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-I-8-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0556034940772,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-I-8-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.130406608591,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-I-8-report",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.225472809674,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-1-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0663088133758,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-1-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0303869339478,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-1-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.099446550366,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-1-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.156117811905,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-1-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.115524519539,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-1-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0557945528404,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-2-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.092729830353,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-2-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0110062760983,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-2-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.234921830479,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-2-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0819775148303,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-2-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0980911362061,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-2-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.110464520846,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-4-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0365646130796,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-4-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0162205166577,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-4-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.140287400002,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-4-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0019814551646,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-4-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.057682774479,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-4-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0754172512812,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-8-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0485737504887,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-8-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.00482586352974,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-8-early",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.00395685992763,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-M-8-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0676752914406,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-P-M-8-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0315156288541,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-M-8-report",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.00238409711438,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-1-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0577533310109,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-1-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0311970805025,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-1-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.00838080727196,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-1-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0541490950653,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-1-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0247055782106,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-1-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0162064637092,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-2-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0551679265956,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-2-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0968760428318,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-2-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0473681900244,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-2-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.00873638326451,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-2-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.130684915425,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-2-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0367328425731,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-4-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0119022011373,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-4-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0024181236258,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-4-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0860822473859,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-4-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0210268979194,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-4-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0708621356196,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-4-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.163567198811,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-8-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.136017047195,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-8-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0375357632435,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-8-early",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0742693879382,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-I-P-8-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0952404683555,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-M-P-8-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.103455532127,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
+  },
+  {
+    "id": "r987-QHAZ-HH-C-P-8-report",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0426724694244,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r987/scores.csv",
+    "metric": "quarter_first_turn_Brier"
   }
 ]
