@@ -165,7 +165,9 @@
       "card": "cards/US-ROLL-CARRY-g-2-S.md",
       "sensitivity": "FAMILY_AND_PHASE_SENSITIVE",
       "sensitivity_ref": "r580/tests.csv",
-      "transfer": "NO_INVESTMENT_APPLICATION"
+      "transfer": "NO_INVESTMENT_APPLICATION",
+      "interpretation": "ROLLING_LABEL_ONLY",
+      "negative_control": "r610/summary.csv"
     }
   ]
 }

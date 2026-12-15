@@ -1,0 +1,102 @@
+{
+  "seed": 20261216,
+  "editions": 232,
+  "complete": 229,
+  "gaps": [
+    "1996Q1",
+    "2025Q4",
+    "2026Q1"
+  ],
+  "required": [
+    0,
+    1,
+    2,
+    5,
+    25,
+    99,
+    500,
+    998
+  ],
+  "method": "Scan every simulated edition for zeros. Fit each selected path separately using strictly matured labels and augmented least squares for ridge.",
+  "generators": {
+    "normal": {
+      "scanned": 999,
+      "zero_editions": {},
+      "evaluated": [
+        0,
+        1,
+        2,
+        5,
+        25,
+        99,
+        500,
+        998
+      ],
+      "n": 8
+    },
+    "empirical": {
+      "scanned": 999,
+      "zero_editions": {
+        "175": [
+          "2020Q1"
+        ],
+        "217": [
+          "2019Q3"
+        ],
+        "659": [
+          "1990Q3"
+        ],
+        "821": [
+          "1988Q3"
+        ],
+        "830": [
+          "2018Q1"
+        ],
+        "834": [
+          "2018Q4"
+        ],
+        "949": [
+          "1970Q1"
+        ],
+        "966": [
+          "1993Q2"
+        ]
+      },
+      "evaluated": [
+        0,
+        1,
+        2,
+        5,
+        25,
+        99,
+        175,
+        217,
+        500,
+        659,
+        821,
+        830,
+        834,
+        949,
+        966,
+        998
+      ],
+      "n": 16
+    },
+    "no_overlap": {
+      "scanned": 999,
+      "zero_editions": {},
+      "evaluated": [
+        0,
+        1,
+        2,
+        5,
+        25,
+        99,
+        500,
+        998
+      ],
+      "n": 8
+    }
+  },
+  "n": 32
+}

@@ -1,0 +1,18 @@
+{
+  "EA": {
+    "sha256": "96163b0f2e79d805606cf7fe7c89dfb2f15284543602382f214eb26f983da5bc",
+    "url": "https://data-api.ecb.europa.eu/service/data/RTD/Q.S0.S.G_GDPM_TO_C.E?includeHistory=true&format=csvdata"
+  },
+  "JP": {
+    "sha256": "f63120e7f6e24bb7ea18ee2606b52288c2797bac4bc45922f7e1785b9fc312f1",
+    "url": "https://data-api.ecb.europa.eu/service/data/RTD/Q.JP.Y.G_GDPM_TO_C.X?startPeriod=1999-Q1&includeHistory=true&format=csvdata"
+  },
+  "US": {
+    "sha256": "8d98e39ae3c3272afbd8e0ffd270d51b34f6690e0b0f1246918855849b9b7a1f",
+    "url": "https://data-api.ecb.europa.eu/service/data/RTD/Q.US.Y.G_GDPM_TO_C.U?includeHistory=true&format=csvdata"
+  },
+  "P": {
+    "sha256": "8d0885536b1bf2729b6667ebd688c552a89f60943f561544c867be1261271996",
+    "url": "https://data-api.ecb.europa.eu/service/data/RTD/Q.S0.S.G_GDPM_TO_D.X?includeHistory=true&format=csvdata"
+  }
+}
