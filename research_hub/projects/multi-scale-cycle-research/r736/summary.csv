@@ -1,0 +1,7 @@
+source,series,n,first,last,positive,negative,zero,different,opposite,median_bp,max_bp,largest
+credit,next,139,1992Q1,2026Q3,139,0,0,132,0,3.45,21,2001Q4
+credit,revision,138,1992Q2,2026Q3,59,74,5,137,19,5,34,2001Q4
+slope,next,139,1992Q1,2026Q3,126,13,0,130,0,2.5,19.88,2023Q1
+slope,revision,138,1992Q2,2026Q3,60,74,4,137,11,4.49,19,1995Q1
+quality,next,67,2010Q1,2026Q3,67,0,0,66,0,3.45,15.17,2011Q4
+quality,revision,66,2010Q2,2026Q3,21,43,2,66,9,5.16,16.94,2011Q4

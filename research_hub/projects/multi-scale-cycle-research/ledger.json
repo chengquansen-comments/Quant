@@ -11856,5 +11856,169 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r735/state.md"
+  },
+  {
+    "id": "r736-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r736/state.md"
+  },
+  {
+    "id": "r737-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r737/state.md"
+  },
+  {
+    "id": "r738-g-20",
+    "asset": "g",
+    "stage": "L1",
+    "skill": -0.012546212905,
+    "n": 88,
+    "outcome": "REJECTED",
+    "path": "r738/scores.csv",
+    "metric": "macro_quantile_loss"
+  },
+  {
+    "id": "r738-g-50",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.00180596891,
+    "n": 88,
+    "outcome": "REJECTED",
+    "path": "r738/scores.csv",
+    "metric": "macro_quantile_loss"
+  },
+  {
+    "id": "r738-p-80",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0276046272936,
+    "n": 88,
+    "outcome": "REJECTED",
+    "path": "r738/scores.csv",
+    "metric": "macro_quantile_loss"
+  },
+  {
+    "id": "r738-p-50",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0181780229211,
+    "n": 88,
+    "outcome": "REJECTED",
+    "path": "r738/scores.csv",
+    "metric": "macro_quantile_loss"
+  },
+  {
+    "id": "r739-market-20",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0240027865922,
+    "n": 94,
+    "outcome": "BLOCKED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-market-50",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0182579576256,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Chips-20",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": 0.0502400379565,
+    "n": 94,
+    "outcome": "BLOCKED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Chips-50",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0644967086357,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Gold-20",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0208430506182,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Gold-50",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0799587163152,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Oil-20",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0297937839291,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Oil-50",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0181353239471,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Banks-20",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0101022921143,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r739-Banks-50",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0020749673526,
+    "n": 94,
+    "outcome": "REJECTED",
+    "path": "r739/scores.csv",
+    "metric": "sector_quantile_loss"
+  },
+  {
+    "id": "r740-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r740/state.md"
+  },
+  {
+    "id": "r741-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r741/state.md"
   }
 ]
