@@ -760,7 +760,13 @@
     "R752 时间错位",
     "R753 调查偏差",
     "R754 行业对照",
-    "R755 提前量"
+    "R755 提前量",
+    "R756 原点交集",
+    "R757 隐含方向",
+    "R758 分期误差",
+    "R759 价格对照",
+    "R760 年度误差",
+    "R761 意外拆分"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -901,37 +907,37 @@
   ],
   "next": [
     {
-      "id": "R756",
-      "hypothesis": "对账",
-      "action": "真实重合"
+      "id": "R762",
+      "hypothesis": "已知路径",
+      "action": "年度转折"
     },
     {
-      "id": "R757",
-      "hypothesis": "基数",
-      "action": "当时可预见"
+      "id": "R763",
+      "hypothesis": "分类",
+      "action": "真实预警"
     },
     {
-      "id": "R758",
-      "hypothesis": "误差拆分",
-      "action": "分季"
+      "id": "R764",
+      "hypothesis": "稳健",
+      "action": "危机"
     },
     {
-      "id": "R759",
-      "hypothesis": "价格控制",
-      "action": "惯性"
+      "id": "R765",
+      "hypothesis": "条件概率",
+      "action": "基准增量"
     },
     {
-      "id": "R760",
-      "hypothesis": "扩窗",
-      "action": "持续贡献"
+      "id": "R766",
+      "hypothesis": "首次发布",
+      "action": "重估"
     },
     {
-      "id": "R761",
-      "hypothesis": "基数核对",
-      "action": "误差"
+      "id": "R767",
+      "hypothesis": "资产",
+      "action": "不筛真阳性"
     }
   ],
-  "resume": "继续 design756.md，检查入组、基数和调查误差。",
+  "resume": "按 design762.md 让模型在未知首季时识别拐点，计误报。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

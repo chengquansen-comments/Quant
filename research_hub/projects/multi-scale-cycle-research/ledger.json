@@ -12104,5 +12104,95 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r755/state.md"
+  },
+  {
+    "id": "r756-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r756/state.md"
+  },
+  {
+    "id": "r757-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r757/state.md"
+  },
+  {
+    "id": "r758-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r758/state.md"
+  },
+  {
+    "id": "r759-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r759/state.md"
+  },
+  {
+    "id": "r760-lag2-band0",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00375735969628,
+    "n": 155,
+    "outcome": "BLOCKED",
+    "path": "r760/scores.csv",
+    "metric": "annual_spf_error_MSE"
+  },
+  {
+    "id": "r760-lag2-band10",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00601581426055,
+    "n": 155,
+    "outcome": "BLOCKED",
+    "path": "r760/scores.csv",
+    "metric": "annual_spf_error_MSE"
+  },
+  {
+    "id": "r760-lag2-band25",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0398771928443,
+    "n": 153,
+    "outcome": "BLOCKED",
+    "path": "r760/scores.csv",
+    "metric": "annual_spf_error_MSE"
+  },
+  {
+    "id": "r760-lag1-band0",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00766142568411,
+    "n": 156,
+    "outcome": "BLOCKED",
+    "path": "r760/scores.csv",
+    "metric": "annual_spf_error_MSE"
+  },
+  {
+    "id": "r760-lag1-band10",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00853281996315,
+    "n": 151,
+    "outcome": "BLOCKED",
+    "path": "r760/scores.csv",
+    "metric": "annual_spf_error_MSE"
+  },
+  {
+    "id": "r760-lag1-band25",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.023774409247,
+    "n": 131,
+    "outcome": "BLOCKED",
+    "path": "r760/scores.csv",
+    "metric": "annual_spf_error_MSE"
+  },
+  {
+    "id": "r761-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r761/state.md"
   }
 ]
