@@ -687,7 +687,14 @@
     "R679 价格与下一次重估",
     "R680 一年修订",
     "R681 同一预测对照晚期档案",
-    "R682 两种重估之间的重合"
+    "R682 两种重估之间的重合",
+    "R683 利润调查与公布时钟",
+    "R684 存货和折旧定义",
+    "R685 预期与利润增长",
+    "R686 利润预测",
+    "R687 增长价格增量",
+    "R688 行业回报",
+    "R689 极端贡献"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -828,42 +835,47 @@
   ],
   "next": [
     {
-      "id": "R683",
-      "hypothesis": "利润历史",
-      "action": "版本"
+      "id": "R690",
+      "hypothesis": "实际政策方向",
+      "action": "公告时间"
     },
     {
-      "id": "R684",
-      "hypothesis": "统计方法",
-      "action": "动量反转"
+      "id": "R691",
+      "hypothesis": "利率定义",
+      "action": "对照"
     },
     {
-      "id": "R685",
-      "hypothesis": "增长与利润",
-      "action": "相同经济终点"
+      "id": "R692",
+      "hypothesis": "决议和有效利率",
+      "action": "时差"
     },
     {
-      "id": "R686",
-      "hypothesis": "实际利润",
-      "action": "预期信息"
+      "id": "R693",
+      "hypothesis": "是否行动",
+      "action": "三个月"
     },
     {
-      "id": "R687",
-      "hypothesis": "首报增量",
-      "action": "利润预期"
+      "id": "R694",
+      "hypothesis": "首次反向",
+      "action": "不同触发日期"
     },
     {
-      "id": "R688",
-      "hypothesis": "成长与行业",
-      "action": "资产价格"
+      "id": "R695",
+      "hypothesis": "市场后果",
+      "action": "区分惯性"
     },
     {
-      "id": "R689",
-      "hypothesis": "贡献",
-      "action": "时期和集中度"
+      "id": "R696",
+      "hypothesis": "宏观状态",
+      "action": "真实可见"
+    },
+    {
+      "id": "R697",
+      "hypothesis": "事件前后",
+      "action": "是否已提前"
     }
   ],
-  "resume": "接续 design683.md，宏观税后利润和调查 2007 年断点分开。",
+  "resume": "根据 design690.md 将联储政策调整的惯性和真正转向分开评分。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

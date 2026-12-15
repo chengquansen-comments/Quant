@@ -10952,5 +10952,229 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r682/state.md"
+  },
+  {
+    "id": "r683-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r683/state.md"
+  },
+  {
+    "id": "r684-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r684/state.md"
+  },
+  {
+    "id": "r685-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r685/state.md"
+  },
+  {
+    "id": "r686-old-profit",
+    "asset": "profit",
+    "stage": "L1",
+    "skill": -0.0920344675185,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r686/scores.csv",
+    "metric": "corporate_growth_MSE"
+  },
+  {
+    "id": "r686-new-profit",
+    "asset": "profit",
+    "stage": "L1",
+    "skill": 0.0563343205494,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r686/scores.csv",
+    "metric": "corporate_growth_MSE"
+  },
+  {
+    "id": "r687-old-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.0621940781644,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r687/scores.csv",
+    "metric": "profit_macro_MSE"
+  },
+  {
+    "id": "r687-new-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.0626621827799,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r687/scores.csv",
+    "metric": "profit_macro_MSE"
+  },
+  {
+    "id": "r687-old-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": 0.0631794444387,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r687/scores.csv",
+    "metric": "profit_macro_MSE"
+  },
+  {
+    "id": "r687-new-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0749684476107,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r687/scores.csv",
+    "metric": "profit_macro_MSE"
+  },
+  {
+    "id": "r688-old-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0729364776957,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": 0.00551859764537,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-old-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": 0.0144193232216,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -0.00794744339377,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-old-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0147985358205,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": 0.0503972096358,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-old-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0519943193935,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0523464940127,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-old-Autos",
+    "asset": "Autos",
+    "stage": "L1",
+    "skill": -0.0199635055129,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-Autos",
+    "asset": "Autos",
+    "stage": "L1",
+    "skill": 0.075473142586,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-old-Hshld",
+    "asset": "Hshld",
+    "stage": "L1",
+    "skill": 0.0309194003613,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-Hshld",
+    "asset": "Hshld",
+    "stage": "L1",
+    "skill": -0.0912623945165,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-old-Food",
+    "asset": "Food",
+    "stage": "L1",
+    "skill": -0.00523972204647,
+    "n": 116,
+    "outcome": "REJECTED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r688-new-Food",
+    "asset": "Food",
+    "stage": "L1",
+    "skill": -0.0222032090735,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r688/scores.csv",
+    "metric": "profit_asset_MSE"
+  },
+  {
+    "id": "r689-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r689/state.md"
   }
 ]
