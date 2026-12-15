@@ -850,7 +850,14 @@
     "R842 公告响应",
     "R843 日收益",
     "R844 五日风险",
-    "R845 支持"
+    "R845 支持",
+    "R846 克利夫兰联储",
+    "R847 外部对照",
+    "R848 共同成分",
+    "R849 误差修正",
+    "R850 月末到公告",
+    "R851 债券与股票",
+    "R852 证据边界"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -991,42 +998,42 @@
   ],
   "next": [
     {
-      "id": "R846",
-      "hypothesis": "外部估计",
-      "action": "月末同步"
+      "id": "R853",
+      "hypothesis": "美国 CPI",
+      "action": "公告时钟"
     },
     {
-      "id": "R847",
-      "hypothesis": "同目标",
-      "action": "绝对误差"
+      "id": "R854",
+      "hypothesis": "方向",
+      "action": "当日和随后"
     },
     {
-      "id": "R848",
-      "hypothesis": "共振",
-      "action": "残差"
+      "id": "R855",
+      "hypothesis": "时差",
+      "action": "延迟一日"
     },
     {
-      "id": "R849",
-      "hypothesis": "增量",
-      "action": "预测修正"
+      "id": "R856",
+      "hypothesis": "收益",
+      "action": "五个日收"
     },
     {
-      "id": "R850",
-      "hypothesis": "发布前",
-      "action": "时间优势"
+      "id": "R857",
+      "hypothesis": "风险",
+      "action": "五个日收"
     },
     {
-      "id": "R851",
-      "hypothesis": "资产",
-      "action": "同时反应"
+      "id": "R858",
+      "hypothesis": "稳健",
+      "action": "日期"
     },
     {
-      "id": "R852",
-      "hypothesis": "结论",
-      "action": "边界"
+      "id": "R859",
+      "hypothesis": "限制",
+      "action": "市场共识"
     }
   ],
-  "resume": "下一步执行 design846.md，区分外部模型和市场定价。",
+  "resume": "按 design853.md 区分公告后收益和事件日。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

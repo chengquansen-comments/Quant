@@ -13248,5 +13248,61 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r845/state.md"
+  },
+  {
+    "id": "r846-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r846/state.md"
+  },
+  {
+    "id": "r847-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r847/state.md"
+  },
+  {
+    "id": "r848-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r848/state.md"
+  },
+  {
+    "id": "r849-core",
+    "asset": "core",
+    "stage": "L1",
+    "skill": -0.0424562589399,
+    "n": 99,
+    "outcome": "REJECTED",
+    "path": "r849/scores.csv",
+    "metric": "Cleveland_residual_MSE"
+  },
+  {
+    "id": "r849-headline",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": 0.0301553524252,
+    "n": 99,
+    "outcome": "REJECTED",
+    "path": "r849/scores.csv",
+    "metric": "Cleveland_residual_MSE"
+  },
+  {
+    "id": "r850-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r850/state.md"
+  },
+  {
+    "id": "r851-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r851/state.md"
+  },
+  {
+    "id": "r852-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r852/state.md"
   }
 ]
