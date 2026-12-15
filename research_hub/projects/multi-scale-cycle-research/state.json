@@ -753,7 +753,14 @@
     "R745 竞争转向",
     "R746 更快版本",
     "R747 市场方向",
-    "R748 共同状态"
+    "R748 共同状态",
+    "R749 货币价格档",
+    "R750 同向转折",
+    "R751 价格预警货币",
+    "R752 时间错位",
+    "R753 调查偏差",
+    "R754 行业对照",
+    "R755 提前量"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -894,42 +901,37 @@
   ],
   "next": [
     {
-      "id": "R749",
-      "hypothesis": "长档",
-      "action": "M2 和价格时钟"
+      "id": "R756",
+      "hypothesis": "对账",
+      "action": "真实重合"
     },
     {
-      "id": "R750",
-      "hypothesis": "方向",
-      "action": "货币到价格"
+      "id": "R757",
+      "hypothesis": "基数",
+      "action": "当时可预见"
     },
     {
-      "id": "R751",
-      "hypothesis": "反向",
-      "action": "价格到货币"
+      "id": "R758",
+      "hypothesis": "误差拆分",
+      "action": "分季"
     },
     {
-      "id": "R752",
-      "hypothesis": "时间错位",
-      "action": "相位"
+      "id": "R759",
+      "hypothesis": "价格控制",
+      "action": "惯性"
     },
     {
-      "id": "R753",
-      "hypothesis": "首报",
-      "action": "年度通胀"
+      "id": "R760",
+      "hypothesis": "扩窗",
+      "action": "持续贡献"
     },
     {
-      "id": "R754",
-      "hypothesis": "资产",
-      "action": "方向分歧"
-    },
-    {
-      "id": "R755",
-      "hypothesis": "范围",
-      "action": "更新假说"
+      "id": "R761",
+      "hypothesis": "基数核对",
+      "action": "误差"
     }
   ],
-  "resume": "按 design749.md 分开转向、时间错位与首报。",
+  "resume": "继续 design756.md，检查入组、基数和调查误差。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

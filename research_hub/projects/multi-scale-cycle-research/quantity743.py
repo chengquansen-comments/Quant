@@ -53,7 +53,7 @@ def decompose(raw):
     out(pd.DataFrame(diag),"r742/variance.csv")
 def events(x,lag,band):
     status=[]
-    for k in names:
+    for k in x.columns:
         d=age=last=0
         for q,v in x[k].items():
             before=d
