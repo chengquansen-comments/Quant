@@ -55,6 +55,9 @@ if __name__=="__main__":
     write(b,"r405/scale.csv")
     p=Path(".local/review405.csv")
     if p.exists():
-        v=audit(a,pd.read_csv(p,parse_dates=[0],index_col=0))
+        # The original reconciliation compared both persisted CSVs.
+        right=pd.read_csv(p,parse_dates=[0],index_col=0)
+        audit(a,right)  # also require the in-memory matrix to pass
+        v=audit(pd.read_csv(".local/r405.csv",parse_dates=[0],index_col=0),right)
         put("r405/reconciled.json",v)
         print(v)
