@@ -502,7 +502,16 @@
     "R494 阶段概率与期限风险",
     "R495 信用和收益率",
     "R496 持有期相位和股债暴露",
-    "R497 十年期月均利率"
+    "R497 十年期月均利率",
+    "R498 股债日收益率代理时间窗",
+    "R499 股债同向与宏观阶段",
+    "R500 增长价格与股债强度",
+    "R501 预期与股债强度",
+    "R502 金融条件与股债强度",
+    "R503 股债方向和宏观动量",
+    "R504 股债方向和调查",
+    "R505 股债方向和信用",
+    "R506 代理与实际 ETF 配对"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -638,52 +647,42 @@
   ],
   "next": [
     {
-      "id": "R498",
-      "hypothesis": "股债风险",
-      "action": "对齐共同收盘区间"
+      "id": "R507",
+      "hypothesis": "延续还是拐点",
+      "action": "归因"
     },
     {
-      "id": "R499",
-      "hypothesis": "阶段差异",
-      "action": "分段"
+      "id": "R508",
+      "hypothesis": "制度",
+      "action": "分期"
     },
     {
-      "id": "R500",
-      "hypothesis": "联动",
-      "action": "宏观动量"
+      "id": "R509",
+      "hypothesis": "增长物价",
+      "action": "持续反向"
     },
     {
-      "id": "R501",
-      "hypothesis": "联动",
-      "action": "预期"
+      "id": "R510",
+      "hypothesis": "预期",
+      "action": "持续反向"
     },
     {
-      "id": "R502",
-      "hypothesis": "联动",
-      "action": "金融条件"
+      "id": "R511",
+      "hypothesis": "货币与信用",
+      "action": "持续反向"
     },
     {
-      "id": "R503",
-      "hypothesis": "方向",
-      "action": "宏观动量"
+      "id": "R512",
+      "hypothesis": "日历",
+      "action": "截尾偏差"
     },
     {
-      "id": "R504",
-      "hypothesis": "方向",
-      "action": "预期"
-    },
-    {
-      "id": "R505",
-      "hypothesis": "方向",
-      "action": "金融条件"
-    },
-    {
-      "id": "R506",
-      "hypothesis": "代理",
-      "action": "ETF 核对"
+      "id": "R513",
+      "hypothesis": "版本",
+      "action": "利率原件"
     }
   ],
-  "resume": "转向 design498 的股债相关。只用共同窗口，区分风险代理和债券收益。",
+  "resume": "按 design507.md 分开股债同向概率和持续反向；尚未得到任何交易候选。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

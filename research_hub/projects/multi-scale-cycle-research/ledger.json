@@ -8016,5 +8016,143 @@
     "outcome": "BLOCKED",
     "path": "r497/scores.csv",
     "metric": "GS10_change_MSE"
+  },
+  {
+    "id": "r498-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r498/state.md"
+  },
+  {
+    "id": "r499-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r499/state.md"
+  },
+  {
+    "id": "r500-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0486474173567,
+    "n": 197,
+    "outcome": "REJECTED",
+    "path": "r500/scores.csv",
+    "metric": "stock_bond_fisher_MSE"
+  },
+  {
+    "id": "r500-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0708335414348,
+    "n": 150,
+    "outcome": "REJECTED",
+    "path": "r500/scores.csv",
+    "metric": "stock_bond_fisher_MSE"
+  },
+  {
+    "id": "r501-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0321622274333,
+    "n": 188,
+    "outcome": "REJECTED",
+    "path": "r501/scores.csv",
+    "metric": "stock_bond_fisher_MSE"
+  },
+  {
+    "id": "r501-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0302740257428,
+    "n": 153,
+    "outcome": "REJECTED",
+    "path": "r501/scores.csv",
+    "metric": "stock_bond_fisher_MSE"
+  },
+  {
+    "id": "r502-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0698009755698,
+    "n": 79,
+    "outcome": "BLOCKED",
+    "path": "r502/scores.csv",
+    "metric": "stock_bond_fisher_MSE"
+  },
+  {
+    "id": "r502-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.013163303538,
+    "n": 79,
+    "outcome": "BLOCKED",
+    "path": "r502/scores.csv",
+    "metric": "stock_bond_fisher_MSE"
+  },
+  {
+    "id": "r503-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0826458324466,
+    "n": 197,
+    "outcome": "REJECTED",
+    "path": "r503/scores.csv",
+    "metric": "stock_bond_sign_Brier"
+  },
+  {
+    "id": "r503-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": 0.00480627655808,
+    "n": 141,
+    "outcome": "REJECTED",
+    "path": "r503/scores.csv",
+    "metric": "stock_bond_sign_Brier"
+  },
+  {
+    "id": "r504-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0783861226807,
+    "n": 182,
+    "outcome": "REJECTED",
+    "path": "r504/scores.csv",
+    "metric": "stock_bond_sign_Brier"
+  },
+  {
+    "id": "r504-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -4.54470343341e-05,
+    "n": 144,
+    "outcome": "REJECTED",
+    "path": "r504/scores.csv",
+    "metric": "stock_bond_sign_Brier"
+  },
+  {
+    "id": "r505-DGS10",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00880180581646,
+    "n": 79,
+    "outcome": "BLOCKED",
+    "path": "r505/scores.csv",
+    "metric": "stock_bond_sign_Brier"
+  },
+  {
+    "id": "r505-DGS2",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": 0.0265006209657,
+    "n": 79,
+    "outcome": "BLOCKED",
+    "path": "r505/scores.csv",
+    "metric": "stock_bond_sign_Brier"
+  },
+  {
+    "id": "r506-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r506/state.md"
   }
 ]
