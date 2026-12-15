@@ -1,0 +1,9 @@
+source,target,source_all,target_all,source_common,target_common,matched,unpaired_source,unpaired_target,earlier,same,later,later_min,later_max,median,total_cost
+P+,M+,36,3,36,3,3,33,0,2,0,1,1,1,-3,11
+M+,C+,3,10,3,10,2,1,8,0,1,1,1,1,5,10
+C+,I-,10,19,10,19,9,1,10,4,0,5,5,5,4,60
+I-,P-,19,35,19,35,19,0,16,12,1,6,6,8,-2,70
+P-,M-,35,4,35,4,4,31,0,1,0,3,3,3,1.5,11
+M-,C-,4,9,4,9,2,2,7,2,0,0,0,0,-6.5,13
+C-,I+,9,19,9,19,8,1,11,1,2,5,5,5,2,21
+I+,P+,19,36,19,36,19,0,17,10,3,6,5,8,-1,55

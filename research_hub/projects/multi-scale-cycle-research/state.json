@@ -518,7 +518,12 @@
     "R510 条件转向和预期",
     "R511 条件转向与利率",
     "R512 截短季末敏感性",
-    "R513 历史日利率档案"
+    "R513 历史日利率档案",
+    "R514 四轴双月确认的独立支持",
+    "R515 先后方向双向匹配",
+    "R516 金融阈值和危机敏感性",
+    "R517 真实确认起点的前向频率",
+    "R518 完整四步历史链"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -654,32 +659,42 @@
   ],
   "next": [
     {
-      "id": "R514",
-      "hypothesis": "拐点",
-      "action": "双月确认"
+      "id": "R519",
+      "hypothesis": "机会集",
+      "action": "当前状态"
     },
     {
-      "id": "R515",
-      "hypothesis": "四周期次序",
-      "action": "双向匹配"
+      "id": "R520",
+      "hypothesis": "信用与生产",
+      "action": "单事件归因"
     },
     {
-      "id": "R516",
-      "hypothesis": "稳定性",
-      "action": "相邻边界"
+      "id": "R521",
+      "hypothesis": "时间错位",
+      "action": "年度安慰剂"
     },
     {
-      "id": "R517",
-      "hypothesis": "真正前向",
-      "action": "同历月对照"
+      "id": "R522",
+      "hypothesis": "资产事件",
+      "action": "市场与行业"
     },
     {
-      "id": "R518",
-      "hypothesis": "多环节",
-      "action": "独立事件"
+      "id": "R523",
+      "hypothesis": "资产事件",
+      "action": "日波动"
+    },
+    {
+      "id": "R524",
+      "hypothesis": "未来经济",
+      "action": "产出与价格"
+    },
+    {
+      "id": "R525",
+      "hypothesis": "当前时钟",
+      "action": "最新可见状态"
     }
   ],
-  "resume": "按 design514.md 直接分析确认后的宏观周期先后；股债方向改善集中在历史阶段延续。",
+  "resume": "见 design519.md。R518 每个方向的共同链均只有一个独立中段，不能以重复路径计数或固定次序预测。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
