@@ -1,0 +1,5 @@
+field,phase,actual_bps,weighted_bps
+core_error,early_at_late,-19.0508101868,151.40240398
+core_error,late_at_early,-96.9288557592,-166.537310543
+headline_error,early_at_late,-19.0508101868,215.98477096
+headline_error,late_at_early,-96.9288557592,-136.549932033
