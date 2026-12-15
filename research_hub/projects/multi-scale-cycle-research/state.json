@@ -821,7 +821,13 @@
     "R813 消费价格",
     "R814 时差",
     "R815 单项拆分",
-    "R816 范围"
+    "R816 范围",
+    "R817 换码与重估",
+    "R818 日历",
+    "R819 同月变号",
+    "R820 替代结果",
+    "R821 单月拐点",
+    "R822 预期和修订"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -962,37 +968,42 @@
   ],
   "next": [
     {
-      "id": "R817",
-      "hypothesis": "年度重估",
-      "action": "列名替换"
+      "id": "R823",
+      "hypothesis": "汽油版本",
+      "action": "每周时钟"
     },
     {
-      "id": "R818",
-      "hypothesis": "其他序列",
-      "action": "日历"
+      "id": "R824",
+      "hypothesis": "消费价格",
+      "action": "初报"
     },
     {
-      "id": "R819",
-      "hypothesis": "同月",
-      "action": "修订速度"
+      "id": "R825",
+      "hypothesis": "本月估计",
+      "action": "总体"
     },
     {
-      "id": "R820",
-      "hypothesis": "固定预测",
-      "action": "替代标签"
+      "id": "R826",
+      "hypothesis": "完整月",
+      "action": "真正提前"
     },
     {
-      "id": "R821",
-      "hypothesis": "转折",
-      "action": "敏感度"
+      "id": "R827",
+      "hypothesis": "核心",
+      "action": "对照"
     },
     {
-      "id": "R822",
-      "hypothesis": "调查",
-      "action": "重估"
+      "id": "R828",
+      "hypothesis": "冲击",
+      "action": "分段"
+    },
+    {
+      "id": "R829",
+      "hypothesis": "传导",
+      "action": "机制"
     }
   ],
-  "resume": "按 design817.md 核验相邻月版本和真实转折。",
+  "resume": "按 design823.md 验证汽油价格和首报时钟。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
