@@ -943,7 +943,17 @@
     "R935 经济意外",
     "R936 行业表现",
     "R937 独立变动",
-    "R938 稳健性"
+    "R938 稳健性",
+    "R939 实际收益率档",
+    "R940 重估",
+    "R941 名义构成",
+    "R942 真实时间",
+    "R943 宏观变化",
+    "R944 行业收益",
+    "R945 跨资产",
+    "R946 风险",
+    "R947 集中性",
+    "R948 边界"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1084,57 +1094,72 @@
   ],
   "next": [
     {
-      "id": "R939",
-      "hypothesis": "真实时点利率",
-      "action": "同日"
+      "id": "R949",
+      "hypothesis": "新闻公告",
+      "action": "首个收盘"
     },
     {
-      "id": "R940",
-      "hypothesis": "历史改写",
-      "action": "分离"
+      "id": "R950",
+      "hypothesis": "六组公告",
+      "action": "时间戳"
     },
     {
-      "id": "R941",
-      "hypothesis": "名义分解",
-      "action": "方向"
+      "id": "R951",
+      "hypothesis": "真实窗口",
+      "action": "日收"
     },
     {
-      "id": "R942",
-      "hypothesis": "反转",
-      "action": "经济时钟"
+      "id": "R952",
+      "hypothesis": "方向",
+      "action": "组内反应"
     },
     {
-      "id": "R943",
-      "hypothesis": "四轴",
-      "action": "提前"
+      "id": "R953",
+      "hypothesis": "分期限",
+      "action": "边际"
     },
     {
-      "id": "R944",
-      "hypothesis": "行业",
-      "action": "回报"
+      "id": "R954",
+      "hypothesis": "回报",
+      "action": "误差"
     },
     {
-      "id": "R945",
-      "hypothesis": "加密与交易所",
-      "action": "边界"
+      "id": "R955",
+      "hypothesis": "方向",
+      "action": "Brier"
     },
     {
-      "id": "R946",
+      "id": "R956",
       "hypothesis": "风险",
-      "action": "极端"
+      "action": "均方根"
     },
     {
-      "id": "R947",
-      "hypothesis": "稳健",
-      "action": "冲击"
+      "id": "R957",
+      "hypothesis": "支持",
+      "action": "剔除"
     },
     {
-      "id": "R948",
-      "hypothesis": "解释",
-      "action": "独立性"
+      "id": "R958",
+      "hypothesis": "共同原点",
+      "action": "多期"
+    },
+    {
+      "id": "R959",
+      "hypothesis": "效果",
+      "action": "验证"
+    },
+    {
+      "id": "R960",
+      "hypothesis": "分类",
+      "action": "短期与长期"
+    },
+    {
+      "id": "R961",
+      "hypothesis": "独立复算",
+      "action": "多期限"
     }
   ],
-  "resume": "按 design939.md 核验 DFII10 与 DGS10 两条当时曲线。",
+  "resume": "继续完成公告后多个期限的实际评价和独立校验。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
