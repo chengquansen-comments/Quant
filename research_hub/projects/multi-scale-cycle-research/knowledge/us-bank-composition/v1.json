@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-bank-composition",
+  "assets": [
+    "BUSLOANS",
+    "REALLN",
+    "INDPRO",
+    "M2SL"
+  ],
+  "claim": "商业银行工商业与房地产贷款的相对增长和货币数量常不一致，尚无稳定工业领先证据。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r862/counts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r867/agreement.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r871/impact.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "经济观察统一留两个月。"
+  ],
+  "counterexamples": [
+    "紧急信贷需求也可能使工商业贷款大增。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-09..2026-11",
+  "dependency": []
+}

@@ -1,30 +1,14 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-16 · R01–R901**　四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。已评分 1 个普通日前置样本（4 行），应用候选 0。未修改生产策略、下单或创建自动唤醒。仅[只读监控及行情校验](RELEASE.md)已合入 GitHub 主线。
+**2026-12-16 · R01–R901**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
+
+四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。已评分 1 个普通日前置样本（4 行），应用候选 0。未修改生产策略、下单或创建自动唤醒。仅[只读监控及行情校验](RELEASE.md)已合入 GitHub 主线。
 
 [全部证据与脚本](INDEX.md) · [分主题实验记录](EVIDENCE.md) · [分主题比较](research-evidence.html) · [项目状态](state.json) · [台账](ledger.json) · [复算](REPLAY.md)
 
 ## 宏观周期
 
-[存销比](r895/state.md) · [误差来源](r900/state.md) · [实测销售额](design902.md)
-
-[营收分解](r888/state.md) · [半导体价格](r893/state.md) · [总量库存](design894.md)
-
-[原始月报](r882/state.md) · [半导体产出](r885/state.md) · [基数分解](design888.md)
-
-[家庭调查原件](r874/state.md) · [信贷传导](r878/state.md) · [行业生产](design882.md)
-
-[共同标签](r868/state.md) · [重叠贡献](r871/state.md) · [家庭预期](design874.md)
-
-[信贷配置](r860/state.md) · [工业拐点](r862/state.md) · [重复窗口](design868.md)
-
-[公告后五日](r854/state.md) · [市场预测](r856/state.md) · [银行信贷](design860.md)
-
-[外部强基线](r847/state.md) · [公告日归因](r851/state.md) · [后续重定价](design853.md)
-
-[美国 CPI 公告](r838/state.md) · [债券反应](r842/state.md) · [外部基线](design846.md)
-
-[零售汽油](r825/state.md) · [独立验证](r837/state.md) · [中国公告和资产](r833/state.md) · [美国资产时钟](design838.md)
+**[如何读四周期拐点](FIELD-GUIDE.md)** · [最新同版端点](r735/state.md) · [中国 PPI](r803/state.md) · [美国 CPI](r837/state.md) · [半导体产出](r888/state.md) · [核查范围](audit901.json)
 
 [拐点与确认时间对照](turn-dates-report.html) · [中国价格的真实提前时间](r793/state.md) · [PPI 当月估计独立核对](r803/state.md) · [截至 R822 的核查](audit822.json)
 

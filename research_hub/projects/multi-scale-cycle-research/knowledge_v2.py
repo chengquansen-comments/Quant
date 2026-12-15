@@ -351,3 +351,26 @@ store("cn-price-timing",cn,"制造业购进价格与 PPI 的强同期关系在�
 store("cn-price-nowcast",cn,"用当月制造业价格可以改善同月尚未公布的 PPI 估计，真实历史支持不足。",["CN_PPI","CN_PMI","CN_CPI"],
     "2024-10..2026-11",["r799/predictions.csv","r801/turns.csv","r803/independent.json","r803/results.json","r803/pairs.json"],
     ["严格早于最初价格公告，至少 18 条价格研究时钟已成熟。"],["26 个评分月、8 次直接方向反转，校正检验未通过，不能视为资产预测。"],"insufficient_evidence",True)
+
+batch901="33aaf0778171006b19433b375ddef153048fb019"
+store("cn-price-markets",batch901,"同月 PPI 公告前窗口的价格表现不足以支持半导体、债券或加密交易。",["SOXX","SPY","BTC","ETH","Z2ALT"],
+    "2023-01..2026-11",["r830/clock.csv","r833/returns.csv","r834/controls.csv","r836/phases.csv"],
+    ["按调查研究日后首次完整日收，区分公告前、跨日和公告后。"],["45 份价格信息窗口中 CPI 和 PPI 同时公开，不能归因于单独的 PPI。"],"insufficient_evidence")
+store("us-pump-cpi",batch901,"周度汽油提供美国当月总体 CPI 读数信息，但未能通过预设独立确认。",["GASREGW","CPI"],
+    "2014-10..2026-10",["r828/common.csv","r837/results.json","r837/independent.json","r837/pairs.json"],
+    ["每月末所见的汽油周值，初次发布为标签，按真实确认过滤训练。"],["全部比较中仅汽油单列相对零变化的六行校正通过，下一月和核心价格未过初筛。"],"falsified_hypothesis",True)
+store("us-public-cpi-reference",batch901,"将月末汽油估计与同时点公开联储即时估计相比，未得到额外预测资格。",["CPI","CORE_CPI"],
+    "2014-10..2026-10",["r847/performance.csv","r849/scores.csv"],
+    ["Federal Reserve Bank of Cleveland，CC BY 4.0，衍生比较。"],["公开模型集合历史不能证明完整的逐日历史版本，简单平均也胜过回归更新。"],"insufficient_evidence")
+store("us-bond-event-persistence",batch901,"美国国债相对核心 CPI 模型误差的公告窗口相关，未稳定延续到后五个收盘变化。",["TLT","IEF","SPY","SOXX","BTC","ETH"],
+    "2017-01..2026-10",["r854/response.csv","r855/robust.csv","r856/scores.csv","r857/scores.csv"],
+    ["按纽约公告时间，价格目标始于第一条公告后日收。"],["核心偏差不等于交易商意外，未覆盖全部资产的八年评分。"],"falsified_hypothesis")
+store("us-bank-composition",batch901,"商业银行工商业与房地产贷款的相对增长和货币数量常不一致，尚无稳定工业领先证据。",["BUSLOANS","REALLN","INDPRO","M2SL"],
+    "1999-09..2026-11",["r862/counts.csv","r867/agreement.csv","r871/impact.csv"],
+    ["经济观察统一留两个月。"],["紧急信贷需求也可能使工商业贷款大增。"],"insufficient_evidence")
+store("foundry-release-timing",batch901,"合并营收能早于美国行业产出版本数天，但同月相关大多来自已经可见的同比部分。",["TSM","IPG3344S","SOXX"],
+    "2015-01..2026-09",["r882/calendar.csv","r884/lead.csv","r888/links.csv","r890/diagnostic.csv","r893/agreement.csv"],
+    ["原报告为约数，留出两个完整自然日缓冲。"],["可比较增量时钟只有 134 份，剩余 98 个评分，增长为负的窗口集中。"],"insufficient_evidence")
+store("us-stock-sales-rounding",batch901,"用库存和两位小数的库存销售比反推销售，方向对取整误差敏感。",["BUSINVx","ISRATIOx"],
+    "1999-09..2026-11",["r895/states.csv","r896/lead.csv","r900/impact.csv","r901/revisions.csv"],
+    ["t−1 历史版的最新共同经济期 t−3。"],["105 个比率上升的窗口里，48 个无法在取整范围内确定销售变化方向。"],"insufficient_evidence")

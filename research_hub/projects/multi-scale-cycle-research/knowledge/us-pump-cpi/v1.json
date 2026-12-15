@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-pump-cpi",
+  "assets": [
+    "GASREGW",
+    "CPI"
+  ],
+  "claim": "周度汽油提供美国当月总体 CPI 读数信息，但未能通过预设独立确认。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r828/common.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r837/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r837/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r837/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "每月末所见的汽油周值，初次发布为标签，按真实确认过滤训练。"
+  ],
+  "counterexamples": [
+    "全部比较中仅汽油单列相对零变化的六行校正通过，下一月和核心价格未过初筛。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2014-10..2026-10",
+  "dependency": []
+}

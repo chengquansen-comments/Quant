@@ -1,0 +1,23 @@
+{
+  "first": 418,
+  "last": 901,
+  "source": "33aaf0778171006b19433b375ddef153048fb019",
+  "rounds": 484,
+  "ledger_rows": 1111,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 334,
+    "L1 REJECTED": 526,
+    "L1 BLOCKED": 200,
+    "L2 REJECTED": 34,
+    "L1 EXPLORATORY": 13,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 3
+  },
+  "pairs": 5261,
+  "event_checks": 62,
+  "synthetic_checks": 32,
+  "previous": "audit822.json",
+  "additional_paired_months": 136,
+  "tests": 192,
+  "carry_max": 0.0864
+}

@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-public-cpi-reference",
+  "assets": [
+    "CPI",
+    "CORE_CPI"
+  ],
+  "claim": "将月末汽油估计与同时点公开联储即时估计相比，未得到额外预测资格。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r847/performance.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r849/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "Federal Reserve Bank of Cleveland，CC BY 4.0，衍生比较。"
+  ],
+  "counterexamples": [
+    "公开模型集合历史不能证明完整的逐日历史版本，简单平均也胜过回归更新。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2014-10..2026-10",
+  "dependency": []
+}

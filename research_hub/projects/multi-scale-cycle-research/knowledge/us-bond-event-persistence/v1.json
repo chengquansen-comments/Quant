@@ -1,0 +1,32 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-bond-event-persistence",
+  "assets": [
+    "TLT",
+    "IEF",
+    "SPY",
+    "SOXX",
+    "BTC",
+    "ETH"
+  ],
+  "claim": "美国国债相对核心 CPI 模型误差的公告窗口相关，未稳定延续到后五个收盘变化。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r854/response.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r855/robust.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r856/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r857/scores.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按纽约公告时间，价格目标始于第一条公告后日收。"
+  ],
+  "counterexamples": [
+    "核心偏差不等于交易商意外，未覆盖全部资产的八年评分。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-01..2026-10",
+  "dependency": []
+}

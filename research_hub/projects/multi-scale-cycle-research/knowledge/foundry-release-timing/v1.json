@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "foundry-release-timing",
+  "assets": [
+    "TSM",
+    "IPG3344S",
+    "SOXX"
+  ],
+  "claim": "合并营收能早于美国行业产出版本数天，但同月相关大多来自已经可见的同比部分。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r882/calendar.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r884/lead.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r888/links.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r890/diagnostic.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r893/agreement.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "原报告为约数，留出两个完整自然日缓冲。"
+  ],
+  "counterexamples": [
+    "可比较增量时钟只有 134 份，剩余 98 个评分，增长为负的窗口集中。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2015-01..2026-09",
+  "dependency": []
+}

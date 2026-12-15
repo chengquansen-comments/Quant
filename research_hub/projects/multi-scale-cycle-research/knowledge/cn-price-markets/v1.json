@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cn-price-markets",
+  "assets": [
+    "SOXX",
+    "SPY",
+    "BTC",
+    "ETH",
+    "Z2ALT"
+  ],
+  "claim": "同月 PPI 公告前窗口的价格表现不足以支持半导体、债券或加密交易。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r830/clock.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r833/returns.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r834/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/33aaf0778171006b19433b375ddef153048fb019/research_hub/projects/multi-scale-cycle-research/r836/phases.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按调查研究日后首次完整日收，区分公告前、跨日和公告后。"
+  ],
+  "counterexamples": [
+    "45 份价格信息窗口中 CPI 和 PPI 同时公开，不能归因于单独的 PPI。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2023-01..2026-11",
+  "dependency": []
+}
