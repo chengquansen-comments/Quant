@@ -702,7 +702,13 @@
     "R694 首次反向",
     "R695 原方向和改变",
     "R696 转向前状态",
-    "R697 前置共振"
+    "R697 前置共振",
+    "R698 倒挂后事件",
+    "R699 等待代价",
+    "R700 市场延时",
+    "R701 行业延时",
+    "R702 公告与经济时钟",
+    "R703 四轴读数"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -843,37 +849,42 @@
   ],
   "next": [
     {
-      "id": "R698",
-      "hypothesis": "倒挂确认",
-      "action": "后续联动"
+      "id": "R704",
+      "hypothesis": "开工版本",
+      "action": "月度历史"
     },
     {
-      "id": "R699",
-      "hypothesis": "误报",
-      "action": "机会成本"
+      "id": "R705",
+      "hypothesis": "开工变化",
+      "action": "修订分解"
     },
     {
-      "id": "R700",
-      "hypothesis": "市场",
-      "action": "回报回撤"
+      "id": "R706",
+      "hypothesis": "开工与产出",
+      "action": "首报时钟"
     },
     {
-      "id": "R701",
-      "hypothesis": "行业",
-      "action": "相对表现"
+      "id": "R707",
+      "hypothesis": "首报",
+      "action": "调查之外"
     },
     {
-      "id": "R702",
-      "hypothesis": "集中度",
-      "action": "跨时期"
+      "id": "R708",
+      "hypothesis": "方向",
+      "action": "价格及增长"
     },
     {
-      "id": "R703",
-      "hypothesis": "四轴读数",
-      "action": "实际时间"
+      "id": "R709",
+      "hypothesis": "行业和市场",
+      "action": "利率敏感性"
+    },
+    {
+      "id": "R710",
+      "hypothesis": "金融条件",
+      "action": "开工增量"
     }
   ],
-  "resume": "继续 design698.md，不把事后收缩分组作为当时的决策依据。",
+  "resume": "继续 design704.md，核对住宅实物周期的提前信息。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

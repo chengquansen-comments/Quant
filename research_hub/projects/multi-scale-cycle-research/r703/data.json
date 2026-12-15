@@ -1,0 +1,108 @@
+{
+  "cut": "2026-12-16 Asia/Shanghai",
+  "quarter": {
+    "vintage": "2026Q4",
+    "end": "2026Q3",
+    "status": "ongoing",
+    "g_prior": 1.34317724237,
+    "g_recent": 2.79335523921,
+    "g": 1.45017799684,
+    "p_prior": 3.30035852785,
+    "p_recent": 4.16865708217,
+    "p": 0.868298554326,
+    "state": "++"
+  },
+  "monthly": [
+    {
+      "key": "I",
+      "threshold": 0.1,
+      "known": "2026-11",
+      "observed": "2026-09",
+      "latest": 0.956551054272,
+      "prior": 0.416708185304,
+      "confirmed": 1
+    },
+    {
+      "key": "P",
+      "threshold": 0.1,
+      "known": "2026-11",
+      "observed": "2026-09",
+      "latest": 0.428911004562,
+      "prior": -1.92571916366,
+      "confirmed": 0
+    },
+    {
+      "key": "M",
+      "threshold": 0.1,
+      "known": "2026-11",
+      "observed": "2026-09",
+      "latest": 0.12,
+      "prior": 0.0,
+      "confirmed": 0
+    },
+    {
+      "key": "C",
+      "threshold": 0.1,
+      "known": "2026-11",
+      "observed": "2026-09",
+      "latest": -0.04,
+      "prior": -0.1,
+      "confirmed": 0
+    }
+  ],
+  "debt_yoy_points": {
+    "key": "D",
+    "lag": 2,
+    "q": "2026Q3",
+    "through": "2026Q1",
+    "regime": "new",
+    "previous": 0.200273,
+    "restated": 0.200273,
+    "current": 0.053543
+  },
+  "policy_survey": {
+    "supply": 1.7,
+    "demand": -11.7,
+    "target_low": 4.0,
+    "target_high": 4.25,
+    "as_of": "2026-12-15",
+    "survey": "October 2026 (mostly 2026Q3)",
+    "policy_qtd_pp": 0.25,
+    "scored": false
+  },
+  "cn": {
+    "pmi": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html",
+      "sha256": "3fd5a5b7d8e4f6772bf2ff9992e516728f093701c6c7525ad8b1b7ff6f46246b",
+      "released_cn": "2026-11-30 09:30:00",
+      "eligible_cn": "2026-12-03 00:00:00",
+      "eligible_at_cut": true,
+      "new_order": 49.4
+    },
+    "ppi": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+      "sha256": "e2288949b5ca15bfe8fa2543af0c55201007048a58eda143fd1d7800725f6296",
+      "released_cn": "2026-12-09 09:30:00",
+      "eligible_cn": "2026-12-12 00:00:00",
+      "eligible_at_cut": true,
+      "ppi_yoy": 5.3,
+      "ppi_mom": -0.3
+    },
+    "xinhua": {
+      "url": "https://www1.xinhuanet.com/fortune/20261214/02d5779c60e8400aa1fd0c8cde4eb8c9/c.html",
+      "sha256": "d26d071043ecd4490a74b31f3ed087adb754cdeb633c5b5a99ed8ae385f45394",
+      "released_cn": "2026-12-14 17:07:20",
+      "eligible_cn": "2026-12-17 00:00:00",
+      "eligible_at_cut": false,
+      "m2": 361.04,
+      "m2_yoy": 7.1,
+      "tsf": 302100,
+      "gov": 127800,
+      "total_yoy": -31800,
+      "gov_yoy": -3692.0,
+      "residual_yoy": -28108.0
+    }
+  },
+  "official": "UNKNOWN",
+  "orders": false
+}

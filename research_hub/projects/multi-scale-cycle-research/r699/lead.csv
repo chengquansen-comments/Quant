@@ -1,0 +1,9 @@
+group,h,key,n,possible,kept,lead_months,left,median_left,late,none,ongoing,selected_ongoing,misses,retained_misses,public_comparable,ahead_news,late_but_before_news
+all,12,C+,10,6,0,34,0,,3,3,1,0,3,0,2,0,0
+all,12,M-,10,6,3,34,7,2,2,1,1,0,3,2,3,3,0
+all,12,restored,10,6,2,34,3,1.5,2,2,1,1,3,2,3,3,2
+all,12,sahm,10,6,1,34,2,2,4,1,1,1,3,0,3,3,3
+all,24,C+,10,7,0,48,0,,5,2,1,0,2,0,4,1,1
+all,24,M-,10,7,4,48,9,2,3,0,1,1,2,2,5,4,0
+all,24,restored,10,7,3,48,8,2,4,0,1,1,2,1,5,4,2
+all,24,sahm,10,7,1,48,2,2,6,0,1,1,2,1,5,5,5
