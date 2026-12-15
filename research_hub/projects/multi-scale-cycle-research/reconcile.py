@@ -75,6 +75,8 @@ def reconcile():
     for k in ("BTCUSDT","ETHUSDT"):
         result["R326-"+k]=compare(326,k,"scheduled U A H S C Sx Cx")
     result["R330"]=compare(330,"","scheduled U gap S0 C0 S1 C1 S2 C2 S3 C3")
+    for key in ("BTC20USDT","Z2ALTUSDT","RATIOUSDT"):
+        result["R347-"+key]=compare(347,key,"scheduled U W A H S C Sx Cx")
     result["R250"]=compare(250,"","U T EWMA S0 C0 S C Sx Cx Sy Cy alt_U alt_T alt_EWMA alt_S0 alt_C0 alt_S alt_C alt_Sx alt_Cx alt_Sy alt_Cy")
     result["R240"]=compare(240,"","U UE gap raw_S raw_C S C Splus Cplus")
     result["R235"]=compare(235,"","U T S0 C0 S C Sx Cx Sp Cp Sw Cw")

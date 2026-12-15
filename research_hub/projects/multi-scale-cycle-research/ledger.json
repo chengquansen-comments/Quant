@@ -3629,5 +3629,95 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r340/state.md"
+  },
+  {
+    "id": "r341-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r341/state.md"
+  },
+  {
+    "id": "r342-BTC20USDT",
+    "asset": "BTC20USDT",
+    "stage": "L1",
+    "skill": -0.00359502929522,
+    "n": 744,
+    "outcome": "REJECTED",
+    "path": "r342/scores.csv",
+    "metric": "20UTC_absolute_log_return_MSE"
+  },
+  {
+    "id": "r342-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L1",
+    "skill": -0.0113377425274,
+    "n": 744,
+    "outcome": "REJECTED",
+    "path": "r342/scores.csv",
+    "metric": "20UTC_absolute_log_return_MSE"
+  },
+  {
+    "id": "r343-RATIOUSDT",
+    "asset": "RATIOUSDT",
+    "stage": "L1",
+    "skill": -0.00682081609851,
+    "n": 744,
+    "outcome": "REJECTED",
+    "path": "r343/scores.csv",
+    "metric": "20UTC_absolute_log_return_MSE"
+  },
+  {
+    "id": "r344-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r344/state.md"
+  },
+  {
+    "id": "r345-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r345/state.md"
+  },
+  {
+    "id": "r346-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r346/state.md"
+  },
+  {
+    "id": "ANNOUNCEMENT-SHARE-BTC20USDT",
+    "asset": "BTC20USDT",
+    "stage": "L2",
+    "skill": 0.09438518837606535,
+    "n": 743,
+    "metric": "20UTC_log_variance_share_MSE",
+    "outcome": "REJECTED",
+    "path": "r347/results.json"
+  },
+  {
+    "id": "ANNOUNCEMENT-SHARE-Z2ALTUSDT",
+    "asset": "Z2ALTUSDT",
+    "stage": "L2",
+    "skill": 0.13818281454365622,
+    "n": 743,
+    "metric": "20UTC_log_variance_share_MSE",
+    "outcome": "REJECTED",
+    "path": "r347/results.json"
+  },
+  {
+    "id": "ANNOUNCEMENT-SHARE-RATIOUSDT",
+    "asset": "RATIOUSDT",
+    "stage": "L2",
+    "skill": 0.08556989655368319,
+    "n": 743,
+    "metric": "20UTC_log_variance_share_MSE",
+    "outcome": "HISTORICAL_LIMITED",
+    "path": "r347/results.json"
+  },
+  {
+    "id": "r348-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r348/state.md"
   }
 ]

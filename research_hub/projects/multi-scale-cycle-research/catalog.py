@@ -95,3 +95,8 @@ register()
 
 from cards295 import register as meetings
 meetings()
+
+app=load("application.json")
+app["historical_limited"].append(dict(id="ANNOUNCEMENT-SHARE-RATIOUSDT",asset="RATIOUSDT",version="1.0",
+    status="HISTORICAL_LIMITED",reading="UNKNOWN",card="cards/ANNOUNCEMENT-SHARE-RATIOUSDT.md"))
+put("application.json",app)

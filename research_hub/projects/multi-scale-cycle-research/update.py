@@ -39,6 +39,8 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="absolute_log_return_MSE" if row["asset"]=="Z2ALTUSDT" else "log_range_MSE"
             if folder=="r155":
                 ledger[-1]["metric"]="cross_section_fraction_MSE"
+            if folder in ("r342","r343"):
+                ledger[-1]["metric"]="20UTC_absolute_log_return_MSE"
             if folder=="r51":
                 ledger[-1]["metric"]="absolute_log_return_MSE_vs_weekend"
             if folder=="r45":
@@ -52,6 +54,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==347:
+            for k,r in read("r347/results.json").items():
+                ledger.append(dict(id="ANNOUNCEMENT-SHARE-"+k,asset=k,stage="L2",skill=r["tests"]["C_28"]["skill"],
+                    n=r["n"],metric="20UTC_log_variance_share_MSE",outcome=r["status"],path="r347/results.json"))
         elif n==330:
             r=read("r330/results.json")
             ledger.append(dict(id="OPEN-DISPERSION",asset="SOXS",stage="L2",skill=r["tests"]["C_28"]["skill"],
