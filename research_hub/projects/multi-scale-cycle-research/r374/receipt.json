@@ -1,0 +1,13 @@
+{
+  "freeze": "0f84b849ccb35691e58f06ccf766b19fc2ed99c6",
+  "model": "CO-RISK 1.1 lag=1",
+  "recorded_utc": "2026-12-15T15:11:40.426470+00:00",
+  "sha256_lf": "4c530a17189421817cc29295a4d3ed454b2664e6097b57cf6b99cf51398c37d5",
+  "inputs": {
+    "BTCUSDT": "51669cdb981ed0889d945efb1469f8bb2a1851b4a746b721927de7c3c1f1d774",
+    "ETHUSDT": "99f771ad7cfe6f277302f7ff2518af458df29d7547cb2618212908c5a1f1d381"
+  },
+  "origins": 1,
+  "scored": 0,
+  "status": "PENDING_LABELS"
+}
