@@ -36192,5 +36192,957 @@
     "skill": 0.12014415982,
     "metric": "post_release_direction_Brier",
     "path": "r961/results.json"
+  },
+  {
+    "id": "r962-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r962/state.md"
+  },
+  {
+    "id": "r963-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r963/state.md"
+  },
+  {
+    "id": "r964-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r964/state.md"
+  },
+  {
+    "id": "r965-CN_PRICE-c-1",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.285391356939,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-c-3",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.273658541537,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-c-6",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.0646202272785,
+    "n": 1,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-infl-1",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.0992204903415,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-infl-3",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.545149448818,
+    "n": 1,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-ip-1",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0885363938608,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-ip-3",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -5.93363141363,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-ip-6",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.161279076666,
+    "n": 1,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-m-1",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.0847927031947,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-m-3",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.133430153711,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-CN_PRICE-m-6",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.0289869463896,
+    "n": 1,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-c-1",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.0227926123994,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-c-3",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.0473354448123,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-c-6",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.0439131290966,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-c-12",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.267997968207,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-infl-1",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0529544759117,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-infl-3",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.0413046106809,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-infl-6",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.104326499086,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-infl-12",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.155858801517,
+    "n": 31,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-ip-1",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0437125564849,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-ip-3",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0412327897504,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-ip-6",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.0521302846207,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-ip-12",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.129436465273,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-m-1",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.370527912787,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-m-3",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.0541520974563,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-m-6",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.175487047919,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-FOMC-m-12",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.0567347770996,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-c-1",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -1.19705010961,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-c-3",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.00328080249643,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-c-6",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.130691382453,
+    "n": 77,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-c-12",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.0151661631692,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-infl-1",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.273416103467,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-infl-3",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.158589571009,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-infl-6",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0105744610663,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-infl-12",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0680441122999,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-ip-1",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.299013788195,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-ip-3",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.157798063354,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-ip-6",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.048610630198,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-ip-12",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0948041943097,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-m-1",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.69426119846,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-m-3",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.142002105871,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-m-6",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.025883125502,
+    "n": 77,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-MBOS-m-12",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.0189930865529,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-c-1",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.119431037352,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-c-3",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.4955236185,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-c-6",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.258040532538,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-c-12",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.458459272374,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-infl-1",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.283866488196,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-infl-3",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0905733350235,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-infl-6",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.487339310644,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-infl-12",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.196484381189,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-ip-1",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.221484581598,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-ip-3",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.233485805573,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-ip-6",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.304159399744,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-ip-12",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.340824286052,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-m-1",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.122296260198,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-m-3",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.389032045701,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-m-6",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.275176703215,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-SLOOS-m-12",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.429509002906,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-c-1",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.0510659914769,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-c-3",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.0502943431225,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-c-6",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.117186193825,
+    "n": 77,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-c-12",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.256297058637,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-infl-1",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.00964840722637,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-infl-3",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0176029706046,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-infl-6",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0253350315939,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-infl-12",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0728102363203,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-ip-1",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.067059258154,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-ip-3",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.0264100547925,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-ip-6",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.0595349514893,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-ip-12",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.119697563061,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-m-1",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.00678957204931,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-m-3",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.118544448338,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-m-6",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.102218261448,
+    "n": 77,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-TSMC-m-12",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.0367432476578,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-c-1",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.205307993043,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-c-3",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.0538585154028,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-c-6",
+    "asset": "c",
+    "stage": "L1",
+    "skill": -0.0504254170037,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-c-12",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.120696126355,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-infl-1",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.110499899023,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-infl-3",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0275742137626,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-infl-6",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0951931272168,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-infl-12",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.00892248617704,
+    "n": 55,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-ip-1",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.293856825342,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-ip-3",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.0109710726249,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-ip-6",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.0289959746516,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-ip-12",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0308323603334,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-m-1",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.188211172636,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-m-3",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.112293742327,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-m-6",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.0434607891666,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r965-US_CPI-m-12",
+    "asset": "m",
+    "stage": "L1",
+    "skill": 0.0127517976551,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r965/scores.csv",
+    "metric": "multi_month_macro_MSE"
+  },
+  {
+    "id": "r966-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r966/state.md"
+  },
+  {
+    "id": "r967-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r967/state.md"
+  },
+  {
+    "id": "r968-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r968/state.md"
+  },
+  {
+    "id": "r969-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r969/state.md"
   }
 ]

@@ -966,7 +966,15 @@
     "R958 共同原点",
     "R959 各组数量",
     "R960 多期限汇总",
-    "R961 独立复核"
+    "R961 独立复核",
+    "R962 公告月末",
+    "R963 实体增长和通胀",
+    "R964 利率信用",
+    "R965 联合评分",
+    "R966 稳健性",
+    "R967 共同时间",
+    "R968 资产对应",
+    "R969 期限覆盖"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1107,47 +1115,17 @@
   ],
   "next": [
     {
-      "id": "R962",
-      "hypothesis": "月末时钟",
-      "action": "六种来源"
+      "id": "R970",
+      "hypothesis": "分段作用",
+      "action": "公告时直接预测远端区间"
     },
     {
-      "id": "R963",
-      "hypothesis": "经济增速",
-      "action": "四个期限"
-    },
-    {
-      "id": "R964",
-      "hypothesis": "利率和信用",
-      "action": "标签"
-    },
-    {
-      "id": "R965",
-      "hypothesis": "扩窗",
-      "action": "原点比较"
-    },
-    {
-      "id": "R966",
-      "hypothesis": "稳健",
-      "action": "重叠"
-    },
-    {
-      "id": "R967",
-      "hypothesis": "交集",
-      "action": "四期限"
-    },
-    {
-      "id": "R968",
-      "hypothesis": "资产",
-      "action": "配对"
-    },
-    {
-      "id": "R969",
-      "hypothesis": "限制",
-      "action": "证据"
+      "id": "R976",
+      "hypothesis": "长历史",
+      "action": "扩展制造业公告和市场回报历史"
     }
   ],
-  "resume": "继续 design962.md。资产与宏观都按公布后各期限比较；保留固定单一公告窗口和缓冲后窗口。",
+  "resume": "继续 design970.md，分离短窗与远端信息。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
