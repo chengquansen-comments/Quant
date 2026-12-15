@@ -142,6 +142,19 @@ def extend(ledger):
             g=read("r768/results.json")
             ledger.append(dict(id="US-SPF-ANNUAL-TIMING",asset="ROUTPUT",stage="L2",metric="annual_turn_Brier",
                   skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r768/results.json"))
+        elif n==957:
+            with open("r957/comparisons.csv",encoding="utf8") as fp:
+                for row in csv.DictReader(fp):
+                    name="r957-"+"-".join(row[x] for x in ["event","asset","regime","h","measure"])
+                    ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
+                       skill=float(row["C_gain"]),metric="POST_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
+                       path="r957/comparisons.csv"))
+        elif n==961:
+            g=read("r961/results.json")
+            for k,h,m in [("HYG",5,"risk"),("GLD",63,"direction")]:
+                r,=[a for a in g["summaries"] if a["asset"]==k]
+                ledger.append(dict(id="POST-RELEASE-"+k+"-"+str(h),asset=k,stage="L2",n=r["n"],outcome=g["status"],
+                  skill=r["C_gain"],metric="post_release_"+m+("_Brier" if m=="direction" else "_MSE"),path="r961/results.json"))
         elif n==837:
             for k,g in read("r837/results.json")["groups"].items():
                 ledger.append(dict(id="US-RETAIL-FUEL-"+k,asset="CPI",stage="L2",metric="first_month_CPI_MSE",

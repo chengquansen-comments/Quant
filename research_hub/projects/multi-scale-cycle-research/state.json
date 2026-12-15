@@ -953,7 +953,20 @@
     "R945 跨资产",
     "R946 风险",
     "R947 集中性",
-    "R948 边界"
+    "R948 边界",
+    "R949 六类公告",
+    "R950 公告钟",
+    "R951 可用价格窗",
+    "R952 反应分布",
+    "R953 边际变化",
+    "R954 回报",
+    "R955 方向",
+    "R956 风险",
+    "R957 门槛",
+    "R958 共同原点",
+    "R959 各组数量",
+    "R960 多期限汇总",
+    "R961 独立复核"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1094,72 +1107,47 @@
   ],
   "next": [
     {
-      "id": "R949",
-      "hypothesis": "新闻公告",
-      "action": "首个收盘"
+      "id": "R962",
+      "hypothesis": "月末时钟",
+      "action": "六种来源"
     },
     {
-      "id": "R950",
-      "hypothesis": "六组公告",
-      "action": "时间戳"
+      "id": "R963",
+      "hypothesis": "经济增速",
+      "action": "四个期限"
     },
     {
-      "id": "R951",
-      "hypothesis": "真实窗口",
-      "action": "日收"
+      "id": "R964",
+      "hypothesis": "利率和信用",
+      "action": "标签"
     },
     {
-      "id": "R952",
-      "hypothesis": "方向",
-      "action": "组内反应"
+      "id": "R965",
+      "hypothesis": "扩窗",
+      "action": "原点比较"
     },
     {
-      "id": "R953",
-      "hypothesis": "分期限",
-      "action": "边际"
+      "id": "R966",
+      "hypothesis": "稳健",
+      "action": "重叠"
     },
     {
-      "id": "R954",
-      "hypothesis": "回报",
-      "action": "误差"
+      "id": "R967",
+      "hypothesis": "交集",
+      "action": "四期限"
     },
     {
-      "id": "R955",
-      "hypothesis": "方向",
-      "action": "Brier"
+      "id": "R968",
+      "hypothesis": "资产",
+      "action": "配对"
     },
     {
-      "id": "R956",
-      "hypothesis": "风险",
-      "action": "均方根"
-    },
-    {
-      "id": "R957",
-      "hypothesis": "支持",
-      "action": "剔除"
-    },
-    {
-      "id": "R958",
-      "hypothesis": "共同原点",
-      "action": "多期"
-    },
-    {
-      "id": "R959",
-      "hypothesis": "效果",
-      "action": "验证"
-    },
-    {
-      "id": "R960",
-      "hypothesis": "分类",
-      "action": "短期与长期"
-    },
-    {
-      "id": "R961",
-      "hypothesis": "独立复算",
-      "action": "多期限"
+      "id": "R969",
+      "hypothesis": "限制",
+      "action": "证据"
     }
   ],
-  "resume": "继续完成公告后多个期限的实际评价和独立校验。",
+  "resume": "继续 design962.md。资产与宏观都按公布后各期限比较；保留固定单一公告窗口和缓冲后窗口。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
