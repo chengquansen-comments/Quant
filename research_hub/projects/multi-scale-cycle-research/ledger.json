@@ -4240,5 +4240,29 @@
     "outcome": "REJECTED",
     "path": "r413/scores.csv",
     "metric": "first_real_GDP_growth_MSE_vs_C"
+  },
+  {
+    "id": "r414-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r414/state.md"
+  },
+  {
+    "id": "r415-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r415/state.md"
+  },
+  {
+    "id": "r416-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r416/state.md"
+  },
+  {
+    "id": "r417-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r417/state.md"
   }
 ]

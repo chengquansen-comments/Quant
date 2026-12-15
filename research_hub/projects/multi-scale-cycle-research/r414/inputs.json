@@ -1,0 +1,12 @@
+{
+  "ROUTPUT": {
+    "file": "ROUTPUTQvQd.xlsx",
+    "sha256": "f4713b7a4bdf718500b415ca8e0b55b624af1211daeb286a1703b07776003764",
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/ROUTPUTQvQd.xlsx"
+  },
+  "P": {
+    "file": "p414.xlsx",
+    "sha256": "642b1be1c4aa3cca4ec56fb5c8969c75eca6a0986e5ba2313c50dd6aabf3d797",
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/PQvQd.xlsx"
+  }
+}

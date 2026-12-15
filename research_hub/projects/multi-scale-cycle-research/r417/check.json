@@ -1,0 +1,21 @@
+{
+  "review": "independent code self-review",
+  "vintages": 245,
+  "max_abs_diff": 4.7895909460748953e-11,
+  "full": {
+    "pairs": 238,
+    "changed": 155,
+    "revised_to_new_state": 9,
+    "changed_on_roll_alone": 131,
+    "both_changed_to_different": 15,
+    "cancelled": 10
+  },
+  "since1992": {
+    "pairs": 133,
+    "changed": 87,
+    "revised_to_new_state": 2,
+    "changed_on_roll_alone": 78,
+    "both_changed_to_different": 7,
+    "cancelled": 4
+  }
+}
