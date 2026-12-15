@@ -746,7 +746,14 @@
     "R738 经济分位",
     "R739 行业下侧",
     "R740 区间交叉",
-    "R741 调查误差"
+    "R741 调查误差",
+    "R742 基数拆分",
+    "R743 季度方向",
+    "R744 真正提前",
+    "R745 竞争转向",
+    "R746 更快版本",
+    "R747 市场方向",
+    "R748 共同状态"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -887,42 +894,42 @@
   ],
   "next": [
     {
-      "id": "R742",
-      "hypothesis": "四轴分解",
-      "action": "增长与基数"
+      "id": "R749",
+      "hypothesis": "长档",
+      "action": "M2 和价格时钟"
     },
     {
-      "id": "R743",
-      "hypothesis": "转折",
-      "action": "确认时点"
+      "id": "R750",
+      "hypothesis": "方向",
+      "action": "货币到价格"
     },
     {
-      "id": "R744",
-      "hypothesis": "先后关系",
-      "action": "经济时钟"
+      "id": "R751",
+      "hypothesis": "反向",
+      "action": "价格到货币"
     },
     {
-      "id": "R745",
-      "hypothesis": "预警分解",
-      "action": "竞争风险"
+      "id": "R752",
+      "hypothesis": "时间错位",
+      "action": "相位"
     },
     {
-      "id": "R746",
-      "hypothesis": "缩短滞后",
-      "action": "同一事件"
+      "id": "R753",
+      "hypothesis": "首报",
+      "action": "年度通胀"
     },
     {
-      "id": "R747",
-      "hypothesis": "行业",
-      "action": "同钟"
+      "id": "R754",
+      "hypothesis": "资产",
+      "action": "方向分歧"
     },
     {
-      "id": "R748",
-      "hypothesis": "当前状态",
-      "action": "实际到达"
+      "id": "R755",
+      "hypothesis": "范围",
+      "action": "更新假说"
     }
   ],
-  "resume": "继续 design742.md，核对四轴数量与经济首季时钟。",
+  "resume": "按 design749.md 分开转向、时间错位与首报。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
