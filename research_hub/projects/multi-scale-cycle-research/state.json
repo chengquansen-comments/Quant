@@ -898,7 +898,15 @@
     "R890 剩余信息",
     "R891 日期敏感性",
     "R892 公告之间",
-    "R893 资产方向"
+    "R893 资产方向",
+    "R894 库存真实时钟",
+    "R895 分母",
+    "R896 经济领先",
+    "R897 工业与价格",
+    "R898 信用利率",
+    "R899 市场",
+    "R900 集中度",
+    "R901 版本重估"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1039,47 +1047,42 @@
   ],
   "next": [
     {
-      "id": "R894",
-      "hypothesis": "合计库存",
-      "action": "真实版本"
+      "id": "R902",
+      "hypothesis": "直接销售",
+      "action": "版本"
     },
     {
-      "id": "R895",
-      "hypothesis": "比率方向",
-      "action": "名义分解"
+      "id": "R903",
+      "hypothesis": "取整区间",
+      "action": "误差"
     },
     {
-      "id": "R896",
-      "hypothesis": "宏观顺序",
-      "action": "提前期"
+      "id": "R904",
+      "hypothesis": "库存与销售",
+      "action": "方向"
     },
     {
-      "id": "R897",
-      "hypothesis": "增长与物价",
-      "action": "强基线"
+      "id": "R905",
+      "hypothesis": "影响",
+      "action": "首发窗口"
     },
     {
-      "id": "R898",
-      "hypothesis": "利率与信用",
-      "action": "贷款"
+      "id": "R906",
+      "hypothesis": "对照",
+      "action": "实测和比例"
     },
     {
-      "id": "R899",
+      "id": "R907",
       "hypothesis": "市场",
-      "action": "行业"
+      "action": "独立周期"
     },
     {
-      "id": "R900",
-      "hypothesis": "稳健性",
-      "action": "集中度"
-    },
-    {
-      "id": "R901",
-      "hypothesis": "版本重估",
-      "action": "机制"
+      "id": "R908",
+      "hypothesis": "时钟",
+      "action": "结论"
     }
   ],
-  "resume": "执行 design894.md，从实际版本的库存销售比与分母解释增长拐点。",
+  "resume": "继续 design902.md，核查 ALFRED 月末与 FRED-MD 对端点的影响。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

@@ -13908,5 +13908,135 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r893/state.md"
+  },
+  {
+    "id": "r894-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r894/state.md"
+  },
+  {
+    "id": "r895-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r895/state.md"
+  },
+  {
+    "id": "r896-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r896/state.md"
+  },
+  {
+    "id": "r897-ip",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": 0.0104630811532,
+    "n": 218,
+    "outcome": "REJECTED",
+    "path": "r897/scores.csv",
+    "metric": "inventory_growth_prices_MSE"
+  },
+  {
+    "id": "r897-infl",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": -0.0241027093172,
+    "n": 218,
+    "outcome": "REJECTED",
+    "path": "r897/scores.csv",
+    "metric": "inventory_growth_prices_MSE"
+  },
+  {
+    "id": "r898-m",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.0662208406619,
+    "n": 220,
+    "outcome": "REJECTED",
+    "path": "r898/scores.csv",
+    "metric": "inventory_credit_MSE"
+  },
+  {
+    "id": "r898-c",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.00502827854498,
+    "n": 220,
+    "outcome": "REJECTED",
+    "path": "r898/scores.csv",
+    "metric": "inventory_credit_MSE"
+  },
+  {
+    "id": "r898-business",
+    "asset": "business",
+    "stage": "L1",
+    "skill": -0.0555239521207,
+    "n": 220,
+    "outcome": "REJECTED",
+    "path": "r898/scores.csv",
+    "metric": "inventory_credit_MSE"
+  },
+  {
+    "id": "r899-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0980638346064,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r899/scores.csv",
+    "metric": "inventory_assets_MSE"
+  },
+  {
+    "id": "r899-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": 0.0169358057246,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r899/scores.csv",
+    "metric": "inventory_assets_MSE"
+  },
+  {
+    "id": "r899-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0335583162367,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r899/scores.csv",
+    "metric": "inventory_assets_MSE"
+  },
+  {
+    "id": "r899-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0392233681208,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r899/scores.csv",
+    "metric": "inventory_assets_MSE"
+  },
+  {
+    "id": "r899-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0974312573916,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r899/scores.csv",
+    "metric": "inventory_assets_MSE"
+  },
+  {
+    "id": "r900-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r900/state.md"
+  },
+  {
+    "id": "r901-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r901/state.md"
   }
 ]
