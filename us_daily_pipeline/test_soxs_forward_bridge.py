@@ -161,5 +161,49 @@ class BridgeTests(unittest.TestCase):
 
 
 
+    def split_fixture(self):
+        for item in self.audit["symbols"]:
+            symbol = item["symbol"]
+            rows = self.rows[symbol]
+            if symbol == "SOXX":
+                for bar in rows:
+                    for key in ("open","high","low","close"):
+                        bar[key] = round(bar[key]/3, 2)
+            for day in m.sessions(dt.date(2026,8,31), dt.date(2026,11,5)):
+                price = rows[-1]["close"]
+                if symbol == "SOXX":
+                    price = {"2026-11-04":150.14,"2026-11-05":131.90}.get(str(day),price)
+                rows.append(dict(date=str(day),open=price,high=price+1,low=price-1,
+                                 close=price,volume=1000))
+            item.update(bars=len(rows),date=rows[-1]["date"],close=rows[-1]["close"])
+            self.write_symbol(symbol)
+        self.audit["latest_complete_ny"] = "2026-11-05"
+        self.save_audit()
+
+    def test_split_units_only_for_monitoring(self):
+        self.split_fixture()
+        rows,audit = m.load_verified_alpaca(self.root)
+        self.assertEqual(audit["soxx_anchor_multiplier"],3)
+        self.assertEqual(rows[0]["SOXX_open"],181.73)
+        self.assertFalse(audit["orders_enabled"])
+        with self.assertRaisesRegex(ValueError,"FROZEN_PRICE_BREAK_OR_SPLIT"):
+            m.load_verified_alpaca_frame(self.root)
+
+    def test_split_keeps_original_anchor_tolerance(self):
+        self.split_fixture()
+        self.rows["SOXX"][1]["open"] += .02
+        self.write_symbol("SOXX")
+        with self.assertRaisesRegex(ValueError,"FIRST_NEW_ANCHOR_MISMATCH"):
+            m.load_verified_alpaca(self.root)
+
+    def test_reject_mixed_split_units(self):
+        self.split_fixture()
+        bar = self.rows["SOXX"][-2]
+        for key in ("open","high","low","close"):
+            bar[key] *= 3
+        self.write_symbol("SOXX")
+        with self.assertRaisesRegex(ValueError,"SOXX_SPLIT_BOUNDARY_MISMATCH"):
+            m.load_verified_alpaca(self.root)
+
 if __name__ == "__main__":
     unittest.main()

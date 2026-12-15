@@ -73,5 +73,77 @@ class SOXSMonitorIndicatorTests(unittest.TestCase):
         x=compute_metrics(prior,{sym:{d:rows[d] for d in prior} for sym,rows in self.values.items()})
         self.assertEqual(x["metrics"]["SOXX"]["last_complete_week"],"2026-10-09")
 
+class ObservedShortRiskTests(unittest.TestCase):
+    def setUp(self):
+        self.days = sessions(dt.date(2026, 10, 9), dt.date(2026, 10, 16))
+        self.prices = {d: (100,100,99,100) for d in self.days}
+
+    def risk(self):
+        from soxs_monitor_indicators import observed_short_risk
+        return observed_short_risk(self.days, self.prices)
+
+    def test_weekend_and_close_only_miss(self):
+        self.prices[self.days[1]] = (101,116,99,101)
+        r = self.risk()
+        self.assertAlmostEqual(r["peak_loss_ratio"], 1.16*1.00036 + .05*3/365 - 1)
+        self.assertEqual(r["first_high_hit"], "2026-10-12")
+        self.assertFalse(r["first_hit_at_open"])
+        self.assertTrue(r["close_only_missed"])
+        self.assertIsNone(r["first_close_hit"])
+
+    def test_gap_with_later_close_confirmation(self):
+        self.prices[self.days[1]] = (116,116,99,110)
+        self.prices[self.days[2]] = (111,118,109,117)
+        r = self.risk()
+        self.assertTrue(r["first_hit_at_open"])
+        self.assertEqual(r["first_close_hit"], "2026-10-13")
+        self.assertFalse(r["close_only_missed"])
+        self.assertAlmostEqual(r["peak_loss_ratio"],1.18*1.00036 + .05*(3+1.1)/365 - 1)
+
+    def test_exact_threshold_and_no_hit(self):
+        self.assertIsNone(self.risk()["first_hit_at_open"])
+        high = (100*1.15-100*(.05*3/365))/1.00036
+        self.prices[self.days[1]] = (100,high,99,100)
+        self.assertEqual(self.risk()["first_high_hit"], "2026-10-12")
+        self.prices[self.days[1]] = (100,high-1e-7,99,100)
+        self.assertIsNone(self.risk()["first_high_hit"])
+
+    def test_invalid_ohlc_and_gap(self):
+        for row in [(0,100,0,0), (99,math.nan,99,100), (99,99,98,100)]:
+            self.prices[self.days[0]] = row
+            with self.assertRaisesRegex(ValueError,"INVALID_SOXS_OHLC"):
+                self.risk()
+        self.days.pop(2)
+        with self.assertRaisesRegex(ValueError,"INCOMPLETE_SOXS_WINDOW"):
+            self.risk()
+
+    def test_inspect_preserves_metrics_and_checks_bytes(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from soxs_monitor_indicators import inspect_raw
+        days = sessions(START, self.days[-1])
+        expected = compute_metrics(days,{s: dict.fromkeys(days,100.) for s in SYMBOLS})
+        raw = "date,open,high,low,close,volume\n" + "".join(
+            f"{d},100,{116 if d==days[-1] else 101},99,100,200\n" for d in days)
+        blob = raw.encode()
+        verified = dict(last=str(days[-1]), frozen_overlap_verified=True,
+                        first_new_anchor_verified=True,status="PASS",
+                        in_memory_snapshot_sha256="fixture",
+                        raw_sha256=dict.fromkeys(SYMBOLS,hashlib.sha256(blob).hexdigest()))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for sym in SYMBOLS:
+                (root/(sym+".csv")).write_bytes(blob)
+            out = inspect_raw(root,verified)
+            risk = out["metrics"]["SOXS"].pop("observed_short_risk_5d")
+            self.assertTrue(risk["close_only_missed"])
+            self.assertFalse(risk["orders_enabled"])
+            for key, value in expected.items():
+                self.assertEqual(out[key],value)
+            (root/"SOXS.csv").write_bytes(blob+b"\n")
+            with self.assertRaisesRegex(ValueError,"RAW_SOURCE_HASH_MISMATCH"):
+                inspect_raw(root,verified)
+
 if __name__=="__main__":
     unittest.main()

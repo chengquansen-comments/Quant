@@ -8,6 +8,7 @@ Creates metrics JSON only: no extra price CSV, provider, orders or strategies.
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -112,6 +113,45 @@ def compute_metrics(all_sessions,series):
     output["orders_enabled"]=False
     return output
 
+def observed_short_risk(days, ohlc):
+    """R06 v1, fixed shares. Use the last six verified, complete XNYS sessions."""
+    window = days[-6:]
+    if len(window) != 6 or list(window) != sessions(window[0], window[-1]):
+        raise ValueError("INCOMPLETE_SOXS_WINDOW")
+    for day in window:
+        o, h, low, c = ohlc[day]
+        if not all(map(math.isfinite, (o, h, low, c))) or not 0 < low <= min(o,c) <= max(o,c) <= h:
+            raise ValueError("INVALID_SOXS_OHLC")
+    anchor = ohlc[window[0]][3]
+    apr, fee, threshold = 0.05, 0.00036, 0.15
+    barrier = anchor * (1 + threshold)
+    carry = peak = 0.0
+    peak_day = first_high = first_close = at_open = None
+    for prior, day in zip(window, window[1:]):
+        o, high, _, close = ohlc[day]
+        carry += ohlc[prior][3] * (apr * (day - prior).days / 365)
+        cover = high * (1 + fee) + carry
+        loss = cover / anchor - 1
+        if loss > peak:
+            peak, peak_day = loss, day.isoformat()
+        if first_high is None and cover >= barrier:
+            first_high = day.isoformat()
+            at_open = o * (1 + fee) + carry >= barrier
+        if first_close is None and close * (1 + fee) + carry >= barrier:
+            first_close = day.isoformat()
+    return {
+        "version": "SOXS-R06-v1", "mode": "historical_fixed_shares",
+        "anchor_session": window[0].isoformat(), "through_session": window[-1].isoformat(),
+        "sessions": 5, "borrow_apr": apr, "borrow_day_count": "ACT/365",
+        "cover_cost_ratio": fee, "dividends_included": False, "threshold_ratio": threshold,
+        "peak_loss_ratio": peak, "peak_session": peak_day,
+        "first_high_hit": first_high, "first_hit_at_open": at_open,
+        "first_close_hit": first_close,
+        "close_only_missed": first_high is not None and first_close is None,
+        "orders_enabled": False,
+    }
+
+
 def inspect_raw(root,verified):
     first=START
     last=dt.date.fromisoformat(verified["last"])
@@ -120,13 +160,14 @@ def inspect_raw(root,verified):
         raise ValueError("BACKFILL_START_MISSING_FIRST_NYSE_SESSION")
     series={}
     hashes={}
+    soxs_ohlc={}
     for symbol in SYMBOLS:
         filename=root/(symbol+".csv")
         data=filename.read_bytes()
         sha=hashlib.sha256(data).hexdigest()
         if sha!=verified["raw_sha256"][symbol]:
             raise ValueError("RAW_SOURCE_HASH_MISMATCH:"+symbol)
-        with filename.open(encoding="utf-8",newline="") as fd:
+        with io.StringIO(data.decode("utf-8"), newline="") as fd:
             reader=csv.DictReader(fd)
             if tuple(reader.fieldnames or ())!=EXPECTED_SCHEMA:
                 raise ValueError("RAW_SCHEMA_CHANGED:"+symbol)
@@ -138,6 +179,8 @@ def inspect_raw(root,verified):
                 if not math.isfinite(close) or close<=0:
                     raise ValueError("BAD_SOURCE_PRICE")
                 bars[day]=close
+                if symbol=="SOXS" and day in all_sessions[-6:]:
+                    soxs_ohlc[day]=(float(row["open"]),float(row["high"]),float(row["low"]),close)
         if min(bars)>first or max(bars)!=last:
             raise ValueError("HISTORICAL_BACKFILL_COVERAGE_MISSING:"+symbol)
         hashes[symbol]=sha
@@ -151,6 +194,7 @@ def inspect_raw(root,verified):
         verified["frozen_overlap_verified"] and verified["first_new_anchor_verified"])
     if not out["source_anchor_verified"]:
         raise ValueError("FROZEN_BRIDGE_ANCHOR_FAILED")
+    out["metrics"]["SOXS"]["observed_short_risk_5d"]=observed_short_risk(all_sessions,soxs_ohlc)
     return out
 
 def run(root=DEFAULT_DIR):

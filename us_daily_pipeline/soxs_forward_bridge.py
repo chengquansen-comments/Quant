@@ -9,6 +9,7 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -18,6 +19,9 @@ FIRST = dt.date(2026, 8, 7)
 OVERLAP = dt.date(2026, 8, 6)
 FROZEN = {"SOXS": 44.76, "SOXX": 532.52, "QQQ": 714.65}
 AUG7 = {"SOXS": (41.54, 42.08), "SOXX": (545.20, 543.27), "QQQ": (720.15, 723.03)}
+SOXX_SPLIT = dt.date(2026, 11, 5)
+# Split-adjusted SIP closes around the 3-for-1 action, verified in R405.
+SOXX_BOUNDARY = {dt.date(2026, 11, 4): 150.14, SOXX_SPLIT: 131.90}
 RAW_FIELDS = ("date", "open", "high", "low", "close", "volume")
 REPLAY_FIELDS = ("date", "SOXS_open", "SOXS_close", "SOXX_open", "SOXX_close",
                  "QQQ_open", "QQQ_close", "source", "quality")
@@ -33,7 +37,8 @@ def load_symbol(root, symbol, audit_item):
     path = root / (symbol + ".csv")
     if not path.is_file():
         raise ValueError("MISSING_SYMBOL_CSV:" + symbol)
-    with path.open(newline="", encoding="utf-8") as fd:
+    data = path.read_bytes()
+    with io.StringIO(data.decode("utf-8"), newline="") as fd:
         reader = csv.DictReader(fd)
         if tuple(reader.fieldnames or ()) != RAW_FIELDS:
             raise ValueError("BAD_RAW_SCHEMA:" + symbol)
@@ -60,14 +65,20 @@ def load_symbol(root, symbol, audit_item):
         raise ValueError("AUDIT_BAR_MISMATCH:" + symbol)
     if OVERLAP not in bars or FIRST not in bars:
         raise ValueError("MISSING_ANCHOR:" + symbol)
-    if abs(bars[OVERLAP]["close"] - FROZEN[symbol]) >= 0.04:
+    scale = 1
+    if symbol == "SOXX" and previous >= SOXX_SPLIT:
+        for day, close in SOXX_BOUNDARY.items():
+            if day not in bars or abs(bars[day]["close"] - close) >= 0.04:
+                raise ValueError("SOXX_SPLIT_BOUNDARY_MISMATCH")
+        scale = 3
+    if abs(scale * bars[OVERLAP]["close"] - FROZEN[symbol]) >= 0.04:
         raise ValueError("FROZEN_PRICE_BREAK_OR_SPLIT:" + symbol)
     if (
-        abs(bars[FIRST]["open"] - AUG7[symbol][0]) >= 0.04
-        or abs(bars[FIRST]["close"] - AUG7[symbol][1]) >= 0.04
+        abs(scale * bars[FIRST]["open"] - AUG7[symbol][0]) >= 0.04
+        or abs(scale * bars[FIRST]["close"] - AUG7[symbol][1]) >= 0.04
     ):
         raise ValueError("FIRST_NEW_ANCHOR_MISMATCH:" + symbol)
-    return bars, hashlib.sha256(path.read_bytes()).hexdigest()
+    return bars, hashlib.sha256(data).hexdigest()
 
 
 def load_verified_alpaca(input_dir):
@@ -130,13 +141,18 @@ def load_verified_alpaca(input_dir):
         "generated_price_csv": False,
         "orders_enabled": False,
     }
+    if last >= SOXX_SPLIT:
+        result["soxx_anchor_multiplier"] = 3
     return rows, result
 
 
 def load_verified_alpaca_frame(input_dir):
     """Direct in-memory DataFrame for v11.2 frozen engine; no intermediate CSV."""
     import pandas as pd
-    rows, _ = load_verified_alpaca(input_dir)
+    rows, audit = load_verified_alpaca(input_dir)
+    if audit.get("soxx_anchor_multiplier", 1) != 1:
+        # Never feed a changed unit into the original frozen replay engine.
+        raise ValueError("FROZEN_PRICE_BREAK_OR_SPLIT:SOXX")
     return pd.DataFrame(rows, columns=REPLAY_FIELDS)
 
 
