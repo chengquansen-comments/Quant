@@ -773,7 +773,14 @@
     "R765 概率增量",
     "R766 重估来源",
     "R767 市场历史",
-    "R768 独立反证"
+    "R768 独立反证",
+    "R769 向上预警",
+    "R770 状态对照",
+    "R771 行业和市场",
+    "R772 方向",
+    "R773 分段贡献",
+    "R774 独有预警",
+    "R775 机械基数"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -914,42 +921,42 @@
   ],
   "next": [
     {
-      "id": "R769",
-      "hypothesis": "去重",
-      "action": "首次预警"
+      "id": "R776",
+      "hypothesis": "制造业调查",
+      "action": "月度原件"
     },
     {
-      "id": "R770",
-      "hypothesis": "状态",
-      "action": "匹配市场"
+      "id": "R777",
+      "hypothesis": "修订",
+      "action": "季调与原版"
     },
     {
-      "id": "R771",
-      "hypothesis": "收益",
-      "action": "五组目标"
+      "id": "R778",
+      "hypothesis": "传导",
+      "action": "订单和价格"
     },
     {
-      "id": "R772",
-      "hypothesis": "方向",
-      "action": "涨跌"
+      "id": "R779",
+      "hypothesis": "宏观预测",
+      "action": "四轴增量"
     },
     {
-      "id": "R773",
+      "id": "R780",
+      "hypothesis": "市场预测",
+      "action": "行业"
+    },
+    {
+      "id": "R781",
+      "hypothesis": "季调反证",
+      "action": "事后偏差"
+    },
+    {
+      "id": "R782",
       "hypothesis": "集中度",
-      "action": "稳健性"
-    },
-    {
-      "id": "R774",
-      "hypothesis": "独有信息",
-      "action": "预测重合"
-    },
-    {
-      "id": "R775",
-      "hypothesis": "机械基数",
-      "action": "未来首季"
+      "action": "大事件"
     }
   ],
-  "resume": "按 design769.md 复核 29/40 向上预警是否有资产独立增量。",
+  "resume": "按 design776.md 独立提取逐月发行文件。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
