@@ -886,7 +886,13 @@
     "R878 信贷传导",
     "R879 宏观增量",
     "R880 行业",
-    "R881 资格"
+    "R881 资格",
+    "R882 合并营收原件",
+    "R883 两个端点",
+    "R884 公告时间差",
+    "R885 实物产出",
+    "R886 行业相对",
+    "R887 资格"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1027,37 +1033,37 @@
   ],
   "next": [
     {
-      "id": "R882",
-      "hypothesis": "营业公告",
-      "action": "日期与金额"
+      "id": "R888",
+      "hypothesis": "惯性",
+      "action": "拆分"
     },
     {
-      "id": "R883",
-      "hypothesis": "同比",
-      "action": "双端点"
+      "id": "R889",
+      "hypothesis": "方向",
+      "action": "基数"
     },
     {
-      "id": "R884",
-      "hypothesis": "实物生产",
-      "action": "发布前后"
+      "id": "R890",
+      "hypothesis": "条件前置",
+      "action": "剩余项"
     },
     {
-      "id": "R885",
-      "hypothesis": "转向",
-      "action": "时差"
+      "id": "R891",
+      "hypothesis": "核对",
+      "action": "时间与精度"
     },
     {
-      "id": "R886",
-      "hypothesis": "资产",
-      "action": "完整季度长度"
+      "id": "R892",
+      "hypothesis": "市场",
+      "action": "公告前"
     },
     {
-      "id": "R887",
-      "hypothesis": "资格",
-      "action": "交集"
+      "id": "R893",
+      "hypothesis": "方向",
+      "action": "三方"
     }
   ],
-  "resume": "按 design882.md 从实际原始公告评估行业生产，R116 结论不变。",
+  "resume": "继续 design888.md，不将同月已知增长解释为新一期行业预警。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
