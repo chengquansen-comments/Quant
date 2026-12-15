@@ -1,0 +1,13 @@
+phase,mode,n,events,dates,opens,first_day,hits,missed,missed_dates,false,disagree
+all,closing,37,26,13,9,11,22,4,3,0,5
+all,proxy_close,37,26,13,9,11,23,3,3,0,6
+0,closing,8,2,2,0,1,2,0,0,0,1
+0,proxy_close,8,2,2,0,1,2,0,0,0,1
+1,closing,7,6,6,2,1,5,1,1,0,0
+1,proxy_close,7,6,6,2,1,6,0,0,0,1
+2,closing,7,7,7,3,2,4,3,3,0,1
+2,proxy_close,7,7,7,3,2,4,3,3,0,1
+3,closing,7,6,6,3,3,6,0,0,0,1
+3,proxy_close,7,6,6,3,3,6,0,0,0,1
+4,closing,8,5,5,1,4,5,0,0,0,2
+4,proxy_close,8,5,5,1,4,5,0,0,0,2
