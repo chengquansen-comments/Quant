@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-mbos-vintage",
+  "assets": [
+    "MBOS",
+    "CPIAUCSL",
+    "INDPRO"
+  ],
+  "claim": "制造业原始报告与回溯季调档会给出不同的预测评分。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r776/inputs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r777/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r781/compare.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r787/overlap.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r785/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r786/scores.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "原报告的当期字段按公告月末，2002–07 另做缓冲。"
+  ],
+  "counterexamples": [
+    "工业预测相对两基线均改善，误差仍大于训练历史均值。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2002-01..2026-11",
+  "dependency": []
+}

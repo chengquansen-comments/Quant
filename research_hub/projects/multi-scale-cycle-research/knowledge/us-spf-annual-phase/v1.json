@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-spf-annual-phase",
+  "assets": [
+    "ROUTPUT",
+    "SPF"
+  ],
+  "claim": "完整专业调查路径有助于定位增长动量转向，但超出基数与平坦调查的改善未通过独立检验。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r763/counts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r765/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r768/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r768/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r768/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "未来三季真正的首次转向，确认时间 q+6。"
+  ],
+  "counterexamples": [
+    "173 行去两块后对 C 恶化，所有校正检验失败。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1981Q4..2025Q1",
+  "dependency": []
+}

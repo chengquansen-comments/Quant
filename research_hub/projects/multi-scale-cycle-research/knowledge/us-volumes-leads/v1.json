@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-volumes-leads",
+  "assets": [
+    "CMDEBT",
+    "ROUTPUT",
+    "M2"
+  ],
+  "claim": "家庭债务增速转向后一年内观察到增长确认的七次中，只有一次提前于首个经济季度。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r744/counts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r745/counts.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "额外等待两季经济观察和一季持续确认。"
+  ],
+  "counterexamples": [
+    "事件少，不能把顺序当作可靠预警。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999Q2..2026Q3",
+  "dependency": []
+}

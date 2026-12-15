@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-z1-arrival",
+  "assets": [
+    "CMDEBT",
+    "BCNSDODNS"
+  ],
+  "claim": "非金融公司债务的第三季度年度对数增速较上期表面高 1.196 个百分点，其中 99.41% 源于同一旧终点重估。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r735/bridge.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r735/decimal.json",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r732/directions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r734/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "2026-09-30 和 2026-12-15 档，家庭及公司债务使用同版年度变化。"
+  ],
+  "counterexamples": [
+    "当前发布季度未结束，数字可能继续修订。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026Q2..2026Q3",
+  "dependency": []
+}

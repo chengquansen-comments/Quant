@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-money-price-expectation",
+  "assets": [
+    "M2",
+    "P"
+  ],
+  "claim": "M2 和产出价格反向时，等到确认的方向和未来价格意外可能明显背离。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r750/counts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r753/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r757/spf.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r761/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r760/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "真实发布版本，次季起四个季度均已完成，使用调查误差。"
+  ],
+  "counterexamples": [
+    "1999Q2 起六个提前案例仅一次调查误差同向，早期证据较弱。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1971Q2..2026Q3",
+  "dependency": []
+}

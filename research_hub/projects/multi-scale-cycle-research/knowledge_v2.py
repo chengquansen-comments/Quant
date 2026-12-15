@@ -326,3 +326,21 @@ store("us-housing-spf",mc,"两季后实际增长首报的平均误差改善无�
 store("us-label-reuse",mc,"预测跨度不同仍可能反复使用同一经济季度首报。",["ROUTPUT"],
     "1979Q4..2025Q3",["r719/overlap.csv","r719/tests.csv","r719/status.json"],
     ["仅追加成对实施的确认检验，保留原有预设比较。"],["178 行对应相同经济首报，不能当作新的真实样本。"])
+
+late="4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d"
+store("us-z1-arrival",late,"非金融公司债务的第三季度年度对数增速较上期表面高 1.196 个百分点，其中 99.41% 源于同一旧终点重估。",["CMDEBT","BCNSDODNS"],
+    "2026Q2..2026Q3",["r735/bridge.csv","r735/decimal.json","r732/directions.csv","r734/scores.csv"],
+    ["2026-09-30 和 2026-12-15 档，家庭及公司债务使用同版年度变化。"],["当前发布季度未结束，数字可能继续修订。"])
+store("us-volumes-leads",late,"家庭债务增速转向后一年内观察到增长确认的七次中，只有一次提前于首个经济季度。",["CMDEBT","ROUTPUT","M2"],
+    "1999Q2..2026Q3",["r744/counts.csv","r745/counts.csv"],["额外等待两季经济观察和一季持续确认。"],["事件少，不能把顺序当作可靠预警。"],"insufficient_evidence")
+store("us-money-price-expectation",late,"M2 和产出价格反向时，等到确认的方向和未来价格意外可能明显背离。",["M2","P"],
+    "1971Q2..2026Q3",["r750/counts.csv","r753/summary.csv","r757/spf.csv","r761/summary.csv","r760/scores.csv"],
+    ["真实发布版本，次季起四个季度均已完成，使用调查误差。"],["1999Q2 起六个提前案例仅一次调查误差同向，早期证据较弱。"],"insufficient_evidence")
+store("us-spf-annual-phase",late,"完整专业调查路径有助于定位增长动量转向，但超出基数与平坦调查的改善未通过独立检验。",["ROUTPUT","SPF"],
+    "1981Q4..2025Q1",["r763/counts.csv","r765/scores.csv","r768/results.json","r768/independent.json","r768/pairs.json"],
+    ["未来三季真正的首次转向，确认时间 q+6。"],["173 行去两块后对 C 恶化，所有校正检验失败。"],"falsified_hypothesis",True)
+store("us-spf-growth-market",late,"仅调查隐含上转和仅均值隐含上转两类原点的随后市场超历史均值幅度接近。",["SPF","US_EQUITY"],
+    "1968Q4..2026Q3",["r774/summary.csv","r771/scores.csv"],["对照不含未来实现的宏观转向。"],["完整机会集下市场 MSE 未胜复杂对手。"],"insufficient_evidence")
+store("us-mbos-vintage",late,"制造业原始报告与回溯季调档会给出不同的预测评分。",["MBOS","CPIAUCSL","INDPRO"],
+    "2002-01..2026-11",["r776/inputs.json","r777/summary.csv","r781/compare.csv","r787/overlap.csv","r785/scores.csv","r786/scores.csv"],
+    ["原报告的当期字段按公告月末，2002–07 另做缓冲。"],["工业预测相对两基线均改善，误差仍大于训练历史均值。"],"falsified_hypothesis")

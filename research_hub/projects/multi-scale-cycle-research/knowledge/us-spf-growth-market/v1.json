@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-spf-growth-market",
+  "assets": [
+    "SPF",
+    "US_EQUITY"
+  ],
+  "claim": "仅调查隐含上转和仅均值隐含上转两类原点的随后市场超历史均值幅度接近。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r774/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/4bb280c3d39a0e4cb0ed7bcd91e506bcc9cad03d/research_hub/projects/multi-scale-cycle-research/r771/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "对照不含未来实现的宏观转向。"
+  ],
+  "counterexamples": [
+    "完整机会集下市场 MSE 未胜复杂对手。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1968Q4..2026Q3",
+  "dependency": []
+}
