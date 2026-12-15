@@ -928,7 +928,15 @@
     "R920 相邻配对",
     "R921 三种时钟",
     "R922 同趋势对照",
-    "R923 共同市场窗口"
+    "R923 共同市场窗口",
+    "R924 失业存量",
+    "R925 先后关系",
+    "R926 同步恶化",
+    "R927 就业",
+    "R928 四轴传导",
+    "R929 行业",
+    "R930 集中度",
+    "R931 流量限制"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1069,47 +1077,42 @@
   ],
   "next": [
     {
-      "id": "R924",
-      "hypothesis": "劳动力",
-      "action": "失业持续时间"
+      "id": "R932",
+      "hypothesis": "预期实际利率",
+      "action": "期限选择"
     },
     {
-      "id": "R925",
-      "hypothesis": "方向",
-      "action": "四轴竞争"
+      "id": "R933",
+      "hypothesis": "修订",
+      "action": "分解"
     },
     {
-      "id": "R926",
-      "hypothesis": "转折",
-      "action": "独立支持"
+      "id": "R934",
+      "hypothesis": "信用",
+      "action": "调查供需"
     },
     {
-      "id": "R927",
-      "hypothesis": "就业",
-      "action": "预测"
+      "id": "R935",
+      "hypothesis": "年度增速",
+      "action": "意外"
     },
     {
-      "id": "R928",
-      "hypothesis": "传导",
-      "action": "宏观"
+      "id": "R936",
+      "hypothesis": "资产",
+      "action": "行业"
     },
     {
-      "id": "R929",
-      "hypothesis": "行业",
-      "action": "定价"
+      "id": "R937",
+      "hypothesis": "残差",
+      "action": "独立性"
     },
     {
-      "id": "R930",
-      "hypothesis": "去冲击",
-      "action": "基线"
-    },
-    {
-      "id": "R931",
-      "hypothesis": "限制",
-      "action": "判断"
+      "id": "R938",
+      "hypothesis": "闭环",
+      "action": "证据"
     }
   ],
-  "resume": "继续 design924.md。r924 至 r926 已在本机生成初始输出，核对后再登记。",
+  "resume": "继续 design932.md，不把公开落后期与经济窗口重合。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

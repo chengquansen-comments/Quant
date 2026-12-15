@@ -1,0 +1,7 @@
+source,k,events,eligible,incomplete,absent,late,same,early,distinct,full
+F,unrate,32,25,1,14,6,1,3,3,3
+F,ip,32,22,2,9,3,2,6,6,5
+N,unrate,33,21,1,12,1,1,6,5,4
+N,ip,33,22,2,8,5,2,5,4,1
+pair,unrate,7,5,0,4,0,1,0,0,0
+pair,ip,7,4,0,1,0,0,3,3,1
