@@ -42,6 +42,8 @@ def append_screens(ledger,folder):
             if folder=="r481":ledger[-1]["metric"]="first_growth_direction_Brier"
             if folder in ("r486","r487","r489","r490"):
                 ledger[-1]["metric"]={"r487":"yoy_direction_Brier","r489":"new_3m_MSE"}.get(folder,"yoy_change_MSE")
+            if folder in ("r493","r494","r495","r497"):
+                ledger[-1]["metric"]="ACM_estimate_MSE" if folder!="r497" else "GS10_change_MSE"
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

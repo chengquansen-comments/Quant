@@ -7634,5 +7634,387 @@
     "n": 232,
     "outcome": "REJECTED",
     "path": "r491/results.json"
+  },
+  {
+    "id": "r492-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r492/state.md"
+  },
+  {
+    "id": "r493-2-Y",
+    "asset": "US_2-Y",
+    "stage": "L1",
+    "skill": -0.153789557547,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-2-TP",
+    "asset": "US_2-TP",
+    "stage": "L1",
+    "skill": -0.247965991714,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-2-RNY",
+    "asset": "US_2-RNY",
+    "stage": "L1",
+    "skill": -0.175435833207,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-2-annual",
+    "asset": "US_2-annual",
+    "stage": "L1",
+    "skill": -0.139764056179,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-5-Y",
+    "asset": "US_5-Y",
+    "stage": "L1",
+    "skill": -0.11701956541,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-5-TP",
+    "asset": "US_5-TP",
+    "stage": "L1",
+    "skill": -0.0375046287341,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-5-RNY",
+    "asset": "US_5-RNY",
+    "stage": "L1",
+    "skill": -0.094140352686,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-5-annual",
+    "asset": "US_5-annual",
+    "stage": "L1",
+    "skill": -0.105774495075,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-10-Y",
+    "asset": "US_10-Y",
+    "stage": "L1",
+    "skill": -0.134907663785,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-10-TP",
+    "asset": "US_10-TP",
+    "stage": "L1",
+    "skill": -0.0192830013667,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-10-RNY",
+    "asset": "US_10-RNY",
+    "stage": "L1",
+    "skill": -0.0831892296853,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r493-10-annual",
+    "asset": "US_10-annual",
+    "stage": "L1",
+    "skill": -0.123663789728,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r493/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-2-Y",
+    "asset": "US_2-Y",
+    "stage": "L1",
+    "skill": 0.0134914106173,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-2-TP",
+    "asset": "US_2-TP",
+    "stage": "L1",
+    "skill": 0.00996976128554,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-2-RNY",
+    "asset": "US_2-RNY",
+    "stage": "L1",
+    "skill": 0.0292289958435,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-2-annual",
+    "asset": "US_2-annual",
+    "stage": "L1",
+    "skill": 0.0122379224329,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-5-Y",
+    "asset": "US_5-Y",
+    "stage": "L1",
+    "skill": -0.0208729938962,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-5-TP",
+    "asset": "US_5-TP",
+    "stage": "L1",
+    "skill": 0.0106395679054,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-5-RNY",
+    "asset": "US_5-RNY",
+    "stage": "L1",
+    "skill": 0.0180100628381,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-5-annual",
+    "asset": "US_5-annual",
+    "stage": "L1",
+    "skill": -0.019535324035,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-10-Y",
+    "asset": "US_10-Y",
+    "stage": "L1",
+    "skill": -0.0603206557676,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-10-TP",
+    "asset": "US_10-TP",
+    "stage": "L1",
+    "skill": -0.0385774201675,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-10-RNY",
+    "asset": "US_10-RNY",
+    "stage": "L1",
+    "skill": 0.0131603139066,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r494-10-annual",
+    "asset": "US_10-annual",
+    "stage": "L1",
+    "skill": -0.0561845591826,
+    "n": 138,
+    "outcome": "REJECTED",
+    "path": "r494/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-2-Y",
+    "asset": "US_2-Y",
+    "stage": "L1",
+    "skill": 0.0924053887698,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-2-TP",
+    "asset": "US_2-TP",
+    "stage": "L1",
+    "skill": -0.0228975137598,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-2-RNY",
+    "asset": "US_2-RNY",
+    "stage": "L1",
+    "skill": 0.08660453135,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-2-annual",
+    "asset": "US_2-annual",
+    "stage": "L1",
+    "skill": 0.0907089372572,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-5-Y",
+    "asset": "US_5-Y",
+    "stage": "L1",
+    "skill": -0.0944281751218,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-5-TP",
+    "asset": "US_5-TP",
+    "stage": "L1",
+    "skill": 0.0261595929117,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-5-RNY",
+    "asset": "US_5-RNY",
+    "stage": "L1",
+    "skill": -0.0259847742651,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-5-annual",
+    "asset": "US_5-annual",
+    "stage": "L1",
+    "skill": -0.0987188989096,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-10-Y",
+    "asset": "US_10-Y",
+    "stage": "L1",
+    "skill": -0.0830218049685,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-10-TP",
+    "asset": "US_10-TP",
+    "stage": "L1",
+    "skill": 0.0384504114559,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-10-RNY",
+    "asset": "US_10-RNY",
+    "stage": "L1",
+    "skill": -0.0645105654805,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r495-10-annual",
+    "asset": "US_10-annual",
+    "stage": "L1",
+    "skill": -0.0830327765753,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r495/scores.csv",
+    "metric": "ACM_estimate_MSE"
+  },
+  {
+    "id": "r496-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r496/state.md"
+  },
+  {
+    "id": "r497-GS10",
+    "asset": "US_GS10",
+    "stage": "L1",
+    "skill": -0.13547815862,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r497/scores.csv",
+    "metric": "GS10_change_MSE"
   }
 ]

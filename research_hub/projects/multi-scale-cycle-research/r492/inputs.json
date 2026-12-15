@@ -1,0 +1,10 @@
+{
+  "source": "https://www.newyorkfed.org/medialibrary/media/research/data_indicators/ACMTermPremium.xls",
+  "sha256": "509b1a2ba079ed4ca5bf2ec942111269c766b60e2c61f372fdb06227386456a2",
+  "days": 16318,
+  "months": 785,
+  "same_date": 785,
+  "max_gap": 1.9539925233402755e-14,
+  "max_component_gap": 2.220446049250313e-16,
+  "survey_sha": "400b5f34fc6c749031f929c6809115e773ece6cc4afa9d479b097585892f593e"
+}

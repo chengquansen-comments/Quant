@@ -496,7 +496,13 @@
     "R488 基数和新增路径",
     "R489 新增变化",
     "R490 同比变化重估",
-    "R491 核心 CPI 概率独立核对"
+    "R491 核心 CPI 概率独立核对",
+    "R492 期限结构事后资料核对",
+    "R493 专业预测与零息价格变化",
+    "R494 阶段概率与期限风险",
+    "R495 信用和收益率",
+    "R496 持有期相位和股债暴露",
+    "R497 十年期月均利率"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -632,37 +638,52 @@
   ],
   "next": [
     {
-      "id": "R492",
-      "hypothesis": "拟合曲线",
-      "action": "期限与成分"
+      "id": "R498",
+      "hypothesis": "股债风险",
+      "action": "对齐共同收盘区间"
     },
     {
-      "id": "R493",
-      "hypothesis": "利率目标",
-      "action": "专业调查"
+      "id": "R499",
+      "hypothesis": "阶段差异",
+      "action": "分段"
     },
     {
-      "id": "R494",
-      "hypothesis": "阶段增量",
-      "action": "增长转向"
+      "id": "R500",
+      "hypothesis": "联动",
+      "action": "宏观动量"
     },
     {
-      "id": "R495",
-      "hypothesis": "货币、信用",
-      "action": "利率传导"
+      "id": "R501",
+      "hypothesis": "联动",
+      "action": "预期"
     },
     {
-      "id": "R496",
-      "hypothesis": "相位",
-      "action": "不同计息法"
+      "id": "R502",
+      "hypothesis": "联动",
+      "action": "金融条件"
     },
     {
-      "id": "R497",
-      "hypothesis": "十年期",
-      "action": "直接公布的利率变化"
+      "id": "R503",
+      "hypothesis": "方向",
+      "action": "宏观动量"
+    },
+    {
+      "id": "R504",
+      "hypothesis": "方向",
+      "action": "预期"
+    },
+    {
+      "id": "R505",
+      "hypothesis": "方向",
+      "action": "金融条件"
+    },
+    {
+      "id": "R506",
+      "hypothesis": "代理",
+      "action": "ETF 核对"
     }
   ],
-  "resume": "R491 核对完成；转向 design492.md 验证利率风险和资产传导。ACM 只作事后估算标签。",
+  "resume": "转向 design498 的股债相关。只用共同窗口，区分风险代理和债券收益。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
