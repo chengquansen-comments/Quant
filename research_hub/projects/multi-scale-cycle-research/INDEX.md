@@ -6,15 +6,15 @@
 |---|---|---:|
 |FORWARD_RECORD|PENDING_LABELS|1|
 |L1|BLOCKED|117|
-|L1|EXPLORATORY|19|
-|L1|REJECTED|341|
+|L1|EXPLORATORY|20|
+|L1|REJECTED|352|
 |L2|BLOCKED|26|
 |L2|HISTORICAL_LIMITED|8|
 |L2|HISTORICAL_PREDICTIVE|4|
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
-|L2|REJECTED|47|
-|OBSERVATIONAL|DESCRIPTIVE|325|
+|L2|REJECTED|48|
+|OBSERVATIONAL|DESCRIPTIVE|327|
 
 ## 入口与恢复
 
@@ -521,6 +521,13 @@
 |[R482 滚动概率修正](r482/state.md)|[diagnostics.csv](r482/diagnostics.csv) · [predictions.csv](r482/predictions.csv)|
 |[R483 累计增长](r483/state.md)|[levels.csv](r483/levels.csv)|
 |[R484 概率校准独立复核](r484/state.md)|[freeze484.md](freeze484.md) · [independent.json](r484/independent.json) · [pairs.json](r484/pairs.json) · [results.json](r484/results.json)|
+|[R485 同比基数档案](r485/state.md)|[design485.md](design485.md) · [inputs.json](r485/inputs.json) · [support.csv](r485/support.csv)|
+|[R486 同比变化量](r486/state.md)|[phase.csv](r486/phase.csv) · [scores.csv](r486/scores.csv)|
+|[R487 同比升降](r487/state.md)|[phase.csv](r487/phase.csv) · [scores.csv](r487/scores.csv)|
+|[R488 基数和新增路径](r488/state.md)|[decomposition.csv](r488/decomposition.csv)|
+|[R489 新增变化](r489/state.md)|[phase.csv](r489/phase.csv) · [scores.csv](r489/scores.csv)|
+|[R490 同比变化重估](r490/state.md)|[phase.csv](r490/phase.csv) · [scores.csv](r490/scores.csv)|
+|[R491 核心 CPI 概率独立核对](r491/state.md)|[freeze491.md](freeze491.md) · [independent.json](r491/independent.json) · [pairs.json](r491/pairs.json) · [results.json](r491/results.json)|
 
 ## 知识与反证
 
@@ -655,124 +662,126 @@
 
 [get320.py](get320.py) · [get333.py](get333.py) · [get349.py](get349.py) · [get360.py](get360.py) · [get418.py](get418.py)
 
-[get444.py](get444.py) · [get485.py](get485.py) · [getlong426.py](getlong426.py) · [getspf426.py](getspf426.py) · [gross241.py](gross241.py)
+[get444.py](get444.py) · [get485.py](get485.py) · [get492.py](get492.py) · [getlong426.py](getlong426.py) · [getspf426.py](getspf426.py)
 
-[growth340.py](growth340.py) · [half98.py](half98.py) · [hazard179.py](hazard179.py) · [historical199.py](historical199.py) · [impact219.py](impact219.py)
+[gross241.py](gross241.py) · [growth340.py](growth340.py) · [half98.py](half98.py) · [hazard179.py](hazard179.py) · [historical199.py](historical199.py)
 
-[implied221.py](implied221.py) · [index404.py](index404.py) · [index_outputs.py](index_outputs.py) · [industry18.py](industry18.py) · [issue312.py](issue312.py)
+[impact219.py](impact219.py) · [implied221.py](implied221.py) · [index404.py](index404.py) · [index_outputs.py](index_outputs.py) · [industry18.py](industry18.py)
 
-[issue321.py](issue321.py) · [issue374.py](issue374.py) · [joint264.py](joint264.py) · [joint265.py](joint265.py) · [knowledge_v2.py](knowledge_v2.py)
+[issue312.py](issue312.py) · [issue321.py](issue321.py) · [issue374.py](issue374.py) · [joint264.py](joint264.py) · [joint265.py](joint265.py)
 
-[latest437.py](latest437.py) · [length359.py](length359.py) · [lineage170.py](lineage170.py) · [long436.py](long436.py) · [macro.py](macro.py)
+[knowledge_v2.py](knowledge_v2.py) · [latest437.py](latest437.py) · [length359.py](length359.py) · [lineage170.py](lineage170.py) · [long436.py](long436.py)
 
-[macro413.py](macro413.py) · [mapping405.py](mapping405.py) · [masked283.py](masked283.py) · [match319.py](match319.py) · [match463.py](match463.py)
+[macro.py](macro.py) · [macro413.py](macro413.py) · [mapping405.py](mapping405.py) · [masked283.py](masked283.py) · [match319.py](match319.py)
 
-[md432.py](md432.py) · [mdget430.py](mdget430.py) · [meeting292.py](meeting292.py) · [meeting294.py](meeting294.py) · [minute173.py](minute173.py)
+[match463.py](match463.py) · [md432.py](md432.py) · [mdget430.py](mdget430.py) · [meeting292.py](meeting292.py) · [meeting294.py](meeting294.py)
 
-[minutes377.py](minutes377.py) · [miss122.py](miss122.py) · [mix232.py](mix232.py) · [mix255.py](mix255.py) · [money191.py](money191.py)
+[minute173.py](minute173.py) · [minutes377.py](minutes377.py) · [miss122.py](miss122.py) · [mix232.py](mix232.py) · [mix255.py](mix255.py)
 
-[money60.py](money60.py) · [month225.py](month225.py) · [month437.py](month437.py) · [monthly441.py](monthly441.py) · [morning101.py](morning101.py)
+[money191.py](money191.py) · [money60.py](money60.py) · [month225.py](month225.py) · [month437.py](month437.py) · [monthly441.py](monthly441.py)
 
-[nav258.py](nav258.py) · [nav259.py](nav259.py) · [new297.py](new297.py) · [news470.py](news470.py) · [notice57.py](notice57.py)
+[morning101.py](morning101.py) · [nav258.py](nav258.py) · [nav259.py](nav259.py) · [new297.py](new297.py) · [news470.py](news470.py)
 
-[notices307.py](notices307.py) · [now367.py](now367.py) · [odds142.py](odds142.py) · [oi39.py](oi39.py) · [opening29.py](opening29.py)
+[notice57.py](notice57.py) · [notices307.py](notices307.py) · [now367.py](now367.py) · [odds142.py](odds142.py) · [oi39.py](oi39.py)
 
-[opening329.py](opening329.py) · [options61.py](options61.py) · [options62.py](options62.py) · [outside161.py](outside161.py) · [outside395.py](outside395.py)
+[opening29.py](opening29.py) · [opening329.py](opening329.py) · [options61.py](options61.py) · [options62.py](options62.py) · [outside161.py](outside161.py)
 
-[overlap128.py](overlap128.py) · [overnight177.py](overnight177.py) · [pair278.py](pair278.py) · [pair431.py](pair431.py) · [pair451.py](pair451.py)
+[outside395.py](outside395.py) · [overlap128.py](overlap128.py) · [overnight177.py](overnight177.py) · [pair278.py](pair278.py) · [pair431.py](pair431.py)
 
-[pair456.py](pair456.py) · [pair457.py](pair457.py) · [pair478.py](pair478.py) · [pair484.py](pair484.py) · [pairs242.py](pairs242.py)
+[pair451.py](pair451.py) · [pair456.py](pair456.py) · [pair457.py](pair457.py) · [pair478.py](pair478.py) · [pair484.py](pair484.py)
 
-[paper333.py](paper333.py) · [participation24.py](participation24.py) · [partition228.py](partition228.py) · [parts271.py](parts271.py) · [path455.py](path455.py)
+[pair491.py](pair491.py) · [pairs242.py](pairs242.py) · [paper333.py](paper333.py) · [participation24.py](participation24.py) · [partition228.py](partition228.py)
 
-[phase226.py](phase226.py) · [phase27.py](phase27.py) · [placebo298.py](placebo298.py) · [policy289.py](policy289.py) · [policy35.py](policy35.py)
+[parts271.py](parts271.py) · [path455.py](path455.py) · [phase226.py](phase226.py) · [phase27.py](phase27.py) · [placebo298.py](placebo298.py)
 
-[positions218.py](positions218.py) · [precision119.py](precision119.py) · [precision267.py](precision267.py) · [precision372.py](precision372.py) · [predict245.py](predict245.py)
+[policy289.py](policy289.py) · [policy35.py](policy35.py) · [positions218.py](positions218.py) · [precision119.py](precision119.py) · [precision267.py](precision267.py)
 
-[premarket99.py](premarket99.py) · [preopen38.py](preopen38.py) · [prior408.py](prior408.py) · [proxy401.py](proxy401.py) · [quantile45.py](quantile45.py)
+[precision372.py](precision372.py) · [predict245.py](predict245.py) · [premarket99.py](premarket99.py) · [preopen38.py](preopen38.py) · [prior408.py](prior408.py)
 
-[ranges.py](ranges.py) · [ranking120.py](ranking120.py) · [ranking181.py](ranking181.py) · [reconcile.py](reconcile.py) · [relative65.py](relative65.py)
+[proxy401.py](proxy401.py) · [quantile45.py](quantile45.py) · [ranges.py](ranges.py) · [ranking120.py](ranking120.py) · [ranking181.py](ranking181.py)
 
-[release158.py](release158.py) · [release_check.py](release_check.py) · [replace352.py](replace352.py) · [replay.py](replay.py) · [residual40.py](residual40.py)
+[reconcile.py](reconcile.py) · [relative65.py](relative65.py) · [release158.py](release158.py) · [release_check.py](release_check.py) · [replace352.py](replace352.py)
 
-[response368.py](response368.py) · [rev336.py](rev336.py) · [review.py](review.py) · [review102.py](review102.py) · [review119.py](review119.py)
+[replay.py](replay.py) · [residual40.py](residual40.py) · [response368.py](response368.py) · [rev336.py](rev336.py) · [review.py](review.py)
 
-[review126.py](review126.py) · [review131.py](review131.py) · [review147.py](review147.py) · [review160.py](review160.py) · [review180.py](review180.py)
+[review102.py](review102.py) · [review119.py](review119.py) · [review126.py](review126.py) · [review131.py](review131.py) · [review147.py](review147.py)
 
-[review202.py](review202.py) · [review211.py](review211.py) · [review222.py](review222.py) · [review23.py](review23.py) · [review235.py](review235.py)
+[review160.py](review160.py) · [review180.py](review180.py) · [review202.py](review202.py) · [review211.py](review211.py) · [review222.py](review222.py)
 
-[review240.py](review240.py) · [review250.py](review250.py) · [review267.py](review267.py) · [review295.py](review295.py) · [review30.py](review30.py)
+[review23.py](review23.py) · [review235.py](review235.py) · [review240.py](review240.py) · [review250.py](review250.py) · [review267.py](review267.py)
 
-[review301.py](review301.py) · [review309.py](review309.py) · [review319.py](review319.py) · [review320.py](review320.py) · [review326.py](review326.py)
+[review295.py](review295.py) · [review30.py](review30.py) · [review301.py](review301.py) · [review309.py](review309.py) · [review319.py](review319.py)
 
-[review33.py](review33.py) · [review330.py](review330.py) · [review347.py](review347.py) · [review36.py](review36.py) · [review373.py](review373.py)
+[review320.py](review320.py) · [review326.py](review326.py) · [review33.py](review33.py) · [review330.py](review330.py) · [review347.py](review347.py)
 
-[review378.py](review378.py) · [review382.py](review382.py) · [review389.py](review389.py) · [review405.py](review405.py) · [review413.py](review413.py)
+[review36.py](review36.py) · [review373.py](review373.py) · [review378.py](review378.py) · [review382.py](review382.py) · [review389.py](review389.py)
 
-[review431.py](review431.py) · [review451.py](review451.py) · [review456.py](review456.py) · [review457.py](review457.py) · [review478.py](review478.py)
+[review405.py](review405.py) · [review413.py](review413.py) · [review431.py](review431.py) · [review451.py](review451.py) · [review456.py](review456.py)
 
-[review484.py](review484.py) · [review54.py](review54.py) · [review63.py](review63.py) · [review70.py](review70.py) · [review74.py](review74.py)
+[review457.py](review457.py) · [review478.py](review478.py) · [review484.py](review484.py) · [review491.py](review491.py) · [review54.py](review54.py)
 
-[review86.py](review86.py) · [review_short.py](review_short.py) · [review_transfer.py](review_transfer.py) · [revision20.py](revision20.py) · [revision363.py](revision363.py)
+[review63.py](review63.py) · [review70.py](review70.py) · [review74.py](review74.py) · [review86.py](review86.py) · [review_short.py](review_short.py)
 
-[rise318.py](rise318.py) · [rounding256.py](rounding256.py) · [same324.py](same324.py) · [same325.py](same325.py) · [scale392.py](scale392.py)
+[review_transfer.py](review_transfer.py) · [revision20.py](revision20.py) · [revision363.py](revision363.py) · [rise318.py](rise318.py) · [rounding256.py](rounding256.py)
 
-[scope205.py](scope205.py) · [scope245.py](scope245.py) · [scope283.py](scope283.py) · [scope332.py](scope332.py) · [scope385.py](scope385.py)
+[same324.py](same324.py) · [same325.py](same325.py) · [scale392.py](scale392.py) · [scope205.py](scope205.py) · [scope245.py](scope245.py)
 
-[score274.py](score274.py) · [score313.py](score313.py) · [score321.py](score321.py) · [score375.py](score375.py) · [score76.py](score76.py)
+[scope283.py](scope283.py) · [scope332.py](scope332.py) · [scope385.py](scope385.py) · [score274.py](score274.py) · [score313.py](score313.py)
 
-[screen.py](screen.py) · [season337.py](season337.py) · [segment96.py](segment96.py) · [semi275.py](semi275.py) · [semi277.py](semi277.py)
+[score321.py](score321.py) · [score375.py](score375.py) · [score76.py](score76.py) · [screen.py](screen.py) · [season337.py](season337.py)
 
-[separate291.py](separate291.py) · [separate42.py](separate42.py) · [session196.py](session196.py) · [settle320.py](settle320.py) · [severity118.py](severity118.py)
+[segment96.py](segment96.py) · [semi275.py](semi275.py) · [semi277.py](semi277.py) · [separate291.py](separate291.py) · [separate42.py](separate42.py)
 
-[sfget464.py](sfget464.py) · [shape85.py](shape85.py) · [shared113.py](shared113.py) · [shared331.py](shared331.py) · [shares256.py](shares256.py)
+[session196.py](session196.py) · [settle320.py](settle320.py) · [severity118.py](severity118.py) · [sfget464.py](sfget464.py) · [shape85.py](shape85.py)
 
-[shares257.py](shares257.py) · [short215.py](short215.py) · [signals21.py](signals21.py) · [simulation185.py](simulation185.py) · [sip67.py](sip67.py)
+[shared113.py](shared113.py) · [shared331.py](shared331.py) · [shares256.py](shares256.py) · [shares257.py](shares257.py) · [short215.py](short215.py)
 
-[size233.py](size233.py) · [skew168.py](skew168.py) · [source18.py](source18.py) · [sources366.py](sources366.py) · [soxs.py](soxs.py)
+[signals21.py](signals21.py) · [simulation185.py](simulation185.py) · [sip67.py](sip67.py) · [size233.py](size233.py) · [skew168.py](skew168.py)
 
-[specific48.py](specific48.py) · [spend64.py](spend64.py) · [spot223.py](spot223.py) · [spot270.py](spot270.py) · [state89.py](state89.py)
+[source18.py](source18.py) · [sources366.py](sources366.py) · [soxs.py](soxs.py) · [specific48.py](specific48.py) · [spend64.py](spend64.py)
 
-[stock111.py](stock111.py) · [stress268.py](stress268.py) · [stress31.py](stress31.py) · [support261.py](support261.py) · [survey188.py](survey188.py)
+[spot223.py](spot223.py) · [spot270.py](spot270.py) · [state89.py](state89.py) · [stock111.py](stock111.py) · [stress268.py](stress268.py)
 
-[survey189.py](survey189.py) · [survive125.py](survive125.py) · [sync210.py](sync210.py) · [taiwan107.py](taiwan107.py) · [test_score274.py](test_score274.py)
+[stress31.py](stress31.py) · [support261.py](support261.py) · [survey188.py](survey188.py) · [survey189.py](survey189.py) · [survive125.py](survive125.py)
 
-[test_score313.py](test_score313.py) · [test_score375.py](test_score375.py) · [test_score76.py](test_score76.py) · [tff130.py](tff130.py) · [ticks287.py](ticks287.py)
+[sync210.py](sync210.py) · [taiwan107.py](taiwan107.py) · [test_score274.py](test_score274.py) · [test_score313.py](test_score313.py) · [test_score375.py](test_score375.py)
 
-[timing201.py](timing201.py) · [timing381.py](timing381.py) · [trace135.py](trace135.py) · [train251.py](train251.py) · [transfer.py](transfer.py)
+[test_score76.py](test_score76.py) · [tff130.py](tff130.py) · [ticks287.py](ticks287.py) · [timing201.py](timing201.py) · [timing381.py](timing381.py)
 
-[transfer160.py](transfer160.py) · [transfer33.py](transfer33.py) · [transfer350.py](transfer350.py) · [transfer462.py](transfer462.py) · [transmit172.py](transmit172.py)
+[trace135.py](trace135.py) · [train251.py](train251.py) · [transfer.py](transfer.py) · [transfer160.py](transfer160.py) · [transfer33.py](transfer33.py)
 
-[triangle284.py](triangle284.py) · [triangle286.py](triangle286.py) · [turn422.py](turn422.py) · [update.py](update.py) · [update109.py](update109.py)
+[transfer350.py](transfer350.py) · [transfer462.py](transfer462.py) · [transmit172.py](transmit172.py) · [triangle284.py](triangle284.py) · [triangle286.py](triangle286.py)
 
-[upper163.py](upper163.py) · [usd279.py](usd279.py) · [validate102.py](validate102.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py)
+[turn422.py](turn422.py) · [update.py](update.py) · [update109.py](update109.py) · [upper163.py](upper163.py) · [usd279.py](usd279.py)
 
-[validate131.py](validate131.py) · [validate147.py](validate147.py) · [validate180.py](validate180.py) · [validate202.py](validate202.py) · [validate211.py](validate211.py)
+[validate102.py](validate102.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py) · [validate131.py](validate131.py) · [validate147.py](validate147.py)
 
-[validate222.py](validate222.py) · [validate235.py](validate235.py) · [validate240.py](validate240.py) · [validate250.py](validate250.py) · [validate267.py](validate267.py)
+[validate180.py](validate180.py) · [validate202.py](validate202.py) · [validate211.py](validate211.py) · [validate222.py](validate222.py) · [validate235.py](validate235.py)
 
-[validate295.py](validate295.py) · [validate30.py](validate30.py) · [validate301.py](validate301.py) · [validate309.py](validate309.py) · [validate326.py](validate326.py)
+[validate240.py](validate240.py) · [validate250.py](validate250.py) · [validate267.py](validate267.py) · [validate295.py](validate295.py) · [validate30.py](validate30.py)
 
-[validate330.py](validate330.py) · [validate347.py](validate347.py) · [validate36.py](validate36.py) · [validate373.py](validate373.py) · [validate378.py](validate378.py)
+[validate301.py](validate301.py) · [validate309.py](validate309.py) · [validate326.py](validate326.py) · [validate330.py](validate330.py) · [validate347.py](validate347.py)
 
-[validate382.py](validate382.py) · [validate389.py](validate389.py) · [validate431.py](validate431.py) · [validate451.py](validate451.py) · [validate456.py](validate456.py)
+[validate36.py](validate36.py) · [validate373.py](validate373.py) · [validate378.py](validate378.py) · [validate382.py](validate382.py) · [validate389.py](validate389.py)
 
-[validate457.py](validate457.py) · [validate478.py](validate478.py) · [validate484.py](validate484.py) · [validate54.py](validate54.py) · [validate63.py](validate63.py)
+[validate431.py](validate431.py) · [validate451.py](validate451.py) · [validate456.py](validate456.py) · [validate457.py](validate457.py) · [validate478.py](validate478.py)
 
-[validate70.py](validate70.py) · [validate74.py](validate74.py) · [validate86.py](validate86.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py)
+[validate484.py](validate484.py) · [validate491.py](validate491.py) · [validate54.py](validate54.py) · [validate63.py](validate63.py) · [validate70.py](validate70.py)
 
-[venues58.py](venues58.py) · [verify.py](verify.py) · [vintage396.py](vintage396.py) · [vintages.py](vintages.py) · [vintages362.py](vintages362.py)
+[validate74.py](validate74.py) · [validate86.py](validate86.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py) · [venues58.py](venues58.py)
 
-[volume236.py](volume236.py) · [volume237.py](volume237.py) · [week273.py](week273.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py)
+[verify.py](verify.py) · [vintage396.py](vintage396.py) · [vintages.py](vintages.py) · [vintages362.py](vintages362.py) · [volume236.py](volume236.py)
 
-[weights132.py](weights132.py) · [windows254.py](windows254.py)
+[volume237.py](volume237.py) · [week273.py](week273.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py)
+
+[windows254.py](windows254.py) · [yoy490.py](yoy490.py)
 
 
 ## 基础协议与输入指纹
 
 [EVIDENCE.md](EVIDENCE.md) · [LEADS.md](LEADS.md) · [MACRO.md](MACRO.md) · [RELEASE.md](RELEASE.md) · [REPLAY.md](REPLAY.md)
 
-[audit.md](audit.md) · [basket.json](basket.json) · [design485.md](design485.md) · [macro-cycles.html](macro-cycles.html) · [range.sha256](range.sha256)
+[audit.md](audit.md) · [basket.json](basket.json) · [design492.md](design492.md) · [macro-cycles.html](macro-cycles.html) · [range.sha256](range.sha256)
 
 [read-only-check.json](read-only-check.json) · [replay-audit-235.json](replay-audit-235.json) · [replay-audit-251.json](replay-audit-251.json) · [replay-audit-283.json](replay-audit-283.json) · [replay-audit-305.json](replay-audit-305.json)
 

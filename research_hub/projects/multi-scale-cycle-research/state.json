@@ -489,7 +489,14 @@
     "R481 阶段和负增长",
     "R482 滚动概率修正",
     "R483 累计增长",
-    "R484 概率校准独立复核"
+    "R484 概率校准独立复核",
+    "R485 同比基数档案",
+    "R486 同比变化量",
+    "R487 同比升降",
+    "R488 基数和新增路径",
+    "R489 新增变化",
+    "R490 同比变化重估",
+    "R491 核心 CPI 概率独立核对"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -625,37 +632,37 @@
   ],
   "next": [
     {
-      "id": "R485",
-      "hypothesis": "同比窗口",
-      "action": "核对月度时钟"
+      "id": "R492",
+      "hypothesis": "拟合曲线",
+      "action": "期限与成分"
     },
     {
-      "id": "R486",
-      "hypothesis": "同比变化",
-      "action": "已知基数"
+      "id": "R493",
+      "hypothesis": "利率目标",
+      "action": "专业调查"
     },
     {
-      "id": "R487",
-      "hypothesis": "同比方向",
-      "action": "历史联合误差"
+      "id": "R494",
+      "hypothesis": "阶段增量",
+      "action": "增长转向"
     },
     {
-      "id": "R488",
-      "hypothesis": "基数和新增",
-      "action": "经济含义"
+      "id": "R495",
+      "hypothesis": "货币、信用",
+      "action": "利率传导"
     },
     {
-      "id": "R489",
-      "hypothesis": "利率和信用",
-      "action": "新增增长"
+      "id": "R496",
+      "hypothesis": "相位",
+      "action": "不同计息法"
     },
     {
-      "id": "R490",
-      "hypothesis": "同比检验",
-      "action": "四轴增量"
+      "id": "R497",
+      "hypothesis": "十年期",
+      "action": "直接公布的利率变化"
     }
   ],
-  "resume": "R484 复核完成，按 design485.md 核验工业和 CPI 的同比基数和连续三个完整月的新增信息。",
+  "resume": "R491 核对完成；转向 design492.md 验证利率风险和资产传导。ACM 只作事后估算标签。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

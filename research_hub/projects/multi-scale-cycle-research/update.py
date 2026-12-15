@@ -40,6 +40,8 @@ def append_screens(ledger,folder):
             if folder in ("r472","r473","r474","r476","r477"):
                 ledger[-1]["metric"]={"r474":"6m_change_Brier","r476":"monthly_return_MSE","r477":"monthly_vol_MSE"}.get(folder,"6m_change_MSE")
             if folder=="r481":ledger[-1]["metric"]="first_growth_direction_Brier"
+            if folder in ("r486","r487","r489","r490"):
+                ledger[-1]["metric"]={"r487":"yoy_direction_Brier","r489":"new_3m_MSE"}.get(folder,"yoy_change_MSE")
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -81,6 +83,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==491:
+            g=read("r491/results.json")
+            ledger.append(dict(id="US-YOY-DIRECTION",asset="PCPIX",stage="L2",metric="yoy_direction_Brier",
+                 skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r491/results.json"))
         elif n==484:
             for k,r in read("r484/results.json").items():
                 ledger.append(dict(id="US-ROLL-CALIBRATION-"+k,asset="US_REAL_GDP",stage="L2",metric="Brier_vs_raw",

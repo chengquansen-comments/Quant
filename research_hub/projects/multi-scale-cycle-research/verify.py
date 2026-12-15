@@ -33,6 +33,15 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r491/results.json":
+            other=read("r491/independent.json")
+            pairs=read("r491/pairs.json")
+            assert pairs["n"]==g["n"]==other["n"]==r["n"]==232 and g["status"]==r["outcome"]=="REJECTED"
+            assert pairs["clock_mismatches"]==0 and max(pairs["maximum_differences"].values())<1e-9 and pairs["bootstrap_checks"]==6
+            for ref in "SCJ":
+                a,b=g["tests"][ref],other["tests"][ref]
+                assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
+            continue
         if r["path"]=="r484/results.json":
             k=r["id"].split("-")[-1]
             other=read("r484/independent.json")[k]
