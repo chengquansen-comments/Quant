@@ -583,7 +583,12 @@
     "R575 月末回撤分布",
     "R576 四轴下行",
     "R577 四轴回撤",
-    "R578 期限差的阶段稳定性"
+    "R578 期限差的阶段稳定性",
+    "R579 独立对账行和重复键",
+    "R580 检验范围敏感性",
+    "R581 分相位不确定性",
+    "R582 固定范围台账审核",
+    "R583 证据复盘"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -627,7 +632,8 @@
     "R457 US-ROLL-CARRY 1.0 增长 h=2 零路径历史受限。178 期、45 次，Brier 对 B 和 F 改善 28.35% 和 17.88%。",
     "R459 平均估计 19.91%，实际 25.28%。45 个阳性中按后续版本仅保留 21 个。",
     "R526 五个有机会回升的信用转窄原点 5 次半年内工业转强，但历史匹配参考已为 68.9%。早期市场与行业反证。",
-    "R528 信用收窄且工业确认仍弱的 5 次转强，只有 2009-05 首个转强观察窗口全部位于确认之后。"
+    "R528 信用收窄且工业确认仍弱的 5 次转强，只有 2009-05 首个转强观察窗口全部位于确认之后。",
+    "R457 全阶段 138 个实际计算 p 的额外敏感性校正为 0.0621；三个相位有一个区间包含零。"
   ],
   "failed": [
     "R01–03、R05、R07、R12 未入围项见 ledger.json",
@@ -721,32 +727,47 @@
   ],
   "next": [
     {
-      "id": "R579",
-      "hypothesis": "研究规模",
-      "action": "独立来源"
+      "id": "R584",
+      "hypothesis": "真实产出组成",
+      "action": "档案"
     },
     {
-      "id": "R580",
-      "hypothesis": "多重选择",
-      "action": "实际检验范围"
+      "id": "R585",
+      "hypothesis": "阶段反转",
+      "action": "跨部门转移"
     },
     {
-      "id": "R581",
-      "hypothesis": "相位敏感性",
-      "action": "误差比率区间"
+      "id": "R586",
+      "hypothesis": "反证",
+      "action": "非线性强基线"
     },
     {
-      "id": "R582",
-      "hypothesis": "台账",
-      "action": "代码与数据一致性"
+      "id": "R587",
+      "hypothesis": "组成与总量",
+      "action": "先后"
     },
     {
-      "id": "R583",
-      "hypothesis": "方法复盘",
-      "action": "真实提前与资产迁移"
+      "id": "R588",
+      "hypothesis": "消费与投资广度",
+      "action": "反转增量"
+    },
+    {
+      "id": "R589",
+      "hypothesis": "增长首报",
+      "action": "专业调查对照"
+    },
+    {
+      "id": "R590",
+      "hypothesis": "资产收益",
+      "action": "组成增量"
+    },
+    {
+      "id": "R591",
+      "hypothesis": "失效原因",
+      "action": "同步和改写"
     }
   ],
-  "resume": "接续 design579.md 的独立事件、选择范围及置信限核验。US-ROLL-CARRY 是历史受限，尚无交易候选。",
+  "resume": "按 design584.md 验证实际产出组成迁移，不重定 R457。历史信号的调整 p 对检验范围敏感。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -809,5 +830,26 @@
     "live_run_verified": false,
     "orders": false
   },
-  "macro_checkpoint": "LEADS.md"
+  "macro_checkpoint": "LEADS.md",
+  "audit_as_of_r578": {
+    "through": 578,
+    "commit": "326a844a15bb3db714f68d2f5331811d846fec6e",
+    "rounds": 161,
+    "rows": 553,
+    "counts": {
+      "OBSERVATIONAL DESCRIPTIVE": 87,
+      "L1 REJECTED": 306,
+      "L1 BLOCKED": 119,
+      "L2 REJECTED": 28,
+      "L1 EXPLORATORY": 10,
+      "L2 HISTORICAL_LIMITED": 1,
+      "L2 BLOCKED": 2
+    },
+    "evidence_links": 305,
+    "compared_rows": 4346,
+    "unique_target_keys": 2783,
+    "recurring": 1563,
+    "event_checks": 62,
+    "raw_p": 138
+  }
 }

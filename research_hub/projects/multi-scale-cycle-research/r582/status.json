@@ -1,0 +1,21 @@
+{
+  "through": 578,
+  "commit": "326a844a15bb3db714f68d2f5331811d846fec6e",
+  "rounds": 161,
+  "rows": 553,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 87,
+    "L1 REJECTED": 306,
+    "L1 BLOCKED": 119,
+    "L2 REJECTED": 28,
+    "L1 EXPLORATORY": 10,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 2
+  },
+  "evidence_links": 305,
+  "compared_rows": 4346,
+  "unique_target_keys": 2783,
+  "recurring": 1563,
+  "event_checks": 62,
+  "raw_p": 138
+}

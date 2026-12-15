@@ -162,7 +162,10 @@
       "version": "1.0",
       "status": "HISTORICAL_LIMITED",
       "reading": "UNKNOWN",
-      "card": "cards/US-ROLL-CARRY-g-2-S.md"
+      "card": "cards/US-ROLL-CARRY-g-2-S.md",
+      "sensitivity": "FAMILY_AND_PHASE_SENSITIVE",
+      "sensitivity_ref": "r580/tests.csv",
+      "transfer": "NO_INVESTMENT_APPLICATION"
     }
   ]
 }
