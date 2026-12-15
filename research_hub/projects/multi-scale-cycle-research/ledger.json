@@ -6124,5 +6124,603 @@
     "n": 178,
     "outcome": "REJECTED",
     "path": "r457/results.json"
+  },
+  {
+    "id": "r458-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r458/state.md"
+  },
+  {
+    "id": "r459-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r459/state.md"
+  },
+  {
+    "id": "r460-SMB-y",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.0201793333118,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-HML-y",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": -0.000302753846424,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-RMW-y",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -0.193144503755,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-CMA-y",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": 0.057697581509,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-market-y",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0557074162739,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-Chips-y",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0470771721303,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-Banks-y",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0980363115017,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-Oil-y",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.228926724784,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-Gold-y",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": 0.0475800888393,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r460-Util-y",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0166824404737,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r460/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r461-SMB-y",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.0560939313807,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-HML-y",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": -0.0243363222085,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-RMW-y",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -0.0169862462298,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-CMA-y",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": -0.192923236247,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-market-y",
+    "asset": "market",
+    "stage": "L1",
+    "skill": 0.027915620109,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-Chips-y",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.111825653422,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-Banks-y",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.00689081233779,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-Oil-y",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.278433723147,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-Gold-y",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0888954598919,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r461-Util-y",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.100342769486,
+    "n": 142,
+    "outcome": "REJECTED",
+    "path": "r461/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-SPY-gain",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00840833824373,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-SPY-vol",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0201468414743,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-QQQ-gain",
+    "asset": "QQQ",
+    "stage": "L1",
+    "skill": -0.00981210969903,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-QQQ-vol",
+    "asset": "QQQ",
+    "stage": "L1",
+    "skill": -0.00112380924555,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-IWM-gain",
+    "asset": "IWM",
+    "stage": "L1",
+    "skill": 0.15843031824,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-IWM-vol",
+    "asset": "IWM",
+    "stage": "L1",
+    "skill": -0.0177718740636,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-SOXX-gain",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0052262804446,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-SOXX-vol",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0223403733983,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-SMH-gain",
+    "asset": "SMH",
+    "stage": "L1",
+    "skill": -0.00778513763986,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-SMH-vol",
+    "asset": "SMH",
+    "stage": "L1",
+    "skill": -0.0026304069748,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-EEM-gain",
+    "asset": "EEM",
+    "stage": "L1",
+    "skill": 0.106354397064,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-EEM-vol",
+    "asset": "EEM",
+    "stage": "L1",
+    "skill": -0.0121959938675,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-TLT-gain",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0018963205189,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-TLT-vol",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.126127374171,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-IEF-gain",
+    "asset": "IEF",
+    "stage": "L1",
+    "skill": -0.00710898743925,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-IEF-vol",
+    "asset": "IEF",
+    "stage": "L1",
+    "skill": 0.0754016636904,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-HYG-gain",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.032101418505,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-HYG-vol",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0461228574927,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-LQD-gain",
+    "asset": "LQD",
+    "stage": "L1",
+    "skill": 0.0554140500299,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-LQD-vol",
+    "asset": "LQD",
+    "stage": "L1",
+    "skill": -0.00540278707637,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-GLD-gain",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0143718258489,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-GLD-vol",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0772635688646,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-SLV-gain",
+    "asset": "SLV",
+    "stage": "L1",
+    "skill": -0.0644073204226,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-SLV-vol",
+    "asset": "SLV",
+    "stage": "L1",
+    "skill": -0.0596113981885,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-DBC-gain",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0350893518019,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-DBC-vol",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.149677784786,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-UUP-gain",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0665207968122,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-UUP-vol",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0496311614746,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-VNQ-gain",
+    "asset": "VNQ",
+    "stage": "L1",
+    "skill": -0.303890518414,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-VNQ-vol",
+    "asset": "VNQ",
+    "stage": "L1",
+    "skill": -0.298236657733,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-BTCUSDT-gain",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0610981934872,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-BTCUSDT-vol",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0574037501264,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-ETHUSDT-gain",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0848245358696,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-ETHUSDT-vol",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0948865458623,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-ETH_BTC-gain",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0313929668735,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-ETH_BTC-vol",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0182765305026,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r462-SOXX_SPY-gain",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0193716353786,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_return_MSE"
+  },
+  {
+    "id": "r462-SOXX_SPY-vol",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0128235026332,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r462/scores.csv",
+    "metric": "carry_vol_MSE"
+  },
+  {
+    "id": "r463-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r463/state.md"
   }
 ]

@@ -1,0 +1,11 @@
+mode,series,n,mismatch,peak_bp,changed,reversed,zero
+historical,AAA,60,0,0,0,0,0
+historical,BAA,60,0,0,0,0,0
+historical,FEDFUNDS,60,0,0,0,0,0
+historical,GS10,60,0,0,0,0,0
+historical,credit,60,0,0,0,0,0
+published,AAA,43,0,0,0,0,0
+published,BAA,43,0,0,0,0,0
+published,FEDFUNDS,44,0,0,0,0,0
+published,GS10,44,0,0,0,0,0
+published,credit,43,0,0,0,0,0

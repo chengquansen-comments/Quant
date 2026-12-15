@@ -1,0 +1,34 @@
+{
+  "id": "US-ROLL-CARRY-g-2-S",
+  "version": "1.0",
+  "source_sha256": "f4713b7a4bdf718500b415ca8e0b55b624af1211daeb286a1703b07776003764",
+  "recorded": "2026-12-16 Asia/Shanghai",
+  "status": "PREVIEW_NOT_ISSUED",
+  "official_reading": "UNKNOWN",
+  "required_gate": "Complete the 2026Q4 quarter and recheck the same as-of source. No automatic action.",
+  "orders": false,
+  "complete_quarter_replay": {
+    "origin": "2026Q3",
+    "n_train": 221,
+    "last": "2025Q3",
+    "magnitude": -0.6023715559117389,
+    "direction": -1,
+    "paths": 17,
+    "probability": 0.07882882882882883,
+    "economic_quarter": "2026Q4",
+    "first_opposite_version": "2027Q1",
+    "confirmation": "2027Q2"
+  },
+  "preview": {
+    "origin": "2026Q4",
+    "n_train": 221,
+    "last": "2025Q3",
+    "magnitude": 1.4208161321912467,
+    "direction": 1,
+    "paths": 54,
+    "probability": 0.24549549549549549,
+    "economic_quarter": "2027Q1",
+    "first_opposite_version": "2027Q2",
+    "confirmation": "2027Q3"
+  }
+}
