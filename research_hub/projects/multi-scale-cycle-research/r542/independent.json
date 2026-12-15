@@ -1,0 +1,226 @@
+{
+  "risk-ETH": {
+    "n": 125,
+    "migration_n": 55,
+    "years": 3,
+    "positive": null,
+    "tests": {
+      "S": {
+        "skill": 0.12904376983387572,
+        "p4": 0.0002,
+        "p13": 0.0004,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.10816147352509062,
+        "omit_blocks": 0.10864435754152828,
+        "omit_year_min": 0.1037208971543121,
+        "migration_skill": -0.0381884742187506,
+        "mae_skill": 0.0867404995723644
+      },
+      "C": {
+        "skill": 0.024616838158093346,
+        "p4": 0.09365,
+        "p13": 0.0916,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.012388888168013265,
+        "omit_blocks": 0.005724628781646543,
+        "omit_year_min": 0.010400301373465252,
+        "migration_skill": 0.08208181124164415,
+        "mae_skill": 0.008389204203281708
+      }
+    },
+    "outcome": "REJECTED",
+    "source": {
+      "files": 295,
+      "rows": 112563,
+      "common": 2507,
+      "collected_utc": [
+        "2026-10-14T15:34:56.387000+00:00",
+        "2026-10-20T20:36:26.616000+00:00"
+      ],
+      "published_at_count": 0,
+      "weekly_levels": 523,
+      "weekly_changes": 522,
+      "max_basket_link_error": 2.2898349882893854e-16
+    }
+  },
+  "risk-ETH_BTC": {
+    "n": 125,
+    "migration_n": 55,
+    "years": 3,
+    "positive": null,
+    "tests": {
+      "S": {
+        "skill": 0.14757805210466607,
+        "p4": 0.00095,
+        "p13": 0.0014,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.11925440106824751,
+        "omit_blocks": 0.11050912537033987,
+        "omit_year_min": 0.1058093461452634,
+        "migration_skill": -0.20447315633944707,
+        "mae_skill": 0.07502875894947014
+      },
+      "C": {
+        "skill": 0.021814586500605686,
+        "p4": 0.1058,
+        "p13": 0.1297,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.005946719885030558,
+        "omit_blocks": 0.0027611431990632223,
+        "omit_year_min": 0.009170935049539218,
+        "migration_skill": 0.10155295690571475,
+        "mae_skill": 0.01587908752633016
+      }
+    },
+    "outcome": "REJECTED",
+    "source": {
+      "files": 295,
+      "rows": 112563,
+      "common": 2507,
+      "collected_utc": [
+        "2026-10-14T15:34:56.387000+00:00",
+        "2026-10-20T20:36:26.616000+00:00"
+      ],
+      "published_at_count": 0,
+      "weekly_levels": 523,
+      "weekly_changes": 522,
+      "max_basket_link_error": 2.2898349882893854e-16
+    }
+  },
+  "up-BTC": {
+    "n": 125,
+    "migration_n": 55,
+    "years": 3,
+    "positive": 64,
+    "tests": {
+      "S": {
+        "skill": 0.03273565299431167,
+        "p4": 0.148,
+        "p13": 0.166,
+        "wins": 2,
+        "passed": false,
+        "omit_two": 0.019256490017445036,
+        "omit_blocks": 0.004950351179507403,
+        "omit_year_min": 0.019080326053699213,
+        "migration_skill": -0.07207402040672228
+      },
+      "C": {
+        "skill": 0.04088824986145736,
+        "p4": 0.0225,
+        "p13": 0.0424,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.030081232091926303,
+        "omit_blocks": 0.017827471677024153,
+        "omit_year_min": 0.02217619644888461,
+        "migration_skill": 0.057642288912401085
+      }
+    },
+    "outcome": "REJECTED",
+    "source": {
+      "files": 295,
+      "rows": 112563,
+      "common": 2507,
+      "collected_utc": [
+        "2026-10-14T15:34:56.387000+00:00",
+        "2026-10-20T20:36:26.616000+00:00"
+      ],
+      "published_at_count": 0,
+      "weekly_levels": 523,
+      "weekly_changes": 522,
+      "max_basket_link_error": 2.2898349882893854e-16
+    }
+  },
+  "up-ALT": {
+    "n": 125,
+    "migration_n": 55,
+    "years": 3,
+    "positive": 64,
+    "tests": {
+      "S": {
+        "skill": 0.05449815340023435,
+        "p4": 0.00535,
+        "p13": 0.01185,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.04631973406404031,
+        "omit_blocks": 0.03291206517214754,
+        "omit_year_min": 0.0327683801163153,
+        "migration_skill": -0.06807068528060767
+      },
+      "C": {
+        "skill": 0.013264232729542233,
+        "p4": 0.23355,
+        "p13": 0.1741,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.0050723378266672595,
+        "omit_blocks": -0.0049318117856347165,
+        "omit_year_min": 0.010743801183817136,
+        "migration_skill": 0.03433492499327129
+      }
+    },
+    "outcome": "REJECTED",
+    "source": {
+      "files": 295,
+      "rows": 112563,
+      "common": 2507,
+      "collected_utc": [
+        "2026-10-14T15:34:56.387000+00:00",
+        "2026-10-20T20:36:26.616000+00:00"
+      ],
+      "published_at_count": 0,
+      "weekly_levels": 523,
+      "weekly_changes": 522,
+      "max_basket_link_error": 2.2898349882893854e-16
+    }
+  },
+  "up-ETH_BTC": {
+    "n": 125,
+    "migration_n": 55,
+    "years": 3,
+    "positive": 61,
+    "tests": {
+      "S": {
+        "skill": 0.10686011703427616,
+        "p4": 0.00025,
+        "p13": 5e-05,
+        "wins": 3,
+        "passed": false,
+        "omit_two": 0.09452574326425524,
+        "omit_blocks": 0.08444163211759724,
+        "omit_year_min": 0.0821898950921501,
+        "migration_skill": -0.1535464043695305
+      },
+      "C": {
+        "skill": 0.020891462566104826,
+        "p4": 0.03475,
+        "p13": 0.0432,
+        "wins": 2,
+        "passed": false,
+        "omit_two": 0.013475023037748373,
+        "omit_blocks": 0.006478593018836202,
+        "omit_year_min": 0.012656235471466866,
+        "migration_skill": 0.07733714034843808
+      }
+    },
+    "outcome": "REJECTED",
+    "source": {
+      "files": 295,
+      "rows": 112563,
+      "common": 2507,
+      "collected_utc": [
+        "2026-10-14T15:34:56.387000+00:00",
+        "2026-10-20T20:36:26.616000+00:00"
+      ],
+      "published_at_count": 0,
+      "weekly_levels": 523,
+      "weekly_changes": 522,
+      "max_basket_link_error": 2.2898349882893854e-16
+    }
+  }
+}

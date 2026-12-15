@@ -33,6 +33,17 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"]=="r542/results.json":
+            k=r["id"].removeprefix("US-CURVATURE-")
+            other=read("r542/independent.json")[k]
+            pairs=read("r542/pairs.json")
+            assert pairs["n"]==900 and pairs["bootstrap_checks"]==20 and max(pairs["maximum_differences"].values())<1e-9
+            assert g[k]["n"]==other["n"]==r["n"]==125 and g[k]["migration_n"]==other["migration_n"]==55
+            assert g[k]["status"]==other["outcome"]==r["outcome"]=="REJECTED"
+            for ref in ["S","C"]:
+                a,b=g[k]["tests"][ref],other["tests"][ref]
+                assert abs(a["skill"]-b["skill"])<1e-9 and a["p4"]==b["p4"] and a["p13"]==b["p13"]
+            continue
         if r["path"]=="r526/results.json":
             other=read("r526/independent.json")
             pairs=read("r526/pairs.json")

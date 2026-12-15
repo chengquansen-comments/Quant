@@ -47,6 +47,8 @@ def append_screens(ledger,folder):
             if folder in ("r500","r501","r502","r503","r504","r505"):
                 ledger[-1]["metric"]="stock_bond_fisher_MSE" if folder<"r503" else "stock_bond_sign_Brier"
             if folder in ("r509","r510","r511"):ledger[-1]["metric"]="stock_bond_reversal_Brier"
+            if folder in ("r535","r536","r537","r538","r539","r540"):
+                ledger[-1]["metric"]=["weekly_log_return_MSE","weekly_log_rms_MSE","weekly_risk_change_Brier"][(int(folder[1:])-535)%3]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -88,6 +90,11 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==542:
+            for key,g in read("r542/results.json").items():
+                ledger.append(dict(id="US-CURVATURE-"+key,asset=key.split("-")[1],stage="L2",
+                    metric="next_week_log_rms_MSE" if key.startswith("risk") else "weekly_risk_change_Brier",
+                    skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r542/results.json"))
         elif n==526:
             g=read("r526/results.json")
             for k,count in [("industrial",g["industry"]),("credit_assets",g["n"])]:

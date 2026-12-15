@@ -8372,5 +8372,397 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r533/state.md"
+  },
+  {
+    "id": "r534-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r534/state.md"
+  },
+  {
+    "id": "r535-BTC",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": -0.0484429088972,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r535/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r535-ETH",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": -0.00729752337066,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r535/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r535-ALT",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0229090272415,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r535/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r535-BTC_ALT",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.00356282929953,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r535/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r535-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0168995736416,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r535/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r536-BTC",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": 0.0318036875979,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r536/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r536-ETH",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": 0.0246168381581,
+    "n": 125,
+    "outcome": "EXPLORATORY",
+    "path": "r536/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r536-ALT",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.047380246414,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r536/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r536-BTC_ALT",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0245286400492,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r536/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r536-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0218145865006,
+    "n": 125,
+    "outcome": "EXPLORATORY",
+    "path": "r536/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r537-BTC",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": 0.0408882498615,
+    "n": 125,
+    "outcome": "EXPLORATORY",
+    "path": "r537/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r537-ETH",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": -0.0045490331324,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r537/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r537-ALT",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0132642327295,
+    "n": 125,
+    "outcome": "EXPLORATORY",
+    "path": "r537/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r537-BTC_ALT",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0177540841604,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r537/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r537-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0208914625661,
+    "n": 125,
+    "outcome": "EXPLORATORY",
+    "path": "r537/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r538-SPY",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00309002983531,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r538/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r538-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00762143851617,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r538/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r538-SOXX_SPY",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0137415024044,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r538/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r538-TLT",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0135199377786,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r538/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r538-GLD",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00176431523517,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r538/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r538-HYG",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0015203231177,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r538/scores.csv",
+    "metric": "weekly_log_return_MSE"
+  },
+  {
+    "id": "r539-SPY",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00549917375611,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r539/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r539-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0170131552789,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r539/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r539-SOXX_SPY",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.017705762778,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r539/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r539-TLT",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0307199730612,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r539/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r539-GLD",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.000557387147126,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r539/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r539-HYG",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0262964805092,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r539/scores.csv",
+    "metric": "weekly_log_rms_MSE"
+  },
+  {
+    "id": "r540-SPY",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00619819760922,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r540/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r540-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00817668763451,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r540/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r540-SOXX_SPY",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0107304241596,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r540/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r540-TLT",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00392813873841,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r540/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r540-GLD",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00279795985009,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r540/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r540-HYG",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00589563784225,
+    "n": 360,
+    "outcome": "REJECTED",
+    "path": "r540/scores.csv",
+    "metric": "weekly_risk_change_Brier"
+  },
+  {
+    "id": "r541-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r541/state.md"
+  },
+  {
+    "id": "US-CURVATURE-risk-ETH",
+    "asset": "ETH",
+    "stage": "L2",
+    "metric": "next_week_log_rms_MSE",
+    "skill": 0.024616838158093148,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r542/results.json"
+  },
+  {
+    "id": "US-CURVATURE-risk-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L2",
+    "metric": "next_week_log_rms_MSE",
+    "skill": 0.021814586500607264,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r542/results.json"
+  },
+  {
+    "id": "US-CURVATURE-up-ALT",
+    "asset": "ALT",
+    "stage": "L2",
+    "metric": "weekly_risk_change_Brier",
+    "skill": 0.013264232729542013,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r542/results.json"
+  },
+  {
+    "id": "US-CURVATURE-up-BTC",
+    "asset": "BTC",
+    "stage": "L2",
+    "metric": "weekly_risk_change_Brier",
+    "skill": 0.04088824986145737,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r542/results.json"
+  },
+  {
+    "id": "US-CURVATURE-up-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L2",
+    "metric": "weekly_risk_change_Brier",
+    "skill": 0.020891462566104923,
+    "n": 125,
+    "outcome": "REJECTED",
+    "path": "r542/results.json"
   }
 ]

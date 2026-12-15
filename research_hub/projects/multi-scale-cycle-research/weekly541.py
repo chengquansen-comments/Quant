@@ -56,6 +56,8 @@ def weekly(ts,r):
     rows=[]
     for m in r.index:
         dates=[m+pd.Timedelta(weeks=v) for v in [-4,-1,0,1]]
+        # Do not treat the start of an incomplete archive as a Monday holiday.
+        if dates[0]<t[0]:continue
         idx=t.get_indexer(dates,method="bfill",tolerance=pd.Timedelta(days=3))
         if idx.min()<0:continue
         x0,x1,i,j=idx

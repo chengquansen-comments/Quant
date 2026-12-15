@@ -538,7 +538,16 @@
     "R530 观测期早期复苏",
     "R531 信用事件前后",
     "R532 市场状态匹配",
-    "R533 投资与经济分离"
+    "R533 投资与经济分离",
+    "R534 收益率曲率和时钟",
+    "R535 加密周收益",
+    "R536 加密周风险",
+    "R537 加密风险方向",
+    "R538 美国资产周收益",
+    "R539 美国资产周波动",
+    "R540 美国资产风险方向",
+    "R541 月度状态归因",
+    "R542 周度曲率独立复核"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -676,47 +685,37 @@
   ],
   "next": [
     {
-      "id": "R534",
-      "hypothesis": "曲率",
-      "action": "核对日利率时钟"
+      "id": "R543",
+      "hypothesis": "中国宏观原档",
+      "action": "可用时钟"
     },
     {
-      "id": "R535",
-      "hypothesis": "冻结篮子等",
-      "action": "周收益"
+      "id": "R544",
+      "hypothesis": "广义货币",
+      "action": "合并公告"
     },
     {
-      "id": "R536",
-      "hypothesis": "风险",
-      "action": "周波动"
+      "id": "R545",
+      "hypothesis": "信用分解",
+      "action": "政府债券贡献"
     },
     {
-      "id": "R537",
-      "hypothesis": "波动变化",
-      "action": "方向"
+      "id": "R546",
+      "hypothesis": "采购经理指数",
+      "action": "回填"
     },
     {
-      "id": "R538",
-      "hypothesis": "美股和债券",
-      "action": "周收益"
+      "id": "R547",
+      "hypothesis": "宏观状态",
+      "action": "经济月与发布月"
     },
     {
-      "id": "R539",
-      "hypothesis": "资产风险",
-      "action": "周波动"
-    },
-    {
-      "id": "R540",
-      "hypothesis": "波动切换",
-      "action": "方向"
-    },
-    {
-      "id": "R541",
-      "hypothesis": "宏观交互",
-      "action": "分期"
+      "id": "R548",
+      "hypothesis": "后续价格与增长",
+      "action": "支持度"
     }
   ],
-  "resume": "从 design534.md 继续。冻结三腿转移独立，禁止复开 R12 和 R60。",
+  "resume": "美国曲率五项复核均未通过。接续 design543.md 核对中国月度发布时钟。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
