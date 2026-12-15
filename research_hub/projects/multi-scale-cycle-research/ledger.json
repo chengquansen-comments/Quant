@@ -5206,5 +5206,477 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r437/state.md"
+  },
+  {
+    "id": "r438-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r438/state.md"
+  },
+  {
+    "id": "r439-ip",
+    "asset": "US_monthly_ip",
+    "stage": "L1",
+    "skill": -0.00621159756946,
+    "n": 218,
+    "outcome": "REJECTED",
+    "path": "r439/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r439-p",
+    "asset": "US_monthly_p",
+    "stage": "L1",
+    "skill": -0.0260623997883,
+    "n": 218,
+    "outcome": "REJECTED",
+    "path": "r439/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r439-m",
+    "asset": "US_monthly_m",
+    "stage": "L1",
+    "skill": 0.0034463569581,
+    "n": 186,
+    "outcome": "REJECTED",
+    "path": "r439/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r439-c",
+    "asset": "US_monthly_c",
+    "stage": "L1",
+    "skill": -0.0331654373208,
+    "n": 219,
+    "outcome": "REJECTED",
+    "path": "r439/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r440-ip",
+    "asset": "US_monthly_ip",
+    "stage": "L1",
+    "skill": -0.0347200125674,
+    "n": 214,
+    "outcome": "REJECTED",
+    "path": "r440/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r440-p",
+    "asset": "US_monthly_p",
+    "stage": "L1",
+    "skill": -0.0196097219925,
+    "n": 215,
+    "outcome": "REJECTED",
+    "path": "r440/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r440-m",
+    "asset": "US_monthly_m",
+    "stage": "L1",
+    "skill": 0.0741539303773,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r440/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r440-c",
+    "asset": "US_monthly_c",
+    "stage": "L1",
+    "skill": -0.0633181988157,
+    "n": 214,
+    "outcome": "REJECTED",
+    "path": "r440/scores.csv",
+    "metric": "monthly_turn_Brier"
+  },
+  {
+    "id": "r441-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r441/state.md"
+  },
+  {
+    "id": "r442-SPY",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0714394734057,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-QQQ",
+    "asset": "QQQ",
+    "stage": "L1",
+    "skill": -0.0551978959562,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-IWM",
+    "asset": "IWM",
+    "stage": "L1",
+    "skill": -0.26816315857,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0480424106025,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-SMH",
+    "asset": "SMH",
+    "stage": "L1",
+    "skill": -0.022385523062,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-EEM",
+    "asset": "EEM",
+    "stage": "L1",
+    "skill": -0.113337203159,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-TLT",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.116520711935,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-IEF",
+    "asset": "IEF",
+    "stage": "L1",
+    "skill": -0.0992868345227,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-HYG",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.228772212199,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-LQD",
+    "asset": "LQD",
+    "stage": "L1",
+    "skill": -0.0954255641255,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-GLD",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.151701461748,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-SLV",
+    "asset": "SLV",
+    "stage": "L1",
+    "skill": -0.0966930834507,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-DBC",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.105328587133,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-UUP",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.113048173679,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-VNQ",
+    "asset": "VNQ",
+    "stage": "L1",
+    "skill": -0.282827354893,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.167895655246,
+    "n": 50,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0679133775571,
+    "n": 50,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.115746229039,
+    "n": 50,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r442-SOXX_SPY",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0482066316716,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r442/scores.csv",
+    "metric": "monthly_return_MSE"
+  },
+  {
+    "id": "r443-SPY",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.243081045352,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-QQQ",
+    "asset": "QQQ",
+    "stage": "L1",
+    "skill": -0.211427910721,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-IWM",
+    "asset": "IWM",
+    "stage": "L1",
+    "skill": -0.419963216553,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-SOXX",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.252718683346,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-SMH",
+    "asset": "SMH",
+    "stage": "L1",
+    "skill": -0.261954795177,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-EEM",
+    "asset": "EEM",
+    "stage": "L1",
+    "skill": -0.267990925865,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-TLT",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.246842661478,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-IEF",
+    "asset": "IEF",
+    "stage": "L1",
+    "skill": -0.196600682142,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-HYG",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.284855474669,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-LQD",
+    "asset": "LQD",
+    "stage": "L1",
+    "skill": -0.239270144149,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-GLD",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.145221451412,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-SLV",
+    "asset": "SLV",
+    "stage": "L1",
+    "skill": -0.179677361742,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-DBC",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0532669822593,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-UUP",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.18077346481,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-VNQ",
+    "asset": "VNQ",
+    "stage": "L1",
+    "skill": -0.443719991543,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.017417328204,
+    "n": 50,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0141739964859,
+    "n": 50,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-ETH_BTC",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0597688500804,
+    "n": 50,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
+  },
+  {
+    "id": "r443-SOXX_SPY",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.176366291493,
+    "n": 66,
+    "outcome": "REJECTED",
+    "path": "r443/scores.csv",
+    "metric": "monthly_vol_MSE"
   }
 ]
