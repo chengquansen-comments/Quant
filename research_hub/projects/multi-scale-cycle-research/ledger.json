@@ -11278,5 +11278,133 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r703/state.md"
+  },
+  {
+    "id": "r704-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r704/state.md"
+  },
+  {
+    "id": "r705-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r705/state.md"
+  },
+  {
+    "id": "r706-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r706/state.md"
+  },
+  {
+    "id": "r707-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.00996516127023,
+    "n": 180,
+    "outcome": "REJECTED",
+    "path": "r707/scores.csv",
+    "metric": "housing_first_MSE"
+  },
+  {
+    "id": "r707-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0125468050071,
+    "n": 180,
+    "outcome": "REJECTED",
+    "path": "r707/scores.csv",
+    "metric": "housing_first_MSE"
+  },
+  {
+    "id": "r708-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": -0.0103659519543,
+    "n": 180,
+    "outcome": "REJECTED",
+    "path": "r708/scores.csv",
+    "metric": "housing_decline_Brier"
+  },
+  {
+    "id": "r708-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0119735182531,
+    "n": 180,
+    "outcome": "REJECTED",
+    "path": "r708/scores.csv",
+    "metric": "housing_decline_Brier"
+  },
+  {
+    "id": "r709-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0185528850995,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r709/scores.csv",
+    "metric": "housing_asset_MSE"
+  },
+  {
+    "id": "r709-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0269797708157,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r709/scores.csv",
+    "metric": "housing_asset_MSE"
+  },
+  {
+    "id": "r709-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0143022129988,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r709/scores.csv",
+    "metric": "housing_asset_MSE"
+  },
+  {
+    "id": "r709-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0245187224695,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r709/scores.csv",
+    "metric": "housing_asset_MSE"
+  },
+  {
+    "id": "r709-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0129699752133,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r709/scores.csv",
+    "metric": "housing_asset_MSE"
+  },
+  {
+    "id": "r709-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0207665093288,
+    "n": 223,
+    "outcome": "REJECTED",
+    "path": "r709/scores.csv",
+    "metric": "housing_asset_MSE"
+  },
+  {
+    "id": "r710-housing",
+    "asset": "housing",
+    "stage": "L1",
+    "skill": -0.0682736121066,
+    "n": 217,
+    "outcome": "REJECTED",
+    "path": "r710/scores.csv",
+    "metric": "financial_housing_MSE"
   }
 ]

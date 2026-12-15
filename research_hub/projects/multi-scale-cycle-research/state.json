@@ -708,7 +708,14 @@
     "R700 市场延时",
     "R701 行业延时",
     "R702 公告与经济时钟",
-    "R703 四轴读数"
+    "R703 四轴读数",
+    "R704 住宅开工来源",
+    "R705 开工动量",
+    "R706 开工与产出",
+    "R707 首报预测",
+    "R708 放慢概率",
+    "R709 行业预测",
+    "R710 利率与开工"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -849,42 +856,42 @@
   ],
   "next": [
     {
-      "id": "R704",
-      "hypothesis": "开工版本",
-      "action": "月度历史"
+      "id": "R711",
+      "hypothesis": "按揭",
+      "action": "报价与国债"
     },
     {
-      "id": "R705",
-      "hypothesis": "开工变化",
-      "action": "修订分解"
+      "id": "R712",
+      "hypothesis": "时滞",
+      "action": "两段H"
     },
     {
-      "id": "R706",
-      "hypothesis": "开工与产出",
-      "action": "首报时钟"
+      "id": "R713",
+      "hypothesis": "利率",
+      "action": "按揭增量"
     },
     {
-      "id": "R707",
-      "hypothesis": "首报",
-      "action": "调查之外"
+      "id": "R714",
+      "hypothesis": "自身",
+      "action": "分母重叠"
     },
     {
-      "id": "R708",
-      "hypothesis": "方向",
-      "action": "价格及增长"
+      "id": "R715",
+      "hypothesis": "两季",
+      "action": "首报"
     },
     {
-      "id": "R709",
-      "hypothesis": "行业和市场",
-      "action": "利率敏感性"
+      "id": "R716",
+      "hypothesis": "下行概率",
+      "action": "预期"
     },
     {
-      "id": "R710",
-      "hypothesis": "金融条件",
-      "action": "开工增量"
+      "id": "R717",
+      "hypothesis": "集中检验",
+      "action": "增量来源"
     }
   ],
-  "resume": "继续 design704.md，核对住宅实物周期的提前信息。",
+  "resume": "按 design711.md 分开按揭传导和已见两季增长线索。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

@@ -1,0 +1,7 @@
+period,sign,n,entries,years,stitched_n,final_n,stitched_flip,final_flip
+all,1,364,80,58,349,361,15,20
+all,-1,329,80,58,319,327,16,42
+early,1,202,40,32,195,199,9,14
+early,-1,179,40,32,176,177,7,25
+late,1,162,40,26,154,162,6,6
+late,-1,150,40,26,143,150,9,17

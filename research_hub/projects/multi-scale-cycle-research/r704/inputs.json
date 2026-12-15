@@ -1,0 +1,10 @@
+{
+  "hstartsMvMd.xlsx": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/hstartsMvMd.xlsx?sc_lang=en&hash=6C1FAF79B72762F58407ECA0F1AC9244",
+    "sha256": "310607fa94db44d6ce7b59fe10f75cdd741f45401cdf2c3e9b222f0601d30267"
+  },
+  "hstarts_first_second_third.xlsx": {
+    "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/hstarts_first_second_third.xlsx?sc_lang=en&hash=8E21C713F0C1B83D15D85BB45139CF32",
+    "sha256": "75e18e030e3ad783b18269d01134456a077988d15cc89b44c3a70ba3b36ab01b"
+  }
+}
