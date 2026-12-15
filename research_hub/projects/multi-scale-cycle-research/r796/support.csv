@@ -1,0 +1,6 @@
+key,target,n,up,down,status
+orders_gap,IP,36,2,1,BLOCKED
+production,IP,36,2,1,BLOCKED
+inputs,PPI,44,4,4,BLOCKED
+factory,PPI,44,4,4,BLOCKED
+mom,CPI,45,9,8,BLOCKED
