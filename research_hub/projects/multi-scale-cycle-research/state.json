@@ -576,7 +576,14 @@
     "R568 股市与官方确认前的路径",
     "R569 历史均值和重叠校验",
     "R570 债券期限近似",
-    "R571 公告前利率档复查"
+    "R571 公告前利率档复查",
+    "R572 逐版倒挂发生月",
+    "R573 年度损失和期限差",
+    "R574 年度负回报",
+    "R575 月末回撤分布",
+    "R576 四轴下行",
+    "R577 四轴回撤",
+    "R578 期限差的阶段稳定性"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -714,42 +721,32 @@
   ],
   "next": [
     {
-      "id": "R572",
-      "hypothesis": "月度版本",
-      "action": "核对收益率曲线"
+      "id": "R579",
+      "hypothesis": "研究规模",
+      "action": "独立来源"
     },
     {
-      "id": "R573",
-      "hypothesis": "倒挂样本",
-      "action": "收益和回撤"
+      "id": "R580",
+      "hypothesis": "多重选择",
+      "action": "实际检验范围"
     },
     {
-      "id": "R574",
-      "hypothesis": "负回报概率",
-      "action": "期限差"
+      "id": "R581",
+      "hypothesis": "相位敏感性",
+      "action": "误差比率区间"
     },
     {
-      "id": "R575",
-      "hypothesis": "月末回撤",
-      "action": "期限差"
+      "id": "R582",
+      "hypothesis": "台账",
+      "action": "代码与数据一致性"
     },
     {
-      "id": "R576",
-      "hypothesis": "负回报概率",
-      "action": "四轴"
-    },
-    {
-      "id": "R577",
-      "hypothesis": "月末回撤",
-      "action": "四轴"
-    },
-    {
-      "id": "R578",
-      "hypothesis": "集中度",
-      "action": "危机和非危机"
+      "id": "R583",
+      "hypothesis": "方法复盘",
+      "action": "真实提前与资产迁移"
     }
   ],
-  "resume": "按 design572.md 分开收益率倒挂、连续期限差和资产风险。前瞻没有自动唤醒。",
+  "resume": "接续 design579.md 的独立事件、选择范围及置信限核验。US-ROLL-CARRY 是历史受限，尚无交易候选。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

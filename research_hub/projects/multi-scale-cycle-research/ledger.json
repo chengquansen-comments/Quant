@@ -9188,5 +9188,263 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r571/state.md"
+  },
+  {
+    "id": "r572-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r572/state.md"
+  },
+  {
+    "id": "r573-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r573/state.md"
+  },
+  {
+    "id": "r574-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0271719011204,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r574/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r574-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0644715307271,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r574/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r574-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0353505942369,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r574/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r574-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0237028362388,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r574/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r574-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0246496210648,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r574/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r574-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0487618018387,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r574/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r575-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": 0.0394722701086,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r575/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r575-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0714073979381,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r575/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r575-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0597826095052,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r575/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r575-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0443826546852,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r575/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r575-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.000915666422211,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r575/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r575-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": 0.0173285020713,
+    "n": 603,
+    "outcome": "REJECTED",
+    "path": "r575/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r576-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0176971165883,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r576/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r576-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0679155289671,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r576/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r576-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.00879528944223,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r576/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r576-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0691531955611,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r576/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r576-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0434741317737,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r576/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r576-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0188801803937,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r576/scores.csv",
+    "metric": "annual_down_Brier"
+  },
+  {
+    "id": "r577-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.207680672207,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r577/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r577-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.106075957857,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r577/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r577-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.184209916783,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r577/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r577-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0561846709115,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r577/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r577-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.00964867106458,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r577/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r577-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0646727343862,
+    "n": 217,
+    "outcome": "BLOCKED",
+    "path": "r577/scores.csv",
+    "metric": "annual_draw_MSE"
+  },
+  {
+    "id": "r578-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r578/state.md"
   }
 ]
