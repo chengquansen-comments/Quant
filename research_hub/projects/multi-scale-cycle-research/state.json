@@ -872,7 +872,13 @@
     "R864 利率信用",
     "R865 资产",
     "R866 共同极值",
-    "R867 结论"
+    "R867 结论",
+    "R868 重叠标签",
+    "R869 损失对照",
+    "R870 月度归因",
+    "R871 相交删除",
+    "R872 朴素基线",
+    "R873 机制边界"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1013,37 +1019,47 @@
   ],
   "next": [
     {
-      "id": "R868",
-      "hypothesis": "石油标签",
-      "action": "日期核查"
+      "id": "R874",
+      "hypothesis": "家庭调查",
+      "action": "首发日"
     },
     {
-      "id": "R869",
-      "hypothesis": "两种线索",
-      "action": "损失重叠"
+      "id": "R875",
+      "hypothesis": "精度",
+      "action": "核稿"
     },
     {
-      "id": "R870",
-      "hypothesis": "逐月分配",
-      "action": "计分"
+      "id": "R876",
+      "hypothesis": "四种预期",
+      "action": "先后"
     },
     {
-      "id": "R871",
-      "hypothesis": "删除影响",
-      "action": "经济月"
+      "id": "R877",
+      "hypothesis": "方向",
+      "action": "转向机会"
     },
     {
-      "id": "R872",
-      "hypothesis": "朴素基准",
-      "action": "误差"
+      "id": "R878",
+      "hypothesis": "融资",
+      "action": "实际对照"
     },
     {
-      "id": "R873",
-      "hypothesis": "交叉信息",
-      "action": "来源"
+      "id": "R879",
+      "hypothesis": "宏观",
+      "action": "预测"
+    },
+    {
+      "id": "R880",
+      "hypothesis": "行业",
+      "action": "预测"
+    },
+    {
+      "id": "R881",
+      "hypothesis": "时钟",
+      "action": "限制"
     }
   ],
-  "resume": "继续 design868.md，不累计重复的石油回报标签。",
+  "resume": "继续 design874.md，保留汇总表无法等同于原始档的限制。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
