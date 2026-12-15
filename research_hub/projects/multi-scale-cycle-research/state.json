@@ -353,7 +353,11 @@
     "R345 预告半小时与整日内分布",
     "R346 终值抵消与方向归因",
     "R347 相对波动集中度独立复核",
-    "R348 同类事件均值反证"
+    "R348 同类事件均值反证",
+    "R349 三腿标记分钟端点核对",
+    "R350 冻结相对路径三腿迁移",
+    "R351 同日期替换成分",
+    "R352 错期与缺失预告分布"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -435,7 +439,8 @@
     "R250 变频版相对弱对手的校正 p 虽小，但没有胜过严格价格基线。R251 主因是训练样本内 41 行削弱对手。",
     "R277 同向负变化与单腿下行波动高度重合，R286 三角偏离在活动和波动控制后没有改善。",
     "R301 所有六个会前时段检验拒绝。SOXS 上午 C 的事件校正值由 R302 整数界确认高于 0.05。",
-    "R340 季度 SOXX 只有 16 个分离窗口，信用数量在复杂基线下无改善。"
+    "R340 季度 SOXX 只有 16 个分离窗口，信用数量在复杂基线下无改善。",
+    "R350 三腿仅 25 个可见预告，复杂模型输给同预告均值，剔除两次错期后仍负。"
   ],
   "delivered": {
     "confirmed": [],
@@ -451,6 +456,15 @@
     "historical_updates": [
       "PRE-UPDATE-SOXS",
       "ORIGINAL-PRE-SOXS"
+    ],
+    "historical_limited": [
+      "CO-RISK-z-full",
+      "CO-RISK-z-weekend",
+      "CO-RISK-q-full",
+      "CO-RISK-q-weekend",
+      "MEETING-RANGE-ETHUSDT",
+      "MEETING-RANGE-SOXS",
+      "ANNOUNCEMENT-SHARE-RATIOUSDT"
     ]
   },
   "constraints": [
@@ -465,14 +479,14 @@
   ],
   "next": [
     {
-      "id": "R349",
-      "hypothesis": "HYPE 接入时钟",
-      "action": "逐日重建成分切换与同步路径"
+      "id": "R353",
+      "hypothesis": "拍卖供给与日内风险",
+      "action": "查事先公告时刻和拍卖时钟"
     },
     {
-      "id": "R350",
-      "hypothesis": "向三腿迁移",
-      "action": "严格参考原冻结及简单预告均值"
+      "id": "R354",
+      "hypothesis": "短时间变化能否事前定位",
+      "action": "对比相邻日历与普通日"
     }
   ],
   "resume": "先读取 README、audit、最新 rNN/state.md、ledger 和 application，再核对本地归档哈希。已关闭方向只在新增证据时另开版本。",
