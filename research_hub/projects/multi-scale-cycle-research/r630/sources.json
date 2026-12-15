@@ -1,0 +1,14 @@
+{
+  "nominal_NSA.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&freq=Q&unit=CP_MNAC&s_adj=NSA&na_item=B1GQ",
+    "sha256": "c3edca4dcaa10f4c58384475d8d817e1cc68c07235a7ee1cfd235ab524169d70"
+  },
+  "nominal_SCA.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&freq=Q&unit=CP_MNAC&s_adj=SCA&na_item=B1GQ",
+    "sha256": "0784211dcbf45caa45eb57ecd8a67beef6deff2bd3119e422775650aef3fa848"
+  },
+  "WS_TC.zip": {
+    "url": "https://data.bis.org/static/bulk/WS_TC_csv_col.zip",
+    "sha256": "e69033d01f34a6e41a5a619dc7a73edf246e3fb606074d4e5189cf85c8a41553"
+  }
+}

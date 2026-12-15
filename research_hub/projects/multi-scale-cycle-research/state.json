@@ -634,7 +634,14 @@
     "R626 额外时滞",
     "R627 两个债务部门",
     "R628 共同成分",
-    "R629 历史版本验证阻塞"
+    "R629 历史版本验证阻塞",
+    "R630 本币余额与信用比率对照",
+    "R631 滚动名义产出分母",
+    "R632 信用与分母背离",
+    "R633 协方差贡献分解",
+    "R634 危机与时滞",
+    "R635 收入收缩后的偿债",
+    "R636 同一货币区内部分散"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -774,42 +781,42 @@
   ],
   "next": [
     {
-      "id": "R630",
-      "hypothesis": "信用分母",
-      "action": "总额核对"
+      "id": "R637",
+      "hypothesis": "家庭偿债率",
+      "action": "ALFRED 发布时钟"
     },
     {
-      "id": "R631",
-      "hypothesis": "实际名义 GDP",
-      "action": "币种"
+      "id": "R638",
+      "hypothesis": "方法切换",
+      "action": "重叠变化"
     },
     {
-      "id": "R632",
-      "hypothesis": "分子与分母",
-      "action": "年度比率"
+      "id": "R639",
+      "hypothesis": "统一时滞",
+      "action": "方向"
     },
     {
-      "id": "R633",
-      "hypothesis": "共同投影",
-      "action": "残差分解"
+      "id": "R640",
+      "hypothesis": "未来四季",
+      "action": "增长与价格"
     },
     {
-      "id": "R634",
-      "hypothesis": "时滞与重估",
-      "action": "敏感性"
+      "id": "R641",
+      "hypothesis": "修订污染",
+      "action": "对比"
     },
     {
-      "id": "R635",
-      "hypothesis": "偿债负担",
-      "action": "按段计算"
+      "id": "R642",
+      "hypothesis": "部门",
+      "action": "信贷方向"
     },
     {
-      "id": "R636",
-      "hypothesis": "货币联盟",
-      "action": "同政策区对照"
+      "id": "R643",
+      "hypothesis": "投资传导",
+      "action": "市场和行业"
     }
   ],
-  "resume": "按 design630.md 继续。跨国当前整理资料均仅回溯，不支持前瞻声明。",
+  "resume": "R637 的 ALFRED 请求取 2004Q1–2026Q3 季末版本。按 design637 保留 2024 信用统计方法变化。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
