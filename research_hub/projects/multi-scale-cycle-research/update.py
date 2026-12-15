@@ -65,6 +65,8 @@ def append_screens(ledger,folder):
                  "r660":"first_minus_survey_MSE","r661":"quarter_return_MSE"}[folder]
             if folder in ("r663","r664","r665","r667","r668"):
                 ledger[-1]["metric"]={"r667":"energy_sector_return_MSE","r668":"energy_sector_vol_MSE"}.get(folder,"CPI_3m_MSE")
+            if folder in ("r673","r674","r675"):
+                ledger[-1]["metric"]="industry_output_MSE" if folder=="r673" else "relative_return_MSE"
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

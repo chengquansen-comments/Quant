@@ -10830,5 +10830,69 @@
     "n": 228,
     "outcome": "REJECTED",
     "path": "r670/results.json"
+  },
+  {
+    "id": "r671-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r671/state.md"
+  },
+  {
+    "id": "r672-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r672/state.md"
+  },
+  {
+    "id": "r673-sector",
+    "asset": "sector",
+    "stage": "L1",
+    "skill": -0.0740481754763,
+    "n": 79,
+    "outcome": "BLOCKED",
+    "path": "r673/scores.csv",
+    "metric": "industry_output_MSE"
+  },
+  {
+    "id": "r673-relative",
+    "asset": "relative",
+    "stage": "L1",
+    "skill": -0.0870779631047,
+    "n": 79,
+    "outcome": "BLOCKED",
+    "path": "r673/scores.csv",
+    "metric": "industry_output_MSE"
+  },
+  {
+    "id": "r674-chip",
+    "asset": "chip",
+    "stage": "L1",
+    "skill": -0.0306106803676,
+    "n": 80,
+    "outcome": "BLOCKED",
+    "path": "r674/scores.csv",
+    "metric": "relative_return_MSE"
+  },
+  {
+    "id": "r675-spread",
+    "asset": "spread",
+    "stage": "L1",
+    "skill": 0.00786891614948,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r675/scores.csv",
+    "metric": "relative_return_MSE"
+  },
+  {
+    "id": "r676-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r676/state.md"
+  },
+  {
+    "id": "r677-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r677/state.md"
   }
 ]

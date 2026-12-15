@@ -675,7 +675,14 @@
     "R667 能源和行业回报",
     "R668 能源和相对风险",
     "R669 危机归因",
-    "R670 石油相对收益独立反证"
+    "R670 石油相对收益独立反证",
+    "R671 电子行业历史版",
+    "R672 次月与年度修订",
+    "R673 市场领先实体",
+    "R674 实体领先市场",
+    "R675 ETF 对照",
+    "R676 重估月贡献",
+    "R677 独立时钟"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -816,42 +823,32 @@
   ],
   "next": [
     {
-      "id": "R671",
-      "hypothesis": "电子元件与总量",
-      "action": "可见版本"
+      "id": "R678",
+      "hypothesis": "行业历史版",
+      "action": "原始口径"
     },
     {
-      "id": "R672",
-      "hypothesis": "同一观察月",
-      "action": "历史重估"
+      "id": "R679",
+      "hypothesis": "下一版重估",
+      "action": "市场信息"
     },
     {
-      "id": "R673",
-      "hypothesis": "市场领先实物",
-      "action": "三个月窗口"
+      "id": "R680",
+      "hypothesis": "年度重估",
+      "action": "贡献"
     },
     {
-      "id": "R674",
-      "hypothesis": "实物领先市场",
-      "action": "行业相对收益"
+      "id": "R681",
+      "hypothesis": "同一预测",
+      "action": "初报与一年后"
     },
     {
-      "id": "R675",
-      "hypothesis": "ETF 对照",
-      "action": "SOXX/SPY"
-    },
-    {
-      "id": "R676",
-      "hypothesis": "经济含义",
-      "action": "共同周期"
-    },
-    {
-      "id": "R677",
-      "hypothesis": "共同时间",
-      "action": "样本支持"
+      "id": "R682",
+      "hypothesis": "重叠路径",
+      "action": "一致性"
     }
   ],
-  "resume": "US-ENERGY 独立核对未通过。按 design671.md 评估生产和资产之间两个预测方向。",
+  "resume": "根据 design678.md 将 3344 同终点重估和实际新增月份区分。所有生产策略保持不变。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
