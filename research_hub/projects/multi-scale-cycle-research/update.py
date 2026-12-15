@@ -54,6 +54,9 @@ def append_screens(ledger,folder):
                      "r556":"quarter_return_MSE","r557":"quarter_vol_MSE"}[folder]
             if folder in ("r574","r575","r576","r577"):
                 ledger[-1]["metric"]="annual_down_Brier" if folder in ("r574","r576") else "annual_draw_MSE"
+            if folder in ("r585","r588","r589","r590"):
+                ledger[-1]["metric"]={"r585":"component_turn_Brier_vs_F","r588":"breadth_turn_Brier",
+                    "r589":"breadth_growth_MSE","r590":"breadth_return_MSE"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -95,6 +98,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n==592:
+            g=read("r592/results.json")
+            ledger.append(dict(id="US-COMPONENTS-RCON",asset="RCON",stage="L2",metric="turn_Brier_vs_F",
+                 skill=g["tests"]["F"]["skill"],n=g["n"],outcome=g["status"],path="r592/results.json"))
         elif n==542:
             for key,g in read("r542/results.json").items():
                 ledger.append(dict(id="US-CURVATURE-"+key,asset=key.split("-")[1],stage="L2",

@@ -588,7 +588,16 @@
     "R580 检验范围敏感性",
     "R581 分相位不确定性",
     "R582 固定范围台账审核",
-    "R583 证据复盘"
+    "R583 证据复盘",
+    "R584 真实产出九个分项",
+    "R585 分项转向",
+    "R586 四个强对手",
+    "R587 分项与总量",
+    "R588 广度与阶段",
+    "R589 广度与增长首报",
+    "R590 广度与资产",
+    "R591 同步性归因",
+    "R592 实际消费转向独立复核"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -727,47 +736,47 @@
   ],
   "next": [
     {
-      "id": "R584",
-      "hypothesis": "真实产出组成",
-      "action": "档案"
+      "id": "R593",
+      "hypothesis": "四轴向量",
+      "action": "真实可用时间"
     },
     {
-      "id": "R585",
-      "hypothesis": "阶段反转",
-      "action": "跨部门转移"
+      "id": "R594",
+      "hypothesis": "未来 1–3 月",
+      "action": "双向增量"
     },
     {
-      "id": "R586",
-      "hypothesis": "反证",
-      "action": "非线性强基线"
+      "id": "R595",
+      "hypothesis": "未来 4–6 月",
+      "action": "双向增量"
     },
     {
-      "id": "R587",
-      "hypothesis": "组成与总量",
-      "action": "先后"
+      "id": "R596",
+      "hypothesis": "未来 10–12 月",
+      "action": "双向增量"
     },
     {
-      "id": "R588",
-      "hypothesis": "消费与投资广度",
-      "action": "反转增量"
+      "id": "R597",
+      "hypothesis": "跨档稳定性",
+      "action": "删除检验"
     },
     {
-      "id": "R589",
-      "hypothesis": "增长首报",
-      "action": "专业调查对照"
+      "id": "R598",
+      "hypothesis": "传导条件",
+      "action": "符号稳定性"
     },
     {
-      "id": "R590",
-      "hypothesis": "资产收益",
-      "action": "组成增量"
+      "id": "R599",
+      "hypothesis": "尺度",
+      "action": "事前波动分解"
     },
     {
-      "id": "R591",
-      "hypothesis": "失效原因",
-      "action": "同步和改写"
+      "id": "R600",
+      "hypothesis": "日历",
+      "action": "版本断档"
     }
   ],
-  "resume": "按 design584.md 验证实际产出组成迁移，不重定 R457。历史信号的调整 p 对检验范围敏感。",
+  "resume": "按 design593.md 对完整未来三个经济月的连续目标建立四轴条件矩阵；不将图中的领先误读为因果。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

@@ -1,0 +1,15 @@
+{
+  "n": 173,
+  "clock_mismatches": 0,
+  "maximum_differences": {
+    "y": 0.0,
+    "side": 0.0,
+    "U": 0.0,
+    "S": 0.0,
+    "F": 4.64628335805628e-14,
+    "B": 6.150635556423367e-14,
+    "logistic": 3.697597783514084e-12,
+    "gaussian": 0.0
+  },
+  "bootstrap_checks": 8
+}
