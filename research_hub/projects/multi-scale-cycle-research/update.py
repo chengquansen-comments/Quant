@@ -77,6 +77,7 @@ def append_screens(ledger,folder):
             if folder in ["r733","r734"]:ledger[-1]["metric"]={"r733":"sector_debt_annual_first_MSE","r734":"sector_debt_asset_MSE"}[folder]
             if folder in ["r738","r739"]:ledger[-1]["metric"]={"r738":"macro_quantile_loss","r739":"sector_quantile_loss"}[folder]
             if folder in ["r760"]:ledger[-1]["metric"]={"r760":"annual_spf_error_MSE"}[folder]
+            if folder in ["r765"]:ledger[-1]["metric"]={"r765":"annual_turn_Brier"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -122,6 +123,10 @@ def extend(ledger):
             g=read("r718/results.json")
             ledger.append(dict(id="US-HOUSING-G2",asset="ROUTPUT",stage="L2",metric="real_growth_first_h2_MSE",
                   skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r718/results.json"))
+        elif n==768:
+            g=read("r768/results.json")
+            ledger.append(dict(id="US-SPF-ANNUAL-TIMING",asset="ROUTPUT",stage="L2",metric="annual_turn_Brier",
+                  skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r768/results.json"))
         elif n==670:
             g=read("r670/results.json")
             ledger.append(dict(id="US-ENERGY-OIL",asset="Oil",stage="L2",metric="sector_log_relative_MSE",

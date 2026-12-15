@@ -12194,5 +12194,65 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r761/state.md"
+  },
+  {
+    "id": "r762-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r762/state.md"
+  },
+  {
+    "id": "r763-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r763/state.md"
+  },
+  {
+    "id": "r764-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r764/state.md"
+  },
+  {
+    "id": "r765-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": 0.016048642527,
+    "n": 173,
+    "outcome": "REJECTED",
+    "path": "r765/scores.csv",
+    "metric": "annual_turn_Brier"
+  },
+  {
+    "id": "r765-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.0274806768824,
+    "n": 173,
+    "outcome": "BLOCKED",
+    "path": "r765/scores.csv",
+    "metric": "annual_turn_Brier"
+  },
+  {
+    "id": "r766-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r766/state.md"
+  },
+  {
+    "id": "r767-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r767/state.md"
+  },
+  {
+    "id": "US-SPF-ANNUAL-TIMING",
+    "asset": "ROUTPUT",
+    "stage": "L2",
+    "metric": "annual_turn_Brier",
+    "skill": 0.016048642527076277,
+    "n": 173,
+    "outcome": "REJECTED",
+    "path": "r768/results.json"
   }
 ]

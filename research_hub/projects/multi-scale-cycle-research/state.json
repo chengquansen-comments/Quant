@@ -766,7 +766,14 @@
     "R758 分期误差",
     "R759 价格对照",
     "R760 年度误差",
-    "R761 意外拆分"
+    "R761 意外拆分",
+    "R762 全部机会",
+    "R763 定位与误报",
+    "R764 跨期漂移",
+    "R765 概率增量",
+    "R766 重估来源",
+    "R767 市场历史",
+    "R768 独立反证"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -907,37 +914,42 @@
   ],
   "next": [
     {
-      "id": "R762",
-      "hypothesis": "已知路径",
-      "action": "年度转折"
+      "id": "R769",
+      "hypothesis": "去重",
+      "action": "首次预警"
     },
     {
-      "id": "R763",
-      "hypothesis": "分类",
-      "action": "真实预警"
+      "id": "R770",
+      "hypothesis": "状态",
+      "action": "匹配市场"
     },
     {
-      "id": "R764",
-      "hypothesis": "稳健",
-      "action": "危机"
+      "id": "R771",
+      "hypothesis": "收益",
+      "action": "五组目标"
     },
     {
-      "id": "R765",
-      "hypothesis": "条件概率",
-      "action": "基准增量"
+      "id": "R772",
+      "hypothesis": "方向",
+      "action": "涨跌"
     },
     {
-      "id": "R766",
-      "hypothesis": "首次发布",
-      "action": "重估"
+      "id": "R773",
+      "hypothesis": "集中度",
+      "action": "稳健性"
     },
     {
-      "id": "R767",
-      "hypothesis": "资产",
-      "action": "不筛真阳性"
+      "id": "R774",
+      "hypothesis": "独有信息",
+      "action": "预测重合"
+    },
+    {
+      "id": "R775",
+      "hypothesis": "机械基数",
+      "action": "未来首季"
     }
   ],
-  "resume": "按 design762.md 让模型在未知首季时识别拐点，计误报。",
+  "resume": "按 design769.md 复核 29/40 向上预警是否有资产独立增量。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
