@@ -51,6 +51,17 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r837/results.json":
+            other=read("r837/independent.json")
+            pairs=read("r837/pairs.json")
+            assert pairs["n"]==g["n"]==other["n"]==r["n"]==136
+            assert pairs["clock_mismatches"]==0 and max(pairs["maximum_differences"].values())<1e-9 and pairs["bootstrap_checks"]==30
+            assert all(u["status"]=="REJECTED" for u in [*g["groups"].values(),*other["groups"].values()])
+            assert set(g["tests"])==set(other["tests"]) and len(g["tests"])==15
+            for key,a in g["tests"].items():
+                b=other["tests"][key]
+                assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
+            continue
         if r["path"]=="r803/results.json":
             other=read("r803/independent.json")
             pairs=read("r803/pairs.json")

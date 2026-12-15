@@ -81,6 +81,7 @@ def append_screens(ledger,folder):
             if folder in ["r771","r772"]:ledger[-1]["metric"]={"r771":"annual_timing_asset_MSE","r772":"annual_timing_direction_Brier"}[folder]
             if folder in ["r779","r780"]:ledger[-1]["metric"]={"r779":"mbos_macro_MSE","r780":"mbos_asset_MSE"}[folder]
             if folder in ["r785","r786"]:ledger[-1]["metric"]={"r785":"early_mbos_macro_MSE","r786":"early_mbos_sector_MSE"}[folder]
+            if folder in ["r825","r826","r827"]:ledger[-1]["metric"]={"r825":"gas_CPI_now_MSE","r826":"gas_CPI_next_MSE","r827":"gas_core_MSE"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -130,6 +131,10 @@ def extend(ledger):
             g=read("r768/results.json")
             ledger.append(dict(id="US-SPF-ANNUAL-TIMING",asset="ROUTPUT",stage="L2",metric="annual_turn_Brier",
                   skill=g["tests"]["C"]["skill"],n=g["n"],outcome=g["status"],path="r768/results.json"))
+        elif n==837:
+            for k,g in read("r837/results.json")["groups"].items():
+                ledger.append(dict(id="US-RETAIL-FUEL-"+k,asset="CPI",stage="L2",metric="first_month_CPI_MSE",
+                    skill=g["skill"],n=g["n"],outcome=g["status"],path="r837/results.json"))
         elif n==803:
             g=read("r803/results.json")
             ledger.append(dict(id="CN-PPI-CURRENT",asset="CN_PPI",stage="L2",metric="same_month_PPI_MSE",

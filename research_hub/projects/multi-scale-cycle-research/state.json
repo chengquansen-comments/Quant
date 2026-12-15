@@ -827,7 +827,22 @@
     "R819 同月变号",
     "R820 替代结果",
     "R821 单月拐点",
-    "R822 预期和修订"
+    "R822 预期和修订",
+    "R823 汽油历史档",
+    "R824 消费价格首报",
+    "R825 同月估计",
+    "R826 提前一月",
+    "R827 核心对照",
+    "R828 样本与极值",
+    "R829 价格共振",
+    "R830 中国发布时钟",
+    "R831 加密市场",
+    "R832 美国收盘",
+    "R833 价格窗口",
+    "R834 历史均值",
+    "R835 预警独立性",
+    "R836 公告附近",
+    "R837 汽油与价格独立核验"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -968,42 +983,47 @@
   ],
   "next": [
     {
-      "id": "R823",
-      "hypothesis": "汽油版本",
-      "action": "每周时钟"
+      "id": "R838",
+      "hypothesis": "CPI",
+      "action": "日期索引"
     },
     {
-      "id": "R824",
-      "hypothesis": "消费价格",
-      "action": "初报"
+      "id": "R839",
+      "hypothesis": "首报",
+      "action": "估计误差"
     },
     {
-      "id": "R825",
-      "hypothesis": "本月估计",
-      "action": "总体"
+      "id": "R840",
+      "hypothesis": "市场",
+      "action": "五次日收"
     },
     {
-      "id": "R826",
-      "hypothesis": "完整月",
-      "action": "真正提前"
+      "id": "R841",
+      "hypothesis": "提前",
+      "action": "预估变化"
     },
     {
-      "id": "R827",
-      "hypothesis": "核心",
-      "action": "对照"
+      "id": "R842",
+      "hypothesis": "公告日",
+      "action": "事后解释"
     },
     {
-      "id": "R828",
-      "hypothesis": "冲击",
-      "action": "分段"
+      "id": "R843",
+      "hypothesis": "价格",
+      "action": "五日"
     },
     {
-      "id": "R829",
-      "hypothesis": "传导",
-      "action": "机制"
+      "id": "R844",
+      "hypothesis": "风险",
+      "action": "五日"
+    },
+    {
+      "id": "R845",
+      "hypothesis": "局限",
+      "action": "范围"
     }
   ],
-  "resume": "按 design823.md 验证汽油价格和首报时钟。",
+  "resume": "按 design838.md 执行公告时钟和固定五日资产预测。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

@@ -1,0 +1,13 @@
+asset,status,n
+ALT,archive_end,1
+ALT,basket_change,1
+ALT,complete,43
+BTC,archive_end,1
+BTC,complete,44
+BTC_ALT,archive_end,1
+BTC_ALT,basket_change,1
+BTC_ALT,complete,43
+ETH,archive_end,1
+ETH,complete,44
+ETH_BTC,archive_end,1
+ETH_BTC,complete,44

@@ -12826,5 +12826,171 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r822/state.md"
+  },
+  {
+    "id": "r823-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r823/state.md"
+  },
+  {
+    "id": "r824-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r824/state.md"
+  },
+  {
+    "id": "r825-headline-0-augmented",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": 0.588143204262,
+    "n": 136,
+    "outcome": "EXPLORATORY",
+    "path": "r825/scores.csv",
+    "metric": "gas_CPI_now_MSE"
+  },
+  {
+    "id": "r825-headline-0-solo",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": 0.269487018827,
+    "n": 136,
+    "outcome": "EXPLORATORY",
+    "path": "r825/scores.csv",
+    "metric": "gas_CPI_now_MSE"
+  },
+  {
+    "id": "r826-headline-1-augmented",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": 0.057006866285,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r826/scores.csv",
+    "metric": "gas_CPI_next_MSE"
+  },
+  {
+    "id": "r826-headline-1-solo",
+    "asset": "headline",
+    "stage": "L1",
+    "skill": 0.0156196129112,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r826/scores.csv",
+    "metric": "gas_CPI_next_MSE"
+  },
+  {
+    "id": "r827-core-0-augmented",
+    "asset": "core",
+    "stage": "L1",
+    "skill": 0.000611184844654,
+    "n": 136,
+    "outcome": "REJECTED",
+    "path": "r827/scores.csv",
+    "metric": "gas_core_MSE"
+  },
+  {
+    "id": "r827-core-0-solo",
+    "asset": "core",
+    "stage": "L1",
+    "skill": -0.583256244982,
+    "n": 136,
+    "outcome": "REJECTED",
+    "path": "r827/scores.csv",
+    "metric": "gas_core_MSE"
+  },
+  {
+    "id": "r827-core-1-augmented",
+    "asset": "core",
+    "stage": "L1",
+    "skill": -0.0180689437481,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r827/scores.csv",
+    "metric": "gas_core_MSE"
+  },
+  {
+    "id": "r827-core-1-solo",
+    "asset": "core",
+    "stage": "L1",
+    "skill": -0.114376618799,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r827/scores.csv",
+    "metric": "gas_core_MSE"
+  },
+  {
+    "id": "r828-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r828/state.md"
+  },
+  {
+    "id": "r829-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r829/state.md"
+  },
+  {
+    "id": "r830-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r830/state.md"
+  },
+  {
+    "id": "r831-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r831/state.md"
+  },
+  {
+    "id": "r832-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r832/state.md"
+  },
+  {
+    "id": "r833-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r833/state.md"
+  },
+  {
+    "id": "r834-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r834/state.md"
+  },
+  {
+    "id": "r835-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r835/state.md"
+  },
+  {
+    "id": "r836-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r836/state.md"
+  },
+  {
+    "id": "US-RETAIL-FUEL-augmented",
+    "asset": "CPI",
+    "stage": "L2",
+    "metric": "first_month_CPI_MSE",
+    "skill": 0.5881432042617655,
+    "n": 136,
+    "outcome": "REJECTED",
+    "path": "r837/results.json"
+  },
+  {
+    "id": "US-RETAIL-FUEL-solo",
+    "asset": "CPI",
+    "stage": "L2",
+    "metric": "first_month_CPI_MSE",
+    "skill": 0.26948701882637266,
+    "n": 136,
+    "outcome": "REJECTED",
+    "path": "r837/results.json"
   }
 ]
