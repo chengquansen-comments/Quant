@@ -4799,8 +4799,8 @@
     "id": "r427-g-1",
     "asset": "US_g",
     "stage": "L1",
-    "skill": 0.151612699904,
-    "n": 182,
+    "skill": 0.151704250081,
+    "n": 181,
     "outcome": "REJECTED",
     "path": "r427/scores.csv",
     "metric": "SPF_extension_MSE"
@@ -4809,8 +4809,8 @@
     "id": "r427-p-1",
     "asset": "US_p",
     "stage": "L1",
-    "skill": 0.064429450014,
-    "n": 182,
+    "skill": 0.0658164361398,
+    "n": 181,
     "outcome": "REJECTED",
     "path": "r427/scores.csv",
     "metric": "SPF_extension_MSE"
@@ -4874,5 +4874,71 @@
     "outcome": "REJECTED",
     "path": "r429/scores.csv",
     "metric": "slope_Brier"
+  },
+  {
+    "id": "US-SPF-DIRECT-g-1",
+    "asset": "US_g",
+    "stage": "L2",
+    "skill": 0.23796690883256577,
+    "metric": "first_release_MSE",
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r430/results.json"
+  },
+  {
+    "id": "US-SPF-DIRECT-p-1",
+    "asset": "US_p",
+    "stage": "L2",
+    "skill": 0.2575956380798456,
+    "metric": "first_release_MSE",
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r430/results.json"
+  },
+  {
+    "id": "US-SPF-PATH-g-1",
+    "asset": "US_g",
+    "stage": "L2",
+    "skill": 0.32231153265318135,
+    "metric": "turn_Brier",
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r431/results.json"
+  },
+  {
+    "id": "US-SPF-PATH-g-2",
+    "asset": "US_g",
+    "stage": "L2",
+    "skill": -0.2531767550708343,
+    "metric": "turn_Brier",
+    "n": 176,
+    "outcome": "REJECTED",
+    "path": "r431/results.json"
+  },
+  {
+    "id": "US-SPF-PATH-p-1",
+    "asset": "US_p",
+    "stage": "L2",
+    "skill": -0.04630318282947189,
+    "metric": "turn_Brier",
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r431/results.json"
+  },
+  {
+    "id": "US-SPF-PATH-p-2",
+    "asset": "US_p",
+    "stage": "L2",
+    "skill": -0.7030036709060418,
+    "metric": "turn_Brier",
+    "n": 176,
+    "outcome": "REJECTED",
+    "path": "r431/results.json"
+  },
+  {
+    "id": "r432-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r432/state.md"
   }
 ]

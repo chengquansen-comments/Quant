@@ -85,6 +85,7 @@ def experiment(f,mechanism,i):
                 a["y"]=change.lt(0).astype(float).where(change.notna()&last.ne(0))
                 s=["slope","side"]
                 c=s+[k,other,k+"_recent",other+"_recent"]
+            a=a[a.mature<=pd.Period("2026Q3")]
             z=rolling(a,s,c,extra,40,i!=427)
             if i==427:
                 z["spf"]=a[k+"next"].loc[z.origin].values

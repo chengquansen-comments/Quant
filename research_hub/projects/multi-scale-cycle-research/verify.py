@@ -33,6 +33,22 @@ def verify():
         if r["stage"]!="L2":
             continue
         g=read(r["path"])
+        if r["path"] in ("r430/results.json","r431/results.json"):
+            folder=r["path"].split("/")[0]
+            key=r["id"][-3:]
+            result=g[key]
+            other=read(folder+"/independent.json")[key]
+            check=read(folder+"/pairs.json")
+            assert result["n"]==other["n"]==r["n"] and r["outcome"]==result["status"]=="REJECTED"
+            assert check["clock_mismatches"]==0 and max(check["maximum_differences"].values())<1e-9
+            assert check["n"]==sum(x["n"] for x in g.values())
+            assert check["bootstrap_checks"]==(16 if folder=="r430" else 24)
+            for b in (["S","C","Sx","Cx"] if folder=="r430" else ["S","C","flat"]):
+                a=result["tests"][b]
+                v=other["tests"][b]
+                assert abs(a["skill"]-v["skill"])<1e-10 and a["p4"]==v["p4"] and a["p12"]==v["p12"]
+            assert result["tests"]["C"]["skill"]==r["skill"]
+            continue
         if r["path"]=="r389/results.json":
             other=read("r389/independent.json")
             assert other["status"]==g["status"]==r["outcome"]=="BLOCKED"
