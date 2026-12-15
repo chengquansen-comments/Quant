@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-policy-switch",
+  "assets": [
+    "FEDFUNDS",
+    "DFEDTARU"
+  ],
+  "claim": "短期政策变动有连续性，首次反向决议的独立日期极少。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r690/actions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r694/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r696/observations.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "以前一次非零动作方向为参照，随后三个月第一步反向。"
+  ],
+  "counterexamples": [
+    "评分段十七个阳性窗口只有六个不同的反向日期。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1994-02..2026-10",
+  "dependency": []
+}

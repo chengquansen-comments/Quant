@@ -303,3 +303,26 @@ store("us-consumption-boundary",cy,"增长阶段方法转移至实际消费时�
 store("us-lead-matrix",cy,"三组未来经济窗口、每组十二个方向的双基线检验没有完整通过者。",["INDPRO","CPIAUCSL","FEDFUNDS","BAA","AAA"],
     "2007-05..2026-05",["design593.md","r594/scores.csv","r595/scores.csv","r596/scores.csv","r597/comparison.csv"],
     ["完整历史按版本日加缓冲，宏观三月变化，至少 84 月训练。"],["通胀对未来信用差的短期增量主要集中在较早重建档。"],"falsified_hypothesis")
+
+mc="d5702580c42c95ae9907d389b671abe1a11a513e"
+store("us-label-null",mc,"即便打破季度之间的时间依赖，半年滚动结构也会产生类似的历史评分改善。",["ROUTPUT"],
+    "1965Q4..2026Q3",["r610/summary.csv","r614/state.md","r615/pairs.json"],
+    ["保留滚动动量定义，独立核对 32 例。"],["不能据此认定额外经济信息，结构反证不替代全部模拟复算。"],"insufficient_evidence",True)
+store("us-service-break",mc,"家庭偿债率的跨版变化含统计方法断点，不能把直接跳升当成新季度家庭负担冲击。",["TDSP"],
+    "2004Q1..2026Q3",["r651/bridge.csv","r653/summary.csv","r655/validation.json"],
+    ["同一旧终点重估和本版新增月份拆分。"],["2024Q3 发布时约 97.36% 表观跳升来自旧终点重估。"])
+store("us-oil-increment",mc,"油价相对核心物价的变化未能稳定提高石油板块相对回报预测。",["OILPRICEx","PCPIX","Oil"],
+    "2007-02..2026-06",["r670/independent.json","r670/results.json","r670/pairs.json"],
+    ["按当时版本获取输入，三个月未来经济窗口。"],["删去最有利两块后简单对手领先。"],"falsified_hypothesis",True)
+store("us-policy-switch",mc,"短期政策变动有连续性，首次反向决议的独立日期极少。",["FEDFUNDS","DFEDTARU"],
+    "1994-02..2026-10",["r690/actions.csv","r694/scores.csv","r696/observations.csv"],
+    ["以前一次非零动作方向为参照，随后三个月第一步反向。"],["评分段十七个阳性窗口只有六个不同的反向日期。"],"insufficient_evidence")
+store("us-after-inversion",mc,"倒挂后等待确认可能用完原有的提前时间。",["GS10","TB3MS","SAHMREALTIME","FEDFUNDS","BAA","AAA"],
+    "1960-01..2026-11",["r698/events.csv","r699/lead.csv","r702/robust.csv"],
+    ["两年内发生收缩的七段，固定以倒挂时起算。"],["等待利率下降仍有四次提前，等待评级差扩大一次也未保留。部分利率只有整理版。"],"insufficient_evidence")
+store("us-housing-spf",mc,"两季后实际增长首报的平均误差改善无法通过分段及独立反证核查。",["HSTARTS","ROUTPUT","SPF"],
+    "1979Q4..2025Q3",["r715/scores.csv","r718/independent.json","r718/results.json","r718/pairs.json"],
+    ["三月开工对前三月，同一月度历史版本。"],["两套程序时间标签一致，删除最有利两个四季段后复杂对手领先。"],"falsified_hypothesis",True)
+store("us-label-reuse",mc,"预测跨度不同仍可能反复使用同一经济季度首报。",["ROUTPUT"],
+    "1979Q4..2025Q3",["r719/overlap.csv","r719/tests.csv","r719/status.json"],
+    ["仅追加成对实施的确认检验，保留原有预设比较。"],["178 行对应相同经济首报，不能当作新的真实样本。"])

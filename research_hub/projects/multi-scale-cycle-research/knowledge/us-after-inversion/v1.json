@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-after-inversion",
+  "assets": [
+    "GS10",
+    "TB3MS",
+    "SAHMREALTIME",
+    "FEDFUNDS",
+    "BAA",
+    "AAA"
+  ],
+  "claim": "倒挂后等待确认可能用完原有的提前时间。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r698/events.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r699/lead.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r702/robust.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "两年内发生收缩的七段，固定以倒挂时起算。"
+  ],
+  "counterexamples": [
+    "等待利率下降仍有四次提前，等待评级差扩大一次也未保留。部分利率只有整理版。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1960-01..2026-11",
+  "dependency": []
+}

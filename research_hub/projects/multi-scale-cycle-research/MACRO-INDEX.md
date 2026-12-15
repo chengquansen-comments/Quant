@@ -1,4 +1,43 @@
 # 宏观周期分组入口
+
+[完整总览](LEADS.md) · [非重叠经济目标](r719/state.md) · [四周期比较](macro-leads-report.html) · [增长阶段卡](cards/US-ROLL-CARRY-g-2-S.md)
+
+[四币市场](r723/state.md) · [美元和工业](r725/state.md) · [信用版本](design728.md)
+
+[跨期核查](r719/state.md) · [按揭异常](r720/state.md) · [美元](design722.md) · [分部门信用](credit-plan.md)
+
+[开工复算](r718/state.md) · [跨期独立性](design719.md)
+
+[按揭](r711/state.md) · [两季增长](r715/state.md) · [独立反证](freeze718.md)
+
+[开工周期](r706/state.md) · [资产检验](r709/state.md) · [借贷成本](design711.md)
+
+[等待代价](r699/state.md) · [四轴读数](r703/state.md) · [住宅开工](design704.md)
+
+[首次反向](r694/state.md) · [政策与资产](r697/state.md) · [确认次序](design698.md)
+
+[企业利润口径](r684/state.md) · [行业表现](r688/state.md) · [政策反向方案](design690.md)
+
+[价格和修订](r679/state.md) · [全年重估](r681/state.md) · [宏观利润假设](design683.md)
+
+[工业数据方向修订](r672/state.md) · [同一组市场预测](r675/state.md) · [后续资料方案](design678.md)
+
+[能源与通胀](r666/state.md) · [石油相对收益复核](r670/state.md) · [半导体与整体工业](design671.md)
+
+[增长与价格重估](r659/state.md) · [首报超预期](r660/state.md) · [能源传导口径](design662.md)
+
+[方法与可用时点](method-access.md) · [家庭偿债率的统计变化](r651/state.md) · [离线核对凭据](restore636.json) · [后续检验](design656.md)
+
+[信用分母](r632/state.md) · [危机窗口](r634/state.md) · [美国家庭部门](design637.md)
+
+[利率与偿债负担](r624/state.md) · [信用和产出](r625/state.md) · [债务分母分解](design630.md)
+
+[欧元区和日本转移](r618/state.md) · [跨地区偿债时钟](design622.md)
+
+**[负对照](r610/state.md)**　没有经济序列依赖时仍可获得类似的滚动反转优势。信号只用于解释发布标签，不支持预测独立经济冲击。[独立复算](r615/state.md) · [跨地区验证方案](design616.md)
+
+[银行和市场信用](r605/state.md) · [需求解释](r606/state.md) · [滚动机制负对照](design608.md)
+
 [四轴未来 1–3 月](r594/state.md) · [4–6 月](r595/state.md) · [10–12 月](r596/state.md) · [历史与发布档差异](r597/state.md)
 
 [分项时差](r587/state.md) · [实际消费复核](r592/state.md) · [条件预测矩阵](design593.md)

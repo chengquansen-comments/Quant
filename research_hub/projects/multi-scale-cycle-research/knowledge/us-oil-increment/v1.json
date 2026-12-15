@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-oil-increment",
+  "assets": [
+    "OILPRICEx",
+    "PCPIX",
+    "Oil"
+  ],
+  "claim": "油价相对核心物价的变化未能稳定提高石油板块相对回报预测。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r670/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r670/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r670/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "按当时版本获取输入，三个月未来经济窗口。"
+  ],
+  "counterexamples": [
+    "删去最有利两块后简单对手领先。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007-02..2026-06",
+  "dependency": []
+}

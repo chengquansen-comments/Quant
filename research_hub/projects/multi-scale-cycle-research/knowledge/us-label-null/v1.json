@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-label-null",
+  "assets": [
+    "ROUTPUT"
+  ],
+  "claim": "即便打破季度之间的时间依赖，半年滚动结构也会产生类似的历史评分改善。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r610/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r614/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r615/pairs.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "保留滚动动量定义，独立核对 32 例。"
+  ],
+  "counterexamples": [
+    "不能据此认定额外经济信息，结构反证不替代全部模拟复算。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1965Q4..2026Q3",
+  "dependency": []
+}

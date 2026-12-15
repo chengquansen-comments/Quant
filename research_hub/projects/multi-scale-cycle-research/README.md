@@ -6,45 +6,11 @@
 
 ## 宏观周期
 
-[四币市场](r723/state.md) · [美元和工业](r725/state.md) · [信用版本](design728.md)
+**[四周期研究总览](LEADS.md)** · [四轴读数与实际时间](r703/state.md) · [交互比较](macro-leads-report.html) · [专题索引](MACRO-INDEX.md) · [独立核验范围](r719/state.md)
 
-[跨期核查](r719/state.md) · [按揭异常](r720/state.md) · [美元](design722.md) · [分部门信用](credit-plan.md)
+四个美国周期的 36 组有向比较均未通过全套验证。[历史受限卡](cards/US-ROLL-CARRY-g-2-S.md)可以衡量滚动标签的概率，但[随机负对照](r610/state.md)也能产生相似的改善。暂未取得可用于调整投资组合的新信号。
 
-[开工复算](r718/state.md) · [跨期独立性](design719.md)
-
-[按揭](r711/state.md) · [两季增长](r715/state.md) · [独立反证](freeze718.md)
-
-[开工周期](r706/state.md) · [资产检验](r709/state.md) · [借贷成本](design711.md)
-
-[等待代价](r699/state.md) · [四轴读数](r703/state.md) · [住宅开工](design704.md)
-
-[首次反向](r694/state.md) · [政策与资产](r697/state.md) · [确认次序](design698.md)
-
-[企业利润口径](r684/state.md) · [行业表现](r688/state.md) · [政策反向方案](design690.md)
-
-[价格和修订](r679/state.md) · [全年重估](r681/state.md) · [宏观利润假设](design683.md)
-
-[工业数据方向修订](r672/state.md) · [同一组市场预测](r675/state.md) · [后续资料方案](design678.md)
-
-[能源与通胀](r666/state.md) · [石油相对收益复核](r670/state.md) · [半导体与整体工业](design671.md)
-
-[增长与价格重估](r659/state.md) · [首报超预期](r660/state.md) · [能源传导口径](design662.md)
-
-[方法与可用时点](method-access.md) · [家庭偿债率的统计变化](r651/state.md) · [离线核对凭据](restore636.json) · [后续检验](design656.md)
-
-[信用分母](r632/state.md) · [危机窗口](r634/state.md) · [美国家庭部门](design637.md)
-
-[利率与偿债负担](r624/state.md) · [信用和产出](r625/state.md) · [债务分母分解](design630.md)
-
-[欧元区和日本转移](r618/state.md) · [跨地区偿债时钟](design622.md)
-
-**[负对照](r610/state.md)**　没有经济序列依赖时仍可获得类似的滚动反转优势。信号只用于解释发布标签，不支持预测独立经济冲击。[独立复算](r615/state.md) · [跨地区验证方案](design616.md)
-
-[银行和市场信用](r605/state.md) · [需求解释](r606/state.md) · [滚动机制负对照](design608.md)
-
-**[四周期研究总览](LEADS.md)**　美国实际增长动量在发布时点有一项历史受限信号。它不能替代衰退判断，未通过投资迁移。原冻结组的显著性对更宽的检验集合敏感。[信号卡](cards/US-ROLL-CARRY-g-2-S.md) · [校准与修订](r459/state.md) · [独立性审计](r582/status.json)
-
-[四周期比较](macro-leads-report.html) · [按主题查阅](MACRO-INDEX.md) · [四轴条件检验](design593.md) · [衰退与市场风险](r566/state.md) · [中国信用分解](r545/state.md) · [加密资产和利率](r542/state.md) · [传导反证](design602.md)
+[预警提前量](r699/state.md) · [住宅开工独立核查](r718/state.md) · [中国信用](r549/state.md) · [外汇](r723/state.md) · [半导体](r675/state.md) · [加密资产](r542/state.md) · [资料版本](method-access.md) · [离线凭据](restore636.json)
 
 ## BTC 相对冻结篮子的日内风险
 

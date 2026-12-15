@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-housing-spf",
+  "assets": [
+    "HSTARTS",
+    "ROUTPUT",
+    "SPF"
+  ],
+  "claim": "两季后实际增长首报的平均误差改善无法通过分段及独立反证核查。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r715/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r718/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r718/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r718/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "三月开工对前三月，同一月度历史版本。"
+  ],
+  "counterexamples": [
+    "两套程序时间标签一致，删除最有利两个四季段后复杂对手领先。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1979Q4..2025Q3",
+  "dependency": []
+}

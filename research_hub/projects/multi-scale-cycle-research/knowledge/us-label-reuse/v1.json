@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-label-reuse",
+  "assets": [
+    "ROUTPUT"
+  ],
+  "claim": "预测跨度不同仍可能反复使用同一经济季度首报。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r719/overlap.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r719/tests.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r719/status.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "仅追加成对实施的确认检验，保留原有预设比较。"
+  ],
+  "counterexamples": [
+    "178 行对应相同经济首报，不能当作新的真实样本。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1979Q4..2025Q3",
+  "dependency": []
+}

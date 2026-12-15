@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-service-break",
+  "assets": [
+    "TDSP"
+  ],
+  "claim": "家庭偿债率的跨版变化含统计方法断点，不能把直接跳升当成新季度家庭负担冲击。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r651/bridge.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r653/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d5702580c42c95ae9907d389b671abe1a11a513e/research_hub/projects/multi-scale-cycle-research/r655/validation.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一旧终点重估和本版新增月份拆分。"
+  ],
+  "counterexamples": [
+    "2024Q3 发布时约 97.36% 表观跳升来自旧终点重估。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2004Q1..2026Q3",
+  "dependency": []
+}
