@@ -39,6 +39,8 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="absolute_log_return_MSE" if row["asset"]=="Z2ALTUSDT" else "log_range_MSE"
             if folder=="r155":
                 ledger[-1]["metric"]="cross_section_fraction_MSE"
+            if folder in ("r354","r355"):
+                ledger[-1]["metric"]="NY1245_log_range_MSE" if folder=="r354" else "NY1145_log_range_MSE"
             if folder in ("r342","r343"):
                 ledger[-1]["metric"]="20UTC_absolute_log_return_MSE"
             if folder=="r51":

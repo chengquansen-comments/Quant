@@ -3743,5 +3743,71 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r352/state.md"
+  },
+  {
+    "id": "r353-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r353/state.md"
+  },
+  {
+    "id": "r354-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.001651130751,
+    "n": 681,
+    "outcome": "REJECTED",
+    "path": "r354/scores.csv",
+    "metric": "NY1245_log_range_MSE"
+  },
+  {
+    "id": "r354-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.000942472485498,
+    "n": 675,
+    "outcome": "REJECTED",
+    "path": "r354/scores.csv",
+    "metric": "NY1245_log_range_MSE"
+  },
+  {
+    "id": "r354-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.00243916667507,
+    "n": 685,
+    "outcome": "REJECTED",
+    "path": "r354/scores.csv",
+    "metric": "NY1245_log_range_MSE"
+  },
+  {
+    "id": "r355-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000909404261902,
+    "n": 681,
+    "outcome": "REJECTED",
+    "path": "r355/scores.csv",
+    "metric": "NY1145_log_range_MSE"
+  },
+  {
+    "id": "r355-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0010941679202,
+    "n": 675,
+    "outcome": "REJECTED",
+    "path": "r355/scores.csv",
+    "metric": "NY1145_log_range_MSE"
+  },
+  {
+    "id": "r355-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": -0.00037560523742,
+    "n": 685,
+    "outcome": "REJECTED",
+    "path": "r355/scores.csv",
+    "metric": "NY1145_log_range_MSE"
   }
 ]
