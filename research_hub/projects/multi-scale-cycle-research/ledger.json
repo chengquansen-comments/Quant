@@ -4940,5 +4940,271 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r432/state.md"
+  },
+  {
+    "id": "r433-SMB",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.608836830518,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-HML",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": 0.00575401944457,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -0.136765450081,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-CMA",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": -0.0999212355147,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.0849560868912,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.14556597352,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0193689562023,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0237925539723,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0466086742623,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r433-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": 0.0014886816552,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r433/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-SMB",
+    "asset": "SMB",
+    "stage": "L1",
+    "skill": -0.0731921019892,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-HML",
+    "asset": "HML",
+    "stage": "L1",
+    "skill": -0.199702419765,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-RMW",
+    "asset": "RMW",
+    "stage": "L1",
+    "skill": -0.135181879475,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-CMA",
+    "asset": "CMA",
+    "stage": "L1",
+    "skill": -0.246741350189,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": 0.00739823073647,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.31293697228,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.261108054346,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.0642169818402,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.041153234306,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r434-Util",
+    "asset": "Util",
+    "stage": "L1",
+    "skill": -0.0328650313016,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r434/scores.csv",
+    "metric": "quarter_log_return_MSE"
+  },
+  {
+    "id": "r435-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.00290594717163,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r435/scores.csv",
+    "metric": "turn_Brier"
+  },
+  {
+    "id": "r435-g-2",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": -0.0390838250324,
+    "n": 75,
+    "outcome": "REJECTED",
+    "path": "r435/scores.csv",
+    "metric": "turn_Brier"
+  },
+  {
+    "id": "r435-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.121766769841,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r435/scores.csv",
+    "metric": "turn_Brier"
+  },
+  {
+    "id": "r435-p-2",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.135400352781,
+    "n": 75,
+    "outcome": "REJECTED",
+    "path": "r435/scores.csv",
+    "metric": "turn_Brier"
+  },
+  {
+    "id": "r436-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.189934565286,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r436/scores.csv",
+    "metric": "first_release_MSE"
+  },
+  {
+    "id": "r436-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.0528502999237,
+    "n": 77,
+    "outcome": "REJECTED",
+    "path": "r436/scores.csv",
+    "metric": "first_release_MSE"
+  },
+  {
+    "id": "r437-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r437/state.md"
   }
 ]

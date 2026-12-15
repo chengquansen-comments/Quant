@@ -25,6 +25,8 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="quarter_"+row["measure"]+"_MSE_vs_C"
             if folder in ("r427","r428","r429"):
                 ledger[-1]["metric"]={"r427":"SPF_extension_MSE","r428":"SPF_extension_Brier","r429":"slope_Brier"}[folder]
+            if folder in ("r433","r434","r435","r436"):
+                ledger[-1]["metric"]="turn_Brier" if folder=="r435" else "first_release_MSE" if folder=="r436" else "quarter_log_return_MSE"
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
