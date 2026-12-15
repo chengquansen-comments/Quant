@@ -1,0 +1,11 @@
+k,group,origins,complete,news_change,revision_change,only_news,only_revision,both,restored
+g,true,44,43,5,5,0,0,5,5
+g,late,13,13,11,6,7,2,4,0
+g,false,14,14,11,3,11,3,0,0
+g,missed,26,25,16,10,15,9,1,0
+g,all,219,211,58,34,41,17,17,11
+p,true,39,39,8,8,0,0,8,8
+p,late,10,8,7,2,6,1,1,0
+p,false,45,45,36,9,36,9,0,0
+p,missed,22,21,17,6,15,4,2,0
+p,all,219,211,86,27,73,14,13,10
