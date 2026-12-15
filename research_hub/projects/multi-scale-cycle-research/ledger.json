@@ -4264,5 +4264,143 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r417/state.md"
+  },
+  {
+    "id": "r418-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r418/state.md"
+  },
+  {
+    "id": "r419-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r419/state.md"
+  },
+  {
+    "id": "r420-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r420/state.md"
+  },
+  {
+    "id": "r421-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": -0.156589083382,
+    "n": 37,
+    "outcome": "REJECTED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-g-2",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": -0.18253024257,
+    "n": 35,
+    "outcome": "REJECTED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.0749718854352,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-p-2",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.179843700004,
+    "n": 35,
+    "outcome": "BLOCKED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-policy-1",
+    "asset": "US_policy",
+    "stage": "L1",
+    "skill": -0.0424345795396,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-policy-2",
+    "asset": "US_policy",
+    "stage": "L1",
+    "skill": -0.111112034334,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-supply-1",
+    "asset": "US_supply",
+    "stage": "L1",
+    "skill": 0.347848408736,
+    "n": 32,
+    "outcome": "BLOCKED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r421-supply-2",
+    "asset": "US_supply",
+    "stage": "L1",
+    "skill": -0.474410949939,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r421/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r422-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.00884483933439,
+    "n": 211,
+    "outcome": "REJECTED",
+    "path": "r422/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r422-g-2",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": -0.0315742912769,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r422/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r422-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.011554619665,
+    "n": 211,
+    "outcome": "REJECTED",
+    "path": "r422/scores.csv",
+    "metric": "reversal_Brier_vs_C"
+  },
+  {
+    "id": "r422-p-2",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.0175185887905,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r422/scores.csv",
+    "metric": "reversal_Brier_vs_C"
   }
 ]
