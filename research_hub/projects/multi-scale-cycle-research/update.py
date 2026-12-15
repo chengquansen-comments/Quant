@@ -39,6 +39,8 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="absolute_log_return_MSE" if row["asset"]=="Z2ALTUSDT" else "log_range_MSE"
             if folder=="r155":
                 ledger[-1]["metric"]="cross_section_fraction_MSE"
+            if folder=="r377":
+                ledger[-1]["metric"]="NY1345_1415_log_range_MSE"
             if folder in ("r354","r355"):
                 ledger[-1]["metric"]="NY1245_log_range_MSE" if folder=="r354" else "NY1145_log_range_MSE"
             if folder in ("r342","r343"):
@@ -56,6 +58,10 @@ def extend(ledger):
         folder=f"r{n:02}"
         if Path(folder+"/scores.csv").exists():
             append_screens(ledger,folder)
+        elif n in (378,382):
+            r=read(f"r{n}/results.json")
+            ledger.append(dict(id="MINUTES-CLOCK" if n==378 else "BEFORE-AFTER",asset="SOXS",stage="L2",skill=r["tests"]["C_28"]["skill"],
+                n=r["n"],metric="NY1345_1415_log_range_MSE" if n==378 else "Brier_time_update",outcome=r["status"],path=f"r{n}/results.json"))
         elif n==347:
             for k,r in read("r347/results.json").items():
                 ledger.append(dict(id="ANNOUNCEMENT-SHARE-"+k,asset=k,stage="L2",skill=r["tests"]["C_28"]["skill"],

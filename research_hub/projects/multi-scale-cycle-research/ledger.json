@@ -3929,5 +3929,91 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r375/state.md"
+  },
+  {
+    "id": "r376-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r376/state.md"
+  },
+  {
+    "id": "r377-BTCUSDT",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00311057838395,
+    "n": 681,
+    "outcome": "BLOCKED",
+    "path": "r377/scores.csv",
+    "metric": "NY1345_1415_log_range_MSE"
+  },
+  {
+    "id": "r377-ETHUSDT",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00275970991934,
+    "n": 675,
+    "outcome": "BLOCKED",
+    "path": "r377/scores.csv",
+    "metric": "NY1345_1415_log_range_MSE"
+  },
+  {
+    "id": "r377-SOXS",
+    "asset": "SOXS",
+    "stage": "L1",
+    "skill": 0.021409725379,
+    "n": 685,
+    "outcome": "BLOCKED",
+    "path": "r377/scores.csv",
+    "metric": "NY1345_1415_log_range_MSE"
+  },
+  {
+    "id": "MINUTES-CLOCK",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.004753903591289577,
+    "n": 392,
+    "metric": "NY1345_1415_log_range_MSE",
+    "outcome": "BLOCKED",
+    "path": "r378/results.json"
+  },
+  {
+    "id": "r379-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r379/state.md"
+  },
+  {
+    "id": "r380-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r380/state.md"
+  },
+  {
+    "id": "r381-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r381/state.md"
+  },
+  {
+    "id": "BEFORE-AFTER",
+    "asset": "SOXS",
+    "stage": "L2",
+    "skill": 0.0788630050797069,
+    "n": 948,
+    "metric": "Brier_time_update",
+    "outcome": "REJECTED",
+    "path": "r382/results.json"
+  },
+  {
+    "id": "r383-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r383/state.md"
+  },
+  {
+    "id": "r384-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r384/state.md"
   }
 ]

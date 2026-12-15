@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–372 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–384 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -40,9 +40,11 @@ JOBS={
         validate347 review347 baseline348 extra349 transfer350 replace352""",
     "353-372":"""clock355 epoch356 anchor356 length359 vintages362 revision363 contamination365 sources366
         now367 response368 axis370 precision372""",
+    "373-384":"""validate373 review373 issue374 test_score375 minutes377 validate378 review378
+        timing381 validate382 review382 clock384""",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
 }
-SYSTEM=set("test_score313 review320 settle320 audit320 test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())
+SYSTEM=set("test_score375 review382 test_score313 review320 settle320 audit320 test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())
 def tracked():
     data=subprocess.check_output(["git","ls-files","-z","--","."],cwd=HERE).decode().split("\0")
     return [f for f in data if f and not f.startswith(".local/")]
