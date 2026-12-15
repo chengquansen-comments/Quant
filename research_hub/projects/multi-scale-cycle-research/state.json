@@ -620,7 +620,13 @@
     "R612 重估敏感性",
     "R613 欧洲央行覆盖",
     "R614 下调经济解释",
-    "R615 负对照独立复核"
+    "R615 负对照独立复核",
+    "R616 ECB 完整发布版",
+    "R617 同季资料次序",
+    "R618 美国参数跨经济体",
+    "R619 后续版本对照",
+    "R620 首末版原点配对",
+    "R621 去共同危机"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -760,37 +766,47 @@
   ],
   "next": [
     {
-      "id": "R616",
-      "hypothesis": "整版发布",
-      "action": "欧元区和日本"
+      "id": "R622",
+      "hypothesis": "BIS 历史",
+      "action": "同口径样本"
     },
     {
-      "id": "R617",
-      "hypothesis": "时间选择",
-      "action": "第一版与最后版"
+      "id": "R623",
+      "hypothesis": "信用缺口与偿债",
+      "action": "阶段"
     },
     {
-      "id": "R618",
-      "hypothesis": "跨国转向",
-      "action": "仅美国历史训练"
+      "id": "R624",
+      "hypothesis": "政策传导",
+      "action": "偿债"
     },
     {
-      "id": "R619",
-      "hypothesis": "修订",
-      "action": "原点和末版"
+      "id": "R625",
+      "hypothesis": "存量与流量",
+      "action": "实际产出"
     },
     {
-      "id": "R620",
-      "hypothesis": "相同时间",
-      "action": "双版敏感性"
+      "id": "R626",
+      "hypothesis": "发布日期",
+      "action": "缓冲敏感性"
     },
     {
-      "id": "R621",
-      "hypothesis": "共同危机",
-      "action": "独立时间"
+      "id": "R627",
+      "hypothesis": "家庭与企业",
+      "action": "分部门"
+    },
+    {
+      "id": "R628",
+      "hypothesis": "共同因子",
+      "action": "去同步成分"
+    },
+    {
+      "id": "R629",
+      "hypothesis": "实际应用限制",
+      "action": "反证"
     }
   ],
-  "resume": "按 design616.md 采用 ECB 逐时点验证。R457 仅保留滚动标签统计，R610–615 已排除其作为独立经济冲击信息的解释。",
+  "resume": "按 design622.md 进行回溯性传导诊断，不能据此申报可实时预测。跨地区版不足。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

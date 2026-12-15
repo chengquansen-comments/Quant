@@ -12,7 +12,7 @@ def acquire():
     for key,code in series.items():
         file=path(key)
         if file.exists():continue
-        url=base+code+"?includeHistory=true&format=csvdata"
+        url=base+code+"?"+("startPeriod=1999-Q1&" if key=="JP" else "")+"includeHistory=true&format=csvdata"
         for attempt in range(2):
             try:
                 b=urllib.request.urlopen(url,timeout=32).read(40000000)
