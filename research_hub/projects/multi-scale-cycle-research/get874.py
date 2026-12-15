@@ -18,6 +18,9 @@ def directory():
         m=re.match(r"([A-Za-z.]+ \d{1,2}, 20\d\d) (.+)",clean)
         assert m,clean[:80]
         rows.append((m[1],site+a[1],m[2]))
+    # Listing gap: individual April survey explicitly dated May 14, 2018.
+    extra=site+"/newsevents/news/research/2018/an180514"
+    if not any(row[1]==extra for row in rows):rows.append(("May 14, 2018",extra,"April Survey of Consumer Expectations Shows Rising Inflation Expectations"))
     return rows
 def name(u):return root/(hashlib.sha256(u.encode()).hexdigest()[:14]+".html")
 def collect(item):

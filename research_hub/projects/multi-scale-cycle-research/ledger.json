@@ -13710,5 +13710,131 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r873/state.md"
+  },
+  {
+    "id": "r874-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r874/state.md"
+  },
+  {
+    "id": "r875-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r875/state.md"
+  },
+  {
+    "id": "r876-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r876/state.md"
+  },
+  {
+    "id": "r877-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r877/state.md"
+  },
+  {
+    "id": "r878-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r878/state.md"
+  },
+  {
+    "id": "r879-ip",
+    "asset": "ip",
+    "stage": "L1",
+    "skill": -0.168747101192,
+    "n": 83,
+    "outcome": "BLOCKED",
+    "path": "r879/scores.csv",
+    "metric": "SCE_macro_MSE"
+  },
+  {
+    "id": "r879-infl",
+    "asset": "infl",
+    "stage": "L1",
+    "skill": 0.0925695099028,
+    "n": 83,
+    "outcome": "BLOCKED",
+    "path": "r879/scores.csv",
+    "metric": "SCE_macro_MSE"
+  },
+  {
+    "id": "r879-m",
+    "asset": "m",
+    "stage": "L1",
+    "skill": -0.030160535154,
+    "n": 85,
+    "outcome": "BLOCKED",
+    "path": "r879/scores.csv",
+    "metric": "SCE_macro_MSE"
+  },
+  {
+    "id": "r879-c",
+    "asset": "c",
+    "stage": "L1",
+    "skill": 0.12108574565,
+    "n": 85,
+    "outcome": "BLOCKED",
+    "path": "r879/scores.csv",
+    "metric": "SCE_macro_MSE"
+  },
+  {
+    "id": "r880-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.179970376908,
+    "n": 86,
+    "outcome": "BLOCKED",
+    "path": "r880/scores.csv",
+    "metric": "SCE_market_MSE"
+  },
+  {
+    "id": "r880-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0882588142015,
+    "n": 86,
+    "outcome": "BLOCKED",
+    "path": "r880/scores.csv",
+    "metric": "SCE_market_MSE"
+  },
+  {
+    "id": "r880-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0585330820341,
+    "n": 86,
+    "outcome": "BLOCKED",
+    "path": "r880/scores.csv",
+    "metric": "SCE_market_MSE"
+  },
+  {
+    "id": "r880-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": 0.0305274717578,
+    "n": 86,
+    "outcome": "BLOCKED",
+    "path": "r880/scores.csv",
+    "metric": "SCE_market_MSE"
+  },
+  {
+    "id": "r880-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.267703551249,
+    "n": 86,
+    "outcome": "BLOCKED",
+    "path": "r880/scores.csv",
+    "metric": "SCE_market_MSE"
+  },
+  {
+    "id": "r881-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r881/state.md"
   }
 ]

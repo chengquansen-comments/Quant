@@ -1,0 +1,10 @@
+id,n,first,final,years,losses_pass,sample_pass,all_original_precision
+ip,83,2019-02,2026-06,8,False,False,False
+infl,83,2019-02,2026-06,8,False,False,False
+m,85,2019-02,2026-06,8,False,False,False
+c,85,2019-02,2026-06,8,False,False,False
+market,86,2019-02,2026-06,8,False,False,False
+Chips,86,2019-02,2026-06,8,False,False,False
+Banks,86,2019-02,2026-06,8,False,False,False
+Oil,86,2019-02,2026-06,8,False,False,False
+Gold,86,2019-02,2026-06,8,False,False,False
