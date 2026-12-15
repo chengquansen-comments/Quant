@@ -1,0 +1,17 @@
+{
+  "freeze": "0f062f1d536069eb8bb25fd7cac166091f02f79a",
+  "status": "DESCRIPTIVE_ONLY",
+  "n": 48,
+  "tests": {
+    "news": {
+      "raw": 5e-05,
+      "adjusted": 0.0012000000000000001,
+      "correlation": 0.6841886804551743
+    },
+    "regular": {
+      "raw": 0.01475,
+      "adjusted": 0.354,
+      "correlation": -0.2588705357813551
+    }
+  }
+}

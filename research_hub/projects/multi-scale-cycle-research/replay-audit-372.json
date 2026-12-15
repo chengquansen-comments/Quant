@@ -1,0 +1,41 @@
+{
+  "commit": "f821a13997f330f130d21b75bb59644ae215eabf",
+  "date": "2026-12-15",
+  "range": "R333-R372",
+  "exit_code": 0,
+  "tracked_files": 1701,
+  "normalization": "CRLF to LF",
+  "steps": {
+    "333-352": [
+      "paper333",
+      "compare335",
+      "rev336",
+      "season337",
+      "growth340",
+      "calendar341",
+      "daily343",
+      "bridge344",
+      "cancel346",
+      "validate347",
+      "review347",
+      "baseline348",
+      "extra349",
+      "transfer350",
+      "replace352"
+    ],
+    "353-372": [
+      "clock355",
+      "epoch356",
+      "anchor356",
+      "length359",
+      "vintages362",
+      "revision363",
+      "contamination365",
+      "sources366",
+      "now367",
+      "response368",
+      "axis370",
+      "precision372"
+    ]
+  }
+}

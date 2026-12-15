@@ -333,6 +333,11 @@ def verify():
     from score321 import verify as verify_second
     from audit320 import check
     verify_second()
+    from score375 import verify as verify_dec16
+    verify_dec16()
+    for key,t in read("r373/results.json")["tests"].items():
+        v=read("r373/independent.json")["tests"][key]
+        assert v["adjusted"]==t["adjusted"] and abs(t["correlation"]-v["pearson"])<1e-12
     assert check()==read("r320/audit.json")
     import hashlib,csv
     receipt=read("r75/receipt.json")
