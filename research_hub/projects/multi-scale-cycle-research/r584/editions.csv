@@ -1,0 +1,10 @@
+id,filename,hash,url,n,missing,flipped,first,last,positive
+rcon,rconQvQd.xlsx,66d46bad3d1c64eb91514c21f18a46f3aefb661c2d0333edf8789b7c4f41c49b,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rcon,225,7,58,1969Q1,2026Q3,112
+rcond,rcondQvQd.xlsx,a5bc22cb58fa4ea99720d757ea4c88fedf28325492dc5ca8b27525d35833f72b,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rcond,225,7,48,1969Q1,2026Q3,113
+rconnd,rconndQvQd.xlsx,4ff03cb721d6e87d4cf00d755973d93f355796187cfcd0be30c674e63f570fa9,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rconnd,225,7,66,1969Q1,2026Q3,112
+rcons,rconsQvQd.xlsx,dde8e6942e4140dc77132c35da8445a2d13736eea8cfed7daba320a9f3b9af0d,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rcons,225,7,64,1969Q1,2026Q3,115
+rinvbf,rinvbfQvQd.xlsx,0f59eb4b9f1e8c75ca3fa5b5f8970fc3b88c8a278b15a29dd69c1eec048d4ca0,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rinvbf,225,7,47,1969Q1,2026Q3,98
+rinvresid,rinvresidQvQd.xlsx,a65c7a10ab1401619c64a796ca8701f37c2367cd873bcaf660989bae165ce59f,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rinvresid,225,7,44,1969Q1,2026Q3,116
+rex,rexQvQd.xlsx,69dd45efeb949f267f858cab82aaef8062278d2d1a94204a8b98e02dc82d0ee0,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rex,225,7,40,1969Q1,2026Q3,98
+rimp,rimpQvQd.xlsx,4d3158ec5007af45e941f27f71f054344f3691e90d008143131e9bd5d1256e09,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rimp,225,7,35,1969Q1,2026Q3,104
+rg,rgQvQd.xlsx,a9bf0c40256507f929133206e2a47971ef547a7d494c034362b7c0219f0bfde6,https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/rg,225,7,64,1969Q1,2026Q3,112
