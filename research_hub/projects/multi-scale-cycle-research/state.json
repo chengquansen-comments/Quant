@@ -626,7 +626,15 @@
     "R618 美国参数跨经济体",
     "R619 后续版本对照",
     "R620 首末版原点配对",
-    "R621 去共同危机"
+    "R621 去共同危机",
+    "R622 BIS 债务与实际增长",
+    "R623 杠杆和偿债",
+    "R624 利率和后续偿债",
+    "R625 信用与未来产出增速",
+    "R626 额外时滞",
+    "R627 两个债务部门",
+    "R628 共同成分",
+    "R629 历史版本验证阻塞"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -766,47 +774,42 @@
   ],
   "next": [
     {
-      "id": "R622",
-      "hypothesis": "BIS 历史",
-      "action": "同口径样本"
+      "id": "R630",
+      "hypothesis": "信用分母",
+      "action": "总额核对"
     },
     {
-      "id": "R623",
-      "hypothesis": "信用缺口与偿债",
-      "action": "阶段"
+      "id": "R631",
+      "hypothesis": "实际名义 GDP",
+      "action": "币种"
     },
     {
-      "id": "R624",
-      "hypothesis": "政策传导",
-      "action": "偿债"
+      "id": "R632",
+      "hypothesis": "分子与分母",
+      "action": "年度比率"
     },
     {
-      "id": "R625",
-      "hypothesis": "存量与流量",
-      "action": "实际产出"
+      "id": "R633",
+      "hypothesis": "共同投影",
+      "action": "残差分解"
     },
     {
-      "id": "R626",
-      "hypothesis": "发布日期",
-      "action": "缓冲敏感性"
+      "id": "R634",
+      "hypothesis": "时滞与重估",
+      "action": "敏感性"
     },
     {
-      "id": "R627",
-      "hypothesis": "家庭与企业",
-      "action": "分部门"
+      "id": "R635",
+      "hypothesis": "偿债负担",
+      "action": "按段计算"
     },
     {
-      "id": "R628",
-      "hypothesis": "共同因子",
-      "action": "去同步成分"
-    },
-    {
-      "id": "R629",
-      "hypothesis": "实际应用限制",
-      "action": "反证"
+      "id": "R636",
+      "hypothesis": "货币联盟",
+      "action": "同政策区对照"
     }
   ],
-  "resume": "按 design622.md 进行回溯性传导诊断，不能据此申报可实时预测。跨地区版不足。",
+  "resume": "按 design630.md 继续。跨国当前整理资料均仅回溯，不支持前瞻声明。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

@@ -1,0 +1,23 @@
+{
+  "WS_CREDIT_GAP": {
+    "url": "https://data.bis.org/static/bulk/WS_CREDIT_GAP_csv_col.zip",
+    "sha256": "95ceee943b22b876f689b4e3d8024df0c054e13d9f69e85ab30f9bbec1edbde8"
+  },
+  "WS_DSR": {
+    "url": "https://data.bis.org/static/bulk/WS_DSR_csv_col.zip",
+    "sha256": "c27090584e9d5b1345992aa6724fa578dc3515f5670e5c98ff0708c246b06d51"
+  },
+  "WS_CBPOL": {
+    "url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
+    "sha256": "61cc2bd899d44d36aa78e1f7faea0953d44ee314f29c6cc1476d9d96398d026d"
+  },
+  "WS_LONG_CPI": {
+    "url": "https://data.bis.org/static/bulk/WS_LONG_CPI_csv_col.zip",
+    "sha256": "604d21d3f18185ec3587fef0881807d0eea705accaa298a02fed6dbffab971b4"
+  },
+  "GDP": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&freq=Q&unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ",
+    "as_of": "2026-12-09T23:00:00+0100",
+    "sha256": "a68426b17c762305df2b0362ad44596a6adbcc4003a47abab84d901fad9fc37e"
+  }
+}
