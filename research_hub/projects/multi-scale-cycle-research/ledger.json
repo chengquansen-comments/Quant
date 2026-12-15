@@ -11176,5 +11176,71 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r689/state.md"
+  },
+  {
+    "id": "r690-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r690/state.md"
+  },
+  {
+    "id": "r691-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r691/state.md"
+  },
+  {
+    "id": "r692-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r692/state.md"
+  },
+  {
+    "id": "r693-up",
+    "asset": "FEDFUNDS",
+    "stage": "L1",
+    "skill": 0.0261218739606,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r693/scores.csv",
+    "metric": "policy_action_Brier"
+  },
+  {
+    "id": "r693-down",
+    "asset": "FEDFUNDS",
+    "stage": "L1",
+    "skill": -0.0574518657975,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r693/scores.csv",
+    "metric": "policy_action_Brier"
+  },
+  {
+    "id": "r694-switch",
+    "asset": "FEDFUNDS",
+    "stage": "L1",
+    "skill": 0.0136981970211,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r694/scores.csv",
+    "metric": "policy_action_Brier"
+  },
+  {
+    "id": "r695-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r695/state.md"
+  },
+  {
+    "id": "r696-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r696/state.md"
+  },
+  {
+    "id": "r697-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r697/state.md"
   }
 ]
