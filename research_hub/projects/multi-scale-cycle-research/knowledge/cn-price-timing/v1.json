@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cn-price-timing",
+  "assets": [
+    "CN_PMI",
+    "CN_PPI"
+  ],
+  "claim": "制造业购进价格与 PPI 的强同期关系在真正可见后第一个完整月明显减弱。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r790/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r793/lead.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r797/clock.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "两天缓冲，迁移网页时间保守处理。"
+  ],
+  "counterexamples": [
+    "严格提前的可比目标只有 44 个月。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2021-12..2026-11",
+  "dependency": []
+}

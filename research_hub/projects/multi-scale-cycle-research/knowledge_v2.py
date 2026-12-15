@@ -344,3 +344,10 @@ store("us-spf-growth-market",late,"仅调查隐含上转和仅均值隐含上转
 store("us-mbos-vintage",late,"制造业原始报告与回溯季调档会给出不同的预测评分。",["MBOS","CPIAUCSL","INDPRO"],
     "2002-01..2026-11",["r776/inputs.json","r777/summary.csv","r781/compare.csv","r787/overlap.csv","r785/scores.csv","r786/scores.csv"],
     ["原报告的当期字段按公告月末，2002–07 另做缓冲。"],["工业预测相对两基线均改善，误差仍大于训练历史均值。"],"falsified_hypothesis")
+
+cn="e0d47af0775af3be8b378dae6e1cb3dba0dc17af"
+store("cn-price-timing",cn,"制造业购进价格与 PPI 的强同期关系在真正可见后第一个完整月明显减弱。",["CN_PMI","CN_PPI"],
+    "2021-12..2026-11",["r790/state.md","r793/lead.csv","r797/clock.csv"],["两天缓冲，迁移网页时间保守处理。"],["严格提前的可比目标只有 44 个月。"],"insufficient_evidence")
+store("cn-price-nowcast",cn,"用当月制造业价格可以改善同月尚未公布的 PPI 估计，真实历史支持不足。",["CN_PPI","CN_PMI","CN_CPI"],
+    "2024-10..2026-11",["r799/predictions.csv","r801/turns.csv","r803/independent.json","r803/results.json","r803/pairs.json"],
+    ["严格早于最初价格公告，至少 18 条价格研究时钟已成熟。"],["26 个评分月、8 次直接方向反转，校正检验未通过，不能视为资产预测。"],"insufficient_evidence",True)

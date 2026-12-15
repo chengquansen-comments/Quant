@@ -1,0 +1,23 @@
+{
+  "first": 418,
+  "last": 822,
+  "commit": "6922f316cd4f09e3d01f0291edc7916080000dae",
+  "rounds": 405,
+  "ledger_rows": 965,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 272,
+    "L1 REJECTED": 485,
+    "L1 BLOCKED": 161,
+    "L2 REJECTED": 32,
+    "L1 EXPLORATORY": 11,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 3
+  },
+  "pairs": 5125,
+  "previous_audit": "r719/status.json",
+  "additional_rows": 199,
+  "event_checks": 62,
+  "synthetic_checks": 32,
+  "tests": 162,
+  "max_adjusted_carry": 0.07289999999999999
+}

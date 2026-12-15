@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cn-price-nowcast",
+  "assets": [
+    "CN_PPI",
+    "CN_PMI",
+    "CN_CPI"
+  ],
+  "claim": "用当月制造业价格可以改善同月尚未公布的 PPI 估计，真实历史支持不足。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r799/predictions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r801/turns.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r803/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r803/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e0d47af0775af3be8b378dae6e1cb3dba0dc17af/research_hub/projects/multi-scale-cycle-research/r803/pairs.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "严格早于最初价格公告，至少 18 条价格研究时钟已成熟。"
+  ],
+  "counterexamples": [
+    "26 个评分月、8 次直接方向反转，校正检验未通过，不能视为资产预测。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2024-10..2026-11",
+  "dependency": []
+}
