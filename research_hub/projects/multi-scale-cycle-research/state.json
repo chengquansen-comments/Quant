@@ -550,8 +550,49 @@
     "2027 季度前瞻只登记，未创建采集任务",
     "已见外延不纳入前瞻评分"
   ],
-  "next": [],
-  "resume": "本轮宏观周期研究收束于 R417，详见 MACRO.md。保留原始冻结和停止裁决，不自动触发未来标签。",
+  "next": [
+    {
+      "id": "R418",
+      "hypothesis": "转向支持度",
+      "action": "可用时钟"
+    },
+    {
+      "id": "R419",
+      "hypothesis": "四周期领先",
+      "action": "双时钟偏秩相关"
+    },
+    {
+      "id": "R420",
+      "hypothesis": "提前转向",
+      "action": "延迟确认"
+    },
+    {
+      "id": "R421",
+      "hypothesis": "短档增量",
+      "action": "严格扩窗"
+    },
+    {
+      "id": "R422",
+      "hypothesis": "长档交叉",
+      "action": "双向"
+    },
+    {
+      "id": "R423",
+      "hypothesis": "资产时钟",
+      "action": "价格质量"
+    },
+    {
+      "id": "R424",
+      "hypothesis": "资产收益",
+      "action": "四轴增量"
+    },
+    {
+      "id": "R425",
+      "hypothesis": "资产风险",
+      "action": "四轴增量"
+    }
+  ],
+  "resume": "以 R417 为起点，先查设计 418 和 423。冻结的历史策略、已见数据、生产边界和前瞻原点保持不变。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -605,7 +646,7 @@
       "committed": "8b6b0094898765835a6bcdfcbcdd1b1de9133136"
     }
   },
-  "scope": "宏观周期研究。SOXS 合成历史优化已收束。",
+  "scope": "增长、通胀、货币、信用的领先滞后、实时转折与多资产预测。只读研究。",
   "read_only_delivery": {
     "main_commit": "0e9f706d5ff84f65cf75013a06b1210859082dc8",
     "scope": "SOXS retrospective monitoring and split integrity",
