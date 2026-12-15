@@ -900,5 +900,9 @@
     "recurring": 1563,
     "event_checks": 62,
     "raw_p": 138
+  },
+  "pending_archive": {
+    "R637": "ALFRED 2004Q1–2026Q3 初次分期请求，落地 .local/debt637，待检验。无定时调度。",
+    "R644": "独立月度劳动力数据按 design644.md 在档案收集期间准备。"
   }
 }
