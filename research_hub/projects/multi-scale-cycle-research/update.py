@@ -19,6 +19,8 @@ def append_screens(ledger,folder):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
+            if folder=="r413":
+                ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
                 ledger[-1]["metric"]="open_log_range_MSE" if folder=="r328" else "open_positive_MSE"
             if folder=="r318":

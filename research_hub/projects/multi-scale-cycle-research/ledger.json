@@ -4218,5 +4218,27 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r410/state.md"
+  },
+  {
+    "id": "r411-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r411/state.md"
+  },
+  {
+    "id": "r412-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r412/state.md"
+  },
+  {
+    "id": "r413-sloos-growth",
+    "asset": "US_REAL_GDP",
+    "stage": "L1",
+    "skill": -0.303685905893,
+    "n": 38,
+    "outcome": "REJECTED",
+    "path": "r413/scores.csv",
+    "metric": "first_real_GDP_growth_MSE_vs_C"
   }
 ]

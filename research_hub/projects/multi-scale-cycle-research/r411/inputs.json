@@ -1,0 +1,34 @@
+{
+  "DFEDTARL411.csv": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL",
+    "sha256": "fce6160510358af8e93eea4166e8aa09285e70aeb766f785826bcb3a0e37c55b"
+  },
+  "DFEDTARU411.csv": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
+    "sha256": "948ab9d332e124efcb18d54c1067a0dc13e5f1923bb3f3156d56289a9a0a65eb"
+  },
+  "DRTSCILM411.csv": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRTSCILM",
+    "sha256": "16134e6cc6923b8fac3d02ecef12f8290fa7e6eed89e2a89e111656682b0d489"
+  },
+  "DRSDCILM411.csv": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRSDCILM",
+    "sha256": "e4fd4c3fabea18cdc6786c6b77c333a144e3fdfb3e78b34f42ef3f9d5d58cf4c"
+  },
+  "routput_first_second_third.xlsx": {
+    "source": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/routput_first_second_third.xlsx",
+    "sha256": "0e93ba6e1d72960bfbe58392f457e6612a06546069527b60838ee31639cf4c92"
+  },
+  "ROUTPUTQvQd.xlsx": {
+    "source": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/ROUTPUTQvQd.xlsx",
+    "sha256": "f4713b7a4bdf718500b415ca8e0b55b624af1211daeb286a1703b07776003764"
+  },
+  "effr59.json": {
+    "source": "R59 NY Fed target ranges",
+    "sha256": "bfaf7b27b1fefb1771b68dd25388226b88e1354300d1f2df8ee809694f8f1c7a"
+  },
+  "../r188/vintages.csv": {
+    "source": "R188 ALFRED registry",
+    "sha256": "990fe79ee74a7683bb391c1b2ce9d44ac2af8577d067f3a92fbeb449413b6bb0"
+  }
+}
