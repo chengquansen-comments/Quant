@@ -7428,5 +7428,69 @@
     "n": 223,
     "outcome": "REJECTED",
     "path": "r478/results.json"
+  },
+  {
+    "id": "r479-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r479/state.md"
+  },
+  {
+    "id": "r480-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r480/state.md"
+  },
+  {
+    "id": "r481-negative",
+    "asset": "US_REAL_GDP",
+    "stage": "L1",
+    "skill": -0.0433615148172,
+    "n": 139,
+    "outcome": "BLOCKED",
+    "path": "r481/scores.csv",
+    "metric": "first_growth_direction_Brier"
+  },
+  {
+    "id": "r481-slower",
+    "asset": "US_REAL_GDP",
+    "stage": "L1",
+    "skill": 0.0475000149836,
+    "n": 139,
+    "outcome": "REJECTED",
+    "path": "r481/scores.csv",
+    "metric": "first_growth_direction_Brier"
+  },
+  {
+    "id": "r482-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r482/state.md"
+  },
+  {
+    "id": "r483-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r483/state.md"
+  },
+  {
+    "id": "US-ROLL-CALIBRATION-intercept",
+    "asset": "US_REAL_GDP",
+    "stage": "L2",
+    "metric": "Brier_vs_raw",
+    "skill": 0.03559515985348123,
+    "n": 135,
+    "outcome": "REJECTED",
+    "path": "r484/results.json"
+  },
+  {
+    "id": "US-ROLL-CALIBRATION-scale",
+    "asset": "US_REAL_GDP",
+    "stage": "L2",
+    "metric": "Brier_vs_raw",
+    "skill": 0.03657268625138077,
+    "n": 135,
+    "outcome": "REJECTED",
+    "path": "r484/results.json"
   }
 ]

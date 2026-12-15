@@ -483,7 +483,13 @@
     "R475 危机和相位",
     "R476 短端差和月度收益",
     "R477 短端差和波动",
-    "R478 直接基金利率预测独立复核"
+    "R478 直接基金利率预测独立复核",
+    "R479 首报拼接与全历史修订",
+    "R480 逻辑与高斯基准",
+    "R481 阶段和负增长",
+    "R482 滚动概率修正",
+    "R483 累计增长",
+    "R484 概率校准独立复核"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -619,32 +625,37 @@
   ],
   "next": [
     {
-      "id": "R479",
-      "hypothesis": "增长版本",
-      "action": "首报拼接"
+      "id": "R485",
+      "hypothesis": "同比窗口",
+      "action": "核对月度时钟"
     },
     {
-      "id": "R480",
-      "hypothesis": "非线性强对手",
-      "action": "逻辑及联合残差"
+      "id": "R486",
+      "hypothesis": "同比变化",
+      "action": "已知基数"
     },
     {
-      "id": "R481",
-      "hypothesis": "宏观意义",
-      "action": "首报方向"
+      "id": "R487",
+      "hypothesis": "同比方向",
+      "action": "历史联合误差"
     },
     {
-      "id": "R482",
-      "hypothesis": "校准漂移",
-      "action": "成熟评分"
+      "id": "R488",
+      "hypothesis": "基数和新增",
+      "action": "经济含义"
     },
     {
-      "id": "R483",
-      "hypothesis": "转向不等于衰退",
-      "action": "累计增长"
+      "id": "R489",
+      "hypothesis": "利率和信用",
+      "action": "新增增长"
+    },
+    {
+      "id": "R490",
+      "hypothesis": "同比检验",
+      "action": "四轴增量"
     }
   ],
-  "resume": "R478 复核完成，继续 design479.md。只检验 R457 适用范围，不回写其价格口径和参数。",
+  "resume": "R484 复核完成，按 design485.md 核验工业和 CPI 的同比基数和连续三个完整月的新增信息。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
