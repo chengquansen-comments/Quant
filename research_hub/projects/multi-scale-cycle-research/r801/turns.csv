@@ -1,0 +1,9 @@
+k,direction,at_risk,events,alerts,correct,miss,false,flat
+input,-1,15,4,2,2,2,0,1
+input,1,24,4,13,3,1,10,2
+output,-1,15,4,7,4,0,3,1
+output,1,24,4,4,3,1,1,2
+majority,-1,15,4,15,4,0,11,1
+majority,1,24,4,0,0,4,0,2
+raw,-1,15,4,0,0,4,0,1
+raw,1,24,4,0,0,4,0,2

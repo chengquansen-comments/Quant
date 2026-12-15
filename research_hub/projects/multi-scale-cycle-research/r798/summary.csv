@@ -1,0 +1,9 @@
+key,sample,n,correct,wrong,pred_up,pred_down,pred_flat,actual_flat,median_days,episodes
+output,eligible,45,36,9,12,33,0,5,6,12
+output,common,44,35,9,12,32,0,5,6,11
+input,eligible,45,27,18,31,14,0,5,6,11
+input,common,44,27,17,30,14,0,5,6,11
+raw,eligible,44,30,14,15,24,5,5,6,15
+raw,common,44,30,14,15,24,5,5,6,15
+majority,eligible,44,24,20,0,44,0,5,6,2
+majority,common,44,24,20,0,44,0,5,6,2

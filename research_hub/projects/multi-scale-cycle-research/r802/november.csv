@@ -1,0 +1,5 @@
+month,kind,joint,known,timely,yoy,text_check,mom,direct,pmi,production,orders,stock,employment,time,exports,imports,purchases,inputs,factory,finished,backlog,expect,orders_check,production_check
+2026-11,CPI,False,2026-12-12,True,0.6,True,-0.2,,,,,,,,,,,,,,,,,
+2026-11,IP,False,2026-12-18,False,4.6,True,0.31,True,,,,,,,,,,,,,,,,
+2026-11,PMI,False,2026-12-03,True,,,,,49.4,50.5,49.4,47.8,48.3,50.1,48.9,46.8,48.5,49.5,46.3,48.9,45.5,52.6,True,True
+2026-11,PPI,False,2026-12-12,True,5.3,True,-0.3,,,,,,,,,,,,,,,,,
