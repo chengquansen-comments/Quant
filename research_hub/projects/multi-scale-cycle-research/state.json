@@ -723,7 +723,10 @@
     "R715 两季后增长",
     "R716 首报方向",
     "R717 危机贡献",
-    "R718 开工独立反证"
+    "R718 开工独立反证",
+    "R719 合并检验与经济目标",
+    "R720 按揭外推",
+    "R721 极端输入"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -864,22 +867,42 @@
   ],
   "next": [
     {
-      "id": "R719",
-      "hypothesis": "标签重复",
-      "action": "首报与时钟"
+      "id": "R722",
+      "hypothesis": "四币时钟",
+      "action": "实际可见"
     },
     {
-      "id": "R720",
-      "hypothesis": "按揭异常",
-      "action": "年份贡献"
+      "id": "R723",
+      "hypothesis": "外汇方向",
+      "action": "美元变化"
     },
     {
-      "id": "R721",
-      "hypothesis": "越界",
-      "action": "方向分布"
+      "id": "R724",
+      "hypothesis": "汇率风险",
+      "action": "波动预测"
+    },
+    {
+      "id": "R725",
+      "hypothesis": "反向预测",
+      "action": "美元与四轴"
+    },
+    {
+      "id": "R726",
+      "hypothesis": "归因",
+      "action": "共同风险"
+    },
+    {
+      "id": "R727",
+      "hypothesis": "行业",
+      "action": "同钟对照"
+    },
+    {
+      "id": "R728",
+      "hypothesis": "Z.1",
+      "action": "部门历史版本"
     }
   ],
-  "resume": "先按 design719.md 审核时序和异常制度年份，再检查企业和家庭信用历史版本。",
+  "resume": "先按 design722.md 检验四币，另按 credit-plan.md 审核历史债务资料。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

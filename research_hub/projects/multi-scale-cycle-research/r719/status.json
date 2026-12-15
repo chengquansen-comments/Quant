@@ -1,0 +1,23 @@
+{
+  "through": 718,
+  "source": "a471af665932b4df66d351f850fb947e3a198c9f",
+  "rounds": 301,
+  "rows": 798,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 185,
+    "L1 REJECTED": 430,
+    "L1 BLOCKED": 138,
+    "L2 REJECTED": 31,
+    "L1 EXPLORATORY": 11,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 2
+  },
+  "compared": 4926,
+  "forecast_keys": 3363,
+  "shared_future_GDP": 178,
+  "economic_keys": 3185,
+  "event_checks": 62,
+  "synthetic_checked": 32,
+  "raw_tests": 154,
+  "carry_sensitivity": 0.0693
+}
