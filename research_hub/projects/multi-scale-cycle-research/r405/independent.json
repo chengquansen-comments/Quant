@@ -1,0 +1,730 @@
+{
+  "freeze": "86c127e87f430db9a9656dffa9ddcc1918053cd9",
+  "n": 2551,
+  "status": "OBSERVATIONAL",
+  "archive_checks": {
+    "action": {
+      "ex_date": "2026-11-05",
+      "factor": 3
+    },
+    "SOXS": {
+      "old_middle": {
+        "n": 15,
+        "first": "2026-10-01",
+        "last": "2026-10-21",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "old_new": {
+        "n": 15,
+        "first": "2026-10-01",
+        "last": "2026-10-21",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "old_raw": {
+        "n": 15,
+        "first": "2026-10-01",
+        "last": "2026-10-21",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "middle_new": {
+        "n": 32,
+        "first": "2026-10-01",
+        "last": "2026-11-13",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reconstructed_raw": {
+        "n": 52,
+        "first": "2026-10-01",
+        "last": "2026-12-14",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "SOXX": {
+      "old_middle": {
+        "n": 15,
+        "first": "2026-10-01",
+        "last": "2026-10-21",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          12,
+          10,
+          9,
+          6
+        ],
+        "max_abs": [
+          0.014999999999986358,
+          0.010000000000104592,
+          0.014499999999998181,
+          0.010000000000104592
+        ],
+        "max_bps": [
+          0.2970267621109961,
+          0.19623233908930346,
+          0.24910857783909784,
+          0.20267942195810423
+        ]
+      },
+      "old_new": {
+        "n": 15,
+        "first": "2026-10-01",
+        "last": "2026-10-21",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          12,
+          10,
+          9,
+          6
+        ],
+        "max_abs": [
+          0.014999999999986358,
+          0.010000000000104592,
+          0.014499999999998181,
+          0.010000000000104592
+        ],
+        "max_bps": [
+          0.2970267621109961,
+          0.19623233908930346,
+          0.24910857783909784,
+          0.20267942195810423
+        ]
+      },
+      "old_raw": {
+        "n": 15,
+        "first": "2026-10-01",
+        "last": "2026-10-21",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "middle_new": {
+        "n": 32,
+        "first": "2026-10-01",
+        "last": "2026-11-13",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reconstructed_raw": {
+        "n": 52,
+        "first": "2026-10-01",
+        "last": "2026-12-14",
+        "fields": "open high low close",
+        "unequal_4dp": [
+          21,
+          18,
+          17,
+          12
+        ],
+        "max_abs": [
+          0.014999999999986358,
+          0.010000000000104592,
+          0.014499999999998181,
+          0.010000000000104592
+        ],
+        "max_bps": [
+          0.2970267621109961,
+          0.21311964536871628,
+          0.24910857783909784,
+          0.22201993738891368
+        ]
+      }
+    }
+  },
+  "versions": {
+    "continued": {
+      "first_day_differences": {
+        "actual": 0,
+        "closing": 0,
+        "proxy_close": 0,
+        "proxy_low": 0,
+        "replica": 0,
+        "one_day": 0
+      },
+      "max_loss_change": {
+        "real_loss": 0.0,
+        "replica_loss": 7.189606931468084e-05,
+        "one_day_loss": 6.661338147750939e-16
+      }
+    },
+    "intermediate": {
+      "first_day_differences": {
+        "actual": 0,
+        "closing": 0,
+        "proxy_close": 0,
+        "proxy_low": 0,
+        "replica": 0,
+        "one_day": 0
+      },
+      "max_loss_change": {
+        "real_loss": 0.0,
+        "replica_loss": 7.189606931468084e-05,
+        "one_day_loss": 6.661338147750939e-16
+      }
+    }
+  },
+  "method": "Independent Agent. Daily OHLC from raw vintages. Explicit ACT/365 carry, fixed anchor, daily resets and unrestricted signed peak losses.",
+  "historical": {
+    "n": 2514,
+    "events": 532,
+    "closing": {
+      "hits": 382,
+      "missed": 150,
+      "false": 0,
+      "earlier": 0,
+      "later": 106
+    },
+    "proxy_close": {
+      "hits": 375,
+      "missed": 162,
+      "false": 5,
+      "earlier": 0,
+      "later": 113
+    },
+    "proxy_low": {
+      "hits": 516,
+      "missed": 34,
+      "false": 18,
+      "earlier": 10,
+      "later": 26
+    },
+    "replica": {
+      "hits": 531,
+      "missed": 8,
+      "false": 7,
+      "earlier": 7,
+      "later": 10
+    },
+    "one_day": {
+      "hits": 531,
+      "missed": 6,
+      "false": 5,
+      "earlier": 6,
+      "later": 7
+    },
+    "replica_loss": {
+      "positive": 927,
+      "negative": 1587,
+      "bias": -0.0008134781762482476,
+      "mean_abs": 0.0029648121197548365,
+      "max_abs": 0.0869398534475947,
+      "worst": "2020-03-16"
+    },
+    "one_day_loss": {
+      "positive": 1012,
+      "negative": 1502,
+      "bias": -0.0005241454000108251,
+      "mean_abs": 0.0023385010920485556,
+      "max_abs": 0.0549894016453798,
+      "worst": "2020-03-16"
+    }
+  },
+  "extension": {
+    "n": 37,
+    "events": 26,
+    "closing": {
+      "hits": 22,
+      "missed": 4,
+      "false": 0,
+      "earlier": 0,
+      "later": 5
+    },
+    "proxy_close": {
+      "hits": 23,
+      "missed": 3,
+      "false": 0,
+      "earlier": 1,
+      "later": 5
+    },
+    "proxy_low": {
+      "hits": 27,
+      "missed": 0,
+      "false": 1,
+      "earlier": 2,
+      "later": 0
+    },
+    "replica": {
+      "hits": 25,
+      "missed": 1,
+      "false": 0,
+      "earlier": 0,
+      "later": 0
+    },
+    "one_day": {
+      "hits": 26,
+      "missed": 0,
+      "false": 0,
+      "earlier": 0,
+      "later": 0
+    },
+    "replica_loss": {
+      "positive": 6,
+      "negative": 31,
+      "bias": -0.0022122443547340693,
+      "mean_abs": 0.0037967284618234997,
+      "max_abs": 0.02044707416224023,
+      "worst": "2026-11-05"
+    },
+    "one_day_loss": {
+      "positive": 4,
+      "negative": 33,
+      "bias": -0.0023655276368676017,
+      "mean_abs": 0.003793860505602943,
+      "max_abs": 0.02044707416224023,
+      "worst": "2026-11-05"
+    }
+  },
+  "combined": {
+    "n": 2551,
+    "events": 558,
+    "closing": {
+      "hits": 404,
+      "missed": 154,
+      "false": 0,
+      "earlier": 0,
+      "later": 111
+    },
+    "proxy_close": {
+      "hits": 398,
+      "missed": 165,
+      "false": 5,
+      "earlier": 1,
+      "later": 118
+    },
+    "proxy_low": {
+      "hits": 543,
+      "missed": 34,
+      "false": 19,
+      "earlier": 12,
+      "later": 26
+    },
+    "replica": {
+      "hits": 556,
+      "missed": 9,
+      "false": 7,
+      "earlier": 7,
+      "later": 10
+    },
+    "one_day": {
+      "hits": 557,
+      "missed": 6,
+      "false": 5,
+      "earlier": 6,
+      "later": 7
+    },
+    "replica_loss": {
+      "positive": 933,
+      "negative": 1618,
+      "bias": -0.0008337660432039417,
+      "mean_abs": 0.00297687833090989,
+      "max_abs": 0.0869398534475947,
+      "worst": "2020-03-16"
+    },
+    "one_day_loss": {
+      "positive": 1016,
+      "negative": 1535,
+      "bias": -0.0005508530216351686,
+      "mean_abs": 0.002359609793852363,
+      "max_abs": 0.0549894016453798,
+      "worst": "2020-03-16"
+    }
+  },
+  "phases": {
+    "0": {
+      "n": 511,
+      "events": 110,
+      "closing": {
+        "hits": 76,
+        "missed": 34,
+        "false": 0,
+        "earlier": 0,
+        "later": 20
+      },
+      "proxy_close": {
+        "hits": 74,
+        "missed": 36,
+        "false": 0,
+        "earlier": 0,
+        "later": 22
+      },
+      "proxy_low": {
+        "hits": 105,
+        "missed": 8,
+        "false": 3,
+        "earlier": 3,
+        "later": 5
+      },
+      "replica": {
+        "hits": 106,
+        "missed": 4,
+        "false": 0,
+        "earlier": 1,
+        "later": 0
+      },
+      "one_day": {
+        "hits": 109,
+        "missed": 3,
+        "false": 2,
+        "earlier": 1,
+        "later": 0
+      },
+      "replica_loss": {
+        "positive": 182,
+        "negative": 329,
+        "bias": -0.0007240269945022782,
+        "mean_abs": 0.0029986936713547736,
+        "max_abs": 0.03728878755995102,
+        "worst": "2018-11-28"
+      },
+      "one_day_loss": {
+        "positive": 200,
+        "negative": 311,
+        "bias": -0.0005286134274239591,
+        "mean_abs": 0.0024385843502824868,
+        "max_abs": 0.038128032276758095,
+        "worst": "2020-03-10"
+      }
+    },
+    "1": {
+      "n": 510,
+      "events": 109,
+      "closing": {
+        "hits": 79,
+        "missed": 30,
+        "false": 0,
+        "earlier": 0,
+        "later": 23
+      },
+      "proxy_close": {
+        "hits": 79,
+        "missed": 31,
+        "false": 1,
+        "earlier": 1,
+        "later": 22
+      },
+      "proxy_low": {
+        "hits": 108,
+        "missed": 5,
+        "false": 4,
+        "earlier": 3,
+        "later": 7
+      },
+      "replica": {
+        "hits": 110,
+        "missed": 1,
+        "false": 2,
+        "earlier": 1,
+        "later": 4
+      },
+      "one_day": {
+        "hits": 108,
+        "missed": 1,
+        "false": 0,
+        "earlier": 2,
+        "later": 1
+      },
+      "replica_loss": {
+        "positive": 189,
+        "negative": 321,
+        "bias": -0.0006687512529902177,
+        "mean_abs": 0.0028073023451011337,
+        "max_abs": 0.028377013287126163,
+        "worst": "2020-03-04"
+      },
+      "one_day_loss": {
+        "positive": 199,
+        "negative": 311,
+        "bias": -0.0004660827610205467,
+        "mean_abs": 0.002241211210144331,
+        "max_abs": 0.03254403322345989,
+        "worst": "2020-03-11"
+      }
+    },
+    "2": {
+      "n": 510,
+      "events": 115,
+      "closing": {
+        "hits": 84,
+        "missed": 31,
+        "false": 0,
+        "earlier": 0,
+        "later": 24
+      },
+      "proxy_close": {
+        "hits": 84,
+        "missed": 33,
+        "false": 2,
+        "earlier": 0,
+        "later": 24
+      },
+      "proxy_low": {
+        "hits": 113,
+        "missed": 6,
+        "false": 4,
+        "earlier": 4,
+        "later": 2
+      },
+      "replica": {
+        "hits": 114,
+        "missed": 2,
+        "false": 1,
+        "earlier": 1,
+        "later": 3
+      },
+      "one_day": {
+        "hits": 116,
+        "missed": 0,
+        "false": 1,
+        "earlier": 1,
+        "later": 2
+      },
+      "replica_loss": {
+        "positive": 184,
+        "negative": 326,
+        "bias": -0.0007778636686400071,
+        "mean_abs": 0.002957417093709191,
+        "max_abs": 0.018672060773700982,
+        "worst": "2026-06-18"
+      },
+      "one_day_loss": {
+        "positive": 208,
+        "negative": 302,
+        "bias": -0.0004049710477968997,
+        "mean_abs": 0.002244303052194518,
+        "max_abs": 0.027550638274806527,
+        "worst": "2020-03-12"
+      }
+    },
+    "3": {
+      "n": 510,
+      "events": 116,
+      "closing": {
+        "hits": 84,
+        "missed": 32,
+        "false": 0,
+        "earlier": 0,
+        "later": 21
+      },
+      "proxy_close": {
+        "hits": 84,
+        "missed": 33,
+        "false": 1,
+        "earlier": 0,
+        "later": 27
+      },
+      "proxy_low": {
+        "hits": 112,
+        "missed": 7,
+        "false": 3,
+        "earlier": 1,
+        "later": 6
+      },
+      "replica": {
+        "hits": 117,
+        "missed": 1,
+        "false": 2,
+        "earlier": 3,
+        "later": 1
+      },
+      "one_day": {
+        "hits": 116,
+        "missed": 1,
+        "false": 1,
+        "earlier": 1,
+        "later": 2
+      },
+      "replica_loss": {
+        "positive": 189,
+        "negative": 321,
+        "bias": -0.0009593537096792605,
+        "mean_abs": 0.0028489825372823444,
+        "max_abs": 0.030781201230657862,
+        "worst": "2018-05-01"
+      },
+      "one_day_loss": {
+        "positive": 205,
+        "negative": 305,
+        "bias": -0.000747731599641687,
+        "mean_abs": 0.0023984253894408763,
+        "max_abs": 0.050181832966008644,
+        "worst": "2020-03-13"
+      }
+    },
+    "4": {
+      "n": 510,
+      "events": 108,
+      "closing": {
+        "hits": 81,
+        "missed": 27,
+        "false": 0,
+        "earlier": 0,
+        "later": 23
+      },
+      "proxy_close": {
+        "hits": 77,
+        "missed": 32,
+        "false": 1,
+        "earlier": 0,
+        "later": 23
+      },
+      "proxy_low": {
+        "hits": 105,
+        "missed": 8,
+        "false": 5,
+        "earlier": 1,
+        "later": 6
+      },
+      "replica": {
+        "hits": 109,
+        "missed": 1,
+        "false": 2,
+        "earlier": 1,
+        "later": 2
+      },
+      "one_day": {
+        "hits": 108,
+        "missed": 1,
+        "false": 1,
+        "earlier": 1,
+        "later": 2
+      },
+      "replica_loss": {
+        "positive": 189,
+        "negative": 321,
+        "bias": -0.0010390497648132425,
+        "mean_abs": 0.0032719532319246633,
+        "max_abs": 0.0869398534475947,
+        "worst": "2020-03-16"
+      },
+      "one_day_loss": {
+        "positive": 204,
+        "negative": 306,
+        "bias": -0.0006069098793402243,
+        "mean_abs": 0.0024753701151281715,
+        "max_abs": 0.0549894016453798,
+        "worst": "2020-03-16"
+      }
+    }
+  }
+}
