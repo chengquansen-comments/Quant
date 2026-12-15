@@ -722,7 +722,8 @@
     "R714 开工基数",
     "R715 两季后增长",
     "R716 首报方向",
-    "R717 危机贡献"
+    "R717 危机贡献",
+    "R718 开工独立反证"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -863,17 +864,22 @@
   ],
   "next": [
     {
-      "id": "R718",
-      "hypothesis": "独立核对",
-      "action": "锁定两季增量"
+      "id": "R719",
+      "hypothesis": "标签重复",
+      "action": "首报与时钟"
     },
     {
-      "id": "R719",
-      "hypothesis": "时钟审计",
-      "action": "重复标签"
+      "id": "R720",
+      "hypothesis": "按揭异常",
+      "action": "年份贡献"
+    },
+    {
+      "id": "R721",
+      "hypothesis": "越界",
+      "action": "方向分布"
     }
   ],
-  "resume": "执行 freeze718.md 后复核跨轮重复，继续检验四周期信息和投资品种。",
+  "resume": "先按 design719.md 审核时序和异常制度年份，再检查企业和家庭信用历史版本。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

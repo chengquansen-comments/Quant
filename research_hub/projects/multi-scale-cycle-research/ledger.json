@@ -11494,5 +11494,15 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r717/state.md"
+  },
+  {
+    "id": "US-HOUSING-G2",
+    "asset": "ROUTPUT",
+    "stage": "L2",
+    "metric": "real_growth_first_h2_MSE",
+    "skill": 0.01716074938202686,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r718/results.json"
   }
 ]
