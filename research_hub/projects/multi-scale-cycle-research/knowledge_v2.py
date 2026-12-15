@@ -260,3 +260,46 @@ store("us-phase-revisions",am,"241 个可比季度中 99 个增长和产出价�
     "1965Q3..2026Q2",["design414.md","r414/quarterly.csv","r415/revision.csv","r417/check.json"],
     ["用相邻两个半年的同版折年率之差，同一终点对照 2026Q4 版本。"],
     ["最新共同版和下一版修订不同。缺失三版，阶段持续只有相关窗口的描述意义。"])
+
+cy="7b92156e4783b063fc6a3fe70b972bf427036b53"
+store("us-rolling-phase",cy,"实际产出已知滚动端点有助于估算随后发布版持续反向。与包含四季增长交互的对手相比，178 期 Brier 降低 17.88%。",["ROUTPUT"],
+    "1979Q3..2024Q4",["freeze457.md","r457/results.json","r457/independent.json","r457/pairs.json","r580/tests.csv","r581/intervals.csv"],
+    ["先保持方向一版，再连续反向两版。按冻结组校正，历史受限。"],
+    ["扩大到 R418–578 所有实际块检验，最弱调整 p 为 0.0621。", "最近修订版仅保留 21/45 个原阳性。","转移到资产收益未通过。"],"historical_description",True)
+store("us-rolling-interpretation",cy,"阶段反转不能替代衰退判断。23 次从增长加速转为持续减速的原点中，仅三次接下来的两季首报拼接变化为负。",["ROUTPUT"],
+    "1979Q3..2024Q4",["r479/diagnostics.csv","r481/scores.csv","r483/levels.csv"],
+    ["保留原点版信息和首报口径。"],["整段历史重算后为两次，经济衰退本身还需多指标判断。"])
+store("us-credit-clock",cy,"信用差转窄且工业仍在弱侧的五个原点中，仅一个早于首次工业转强所用的整个经济窗口。",["BAA","AAA","INDPRO"],
+    "1999-09..2026-11",["freeze526.md","r526/pairs.json","r528/clock.csv","r530/visibility.csv"],
+    ["信用侧两月持续在负 10 基点以外，工业用三个月对数变化。"],
+    ["5/5 随后转强确认包含时钟滞后。较早档信用价差仅有后见版本。"],"insufficient_evidence")
+store("us-credit-events",cy,"九次信用收窄后美国市场条件均值优势不能在早期信用档复现。",["BAA","AAA","market","Chips"],
+    "1963-07..2026-11",["r526/controls.csv","r526/independent.json","r527/controls.csv","r532/controls.csv"],
+    ["现代段独立核对，早期事后反证；不合并样本。"],["原始阶段只有九个独立触发期。"],"insufficient_evidence")
+store("us-spf-noise",cy,"预测者分歧降低增长误差规模对简单模型的损失，但复杂模型改善的 98.92% 来自两季。",["RGDP"],
+    "1980Q3..2025Q1",["freeze451.md","r451/results.json","r451/independent.json","r451/pairs.json"],
+    ["下季增长四分位距，标签为首报与调查差的对数幅度。"],["复杂比较未通过校正。"],"falsified_hypothesis",True)
+store("us-core-annual-base",cy,"年度基数和当时价格有助于刻画核心 CPI 同比升降，但相对已知基数的强模型不能通过确认。",["PCPIX"],
+    "2006-03..2025-06",["freeze491.md","r491/independent.json","r491/results.json","r491/pairs.json"],
+    ["t+4 版内比较 t+3 和 t 的同比差。"],["相比复杂基线删两个 12 行段后恶化 3.31%。"],"falsified_hypothesis",True)
+store("us-policy-horizon",cy,"简单利差模型预测六个月有效基金利率变化，误差降低依赖对手和时期。",["FEDFUNDS","GS1","TB3MS"],
+    "2007-05..2026-02",["freeze478.md","r478/results.json","r478/independent.json","r478/pairs.json"],
+    ["两个端点均用 t+8 可见的同一版。"],["相对直接利差模型 MAE 恶化，发布后段 MSE 也反向。"],"falsified_hypothesis",True)
+store("us-curve-crypto",cy,"美债曲率的五个周度加密风险候选在三腿时期均改善复杂基线、恶化简单基线。",["BTC","ETH","Z2ALTUSDT","ETH_BTC"],
+    "2023-04..2026-10",["freeze542.md","r542/state.md","r542/independent.json","r542/pairs.json"],
+    ["原段各 125 周，固定两腿模型再检三腿时期 55 周。"],["首版日期是历史可见代理，未见前瞻为零。"],"falsified_hypothesis",True)
+store("us-stock-bond-clock",cy,"增长与价格对股债同向的历史改善主要来自阶段延续，新增持续转向不足。",["DGS10","US_EQUITY","IEF","TLT"],
+    "1976Q2..2025Q3",["r503/periods.csv","r506/overlap.csv","r507/gain.csv","r509/scores.csv"],
+    ["股票按共同市场区间计算，负利率变化仅作债价方向近似。"],["2000 年以前和 2020 年以后均不稳定。"],"insufficient_evidence")
+store("us-recession-timing",cy,"倒挂触发和失业率提示的时间含义不同。八轮有完整前史的收缩中六轮前一年有倒挂确认。",["GS10","TB3MS","SAHMREALTIME"],
+    "1960-01..2026-11",["r558/dates.csv","r562/cycles.csv","r566/classes.csv","r568/paths.csv"],
+    ["利率按当前档额外滞后两月，Sahm 月份加一。"],["七个随后两年出现收缩的倒挂信号到收缩前月期间，市场有四次上涨。"],"insufficient_evidence")
+store("cn-credit-ex-gov",cy,"2026 年 10 月社融累计少增缺口较 9 月缩小 3400 亿元，扣除政府债券后反而扩大 3608 亿元。",["CN_TSF","CN_M2"],
+    "2026-09..2026-10",["r543/registry.csv","r545/credit.csv","r547/available.csv","r548/coverage.csv"],
+    ["同比额先用同一发布稿中的多增、少增。"],["残差不等于私营借款，宏观共同样本只覆盖十个完整未来月。"])
+store("us-consumption-boundary",cy,"增长阶段方法转移至实际消费时仅通过简单基线，未通过联合高斯残差等强对手。",["RCON"],
+    "1980Q4..2024Q4",["freeze592.md","r592/results.json","r592/independent.json","r592/pairs.json"],
+    ["同样的滚动与标签时钟，173 期。"],["组成与总量不是独立经济档案。"],"falsified_hypothesis",True)
+store("us-lead-matrix",cy,"三组未来经济窗口、每组十二个方向的双基线检验没有完整通过者。",["INDPRO","CPIAUCSL","FEDFUNDS","BAA","AAA"],
+    "2007-05..2026-05",["design593.md","r594/scores.csv","r595/scores.csv","r596/scores.csv","r597/comparison.csv"],
+    ["完整历史按版本日加缓冲，宏观三月变化，至少 84 月训练。"],["通胀对未来信用差的短期增量主要集中在较早重建档。"],"falsified_hypothesis")

@@ -14,7 +14,7 @@
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
 |L2|REJECTED|54|
-|OBSERVATIONAL|DESCRIPTIVE|398|
+|OBSERVATIONAL|DESCRIPTIVE|399|
 
 ## 入口与恢复
 
@@ -637,6 +637,7 @@
 |[R598 条件系数符号](r598/state.md)|[direction.csv](r598/direction.csv)|
 |[R599 尺度归因](r599/state.md)|[scaled.csv](r599/scaled.csv)|
 |[R600 目标与输入时间核验](r600/state.md)|[calendar.csv](r600/calendar.csv)|
+|[R601 四轴比较与跨轮知识整理](r601/state.md)|见该轮记录|
 
 ## 知识与反证
 
@@ -648,6 +649,7 @@
 - [24 笔分配使 60 个跨除息日窗口的正部峰值升高，新增一个触及。](knowledge/cash-liability/v1.json)
 - [交易对数不等于成交额的有效分散程度。](knowledge/cash-market-share/v1.json)
 - [冻结篮子在 UTC 20 时绝对收益目标下，周末效应未满足冻结复核。](knowledge/clock20/v1.json)
+- [2026 年 10 月社融累计少增缺口较 9 月缩小 3400 亿元，扣除政府债券后反而扩大 3608 亿元。](knowledge/cn-credit-ex-gov/v1.json)
 - [动态交易对和固定芯片组平均相关没有稳定的尾部概率增量。](knowledge/correlation-breadth/v1.json)
 - [ETH 持仓对 B 的复核改善同时伴随对 U 和 T 的失利。](knowledge/cot-overlap/v1.json)
 - [按固定剩余期限切换的两币交割日档均有 143 日缺口，七日方向未见改善。](knowledge/delivery-missing/v1.json)
@@ -705,8 +707,20 @@
 - [同一交易所三角价格偏离在控制成交与相对波动后，两个目标的误差均变大。](knowledge/three-pair/v1.json)
 - [BTC/ETH 方向的共同测试原点不能消除各输入的训练覆盖差异。](knowledge/training-support/v1.json)
 - [两次小额国债操作都令扩展模型对 BTC 未来七日下跌的概率大幅上升，实际没有触发。](knowledge/treasury-small/v1.json)
+- [增长阶段方法转移至实际消费时仅通过简单基线，未通过联合高斯残差等强对手。](knowledge/us-consumption-boundary/v1.json)
+- [年度基数和当时价格有助于刻画核心 CPI 同比升降，但相对已知基数的强模型不能通过确认。](knowledge/us-core-annual-base/v1.json)
+- [信用差转窄且工业仍在弱侧的五个原点中，仅一个早于首次工业转强所用的整个经济窗口。](knowledge/us-credit-clock/v1.json)
+- [九次信用收窄后美国市场条件均值优势不能在早期信用档复现。](knowledge/us-credit-events/v1.json)
 - [大中型企业贷款标准未能稳定改善下一季实际增长的首报预测。](knowledge/us-credit-growth/v1.json)
+- [美债曲率的五个周度加密风险候选在三腿时期均改善复杂基线、恶化简单基线。](knowledge/us-curve-crypto/v1.json)
+- [三组未来经济窗口、每组十二个方向的双基线检验没有完整通过者。](knowledge/us-lead-matrix/v1.json)
 - [241 个可比季度中 99 个增长和产出价格阶段与后续重估不同。](knowledge/us-phase-revisions/v1.json)
+- [简单利差模型预测六个月有效基金利率变化，误差降低依赖对手和时期。](knowledge/us-policy-horizon/v1.json)
+- [倒挂触发和失业率提示的时间含义不同。八轮有完整前史的收缩中六轮前一年有倒挂确认。](knowledge/us-recession-timing/v1.json)
+- [阶段反转不能替代衰退判断。23 次从增长加速转为持续减速的原点中，仅三次接下来的两季首报拼接变化为负。](knowledge/us-rolling-interpretation/v1.json)
+- [实际产出已知滚动端点有助于估算随后发布版持续反向。与包含四季增长交互的对手相比，178 期 Brier 降低 17.88%。](knowledge/us-rolling-phase/v1.json)
+- [预测者分歧降低增长误差规模对简单模型的损失，但复杂模型改善的 98.92% 来自两季。](knowledge/us-spf-noise/v1.json)
+- [增长与价格对股债同向的历史改善主要来自阶段延续，新增持续转向不足。](knowledge/us-stock-bond-clock/v1.json)
 - [Bitstamp 美元计价下原历史改善保持，新增目标窗在 Kraken 同样发生逆转。](knowledge/usd-label-transfer/v1.json)
 - [同期 Bitstamp USD 十五分钟标签下双币两项近期 MSE 仍略好，平均绝对误差均更差。](knowledge/venue-resolution/v1.json)
 - [周六状态向后 3–9 日的参照里，完整星期对周末二分的增量未普遍迁移。](knowledge/week-direct-history/v1.json)
@@ -900,12 +914,14 @@
 
 ## 基础协议与输入指纹
 
-[EVIDENCE.md](EVIDENCE.md) · [LEADS.md](LEADS.md) · [MACRO.md](MACRO.md) · [RELEASE.md](RELEASE.md) · [REPLAY.md](REPLAY.md)
+[EVIDENCE.md](EVIDENCE.md) · [LEADS.md](LEADS.md) · [MACRO-INDEX.md](MACRO-INDEX.md) · [MACRO.md](MACRO.md) · [RELEASE.md](RELEASE.md)
 
-[audit.md](audit.md) · [basket.json](basket.json) · [macro-cycles.html](macro-cycles.html) · [range.sha256](range.sha256) · [read-only-check.json](read-only-check.json)
+[REPLAY.md](REPLAY.md) · [audit.md](audit.md) · [basket.json](basket.json) · [design602.md](design602.md) · [macro-cycles.html](macro-cycles.html)
 
-[replay-audit-235.json](replay-audit-235.json) · [replay-audit-251.json](replay-audit-251.json) · [replay-audit-283.json](replay-audit-283.json) · [replay-audit-305.json](replay-audit-305.json) · [replay-audit-332.json](replay-audit-332.json)
+[macro-leads-report.html](macro-leads-report.html) · [macro-leads.html](macro-leads.html) · [range.sha256](range.sha256) · [read-only-check.json](read-only-check.json) · [replay-audit-235.json](replay-audit-235.json)
 
-[replay-audit-372.json](replay-audit-372.json) · [replay-audit-384.json](replay-audit-384.json) · [replay-audit-extension.json](replay-audit-extension.json) · [replay-audit.json](replay-audit.json) · [research-evidence.html](research-evidence.html)
+[replay-audit-251.json](replay-audit-251.json) · [replay-audit-283.json](replay-audit-283.json) · [replay-audit-305.json](replay-audit-305.json) · [replay-audit-332.json](replay-audit-332.json) · [replay-audit-372.json](replay-audit-372.json)
 
-[snapshot.json](snapshot.json) · [sources360.csv](sources360.csv) · [soxs.sha256](soxs.sha256)
+[replay-audit-384.json](replay-audit-384.json) · [replay-audit-extension.json](replay-audit-extension.json) · [replay-audit.json](replay-audit.json) · [research-evidence.html](research-evidence.html) · [snapshot.json](snapshot.json)
+
+[sources360.csv](sources360.csv) · [soxs.sha256](soxs.sha256)

@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-stock-bond-clock",
+  "assets": [
+    "DGS10",
+    "US_EQUITY",
+    "IEF",
+    "TLT"
+  ],
+  "claim": "增长与价格对股债同向的历史改善主要来自阶段延续，新增持续转向不足。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r503/periods.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r506/overlap.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r507/gain.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r509/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "股票按共同市场区间计算，负利率变化仅作债价方向近似。"
+  ],
+  "counterexamples": [
+    "2000 年以前和 2020 年以后均不稳定。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1976Q2..2025Q3",
+  "dependency": []
+}

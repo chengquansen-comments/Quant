@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-rolling-phase",
+  "assets": [
+    "ROUTPUT"
+  ],
+  "claim": "实际产出已知滚动端点有助于估算随后发布版持续反向。与包含四季增长交互的对手相比，178 期 Brier 降低 17.88%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/freeze457.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r457/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r457/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r457/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r580/tests.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r581/intervals.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "先保持方向一版，再连续反向两版。按冻结组校正，历史受限。"
+  ],
+  "counterexamples": [
+    "扩大到 R418–578 所有实际块检验，最弱调整 p 为 0.0621。",
+    "最近修订版仅保留 21/45 个原阳性。",
+    "转移到资产收益未通过。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1979Q3..2024Q4",
+  "dependency": []
+}

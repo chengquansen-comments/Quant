@@ -605,7 +605,8 @@
     "R597 前后段稳定",
     "R598 条件系数符号",
     "R599 尺度归因",
-    "R600 目标与输入时间核验"
+    "R600 目标与输入时间核验",
+    "R601 四轴比较与跨轮知识整理"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -744,27 +745,37 @@
   ],
   "next": [
     {
-      "id": "R601",
-      "hypothesis": "汇总",
-      "action": "四轴研究入口与知识库"
-    },
-    {
       "id": "R602",
-      "hypothesis": "稀疏与信用",
-      "action": "早期贡献和非危机期复制"
+      "hypothesis": "损失贡献",
+      "action": "去少数连续月份"
     },
     {
       "id": "R603",
-      "hypothesis": "发布及时性",
-      "action": "检验测量滞后"
+      "hypothesis": "数据时钟",
+      "action": "同季末先后"
     },
     {
       "id": "R604",
-      "hypothesis": "信用周期",
-      "action": "企业融资与政策指标的替代性"
+      "hypothesis": "信用来源",
+      "action": "三组材料"
+    },
+    {
+      "id": "R605",
+      "hypothesis": "信用方向",
+      "action": "逐季度"
+    },
+    {
+      "id": "R606",
+      "hypothesis": "需求和标准",
+      "action": "区分经济时点"
+    },
+    {
+      "id": "R607",
+      "hypothesis": "未来工业增长",
+      "action": "条件关系"
     }
   ],
-  "resume": "R600 后按 R601 的归纳继续。信用与价格的表面增量不稳定，重点排查早期误差与可见时间。",
+  "resume": "R601 汇总见 LEADS.md，按 design602.md 继续反证。四轴条件检验未稳定通过，R457 仍仅历史受限。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

@@ -1,0 +1,91 @@
+<div id="growth-lead-matrix">
+  <h3>美国四周期的预测增量</h3>
+  <div class="text-small text-muted">均方误差改善率 · 月末扩窗预测 · 月度版数据</div>
+  <div class="viz-controls">
+    <label class="form-label">预测未来
+      <select class="form-select" data-h>
+        <option value="5">第 1–3 个月</option>
+        <option value="8">第 4–6 个月</option>
+        <option value="14">第 10–12 个月</option>
+      </select>
+    </label>
+    <label class="form-label">评分时段
+      <select class="form-select" data-era>
+        <option value="full">全部原点</option>
+        <option value="historical">2015 年 2 月以前</option>
+        <option value="published">2015 年 2 月起</option>
+        <option value="no_crises">剔除两段危机</option>
+      </select>
+    </label>
+  </div>
+  <div class="viz-row">
+    <button type="button" class="btn" data-b="2" aria-pressed="true">控制其他周期</button>
+    <button type="button" class="btn" data-b="1" aria-pressed="false">仅控制目标历史</button>
+  </div>
+  <div class="text-small text-muted">行是新增信息，列是预测目标 · 单位 %</div>
+  <table class="table table-sm text-small" aria-label="信息来源对预测目标的误差改善百分比">
+    <thead><tr><th>来源↓</th><th class="text-end">增长</th><th class="text-end">通胀</th><th class="text-end">货币</th><th class="text-end">信用</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="viz-row text-small"><span>＋ 误差下降</span><span>− 误差上升</span><span>— 同一周期</span></div>
+  <div class="text-small text-muted" data-count aria-live="polite"></div>
+  <hr>
+  <div class="text-small">增长 · 工业产出　通胀 · CPI<br>货币 · 有效联邦基金利率　信用 · Baa−Aaa 利差</div>
+  <div class="text-small text-muted">危机窗口 · 2008–09、2020–21　｜　全套检验通过 0 / 36</div>
+</div>
+<script>
+(()=>{
+  const host=document.getElementById("growth-lead-matrix")
+  const sources=["I","P","M","C"], names=["增长","通胀","货币","信用"]
+  const records={"5":{"full":{"IP":[222,-0.0514591,-0.02039579],"IM":[224,-0.10715303,-0.0671961],"IC":[224,-0.1249769,-0.0702491],"PI":[222,-0.07839455,-0.00804212],"PM":[224,-0.09986778,-0.06843193],"PC":[224,0.17872818,0.21144957],"MI":[222,0.01351218,0.01215885],"MP":[222,-0.0303285,-0.03613216],"MC":[224,-0.09183238,0.05352132],"CI":[222,-0.02591424,0.04351986],"CP":[222,-0.10200127,-0.10153272],"CM":[224,-0.0026038,-0.00129196]},"historical":{"IP":[93,-0.05442205,-0.01432779],"IM":[93,-0.1281494,-0.04923929],"IC":[93,-0.09933961,0.08948447],"PI":[93,0.06820009,0.13951817],"PM":[93,0.18116298,0.13971289],"PC":[93,0.32063909,0.35588472],"MI":[93,0.08292485,-0.05278031],"MP":[93,0.07850422,0.02330998],"MC":[93,-0.08840277,0.18619227],"CI":[93,-0.13007279,-9.656e-05],"CP":[93,-0.17751121,-0.25059813],"CM":[93,-0.06910186,-0.02494864]},"published":{"IP":[129,-0.04820188,-0.02718926],"IM":[131,-0.09038909,-0.07719247],"IC":[131,-0.28533003,-0.43456845],"PI":[129,-0.11071173,-0.0435159],"PM":[131,-0.3242487,-0.22977165],"PC":[131,-0.70887961,-0.16754759],"MI":[129,-0.00179002,0.02409209],"MP":[129,-0.1499701,-0.11087646],"MC":[131,-0.1132835,-0.23884126],"CI":[129,-0.00295221,0.05171821],"CP":[129,-0.01899196,0.02672128],"CM":[131,0.05048966,0.01108475]},"no_crises":{"IP":[164,-0.13603694,-0.03285908],"IM":[166,-0.11517775,-0.02342699],"IC":[166,0.03774636,0.05902498],"PI":[164,-0.02597948,-0.04224441],"PM":[166,-0.44058558,-0.27384605],"PC":[166,-0.21719144,0.04558333],"MI":[164,-0.58304981,-0.35306355],"MP":[164,-0.11213336,0.04787662],"MC":[166,-0.15940455,0.01246509],"CI":[164,0.10088546,0.08815238],"CP":[164,-0.09129915,-0.02725752],"CM":[166,0.00501208,0.01653851]}},"8":{"full":{"IP":[217,-0.03235159,-0.07039564],"IM":[219,-0.06236078,-0.0385792],"IC":[219,-0.07621451,-0.12954841],"PI":[217,-0.04872723,0.02930574],"PM":[219,-0.20611477,-0.04773731],"PC":[219,0.15630701,0.15701048],"MI":[217,0.00482402,0.00069501],"MP":[217,-0.01844323,0.03936681],"MC":[219,0.0159931,-0.0184922],"CI":[217,-0.03085193,0.00090052],"CP":[217,-0.33496793,-0.20584782],"CM":[219,-0.22904375,-0.06513483]},"historical":{"IP":[90,-0.03349471,-0.1165824],"IM":[90,-0.06704942,-0.17279084],"IC":[90,-0.08890108,-0.13592149],"PI":[90,0.1237799,0.273664],"PM":[90,-0.06703138,0.25395471],"PC":[90,0.25409724,0.22403917],"MI":[90,0.12098661,-0.03587629],"MP":[90,0.07672374,0.13751328],"MC":[90,0.04289671,0.02403177],"CI":[90,-0.22853846,-0.17440185],"CP":[90,-0.64397852,-0.390128],"CM":[90,-0.74254726,-0.18176105]},"published":{"IP":[127,-0.0311229,-0.01775496],"IM":[129,-0.06006826,0.01887805],"IC":[129,0.00231904,-0.11219984],"PI":[127,-0.10072736,-0.06561606],"PM":[129,-0.27411998,-0.32113747],"PC":[129,-0.44904274,-0.10943051],"MI":[127,-0.03019176,0.00994978],"MP":[127,-0.12073427,-0.11999748],"MC":[129,-0.15054799,-0.1588753],"CI":[127,0.02873822,0.03888634],"CP":[127,-0.00282521,-0.03438915],"CM":[129,0.02203522,-0.01392824]},"no_crises":{"IP":[156,-0.1293835,-0.00831813],"IM":[158,-0.07838427,-0.00399665],"IC":[158,0.02287377,0.08966618],"PI":[156,-0.15861052,0.00984141],"PM":[158,-0.35003633,-0.35693108],"PC":[158,-0.4079442,-0.06466631],"MI":[156,-0.45808433,0.01706583],"MP":[156,-0.18402289,-0.11799193],"MC":[158,-0.13241707,-0.0043781],"CI":[156,0.0291232,0.08775036],"CP":[156,-0.12119902,-0.09643223],"CM":[158,-0.01157963,-0.1417726]}},"14":{"full":{"IP":[209,-0.0195629,-0.06964257],"IM":[211,-0.10335867,-0.13089912],"IC":[211,0.01938726,-0.08731119],"PI":[209,-0.0128132,0.01490981],"PM":[211,-0.09951974,-0.12450253],"PC":[211,-0.02816972,0.02617433],"MI":[209,-0.06627897,-0.09172218],"MP":[209,-0.05294701,-0.05663693],"MC":[211,0.07492543,-0.01954044],"CI":[209,-0.13941695,-0.15003552],"CP":[209,-0.00913522,0.01294301],"CM":[211,-0.16985075,-0.31604045]},"historical":{"IP":[84,0.00558494,-0.26482523],"IM":[84,-0.34854713,-0.49863659],"IC":[84,0.04930792,-0.06158064],"PI":[84,0.00237208,0.05141956],"PM":[84,-0.59620853,-0.25688122],"PC":[84,0.0166461,0.10724795],"MI":[84,-0.21293523,-0.2690191],"MP":[84,-0.12951723,-0.18740607],"MC":[84,0.19061454,0.05749281],"CI":[84,-1.08304934,-1.0539493],"CP":[84,-0.06606147,-0.07940231],"CM":[84,-2.23734773,-2.7317945]},"published":{"IP":[125,-0.03074764,0.02565468],"IM":[127,-0.08179529,-0.00873593],"IC":[127,-0.10693538,-0.13740143],"PI":[125,-0.0157579,-0.00392436],"PM":[127,-0.05583788,-0.06893799],"PC":[127,-0.21737855,-0.16626254],"MI":[125,-0.03783965,-0.0221166],"MP":[125,-0.01889167,0.01230532],"MC":[127,-0.41350474,-0.19735135],"CI":[125,0.04357056,0.05308694],"CP":[125,0.01618328,0.06371191],"CM":[127,0.01197759,0.00261378]},"no_crises":{"IP":[148,-0.05869712,-0.00398137],"IM":[150,-0.04017529,-0.02438439],"IC":[150,-0.0101357,-0.04336551],"PI":[148,-0.00385308,-0.06456139],"PM":[150,-0.07869463,-0.13553774],"PC":[150,-0.08142408,-0.04566949],"MI":[148,-0.15173272,-0.07588317],"MP":[148,-0.01044074,0.00022386],"MC":[150,-0.12557763,-0.09536136],"CI":[148,0.05213039,0.07995547],"CP":[148,0.00886773,0.04799823],"CM":[150,-0.02554399,-0.06998984]}}}
+  const h=host.querySelector("[data-h]"), era=host.querySelector("[data-era]")
+  const controls=host.querySelectorAll("[data-b]")
+  let model=2
+  function render(){
+    const table=host.querySelector("tbody")
+    table.replaceChildren()
+    controls.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.b)===model)))
+    const data=records[h.value][era.value]
+    const counts=[]
+    for(const [i,s] of sources.entries()){
+      const row=table.insertRow()
+      const label=document.createElement("th")
+      label.scope="row"
+      label.textContent=names[i]
+      row.append(label)
+      for(const [j,t] of sources.entries()){
+        const cell=row.insertCell()
+        cell.className="text-end text-nowrap"
+        if(t===s){cell.textContent="—";continue}
+        const item=data[s+t]
+        const v=item[model]*100
+        const ink=v>0?"--green":"--red"
+        counts.push(item[0])
+        const val=(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(Math.abs(v)<0.1?2:1)
+        cell.textContent=val
+        cell.setAttribute("aria-label",names[i]+"预测"+names[j]+"改善 "+val+"%，样本 "+item[0])
+        cell.style.backgroundColor="color-mix(in srgb, var("+ink+") "+(5+Math.min(26,Math.abs(v)))+"%, transparent)"
+      }
+    }
+    host.querySelector("[data-count]").textContent="每格 "+Math.min(...counts)+"–"+Math.max(...counts)+" 个评分月 · 窗口有重叠"
+  }
+  function restore(state){
+    const s=state?.modelContent
+    if(s && Object.hasOwn(records,s.h) && Object.hasOwn(records[s.h],s.era)){
+      h.value=s.h
+      era.value=s.era
+      model=s.model===1?1:2
+    }
+    render()
+  }
+  function update(){
+    render()
+    window.openai?.setWidgetState?.({modelContent:{h:h.value,era:era.value,model},privateContent:null})?.catch(()=>{})
+  }
+  controls.forEach(b=>b.addEventListener("click",()=>{model=Number(b.dataset.b);update()}))
+  h.addEventListener("change",update)
+  era.addEventListener("change",update)
+  window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)})
+  restore(window.openai?.widgetState)
+})()
+</script>

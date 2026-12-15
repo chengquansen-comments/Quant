@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-credit-events",
+  "assets": [
+    "BAA",
+    "AAA",
+    "market",
+    "Chips"
+  ],
+  "claim": "九次信用收窄后美国市场条件均值优势不能在早期信用档复现。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r526/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r526/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r527/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r532/controls.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "现代段独立核对，早期事后反证；不合并样本。"
+  ],
+  "counterexamples": [
+    "原始阶段只有九个独立触发期。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1963-07..2026-11",
+  "dependency": []
+}

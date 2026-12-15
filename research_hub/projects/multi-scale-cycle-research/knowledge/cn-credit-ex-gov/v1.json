@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "cn-credit-ex-gov",
+  "assets": [
+    "CN_TSF",
+    "CN_M2"
+  ],
+  "claim": "2026 年 10 月社融累计少增缺口较 9 月缩小 3400 亿元，扣除政府债券后反而扩大 3608 亿元。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r543/registry.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r545/credit.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r547/available.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r548/coverage.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同比额先用同一发布稿中的多增、少增。"
+  ],
+  "counterexamples": [
+    "残差不等于私营借款，宏观共同样本只覆盖十个完整未来月。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2026-09..2026-10",
+  "dependency": []
+}

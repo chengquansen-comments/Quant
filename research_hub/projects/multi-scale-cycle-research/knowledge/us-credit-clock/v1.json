@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-credit-clock",
+  "assets": [
+    "BAA",
+    "AAA",
+    "INDPRO"
+  ],
+  "claim": "信用差转窄且工业仍在弱侧的五个原点中，仅一个早于首次工业转强所用的整个经济窗口。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/freeze526.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r526/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r528/clock.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r530/visibility.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "信用侧两月持续在负 10 基点以外，工业用三个月对数变化。"
+  ],
+  "counterexamples": [
+    "5/5 随后转强确认包含时钟滞后。较早档信用价差仅有后见版本。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-09..2026-11",
+  "dependency": []
+}

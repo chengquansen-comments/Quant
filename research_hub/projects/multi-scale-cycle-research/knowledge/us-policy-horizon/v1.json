@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-policy-horizon",
+  "assets": [
+    "FEDFUNDS",
+    "GS1",
+    "TB3MS"
+  ],
+  "claim": "简单利差模型预测六个月有效基金利率变化，误差降低依赖对手和时期。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/freeze478.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r478/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r478/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r478/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "两个端点均用 t+8 可见的同一版。"
+  ],
+  "counterexamples": [
+    "相对直接利差模型 MAE 恶化，发布后段 MSE 也反向。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007-05..2026-02",
+  "dependency": []
+}

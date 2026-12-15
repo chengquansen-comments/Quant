@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-spf-noise",
+  "assets": [
+    "RGDP"
+  ],
+  "claim": "预测者分歧降低增长误差规模对简单模型的损失，但复杂模型改善的 98.92% 来自两季。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/freeze451.md",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r451/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r451/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r451/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "下季增长四分位距，标签为首报与调查差的对数幅度。"
+  ],
+  "counterexamples": [
+    "复杂比较未通过校正。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1980Q3..2025Q1",
+  "dependency": []
+}

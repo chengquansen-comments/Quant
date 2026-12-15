@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "us-recession-timing",
+  "assets": [
+    "GS10",
+    "TB3MS",
+    "SAHMREALTIME"
+  ],
+  "claim": "倒挂触发和失业率提示的时间含义不同。八轮有完整前史的收缩中六轮前一年有倒挂确认。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r558/dates.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r562/cycles.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r566/classes.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/7b92156e4783b063fc6a3fe70b972bf427036b53/research_hub/projects/multi-scale-cycle-research/r568/paths.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "利率按当前档额外滞后两月，Sahm 月份加一。"
+  ],
+  "counterexamples": [
+    "七个随后两年出现收缩的倒挂信号到收缩前月期间，市场有四次上涨。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1960-01..2026-11",
+  "dependency": []
+}
