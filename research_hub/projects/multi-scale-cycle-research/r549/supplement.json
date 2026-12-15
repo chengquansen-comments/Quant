@@ -1,0 +1,33 @@
+{
+  "pmi": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html",
+    "sha256": "3fd5a5b7d8e4f6772bf2ff9992e516728f093701c6c7525ad8b1b7ff6f46246b",
+    "released_cn": "2026-11-30 09:30:00",
+    "eligible_cn": "2026-12-03 00:00:00",
+    "eligible_at_cut": true,
+    "new_order": 49.4
+  },
+  "ppi": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+    "sha256": "e2288949b5ca15bfe8fa2543af0c55201007048a58eda143fd1d7800725f6296",
+    "released_cn": "2026-12-09 09:30:00",
+    "eligible_cn": "2026-12-12 00:00:00",
+    "eligible_at_cut": true,
+    "ppi_yoy": 5.3,
+    "ppi_mom": -0.3
+  },
+  "xinhua": {
+    "url": "https://www1.xinhuanet.com/fortune/20261214/02d5779c60e8400aa1fd0c8cde4eb8c9/c.html",
+    "sha256": "d26d071043ecd4490a74b31f3ed087adb754cdeb633c5b5a99ed8ae385f45394",
+    "released_cn": "2026-12-14 17:07:20",
+    "eligible_cn": "2026-12-17 00:00:00",
+    "eligible_at_cut": false,
+    "m2": 361.04,
+    "m2_yoy": 7.1,
+    "tsf": 302100,
+    "gov": 127800,
+    "total_yoy": -31800,
+    "gov_yoy": -3692.0,
+    "residual_yoy": -28108.0
+  }
+}

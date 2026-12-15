@@ -1,0 +1,3 @@
+target,n,pos,neg,zero,years,outcome
+growth,10,5,5,0,2,BLOCKED
+price,10,8,2,0,2,BLOCKED

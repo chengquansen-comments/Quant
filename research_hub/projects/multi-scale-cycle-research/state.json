@@ -547,7 +547,14 @@
     "R539 美国资产周波动",
     "R540 美国资产风险方向",
     "R541 月度状态归因",
-    "R542 周度曲率独立复核"
+    "R542 周度曲率独立复核",
+    "R543 中国宏观首版时钟",
+    "R544 合并报告中的广义货币",
+    "R545 社融政府债券分解",
+    "R546 订单和价格回填",
+    "R547 经济与可见月",
+    "R548 未来一月支持",
+    "R549 十一月补充登记"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -685,37 +692,47 @@
   ],
   "next": [
     {
-      "id": "R543",
-      "hypothesis": "中国宏观原档",
-      "action": "可用时钟"
+      "id": "R550",
+      "hypothesis": "美国广义货币",
+      "action": "同版历史"
     },
     {
-      "id": "R544",
-      "hypothesis": "广义货币",
-      "action": "合并公告"
+      "id": "R551",
+      "hypothesis": "先后关系",
+      "action": "分解"
     },
     {
-      "id": "R545",
-      "hypothesis": "信用分解",
-      "action": "政府债券贡献"
+      "id": "R552",
+      "hypothesis": "下一完整年度",
+      "action": "首报"
     },
     {
-      "id": "R546",
-      "hypothesis": "采购经理指数",
-      "action": "回填"
+      "id": "R553",
+      "hypothesis": "超预期",
+      "action": "增量"
     },
     {
-      "id": "R547",
-      "hypothesis": "宏观状态",
-      "action": "经济月与发布月"
+      "id": "R554",
+      "hypothesis": "修订",
+      "action": "同版水平"
     },
     {
-      "id": "R548",
-      "hypothesis": "后续价格与增长",
-      "action": "支持度"
+      "id": "R555",
+      "hypothesis": "方向切换",
+      "action": "基数之外"
+    },
+    {
+      "id": "R556",
+      "hypothesis": "资产",
+      "action": "回报"
+    },
+    {
+      "id": "R557",
+      "hypothesis": "资产",
+      "action": "风险"
     }
   ],
-  "resume": "美国曲率五项复核均未通过。接续 design543.md 核对中国月度发布时钟。",
+  "resume": "按 design550.md 复核广义货币数量。中国观察样本极短，未建预测模型。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

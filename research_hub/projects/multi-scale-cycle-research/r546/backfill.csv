@@ -1,0 +1,5 @@
+item,months,valid,late_only,changed,max_gap,min_lag_days
+order,34,23,11,0,0,-1
+export,34,23,11,0,0,-1
+ppi,23,23,0,0,0,12
+yoy,23,23,0,0,0,12
