@@ -1,0 +1,14 @@
+{
+  "n": 718,
+  "clock_mismatches": 0,
+  "bootstrap_checks": 16,
+  "maximum_differences": {
+    "sign": 0.0,
+    "y": 0.0,
+    "U": 0.0,
+    "S": 0.0,
+    "C": 0.0,
+    "H": 0.0,
+    "now": 0.0
+  }
+}
