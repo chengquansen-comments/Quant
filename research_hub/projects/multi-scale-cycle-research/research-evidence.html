@@ -66,7 +66,7 @@
   --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
   --muted-foreground: var(
     --color-text-secondary,
-    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
   );
   --accent: var(
     --color-background-info,
@@ -110,6 +110,13 @@
   --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
 
   /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
   --font-sans:
     -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
     Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
@@ -413,9 +420,17 @@ pre code {
   box-shadow: none !important;
 }
 
-[data-codex-dashboard-annotation-hover],
-[data-codex-dashboard-annotation-hover] * {
-  cursor: var(--codex-dashboard-review-cursor, crosshair) !important;
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role=&quot;tooltip&quot;], [data-visualize-tooltip-root]) {
+  display: none !important;
 }
 
 @supports not (top: anchor(top)) {
@@ -460,6 +475,7 @@ pre code {
 
 [data-codex-dashboard-note-marker] {
   position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
   left: 100%;
   top: 0;
   transform: translate(-50%, -50%);
@@ -473,7 +489,6 @@ pre code {
 }
 
 [data-codex-dashboard-note-marker]:enabled {
-  cursor: pointer;
   pointer-events: auto;
 }
 
@@ -486,6 +501,26 @@ pre code {
   &gt; :is(experimental-dash-block, dash-block)::part(header) {
   touch-action: auto;
   user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot&#x27;s outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend &gt; g &gt; [data-plot-highlight=&quot;guide&quot;] + circle[data-plot-highlight=&quot;point&quot;]:last-child,
+.viz-scatter-trend:not(:focus-visible) &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  fill: none;
+  stroke: currentColor;
 }
 
 .tooltip {
@@ -503,29 +538,62 @@ pre code {
     var(--tooltip-available-height, calc(100vh - 10px)),
     calc(100vh - 10px)
   );
-  border: 1px solid var(--border);
-  corner-shape: var(--corner-shape);
   overflow-wrap: break-word;
   white-space: normal;
   pointer-events: none;
   user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
   font-family: var(--font-sans);
   padding: 5px 12px;
   border-color: color-mix(
     in oklab,
-    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
     transparent
   );
   border-radius: var(--radius-2xl);
-  color: light-dark(var(--primary-foreground), var(--foreground));
-  background: light-dark(var(--foreground), var(--popover));
-  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
   letter-spacing: -0.15px;
   font-size: calc(var(--font-size-base) * 14 / 16);
   font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
   font-weight: 600;
   line-height: 18px;
   text-align: center;
+}
+
+body .tooltip.viz-readout &gt; strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout &gt; span:has(&gt; b),
+:root .tooltip.viz-readout &gt; span:has(&gt; b) &gt; b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading=&quot;single&quot;] &gt; span &gt; .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout &gt; span &gt; i {
+  top: 0.5lh;
+  translate: 0 -50%;
 }
 
 .viz-grid {
@@ -1436,6 +1504,7 @@ textarea.form-control {
 @supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
   /* Match the host&#x27;s proportional text-sm scale at every text preference. */
   .tooltip,
+  body .tooltip.viz-readout,
   .viz-badge,
   .btn,
   .nav-link,
@@ -1477,7 +1546,8 @@ textarea.form-control {
     );
   }
 
-  .tooltip {
+  .tooltip,
+  body .tooltip.viz-readout {
     font-weight: if(
       style(--corner-shape: round): 600; else: var(--font-weight-normal)
     );
@@ -1585,6 +1655,9 @@ textarea.form-control {
 svg {
   display: block;
   max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$=&quot;%&quot;])) {
   height: auto;
 }
 
@@ -1689,6 +1762,90 @@ html&gt;body{padding:0}&lt;/style&gt;
       apply(postHostMessage, hostPort, [{ type, ...payload }]);
     }
   };
+  // The preview shell owns image writes. Match the Page host&#x27;s one trusted
+  // menu click, then pass only that PNG over a single-use reply port. Capture
+  // the browser methods before the authored fragment can replace them.
+  if (initialGlobals.copyCapability) {
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const path = Event.prototype.composedPath;
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const matches = Element.prototype.matches;
+    const label = getPrototypeGetter(Node.prototype, &quot;textContent&quot;);
+    const phase = getPrototypeGetter(Event.prototype, &quot;eventPhase&quot;);
+    const now = performance.now.bind(performance);
+    const send = parentWindow.postMessage.bind(parentWindow);
+    const Channel = MessageChannel;
+    let click;
+    globalThis.addEventListener(
+      &quot;click&quot;,
+      (event) =&gt; {
+        if (!event.isTrusted) return;
+        click = undefined;
+        const nodes = apply(path, event, []);
+        for (let i = 0; i &lt; nodes.length; i++) {
+          const node = nodes[i];
+          if (
+            node instanceof Element &amp;&amp;
+            apply(matches, node, [
+              &#x27;[role=&quot;menu&quot;]:popover-open &gt; button[role=&quot;menuitem&quot;][data-dashboard-action=&quot;copyImage&quot;]:enabled:not([aria-disabled=&quot;true&quot;])&#x27;,
+            ]) &amp;&amp;
+            apply(label, node, []) === &quot;Copy as image&quot;
+          ) {
+            click = { event, used: false, expires: now() + 5000 };
+            return;
+          }
+        }
+      },
+      true,
+    );
+    globalThis.addEventListener(
+      &quot;visualization-copy-image&quot;,
+      (event) =&gt; {
+        const current = click;
+        if (
+          !current ||
+          current.used ||
+          !current.event.isTrusted ||
+          !apply(phase, current.event, [])
+        )
+          return;
+        current.used = true;
+        const { port1, port2 } = new Channel();
+        const receipt = new Promise((resolve, reject) =&gt; {
+          const timer = globalThis.setTimeout(() =&gt; {
+            port1.close();
+            resolve(false);
+          }, 5500);
+          port1.onmessage = ({ data }) =&gt; {
+            globalThis.clearTimeout(timer);
+            port1.close();
+            if (data !== true &amp;&amp; current !== click)
+              reject(new Error(&quot;Copy superseded&quot;));
+            else resolve(data === true ? undefined : false);
+          };
+        });
+        // In WebKit only a window message sent during the click, before PNG
+        // encoding or a MessagePort hop, carries the browser&#x27;s user gesture.
+        send(
+          {
+            type: &quot;dashboard-copy-image&quot;,
+            capability: initialGlobals.copyCapability,
+          },
+          &quot;*&quot;,
+          [port2],
+        );
+        event.detail.respondWith(receipt);
+        Promise.resolve(event.detail.png).then(
+          (png) =&gt;
+            port1.postMessage(
+              current === click &amp;&amp; now() &lt;= current.expires ? png : null,
+            ),
+          () =&gt; port1.postMessage(null),
+        );
+      },
+      true,
+    );
+  }
   const openExternal = ({ href }) =&gt; {
     if (globalThis.navigator.userActivation?.isActive === true) {
       postToHost(&quot;open-external&quot;, { href });
@@ -1995,12 +2152,27 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 &lt;div id=&quot;research-evidence&quot; class=&quot;tabular-nums&quot;&gt;
   &lt;div class=&quot;nav nav-pills&quot; role=&quot;tablist&quot; aria-label=&quot;研究证据&quot;&gt;
-    &lt;button class=&quot;nav-link active&quot; id=&quot;qe-a&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;qe-update&quot;&gt;盘前更新&lt;/button&gt;
+    &lt;button class=&quot;nav-link active&quot; id=&quot;qe-e&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;qe-forward&quot;&gt;实测&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;qe-a&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;qe-update&quot;&gt;盘前更新&lt;/button&gt;
     &lt;button class=&quot;nav-link&quot; id=&quot;qe-b&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;qe-calendar&quot;&gt;日历反证&lt;/button&gt;
     &lt;button class=&quot;nav-link&quot; id=&quot;qe-c&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;qe-path&quot;&gt;原线风险&lt;/button&gt;
-    &lt;button class=&quot;nav-link&quot; id=&quot;qe-d&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;qe-pending&quot;&gt;前置记录&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;qe-d&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;qe-pending&quot;&gt;待评分&lt;/button&gt;
   &lt;/div&gt;
-  &lt;section id=&quot;qe-update&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;qe-a&quot;&gt;
+  &lt;section id=&quot;qe-forward&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;qe-e&quot;&gt;
+    &lt;h3&gt;普通日振幅 · 12 月 14 日&lt;/h3&gt;
+    &lt;div class=&quot;text-small&quot;&gt;纽约时间 · 1 个前置原点 · 实际最高价相对最低价的涨幅&lt;/div&gt;
+    &lt;table class=&quot;table table-sm&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;资产与起点&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;实际&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;基础 C&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;加日程&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;BTC 08:15&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.648%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.716%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.642%&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;ETH 08:15&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.688%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.697%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.630%&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;BTC 13:45&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0.770%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1.170%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1.167%&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;ETH 13:45&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1.012%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1.233%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1.227%&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class=&quot;text-small&quot;&gt;早盘 30 分钟 · 下午 105 分钟 · 事件日样本 0&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;qe-update&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;qe-a&quot; hidden&gt;
     &lt;h3&gt;SOXS · 纽约 09:20 更新对五日触及的估计&lt;/h3&gt;
     &lt;div class=&quot;text-small&quot;&gt;2023-01-03 至 2026-10-15 · 950 个原点 · 190 个分离窗口&lt;/div&gt;
     &lt;table class=&quot;table table-sm&quot;&gt;
@@ -2041,16 +2213,16 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;text-small&quot;&gt;同一路径重复观察 · 各行不可相加&lt;/div&gt;
   &lt;/section&gt;
   &lt;section id=&quot;qe-pending&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;qe-d&quot; hidden&gt;
-    &lt;h3&gt;WEEK-DIRECT 1.0 · 等待标签&lt;/h3&gt;
+    &lt;h3&gt;前置记录 · 12 月 15 日&lt;/h3&gt;
     &lt;table class=&quot;table table-sm&quot;&gt;
       &lt;tbody&gt;
-        &lt;tr&gt;&lt;th&gt;记录时间 UTC&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;2026-12-14 03:17&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;th&gt;最后价格日&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;2026-12-12&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;th&gt;目标日期 UTC&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;2026-12-15 至 12-21&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;th&gt;已评分 / 全部&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;0 / 28&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;目标&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;目标日&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;待评分&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;双币下午振幅&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;纽约 12-15&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;同步与相对波动&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;UTC 12-15&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;四币直接预测&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;UTC 12-15 至 21&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;28&lt;/td&gt;&lt;/tr&gt;
       &lt;/tbody&gt;
     &lt;/table&gt;
-    &lt;div class=&quot;text-small&quot;&gt;4 个资产 · 7 个期限 · 1 个共同信息原点&lt;/div&gt;
+    &lt;div class=&quot;text-small&quot;&gt;各批次内共用一个信息原点&lt;/div&gt;
   &lt;/section&gt;
 &lt;/div&gt;
 &lt;style&gt;
@@ -2098,15 +2270,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     window.crypto?.randomUUID?.() ?? Date.now().toString(36)
   }`;
   const tooltipGap = 5;
-  const hoverDelay = 700;
-  const skipDelay = 300;
   let activeTrigger = null;
-  let pendingTrigger = null;
   let tooltip = null;
-  let openTimeout = null;
   let autoUpdateCleanup = null;
   let positionRequest = 0;
-  let skipDelayUntil = 0;
   let lastPointerWasTouch = false;
   let pinnedByTouch = false;
 
@@ -2153,15 +2320,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
     }
   };
-  const clearOpenTimeout = () =&gt; {
-    if (openTimeout != null) {
-      window.clearTimeout(openTimeout);
-      openTimeout = null;
-    }
-    pendingTrigger = null;
-  };
-  const closeTooltip = (activateSkipDelay = true) =&gt; {
-    clearOpenTimeout();
+  const closeTooltip = () =&gt; {
     pinnedByTouch = false;
     positionRequest += 1;
     autoUpdateCleanup?.();
@@ -2172,9 +2331,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     setDescribedBy(activeTrigger, false);
     activeTrigger = null;
     tooltip?.remove();
-    if (activateSkipDelay) {
-      skipDelayUntil = Date.now() + skipDelay;
-    }
   };
   const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
     const request = ++positionRequest;
@@ -2210,7 +2366,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       })
       .catch(() =&gt; {
         if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
-          closeTooltip(false);
+          closeTooltip();
         }
       });
   };
@@ -2219,7 +2375,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (!trigger.isConnected || content.length === 0) {
       return;
     }
-    clearOpenTimeout();
     if (activeTrigger === trigger) {
       return;
     }
@@ -2238,32 +2393,8 @@ html&gt;body{padding:0}&lt;/style&gt;
         updatePosition(trigger, floating, positioning);
       });
     }).catch(() =&gt; {
-      if (request === positionRequest) closeTooltip(false);
+      if (request === positionRequest) closeTooltip();
     });
-  };
-  const requestOpen = (trigger, immediate = false) =&gt; {
-    if (
-      getContent(trigger).length === 0 ||
-      activeTrigger === trigger ||
-      pendingTrigger === trigger
-    ) {
-      return;
-    }
-    clearOpenTimeout();
-    pendingTrigger = trigger;
-    const delay =
-      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
-        ? 0
-        : hoverDelay;
-    if (delay === 0) {
-      openTooltip(trigger);
-      return;
-    }
-    openTimeout = window.setTimeout(() =&gt; {
-      openTimeout = null;
-      pendingTrigger = null;
-      openTooltip(trigger);
-    }, delay);
   };
   const handlePointerOpen = (event) =&gt; {
     if (event.pointerType === &quot;touch&quot;) {
@@ -2273,7 +2404,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
       return;
     }
-    requestOpen(trigger);
+    openTooltip(trigger);
   };
   const handlePointer = (event) =&gt; {
     lastPointerWasTouch =
@@ -2301,7 +2432,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     pinnedByTouch = activeTrigger === trigger;
     window.setTimeout(() =&gt; {
       if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
-        closeTooltip(false);
+        closeTooltip();
       }
     }, 0);
   };
@@ -2313,14 +2444,14 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
       return;
     }
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
+    if (activeTrigger === trigger) {
       closeTooltip();
     }
   };
   const handleFocusIn = (event) =&gt; {
     const trigger = getTrigger(event);
     if (trigger?.matches(&quot;:focus-visible&quot;)) {
-      requestOpen(trigger, true);
+      openTooltip(trigger);
     }
   };
   const handleKeyDown = (event) =&gt; {
@@ -2331,7 +2462,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const handleContextMenu = (event) =&gt; {
     lastPointerWasTouch = false;
     const trigger = getTrigger(event);
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
+    if (activeTrigger === trigger) {
       closeTooltip();
     }
   };
@@ -2353,17 +2484,81 @@ html&gt;body{padding:0}&lt;/style&gt;
     handledEvents.add(event);
     handlers[event.type](event);
   };
-  const discoverRoots = (node) =&gt; {
-    if (node.shadowRoot) listen(node.shadowRoot);
-    for (const element of node.querySelectorAll(&quot;*&quot;)) {
-      if (element.shadowRoot) listen(element.shadowRoot);
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) =&gt; {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches(&#x27;g[aria-label=&quot;dot&quot;]&#x27;) ||
+      group.getAttribute(&quot;transform&quot;) !== dots.getAttribute(&quot;transform&quot;) ||
+      getComputedStyle(group).textAnchor !== &quot;middle&quot;
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll(&quot;circle&quot;)) {
+      const center = `translate(${dot.getAttribute(&quot;cx&quot;)},${dot.getAttribute(&quot;cy&quot;)})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
     }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll(&#x27;text[y=&quot;0.32em&quot;]:not([dy])&#x27;)) {
+      const r = radii.get(label.getAttribute(&quot;transform&quot;));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) &lt;= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y &gt;= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute(&quot;dy&quot;, offset);
+      label.classList.add(&quot;viz-point-label&quot;);
+    }
+  };
+  const discover = (element) =&gt; {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute(&quot;data-plot-auto-ink&quot;)) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches(&#x27;g[aria-label=&quot;line&quot;] &gt; path:only-child&#x27;)) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;) &amp;&amp;
+        plot.querySelectorAll(&#x27;:scope &gt; g:is([aria-label=&quot;line&quot;], [aria-label=&quot;area&quot;])&#x27;)
+          .length === 1
+      ) plot.classList.add(&quot;viz-scatter-trend&quot;);
+    }
+    if (element.matches(&#x27;.viz-scatter-trend &gt; g &gt; line[data-plot-highlight=&quot;guide&quot;]&#x27;)) {
+      // Paint the guide behind the dots so it doesn&#x27;t bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;);
+      if (dots?.compareDocumentPosition(group) &amp; Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady &amp;&amp; element.hasAttribute(&quot;data-tooltip&quot;)) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() =&gt; {});
+    }
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) discover(element);
   };
   const listen = (root) =&gt; {
     if (roots.has(root)) return;
     for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
     const observer = new window.MutationObserver((records) =&gt; {
-      for (const { addedNodes } of records) {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === &quot;attributes&quot; &amp;&amp; target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
         for (const node of addedNodes) {
           if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
         }
@@ -2374,9 +2569,9 @@ html&gt;body{padding:0}&lt;/style&gt;
           roots.delete(root);
         }
       }
-      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip();
     });
-    observer.observe(root, { childList: true, subtree: true });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: [&quot;data-tooltip&quot;] });
     roots.set(root, () =&gt; {
       observer.disconnect();
       for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
@@ -2384,7 +2579,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     discoverRoots(root);
   };
   const destroy = () =&gt; {
-    closeTooltip(false);
+    closeTooltip();
     lastPointerWasTouch = false;
     for (const cleanup of roots.values()) cleanup();
     roots.clear();
@@ -2393,7 +2588,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   // Events between children of one shadow root never reach the document.
   listen(document);
-  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (!event.persisted) destroy();
+  });
 })();
 &lt;/script&gt;
 &lt;script id=&quot;codex-visualization-tabs&quot;&gt;
@@ -2457,10 +2655,11 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   document.addEventListener(&quot;click&quot;, interact);
   document.addEventListener(&quot;keydown&quot;, interact);
-  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (event.persisted) return;
     document.removeEventListener(&quot;click&quot;, interact);
     document.removeEventListener(&quot;keydown&quot;, interact);
-  }, { once: true });
+  });
 })();
 &lt;/script&gt;
 &lt;script id=&quot;codex-visualization-carousel&quot;&gt;
@@ -2643,17 +2842,14 @@ html&gt;body{padding:0}&lt;/style&gt;
       document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
       document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
       window.addEventListener(&quot;blur&quot;, endPointerSelection);
-      window.addEventListener(
-        &quot;pagehide&quot;,
-        () =&gt; {
-          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
-          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
-          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
-          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
-          window.removeEventListener(&quot;resize&quot;, sizePicker);
-        },
-        { once: true },
-      );
+      window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        if (event.persisted) return;
+        document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+        document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+        document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+        window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+        window.removeEventListener(&quot;resize&quot;, sizePicker);
+      });
       root.append(controls, status);
       select(0);
     }
@@ -2768,7 +2964,74 @@ html&gt;body{padding:0}&lt;/style&gt;
   if (isShare) {
     globalThis.addEventListener("pagehide", persistSize);
   }
+  // The frame bootstrap removes this capability before running the fragment.
+  // A navigated frame or an ordinary message cannot authorize clipboard access.
+  const copyCapability = frame.hasAttribute("data-dashboard-copy")
+    ? globalThis.crypto?.randomUUID?.()
+    : undefined;
+  if (copyCapability) {
+    globalThis.addEventListener("message", async (event) => {
+      if (
+        event.source !== frame.contentWindow ||
+        event.origin !== "null" ||
+        event.data?.type !== "dashboard-copy-image" ||
+        event.data.capability !== copyCapability ||
+        event.ports.length !== 1
+      )
+        return;
+      const [reply] = event.ports;
+      const active = () =>
+        document.hasFocus() &&
+        document.activeElement === frame &&
+        globalThis.navigator.userActivation?.isActive;
+      let timeout;
+      let copied = false;
+      try {
+        if (!active()) throw new Error("Copy requires a click");
+        // Give write() the promise during the gesture. Bound the bytes just
+        // like the Page host. The browser decodes and sanitizes image/png.
+        const png = new Promise((resolve, reject) => {
+          timeout = globalThis.setTimeout(
+            () => reject(new Error("Copy expired")),
+            5000,
+          );
+          reply.onmessage = ({ data }) => {
+            if (
+              active() &&
+              data instanceof Blob &&
+              data.type === "image/png" &&
+              data.size > 0 &&
+              data.size <= 16 * 1024 * 1024
+            )
+              resolve(data);
+            else reject(new Error("Image unavailable"));
+          };
+        });
+        // Denied writes may never read the promise.
+        void png.catch(() => {});
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": png }),
+        ]);
+        copied = true;
+      } catch {
+        return;
+      } finally {
+        globalThis.clearTimeout(timeout);
+        reply.postMessage(copied);
+        reply.close();
+      }
+      // The guest supplies the picture. Report the write in trusted host UI.
+      const status = document.createElement("div");
+      status.setAttribute("role", "status");
+      status.style.cssText =
+        "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:12px;background:CanvasText;color:Canvas;font:14px system-ui";
+      document.body.append(status);
+      status.textContent = "Chart image copied";
+      globalThis.setTimeout(() => status.remove(), 2400);
+    });
+  }
   const initialGlobals = {
+    copyCapability,
     widgetState: state,
     statePersistence: storage == null ? "none" : "local",
   };
