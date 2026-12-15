@@ -1,0 +1,4 @@
+sample,n,pos,neg,flat,against_nominal,offset,amplify,aggregation_flip,moving_horizon_flip,largest,at
+full,180,84,96,0,43,114,60,28,28,2.9206,1981Q4
+earlier,70,37,33,0,15,46,21,10,8,2.9206,1981Q4
+later,110,47,63,0,28,68,39,18,20,1.755,2008Q1

@@ -14408,5 +14408,105 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r931/state.md"
+  },
+  {
+    "id": "r932-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r932/state.md"
+  },
+  {
+    "id": "r933-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r933/state.md"
+  },
+  {
+    "id": "r934-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r934/state.md"
+  },
+  {
+    "id": "r935-g",
+    "asset": "g",
+    "stage": "L1",
+    "skill": -0.0255758574558,
+    "n": 121,
+    "outcome": "REJECTED",
+    "path": "r935/scores.csv",
+    "metric": "real_bill_annual_error_MSE"
+  },
+  {
+    "id": "r935-p",
+    "asset": "p",
+    "stage": "L1",
+    "skill": -0.021279117503,
+    "n": 121,
+    "outcome": "REJECTED",
+    "path": "r935/scores.csv",
+    "metric": "real_bill_annual_error_MSE"
+  },
+  {
+    "id": "r936-market",
+    "asset": "market",
+    "stage": "L1",
+    "skill": -0.00878646389708,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r936/scores.csv",
+    "metric": "real_bill_asset_MSE"
+  },
+  {
+    "id": "r936-Chips",
+    "asset": "Chips",
+    "stage": "L1",
+    "skill": -0.0165746741906,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r936/scores.csv",
+    "metric": "real_bill_asset_MSE"
+  },
+  {
+    "id": "r936-Banks",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0108980941735,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r936/scores.csv",
+    "metric": "real_bill_asset_MSE"
+  },
+  {
+    "id": "r936-Oil",
+    "asset": "Oil",
+    "stage": "L1",
+    "skill": -0.00994542204731,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r936/scores.csv",
+    "metric": "real_bill_asset_MSE"
+  },
+  {
+    "id": "r936-Gold",
+    "asset": "Gold",
+    "stage": "L1",
+    "skill": -0.0069299943644,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r936/scores.csv",
+    "metric": "real_bill_asset_MSE"
+  },
+  {
+    "id": "r937-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r937/state.md"
+  },
+  {
+    "id": "r938-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r938/state.md"
   }
 ]

@@ -936,7 +936,14 @@
     "R928 四轴传导",
     "R929 行业",
     "R930 集中度",
-    "R931 流量限制"
+    "R931 流量限制",
+    "R932 实际短票",
+    "R933 名义与价格预期",
+    "R934 企业信用",
+    "R935 经济意外",
+    "R936 行业表现",
+    "R937 独立变动",
+    "R938 稳健性"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1077,42 +1084,57 @@
   ],
   "next": [
     {
-      "id": "R932",
-      "hypothesis": "预期实际利率",
-      "action": "期限选择"
+      "id": "R939",
+      "hypothesis": "真实时点利率",
+      "action": "同日"
     },
     {
-      "id": "R933",
-      "hypothesis": "修订",
-      "action": "分解"
+      "id": "R940",
+      "hypothesis": "历史改写",
+      "action": "分离"
     },
     {
-      "id": "R934",
-      "hypothesis": "信用",
-      "action": "调查供需"
+      "id": "R941",
+      "hypothesis": "名义分解",
+      "action": "方向"
     },
     {
-      "id": "R935",
-      "hypothesis": "年度增速",
-      "action": "意外"
+      "id": "R942",
+      "hypothesis": "反转",
+      "action": "经济时钟"
     },
     {
-      "id": "R936",
-      "hypothesis": "资产",
-      "action": "行业"
+      "id": "R943",
+      "hypothesis": "四轴",
+      "action": "提前"
     },
     {
-      "id": "R937",
-      "hypothesis": "残差",
+      "id": "R944",
+      "hypothesis": "行业",
+      "action": "回报"
+    },
+    {
+      "id": "R945",
+      "hypothesis": "加密与交易所",
+      "action": "边界"
+    },
+    {
+      "id": "R946",
+      "hypothesis": "风险",
+      "action": "极端"
+    },
+    {
+      "id": "R947",
+      "hypothesis": "稳健",
+      "action": "冲击"
+    },
+    {
+      "id": "R948",
+      "hypothesis": "解释",
       "action": "独立性"
-    },
-    {
-      "id": "R938",
-      "hypothesis": "闭环",
-      "action": "证据"
     }
   ],
-  "resume": "继续 design932.md，不把公开落后期与经济窗口重合。",
+  "resume": "按 design939.md 核验 DFII10 与 DGS10 两条当时曲线。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
