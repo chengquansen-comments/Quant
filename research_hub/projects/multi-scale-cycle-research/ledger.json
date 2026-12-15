@@ -4788,5 +4788,91 @@
     "outcome": "BLOCKED",
     "path": "r425/scores.csv",
     "metric": "quarter_vol_MSE_vs_C"
+  },
+  {
+    "id": "r426-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r426/state.md"
+  },
+  {
+    "id": "r427-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.151612699904,
+    "n": 182,
+    "outcome": "REJECTED",
+    "path": "r427/scores.csv",
+    "metric": "SPF_extension_MSE"
+  },
+  {
+    "id": "r427-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": 0.064429450014,
+    "n": 182,
+    "outcome": "REJECTED",
+    "path": "r427/scores.csv",
+    "metric": "SPF_extension_MSE"
+  },
+  {
+    "id": "r428-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": -0.0109717983931,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r428/scores.csv",
+    "metric": "SPF_extension_Brier"
+  },
+  {
+    "id": "r428-g-2",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": -0.0296039993895,
+    "n": 176,
+    "outcome": "REJECTED",
+    "path": "r428/scores.csv",
+    "metric": "SPF_extension_Brier"
+  },
+  {
+    "id": "r428-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.00931918205622,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r428/scores.csv",
+    "metric": "SPF_extension_Brier"
+  },
+  {
+    "id": "r428-p-2",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": 0.00484539306561,
+    "n": 176,
+    "outcome": "REJECTED",
+    "path": "r428/scores.csv",
+    "metric": "SPF_extension_Brier"
+  },
+  {
+    "id": "r429-g-1",
+    "asset": "US_g",
+    "stage": "L1",
+    "skill": 0.00612781378245,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r429/scores.csv",
+    "metric": "slope_Brier"
+  },
+  {
+    "id": "r429-p-1",
+    "asset": "US_p",
+    "stage": "L1",
+    "skill": -0.0341013279585,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r429/scores.csv",
+    "metric": "slope_Brier"
   }
 ]

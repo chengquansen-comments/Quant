@@ -23,6 +23,8 @@ def append_screens(ledger,folder):
                 ledger[-1]["metric"]="reversal_Brier_vs_C"
             if folder in ("r424","r425"):
                 ledger[-1]["metric"]="quarter_"+row["measure"]+"_MSE_vs_C"
+            if folder in ("r427","r428","r429"):
+                ledger[-1]["metric"]={"r427":"SPF_extension_MSE","r428":"SPF_extension_Brier","r429":"slope_Brier"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
