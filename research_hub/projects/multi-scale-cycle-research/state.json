@@ -808,7 +808,13 @@
     "R800 CPI 反证",
     "R801 直接转折",
     "R802 11 月状态",
-    "R803 独立核验"
+    "R803 独立核验",
+    "R804 历史转载",
+    "R805 逐表转录",
+    "R806 同月版本",
+    "R807 公告对照",
+    "R808 简易估计",
+    "R809 年度基数"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -949,37 +955,42 @@
   ],
   "next": [
     {
-      "id": "R804",
-      "hypothesis": "历史转载",
-      "action": "日期来源"
+      "id": "R810",
+      "hypothesis": "美国产成品",
+      "action": "口径和时钟"
     },
     {
-      "id": "R805",
-      "hypothesis": "原表",
-      "action": "制造业价格"
+      "id": "R811",
+      "hypothesis": "当月",
+      "action": "同步估计"
     },
     {
-      "id": "R806",
-      "hypothesis": "早期重合",
-      "action": "可用日"
+      "id": "R812",
+      "hypothesis": "下月",
+      "action": "真正前置"
     },
     {
-      "id": "R807",
-      "hypothesis": "方向核验",
-      "action": "覆盖"
+      "id": "R813",
+      "hypothesis": "CPI",
+      "action": "负对照"
     },
     {
-      "id": "R808",
-      "hypothesis": "简单估计",
-      "action": "基线"
+      "id": "R814",
+      "hypothesis": "时差",
+      "action": "共同样本"
     },
     {
-      "id": "R809",
-      "hypothesis": "同比",
-      "action": "经济含义"
+      "id": "R815",
+      "hypothesis": "来源",
+      "action": "拆分"
+    },
+    {
+      "id": "R816",
+      "hypothesis": "边界",
+      "action": "强基线"
     }
   ],
-  "resume": "执行 design804.md。保留 R803 样本阻塞，早期材料不得改写原样本。",
+  "resume": "执行 design810.md，分别评估同步、提前与时间差。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
