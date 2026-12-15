@@ -864,7 +864,15 @@
     "R856 收益",
     "R857 风险",
     "R858 集中度",
-    "R859 结论"
+    "R859 结论",
+    "R860 贷款构成",
+    "R861 四轴条件",
+    "R862 工业拐点",
+    "R863 增长价格",
+    "R864 利率信用",
+    "R865 资产",
+    "R866 共同极值",
+    "R867 结论"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1005,47 +1013,37 @@
   ],
   "next": [
     {
-      "id": "R860",
-      "hypothesis": "信用配置",
-      "action": "商业银行余额"
+      "id": "R868",
+      "hypothesis": "石油标签",
+      "action": "日期核查"
     },
     {
-      "id": "R861",
-      "hypothesis": "四轴配置",
-      "action": "实际经济时间"
+      "id": "R869",
+      "hypothesis": "两种线索",
+      "action": "损失重叠"
     },
     {
-      "id": "R862",
-      "hypothesis": "提前事件",
-      "action": "工业生产"
+      "id": "R870",
+      "hypothesis": "逐月分配",
+      "action": "计分"
     },
     {
-      "id": "R863",
-      "hypothesis": "工业和通胀",
-      "action": "真实三月"
+      "id": "R871",
+      "hypothesis": "删除影响",
+      "action": "经济月"
     },
     {
-      "id": "R864",
-      "hypothesis": "货币和利差",
-      "action": "传导"
+      "id": "R872",
+      "hypothesis": "朴素基准",
+      "action": "误差"
     },
     {
-      "id": "R865",
-      "hypothesis": "市场",
-      "action": "行业"
-    },
-    {
-      "id": "R866",
-      "hypothesis": "冲击",
-      "action": "稳健性"
-    },
-    {
-      "id": "R867",
-      "hypothesis": "判断",
-      "action": "数据边界"
+      "id": "R873",
+      "hypothesis": "交叉信息",
+      "action": "来源"
     }
   ],
-  "resume": "转到 design860.md，按历史版本检验信贷配置。",
+  "resume": "继续 design868.md，不累计重复的石油回报标签。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
