@@ -100,3 +100,12 @@ app=load("application.json")
 app["historical_limited"].append(dict(id="ANNOUNCEMENT-SHARE-RATIOUSDT",asset="RATIOUSDT",version="1.0",
     status="HISTORICAL_LIMITED",reading="UNKNOWN",card="cards/ANNOUNCEMENT-SHARE-RATIOUSDT.md"))
 put("application.json",app)
+
+# R457 is a rolling-label estimate only. Keep the original limitations on replay.
+assert load("r457/results.json")["g-2-S"]["status"]=="HISTORICAL_LIMITED"
+assert load("r458/preview.json")["official_reading"]=="UNKNOWN"
+app["historical_limited"].append(dict(id="US-ROLL-CARRY-g-2-S",asset="US_REAL_GDP",version="1.0",
+    status="HISTORICAL_LIMITED",reading="UNKNOWN",card="cards/US-ROLL-CARRY-g-2-S.md",
+    sensitivity="FAMILY_AND_PHASE_SENSITIVE",sensitivity_ref="r580/tests.csv",
+    transfer="NO_INVESTMENT_APPLICATION",interpretation="ROLLING_LABEL_ONLY",negative_control="r610/summary.csv"))
+put("application.json",app)
