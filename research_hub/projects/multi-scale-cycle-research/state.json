@@ -842,7 +842,15 @@
     "R834 历史均值",
     "R835 预警独立性",
     "R836 公告附近",
-    "R837 汽油与价格独立核验"
+    "R837 汽油与价格独立核验",
+    "R838 物价日历",
+    "R839 首报偏差",
+    "R840 固定窗口",
+    "R841 前置关系",
+    "R842 公告响应",
+    "R843 日收益",
+    "R844 五日风险",
+    "R845 支持"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -983,47 +991,42 @@
   ],
   "next": [
     {
-      "id": "R838",
-      "hypothesis": "CPI",
-      "action": "日期索引"
+      "id": "R846",
+      "hypothesis": "外部估计",
+      "action": "月末同步"
     },
     {
-      "id": "R839",
-      "hypothesis": "首报",
-      "action": "估计误差"
+      "id": "R847",
+      "hypothesis": "同目标",
+      "action": "绝对误差"
     },
     {
-      "id": "R840",
-      "hypothesis": "市场",
-      "action": "五次日收"
+      "id": "R848",
+      "hypothesis": "共振",
+      "action": "残差"
     },
     {
-      "id": "R841",
-      "hypothesis": "提前",
-      "action": "预估变化"
+      "id": "R849",
+      "hypothesis": "增量",
+      "action": "预测修正"
     },
     {
-      "id": "R842",
-      "hypothesis": "公告日",
-      "action": "事后解释"
+      "id": "R850",
+      "hypothesis": "发布前",
+      "action": "时间优势"
     },
     {
-      "id": "R843",
-      "hypothesis": "价格",
-      "action": "五日"
+      "id": "R851",
+      "hypothesis": "资产",
+      "action": "同时反应"
     },
     {
-      "id": "R844",
-      "hypothesis": "风险",
-      "action": "五日"
-    },
-    {
-      "id": "R845",
-      "hypothesis": "局限",
-      "action": "范围"
+      "id": "R852",
+      "hypothesis": "结论",
+      "action": "边界"
     }
   ],
-  "resume": "按 design838.md 执行公告时钟和固定五日资产预测。",
+  "resume": "下一步执行 design846.md，区分外部模型和市场定价。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

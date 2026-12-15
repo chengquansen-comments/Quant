@@ -12992,5 +12992,261 @@
     "n": 136,
     "outcome": "REJECTED",
     "path": "r837/results.json"
+  },
+  {
+    "id": "r838-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r838/state.md"
+  },
+  {
+    "id": "r839-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r839/state.md"
+  },
+  {
+    "id": "r840-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r840/state.md"
+  },
+  {
+    "id": "r841-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r841/state.md"
+  },
+  {
+    "id": "r842-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r842/state.md"
+  },
+  {
+    "id": "r843-ALT-two",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00417843887921,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-BTC-full",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": -0.028621636428,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-BTC_ALT-two",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.03407994919,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-ETH-full",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": 0.00662205135461,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-ETH_BTC-full",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0249100841895,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-GLD-full",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0232221595417,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-HYG-full",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0733289802427,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-SOXX-full",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0288538991775,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-SOXX_SPY-full",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0396413793006,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-SPY-full",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0229062199586,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r843-TLT-full",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0161012485884,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r843/scores.csv",
+    "metric": "CPI_update_5day_return_MSE"
+  },
+  {
+    "id": "r844-ALT-two",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0623259065268,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-BTC-full",
+    "asset": "BTC",
+    "stage": "L1",
+    "skill": -0.0489701734483,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-BTC_ALT-two",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.056963887201,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-ETH-full",
+    "asset": "ETH",
+    "stage": "L1",
+    "skill": 0.0156958824286,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-ETH_BTC-full",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00934145467076,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-GLD-full",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00957825162833,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-HYG-full",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0885194513044,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-SOXX-full",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.025051894261,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-SOXX_SPY-full",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0120790033823,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-SPY-full",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0478564982706,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r844-TLT-full",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0678297597166,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r844/scores.csv",
+    "metric": "CPI_update_5day_risk_MSE"
+  },
+  {
+    "id": "r845-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r845/state.md"
   }
 ]
