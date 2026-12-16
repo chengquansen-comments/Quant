@@ -135056,5 +135056,25 @@
     "outcome": "BLOCKED",
     "path": "r1707/scores.csv",
     "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "EA-RESTATED-TO-M-180",
+    "asset": "DFR",
+    "stage": "L2",
+    "n": 180,
+    "outcome": "REJECTED",
+    "skill": 0.03877971277114544,
+    "metric": "EA_policy_MSE_vs_C",
+    "path": "r1708/results.json"
+  },
+  {
+    "id": "EA-RESTATED-TO-M-365",
+    "asset": "DFR",
+    "stage": "L2",
+    "n": 167,
+    "outcome": "BLOCKED",
+    "skill": 0.05014820895801976,
+    "metric": "EA_policy_MSE_vs_C",
+    "path": "r1708/results.json"
   }
 ]

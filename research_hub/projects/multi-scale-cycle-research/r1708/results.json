@@ -1,0 +1,22 @@
+{
+  "n": 694,
+  "tests": 40,
+  "groups": [
+    {
+      "h": 180,
+      "n": 180,
+      "independent": 30,
+      "skill": 0.03877971277114544,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "h": 365,
+      "n": 167,
+      "independent": 14,
+      "skill": 0.05014820895801976,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}
