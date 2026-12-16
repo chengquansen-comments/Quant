@@ -124976,5 +124976,101 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1561/state.md"
+  },
+  {
+    "id": "r1562-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1562/state.md"
+  },
+  {
+    "id": "r1563-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1563/state.md"
+  },
+  {
+    "id": "r1564-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1564/state.md"
+  },
+  {
+    "id": "r1565-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1565/state.md"
+  },
+  {
+    "id": "r1566-SPF-POLICY-DFR-1",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": null,
+    "n": 0,
+    "outcome": "BLOCKED",
+    "path": "r1566/scores.csv",
+    "metric": "MRO_DFR_quarter_MSE_vs_announced_hold"
+  },
+  {
+    "id": "r1566-SPF-POLICY-DFR-2",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": null,
+    "n": 0,
+    "outcome": "BLOCKED",
+    "path": "r1566/scores.csv",
+    "metric": "MRO_DFR_quarter_MSE_vs_announced_hold"
+  },
+  {
+    "id": "r1566-SPF-POLICY-DFR-3",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": null,
+    "n": 0,
+    "outcome": "BLOCKED",
+    "path": "r1566/scores.csv",
+    "metric": "MRO_DFR_quarter_MSE_vs_announced_hold"
+  },
+  {
+    "id": "r1566-SPF-POLICY-MRO-1",
+    "asset": "MRO",
+    "stage": "L1",
+    "skill": 0.492589250474,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1566/scores.csv",
+    "metric": "MRO_DFR_quarter_MSE_vs_announced_hold"
+  },
+  {
+    "id": "r1566-SPF-POLICY-MRO-2",
+    "asset": "MRO",
+    "stage": "L1",
+    "skill": 0.412443115011,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1566/scores.csv",
+    "metric": "MRO_DFR_quarter_MSE_vs_announced_hold"
+  },
+  {
+    "id": "r1566-SPF-POLICY-MRO-3",
+    "asset": "MRO",
+    "stage": "L1",
+    "skill": 0.43777076921,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1566/scores.csv",
+    "metric": "MRO_DFR_quarter_MSE_vs_announced_hold"
+  },
+  {
+    "id": "r1567-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1567/state.md"
+  },
+  {
+    "id": "r1568-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1568/state.md"
   }
 ]

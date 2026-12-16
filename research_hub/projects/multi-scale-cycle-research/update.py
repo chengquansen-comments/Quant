@@ -16,7 +16,7 @@ def checkpoint(titles,queue):
 def append_screens(ledger,folder):
     with open(folder+"/scores.csv",encoding="utf8") as f:
         for row in csv.DictReader(f):
-            ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=float(row["skill"]),
+            ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=None if folder=="r1566" and row["n"]=="0" and row["outcome"]=="BLOCKED" else float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
                path=folder+"/scores.csv"))
             if folder in ("r421","r422"):
@@ -140,6 +140,7 @@ def append_screens(ledger,folder):
             if folder=="r1510":ledger[-1]["metric"]="ECB_FX_"+row["measure"]+"_MSE"
             if folder in ["r1532"]:ledger[-1]["metric"]={"r1532":"ECB_fixed_annual_revision_MSE"}[folder]
             if folder=="r1540":ledger[-1]["metric"]="SPF_FX_"+row["measure"]+"_MSE"
+            if folder in ["r1566"]:ledger[-1]["metric"]={"r1566":"MRO_DFR_quarter_MSE_vs_announced_hold"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

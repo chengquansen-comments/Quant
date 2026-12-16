@@ -1,0 +1,10 @@
+{
+  "history.html": {
+    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+    "sha256": "1b64e82334aeb61ffed6f6831245074f3eabfcf6a5bf9664641e2cc02456a6dd"
+  },
+  "mro.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.MRR_RT.LEV?format=csvdata&startPeriod=2000-01-01&endPeriod=2026-09-30",
+    "sha256": "a225b1573ee072b9758e577ab0a34592cf5e86ce8d44e1e6aa4f137046de6698"
+  }
+}

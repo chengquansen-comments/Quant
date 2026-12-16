@@ -1,0 +1,13 @@
+instrument,h,measure,precision,n,alarms,hits,false,event_windows,events,unique_hits,median_earliest
+DFR,1,avg,full,7,1,1,0,2,1,1,38
+DFR,1,avg,bp,7,1,1,0,2,1,1,38
+DFR,2,avg,full,6,0,0,0,2,1,0,
+DFR,2,avg,bp,6,0,0,0,2,1,0,
+DFR,3,avg,full,5,0,0,0,2,1,0,
+DFR,3,avg,bp,5,0,0,0,2,1,0,
+MRO,1,avg,full,91,32,5,27,8,6,4,76.5
+MRO,1,avg,bp,91,24,5,19,8,6,4,76.5
+MRO,2,avg,full,91,42,11,31,14,6,5,147
+MRO,2,avg,bp,91,37,11,26,14,6,5,147
+MRO,3,avg,full,91,49,15,34,19,6,5,238
+MRO,3,avg,bp,91,46,15,31,19,6,5,238
