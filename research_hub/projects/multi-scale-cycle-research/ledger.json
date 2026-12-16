@@ -121508,5 +121508,2167 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1454/state.md"
+  },
+  {
+    "id": "r1455-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1455/state.md"
+  },
+  {
+    "id": "r1456-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1456/state.md"
+  },
+  {
+    "id": "r1457-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1457/state.md"
+  },
+  {
+    "id": "r1458-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1458/state.md"
+  },
+  {
+    "id": "r1459-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1459/state.md"
+  },
+  {
+    "id": "r1460-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1460/state.md"
+  },
+  {
+    "id": "r1461-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1461/state.md"
+  },
+  {
+    "id": "r1462-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1462/state.md"
+  },
+  {
+    "id": "r1463-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1463/state.md"
+  },
+  {
+    "id": "r1464-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1464/state.md"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-1-0",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0829765353416,
+    "n": 108,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-3-0",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0593529226815,
+    "n": 107,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-3-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.105850984837,
+    "n": 107,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-6-0",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0116995582381,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-6-3",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0146125256516,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-12-0",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0355616191664,
+    "n": 99,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-C-12-6",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.0765097654687,
+    "n": 99,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-1-0",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0129409741139,
+    "n": 106,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-3-0",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00860042463149,
+    "n": 106,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-3-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00291396680515,
+    "n": 106,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-6-0",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0154536245199,
+    "n": 102,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-6-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0171691596785,
+    "n": 102,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-12-0",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0206132533283,
+    "n": 98,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-I-12-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0015498299954,
+    "n": 98,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-1-0",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0667878952921,
+    "n": 108,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-3-0",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0965230144387,
+    "n": 107,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-3-1",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0804418382794,
+    "n": 107,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-6-0",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0729562924159,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-6-3",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0133922898545,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-12-0",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.00337214246951,
+    "n": 99,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-M-12-6",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.021914581081,
+    "n": 99,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-1-0",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.00295228390563,
+    "n": 106,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-3-0",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0442752756458,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-3-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0568819760439,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-6-0",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0442342177259,
+    "n": 99,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-6-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00521426409863,
+    "n": 101,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-12-0",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0159930701267,
+    "n": 91,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1465-POLICY-SPLIT-P-12-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0180556289282,
+    "n": 95,
+    "outcome": "BLOCKED",
+    "path": "r1465/scores.csv",
+    "metric": "real_policy_macro_MSE"
+  },
+  {
+    "id": "r1466-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1466/state.md"
+  },
+  {
+    "id": "r1467-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1467/state.md"
+  },
+  {
+    "id": "r1468-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1468/state.md"
+  },
+  {
+    "id": "r1469-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1469/state.md"
+  },
+  {
+    "id": "r1470-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1470/state.md"
+  },
+  {
+    "id": "r1471-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1471/state.md"
+  },
+  {
+    "id": "r1472-SPLIT-Market-target-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.00986741280365,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-target-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.00708270916076,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-target-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0168005633765,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-target-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0612706134806,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-target-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.10416938261,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-target-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0558275704075,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-vol-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0286468949418,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-vol-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0339434072655,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-vol-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0321346242638,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-vol-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0441905887362,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Market-vol-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0662737756361,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-target-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.133805761087,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-target-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00458066180548,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-target-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0199494293959,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-target-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00178680077863,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-target-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0379987530635,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-target-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0467239111132,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-vol-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0145973593833,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-vol-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0270782874258,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-vol-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.039133771206,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-vol-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0888603215769,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Banks_rel-vol-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.108492390019,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-target-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0132237298904,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-target-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00289653742129,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-target-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0122273871068,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-target-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00054839153008,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-target-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.00078412058149,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-target-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0177567280548,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-vol-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00136053988522,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-vol-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0148190428572,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-vol-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.000884060933704,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-vol-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00907334418816,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-Chips_rel-vol-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0334382876384,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-target-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0101620226559,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-target-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": 0.0155181753301,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-target-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": 0.0408353768235,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-target-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": 0.0686411711419,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-target-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": 0.0118453158335,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-target-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00678069863629,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-vol-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0621353862253,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-vol-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.04027845177,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-vol-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0428492759634,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS2-vol-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0246696299564,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-target-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0240105559849,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-target-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00197291762653,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-target-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.00227644995986,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-target-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0400789302071,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-target-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0126658527753,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-target-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0059426557468,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-vol-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.071067184477,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-vol-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0865677813209,
+    "n": 113,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-vol-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0618850278705,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-vol-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0905888775263,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DGS10-vol-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0761184103001,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-target-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0147064238983,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-target-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0253331710428,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-target-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0322835791095,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-target-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00784655031798,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-target-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0453400031159,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-target-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0135131487199,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-vol-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0274994406199,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-vol-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.017273332673,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-vol-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0294904586271,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-vol-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0174172476235,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SPY-vol-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0439343709664,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-target-1",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00383106661373,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-target-5",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.00054451984399,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-target-21",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.0104049740881,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-target-63",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.0279977647563,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-target-126",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.0582965197463,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-target-252",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.0126864126685,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-vol-5",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.0464766411655,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-vol-21",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.0788918731214,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-vol-63",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.158099053029,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-vol-126",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.0300889025567,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-IWM_SPY-vol-252",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.0345979930657,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-target-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0263945079311,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-target-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0174347837309,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-target-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0288023261461,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-target-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0261751396793,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-target-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0193605615702,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-target-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0146643461205,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-vol-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0189821980731,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-vol-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0244690879998,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-vol-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0510709974768,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-vol-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0341075988176,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-SOXX_SPY-vol-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0537800429015,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-target-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00276602030257,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-target-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0151900868751,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-target-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0124607347179,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-target-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00776057384345,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-target-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00630028962012,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-target-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00695885175214,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-vol-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0149358236546,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-vol-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.000661816065547,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-vol-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00190232546222,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-vol-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0163392466899,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-TLT-vol-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0295902991834,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-target-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.027468227371,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-target-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00803412487995,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-target-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0262500569936,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-target-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0418270007612,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-target-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.19856940227,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-target-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0452729586063,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-vol-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0125486307879,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-vol-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0405586005257,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-vol-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00178701622001,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-vol-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.10532208722,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-HYG-vol-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0694368358854,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-target-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0269079145839,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-target-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0227866172289,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-target-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.056774291663,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-target-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0130088073421,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-target-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0253477568858,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-target-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0338532530792,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-vol-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0157488754178,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-vol-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.000650129563394,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-vol-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.002209569348,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-vol-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00306859118657,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-GLD-vol-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0205642306014,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-target-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0476978700224,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-target-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.023056048596,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-target-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0536864154956,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-target-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00440087642702,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-target-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0214264757174,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-target-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -6.27204025185e-05,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-vol-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00698200479961,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-vol-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0140686450264,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-vol-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.029196327639,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-vol-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0674930576083,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-DBC-vol-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00965793569275,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-target-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.00303536227342,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-target-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0189324413353,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-target-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0418603015327,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-target-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0946625463776,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-target-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0101308072618,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-target-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.143827492875,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-vol-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0125194359712,
+    "n": 29,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-vol-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00207047549138,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-vol-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0232921402411,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-vol-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0565076402769,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-UUP-vol-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.113466595186,
+    "n": 13,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-target-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0395484106368,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-target-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0125136240919,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-target-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0464157519472,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-target-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.14741768844,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-target-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0914874775293,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-target-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.099834901179,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-vol-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00809335663769,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-vol-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00591593134191,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-vol-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0253642055929,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-vol-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.107464614408,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-BTCUSDT-vol-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0193061368759,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-target-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0104447124839,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-target-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.010692637574,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-target-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.028312354745,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-target-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0532307058038,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-target-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.000154016315765,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-target-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.299318853664,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-vol-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0118446107018,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-vol-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00727081912496,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-vol-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0434538582339,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-vol-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00124800838995,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETHUSDT-vol-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0129766865111,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-target-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0121425914718,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-target-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0212637895081,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-target-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0286461648032,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-target-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00166158156865,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-target-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.061662718822,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-target-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0343301810613,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_target_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-vol-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0863420428804,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-vol-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.031931265052,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-vol-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00336311602914,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-vol-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0371925874031,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1472-SPLIT-ETH_BTC-vol-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.137485074458,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1472/scores.csv",
+    "metric": "policy_yield_vol_MSE"
+  },
+  {
+    "id": "r1473-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1473/state.md"
+  },
+  {
+    "id": "r1474-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1474/state.md"
+  },
+  {
+    "id": "r1475-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1475/state.md"
+  },
+  {
+    "id": "r1476-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1476/state.md"
+  },
+  {
+    "id": "r1477-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1477/state.md"
+  },
+  {
+    "id": "r1478-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1478/state.md"
   }
 ]

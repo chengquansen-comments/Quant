@@ -5,16 +5,16 @@
 |记录类型|结论|项数|
 |---|---|---:|
 |FORWARD_RECORD|PENDING_LABELS|1|
-|L1|BLOCKED|6641|
+|L1|BLOCKED|6800|
 |L1|EXPLORATORY|51|
-|L1|REJECTED|4664|
+|L1|REJECTED|4708|
 |L2|BLOCKED|38|
 |L2|HISTORICAL_LIMITED|8|
 |L2|HISTORICAL_PREDICTIVE|4|
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
 |L2|REJECTED|86|
-|OBSERVATIONAL|DESCRIPTIVE|1111|
+|OBSERVATIONAL|DESCRIPTIVE|1133|
 
 ## 宏观研究与公布后的预测
 
@@ -1498,6 +1498,30 @@
 |[R1452 改善集中的年份](r1452/state.md)|[years.csv](r1452/years.csv)|
 |[R1453 简单对手核验](r1453/state.md)|[overview.csv](r1453/overview.csv)|
 |[R1454 实际版本、公布日与多期限前瞻核验](r1454/state.md)|[families.csv](r1454/families.csv) · [summary.json](r1454/summary.json)|
+|[R1455 四序列定期会议截面](r1455/state.md)|[design1455.md](design1455.md) · [calendar.csv](r1455/calendar.csv) · [first_attempt.csv](r1455/first_attempt.csv) · [quotes.csv](r1455/quotes.csv) · [registry.csv](r1455/registry.csv) · [retrieval.csv](r1455/retrieval.csv)|
+|[R1456 可见日与报价日](r1456/state.md)|[meetings.csv](r1456/meetings.csv) · [revisions.csv](r1456/revisions.csv)|
+|[R1457 利率和政策中点](r1457/state.md)|[moves.csv](r1457/moves.csv)|
+|[R1458 新旧资料核对](r1458/state.md)|[crosscheck.csv](r1458/crosscheck.csv)|
+|[R1459 正负方向支持](r1459/state.md)|[support.csv](r1459/support.csv)|
+|[R1460 会后核验时点](r1460/state.md)|[design1460.md](design1460.md) · [timing.csv](r1460/timing.csv)|
+|[R1461 政策样本](r1461/state.md)|[coverage.csv](r1461/coverage.csv)|
+|[R1462 两种分解](r1462/state.md)|[paths.csv.gz](r1462/paths.csv.gz)|
+|[R1463 损失函数](r1463/state.md)|[metrics.csv](r1463/metrics.csv)|
+|[R1464 坐标等价](r1464/state.md)|[coordinates.csv](r1464/coordinates.csv)|
+|[R1465 宏观实际利率增量](r1465/state.md)|[scores.csv](r1465/scores.csv)|
+|[R1466 政策长档零变动](r1466/state.md)|[design1466.md](design1466.md) · [coverage.csv](r1466/coverage.csv) · [zeros.csv](r1466/zeros.csv)|
+|[R1467 市场首次可见收盘](r1467/state.md)|[clocks.csv](r1467/clocks.csv) · [coverage.csv](r1467/coverage.csv)|
+|[R1468 时钟和窗口](r1468/state.md)|[calendar.csv](r1468/calendar.csv)|
+|[R1469 利率分解市场预测](r1469/state.md)|[cache.csv](r1469/cache.csv) · [metrics.csv](r1469/metrics.csv) · [support.csv](r1469/support.csv)|
+|[R1470 共同期限](r1470/state.md)|[shared.csv](r1470/shared.csv)|
+|[R1471 后续政策重合](r1471/state.md)|[overlap.csv](r1471/overlap.csv)|
+|[R1472 市场利率结构判定](r1472/state.md)|[scores.csv](r1472/scores.csv) · [unavailable.csv](r1472/unavailable.csv)|
+|[R1473 三种会议窗口](r1473/state.md)|[design1473.md](design1473.md) · [phases.csv](r1473/phases.csv)|
+|[R1474 记者会反向统计](r1474/state.md)|[flips.csv](r1474/flips.csv)|
+|[R1475 利率动作与短端预期](r1475/state.md)|[short.csv](r1475/short.csv)|
+|[R1476 日度与全事件](r1476/state.md)|[same_days.csv](r1476/same_days.csv)|
+|[R1477 近零观察](r1477/state.md)|[resolution.csv](r1477/resolution.csv) · [windows.csv](r1477/windows.csv)|
+|[R1478 完整会议与日度差异](r1478/state.md)|[policy.csv](r1478/policy.csv)|
 
 ## 知识与反证
 
@@ -1989,38 +2013,32 @@
 
 [EVIDENCE.md](EVIDENCE.md) · [GDP-NOW-ASSETS.md](GDP-NOW-ASSETS.md) · [LEADS.md](LEADS.md) · [MACRO-INDEX.md](MACRO-INDEX.md) · [MACRO-RELEASES.md](MACRO-RELEASES.md)
 
-[MACRO.md](MACRO.md) · [RELEASE-CONDITIONS.md](RELEASE-CONDITIONS.md) · [RELEASE.md](RELEASE.md) · [REPLAY.md](REPLAY.md) · [WEEKLY-CREDIT.md](WEEKLY-CREDIT.md)
+[MACRO.md](MACRO.md) · [POLICY-CURVES.md](POLICY-CURVES.md) · [RELEASE-CONDITIONS.md](RELEASE-CONDITIONS.md) · [RELEASE.md](RELEASE.md) · [REPLAY.md](REPLAY.md)
 
-[audit.md](audit.md) · [audit1099-tests.csv](audit1099-tests.csv) · [audit1099.json](audit1099.json) · [audit1266-tests.csv](audit1266-tests.csv) · [audit1266.json](audit1266.json)
+[WEEKLY-CREDIT.md](WEEKLY-CREDIT.md) · [audit.md](audit.md) · [audit1099-tests.csv](audit1099-tests.csv) · [audit1099.json](audit1099.json) · [audit1266-tests.csv](audit1266-tests.csv)
 
-[audit1322-tests.csv](audit1322-tests.csv) · [audit1322.json](audit1322.json) · [audit1414-tests.csv](audit1414-tests.csv) · [audit1414.json](audit1414.json) · [audit822-tests.csv](audit822-tests.csv)
+[audit1266.json](audit1266.json) · [audit1322-tests.csv](audit1322-tests.csv) · [audit1322.json](audit1322.json) · [audit1414-tests.csv](audit1414-tests.csv) · [audit1414.json](audit1414.json)
 
-[audit822.json](audit822.json) · [audit901-tests.csv](audit901-tests.csv) · [audit901.json](audit901.json) · [basket.json](basket.json) · [bls1034.csv](bls1034.csv)
+[audit822-tests.csv](audit822-tests.csv) · [audit822.json](audit822.json) · [audit901-tests.csv](audit901-tests.csv) · [audit901.json](audit901.json) · [basket.json](basket.json)
 
-[clock1459.md](clock1459.md) · [confirm-fuel.md](confirm-fuel.md) · [cpi1072.csv](cpi1072.csv) · [credit-plan.md](credit-plan.md) · [cycle-terms.html](cycle-terms.html)
+[bls1034.csv](bls1034.csv) · [clock1459.md](clock1459.md) · [confirm-fuel.md](confirm-fuel.md) · [cpi1072.csv](cpi1072.csv) · [credit-plan.md](credit-plan.md)
 
-[design1455.md](design1455.md) · [design1460.md](design1460.md) · [design1466.md](design1466.md) · [design1473.md](design1473.md) · [domain1037.md](domain1037.md)
+[cycle-terms.html](cycle-terms.html) · [domain1037.md](domain1037.md) · [domain1130.md](domain1130.md) · [effective1210.csv](effective1210.csv) · [exceptions1217.csv](exceptions1217.csv)
 
-[domain1130.md](domain1130.md) · [effective1210.csv](effective1210.csv) · [exceptions1217.csv](exceptions1217.csv) · [g17dates1060.csv](g17dates1060.csv) · [label1333.md](label1333.md)
+[freeze1479.md](freeze1479.md) · [g17dates1060.csv](g17dates1060.csv) · [label1333.md](label1333.md) · [latest1097.csv](latest1097.csv) · [legacy1015.csv](legacy1015.csv)
 
-[latest1097.csv](latest1097.csv) · [legacy1015.csv](legacy1015.csv) · [macro-cycles.html](macro-cycles.html) · [macro-leads-report.html](macro-leads-report.html) · [macro-leads.html](macro-leads.html)
+[macro-cycles.html](macro-cycles.html) · [macro-leads-report.html](macro-leads-report.html) · [macro-leads.html](macro-leads.html) · [method-access.md](method-access.md) · [policy1210.csv](policy1210.csv)
 
-[method-access.md](method-access.md) · [policy1210.csv](policy1210.csv) · [precision961.md](precision961.md) · [prints805.csv](prints805.csv) · [protocol1335.md](protocol1335.md)
+[precision961.md](precision961.md) · [prints805.csv](prints805.csv) · [protocol1335.md](protocol1335.md) · [range.sha256](range.sha256) · [read-only-check.json](read-only-check.json)
 
-[calendar.csv](r1455/calendar.csv) · [first_attempt.csv](r1455/first_attempt.csv) · [coverage.csv](r1466/coverage.csv) · [state.md](r1466/state.md) · [zeros.csv](r1466/zeros.csv)
+[replay-audit-235.json](replay-audit-235.json) · [replay-audit-251.json](replay-audit-251.json) · [replay-audit-283.json](replay-audit-283.json) · [replay-audit-305.json](replay-audit-305.json) · [replay-audit-332.json](replay-audit-332.json)
 
-[clocks.csv](r1467/clocks.csv) · [coverage.csv](r1467/coverage.csv) · [state.md](r1467/state.md) · [calendar.csv](r1468/calendar.csv) · [state.md](r1468/state.md)
+[replay-audit-372.json](replay-audit-372.json) · [replay-audit-384.json](replay-audit-384.json) · [replay-audit-extension.json](replay-audit-extension.json) · [replay-audit.json](replay-audit.json) · [research-evidence.html](research-evidence.html)
 
-[phases.csv](r1473/phases.csv) · [state.md](r1473/state.md) · [flips.csv](r1474/flips.csv) · [state.md](r1474/state.md) · [short.csv](r1475/short.csv)
+[resolution1477.md](resolution1477.md) · [restore636.json](restore636.json) · [restore901.json](restore901.json) · [sloos1003.csv](sloos1003.csv) · [sloos949.csv](sloos949.csv)
 
-[state.md](r1475/state.md) · [range.sha256](range.sha256) · [read-only-check.json](read-only-check.json) · [replay-audit-235.json](replay-audit-235.json) · [replay-audit-251.json](replay-audit-251.json)
+[sloosvalues1003.csv](sloosvalues1003.csv) · [snapshot.json](snapshot.json) · [sources360.csv](sources360.csv) · [sources806.csv](sources806.csv) · [sources838.csv](sources838.csv)
 
-[replay-audit-283.json](replay-audit-283.json) · [replay-audit-305.json](replay-audit-305.json) · [replay-audit-332.json](replay-audit-332.json) · [replay-audit-372.json](replay-audit-372.json) · [replay-audit-384.json](replay-audit-384.json)
+[sources882.csv](sources882.csv) · [soxs.sha256](soxs.sha256) · [supplement1276.md](supplement1276.md) · [timing1287.md](timing1287.md) · [units1468.md](units1468.md)
 
-[replay-audit-extension.json](replay-audit-extension.json) · [replay-audit.json](replay-audit.json) · [research-evidence.html](research-evidence.html) · [resolution1477.md](resolution1477.md) · [restore636.json](restore636.json)
-
-[restore901.json](restore901.json) · [sloos1003.csv](sloos1003.csv) · [sloos949.csv](sloos949.csv) · [sloosvalues1003.csv](sloosvalues1003.csv) · [snapshot.json](snapshot.json)
-
-[sources360.csv](sources360.csv) · [sources806.csv](sources806.csv) · [sources838.csv](sources838.csv) · [sources882.csv](sources882.csv) · [soxs.sha256](soxs.sha256)
-
-[supplement1276.md](supplement1276.md) · [timing1287.md](timing1287.md) · [units1468.md](units1468.md) · [zero978.md](zero978.md)
+[zero978.md](zero978.md)

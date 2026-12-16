@@ -1,5 +1,6 @@
 """Publish the decision-relative time origin and actual sample sizes for each term."""
-from reaction1468 import universe,legacy,coins,trading,calendar,pd,Path
+from reaction1468 import universe,legacy,coins,trading,calendar,pd
+from pathlib import Path
 def run():
     macro=pd.read_csv("r1465/scores.csv")
     market=pd.read_csv("r1472/scores.csv")
