@@ -137744,5 +137744,35 @@
     "skill": -0.06220009479339067,
     "metric": "EA_bank_price_MSE_vs_C",
     "path": "r1762/results.json"
+  },
+  {
+    "id": "r1763-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1763/state.md"
+  },
+  {
+    "id": "r1764-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1764/state.md"
+  },
+  {
+    "id": "r1765-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1765/state.md"
+  },
+  {
+    "id": "r1766-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1766/state.md"
+  },
+  {
+    "id": "r1767-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1767/state.md"
   }
 ]
