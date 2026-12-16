@@ -1,0 +1,13 @@
+sample,method,n,events,alerts,same,extra,miss,up,down,median,before_month
+early,warning,122,15,17,15,2,0,7,8,,
+early,quick,122,15,15,15,0,0,7,8,15,0
+early,pure,122,15,13,12,1,3,5,7,16,0
+late,warning,105,13,17,13,4,0,7,6,,
+late,quick,105,13,13,13,0,0,7,6,20,0
+late,pure,105,13,13,11,2,2,6,5,20,0
+continuous,warning,233,30,36,30,6,0,15,15,,
+continuous,quick,233,30,30,30,0,0,15,15,16.5,0
+continuous,pure,233,30,28,25,3,5,12,13,17,0
+pre2026,warning,223,28,33,28,5,0,14,14,,
+pre2026,quick,223,28,28,28,0,0,14,14,16,0
+pre2026,pure,223,28,26,23,3,5,11,12,17,0
