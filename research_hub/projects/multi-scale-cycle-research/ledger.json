@@ -92816,5 +92816,3071 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1103/state.md"
+  },
+  {
+    "id": "r1104-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1104/state.md"
+  },
+  {
+    "id": "r1105-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1105/state.md"
+  },
+  {
+    "id": "r1106-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1106/state.md"
+  },
+  {
+    "id": "r1107-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1107/state.md"
+  },
+  {
+    "id": "r1108-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1108/state.md"
+  },
+  {
+    "id": "r1109-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1109/state.md"
+  },
+  {
+    "id": "r1110-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1110/state.md"
+  },
+  {
+    "id": "r1111-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1111/state.md"
+  },
+  {
+    "id": "r1112-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1112/state.md"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-5-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0284973242587,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-30-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0220248979313,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-60-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0658955511596,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-360-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0732029475502,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-1440-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0321544692674,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-4320-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0164549301763,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-10080-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.016428800148,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-5-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": 0.057261925345,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-30-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0580663444326,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-60-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.018348950269,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-360-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0180662782429,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-1440-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0809697985679,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-4320-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0764365841584,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-10080-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.00989721383032,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-30-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0520726061292,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-60-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0334325906037,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-360-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.00620456146537,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-1440-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": 0.0315549705604,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-4320-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": 0.00284735205748,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-BTCUSDT-10080-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.0696555186016,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-5-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.00644275063199,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-30-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.063589686547,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-60-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0466065816484,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-360-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0114385165282,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-1440-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0393733529506,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-4320-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.00987500418761,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-10080-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.0501670473046,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-5-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": 0.0482476068237,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-30-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0824799639914,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-60-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": 0.0987270933176,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-360-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": 0.0587040772415,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-1440-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0389672165222,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-4320-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0694220229813,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-10080-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.205122034923,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-30-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0955121760808,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-60-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0299525186408,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-360-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0844195293945,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-1440-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0059176400063,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-4320-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0119373511646,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETHUSDT-10080-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": 0.0290792719078,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-5-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0335735805658,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-30-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0505835482558,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-60-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0613966989388,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-360-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0508455381033,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-1440-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0192389248025,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-4320-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0226348512193,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-10080-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.0777941114933,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-5-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.103985247629,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-30-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.00405230519579,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-60-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": 0.0749243414841,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-360-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.00322839976164,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-1440-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0349466454459,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-4320-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0170119755598,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-10080-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.056019443063,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-30-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0134927088553,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-60-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0872433754393,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-360-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0552441576318,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-1440-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 40,
+    "outcome": "BLOCKED",
+    "skill": -0.0737002269077,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-4320-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 39,
+    "outcome": "BLOCKED",
+    "skill": -0.0429296680652,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-FOMC-ETH_BTC-10080-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 35,
+    "outcome": "BLOCKED",
+    "skill": -0.0335426202051,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-5-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0147471303458,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-30-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0198067596913,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-60-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0159804996516,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-360-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0320222067542,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-1440-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.0205666355065,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-4320-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": 0.0117046720122,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-10080-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.0468735942492,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-5-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0451314202073,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-30-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0100600098702,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-60-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0176410363666,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-360-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.00759358226428,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-1440-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.00742803701537,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-4320-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": -0.00968499102462,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-10080-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.0249352096924,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-30-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.135915214469,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-60-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0203694653732,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-360-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0942738597044,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-1440-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.0448354669646,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-4320-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": 0.00850868909547,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-BTCUSDT-10080-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": 0.0239464908927,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-5-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.00186474545327,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-30-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0212211817404,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-60-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.00986699310138,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-360-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.00920158292123,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-1440-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.0269993024366,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-4320-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": -0.0167670196006,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-10080-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.0215747662587,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-5-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0181060642344,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-30-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.129845941981,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-60-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.099053940525,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-360-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0149967424706,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-1440-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.0442749902498,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-4320-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": 0.0105081996174,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-10080-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.00370501946797,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-30-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0337947075984,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-60-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0428334443987,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-360-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0470205684452,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-1440-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.000166361535594,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-4320-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": -0.0208190224102,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETHUSDT-10080-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.000571120313068,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-5-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0179437482337,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-30-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0121949855562,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-60-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0150519342994,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-360-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0116317800164,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-1440-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.0103818792187,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-4320-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": -0.0279553487827,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-10080-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": 0.0319919760769,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-5-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0223408120972,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-30-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.361733521453,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-60-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.403162067331,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-360-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0473360353754,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-1440-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.0360827381798,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-4320-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": -0.0223032314252,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-10080-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.00642149065996,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-30-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.000478017672149,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-60-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0242354445825,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-360-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0131912981139,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-1440-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.0158341619534,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-4320-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 67,
+    "outcome": "BLOCKED",
+    "skill": -0.00326582048349,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-JOBS-ETH_BTC-10080-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 62,
+    "outcome": "BLOCKED",
+    "skill": -0.0115076809481,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-5-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0322585799246,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-30-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0607043800617,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-60-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0158678961323,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-360-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0473384773744,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-1440-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0316817718614,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-4320-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0245713004079,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-10080-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": -0.000789624805281,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-5-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0269297144586,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-30-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0259563401986,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-60-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.00124078791965,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-360-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0258923061809,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-1440-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0167056744688,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-4320-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": 0.025100873227,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-10080-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0459430763909,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-30-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0214412373639,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-60-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0297686490522,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-360-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.000120378674222,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-1440-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": 0.00803523303206,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-4320-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": 0.00437189015967,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-BTCUSDT-10080-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0495844713183,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-5-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.00426612497944,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-30-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0401081393721,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-60-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0456699814109,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-360-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0329598604613,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-1440-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0247828900805,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-4320-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0299674087566,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-10080-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0541180775406,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-5-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.00262530791223,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-30-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0277311895123,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-60-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0526128798226,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-360-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0383078357168,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-1440-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0413374236013,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-4320-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.00532096907427,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-10080-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0394222781899,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-30-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.00832589973252,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-60-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0185152330573,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-360-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0763297582119,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-1440-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0243079886942,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-4320-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.00402799626498,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETHUSDT-10080-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0446791491525,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-5-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0131684456737,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-30-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.036289941856,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-60-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0255337221968,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-360-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.00207524265851,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-1440-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.029588019191,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-4320-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0586980556525,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-10080-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0214701244391,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-5-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0189325953339,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-30-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0302175065665,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-60-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0221654112464,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-360-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.020168145201,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-1440-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0284594116378,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-4320-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": -0.0380280306594,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-10080-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0118644087295,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-30-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0231332869787,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-60-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0376832522184,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-360-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.031114550079,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-1440-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": 0.0174442061439,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-4320-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": 0.0158598411505,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-MBOS-ETH_BTC-10080-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 60,
+    "outcome": "BLOCKED",
+    "skill": 0.0440939968735,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-5-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0786222369291,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-30-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.0206968408837,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-60-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0448638137689,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-360-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.124506884089,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-1440-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.0516844338612,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-4320-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.296776181987,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-10080-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": -0.00382882337712,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-5-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.00544042650818,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-30-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0844392552208,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-60-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.214832169046,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-360-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.503947690103,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-1440-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": 0.0936924321999,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-4320-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.0958214398874,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-10080-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": 0.223486898359,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-30-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.0523926065909,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-60-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0269148530623,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-360-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0482450410294,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-1440-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.374002212058,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-4320-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.652212323654,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-BTCUSDT-10080-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": -0.754271403665,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-5-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.00615757136529,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-30-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0333744462219,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-60-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.0068249369486,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-360-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.82909633639,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-1440-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.0158340405061,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-4320-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.427648410585,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-10080-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": -0.288277808,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-5-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.00902156729439,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-30-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0560748029452,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-60-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.193242936811,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-360-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.346813893863,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-1440-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": 0.10270860915,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-4320-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": 0.0503643714689,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-10080-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": 0.0399622671676,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-30-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.0406598984047,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-60-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.245894894116,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-360-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.141177779929,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-1440-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.218969321413,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-4320-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.54725235418,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETHUSDT-10080-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": -0.991671386419,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-5-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.407667340819,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-30-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.115382897655,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-60-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.151388065954,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-360-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0929443964583,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-1440-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.0378016861245,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-4320-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.0252978428121,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-10080-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": 0.0987662177063,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-5-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.0965293632618,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-30-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.112990240911,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-60-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.122634492012,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-360-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.162821983755,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-1440-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.0253726655405,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-4320-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.20607145535,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-10080-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": -0.0211537342322,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-30-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.219817990106,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-60-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": 0.0222926440049,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-360-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 6,
+    "outcome": "BLOCKED",
+    "skill": -0.0812361685729,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-1440-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 5,
+    "outcome": "BLOCKED",
+    "skill": -0.0568069655205,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-4320-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 4,
+    "outcome": "BLOCKED",
+    "skill": -0.377820325601,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-SLOOS-ETH_BTC-10080-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 3,
+    "outcome": "BLOCKED",
+    "skill": -0.96897495566,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-5-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.000612710182726,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-30-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.00861709886132,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-60-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0139652193851,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-360-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.028617790498,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-1440-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.00668767067009,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-4320-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.0100266583765,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-10080-direction",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.0341554471974,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-5-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0343977242407,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-30-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0602247676792,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-60-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0518702821704,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-360-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": 0.0174322998826,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-1440-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0672218338318,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-4320-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.105639845809,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-10080-return",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.145802612487,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-30-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.124274164338,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-60-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0359918099359,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-360-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0541815347544,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-1440-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0172423869275,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-4320-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.0928341404313,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-BTCUSDT-10080-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": -0.10398146841,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-5-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0159112407926,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-30-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0120582248666,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-60-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0351896311477,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-360-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.00405042147064,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-1440-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0189961673177,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-4320-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.0118374274003,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-10080-direction",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0302833667878,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-5-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0214715335305,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-30-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0205612112947,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-60-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0375684456293,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-360-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": 0.0305642808453,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-1440-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0184051113637,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-4320-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.00122362042726,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-10080-return",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.128699871699,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-30-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.114034040546,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-60-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0312143543738,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-360-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.00835953923312,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-1440-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.0578292010474,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-4320-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.0359299818481,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETHUSDT-10080-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0245767225234,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-5-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": 0.0508848348998,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-30-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0280854310158,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-60-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0380533425103,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-360-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0190348657004,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-1440-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.0384269281925,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-4320-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.00571807975596,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-10080-direction",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.112358035712,
+    "metric": "INTRADAY_direction_Brier",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-5-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.00501783953816,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-30-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.01013871346,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-60-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.00416848835328,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-360-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.00366608126093,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-1440-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": -0.00618302617605,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-4320-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": -0.00963258201576,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-10080-return",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0568062589038,
+    "metric": "INTRADAY_return_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-30-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0953049171419,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-60-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0378585588136,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-360-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 71,
+    "outcome": "BLOCKED",
+    "skill": -0.0443841321348,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-1440-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 70,
+    "outcome": "BLOCKED",
+    "skill": 0.00551943435566,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-4320-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 68,
+    "outcome": "BLOCKED",
+    "skill": 0.00876196998635,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1113-US_CPI-ETH_BTC-10080-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.0185992412072,
+    "metric": "INTRADAY_risk_MSE",
+    "path": "r1113/comparisons.csv"
+  },
+  {
+    "id": "r1114-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1114/state.md"
+  },
+  {
+    "id": "r1115-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1115/state.md"
   }
 ]

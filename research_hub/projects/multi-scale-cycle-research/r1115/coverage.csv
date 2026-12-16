@@ -1,0 +1,16 @@
+event,measure,outcome,tests,min_n,max_n,years
+FOMC,direction,BLOCKED,21,35,40,6
+FOMC,return,BLOCKED,21,35,40,6
+FOMC,risk,BLOCKED,18,35,40,6
+JOBS,direction,BLOCKED,21,62,70,7
+JOBS,return,BLOCKED,21,62,70,7
+JOBS,risk,BLOCKED,18,62,70,7
+MBOS,direction,BLOCKED,21,60,65,7
+MBOS,return,BLOCKED,21,60,65,7
+MBOS,risk,BLOCKED,18,60,65,7
+SLOOS,direction,BLOCKED,21,3,6,2
+SLOOS,return,BLOCKED,21,3,6,2
+SLOOS,risk,BLOCKED,18,3,6,2
+US_CPI,direction,BLOCKED,21,65,71,7
+US_CPI,return,BLOCKED,21,65,71,7
+US_CPI,risk,BLOCKED,18,65,71,7

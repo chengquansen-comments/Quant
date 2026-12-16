@@ -159,6 +159,13 @@ def extend(ledger):
                     ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
                        skill=float(row["C_gain"]),metric=("SEGMENT_" if n!=979 else "LONG_")+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
                        path=table))
+        elif n==1113:
+            with open("r1113/comparisons.csv",encoding="utf8") as fp:
+                for row in csv.DictReader(fp):
+                    name="r1113-"+"-".join(row[x] for x in ["event","asset","minutes","measure"])
+                    ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
+                       skill=float(row["C_gain"]),metric="INTRADAY_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
+                       path="r1113/comparisons.csv"))
         elif n==1046:
             with open("r1046/comparisons.csv",encoding="utf8") as fp:
                 for row in csv.DictReader(fp):
