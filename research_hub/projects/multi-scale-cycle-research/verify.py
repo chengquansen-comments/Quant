@@ -51,6 +51,15 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r1260/results.json":
+            z=read("r1260/pairs.json")
+            o=read("r1260/independent.json")
+            assert z["n"]==o["n"]==g["n"]==10560 and z["dates"]==234 and z["paths"]==48
+            assert len(g["groups"])==2 and all(t["status"]=="REJECTED" for t in g["groups"])
+            assert max(z["max_diff"].values())<1e-7 and z["clock_mismatches"]==0
+            def vix_tests(rep):return {tuple(t[k] for k in ["h","control","L"]):t["p"] for t in rep["tests"]}
+            assert vix_tests(g)==vix_tests(o) and len(vix_tests(g))==16
+            continue
         if r["path"]=="r1197/results.json":
             o=read("r1197/independent.json")
             assert g["n"]==o["n"]==r["n"]==246 and g["common_n"]==o["common_n"]==300

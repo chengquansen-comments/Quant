@@ -1,0 +1,137 @@
+{
+  "n": 10560,
+  "family": 576,
+  "draws": 499999,
+  "groups": [
+    {
+      "h": 21,
+      "n": 234,
+      "skill": 0.29545427079135445,
+      "criterion_failures": 0,
+      "max_adj": 1,
+      "status": "REJECTED"
+    },
+    {
+      "h": 30,
+      "n": 234,
+      "skill": 0.3078896473710806,
+      "criterion_failures": 0,
+      "max_adj": 1,
+      "status": "REJECTED"
+    }
+  ],
+  "tests": [
+    {
+      "h": 21,
+      "L": 3,
+      "control": "U",
+      "p": 6e-05,
+      "adjusted": 0.03456
+    },
+    {
+      "h": 21,
+      "L": 6,
+      "control": "U",
+      "p": 0.000818,
+      "adjusted": 0.47116800000000003
+    },
+    {
+      "h": 21,
+      "L": 3,
+      "control": "hold",
+      "p": 4e-06,
+      "adjusted": 0.002304
+    },
+    {
+      "h": 21,
+      "L": 6,
+      "control": "hold",
+      "p": 4e-06,
+      "adjusted": 0.002304
+    },
+    {
+      "h": 21,
+      "L": 3,
+      "control": "price",
+      "p": 0.003468,
+      "adjusted": 1
+    },
+    {
+      "h": 21,
+      "L": 6,
+      "control": "price",
+      "p": 0.003842,
+      "adjusted": 1
+    },
+    {
+      "h": 21,
+      "L": 3,
+      "control": "raw",
+      "p": 8e-06,
+      "adjusted": 0.004608
+    },
+    {
+      "h": 21,
+      "L": 6,
+      "control": "raw",
+      "p": 4e-06,
+      "adjusted": 0.002304
+    },
+    {
+      "h": 30,
+      "L": 3,
+      "control": "U",
+      "p": 5.4e-05,
+      "adjusted": 0.031104
+    },
+    {
+      "h": 30,
+      "L": 6,
+      "control": "U",
+      "p": 0.000704,
+      "adjusted": 0.405504
+    },
+    {
+      "h": 30,
+      "L": 3,
+      "control": "hold",
+      "p": 2e-06,
+      "adjusted": 0.001152
+    },
+    {
+      "h": 30,
+      "L": 6,
+      "control": "hold",
+      "p": 4e-06,
+      "adjusted": 0.002304
+    },
+    {
+      "h": 30,
+      "L": 3,
+      "control": "price",
+      "p": 0.002754,
+      "adjusted": 1
+    },
+    {
+      "h": 30,
+      "L": 6,
+      "control": "price",
+      "p": 0.002934,
+      "adjusted": 1
+    },
+    {
+      "h": 30,
+      "L": 3,
+      "control": "raw",
+      "p": 2e-06,
+      "adjusted": 0.001152
+    },
+    {
+      "h": 30,
+      "L": 6,
+      "control": "raw",
+      "p": 4e-06,
+      "adjusted": 0.002304
+    }
+  ]
+}

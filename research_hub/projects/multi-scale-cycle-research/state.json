@@ -1264,7 +1264,8 @@
     "R1256 风险校准",
     "R1257 对照排序",
     "R1258 独立信息",
-    "R1259 校准候选"
+    "R1259 校准候选",
+    "R1260 校准波动独立核对"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1405,17 +1406,17 @@
   ],
   "next": [
     {
-      "id": "R1260",
-      "hypothesis": "风险基准独立复核",
-      "action": "按 freeze1260.md 还原真实风险及基准"
+      "id": "R1261",
+      "hypothesis": "日期条件",
+      "action": "按 design1261.md 比较普通交易日"
     },
     {
-      "id": "R1261",
-      "hypothesis": "日期选择",
-      "action": "对照普通的市场日期"
+      "id": "R1266",
+      "hypothesis": "风险作用",
+      "action": "拆不同基准效果"
     }
   ],
-  "resume": "执行 freeze1260.md 对照临近一个月的波动。",
+  "resume": "按 design1261.md 比较工作日和实际公告日。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

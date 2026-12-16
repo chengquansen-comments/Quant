@@ -109658,5 +109658,25 @@
     "outcome": "BLOCKED",
     "path": "r1259/scores.csv",
     "metric": "activity_beyond_VIX_RMS_MSE"
+  },
+  {
+    "id": "VIX-OFFSET-21",
+    "asset": "Market",
+    "stage": "L2",
+    "n": 234,
+    "outcome": "REJECTED",
+    "skill": 0.29545427079135445,
+    "metric": "vs_raw_VIX_log_market_RMS_MSE",
+    "path": "r1260/results.json"
+  },
+  {
+    "id": "VIX-OFFSET-30",
+    "asset": "Market",
+    "stage": "L2",
+    "n": 234,
+    "outcome": "REJECTED",
+    "skill": 0.3078896473710806,
+    "metric": "vs_raw_VIX_log_market_RMS_MSE",
+    "path": "r1260/results.json"
   }
 ]

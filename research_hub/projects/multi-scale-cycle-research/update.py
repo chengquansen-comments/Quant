@@ -196,6 +196,10 @@ def extend(ledger):
                     ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
                        skill=float(row["C_gain"]),metric="SLOOS_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
                        path="r1012/comparisons.csv"))
+        elif n==1260:
+            for g in read("r1260/results.json")["groups"]:
+                ledger.append(dict(id="VIX-OFFSET-"+str(g["h"]),asset="Market",stage="L2",n=g["n"],outcome=g["status"],
+                      skill=g["skill"],metric="vs_raw_VIX_log_market_RMS_MSE",path="r1260/results.json"))
         elif n==1197:
             g=read("r1197/results.json")
             ledger.append(dict(id="CREDIT-TO-POLICY-6",asset="FEDFUNDS",stage="L2",n=g["n"],outcome=g["status"],
