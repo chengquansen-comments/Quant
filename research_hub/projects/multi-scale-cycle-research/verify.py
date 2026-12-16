@@ -51,6 +51,15 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r1060/results.json":
+            other=read("r1060/independent.json")
+            z=read("r1060/pairs.json")
+            assert g["status"]==other["status"]==r["outcome"]=="REJECTED"
+            assert g["n"]==other["n"]==z["n"]==659 and z["clock_mismatches"]==0
+            assert max(z["differences"]["independent"].values())<1e-8
+            def keyed(rep):return {tuple(t[k] for k in ["model","control","L"]):t["p"] for t in rep["tests"]}
+            assert keyed(g)==keyed(other) and len(keyed(g))==12
+            continue
         if r["path"]=="r1033/results.json":
             agent=read("r1033/independent.json")
             assert g["status"]==agent["status"]==r["outcome"]=="BLOCKED"

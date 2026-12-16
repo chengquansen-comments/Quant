@@ -91926,5 +91926,639 @@
     "outcome": "BLOCKED",
     "path": "r1059/scores.csv",
     "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "EMPLOY-IP-NOWCAST",
+    "asset": "ipt",
+    "stage": "L2",
+    "n": 659,
+    "outcome": "REJECTED",
+    "skill": 0.16486274284587749,
+    "metric": "nowcast_MSE",
+    "path": "r1060/results.json"
+  },
+  {
+    "id": "r1061-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1061/state.md"
+  },
+  {
+    "id": "r1062-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1062/state.md"
+  },
+  {
+    "id": "r1063-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1063/state.md"
+  },
+  {
+    "id": "r1064-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1064/state.md"
+  },
+  {
+    "id": "r1065-DUAL-output-Banks_rel-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.014372810509,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Banks_rel-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00614292652013,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Banks_rel-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00455660842854,
+    "n": 592,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Banks_rel-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00576689844976,
+    "n": 588,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Banks_rel-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00212791867122,
+    "n": 582,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Banks_rel-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00527523816678,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Chips_rel-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00891265835624,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Chips_rel-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0029662216745,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Chips_rel-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00445880981212,
+    "n": 592,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Chips_rel-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0037748920458,
+    "n": 588,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Chips_rel-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00320956329751,
+    "n": 582,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Chips_rel-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.00193090419463,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS10-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00320693718807,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS10-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00418107679681,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS10-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0020943486175,
+    "n": 592,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS10-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0121606747088,
+    "n": 588,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS10-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0168426381788,
+    "n": 582,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS10-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0065341135685,
+    "n": 575,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS2-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0355929996521,
+    "n": 520,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS2-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0389973479966,
+    "n": 520,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS2-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0364441851809,
+    "n": 518,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS2-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0236397672261,
+    "n": 514,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS2-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0233431620606,
+    "n": 508,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-DGS2-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0285906300449,
+    "n": 501,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Market-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0129986464236,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Market-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00413235305351,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Market-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0204486242176,
+    "n": 592,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Market-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00798738623593,
+    "n": 588,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Market-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00925566509214,
+    "n": 582,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-output-Market-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00373541992928,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Banks_rel-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00106498295991,
+    "n": 595,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Banks_rel-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00501967531483,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Banks_rel-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00208731516983,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Banks_rel-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00292039129908,
+    "n": 590,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Banks_rel-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00431592844164,
+    "n": 583,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Banks_rel-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00391720972063,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Chips_rel-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00137569890088,
+    "n": 595,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Chips_rel-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00929251087272,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Chips_rel-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00241669821395,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Chips_rel-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00307985676055,
+    "n": 590,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Chips_rel-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00458573785762,
+    "n": 583,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Chips_rel-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00481181970613,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS10-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00811684622313,
+    "n": 595,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS10-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00492906288292,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS10-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00403578423767,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS10-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00790957634509,
+    "n": 590,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS10-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00680528409476,
+    "n": 583,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS10-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0131072703314,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS2-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0859286913904,
+    "n": 520,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS2-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.099209306592,
+    "n": 519,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS2-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.156239846825,
+    "n": 519,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS2-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0859049631751,
+    "n": 514,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS2-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0202394853035,
+    "n": 508,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-DGS2-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0425463495347,
+    "n": 501,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Market-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00285381455317,
+    "n": 595,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Market-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0139829349711,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Market-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00969931051299,
+    "n": 594,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Market-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00298962652804,
+    "n": 590,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Market-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00308232542669,
+    "n": 583,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
+  },
+  {
+    "id": "r1065-DUAL-payroll-Market-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00764772660123,
+    "n": 576,
+    "outcome": "REJECTED",
+    "path": "r1065/scores.csv",
+    "metric": "dual_release_return_MSE"
   }
 ]

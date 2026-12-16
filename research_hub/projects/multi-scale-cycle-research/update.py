@@ -100,6 +100,7 @@ def append_screens(ledger,folder):
             if folder in ["r1041"]:ledger[-1]["metric"]={"r1041":"payroll_minimum_mse_brier_gain"}[folder]
             if folder in ["r1053"]:ledger[-1]["metric"]={"r1053":"policy_MSE_or_first_move_Brier"}[folder]
             if folder in ["r1059"]:ledger[-1]["metric"]={"r1059":"employment_real_minimum_MSE_gain"}[folder]
+            if folder in ["r1065"]:ledger[-1]["metric"]={"r1065":"dual_release_return_MSE"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
@@ -171,6 +172,11 @@ def extend(ledger):
                     ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
                        skill=float(row["C_gain"]),metric="SLOOS_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
                        path="r1012/comparisons.csv"))
+        elif n==1060:
+            g=read("r1060/results.json")
+            hit,=[v for v in g["details"] if v["b"]=="C" and v["power"]==2]
+            ledger.append(dict(id="EMPLOY-IP-NOWCAST",asset="ipt",stage="L2",n=g["n"],outcome=g["status"],
+                       skill=hit["gain"],metric="nowcast_MSE",path="r1060/results.json"))
         elif n==1033:
             g=read("r1033/results.json")
             ledger.append(dict(id="TURN-REACTION-I-MARKET-63",asset="Market",stage="L2",n=g["n"],outcome=g["status"],
