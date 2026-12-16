@@ -134186,5 +134186,15 @@
     "outcome": "BLOCKED",
     "path": "r1678/scores.csv",
     "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "EA-INDUSTRY-BTC-30",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "n": 67,
+    "outcome": "REJECTED",
+    "skill": 0.03117336475706543,
+    "metric": "EA_industrial_BTC_risk_MSE_vs_C",
+    "path": "r1679/results.json"
   }
 ]
