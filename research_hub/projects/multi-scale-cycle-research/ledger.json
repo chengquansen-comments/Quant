@@ -137724,5 +137724,25 @@
     "outcome": "BLOCKED",
     "path": "r1761/scores.csv",
     "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "EA-POLICY-PASS-firm",
+    "asset": "firm",
+    "stage": "L2",
+    "n": 113,
+    "outcome": "BLOCKED",
+    "skill": 0.20955324586513338,
+    "metric": "EA_bank_price_MSE_vs_C",
+    "path": "r1762/results.json"
+  },
+  {
+    "id": "EA-POLICY-PASS-home",
+    "asset": "home",
+    "stage": "L2",
+    "n": 113,
+    "outcome": "BLOCKED",
+    "skill": -0.06220009479339067,
+    "metric": "EA_bank_price_MSE_vs_C",
+    "path": "r1762/results.json"
   }
 ]

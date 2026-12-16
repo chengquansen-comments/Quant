@@ -1,0 +1,20 @@
+{
+  "n": 226,
+  "tests": 28,
+  "groups": [
+    {
+      "target": "firm",
+      "n": 113,
+      "skill": 0.20955324586513338,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "target": "home",
+      "n": 113,
+      "skill": -0.06220009479339067,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}
