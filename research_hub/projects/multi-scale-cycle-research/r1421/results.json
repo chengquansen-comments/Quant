@@ -1,0 +1,30 @@
+{
+  "n": 250,
+  "tests": 18,
+  "groups": [
+    {
+      "stage": "end",
+      "n": 41,
+      "correct": 34,
+      "skill": 0.12195121951219512,
+      "tests_ok": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "stage": "plus10",
+      "n": 42,
+      "correct": 36,
+      "skill": 0.14285714285714285,
+      "tests_ok": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "stage": "plus20",
+      "n": 42,
+      "correct": 36,
+      "skill": 0.14285714285714285,
+      "tests_ok": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# GDP-NOW-TURN-AUDIT 1.0 · 方向与时点独立复算
+
+R1416 当季末及季末后第 10、20 日 GDPNow 当下估计对 GDP 首报增速方向反转的表面正确率较高。冻结三项，历史不足 60 个可评价季度，支持门槛不降低。检验已见历史，不能改判其他正式链，不以累计曾发预警的命中率取代固定日期预测。独立代码只读 r1387/registry.csv、.local/atl1386 对应 CSV、r426/inputs.json 与 getspf426.root 的 medianGrowth.xlsx 原始工作簿；不得读任何 R1386–1420 其他派生表和实现或预测结果。不调用网络或其他 Agent。
+
+版本日从 GDPNOW_YYYYMMDD、GDPC1_YYYYMMDD 的列名读，核验原始 SHA256，日期行是自然季第一天。GDPC1 每个版本最后一个有值的季度为该次最新公开实际季，按同版 (本季/前季的四次方减一)×100 为年化增长；按日期只保留各季度最早公布该季的数值。GDPNOW 每个版本只取最后一个非空目标季及该季估计，禁止用包含目标季的更晚版本回填。评估季度 2016Q2 至 2026Q3 逐季，真实增速转向定义为 (当前首报增速−上季首次增速) × (上季首次增速−上上季首次增速)<0。比较目标是每个 quarter 的这个 y，不是增速低于零。截止时刻纽约日末。stage 为 end、plus10、plus20 即季末、季末后 10、20 个自然日。delay 为 0、1，origin 为上述日期，cutoff=origin−delay 个自然日。只有 GDP 尚未首报、可在 cutoff 当天或之前观察到前季首报和目标季即时估计时才纳入。选同季最后一个满足日历的估计，输出 0/1 的 live 预测，只用它替换上述当前首报增速。额外保留 ever，即当时在任何同季已知估计且前季首报已知的日期曾提示该事件，作为对照。另取第一次 GDP 首报日严格早于 cutoff 的全部历史首报，从 2014Q1 开始，均值和中位数分别替换当前值。SPF 取 RGDP 工作表，YEAR、QUARTER 标调查季度。prior_spf 为上一季的 drgdp3，current_spf 为当季的 drgdp2，仅在 cutoff 不早于季度末才允许当季 SPF；always=1。所有替换都只代表是否反转。
+
+输出 r1421/independent.csv，列 quarter,stage,delay,origin,cutoff,release,last,y,live,ever,mean,median,prior_spf,current_spf,always。quarter 格式 2016Q2，日期 YYYY-MM-DD，last 是最后估计的版本日。可评分时中位数等均为 0 或 1。额外输出 r1421/independent_tests.csv，列 stage,ref,n,won,lost,p。仅 delay=0，live 与 ever、mean、median、prior_spf、current_spf、always 六项同日配对，won 为仅 live 对，lost 为仅对手对；以 n=可评分季度数（不是分歧数），d=won+lost，p 为 Binomial(d,0.5) ≥ won 精确单侧概率，d=0 取一。三项各需 60 季，正反各 15，两个资料时钟都比各自可见对手更准，按 3 标签×5 时点×6 对手×4 种规则=360 的更严格族校正均须≤0.05。检验只作诊断，季度序列可能相关。若支持不足为 BLOCKED。不允许按命中越多自动确认。

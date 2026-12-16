@@ -119842,5 +119842,71 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1414/state.md"
+  },
+  {
+    "id": "r1415-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1415/state.md"
+  },
+  {
+    "id": "r1416-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1416/state.md"
+  },
+  {
+    "id": "r1417-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1417/state.md"
+  },
+  {
+    "id": "r1418-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1418/state.md"
+  },
+  {
+    "id": "r1419-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1419/state.md"
+  },
+  {
+    "id": "r1420-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1420/state.md"
+  },
+  {
+    "id": "GDP-TURN-end",
+    "asset": "GDPC1",
+    "stage": "L2",
+    "n": 41,
+    "outcome": "BLOCKED",
+    "skill": 0.12195121951219512,
+    "metric": "direction_accuracy_minus_current_SPF",
+    "path": "r1421/results.json"
+  },
+  {
+    "id": "GDP-TURN-plus10",
+    "asset": "GDPC1",
+    "stage": "L2",
+    "n": 42,
+    "outcome": "BLOCKED",
+    "skill": 0.14285714285714285,
+    "metric": "direction_accuracy_minus_current_SPF",
+    "path": "r1421/results.json"
+  },
+  {
+    "id": "GDP-TURN-plus20",
+    "asset": "GDPC1",
+    "stage": "L2",
+    "n": 42,
+    "outcome": "BLOCKED",
+    "skill": 0.14285714285714285,
+    "metric": "direction_accuracy_minus_current_SPF",
+    "path": "r1421/results.json"
   }
 ]

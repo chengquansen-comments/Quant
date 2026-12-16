@@ -1,12 +1,14 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-16 · R01–R1414**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
+**2026-12-16 · R01–R1421**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
 
 四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。已评分 1 个普通日前置样本（4 行），应用候选 0。未修改生产策略、下单或创建自动唤醒。仅[只读监控及行情校验](RELEASE.md)已合入 GitHub 主线。
 
 [全部证据与脚本](INDEX.md) · [分主题实验记录](EVIDENCE.md) · [分主题比较](research-evidence.html) · [项目状态](state.json) · [台账](ledger.json) · [复算](REPLAY.md)
 
 ## 宏观周期
+
+[GDP 增速方向的独立核验](r1421/state.md) · [预警撤回](r1418/state.md)
 
 [累计核验](AUDIT1414.md) · [四轴日期](FOUR-CYCLES.md) · [市场信用与物价](WEEKLY-CREDIT.md) · [分月区间](DISTINCT-LEADS.md) · [CPI 与制造业](RELEASE-CONDITIONS.md) · [GDPNow 与资产](GDP-NOW-ASSETS.md)
 

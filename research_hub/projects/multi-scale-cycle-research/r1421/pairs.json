@@ -1,0 +1,11 @@
+{
+  "main": {
+    "n": 250,
+    "mismatches": 0
+  },
+  "tests": {
+    "n": 18,
+    "mismatches": 0,
+    "maxdiff": 3.1250002585636594e-13
+  }
+}

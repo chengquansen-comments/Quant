@@ -1,0 +1,3 @@
+series,first,last,n,url,sha256
+ICSA,2009-05-28,2026-12-10,910,https://alfred.stlouisfed.org/series/downloaddata?seid=ICSA,a6c4d44f20730c7565ba75c5ce33cb0f69da43a2f977656f2064102e92f0249a
+CCSA,2009-09-10,2026-12-10,891,https://alfred.stlouisfed.org/series/downloaddata?seid=CCSA,6a6a3cb395df350e9f978f141d1d46f73a3abeedb724a3cb791d594cd09689ae
