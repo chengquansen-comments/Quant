@@ -1,0 +1,3 @@
+period,day,previous,tenor,year,rolled,axis,why
+2000Q1,2000-03-09,1999-12-09,1,2001,True,HICP,missing_target
+2000Q1,2000-03-09,1999-12-09,1,2001,True,RGDP,missing_target

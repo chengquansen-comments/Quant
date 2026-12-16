@@ -1,0 +1,9 @@
+tenor,type,n,median_delay,growth_up,inflation_up,policy
+0,before_survey_end,2,25.5,0,0,1
+0,later_than_survey,85,21,41,47,10
+0,no_date,14,36.5,4,10,5
+0,same_publication,7,17,3,6,0
+1,before_survey_end,2,25.5,0,1,1
+1,later_than_survey,85,21,29,39,10
+1,no_date,13,38,4,6,5
+1,same_publication,7,17,1,4,0
