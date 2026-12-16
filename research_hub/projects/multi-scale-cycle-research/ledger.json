@@ -137608,5 +137608,121 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1754/state.md"
+  },
+  {
+    "id": "r1755-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1755/state.md"
+  },
+  {
+    "id": "r1756-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1756/state.md"
+  },
+  {
+    "id": "r1757-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1757/state.md"
+  },
+  {
+    "id": "r1758-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1758/state.md"
+  },
+  {
+    "id": "r1759-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1759/state.md"
+  },
+  {
+    "id": "r1760-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1760/state.md"
+  },
+  {
+    "id": "r1761-EA-MIR-firm-1",
+    "asset": "firm",
+    "stage": "L1",
+    "skill": 0.209553245868,
+    "n": 113,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-firm-3",
+    "asset": "firm",
+    "stage": "L1",
+    "skill": 0.156140381065,
+    "n": 110,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-firm-6",
+    "asset": "firm",
+    "stage": "L1",
+    "skill": 0.165062892196,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-firm-12",
+    "asset": "firm",
+    "stage": "L1",
+    "skill": -0.0134484897273,
+    "n": 92,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-home-1",
+    "asset": "home",
+    "stage": "L1",
+    "skill": -0.0622000947932,
+    "n": 113,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-home-3",
+    "asset": "home",
+    "stage": "L1",
+    "skill": -0.127411707075,
+    "n": 110,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-home-6",
+    "asset": "home",
+    "stage": "L1",
+    "skill": 0.0187249710331,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
+  },
+  {
+    "id": "r1761-EA-MIR-home-12",
+    "asset": "home",
+    "stage": "L1",
+    "skill": 0.0886788166589,
+    "n": 92,
+    "outcome": "BLOCKED",
+    "path": "r1761/scores.csv",
+    "metric": "MIR_first_cost_MSE_vs_C"
   }
 ]
