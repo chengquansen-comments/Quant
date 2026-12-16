@@ -92596,5 +92596,47 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1071/state.md"
+  },
+  {
+    "id": "r1072-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1072/state.md"
+  },
+  {
+    "id": "r1073-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1073/state.md"
+  },
+  {
+    "id": "r1074-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1074/state.md"
+  },
+  {
+    "id": "r1075-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1075/state.md"
+  },
+  {
+    "id": "r1076-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1076/state.md"
+  },
+  {
+    "id": "r1077-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1077/state.md"
+  },
+  {
+    "id": "r1078-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1078/state.md"
   }
 ]

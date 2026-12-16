@@ -1,0 +1,7 @@
+day,axis,credit,phase_short,phase_long,turn_short,turn_long
+2017-01-18,I,2,0,-1,False,False
+2017-02-15,I,2,1,1,False,True
+2017-01-18,P,2,0,1,False,False
+2017-01-18,I,1,0,-1,False,False
+2017-02-15,I,1,1,1,False,True
+2017-01-18,P,1,0,1,False,False
