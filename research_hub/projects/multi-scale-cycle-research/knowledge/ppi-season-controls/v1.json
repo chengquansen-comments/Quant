@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "ppi-season-controls",
+  "assets": [
+    "EA_PPI",
+    "HICP"
+  ],
+  "claim": "当月快报预报加入生产价格后平方误差在全历史改善，排除 2022–23 后恶化。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1794/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1794/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1794/results.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "按当日可见锚点计分，另核验额外控制能源和其他数据迟一天。"
+  ],
+  "counterexamples": [
+    "第六月分离支持不足。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}

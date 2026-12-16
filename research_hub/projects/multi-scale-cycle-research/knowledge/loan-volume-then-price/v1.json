@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "loan-volume-then-price",
+  "assets": [
+    "EA_MIR",
+    "HH"
+  ],
+  "claim": "欧元区 125 份同月贷款增速报告比利率先公布中位六天，但短固定期增量依赖两次观察。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1777/gap.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1784/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1784/controls.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "统计月结束以后才估计同月读数。"
+  ],
+  "counterexamples": [
+    "删除 2020 年 5 月及 6 月后改善消失。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-06..2026-10",
+  "dependency": []
+}

@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "ppi-next-headline",
+  "assets": [
+    "EA_PPI",
+    "HICP"
+  ],
+  "claim": "239 个可核月份中，221 次工业价格的首报已晚于下一统计月的消费者价格快报。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1786/calendar.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1787/leads.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "使用官方公告标题与真实日期。"
+  ],
+  "counterexamples": [
+    "13 次同日，5 次早一天。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007-01..2026-12",
+  "dependency": []
+}

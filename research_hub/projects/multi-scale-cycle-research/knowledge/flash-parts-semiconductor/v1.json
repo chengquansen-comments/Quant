@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "flash-parts-semiconductor",
+  "assets": [
+    "SOXX",
+    "SOXX_SPY",
+    "HICP"
+  ],
+  "claim": "发布后 63 日 SOXX 及相对 SPY 预测未胜直接使用快报年率变化的价格模型。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1802/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1802/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/3230259ea87b461a498b52524fd2f41a403a2f9b/research_hub/projects/multi-scale-cycle-research/r1802/results.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "用本地滚动估计的偏差，不称市场意外。"
+  ],
+  "counterexamples": [
+    "多重计数核验使用同一计数程序、独立路径。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2019-04..2025-10",
+  "dependency": []
+}

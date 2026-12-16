@@ -139642,5 +139642,11 @@
     "skill": 0.07091407900147019,
     "metric": "EA_flash_63_MSE_vs_C",
     "path": "r1802/results.json"
+  },
+  {
+    "id": "r1803-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1803/state.md"
   }
 ]

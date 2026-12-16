@@ -622,3 +622,16 @@ store("euro-realized-pending",macro1768,"将最新已公布的调息额直接加
 store("mortgage-fixation",macro1768,"住房贷款第三月沿政策方向变化的短期与长期差，以统计月为基准 7 次均为正，改用决议日已公布水平仅 6 次。",["DFR","EA_MORTGAGE"],
     "2003-11..2026-10",["r1768/independent.csv","r1768/pairs.json","r1768/signs.csv"],
     ["独立核对 38 份原件。"],["2011 年 11 月改变符号，样本不足。"],"insufficient_evidence",True)
+macro1802="3230259ea87b461a498b52524fd2f41a403a2f9b"
+store("loan-volume-then-price",macro1802,"欧元区 125 份同月贷款增速报告比利率先公布中位六天，但短固定期增量依赖两次观察。",["EA_MIR","HH"],
+    "2016-06..2026-10",["r1777/gap.csv","r1784/pairs.json","r1784/controls.csv"],
+    ["统计月结束以后才估计同月读数。"],["删除 2020 年 5 月及 6 月后改善消失。"],"falsified_hypothesis",True)
+store("ppi-next-headline",macro1802,"239 个可核月份中，221 次工业价格的首报已晚于下一统计月的消费者价格快报。",["EA_PPI","HICP"],
+    "2007-01..2026-12",["r1786/calendar.csv","r1787/leads.csv"],
+    ["使用官方公告标题与真实日期。"],["13 次同日，5 次早一天。"])
+store("ppi-season-controls",macro1802,"当月快报预报加入生产价格后平方误差在全历史改善，排除 2022–23 后恶化。",["EA_PPI","HICP"],
+    "2007..2026",["r1794/pairs.json","r1794/controls.csv","r1794/results.json"],
+    ["按当日可见锚点计分，另核验额外控制能源和其他数据迟一天。"],["第六月分离支持不足。"],"falsified_hypothesis",True)
+store("flash-parts-semiconductor",macro1802,"发布后 63 日 SOXX 及相对 SPY 预测未胜直接使用快报年率变化的价格模型。",["SOXX","SOXX_SPY","HICP"],
+    "2019-04..2025-10",["r1802/pairs.json","r1802/controls.csv","r1802/results.json"],
+    ["用本地滚动估计的偏差，不称市场意外。"],["多重计数核验使用同一计数程序、独立路径。"],"falsified_hypothesis",True)

@@ -1,12 +1,27 @@
 # 多尺度周期与资产定价研究
 
-**2026-12-16 · R01–R1802**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
+**2026-12-16 · R01–R1803**　当前研究增长、通胀、货币和信用的实际提前期及资产含义。
 
 四张加密资产历史预测卡近期不稳。两张 SOXS 卡只衡量盘前更新。已评分 1 个普通日前置样本（4 行），应用候选 0。未修改生产策略、下单或创建自动唤醒。仅[只读监控及行情校验](RELEASE.md)已合入 GitHub 主线。
 
 [全部证据与脚本](INDEX.md) · [分主题实验记录](EVIDENCE.md) · [分主题比较](research-evidence.html) · [项目状态](state.json) · [台账](ledger.json) · [复算](REPLAY.md)
 
 ## 宏观周期
+
+**[从总览开始](MACRO-RELEASES.md)**　优先查看实际公布日、经济区间与可评分的独立事件。以下入口保留版本修正和失败结果。
+
+|研究问题|主要资料|
+|---|---|
+|增长、物价、政策和信用如何传导|[欧洲四轴](EURO-FOUR.md) · [美国周度信用](WEEKLY-CREDIT.md)|
+|如何尽早判断拐点|[早期确认](EARLY-OR-LATE.md) · [货币量与快报](MONEY-AND-PRICES.md)|
+|公布后多久还有效|[美国各资产期限](POST-RELEASE.md) · [汇率和原油](ENERGY-AND-FX.md) · [预报偏差与半导体](PIPELINE.md)|
+|利率和贷款如何传导|[银行定价和国债](BANK-PASS-THROUGH.md) · [同月放贷核查](r1784/state.md)|
+|有哪些真正前瞻|[工业](r1103/state.md) · [周度信用](r1324/state.md) · [GDP](r1397/state.md) · [通胀快报](r1725/state.md)|
+
+<details>
+<summary>逐轮研究记录与复核入口</summary>
+
+[放贷与物价信息的实际发布时间](PIPELINE.md) · [证据核验](r1803/state.md)
 
 [半导体六十三日独立复核](r1802/state.md)
 
@@ -384,6 +399,8 @@
 四个美国周期的 36 组有向比较均未通过全套验证。[历史受限卡](cards/US-ROLL-CARRY-g-2-S.md)可以衡量滚动标签的概率，但[随机负对照](r610/state.md)也能产生相似的改善。暂未取得可用于调整投资组合的新信号。
 
 [预警提前量](r699/state.md) · [住宅开工独立核查](r718/state.md) · [中国信用](r549/state.md) · [外汇](r723/state.md) · [半导体](r675/state.md) · [加密资产](r542/state.md) · [资料版本](method-access.md) · [离线凭据](restore636.json)
+
+</details>
 
 ## BTC 相对冻结篮子的日内风险
 
