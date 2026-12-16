@@ -1669,6 +1669,14 @@
       "summary": "r1310/state.md",
       "dependency": "R1309",
       "replay": "review1310 validate1310"
+    },
+    {
+      "id": "R1311–R1316",
+      "protocol": "design1311.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1316/state.md",
+      "dependency": "R437 R977 R1190",
+      "replay": "banks1312 banks1316"
     }
   ],
   "recent_offline_replay": {
