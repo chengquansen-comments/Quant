@@ -232,6 +232,11 @@ def extend(ledger):
             g=read("r1197/results.json")
             ledger.append(dict(id="CREDIT-TO-POLICY-6",asset="FEDFUNDS",stage="L2",n=g["n"],outcome=g["status"],
                        skill=g["skill"],metric="credit_policy_MSE",path="r1197/results.json"))
+        elif n==1609:
+            for b in read("r1609/results.json")["groups"]:
+                if b["delay"] or b["measure"]=="fixed":continue
+                ledger.append(dict(id="ECB-BRENT-Q3-"+b["measure"],asset="BRENT",stage="L2",n=b["n"],outcome=b["status"],
+                      skill=b["skill"],metric="ECB_BRENT_Q3_MSE_vs_hold",path="r1609/results.json"))
         elif n==1582:
             for b in read("r1582/results.json")["groups"]:
                 if b["role"]!="quarter":continue

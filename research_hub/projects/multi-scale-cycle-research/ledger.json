@@ -125830,5 +125830,25 @@
     "outcome": "BLOCKED",
     "path": "r1608/scores.csv",
     "metric": "BRENT_MSE_vs_C"
+  },
+  {
+    "id": "ECB-BRENT-Q3-avg",
+    "asset": "BRENT",
+    "stage": "L2",
+    "n": 59,
+    "outcome": "BLOCKED",
+    "skill": 0.10678868539086701,
+    "metric": "ECB_BRENT_Q3_MSE_vs_hold",
+    "path": "r1609/results.json"
+  },
+  {
+    "id": "ECB-BRENT-Q3-end",
+    "asset": "BRENT",
+    "stage": "L2",
+    "n": 59,
+    "outcome": "BLOCKED",
+    "skill": 0.1303128354417356,
+    "metric": "ECB_BRENT_Q3_MSE_vs_hold",
+    "path": "r1609/results.json"
   }
 ]

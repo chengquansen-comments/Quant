@@ -1,0 +1,60 @@
+{
+  "n": 354,
+  "tests": 48,
+  "groups": [
+    {
+      "measure": "avg",
+      "delay": 0,
+      "n": 59,
+      "independent": 15,
+      "skill": 0.10678868539086701,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "avg",
+      "delay": 1,
+      "n": 59,
+      "independent": 15,
+      "skill": 0.09324738542791122,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "end",
+      "delay": 0,
+      "n": 59,
+      "independent": 15,
+      "skill": 0.1303128354417356,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "end",
+      "delay": 1,
+      "n": 59,
+      "independent": 15,
+      "skill": 0.12188708647678204,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "fixed",
+      "delay": 0,
+      "n": 59,
+      "independent": 13,
+      "skill": 0.10697271809085754,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "fixed",
+      "delay": 1,
+      "n": 59,
+      "independent": 13,
+      "skill": 0.0964109415706389,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}
