@@ -124452,5 +124452,15 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1533/state.md"
+  },
+  {
+    "id": "ECB-GROWTH-REV-H2",
+    "asset": "RGDP",
+    "stage": "L2",
+    "n": 65,
+    "outcome": "REJECTED",
+    "skill": 0.139091935614,
+    "metric": "ECB_annual_same_people_revision_MSE",
+    "path": "r1534/results.json"
   }
 ]
