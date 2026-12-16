@@ -115762,5 +115762,2607 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1365/state.md"
+  },
+  {
+    "id": "r1366-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1366/state.md"
+  },
+  {
+    "id": "r1367-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1367/state.md"
+  },
+  {
+    "id": "r1368-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1368/state.md"
+  },
+  {
+    "id": "r1369-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1369/state.md"
+  },
+  {
+    "id": "r1370-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1370/state.md"
+  },
+  {
+    "id": "r1371-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1371/state.md"
+  },
+  {
+    "id": "r1372-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1372/state.md"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-1-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0531145042008,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-5-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0187606588129,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-21-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0185468291551,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-63-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0626785991326,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-126-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0213419411771,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-252-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0144733059446,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-1-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0303795325576,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-5-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0147876131572,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-21-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0428834576842,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-63-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0304158669542,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-126-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0660641545625,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-252-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.269265312535,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-1-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.063112588667,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-5-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00657953148772,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-21-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0972484801791,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-63-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0372842435044,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-126-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.143207226395,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-252-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0673895100223,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-1-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0274221339808,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-5-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0296191219954,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-21-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00410278201466,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-63-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0414288457972,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-126-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00213361069289,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-252-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0384906687844,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-1-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0751849396526,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-5-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.116788015059,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-21-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0621959467774,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-63-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.165984188218,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-126-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.308487832596,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-252-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0870962728003,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-1-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0652643550066,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-5-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0490469643953,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-21-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.142447634994,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-63-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.16079917362,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-126-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0544650515009,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-252-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.142309379713,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-1-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0159124812671,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-5-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.00393922871723,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-21-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00914573860789,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-63-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0524702318275,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-126-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0918072258105,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-252-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.135820195232,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-1-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0787691871133,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-7-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.142156897733,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-30-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0431054778208,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-90-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0326146596602,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-180-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.00810808907138,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-365-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.156464525393,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-1-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0645876919015,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-7-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.118924076458,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-30-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.024900237323,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-90-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.142344220343,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-180-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.226128360628,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-365-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.0479661547413,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-1-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0707581185892,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-7-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0860168007073,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-30-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0493660923271,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-90-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.11429355129,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-180-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.233382305667,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-365-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.162580616444,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-1-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0454553919697,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-7-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0700038334108,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-30-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0495724778777,
+    "n": 15,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-90-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00815836544065,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-180-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0138259883628,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-1-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.00867562271153,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-7-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0380677048065,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-30-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.030601924592,
+    "n": 15,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-90-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.101065519346,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-180-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0832829090483,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-1-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0260789075389,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-5-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0165665341151,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-21-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0132678172792,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-63-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0186615039536,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-126-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0338455713604,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-252-return",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0155971524901,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-1-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0665666776015,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-5-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0251760007942,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-21-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.000888804964519,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-63-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0189728628626,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-126-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00385242331353,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-252-return",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0118810504795,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-1-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00395427659878,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-5-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0385878581637,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-21-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00397387690084,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-63-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.000620705882085,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-126-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0657822602949,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-252-return",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.186462570395,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-1-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0115398296787,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-5-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0063578926366,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-21-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0685114810136,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-63-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0302293128233,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-126-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0421822759768,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-252-return",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0300038749038,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-1-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00915797826686,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-5-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00930091976085,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-21-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0076583661446,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-63-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0174638079371,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-126-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00776422359472,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-252-return",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0173450489307,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-1-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0410191112065,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-5-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00281064495759,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-21-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0097679741888,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-63-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0407952609661,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-126-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0274557775356,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-252-return",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.152410420518,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-1-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0603128549872,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-5-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0257197080188,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-21-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.026059833394,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-63-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0532904438157,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-126-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.115382147618,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-252-return",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0231337057901,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-1-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.00156940576309,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-7-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0283002035241,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-30-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.00251351828902,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-90-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.0162798124814,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-180-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.0352857797545,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-365-return",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.139140349813,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-1-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.00662371055562,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-7-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0369692510689,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-30-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0120773869611,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-90-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.0398446881351,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-180-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.0904268689765,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-365-return",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.0758051473037,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-1-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0198251583352,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-7-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0203311278228,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-30-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0437296716175,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-90-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.00631724449718,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-180-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.05153912073,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-365-return",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0197724347808,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-1-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.249029795278,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-7-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0565796635912,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-30-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0975516099951,
+    "n": 14,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-90-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.198625108417,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-180-return",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -1.73785918346,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-1-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0224348288011,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-7-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0272665463626,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-30-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0354079719264,
+    "n": 14,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-90-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.431148017371,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-180-return",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.333729460179,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_return_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-5-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.091732355671,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-21-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0966175605604,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-63-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0200775485651,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-126-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0735921990393,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SPY-all-252-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0776536960667,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-5-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0151723083993,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-21-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0990613521669,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-63-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.113976547148,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-126-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0956171695577,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-SOXX_SPY-all-252-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0918401327853,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-5-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0431375565987,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-21-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.016617448195,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-63-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0882107464797,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-126-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.119878441006,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-TLT-all-252-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.221976125033,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-5-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0365243167502,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-21-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.111031350936,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-63-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.117603260878,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-126-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0530420117465,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-HYG-all-252-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0460348456847,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-5-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0350916130266,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-21-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00127834991823,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-63-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.236757362326,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-126-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.11100971669,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-GLD-all-252-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0557884724779,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-5-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00564494111195,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-21-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.153104781046,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-63-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.185494190665,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-126-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0134931342718,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-DBC-all-252-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0706508101309,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-5-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0484042232197,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-21-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0201418962746,
+    "n": 84,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-63-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0242864124713,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-126-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0385491311389,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-UUP-all-252-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0507068394255,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-7-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.0396488758238,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-30-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0424221322602,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-90-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0112813396156,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-180-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0282990317064,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_spot-all-365-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.054333479258,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-7-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.00253191853919,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-30-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0159624511715,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-90-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0353493678784,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-180-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0128946725045,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_spot-all-365-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.00556230156487,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-7-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0155108351104,
+    "n": 73,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-30-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.00870314670342,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-90-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.00503694529598,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-180-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.0333342168979,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ETH_BTC_spot-all-365-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.0583845224912,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-7-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0784325142064,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-30-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00130976518018,
+    "n": 15,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-90-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0607886529132,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-ALT-two-180-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.304774378213,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-7-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0471002302747,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-30-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0635024928697,
+    "n": 15,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-90-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.34298893018,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-US_CPI-BTC_ALT-two-180-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0416691838504,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-5-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0208208460422,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-21-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00866573605828,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-63-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0240166987248,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-126-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0665685784429,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SPY-all-252-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0873271268384,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-5-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00675866673159,
+    "n": 87,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-21-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00852059931806,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-63-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0250241340636,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-126-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0332093095573,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-SOXX_SPY-all-252-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.169834258987,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-5-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0334502024678,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-21-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00941540844614,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-63-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.018755519949,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-126-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00397504112948,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-TLT-all-252-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.122563261943,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-5-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0209483628761,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-21-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0266690990522,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-63-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0283357976815,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-126-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00458220381309,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-HYG-all-252-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0432795834732,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-5-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0436384447081,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-21-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0433032985889,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-63-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00869315854408,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-126-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0237717098723,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-GLD-all-252-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.041839257169,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-5-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0270128614685,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-21-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0773471662473,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-63-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0401257430318,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-126-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0207868183628,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-DBC-all-252-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.160835627967,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-5-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0309103775356,
+    "n": 86,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-21-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0679951666143,
+    "n": 85,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-63-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0374774184765,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-126-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0272099413634,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-UUP-all-252-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0903277630415,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-7-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.00877824861102,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-30-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0298824085992,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-90-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0138810409918,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-180-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": -0.0482513674093,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_spot-all-365-risk",
+    "asset": "BTC_spot",
+    "stage": "L1",
+    "skill": 0.0096200839626,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-7-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.000760547551528,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-30-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": -0.0235347382795,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-90-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.100102554465,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-180-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.0919520066912,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_spot-all-365-risk",
+    "asset": "ETH_spot",
+    "stage": "L1",
+    "skill": 0.0217498331313,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-7-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": -0.0193955938312,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-30-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.0227724302493,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-90-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.209307294413,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-180-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.230759360542,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ETH_BTC_spot-all-365-risk",
+    "asset": "ETH_BTC_spot",
+    "stage": "L1",
+    "skill": 0.119306364357,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-7-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0266146945609,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-30-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.110345338455,
+    "n": 14,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-90-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.505231233131,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-ALT-two-180-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -1.11305357043,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-7-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.158225131951,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-30-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.203515408631,
+    "n": 14,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-90-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.523545338625,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "r1373-RELEASE-CONDITION-MBOS-BTC_ALT-two-180-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.455264105667,
+    "n": 4,
+    "outcome": "BLOCKED",
+    "path": "r1373/scores.csv",
+    "metric": "credit_interaction_risk_MSE"
   }
 ]
