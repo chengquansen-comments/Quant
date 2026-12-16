@@ -135256,5 +135256,23 @@
     "skill": 0.07161620368353974,
     "metric": "EA_flash_energy_MSE_vs_C",
     "path": "r1730/results.json"
+  },
+  {
+    "id": "r1731-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1731/state.md"
+  },
+  {
+    "id": "r1732-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1732/state.md"
+  },
+  {
+    "id": "r1733-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1733/state.md"
   }
 ]
