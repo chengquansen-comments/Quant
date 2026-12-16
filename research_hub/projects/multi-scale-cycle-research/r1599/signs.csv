@@ -1,0 +1,9 @@
+axis,clock,version,n,median,earliest,latest,gap,rises,falls,episodes_up,episodes_down,slope,U,historical_median,S,Sx,C,Cx
+HICP,prior,aggregate,62,364,336,389,70,21,41,7,6,37,41,33,32,37,29,26
+HICP,prior,paired,62,364,336,389,70,21,41,7,6,37,41,33,32,37,29,26
+HICP,public,aggregate,63,364,336,389,70,22,41,7,6,37,41,34,33,37,30,28
+HICP,public,paired,63,364,336,389,70,22,41,7,6,37,41,34,33,36,30,28
+RGDP,prior,aggregate,62,364,336,389,70,20,42,5,5,37,42,42,43,42,39,40
+RGDP,prior,paired,62,364,336,389,70,20,42,5,5,37,42,42,43,43,39,40
+RGDP,public,aggregate,63,364,336,389,70,20,43,5,6,38,43,43,43,42,39,41
+RGDP,public,paired,63,364,336,389,70,20,43,5,6,38,43,43,43,44,39,41

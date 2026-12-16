@@ -125684,5 +125684,49 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1595/state.md"
+  },
+  {
+    "id": "r1596-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1596/state.md"
+  },
+  {
+    "id": "r1597-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1597/state.md"
+  },
+  {
+    "id": "r1598-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1598/state.md"
+  },
+  {
+    "id": "r1599-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1599/state.md"
+  },
+  {
+    "id": "r1600-ENERGY-REVISIONS-HICP",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": -0.0201285640667,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1600/scores.csv",
+    "metric": "energy_revision_MSE_vs_C"
+  },
+  {
+    "id": "r1600-ENERGY-REVISIONS-RGDP",
+    "asset": "RGDP",
+    "stage": "L1",
+    "skill": -0.0347420286162,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1600/scores.csv",
+    "metric": "energy_revision_MSE_vs_C"
   }
 ]
