@@ -8,6 +8,8 @@
 
 ## 宏观周期
 
+[独立的住房价格核验](r1283/state.md) · [已冻结方案](design1279.md)。主线 R1273–78 的金融条件取数尚在进行，分支材料暂未计入连续总账。
+
 [四个周期谁先转向](FOUR-CYCLES.md) · [取数、评估与恢复](REPLAY.md)
 
 [当前读数](ASOF-20261216.md) · [十二个方向](CYCLE-HORIZONS.md) · [逐期限比较](cycle-terms-report.html) · [不同资产](POST-RELEASE.md) · [独立复核记录](AUDIT1266.md)

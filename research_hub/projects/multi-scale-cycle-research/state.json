@@ -1617,8 +1617,10 @@
     {
       "id": "R1279–R1284",
       "protocol": "design1279.md",
-      "status": "FROZEN",
-      "dependency": "R437 and R485 local versions"
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1283/state.md",
+      "dependency": "R437 and R485",
+      "replay": "shelter1280 shelter1281 shelter1284"
     }
   ]
 }

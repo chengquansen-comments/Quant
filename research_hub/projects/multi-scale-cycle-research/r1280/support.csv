@@ -1,0 +1,5 @@
+channel,period,n,positive,negative,uncertain,service_same,oil_rank
+housing,all,294,169,125,45,257,-0.593447948972
+housing,published,109,71,38,1,101,-0.723714206283
+medical,all,321,188,132,85,225,-0.372427004121
+medical,published,136,65,71,0,100,-0.455006917609
