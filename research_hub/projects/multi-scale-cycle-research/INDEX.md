@@ -5,7 +5,7 @@
 |记录类型|结论|项数|
 |---|---|---:|
 |FORWARD_RECORD|PENDING_LABELS|1|
-|L1|BLOCKED|4994|
+|L1|BLOCKED|4997|
 |L1|EXPLORATORY|36|
 |L1|REJECTED|3667|
 |L2|BLOCKED|31|
@@ -14,7 +14,7 @@
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
 |L2|REJECTED|64|
-|OBSERVATIONAL|DESCRIPTIVE|792|
+|OBSERVATIONAL|DESCRIPTIVE|797|
 
 ## 入口与恢复
 
@@ -1127,6 +1127,12 @@
 |[R1088 真实概率](r1088/state.md)|[calibration.csv](r1088/calibration.csv)|
 |[R1089 基数与核心](r1089/state.md)|[paired.csv](r1089/paired.csv) · [roll.csv](r1089/roll.csv)|
 |[R1090 同步价格](r1090/state.md)|[parts.csv](r1090/parts.csv)|
+|[R1091 单期预警条件](r1091/state.md)|[design1091.md](design1091.md) · [origins.csv](r1091/origins.csv) · [support.csv](r1091/support.csv)|
+|[R1092 前一期门槛](r1092/state.md)|[revisions.csv](r1092/revisions.csv)|
+|[R1093 是否兑现](r1093/state.md)|[predictions.csv](r1093/predictions.csv)|
+|[R1094 可评分原点](r1094/state.md)|[alerts.csv](r1094/alerts.csv) · [scores.csv](r1094/scores.csv)|
+|[R1095 全样本偏差](r1095/state.md)|[all.csv](r1095/all.csv)|
+|[R1096 边界记录](r1096/state.md)|[unscored.csv](r1096/unscored.csv)|
 
 ## 知识与反证
 
@@ -1465,43 +1471,43 @@
 
 [test_score274.py](test_score274.py) · [test_score313.py](test_score313.py) · [test_score375.py](test_score375.py) · [test_score76.py](test_score76.py) · [tff130.py](tff130.py)
 
-[ticks287.py](ticks287.py) · [timing201.py](timing201.py) · [timing381.py](timing381.py) · [timing764.py](timing764.py) · [timing767.py](timing767.py)
+[threshold1092.py](threshold1092.py) · [threshold1096.py](threshold1096.py) · [ticks287.py](ticks287.py) · [timing201.py](timing201.py) · [timing381.py](timing381.py)
 
-[trace135.py](trace135.py) · [trade900.py](trade900.py) · [train251.py](train251.py) · [transfer.py](transfer.py) · [transfer160.py](transfer160.py)
+[timing764.py](timing764.py) · [timing767.py](timing767.py) · [trace135.py](trace135.py) · [trade900.py](trade900.py) · [train251.py](train251.py)
 
-[transfer33.py](transfer33.py) · [transfer350.py](transfer350.py) · [transfer462.py](transfer462.py) · [transfer775.py](transfer775.py) · [transmission796.py](transmission796.py)
+[transfer.py](transfer.py) · [transfer160.py](transfer160.py) · [transfer33.py](transfer33.py) · [transfer350.py](transfer350.py) · [transfer462.py](transfer462.py)
 
-[transmit172.py](transmit172.py) · [triangle284.py](triangle284.py) · [triangle286.py](triangle286.py) · [turn422.py](turn422.py) · [update.py](update.py)
+[transfer775.py](transfer775.py) · [transmission796.py](transmission796.py) · [transmit172.py](transmit172.py) · [triangle284.py](triangle284.py) · [triangle286.py](triangle286.py)
 
-[update109.py](update109.py) · [upper163.py](upper163.py) · [usd279.py](usd279.py) · [validate102.py](validate102.py) · [validate1060.py](validate1060.py)
+[turn422.py](turn422.py) · [update.py](update.py) · [update109.py](update109.py) · [upper163.py](upper163.py) · [usd279.py](usd279.py)
 
-[validate1085.py](validate1085.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py) · [validate131.py](validate131.py) · [validate147.py](validate147.py)
+[validate102.py](validate102.py) · [validate1060.py](validate1060.py) · [validate1085.py](validate1085.py) · [validate119.py](validate119.py) · [validate126.py](validate126.py)
 
-[validate180.py](validate180.py) · [validate202.py](validate202.py) · [validate211.py](validate211.py) · [validate222.py](validate222.py) · [validate235.py](validate235.py)
+[validate131.py](validate131.py) · [validate147.py](validate147.py) · [validate180.py](validate180.py) · [validate202.py](validate202.py) · [validate211.py](validate211.py)
 
-[validate240.py](validate240.py) · [validate250.py](validate250.py) · [validate267.py](validate267.py) · [validate295.py](validate295.py) · [validate30.py](validate30.py)
+[validate222.py](validate222.py) · [validate235.py](validate235.py) · [validate240.py](validate240.py) · [validate250.py](validate250.py) · [validate267.py](validate267.py)
 
-[validate301.py](validate301.py) · [validate309.py](validate309.py) · [validate326.py](validate326.py) · [validate330.py](validate330.py) · [validate347.py](validate347.py)
+[validate295.py](validate295.py) · [validate30.py](validate30.py) · [validate301.py](validate301.py) · [validate309.py](validate309.py) · [validate326.py](validate326.py)
 
-[validate36.py](validate36.py) · [validate373.py](validate373.py) · [validate378.py](validate378.py) · [validate382.py](validate382.py) · [validate389.py](validate389.py)
+[validate330.py](validate330.py) · [validate347.py](validate347.py) · [validate36.py](validate36.py) · [validate373.py](validate373.py) · [validate378.py](validate378.py)
 
-[validate431.py](validate431.py) · [validate451.py](validate451.py) · [validate456.py](validate456.py) · [validate457.py](validate457.py) · [validate478.py](validate478.py)
+[validate382.py](validate382.py) · [validate389.py](validate389.py) · [validate431.py](validate431.py) · [validate451.py](validate451.py) · [validate456.py](validate456.py)
 
-[validate484.py](validate484.py) · [validate491.py](validate491.py) · [validate54.py](validate54.py) · [validate542.py](validate542.py) · [validate592.py](validate592.py)
+[validate457.py](validate457.py) · [validate478.py](validate478.py) · [validate484.py](validate484.py) · [validate491.py](validate491.py) · [validate54.py](validate54.py)
 
-[validate63.py](validate63.py) · [validate670.py](validate670.py) · [validate70.py](validate70.py) · [validate718.py](validate718.py) · [validate74.py](validate74.py)
+[validate542.py](validate542.py) · [validate592.py](validate592.py) · [validate63.py](validate63.py) · [validate670.py](validate670.py) · [validate70.py](validate70.py)
 
-[validate768.py](validate768.py) · [validate803.py](validate803.py) · [validate837.py](validate837.py) · [validate86.py](validate86.py) · [validate961.py](validate961.py)
+[validate718.py](validate718.py) · [validate74.py](validate74.py) · [validate768.py](validate768.py) · [validate803.py](validate803.py) · [validate837.py](validate837.py)
 
-[validate981.py](validate981.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py) · [venues58.py](venues58.py) · [verify.py](verify.py)
+[validate86.py](validate86.py) · [validate961.py](validate961.py) · [validate981.py](validate981.py) · [validate_short.py](validate_short.py) · [venue95.py](venue95.py)
 
-[verify655.py](verify655.py) · [vintage396.py](vintage396.py) · [vintages.py](vintages.py) · [vintages362.py](vintages362.py) · [vintages732.py](vintages732.py)
+[venues58.py](venues58.py) · [verify.py](verify.py) · [verify655.py](verify655.py) · [vintage396.py](vintage396.py) · [vintages.py](vintages.py)
 
-[volume236.py](volume236.py) · [volume237.py](volume237.py) · [wait916.py](wait916.py) · [week273.py](week273.py) · [weekly541.py](weekly541.py)
+[vintages362.py](vintages362.py) · [vintages732.py](vintages732.py) · [volume236.py](volume236.py) · [volume237.py](volume237.py) · [wait916.py](wait916.py)
 
-[weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py) · [windows254.py](windows254.py) · [windows953.py](windows953.py)
+[week273.py](week273.py) · [weekly541.py](weekly541.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py)
 
-[yoy490.py](yoy490.py)
+[windows254.py](windows254.py) · [windows953.py](windows953.py) · [yoy490.py](yoy490.py)
 
 
 ## 基础协议与输入指纹
@@ -1512,7 +1518,7 @@
 
 [audit822.json](audit822.json) · [audit901-tests.csv](audit901-tests.csv) · [audit901.json](audit901.json) · [basket.json](basket.json) · [bls1034.csv](bls1034.csv)
 
-[confirm-fuel.md](confirm-fuel.md) · [cpi1072.csv](cpi1072.csv) · [credit-plan.md](credit-plan.md) · [design1091.md](design1091.md) · [domain1037.md](domain1037.md)
+[confirm-fuel.md](confirm-fuel.md) · [cpi1072.csv](cpi1072.csv) · [credit-plan.md](credit-plan.md) · [design1097.md](design1097.md) · [domain1037.md](domain1037.md)
 
 [g17dates1060.csv](g17dates1060.csv) · [legacy1015.csv](legacy1015.csv) · [macro-cycles.html](macro-cycles.html) · [macro-leads-report.html](macro-leads-report.html) · [macro-leads.html](macro-leads.html)
 

@@ -92714,5 +92714,65 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1090/state.md"
+  },
+  {
+    "id": "r1091-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1091/state.md"
+  },
+  {
+    "id": "r1092-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1092/state.md"
+  },
+  {
+    "id": "r1093-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1093/state.md"
+  },
+  {
+    "id": "r1094-PRECONFIRM-I",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.056387565346,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1094/scores.csv",
+    "metric": "next_report_confirmation_Brier"
+  },
+  {
+    "id": "r1094-PRECONFIRM-K",
+    "asset": "K",
+    "stage": "L1",
+    "skill": -0.325081910521,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1094/scores.csv",
+    "metric": "next_report_confirmation_Brier"
+  },
+  {
+    "id": "r1094-PRECONFIRM-P",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0562919163693,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1094/scores.csv",
+    "metric": "next_report_confirmation_Brier"
+  },
+  {
+    "id": "r1095-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1095/state.md"
+  },
+  {
+    "id": "r1096-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1096/state.md"
   }
 ]
