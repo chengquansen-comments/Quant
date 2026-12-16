@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "claims-pricing-controls",
+  "assets": [
+    "ICSA",
+    "CCSA",
+    "BTCUSDT",
+    "SOXX_SPY"
+  ],
+  "claim": "公告后 11 种价格和价格对的续请增量没有跨越初请与市场基线。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/CLAIMS-ASSETS.md",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1439/cache.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1443/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "归档日结束后完整收盘。"
+  ],
+  "counterexamples": [
+    "长窗口存在独立样本不足。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10..2026-10",
+  "dependency": []
+}

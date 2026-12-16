@@ -1458,7 +1458,8 @@
     "R1450 三个时钟固定训练月份",
     "R1451 当前资料与参数",
     "R1452 改善集中的年份",
-    "R1453 简单对手核验"
+    "R1453 简单对手核验",
+    "R1454 实际版本、公布日与多期限前瞻核验"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1599,12 +1600,12 @@
   ],
   "next": [
     {
-      "id": "R1454",
-      "hypothesis": "复核多层证据",
-      "action": "汇总方向，校验正式归档与实际未评分时点"
+      "id": "R1455",
+      "hypothesis": "周期预警等待代价",
+      "action": "跨口径比较有无信息前置，并分开正式事前样本与历史演练"
     }
   ],
-  "resume": "R1454 更新研究审计、信号证据入口和恢复状态，进入下一独立信息源。R1103、R1324、R1397 未评分。",
+  "resume": "R1455 优先核对当前可用宏观版与方向门槛的时间差。三项正式观察已提前锁定，只有实际发布后可评分。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1839,5 +1840,7 @@
   },
   "audit_as_of_r1414": "AUDIT1414.md",
   "release_conditioning": "RELEASE-CONDITIONS.md",
-  "gdp_asset_horizons": "GDP-NOW-ASSETS.md"
+  "gdp_asset_horizons": "GDP-NOW-ASSETS.md",
+  "current_macro_guide": "MACRO-RELEASES.md",
+  "audit_as_of_r1453": "r1454/summary.json"
 }

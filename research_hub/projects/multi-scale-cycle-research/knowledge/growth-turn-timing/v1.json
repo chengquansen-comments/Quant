@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "growth-turn-timing",
+  "assets": [
+    "GDPNOW",
+    "GDPC1"
+  ],
+  "claim": "GDPNow 季末方向与季末后十日方向对应相同目标季，均不足 60 季。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/freeze1421.md",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1421/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1421/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1421/tests.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "实际首次 GDP 增速方向改变。"
+  ],
+  "counterexamples": [
+    "18 个单侧季度配对检验均未通过校正。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016Q2..2026Q3",
+  "dependency": []
+}

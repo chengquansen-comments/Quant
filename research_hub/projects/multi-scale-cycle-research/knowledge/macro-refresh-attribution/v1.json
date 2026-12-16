@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "macro-refresh-attribution",
+  "assets": [
+    "INDPRO",
+    "ICSA",
+    "CCSA"
+  ],
+  "claim": "工业下月误差大幅下降主要随历史模型重新拟合出现，仅替换当期宏观输入反而恶化。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1451/parts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1452/years.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1453/state.md"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "相同训练月份和原有 76 个共同评估月。"
+  ],
+  "counterexamples": [
+    "相对历史均值预测仍差，删除 2020–21 的训练窗口后改善大幅缩小。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2011-09..2026-11",
+  "dependency": []
+}

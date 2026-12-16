@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "claims-payroll-first",
+  "assets": [
+    "ICSA",
+    "CCSA",
+    "PAYEMS"
+  ],
+  "claim": "初请已知后加入续请，五个判断日都没有达到非农首报放慢的概率改进要求。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1432/metrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1434/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1435/steps.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一月固定 t−4 至 t−2 的首报中位数。"
+  ],
+  "counterexamples": [
+    "临近发布日期未必比月末更准。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2009-10..2026-09",
+  "dependency": []
+}

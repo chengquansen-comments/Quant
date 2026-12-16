@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "claims-calendar-misalignment",
+  "assets": [
+    "ICSA",
+    "CCSA"
+  ],
+  "claim": "初请与续请共同披露的 891 个日期，最新观察周都差一周。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1423/support.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1426/alignment.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/r1427/latest.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一报告内比较四周均值。"
+  ],
+  "counterexamples": [
+    "两条线窗口完整的 889 天中，初请回退到共同周会改变 149 次正与非正判断。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2009-09..2026-12",
+  "dependency": []
+}

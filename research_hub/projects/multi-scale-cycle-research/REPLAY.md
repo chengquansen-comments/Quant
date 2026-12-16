@@ -119,3 +119,9 @@ R1279 和 R1298 起需保存 R437 历史档。R1285 及 R1291 要求 R367 的克
 依 [replay.py](replay.py) 的各区间顺序执行，最后执行 scope1414、verify。R1331 的 get1331.py 和 R1351 的 extend1351.py 只按固定注册表重取相应 120 日与 320 日截面。已有注册表时无需访问 ALFRED 日期表。R1332 恢复因共同周五较旧而已经可见的例外记录，重训版和 R1325 原版均保留。R1337、R1366 及 R1398 依赖 R423 的日收快照和 R953 的市场窗口，保留日历库版本。R1345、R1361、R1374 独立程序均在对应汇总之前。
 
 R1386 的 get1386.py 读取原始工作簿。网站会更新，必须有 [锁定的工作簿字节](r1386/sources.json)才能复算；不能用新版本覆盖。get1387.py 只用于最初获取日历，已生成的 [归档日期](r1386/calendar.csv)及 [评论数值](r1389/posted.csv)足以支持重放，不需今天的 HTML。atl_archive.py 可按 [固定请求](r1387/registry.csv)校验或补齐历史 CSV。R1397 的预先时间不得重置。R1399–1405 在 .local/gdpAssets 重新生成九个逐行中间文件，合计约 43 MB；[指纹和行数](r1401/cache.csv)、[每季误差](r1405/by_quarter.csv)及[重点原点](r1406/verified.csv)保留在 Git。R1409 后复算 [R1414 对账](AUDIT1414.md)需保留对应的 Git 对象。
+
+## R1415–1454
+
+R1415 的 SPF 工作簿按 R426 指纹，R1421 读取原始 98 份 R1387 版本文件及同一 SPF 源工作簿。R1422 的 [申领版本日历](r1422/calendar.csv)已冻结。手动取数入口 claims1422.py 可逐批检查或按 [registry.csv](r1422/registry.csv) 补原件。R1423 缺早年原公告时分的标志保持原样，原公告 PDF 只作版本核对。R1428 依赖 R1036 和 R1190，R1436 与 R1398 共用定价日历与滚动统计的纯计算函数，改动后已重新核对 R1398–1405 全部历史。原始价格使用 R423 快照，禁止填补缺口。R1439 的六份大体积预测中间文件与市场端点资料生成在 .local/insurance1422。[摘要与行数](r1439/cache.csv)和[按季度误差](r1439/quarters.csv.gz)已固定。
+
+R1444–1453 用 R1190–91、R1036 和本次申领资料集。R1454 依赖同一分支完整对象和[固定总账](https://github.com/chengquansen-comments/Quant/blob/948cbc0a6cc718073fc16a6d86d06d51c437ca8f/research_hub/projects/multi-scale-cycle-research/ledger.json)。先执行 1415-1421、1422-1427、1428-1435、1436-1443、1444-1449、1450-1453、1454-1454，再执行 verify；每一步均不自动拉取源文件。

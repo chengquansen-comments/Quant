@@ -488,3 +488,19 @@ store("gdpnow-quarter-turn",macro1414,"42 个 GDP 首报季度的 27 次增长�
 store("gdpnow-range-failure",macro1414,"季度估计超出滚动训练支持，BTC 90 日复杂加项预测的 90.72% 平方误差集中在 2020Q2。",["GDPNOW","BTCUSDT"],
     "2017-08..2026-10",["GDP-NOW-ASSETS.md","r1407/peak.csv","r1408/reconciliation.json"],
     ["完整期限与原点前成熟标签，增广最小二乘独立代码自审。"],["局部改善未能胜过训练均值。"],"falsified_hypothesis")
+macro1453="948cbc0a6cc718073fc16a6d86d06d51c437ca8f"
+store("growth-turn-timing",macro1453,"GDPNow 季末方向与季末后十日方向对应相同目标季，均不足 60 季。",["GDPNOW","GDPC1"],
+    "2016Q2..2026Q3",["freeze1421.md","r1421/pairs.json","r1421/results.json","r1421/tests.csv"],
+    ["实际首次 GDP 增速方向改变。"],["18 个单侧季度配对检验均未通过校正。"],"insufficient_evidence",True)
+store("claims-calendar-misalignment",macro1453,"初请与续请共同披露的 891 个日期，最新观察周都差一周。",["ICSA","CCSA"],
+    "2009-09..2026-12",["r1423/support.csv","r1426/alignment.csv","r1427/latest.csv"],
+    ["同一报告内比较四周均值。"],["两条线窗口完整的 889 天中，初请回退到共同周会改变 149 次正与非正判断。"])
+store("claims-payroll-first",macro1453,"初请已知后加入续请，五个判断日都没有达到非农首报放慢的概率改进要求。",["ICSA","CCSA","PAYEMS"],
+    "2009-10..2026-09",["r1432/metrics.csv","r1434/scores.csv","r1435/steps.csv"],
+    ["同一月固定 t−4 至 t−2 的首报中位数。"],["临近发布日期未必比月末更准。"],"falsified_hypothesis")
+store("claims-pricing-controls",macro1453,"公告后 11 种价格和价格对的续请增量没有跨越初请与市场基线。",["ICSA","CCSA","BTCUSDT","SOXX_SPY"],
+    "2016-10..2026-10",["CLAIMS-ASSETS.md","r1439/cache.csv","r1443/scores.csv"],
+    ["归档日结束后完整收盘。"],["长窗口存在独立样本不足。"],"insufficient_evidence")
+store("macro-refresh-attribution",macro1453,"工业下月误差大幅下降主要随历史模型重新拟合出现，仅替换当期宏观输入反而恶化。",["INDPRO","ICSA","CCSA"],
+    "2011-09..2026-11",["r1451/parts.csv","r1452/years.csv","r1453/state.md"],
+    ["相同训练月份和原有 76 个共同评估月。"],["相对历史均值预测仍差，删除 2020–21 的训练窗口后改善大幅缩小。"])
