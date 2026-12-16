@@ -5,7 +5,7 @@ from reprice1293 import store
 from functools import lru_cache
 day=pd.Timedelta(days=1)
 features=dict(I=["im","iq"],P=["py","pq","pending","provisional"],M=["rate","net"],C=["bank","demand"])
-def releases():
+def releases(*,corrected):
     i=pd.read_csv("r1652/production.csv",parse_dates=["day"]).set_index("period")
     c=pd.read_csv("r1517/calendar.csv",parse_dates=["decision"])
     c=c.merge(pd.read_csv("r1499/information.csv")[["period","supplyB3","demandB3"]],on="period",validate="one_to_one")
@@ -14,7 +14,18 @@ def releases():
     c.loc[c.day.shift().isna(),"news"]=np.nan
     a=pd.read_csv("r1637/earlier.csv")
     b=pd.read_csv("r1631/published.csv")
-    p=pd.concat([a[a.period<"2017-07"],b]).sort_values("day")
+    if corrected:
+        p=pd.concat([a,b],ignore_index=True)
+        common=p[p.duplicated(["period","release"],keep=False)]
+        assert len(common)==2 and common.period.eq("2017-07").all() and common.release.eq("FIN").all()
+        assert common.day.nunique()==common.value.nunique()==1
+        p=p.drop_duplicates(["period","release"]).sort_values("day")
+        counts=p[p.period<="2026-10"].groupby("period").release.nunique()
+        assert len(counts)==238 and counts.eq(2).all()
+        assert p[(p.period=="2017-07")&(p.release=="FLS")].day.tolist()==["2017-07-31"]
+    else:
+        # Exact reproduction of the original snapshot only. See correction1672.md.
+        p=pd.concat([a[a.period<"2017-07"],b]).sort_values("day")
     dates=p.pivot(index="period",columns="release",values="day").apply(pd.to_datetime)
     p=p.pivot(index="period",columns="release",values="value").join(dates.add_suffix("_day"))
     p["news"]=(p.FLS-p.FIN.shift()).round(3)
@@ -33,10 +44,10 @@ def releases():
                 flows.append(dict(source=key,origin=t,news=v))
     d=pd.DataFrame(flows).sort_values(["source","origin"])
     assert not d.duplicated(["source","origin"]).any()
-    out(d,"r1665/announcements.csv")
+    out(d,"r1672/announcements.csv" if corrected else "r1665/announcements.csv")
     return i,p,m,c,d,decision[-1]
-def panel():
-    i,p,m,c,d,cap=releases()
+def panel(*,corrected):
+    i,p,m,c,d,cap=releases(corrected=corrected)
     bank=c.dropna(subset=["day"])
     @lru_cache(None)
     def past(t):
@@ -97,10 +108,10 @@ def panel():
     x=pd.DataFrame(samples)
     assert x.groupby(["source","target","h","origin"]).truth.nunique().eq(1).all()
     out(x[x.delay==0].groupby(["source","target","h"]).agg(n=("origin","size"),labels=("mature","nunique"),
-        first=("origin","min"),last=("origin","max"),last_mature=("mature","max")).reset_index(),"r1666/support.csv")
-    out(pd.DataFrame(data),"r1667/information.csv")
-    store(x,"r1667/labels.csv.gz")
+        first=("origin","min"),last=("origin","max"),last_mature=("mature","max")).reset_index(),"r1672/support.csv" if corrected else "r1666/support.csv")
+    out(pd.DataFrame(data),"r1672/information.csv" if corrected else "r1667/information.csv")
+    store(x,"r1672/labels.csv.gz" if corrected else "r1667/labels.csv.gz")
     print(len(x),d.groupby("source").news.agg(["size",lambda v:v.gt(0).sum(),lambda v:v.lt(0).sum()]))
 if __name__=="__main__":
     for n in range(1665,1668):Path("r"+str(n)).mkdir(exist_ok=True)
-    panel()
+    panel(corrected=False)

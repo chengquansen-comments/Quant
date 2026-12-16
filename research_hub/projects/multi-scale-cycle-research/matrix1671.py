@@ -47,16 +47,16 @@ def evaluate(g):
             ok &= mean[k+"x"]<mean.iloc[:3].min() and (p==1 or checks["full"]>=.01) and all(q>0 for q in checks.values())
             result.update({label+"_"+k+"_"+f:q for f,q in checks.items()})
     return dict(**result,pass_screen=bool(ok))
-def run():
+def run(*,corrected):
     for n in range(1668,1672):Path("r"+str(n)).mkdir(exist_ok=True)
-    v=pd.read_csv("r1667/labels.csv.gz",parse_dates=["origin","mature","start"])
+    v=pd.read_csv("r1672/labels.csv.gz" if corrected else "r1667/labels.csv.gz",parse_dates=["origin","mature","start"])
     z=pd.concat([expand(g) for _,g in v.groupby(groups)],ignore_index=True)
-    store(z,"r1668/forecasts.csv.gz")
+    store(z,"r1672/forecasts.csv.gz" if corrected else "r1668/forecasts.csv.gz")
     table=pd.DataFrame([dict(zip(groups,key),**evaluate(g)) for key,g in z.groupby(groups)])
-    out(table,"r1669/metrics.csv")
+    out(table,"r1672/metrics.csv" if corrected else "r1669/metrics.csv")
     main=table[table.delay==0].copy()
     main["beyond"]=1-main.mse_Cx/main[["mse_zero","mse_mean","mse_carry"]].min(axis=1)
-    out(main[groups+["n","labels","independent","least","mse_S_full","mse_C_full","mse_C_equal","mae_C_full","beyond","mse_C_split","mse_C_trim"]],"r1670/primary.csv")
+    out(main[groups+["n","labels","independent","least","mse_S_full","mse_C_full","mse_C_equal","mae_C_full","beyond","mse_C_split","mse_C_trim"]],"r1672/primary.csv" if corrected else "r1670/primary.csv")
     scores=[]
     for (s,t,h),g in table.groupby(groups[:3]):
         r=g[g.delay==0].iloc[0]
@@ -65,7 +65,7 @@ def run():
         scores.append(dict(id=f"EA-NEWS-{s}-{t}-{h}",asset=t,source=s,h=h,n=r.n,independent=r.independent,skill=r.mse_C_full,simple=r.mse_S_full,
            pass_screen=passed,outcome="BLOCKED" if not g.support.all() else "EXPLORATORY" if passed else "REJECTED"))
     a=pd.DataFrame(scores)
-    out(a,"r1671/scores.csv")
+    out(a,"r1671/revised.csv" if corrected else "r1671/scores.csv")
     print(len(z),a.outcome.value_counts())
     print(main.nlargest(7,"mse_C_full")[["source","target","h","n","labels","independent","least","mse_S_full","mse_C_full","mae_C_full","beyond","mse_C_trim"]].round(4).to_string(index=False))
-if __name__=="__main__":run()
+if __name__=="__main__":run(corrected=False)

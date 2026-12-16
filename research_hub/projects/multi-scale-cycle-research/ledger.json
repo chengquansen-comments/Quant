@@ -128354,7 +128354,7 @@
     "skill": -0.0121295329909,
     "n": 48,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128364,7 +128364,7 @@
     "skill": 0.00795880589968,
     "n": 47,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128374,7 +128374,7 @@
     "skill": -0.0288316297427,
     "n": 46,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128384,7 +128384,7 @@
     "skill": -0.022777303685,
     "n": 46,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128394,7 +128394,7 @@
     "skill": -0.025027678714,
     "n": 47,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128404,7 +128404,7 @@
     "skill": 0.00807414236914,
     "n": 47,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128414,7 +128414,7 @@
     "skill": 0.0222473433707,
     "n": 45,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128424,7 +128424,7 @@
     "skill": 0.0448649782411,
     "n": 42,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128434,7 +128434,7 @@
     "skill": 0.0141867358098,
     "n": 48,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128444,7 +128444,7 @@
     "skill": 0.0356158348539,
     "n": 46,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128454,7 +128454,7 @@
     "skill": 0.0374598159968,
     "n": 45,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128464,117 +128464,117 @@
     "skill": 0.0163926352387,
     "n": 45,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-C-1",
     "asset": "C",
     "stage": "L1",
-    "skill": -0.0274294949189,
+    "skill": -0.0278602597439,
     "n": 185,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-C-2",
     "asset": "C",
     "stage": "L1",
-    "skill": -0.0264202246223,
+    "skill": -0.0267091417261,
     "n": 182,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-C-4",
     "asset": "C",
     "stage": "L1",
-    "skill": -0.0140698511,
+    "skill": -0.0142198648295,
     "n": 175,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-M-30",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.0244355273707,
+    "skill": -0.0232482495319,
     "n": 191,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-M-90",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.00786281249114,
+    "skill": -0.00693859012176,
     "n": 187,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-M-180",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.00891163615558,
+    "skill": -0.0088942525094,
     "n": 181,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-M-365",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.00290972398948,
+    "skill": -0.00296342241181,
     "n": 169,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-P-1",
     "asset": "P",
     "stage": "L1",
-    "skill": -0.0474169035885,
+    "skill": -0.0471316516009,
     "n": 190,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-P-3",
     "asset": "P",
     "stage": "L1",
-    "skill": -0.0352018098087,
+    "skill": -0.0350340883839,
     "n": 187,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-P-6",
     "asset": "P",
     "stage": "L1",
-    "skill": -0.000817384370961,
+    "skill": -0.00110780344047,
     "n": 183,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-I-P-12",
     "asset": "P",
     "stage": "L1",
-    "skill": -0.002114060685,
+    "skill": -0.00212922678378,
     "n": 177,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128584,7 +128584,7 @@
     "skill": -0.0891847381413,
     "n": 142,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128594,7 +128594,7 @@
     "skill": -0.0914146066942,
     "n": 139,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128604,7 +128604,7 @@
     "skill": -0.0234351304377,
     "n": 132,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128614,7 +128614,7 @@
     "skill": -0.0435651860219,
     "n": 147,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128624,7 +128624,7 @@
     "skill": 0.0356251222639,
     "n": 145,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128634,7 +128634,7 @@
     "skill": 0.0236944988857,
     "n": 142,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128644,7 +128644,7 @@
     "skill": -0.0147163789447,
     "n": 136,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128654,7 +128654,7 @@
     "skill": -0.0231674382686,
     "n": 148,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128664,7 +128664,7 @@
     "skill": -0.0146224507637,
     "n": 145,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128674,7 +128674,7 @@
     "skill": -0.0213781734439,
     "n": 142,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
@@ -128684,117 +128684,137 @@
     "skill": -0.0354723552356,
     "n": 136,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-C-1",
     "asset": "C",
     "stage": "L1",
-    "skill": -0.000914272519168,
-    "n": 182,
+    "skill": -0.000652032850637,
+    "n": 183,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-C-2",
     "asset": "C",
     "stage": "L1",
-    "skill": 0.0315294525303,
-    "n": 179,
+    "skill": 0.0310195629831,
+    "n": 180,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-C-4",
     "asset": "C",
     "stage": "L1",
-    "skill": 0.0473651951588,
-    "n": 174,
+    "skill": 0.0471677416774,
+    "n": 175,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-I-1",
     "asset": "I",
     "stage": "L1",
-    "skill": 0.0200771177743,
-    "n": 187,
+    "skill": 0.0201893282053,
+    "n": 188,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-I-3",
     "asset": "I",
     "stage": "L1",
-    "skill": -0.0311525658127,
-    "n": 185,
+    "skill": -0.0311533958588,
+    "n": 186,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-I-6",
     "asset": "I",
     "stage": "L1",
-    "skill": 0.00466134357411,
-    "n": 182,
+    "skill": 0.00525003920628,
+    "n": 183,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-I-12",
     "asset": "I",
     "stage": "L1",
-    "skill": -0.0184883129011,
-    "n": 176,
+    "skill": -0.0183116976173,
+    "n": 177,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-M-30",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.0974182389751,
-    "n": 188,
+    "skill": -0.0972070790289,
+    "n": 189,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-M-90",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.15079772971,
-    "n": 185,
+    "skill": -0.150298725522,
+    "n": 186,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-M-180",
     "asset": "M",
     "stage": "L1",
-    "skill": -0.0213907335325,
-    "n": 179,
+    "skill": -0.0214333951708,
+    "n": 180,
     "outcome": "REJECTED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
   },
   {
     "id": "r1671-EA-NEWS-P-M-365",
     "asset": "M",
     "stage": "L1",
-    "skill": 0.0130075128725,
-    "n": 165,
+    "skill": 0.0129382811533,
+    "n": 166,
     "outcome": "BLOCKED",
-    "path": "r1671/scores.csv",
+    "path": "r1671/revised.csv",
     "metric": "EA_release_news_MSE_vs_C"
+  },
+  {
+    "id": "EA-FLASH-TO-C",
+    "asset": "C",
+    "stage": "L2",
+    "n": 175,
+    "outcome": "BLOCKED",
+    "skill": 0.04716774167738373,
+    "metric": "EA_flash_news_MSE_vs_C",
+    "path": "r1672/results.json"
+  },
+  {
+    "id": "EA-FLASH-TO-I",
+    "asset": "I",
+    "stage": "L2",
+    "n": 188,
+    "outcome": "REJECTED",
+    "skill": 0.02018932820527552,
+    "metric": "EA_flash_news_MSE_vs_C",
+    "path": "r1672/results.json"
   }
 ]

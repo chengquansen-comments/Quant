@@ -14,11 +14,12 @@ def checkpoint(titles,queue):
     s["next"]=[dict(id=f"R{i:02}",hypothesis=h,action=a) for i,h,a in queue]
     put("state.json",s)
 def append_screens(ledger,folder):
-    with open(folder+"/scores.csv",encoding="utf8") as f:
+    artifact=folder+("/revised.csv" if folder=="r1671" else "/scores.csv")
+    with open(artifact,encoding="utf8") as f:
         for row in csv.DictReader(f):
             ledger.append(dict(id=folder+"-"+row["id"],asset=row["asset"],stage="L1",skill=None if folder=="r1566" and row["n"]=="0" and row["outcome"]=="BLOCKED" else float(row["skill"]),
                n=int(row["n"]),outcome=row.get("outcome") or ("EXPLORATORY" if row["pass_screen"]=="True" else "REJECTED"),
-               path=folder+"/scores.csv"))
+               path=artifact))
             if folder in ("r421","r422"):
                 ledger[-1]["metric"]="reversal_Brier_vs_C"
             if folder in ("r424","r425"):
@@ -236,6 +237,10 @@ def extend(ledger):
             g=read("r1197/results.json")
             ledger.append(dict(id="CREDIT-TO-POLICY-6",asset="FEDFUNDS",stage="L2",n=g["n"],outcome=g["status"],
                        skill=g["skill"],metric="credit_policy_MSE",path="r1197/results.json"))
+        elif n==1672:
+            for b in read("r1672/results.json")["groups"]:
+                ledger.append(dict(id="EA-FLASH-TO-"+b["target"],asset=b["target"],stage="L2",n=b["n"],outcome=b["status"],
+                     skill=b["skill"],metric="EA_flash_news_MSE_vs_C",path="r1672/results.json"))
         elif n==1650:
             for b in read("r1650/results.json")["groups"]:
                 ledger.append(dict(id="EA-HICP-EURUSD-RISK-"+str(b["h"]),asset="EURUSD",stage="L2",n=b["n"],outcome=b["status"],
