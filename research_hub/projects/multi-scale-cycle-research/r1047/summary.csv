@@ -1,0 +1,13 @@
+stage,measure,outcome,tests
+close,direction,BLOCKED,60
+close,direction,REJECTED,120
+close,return,BLOCKED,60
+close,return,REJECTED,120
+content,direction,BLOCKED,60
+content,direction,REJECTED,150
+content,return,BLOCKED,60
+content,return,REJECTED,150
+open,direction,BLOCKED,60
+open,direction,REJECTED,150
+open,return,BLOCKED,60
+open,return,REJECTED,150
