@@ -135236,5 +135236,25 @@
     "outcome": "EXPLORATORY",
     "path": "r1729/scores.csv",
     "metric": "HICP_pre_flash_MSE_vs_C"
+  },
+  {
+    "id": "EA-FLASH-ENERGY-15",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 134,
+    "outcome": "REJECTED",
+    "skill": 0.20802617037157534,
+    "metric": "EA_flash_energy_MSE_vs_C",
+    "path": "r1730/results.json"
+  },
+  {
+    "id": "EA-FLASH-ENERGY-25",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 134,
+    "outcome": "REJECTED",
+    "skill": 0.07161620368353974,
+    "metric": "EA_flash_energy_MSE_vs_C",
+    "path": "r1730/results.json"
   }
 ]

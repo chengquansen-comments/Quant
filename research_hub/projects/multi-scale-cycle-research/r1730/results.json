@@ -1,0 +1,22 @@
+{
+  "n": 536,
+  "tests": 56,
+  "groups": [
+    {
+      "cut": 15,
+      "n": 134,
+      "skill": 0.20802617037157534,
+      "robust": false,
+      "passed": 3,
+      "status": "REJECTED"
+    },
+    {
+      "cut": 25,
+      "n": 134,
+      "skill": 0.07161620368353974,
+      "robust": false,
+      "passed": 2,
+      "status": "REJECTED"
+    }
+  ]
+}
