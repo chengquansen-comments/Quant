@@ -1,0 +1,3 @@
+id,asset,n,skill,simple,pass_screen,outcome
+EU-LOAN-demand,demand,65,0.220998929828,0.282521708258,True,EXPLORATORY
+EU-LOAN-supply,supply,65,0.267981445203,0.325158043545,False,REJECTED

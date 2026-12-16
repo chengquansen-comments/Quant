@@ -1,0 +1,13 @@
+axis,sample,version,n,original_mae,other_mae,directional_rewrite,same_as_rounded
+demand,main,portal,93,13.8387096774,13.6867789553,2,1
+demand,main,quoted,92,13.9130434783,13.8152173913,0,0
+demand,dated,portal,72,13.9444444444,13.8162777571,2,1
+demand,dated,quoted,70,14.1,13.8857142857,0,0
+demand,all_known,portal,94,13.7978723404,13.6538796332,2,1
+demand,all_known,quoted,92,13.9130434783,13.8152173913,0,0
+supply,main,portal,93,5.31182795699,4.99152613251,12,6
+supply,main,quoted,92,5.33695652174,5.38043478261,1,1
+supply,dated,portal,72,5.73611111111,5.38613352818,10,5
+supply,dated,quoted,70,5.8,5.84285714286,1,1
+supply,all_known,portal,94,5.29787234043,4.97339560589,12,6
+supply,all_known,quoted,92,5.33695652174,5.38043478261,1,1

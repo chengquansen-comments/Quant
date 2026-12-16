@@ -29,14 +29,14 @@ def fetch(q,repeat=True):
             parse(b,q)
             p.write_bytes(b);time.sleep(.7)
         parse(b,q)
-        return dict(**q,status="ok",sha256=hashlib.sha256(b).hexdigest())
+        return dict(q,status="ok",sha256=hashlib.sha256(b).hexdigest())
     except Exception as e:
         code=str(getattr(e,"code",type(e).__name__))
         if code in ["403","429","451"]:raise
         if repeat and code in ["URLError","TimeoutError","502","503","504"]:
             time.sleep(2)
             return fetch(q,False)
-        return dict(**q,status=code,sha256="")
+        return dict(q,status=code,sha256="")
 def run():
     root.mkdir(exist_ok=True)
     lock=Path("r1455/registry.csv")

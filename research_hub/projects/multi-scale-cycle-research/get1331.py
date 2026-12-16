@@ -40,11 +40,11 @@ def retrieve(job):
             validate(b,job)
             p.write_bytes(b);time.sleep(.75)
         validate(b,job)
-        return dict(**job,status="ok",sha256=hashlib.sha256(b).hexdigest())
+        return dict(job,status="ok",sha256=hashlib.sha256(b).hexdigest())
     except Exception as e:
         code=str(getattr(e,"code",type(e).__name__))
         if code in ("403","429","451"):raise
-        return dict(**job,status=code,sha256="")
+        return dict(job,status=code,sha256="")
 def run():
     root.mkdir(exist_ok=True)
     lock=Path("r1331/registry.csv")

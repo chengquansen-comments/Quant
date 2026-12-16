@@ -1,0 +1,30 @@
+{
+  "reports.html": {
+    "url": "https://www.ecb.europa.eu/stats/ecb_surveys/bank_lending_survey/html/index.en.html",
+    "sha256": "3e36087c411a5c195428b31cf53a9f1cf871e2c295c86f5b3efa708a6a542d31"
+  },
+  "history.html": {
+    "url": "https://www.ecb.europa.eu/stats/ecb_surveys/bank_lending_survey/html/all-releases.en.html",
+    "sha256": "5f858ad73112a20667eccd72c9cf7f6d984dcd7179facb0e23b24c15fc86f5a3"
+  },
+  "guide.pdf": {
+    "url": "https://www.ecb.europa.eu/stats/pdf/bls_user_guide_202604.en.pdf",
+    "sha256": "8af214e4777290b2457cc58f46fe4c1cd56727038a3318835ae70605b1fb85e9"
+  },
+  "supplyB3.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/BLS/Q.U2.ALL.O.E.Z.B3.ST.S.WFNET?format=csvdata",
+    "sha256": "b445794e2bfad6cf5a55853649599a8c04cfbe75f0a60c0e93d26eaef20702a5"
+  },
+  "supplyF3.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/BLS/Q.U2.ALL.O.E.Z.F3.ST.S.WFNET?format=csvdata",
+    "sha256": "cce1c4a78f594b64bdb186ec576213f86f8b161e855d2d0abd9922e450bfc8bd"
+  },
+  "demandB3.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/BLS/Q.U2.ALL.O.E.Z.B3.ZZ.D.WFNET?format=csvdata",
+    "sha256": "954fb40d318025bf949b96f397ccd7028cfab5bd70cc759c80059c24ccdad357"
+  },
+  "demandF3.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/BLS/Q.U2.ALL.O.E.Z.F3.ZZ.D.WFNET?format=csvdata",
+    "sha256": "56d2b06624880d3488f2a66cdfd8f689a89732ff3bb01a1aa42c68741a37d880"
+  }
+}

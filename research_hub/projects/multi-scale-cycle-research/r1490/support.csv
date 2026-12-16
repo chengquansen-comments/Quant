@@ -1,0 +1,13 @@
+field,side,n,years,episodes,dated
+supplyB3,-1,29,12,9,20
+supplyB3,0,5,5,5,4
+supplyB3,1,61,21,11,51
+demandB3,-1,43,16,10,35
+demandB3,0,1,1,1,1
+demandB3,1,51,19,10,39
+supplyF3,-1,26,13,14,15
+supplyF3,0,9,8,9,7
+supplyF3,1,60,20,11,53
+demandF3,-1,26,12,10,20
+demandF3,0,1,1,1,1
+demandF3,1,68,22,10,54

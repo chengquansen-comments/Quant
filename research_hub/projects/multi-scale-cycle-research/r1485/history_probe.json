@@ -1,0 +1,6 @@
+{
+  "url": "https://data-api.ecb.europa.eu/service/data/BLS/Q.U2.ALL.O.E.Z.B3.ST.S.WFNET?includeHistory=true&format=structurespecificdata",
+  "sha256": "eb3083332595f3fe0dcf3c21bd8a9b9f6f6f3d13bf4099aa4e32020f4d14abb8",
+  "series": 1,
+  "observations": 96
+}
