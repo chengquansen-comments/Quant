@@ -1,0 +1,7 @@
+target,truth,n,alert,multiple,only_after,no_warning,reversals
+negative,True,5,4,1,1,1,5
+negative,False,37,0,0,0,37,0
+slower,True,21,21,10,2,0,46
+slower,False,21,7,3,3,14,14
+turn,True,27,26,8,3,1,40
+turn,False,15,8,4,0,7,20
