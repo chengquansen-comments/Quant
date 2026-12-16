@@ -1,0 +1,7 @@
+# PRICE-FIRST-WATCH 1.1 · 独立已见历史复核
+
+冻结 R1289 的八个经验误差筛选项，P、K 各 release/week/month/eve。无新样本，不重开已关闭链。读 design1285.md、timing1287.md。独立复核可以使用冻结公共上游 r1091/origins.csv 的上期已确认相位、watch、origin、cut（对照自行计算）、r846/clock.csv 的 matched 日期及 day 以及 r367/input.json 所列克利夫兰档、macro1055.history 的 pcpi/pcpix 矩阵。禁止用 R1285–90 输出或其实现作为重建输入。历史图表按 tooltext 的月日，目标月 t 为参考年，月号差超过 6 时调至前或后年，每个预测点用 100 log(1+百分数/100)。四个原点分别为 t−1 统计的公布日末、再过七日、t 月末和 t 统计公布前一日。估计取截至原点减 delay 天（0、1）含该日的 7 个自然日内最后值。以 r1091 上月有记录且 matched 的目标月为样本，t 月版本列的 log 水平 A、t+1 月版 B，门槛 2A[t−3]−A[t−6]−A[t−1]。真实 y 为 (B[t]−2B[t−3]+B[t−6])×旧 phase<0。各月首报率是其下一月版本的本月减上月，最近 60 个非空（含 t−1）。F 为此 60 个减门槛再乘旧 phase 小于零的比例。S 用 phase、门槛、F，C 再加近 3、12 个首报均值。各自按训练均值、总体标准差标准化（小于 1e−12 则置一），无惩罚截距，岭 4，截断到 [0,1]。U 取训练目标均值。
+
+每轴、时钟、delay 分开。评分和 S C U 的训练仅限上期 watch 为假，已严格早于原点评分日发布的同类标签至少 36 个。经验误差 D 用相同时钟已严格成熟的全部月含 watch，取每月首报率减当时估计的误差，加回本次估计后减门槛再乘旧 phase 小于零的比例。强对照 H 用相同经验误差法，以各原点近 12 个首报中位数替换所有估计（含当期），排除分布建模本身的增益。
+
+独立输出 r1291/independent.csv，字段 axis,stage,delay,month,origin,issued,point,n_train,n_model,y,cut,estimate,empirical,S,C,U,frequency,H。month 格式 YYYY-MM。n_train 全部历史、n_model 同类。另输出 r1291/independent_tests.csv，字段 axis,stage,ref,block,n,p，delay=0 按经济月升序，ref 取 S,C,U,frequency,H,half，half 为固定 0.5。比较对照减 D 的 Brier 差值，3 和 6 个评分原点的循环块，分别重置 numpy default_rng(20261216)，每次 99999 行，每行 ceil(n/L) 个 [0,n) 整数起始位置，拼接截尾至 n。p=(1+重抽均值至少原均值两倍的次数)/100000。多重比较 16×6×2=192，全部校正 p≤0.05。另要求 L1 原筛选全部满足，对 H 两个延迟均改善至少 1%，各自去两个最有利月份后仍改善，两种延迟在 2022 年起的目标月各自优于六对手。逐行核验与独立代码一致。任一不符不升级。历史回填可见性未有日档佐证前至多历史有限证据。

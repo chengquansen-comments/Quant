@@ -1,0 +1,17 @@
+id,asset,stage,variant,n,events,skill,simple,tests,successes,pass_screen,outcome
+FIRST-K-eve-estimate,K,eve,estimate,69,24,0.00257018145206,0.0101396386473,8,0,False,REJECTED
+FIRST-K-eve-empirical,K,eve,empirical,69,24,0.313372785638,0.251247982126,4,4,True,EXPLORATORY
+FIRST-K-month-estimate,K,month,estimate,69,24,0.0024655014983,0.0101897876257,8,0,False,REJECTED
+FIRST-K-month-empirical,K,month,empirical,69,24,0.313372785638,0.251247982126,4,4,True,EXPLORATORY
+FIRST-K-release-estimate,K,release,estimate,68,23,0.0251648520916,0.020517776912,8,0,False,REJECTED
+FIRST-K-release-empirical,K,release,empirical,68,23,0.329054088297,0.244495238384,4,4,True,EXPLORATORY
+FIRST-K-week-estimate,K,week,estimate,69,24,0.00246550181137,0.0101897878439,8,0,False,REJECTED
+FIRST-K-week-empirical,K,week,empirical,69,24,0.313372785638,0.251247982126,4,4,True,EXPLORATORY
+FIRST-P-eve-estimate,P,eve,estimate,74,24,-0.0181759980736,-0.0180713323734,8,0,False,REJECTED
+FIRST-P-eve-empirical,P,eve,empirical,74,24,0.467337496995,0.467140544813,4,4,True,EXPLORATORY
+FIRST-P-month-estimate,P,month,estimate,74,24,-0.0182551463082,-0.0181249442973,8,0,False,REJECTED
+FIRST-P-month-empirical,P,month,empirical,74,24,0.480663552324,0.480471527457,4,4,True,EXPLORATORY
+FIRST-P-release-estimate,P,release,estimate,73,24,-0.0157419760237,-0.0149192571651,8,0,False,REJECTED
+FIRST-P-release-empirical,P,release,empirical,73,24,0.426208451577,0.408023451732,4,4,True,EXPLORATORY
+FIRST-P-week-estimate,P,week,estimate,74,24,-0.0179833088908,-0.0178290079023,8,0,False,REJECTED
+FIRST-P-week-empirical,P,week,empirical,74,24,0.446557953373,0.446353317946,4,4,True,EXPLORATORY

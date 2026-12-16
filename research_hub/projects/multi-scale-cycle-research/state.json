@@ -1621,6 +1621,14 @@
       "summary": "r1283/state.md",
       "dependency": "R437 and R485",
       "replay": "shelter1280 shelter1281 shelter1284"
+    },
+    {
+      "id": "R1285–R1290",
+      "protocol": "design1285.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1289/state.md",
+      "dependency": "R367 R846 R1091 R1098",
+      "replay": "first1286 price1290"
     }
   ]
 }
