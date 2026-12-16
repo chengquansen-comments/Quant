@@ -137972,5 +137972,81 @@
     "outcome": "BLOCKED",
     "path": "r1776/scores.csv",
     "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1777-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1777/state.md"
+  },
+  {
+    "id": "r1778-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1778/state.md"
+  },
+  {
+    "id": "r1779-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1779/state.md"
+  },
+  {
+    "id": "r1780-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1780/state.md"
+  },
+  {
+    "id": "r1781-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1781/state.md"
+  },
+  {
+    "id": "r1782-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1782/state.md"
+  },
+  {
+    "id": "r1783-MIR-GAP-firm",
+    "asset": "firm",
+    "stage": "L1",
+    "skill": 0.00636682030453,
+    "n": 100,
+    "outcome": "REJECTED",
+    "path": "r1783/scores.csv",
+    "metric": "EA_gap_price_MSE_vs_C"
+  },
+  {
+    "id": "r1783-MIR-GAP-home",
+    "asset": "home",
+    "stage": "L1",
+    "skill": -0.0124307000464,
+    "n": 100,
+    "outcome": "REJECTED",
+    "path": "r1783/scores.csv",
+    "metric": "EA_gap_price_MSE_vs_C"
+  },
+  {
+    "id": "r1783-MIR-GAP-long",
+    "asset": "long",
+    "stage": "L1",
+    "skill": -0.00866373530044,
+    "n": 96,
+    "outcome": "REJECTED",
+    "path": "r1783/scores.csv",
+    "metric": "EA_gap_price_MSE_vs_C"
+  },
+  {
+    "id": "r1783-MIR-GAP-short",
+    "asset": "short",
+    "stage": "L1",
+    "skill": 0.0427181777561,
+    "n": 100,
+    "outcome": "REJECTED",
+    "path": "r1783/scores.csv",
+    "metric": "EA_gap_price_MSE_vs_C"
   }
 ]

@@ -1,0 +1,7 @@
+# EA-CREDIT-GAP 1.1 · 住户数量先公布，短固定期能否获益
+
+R1783 的短固定期在两种时钟下两模型均改善平方误差，复杂扩展也胜过额外对照，但最大两段删除失败。立即冻结同月短固定期的依赖核查，保留拒绝。独立只读取 r1689/panel.csv 的 HH 最初与当期重述值、r1764/combined.csv 的 short、r1756/prices.csv 中企业 firm 与住房 home 初始综合成本、r1217/map.csv、r1500/policy.csv、r1517/calendar.csv、r1499/information.csv、r1652/production.csv、r1637/earlier.csv 和 r1631/published.csv。不可读取本轮主程序与计算表。review1784.py 使用研究 Python。
+
+原点为 R1689 各期住户贷款同比发布日，2016-07 至 2026-10 的统计月份（需上期已可见资料）。delay 为 0 与 1，origin=该公布日加 delay 个自然日，mature 为同一经济月的短固定期购房利率首次报告日期，要求上一月利率已经公开且 origin<mature。truth 是 R1764 short×100 四舍五入到基点后与相邻上一月之差；carry 为前一个月 short 的相邻变化；zero=0。以 R1217 的 effective 还原日历日存款便利利率 level×100，avg 为当月日均值减前月日均值，end 为两月末水平之差。利率按生效到下次生效前不变，2026 年 10 月已确认最后一次未变。mix=0.5×(carry+avg)。U 是训练目标均值。S 特征为上一月 short 基点、carry、avg、end、上次 HH 同比首报值。C 另含上个月企业与住房综合成本之差（r1756 的 rate 已是基点）、原点前 93 个自然日左开右闭 R1500 的净变动求和×100、按 r1517 非空 decision≤origin 最近一期 r1499 的 supplyB3 和 demandB3、最近已公开 FIN 总通胀同比（2017-07 含以前用 r1637，之后用 r1631）、最新工业首报月率。Sx、Cx 额外加入 news=本次 HH current 减同一版 prior，保留 5 位。
+
+各时钟至少 24 个严格成熟的原点 mature<origin 后扩窗训练。以训练集总体标准差标准化、极小置一，截距不罚，岭 4。输出 r1784/independent.csv 列 period,delay,origin,mature,n_train,news,truth,zero,U,carry,avg,end,mix,S,C,Sx,Cx，日期 ISO。按 mature 所在年聚类，比较 Sx 对 S、Cx 对 C、Cx 对 U、Cx 对 zero、Cx 对 carry、Cx 对 avg、Cx 对 end、Cx 对 mix 和 Cx 对 Sx，平方误差差额取对手减扩展。每种组合每个长度重置 numpy default_rng(20261216)，99999 行 ceil(年数/块长) 列起点范围 [0,年数)，1、2 年连续循环展开后截至原年数，按抽中年度差额之和除以抽中总点数。p=(1+重抽均值至少原均值两倍的次数)/100000。r1784/independent_tests.csv 列 delay,model,ref,block,n,p。4 种目标×2 时钟×9 对×2 块长=144 倍。保留原判与分离、政策阶段删除要求。
