@@ -1,0 +1,9 @@
+clock,version,sample,n,rho,groups,p,adjusted,independent
+prior,paired,full,54,0.609529254812,14,0.0714285714286,1,6
+prior,aggregate,full,54,0.622031637126,14,0.0714285714286,1,6
+prior,paired,clean,38,0.603676551045,10,0.1,1,6
+prior,aggregate,clean,38,0.624904256483,10,0.1,1,6
+public,paired,full,55,0.602813852814,15,0.133333333333,1,7
+public,aggregate,full,55,0.616378066378,15,0.133333333333,1,7
+public,paired,clean,39,0.604048582996,11,0.0909090909091,1,6
+public,aggregate,clean,39,0.627327935223,11,0.0909090909091,1,6
