@@ -1,0 +1,72 @@
+{
+  "clocks": {
+    "credit": {
+      "ny": "2026-12-16T08:30:00-05:00",
+      "utc": "2026-12-16T13:30:00+00:00",
+      "shanghai": "2026-12-16T21:30:00+08:00"
+    },
+    "production": {
+      "ny": "2026-12-16T09:15:00-05:00",
+      "utc": "2026-12-16T14:15:00+00:00",
+      "shanghai": "2026-12-16T22:15:00+08:00"
+    }
+  },
+  "urls": {
+    "chicago": "https://www.chicagofed.org/research/data/nfci/current-data",
+    "fed": "https://www.federalreserve.gov/releases/g17/",
+    "federal_calendar": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+  },
+  "files": [
+    {
+      "file": "chicago.html",
+      "url": "https://www.chicagofed.org/research/data/nfci/current-data",
+      "utc": "2026-12-16T11:39:26.539453+00:00",
+      "sha256": "229951dabd45247a945c99d687bb10bc137a606070736b5449f81ac0ac4ff301"
+    },
+    {
+      "file": "nfci-base",
+      "url": "https://data.chicagofed.org/cfed-drm-chicago/NFCI",
+      "utc": "2026-12-16T11:41:22.564638+00:00",
+      "sha256": "07d32fd67566f91c6bdea905459b9234bf31e9d55fce927d81c5a2879e574764"
+    },
+    {
+      "file": "series.pre",
+      "url": "https://api.data.chicagofed.org/NFCI/nfci-data-series-csv.csv",
+      "utc": "2026-12-16T11:42:11.315709+00:00",
+      "sha256": "bfe489507dfe614e09935dfa624542cc3583bb741c020bb57c2ad65415fbc8f1"
+    },
+    {
+      "file": "text.pre",
+      "url": "https://api.data.chicagofed.org/NFCI/nfci-headline-and-blurb.html",
+      "utc": "2026-12-16T11:42:10.821953+00:00",
+      "sha256": "c48a00af7f71c80e1aac493ca38d3a7dbb0c8599a910a24e76ce58f70c4c4993"
+    },
+    {
+      "file": "revisions.pre",
+      "url": "https://api.data.chicagofed.org/NFCI/nfci-revisions-table-csv.csv",
+      "utc": "2026-12-16T11:42:16.151296+00:00",
+      "sha256": "817fbc717ec0bc6251fee5b9d03edc2b3f4d423ae920d576746a70a240f41c90"
+    },
+    {
+      "file": "context.pre",
+      "url": "https://api.data.chicagofed.org/NFCI/manifest.json",
+      "utc": "2026-12-16T11:42:15.770810+00:00",
+      "sha256": "e651f1ddfc6c777685cedb9f3661d29048322eea9404d1a393e3cebfc4298ced"
+    },
+    {
+      "file": "parts.pre",
+      "url": "https://api.data.chicagofed.org/NFCI/nfci-chart-series-csv.csv",
+      "utc": "2026-12-16T11:42:22.007581+00:00",
+      "sha256": "3fcd8dbe081675e8f55c303f0deb97a00429f3b879aac4ce4f16c8b443bd86dd"
+    }
+  ],
+  "forecast_status": "UNSCORED",
+  "frozen": {
+    "r1324/comparators.csv": "5407428f83e215118fa7b4c7f49586cdbce1fcc8708d26657f2602d368849d36",
+    "r1324/preview.json": "87f3a064c125004a4388598751bb103d19218ed71947a18b44bf46f7e5569b16",
+    "r1103/preview.json": "b37797d7b0d0f1abac5dac6ee3bf2d5d47f3a37a67950f651cb5d1b16c309c0c",
+    "r1397/preview.json": "3f29d8fb692035790a42fa0776c70b132ca7ea7efff615226a798d84e2a570b6",
+    "r1725/frozen.csv": "5e4d47c4dd363fbff48dc1e9f76afa5aa9fc6e007ac569b5988298997eee88a1",
+    "r1725/lock.json": "a75db032708001fc85bbb6a66d14d4c5dab3bd98075332804ec9caeb9085d200"
+  }
+}
