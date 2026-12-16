@@ -1,0 +1,7 @@
+asset,period,regime,mode,h
+DGS2,2020-06,slow,base,5
+DGS2,2020-06,fast,base,5
+DGS2,2021-04,slow,base,5
+DGS2,2021-04,slow,delay,5
+DGS2,2021-04,fast,base,5
+DGS2,2021-04,fast,delay,5

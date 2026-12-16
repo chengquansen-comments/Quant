@@ -78714,5 +78714,887 @@
     "skill": 11.37298399770875,
     "metric": "mean_conditional_log_points",
     "path": "r1033/results.json"
+  },
+  {
+    "id": "r1034-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1034/state.md"
+  },
+  {
+    "id": "r1035-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1035/state.md"
+  },
+  {
+    "id": "r1036-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1036/state.md"
+  },
+  {
+    "id": "r1037-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1037/state.md"
+  },
+  {
+    "id": "r1038-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1038/state.md"
+  },
+  {
+    "id": "r1039-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1039/state.md"
+  },
+  {
+    "id": "r1040-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1040/state.md"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00692054646196,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00685939197549,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00863118928182,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0471516743306,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00987042254572,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00592233229639,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0584746313683,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0123209659855,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00483265500816,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00648817265063,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00611738270133,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0025218589347,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00240327611155,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0117306974352,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00383256537371,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.026248391466,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Banks_rel-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0101691438783,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0172674174935,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.015882930251,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00861266823928,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.053625829617,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0393300492926,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00707363479909,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0342481740222,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0838251031068,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00458799324882,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0211602229608,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0678436833066,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00335238099363,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0401495421492,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0899412730262,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -6.99860221083e-05,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0248654701312,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Chips_rel-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0439751160666,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.00115339885334,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0815758434297,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0126576202014,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0627834809465,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0137833222029,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00621362978259,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0493956658047,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0407430558831,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0100791173314,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00842718659292,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.105660960149,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0049109456527,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0075949316443,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0885881554795,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0189370689394,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0217059496493,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS10-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0501424483092,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0156341288603,
+    "n": 493,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.362020880917,
+    "n": 493,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0060153765184,
+    "n": 492,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.479483930705,
+    "n": 492,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0231714518325,
+    "n": 491,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -1.13033424657,
+    "n": 491,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0932790063484,
+    "n": 491,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0208603975293,
+    "n": 484,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.286578402876,
+    "n": 484,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0379826195858,
+    "n": 484,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0171716014578,
+    "n": 475,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0707929293199,
+    "n": 475,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0352835944635,
+    "n": 475,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00939330936149,
+    "n": 462,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.131598680374,
+    "n": 462,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-DGS2-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0112104693002,
+    "n": 462,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.000661626010605,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0498353645979,
+    "n": 630,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.000459662998883,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00938244345526,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0124227299899,
+    "n": 629,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00963700704757,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0302495542081,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0349413196269,
+    "n": 628,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00410624653828,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0157032442644,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0184953672381,
+    "n": 622,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.000366319957277,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00863679736195,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0300069447003,
+    "n": 613,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.000162542797571,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00717725316645,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1041-PAYROLL-Market-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0316293127669,
+    "n": 600,
+    "outcome": "REJECTED",
+    "path": "r1041/scores.csv",
+    "metric": "payroll_minimum_mse_brier_gain"
   }
 ]
