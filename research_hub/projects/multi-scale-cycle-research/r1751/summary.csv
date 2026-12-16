@@ -1,0 +1,7 @@
+axis,n,different,max_bp,direction,reverse,first_turn,new_turn,turn_changes,explicit,versus_prior
+firm,100,50,4,13,1,7,7,4,55,24
+firm_night,94,21,3,18,1,2,2,4,23,4
+firm_term,100,32,13,13,6,9,9,4,56,9
+home,100,31,5,2,0,4,4,0,44,12
+house_night,94,10,1,7,0,2,2,2,2,0
+house_term,100,41,5,9,2,8,8,2,43,9

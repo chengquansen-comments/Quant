@@ -1,0 +1,14 @@
+{
+  "policy-2026.html": {
+    "url": "https://www.ecb.europa.eu/press/govcdec/mopo/2026/html/index_include.en.html",
+    "sha256": "9b1634714497f5b6e877834a3bf776741338093ac3c732b623b6481eec5542a2"
+  },
+  "October-policy.html": {
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+    "sha256": "a2fa609ed672c435066f9ec6f756f2381e029edd4a9c381b26695fcb7fa25134"
+  },
+  "policy-index.html": {
+    "url": "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html",
+    "sha256": "59339d3fec9b6015716dbaa62c2c47c45852d70415de6f910f9ef25b845f0647"
+  }
+}
