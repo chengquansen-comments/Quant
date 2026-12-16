@@ -119908,5 +119908,1385 @@
     "skill": 0.14285714285714285,
     "metric": "direction_accuracy_minus_current_SPF",
     "path": "r1421/results.json"
+  },
+  {
+    "id": "r1422-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1422/state.md"
+  },
+  {
+    "id": "r1423-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1423/state.md"
+  },
+  {
+    "id": "r1424-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1424/state.md"
+  },
+  {
+    "id": "r1425-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1425/state.md"
+  },
+  {
+    "id": "r1426-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1426/state.md"
+  },
+  {
+    "id": "r1427-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1427/state.md"
+  },
+  {
+    "id": "r1428-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1428/state.md"
+  },
+  {
+    "id": "r1429-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1429/state.md"
+  },
+  {
+    "id": "r1430-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1430/state.md"
+  },
+  {
+    "id": "r1431-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1431/state.md"
+  },
+  {
+    "id": "r1432-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1432/state.md"
+  },
+  {
+    "id": "r1433-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1433/state.md"
+  },
+  {
+    "id": "r1434-CCSA-PAYROLL-day11",
+    "asset": "PAYEMS",
+    "stage": "L1",
+    "skill": -0.00601944823352,
+    "n": 136,
+    "outcome": "REJECTED",
+    "path": "r1434/scores.csv",
+    "metric": "insured_payroll_Brier"
+  },
+  {
+    "id": "r1434-CCSA-PAYROLL-day20",
+    "asset": "PAYEMS",
+    "stage": "L1",
+    "skill": 0.00947053570001,
+    "n": 135,
+    "outcome": "REJECTED",
+    "path": "r1434/scores.csv",
+    "metric": "insured_payroll_Brier"
+  },
+  {
+    "id": "r1434-CCSA-PAYROLL-month_end",
+    "asset": "PAYEMS",
+    "stage": "L1",
+    "skill": 0.0152110788999,
+    "n": 135,
+    "outcome": "REJECTED",
+    "path": "r1434/scores.csv",
+    "metric": "insured_payroll_Brier"
+  },
+  {
+    "id": "r1434-CCSA-PAYROLL-prior_month",
+    "asset": "PAYEMS",
+    "stage": "L1",
+    "skill": -0.0205182349597,
+    "n": 134,
+    "outcome": "REJECTED",
+    "path": "r1434/scores.csv",
+    "metric": "insured_payroll_Brier"
+  },
+  {
+    "id": "r1434-CCSA-PAYROLL-release_eve",
+    "asset": "PAYEMS",
+    "stage": "L1",
+    "skill": -0.00792100688093,
+    "n": 135,
+    "outcome": "REJECTED",
+    "path": "r1434/scores.csv",
+    "metric": "insured_payroll_Brier"
+  },
+  {
+    "id": "r1435-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1435/state.md"
+  },
+  {
+    "id": "r1436-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1436/state.md"
+  },
+  {
+    "id": "r1437-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1437/state.md"
+  },
+  {
+    "id": "r1438-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1438/state.md"
+  },
+  {
+    "id": "r1439-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1439/state.md"
+  },
+  {
+    "id": "r1440-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1440/state.md"
+  },
+  {
+    "id": "r1441-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1441/state.md"
+  },
+  {
+    "id": "r1442-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1442/state.md"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-target-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0147602260702,
+    "n": 346,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-target-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00161809890408,
+    "n": 343,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-target-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00511927698081,
+    "n": 335,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-target-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00379821936059,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-target-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00251877708267,
+    "n": 281,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-target-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00271730380249,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-vol-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00135083799167,
+    "n": 343,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-vol-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0141669086941,
+    "n": 335,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-vol-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00349953163442,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-vol-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00434548658085,
+    "n": 281,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-BTCUSDT-vol-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00606894382486,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-target-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00177571164626,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-target-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00380855205163,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-target-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00306609012535,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-target-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00206934232112,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-target-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0016278242507,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-target-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00471387603253,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-vol-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00693219264375,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-vol-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.003368649434,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-vol-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.000183736076887,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-vol-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.000938242103119,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-DBC-vol-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00330543732771,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-target-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00148848136732,
+    "n": 346,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-target-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00266967849289,
+    "n": 343,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-target-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.013546870862,
+    "n": 335,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-target-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00308752591107,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-target-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.000340993050763,
+    "n": 281,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-target-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -9.96406394875e-05,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-vol-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00291630739687,
+    "n": 343,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-vol-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00578893161601,
+    "n": 335,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-vol-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00343510707066,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-vol-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00032351943182,
+    "n": 281,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETHUSDT-vol-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00427023269285,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-target-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00380334433871,
+    "n": 346,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-target-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00464135806571,
+    "n": 343,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-target-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0023997118633,
+    "n": 335,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-target-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00244117657487,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-target-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00669230321289,
+    "n": 281,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-target-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00448637993729,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-vol-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0015313265906,
+    "n": 343,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-vol-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00355215042816,
+    "n": 335,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-vol-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00207307734599,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-vol-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00198424070803,
+    "n": 281,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-ETH_BTC-vol-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00164283756896,
+    "n": 232,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-target-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0051539870137,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-target-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00285169769091,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-target-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00432404989285,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-target-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00140615432002,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-target-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.000319617273196,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-target-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00245162170091,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-vol-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00716936114244,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-vol-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00341676861094,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-vol-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00282578017484,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-vol-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00138775272125,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-GLD-vol-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00484288883049,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-target-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00594993794286,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-target-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00842582318178,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-target-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00225091678575,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-target-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.000628968025111,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-target-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00105813667455,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-target-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.000141792478612,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-vol-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00607217226049,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-vol-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.000732586297053,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-vol-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00269105629978,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-vol-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00423858649755,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-HYG-vol-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00590883809496,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-target-1",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00236834425046,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-target-5",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00260808016834,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-target-21",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00337850862917,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-target-63",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00276916574554,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-target-126",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.000403272150481,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-target-252",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.00352321805967,
+    "n": 294,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-vol-5",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": 0.0134223244667,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-vol-21",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00410431500086,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-vol-63",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.000123826820827,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-vol-126",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.0010344718532,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-IWM_SPY-vol-252",
+    "asset": "IWM_SPY",
+    "stage": "L1",
+    "skill": -0.00264083164445,
+    "n": 294,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-target-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00343815246817,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-target-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00159138981152,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-target-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00196574724614,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-target-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.000240065485312,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-target-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00141370562611,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-target-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00218940131762,
+    "n": 294,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-vol-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0035693100918,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-vol-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00752223221811,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-vol-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00473429716706,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-vol-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00315414108883,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SOXX_SPY-vol-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00234883518061,
+    "n": 294,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-target-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00590559044676,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-target-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00154718333632,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-target-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00742205142383,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-target-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00225546930885,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-target-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00169197838334,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-target-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00077794052069,
+    "n": 294,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-vol-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00429591588981,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-vol-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00556396979053,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-vol-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00119053309004,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-vol-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00300393367892,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-SPY-vol-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00280934103335,
+    "n": 294,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-target-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00441643863988,
+    "n": 392,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-target-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00105625149385,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-target-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00288435150683,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-target-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00514956407529,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-target-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.000890123063415,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-target-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00159177128853,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-vol-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00949900318742,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-vol-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00159001317799,
+    "n": 384,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-vol-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00907025080231,
+    "n": 366,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-vol-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00184483059014,
+    "n": 341,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-TLT-vol-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00904637616793,
+    "n": 293,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-target-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00206918400252,
+    "n": 390,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-target-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00465745433342,
+    "n": 388,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-target-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00427585090928,
+    "n": 382,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-target-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.000499621858189,
+    "n": 364,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-target-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00301428681007,
+    "n": 339,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-target-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0016105833493,
+    "n": 291,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_target_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-vol-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00254957527631,
+    "n": 388,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-vol-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00370688290126,
+    "n": 382,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-vol-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.00541266851692,
+    "n": 364,
+    "outcome": "REJECTED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-vol-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.000281601857129,
+    "n": 339,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1443-CLAIMS-ASSET-UUP-vol-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00207660809935,
+    "n": 291,
+    "outcome": "BLOCKED",
+    "path": "r1443/scores.csv",
+    "metric": "claims_vol_MSE"
   }
 ]

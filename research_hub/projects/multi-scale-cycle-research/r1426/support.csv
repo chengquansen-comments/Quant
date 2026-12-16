@@ -1,0 +1,13 @@
+clock,window,aligned,n,first,confirmed,years
+common,near,-1,413,75,338,18
+common,near,0,289,0,0,18
+common,near,1,187,52,135,15
+common,quarter,-1,466,49,417,18
+common,quarter,0,282,0,0,17
+common,quarter,1,141,29,112,13
+current,near,-1,397,75,322,18
+current,near,0,327,0,0,18
+current,near,1,165,48,117,15
+current,quarter,-1,460,50,410,18
+current,quarter,0,298,0,0,17
+current,quarter,1,131,29,102,13

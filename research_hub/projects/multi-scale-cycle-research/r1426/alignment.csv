@@ -1,0 +1,9 @@
+same_day,series,window,n,changed,opposite,median,maximum
+False,ICSA,near,4,2,2,2.74829617637,8.25850169903
+False,ICSA,quarter,4,0,0,1.85688063919,12.3163267598
+False,CCSA,near,4,0,0,0,0
+False,CCSA,quarter,4,0,0,0,0
+True,ICSA,near,889,149,146,1.99906617365,144.75440699
+True,ICSA,quarter,889,105,100,1.74375186329,155.76727492
+True,CCSA,near,889,0,0,0,0
+True,CCSA,quarter,889,0,0,0,0

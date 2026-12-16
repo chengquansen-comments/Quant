@@ -130,6 +130,8 @@ def append_screens(ledger,folder):
             if folder=="r1373":ledger[-1]["metric"]="credit_interaction_"+row["measure"]+"_MSE"
             if folder in ["r1385"]:ledger[-1]["metric"]={"r1385":"credit_sign_survival_Brier"}[folder]
             if folder=="r1405":ledger[-1]["metric"]="gdpnow_"+row["measure"]+"_MSE"
+            if folder in ["r1434"]:ledger[-1]["metric"]={"r1434":"insured_payroll_Brier"}[folder]
+            if folder=="r1443":ledger[-1]["metric"]="claims_"+row["measure"]+"_MSE"
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
