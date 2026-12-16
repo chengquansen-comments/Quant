@@ -1,0 +1,13 @@
+h,source,n,missing,any_count,median,max
+1,meetings,88,0,0,0,0
+1,surveys,87,1,0,0,0
+5,meetings,88,0,0,0,0
+5,surveys,87,1,0,0,0
+21,meetings,88,0,1,0,1
+21,surveys,87,1,0,0,0
+63,meetings,87,1,87,2,2
+63,surveys,85,3,59,1,1
+126,meetings,86,2,86,4,4
+126,surveys,84,4,84,2,2
+252,meetings,84,4,84,8,8
+252,surveys,82,6,82,4,4
