@@ -1,0 +1,41 @@
+{
+  "version": "IP-THRESHOLD-PREVIEW 1.0",
+  "status": "UNSCORED",
+  "publication": "2026-12-16",
+  "target": "2026-11 three-month industrial growth strictly negative in its published edition",
+  "asof": "2026-12-13",
+  "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=INDPRO&vintage_date=2026-12-13&cosd=2026-03-01&coed=2026-12-13",
+  "sha256": "e8f14f1484e094cd8368d6be4d982748f6166177da356a584da14a87a6e92bfb",
+  "pre": {
+    "prior": "2026-10",
+    "level": 102.2421,
+    "barrier": 102.0644,
+    "threshold_log": -0.1739543722888795,
+    "threshold_pct": -0.17380315936389445,
+    "zero": 0,
+    "median12": 0.14299228175043233,
+    "median_call": 0,
+    "history_start": "2021-08",
+    "history_end": "2026-10",
+    "below": 13,
+    "frequency": 0.21666666666666667
+  },
+  "last_report": {
+    "prior": "2026-10",
+    "level": 103.3954,
+    "barrier": 103.0954,
+    "threshold_log": -0.2905700506534414,
+    "threshold_pct": -0.2901483044700171,
+    "zero": 0,
+    "median12": 0.14299228175043233,
+    "median_call": 0,
+    "history_start": "2021-08",
+    "history_end": "2026-10",
+    "below": 8,
+    "frequency": 0.13333333333333333
+  },
+  "history_n": 117,
+  "historical_frequency": 0.28205128205128205,
+  "constant": 0.5,
+  "trade": false
+}
