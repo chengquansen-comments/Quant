@@ -176,6 +176,8 @@ JOBS={
     "1291":"review1291 validate1291",
     "1292-1297":"reprice1293 reprice1297",
     "1298-1303":"distinct1299 distinct1302 distinct1303",
+    "1304-1309":"quantities1305 quantities1309",
+    "1310":"review1310 validate1310",
     "termdata":"terms_data tables1196",
     "cycles":"check_cycles",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"

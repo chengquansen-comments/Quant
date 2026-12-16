@@ -1661,6 +1661,14 @@
       "summary": "r1309/state.md",
       "dependency": "R437 R1003 R1004 R1190",
       "replay": "quantities1305 quantities1309"
+    },
+    {
+      "id": "R1310",
+      "protocol": "freeze1310.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1310/state.md",
+      "dependency": "R1309",
+      "replay": "review1310 validate1310"
     }
   ],
   "recent_offline_replay": {

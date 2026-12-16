@@ -1,0 +1,24 @@
+{
+  "n": 136,
+  "diagnostics": 168,
+  "groups": [
+    {
+      "offset": 0,
+      "n": 54,
+      "independent": 14,
+      "published": 14,
+      "public_intervals": 4,
+      "C_gain": 0.0631426415475,
+      "status": "BLOCKED"
+    },
+    {
+      "offset": 6,
+      "n": 54,
+      "independent": 14,
+      "published": 14,
+      "public_intervals": 4,
+      "C_gain": 0.117738825524,
+      "status": "BLOCKED"
+    }
+  ]
+}
