@@ -172,6 +172,10 @@ def extend(ledger):
                     ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
                        skill=float(row["C_gain"]),metric="SLOOS_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
                        path="r1012/comparisons.csv"))
+        elif n==1085:
+            g=read("r1085/results.json")
+            ledger.append(dict(id="P-I-6M-FIRST",asset="ipt",stage="L2",n=g["support"]["n"],outcome=g["status"],
+                       skill=g["rate"]-g["reference"],metric="matched_frequency_difference",path="r1085/results.json"))
         elif n==1060:
             g=read("r1060/results.json")
             hit,=[v for v in g["details"] if v["b"]=="C" and v["power"]==2]
