@@ -108040,5 +108040,261 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1216/state.md"
+  },
+  {
+    "id": "r1217-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1217/state.md"
+  },
+  {
+    "id": "r1218-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1218/state.md"
+  },
+  {
+    "id": "r1219-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1219/state.md"
+  },
+  {
+    "id": "r1220-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1220/state.md"
+  },
+  {
+    "id": "r1221-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1221/state.md"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-1-return",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0231008488385,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-5-return",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00919642938609,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-5-risk",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0135688027472,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-21-return",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.0145851057684,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-21-risk",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00274379179056,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-63-return",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00441489327301,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-63-risk",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00566519794008,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-126-return",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.012527052578,
+    "n": 240,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-126-risk",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0201718050672,
+    "n": 240,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-252-return",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0107772413982,
+    "n": 234,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURGBP-252-risk",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0160992788669,
+    "n": 234,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-1-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00789173424211,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-5-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0324999655549,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-5-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00282167672303,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-21-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00574896767795,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-21-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0152782648808,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-63-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00689248168956,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-63-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0118016472841,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-126-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00912924024266,
+    "n": 240,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-126-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0126868435278,
+    "n": 240,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-252-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00470644136523,
+    "n": 234,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1222-EA-FX-EURUSD-252-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0166617623265,
+    "n": 234,
+    "outcome": "REJECTED",
+    "path": "r1222/scores.csv",
+    "metric": "ECB_OIS_currency_MSE"
+  },
+  {
+    "id": "r1223-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1223/state.md"
   }
 ]

@@ -1,0 +1,9 @@
+{
+  "file": "Dataset_EA-MPD.xlsx",
+  "url": "https://www.ecb.europa.eu/pub/pdf/annex/Dataset_EA-MPD.xlsx",
+  "sha256": "f417fb861a305e3cbb871a7571c4899ba6bca003d9e087024d2f3f0744426cef",
+  "version": "2025-11-04",
+  "citation": "Altavilla, Brugnolini, Gurkaynak, Motto and Ragusa (2019), Measuring Euro Area Monetary Policy, Journal of Monetary Economics",
+  "revised_quote": "2014-09-04",
+  "window_change": "2022-07"
+}
