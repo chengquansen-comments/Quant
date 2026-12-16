@@ -137516,5 +137516,25 @@
     "outcome": "BLOCKED",
     "path": "r1741/scores.csv",
     "metric": "EA_YC_increment_MSE_vs_C"
+  },
+  {
+    "id": "EA-YIELD-P-short",
+    "asset": "short",
+    "stage": "L2",
+    "n": 173,
+    "outcome": "REJECTED",
+    "skill": 0.05848145931244191,
+    "metric": "EA_yield_risk_MSE_vs_C",
+    "path": "r1742/results.json"
+  },
+  {
+    "id": "EA-YIELD-Q-gap",
+    "asset": "gap",
+    "stage": "L2",
+    "n": 173,
+    "outcome": "REJECTED",
+    "skill": 0.011459166968916154,
+    "metric": "EA_yield_risk_MSE_vs_C",
+    "path": "r1742/results.json"
   }
 ]

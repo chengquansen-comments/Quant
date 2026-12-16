@@ -1,0 +1,24 @@
+{
+  "n": 1384,
+  "tests": 80,
+  "groups": [
+    {
+      "source": "P",
+      "curve": "short",
+      "n": 173,
+      "skill": 0.05848145931244191,
+      "independent": 26,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "source": "Q",
+      "curve": "gap",
+      "n": 173,
+      "skill": 0.011459166968916154,
+      "independent": 25,
+      "passed": 0,
+      "status": "REJECTED"
+    }
+  ]
+}
