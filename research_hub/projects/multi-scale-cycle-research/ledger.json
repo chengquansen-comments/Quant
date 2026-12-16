@@ -121288,5 +121288,219 @@
     "outcome": "BLOCKED",
     "path": "r1443/scores.csv",
     "metric": "claims_vol_MSE"
+  },
+  {
+    "id": "r1444-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1444/state.md"
+  },
+  {
+    "id": "r1445-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1445/state.md"
+  },
+  {
+    "id": "r1446-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1446/state.md"
+  },
+  {
+    "id": "r1447-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1447/state.md"
+  },
+  {
+    "id": "r1448-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1448/state.md"
+  },
+  {
+    "id": "r1449-INSURED-C-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0378337465231,
+    "n": 106,
+    "outcome": "REJECTED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-C-3",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0260559398919,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-C-6",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.111828925369,
+    "n": 100,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-C-12",
+    "asset": "C",
+    "stage": "L1",
+    "skill": 0.00740247583808,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-I-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00419029591079,
+    "n": 104,
+    "outcome": "REJECTED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-I-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0050107347341,
+    "n": 101,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-I-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0295714064139,
+    "n": 98,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-I-12",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00344305966712,
+    "n": 91,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-M-1",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0264465112307,
+    "n": 106,
+    "outcome": "REJECTED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-M-3",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0180289039615,
+    "n": 103,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-M-6",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0131718491059,
+    "n": 100,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-M-12",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.000968021061602,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-P-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0247944585932,
+    "n": 105,
+    "outcome": "REJECTED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-P-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00639702598862,
+    "n": 100,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-P-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.010249223146,
+    "n": 94,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1449-INSURED-P-12",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00971224890577,
+    "n": 82,
+    "outcome": "BLOCKED",
+    "path": "r1449/scores.csv",
+    "metric": "weekly_labor_macro_MSE"
+  },
+  {
+    "id": "r1450-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1450/state.md"
+  },
+  {
+    "id": "r1451-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1451/state.md"
+  },
+  {
+    "id": "r1452-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1452/state.md"
+  },
+  {
+    "id": "r1453-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1453/state.md"
   }
 ]
