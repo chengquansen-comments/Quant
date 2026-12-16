@@ -138058,5 +138058,103 @@
     "skill": 0.042718177755903856,
     "metric": "EA_credit_price_gap_MSE_vs_C",
     "path": "r1784/results.json"
+  },
+  {
+    "id": "r1785-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1785/state.md"
+  },
+  {
+    "id": "r1786-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1786/state.md"
+  },
+  {
+    "id": "r1787-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1787/state.md"
+  },
+  {
+    "id": "r1788-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1788/state.md"
+  },
+  {
+    "id": "r1789-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1789/state.md"
+  },
+  {
+    "id": "r1790-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1790/state.md"
+  },
+  {
+    "id": "r1791-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1791/state.md"
+  },
+  {
+    "id": "r1792-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1792/state.md"
+  },
+  {
+    "id": "r1793-EA-PPI-HICP-0",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.181025852291,
+    "n": 173,
+    "outcome": "REJECTED",
+    "path": "r1793/scores.csv",
+    "metric": "PPI_to_HICP_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1793-EA-PPI-HICP-1",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0744919679808,
+    "n": 172,
+    "outcome": "REJECTED",
+    "path": "r1793/scores.csv",
+    "metric": "PPI_to_HICP_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1793-EA-PPI-HICP-3",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0936675081387,
+    "n": 169,
+    "outcome": "REJECTED",
+    "path": "r1793/scores.csv",
+    "metric": "PPI_to_HICP_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1793-EA-PPI-HICP-6",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.12163173881,
+    "n": 165,
+    "outcome": "BLOCKED",
+    "path": "r1793/scores.csv",
+    "metric": "PPI_to_HICP_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1793-EA-PPI-HICP-12",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0891800079325,
+    "n": 147,
+    "outcome": "BLOCKED",
+    "path": "r1793/scores.csv",
+    "metric": "PPI_to_HICP_flash_MSE_vs_C"
   }
 ]

@@ -159,6 +159,7 @@ def append_screens(ledger,folder):
             if folder in ["r1761"]:ledger[-1]["metric"]={"r1761":"MIR_first_cost_MSE_vs_C"}[folder]
             if folder in ["r1776"]:ledger[-1]["metric"]={"r1776":"EA_house_mortgage_MSE_vs_C"}[folder]
             if folder in ["r1783"]:ledger[-1]["metric"]={"r1783":"EA_gap_price_MSE_vs_C"}[folder]
+            if folder in ["r1793"]:ledger[-1]["metric"]={"r1793":"PPI_to_HICP_flash_MSE_vs_C"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):
