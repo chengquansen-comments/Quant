@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-credit-pricing",
+  "assets": [
+    "EA_MIR"
+  ],
+  "claim": "2013 年 7 月以来的 160 个企业综合借款成本首报有 95 个与更新后的数据库值不同。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1755/first.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1756/prices.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "首次公布的企业和购房综合成本。"
+  ],
+  "counterexamples": [
+    "综合成本也受产品组合影响。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2013-07..2026-10",
+  "dependency": []
+}

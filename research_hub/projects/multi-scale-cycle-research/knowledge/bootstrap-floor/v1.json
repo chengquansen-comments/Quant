@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "bootstrap-floor",
+  "assets": [
+    "BTCUSDT",
+    "AAA2Y",
+    "EA10Y"
+  ],
+  "claim": "R1679 和 R1742 的原模拟无法触及 5% 线，精确计数修复后，原校正下仍无通过项。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1743/resolution.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1745/exact1679.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1745/exact1742.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1746/check.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "原方案和样本恒定。"
+  ],
+  "counterexamples": [
+    "年度重抽质量不等同于真实总体概率。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2011..2026",
+  "dependency": []
+}

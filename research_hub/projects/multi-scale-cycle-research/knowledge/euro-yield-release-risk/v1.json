@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-yield-release-risk",
+  "assets": [
+    "AAA2Y",
+    "HICP"
+  ],
+  "claim": "欧元快报改善 126 报价日 AAA 短端风险模型，但只留分离窗口后误差恶化 1.81%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1742/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1742/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1745/exact1742.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "预测和原始模拟经独立核查，后续精确质量为独立算法自审。"
+  ],
+  "counterexamples": [
+    "估计曲线缺即时版本证明。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}

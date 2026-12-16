@@ -606,3 +606,19 @@ store("existing-latest-headline",macro1733,"工业报告日 190 个原点中 188
 store("energy-month-forecast",macro1733,"25 日快报预报加入能源变化过初筛，复杂模型不及带相同信息的简单扩展。",["HICP","BRENT","EURUSD"],
     "2015-07..2026-11",["r1730/pairs.json","r1730/results.json","r1733/diagnostics.csv"],
     ["实际归档与首次快报。"],["一项模拟临界值变化没有改变正式拒绝。"],"falsified_hypothesis",True)
+macro1768="8b90da07c0cc9cc432ef2851f79b779edb534c33"
+store("euro-yield-release-risk",macro1768,"欧元快报改善 126 报价日 AAA 短端风险模型，但只留分离窗口后误差恶化 1.81%。",["AAA2Y","HICP"],
+    "2007..2026",["r1742/controls.csv","r1742/pairs.json","r1745/exact1742.csv"],
+    ["预测和原始模拟经独立核查，后续精确质量为独立算法自审。"],["估计曲线缺即时版本证明。"],"falsified_hypothesis",True)
+store("bootstrap-floor",macro1768,"R1679 和 R1742 的原模拟无法触及 5% 线，精确计数修复后，原校正下仍无通过项。",["BTCUSDT","AAA2Y","EA10Y"],
+    "2011..2026",["r1743/resolution.csv","r1745/exact1679.csv","r1745/exact1742.csv","r1746/check.csv"],
+    ["原方案和样本恒定。"],["年度重抽质量不等同于真实总体概率。"])
+store("euro-credit-pricing",macro1768,"2013 年 7 月以来的 160 个企业综合借款成本首报有 95 个与更新后的数据库值不同。",["EA_MIR"],
+    "2013-07..2026-10",["r1755/first.csv","r1756/prices.csv"],
+    ["首次公布的企业和购房综合成本。"],["综合成本也受产品组合影响。"])
+store("euro-realized-pending",macro1768,"将最新已公布的调息额直接加到企业利率月报的简单基准很强，但误差减少的 86% 来自 2022 年 7 月起的阶段。",["DFR","EA_MIR"],
+    "2013-07..2026-10",["r1762/episodes.csv","r1762/pairs.json","r1762/results.json"],
+    ["仅对银行月报实际发出后首个完整月。"],["分离后有政策缺口的仅 5 次。"],"insufficient_evidence",True)
+store("mortgage-fixation",macro1768,"住房贷款第三月沿政策方向变化的短期与长期差，以统计月为基准 7 次均为正，改用决议日已公布水平仅 6 次。",["DFR","EA_MORTGAGE"],
+    "2003-11..2026-10",["r1768/independent.csv","r1768/pairs.json","r1768/signs.csv"],
+    ["独立核对 38 份原件。"],["2011 年 11 月改变符号，样本不足。"],"insufficient_evidence",True)

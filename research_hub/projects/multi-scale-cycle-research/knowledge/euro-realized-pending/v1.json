@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-realized-pending",
+  "assets": [
+    "DFR",
+    "EA_MIR"
+  ],
+  "claim": "将最新已公布的调息额直接加到企业利率月报的简单基准很强，但误差减少的 86% 来自 2022 年 7 月起的阶段。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1762/episodes.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1762/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1762/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "仅对银行月报实际发出后首个完整月。"
+  ],
+  "counterexamples": [
+    "分离后有政策缺口的仅 5 次。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2013-07..2026-10",
+  "dependency": []
+}

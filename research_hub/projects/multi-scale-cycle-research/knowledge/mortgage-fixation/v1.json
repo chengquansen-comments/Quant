@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "mortgage-fixation",
+  "assets": [
+    "DFR",
+    "EA_MORTGAGE"
+  ],
+  "claim": "住房贷款第三月沿政策方向变化的短期与长期差，以统计月为基准 7 次均为正，改用决议日已公布水平仅 6 次。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1768/independent.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1768/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/8b90da07c0cc9cc432ef2851f79b779edb534c33/research_hub/projects/multi-scale-cycle-research/r1768/signs.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "独立核对 38 份原件。"
+  ],
+  "counterexamples": [
+    "2011 年 11 月改变符号，样本不足。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2003-11..2026-10",
+  "dependency": []
+}
