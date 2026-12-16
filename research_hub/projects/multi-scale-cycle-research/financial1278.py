@@ -2,15 +2,27 @@
 from financial1275 import pd,np,out,Path,series,names
 from turn422 import ridge
 from predict956 import nonoverlap
-import gzip
+from endpoints1276 import diagnostics
 def controls(x):
     snapshots=pd.read_csv("r1004/vintages.csv").query("usable").set_index("quarter")
     stamps=pd.read_csv("r1003/calendar.csv",index_col="quarter")
     dated=snapshots.join(stamps.known).set_index("known")
     dated.index=pd.to_datetime(dated.index,format="mixed")
     dated=dated[["supply","demand"]]
-    dated.loc[pd.Timestamp("2026-11-02 14:00")]=[1.7,-11.7]
+    extra=pd.read_csv("r1099/financial.csv",parse_dates=["day"])
+    add=extra[extra.k.isin(["C","demand"])].set_index("k")
+    survey=add.loc["C","day"]
+    assert survey==add.loc["demand","day"]
+    dated.loc[survey+pd.Timedelta(hours=14)]=[add.loc["C","value"],add.loc["demand","value"]]
+    dated=dated.dropna().sort_index()
+    assert dated.index.is_unique
     moves=pd.read_csv("r690/actions.csv",index_col="date",parse_dates=True).midpoint
+    events=[("M",day,q,np.nan) for day,q in pd.read_csv("r690/actions.csv",index_col="date",parse_dates=True).delta.items() if q]
+    events+=[("C",day,r.supply,r.demand) for day,r in dated.iterrows()]
+    for q in extra[extra.k.eq("M")].itertuples():
+        if q.day<=pd.Timestamp("2026-11-30"):
+            assert q.delta==0 and q.value==moves.iloc[-1]
+            moves.loc[q.day]=q.value
     trend=moves.groupby(moves.index.to_period("M")).last().reindex(pd.period_range("1994-02","2026-11",freq="M")).ffill()
     rows=[]
     for r in x.itertuples():
@@ -20,6 +32,7 @@ def controls(x):
              target=trend[t],adjustment=trend[t]-trend[t-3]))
     r=x.merge(pd.DataFrame(rows),on="month",validate="one_to_one")
     out(r,"r1276/financial.csv")
+    diagnostics(r,events)
     check=[]
     for span in [4,13]:
         g=r.copy()
@@ -55,6 +68,7 @@ def path(d,k,h,nweeks,era):
     c=small+[q for q in "IPMC" if q!=k]+["slope","spread","risk"+suffix,"leverage"+suffix]
     extra=["credit"+suffix]
     a=d.dropna(subset=c+extra+["y","hold"]).sort_values("month")
+    assert a.mature.is_monotonic_increasing and a.month.is_unique
     n=np.searchsorted(a.mature.array.asi8,a.month.array.asi8,side="left")
     ix=np.flatnonzero(n>=60)
     if not len(ix):return None
@@ -75,7 +89,7 @@ def score(v):
     years=v.month.dt.year;last=v.mature.dt.year
     t=v.month.array.asi8
     i,j=np.where(t[:,None]+int(v.h.iloc[0])<=t[None,:])
-    passed=True
+    passed=bool(len(i))
     support=len(v)>=60 and years.nunique()>=8 and sum(v.separate)>=20 and min((v.sign>0).sum(),(v.sign<0).sum())>=10
     data=dict(n=len(v),independent=v.separate.sum(),years=years.nunique(),positive=(v.sign>0).sum(),negative=(v.sign<0).sum())
     for power in [2,1]:
@@ -92,7 +106,7 @@ def score(v):
             if len(i):
                 b=np.argmax(gap[i]+gap[j]);keep[[i[b],j[b]]]=False
             diag=dict(gain=1-avg[ref+"x"]/avg[ref],trim=val(keep),separate=val(v.separate),
-                clean=val((years>2021)|(last<2020)),omit=min(val((years>y)|(last<y)) for y in range(years.min(),last.max()+1)))
+                clean=val((years>2021)|(last<2020)),omit=min((val((years>y)|(last<y)) for y in range(years.min(),last.max()+1) if ((years>y)|(last<y)).any()),default=np.nan))
             data.update({ref+"_"+a+suffix:r for a,r in diag.items()})
             passed &= (diag["gain"]>=.01 if power==2 else True) and all(w>0 for w in diag.values()) and avg[ref+"x"]<min(avg.U,avg["zero"],avg.hold)
     return dict(**data,support=support,pass_screen=bool(support and passed))

@@ -92,4 +92,6 @@ def revisions(archive):
            median_absolute=("revision",lambda v:v.abs().median())).reset_index(),"r1275/summary.csv")
 if __name__=="__main__":
     x,a=build();revisions(a)
+    from endpoints1276 import bridge
+    bridge(a)
     print(len(x))

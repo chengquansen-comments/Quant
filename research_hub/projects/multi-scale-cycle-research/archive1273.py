@@ -11,7 +11,15 @@ def run():
     if target.exists():
         data=pd.read_csv(target)
         for r in data[data.status=="ok"].itertuples():
-            assert fetch((r.series,r.date))=="ok" and hashlib.sha256(path(r.series,r.date).read_bytes()).hexdigest()==r.sha256
+            dest=root/r.file
+            assert dest.name==r.file
+            if not dest.exists():
+                from get1273 import urlopen
+                with urlopen(r.url,timeout=40) as stream:payload=stream.read(50000)
+                assert hashlib.sha256(payload).hexdigest()==r.sha256
+                dest.write_bytes(payload)
+                time.sleep(.6)
+            assert hashlib.sha256(dest.read_bytes()).hexdigest()==r.sha256
         return
     dates=pd.period_range("2012-01","2026-11",freq="M")
     todo=[(k,str(t.end_time.date())) for t in reversed(dates) for k in series]
