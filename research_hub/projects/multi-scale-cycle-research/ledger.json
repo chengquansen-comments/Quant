@@ -138048,5 +138048,15 @@
     "outcome": "REJECTED",
     "path": "r1783/scores.csv",
     "metric": "EA_gap_price_MSE_vs_C"
+  },
+  {
+    "id": "EA-CREDIT-GAP-SHORT",
+    "asset": "short",
+    "stage": "L2",
+    "n": 100,
+    "outcome": "REJECTED",
+    "skill": 0.042718177755903856,
+    "metric": "EA_credit_price_gap_MSE_vs_C",
+    "path": "r1784/results.json"
   }
 ]
