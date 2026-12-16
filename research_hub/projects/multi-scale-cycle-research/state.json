@@ -1525,7 +1525,8 @@
     "R1517 恢复 19 个调查时间",
     "R1518 政策时间敏感性",
     "R1519 存量与新增原点核验",
-    "R1520 实际日期与季末的差别"
+    "R1520 实际日期与季末的差别",
+    "R1521 金融传导与欧元区时间核验"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1666,12 +1667,12 @@
   ],
   "next": [
     {
-      "id": "R1521",
-      "hypothesis": "独立复算状态和时间证据",
-      "action": "归档日历修复与固定样本增量，准备下一项独立信息研究"
+      "id": "R1522",
+      "hypothesis": "欧元区真实增长与价格预期",
+      "action": "逐个固定终点剥离机械展期及样本换人效应"
     }
   ],
-  "resume": "R1521 归档实测信贷、政策和汇率的时间差，交叉核验当前与后续估计，保留三个未评分观察。",
+  "resume": "R1522 核实 ECB SPF 当时材料能否分开同目标预期修正和样本结构。三项已冻结实际观察未评分。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1908,5 +1909,6 @@
   "release_conditioning": "RELEASE-CONDITIONS.md",
   "gdp_asset_horizons": "GDP-NOW-ASSETS.md",
   "current_macro_guide": "MACRO-RELEASES.md",
-  "audit_as_of_r1453": "r1454/summary.json"
+  "audit_as_of_r1453": "r1454/summary.json",
+  "audit_as_of_r1520": "r1521/summary.json"
 }

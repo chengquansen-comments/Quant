@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "bank-demand-reference",
+  "assets": [
+    "ECB_BLS_demand"
+  ],
+  "claim": "银行需求预期的两种回归都没有超过实际值与偏差校正调查预测的等权组合。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1497/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1498/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1498/diagnostics.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "65 个严格成熟滚动原点。"
+  ],
+  "counterexamples": [
+    "等权组合本身也未通过独立删项与校正。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2003Q2..2026Q3",
+  "dependency": []
+}

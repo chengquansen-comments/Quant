@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "ecb-survey-vintage",
+  "assets": [
+    "ECB_BLS"
+  ],
+  "claim": "欧元区银行贷款调查按公布季度对齐，当期回顾和下一段预期不能同列配对。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1487/values.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1487/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1497/pairs.json"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "95 轮原报告的四项数值。"
+  ],
+  "counterexamples": [
+    "错配附件的实际值用同一报告正文核验。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2003Q2..2026Q4",
+  "dependency": []
+}

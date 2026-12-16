@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-release-vs-quarter",
+  "assets": [
+    "EURUSD"
+  ],
+  "claim": "欧元调查季末波动判断的局部改善不能复制在报告日后的首个五日定盘区间。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1511/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1511/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1515/updates.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1520/attribution.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "初版日期独立复核。补齐 19 日历原点的敏感性另行自审。"
+  ],
+  "counterexamples": [
+    "季末较晚，可以观察额外数十个交易日。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2003Q2..2026Q3",
+  "dependency": []
+}

@@ -504,3 +504,19 @@ store("claims-pricing-controls",macro1453,"公告后 11 种价格和价格对的
 store("macro-refresh-attribution",macro1453,"工业下月误差大幅下降主要随历史模型重新拟合出现，仅替换当期宏观输入反而恶化。",["INDPRO","ICSA","CCSA"],
     "2011-09..2026-11",["r1451/parts.csv","r1452/years.csv","r1453/state.md"],
     ["相同训练月份和原有 76 个共同评估月。"],["相对历史均值预测仍差，删除 2020–21 的训练窗口后改善大幅缩小。"])
+macro1520="78baeedb1f5df7c203fb71497a10597b3682b1c6"
+store("policy-statement-vs-day",macro1520,"声明与完整事件窗口的十年实际利率反应有 28 次反向，限两段都超过一基点后为 9/50。",["DFII10","TIPS10Y"],
+    "2005-11..2026-09",["r1474/flips.csv","r1477/resolution.csv","r1478/policy.csv"],
+    ["仅限有记者会的 93 次定期会议。"],["基准券与常数期限报价不能完全替代。"])
+store("funding-component-controls",macro1520,"按会议日拆分实际利率，三个月和半年资金价格均方误差有下降，但平均绝对误差仍落后于不变预测。",["FEDFUNDS","DFII5","DFII10"],
+    "2005-11..2026-09",["POLICY-CURVES.md","r1479/pairs.json","r1479/results.json","r1481/losses.csv"],
+    ["会后八天确认四条报价。"],["后续是否调息在原点未知，正式发布档重训样本不足。"],"insufficient_evidence",True)
+store("ecb-survey-vintage",macro1520,"欧元区银行贷款调查按公布季度对齐，当期回顾和下一段预期不能同列配对。",["ECB_BLS"],
+    "2003Q2..2026Q4",["r1487/values.csv","r1487/state.md","r1497/pairs.json"],
+    ["95 轮原报告的四项数值。"],["错配附件的实际值用同一报告正文核验。"],"historical_description",True)
+store("bank-demand-reference",macro1520,"银行需求预期的两种回归都没有超过实际值与偏差校正调查预测的等权组合。",["ECB_BLS_demand"],
+    "2003Q2..2026Q3",["r1497/results.json","r1498/pairs.json","r1498/diagnostics.csv"],
+    ["65 个严格成熟滚动原点。"],["等权组合本身也未通过独立删项与校正。"],"falsified_hypothesis",True)
+store("euro-release-vs-quarter",macro1520,"欧元调查季末波动判断的局部改善不能复制在报告日后的首个五日定盘区间。",["EURUSD"],
+    "2003Q2..2026Q3",["r1511/results.json","r1511/pairs.json","r1515/updates.csv","r1520/attribution.csv"],
+    ["初版日期独立复核。补齐 19 日历原点的敏感性另行自审。"],["季末较晚，可以观察额外数十个交易日。"],"insufficient_evidence",True)

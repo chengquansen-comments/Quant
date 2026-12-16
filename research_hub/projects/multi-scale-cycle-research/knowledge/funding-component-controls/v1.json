@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "funding-component-controls",
+  "assets": [
+    "FEDFUNDS",
+    "DFII5",
+    "DFII10"
+  ],
+  "claim": "按会议日拆分实际利率，三个月和半年资金价格均方误差有下降，但平均绝对误差仍落后于不变预测。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/POLICY-CURVES.md",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1479/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1479/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1481/losses.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "会后八天确认四条报价。"
+  ],
+  "counterexamples": [
+    "后续是否调息在原点未知，正式发布档重训样本不足。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2005-11..2026-09",
+  "dependency": []
+}

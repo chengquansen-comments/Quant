@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "policy-statement-vs-day",
+  "assets": [
+    "DFII10",
+    "TIPS10Y"
+  ],
+  "claim": "声明与完整事件窗口的十年实际利率反应有 28 次反向，限两段都超过一基点后为 9/50。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1474/flips.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1477/resolution.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/78baeedb1f5df7c203fb71497a10597b3682b1c6/research_hub/projects/multi-scale-cycle-research/r1478/policy.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "仅限有记者会的 93 次定期会议。"
+  ],
+  "counterexamples": [
+    "基准券与常数期限报价不能完全替代。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2005-11..2026-09",
+  "dependency": []
+}
