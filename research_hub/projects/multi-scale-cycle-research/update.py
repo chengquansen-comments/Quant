@@ -213,6 +213,10 @@ def extend(ledger):
             g=read("r1197/results.json")
             ledger.append(dict(id="CREDIT-TO-POLICY-6",asset="FEDFUNDS",stage="L2",n=g["n"],outcome=g["status"],
                        skill=g["skill"],metric="credit_policy_MSE",path="r1197/results.json"))
+        elif n==1361:
+            q=read("r1361/results.json")
+            ledger.append(dict(id="CPI-TURN-CREDIT-TIMING",asset="NFCICREDIT",stage="L2",n=q["n"],outcome=q["status"],
+                    skill=q["skill"],metric="credit_180d_timing_Brier",path="r1361/results.json"))
         elif n==1345:
             for b in read("r1345/results.json")["groups"]:
                 ledger.append(dict(id="CHECK-WEEKLY-CREDIT-"+str(b["w"])+"-"+str(b["h"]),asset="NFCICREDIT",stage="L2",n=b["n"],

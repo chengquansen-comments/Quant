@@ -115668,5 +115668,99 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1350/state.md"
+  },
+  {
+    "id": "r1351-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1351/state.md"
+  },
+  {
+    "id": "r1352-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1352/state.md"
+  },
+  {
+    "id": "r1353-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1353/state.md"
+  },
+  {
+    "id": "r1354-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1354/state.md"
+  },
+  {
+    "id": "r1355-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1355/state.md"
+  },
+  {
+    "id": "r1356-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1356/state.md"
+  },
+  {
+    "id": "r1357-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1357/state.md"
+  },
+  {
+    "id": "r1358-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1358/state.md"
+  },
+  {
+    "id": "r1359-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1359/state.md"
+  },
+  {
+    "id": "r1360-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1360/state.md"
+  },
+  {
+    "id": "CPI-TURN-CREDIT-TIMING",
+    "asset": "NFCICREDIT",
+    "stage": "L2",
+    "n": 107,
+    "outcome": "BLOCKED",
+    "skill": 0.006252845763159283,
+    "metric": "credit_180d_timing_Brier",
+    "path": "r1361/results.json"
+  },
+  {
+    "id": "r1362-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1362/state.md"
+  },
+  {
+    "id": "r1363-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1363/state.md"
+  },
+  {
+    "id": "r1364-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1364/state.md"
+  },
+  {
+    "id": "r1365-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1365/state.md"
   }
 ]

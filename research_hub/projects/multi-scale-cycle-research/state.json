@@ -1355,7 +1355,22 @@
     "R1347 旧周与新增分解",
     "R1348 两种归因顺序",
     "R1349 同端点覆盖",
-    "R1350 重新确认与持续为正"
+    "R1350 重新确认与持续为正",
+    "R1351 同批 1,500 个版本延伸至 320 天",
+    "R1352 保留原来两个周五",
+    "R1353 半年后重新看原经济周",
+    "R1354 旧周方向保留与新一周持续",
+    "R1355 按周报实际更新时间确认信用转向",
+    "R1356 信用分项到宏观报告",
+    "R1357 四轴到信用分项",
+    "R1358 方向和独立事件",
+    "R1359 同一状态下的普通公告周",
+    "R1360 信用转向没有稳定领先四轴",
+    "R1361 CPI 领先银行信用吗",
+    "R1362 固定能看满一年的来源转向",
+    "R1363 提前几天，与等到确认几天",
+    "R1364 右侧观察不完整时能说什么",
+    "R1365 政策到信用的分母变动"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1496,17 +1511,12 @@
   ],
   "next": [
     {
-      "id": "R1351",
-      "hypothesis": "长期稳定性",
-      "action": "恢复 R1331 的同批版本 320 天回看"
-    },
-    {
-      "id": "R1355",
-      "hypothesis": "周度信用与四周期",
-      "action": "对齐周报、调查和实际宏观转向的时间"
+      "id": "R1366",
+      "hypothesis": "四周期已知相位与市场风险",
+      "action": "分离距离下次公告的已知状态与当次新增观测"
     }
   ],
-  "resume": "R1351 执行 extend1351.py 的有限 320 天取数。按 design1351.md 先比全部重合点再做更长版本核对。R1103 和 R1324 仍未评分。",
+  "resume": "R1366 检查按周报首个更新日，多个期限实际市场风险是否对通胀、政策与信用的已知相位有非重复增量。R1103、R1324 仍需真实公布之后独立评分。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1733,22 +1743,5 @@
   },
   "audit_as_of_r1322": "AUDIT1322.md",
   "distinct_month_leads": "DISTINCT-LEADS.md",
-  "pending_independent_work": [
-    {
-      "id": "R1355–R1360",
-      "protocol": "design1355.md",
-      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1360/state.md",
-      "dependency": "R1073 R1331",
-      "replay": "lead1357 lead1360"
-    },
-    {
-      "id": "R1361",
-      "protocol": "freeze1361.md",
-      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1361/state.md",
-      "dependency": "R1073 R1331 R1358",
-      "replay": "review1361 validate1361"
-    }
-  ]
+  "weekly_leads": "WEEKLY-CREDIT.md"
 }
