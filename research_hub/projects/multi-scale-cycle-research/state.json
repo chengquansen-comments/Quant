@@ -1037,7 +1037,8 @@
     "R1029 ETF 与加密",
     "R1030 两阶段变化",
     "R1031 事后配对",
-    "R1032 预警支持"
+    "R1032 预警支持",
+    "R1033 减速确认独立复核"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1178,17 +1179,17 @@
   ],
   "next": [
     {
-      "id": "R1033",
-      "hypothesis": "独立确认",
-      "action": "按 freeze1033.md 独立复核 63 日市场结果"
+      "id": "R1034",
+      "hypothesis": "非农就业公告",
+      "action": "核对官方发布日期与历史版本"
     },
     {
-      "id": "R1034",
-      "hypothesis": "就业信息",
-      "action": "按首报真实发布时间测增长信号"
+      "id": "R1037",
+      "hypothesis": "长样本公告",
+      "action": "检验劳动数据各期限"
     }
   ],
-  "resume": "先独立复核 freeze1033.md，随后拓展至就业首报。",
+  "resume": "从 design1034.md 和 BLS 日历继续。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

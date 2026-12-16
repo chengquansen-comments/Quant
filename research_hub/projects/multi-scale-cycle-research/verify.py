@@ -51,6 +51,12 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r1033/results.json":
+            agent=read("r1033/independent.json")
+            assert g["status"]==agent["status"]==r["outcome"]=="BLOCKED"
+            assert g["rows"]==agent["n"]==145 and max(g["differences"].values())<1e-8
+            assert g["independent"]==agent["independent_down"]==r["n"]==8
+            continue
         if r["path"]=="r981/results.json":
             other=read("r981/independent.json")
             pairs=read("r981/pairs.json")

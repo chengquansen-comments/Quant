@@ -161,6 +161,10 @@ def extend(ledger):
                     ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
                        skill=float(row["C_gain"]),metric="SLOOS_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
                        path="r1012/comparisons.csv"))
+        elif n==1033:
+            g=read("r1033/results.json")
+            ledger.append(dict(id="TURN-REACTION-I-MARKET-63",asset="Market",stage="L2",n=g["n"],outcome=g["status"],
+                       skill=g["mean"],metric="mean_conditional_log_points",path="r1033/results.json"))
         elif n==981:
             g=read("r981/results.json")
             for r in g["summaries"]:

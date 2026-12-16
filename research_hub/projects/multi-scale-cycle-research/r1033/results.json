@@ -1,0 +1,15 @@
+{
+  "n": 8,
+  "independent": 8,
+  "status": "BLOCKED",
+  "required": 20,
+  "rows": 145,
+  "differences": {
+    "truth": 4.914646467568673e-11,
+    "unconditional": 7.907985377642035e-11,
+    "conditional": 6.086864345888898e-11
+  },
+  "mean": 11.37298399770875,
+  "clean": 9.465385757895714,
+  "trimmed": 8.098395676711666
+}

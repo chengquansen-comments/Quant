@@ -78704,5 +78704,15 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1032/state.md"
+  },
+  {
+    "id": "TURN-REACTION-I-MARKET-63",
+    "asset": "Market",
+    "stage": "L2",
+    "n": 8,
+    "outcome": "BLOCKED",
+    "skill": 11.37298399770875,
+    "metric": "mean_conditional_log_points",
+    "path": "r1033/results.json"
   }
 ]

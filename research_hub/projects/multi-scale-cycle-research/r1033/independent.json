@@ -1,0 +1,1798 @@
+{
+  "status": "BLOCKED",
+  "n": 145,
+  "versions": 110,
+  "mature_windows": 108,
+  "last_mature_origin": "2026Q1",
+  "independent_down": 8,
+  "independent_up": 10,
+  "minimum_down": 20,
+  "groups": {
+    "0.00/-1/watch": {
+      "all": {
+        "n": 17,
+        "years": 15,
+        "truth": {
+          "n": 17,
+          "mean": -2.1275707313888863,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 17,
+          "mean": -3.078077722423569,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 15,
+          "mean": -2.5375283407442253,
+          "positive": 8
+        }
+      },
+      "matched": {
+        "n": 15,
+        "years": 13,
+        "truth": {
+          "n": 15,
+          "mean": -3.207396522595549,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 15,
+          "mean": -4.339439579538106,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 15,
+          "mean": -2.5375283407442253,
+          "positive": 8
+        }
+      },
+      "independent": {
+        "n": 15,
+        "years": 13,
+        "truth": {
+          "n": 15,
+          "mean": -3.207396522595549,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 15,
+          "mean": -4.339439579538106,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 15,
+          "mean": -2.5375283407442253,
+          "positive": 8
+        }
+      },
+      "independent_origins": [
+        "2004Q4",
+        "2008Q2",
+        "2008Q4",
+        "2011Q2",
+        "2012Q4",
+        "2013Q2",
+        "2014Q3",
+        "2015Q2",
+        "2015Q4",
+        "2019Q2",
+        "2019Q4",
+        "2022Q1",
+        "2022Q3",
+        "2024Q3",
+        "2025Q1"
+      ],
+      "before": {
+        "n": 9,
+        "years": 8,
+        "truth": {
+          "n": 9,
+          "mean": -2.6096764751726327,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": -3.2648703176380387,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 9,
+          "mean": -0.826009088037737,
+          "positive": 5
+        }
+      },
+      "after": {
+        "n": 6,
+        "years": 5,
+        "truth": {
+          "n": 6,
+          "mean": -4.103976593729924,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": -5.951293472388207,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 6,
+          "mean": -5.104807219803958,
+          "positive": 3
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 13,
+        "years": 11,
+        "truth": {
+          "n": 13,
+          "mean": -1.7193679235945836,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 13,
+          "mean": -2.7890809597374817,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 13,
+          "mean": -0.872192200061308,
+          "positive": 8
+        }
+      },
+      "omit_two": {
+        "n": 13,
+        "years": 12,
+        "truth": {
+          "n": 13,
+          "mean": -0.3586481696771728,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 13,
+          "mean": -1.3845193366797388,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 13,
+          "mean": 0.5876565107608435,
+          "positive": 8
+        }
+      }
+    },
+    "0.00/-1/confirm": {
+      "all": {
+        "n": 10,
+        "years": 10,
+        "truth": {
+          "n": 10,
+          "mean": 7.948847756369877,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 10,
+          "mean": 7.540350249826273,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 11.372983997710122,
+          "positive": 8
+        }
+      },
+      "matched": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 10.68453468690953,
+          "positive": 8
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 9.732076681970444,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 11.372983997710122,
+          "positive": 8
+        }
+      },
+      "independent": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 10.68453468690953,
+          "positive": 8
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 9.732076681970444,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 11.372983997710122,
+          "positive": 8
+        }
+      },
+      "independent_origins": [
+        "2005Q1",
+        "2009Q1",
+        "2011Q3",
+        "2013Q3",
+        "2016Q1",
+        "2020Q1",
+        "2022Q4",
+        "2025Q2"
+      ],
+      "before": {
+        "n": 5,
+        "years": 5,
+        "truth": {
+          "n": 5,
+          "mean": 8.787826078991134,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": 8.338651835933742,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 5,
+          "mean": 10.547133984872193,
+          "positive": 5
+        }
+      },
+      "after": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 13.845715700106856,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 12.054451425364945,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 12.749400685773336,
+          "positive": 3
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 8.548813371150048,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 7.691845647290345,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 9.465385757891118,
+          "positive": 7
+        }
+      },
+      "omit_two": {
+        "n": 6,
+        "years": 6,
+        "truth": {
+          "n": 6,
+          "mean": 7.310138919099127,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 6.413201467868583,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 8.098395676716448,
+          "positive": 6
+        }
+      }
+    },
+    "0.00/+1/watch": {
+      "all": {
+        "n": 16,
+        "years": 14,
+        "truth": {
+          "n": 16,
+          "mean": 2.4404462833495995,
+          "positive": 11
+        },
+        "unconditional": {
+          "n": 15,
+          "mean": 2.126895720388632,
+          "positive": 11
+        },
+        "conditional": {
+          "n": 14,
+          "mean": 1.5374394693216014,
+          "positive": 11
+        }
+      },
+      "matched": {
+        "n": 14,
+        "years": 12,
+        "truth": {
+          "n": 14,
+          "mean": 2.6553774025150534,
+          "positive": 10
+        },
+        "unconditional": {
+          "n": 14,
+          "mean": 1.7888726535452355,
+          "positive": 10
+        },
+        "conditional": {
+          "n": 14,
+          "mean": 1.5374394693216014,
+          "positive": 11
+        }
+      },
+      "independent": {
+        "n": 14,
+        "years": 12,
+        "truth": {
+          "n": 14,
+          "mean": 2.6553774025150534,
+          "positive": 10
+        },
+        "unconditional": {
+          "n": 14,
+          "mean": 1.7888726535452355,
+          "positive": 10
+        },
+        "conditional": {
+          "n": 14,
+          "mean": 1.5374394693216014,
+          "positive": 11
+        }
+      },
+      "independent_origins": [
+        "2003Q4",
+        "2006Q1",
+        "2006Q3",
+        "2007Q2",
+        "2007Q4",
+        "2010Q1",
+        "2012Q2",
+        "2013Q4",
+        "2017Q1",
+        "2020Q2",
+        "2021Q1",
+        "2023Q1",
+        "2023Q3",
+        "2025Q4"
+      ],
+      "before": {
+        "n": 8,
+        "years": 7,
+        "truth": {
+          "n": 8,
+          "mean": 0.3342485061615893,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 0.11208762769738259,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 0.6658931150440784,
+          "positive": 6
+        }
+      },
+      "after": {
+        "n": 6,
+        "years": 5,
+        "truth": {
+          "n": 6,
+          "mean": 5.750215930986339,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 4.0245860213423725,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 2.6995012750249656,
+          "positive": 5
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 12,
+        "years": 10,
+        "truth": {
+          "n": 12,
+          "mean": 1.7759851657987118,
+          "positive": 8
+        },
+        "unconditional": {
+          "n": 12,
+          "mean": 1.056890153699558,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 12,
+          "mean": 0.9266303760104142,
+          "positive": 9
+        }
+      },
+      "omit_two": {
+        "n": 12,
+        "years": 10,
+        "truth": {
+          "n": 12,
+          "mean": 3.8692258471387677,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 12,
+          "mean": 2.735663448373843,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 12,
+          "mean": 2.290282481918735,
+          "positive": 10
+        }
+      }
+    },
+    "0.00/+1/confirm": {
+      "all": {
+        "n": 11,
+        "years": 11,
+        "truth": {
+          "n": 11,
+          "mean": 3.0929921178348434,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 10,
+          "mean": 3.0278844386652066,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 10,
+          "mean": 2.445654240619773,
+          "positive": 7
+        }
+      },
+      "matched": {
+        "n": 10,
+        "years": 10,
+        "truth": {
+          "n": 10,
+          "mean": 3.548075044132795,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 10,
+          "mean": 3.0278844386652066,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 10,
+          "mean": 2.445654240619773,
+          "positive": 7
+        }
+      },
+      "independent": {
+        "n": 10,
+        "years": 10,
+        "truth": {
+          "n": 10,
+          "mean": 3.548075044132795,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 10,
+          "mean": 3.0278844386652066,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 10,
+          "mean": 2.445654240619773,
+          "positive": 7
+        }
+      },
+      "independent_origins": [
+        "2002Q4",
+        "2004Q1",
+        "2008Q1",
+        "2010Q2",
+        "2012Q3",
+        "2014Q1",
+        "2017Q2",
+        "2021Q2",
+        "2023Q4",
+        "2026Q1"
+      ],
+      "before": {
+        "n": 6,
+        "years": 6,
+        "truth": {
+          "n": 6,
+          "mean": 1.4533709879902867,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 1.7822350913987808,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 1.7341292218767579,
+          "positive": 4
+        }
+      },
+      "after": {
+        "n": 4,
+        "years": 4,
+        "truth": {
+          "n": 4,
+          "mean": 6.690131128346557,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 4,
+          "mean": 4.896358459564845,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 4,
+          "mean": 3.5129417687342963,
+          "positive": 3
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 9,
+        "years": 9,
+        "truth": {
+          "n": 9,
+          "mean": 4.018639832663597,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": 3.6525618584787356,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 9,
+          "mean": 3.1560642541097472,
+          "positive": 7
+        }
+      },
+      "omit_two": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 1.361166732803603,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 0.989756068080038,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 0.6169814855849867,
+          "positive": 5
+        }
+      }
+    },
+    "0.10/-1/watch": {
+      "all": {
+        "n": 16,
+        "years": 14,
+        "truth": {
+          "n": 16,
+          "mean": -2.2557708212604295,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 16,
+          "mean": -3.17484159849816,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 14,
+          "mean": -2.6909961586728337,
+          "positive": 8
+        }
+      },
+      "matched": {
+        "n": 14,
+        "years": 12,
+        "truth": {
+          "n": 14,
+          "mean": -3.431041324677789,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 14,
+          "mean": -4.540124141988677,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 14,
+          "mean": -2.6909961586728337,
+          "positive": 8
+        }
+      },
+      "independent": {
+        "n": 14,
+        "years": 12,
+        "truth": {
+          "n": 14,
+          "mean": -3.431041324677789,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 14,
+          "mean": -4.540124141988677,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 14,
+          "mean": -2.6909961586728337,
+          "positive": 8
+        }
+      },
+      "independent_origins": [
+        "2004Q4",
+        "2008Q2",
+        "2008Q4",
+        "2011Q2",
+        "2012Q4",
+        "2013Q2",
+        "2014Q3",
+        "2015Q2",
+        "2015Q4",
+        "2019Q4",
+        "2022Q1",
+        "2022Q3",
+        "2024Q3",
+        "2025Q1"
+      ],
+      "before": {
+        "n": 9,
+        "years": 8,
+        "truth": {
+          "n": 9,
+          "mean": -2.6096764751726327,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": -3.2648703176380387,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 9,
+          "mean": -0.826009088037737,
+          "positive": 5
+        }
+      },
+      "after": {
+        "n": 5,
+        "years": 4,
+        "truth": {
+          "n": 5,
+          "mean": -4.90949805378707,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": -6.835581025819826,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 5,
+          "mean": -6.047972885816008,
+          "positive": 3
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 13,
+        "years": 11,
+        "truth": {
+          "n": 13,
+          "mean": -1.7193679235945836,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 13,
+          "mean": -2.7890809597374817,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 13,
+          "mean": -0.8559616352291303,
+          "positive": 8
+        }
+      },
+      "omit_two": {
+        "n": 12,
+        "years": 11,
+        "truth": {
+          "n": 12,
+          "mean": -0.38217140936325444,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 12,
+          "mean": -1.3724079726338745,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 12,
+          "mean": 0.6601607669589983,
+          "positive": 8
+        }
+      }
+    },
+    "0.10/-1/confirm": {
+      "all": {
+        "n": 10,
+        "years": 10,
+        "truth": {
+          "n": 10,
+          "mean": 7.948847756369877,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 10,
+          "mean": 7.540350249826273,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 11.390276160560049,
+          "positive": 8
+        }
+      },
+      "matched": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 10.68453468690953,
+          "positive": 8
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 9.732076681970444,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 11.390276160560049,
+          "positive": 8
+        }
+      },
+      "independent": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 10.68453468690953,
+          "positive": 8
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 9.732076681970444,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 11.390276160560049,
+          "positive": 8
+        }
+      },
+      "independent_origins": [
+        "2005Q1",
+        "2009Q1",
+        "2011Q3",
+        "2013Q3",
+        "2016Q1",
+        "2020Q1",
+        "2022Q4",
+        "2025Q2"
+      ],
+      "before": {
+        "n": 5,
+        "years": 5,
+        "truth": {
+          "n": 5,
+          "mean": 8.787826078991134,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": 8.338651835933742,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 5,
+          "mean": 10.547133984872193,
+          "positive": 5
+        }
+      },
+      "after": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 13.845715700106856,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 12.054451425364945,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 12.795513120039807,
+          "positive": 3
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 8.548813371150048,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 7.691845647290345,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 9.47875354456229,
+          "positive": 7
+        }
+      },
+      "omit_two": {
+        "n": 6,
+        "years": 6,
+        "truth": {
+          "n": 6,
+          "mean": 7.310138919099127,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 6.413201467868583,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 8.113991427832813,
+          "positive": 6
+        }
+      }
+    },
+    "0.10/+1/watch": {
+      "all": {
+        "n": 14,
+        "years": 13,
+        "truth": {
+          "n": 14,
+          "mean": 4.275465736849062,
+          "positive": 12
+        },
+        "unconditional": {
+          "n": 14,
+          "mean": 3.573017883460971,
+          "positive": 12
+        },
+        "conditional": {
+          "n": 13,
+          "mean": 2.9899355467898023,
+          "positive": 11
+        }
+      },
+      "matched": {
+        "n": 13,
+        "years": 12,
+        "truth": {
+          "n": 13,
+          "mean": 4.25474366170782,
+          "positive": 11
+        },
+        "unconditional": {
+          "n": 13,
+          "mean": 3.3202332086351856,
+          "positive": 11
+        },
+        "conditional": {
+          "n": 13,
+          "mean": 2.9899355467898023,
+          "positive": 11
+        }
+      },
+      "independent": {
+        "n": 13,
+        "years": 12,
+        "truth": {
+          "n": 13,
+          "mean": 4.25474366170782,
+          "positive": 11
+        },
+        "unconditional": {
+          "n": 13,
+          "mean": 3.3202332086351856,
+          "positive": 11
+        },
+        "conditional": {
+          "n": 13,
+          "mean": 2.9899355467898023,
+          "positive": 11
+        }
+      },
+      "independent_origins": [
+        "2003Q4",
+        "2006Q3",
+        "2007Q2",
+        "2007Q4",
+        "2010Q1",
+        "2012Q2",
+        "2013Q4",
+        "2017Q1",
+        "2020Q2",
+        "2021Q1",
+        "2023Q1",
+        "2023Q3",
+        "2026Q1"
+      ],
+      "before": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 0.5744385001164332,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 0.318030438390655,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 0.6595794014225957,
+          "positive": 5
+        }
+      },
+      "after": {
+        "n": 6,
+        "years": 5,
+        "truth": {
+          "n": 6,
+          "mean": 8.548433016897771,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 6.822803107253805,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 5.708684383051543,
+          "positive": 6
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 11,
+        "years": 10,
+        "truth": {
+          "n": 11,
+          "mean": 3.586200541506859,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 11,
+          "mean": 2.8001360370017108,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 11,
+          "mean": 2.550629293215937,
+          "positive": 9
+        }
+      },
+      "omit_two": {
+        "n": 11,
+        "years": 10,
+        "truth": {
+          "n": 11,
+          "mean": 5.017488332230965,
+          "positive": 10
+        },
+        "unconditional": {
+          "n": 11,
+          "mean": 4.097932679236575,
+          "positive": 10
+        },
+        "conditional": {
+          "n": 11,
+          "mean": 3.8981853064920515,
+          "positive": 10
+        }
+      }
+    },
+    "0.10/+1/confirm": {
+      "all": {
+        "n": 9,
+        "years": 9,
+        "truth": {
+          "n": 9,
+          "mean": 2.4685820350502783,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": 2.1159092528758436,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 9,
+          "mean": 1.7739348143710578,
+          "positive": 6
+        }
+      },
+      "matched": {
+        "n": 9,
+        "years": 9,
+        "truth": {
+          "n": 9,
+          "mean": 2.4685820350502783,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": 2.1159092528758436,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 9,
+          "mean": 1.7739348143710578,
+          "positive": 6
+        }
+      },
+      "independent": {
+        "n": 9,
+        "years": 9,
+        "truth": {
+          "n": 9,
+          "mean": 2.4685820350502783,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": 2.1159092528758436,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 9,
+          "mean": 1.7739348143710578,
+          "positive": 6
+        }
+      },
+      "independent_origins": [
+        "2002Q4",
+        "2004Q1",
+        "2008Q1",
+        "2010Q2",
+        "2012Q3",
+        "2014Q1",
+        "2017Q2",
+        "2021Q2",
+        "2023Q4"
+      ],
+      "before": {
+        "n": 6,
+        "years": 6,
+        "truth": {
+          "n": 6,
+          "mean": 1.4533709879902867,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 1.7822350913987808,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 1.8797247830244477,
+          "positive": 4
+        }
+      },
+      "after": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 4.4990041291702605,
+          "positive": 2
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 2.78325757582997,
+          "positive": 2
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 1.5623548770642783,
+          "positive": 2
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 2.8630307960121155,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 2.704674451942393,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 2.4617519293634045,
+          "positive": 6
+        }
+      },
+      "omit_two": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 0.21064196260369547,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 0.05109321501427379,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 0.024029645996571997,
+          "positive": 4
+        }
+      }
+    },
+    "0.25/-1/watch": {
+      "all": {
+        "n": 19,
+        "years": 14,
+        "truth": {
+          "n": 19,
+          "mean": -1.1600652558068456,
+          "positive": 12
+        },
+        "unconditional": {
+          "n": 19,
+          "mean": -2.049067210799667,
+          "positive": 12
+        },
+        "conditional": {
+          "n": 17,
+          "mean": -2.4423695388026694,
+          "positive": 10
+        }
+      },
+      "matched": {
+        "n": 17,
+        "years": 12,
+        "truth": {
+          "n": 17,
+          "mean": -1.9990285450383671,
+          "positive": 10
+        },
+        "unconditional": {
+          "n": 17,
+          "mean": -3.0409734951214467,
+          "positive": 10
+        },
+        "conditional": {
+          "n": 17,
+          "mean": -2.4423695388026694,
+          "positive": 10
+        }
+      },
+      "independent": {
+        "n": 17,
+        "years": 12,
+        "truth": {
+          "n": 17,
+          "mean": -1.9990285450383671,
+          "positive": 10
+        },
+        "unconditional": {
+          "n": 17,
+          "mean": -3.0409734951214467,
+          "positive": 10
+        },
+        "conditional": {
+          "n": 17,
+          "mean": -2.4423695388026694,
+          "positive": 10
+        }
+      },
+      "independent_origins": [
+        "2005Q1",
+        "2006Q2",
+        "2007Q1",
+        "2007Q3",
+        "2008Q2",
+        "2008Q4",
+        "2011Q2",
+        "2014Q3",
+        "2015Q2",
+        "2016Q1",
+        "2016Q3",
+        "2019Q4",
+        "2020Q3",
+        "2022Q1",
+        "2022Q3",
+        "2025Q1",
+        "2025Q3"
+      ],
+      "before": {
+        "n": 10,
+        "years": 9,
+        "truth": {
+          "n": 10,
+          "mean": -2.6400536466521087,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 10,
+          "mean": -3.189197541833901,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 10,
+          "mean": -2.354881612998329,
+          "positive": 5
+        }
+      },
+      "after": {
+        "n": 6,
+        "years": 3,
+        "truth": {
+          "n": 6,
+          "mean": -2.1943220907017413,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": -4.017951752848243,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 6,
+          "mean": -3.88447359400103,
+          "positive": 4
+        }
+      },
+      "cross": [
+        "2016Q3"
+      ],
+      "omit_2020_21": {
+        "n": 15,
+        "years": 11,
+        "truth": {
+          "n": 15,
+          "mean": -1.4441298140627388,
+          "positive": 9
+        },
+        "unconditional": {
+          "n": 15,
+          "mean": -2.4236609397785354,
+          "positive": 9
+        },
+        "conditional": {
+          "n": 15,
+          "mean": -1.7989891643392042,
+          "positive": 9
+        }
+      },
+      "omit_two": {
+        "n": 15,
+        "years": 12,
+        "truth": {
+          "n": 15,
+          "mean": 0.631002424498517,
+          "positive": 10
+        },
+        "unconditional": {
+          "n": 15,
+          "mean": -0.30691380672197394,
+          "positive": 10
+        },
+        "conditional": {
+          "n": 15,
+          "mean": 0.33545615958755426,
+          "positive": 10
+        }
+      }
+    },
+    "0.25/-1/confirm": {
+      "all": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 6.563517257685875,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 6.275742693004919,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 5,
+          "mean": 9.503255244929797,
+          "positive": 5
+        }
+      },
+      "matched": {
+        "n": 5,
+        "years": 5,
+        "truth": {
+          "n": 5,
+          "mean": 10.38648414707572,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": 9.27666196170705,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 5,
+          "mean": 9.503255244929797,
+          "positive": 5
+        }
+      },
+      "independent": {
+        "n": 5,
+        "years": 5,
+        "truth": {
+          "n": 5,
+          "mean": 10.38648414707572,
+          "positive": 5
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": 9.27666196170705,
+          "positive": 5
+        },
+        "conditional": {
+          "n": 5,
+          "mean": 9.503255244929797,
+          "positive": 5
+        }
+      },
+      "independent_origins": [
+        "2009Q1",
+        "2011Q3",
+        "2016Q4",
+        "2020Q4",
+        "2022Q4"
+      ],
+      "before": {
+        "n": 2,
+        "years": 2,
+        "truth": {
+          "n": 2,
+          "mean": 15.043004999930519,
+          "positive": 2
+        },
+        "unconditional": {
+          "n": 2,
+          "mean": 14.672020288097396,
+          "positive": 2
+        },
+        "conditional": {
+          "n": 2,
+          "mean": 15.054119730311337,
+          "positive": 2
+        }
+      },
+      "after": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 7.282136911839186,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 5.679756410780153,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 5.802678921342103,
+          "positive": 3
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 4,
+        "years": 4,
+        "truth": {
+          "n": 4,
+          "mean": 10.538396949829341,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 4,
+          "mean": 9.594231898115549,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 4,
+          "mean": 9.968664863221308,
+          "positive": 4
+        }
+      },
+      "omit_two": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 7.282136911839186,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 5.679756410780153,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 5.802678921342103,
+          "positive": 3
+        }
+      }
+    },
+    "0.25/+1/watch": {
+      "all": {
+        "n": 9,
+        "years": 9,
+        "truth": {
+          "n": 9,
+          "mean": 2.8620184363212915,
+          "positive": 8
+        },
+        "unconditional": {
+          "n": 9,
+          "mean": 2.452092313293866,
+          "positive": 8
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 1.0021263804556748,
+          "positive": 5
+        }
+      },
+      "matched": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 2.6516641516508015,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 1.9012015204310764,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 1.0021263804556748,
+          "positive": 5
+        }
+      },
+      "independent": {
+        "n": 8,
+        "years": 8,
+        "truth": {
+          "n": 8,
+          "mean": 2.6516641516508015,
+          "positive": 7
+        },
+        "unconditional": {
+          "n": 8,
+          "mean": 1.9012015204310764,
+          "positive": 7
+        },
+        "conditional": {
+          "n": 8,
+          "mean": 1.0021263804556748,
+          "positive": 5
+        }
+      },
+      "independent_origins": [
+        "2003Q4",
+        "2010Q1",
+        "2012Q3",
+        "2013Q1",
+        "2013Q4",
+        "2017Q1",
+        "2021Q1",
+        "2023Q3"
+      ],
+      "before": {
+        "n": 5,
+        "years": 5,
+        "truth": {
+          "n": 5,
+          "mean": 0.02356120217088309,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": -0.19987469722460122,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 5,
+          "mean": -0.5169643873784497,
+          "positive": 3
+        }
+      },
+      "after": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 7.031835734117332,
+          "positive": 3
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 5.402995216523872,
+          "positive": 3
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 3.5339443268458823,
+          "positive": 2
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 2.0341962193365086,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 1.4297318865122766,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 0.6487089675808565,
+          "positive": 4
+        }
+      },
+      "omit_two": {
+        "n": 6,
+        "years": 6,
+        "truth": {
+          "n": 6,
+          "mean": 5.0781232906101454,
+          "positive": 6
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 3.8322260657169047,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 1.9771177193500709,
+          "positive": 4
+        }
+      }
+    },
+    "0.25/+1/confirm": {
+      "all": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 3.5615616591147257,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 3.338704550826963,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 2.792642875581721,
+          "positive": 6
+        }
+      },
+      "matched": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 3.5615616591147257,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 3.338704550826963,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 2.792642875581721,
+          "positive": 6
+        }
+      },
+      "independent": {
+        "n": 7,
+        "years": 7,
+        "truth": {
+          "n": 7,
+          "mean": 3.5615616591147257,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 7,
+          "mean": 3.338704550826963,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 7,
+          "mean": 2.792642875581721,
+          "positive": 6
+        }
+      },
+      "independent_origins": [
+        "2002Q4",
+        "2004Q1",
+        "2010Q2",
+        "2014Q1",
+        "2017Q2",
+        "2021Q2",
+        "2023Q4"
+      ],
+      "before": {
+        "n": 4,
+        "years": 4,
+        "truth": {
+          "n": 4,
+          "mean": 2.8584798065730737,
+          "positive": 2
+        },
+        "unconditional": {
+          "n": 4,
+          "mean": 3.755289782074708,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 4,
+          "mean": 4.217436301524483,
+          "positive": 4
+        }
+      },
+      "after": {
+        "n": 3,
+        "years": 3,
+        "truth": {
+          "n": 3,
+          "mean": 4.4990041291702605,
+          "positive": 2
+        },
+        "unconditional": {
+          "n": 3,
+          "mean": 2.78325757582997,
+          "positive": 2
+        },
+        "conditional": {
+          "n": 3,
+          "mean": 0.8929183076580401,
+          "positive": 2
+        }
+      },
+      "cross": [],
+      "omit_2020_21": {
+        "n": 6,
+        "years": 6,
+        "truth": {
+          "n": 6,
+          "mean": 4.269656611074583,
+          "positive": 4
+        },
+        "unconditional": {
+          "n": 6,
+          "mean": 4.327524032574215,
+          "positive": 6
+        },
+        "conditional": {
+          "n": 6,
+          "mean": 3.955566598164653,
+          "positive": 6
+        }
+      },
+      "omit_two": {
+        "n": 5,
+        "years": 5,
+        "truth": {
+          "n": 5,
+          "mean": 0.8376374073152884,
+          "positive": 2
+        },
+        "unconditional": {
+          "n": 5,
+          "mean": 0.9370802170012128,
+          "positive": 4
+        },
+        "conditional": {
+          "n": 5,
+          "mean": 0.6638365611849838,
+          "positive": 4
+        }
+      }
+    }
+  }
+}
