@@ -1611,5 +1611,6 @@
     "carry_max": 0.1692
   },
   "conditional_horizons": "CYCLE-HORIZONS.md",
-  "pending_before_release": "r1103/preview.json"
+  "pending_before_release": "r1103/preview.json",
+  "release_timing_overview": "FOUR-CYCLES.md"
 }

@@ -23,7 +23,7 @@ def index():
             lines.extend(["","## "+heading,""])
             for i in range(0,len(names),5):
                 lines.extend([" · ".join(link(p) for p in names[i:i+5]),""])
-    items("宏观研究与公布后的预测",["ASOF-20261216.md","CYCLE-HORIZONS.md","POST-RELEASE.md","AUDIT1266.md","FIELD-GUIDE.md","cycle-terms-report.html","turn-dates-report.html","post-release-report.html","r1103/preview.json"])
+    items("宏观研究与公布后的预测",["FOUR-CYCLES.md","ASOF-20261216.md","CYCLE-HORIZONS.md","POST-RELEASE.md","AUDIT1266.md","FIELD-GUIDE.md","cycle-terms-report.html","turn-dates-report.html","post-release-report.html","r1103/preview.json"])
     items("入口与恢复",["README.md","state.json","ledger.json","application.json","mechanisms.md","reconciliation.json"])
     items("历史信号与拒绝卡片",[p for p in paths if p.startswith("cards/")])
     lines.extend(["## 每轮协议和证据","","|轮次和结论入口|该轮登记文件与证据|","|---|---|"])
