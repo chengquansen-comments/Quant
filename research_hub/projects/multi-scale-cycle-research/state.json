@@ -1732,5 +1732,23 @@
     "status": "UNSCORED"
   },
   "audit_as_of_r1322": "AUDIT1322.md",
-  "distinct_month_leads": "DISTINCT-LEADS.md"
+  "distinct_month_leads": "DISTINCT-LEADS.md",
+  "pending_independent_work": [
+    {
+      "id": "R1355–R1360",
+      "protocol": "design1355.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1360/state.md",
+      "dependency": "R1073 R1331",
+      "replay": "lead1357 lead1360"
+    },
+    {
+      "id": "R1361",
+      "protocol": "freeze1361.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1361/state.md",
+      "dependency": "R1073 R1331 R1358",
+      "replay": "review1361 validate1361"
+    }
+  ]
 }

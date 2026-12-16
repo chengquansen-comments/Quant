@@ -1,0 +1,32 @@
+{
+  "n": 107,
+  "all_rows": 160,
+  "independent": 18,
+  "support": [
+    {
+      "sample": "history",
+      "n": 160,
+      "turns": 36,
+      "observed": 24,
+      "hits": 21,
+      "same": 20,
+      "distinct": 21,
+      "up": 11,
+      "down": 10
+    },
+    {
+      "sample": "scored",
+      "n": 107,
+      "turns": 23,
+      "observed": 14,
+      "hits": 14,
+      "same": 14,
+      "distinct": 14,
+      "up": 7,
+      "down": 7
+    }
+  ],
+  "skill": 0.006252845763159283,
+  "tests_ok": 0,
+  "status": "BLOCKED"
+}
