@@ -1,0 +1,158 @@
+{
+  "version": "ai-layered@0.1.0",
+  "observed_through": "2026-11-30",
+  "contents": {
+    "evidence/prior-scores.csv": {
+      "source": "P0/scores.csv",
+      "source_sha256": "33aab4c62d77d20f59a0f54839675325a6b06d14633ef5aec937121ea2d21121",
+      "sha256": "3289a39f4dce0270429253b0140778ae972da72a72e6726858d3852b084005cc",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/prior-assets.csv": {
+      "source": "P0/assets.csv",
+      "source_sha256": "9495c306b545e00853d846ddae66035b9dac636455b4234cd366388e0f600116",
+      "sha256": "401eae48b8ab65f4455adf3d5048a9192c29a3dd4f531b5849176d68619713b9",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/prior-mechanisms.csv": {
+      "source": "P0/mechanisms.csv",
+      "source_sha256": "5f1d77cc69625781cac08ba039a308ffe770cff3550d1f9efc1d87fc596ddd55",
+      "sha256": "3184370a90cd1b46a4cd0659c7ab513e99905725aaadd5629a08b718110bc55d",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/n2-risk-structure.csv": {
+      "source": "P0/n2_structure.csv",
+      "source_sha256": "e43891a58e7e078938001cc82e0e7f2c67ae1b033ba14101a7090b5682ba2e04",
+      "sha256": "6ad2b563e418ccd7ae4588b0c03123174f0d67ab8e695910c1defe02badbbc95",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/structure-realized-match.csv": {
+      "source": "P1/structure_realized_match.csv",
+      "source_sha256": "199506fa949d276c7f17105afb784a8c08cd38cebca571cefebd73d9f6a8fb9d",
+      "sha256": "f7d4decbf90ab102fc67c5bd2e5dca9a752bb909ea4862940a64876d53707bd8",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/rotation.csv": {
+      "source": "results/rotation.csv",
+      "source_sha256": "3bb4f1b6d49cfbd88df150c4937dcaad2ab0dfb8f632d96d4efe9a73169dfe2e",
+      "sha256": "a7abacb6b99888429187c12ddc72b21e455f09dd89198f91c751b95013e7de89",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/candidate-gates.csv": {
+      "source": "results/gate.csv",
+      "source_sha256": "4882aefa2d223d7c35ddc8947640b12f4d8b8d12c4be0573575ca4eaf26ba55c",
+      "sha256": "7c9e1bcb44574955c0df08ec4923f9327f6ae571174f91383ddea864a114c025",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/volatility-frontier.csv": {
+      "source": "results/frontier.csv",
+      "source_sha256": "ad57ee08e798bcc0e19186daba110cca6e57fd714ee290f96ffac7d4a7098663",
+      "sha256": "4d5bea4dd23bf1ed2f9a505425946c48e1a86faf8a80358d84a5cb1c415819fa",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/equal-vol.csv": {
+      "source": "results/equal_vol.csv",
+      "source_sha256": "e6853244166dec5ff96dfe58ed1af3210c553964324f6869cc97990988db1c98",
+      "sha256": "ee87f5e48d00b5aed2d0447fa48f9ce5b2f7aede73efb63d25257b788ca519b0",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/asset-marginal.csv": {
+      "source": "results/asset_marginal.csv",
+      "source_sha256": "85a13437a609a2fb8e63ec0c998d6fb548bf2bba79f31e819b6a4a9a68fd1ffc",
+      "sha256": "db1a5556211a2fe4f7aa9233c83c48befb66127419beb1ddf3d93523160116e8",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "evidence/run.json": {
+      "source": "results/results.json",
+      "source_sha256": "c061e82a654a707c164e4c07fea7474ece2eb752c3506776279a05cf6448cf6f",
+      "sha256": "c061e82a654a707c164e4c07fea7474ece2eb752c3506776279a05cf6448cf6f",
+      "kind": "frozen_copy"
+    },
+    "evidence/protocol.json": {
+      "source": "protocol-v0.1.0.json",
+      "source_sha256": "21efea3ea5d7c88d001672cea38d1c4756fcf09d6b91c8c08abea2ca440aa40d",
+      "sha256": "21efea3ea5d7c88d001672cea38d1c4756fcf09d6b91c8c08abea2ca440aa40d",
+      "kind": "frozen_copy"
+    },
+    "evidence/metrics.csv": {
+      "source": "results/metrics.csv",
+      "source_sha256": "5ffc149d83475b42a76adeb7a0cc48a93bf883c4ca4619af08f72d7fc5ff1d1b",
+      "sha256": "652690cc463fd6df42c39647ba9f317cbeb375855e6b3ef27ec9388c4aaa3f70",
+      "kind": "row_and_column_subset"
+    },
+    "evidence/ordered-attribution.csv": {
+      "source": "results/increment_attribution.csv",
+      "source_sha256": "bcfc007131b9f47aa32d1fe1f241d9a0d58277df8f4b10ff2ab91272274500c3",
+      "sha256": "64067321edf01a7886bcf36e9945f2eb61c73dffdb3765affd48d3977c5a73dd",
+      "kind": "row_subset"
+    },
+    "assets/README.md": {
+      "source": "assets/asset_pool.md",
+      "source_sha256": "96743002db210e39ad6efae6395f9ad61e84588406c6607b32506ab8dd38d3f3",
+      "sha256": "96743002db210e39ad6efae6395f9ad61e84588406c6607b32506ab8dd38d3f3",
+      "kind": "frozen_copy"
+    },
+    "assets/pools.json": {
+      "source": "assets/pools.json",
+      "source_sha256": "a05bd68653db253975836f202fa7a815a06fbec54a46e3cff7029935dbd37172",
+      "sha256": "a05bd68653db253975836f202fa7a815a06fbec54a46e3cff7029935dbd37172",
+      "kind": "frozen_copy"
+    },
+    "assets/overlap.csv": {
+      "source": "assets/overlap.csv",
+      "source_sha256": "441b73a9e04ca0542b8594e25fc347f8defb61ff8cd90022192bc486d76a8ff7",
+      "sha256": "097ed9475ea1f0274b0f401727b9ecd76cc85811ec2fd7f5df48b0b0addb3126",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "assets/holdings.csv": {
+      "source": "assets/holdings.csv",
+      "source_sha256": "29ab53848312d14c1498349411f7f6655ed61f68cc7b2188376bd9d83a6b1e5f",
+      "sha256": "1151beb8e374d5065932696fbc8491fccf56dfa1406cbc065ae1c0df47912d77",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "assets/liquidity.csv": {
+      "source": "assets/liquidity.csv",
+      "source_sha256": "b51296586d6757208e5bf1a5297126075ac34fe130d9726fd5ee53fa605601d1",
+      "sha256": "7f095e77bf7d9efd71830e848ab7134946ebed1dc6f93cbb11e04df5c55b2eea",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "assets/evidence_manifest.json": {
+      "source": "assets/evidence_manifest.json",
+      "source_sha256": "abd2ba8d5d4ab4f0ddc934e489b1d15d3f43a2d3648f05e8d75c2ef1226ef89d",
+      "sha256": "b526502285a9de4a5ce450eda1add4dd94ffd3b2cf07d49786ef2a182aec91e2",
+      "kind": "newline_normalized_copy",
+      "line_endings": "LF"
+    },
+    "assets/price_manifest.json": {
+      "source": "assets/price_manifest.json",
+      "source_sha256": "8c60037f4e0ce3a3985957d3b2712e88c4f0ef821c6d28d467713460ba668227",
+      "sha256": "8c60037f4e0ce3a3985957d3b2712e88c4f0ef821c6d28d467713460ba668227",
+      "kind": "frozen_copy"
+    },
+    "README.md": {
+      "sha256": "b3ad0d6ce6e9848d7cdb83cddc3ed246bbab08cfa44c5820fbb4abad28e6a29c",
+      "kind": "handoff_markdown"
+    },
+    "CHATGPT.md": {
+      "sha256": "3c1008bfc6fc603b5a9d9d610238c2ef5727358b448d9bd215875147e3bca58a",
+      "kind": "handoff_markdown"
+    }
+  },
+  "subset_rules": {
+    "evidence/metrics.csv": "Core and lean A/B/C controls, major rotation and pool controls, full/recent/selected event windows. Both costs. Selected columns documented by CSV header.",
+    "evidence/ordered-attribution.csv": "Rows whose kind is ordered."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "price_and_liquidity_cutoff": "2026-11-30",
+  "base_holdings_path": "../../asset_research/holdings.csv",
+  "base_holdings_sha256": "62276b55576e9cc8b003c36ce6cc8597b73bdb8665a93faba358e9a6fdc047b1",
+  "base_holdings_as_of": "mostly 2026-12-07; diagnostic only",
+  "selection_sha256": "a05bd68653db253975836f202fa7a815a06fbec54a46e3cff7029935dbd37172",
+  "code_sha256": "1aa3106c248b6d5c177f42a3233b143d20f20fc4c74e4e750fd77ca963a386c6",
+  "new_holdings_receipts": {
+    "DTCR": {
+      "url": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_20261130.csv",
+      "raw": "raw/holdings_DTCR.raw",
+      "sha256": "4ac62a3ece9df7d153726444be72dd818c8521158763a2376418c8e4bbc41469",
+      "holdings_as_of": "2026-11-30",
+      "format": "issuer_csv"
+    },
+    "CLOU": {
+      "url": "https://assets.globalxetfs.com/funds/holdings/clou_full-holdings_20261130.csv",
+      "raw": "raw/holdings_CLOU.raw",
+      "sha256": "05c6c925a5410fba6a6c1dd9cf22ec7bf3430b5364ef9b7b575604da01f8a394",
+      "holdings_as_of": "2026-11-30",
+      "format": "issuer_csv"
+    },
+    "SKYY": {
+      "url": "https://abc-invest.com/fund/SKYY/holdings",
+      "raw": "raw/holdings_SKYY.raw",
+      "sha256": "f98476190f36fdc3c6ae1cc4ecb25d67e98cf6792c32c598ca520820b494b127",
+      "primary_filing": "https://www.sec.gov/Archives/edgar/data/1364608/000094040026046420/0000940400-26-046420-index.htm",
+      "transcription_updated": "2026-11-23",
+      "holdings_as_of": "2026-09-30",
+      "format": "nport_transcription"
+    },
+    "IHI": {
+      "url": "https://abc-invest.com/fund/IHI/holdings",
+      "raw": "raw/holdings_IHI.raw",
+      "sha256": "3afd600eef6374c36bb3218d481c02382b862d5949a635389981709eb9cb307e",
+      "primary_filing": "https://www.sec.gov/Archives/edgar/data/1100663/000100472626011095/0001004726-26-011095-index.htm",
+      "transcription_updated": "2026-11-23",
+      "holdings_as_of": "2026-09-30",
+      "format": "nport_transcription"
+    }
+  },
+  "liquidity_receipts": {
+    "IGV": {
+      "url": "https://stockanalysis.com/etf/igv/history/",
+      "raw": "../../asset_research/raw/liquidity_IGV.raw",
+      "sha256": "7f67dc5773d5f7342ff59e75724be0f6a41704c26f0fc1a7f8978e289c70c9fc"
+    },
+    "SKYY": {
+      "url": "https://stockanalysis.com/etf/skyy/history/",
+      "raw": "raw/liquidity_SKYY.raw",
+      "sha256": "1b7f6b79f1eb1e09a3f4e0fa303b016c61d528dbca63f643b6cf56eeaa7b1d3d"
+    },
+    "CLOU": {
+      "url": "https://stockanalysis.com/etf/clou/history/",
+      "raw": "raw/liquidity_CLOU.raw",
+      "sha256": "00862109ff0084037aaa34761ba85adb7ad08c4a2b2ddef80a24c10838ad3b3a"
+    },
+    "QQQ": {
+      "url": "https://stockanalysis.com/etf/qqq/history/",
+      "raw": "../../asset_research/raw/liquidity_QQQ.raw",
+      "sha256": "4786ea6e7501847c4c3924a8f25486737c0d3b0ae4582e2f2a20763945ceee4e"
+    },
+    "CIBR": {
+      "url": "https://stockanalysis.com/etf/cibr/history/",
+      "raw": "../../asset_research/raw/liquidity_CIBR.raw",
+      "sha256": "28453a432a3b982e33a23540e75c25be8cfa8abb43233a2f56831e180468faec"
+    },
+    "HACK": {
+      "url": "https://stockanalysis.com/etf/hack/history/",
+      "raw": "../../asset_research/raw/liquidity_HACK.raw",
+      "sha256": "2355d293b08e8908420f69fa832965b92c87689c59841ec657a87cafc330469b"
+    },
+    "BUG": {
+      "url": "https://stockanalysis.com/etf/bug/history/",
+      "raw": "../../asset_research/raw/liquidity_BUG.raw",
+      "sha256": "587640fc0a42e081662bcfec09124f4c5e97d9101cee5e55e728fe73a4cc2b26"
+    },
+    "SOXX": {
+      "url": "https://stockanalysis.com/etf/soxx/history/",
+      "raw": "../../asset_research/raw/liquidity_SOXX.raw",
+      "sha256": "746c4982e823d4fd736eaba8a1734ac14825a317885af950988bd092db45a2e3"
+    },
+    "SMH": {
+      "url": "https://stockanalysis.com/etf/smh/history/",
+      "raw": "../../asset_research/raw/liquidity_SMH.raw",
+      "sha256": "14bba098b1c0521aa5d4271c92ce59a6d4e3e14b35677c5849b2aac90ddfe166"
+    },
+    "GRID": {
+      "url": "https://stockanalysis.com/etf/grid/history/",
+      "raw": "../../asset_research/raw/liquidity_GRID.raw",
+      "sha256": "39df0d76de8eddfe7ab630cd75eb0e16448e5a1026f88b42f61560bcd21ebea7"
+    },
+    "DTCR": {
+      "url": "https://stockanalysis.com/etf/dtcr/history/",
+      "raw": "raw/liquidity_DTCR.raw",
+      "sha256": "045b97498de154e7df235cba83110bbc77f7de0b7732982f91a2466ba36e23b3"
+    },
+    "XLV": {
+      "url": "https://stockanalysis.com/etf/xlv/history/",
+      "raw": "../../asset_research/raw/liquidity_XLV.raw",
+      "sha256": "1f8babab68f0b84bbf117db56124ab3375588b863482646ba041a5a677b1a1c9"
+    },
+    "IBB": {
+      "url": "https://stockanalysis.com/etf/ibb/history/",
+      "raw": "../../asset_research/raw/liquidity_IBB.raw",
+      "sha256": "77e7e9e3d15f1d2827361f5b3bb131c9b8c520a9a6abf99d0904e337954300b6"
+    },
+    "IHI": {
+      "url": "https://stockanalysis.com/etf/ihi/history/",
+      "raw": "raw/liquidity_IHI.raw",
+      "sha256": "1e4418aebb42e8ba154e97569ffc123533d9fde4ce3275cd3a9a0c00991654f3"
+    },
+    "ROBO": {
+      "url": "https://stockanalysis.com/etf/robo/history/",
+      "raw": "../../asset_research/raw/liquidity_ROBO.raw",
+      "sha256": "f1c60b02411a51a47299c6d324a8bf7da0a78b4321b1a5a15bd6c4766b3b3800"
+    }
+  },
+  "outputs": {
+    "holdings.csv": "29ab53848312d14c1498349411f7f6655ed61f68cc7b2188376bd9d83a6b1e5f",
+    "overlap.csv": "441b73a9e04ca0542b8594e25fc347f8defb61ff8cd90022192bc486d76a8ff7",
+    "liquidity.csv": "b51296586d6757208e5bf1a5297126075ac34fe130d9726fd5ee53fa605601d1"
+  }
+}
