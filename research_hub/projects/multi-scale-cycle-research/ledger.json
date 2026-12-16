@@ -123896,5 +123896,365 @@
     "outcome": "BLOCKED",
     "path": "r1504/scores.csv",
     "metric": "ECB_deposit_rate_net_MSE"
+  },
+  {
+    "id": "r1505-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1505/state.md"
+  },
+  {
+    "id": "r1506-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1506/state.md"
+  },
+  {
+    "id": "r1507-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1507/state.md"
+  },
+  {
+    "id": "r1508-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1508/state.md"
+  },
+  {
+    "id": "r1509-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1509/state.md"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-1-target",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.0208960342069,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-5-target",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0444569384782,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-5-vol",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0409068391088,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-21-target",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0526135363817,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-21-vol",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.032530057182,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-63-target",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.215456539496,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-63-vol",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0570299915561,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-126-target",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.113588025128,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-126-vol",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.044186351191,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-252-target",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0536851138862,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURGBP-252-vol",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.119340181087,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-1-target",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.151142890038,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-5-target",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.129445547101,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-5-vol",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0411453395094,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-21-target",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0903783395037,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-21-vol",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0193994982229,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-63-target",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.025440144992,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-63-vol",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.067567251294,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-126-target",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0238448967653,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-126-vol",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.082837435391,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-252-target",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0867509007703,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-EURUSD-252-vol",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.11003167115,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-1-target",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0615901230013,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-5-target",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0774510786748,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-5-vol",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0476853548155,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-21-target",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.10377455276,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-21-vol",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0107629794667,
+    "n": 49,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-63-target",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0324738429216,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-63-vol",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0172418354825,
+    "n": 48,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-126-target",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.115498987596,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-126-vol",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0554375479434,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-252-target",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.267991674535,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_target_MSE"
+  },
+  {
+    "id": "r1510-EU-FX-GBPUSD-252-vol",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.143792361744,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1510/scores.csv",
+    "metric": "ECB_FX_vol_MSE"
   }
 ]
