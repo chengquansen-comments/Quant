@@ -1,0 +1,7 @@
+name,url,sha256
+current.raw,https://data.chicagofed.org/cfed-drm-chicago/CFNAI,3d1f16f788c813dfc56aaf4c816e42f41b18e090a21514cfe286173e615326fc
+cfnai-data-series-csv.csv,https://api.data.chicagofed.org/CFNAI/cfnai-data-series-csv.csv,d625fbaedbd9e85501cf8c52f2df8c0a260bd315c329986a16a2ecddc7673f87
+cfnai-realtime-3-xlsx.xlsx,https://api.data.chicagofed.org/CFNAI/cfnai-realtime-3-xlsx.xlsx,40d87dd0ba438c314257fd3a25cb7ec047ea8bbcc0dfa2b3da0307bbaf99471c
+cfnai_realtime_revisions.html,https://api.data.chicagofed.org/CFNAI/cfnai_realtime_revisions.html,1fd63f8c2155136535146b0a3c84e6affb72428f42c6617a0b9ec237d0c82588
+cfnai-realtime-2-xlsx.xlsx,https://api.data.chicagofed.org/CFNAI/cfnai-realtime-2-xlsx.xlsx,909f5ad8b96a0b2f6d2d0749299d3cd9935df7e4c6d4b5837cfe61a66cb48deb
+cfnai-realtime-1-xlsx.xlsx,https://api.data.chicagofed.org/CFNAI/cfnai-realtime-1-xlsx.xlsx,7d28b325ea0820e8d88f78886f7f0619c482e76ece8f99a84ca7e8d5c4662ffc
