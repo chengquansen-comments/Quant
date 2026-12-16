@@ -108582,5 +108582,161 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1235/state.md"
+  },
+  {
+    "id": "r1236-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1236/state.md"
+  },
+  {
+    "id": "r1237-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1237/state.md"
+  },
+  {
+    "id": "r1238-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1238/state.md"
+  },
+  {
+    "id": "r1239-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1239/state.md"
+  },
+  {
+    "id": "r1240-BREADTH-I-1-change",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0334038352017,
+    "n": 163,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-1-negative",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00121907329321,
+    "n": 163,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-3-change",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0458537355028,
+    "n": 159,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-3-negative",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 3.88786311164e-05,
+    "n": 159,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-6-change",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.152859520078,
+    "n": 156,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-6-negative",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0131408054961,
+    "n": 156,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-12-change",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.133798866876,
+    "n": 150,
+    "outcome": "BLOCKED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-I-12-negative",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00602756996998,
+    "n": 150,
+    "outcome": "BLOCKED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-P-1-change",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.132180405651,
+    "n": 164,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-P-3-change",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00796896083784,
+    "n": 158,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-P-6-change",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.118670641949,
+    "n": 152,
+    "outcome": "REJECTED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1240-BREADTH-P-12-change",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0416036193526,
+    "n": 140,
+    "outcome": "BLOCKED",
+    "path": "r1240/scores.csv",
+    "metric": "CFNAI_breadth_MSE_or_Brier"
+  },
+  {
+    "id": "r1241-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1241/state.md"
+  },
+  {
+    "id": "r1242-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1242/state.md"
   }
 ]
