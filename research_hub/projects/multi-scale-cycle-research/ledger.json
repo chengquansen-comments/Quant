@@ -107882,5 +107882,51 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1196/state.md"
+  },
+  {
+    "id": "CREDIT-TO-POLICY-6",
+    "asset": "FEDFUNDS",
+    "stage": "L2",
+    "n": 246,
+    "outcome": "REJECTED",
+    "skill": 0.0599259272106,
+    "metric": "credit_policy_MSE",
+    "path": "r1197/results.json"
+  },
+  {
+    "id": "r1198-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1198/state.md"
+  },
+  {
+    "id": "r1199-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1199/state.md"
+  },
+  {
+    "id": "r1200-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1200/state.md"
+  },
+  {
+    "id": "r1201-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1201/state.md"
+  },
+  {
+    "id": "r1202-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1202/state.md"
+  },
+  {
+    "id": "r1203-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1203/state.md"
   }
 ]
