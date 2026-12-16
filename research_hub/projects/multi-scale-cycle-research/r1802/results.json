@@ -1,0 +1,20 @@
+{
+  "n": 632,
+  "tests": 144,
+  "groups": [
+    {
+      "asset": "SOXX",
+      "n": 79,
+      "skill": 0.09466472950014541,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "asset": "SOXX_SPY",
+      "n": 79,
+      "skill": 0.07091407900147019,
+      "passed": 0,
+      "status": "REJECTED"
+    }
+  ]
+}

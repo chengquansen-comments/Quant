@@ -139622,5 +139622,25 @@
     "outcome": "BLOCKED",
     "path": "r1801/scores.csv",
     "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "EA-FLASH-RETURN-SOXX",
+    "asset": "SOXX",
+    "stage": "L2",
+    "n": 79,
+    "outcome": "REJECTED",
+    "skill": 0.09466472950014541,
+    "metric": "EA_flash_63_MSE_vs_C",
+    "path": "r1802/results.json"
+  },
+  {
+    "id": "EA-FLASH-RETURN-SOXX_SPY",
+    "asset": "SOXX_SPY",
+    "stage": "L2",
+    "n": 79,
+    "outcome": "REJECTED",
+    "skill": 0.07091407900147019,
+    "metric": "EA_flash_63_MSE_vs_C",
+    "path": "r1802/results.json"
   }
 ]

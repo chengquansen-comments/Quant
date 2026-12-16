@@ -36,7 +36,7 @@ def compositions(n,k):
     return result,w
 def convolve(coef,L):
     n=len(coef)
-    assert n in [6,12,15] and L in [1,2]
+    assert n in [6,7,12,15] and L in [1,2]
     blocks=[sum(coef[(start+j)%n] for j in range(L)) for start in range(n)]
     if n%L:
         assert n%L==1
