@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "oil-breakthrough-refit",
+  "assets": [
+    "OILPRICEx",
+    "INDPRO"
+  ],
+  "claim": "油价三年新高对工业一年误差的少量改善来自对照项重新拟合。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1178/revision.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1182/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1185/attribution.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "油价除同版 CPI，要求前 36 月完整。"
+  ],
+  "counterexamples": [
+    "实际高位月份没有相同的预测效果。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-09..2026-11",
+  "dependency": []
+}

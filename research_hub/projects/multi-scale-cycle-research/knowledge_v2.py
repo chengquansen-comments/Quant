@@ -412,3 +412,28 @@ store("calendar-edge-90",batch1096,"工业到价格六次符合 90 日确认的�
 store("conditional-industry-frequency",batch1096,"通胀转向后的工业提前频率对匹配规则敏感，未带来稳定概率增量。",["CPI","INDPRO"],
     "1999-02..2025-01",["freeze1085.md","r1085/pairs.json","r1085/results.json","r1085/independent.json","r1086/groups.csv"],
     ["当日价格及工业已知状态，观察随后六个经济月。"],["17 个匹配命中涉及 15 个不同事件。"],"insufficient_evidence",True)
+block1266="b6be0e05d5b00a983e5af34fa78a10b7b42f58f3"
+store("release-spot-intraday",block1266,"首个五分钟波动与后续预测价值不同，七项公告事实候选未通过全部比较。",["BTCUSDT","ETHUSDT","ETH_BTC"],
+    "2017-08..2026-08",["r1114/reaction.csv","freeze1122.md","r1122/independent.json","r1122/pairs.json","r1126/diagnostics.csv"],
+    ["只在已发生公告后做研究测量。"],["非农优势集中于非首周五样本。"],"falsified_hypothesis",True)
+store("fixed-price-endpoint",block1266,"固定未来价格终点后，中途更新信息中的新宏观数值不一定带来改善。",["Market","SOXX","BTCUSDT"],
+    "2004-05..2026-08",["r1135/status.csv","r1137/decomposition.csv","r1139/scores.csv"],
+    ["同一段未来变化逐步比较训练量、价格及新增信息。"],["期限间的价格标签高度重合。"],"insufficient_evidence")
+store("moving-threshold-baseline",block1266,"未来增速低于已知过去速度的分类命中率可由阈值产生。",["INDPRO","CPIAUCSL"],
+    "2004-05..2026-08",["r1166/metrics.csv","r1168/state.md","r1169/compare.csv"],
+    ["连续时间缺口保留，条件回放仅使用成熟标签。"],["工业半年总量下滑命中率虽高，却漏报所有下滑。"])
+store("oil-breakthrough-refit",block1266,"油价三年新高对工业一年误差的少量改善来自对照项重新拟合。",["OILPRICEx","INDPRO"],
+    "1999-09..2026-11",["r1178/revision.csv","r1182/scores.csv","r1185/attribution.csv"],
+    ["油价除同版 CPI，要求前 36 月完整。"],["实际高位月份没有相同的预测效果。"],"falsified_hypothesis")
+store("credit-funds-window",block1266,"信用差变化与半年政策利率的条件系数为正，但独立预测未胜简单对手。",["BAA","AAA","FEDFUNDS"],
+    "1999-09..2026-11",["r1196/matrix.csv","freeze1197.md","r1197/independent.json","r1197/results.json","r1203/overall.csv"],
+    ["月度真实发布时间按版本月保守滞后。"],["月末已公布的动作与较早信用数据时点不同。"],"falsified_hypothesis",True)
+store("foreign-implementation-clock",block1266,"同一利率变更按决定日和生效日起算，随后汇率方向会改变。",["EURUSD","EURGBP"],
+    "2000-01..2026-09",["r1210/state.md","r1217/map.csv","r1218/comparison.csv","r1229/scores.csv"],
+    ["利率定义固定和参考汇率日期核对。"],["实施日不能充当对外披露的实际日期。"])
+store("broad-activity-publication",block1266,"综合活动指数常晚于同期工业和非农，经济收缩开始后仍可能早于公开认定。",["CFNAI","INDPRO","EMPLOY"],
+    "2001-03..2026-11",["r1231/state.md","r1234/coverage.csv","r1249/alerts.csv","r1252/changes.csv"],
+    ["公开日期出现前不准把估计日当作原点。"],["样本期只有两次可核下穿事件。"],"insufficient_evidence")
+store("volatility-offset-clock",block1266,"已成熟风险对数误差校正 VIX，在公告日和普通交易日的改善相近。",["VIX","Market"],
+    "2001-04..2026-07",["freeze1260.md","r1260/results.json","r1260/pairs.json","r1265/conditions.csv"],
+    ["美国整体市场组合为回顾代理。"],["相对自由估计斜率的增量较小，未通过全部统计校正。"],"falsified_hypothesis",True)

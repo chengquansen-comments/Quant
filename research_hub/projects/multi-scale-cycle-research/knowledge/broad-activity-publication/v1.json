@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "broad-activity-publication",
+  "assets": [
+    "CFNAI",
+    "INDPRO",
+    "EMPLOY"
+  ],
+  "claim": "综合活动指数常晚于同期工业和非农，经济收缩开始后仍可能早于公开认定。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1231/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1234/coverage.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1249/alerts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1252/changes.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "公开日期出现前不准把估计日当作原点。"
+  ],
+  "counterexamples": [
+    "样本期只有两次可核下穿事件。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2001-03..2026-11",
+  "dependency": []
+}

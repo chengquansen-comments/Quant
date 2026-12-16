@@ -1271,7 +1271,13 @@
     "R1263 三种参照",
     "R1264 重叠价格",
     "R1265 条件比较",
-    "R1266 校准归因"
+    "R1266 校准归因",
+    "R1267 市场偏差时钟",
+    "R1268 波动误差",
+    "R1269 校准对照",
+    "R1270 宏观输入",
+    "R1271 双时钟判定",
+    "R1272 各轴条件"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1412,17 +1418,17 @@
   ],
   "next": [
     {
-      "id": "R1267",
-      "hypothesis": "宏观与隐含偏差",
-      "action": "按 design1267.md 检验新公告能否解释风险偏差"
+      "id": "R1273",
+      "hypothesis": "实时金融条件",
+      "action": "按 design1273.md 分项口径和月末版本核对"
     },
     {
-      "id": "R1272",
-      "hypothesis": "分组稳健",
-      "action": "拆分周期状态"
+      "id": "R1277",
+      "hypothesis": "风险与信用",
+      "action": "按真实可用性测下一期"
     }
   ],
-  "resume": "按 design1267.md 验证宏观状态是否改善隐含风险校准。",
+  "resume": "按 design1273.md 复核五种金融数据月末版本，拉取未完可重用 archive1273.py 的已核缓存。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1569,5 +1575,41 @@
     "carry_max": 0.12419999999999999
   },
   "release_guide": "POST-RELEASE.md",
-  "current_snapshot": "ASOF-20261216.md"
+  "current_snapshot": "ASOF-20261216.md",
+  "audit_as_of_r1266": {
+    "first": 418,
+    "last": 1266,
+    "source": "b6be0e05d5b00a983e5af34fa78a10b7b42f58f3",
+    "previous": "audit1099.json",
+    "rounds": 849,
+    "ledger_rows": 10805,
+    "counts": {
+      "OBSERVATIONAL DESCRIPTIVE": 650,
+      "L1 REJECTED": 4079,
+      "L1 BLOCKED": 5993,
+      "L2 REJECTED": 49,
+      "L1 EXPLORATORY": 28,
+      "L2 HISTORICAL_LIMITED": 1,
+      "L2 BLOCKED": 5
+    },
+    "extra": {
+      "OBSERVATIONAL DESCRIPTIVE": 147,
+      "L1 BLOCKED": 1029,
+      "L1 REJECTED": 558,
+      "L1 EXPLORATORY": 7,
+      "L2 REJECTED": 10
+    },
+    "tests": 376,
+    "added_tests": 100,
+    "paired_records": {
+      "intraday": 1158,
+      "intraday_dates": 164,
+      "credit_to_policy": 246,
+      "volatility": 10560,
+      "volatility_dates": 234
+    },
+    "carry_max": 0.1692
+  },
+  "conditional_horizons": "CYCLE-HORIZONS.md",
+  "pending_before_release": "r1103/preview.json"
 }

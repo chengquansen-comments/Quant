@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "release-spot-intraday",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "ETH_BTC"
+  ],
+  "claim": "首个五分钟波动与后续预测价值不同，七项公告事实候选未通过全部比较。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1114/reaction.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/freeze1122.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1122/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1122/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1126/diagnostics.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "只在已发生公告后做研究测量。"
+  ],
+  "counterexamples": [
+    "非农优势集中于非首周五样本。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-08..2026-08",
+  "dependency": []
+}

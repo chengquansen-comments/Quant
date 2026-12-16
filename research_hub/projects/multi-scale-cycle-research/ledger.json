@@ -109714,5 +109714,95 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1266/state.md"
+  },
+  {
+    "id": "r1267-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1267/state.md"
+  },
+  {
+    "id": "r1268-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1268/state.md"
+  },
+  {
+    "id": "r1269-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1269/state.md"
+  },
+  {
+    "id": "r1270-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1270/state.md"
+  },
+  {
+    "id": "r1271-VIX-MACRO-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0113113345101,
+    "n": 492,
+    "outcome": "REJECTED",
+    "path": "r1271/scores.csv",
+    "metric": "macro_update_VIX_adjustment_MSE"
+  },
+  {
+    "id": "r1271-VIX-MACRO-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00733117759614,
+    "n": 488,
+    "outcome": "REJECTED",
+    "path": "r1271/scores.csv",
+    "metric": "macro_update_VIX_adjustment_MSE"
+  },
+  {
+    "id": "r1271-VIX-MACRO-30",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.005755745205,
+    "n": 488,
+    "outcome": "REJECTED",
+    "path": "r1271/scores.csv",
+    "metric": "macro_update_VIX_adjustment_MSE"
+  },
+  {
+    "id": "r1271-VIX-MACRO-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0271918540756,
+    "n": 470,
+    "outcome": "REJECTED",
+    "path": "r1271/scores.csv",
+    "metric": "macro_update_VIX_adjustment_MSE"
+  },
+  {
+    "id": "r1271-VIX-MACRO-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00131756175238,
+    "n": 454,
+    "outcome": "REJECTED",
+    "path": "r1271/scores.csv",
+    "metric": "macro_update_VIX_adjustment_MSE"
+  },
+  {
+    "id": "r1271-VIX-MACRO-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.00617214865957,
+    "n": 418,
+    "outcome": "BLOCKED",
+    "path": "r1271/scores.csv",
+    "metric": "macro_update_VIX_adjustment_MSE"
+  },
+  {
+    "id": "r1272-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1272/state.md"
   }
 ]

@@ -1,0 +1,34 @@
+{
+  "first": 418,
+  "last": 1266,
+  "source": "b6be0e05d5b00a983e5af34fa78a10b7b42f58f3",
+  "previous": "audit1099.json",
+  "rounds": 849,
+  "ledger_rows": 10805,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 650,
+    "L1 REJECTED": 4079,
+    "L1 BLOCKED": 5993,
+    "L2 REJECTED": 49,
+    "L1 EXPLORATORY": 28,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 5
+  },
+  "extra": {
+    "OBSERVATIONAL DESCRIPTIVE": 147,
+    "L1 BLOCKED": 1029,
+    "L1 REJECTED": 558,
+    "L1 EXPLORATORY": 7,
+    "L2 REJECTED": 10
+  },
+  "tests": 376,
+  "added_tests": 100,
+  "paired_records": {
+    "intraday": 1158,
+    "intraday_dates": 164,
+    "credit_to_policy": 246,
+    "volatility": 10560,
+    "volatility_dates": 234
+  },
+  "carry_max": 0.1692
+}

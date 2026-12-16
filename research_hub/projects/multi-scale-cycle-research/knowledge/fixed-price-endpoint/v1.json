@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "fixed-price-endpoint",
+  "assets": [
+    "Market",
+    "SOXX",
+    "BTCUSDT"
+  ],
+  "claim": "固定未来价格终点后，中途更新信息中的新宏观数值不一定带来改善。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1135/status.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1137/decomposition.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1139/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一段未来变化逐步比较训练量、价格及新增信息。"
+  ],
+  "counterexamples": [
+    "期限间的价格标签高度重合。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2004-05..2026-08",
+  "dependency": []
+}

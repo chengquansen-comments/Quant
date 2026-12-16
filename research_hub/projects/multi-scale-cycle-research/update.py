@@ -118,6 +118,7 @@ def append_screens(ledger,folder):
             if folder in ["r1240"]:ledger[-1]["metric"]={"r1240":"CFNAI_breadth_MSE_or_Brier"}[folder]
             if folder in ["r1247"]:ledger[-1]["metric"]={"r1247":"CFNAI_market_MSE"}[folder]
             if folder in ["r1259"]:ledger[-1]["metric"]={"r1259":"activity_beyond_VIX_RMS_MSE"}[folder]
+            if folder in ["r1271"]:ledger[-1]["metric"]={"r1271":"macro_update_VIX_adjustment_MSE"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "foreign-implementation-clock",
+  "assets": [
+    "EURUSD",
+    "EURGBP"
+  ],
+  "claim": "同一利率变更按决定日和生效日起算，随后汇率方向会改变。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1210/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1217/map.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1218/comparison.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1229/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "利率定义固定和参考汇率日期核对。"
+  ],
+  "counterexamples": [
+    "实施日不能充当对外披露的实际日期。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2000-01..2026-09",
+  "dependency": []
+}

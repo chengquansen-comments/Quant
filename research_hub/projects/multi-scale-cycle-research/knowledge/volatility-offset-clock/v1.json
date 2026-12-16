@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "volatility-offset-clock",
+  "assets": [
+    "VIX",
+    "Market"
+  ],
+  "claim": "已成熟风险对数误差校正 VIX，在公告日和普通交易日的改善相近。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/freeze1260.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1260/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1260/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1265/conditions.csv"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "美国整体市场组合为回顾代理。"
+  ],
+  "counterexamples": [
+    "相对自由估计斜率的增量较小，未通过全部统计校正。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2001-04..2026-07",
+  "dependency": []
+}

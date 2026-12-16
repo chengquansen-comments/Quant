@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "moving-threshold-baseline",
+  "assets": [
+    "INDPRO",
+    "CPIAUCSL"
+  ],
+  "claim": "未来增速低于已知过去速度的分类命中率可由阈值产生。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1166/metrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1168/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/b6be0e05d5b00a983e5af34fa78a10b7b42f58f3/research_hub/projects/multi-scale-cycle-research/r1169/compare.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "连续时间缺口保留，条件回放仅使用成熟标签。"
+  ],
+  "counterexamples": [
+    "工业半年总量下滑命中率虽高，却漏报所有下滑。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2004-05..2026-08",
+  "dependency": []
+}
