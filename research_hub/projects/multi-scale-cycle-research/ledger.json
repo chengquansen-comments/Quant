@@ -125942,5 +125942,1431 @@
     "outcome": "BLOCKED",
     "path": "r1622/scores.csv",
     "metric": "Brent_turn_Brier_vs_C"
+  },
+  {
+    "id": "r1623-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1623/state.md"
+  },
+  {
+    "id": "r1624-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1624/state.md"
+  },
+  {
+    "id": "r1625-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1625/state.md"
+  },
+  {
+    "id": "r1626-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1626/state.md"
+  },
+  {
+    "id": "r1627-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1627/state.md"
+  },
+  {
+    "id": "r1628-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1628/state.md"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-1-change",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00246489683158,
+    "n": 94,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-7-change",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00497629961429,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-7-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0106415575885,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-30-change",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00155233382327,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-30-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00326720591332,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-90-change",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.00805101147381,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-90-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.00465412645253,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-180-change",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0527942165346,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ALT-two-180-risk",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0377917192586,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-1-change",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0151058452735,
+    "n": 307,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-7-change",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00280516426556,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-7-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0055313127247,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-30-change",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00242567002288,
+    "n": 299,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-30-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000893750495722,
+    "n": 299,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-90-change",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00217603908232,
+    "n": 277,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-90-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0010319081167,
+    "n": 277,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-180-change",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00222190531189,
+    "n": 261,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-180-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.000229782287684,
+    "n": 261,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-365-change",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00101207839757,
+    "n": 233,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTCUSDT-all-365-risk",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.000317416310691,
+    "n": 233,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-1-change",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.00626120919781,
+    "n": 94,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-7-change",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.00571449262538,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-7-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.00123668268964,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-30-change",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.00537254485486,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-30-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0055665431824,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-90-change",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0111482394393,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-90-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0174332860394,
+    "n": 70,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-180-change",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0112041557955,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-BTC_ALT-two-180-risk",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.057960581745,
+    "n": 44,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-1-change",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00632563195949,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-5-change",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0104272423736,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-5-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00243606375756,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-21-change",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00264384252477,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-21-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00219225068035,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-63-change",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00367539015472,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-63-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00347537890759,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-126-change",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.000189115578548,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-126-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.000746027523102,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-252-change",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0013230680191,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-DBC-all-252-risk",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00306432707148,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-1-change",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00113441209731,
+    "n": 307,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-7-change",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0041724479004,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-7-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0252185314302,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-30-change",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00888410796512,
+    "n": 299,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-30-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.00714924906946,
+    "n": 299,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-90-change",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00254997516434,
+    "n": 277,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-90-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.000432280692222,
+    "n": 277,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-180-change",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.000997967198503,
+    "n": 261,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-180-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.000893168850743,
+    "n": 261,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-365-change",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00288566771201,
+    "n": 233,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETHUSDT-all-365-risk",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.000667171265118,
+    "n": 233,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-1-change",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0113511035445,
+    "n": 307,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-7-change",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0157172233132,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-7-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.024553005246,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-30-change",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0230155971311,
+    "n": 299,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-30-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00149337154268,
+    "n": 299,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-90-change",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00837380568883,
+    "n": 277,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-90-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00363563725212,
+    "n": 277,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-180-change",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00201852730684,
+    "n": 261,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-180-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.000280589399179,
+    "n": 261,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-365-change",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 3.73789221942e-05,
+    "n": 233,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-ETH_BTC-all-365-risk",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00729680356868,
+    "n": 233,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-1-change",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0109591222224,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-5-change",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00060089860383,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-5-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00702422664624,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-21-change",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00283411279795,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-21-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0101567002543,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-63-change",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00396902728597,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-63-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00750656735537,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-126-change",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0013767571893,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-126-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00382180973835,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-252-change",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00470406018007,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-GLD-all-252-risk",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00325008389491,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-1-change",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0110800526725,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-5-change",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0223779574986,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-5-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00579412389074,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-21-change",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00214348617424,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-21-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00312794465567,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-63-change",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00160762045037,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-63-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00440952506124,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-126-change",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00337065001832,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-126-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00694929512211,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-252-change",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 2.34408974709e-05,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-HYG-all-252-risk",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00573314936458,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-1-change",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0223484261062,
+    "n": 357,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-5-change",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00275763484353,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-5-risk",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0217061957354,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-21-change",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00333183567098,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-21-risk",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00407359758582,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-63-change",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00388321044485,
+    "n": 338,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-63-risk",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00592403110796,
+    "n": 338,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-126-change",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.000941522182394,
+    "n": 325,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-126-risk",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00702987631636,
+    "n": 325,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-252-change",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0131938750601,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX-all-252-risk",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0117372869483,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-1-change",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.012791007506,
+    "n": 357,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-5-change",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00428584508776,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-5-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0406391469962,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-21-change",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00446516320494,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-21-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00308997004581,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-63-change",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.000644703113369,
+    "n": 338,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-63-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00657668243019,
+    "n": 338,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-126-change",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.000902003668284,
+    "n": 325,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-126-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00319611417447,
+    "n": 325,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-252-change",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00942971598863,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SOXX_SPY-all-252-risk",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00708532689111,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-1-change",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0231163841503,
+    "n": 357,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-5-change",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.00668470616481,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-5-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00931097674326,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-21-change",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00268103886137,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-21-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0113029503691,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-63-change",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00360954255275,
+    "n": 338,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-63-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00578107178612,
+    "n": 338,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-126-change",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00388445205866,
+    "n": 325,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-126-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00935847537246,
+    "n": 325,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-252-change",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00053265686807,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-SPY-all-252-risk",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.00613121198405,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-1-change",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0105181774726,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-5-change",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00795598659814,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-5-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0066514101813,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-21-change",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00184051862462,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-21-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0072668383989,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-63-change",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.000976534094675,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-63-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00275840373634,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-126-change",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00324051648479,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-126-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -6.34070769347e-05,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-252-change",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00210133845743,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-TLT-all-252-risk",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.000181099672976,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-1-change",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0110724890203,
+    "n": 356,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-5-change",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00438739782009,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-5-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0032474427761,
+    "n": 355,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-21-change",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.010439594095,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-21-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00929310298042,
+    "n": 351,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-63-change",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.000769567558743,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-63-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00310968728925,
+    "n": 337,
+    "outcome": "REJECTED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-126-change",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00345044333188,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-126-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00111110072682,
+    "n": 324,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-252-change",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00524098115597,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
+  },
+  {
+    "id": "r1629-BRENT-X-UUP-all-252-risk",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.000105036305991,
+    "n": 297,
+    "outcome": "BLOCKED",
+    "path": "r1629/scores.csv",
+    "metric": "Brent_release_MSE_vs_C"
   }
 ]
