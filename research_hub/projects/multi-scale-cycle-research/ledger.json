@@ -137786,5 +137786,191 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1769/state.md"
+  },
+  {
+    "id": "r1770-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1770/state.md"
+  },
+  {
+    "id": "r1771-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1771/state.md"
+  },
+  {
+    "id": "r1772-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1772/state.md"
+  },
+  {
+    "id": "r1773-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1773/state.md"
+  },
+  {
+    "id": "r1774-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1774/state.md"
+  },
+  {
+    "id": "r1775-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1775/state.md"
+  },
+  {
+    "id": "r1776-EA-HOUSING-C-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.021752173783,
+    "n": 170,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-C-2",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0560496503837,
+    "n": 167,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-C-4",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0342500581321,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-I-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0129800209909,
+    "n": 174,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-I-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0138835895262,
+    "n": 172,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-I-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0378816941319,
+    "n": 169,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-I-12",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0299553169283,
+    "n": 163,
+    "outcome": "BLOCKED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-M-30",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0468683479461,
+    "n": 175,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-M-90",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0105265299986,
+    "n": 172,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-M-180",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0906390757378,
+    "n": 165,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-M-365",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.013874841137,
+    "n": 153,
+    "outcome": "BLOCKED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-P-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0317608540896,
+    "n": 175,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-P-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0363988014572,
+    "n": 172,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-P-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0252331187587,
+    "n": 168,
+    "outcome": "REJECTED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
+  },
+  {
+    "id": "r1776-EA-HOUSING-P-12",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0172795326636,
+    "n": 162,
+    "outcome": "BLOCKED",
+    "path": "r1776/scores.csv",
+    "metric": "EA_house_mortgage_MSE_vs_C"
   }
 ]
