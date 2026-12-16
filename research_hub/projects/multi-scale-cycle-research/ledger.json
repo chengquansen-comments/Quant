@@ -108738,5 +108738,799 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1242/state.md"
+  },
+  {
+    "id": "r1243-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1243/state.md"
+  },
+  {
+    "id": "r1244-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1244/state.md"
+  },
+  {
+    "id": "r1245-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1245/state.md"
+  },
+  {
+    "id": "r1246-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1246/state.md"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0525613150196,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.12914061043,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.136471696111,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.11808965301,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.526403333893,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.196341131259,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.833510075772,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.504948005886,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.947253411078,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0755926747707,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Banks_rel-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -1.17216092532,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.020133352021,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0570686745194,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.356907306595,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0846033163598,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.225248592898,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00583195143821,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.418360670615,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.45882485581,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.428925978017,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.24588803218,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Chips_rel-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.334747650162,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0166321674194,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0267476987172,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00663213214933,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0921963718361,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0103539535684,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.154468434655,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0306910503265,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.150407022887,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.0174610975411,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0191593750894,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS10-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0136067450792,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0249720693545,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0515548479714,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.448138193338,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.454913700322,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.581882119434,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.362892977878,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.532249358041,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.450258624738,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.363939973314,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.522632613961,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-DGS2-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.453625126922,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-1-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.000952701406517,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-5-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0131081277964,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-5-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0789951460493,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-21-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0197985461961,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-21-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.022524764472,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-63-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.69228308762,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-63-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0179221235961,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-126-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.819894025564,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-126-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0242752130265,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-252-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.666096962853,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-EURUSD-252-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0190920406537,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-1-return",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00617357392797,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-5-return",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.012148040141,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-5-risk",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0989620007417,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-21-return",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0160123447955,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-21-risk",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0137284271023,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-63-return",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.682493588853,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-63-risk",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.000918848052428,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-126-return",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.720786172414,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-126-risk",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.121888576914,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-252-return",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.586913322244,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-GBPUSD-252-risk",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.244812184156,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.00715249016138,
+    "n": 209,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0408848027572,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0176449874367,
+    "n": 208,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0585848128202,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00799600174894,
+    "n": 206,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.240505512889,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.00275346503636,
+    "n": 200,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.177712306335,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0608268377621,
+    "n": 191,
+    "outcome": "REJECTED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.059110386665,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1247-ACTIVITY-Market-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0153002989609,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1247/scores.csv",
+    "metric": "CFNAI_market_MSE"
   }
 ]

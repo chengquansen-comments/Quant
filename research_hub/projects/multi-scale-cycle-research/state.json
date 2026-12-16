@@ -1247,7 +1247,12 @@
     "R1239 广度预测",
     "R1240 独立评价",
     "R1241 敏感性",
-    "R1242 修订对照"
+    "R1242 修订对照",
+    "R1243 活动报告时序",
+    "R1244 市场控制",
+    "R1245 后续公告",
+    "R1246 冲击重训",
+    "R1247 跨时钟裁决"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1388,17 +1393,17 @@
   ],
   "next": [
     {
-      "id": "R1243",
-      "hypothesis": "价格更新时间",
-      "action": "按 design1243.md 测定后续价格增量"
+      "id": "R1248",
+      "hypothesis": "综合活动拐点",
+      "action": "按 design1248.md 核对 NBER 与真实公告"
     },
     {
-      "id": "R1247",
-      "hypothesis": "稳健性",
-      "action": "重训与时钟"
+      "id": "R1253",
+      "hypothesis": "当前状态",
+      "action": "比较参考区间与实际资料"
     }
   ],
-  "resume": "按 design1243.md 验证综合指标公布后的资产风险。",
+  "resume": "按 design1248.md 审核综合活动真实拐点。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
