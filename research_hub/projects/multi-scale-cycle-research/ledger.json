@@ -125072,5 +125072,35 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1568/state.md"
+  },
+  {
+    "id": "ECB-MRO-RATE-1",
+    "asset": "MRO",
+    "stage": "L2",
+    "n": 66,
+    "outcome": "BLOCKED",
+    "skill": 0.49258925047371327,
+    "metric": "ECB_MRO_avg_MSE_vs_hold",
+    "path": "r1569/results.json"
+  },
+  {
+    "id": "ECB-MRO-RATE-2",
+    "asset": "MRO",
+    "stage": "L2",
+    "n": 65,
+    "outcome": "BLOCKED",
+    "skill": 0.4124431150111881,
+    "metric": "ECB_MRO_avg_MSE_vs_hold",
+    "path": "r1569/results.json"
+  },
+  {
+    "id": "ECB-MRO-RATE-3",
+    "asset": "MRO",
+    "stage": "L2",
+    "n": 64,
+    "outcome": "BLOCKED",
+    "skill": 0.43777076920987645,
+    "metric": "ECB_MRO_avg_MSE_vs_hold",
+    "path": "r1569/results.json"
   }
 ]
