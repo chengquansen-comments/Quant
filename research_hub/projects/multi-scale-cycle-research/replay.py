@@ -171,6 +171,11 @@ JOBS={
     "1261-1266":"daily1263 calendar1266",
     "scope1266":"scope1266",
     "1267-1272":"cycle1272",
+    "1279-1284":"shelter1280 shelter1281 shelter1284",
+    "1285-1290":"first1286 price1290",
+    "1291":"review1291 validate1291",
+    "1292-1297":"reprice1293 reprice1297",
+    "1298-1303":"distinct1299 distinct1302 distinct1303",
     "termdata":"terms_data tables1196",
     "cycles":"check_cycles",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
