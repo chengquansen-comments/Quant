@@ -146,6 +146,7 @@ def append_screens(ledger,folder):
             if folder in ["r1589"]:ledger[-1]["metric"]={"r1589":"EUR_oil_MSE_vs_C"}[folder]
             if folder in ["r1600"]:ledger[-1]["metric"]={"r1600":"energy_revision_MSE_vs_C"}[folder]
             if folder=="r1608":ledger[-1]["metric"]="BRENT_MSE_vs_"+("hold" if row["model"]=="direct" else "C")
+            if folder in ["r1622"]:ledger[-1]["metric"]={"r1622":"Brent_turn_Brier_vs_C"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

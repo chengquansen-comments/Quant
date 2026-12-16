@@ -125892,5 +125892,55 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1616/state.md"
+  },
+  {
+    "id": "r1617-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1617/state.md"
+  },
+  {
+    "id": "r1618-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1618/state.md"
+  },
+  {
+    "id": "r1619-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1619/state.md"
+  },
+  {
+    "id": "r1620-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1620/state.md"
+  },
+  {
+    "id": "r1621-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1621/state.md"
+  },
+  {
+    "id": "r1622-BRENT-TIME-B",
+    "asset": "B",
+    "stage": "L1",
+    "skill": 0.00662734087588,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r1622/scores.csv",
+    "metric": "Brent_turn_Brier_vs_C"
+  },
+  {
+    "id": "r1622-BRENT-TIME-P",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.00632101190985,
+    "n": 74,
+    "outcome": "BLOCKED",
+    "path": "r1622/scores.csv",
+    "metric": "Brent_turn_Brier_vs_C"
   }
 ]
