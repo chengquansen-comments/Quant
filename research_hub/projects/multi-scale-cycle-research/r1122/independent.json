@@ -1,0 +1,1639 @@
+{
+  "n": 1158,
+  "coverage": {
+    "files": {
+      "spot270": 139,
+      "spot223": 27,
+      "spot1108": 58
+    },
+    "series": {
+      "BTCUSDT": {
+        "records": 975433,
+        "invalid": 257,
+        "duplicates": 0,
+        "usable": 975171
+      },
+      "ETHUSDT": {
+        "records": 975433,
+        "invalid": 257,
+        "duplicates": 0,
+        "usable": 975171
+      }
+    },
+    "weekdays": 2221,
+    "flags": {
+      "US_CPI": 101,
+      "JOBS": 101,
+      "MBOS": 103
+    }
+  },
+  "summaries": [
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "mode": "base",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:35:00+00:00",
+      "final": "2026-02-11 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.1140329675987255,
+          "recent_mse": 0.2879167308571299,
+          "mae": 0.06751661936630615,
+          "recent_mae": 0.18867136532166973
+        },
+        "Sx-U": {
+          "mse": 0.4346021494833441,
+          "recent_mse": 0.4878529825359649,
+          "mae": 0.29252953820749594,
+          "recent_mae": 0.3144192514701617
+        },
+        "Sx-hold": {
+          "mse": 0.28360149236464005,
+          "recent_mse": 0.4520466145286832,
+          "mae": 0.19779427269416572,
+          "recent_mae": 0.3149852933508188
+        },
+        "Cx-C": {
+          "mse": 0.12373652943049951,
+          "recent_mse": 0.2938369312998297,
+          "mae": 0.07897832642421587,
+          "recent_mae": 0.17677132246102356
+        },
+        "Cx-U": {
+          "mse": 0.368895473643263,
+          "recent_mse": 0.38446249513409425,
+          "mae": 0.23251501034724775,
+          "recent_mae": 0.19000696555274443
+        },
+        "Cx-hold": {
+          "mse": 0.20034655167022408,
+          "recent_mse": 0.3414276600770684,
+          "mae": 0.12974337789204904,
+          "recent_mae": 0.19067572701012336
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 0,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "mode": "delay",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:40:00+00:00",
+      "final": "2026-02-11 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.0992685428978598,
+          "recent_mse": 0.2290379757536266,
+          "mae": 0.0636976709965994,
+          "recent_mae": 0.17016304351848321
+        },
+        "Sx-U": {
+          "mse": 0.4595385474961542,
+          "recent_mse": 0.4583627800690585,
+          "mae": 0.29531282133053616,
+          "recent_mae": 0.3063753993071203
+        },
+        "Sx-hold": {
+          "mse": 0.26510447195228537,
+          "recent_mse": 0.3641608277440702,
+          "mae": 0.16578564844290833,
+          "recent_mae": 0.25736086450472906
+        },
+        "Cx-C": {
+          "mse": 0.10284340550337645,
+          "recent_mse": 0.22936378520401368,
+          "mae": 0.06615882112244498,
+          "recent_mae": 0.1485312259484486
+        },
+        "Cx-U": {
+          "mse": 0.3809817524903457,
+          "recent_mse": 0.3411842517509176,
+          "mae": 0.2230635786664804,
+          "recent_mae": 0.16030418452635964
+        },
+        "Cx-hold": {
+          "mse": 0.1582864240044184,
+          "recent_mse": 0.2266025217224229,
+          "mae": 0.08025641370745318,
+          "recent_mae": 0.100967621593266
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "mode": "base",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:35:00+00:00",
+      "final": "2026-02-11 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.1530019234570309,
+          "recent_mse": 0.36377097269338976,
+          "mae": 0.10266260743977562,
+          "recent_mae": 0.23316264828684474
+        },
+        "Sx-U": {
+          "mse": 0.41079216849982825,
+          "recent_mse": 0.4598271449272955,
+          "mae": 0.25419502175703,
+          "recent_mae": 0.2627411988117735
+        },
+        "Sx-hold": {
+          "mse": 0.27063460609048395,
+          "recent_mse": 0.4261201649910752,
+          "mae": 0.17233456954652893,
+          "recent_mae": 0.26798330313583973
+        },
+        "Cx-C": {
+          "mse": 0.18826985184366496,
+          "recent_mse": 0.38798472836174547,
+          "mae": 0.12820090563202124,
+          "recent_mae": 0.2661850690139831
+        },
+        "Cx-U": {
+          "mse": 0.37527037247402006,
+          "recent_mse": 0.3912001959173599,
+          "mae": 0.2206026226874056,
+          "recent_mae": 0.2168899864036108
+        },
+        "Cx-hold": {
+          "mse": 0.22666307793755325,
+          "recent_mse": 0.3532108697439327,
+          "mae": 0.13505502831655936,
+          "recent_mae": 0.22245810492844498
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 5,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "mode": "delay",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:40:00+00:00",
+      "final": "2026-02-11 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.11079433776279535,
+          "recent_mse": 0.28703065276576634,
+          "mae": 0.08443770447315768,
+          "recent_mae": 0.19495470148059424
+        },
+        "Sx-U": {
+          "mse": 0.38602064060425767,
+          "recent_mse": 0.40759757867722923,
+          "mae": 0.22547944801717346,
+          "recent_mae": 0.23202202204125089
+        },
+        "Sx-hold": {
+          "mse": 0.21923059828851565,
+          "recent_mse": 0.31605381513870534,
+          "mae": 0.1332132763548861,
+          "recent_mae": 0.21546033222353178
+        },
+        "Cx-C": {
+          "mse": 0.1495461903137939,
+          "recent_mse": 0.317450887360889,
+          "mae": 0.10582938117771012,
+          "recent_mae": 0.2129295120520921
+        },
+        "Cx-U": {
+          "mse": 0.34633015414403945,
+          "recent_mse": 0.3342958158102921,
+          "mae": 0.19216931117804592,
+          "recent_mae": 0.16498423939478724
+        },
+        "Cx-hold": {
+          "mse": 0.16875802638042947,
+          "recent_mse": 0.23142475345373759,
+          "mae": 0.09593500878530192,
+          "recent_mae": 0.14697685843210928
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "mode": "base",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:35:00+00:00",
+      "final": "2026-02-11 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.10137605236020497,
+          "recent_mse": 0.2697285165877934,
+          "mae": 0.04764818297389839,
+          "recent_mae": 0.1256168584424625
+        },
+        "Sx-U": {
+          "mse": 0.43552045198703404,
+          "recent_mse": 0.48654621050287394,
+          "mae": 0.286878950992963,
+          "recent_mae": 0.2727808285572083
+        },
+        "Sx-hold": {
+          "mse": 0.28437916447404676,
+          "recent_mse": 0.43537239632971747,
+          "mae": 0.17327487795997742,
+          "recent_mae": 0.2636468331149263
+        },
+        "Cx-C": {
+          "mse": 0.1314375516201487,
+          "recent_mse": 0.30579369441164883,
+          "mae": 0.06848688532403202,
+          "recent_mae": 0.14991234701372147
+        },
+        "Cx-U": {
+          "mse": 0.39135751049041567,
+          "recent_mse": 0.4418922217285315,
+          "mae": 0.2615455808950975,
+          "recent_mae": 0.23551730307219132
+        },
+        "Cx-hold": {
+          "mse": 0.22839144763940988,
+          "recent_mse": 0.3862679293032494,
+          "mae": 0.1439057638172868,
+          "recent_mae": 0.22591527146514734
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 4,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "mode": "delay",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:40:00+00:00",
+      "final": "2026-02-11 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.04627475267752135,
+          "recent_mse": 0.160091980272956,
+          "mae": 0.013184282938842551,
+          "recent_mae": 0.0642784853087135
+        },
+        "Sx-U": {
+          "mse": 0.4134696059766062,
+          "recent_mse": 0.3906248515742239,
+          "mae": 0.24807347537556845,
+          "recent_mae": 0.20527900961676127
+        },
+        "Sx-hold": {
+          "mse": 0.2619197258034942,
+          "recent_mse": 0.3621576717107877,
+          "mae": 0.1439183055091361,
+          "recent_mae": 0.20337224491802974
+        },
+        "Cx-C": {
+          "mse": 0.07183395456395048,
+          "recent_mse": 0.1897400287992378,
+          "mae": 0.03387394850344927,
+          "recent_mae": 0.08654449151820942
+        },
+        "Cx-U": {
+          "mse": 0.3675786300129348,
+          "recent_mse": 0.33116782710651704,
+          "mae": 0.23945537583283827,
+          "recent_mae": 0.18742660455502447
+        },
+        "Cx-hold": {
+          "mse": 0.20417127070627905,
+          "recent_mse": 0.2999230908986199,
+          "mae": 0.1341064462140853,
+          "recent_mae": 0.18547700679139212
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "mode": "base",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:35:00+00:00",
+      "final": "2026-02-11 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.07113904005100513,
+          "recent_mse": 0.2034512263090913,
+          "mae": 0.04338657475922536,
+          "recent_mae": 0.11847359744647512
+        },
+        "Sx-U": {
+          "mse": 0.3244338114876415,
+          "recent_mse": 0.368255771126894,
+          "mae": 0.2135811537804686,
+          "recent_mae": 0.26828663375483286
+        },
+        "Sx-hold": {
+          "mse": 0.17436515216728454,
+          "recent_mse": 0.16963778509727967,
+          "mae": 0.09658947714438604,
+          "recent_mae": 0.1258860613573588
+        },
+        "Cx-C": {
+          "mse": 0.10108367910310234,
+          "recent_mse": 0.23241954035814782,
+          "mae": 0.04241607009954551,
+          "recent_mae": 0.11352205100133417
+        },
+        "Cx-U": {
+          "mse": 0.3470200045415788,
+          "recent_mse": 0.361911070895544,
+          "mae": 0.212858959726267,
+          "recent_mae": 0.2305956844595085
+        },
+        "Cx-hold": {
+          "mse": 0.2019685881922162,
+          "recent_mse": 0.16129833521200665,
+          "mae": 0.0957598458210196,
+          "recent_mae": 0.08085998193942845
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 0,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "mode": "delay",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:40:00+00:00",
+      "final": "2026-02-11 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.029406535593006766,
+          "recent_mse": 0.10766023094854693,
+          "mae": 0.032230038967108965,
+          "recent_mae": 0.0912494851542679
+        },
+        "Sx-U": {
+          "mse": 0.25834252005709046,
+          "recent_mse": 0.33653827676069037,
+          "mae": 0.17019984461281434,
+          "recent_mae": 0.2532748440380802
+        },
+        "Sx-hold": {
+          "mse": 0.1620759622629524,
+          "recent_mse": 0.13787070928485112,
+          "mae": 0.09515709422731544,
+          "recent_mae": 0.10726910205473439
+        },
+        "Cx-C": {
+          "mse": 0.048248081596412584,
+          "recent_mse": 0.1433884020597116,
+          "mae": 0.028676337151141262,
+          "recent_mae": 0.08221862970183846
+        },
+        "Cx-U": {
+          "mse": 0.29619320170939234,
+          "recent_mse": 0.39572408944046533,
+          "mae": 0.17992857701808918,
+          "recent_mae": 0.27227825747308854
+        },
+        "Cx-hold": {
+          "mse": 0.20483963263493832,
+          "recent_mse": 0.2147791742628813,
+          "mae": 0.10576564189017568,
+          "recent_mae": 0.12998821658356807
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "mode": "base",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:35:00+00:00",
+      "final": "2026-02-11 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.0743773595572248,
+          "recent_mse": 0.14477126464029644,
+          "mae": 0.049338856714621904,
+          "recent_mae": 0.08164909979814072
+        },
+        "Sx-U": {
+          "mse": 0.4270614181171484,
+          "recent_mse": 0.5573738430194741,
+          "mae": 0.26453493415040386,
+          "recent_mae": 0.3163970744721041
+        },
+        "Sx-hold": {
+          "mse": 0.15657309032362876,
+          "recent_mse": 0.20812689466007372,
+          "mae": 0.05868278655147485,
+          "recent_mae": 0.10981973820028013
+        },
+        "Cx-C": {
+          "mse": 0.13044157480969554,
+          "recent_mse": 0.2006981885502931,
+          "mae": 0.06542360664063485,
+          "recent_mae": 0.09563769747267914
+        },
+        "Cx-U": {
+          "mse": 0.48381875792065787,
+          "recent_mse": 0.5936678074382596,
+          "mae": 0.2720308557606106,
+          "recent_mae": 0.2991921258335394
+        },
+        "Cx-hold": {
+          "mse": 0.24012596880950077,
+          "recent_mse": 0.27305801961992326,
+          "mae": 0.06827677050800351,
+          "recent_mae": 0.08741564203363306
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 0,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "mode": "delay",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:40:00+00:00",
+      "final": "2026-02-11 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.035822567084867085,
+          "recent_mse": 0.06491507416181064,
+          "mae": 0.04278481404580392,
+          "recent_mae": 0.0421537372929196
+        },
+        "Sx-U": {
+          "mse": 0.4142798794281728,
+          "recent_mse": 0.5296298816798404,
+          "mae": 0.24213082257618646,
+          "recent_mae": 0.28226892464025766
+        },
+        "Sx-hold": {
+          "mse": 0.13922057841841973,
+          "recent_mse": 0.16633185347153945,
+          "mae": 0.054379522371536426,
+          "recent_mae": 0.09635414779287765
+        },
+        "Cx-C": {
+          "mse": 0.08328990567877792,
+          "recent_mse": 0.11311426263928015,
+          "mae": 0.053120790252193184,
+          "recent_mae": 0.04561341524249174
+        },
+        "Cx-U": {
+          "mse": 0.4758492109063983,
+          "recent_mse": 0.5847412284422293,
+          "mae": 0.2646993183494638,
+          "recent_mae": 0.30277568371392505
+        },
+        "Cx-hold": {
+          "mse": 0.22970340746183893,
+          "recent_mse": 0.26400934725488323,
+          "mae": 0.08253904170312698,
+          "recent_mae": 0.12217279828093441
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2041
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "mode": "base",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:35:00+00:00",
+      "final": "2026-02-11 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.04936938940682789,
+          "recent_mse": 0.0476951378145577,
+          "mae": 0.005219430784896839,
+          "recent_mae": 0.012865424836054573
+        },
+        "Sx-U": {
+          "mse": 0.4892082392927485,
+          "recent_mse": 0.5055262260505973,
+          "mae": 0.23842198581870222,
+          "recent_mae": 0.271479693298589
+        },
+        "Sx-hold": {
+          "mse": 0.21228051274604298,
+          "recent_mse": 0.3025528091761237,
+          "mae": 0.07319900429577408,
+          "recent_mae": 0.13912100394415683
+        },
+        "Cx-C": {
+          "mse": 0.07715729027867424,
+          "recent_mse": 0.07551172969988629,
+          "mae": 0.02064631756843438,
+          "recent_mae": 0.03926674223516702
+        },
+        "Cx-U": {
+          "mse": 0.5035093539951518,
+          "recent_mse": 0.5351965923592261,
+          "mae": 0.2650796782781666,
+          "recent_mae": 0.3333643281572446
+        },
+        "Cx-hold": {
+          "mse": 0.23433503203769934,
+          "recent_mse": 0.3444023767828903,
+          "mae": 0.10564003522701515,
+          "recent_mae": 0.21224893440586312
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 0,
+      "complete": 2040
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "mode": "delay",
+      "n": 83,
+      "recent_n": 37,
+      "first": "2018-12-07 13:40:00+00:00",
+      "final": "2026-02-11 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.044064679515923744,
+          "recent_mse": 0.043454649089234576,
+          "mae": 0.003359135680294445,
+          "recent_mae": 0.011452362397742943
+        },
+        "Sx-U": {
+          "mse": 0.48118403916615926,
+          "recent_mse": 0.4922945239609189,
+          "mae": 0.24062652136631524,
+          "recent_mae": 0.2630053651592362
+        },
+        "Sx-hold": {
+          "mse": 0.20298791365671276,
+          "recent_mse": 0.2931180520427952,
+          "mae": 0.06926222294708573,
+          "recent_mae": 0.12980538220440008
+        },
+        "Cx-C": {
+          "mse": 0.07044267716833585,
+          "recent_mse": 0.07018737979159462,
+          "mae": 0.01783388211479886,
+          "recent_mae": 0.03973882367481241
+        },
+        "Cx-U": {
+          "mse": 0.4966364140433064,
+          "recent_mse": 0.5227120717525264,
+          "mae": 0.2686933690914338,
+          "recent_mae": 0.32972883845511336
+        },
+        "Cx-hold": {
+          "mse": 0.22672606064818124,
+          "recent_mse": 0.3354686203343962,
+          "mae": 0.10366278630039316,
+          "recent_mae": 0.20858805523599655
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2040
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "mode": "base",
+      "n": 81,
+      "recent_n": 37,
+      "first": "2018-12-12 13:35:00+00:00",
+      "final": "2026-02-13 13:35:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.04150045850406814,
+          "recent_mse": 0.173665994541931,
+          "mae": 0.02770452736549489,
+          "recent_mae": 0.1008520058878668
+        },
+        "Sx-U": {
+          "mse": 0.2773567211350155,
+          "recent_mse": 0.3796291763547811,
+          "mae": 0.1613104530758206,
+          "recent_mae": 0.2506995455989316
+        },
+        "Sx-hold": {
+          "mse": 0.22191654247675308,
+          "recent_mse": 0.31572419977539856,
+          "mae": 0.14377044845087772,
+          "recent_mae": 0.20573699712354
+        },
+        "Cx-C": {
+          "mse": 0.0868260816806199,
+          "recent_mse": 0.22225995637429496,
+          "mae": 0.046227145168754036,
+          "recent_mae": 0.12532958550034135
+        },
+        "Cx-U": {
+          "mse": 0.38157596793747095,
+          "recent_mse": 0.4160541727725441,
+          "mae": 0.2105969797127567,
+          "recent_mae": 0.26702065628792904
+        },
+        "Cx-hold": {
+          "mse": 0.3341313436991331,
+          "recent_mse": 0.3559013690134495,
+          "mae": 0.1940877330224151,
+          "recent_mae": 0.22303747293398646
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "passed_tests": 0,
+      "complete": 2041
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "mode": "delay",
+      "n": 81,
+      "recent_n": 37,
+      "first": "2018-12-12 13:40:00+00:00",
+      "final": "2026-02-13 13:40:00+00:00",
+      "gains": {
+        "Sx-S": {
+          "mse": 0.021724837827801657,
+          "recent_mse": 0.16072305586223234,
+          "mae": 0.0013204913366559046,
+          "recent_mae": 0.07843077111765995
+        },
+        "Sx-U": {
+          "mse": 0.3288918998455016,
+          "recent_mse": 0.5130082967550063,
+          "mae": 0.19648283274055034,
+          "recent_mae": 0.3319148628032704
+        },
+        "Sx-hold": {
+          "mse": 0.20878062162887723,
+          "recent_mse": 0.3442002346616049,
+          "mae": 0.12667994238234526,
+          "recent_mae": 0.20623046238271536
+        },
+        "Cx-C": {
+          "mse": 0.06844162330499837,
+          "recent_mse": 0.20894049714663976,
+          "mae": 0.020714189328150723,
+          "recent_mae": 0.09443986551254413
+        },
+        "Cx-U": {
+          "mse": 0.4255300105417802,
+          "recent_mse": 0.5298856869633133,
+          "mae": 0.24401651590173457,
+          "recent_mae": 0.33668834864506336
+        },
+        "Cx-hold": {
+          "mse": 0.3227144958504322,
+          "recent_mse": 0.36692790838660094,
+          "mae": 0.17834295670062028,
+          "recent_mae": 0.2119019665645946
+        }
+      },
+      "recent_failures": [],
+      "recent_pass": true,
+      "complete": 2041
+    }
+  ],
+  "tests": [
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.00637,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.019276,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 0.000646,
+      "adjusted": 0.5814
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 0.00102,
+      "adjusted": 0.918
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.000396,
+      "adjusted": 0.3564
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.000278,
+      "adjusted": 0.2502
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 0.003622,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.018384,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 0.003376,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 0.006022,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.010086,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.009502,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.000662,
+      "adjusted": 0.5958
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.003756,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 3.2e-05,
+      "adjusted": 0.0288
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 2.2e-05,
+      "adjusted": 0.019799999999999998
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 4e-06,
+      "adjusted": 0.0036
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 2e-06,
+      "adjusted": 0.0018
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 5e-05,
+      "adjusted": 0.045000000000000005
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.000736,
+      "adjusted": 0.6624
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 0.000138,
+      "adjusted": 0.12419999999999999
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 0.00016,
+      "adjusted": 0.14400000000000002
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.00066,
+      "adjusted": 0.594
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.000694,
+      "adjusted": 0.6245999999999999
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.003064,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.009964,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 2.8e-05,
+      "adjusted": 0.0252
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 3.8e-05,
+      "adjusted": 0.0342
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 1.4e-05,
+      "adjusted": 0.0126
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 4e-06,
+      "adjusted": 0.0036
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 0.00016,
+      "adjusted": 0.14400000000000002
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.00118,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 8.6e-05,
+      "adjusted": 0.0774
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 9e-05,
+      "adjusted": 0.081
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.000384,
+      "adjusted": 0.3456
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.000686,
+      "adjusted": 0.6174
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.026026,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.036472,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 0.014756,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 0.022106,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.012834,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.00931,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 0.006668,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.010536,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 0.011768,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 0.017568,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.015794,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.01558,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.120756,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.140796,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 0.007526,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 0.017922,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.00405,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.006252,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 0.027954,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.03926,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 0.003378,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 0.009188,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.000864,
+      "adjusted": 0.7776
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.001612,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.122476,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.107648,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 0.021606,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 0.038038,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.015708,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.026732,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 0.047874,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.039256,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 0.017854,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 0.031374,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.02302,
+      "adjusted": 1.0
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.037916,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "S",
+      "L": 3,
+      "p": 0.152658,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "S",
+      "L": 6,
+      "p": 0.162918,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "U",
+      "L": 3,
+      "p": 0.017334,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "U",
+      "L": 6,
+      "p": 0.014704,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.044486,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Sx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.016196,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "C",
+      "L": 3,
+      "p": 0.022326,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "C",
+      "L": 6,
+      "p": 0.030806,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "U",
+      "L": 3,
+      "p": 0.001388,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "U",
+      "L": 6,
+      "p": 0.001156,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "hold",
+      "L": 3,
+      "p": 0.005806,
+      "adjusted": 1.0
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "model": "Cx",
+      "control": "hold",
+      "L": 6,
+      "p": 0.002706,
+      "adjusted": 1.0
+    }
+  ],
+  "outcomes": [
+    {
+      "event": "JOBS",
+      "asset": "BTCUSDT",
+      "minutes": 30,
+      "status": "REJECTED"
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 30,
+      "status": "REJECTED"
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETHUSDT",
+      "minutes": 60,
+      "status": "REJECTED"
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 30,
+      "status": "REJECTED"
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "status": "REJECTED"
+    },
+    {
+      "event": "JOBS",
+      "asset": "ETH_BTC",
+      "minutes": 360,
+      "status": "REJECTED"
+    },
+    {
+      "event": "US_CPI",
+      "asset": "ETH_BTC",
+      "minutes": 60,
+      "status": "REJECTED"
+    }
+  ]
+}

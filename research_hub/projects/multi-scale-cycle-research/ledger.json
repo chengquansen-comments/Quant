@@ -96662,5 +96662,75 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1121/state.md"
+  },
+  {
+    "id": "CHECK-SPOT-JOBS-BTCUSDT-30",
+    "asset": "BTCUSDT",
+    "stage": "L2",
+    "n": 83,
+    "outcome": "REJECTED",
+    "skill": 0.12373652942934177,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
+  },
+  {
+    "id": "CHECK-SPOT-JOBS-ETHUSDT-30",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "n": 83,
+    "outcome": "REJECTED",
+    "skill": 0.18826985184872524,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
+  },
+  {
+    "id": "CHECK-SPOT-JOBS-ETHUSDT-60",
+    "asset": "ETHUSDT",
+    "stage": "L2",
+    "n": 83,
+    "outcome": "REJECTED",
+    "skill": 0.13143755162978832,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
+  },
+  {
+    "id": "CHECK-SPOT-JOBS-ETH_BTC-30",
+    "asset": "ETH_BTC",
+    "stage": "L2",
+    "n": 83,
+    "outcome": "REJECTED",
+    "skill": 0.10108367910849436,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
+  },
+  {
+    "id": "CHECK-SPOT-JOBS-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L2",
+    "n": 83,
+    "outcome": "REJECTED",
+    "skill": 0.13044157481231577,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
+  },
+  {
+    "id": "CHECK-SPOT-JOBS-ETH_BTC-360",
+    "asset": "ETH_BTC",
+    "stage": "L2",
+    "n": 83,
+    "outcome": "REJECTED",
+    "skill": 0.07715729027514084,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
+  },
+  {
+    "id": "CHECK-SPOT-US_CPI-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L2",
+    "n": 81,
+    "outcome": "REJECTED",
+    "skill": 0.08682608167700245,
+    "metric": "event_RMS_log_MSE",
+    "path": "r1122/results.json"
   }
 ]

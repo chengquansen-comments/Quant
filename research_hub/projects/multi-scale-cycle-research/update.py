@@ -181,6 +181,10 @@ def extend(ledger):
                     ledger.append(dict(id=name,asset=row["asset"],stage="L1",n=int(row["n"]),outcome=row["outcome"],
                        skill=float(row["C_gain"]),metric="SLOOS_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE"),
                        path="r1012/comparisons.csv"))
+        elif n==1122:
+            for t in read("r1122/results.json")["groups"]:
+                ledger.append(dict(id="CHECK-SPOT-"+t["event"]+"-"+t["asset"]+"-"+str(t["minutes"]),asset=t["asset"],
+                 stage="L2",n=t["n"],outcome=t["status"],skill=t["C_gain"],metric="event_RMS_log_MSE",path="r1122/results.json"))
         elif n==1085:
             g=read("r1085/results.json")
             ledger.append(dict(id="P-I-6M-FIRST",asset="ipt",stage="L2",n=g["support"]["n"],outcome=g["status"],

@@ -1126,7 +1126,8 @@
     "R1118 条件模型",
     "R1119 子集评分",
     "R1120 普通日对照",
-    "R1121 候选冻结"
+    "R1121 候选冻结",
+    "R1122 公告波动复算"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1267,17 +1268,17 @@
   ],
   "next": [
     {
-      "id": "R1122",
-      "hypothesis": "独立波动确认",
-      "action": "按 freeze1122.md 对照预测与循环块"
+      "id": "R1123",
+      "hypothesis": "月内位置",
+      "action": "按 design1123.md 排除首周五效应"
     },
     {
-      "id": "R1123",
-      "hypothesis": "时段作用",
-      "action": "隔离美股开盘前后"
+      "id": "R1128",
+      "hypothesis": "不同市场时钟",
+      "action": "观察美股开盘前后"
     }
   ],
-  "resume": "对 R1121 的七个组合独立复算，不转化为交易。",
+  "resume": "按 design1123.md 分解首个星期五与开盘效应。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

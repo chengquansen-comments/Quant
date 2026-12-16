@@ -51,6 +51,15 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r1122/results.json":
+            z=read("r1122/pairs.json")
+            o=read("r1122/independent.json")
+            assert z["n"]==o["n"]==g["n"]==1158 and z["dates"]==164
+            assert len(g["groups"])==7 and all(t["status"]=="REJECTED" for t in g["groups"])
+            assert max(z["maximum_differences"].values())<1e-7 and z["clock_mismatches"]==0
+            def check_key(rep):return {tuple(t[k] for k in ["event","asset","minutes","model","control","L"]):t["p"] for t in rep["tests"]}
+            assert check_key(g)==check_key(o) and len(check_key(g))==84
+            continue
         if r["path"]=="r1085/results.json":
             z=read("r1085/pairs.json")
             o=read("r1085/independent.json")
