@@ -51,6 +51,12 @@ def verify():
                 a,b=g["tests"][ref],other["tests"][ref]
                 assert abs(a["skill"]-b["skill"])<1e-9 and a["p6"]==b["p6"] and a["p12"]==b["p12"]
             continue
+        if r["path"]=="r1374/results.json":
+            z=read("r1374/pairs.json")
+            assert z["main"]["n"]==g["n"]==381 and z["tests"]["n"]==g["tests"]==24
+            assert max(z["main"]["maxdiff"].values())<1e-7 and z["tests"]["maxdiff"]["p"]==0
+            assert [v["status"] for v in g["groups"]]==["REJECTED","BLOCKED"]
+            continue
         if r["path"]=="r1361/results.json":
             z=read("r1361/pairs.json")
             assert z["main"]["n"]==g["all_rows"]==160 and g["n"]==107 and g["independent"]==18

@@ -1,0 +1,28 @@
+{
+  "n": 381,
+  "tests": 24,
+  "groups": [
+    {
+      "asset": "SOXX_SPY",
+      "h": 63,
+      "measure": "risk",
+      "n": 80,
+      "independent": 23,
+      "skill": 0.113976547148,
+      "simple": 0.0306713330038,
+      "tests_ok": 0,
+      "status": "REJECTED"
+    },
+    {
+      "asset": "BTC_spot",
+      "h": 365,
+      "measure": "return",
+      "n": 47,
+      "independent": 4,
+      "skill": 0.156464525393,
+      "simple": 0.366715423612,
+      "tests_ok": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}

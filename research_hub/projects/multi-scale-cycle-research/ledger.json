@@ -118364,5 +118364,25 @@
     "outcome": "BLOCKED",
     "path": "r1373/scores.csv",
     "metric": "credit_interaction_risk_MSE"
+  },
+  {
+    "id": "CHECK-CREDIT-SOXX_SPY-63",
+    "asset": "SOXX_SPY",
+    "stage": "L2",
+    "n": 80,
+    "outcome": "REJECTED",
+    "skill": 0.113976547148,
+    "metric": "conditional_risk_MSE",
+    "path": "r1374/results.json"
+  },
+  {
+    "id": "CHECK-CREDIT-BTC_spot-365",
+    "asset": "BTC_spot",
+    "stage": "L2",
+    "n": 47,
+    "outcome": "BLOCKED",
+    "skill": 0.156464525393,
+    "metric": "conditional_return_MSE",
+    "path": "r1374/results.json"
   }
 ]

@@ -33,6 +33,6 @@ def run():
     assert total==len(d)
     lines.extend(["## 两个容易被误读的数字",
       "CPI 公布后，SOXX 相对 SPY 的 63 日波动预测在复杂基线上改善 11.40%，但加项模型误差 0.1301 仍高于历史波动延续 0.1183。简单模型的平均绝对误差也没有改善。",
-      "BTC 现货 365 日累计变化的 47 次评分在复杂基线上改善 15.65%，只有 4 个独立区间。不能把这 47 次当作 47 年数据。[两项复核方案](freeze1374.md)"])
+      "BTC 现货 365 日累计变化的 47 次评分在复杂基线上改善 15.65%，只有 4 个独立区间。不能把这 47 次当作 47 年数据。[两项复核方案](freeze1374.md) · [独立核验结论](r1374/state.md)"])
     Path("RELEASE-CONDITIONS.md").write_text("\n\n".join(lines)+"\n",encoding="utf8")
 if __name__=="__main__":run()
