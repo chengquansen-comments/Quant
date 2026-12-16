@@ -1,0 +1,38 @@
+{
+  "definition": {
+    "url": "https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html",
+    "sha256": "281f24965850da75a333b4120f17adfebf875dc5e0a24b2d4cd97b60b2d8f406"
+  },
+  "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "d23ca9381b5166c86c3295725f14d8bf6409dfbb5c2d0548d4cfafbf91728750"
+  },
+  "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "4480cc98cddfe061af703761dc015a65b2eca57ab9c623ffc27c3fb910ff24de"
+  },
+  "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "0b36618bc284e7416d540eeb4952192901dc4966f0d1abdb0ca5874b03fa09e5"
+  },
+  "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "829545c30ee3a71a9906b104702351e37ba4b8c4861f28b9157f11bf903857fc"
+  },
+  "B.U2.EUR.4F.G_N_C.SV_C_YM.SR_1Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_1Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "33ae1a2f152bf3f763fc6db8bc166b301a3ddebd768097d042f6942e4189fa0e"
+  },
+  "B.U2.EUR.4F.G_N_C.SV_C_YM.SR_2Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_2Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "3b0cfaf09bd0b921e224c444634b732f14bc391751c0f54b1100e34a03f3f47b"
+  },
+  "B.U2.EUR.4F.G_N_C.SV_C_YM.SR_5Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_5Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "e679ef3ac41628591fac3471b1b69faa05d6c49fd0f2d916a5b08a7219bea1b1"
+  },
+  "B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2004-09-06&endPeriod=2026-12-15",
+    "sha256": "af27b166766fde42cf44c002b7d05b8fa23e7b53f5dd917c85e3f65680d62811"
+  }
+}
