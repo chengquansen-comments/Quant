@@ -108296,5 +108296,255 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1223/state.md"
+  },
+  {
+    "id": "r1224-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1224/state.md"
+  },
+  {
+    "id": "r1225-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1225/state.md"
+  },
+  {
+    "id": "r1226-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1226/state.md"
+  },
+  {
+    "id": "r1227-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1227/state.md"
+  },
+  {
+    "id": "r1228-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1228/state.md"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-1-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0308824633701,
+    "n": 160,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-5-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0364791966804,
+    "n": 160,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-5-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.012103675286,
+    "n": 160,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-21-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0708114640108,
+    "n": 159,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-21-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0240507060039,
+    "n": 159,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-63-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0459319046897,
+    "n": 157,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-63-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0164108444736,
+    "n": 157,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-126-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0293574155254,
+    "n": 154,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-126-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0684566527976,
+    "n": 154,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-252-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0198509886268,
+    "n": 148,
+    "outcome": "BLOCKED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-ECB-252-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0644755507808,
+    "n": 148,
+    "outcome": "BLOCKED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-1-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.008469294308,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-5-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00683220853207,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-5-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00320050751683,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-21-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0212180914337,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-21-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00149259450461,
+    "n": 114,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-63-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00664349996877,
+    "n": 112,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-63-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0128154507474,
+    "n": 112,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-126-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00571351237556,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-126-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00857566134079,
+    "n": 110,
+    "outcome": "REJECTED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-252-return",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0059488234368,
+    "n": 107,
+    "outcome": "BLOCKED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
+  },
+  {
+    "id": "r1229-POLICY-NEWS-Fed-252-risk",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00686194194896,
+    "n": 107,
+    "outcome": "BLOCKED",
+    "path": "r1229/scores.csv",
+    "metric": "rate_equity_fx_MSE"
   }
 ]

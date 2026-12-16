@@ -1,0 +1,13 @@
+bank,window,class,n
+ECB,event,opposite,126
+ECB,event,together,87
+ECB,event,zero,7
+ECB,statement,opposite,105
+ECB,statement,together,98
+ECB,statement,zero,17
+Fed,event,opposite,109
+Fed,event,together,61
+Fed,event,zero,4
+Fed,statement,opposite,108
+Fed,statement,together,62
+Fed,statement,zero,4

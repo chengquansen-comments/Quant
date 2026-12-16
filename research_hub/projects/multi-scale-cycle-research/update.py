@@ -114,6 +114,7 @@ def append_screens(ledger,folder):
             if folder in ["r1195"]:ledger[-1]["metric"]={"r1195":"conditional_monthly_MSE"}[folder]
             if folder in ["r1209"]:ledger[-1]["metric"]={"r1209":"first_policy_reversal_Brier"}[folder]
             if folder in ["r1222"]:ledger[-1]["metric"]={"r1222":"ECB_OIS_currency_MSE"}[folder]
+            if folder in ["r1229"]:ledger[-1]["metric"]={"r1229":"rate_equity_fx_MSE"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

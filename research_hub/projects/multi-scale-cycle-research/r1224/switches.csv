@@ -1,0 +1,17 @@
+bank,statement,event,n
+ECB,opposite,opposite,70
+ECB,opposite,together,32
+ECB,opposite,zero,3
+ECB,together,opposite,47
+ECB,together,together,48
+ECB,together,zero,3
+ECB,zero,opposite,9
+ECB,zero,together,7
+ECB,zero,zero,1
+Fed,opposite,opposite,96
+Fed,opposite,together,11
+Fed,opposite,zero,1
+Fed,together,opposite,13
+Fed,together,together,49
+Fed,zero,together,1
+Fed,zero,zero,3
