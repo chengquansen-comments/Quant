@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "calendar-edge-90",
+  "assets": [
+    "INDPRO",
+    "CPI"
+  ],
+  "claim": "工业到价格六次符合 90 日确认的严格提前原点距经济首月只有 14 至 17 天。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1079/dates.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1082/industry.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1084/common.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "确认与首次变化经济月的第一天分开计时。"
+  ],
+  "counterexamples": [
+    "85 天和 95 天的计数不同。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1998-12..2026-10",
+  "dependency": []
+}

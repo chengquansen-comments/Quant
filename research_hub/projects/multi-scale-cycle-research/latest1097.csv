@@ -1,0 +1,8 @@
+axis,day,primary,secondary,source
+M,2026-10-28,3.75,4.00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+M,2026-12-09,4.00,4.25,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+C,2026-11-02,1.7,-11.7,https://www.federalreserve.gov/data/sloos/sloos-202610-chart-data.htm
+P,2026-11-10,,,https://www.bls.gov/news.release/archives/cpi_11102026.htm
+P,2026-12-10,,,https://www.bls.gov/news.release/cpi.nr0.htm
+I,2026-11-17,,,https://www.federalreserve.gov/releases/g17/20261117/
+I,2026-11-24,,,https://www.federalreserve.gov/releases/g17/Revisions/20261124/DefaultRev.htm

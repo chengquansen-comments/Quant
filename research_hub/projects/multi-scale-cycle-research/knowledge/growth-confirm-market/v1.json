@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "growth-confirm-market",
+  "assets": [
+    "ROUTPUT",
+    "Market"
+  ],
+  "claim": "正式确认增长减速后美国大盘的历史反弹缺少足够多同相位比较。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/freeze1033.md",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1033/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1033/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "增长的同比变化连续两季转负后计 63 个交易日。"
+  ],
+  "counterexamples": [
+    "只有八个分离且有历史对照的窗口。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999Q2..2026Q3",
+  "dependency": []
+}

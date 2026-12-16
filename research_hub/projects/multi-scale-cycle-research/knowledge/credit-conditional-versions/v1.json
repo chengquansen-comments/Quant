@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "credit-conditional-versions",
+  "assets": [
+    "SLOOS",
+    "Banks",
+    "Market"
+  ],
+  "claim": "贷款供给对银行相对价格的改善在扩充早期训练档案后变小且仍输给历史均值。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1004/vintages.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1012/comparisons.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1018/shared.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1020/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "旧报告时刻不明者只用于训练压力测试。"
+  ],
+  "counterexamples": [
+    "不同公告可能覆盖重叠市场窗口。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2000Q2..2026Q3",
+  "dependency": []
+}

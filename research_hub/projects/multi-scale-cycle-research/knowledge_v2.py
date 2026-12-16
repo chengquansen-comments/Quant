@@ -390,3 +390,25 @@ store("fomc-annual-risk",batch987,"美国预定政策调整对银行和大盘一
 store("quarter-turn-publication-vs-onset",batch987,"未来四季内确认的增长转折多数已经开始。",["ROUTPUT","CMDEBT","M2","P"],
     "2007Q3..2024Q4",["r986/state.md","r986/common.csv","r987/scores.csv"],
     ["同样的 70 个季度原点。"],["信用到增长两季增量未通过去冲击和较快数据时钟。"],"insufficient_evidence")
+batch1096="535297cddcff667d121a48a311460f28f9cc5365"
+store("credit-conditional-versions",batch1096,"贷款供给对银行相对价格的改善在扩充早期训练档案后变小且仍输给历史均值。",["SLOOS","Banks","Market"],
+    "2000Q2..2026Q3",["r1004/vintages.csv","r1012/comparisons.csv","r1018/shared.csv","r1020/scores.csv"],
+    ["旧报告时刻不明者只用于训练压力测试。"],["不同公告可能覆盖重叠市场窗口。"],"insufficient_evidence")
+store("growth-confirm-market",batch1096,"正式确认增长减速后美国大盘的历史反弹缺少足够多同相位比较。",["ROUTPUT","Market"],
+    "1999Q2..2026Q3",["freeze1033.md","r1033/independent.json","r1033/results.json"],
+    ["增长的同比变化连续两季转负后计 63 个交易日。"],["只有八个分离且有历史对照的窗口。"],"insufficient_evidence",True)
+store("jobs-policy-turn-count",batch1096,"就业报告后 365 日的 121 个覆盖政策反向的原点只对应 11 个不同动作日。",["EMPLOY","FED_TARGET"],
+    "1995-02..2026-09",["r1049/repetition.csv","r1051/net.csv","r1053/paired.csv"],
+    ["按实际公布日，另核对下一步与净变动。"],["名义市场利率的方向不等同后续政策决定。"])
+store("price-gap-vs-forward",batch1096,"CPI 首报偏差与半导体相对大盘前收至开盘的联动未持续至当日余下时段。",["SOXX","SPY","CPI"],
+    "2017-01..2026-10",["r1045/parts.csv","r1046/comparisons.csv","r1046/common.csv"],
+    ["日线开盘字段和收盘分开，前收至开盘可含其他消息。"],["85 次开盘后预测向复杂基线加入 CPI 使误差增加约 3.16%。"],"insufficient_evidence")
+store("employment-output-calendar",batch1096,"就业报告对同一统计月的工业变化提供历史估计信息，未通过跨时段绝对误差与多重检验。",["EMPLOY","INDPRO"],
+    "1966-05..2026-10",["freeze1060.md","r1060/results.json","r1060/independent.json","r1060/pairs.json"],
+    ["按真实公布日期排序。"],["同月估计不意味着未来完整月存在优势。"],"falsified_hypothesis",True)
+store("calendar-edge-90",batch1096,"工业到价格六次符合 90 日确认的严格提前原点距经济首月只有 14 至 17 天。",["INDPRO","CPI"],
+    "1998-12..2026-10",["r1079/dates.csv","r1082/industry.csv","r1084/common.csv"],
+    ["确认与首次变化经济月的第一天分开计时。"],["85 天和 95 天的计数不同。"],"insufficient_evidence")
+store("conditional-industry-frequency",batch1096,"通胀转向后的工业提前频率对匹配规则敏感，未带来稳定概率增量。",["CPI","INDPRO"],
+    "1999-02..2025-01",["freeze1085.md","r1085/pairs.json","r1085/results.json","r1085/independent.json","r1086/groups.csv"],
+    ["当日价格及工业已知状态，观察随后六个经济月。"],["17 个匹配命中涉及 15 个不同事件。"],"insufficient_evidence",True)

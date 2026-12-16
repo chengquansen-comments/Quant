@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "jobs-policy-turn-count",
+  "assets": [
+    "EMPLOY",
+    "FED_TARGET"
+  ],
+  "claim": "就业报告后 365 日的 121 个覆盖政策反向的原点只对应 11 个不同动作日。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1049/repetition.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1051/net.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1053/paired.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按实际公布日，另核对下一步与净变动。"
+  ],
+  "counterexamples": [
+    "名义市场利率的方向不等同后续政策决定。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1995-02..2026-09",
+  "dependency": []
+}

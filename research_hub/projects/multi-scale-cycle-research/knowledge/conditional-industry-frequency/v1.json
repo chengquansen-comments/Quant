@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "conditional-industry-frequency",
+  "assets": [
+    "CPI",
+    "INDPRO"
+  ],
+  "claim": "通胀转向后的工业提前频率对匹配规则敏感，未带来稳定概率增量。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/freeze1085.md",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1085/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1085/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1085/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1086/groups.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "当日价格及工业已知状态，观察随后六个经济月。"
+  ],
+  "counterexamples": [
+    "17 个匹配命中涉及 15 个不同事件。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-02..2025-01",
+  "dependency": []
+}

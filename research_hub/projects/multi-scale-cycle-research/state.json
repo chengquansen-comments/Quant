@@ -1101,7 +1101,10 @@
     "R1093 是否兑现",
     "R1094 可评分原点",
     "R1095 全样本偏差",
-    "R1096 边界记录"
+    "R1096 边界记录",
+    "R1097 实际日期资料",
+    "R1098 门槛修订",
+    "R1099 最新四周期"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1242,17 +1245,17 @@
   ],
   "next": [
     {
-      "id": "R1097",
-      "hypothesis": "日期截面",
-      "action": "按 design1097.md 比较发布与年度修订"
+      "id": "R1100",
+      "hypothesis": "工业精度",
+      "action": "按 design1097.md 核对历次实际公告"
     },
     {
-      "id": "R1100",
-      "hypothesis": "数值精度",
-      "action": "核对工业取整"
+      "id": "R1103",
+      "hypothesis": "价格门槛",
+      "action": "核查不同精度下的提前判断"
     }
   ],
-  "resume": "按 design1097.md 复核精度和最新公布时点。",
+  "resume": "按 design1097.md 用历史精确工业资料对账。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",

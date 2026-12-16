@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "employment-output-calendar",
+  "assets": [
+    "EMPLOY",
+    "INDPRO"
+  ],
+  "claim": "就业报告对同一统计月的工业变化提供历史估计信息，未通过跨时段绝对误差与多重检验。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/freeze1060.md",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1060/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1060/independent.json",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1060/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "按真实公布日期排序。"
+  ],
+  "counterexamples": [
+    "同月估计不意味着未来完整月存在优势。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1966-05..2026-10",
+  "dependency": []
+}

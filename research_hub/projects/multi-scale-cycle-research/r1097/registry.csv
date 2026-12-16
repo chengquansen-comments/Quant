@@ -1,0 +1,13 @@
+series,asof,url,initial,status,sha256
+CPIAUCSL,2026-10-14,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-10-14&cosd=2025-11-01&coed=2026-10-14,ok,ok,7d112d79313f88e0121d3e95b8cf1edeb6ef6e3fa9523a899c05656e04833d85
+CPIAUCSL,2026-11-10,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-11-10&cosd=2025-11-01&coed=2026-11-10,ok,ok,95c77a342bca2e31f6d6185af9b486d7d2da0c01183f27b746476118b6c79ce9
+CPIAUCSL,2026-12-10,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-12-10&cosd=2025-11-01&coed=2026-12-10,ok,ok,f3d7dfa4113c12df973750231fb80a823599b2e30105c9205a6c9092b80b8efd
+CPIAUCSL,2026-12-15,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=2026-12-15&cosd=2025-11-01&coed=2026-12-15,ok,ok,619d5f5704d98cf84d08eaab711b615df03416ee7a8c228f0c3d13dc183f13fd
+CPILFESL,2026-10-14,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPILFESL&vintage_date=2026-10-14&cosd=2025-11-01&coed=2026-10-14,ok,ok,1d8f03b71f7a733f35250cbb0176b225d40c65768751c6778a9dde02209bad60
+CPILFESL,2026-11-10,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPILFESL&vintage_date=2026-11-10&cosd=2025-11-01&coed=2026-11-10,ok,ok,6dc9cded791179d8511d1dcc7447e4c552743d78483c47477a3b8573be958312
+CPILFESL,2026-12-10,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPILFESL&vintage_date=2026-12-10&cosd=2025-11-01&coed=2026-12-10,ok,ok,93a9774f16695179e7a4081d29fa74d2a909c8d9a0d480abc0b53fb916cd429a
+CPILFESL,2026-12-15,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPILFESL&vintage_date=2026-12-15&cosd=2025-11-01&coed=2026-12-15,ok,ok,03b7fe83dce83a6777f5564f6a6371f9825350d6f28b182904208d11ad9aaa2c
+INDPRO,2026-10-16,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=INDPRO&vintage_date=2026-10-16&cosd=2025-11-01&coed=2026-10-16,ok,ok,57a5e5f328d360dd40a68fad33592616bb6361699df6215721a295db9525c08d
+INDPRO,2026-11-17,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=INDPRO&vintage_date=2026-11-17&cosd=2025-11-01&coed=2026-11-17,ok,ok,493819696f4ba9d7467755a922c5879b03564d96d6f3ce898df71882fff4d56c
+INDPRO,2026-11-24,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=INDPRO&vintage_date=2026-11-24&cosd=2025-11-01&coed=2026-11-24,ok,ok,6b7d798803406e59b2aca249783c11bc74de601dd4503fde3950b95fb8b48882
+INDPRO,2026-12-15,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=INDPRO&vintage_date=2026-12-15&cosd=2025-11-01&coed=2026-12-15,ok,ok,e8ba84fbe071a9c61ff469fc81bd6e5a48b97c3798229277943c1a640db3bb61

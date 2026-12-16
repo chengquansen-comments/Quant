@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "price-gap-vs-forward",
+  "assets": [
+    "SOXX",
+    "SPY",
+    "CPI"
+  ],
+  "claim": "CPI 首报偏差与半导体相对大盘前收至开盘的联动未持续至当日余下时段。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1045/parts.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1046/comparisons.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/535297cddcff667d121a48a311460f28f9cc5365/research_hub/projects/multi-scale-cycle-research/r1046/common.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "日线开盘字段和收盘分开，前收至开盘可含其他消息。"
+  ],
+  "counterexamples": [
+    "85 次开盘后预测向复杂基线加入 CPI 使误差增加约 3.16%。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-01..2026-10",
+  "dependency": []
+}
