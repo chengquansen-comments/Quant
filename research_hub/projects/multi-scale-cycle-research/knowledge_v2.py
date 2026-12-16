@@ -536,3 +536,22 @@ store("spf-bins-vs-errors",macro1560,"调查概率没有击败先前已成熟预
 store("spf-quarter-clusters",macro1560,"16 个同比负增长季度只来自三段连续下行，起点均未得到半数概率提示。",["RGDP"],
     "1999..2026",["r1555/episodes.csv","r1556/removals.csv","r1560/starts.csv"],
     ["仅统计有前一季的首次转负。"],["删除贡献最大两段后一年期平均误差变号。"])
+macro1609="35eaa6b93ae5d22e2cb384f4d1c7499fde166803"
+store("mro-quarter-forecast",macro1609,"已知公告决议后未来三季 MRO 调查均值的平方误差仍明显低于不变预测，但绝对误差都高于同次中位数。",["MRO"],
+    "2002Q1..2024Q3",["r1569/pairs.json","r1569/controls.csv","r1569/results.json"],
+    ["只核对主要再融资利率。"],["上行次数不足，季度水平的相对准确也不等于转向预警。"],"insufficient_evidence",True)
+store("policy-post-fix",macro1609,"半年和一年定盘的政策预期增量对分离区间不稳定。",["EURUSD"],
+    "2002Q1..2024Q3",["r1573/metrics.csv","r1575/scores.csv"],
+    ["同一批公开后定盘。"],["中位数输入一侧仅 5 到 6 次。"],"insufficient_evidence")
+store("spf-distant-fx",macro1609,"第三季汇率预期改善模型平方误差后，仍落后于汇率不变。",["EURUSD"],
+    "2002Q1..2026Q4",["r1582/pairs.json","r1582/controls.csv","r1582/results.json"],
+    ["问卷对应的季度终点和均值分开。"],["252 个定盘日只属诊断。"],"insufficient_evidence",True)
+store("energy-error-rotation",macro1609,"受访者内能源变化与两年实际增长误差同向，但移动最初一个年度组后相关更高。",["RGDP","OIL","EURUSD"],
+    "2011..2026",["r1590/pairs.json","r1590/rotations.csv","r1590/tests.csv"],
+    ["以目标季度年份成组。"],["首个年度组仅一条，不能解释为相隔一年。"],"insufficient_evidence",True)
+store("energy-survey-change",macro1609,"一年后的同目标增长预期修正，增添能源假设后复杂模型均方误差增加 3.47%。",["RGDP","HICP"],
+    "2002..2026",["r1595/summary.csv","r1598/models.csv","r1600/scores.csv"],
+    ["R1517 日期与当时已知货币政策。"],["独立时间段只剩 13 个。"],"insufficient_evidence")
+store("brent-distant-price",macro1609,"第三季平均布伦特预测相对报价不变的改善在删除两个最有利原点后反转。",["BRENT"],
+    "2011Q2..2025Q4",["r1609/pairs.json","r1609/controls.csv","r1609/results.json"],
+    ["价格发布日期逐版本核验。"],["2016 与 2020 的两次报告影响大，分离窗口只有 15 个。"],"insufficient_evidence",True)

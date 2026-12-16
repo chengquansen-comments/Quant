@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "energy-survey-change",
+  "assets": [
+    "RGDP",
+    "HICP"
+  ],
+  "claim": "一年后的同目标增长预期修正，增添能源假设后复杂模型均方误差增加 3.47%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1595/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1598/models.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1600/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "R1517 日期与当时已知货币政策。"
+  ],
+  "counterexamples": [
+    "独立时间段只剩 13 个。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2002..2026",
+  "dependency": []
+}

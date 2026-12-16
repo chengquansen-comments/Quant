@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "policy-post-fix",
+  "assets": [
+    "EURUSD"
+  ],
+  "claim": "半年和一年定盘的政策预期增量对分离区间不稳定。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1573/metrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1575/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一批公开后定盘。"
+  ],
+  "counterexamples": [
+    "中位数输入一侧仅 5 到 6 次。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2002Q1..2024Q3",
+  "dependency": []
+}

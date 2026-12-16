@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "energy-error-rotation",
+  "assets": [
+    "RGDP",
+    "OIL",
+    "EURUSD"
+  ],
+  "claim": "受访者内能源变化与两年实际增长误差同向，但移动最初一个年度组后相关更高。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1590/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1590/rotations.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1590/tests.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "以目标季度年份成组。"
+  ],
+  "counterexamples": [
+    "首个年度组仅一条，不能解释为相隔一年。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2011..2026",
+  "dependency": []
+}

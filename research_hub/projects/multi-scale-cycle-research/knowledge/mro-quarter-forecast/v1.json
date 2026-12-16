@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "mro-quarter-forecast",
+  "assets": [
+    "MRO"
+  ],
+  "claim": "已知公告决议后未来三季 MRO 调查均值的平方误差仍明显低于不变预测，但绝对误差都高于同次中位数。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1569/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1569/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1569/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "只核对主要再融资利率。"
+  ],
+  "counterexamples": [
+    "上行次数不足，季度水平的相对准确也不等于转向预警。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2002Q1..2024Q3",
+  "dependency": []
+}

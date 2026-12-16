@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "brent-distant-price",
+  "assets": [
+    "BRENT"
+  ],
+  "claim": "第三季平均布伦特预测相对报价不变的改善在删除两个最有利原点后反转。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1609/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1609/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1609/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "价格发布日期逐版本核验。"
+  ],
+  "counterexamples": [
+    "2016 与 2020 的两次报告影响大，分离窗口只有 15 个。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2011Q2..2025Q4",
+  "dependency": []
+}

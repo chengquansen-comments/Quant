@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "spf-distant-fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "claim": "第三季汇率预期改善模型平方误差后，仍落后于汇率不变。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1582/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1582/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/35eaa6b93ae5d22e2cb384f4d1c7499fde166803/research_hub/projects/multi-scale-cycle-research/r1582/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "问卷对应的季度终点和均值分开。"
+  ],
+  "counterexamples": [
+    "252 个定盘日只属诊断。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2002Q1..2026Q4",
+  "dependency": []
+}
