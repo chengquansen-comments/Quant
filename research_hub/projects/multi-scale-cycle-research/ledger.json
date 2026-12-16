@@ -118464,5 +118464,77 @@
     "outcome": "BLOCKED",
     "path": "r1385/scores.csv",
     "metric": "credit_sign_survival_Brier"
+  },
+  {
+    "id": "r1386-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1386/state.md"
+  },
+  {
+    "id": "r1387-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1387/state.md"
+  },
+  {
+    "id": "r1388-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1388/state.md"
+  },
+  {
+    "id": "r1389-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1389/state.md"
+  },
+  {
+    "id": "r1390-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1390/state.md"
+  },
+  {
+    "id": "r1391-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1391/state.md"
+  },
+  {
+    "id": "r1392-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1392/state.md"
+  },
+  {
+    "id": "r1393-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1393/state.md"
+  },
+  {
+    "id": "r1394-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1394/state.md"
+  },
+  {
+    "id": "r1395-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1395/state.md"
+  },
+  {
+    "id": "r1396-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1396/state.md"
+  },
+  {
+    "id": "r1397-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1397/state.md"
   }
 ]

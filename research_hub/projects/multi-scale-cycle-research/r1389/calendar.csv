@@ -1,0 +1,139 @@
+sheet,day,description,source_time,after_cutoff,alfred_day
+PostedUpdates,2025-12-23,"Initial nowcast of 2025:Q4 GDP growth:  GDP (Q3 1st estimate), Underlying detail tables, Advance Census manufacturing (M3-1), Industrial production",09:15:00,False,False
+PostedUpdates,2026-01-05,"ISM Manufacturing Index, (Possibly) Auto sales",10:00:00,False,True
+PostedUpdates,2026-01-08,"International trade (Full report), Wholesale trade",10:00:00,False,False
+PostedUpdates,2026-01-09,"Housing starts, Employment situation",08:30:00,False,False
+PostedUpdates,2026-01-14,"Retail trade, Producer Price Index, Existing-home sales",10:00:00,False,False
+PostedUpdates,2026-01-21,Construction spending,10:00:00,False,False
+PostedUpdates,2026-01-22,"Personal income and outlays, GDP (Q3 2nd estimate)",10:00:00,False,True
+PostedUpdates,2026-01-26,Advance Census manufacturing (M3-1) ,08:30:00,False,True
+PostedUpdates,2026-01-29,"International trade (Full report), Wholesale trade,  M3-2 Manufacturing",10:00:00,False,True
+PostedUpdates,2026-02-02,ISM Manufacturing Index,10:00:00,False,False
+PostedUpdates,2026-02-10,"Retail trade, Import and export prices",10:00:00,False,False
+PostedUpdates,2026-02-18,"Advance Census manufacturing (M3-1) , Housing starts, Industrial production",09:15:00,False,False
+PostedUpdates,2026-02-19,"Final nowcast of 2025:Q4 GDP growth:  International trade (Full report), Advance Economic Indicators",08:30:00,False,False
+PostedUpdates,2026-02-20,"Initial nowcast of 2026:Q1 GDP growth:  Personal income and outlays, NIPA underlying detail tables, New-home sales",08:30:00,False,False
+PostedUpdates,2026-02-24,Wholesale trade,10:00:00,False,False
+PostedUpdates,2026-02-27,"Construction spending, Producer Price Index",10:00:00,False,False
+PostedUpdates,2026-03-02,ISM Manufacturing Index,10:00:00,False,False
+PostedUpdates,2026-03-06,"Retail trade, Employment situation",10:00:00,False,False
+PostedUpdates,2026-03-12,"International trade (Full report)**, Housing starts",10:00:00,False,False
+PostedUpdates,2026-03-13,"Advance Census manufacturing (M3-1) , GDP (Q4 2nd estimate), Personal income and outlays",08:30:00,False,False
+PostedUpdates,2026-03-19,"New-home sales, Wholesale trade",10:00:00,False,False
+PostedUpdates,2026-03-23,Construction spending,10:00:00,False,False
+PostedUpdates,2026-04-01,"Retail sales + inventories, ISM Manufacturing Index",10:00:00,False,False
+PostedUpdates,2026-04-02,International trade (Full report) **,10:00:00,False,False
+PostedUpdates,2026-04-07,Advance Census manufacturing (M3-1) ,08:30:00,False,True
+PostedUpdates,2026-04-09,"GDP (Q4 3rd estimate), Personal income and outlays, NIPA underlying detail tables, Wholesale trade",10:00:00,False,True
+PostedUpdates,2026-04-21,Retail sales + inventories,10:00:00,False,True
+PostedUpdates,2026-04-29,"Final nowcast of 2026:Q1 GDP growth:  Advance Census manufacturing (M3-1), Housing starts, Advance Economic Indicators",08:30:00,False,True
+PostedUpdates,2026-04-30,"Initial nowcast of 2026:Q2 GDP growth:  GDP (Q1 1st estimate), Personal income and outlays, NIPA underlying detail tables",08:30:00,False,True
+PostedUpdates,2026-05-01,ISM Manufacturing Index,10:00:00,False,True
+PostedUpdates,2026-05-05,"International trade (Full report), New-home sales, ISM Services",10:00:00,False,True
+PostedUpdates,2026-05-07,Construction spending,10:00:00,False,True
+PostedUpdates,2026-05-08,"Employment situation, Wholesale trade",10:00:00,False,True
+PostedUpdates,2026-05-14,"Retail sales + inventories, Import and export prices",10:00:00,False,True
+PostedUpdates,2026-05-21,Housing starts,08:30:00,False,True
+PostedUpdates,2026-05-28,"GDP (Q1 2nd estimate), Personal income and outlays, NIPA underlying detail tables, Advance Census manufacturing (M3-1), New-home sales",10:00:00,False,True
+PostedUpdates,2026-06-01,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-06-09,"International trade (Full report), Wholesale trade, Existing-home sales",10:00:00,False,True
+PostedUpdates,2026-06-16,"Housing starts, Import and export prices",08:30:00,False,True
+PostedUpdates,2026-06-17,Retail sales + inventories,10:00:00,False,True
+PostedUpdates,2026-06-25,"GDP (Q1 3rd estimate), Personal income and outlays, NIPA underlying detail tables, Advance Census manufacturing (M3-1) ",08:30:00,False,True
+PostedUpdates,2026-07-01,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-07-07,International trade (Full report)**,10:00:00,False,True
+PostedUpdates,2026-07-08,Wholesale trade,10:00:00,False,True
+PostedUpdates,2026-07-16,Retail sales + inventories,10:00:00,False,True
+PostedUpdates,2026-07-17,"Housing starts, Import and export prices, Industrial production",09:15:00,False,True
+PostedUpdates,2026-07-27,Advance Census manufacturing (M3-1) ,08:30:00,False,True
+PostedUpdates,2026-07-28,Final nowcast of 2026:Q2 GDP growth:  Advance Economic Indicators,08:30:00,False,True
+PostedUpdates,2026-07-30,"Initial nowcast of 2026:Q3 GDP growth:  GDP (Q2 1st estimate), Personal income and outlays, NIPA underlying detail tables",08:30:00,False,True
+PostedUpdates,2026-08-03,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-08-04,"International trade (Full report), M3-2 Manufacturing (Full report)",10:00:00,False,True
+PostedUpdates,2026-08-06,Wholesale trade,10:00:00,False,True
+PostedUpdates,2026-08-14,Retail sales + inventories,10:00:00,False,True
+PostedUpdates,2026-08-18,"Housing starts, Import and export prices, Industrial production",09:15:00,False,True
+PostedUpdates,2026-08-26,"GDP (Q2 2nd estimate), Personal income and outlays, NIPA underlying detail tables, Advance Census manufacturing (M3-1) ",08:30:00,False,True
+PostedUpdates,2026-09-01,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-09-03,"International trade (Full report), ISM Services",10:00:00,False,True
+PostedUpdates,2026-09-10,"Wholesale trade, Producer Price Index, Existing-home sales",10:00:00,False,True
+PostedUpdates,2026-09-16,"Retail sales + inventories, Import and export prices",10:00:00,False,True
+PostedUpdates,2026-09-17,Housing starts,08:30:00,False,True
+PostedUpdates,2026-09-25,Advance Census manufacturing (M3-1) ,08:30:00,False,True
+PostedUpdates,2026-09-30,"GDP (Q2 3rd estimate), Personal income and outlays, NIPA underlying detail tables, Advance Economic Indicators",08:30:00,False,True
+PostedUpdates,2026-10-01,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-10-06,International trade (Full report)**,10:00:00,False,True
+PostedUpdates,2026-10-08,Wholesale trade,10:00:00,False,True
+PostedUpdates,2026-10-15,"Retail sales + inventories, Producer Price Index",10:00:00,False,True
+PostedUpdates,2026-10-20,Housing starts,08:30:00,False,True
+PostedUpdates,2026-10-27,"Advance Census manufacturing (M3-1) , New-home sales",10:00:00,False,True
+PostedUpdates,2026-10-28,Final nowcast of 2026:Q3 GDP growth:  Advance Economic Indicators,08:30:00,False,True
+PostedUpdates,2026-10-29,"Initial nowcast of 2026:Q4 GDP growth:  GDP (Q3 1st estimate), Personal income and outlays, NIPA underlying detail tables",08:30:00,False,True
+PostedUpdates,2026-11-02,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-11-04,"International trade (Full report), ISM Services",10:00:00,False,True
+PostedUpdates,2026-11-09,Wholesale trade,10:00:00,False,True
+PostedUpdates,2026-11-17,"Retail sales + inventories, Import and export prices, Industrial production",10:00:00,False,True
+PostedUpdates,2026-11-18,Housing starts,08:30:00,False,True
+PostedUpdates,2026-11-25,"GDP (Q3 2nd estimate), Personal income and outlays, NIPA underlying detail tables, Advance Census manufacturing (M3-1), New-home sales",10:00:00,False,True
+PostedUpdates,2026-12-01,"Construction spending, ISM Manufacturing Index",10:00:00,False,True
+PostedUpdates,2026-12-08,International trade (Full report)**,10:00:00,False,True
+PostedUpdates,2026-12-09,"Wholesale trade, Existing-home sales",10:00:00,False,True
+PostedUpdates,2026-12-16,"Retail sales + inventories, Industrial production",10:00:00,True,False
+PostedUpdates,2026-12-17,"Housing starts, Import and export prices",08:30:00,True,False
+PostedUpdates,2026-12-23,"GDP (Q3 3rd estimate), Personal income and outlays, NIPA underlying detail tables, Advance Census manufacturing (M3-1), New-home sales",10:00:00,True,False
+InternalUpdates,2026-03-18,"M3-2 Manufacturing (Full report), Producer Price Index",10:00:00,False,False
+InternalUpdates,2026-03-25,Import and export prices,08:30:00,False,False
+InternalUpdates,2026-04-03,"Employment situation, ISM Services",10:00:00,False,False
+InternalUpdates,2026-04-10,"M3-2 Manufacturing (Full report), Consumer Price Index, Monthly Treasury Statement",14:00:00,False,False
+InternalUpdates,2026-04-13,Existing-home sales,10:00:00,False,False
+InternalUpdates,2026-04-14,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-04-15,Import and export prices,08:30:00,False,False
+InternalUpdates,2026-04-16,Industrial production,09:15:00,False,False
+InternalUpdates,2026-05-04,M3-2 Manufacturing (Full report),10:00:00,False,False
+InternalUpdates,2026-05-11,Existing-home sales,10:00:00,False,False
+InternalUpdates,2026-05-12,"Consumer Price Index, Monthly Treasury Statement",14:00:00,False,False
+InternalUpdates,2026-05-13,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-05-15,Industrial production,09:15:00,False,False
+InternalUpdates,2026-05-29,Advance Economic Indicators,08:30:00,False,False
+InternalUpdates,2026-06-03,"M3-2 Manufacturing (Full report), ISM Services",10:00:00,False,False
+InternalUpdates,2026-06-05,Employment situation,08:30:00,False,False
+InternalUpdates,2026-06-10,"Consumer Price Index, Monthly Treasury Statement",14:00:00,False,False
+InternalUpdates,2026-06-11,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-06-15,Industrial production,09:15:00,False,False
+InternalUpdates,2026-06-24,New-home sales,10:00:00,False,False
+InternalUpdates,2026-06-26,Advance Economic Indicators,08:30:00,False,False
+InternalUpdates,2026-07-02,"Employment situation, M3-2 Manufacturing (Full report)",10:00:00,False,False
+InternalUpdates,2026-07-06,ISM Services,10:00:00,False,False
+InternalUpdates,2026-07-09,Existing-home sales,10:00:00,False,False
+InternalUpdates,2026-07-13,Monthly Treasury Statement,14:00:00,False,False
+InternalUpdates,2026-07-14,Consumer Price Index,08:30:00,False,False
+InternalUpdates,2026-07-15,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-07-24,New-home sales,10:00:00,False,False
+InternalUpdates,2026-08-05,ISM Services,10:00:00,False,False
+InternalUpdates,2026-08-07,Employment situation,08:30:00,False,False
+InternalUpdates,2026-08-11,Existing-home sales,10:00:00,False,False
+InternalUpdates,2026-08-12,"Consumer Price Index, Monthly Treasury Statement",14:00:00,False,False
+InternalUpdates,2026-08-13,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-08-25,New-home sales,10:00:00,False,False
+InternalUpdates,2026-08-27,Advance Economic Indicators,08:30:00,False,False
+InternalUpdates,2026-09-02,M3-2 Manufacturing (Full report),10:00:00,False,False
+InternalUpdates,2026-09-04,Employment situation,08:30:00,False,False
+InternalUpdates,2026-09-11,"Consumer Price Index, Monthly Treasury Statement",14:00:00,False,False
+InternalUpdates,2026-09-18,Industrial production,09:15:00,False,False
+InternalUpdates,2026-09-24,New-home sales,10:00:00,False,False
+InternalUpdates,2026-10-02,"M3-2 Manufacturing (Full report), Employment situation",10:00:00,False,False
+InternalUpdates,2026-10-05,ISM Services,10:00:00,False,False
+InternalUpdates,2026-10-13,Existing-home sales,10:00:00,False,False
+InternalUpdates,2026-10-14,Consumer Price Index,08:30:00,False,False
+InternalUpdates,2026-10-16,"Industrial production, Import and export prices",09:15:00,False,False
+InternalUpdates,2026-11-03,M3-2 Manufacturing (Full report),10:00:00,False,False
+InternalUpdates,2026-11-06,Employment situation,08:30:00,False,False
+InternalUpdates,2026-11-10,Consumer Price Index,08:30:00,False,False
+InternalUpdates,2026-11-12,"Monthly Treasury Statement, Existing-home sales",14:00:00,False,False
+InternalUpdates,2026-11-13,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-11-27,Advance Economic Indicators,08:30:00,False,False
+InternalUpdates,2026-12-03,ISM Services,10:00:00,False,False
+InternalUpdates,2026-12-04,Employment situation,08:30:00,False,False
+InternalUpdates,2026-12-10,"Consumer Price Index, Monthly Treasury Statement",14:00:00,False,False
+InternalUpdates,2026-12-15,Producer Price Index,08:30:00,False,False
+InternalUpdates,2026-12-28,Advance Economic Indicators,08:30:00,True,False

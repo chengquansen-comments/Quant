@@ -1,0 +1,32 @@
+{
+  "GDPTrackingModelDataAndForecasts.xlsx": {
+    "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx",
+    "sha256": "2136d7a77f464fd1b8c88b70d5c3c6681f52e248d2dbfed34d274fd29506820d",
+    "size": 11005590
+  },
+  "GDPNowcastDataReleaseDates.xlsx": {
+    "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/GDPNowcastDataReleaseDates.xlsx",
+    "sha256": "5d5855f981d2be62c8c2161deb9a87c8aa9d165cced903fb294947e318a31324",
+    "size": 16944
+  },
+  "estimates": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPNOW",
+    "sha256": "7a0c622d719bb27fe2b17430e98258b74e33ef76182ae614a44033daf1e2ae1f",
+    "size": 1146
+  },
+  "nowcast": {
+    "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GDPNOW",
+    "sha256": "c8bf5469543f38c726598ce7e2d25f1f7f47d9fdfc5c35435f3bd24732b156cc",
+    "size": 97480
+  },
+  "gdp": {
+    "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GDPC1",
+    "sha256": "84d0212c2a516827dad645c0b5a487aec1484b5f3fbb918e36d8affa7af5acf0",
+    "size": 65122
+  },
+  "list": {
+    "url": "https://alfred.stlouisfed.org/release/downloaddates?rid=386",
+    "sha256": "53ae1f7f9cd03c92a84a088487242922093179cfeb58482dc3372753009d6ce8",
+    "size": 30409
+  }
+}

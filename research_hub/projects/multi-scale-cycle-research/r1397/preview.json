@@ -1,0 +1,22 @@
+{
+  "protocol": "GDP-NOW-PREVIEW 1.0",
+  "status": "UNSCORED",
+  "as_of": "2026-12-15 NY close",
+  "quarter": "2026Q4",
+  "gdpnow": 1.508,
+  "posted": 1.5,
+  "published": "2026-12-09",
+  "prior_spf": 2.2707,
+  "previous_first": 3.36961894136,
+  "previous_latest": 4.28193336757,
+  "previous_first_day": "2026-10-29",
+  "previous_latest_day": "2026-11-25",
+  "inputs": {
+    "r1387/gdp.csv": "ecf7bbe4bb317b5b4b651c1ffcaea801dab79584a050fd120d016e68a718a142",
+    "r1387/nowcasts.csv": "2c79df5644c72953b624da1fe2050ec02fd0c143c09c1aff88bdee6aca8c9747",
+    "r1389/posted.csv": "033397a6c722063e5e8f749d18ae292c4170e631c6d45e7bc9c1efc9a508ec32",
+    "r426/inputs.json": "c664d57484fd83636b29469b6f65236bb1dbe512bc4383246ab59064021cb832",
+    "design1397.md": "f8b95a2592a2c1acc12adfa2a576a21bb9c315b9aa1397e4d07a2467ad448f48"
+  },
+  "recorded_utc": "2026-12-16T05:25:38.416862+00:00"
+}
