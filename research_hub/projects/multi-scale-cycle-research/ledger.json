@@ -125102,5 +125102,365 @@
     "skill": 0.43777076920987645,
     "metric": "ECB_MRO_avg_MSE_vs_hold",
     "path": "r1569/results.json"
+  },
+  {
+    "id": "r1570-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1570/state.md"
+  },
+  {
+    "id": "r1571-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1571/state.md"
+  },
+  {
+    "id": "r1572-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1572/state.md"
+  },
+  {
+    "id": "r1573-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1573/state.md"
+  },
+  {
+    "id": "r1574-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1574/state.md"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-target-1",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.00812689760278,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-target-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.0593094566517,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-target-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.108203662736,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-target-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.104524212373,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-target-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.11632939465,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-target-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.187077610488,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-vol-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0846417963392,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-vol-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00777273225639,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-vol-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0868646830386,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-vol-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0764290464514,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURGBP-vol-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.244497498148,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-target-1",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.087588375622,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-target-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.090652749213,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-target-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0867721736672,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-target-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0580540594199,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-target-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.0669808329105,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-target-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.0646558560142,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-vol-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0938831333644,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-vol-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0781428990129,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-vol-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0659371953487,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-vol-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0463586928383,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-EURUSD-vol-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.241747582368,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-target-1",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0899466059721,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-target-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0546185271853,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-target-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0655521364147,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-target-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0688911732716,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-target-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0134454831486,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-target-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.201292253661,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-vol-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0798916818741,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-vol-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0552682557472,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-vol-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.120856095254,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-vol-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.126137830984,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1575-MRO-FX-GBPUSD-vol-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.411634384607,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1575/scores.csv",
+    "metric": "MRO_FX_MSE_increment_vs_C"
   }
 ]
