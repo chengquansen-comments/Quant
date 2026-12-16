@@ -95882,5 +95882,785 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1115/state.md"
+  },
+  {
+    "id": "r1116-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1116/state.md"
+  },
+  {
+    "id": "r1117-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1117/state.md"
+  },
+  {
+    "id": "r1118-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1118/state.md"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-BTCUSDT-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.103080134733,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-BTCUSDT-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.123736529426,
+    "n": 83,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-BTCUSDT-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.030663223546,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-BTCUSDT-60",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0483938058676,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-BTCUSDT-60",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.110198503703,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-BTCUSDT-60",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.100591517341,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-BTCUSDT-360",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0273912352153,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-BTCUSDT-360",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0471982842962,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-BTCUSDT-360",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0351392708827,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-BTCUSDT-1440",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0599970795765,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-BTCUSDT-1440",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0295341382581,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-BTCUSDT-1440",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0207321130898,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-BTCUSDT-10080",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0780028975158,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-BTCUSDT-10080",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0275440157781,
+    "n": 75,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-BTCUSDT-10080",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0412452050427,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-BTCUSDT-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.209296647263,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-BTCUSDT-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.12093176074,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-BTCUSDT-60",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.25120367523,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-BTCUSDT-60",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0974923583613,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-BTCUSDT-360",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.162291450182,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-BTCUSDT-360",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0939465770382,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-BTCUSDT-1440",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00193342025505,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-BTCUSDT-1440",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0637127580008,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-BTCUSDT-10080",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0334767466947,
+    "n": 53,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-BTCUSDT-10080",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.236401807044,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETHUSDT-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0870044887132,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETHUSDT-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.188269851849,
+    "n": 83,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETHUSDT-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0216313114985,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETHUSDT-60",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0794245396112,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETHUSDT-60",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.13143755163,
+    "n": 83,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETHUSDT-60",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0365449931973,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETHUSDT-360",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0213410009083,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETHUSDT-360",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0388971884913,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETHUSDT-360",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0175367470686,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETHUSDT-1440",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0663021694368,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETHUSDT-1440",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0359886046319,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETHUSDT-1440",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0158307041625,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETHUSDT-10080",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.117235018815,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETHUSDT-10080",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0285541467795,
+    "n": 75,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETHUSDT-10080",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0547879405361,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETHUSDT-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.186150745384,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETHUSDT-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0491741320877,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETHUSDT-60",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.224675543522,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETHUSDT-60",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0398617039445,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETHUSDT-360",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.115370268393,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETHUSDT-360",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0604233958249,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETHUSDT-1440",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0182047667725,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETHUSDT-1440",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0343948394169,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETHUSDT-10080",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0141379991707,
+    "n": 53,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETHUSDT-10080",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.153575851078,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETH_BTC-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.052373248326,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETH_BTC-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.101083679109,
+    "n": 83,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETH_BTC-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0361757136057,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.086826081675,
+    "n": 81,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.130441574811,
+    "n": 83,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0207617929434,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETH_BTC-360",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0130317990976,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETH_BTC-360",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0771572902763,
+    "n": 83,
+    "outcome": "EXPLORATORY",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETH_BTC-360",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0179854468386,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETH_BTC-1440",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0570360329215,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETH_BTC-1440",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0304625608208,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETH_BTC-1440",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0171323886249,
+    "n": 83,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-US_CPI-ETH_BTC-10080",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0571008821951,
+    "n": 74,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-JOBS-ETH_BTC-10080",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0388431246304,
+    "n": 75,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-MBOS-ETH_BTC-10080",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0437297709287,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETH_BTC-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.222183536846,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETH_BTC-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0405314107831,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.226904477277,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETH_BTC-60",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0714630067751,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETH_BTC-360",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.104631551498,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETH_BTC-360",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0187603361323,
+    "n": 26,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETH_BTC-1440",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0607739269397,
+    "n": 58,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETH_BTC-1440",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0789209717172,
+    "n": 25,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-FOMC-ETH_BTC-10080",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00899402839859,
+    "n": 53,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1119-SPOT-CLOCK-SLOOS-ETH_BTC-10080",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.108508554452,
+    "n": 23,
+    "outcome": "BLOCKED",
+    "path": "r1119/scores.csv",
+    "metric": "intraday_log_RMS_release_MSE"
+  },
+  {
+    "id": "r1120-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1120/state.md"
+  },
+  {
+    "id": "r1121-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1121/state.md"
   }
 ]
