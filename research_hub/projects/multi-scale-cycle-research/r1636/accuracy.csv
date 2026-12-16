@@ -1,0 +1,7 @@
+sample,method,n,events,calls,same,wrong,up,down,early,median,first,last
+all,quick,105,13,13,13,0,7,6,0,20,13,22
+all,pure,105,13,13,11,2,6,5,0,20,15,22
+all,warning,105,13,17,13,4,7,6,,,,
+old,quick,95,11,11,11,0,6,5,0,19,13,22
+old,pure,95,11,11,9,2,5,4,0,19,15,22
+old,warning,95,11,14,11,3,6,5,,,,
