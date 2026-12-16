@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "hicp-fixing-risk",
+  "assets": [
+    "EURUSD",
+    "HICP"
+  ],
+  "claim": "通胀快报后五日欧元风险扩展未在两个误差指标上胜过 21 日波动延续。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1647/common.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1650/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1650/results.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "按两种时钟和两种入窗日期复核。"
+  ],
+  "counterexamples": [
+    "快报至正式月报前的窗口也未通过。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}

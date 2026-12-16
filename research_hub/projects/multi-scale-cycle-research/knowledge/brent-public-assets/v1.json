@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "brent-public-assets",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOXX",
+    "GLD",
+    "TLT"
+  ],
+  "claim": "新增布伦特报价在 139 个计分问题中没有同时战胜两类基准和通过时钟扰动。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1626/check.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1628/primary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1629/scores.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "输入止于四周期皆有数据时。"
+  ],
+  "counterexamples": [
+    "三币篮子无可训练样本。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016..2026",
+  "dependency": []
+}

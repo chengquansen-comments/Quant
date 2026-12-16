@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "hicp-conditional-confirmation",
+  "assets": [
+    "HICP"
+  ],
+  "claim": "三月同比变化的快报判断在 30 次实际转向中均命中，但能证明预警有误的机会只有 6 次。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1642/main.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1642/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1642/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "Agent 核对全部记录与事件，统计主程序复算。"
+  ],
+  "counterexamples": [
+    "仅属历史同月确认，不能视为实体领先。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007-01..2026-10",
+  "dependency": []
+}

@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "brent-lag-calendar",
+  "assets": [
+    "BRENT",
+    "CPI"
+  ],
+  "claim": "81 个四周油价确认中一年内都等到 CPI 转向公告，但真正早于首次反向经济月的只有 37 个，去重为 23 个。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1614/support.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1616/turns.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1617/same_day.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "完全相同的可评分原点。"
+  ],
+  "counterexamples": [
+    "同日排除令市场信用失去大部分样本。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2011..2026",
+  "dependency": []
+}

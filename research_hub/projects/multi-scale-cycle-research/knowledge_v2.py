@@ -555,3 +555,22 @@ store("energy-survey-change",macro1609,"一年后的同目标增长预期修正�
 store("brent-distant-price",macro1609,"第三季平均布伦特预测相对报价不变的改善在删除两个最有利原点后反转。",["BRENT"],
     "2011Q2..2025Q4",["r1609/pairs.json","r1609/controls.csv","r1609/results.json"],
     ["价格发布日期逐版本核验。"],["2016 与 2020 的两次报告影响大，分离窗口只有 15 个。"],"insufficient_evidence",True)
+macro1650="d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212"
+store("brent-lag-calendar",macro1650,"81 个四周油价确认中一年内都等到 CPI 转向公告，但真正早于首次反向经济月的只有 37 个，去重为 23 个。",["BRENT","CPI"],
+    "2011..2026",["r1614/support.csv","r1616/turns.csv","r1617/same_day.csv"],
+    ["完全相同的可评分原点。"],["同日排除令市场信用失去大部分样本。"])
+store("brent-turn-frequency",macro1650,"半年 CPI 与信用转向概率增量均未超过严格门槛。",["BRENT","CPI","NFCICREDIT"],
+    "2011..2026",["r1621/metrics.csv","r1622/scores.csv"],
+    ["由当日信息预测严格晚于当次报告的经济区间。"],["转向原点只有 18 个分离窗口。"],"insufficient_evidence")
+store("brent-public-assets",macro1650,"新增布伦特报价在 139 个计分问题中没有同时战胜两类基准和通过时钟扰动。",["BTCUSDT","ETHUSDT","SOXX","GLD","TLT"],
+    "2016..2026",["r1626/check.csv","r1628/primary.csv","r1629/scores.csv"],
+    ["输入止于四周期皆有数据时。"],["三币篮子无可训练样本。"],"insufficient_evidence")
+store("hicp-first-conflicts",macro1650,"2017 年 8 月以来欧元区总通胀首发档与 224 份公告标题有 4 处不同。",["HICP"],
+    "2017-08..2026-12",["r1631/published.csv","edition1632.md"],
+    ["按原始新闻稿核对当前同月确认研究。"],["不能将定义改变后的差值一律解释为常规修订。"])
+store("hicp-conditional-confirmation",macro1650,"三月同比变化的快报判断在 30 次实际转向中均命中，但能证明预警有误的机会只有 6 次。",["HICP"],
+    "2007-01..2026-10",["r1642/main.csv","r1642/pairs.json","r1642/results.json"],
+    ["Agent 核对全部记录与事件，统计主程序复算。"],["仅属历史同月确认，不能视为实体领先。"],"insufficient_evidence",True)
+store("hicp-fixing-risk",macro1650,"通胀快报后五日欧元风险扩展未在两个误差指标上胜过 21 日波动延续。",["EURUSD","HICP"],
+    "2007..2026",["r1647/common.csv","r1650/pairs.json","r1650/results.json"],
+    ["按两种时钟和两种入窗日期复核。"],["快报至正式月报前的窗口也未通过。"],"falsified_hypothesis",True)

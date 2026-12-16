@@ -1,0 +1,25 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "hicp-first-conflicts",
+  "assets": [
+    "HICP"
+  ],
+  "claim": "2017 年 8 月以来欧元区总通胀首发档与 224 份公告标题有 4 处不同。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/r1631/published.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d4f20d3f8e7dceb92b5b912a1ac4a6e1657a3212/research_hub/projects/multi-scale-cycle-research/edition1632.md"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按原始新闻稿核对当前同月确认研究。"
+  ],
+  "counterexamples": [
+    "不能将定义改变后的差值一律解释为常规修订。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-08..2026-12",
+  "dependency": []
+}
