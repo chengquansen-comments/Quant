@@ -1,0 +1,34 @@
+{
+  "n": 2290,
+  "tests": 224,
+  "groups": [
+    {
+      "h": 0,
+      "n": 173,
+      "skill": 0.18102585229124052,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "h": 1,
+      "n": 172,
+      "skill": 0.07449196798103905,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "h": 3,
+      "n": 169,
+      "skill": 0.09366750813905161,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "h": 6,
+      "n": 165,
+      "skill": 0.12163173881076768,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}

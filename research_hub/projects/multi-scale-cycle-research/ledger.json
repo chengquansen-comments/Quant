@@ -138156,5 +138156,45 @@
     "outcome": "BLOCKED",
     "path": "r1793/scores.csv",
     "metric": "PPI_to_HICP_flash_MSE_vs_C"
+  },
+  {
+    "id": "EA-PPI-FORECAST-0",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 173,
+    "outcome": "REJECTED",
+    "skill": 0.18102585229124052,
+    "metric": "PPI_flash_MSE_vs_C",
+    "path": "r1794/results.json"
+  },
+  {
+    "id": "EA-PPI-FORECAST-1",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 172,
+    "outcome": "REJECTED",
+    "skill": 0.07449196798103905,
+    "metric": "PPI_flash_MSE_vs_C",
+    "path": "r1794/results.json"
+  },
+  {
+    "id": "EA-PPI-FORECAST-3",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 169,
+    "outcome": "REJECTED",
+    "skill": 0.09366750813905161,
+    "metric": "PPI_flash_MSE_vs_C",
+    "path": "r1794/results.json"
+  },
+  {
+    "id": "EA-PPI-FORECAST-6",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 165,
+    "outcome": "BLOCKED",
+    "skill": 0.12163173881076768,
+    "metric": "PPI_flash_MSE_vs_C",
+    "path": "r1794/results.json"
   }
 ]
