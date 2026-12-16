@@ -1,0 +1,9 @@
+# EA-NEWS-ASSETS 1.1 · 欧洲工业首报与 BTC 三十日风险
+
+R1678 在主时钟支持充足的组合中，发现工业生产对 BTC 风险有双模型增量且扩展复杂模型胜过历史均值与近期延续，但迟一日和删除两段有反证。固定此项，不改变拒绝。独立程序仅用更正后的 r1672/information.csv 中 source=I、delay=0，r1652/production.csv 日期和 rate，R1215 官方汇率原件（get1215.py 仅定位 ZIP 路径）与 r1215/inputs.json，以及本地原始行情与 snapshot.json，必要时可读 source18.py 用于原始 DuckDB 视图。不得使用主程序和本次结果。输出 review1679.py、r1679/independent.csv 和 r1679/independent_tests.csv。
+
+取 H:/Quant/data/local/data_center/normalized/manifest.json 逐份清单内的 bars，source=binance, market=spot, interval=1d, symbol=BTCUSDT。session 日期为 UTC 交易日。质量 PASS、正值且 high/low 包含开收盘，volume 非负，close_time 为 UTC 日末毫秒才可用。取 100×ln(close)。公告日 t 是信息表 origin 列，工业 news 与 production.csv 匹配。切点 release 为卢森堡当地 t+1 自然日 00:00 转 UTC，时间输出仅需 day 当地 t、origin 为预测起点 BTC 的 UTC session 日期、end 为 origin 加 30 个 UTC 日。输入用严格早于 release 的最后收盘 j。first 是严格晚于 release 的首个收盘 i；close 为再迟一日；day 为严格晚于卢森堡 t+2 日 00:00 的第一个收盘。后两者在 BTC 重合。三种时钟都固定 j 和 release，不改用新信息。j−63 到 j、origin 到 end 的报价均须连续。mature 取 end 实际日末收盘加 72 小时，在 2026-12-16 上海 00:00 以前。每个 schedule 分别用历史 mature 严格早于 release 的样本，至少 24 个成熟标签。
+
+目标 truth 为未来 30 个日对数变化（乘 100）均方根的自然对数。U 为过去成熟目标均值，hold 为截至 j 的 21 日风险。S 用最近 21 日累计变化和风险、im、iq。C 用最近 21、5、63 日累计与风险，严格早于欧元区公告日期的最后 ECB 欧元兑美元参考价相对 21 笔前的变化（100 倍自然对数比），以及 im,iq,py,pq,pending,provisional,rate,net,bank,demand。Sx 与 Cx 分别增加 news。用训练总体标准差标准化，岭 4，截距不罚，标准差小于 1e−12 置一。r1679/independent.csv 列 schedule,day,origin,end,n_train,news,truth,U,hold,S,C,Sx,Cx，日期 ISO，schedule 为 first、close、day。
+
+比较 Sx 对 S、Cx 对 C、Cx 对 U、Cx 对 hold、Cx 对 Sx，按 day 的日历年聚类。每对每块长重置 numpy default_rng(20261216)，生成 99999 行 ceil(组数/块长) 列起点在 [0,组数) 间的整数，按 1、2 年连续循环块展开，按行截至原组数，以重抽年度差额（对手平方误差减候选平方误差）之和除以实际抽中总点数。p=(1+重抽均值至少原均值两倍的次数)/100000。r1679/independent_tests.csv 列 schedule,model,ref,block,n,p。保留四来源、15 类资产与成分区间、11 个期限目标、3 时钟、5 组对手及 2 块长，共 19800 倍校正。保留原始支持与删除要求。

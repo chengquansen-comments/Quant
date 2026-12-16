@@ -128816,5 +128816,5375 @@
     "skill": 0.02018932820527552,
     "metric": "EA_flash_news_MSE_vs_C",
     "path": "r1672/results.json"
+  },
+  {
+    "id": "r1673-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1673/state.md"
+  },
+  {
+    "id": "r1674-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1674/state.md"
+  },
+  {
+    "id": "r1675-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1675/state.md"
+  },
+  {
+    "id": "r1676-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1676/state.md"
+  },
+  {
+    "id": "r1677-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1677/state.md"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-change-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.083434016071,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-change-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0403993408209,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-change-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.314264762204,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-change-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0374539551296,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-change-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.139241638781,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-change-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0974055198051,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-risk-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.133416466968,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-risk-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.105557369589,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-risk-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0607044420007,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-risk-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00540214014092,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-BTCUSDT-all-risk-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00449622521868,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-change-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.17704991179,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-change-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0290536693648,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-change-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00164190452286,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-change-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.10066029475,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-change-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0419725244436,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-change-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0285107975278,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-risk-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.253531540833,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-risk-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.179565303139,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-risk-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0180481732449,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-risk-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0146236906171,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-DBC-all-risk-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.242659301925,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-change-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0104315171671,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-change-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.269688339007,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-change-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.246153736272,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-change-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.162705349851,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-change-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0234410282109,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-change-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.162692373135,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-risk-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0455712709909,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-risk-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0462401752143,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-risk-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0209253944261,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-risk-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0967602364695,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETHUSDT-all-risk-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0434713987146,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-change-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00783586883335,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-change-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0736461625341,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-change-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0466602177738,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-change-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0683669552078,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-change-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.103317004033,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-change-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0463220035808,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-risk-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0658687999727,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-risk-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00658237404175,
+    "n": 8,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-risk-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00974878629808,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-risk-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.051554918095,
+    "n": 5,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-ETH_BTC-all-risk-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0313195812854,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-change-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0118356138807,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-change-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0180702285601,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-change-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0276796171058,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-change-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0167622098753,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-change-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.101308385067,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-change-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00852166903595,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-risk-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0272733574403,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-risk-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.156525858747,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-risk-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.106476018455,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-risk-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0954021548941,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-GLD-all-risk-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.119810180697,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-change-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0169122516227,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-change-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0120425983223,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-change-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0105710212605,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-change-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0210676045927,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-change-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00413461678011,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-change-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0365024254159,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-risk-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.153317140536,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-risk-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.06048358678,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-risk-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0316236084148,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-risk-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0707261142184,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-HYG-all-risk-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.129494746991,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-change-1",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.030976366655,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-change-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.016605347872,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-change-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0414812635715,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-change-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00261174608913,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-change-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0183368971383,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-change-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00832864851172,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-risk-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0900851626935,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-risk-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0459855060615,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-risk-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.226180515802,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-risk-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.17083403277,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX-all-risk-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00393259182163,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-change-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0774490187319,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-change-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00374515695347,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-change-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0219076607419,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-change-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0220963386689,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-change-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0119489259511,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-change-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0121219594898,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-risk-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0347591994384,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-risk-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0895095898648,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-risk-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.22705946102,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-risk-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0988897316766,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SOXX_SPY-all-risk-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00405003857553,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-change-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0432851865422,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-change-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0130948303718,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-change-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0807557777549,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-change-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0184339683699,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-change-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.021001216894,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-change-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.194669091396,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-risk-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0297853747589,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-risk-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0430022465502,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-risk-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.110789467062,
+    "n": 12,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-risk-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0118569709956,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-SPY-all-risk-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.00556065063524,
+    "n": 7,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-change-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00318774059179,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-change-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0231001662578,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-change-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0833301762714,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-change-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0368068162333,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-change-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0113851154165,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-change-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00217597834942,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-risk-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0781843356525,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-risk-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0845839086279,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-risk-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.341386498845,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-risk-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0305427882162,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-TLT-all-risk-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0136705509492,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-change-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00124828270473,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-change-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0113466865248,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-change-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0474740993737,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-change-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0232893598493,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-change-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0182950972728,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-change-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0424394471917,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-risk-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0100453166003,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-risk-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0216713583346,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-risk-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.020256079227,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-risk-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0103954212484,
+    "n": 9,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-C-UUP-all-risk-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0057939599853,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-change-1",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0189740627679,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-change-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0109164190663,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-change-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0158716167442,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-change-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0552774807344,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-change-180",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0443416527363,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-risk-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0951646854579,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-risk-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0316233463472,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-risk-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0598317806474,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ALT-two-risk-180",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.060475740386,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-change-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0768355679006,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-change-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0424152607358,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-change-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.391817027908,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-change-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0251724838601,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-change-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00611839762927,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-change-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.00815705031634,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-risk-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.155690337566,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-risk-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0311733647571,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-risk-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0294432804918,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-risk-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0302588521061,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTCUSDT-all-risk-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.027553583446,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-change-1",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0340075813938,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-change-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0171880910995,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-change-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.00361786027716,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-change-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.11568141624,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-change-180",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0213490470996,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-risk-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0224845809121,
+    "n": 22,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-risk-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0464661838895,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-risk-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0144452370531,
+    "n": 17,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-BTC_ALT-two-risk-180",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0136368113021,
+    "n": 11,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-change-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00567769803273,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-change-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0121282512481,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-change-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0340556883267,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-change-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.071366833442,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-change-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0332065980401,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-change-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0170051068465,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-risk-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0843053409099,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-risk-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.194051485845,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-risk-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0130577191415,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-risk-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00651897149457,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-DBC-all-risk-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0119191041022,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-change-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0226938516441,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-change-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0810916689273,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-change-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0372793530008,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-change-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0550515605754,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-change-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0840925969607,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-change-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00876250449103,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-risk-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0575780136321,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-risk-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0741824995542,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-risk-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0156201224983,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-risk-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0549800555752,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETHUSDT-all-risk-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0102036171347,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-change-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0200142243017,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-change-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.224776949619,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-change-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.172122415564,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-change-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0106732953036,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-change-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0107574271922,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-change-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0161552880379,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-risk-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.103337113388,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-risk-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00624108687792,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-risk-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0086516245499,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-risk-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.019590328797,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-ETH_BTC-all-risk-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.0144035410559,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-change-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0106187345888,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-change-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0903021283555,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-change-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0267973029603,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-change-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.216044130408,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-change-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.153124878348,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-change-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0846921023251,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-risk-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.162788719302,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-risk-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.245086313923,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-risk-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0357865307679,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-risk-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0020073876899,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-GLD-all-risk-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00735735123052,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-change-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.243530515098,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-change-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.121804536404,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-change-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0134194383384,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-change-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0125766952055,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-change-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.00468075045917,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-change-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00882896737023,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-risk-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.17812934642,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-risk-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0128893344672,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-risk-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.013953622168,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-risk-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00427307380471,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-HYG-all-risk-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0215736205143,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-change-1",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.186046878296,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-change-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0987659936708,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-change-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.203048754141,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-change-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0316561597924,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-change-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00741402330523,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-change-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0422087020312,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-risk-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0946811161325,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-risk-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.208174421533,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-risk-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00867291254174,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-risk-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00839547020543,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX-all-risk-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0102927896511,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-change-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0408591368817,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-change-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.108845852097,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-change-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0530025103032,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-change-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0259006268866,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-change-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00989621453983,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-change-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0338883834539,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-risk-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.127383818703,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-risk-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0532189367881,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-risk-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0347112251367,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-risk-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00840347081301,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SOXX_SPY-all-risk-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00449859633149,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-change-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.183111774238,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-change-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.117213734737,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-change-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.273708790928,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-change-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0737521719952,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-change-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.00168663737794,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-change-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0309020910187,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-risk-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0760002355992,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-risk-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.334668656981,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-risk-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0154848883944,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-risk-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 8.28494299486e-06,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-SPY-all-risk-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0168355787446,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-change-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0220766242025,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-change-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0201724452399,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-change-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0100414858803,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-change-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.126197214769,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-change-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0646943451944,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-change-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00694003451277,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-risk-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.286529667779,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-risk-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0218226566701,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-risk-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0663145663295,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-risk-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0477639724634,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-TLT-all-risk-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0440023990121,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-change-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0207375125372,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-change-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0816351382701,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-change-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.148357567814,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-change-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.382232990266,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-change-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0513314956766,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-change-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00222072302778,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-risk-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.10589364995,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-risk-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.122107611636,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-risk-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0133515581739,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-risk-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00686674717609,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-I-UUP-all-risk-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.00681877801739,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-change-1",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.112523492559,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-change-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0151843964812,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-change-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.144289058682,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-change-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0581299391734,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-risk-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.139339484159,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-risk-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.320955327135,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ALT-two-risk-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0797566490446,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-change-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.278818431354,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-change-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.147934101336,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-change-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.754755803878,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-change-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -1.54238467657,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-change-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -2.23211526012,
+    "n": 33,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-change-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.407251143213,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-risk-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.386983593404,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-risk-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.110345889108,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-risk-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.693893407456,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-risk-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.441008391481,
+    "n": 33,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTCUSDT-all-risk-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -1.13986509685,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-change-1",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0663116794289,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-change-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0228226132532,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-change-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0421393768159,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-change-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0698767040813,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-risk-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.078434166955,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-risk-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0244748847249,
+    "n": 6,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-BTC_ALT-two-risk-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.00373061349117,
+    "n": 3,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-change-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -3.02449574311,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-change-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.366101604889,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-change-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0641962401797,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-change-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.156628653184,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-change-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -1.31656220894,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-change-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.106019886048,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-risk-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -1.01949401179,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-risk-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.448460583266,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-risk-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.13175070352,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-risk-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.628035930994,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-DBC-all-risk-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.31951724579,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-change-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.485434618344,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-change-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.885024460967,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-change-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.172484132839,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-change-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.334634449686,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-change-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0273547176689,
+    "n": 33,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-change-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0404481340285,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-risk-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.210274701345,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-risk-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.897131847946,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-risk-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -1.42065981088,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-risk-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.665474091117,
+    "n": 33,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETHUSDT-all-risk-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.377349944049,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-change-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.109736787564,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-change-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -2.44221792065,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-change-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.537153733889,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-change-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.251338247316,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-change-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.640849377615,
+    "n": 33,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-change-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.346414823403,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-risk-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.584825633307,
+    "n": 40,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-risk-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.203387626525,
+    "n": 39,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-risk-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -1.18794488633,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-risk-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.831483304226,
+    "n": 33,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-ETH_BTC-all-risk-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.302362473488,
+    "n": 28,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-change-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.298750838521,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-change-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.154991786894,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-change-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00127500738456,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-change-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.406994528309,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-change-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.453274127863,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-change-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.124988980063,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-risk-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0662866016609,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-risk-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0651431036704,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-risk-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0245229355055,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-risk-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.340191309384,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-GLD-all-risk-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.496843517978,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-change-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0239018511755,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-change-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0611813912599,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-change-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0469713655474,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-change-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.335273196144,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-change-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -2.50607172226,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-change-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0328829671419,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-risk-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.132517781713,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-risk-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.231212706286,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-risk-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.103117042973,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-risk-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -1.11617685567,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-HYG-all-risk-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.95392243647,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-change-1",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.356870920185,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-change-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.183304087346,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-change-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0765397501935,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-change-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0309827452976,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-change-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -2.59977994332,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-change-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.206988900941,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-risk-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.143844937307,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-risk-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0534063342337,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-risk-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.027993280351,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-risk-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.907574696063,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX-all-risk-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.571724590088,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-change-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.385862390183,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-change-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.399815818577,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-change-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0274219461453,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-change-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.149511690383,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-change-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.219733535193,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-change-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.304166635186,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-risk-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -1.28031662699,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-risk-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00919004026776,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-risk-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.381900319062,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-risk-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.26086687351,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SOXX_SPY-all-risk-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.227517167721,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-change-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.119884233551,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-change-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0330705856809,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-change-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0835062049995,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-change-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.208757447681,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-change-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -8.28674272177,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-change-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0705008889787,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-risk-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0271062855376,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-risk-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0333841767886,
+    "n": 47,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-risk-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0479140065919,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-risk-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.998044433242,
+    "n": 43,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-SPY-all-risk-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.885234907464,
+    "n": 38,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-change-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.343710183855,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-change-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.243969367358,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-change-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.10141766945,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-change-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0741359882763,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-change-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0931471137884,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-change-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.122428110324,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-risk-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0589914337813,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-risk-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0983995297175,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-risk-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.168036727583,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-risk-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.843585225393,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-TLT-all-risk-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.483266327257,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-change-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0137854875715,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-change-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.091484437895,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-change-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0170448626444,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-change-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.240812572723,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-change-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.645586546651,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-change-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -1.57213969035,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-risk-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.306853897582,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-risk-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.358543961803,
+    "n": 46,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-risk-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.105760912031,
+    "n": 45,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-risk-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -1.81215858896,
+    "n": 42,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-M-UUP-all-risk-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.845239080828,
+    "n": 37,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-change-1",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0214327494953,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-change-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0366811208298,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-change-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0857700463294,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-change-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.167695443649,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-change-180",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0343735690042,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-risk-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0189905214992,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-risk-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0315844963528,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-risk-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.0181280450077,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ALT-two-risk-180",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.237270153013,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-change-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0148491481682,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-change-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0290604802594,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-change-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.035530878636,
+    "n": 68,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-change-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0818696784324,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-change-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.137204985577,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-change-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.604974319626,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-risk-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0439486950616,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-risk-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0589750381809,
+    "n": 68,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-risk-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0118930458517,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-risk-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0131249310473,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTCUSDT-all-risk-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.401765856151,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-change-1",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.051814242501,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-change-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0502161401071,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-change-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0111964194179,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-change-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.101727276871,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-change-180",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.00537928809709,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-risk-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.00868142209201,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-risk-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0261707613963,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-risk-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.00393618740465,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-BTC_ALT-two-risk-180",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0936173858557,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-change-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.016340982527,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-change-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00153806523816,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-change-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.0231070137203,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-change-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0506193162135,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-change-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00696107309909,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-change-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.00195044760672,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-risk-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0204992035493,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-risk-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0113253735339,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-risk-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0242932907911,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-risk-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00787759610555,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-DBC-all-risk-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00173402584917,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-change-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00632733135338,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-change-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0331777196492,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-change-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0149052394963,
+    "n": 68,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-change-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0679878213551,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-change-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.141859004763,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-change-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.15913784513,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-risk-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0274744833834,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-risk-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0230915210053,
+    "n": 68,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-risk-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0118786146341,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-risk-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.00479933812655,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETHUSDT-all-risk-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.330527023896,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-change-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0367197895783,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-change-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0556320965363,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-change-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00605396584366,
+    "n": 68,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-change-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0190932544612,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-change-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00895498223418,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-change-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0351689304985,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-risk-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0174582935078,
+    "n": 70,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-risk-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00434504045492,
+    "n": 68,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-risk-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00390793977304,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-risk-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.00849756763624,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-ETH_BTC-all-risk-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.181977279045,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-change-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0131271282454,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-change-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0213259305135,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-change-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.033381040594,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-change-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.085376214287,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-change-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.100146882612,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-change-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.220984673683,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-risk-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00811596930173,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-risk-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00272873237641,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-risk-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0510988005681,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-risk-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0415132489237,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-GLD-all-risk-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.109678696772,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-change-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0434419471406,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-change-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0203629671512,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-change-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0274285017213,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-change-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0271759802736,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-change-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0547286318692,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-change-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.180813486743,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-risk-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00772316352609,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-risk-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00580154002897,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-risk-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0460328742941,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-risk-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0126253289092,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-HYG-all-risk-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0706319073574,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-change-1",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.035358291677,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-change-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0302677263689,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-change-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0733508131283,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-change-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0358106219922,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-change-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0198484449666,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-change-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.00943928673954,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-risk-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.105410807221,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-risk-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0649834306826,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-risk-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0351072932453,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-risk-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.00878856713316,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX-all-risk-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0387826990628,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-change-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00592398080355,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-change-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0355059547313,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-change-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.164462134427,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-change-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0207600882278,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-change-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0149488940917,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-change-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0174762484464,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-risk-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0656598202713,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-risk-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0480374684651,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-risk-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0197105771124,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-risk-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00781757248823,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SOXX_SPY-all-risk-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.000771687894216,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-change-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0213765748455,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-change-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0394618323028,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-change-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0239337221965,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-change-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0786125794561,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-change-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0218287347773,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-change-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.199360258328,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-risk-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0463062986004,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-risk-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0254855787491,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-risk-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0374410640699,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-risk-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0149507962133,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-SPY-all-risk-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.113021177245,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-change-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0138165332704,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-change-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0612108630598,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-change-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0446109303671,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-change-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0346847932144,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-change-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0562024419647,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-change-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.162468477824,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-risk-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0132571741866,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-risk-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0762059211727,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-risk-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00586666832224,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-risk-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00735398059162,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-TLT-all-risk-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0124124524554,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-change-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0337990271564,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-change-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0149361609754,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-change-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0161499344196,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-change-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0100915809712,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-change-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0337601195293,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-change-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0740117929155,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-risk-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0283590045795,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-risk-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0499141348628,
+    "n": 80,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-risk-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.018475481341,
+    "n": 78,
+    "outcome": "REJECTED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-risk-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -2.87371255768e-06,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
+  },
+  {
+    "id": "r1678-EA-ASSET-P-UUP-all-risk-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.016935234336,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1678/scores.csv",
+    "metric": "EA_release_asset_MSE_vs_C"
   }
 ]
