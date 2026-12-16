@@ -123690,5 +123690,35 @@
     "metric": "real_rate_funding_MSE",
     "outcome": "BLOCKED",
     "path": "r1479/results.json"
+  },
+  {
+    "id": "r1480-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1480/state.md"
+  },
+  {
+    "id": "r1481-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1481/state.md"
+  },
+  {
+    "id": "r1482-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1482/state.md"
+  },
+  {
+    "id": "r1483-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1483/state.md"
+  },
+  {
+    "id": "r1484-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1484/state.md"
   }
 ]
