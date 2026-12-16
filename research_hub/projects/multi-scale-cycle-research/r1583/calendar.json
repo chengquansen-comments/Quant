@@ -1,0 +1,9 @@
+{
+  "sha256": "a81534dd415c378440807527ae6249af12db0994c90b386c5418ca4a25e81369",
+  "series": "DCOILBRENTEU",
+  "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=DCOILBRENTEU",
+  "first": "2011-04-06",
+  "last": "2026-12-09",
+  "vintages": 812,
+  "batches": 82
+}

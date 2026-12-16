@@ -143,6 +143,7 @@ def append_screens(ledger,folder):
             if folder in ["r1566"]:ledger[-1]["metric"]={"r1566":"MRO_DFR_quarter_MSE_vs_announced_hold"}[folder]
             if folder in ["r1575"]:ledger[-1]["metric"]={"r1575":"MRO_FX_MSE_increment_vs_C"}[folder]
             if folder=="r1580":ledger[-1]["metric"]="EURUSD_MSE_vs_"+("hold" if row["model"]=="direct" else "C")
+            if folder in ["r1589"]:ledger[-1]["metric"]={"r1589":"EUR_oil_MSE_vs_C"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

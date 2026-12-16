@@ -125572,5 +125572,81 @@
     "skill": 0.10185664396604925,
     "metric": "ECB_FX_Q3_MSE_vs_hold",
     "path": "r1582/results.json"
+  },
+  {
+    "id": "r1583-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1583/state.md"
+  },
+  {
+    "id": "r1584-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1584/state.md"
+  },
+  {
+    "id": "r1585-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1585/state.md"
+  },
+  {
+    "id": "r1586-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1586/state.md"
+  },
+  {
+    "id": "r1587-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1587/state.md"
+  },
+  {
+    "id": "r1588-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1588/state.md"
+  },
+  {
+    "id": "r1589-EUR-OIL-HICP-1",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0247685705724,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1589/scores.csv",
+    "metric": "EUR_oil_MSE_vs_C"
+  },
+  {
+    "id": "r1589-EUR-OIL-HICP-2",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0399357714005,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1589/scores.csv",
+    "metric": "EUR_oil_MSE_vs_C"
+  },
+  {
+    "id": "r1589-EUR-OIL-RGDP-1",
+    "asset": "RGDP",
+    "stage": "L1",
+    "skill": -0.012775461974,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1589/scores.csv",
+    "metric": "EUR_oil_MSE_vs_C"
+  },
+  {
+    "id": "r1589-EUR-OIL-RGDP-2",
+    "asset": "RGDP",
+    "stage": "L1",
+    "skill": -0.0477014242694,
+    "n": 55,
+    "outcome": "BLOCKED",
+    "path": "r1589/scores.csv",
+    "metric": "EUR_oil_MSE_vs_C"
   }
 ]
