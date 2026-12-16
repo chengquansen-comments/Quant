@@ -69,8 +69,10 @@ def compare(z):
     out(d,"r1765/dates.csv");out(pd.DataFrame(before),"r1766/prior.csv")
     keys=["decision","side","h"]
     a=d[d.asset=="short"].merge(d[d.asset=="long"],on=keys,validate="one_to_one",suffixes=("_short","_long"))
-    a["more"]=a.aligned_short-a.aligned_long
-    a["more_public"]=(a.from_public_short-a.from_public_long)*a.side
+    for field in ["aligned_short","aligned_long","from_public_short","from_public_long"]:
+        assert (a[field].dropna()-a[field].dropna().round()).abs().max()<1.e-8
+    a["more"]=(a.aligned_short-a.aligned_long).round()
+    a["more_public"]=((a.from_public_short-a.from_public_long)*a.side).round()
     out(a,"r1767/pairs.csv")
     stats=[]
     for (direction,h),g in a[a.more.notna()].groupby(["side","h"]):

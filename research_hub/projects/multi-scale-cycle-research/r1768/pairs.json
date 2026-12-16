@@ -1,0 +1,16 @@
+{
+  "n": 28,
+  "complete": 24,
+  "maxdiff": {
+    "base_short": 0.0,
+    "base_long": 0.0,
+    "prior_short": 0.0,
+    "prior_long": 0.0,
+    "target_short": 0.0,
+    "target_long": 0.0,
+    "more": 0.0,
+    "more_public": 0.0
+  },
+  "status": "BLOCKED",
+  "independent_turns": 7
+}

@@ -137774,5 +137774,11 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1767/state.md"
+  },
+  {
+    "id": "r1768-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1768/state.md"
   }
 ]
