@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "excess-forecast-magnitude",
+  "assets": [
+    "HICP",
+    "DFR",
+    "NFC",
+    "M3"
+  ],
+  "claim": "121 条不同扩展预测路径中，87 条与目标的平均乘积为正，调整平方项却大于两倍乘积。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1709/groups.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1711/benchmarks.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1715/findings.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "事后损失恒等分解。"
+  ],
+  "counterexamples": [
+    "折半只用作诊断，不能选取事后最优权重。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}

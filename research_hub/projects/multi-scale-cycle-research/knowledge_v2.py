@@ -587,3 +587,22 @@ store("euro-news-to-growth",macro1679,"快报对工业下一月虽改善两个�
 store("euro-news-btc-risk",macro1679,"工业公告后的 BTC 三十日风险增量在延迟一日后消失。",["BTCUSDT"],
     "2020-04..2025-10",["r1679/pairs.json","r1679/controls.csv","r1679/results.json"],
     ["当次欧洲日末后首个 UTC 日末收盘。"],["删两个最大贡献窗口后主时钟增量也变负。"],"falsified_hypothesis",True)
+macro1733="d8ddb64296a6ee548e249fa89a1cd722c16351c9"
+store("money-growth-restated",macro1733,"2002 年后 298 个月，M3 有 114 次前月重述，24 次改变与前次首报直接相比的方向分类。",["M3","M1"],
+    "2002-01..2026-10",["r1681/printed.csv","r1696/revisions.csv","r1697/matches.csv"],
+    ["以每一版当月减其内前月。"],["早期口径及目录日期另列。"])
+store("money-private-borrowing",macro1733,"家庭贷款对半年企业贷款回归内部误差改善 41.90%，加入后仍比近期变化延续高约 78%。",["HH","NFC","M1"],
+    "2016-06..2026-10",["r1694/pairs.json","r1694/results.json","r1694/controls.csv"],
+    ["两类贷款同版同调整项。"],["半年只有 11 个分离窗口。"],"insufficient_evidence",True)
+store("restatement-policy-price",macro1733,"M1、M3 的上期重述改善半年和一年利率预报，但未超过三个简单基准。",["M1","M3","DFR"],
+    "2007-07..2025-10",["r1708/pairs.json","r1708/controls.csv","r1708/results.json"],
+    ["训练标签严格成熟。"],["未从当期同比新变化取得同样优势。"],"insufficient_evidence",True)
+store("excess-forecast-magnitude",macro1733,"121 条不同扩展预测路径中，87 条与目标的平均乘积为正，调整平方项却大于两倍乘积。",["HICP","DFR","NFC","M3"],
+    "2007..2026",["r1709/groups.csv","r1711/benchmarks.csv","r1715/findings.csv"],
+    ["事后损失恒等分解。"],["折半只用作诊断，不能选取事后最优权重。"])
+store("existing-latest-headline",macro1733,"工业报告日 190 个原点中 188 个已有较新的通胀快报。直接沿用最新同比即可超过加入工业新闻后的复杂模型。",["HICP"],
+    "2009..2025",["r1716/anchors.csv","r1721/comparisons.csv","r1722/summary.csv"],
+    ["目标为下一完整月正式同比。"],["同一信息并未带来独立的工业预报优势。"])
+store("energy-month-forecast",macro1733,"25 日快报预报加入能源变化过初筛，复杂模型不及带相同信息的简单扩展。",["HICP","BRENT","EURUSD"],
+    "2015-07..2026-11",["r1730/pairs.json","r1730/results.json","r1733/diagnostics.csv"],
+    ["实际归档与首次快报。"],["一项模拟临界值变化没有改变正式拒绝。"],"falsified_hypothesis",True)

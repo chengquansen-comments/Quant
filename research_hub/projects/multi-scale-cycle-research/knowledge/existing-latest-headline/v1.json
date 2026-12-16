@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "existing-latest-headline",
+  "assets": [
+    "HICP"
+  ],
+  "claim": "工业报告日 190 个原点中 188 个已有较新的通胀快报。直接沿用最新同比即可超过加入工业新闻后的复杂模型。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1716/anchors.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1721/comparisons.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1722/summary.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "目标为下一完整月正式同比。"
+  ],
+  "counterexamples": [
+    "同一信息并未带来独立的工业预报优势。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2009..2025",
+  "dependency": []
+}

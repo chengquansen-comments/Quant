@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "restatement-policy-price",
+  "assets": [
+    "M1",
+    "M3",
+    "DFR"
+  ],
+  "claim": "M1、M3 的上期重述改善半年和一年利率预报，但未超过三个简单基准。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1708/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1708/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1708/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "训练标签严格成熟。"
+  ],
+  "counterexamples": [
+    "未从当期同比新变化取得同样优势。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007-07..2025-10",
+  "dependency": []
+}

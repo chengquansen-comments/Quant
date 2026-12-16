@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "money-private-borrowing",
+  "assets": [
+    "HH",
+    "NFC",
+    "M1"
+  ],
+  "claim": "家庭贷款对半年企业贷款回归内部误差改善 41.90%，加入后仍比近期变化延续高约 78%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1694/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1694/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1694/controls.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "两类贷款同版同调整项。"
+  ],
+  "counterexamples": [
+    "半年只有 11 个分离窗口。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-06..2026-10",
+  "dependency": []
+}

@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "money-growth-restated",
+  "assets": [
+    "M3",
+    "M1"
+  ],
+  "claim": "2002 年后 298 个月，M3 有 114 次前月重述，24 次改变与前次首报直接相比的方向分类。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1681/printed.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1696/revisions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/d8ddb64296a6ee548e249fa89a1cd722c16351c9/research_hub/projects/multi-scale-cycle-research/r1697/matches.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "以每一版当月减其内前月。"
+  ],
+  "counterexamples": [
+    "早期口径及目录日期另列。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2002-01..2026-10",
+  "dependency": []
+}
