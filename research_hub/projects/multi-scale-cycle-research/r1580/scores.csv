@@ -1,0 +1,7 @@
+id,asset,h,model,n,independent,skill,pass_screen,outcome
+EURUSD-direct-1,EURUSD,1,direct,73,37,-0.559208387374,False,REJECTED
+EURUSD-increment-1,EURUSD,1,increment,73,37,-0.014120768475,False,REJECTED
+EURUSD-direct-2,EURUSD,2,direct,71,24,-0.0892638398932,False,REJECTED
+EURUSD-increment-2,EURUSD,2,increment,71,24,0.108712982225,False,REJECTED
+EURUSD-direct-3,EURUSD,3,direct,69,18,0.078283110174,False,BLOCKED
+EURUSD-increment-3,EURUSD,3,increment,69,18,0.204446187257,False,BLOCKED

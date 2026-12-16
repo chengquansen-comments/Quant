@@ -125462,5 +125462,95 @@
     "outcome": "BLOCKED",
     "path": "r1575/scores.csv",
     "metric": "MRO_FX_MSE_increment_vs_C"
+  },
+  {
+    "id": "r1576-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1576/state.md"
+  },
+  {
+    "id": "r1577-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1577/state.md"
+  },
+  {
+    "id": "r1578-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1578/state.md"
+  },
+  {
+    "id": "r1579-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1579/state.md"
+  },
+  {
+    "id": "r1580-EURUSD-direct-1",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.559208387374,
+    "n": 73,
+    "outcome": "REJECTED",
+    "path": "r1580/scores.csv",
+    "metric": "EURUSD_MSE_vs_hold"
+  },
+  {
+    "id": "r1580-EURUSD-increment-1",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.014120768475,
+    "n": 73,
+    "outcome": "REJECTED",
+    "path": "r1580/scores.csv",
+    "metric": "EURUSD_MSE_vs_C"
+  },
+  {
+    "id": "r1580-EURUSD-direct-2",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0892638398932,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1580/scores.csv",
+    "metric": "EURUSD_MSE_vs_hold"
+  },
+  {
+    "id": "r1580-EURUSD-increment-2",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.108712982225,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1580/scores.csv",
+    "metric": "EURUSD_MSE_vs_C"
+  },
+  {
+    "id": "r1580-EURUSD-direct-3",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.078283110174,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1580/scores.csv",
+    "metric": "EURUSD_MSE_vs_hold"
+  },
+  {
+    "id": "r1580-EURUSD-increment-3",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.204446187257,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1580/scores.csv",
+    "metric": "EURUSD_MSE_vs_C"
+  },
+  {
+    "id": "r1581-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1581/state.md"
   }
 ]
