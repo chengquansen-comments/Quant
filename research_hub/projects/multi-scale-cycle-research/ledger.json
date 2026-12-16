@@ -91626,5 +91626,155 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1047/state.md"
+  },
+  {
+    "id": "r1048-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1048/state.md"
+  },
+  {
+    "id": "r1049-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1049/state.md"
+  },
+  {
+    "id": "r1050-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1050/state.md"
+  },
+  {
+    "id": "r1051-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1051/state.md"
+  },
+  {
+    "id": "r1052-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1052/state.md"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-down-30",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0605596450012,
+    "n": 312,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-down-90",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0534045099643,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-down-180",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0131793174777,
+    "n": 302,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-down-365",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": 0.00635435529949,
+    "n": 295,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-net-30",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.342612052799,
+    "n": 312,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-net-90",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.330370247844,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-net-180",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.260941138778,
+    "n": 302,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-net-365",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0649157905378,
+    "n": 295,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-up-30",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0417862792289,
+    "n": 312,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-up-90",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0338504985659,
+    "n": 308,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-up-180",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.0372602427931,
+    "n": 302,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1053-JOBS-POLICY-up-365",
+    "asset": "FED_TARGET",
+    "stage": "L1",
+    "skill": -0.00742434916565,
+    "n": 295,
+    "outcome": "REJECTED",
+    "path": "r1053/scores.csv",
+    "metric": "policy_MSE_or_first_move_Brier"
   }
 ]
