@@ -463,3 +463,28 @@ store("nonrevolving-credit-units",evidence1322,"非循环消费信贷在 2025 �
 store("financial-credit-vintage-gap","5c9d350d4650d261fcc1502e2f4327ea700759d0","168 个可比的跨版三个月末变化与同版 13 周变化有 30 次信用方向相反。",["NFCICREDIT","NFCIRISK"],
     "2012-07..2026-11",["r1273/state.md","r1274/summary.csv","r1276/order.csv","r1278/scores.csv"],
     ["周历与修订分开，以各次可见版本比较。"],["工业和政策半年项没有胜过零变化。"])
+macro1414="87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2"
+store("weekly-release-date-gap",macro1414,"目标经济周相同的即时与月底版本可能给出不同方向，月末共同周五也可能落后于个别分项末周。",["NFCICREDIT","NFCIRISK"],
+    "2012-07..2026-12",["r1332/state.md","r1333/monthly.csv","r1333/paired.csv"],
+    ["按 ALFRED 的实际周度版本确认。"],["提前一周的 169 个可比四周方向有 39 次改写。"])
+store("weekly-probability-reference",macro1414,"信用方向经验概率与近期误差、正态误差对照后的三组确认均未通过。",["NFCICREDIT"],
+    "2012-07..2026-12",["freeze1345.md","r1345/results.json","r1345/pairs.json"],
+    ["严格成熟，首份覆盖经济周的当时版本。"],["距目标 1 至 2 天的周变化已经部分发生。"],"falsified_hypothesis",True)
+store("first-credit-warning-wait",macro1414,"信用首次反向多等一份再看原周，50 次预警中少 9 个误警，多漏掉 6 个后来成立的方向。",["NFCICREDIT"],
+    "2012-07..2026-12",["r1353/summary.csv","r1377/scores_by_rule.csv","r1379/leads.csv"],
+    ["同一原点，26 次后续披露，原有两个周五不滚动。"],["并非市场后续方向或按投资代价选择的阈值。"])
+store("inflation-before-credit-clock",macro1414,"CPI 与信用相位相反时，下一次信用转向方向已由定义决定，真正需要判断的是时间。",["CPI","NFCICREDIT"],
+    "2012-07..2026-12",["freeze1361.md","r1361/strata.csv","r1361/results.json","r1361/pairs.json"],
+    ["确认须在 180 天内，当前时间早于首次经济周。"],["评分段只有 14 次不同命中，重叠限制下只有 18 个完整区间。"],"insufficient_evidence",True)
+store("conditional-cpi-asset",macro1414,"CPI 偏差和先前信用相位的交互没有通过半导体相对风险与 BTC 年度变化的独立检验。",["SOXX_SPY","BTCUSDT"],
+    "2016-10..2026-10",["RELEASE-CONDITIONS.md","freeze1374.md","r1374/results.json","r1374/pairs.json"],
+    ["同日信用报告一律不纳入。"],["简单波动延续误差更低，年度加密资产区间只有四个。"],"insufficient_evidence",True)
+store("public-gdpnow-gap",macro1414,"GDPNow 档案与定期汇总同日同季有 805 个可核值，19 个超出四位小数舍入差。",["GDPNOW","GDPC1"],
+    "2014Q2..2026Q4",["r1388/first.csv","r1389/mapping.csv","r1392/errors.csv"],
+    ["各经济季度使用真实新增版本。"],["只使用汇总表日期可能误当首次公开。"])
+store("gdpnow-quarter-turn",macro1414,"42 个 GDP 首报季度的 27 次增长速度转向中，GDPNow 首次提示覆盖 26 次，均不早于经济季度开始。",["GDPNOW","GDPC1"],
+    "2016Q2..2026Q3",["r1410/alerts.csv","r1411/diagnostics.csv","r1414/order.csv"],
+    ["相对前季首次值，逐次同目标估计。"],["另有 8 次假警，重复更新不增加独立经济季度数量。"])
+store("gdpnow-range-failure",macro1414,"季度估计超出滚动训练支持，BTC 90 日复杂加项预测的 90.72% 平方误差集中在 2020Q2。",["GDPNOW","BTCUSDT"],
+    "2017-08..2026-10",["GDP-NOW-ASSETS.md","r1407/peak.csv","r1408/reconciliation.json"],
+    ["完整期限与原点前成熟标签，增广最小二乘独立代码自审。"],["局部改善未能胜过训练均值。"],"falsified_hypothesis")

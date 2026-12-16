@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "public-gdpnow-gap",
+  "assets": [
+    "GDPNOW",
+    "GDPC1"
+  ],
+  "claim": "GDPNow 档案与定期汇总同日同季有 805 个可核值，19 个超出四位小数舍入差。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1388/first.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1389/mapping.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1392/errors.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "各经济季度使用真实新增版本。"
+  ],
+  "counterexamples": [
+    "只使用汇总表日期可能误当首次公开。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2014Q2..2026Q4",
+  "dependency": []
+}

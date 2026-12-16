@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "weekly-release-date-gap",
+  "assets": [
+    "NFCICREDIT",
+    "NFCIRISK"
+  ],
+  "claim": "目标经济周相同的即时与月底版本可能给出不同方向，月末共同周五也可能落后于个别分项末周。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1332/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1333/monthly.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1333/paired.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "按 ALFRED 的实际周度版本确认。"
+  ],
+  "counterexamples": [
+    "提前一周的 169 个可比四周方向有 39 次改写。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2012-07..2026-12",
+  "dependency": []
+}

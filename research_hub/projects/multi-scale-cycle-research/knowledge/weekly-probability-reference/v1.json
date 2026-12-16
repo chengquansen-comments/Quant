@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "weekly-probability-reference",
+  "assets": [
+    "NFCICREDIT"
+  ],
+  "claim": "信用方向经验概率与近期误差、正态误差对照后的三组确认均未通过。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/freeze1345.md",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1345/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1345/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "严格成熟，首份覆盖经济周的当时版本。"
+  ],
+  "counterexamples": [
+    "距目标 1 至 2 天的周变化已经部分发生。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2012-07..2026-12",
+  "dependency": []
+}

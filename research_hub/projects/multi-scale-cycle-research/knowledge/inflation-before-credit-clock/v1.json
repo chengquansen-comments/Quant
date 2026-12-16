@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "inflation-before-credit-clock",
+  "assets": [
+    "CPI",
+    "NFCICREDIT"
+  ],
+  "claim": "CPI 与信用相位相反时，下一次信用转向方向已由定义决定，真正需要判断的是时间。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/freeze1361.md",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1361/strata.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1361/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1361/pairs.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "确认须在 180 天内，当前时间早于首次经济周。"
+  ],
+  "counterexamples": [
+    "评分段只有 14 次不同命中，重叠限制下只有 18 个完整区间。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2012-07..2026-12",
+  "dependency": []
+}

@@ -8,6 +8,8 @@
 
 ## 宏观周期
 
+[累计核验](AUDIT1414.md) · [四轴日期](FOUR-CYCLES.md) · [市场信用与物价](WEEKLY-CREDIT.md) · [分月区间](DISTINCT-LEADS.md) · [CPI 与制造业](RELEASE-CONDITIONS.md) · [GDPNow 与资产](GDP-NOW-ASSETS.md)
+
 [GDP 转向第一次何时提示](r1411/state.md) · [增长提示与四周期双向核验](r1414/state.md)
 
 [BTC 外推异常的来源](r1407/state.md) · [独立代码核对](r1408/state.md)

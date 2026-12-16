@@ -1802,5 +1802,8 @@
     "status": "UNSCORED",
     "target": "2026Q4",
     "receipt": "r1397/preview.json"
-  }
+  },
+  "audit_as_of_r1414": "AUDIT1414.md",
+  "release_conditioning": "RELEASE-CONDITIONS.md",
+  "gdp_asset_horizons": "GDP-NOW-ASSETS.md"
 }

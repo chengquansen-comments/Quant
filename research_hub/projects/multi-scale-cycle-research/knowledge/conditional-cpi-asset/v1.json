@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "conditional-cpi-asset",
+  "assets": [
+    "SOXX_SPY",
+    "BTCUSDT"
+  ],
+  "claim": "CPI 偏差和先前信用相位的交互没有通过半导体相对风险与 BTC 年度变化的独立检验。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/RELEASE-CONDITIONS.md",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/freeze1374.md",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1374/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1374/pairs.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "同日信用报告一律不纳入。"
+  ],
+  "counterexamples": [
+    "简单波动延续误差更低，年度加密资产区间只有四个。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2016-10..2026-10",
+  "dependency": []
+}

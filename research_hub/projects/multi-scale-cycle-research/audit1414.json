@@ -1,0 +1,53 @@
+{
+  "first": 418,
+  "last": 1414,
+  "rounds": 997,
+  "source": "87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2",
+  "previous": "audit1322.json",
+  "ledger_rows": 11869,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 778,
+    "L1 REJECTED": 4432,
+    "L1 BLOCKED": 6552,
+    "L2 REJECTED": 61,
+    "L1 EXPLORATORY": 36,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 9
+  },
+  "extra": {
+    "OBSERVATIONAL DESCRIPTIVE": 83,
+    "L1 BLOCKED": 242,
+    "L1 REJECTED": 230,
+    "L2 REJECTED": 4,
+    "L2 BLOCKED": 2
+  },
+  "tests": 554,
+  "added_tests": 82,
+  "paired": [
+    {
+      "round": 1345,
+      "compared": 2995,
+      "dates": 644,
+      "max_error": 5.000999614424018e-13,
+      "tests": 48,
+      "passed_adjusted": 28
+    },
+    {
+      "round": 1361,
+      "compared": 160,
+      "dates": 160,
+      "max_error": 4.993783164763954e-13,
+      "tests": 10,
+      "passed_adjusted": 0
+    },
+    {
+      "round": 1374,
+      "compared": 381,
+      "dates": 80,
+      "max_error": 7.287184189408435e-10,
+      "tests": 24,
+      "passed_adjusted": 0
+    }
+  ],
+  "carry_max": 0.2493
+}

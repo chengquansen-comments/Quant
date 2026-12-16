@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "gdpnow-range-failure",
+  "assets": [
+    "GDPNOW",
+    "BTCUSDT"
+  ],
+  "claim": "季度估计超出滚动训练支持，BTC 90 日复杂加项预测的 90.72% 平方误差集中在 2020Q2。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/GDP-NOW-ASSETS.md",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1407/peak.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1408/reconciliation.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "完整期限与原点前成熟标签，增广最小二乘独立代码自审。"
+  ],
+  "counterexamples": [
+    "局部改善未能胜过训练均值。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-08..2026-10",
+  "dependency": []
+}

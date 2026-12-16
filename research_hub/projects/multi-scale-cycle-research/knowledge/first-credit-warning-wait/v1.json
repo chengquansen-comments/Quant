@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "first-credit-warning-wait",
+  "assets": [
+    "NFCICREDIT"
+  ],
+  "claim": "信用首次反向多等一份再看原周，50 次预警中少 9 个误警，多漏掉 6 个后来成立的方向。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1353/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1377/scores_by_rule.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/87c3873481e66d04f5f7df9bcadfc2e2eda7a1c2/research_hub/projects/multi-scale-cycle-research/r1379/leads.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一原点，26 次后续披露，原有两个周五不滚动。"
+  ],
+  "counterexamples": [
+    "并非市场后续方向或按投资代价选择的阈值。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2012-07..2026-12",
+  "dependency": []
+}
