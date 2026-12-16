@@ -1,0 +1,3 @@
+axis,h,period,target,reason,left,last_upper,raw_total
+RGDP,1,2009Q4,2010Q2,open_tail_not_reported,-3.5,inf,0.99998
+RGDP,2,2009Q4,2011Q2,open_tail_not_reported,-5.5,inf,0.99999

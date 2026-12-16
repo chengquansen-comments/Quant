@@ -1,0 +1,3 @@
+axis,label,n,years,minimum,maximum,sure_better,sure_worse
+HICP,ge2,100,26,0.0254529563286,0.0447535782971,62,33
+RGDP,negative,99,26,0.0631810511524,0.0631810511524,57,42

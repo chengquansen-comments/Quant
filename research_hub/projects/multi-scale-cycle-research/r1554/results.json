@@ -1,0 +1,26 @@
+{
+  "n": 152,
+  "tests": 24,
+  "groups": [
+    {
+      "axis": "HICP",
+      "n": 76,
+      "events": 35,
+      "independent": 16,
+      "skill": -0.01739254152395163,
+      "robust": false,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "axis": "RGDP",
+      "n": 76,
+      "events": 16,
+      "independent": 16,
+      "skill": -0.06254275153072275,
+      "robust": false,
+      "passed": 2,
+      "status": "BLOCKED"
+    }
+  ]
+}
