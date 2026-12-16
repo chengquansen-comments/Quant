@@ -1,0 +1,22 @@
+{
+  "prc_hicp_fp.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_fp?lang=en&geo=EA",
+    "sha256": "d329b4048c76729e73a6154a6f6c8ad69afdfe94c0a7356facc768983b615b2d"
+  },
+  "prc_hicp_fpd.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_fpd?lang=en&geo=EA",
+    "sha256": "1b034b109375959cc402113a0573d69b2ee596350209d143c58d7f413afda3d0"
+  },
+  "facts.html": {
+    "url": "https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm",
+    "sha256": "cc5f8cfea4d303f866fc4314f3eba82f017bba7975cc228e8bab04a15cef5dd2"
+  },
+  "schedule.html": {
+    "url": "https://ec.europa.eu/eurostat/web/hicp/information-data",
+    "sha256": "c365820180bbc637daf7b255b5680ebe1b6399ec90e59e63914230369f677355"
+  },
+  "calendar.html": {
+    "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar",
+    "sha256": "c76106850ad29334259495ee6ebe0894625f67fef61e19beae2325867317760d"
+  }
+}

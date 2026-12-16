@@ -1,0 +1,94 @@
+{
+  "events2018.json": {
+    "source": "https://ec.europa.eu/eurostat/o/calendars/eventsJson?theme=0&category=0&keywords=&isEuroindicator=true&authorInclude=&authorExclude=&start=2018-01-01T00%3A00%3A00%2B01%3A00&end=2019-01-01T00%3A00%3A00%2B01%3A00&timeZone=Europe%2FLuxembourg",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "events2020.json": {
+    "source": "https://ec.europa.eu/eurostat/o/calendars/eventsJson?theme=0&category=0&keywords=&isEuroindicator=true&authorInclude=&authorExclude=&start=2020-01-01T00%3A00%3A00%2B01%3A00&end=2021-01-01T00%3A00%3A00%2B01%3A00&timeZone=Europe%2FLuxembourg",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "events2023.json": {
+    "source": "https://ec.europa.eu/eurostat/o/calendars/eventsJson?theme=0&category=0&keywords=&isEuroindicator=true&authorInclude=&authorExclude=&start=2023-01-01T00%3A00%3A00%2B01%3A00&end=2024-01-01T00%3A00%3A00%2B01%3A00&timeZone=Europe%2FLuxembourg",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "events2024.json": {
+    "source": "https://ec.europa.eu/eurostat/o/calendars/eventsJson?theme=0&category=0&keywords=&isEuroindicator=true&authorInclude=&authorExclude=&start=2024-01-01T00%3A00%3A00%2B01%3A00&end=2025-01-01T00%3A00%3A00%2B01%3A00&timeZone=Europe%2FLuxembourg",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "events2025.json": {
+    "source": "https://ec.europa.eu/eurostat/o/calendars/eventsJson?theme=0&category=0&keywords=&isEuroindicator=true&authorInclude=&authorExclude=&start=2025-01-01T00%3A00%3A00%2B01%3A00&end=2026-01-01T00%3A00%3A00%2B01%3A00&timeZone=Europe%2FLuxembourg",
+    "sha256": "57cfdb369cbd86e2175de9a8457d87c6854916b4f8a163f4256b6e8c008a9b88"
+  },
+  "events2026.json": {
+    "source": "https://ec.europa.eu/eurostat/o/calendars/eventsJson?theme=0&category=0&keywords=&isEuroindicator=true&authorInclude=&authorExclude=&start=2026-01-01T00%3A00%3A00%2B01%3A00&end=2027-01-01T00%3A00%3A00%2B01%3A00&timeZone=Europe%2FLuxembourg",
+    "sha256": "1be365457c3e9a9571ca0e534603dcfd113bad473431a19a12e9f6d7d2c28cd4"
+  },
+  "feed1.xml": {
+    "source": "Eurostat Euro-indicator feed, page 1 of 100 entries",
+    "sha256": "35ce54465f1a01d0fabefb68ff14a691cf7a0b35fe41c39a798fffeda2dbfadf"
+  },
+  "feed2.xml": {
+    "source": "Eurostat Euro-indicator feed, page 2 of 100 entries",
+    "sha256": "a77fc865913e255835467a36df22968b98a2eeb8928f0b8da02ef29a694b4cfb"
+  },
+  "feed3.xml": {
+    "source": "Eurostat Euro-indicator feed, page 3 of 100 entries",
+    "sha256": "50a286b5d3e0ecec15c82ec7bb10482b6c0b17489f2b954600be54b9814a962c"
+  },
+  "feed4.xml": {
+    "source": "Eurostat Euro-indicator feed, page 4 of 100 entries",
+    "sha256": "aeedebf7971b42a1513699c5e817a789cc08271aec52c678d8c035cb05b76c5a"
+  },
+  "feed5.xml": {
+    "source": "Eurostat Euro-indicator feed, page 5 of 100 entries",
+    "sha256": "fcac916327def12a2680a8a4a7b21017be18f1cfe54f84c85aeb34b75a6e3418"
+  },
+  "feed6.xml": {
+    "source": "Eurostat Euro-indicator feed, page 6 of 100 entries",
+    "sha256": "a9fe64c37276a334140eaa8fd3888dd711b74391d2fcc7c48e59c31de9af6ccb"
+  },
+  "feed7.xml": {
+    "source": "Eurostat Euro-indicator feed, page 7 of 100 entries",
+    "sha256": "33ea974d00f8c481002da084110c36784632c8eacebd193364e98f7b8c110987"
+  },
+  "feed8.xml": {
+    "source": "Eurostat Euro-indicator feed, page 8 of 100 entries",
+    "sha256": "912a5cea92d535b7bc74c12ec5390c92b1e6b189f0acb9a4bcac4df1d98f3c28"
+  },
+  "feed9.xml": {
+    "source": "Eurostat Euro-indicator feed, page 9 of 100 entries",
+    "sha256": "9233b9382b9f4809efcff88e9e8a8a43328210cb7ee78750c70e9aa1cc01c4f3"
+  },
+  "feed10.xml": {
+    "source": "Eurostat Euro-indicator feed, page 10 of 100 entries",
+    "sha256": "cc0e1e30686f7b9ab565fb28aad35d44ca34cb5a9dc6f252074df793116e79ef"
+  },
+  "feed11.xml": {
+    "source": "Eurostat Euro-indicator feed, page 11 of 100 entries",
+    "sha256": "447e992cb490ff5d6ee93cb22e986744dd8453284fed658367f152c79267bc68"
+  },
+  "feed12.xml": {
+    "source": "Eurostat Euro-indicator feed, page 12 of 100 entries",
+    "sha256": "ceed17f2bbe3f5dd357257183f3addc9d376e3151006884332f90c2e61fa3799"
+  },
+  "feed13.xml": {
+    "source": "Eurostat Euro-indicator feed, page 13 of 100 entries",
+    "sha256": "ddedf34972170ecd70b1410d512e65530b24b2f862d83ce5a49ccf8ce64aa1ad"
+  },
+  "feed14.xml": {
+    "source": "Eurostat Euro-indicator feed, page 14 of 100 entries",
+    "sha256": "b5ed06e3ba621eb53dc1c61ea6c8d95e993dd4bdbbd1cf8a670fce8232cc74a8"
+  },
+  "feed15.xml": {
+    "source": "Eurostat Euro-indicator feed, page 15 of 100 entries",
+    "sha256": "f1f5d9714588f5c2465aeaac6e99bc9579a9d7b99800e36418c2aadb5e6d1a9c"
+  },
+  "feed16.xml": {
+    "source": "Eurostat Euro-indicator feed, page 16 of 100 entries",
+    "sha256": "296d13752131a52e81242d0bbc6087590f4257cb0bf8f8a8d34f878b6c446174"
+  },
+  "archive.html": {
+    "source": "https://ec.europa.eu/eurostat/news/euro-indicators",
+    "sha256": "acada717154b9cef4f50eff8871a3363fcef8a3a03a36a9ca419063e50314397"
+  }
+}
