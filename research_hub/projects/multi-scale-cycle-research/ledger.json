@@ -138196,5 +138196,1431 @@
     "skill": 0.12163173881076768,
     "metric": "PPI_flash_MSE_vs_C",
     "path": "r1794/results.json"
+  },
+  {
+    "id": "r1795-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1795/state.md"
+  },
+  {
+    "id": "r1796-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1796/state.md"
+  },
+  {
+    "id": "r1797-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1797/state.md"
+  },
+  {
+    "id": "r1798-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1798/state.md"
+  },
+  {
+    "id": "r1799-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1799/state.md"
+  },
+  {
+    "id": "r1800-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1800/state.md"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-change-1",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00683704860681,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-change-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0388032830792,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-change-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0178875075467,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-change-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.146294359206,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-change-180",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.267634464938,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-risk-7",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.00301736751965,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-risk-30",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": -0.0127662410298,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-risk-90",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.159570474664,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ALT-two-risk-180",
+    "asset": "ALT",
+    "stage": "L1",
+    "skill": 0.226118339129,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-change-1",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0613136878635,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-change-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0690362694061,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-change-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0202346321752,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-change-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0552707734412,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-change-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.0654465740275,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-change-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": 0.131507164522,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-risk-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.118853276126,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-risk-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0345826915788,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-risk-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00202663424861,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-risk-180",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.00355985958395,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTCUSDT-all-risk-365",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0840930177409,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-change-1",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.000332763974715,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-change-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0271444317752,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-change-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0231754514653,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-change-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.00344606474107,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-change-180",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0473100540273,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-risk-7",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0148166024815,
+    "n": 21,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-risk-30",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": -0.0767212171101,
+    "n": 20,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-risk-90",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0322365106067,
+    "n": 16,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-BTC_ALT-two-risk-180",
+    "asset": "BTC_ALT",
+    "stage": "L1",
+    "skill": 0.0672646614872,
+    "n": 10,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-change-1",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0141165736741,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-change-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0173365015978,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-change-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.00999293983966,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-change-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0556013782731,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-change-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.119593292635,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-change-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0404386974242,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-risk-5",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0288440653052,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-risk-21",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0352874818834,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-risk-63",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0179391974275,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-risk-126",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": 0.059745135944,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-DBC-all-risk-252",
+    "asset": "DBC",
+    "stage": "L1",
+    "skill": -0.0528667035863,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-change-1",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0572068456979,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-change-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0416132564522,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-change-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0107294948777,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-change-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0689330259268,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-change-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.016971622431,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-change-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0144552302365,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-risk-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0410133963779,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-risk-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0298098808917,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-risk-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.0346904955378,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-risk-180",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": 0.12638639162,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETHUSDT-all-risk-365",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0759826607624,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-change-1",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0711428494644,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-change-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0710717789044,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-change-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.125976441723,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-change-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0541726071497,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-change-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.112889963491,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-change-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0912485431475,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-risk-7",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0473605051757,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-risk-30",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0549914539645,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-risk-90",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0372391912675,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-risk-180",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": 0.00264504208884,
+    "n": 62,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-ETH_BTC-all-risk-365",
+    "asset": "ETH_BTC",
+    "stage": "L1",
+    "skill": -0.0567539244751,
+    "n": 54,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-change-1",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0335693777168,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-change-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0215726060051,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-change-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.0344275445963,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-change-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.013680813899,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-change-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0101354414097,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-change-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00664397167208,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-risk-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0131708452047,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-risk-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0203328563814,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-risk-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.00741415396952,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-risk-126",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0197742112842,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-GLD-all-risk-252",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": 0.00778136823685,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-change-1",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0490159431391,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-change-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0335072799967,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-change-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0365320469821,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-change-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0499984233398,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-change-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.002307265752,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-change-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": 0.0668995826049,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-risk-5",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.00782628253275,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-risk-21",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0324599899774,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-risk-63",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0422475071318,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-risk-126",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0528156620178,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-HYG-all-risk-252",
+    "asset": "HYG",
+    "stage": "L1",
+    "skill": -0.0858052482084,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-change-1",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0432616000637,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-change-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0437572128784,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-change-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0528356605759,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-change-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.0946647294998,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-change-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.10541599279,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-change-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": 0.140869354012,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-risk-5",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0374249609366,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-risk-21",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0397077082834,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-risk-63",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0300238024275,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-risk-126",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0514737978974,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX-all-risk-252",
+    "asset": "SOXX",
+    "stage": "L1",
+    "skill": -0.0392716151949,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-change-1",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0298594303601,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-change-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0501142738867,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-change-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.038320513027,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-change-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0709140790017,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-change-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.083240199852,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-change-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.100327127993,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-risk-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0201787927703,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-risk-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0117931521233,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-risk-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.00269292876171,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-risk-126",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0131092854063,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SOXX_SPY-all-risk-252",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0444749300961,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-change-1",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0439382409391,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-change-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0614220991935,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-change-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0268652503784,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-change-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0668936401527,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-change-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.096616818067,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-change-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": 0.0851487462862,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-risk-5",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0305490455726,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-risk-21",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.05435505951,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-risk-63",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0425298150918,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-risk-126",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.0459011716924,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-SPY-all-risk-252",
+    "asset": "SPY",
+    "stage": "L1",
+    "skill": -0.13436806421,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-change-1",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0136681702439,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-change-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0443738326597,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-change-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0179356239114,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-change-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.000134615851431,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-change-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0560010322464,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-change-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0870522901424,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-risk-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0271558403113,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-risk-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0330474483875,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-risk-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0019334622392,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-risk-126",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0358209682127,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-TLT-all-risk-252",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.00269244047455,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-change-1",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0178518038122,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-change-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0130404344437,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-change-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.045487972523,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-change-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0489514491668,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-change-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.00882889760265,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-change-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": 0.0787728268178,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-risk-5",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0289377437109,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-risk-21",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0287263146366,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-risk-63",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0879517049266,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-risk-126",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0164714965415,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
+  },
+  {
+    "id": "r1801-EA-INNOV-UUP-all-risk-252",
+    "asset": "UUP",
+    "stage": "L1",
+    "skill": -0.0739737053489,
+    "n": 69,
+    "outcome": "BLOCKED",
+    "path": "r1801/scores.csv",
+    "metric": "EA_HICP_innovation_MSE_vs_C"
   }
 ]
