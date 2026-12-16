@@ -1,0 +1,13 @@
+{
+  "locked_on": "2026-12-16",
+  "time_zone": "Asia/Shanghai",
+  "status": "UNSCORED",
+  "target": "2026-12",
+  "measure": "EA HICP flash YoY percent",
+  "sha256_lf": "5e4d47c4dd363fbff48dc1e9f76afa5aa9fc6e007ac569b5988298997eee88a1",
+  "observations": 1,
+  "forecasts": 6,
+  "primary": "Cx",
+  "primary_cut": 15,
+  "primary_wait": 0
+}
