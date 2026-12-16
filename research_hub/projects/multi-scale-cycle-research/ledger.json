@@ -124266,5 +124266,29 @@
     "skill": -0.0411453395094,
     "metric": "ECB_known_EURUSD_log_risk_MSE",
     "path": "r1511/results.json"
+  },
+  {
+    "id": "r1512-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1512/state.md"
+  },
+  {
+    "id": "r1513-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1513/state.md"
+  },
+  {
+    "id": "r1514-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1514/state.md"
+  },
+  {
+    "id": "r1515-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1515/state.md"
   }
 ]
