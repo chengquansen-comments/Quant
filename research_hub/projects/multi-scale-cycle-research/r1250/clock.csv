@@ -1,0 +1,7 @@
+model,side,comparable,original,alternative,common,first_only,alternative_only
+chain,up,297,3,3,2,1,1
+chain,down,297,2,3,2,0,1
+recent_ma,up,303,3,3,3,0,0
+recent_ma,down,303,2,3,1,1,2
+diffusion,up,169,1,4,0,1,4
+diffusion,down,169,1,4,0,1,4

@@ -109532,5 +109532,41 @@
     "outcome": "BLOCKED",
     "path": "r1247/scores.csv",
     "metric": "CFNAI_market_MSE"
+  },
+  {
+    "id": "r1248-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1248/state.md"
+  },
+  {
+    "id": "r1249-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1249/state.md"
+  },
+  {
+    "id": "r1250-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1250/state.md"
+  },
+  {
+    "id": "r1251-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1251/state.md"
+  },
+  {
+    "id": "r1252-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1252/state.md"
+  },
+  {
+    "id": "r1253-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1253/state.md"
   }
 ]
