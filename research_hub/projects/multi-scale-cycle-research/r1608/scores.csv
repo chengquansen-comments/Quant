@@ -1,0 +1,7 @@
+id,asset,h,model,n,skill,independent,pass_screen,outcome
+BRENT-direct-1,BRENT,1,direct,61,-0.0856631377351,31,False,REJECTED
+BRENT-direct-2,BRENT,2,direct,60,-0.0218592801926,20,False,REJECTED
+BRENT-direct-3,BRENT,3,direct,59,0.106788685391,15,False,BLOCKED
+BRENT-increment-1,BRENT,1,increment,36,-0.0210099647624,18,False,BLOCKED
+BRENT-increment-2,BRENT,2,increment,34,-0.136349279945,12,False,BLOCKED
+BRENT-increment-3,BRENT,3,increment,32,-0.122270286156,8,False,BLOCKED

@@ -125728,5 +125728,107 @@
     "outcome": "BLOCKED",
     "path": "r1600/scores.csv",
     "metric": "energy_revision_MSE_vs_C"
+  },
+  {
+    "id": "r1601-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1601/state.md"
+  },
+  {
+    "id": "r1602-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1602/state.md"
+  },
+  {
+    "id": "r1603-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1603/state.md"
+  },
+  {
+    "id": "r1604-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1604/state.md"
+  },
+  {
+    "id": "r1605-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1605/state.md"
+  },
+  {
+    "id": "r1606-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1606/state.md"
+  },
+  {
+    "id": "r1607-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1607/state.md"
+  },
+  {
+    "id": "r1608-BRENT-direct-1",
+    "asset": "BRENT",
+    "stage": "L1",
+    "skill": -0.0856631377351,
+    "n": 61,
+    "outcome": "REJECTED",
+    "path": "r1608/scores.csv",
+    "metric": "BRENT_MSE_vs_hold"
+  },
+  {
+    "id": "r1608-BRENT-direct-2",
+    "asset": "BRENT",
+    "stage": "L1",
+    "skill": -0.0218592801926,
+    "n": 60,
+    "outcome": "REJECTED",
+    "path": "r1608/scores.csv",
+    "metric": "BRENT_MSE_vs_hold"
+  },
+  {
+    "id": "r1608-BRENT-direct-3",
+    "asset": "BRENT",
+    "stage": "L1",
+    "skill": 0.106788685391,
+    "n": 59,
+    "outcome": "BLOCKED",
+    "path": "r1608/scores.csv",
+    "metric": "BRENT_MSE_vs_hold"
+  },
+  {
+    "id": "r1608-BRENT-increment-1",
+    "asset": "BRENT",
+    "stage": "L1",
+    "skill": -0.0210099647624,
+    "n": 36,
+    "outcome": "BLOCKED",
+    "path": "r1608/scores.csv",
+    "metric": "BRENT_MSE_vs_C"
+  },
+  {
+    "id": "r1608-BRENT-increment-2",
+    "asset": "BRENT",
+    "stage": "L1",
+    "skill": -0.136349279945,
+    "n": 34,
+    "outcome": "BLOCKED",
+    "path": "r1608/scores.csv",
+    "metric": "BRENT_MSE_vs_C"
+  },
+  {
+    "id": "r1608-BRENT-increment-3",
+    "asset": "BRENT",
+    "stage": "L1",
+    "skill": -0.122270286156,
+    "n": 32,
+    "outcome": "BLOCKED",
+    "path": "r1608/scores.csv",
+    "metric": "BRENT_MSE_vs_C"
   }
 ]
