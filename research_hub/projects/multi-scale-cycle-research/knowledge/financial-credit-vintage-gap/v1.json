@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "financial-credit-vintage-gap",
+  "assets": [
+    "NFCICREDIT",
+    "NFCIRISK"
+  ],
+  "claim": "168 个可比的跨版三个月末变化与同版 13 周变化有 30 次信用方向相反。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/5c9d350d4650d261fcc1502e2f4327ea700759d0/research_hub/projects/multi-scale-cycle-research/r1273/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/5c9d350d4650d261fcc1502e2f4327ea700759d0/research_hub/projects/multi-scale-cycle-research/r1274/summary.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/5c9d350d4650d261fcc1502e2f4327ea700759d0/research_hub/projects/multi-scale-cycle-research/r1276/order.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/5c9d350d4650d261fcc1502e2f4327ea700759d0/research_hub/projects/multi-scale-cycle-research/r1278/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "周历与修订分开，以各次可见版本比较。"
+  ],
+  "counterexamples": [
+    "工业和政策半年项没有胜过零变化。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2012-07..2026-11",
+  "dependency": []
+}

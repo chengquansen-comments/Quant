@@ -460,3 +460,6 @@ store("bank-prices-quantity-clocks",evidence1322,"银行相对市场变化对半
 store("nonrevolving-credit-units",evidence1322,"非循环消费信贷在 2025 年 2 月由十亿改为百万美元，不能跨版把千倍水平差当经济变化。",["NONREVSL","BUSLOANS"],
     "1999-08..2026-10",["r1317/state.md","r1317/revisions.csv","r1321/scores.csv","r1322/matched.csv"],
     ["同一版本内求比，按共同观察期比较。"],["消费品工业生产的四个期限未因该信贷加速度而改善。"])
+store("financial-credit-vintage-gap","5c9d350d4650d261fcc1502e2f4327ea700759d0","168 个可比的跨版三个月末变化与同版 13 周变化有 30 次信用方向相反。",["NFCICREDIT","NFCIRISK"],
+    "2012-07..2026-11",["r1273/state.md","r1274/summary.csv","r1276/order.csv","r1278/scores.csv"],
+    ["周历与修订分开，以各次可见版本比较。"],["工业和政策半年项没有胜过零变化。"])

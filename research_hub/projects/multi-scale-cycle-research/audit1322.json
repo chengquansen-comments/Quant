@@ -1,0 +1,44 @@
+{
+  "first": 418,
+  "last": 1322,
+  "source": "5c9d350d4650d261fcc1502e2f4327ea700759d0",
+  "previous": "audit1266.json",
+  "rounds": 905,
+  "ledger_rows": 11308,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 695,
+    "L1 REJECTED": 4202,
+    "L1 BLOCKED": 6310,
+    "L2 REJECTED": 57,
+    "L1 EXPLORATORY": 36,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 7
+  },
+  "extra": {
+    "OBSERVATIONAL DESCRIPTIVE": 45,
+    "L1 REJECTED": 123,
+    "L1 BLOCKED": 317,
+    "L1 EXPLORATORY": 8,
+    "L2 REJECTED": 8,
+    "L2 BLOCKED": 2
+  },
+  "tests": 472,
+  "added_tests": 96,
+  "paired": [
+    {
+      "round": 1291,
+      "n": 1140,
+      "dates": 84,
+      "first": "2017-12-13",
+      "last": "2026-10-14"
+    },
+    {
+      "round": 1310,
+      "n": 136,
+      "dates": 54,
+      "first": "2012-04",
+      "last": "2025-08"
+    }
+  ],
+  "carry_max": 0.2124
+}
