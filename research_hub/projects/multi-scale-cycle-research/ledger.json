@@ -107136,5 +107136,235 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1183/state.md"
+  },
+  {
+    "id": "r1184-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1184/state.md"
+  },
+  {
+    "id": "r1185-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1185/state.md"
+  },
+  {
+    "id": "r1186-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1186/state.md"
+  },
+  {
+    "id": "r1187-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1187/state.md"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Banks_rel-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0654279863394,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Banks_rel-3",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.015558866588,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Banks_rel-6",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0294318992442,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Banks_rel-12",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00474599873287,
+    "n": 235,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Chips_rel-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.132412997311,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Chips_rel-3",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.144693835026,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Chips_rel-6",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.181956010201,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Chips_rel-12",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0529911963515,
+    "n": 235,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-DGS10-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00600251996614,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-DGS10-3",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00953060548493,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-DGS10-6",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0156470424023,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-DGS10-12",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.00339340042798,
+    "n": 235,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Market-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0138009558208,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Market-3",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0224591009294,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Market-6",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.04451213496,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Market-12",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.0686495360976,
+    "n": 235,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Oil_rel-1",
+    "asset": "Oil_rel",
+    "stage": "L1",
+    "skill": 0.0316952302676,
+    "n": 248,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Oil_rel-3",
+    "asset": "Oil_rel",
+    "stage": "L1",
+    "skill": 0.00813250396673,
+    "n": 246,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Oil_rel-6",
+    "asset": "Oil_rel",
+    "stage": "L1",
+    "skill": 0.0141990721004,
+    "n": 243,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1188-OIL-ASSET-Oil_rel-12",
+    "asset": "Oil_rel",
+    "stage": "L1",
+    "skill": -0.0128317507485,
+    "n": 235,
+    "outcome": "REJECTED",
+    "path": "r1188/scores.csv",
+    "metric": "oil_high_asset_MSE"
+  },
+  {
+    "id": "r1189-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1189/state.md"
   }
 ]
