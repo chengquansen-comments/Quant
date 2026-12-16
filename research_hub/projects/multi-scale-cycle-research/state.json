@@ -1653,6 +1653,14 @@
       "summary": "DISTINCT-LEADS.md",
       "dependency": "R437 R1190–1196",
       "replay": "distinct1299 distinct1302 distinct1303"
+    },
+    {
+      "id": "R1304–R1309",
+      "protocol": "design1304.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1309/state.md",
+      "dependency": "R437 R1003 R1004 R1190",
+      "replay": "quantities1305 quantities1309"
     }
   ],
   "recent_offline_replay": {
