@@ -139792,5 +139792,35 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1819/state.md"
+  },
+  {
+    "id": "r1820-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1820/state.md"
+  },
+  {
+    "id": "r1821-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1821/state.md"
+  },
+  {
+    "id": "r1822-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1822/state.md"
+  },
+  {
+    "id": "r1823-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1823/state.md"
+  },
+  {
+    "id": "r1824-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1824/state.md"
   }
 ]
