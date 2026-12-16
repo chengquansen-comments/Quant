@@ -1,0 +1,16 @@
+quarter,supply,demand,source
+2000Q2,24.6,-8.8,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200005/chartdata.txt
+2000Q3,33.9,-5.3,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200008/chartdata.txt
+2000Q4,43.8,-22.8,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200011/chartdata.txt
+2001Q1,59.7,-50,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200102/chartdata.txt
+2001Q2,50.9,-40,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200105/chartdata.txt
+2001Q3,40.4,-52.7,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200108/chartdata.txt
+2001Q4,50.9,-70.2,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200111/chartdata.txt
+2002Q1,45.4,-54.5,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200202/chartdata.txt
+2002Q2,25,-35.7,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200205/chartdata.txt
+2002Q3,21.4,-44.6,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200208/chartdata.txt
+2002Q4,20,-52.7,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200211/chartdata.txt
+2003Q1,22,-32.2,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200301/chartdata.txt
+2003Q2,8.9,-39.3,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200305/chartdata.txt
+2003Q3,3.5,-22.5,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200308/chartdata.txt
+2003Q4,0,-11.6,https://www.federalreserve.gov/boarddocs/SnLoanSurvey/200310/chartdata.txt

@@ -74948,5 +74948,3095 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1014/state.md"
+  },
+  {
+    "id": "r1015-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1015/state.md"
+  },
+  {
+    "id": "r1016-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1016/state.md"
+  },
+  {
+    "id": "r1017-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1017/state.md"
+  },
+  {
+    "id": "r1018-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1018/state.md"
+  },
+  {
+    "id": "r1019-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1019/state.md"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-both-1",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0065990604021,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-both-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0258144321783,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-both-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0318673612942,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-both-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.00236799517928,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-both-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0556999451399,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-both-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.061598690216,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-demand-1",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.00192112861771,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-demand-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.00597166399722,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-demand-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0170901881613,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-demand-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.00143404875241,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-demand-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0437220455676,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-demand-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0106191858837,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-supply-1",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.000370810046159,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-supply-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0291358386327,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-supply-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0179881605276,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-supply-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.000300794665189,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-supply-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0168415889182,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-direction-supply-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0561033856628,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-both-1",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0449031332798,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-both-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0339169042374,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-both-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0502907959204,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-both-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0988852417304,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-both-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0333893988915,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-both-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.122637110234,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-demand-1",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0322042864,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-demand-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.00838661309739,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-demand-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0507740199962,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-demand-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.00134157408754,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-demand-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0659170628897,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-demand-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0653800444171,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-supply-1",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0155307570279,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-supply-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0262520911018,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-supply-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0331133583522,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-supply-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.10907164581,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-supply-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0417867529738,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-return-supply-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0734963866706,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-both-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0366632400153,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-both-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0408224819169,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-both-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0166082697491,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-both-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0810250673947,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-both-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.126773043442,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-demand-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0174506332785,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-demand-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0404044903545,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-demand-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.00140873030446,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-demand-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0368811109567,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-demand-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0192196554985,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-supply-5",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0168698602195,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-supply-21",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0157001648652,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-supply-63",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": 0.0209800424528,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-supply-126",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.0388482263586,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks-risk-supply-252",
+    "asset": "Banks",
+    "stage": "L1",
+    "skill": -0.104895422731,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-both-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0487073829875,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-both-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0367183475559,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-both-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0271152880325,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-both-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0231633793982,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-both-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0111583678257,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-both-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0586077602965,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-demand-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0315861495303,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-demand-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0168785822516,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-demand-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00644687298888,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-demand-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0210835413584,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-demand-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00213167567655,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-demand-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0186876009487,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-supply-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0196781434349,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-supply-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.018046567934,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-supply-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0249816871732,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-supply-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0010660049934,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-supply-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00858442587906,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-direction-supply-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0470515568124,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-both-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0767258448823,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-both-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0317675345312,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-both-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0812156748093,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-both-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0209982219098,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-both-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0215932652641,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-both-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.139763771947,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-demand-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0651838129039,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-demand-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00839921870124,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-demand-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0480929052855,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-demand-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00838563581116,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-demand-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0100748226727,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-demand-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0176609141884,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-supply-1",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0359544427044,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-supply-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0106474058387,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-supply-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0441259015435,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-supply-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0321883853352,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-supply-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.00715440672634,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-return-supply-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.140643735037,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-both-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0312756177616,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-both-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0483739171627,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-both-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0429363536456,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-both-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0242522947124,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-both-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00424214148515,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-demand-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0212154623806,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-demand-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0462604300637,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-demand-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.000716599489697,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-demand-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0139889248003,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-demand-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0184653837626,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-supply-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.013815612026,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-supply-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.000931327353353,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-supply-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0475361048237,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-supply-126",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0448521914998,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Banks_rel-risk-supply-252",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.0233564227302,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-both-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0540128936689,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-both-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0824535901532,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-both-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0371796820298,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-both-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0176200377238,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-both-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0170589080077,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-both-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.010874623033,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-demand-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00725850553957,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-demand-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0409933834518,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-demand-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00758793998946,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-demand-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00124458139615,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-demand-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00385609721164,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-demand-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.00212123822397,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-supply-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0628101422467,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-supply-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0354873574971,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-supply-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0280536605698,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-supply-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0312411104905,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-supply-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0209758740702,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-direction-supply-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00962895028492,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-both-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.135567255654,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-both-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0983690142453,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-both-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.05974974035,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-both-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0414227090836,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-both-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0697386821117,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-both-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0424898932179,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-demand-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.039764327908,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-demand-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0419134364817,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-demand-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.013417827,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-demand-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00564113469062,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-demand-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0117339370959,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-demand-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.00361348125037,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-supply-1",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0734963294916,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-supply-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0584748529197,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-supply-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.100744026578,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-supply-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0536146070796,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-supply-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0867800374653,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-return-supply-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0582881015525,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-both-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0213166220897,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-both-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0103302896875,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-both-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00525792255917,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-both-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00567302499253,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-both-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0744395151129,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-demand-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0128155080618,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-demand-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0253454634941,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-demand-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0223940186896,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-demand-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0143292018934,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-demand-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0209601080945,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-supply-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0183194693316,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-supply-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00603559965745,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-supply-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.00312436505832,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-supply-126",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0098316149749,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Chips_rel-risk-supply-252",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.091748275557,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-both-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0189939261083,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-both-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0358067647022,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-both-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00901430612761,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-both-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0337031869602,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-both-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0489016879119,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-both-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0350328807436,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-demand-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0145482019441,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-demand-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0191172239155,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-demand-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": 0.00483108435058,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-demand-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0240606742388,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-demand-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00873772334416,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-demand-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0215402906314,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-supply-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00612446535756,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-supply-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0217205805386,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-supply-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0212403879529,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-supply-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0133477005538,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-supply-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0471583924191,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-direction-supply-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0297333203906,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-both-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.104935936459,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-both-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0545232949009,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-both-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0720578039184,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-both-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0612334916041,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-both-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0625142245394,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-both-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0405630509887,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-demand-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0864219606655,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-demand-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0243534667404,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-demand-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0176820542492,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-demand-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0351375778012,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-demand-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0194221091348,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-demand-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0101310104454,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-supply-1",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0333121472475,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-supply-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0298128889291,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-supply-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0594445577872,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-supply-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0480944003232,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-supply-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0535060282975,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-return-supply-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0335338891729,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-both-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0460750942015,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-both-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0645542682725,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-both-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0742102162624,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-both-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0721783282821,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-both-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0717786489543,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-demand-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0247217365743,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-demand-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00774717220361,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-demand-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00806536792407,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-demand-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00900320261493,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-demand-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.00506304234848,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-supply-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0318507175675,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-supply-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0552432630612,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-supply-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0699686572155,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-supply-126",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0607888118823,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS10-risk-supply-252",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0668407121253,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-both-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0166696888221,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-both-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0323911362791,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-both-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.027350231582,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-both-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0233496460404,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-both-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0563154565423,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-both-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0356536991201,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-demand-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0122574331654,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-demand-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.021264628125,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-demand-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.000179156637052,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-demand-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00626445398405,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-demand-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00603918471132,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-demand-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00841611860209,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-supply-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00605188769815,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-supply-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0161199804617,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-supply-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0386967857058,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-supply-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0229141081162,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-supply-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0835019063062,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-direction-supply-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0259998003122,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-both-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.176942687927,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-both-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.135768306838,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-both-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0764906640694,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-both-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.127145355859,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-both-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.149735450103,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-both-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.122129744035,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-demand-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.121682039526,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-demand-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0756166783416,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-demand-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0270146481401,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-demand-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0121308930562,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-demand-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00703844056451,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-demand-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00961005050977,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-supply-1",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0464504809251,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-supply-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0609062318992,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-supply-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0656943962143,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-supply-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.123197081469,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-supply-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.143691291309,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-return-supply-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.110310889929,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-both-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0270097751958,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-both-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0354546185618,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-both-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0640961426983,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-both-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0751463005379,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-both-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0504424954087,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-demand-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0121562204637,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-demand-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00592039379601,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-demand-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0227080251561,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-demand-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0205662038848,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-demand-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.00866715547624,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-supply-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0154196932545,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-supply-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0299793209123,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-supply-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0407877250815,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-supply-126",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.052019695407,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-DGS2-risk-supply-252",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0411898179742,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-both-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0214343353916,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-both-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0239970150425,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-both-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0373889005555,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-both-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00919408230419,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-both-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0366302394725,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-both-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0715803106588,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-demand-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0102370825664,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-demand-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0106947666958,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-demand-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0019655270992,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-demand-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.007278905921,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-demand-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0184910164807,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-demand-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0162088112189,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-supply-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0137484387068,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-supply-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0232540125734,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-supply-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0185910903518,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-supply-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00201039367868,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-supply-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0251337249721,
+    "n": 67,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-direction-supply-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0613248586079,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-both-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0247788241992,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-both-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0481982859742,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-both-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.131737207139,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-both-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.0320516277615,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-both-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0489064458684,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-both-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0834474530611,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-demand-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00788072902052,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-demand-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00992313164593,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-demand-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0157615165475,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-demand-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0175880690528,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-demand-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0363415338114,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-demand-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.032618906767,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-supply-1",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0205070378203,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-supply-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0389308868529,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-supply-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.12138756264,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-supply-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.0288183662601,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-supply-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0317104108796,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-return-supply-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0650640081153,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-both-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0224078870544,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-both-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0262158898097,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-both-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.0296734397277,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-both-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0159270532964,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-both-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.042448869949,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-demand-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00596854527536,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-demand-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0161516475526,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-demand-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00562483931258,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-demand-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.019006859481,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-demand-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0167444609741,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-supply-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0179376208497,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-supply-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0212399124445,
+    "n": 71,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-supply-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.0224464663375,
+    "n": 69,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-supply-126",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.00502774663451,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
+  },
+  {
+    "id": "r1020-SLX-Market-risk-supply-252",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0359306672432,
+    "n": 63,
+    "outcome": "BLOCKED",
+    "path": "r1020/scores.csv",
+    "metric": "multi_clock_minimum_mse_brier_gain"
   }
 ]
