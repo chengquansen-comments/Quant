@@ -1,0 +1,33 @@
+{
+  "n": 2995,
+  "tests": 48,
+  "groups": [
+    {
+      "w": 4,
+      "h": 1,
+      "n": 644,
+      "C_gain": 0.19224467094931386,
+      "tests_ok": 12,
+      "robust": false,
+      "status": "REJECTED"
+    },
+    {
+      "w": 13,
+      "h": 1,
+      "n": 644,
+      "C_gain": 0.4185987849302276,
+      "tests_ok": 10,
+      "robust": false,
+      "status": "REJECTED"
+    },
+    {
+      "w": 13,
+      "h": 4,
+      "n": 638,
+      "C_gain": 0.11395140000955761,
+      "tests_ok": 6,
+      "robust": true,
+      "status": "REJECTED"
+    }
+  ]
+}

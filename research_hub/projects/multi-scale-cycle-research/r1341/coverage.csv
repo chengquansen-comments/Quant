@@ -1,0 +1,17 @@
+measure,sample,clock,delay,n,sufficient,passed,median,positive
+target,all,fast,0,42,28,0,-0.0145692613337,7
+target,all,fast,1,42,28,0,-0.00968046687903,7
+target,all,slow,0,42,28,0,-0.0118311966872,8
+target,all,slow,1,42,28,0,-0.0100129762654,9
+target,since2018,fast,0,42,28,0,-0.0191736247394,5
+target,since2018,fast,1,42,28,0,-0.0121193429225,6
+target,since2018,slow,0,42,28,0,-0.0158150349364,4
+target,since2018,slow,1,42,28,0,-0.0135083550088,4
+vol,all,fast,0,35,21,0,-0.0232622318613,7
+vol,all,fast,1,35,21,0,-0.0186904497666,6
+vol,all,slow,0,35,21,0,-0.0228727370867,6
+vol,all,slow,1,35,21,0,-0.0203885603214,5
+vol,since2018,fast,0,35,21,1,-0.031619599803,5
+vol,since2018,fast,1,35,21,1,-0.0293527700221,4
+vol,since2018,slow,0,35,21,0,-0.0348276484333,5
+vol,since2018,slow,1,35,21,0,-0.0346516609225,4
