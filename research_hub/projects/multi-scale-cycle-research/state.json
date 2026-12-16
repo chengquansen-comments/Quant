@@ -1637,6 +1637,14 @@
       "summary": "r1291/state.md",
       "dependency": "R1289",
       "replay": "review1291 validate1291"
+    },
+    {
+      "id": "R1292–R1297",
+      "protocol": "design1292.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1297/state.md",
+      "dependency": "R824 R846 R949 R953",
+      "replay": "reprice1293 reprice1297"
     }
   ]
 }
