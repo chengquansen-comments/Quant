@@ -179,6 +179,7 @@ JOBS={
     "1304-1309":"quantities1305 quantities1309",
     "1310":"review1310 validate1310",
     "1311-1316":"banks1312 banks1316",
+    "1317-1322":"consumer1318 consumer1322",
     "termdata":"terms_data tables1196",
     "cycles":"check_cycles",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
