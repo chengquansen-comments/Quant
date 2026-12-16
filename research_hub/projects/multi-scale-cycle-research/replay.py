@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–1272 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–1322 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -171,6 +171,7 @@ JOBS={
     "1261-1266":"daily1263 calendar1266",
     "scope1266":"scope1266",
     "1267-1272":"cycle1272",
+    "1273-1278":"synthetic1278 financial1275 integrity1273 financial1278",
     "1279-1284":"shelter1280 shelter1281 shelter1284",
     "1285-1290":"first1286 price1290",
     "1291":"review1291 validate1291",

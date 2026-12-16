@@ -22,7 +22,10 @@ def retrieve(job):
 def repair():
     a=pd.read_csv(root/"monthly.csv")
     assert a.status.notna().all() and not a.duplicated(["series","date"]).any()
-    failures=a[a.status!="ok"]
+    # ALFRED first real-time period for all three subindexes is 2012-07-05.
+    unavailable=a.series.isin(series[2:]) & a.date.lt("2012-07-05")
+    failures=a[a.status.ne("ok") & ~unavailable]
+    print("before first vintage",int(unavailable.sum()))
     with ThreadPoolExecutor(2) as pool:
         jobs=list(zip(failures.series,failures.date))
         results=list(pool.map(retrieve,jobs))

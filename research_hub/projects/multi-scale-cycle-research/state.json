@@ -1277,7 +1277,57 @@
     "R1269 校准对照",
     "R1270 宏观输入",
     "R1271 双时钟判定",
-    "R1272 各轴条件"
+    "R1272 各轴条件",
+    "R1273 月末金融条件的真实截面",
+    "R1274 同版方向与跨版方向",
+    "R1275 同一经济周在下月是否改写",
+    "R1276 谁先转紧，谁先放松",
+    "R1277 金融条件与未来完整经济月",
+    "R1278 风险、信用与后续半年",
+    "R1279 同一版价格相对变化",
+    "R1280 住房差与能源价格共同变化",
+    "R1281 比较已见到的下一份报告",
+    "R1282 两个时期重新训练",
+    "R1283 版本覆盖不足",
+    "R1284 一致的评价日期",
+    "R1285 公布日核验",
+    "R1286 四个判断时间",
+    "R1287 等待更多数据改变多少判断",
+    "R1288 将历史误差叠加到当前估计",
+    "R1289 CPI 首次反向的概率初筛",
+    "R1290 首次反向与确认",
+    "R1291 首次反向的预报未通过确认",
+    "R1292 公布前的预期变化",
+    "R1293 对同一公告的累计反应",
+    "R1294 公布后五天的长债反例",
+    "R1295 固定公告日期再比期限",
+    "R1296 公布前、公告当次、公布后",
+    "R1297 先控制本次意外，再加入月内预期变化",
+    "R1298 先把区间两端放在同一版本",
+    "R1299 每段独立估计及加总核验",
+    "R1300 28,518 个模型日期组合",
+    "R1301 36 项新问题均受限",
+    "R1302 什么时候直接估计一段更好",
+    "R1303 四周期分段报告",
+    "R1304 先确认调查报告是哪一天能读到的",
+    "R1305 数量变化从公布月之后开始",
+    "R1306 标准与需求的增量归属",
+    "R1307 单期可能有方向，误差仍可能变大",
+    "R1308 方向持久不等于有效预测",
+    "R1309 可能延迟到第二个半年，但不满足支持要求",
+    "R1310 贷款标准对后半年的数量信息仍受样本约束",
+    "R1311 银行股和贷款两种观察时间",
+    "R1312 两种成熟方式",
+    "R1313 月末双向预测",
+    "R1314 银行价格的增量依赖时钟",
+    "R1315 改善不能仅归因于日期不同",
+    "R1316 银行与信用，两个方向分开读",
+    "R1317 2025 年 2 月的千倍差异",
+    "R1318 余额减少与增速放缓",
+    "R1319 预测目标",
+    "R1320 先控制另一类贷款再判断",
+    "R1321 24 项均未达到两种训练历史的支持要求",
+    "R1322 2020 年贡献与总体改善"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1418,17 +1468,12 @@
   ],
   "next": [
     {
-      "id": "R1273",
-      "hypothesis": "实时金融条件",
-      "action": "按 design1273.md 分项口径和月末版本核对"
-    },
-    {
-      "id": "R1277",
-      "hypothesis": "风险与信用",
-      "action": "按真实可用性测下一期"
+      "id": "R1323",
+      "hypothesis": "宏观日期与资产反应的可复核性",
+      "action": "复核金融条件重估来源与逐期公开时钟"
     }
   ],
-  "resume": "R1273 的 895 份月末资料按 archive1273.py 续取，原件不覆盖，完成后用 retry1273.py 核对缺失再运行 financial1275.py、financial1278.py。并行研究仅用旧固定档，见 design1279.md。",
+  "resume": "R1322 已完成。先核实实际时钟，再看信贷与金融条件共同更新。留存 R1103 的公布前快照，正式发布日期到来后核验当天版本。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1613,80 +1658,6 @@
   "conditional_horizons": "CYCLE-HORIZONS.md",
   "pending_before_release": "r1103/preview.json",
   "release_timing_overview": "FOUR-CYCLES.md",
-  "pending_independent_work": [
-    {
-      "id": "R1279–R1284",
-      "protocol": "design1279.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1283/state.md",
-      "dependency": "R437 and R485",
-      "replay": "shelter1280 shelter1281 shelter1284"
-    },
-    {
-      "id": "R1285–R1290",
-      "protocol": "design1285.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1289/state.md",
-      "dependency": "R367 R846 R1091 R1098",
-      "replay": "first1286 price1290"
-    },
-    {
-      "id": "R1291",
-      "protocol": "freeze1291.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1291/state.md",
-      "dependency": "R1289",
-      "replay": "review1291 validate1291"
-    },
-    {
-      "id": "R1292–R1297",
-      "protocol": "design1292.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1297/state.md",
-      "dependency": "R824 R846 R949 R953",
-      "replay": "reprice1293 reprice1297"
-    },
-    {
-      "id": "R1298–R1303",
-      "protocol": "design1298.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "DISTINCT-LEADS.md",
-      "dependency": "R437 R1190–1196",
-      "replay": "distinct1299 distinct1302 distinct1303"
-    },
-    {
-      "id": "R1304–R1309",
-      "protocol": "design1304.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1309/state.md",
-      "dependency": "R437 R1003 R1004 R1190",
-      "replay": "quantities1305 quantities1309"
-    },
-    {
-      "id": "R1310",
-      "protocol": "freeze1310.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1310/state.md",
-      "dependency": "R1309",
-      "replay": "review1310 validate1310"
-    },
-    {
-      "id": "R1311–R1316",
-      "protocol": "design1311.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1316/state.md",
-      "dependency": "R437 R977 R1190",
-      "replay": "banks1312 banks1316"
-    },
-    {
-      "id": "R1317–R1322",
-      "protocol": "design1317.md",
-      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
-      "summary": "r1321/state.md",
-      "dependency": "R437",
-      "replay": "consumer1318 consumer1322"
-    }
-  ],
   "recent_offline_replay": {
     "groups": [
       "1279-1284",

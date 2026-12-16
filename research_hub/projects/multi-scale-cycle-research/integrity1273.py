@@ -16,7 +16,7 @@ def reconcile():
         old=x[(x.vintage_start<=item.date)&(x.vintage_end>=item.date)].copy()
         assert old.groupby("week").value.nunique().max()==1
         z=old.drop_duplicates("week").set_index("week").value
-        pairs=pd.concat([v.rename("web"),z.rename("prior")],axis=1).loc[pd.Timestamp(item.date)-pd.Timedelta(days=120):pd.Timestamp(item.date)]
+        pairs=pd.concat([v.rename("web"),z.rename("prior")],axis=1,sort=True).loc[pd.Timestamp(item.date)-pd.Timedelta(days=120):pd.Timestamp(item.date)]
         ok=pairs.dropna()
         gap=(ok.web-ok.prior).abs()
         rows.append(dict(date=item.date,overlap=len(ok),web_only=pairs.prior.isna().sum(),other_only=pairs.web.isna().sum(),
