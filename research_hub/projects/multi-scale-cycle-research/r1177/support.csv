@@ -1,0 +1,7 @@
+mode,window,n,before,positive,quiet,episodes,entries,years,quiet_runs
+nominal,12,325,185,75,250,32,31,20,34
+nominal,24,325,185,58,267,24,24,15,27
+nominal,36,325,185,46,279,21,21,12,24
+real,12,314,185,65,249,31,30,18,32
+real,24,314,185,49,265,24,24,13,26
+real,36,314,185,35,279,19,19,10,21
