@@ -25,8 +25,7 @@ def releases():
     fields=["day","quarter","prior_day","prior","estimate","change","prior_update","first_update","interval","distance","paired","covered","same","isolated"]
     out(b[fields],"r1398/releases.csv")
     return pd.DatetimeIndex(b.day)
-def run():
-    days=releases()
+def markets(days,clock_path,coverage_path,cache):
     ny=xc.get_calendar("XNYS",start="2016-10-01",end="2026-11-01").schedule
     stocks=data()
     for name in ["HYG_LQD","IWM_SPY"]:
@@ -83,8 +82,10 @@ def run():
     x=x.merge(c[["asset","day","retained"]],on=["asset","day"],validate="many_to_one")
     x.loc[~x.retained,"status"]="duplicate_origin"
     assert not x[x.status=="ok"].duplicated(["asset","clock","delay","h","origin"]).any()
-    out(c,"r1399/clocks.csv")
-    out(x.groupby(["asset","clock","delay","h","status"]).size().rename("n").reset_index(),"r1399/support.csv")
-    store(x[x.status=="ok"],".local/gdpAssets/paths.csv.gz")
+    out(c,clock_path)
+    out(x.groupby(["asset","clock","delay","h","status"]).size().rename("n").reset_index(),coverage_path)
+    store(x[x.status=="ok"],cache)
     print(x.status.value_counts())
+def run():
+    markets(releases(),"r1399/clocks.csv","r1399/support.csv",".local/gdpAssets/paths.csv.gz")
 if __name__=="__main__":run()

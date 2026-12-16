@@ -6,7 +6,7 @@ S=["prior","interval","distance","r21","v21"]
 C=S+["r5","r63","v5","v63","r2","prior_update","first_update"]
 features=C+["change"]
 keys=["asset","h","clock","delay"]
-def regress(x,y,n,i):
+def regress(x,y,n,i,S=S,C=C,features=features):
     a=x[i]
     # Sum only strictly mature prefixes ordered by completion dates.
     length=n[i]
