@@ -437,3 +437,26 @@ store("broad-activity-publication",block1266,"综合活动指数常晚于同期�
 store("volatility-offset-clock",block1266,"已成熟风险对数误差校正 VIX，在公告日和普通交易日的改善相近。",["VIX","Market"],
     "2001-04..2026-07",["freeze1260.md","r1260/results.json","r1260/pairs.json","r1265/conditions.csv"],
     ["美国整体市场组合为回顾代理。"],["相对自由估计斜率的增量较小，未通过全部统计校正。"],"falsified_hypothesis",True)
+
+evidence1322="71c87e9ea9ddcd7723a292150d5e791bd540c5c7"
+store("price-exclusion-common-oil",evidence1322,"总体价格与剔除住房价格的差额受到能源共同变动影响，未改善未来总体 CPI 的四个累计期限。",["CPI","OIL"],
+    "1999-09..2026-11",["r1280/state.md","r1283/scores.csv","r1283/state.md"],
+    ["对数相对变化，不等于房租贡献。"],["仅按公开版重训后样本过少。"],"insufficient_evidence")
+store("first-warning-probability",evidence1322,"估计 CPI 首次反向时，经验误差概率在历史上优于固定 50%，但总体与核心的八个时点组合都未通过独立确认。",["CPI","CORE_CPI"],
+    "2014-01..2026-10",["r1289/scores.csv","freeze1291.md","r1291/results.json","r1291/pairs.json"],
+    ["克利夫兰联储历史图表按点内日期还原，额外延迟一天。"],["相同概率算法配上近期中位数后，核心项去掉两个月优势消失。"],"falsified_hypothesis",True)
+store("pre-release-repricing",evidence1322,"已控制公布偏差时，月内总体 CPI 模型调整未同时改善各项预测和稳健性对照。",["SPY","SOXX","TLT","BTC","ETH"],
+    "2017-01..2026-10",["design1292.md","r1294/metrics.csv","r1297/scores.csv","r1297/state.md"],
+    ["公布后第一个收盘及再延一个收盘。"],["TLT 五天改善在删除贡献最大两次后反向。"],"insufficient_evidence")
+store("interval-version-contamination",evidence1322,"从两份累计首报相减推导工业第 4–6 月变化，314 个可比区间有 25 个符号与同版计算相反。",["INDPRO","CPI","FEDFUNDS"],
+    "1999-09..2026-11",["r1298/revisions.csv","r1299/sum.csv","DISTINCT-LEADS.md"],
+    ["同一版区间两端重算，预测起点始终相同。"],["利率与利差未见同样的方向改写。"])
+store("lending-standards-late-volume",evidence1322,"银行标准在需求已知后的半年至一年贷款预测出现全档改善，但独立支持与仅发布档重训均不足。",["BUSLOANS","SLOOS"],
+    "2004-05..2026-08",["r1309/scores.csv","freeze1310.md","r1310/results.json","r1310/pairs.json","r1310/summary.csv"],
+    ["大中企业调查与全体商业银行余额的对象不同。"],["全档 14 个不重叠区间，发布档仅 4 个。"],"insufficient_evidence",True)
+store("bank-prices-quantity-clocks",evidence1322,"银行相对市场变化对半年贷款余额的预测增量随可见时钟改变符号。",["Banks_rel","BUSLOANS"],
+    "1999-09..2026-11",["r1314/metrics.csv","r1315/common.csv","r1316/state.md"],
+    ["当月价格、贷款末月价格及 93 日缓冲分开。"],["共同原点上出现的改善未能同时胜过简单模型。"],"insufficient_evidence")
+store("nonrevolving-credit-units",evidence1322,"非循环消费信贷在 2025 年 2 月由十亿改为百万美元，不能跨版把千倍水平差当经济变化。",["NONREVSL","BUSLOANS"],
+    "1999-08..2026-10",["r1317/state.md","r1317/revisions.csv","r1321/scores.csv","r1322/matched.csv"],
+    ["同一版本内求比，按共同观察期比较。"],["消费品工业生产的四个期限未因该信贷加速度而改善。"])

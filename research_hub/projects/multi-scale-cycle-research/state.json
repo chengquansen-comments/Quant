@@ -1657,7 +1657,7 @@
     {
       "id": "R1304–R1309",
       "protocol": "design1304.md",
-      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
       "summary": "r1309/state.md",
       "dependency": "R437 R1003 R1004 R1190",
       "replay": "quantities1305 quantities1309"
@@ -1665,7 +1665,7 @@
     {
       "id": "R1310",
       "protocol": "freeze1310.md",
-      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
       "summary": "r1310/state.md",
       "dependency": "R1309",
       "replay": "review1310 validate1310"
@@ -1673,7 +1673,7 @@
     {
       "id": "R1311–R1316",
       "protocol": "design1311.md",
-      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
       "summary": "r1316/state.md",
       "dependency": "R437 R977 R1190",
       "replay": "banks1312 banks1316"
@@ -1681,7 +1681,7 @@
     {
       "id": "R1317–R1322",
       "protocol": "design1317.md",
-      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "status": "OFFLINE_REPLAY_OK_PENDING_SEQUENTIAL_LEDGER",
       "summary": "r1321/state.md",
       "dependency": "R437",
       "replay": "consumer1318 consumer1322"
@@ -1696,6 +1696,30 @@
       "1298-1303"
     ],
     "sha": "21b450634c69235fd645370011d33bb76e1c021a",
-    "files": 4770
+    "files": 4770,
+    "later": [
+      {
+        "groups": [
+          "1304-1309",
+          "1310"
+        ],
+        "sha": "4c3e645c72c1d21de13770059523880d1b602670",
+        "files": 4802
+      },
+      {
+        "groups": [
+          "1311-1316"
+        ],
+        "sha": "403b0ec25b00d2dc5c606cc403f147ac6d64352e",
+        "files": 4818
+      },
+      {
+        "groups": [
+          "1317-1322"
+        ],
+        "sha": "71c87e9ea9ddcd7723a292150d5e791bd540c5c7",
+        "files": 4837
+      }
+    ]
   }
 }

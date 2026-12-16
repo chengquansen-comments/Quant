@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "bank-prices-quantity-clocks",
+  "assets": [
+    "Banks_rel",
+    "BUSLOANS"
+  ],
+  "claim": "银行相对市场变化对半年贷款余额的预测增量随可见时钟改变符号。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1314/metrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1315/common.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1316/state.md"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "当月价格、贷款末月价格及 93 日缓冲分开。"
+  ],
+  "counterexamples": [
+    "共同原点上出现的改善未能同时胜过简单模型。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-09..2026-11",
+  "dependency": []
+}

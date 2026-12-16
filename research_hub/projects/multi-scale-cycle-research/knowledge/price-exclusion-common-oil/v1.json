@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "price-exclusion-common-oil",
+  "assets": [
+    "CPI",
+    "OIL"
+  ],
+  "claim": "总体价格与剔除住房价格的差额受到能源共同变动影响，未改善未来总体 CPI 的四个累计期限。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1280/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1283/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1283/state.md"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "对数相对变化，不等于房租贡献。"
+  ],
+  "counterexamples": [
+    "仅按公开版重训后样本过少。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-09..2026-11",
+  "dependency": []
+}

@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "interval-version-contamination",
+  "assets": [
+    "INDPRO",
+    "CPI",
+    "FEDFUNDS"
+  ],
+  "claim": "从两份累计首报相减推导工业第 4–6 月变化，314 个可比区间有 25 个符号与同版计算相反。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1298/revisions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1299/sum.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/DISTINCT-LEADS.md"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一版区间两端重算，预测起点始终相同。"
+  ],
+  "counterexamples": [
+    "利率与利差未见同样的方向改写。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-09..2026-11",
+  "dependency": []
+}

@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "lending-standards-late-volume",
+  "assets": [
+    "BUSLOANS",
+    "SLOOS"
+  ],
+  "claim": "银行标准在需求已知后的半年至一年贷款预测出现全档改善，但独立支持与仅发布档重训均不足。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1309/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/freeze1310.md",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1310/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1310/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1310/summary.csv"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "大中企业调查与全体商业银行余额的对象不同。"
+  ],
+  "counterexamples": [
+    "全档 14 个不重叠区间，发布档仅 4 个。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2004-05..2026-08",
+  "dependency": []
+}

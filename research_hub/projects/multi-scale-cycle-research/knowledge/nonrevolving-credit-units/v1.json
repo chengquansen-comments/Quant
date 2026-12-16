@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "nonrevolving-credit-units",
+  "assets": [
+    "NONREVSL",
+    "BUSLOANS"
+  ],
+  "claim": "非循环消费信贷在 2025 年 2 月由十亿改为百万美元，不能跨版把千倍水平差当经济变化。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1317/state.md",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1317/revisions.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1321/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1322/matched.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "同一版本内求比，按共同观察期比较。"
+  ],
+  "counterexamples": [
+    "消费品工业生产的四个期限未因该信贷加速度而改善。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999-08..2026-10",
+  "dependency": []
+}

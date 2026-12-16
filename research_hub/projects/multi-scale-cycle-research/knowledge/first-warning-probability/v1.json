@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "first-warning-probability",
+  "assets": [
+    "CPI",
+    "CORE_CPI"
+  ],
+  "claim": "估计 CPI 首次反向时，经验误差概率在历史上优于固定 50%，但总体与核心的八个时点组合都未通过独立确认。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1289/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/freeze1291.md",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1291/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1291/pairs.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "克利夫兰联储历史图表按点内日期还原，额外延迟一天。"
+  ],
+  "counterexamples": [
+    "相同概率算法配上近期中位数后，核心项去掉两个月优势消失。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2014-01..2026-10",
+  "dependency": []
+}

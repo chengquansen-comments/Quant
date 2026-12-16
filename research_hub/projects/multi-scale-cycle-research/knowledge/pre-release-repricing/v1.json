@@ -1,0 +1,31 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "pre-release-repricing",
+  "assets": [
+    "SPY",
+    "SOXX",
+    "TLT",
+    "BTC",
+    "ETH"
+  ],
+  "claim": "已控制公布偏差时，月内总体 CPI 模型调整未同时改善各项预测和稳健性对照。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/design1292.md",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1294/metrics.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1297/scores.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/71c87e9ea9ddcd7723a292150d5e791bd540c5c7/research_hub/projects/multi-scale-cycle-research/r1297/state.md"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "公布后第一个收盘及再延一个收盘。"
+  ],
+  "counterexamples": [
+    "TLT 五天改善在删除贡献最大两次后反向。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2017-01..2026-10",
+  "dependency": []
+}
