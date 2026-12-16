@@ -8,6 +8,11 @@
 
 ## 宏观周期
 
+[当前读数](ASOF-20261216.md) · [十二个方向](CYCLE-HORIZONS.md) · [逐期限比较](cycle-terms-report.html) · [不同资产](POST-RELEASE.md) · [独立复核记录](AUDIT1266.md)
+
+月末档案的预测与真实公布时刻的事件检验分开。本阶段另有尚未评分的[11 月美国工业的转负门槛](r1103/state.md)，不含交易授权。累计目标与旧版分段目标采用不同训练起点及控制项，不可把两者相加。
+
+
 [截至 12 月 16 日早间](ASOF-20261216.md) · [四轴预测矩阵](CYCLE-HORIZONS.md) · [各资产多期限](POST-RELEASE.md) · [独立审计](AUDIT1266.md)
 
 [校准的日期效应](r1265/state.md) · [通用风险基线](r1266/state.md) · [四轴校准方案](design1267.md)
