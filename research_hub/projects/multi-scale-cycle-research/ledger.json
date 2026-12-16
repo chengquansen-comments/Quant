@@ -105588,5 +105588,485 @@
     "outcome": "BLOCKED",
     "path": "r1146/scores.csv",
     "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1147-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1147/state.md"
+  },
+  {
+    "id": "r1148-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1148/state.md"
+  },
+  {
+    "id": "r1149-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1149/state.md"
+  },
+  {
+    "id": "r1150-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1150/state.md"
+  },
+  {
+    "id": "r1151-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1151/state.md"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-1-C",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.266634379459,
+    "n": 332,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-1-F",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.35396348778,
+    "n": 332,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-1-W",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.114577354118,
+    "n": 332,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-3-C",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.322662558757,
+    "n": 533,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-3-F",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.497762542536,
+    "n": 533,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-3-W",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.125537856158,
+    "n": 533,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-6-C",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.382762546725,
+    "n": 516,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-6-F",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.549231809706,
+    "n": 516,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-6-W",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.179107832632,
+    "n": 516,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-12-C",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.419442839195,
+    "n": 481,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-12-F",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.547480718489,
+    "n": 481,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-C-12-W",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.266101109634,
+    "n": 481,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-1-C",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0661040701022,
+    "n": 556,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-1-F",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.128657684883,
+    "n": 556,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-1-W",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.000264373017505,
+    "n": 556,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-3-C",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.10087124889,
+    "n": 542,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-3-F",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.079113163434,
+    "n": 542,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-3-W",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.00275388372431,
+    "n": 542,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-6-C",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.195562830214,
+    "n": 527,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-6-F",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.156225788378,
+    "n": 527,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-6-W",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0474722655978,
+    "n": 527,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-12-C",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.1606572621,
+    "n": 496,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-12-F",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.103114201983,
+    "n": 496,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-I-12-W",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.119597412092,
+    "n": 496,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-1-C",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0349656111,
+    "n": 224,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-1-F",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0717117806405,
+    "n": 224,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-1-W",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0,
+    "n": 224,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-3-C",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0742616658069,
+    "n": 213,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-3-F",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.107822912255,
+    "n": 213,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-3-W",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0,
+    "n": 213,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-6-C",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0834873881266,
+    "n": 205,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-6-F",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.125621357151,
+    "n": 205,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-6-W",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0,
+    "n": 205,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-12-C",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.063276049595,
+    "n": 182,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-12-F",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0454513424938,
+    "n": 182,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-M-12-W",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.0,
+    "n": 182,
+    "outcome": "BLOCKED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-1-C",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0908519907868,
+    "n": 557,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-1-F",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.173706983511,
+    "n": 557,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-1-W",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0154337628426,
+    "n": 557,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-3-C",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0828614784218,
+    "n": 519,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-3-F",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.151851444267,
+    "n": 519,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-3-W",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.00784403142834,
+    "n": 519,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-6-C",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.116579821732,
+    "n": 499,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-6-F",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.205227026532,
+    "n": 499,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
+  },
+  {
+    "id": "r1152-TURN-STATUS-P-6-W",
+    "asset": "P",
+    "stage": "L1",
+    "skill": 0.0118185842371,
+    "n": 499,
+    "outcome": "REJECTED",
+    "path": "r1152/scores.csv",
+    "metric": "multiclass_and_future_Brier_min_gain"
   }
 ]
