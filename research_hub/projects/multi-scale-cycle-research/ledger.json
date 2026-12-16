@@ -134754,5 +134754,85 @@
     "outcome": "BLOCKED",
     "path": "r1693/scores.csv",
     "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "EA-QUANTITY-L2-HH-NFC-1",
+    "asset": "NFC",
+    "stage": "L2",
+    "n": 97,
+    "outcome": "REJECTED",
+    "skill": 0.08646543211337855,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-HH-NFC-3",
+    "asset": "NFC",
+    "stage": "L2",
+    "n": 93,
+    "outcome": "BLOCKED",
+    "skill": 0.2213362925793292,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-HH-NFC-6",
+    "asset": "NFC",
+    "stage": "L2",
+    "n": 87,
+    "outcome": "BLOCKED",
+    "skill": 0.41899589174821394,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-HH-NFC-12",
+    "asset": "NFC",
+    "stage": "L2",
+    "n": 75,
+    "outcome": "BLOCKED",
+    "skill": 0.4262842462509481,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-M1-HH-1",
+    "asset": "HH",
+    "stage": "L2",
+    "n": 97,
+    "outcome": "REJECTED",
+    "skill": 0.14313079233093245,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-M1-HH-3",
+    "asset": "HH",
+    "stage": "L2",
+    "n": 93,
+    "outcome": "BLOCKED",
+    "skill": 0.058092913612201806,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-M1-HH-6",
+    "asset": "HH",
+    "stage": "L2",
+    "n": 87,
+    "outcome": "BLOCKED",
+    "skill": -0.017294184466051916,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
+  },
+  {
+    "id": "EA-QUANTITY-L2-M1-HH-12",
+    "asset": "HH",
+    "stage": "L2",
+    "n": 75,
+    "outcome": "BLOCKED",
+    "skill": 0.1017677338410318,
+    "metric": "EA_loan_growth_MSE_vs_C",
+    "path": "r1694/results.json"
   }
 ]

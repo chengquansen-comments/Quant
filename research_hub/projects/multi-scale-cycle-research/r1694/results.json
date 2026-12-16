@@ -1,0 +1,94 @@
+{
+  "n": 704,
+  "tests": 80,
+  "groups": [
+    {
+      "source": "HH",
+      "target": "NFC",
+      "h": 1,
+      "n": 97,
+      "independent": 32,
+      "skill": 0.08646543211337855,
+      "vs_carry": -0.2912444253248095,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "source": "HH",
+      "target": "NFC",
+      "h": 3,
+      "n": 93,
+      "independent": 19,
+      "skill": 0.2213362925793292,
+      "vs_carry": -0.32619485510612856,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "source": "HH",
+      "target": "NFC",
+      "h": 6,
+      "n": 87,
+      "independent": 11,
+      "skill": 0.41899589174821394,
+      "vs_carry": -0.7806048453058911,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "source": "HH",
+      "target": "NFC",
+      "h": 12,
+      "n": 75,
+      "independent": 6,
+      "skill": 0.4262842462509481,
+      "vs_carry": -0.7340686607230376,
+      "passed": 1,
+      "status": "BLOCKED"
+    },
+    {
+      "source": "M1",
+      "target": "HH",
+      "h": 1,
+      "n": 97,
+      "independent": 32,
+      "skill": 0.14313079233093245,
+      "vs_carry": -0.15952455310692806,
+      "passed": 0,
+      "status": "REJECTED"
+    },
+    {
+      "source": "M1",
+      "target": "HH",
+      "h": 3,
+      "n": 93,
+      "independent": 19,
+      "skill": 0.058092913612201806,
+      "vs_carry": -0.13556928531042042,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "source": "M1",
+      "target": "HH",
+      "h": 6,
+      "n": 87,
+      "independent": 11,
+      "skill": -0.017294184466051916,
+      "vs_carry": -0.278962014161038,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "source": "M1",
+      "target": "HH",
+      "h": 12,
+      "n": 75,
+      "independent": 6,
+      "skill": 0.1017677338410318,
+      "vs_carry": -0.2610468228508163,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}
