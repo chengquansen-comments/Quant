@@ -91776,5 +91776,155 @@
     "outcome": "REJECTED",
     "path": "r1053/scores.csv",
     "metric": "policy_MSE_or_first_move_Brier"
+  },
+  {
+    "id": "r1054-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1054/state.md"
+  },
+  {
+    "id": "r1055-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1055/state.md"
+  },
+  {
+    "id": "r1056-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1056/state.md"
+  },
+  {
+    "id": "r1057-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1057/state.md"
+  },
+  {
+    "id": "r1058-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1058/state.md"
+  },
+  {
+    "id": "r1059-JOBSMACRO-ipt-1",
+    "asset": "ipt",
+    "stage": "L1",
+    "skill": -0.424171621888,
+    "n": 627,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-ipt-3",
+    "asset": "ipt",
+    "stage": "L1",
+    "skill": -0.378054860703,
+    "n": 621,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-ipt-6",
+    "asset": "ipt",
+    "stage": "L1",
+    "skill": -0.199903513987,
+    "n": 612,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-ipt-12",
+    "asset": "ipt",
+    "stage": "L1",
+    "skill": -0.182380311649,
+    "n": 599,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpi-1",
+    "asset": "pcpi",
+    "stage": "L1",
+    "skill": -0.454389284842,
+    "n": 233,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpi-3",
+    "asset": "pcpi",
+    "stage": "L1",
+    "skill": -0.169719823397,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpi-6",
+    "asset": "pcpi",
+    "stage": "L1",
+    "skill": -0.0265674765532,
+    "n": 216,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpi-12",
+    "asset": "pcpi",
+    "stage": "L1",
+    "skill": -0.0371373166531,
+    "n": 198,
+    "outcome": "BLOCKED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpix-1",
+    "asset": "pcpix",
+    "stage": "L1",
+    "skill": -0.426737833015,
+    "n": 233,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpix-3",
+    "asset": "pcpix",
+    "stage": "L1",
+    "skill": -0.215250928979,
+    "n": 225,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpix-6",
+    "asset": "pcpix",
+    "stage": "L1",
+    "skill": -0.0441765650974,
+    "n": 216,
+    "outcome": "REJECTED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
+  },
+  {
+    "id": "r1059-JOBSMACRO-pcpix-12",
+    "asset": "pcpix",
+    "stage": "L1",
+    "skill": -0.0504516344083,
+    "n": 198,
+    "outcome": "BLOCKED",
+    "path": "r1059/scores.csv",
+    "metric": "employment_real_minimum_MSE_gain"
   }
 ]
