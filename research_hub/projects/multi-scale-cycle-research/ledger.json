@@ -124462,5 +124462,365 @@
     "skill": 0.139091935614,
     "metric": "ECB_annual_same_people_revision_MSE",
     "path": "r1534/results.json"
+  },
+  {
+    "id": "r1535-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1535/state.md"
+  },
+  {
+    "id": "r1536-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1536/state.md"
+  },
+  {
+    "id": "r1537-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1537/state.md"
+  },
+  {
+    "id": "r1538-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1538/state.md"
+  },
+  {
+    "id": "r1539-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1539/state.md"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-target-1",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.185260577664,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-target-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0391802834715,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-target-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.129702062757,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-target-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.11577742293,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-target-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.189884685102,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-target-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0292823824637,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-vol-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0602594348778,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-vol-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.00747167618513,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-vol-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0013769636478,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-vol-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.157694906818,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURGBP-vol-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.108599987976,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-target-1",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.12479134138,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-target-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.17377203818,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-target-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.128626607002,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-target-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.220404386719,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-target-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.1899232498,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-target-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.105395260183,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-vol-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0474562349633,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-vol-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0172031925017,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-vol-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0438372700754,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-vol-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0421408677751,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-EURUSD-vol-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0140885072498,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-target-1",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.082408096158,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-target-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.110867261262,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-target-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.150063041651,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-target-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.233783500403,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-target-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.429320476029,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-target-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.173556587945,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_target_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-vol-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.13029326568,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-vol-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0615196876585,
+    "n": 82,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-vol-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.121708816265,
+    "n": 81,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-vol-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.227505666077,
+    "n": 79,
+    "outcome": "REJECTED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1540-SPF-FX-GBPUSD-vol-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0801183297678,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1540/scores.csv",
+    "metric": "SPF_FX_vol_MSE"
   }
 ]
