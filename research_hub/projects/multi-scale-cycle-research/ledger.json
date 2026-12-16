@@ -68792,5 +68792,6161 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1007/state.md"
+  },
+  {
+    "id": "r1008-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1008/state.md"
+  },
+  {
+    "id": "r1009-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1009/state.md"
+  },
+  {
+    "id": "r1010-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1010/state.md"
+  },
+  {
+    "id": "r1011-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1011/state.md"
+  },
+  {
+    "id": "r1012-both-Banks-fast-1-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0142407834487,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-5-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0259418155933,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-21-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0207849239469,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-63-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0505586383176,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-126-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0590362773594,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-252-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.072135329531,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-1-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00800944839002,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-5-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0103036818701,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-21-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0236352950865,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-63-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0155500220027,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-126-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0291256608539,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-252-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0163695461359,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-1-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0236076597394,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-5-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0162133290378,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-21-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00527108092003,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-63-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0703121233906,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-126-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0298940121448,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-252-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0530546185502,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-1-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.075404690998,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-5-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0175530934413,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-21-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0408342392213,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-63-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.258979043116,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-126-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0392334726016,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-252-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0767157269118,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-1-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0359114899513,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-5-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00328097846126,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-21-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0141136949986,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-63-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0382510763655,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-126-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0147726459512,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-252-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00719132804262,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-1-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0501532692012,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-5-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0135484654943,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-21-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0284790102992,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-63-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.241306715221,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-126-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0614158564786,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-252-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0622117123672,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-5-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0350774832851,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-21-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0119082453812,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-63-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0409058343445,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-126-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0229547184859,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-fast-252-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0395628638343,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-5-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.022153901252,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-21-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0236364627345,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-63-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00322221084314,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-126-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0363800572583,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-fast-252-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0296318566137,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-5-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0131293912204,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-21-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0101882552807,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-63-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0453048598269,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-126-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0471445174387,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-fast-252-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0170897501938,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-1-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00826687533835,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-5-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0120070548188,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-21-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0410365176729,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-63-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0155794543893,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-126-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0353281675036,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-252-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0591537514611,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-1-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000298957396115,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-5-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0082858580027,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-21-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0111687429806,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-63-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0155577083469,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-126-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0112852958782,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-252-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0131395673669,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-1-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0133328214327,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-5-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0059161646589,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-21-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0227707616099,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-63-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00345379731121,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-126-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0245531932978,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-252-direction",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0412287088939,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-1-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00678100431189,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-5-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0479519002494,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-21-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0734139499067,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-63-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.15714302037,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-126-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0440188338016,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-252-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.114767002484,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-1-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0197297379461,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-5-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00521713977106,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-21-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0120580814732,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-63-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0250839819963,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-126-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00777982564667,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-252-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00869629088316,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-1-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00240282425917,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-5-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0552805014755,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-21-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0610516340193,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-63-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.157961046499,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-126-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0665746076612,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-252-return",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.11285812115,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-5-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0683859839866,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-21-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0339642035943,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-63-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0978909795969,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-126-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0856531655385,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks-slow-252-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0132997819567,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-5-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.045042629089,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-21-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.029669667808,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-63-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00865789921234,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-126-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0187246656331,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks-slow-252-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0217243755733,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-5-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0230766908324,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-21-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0536514516562,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-63-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.104648937283,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-126-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0826220120491,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks-slow-252-risk",
+    "asset": "Banks",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0100286096638,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0502446856915,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0114270020542,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00662078975765,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0194609334522,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.00989009784729,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0299262754282,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00788794795939,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00922307907165,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00566007225227,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0165743074585,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00295948400385,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0141804103475,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0581200342533,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00129004545187,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00154720195718,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0344164005875,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0111936618275,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0114509016872,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00217473182421,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0537368649768,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0228269184078,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.267760945319,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.126351523926,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00522925031518,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0144221096148,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0168951680536,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0159520178027,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00841362070239,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.014333160743,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0116580484423,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0067630375529,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0500943003473,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0375711482167,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.267405755704,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.137438456275,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0129782383672,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0271121022057,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0243423152228,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0503583504662,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.102153895732,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-fast-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0995605273784,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0209000893313,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0291156826953,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00421716760756,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0275857586854,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-fast-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0113786735175,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00447725749192,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00427354784238,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0562423332732,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.117994332312,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-fast-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.105741899435,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00653507981937,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0240060941542,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0200685861819,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.015666894187,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.037902842983,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0226598028403,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0153368279911,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0158438632147,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00064362373298,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0232496010291,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00341616809282,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00849094937143,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-1-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0147427741296,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-5-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.034911212982,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-21-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0183681543507,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-63-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0115009730375,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-126-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0405167693645,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-252-direction",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0200959247253,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00252561225688,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.107491073931,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00354991748227,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.189720926639,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.165740914723,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0199292127424,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0259853396634,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000166836869415,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0119686529013,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00832202147509,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0144179993079,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00749257623007,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-1-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0313216933684,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-5-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.116727204669,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-21-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0035985408943,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-63-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.194606402896,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-126-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.17258389985,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-252-return",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0256482327932,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0328448019444,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00108770720563,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.142578598531,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.210111607659,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Banks_rel-slow-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.176233693344,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0288840664709,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0605296047808,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0125735477969,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0231536821745,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Banks_rel-slow-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0183506031828,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-5-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000374123303178,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-21-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0522867889758,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-63-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.148826954444,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-126-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.201261308643,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Banks_rel-slow-252-risk",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.162696381755,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.145717579613,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0343303449764,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0329637497979,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0279042449628,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0141022404044,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.02695821923,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0228296082738,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00571486211221,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00726171134413,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0387875767572,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00300037638847,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00650398407619,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.161932829131,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0233208129374,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0251487214253,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00488177785782,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00828697336173,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0197911724685,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0827020093541,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0101546649165,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0336817228887,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.008723339665,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.000431128171987,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0435618745428,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0288729764575,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00165098525623,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00588764487139,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0140853410179,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 8.24808929913e-05,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00529395773626,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.105836925333,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00888002113769,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0426067999814,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0161202008525,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00878832341907,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0549194996539,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0635596812828,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0045019382994,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0354282234826,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0404249777632,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-fast-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0829287552997,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0160357956475,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0117883386682,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0178014721251,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0593220193389,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-fast-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0373087923436,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0495461404836,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.004909889652,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0483336430653,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0865935401643,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-fast-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.112902014865,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.167678739877,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0236894021509,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0614209451527,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0523330981771,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0439305757295,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0239939349147,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0175588779253,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00985351311956,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0105693870831,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0217805118579,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.00120141550351,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00335517872213,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-1-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.178940411959,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-5-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00722753954576,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-21-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0482516181383,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-63-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0369930209939,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-126-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0562641090328,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-252-direction",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.012012865712,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0911560977622,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00352221066921,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00195795963597,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0124043183556,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0412797598349,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0926128200721,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0278550703143,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00721401086288,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0172017314055,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00957724160937,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00226892205495,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00760047539126,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-1-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.112146289287,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-5-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0104402920226,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-21-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0215404684146,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-63-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0112534933569,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-126-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0666560838609,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-252-return",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.10651505458,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0294107258187,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.039166797969,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.103091548969,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.146064689982,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Chips_rel-slow-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.213053801893,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0240686332914,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00301538905372,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.000461547710314,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0289376742117,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Chips_rel-slow-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0309496245371,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-5-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0106503391331,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-21-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0368952511645,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-63-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0934298726249,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-126-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.16113865566,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Chips_rel-slow-252-risk",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.224393425347,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0371272535289,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0213259886424,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00769825811221,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0113301325378,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0429704165328,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0191321441118,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0250206549718,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0137236632939,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0253585137054,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00751145543335,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.00317747747158,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00850962018508,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0151710979471,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00627602807728,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0328244948546,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00782242270001,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0405073484567,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0134566317523,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.028945488457,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.02707020062,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0142933450882,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0214551483914,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0280276536801,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0201181329154,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0210219270574,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0185669062346,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0130484705872,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00492714776568,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.000434905570504,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00384293355268,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00863035322842,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00832012265455,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00335141409192,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0221170630364,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0275427222268,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.015881429349,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0639793190938,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0817306797395,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.135089008433,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.116585491886,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-fast-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.110240765845,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0457137181135,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.03047031039,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0121636048909,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.00119112914057,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-fast-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00527358068149,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0275584871647,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0536900399273,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.121689356899,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.108866270887,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-fast-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.109808598206,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0129011938032,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0168601271226,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00354556453316,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00223850109351,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0389794832328,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00049625199498,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0127414672014,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0121535073399,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0170505069238,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00682915396029,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0126448427527,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00564484485525,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-1-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00393813283838,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-5-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00307203117789,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-21-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0225381267274,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-63-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00151195010747,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-126-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0243741509631,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-252-direction",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00358610681896,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00455758250813,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.020974001154,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0032396826351,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0265213875685,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0453407136897,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00409263016672,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0147893599205,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0158769650548,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0104282716742,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0145895444462,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0145132567585,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00803858425142,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-1-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0151358254872,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-5-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0057578192786,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-21-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00664936727838,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-63-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0134062960196,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-126-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0276788603399,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-252-return",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00241295464965,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0591527953086,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0825724370698,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.128063889463,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.109992360005,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS10-slow-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.119679914499,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0393187362159,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0212421138038,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0081402553467,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.0101634040616,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS10-slow-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0139286426646,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-5-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0252437208608,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-21-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0582019254818,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-63-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.117979257315,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-126-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.115294176967,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS10-slow-252-risk",
+    "asset": "DGS10",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.13054877029,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0290134295284,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0391274101764,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.055622876394,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00233995588729,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0159438214521,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0262887226301,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0306012125136,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0241067349242,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0809397709744,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0146021847138,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.0561992443707,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0242167259756,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0090690483861,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0182228222032,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0229948185077,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0140075151888,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0870438988889,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00175777045087,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0355814841759,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00804855835601,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00706944888422,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0150768417303,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0155576984194,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0469153233992,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0299492628473,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.000830601965165,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000826445070831,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00869968626998,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.00980855344543,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00784811125446,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00832602258257,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00296505362481,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00021521256813,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0219055706601,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0202417853824,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0329802025403,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0566337625544,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00356687134578,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0223014002539,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.031814386224,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-fast-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0176061936909,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0354417635712,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00119812573987,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.018340015667,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.00346700664571,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-fast-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0120366946876,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0159557077071,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00368836656631,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0108806306095,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0383365747554,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-fast-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0215079326974,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00675673247029,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0378181763654,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0485767930554,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0263451257482,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.0243527062982,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0128131290944,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0168998101859,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0193344272484,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0657315688769,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0264858907093,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.0263238957219,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0181951103159,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-1-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0110465871895,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-5-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0246354328421,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-21-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.011494799142,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-63-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00870366984102,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-126-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0111448840452,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-252-direction",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.00635563316087,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0129308247637,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000758895718678,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00947280970512,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0208260014549,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0302061148437,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0450494221931,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0167125980995,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00604574237838,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00513962580037,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0172566733549,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": 0.00606931564134,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00594585709571,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-1-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00298300552035,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-5-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000408862764625,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-21-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00925830856526,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-63-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0380153166965,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-126-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.0362761680984,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-252-return",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0365380959353,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0407397537919,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.052961426807,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.108469597624,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.152453367456,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-DGS2-slow-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.118051188069,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.000224715454052,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00124699789579,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00898262493562,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.00479375131599,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-DGS2-slow-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.000319614658685,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-5-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0391959604707,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-21-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0506022121678,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-63-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0941484929672,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-126-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 54,
+    "outcome": "BLOCKED",
+    "skill": -0.140903420253,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-DGS2-slow-252-risk",
+    "asset": "DGS2",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.11469266943,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0292567049903,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.024115591022,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00800021852971,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0460431910857,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0586626151275,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.074710188505,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00213205216976,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0123507809551,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.010787552251,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0185829259101,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00415113900403,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0165825165286,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0273197792551,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0108450753685,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00382226145037,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0345078372027,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0370125629019,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.053430582615,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0215859945025,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0207546029668,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0814139491096,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0973137530072,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0417752370425,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0747758951187,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00209566050475,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00334771100359,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00728749578279,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00606834597841,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0177459039873,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00176242778095,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0241172477248,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0234510615132,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0758189854325,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.110438487051,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0121950471406,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0608604222559,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0128585470187,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0378303401152,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0505300761698,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0117909134407,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-fast-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0382502478163,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.009642508565,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0217216804822,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00409806592879,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0197548566123,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-fast-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0188556656723,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0215476055206,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0173006540009,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0565727469029,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0298184713568,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-fast-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0208739049484,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.038216350087,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0465052263621,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0217171193329,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.00451738831817,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0461993998491,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0221515450573,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0134342186501,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0209985962122,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.00518018734889,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0220998316078,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.00140386742828,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0155685421406,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-1-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0248600917018,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-5-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0225338986641,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-21-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.0283442256546,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-63-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.0208623601902,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-126-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0450320020002,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-252-direction",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.00531474124775,
+    "metric": "SLOOS_direction_Brier",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0251035606795,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0491126907701,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.122418288367,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.055762668851,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.029539449681,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.135210575098,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0122271958667,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0187644659706,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0128944888931,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0363295471082,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.015974697266,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": 0.0260941644581,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-1-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.013729818892,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-5-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0321936336713,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-21-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.108466632554,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-63-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0359505728302,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-126-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.0263692267739,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-252-return",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.151615974775,
+    "metric": "SLOOS_return_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0408097412709,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0270727068847,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0704408403734,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0212425562827,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-both-Market-slow-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0736309733928,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0109910082366,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0390988204939,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": -0.00744791684274,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": -0.00811151237107,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-demand-Market-slow-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0104198505299,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-5-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": -0.0283435672901,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-21-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 57,
+    "outcome": "BLOCKED",
+    "skill": 0.00449305443289,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-63-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 56,
+    "outcome": "BLOCKED",
+    "skill": 0.0785687064849,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-126-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 53,
+    "outcome": "BLOCKED",
+    "skill": 0.0274480279788,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1012-supply-Market-slow-252-risk",
+    "asset": "Market",
+    "stage": "L1",
+    "n": 50,
+    "outcome": "BLOCKED",
+    "skill": -0.0679882212132,
+    "metric": "SLOOS_risk_MSE",
+    "path": "r1012/comparisons.csv"
+  },
+  {
+    "id": "r1013-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1013/state.md"
+  },
+  {
+    "id": "r1014-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1014/state.md"
   }
 ]

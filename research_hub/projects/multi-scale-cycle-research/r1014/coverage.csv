@@ -1,0 +1,10 @@
+measure,added,outcome,tests,min_n,max_n,min_separate,max_separate
+direction,both,BLOCKED,72,50,57,11,57
+direction,demand,BLOCKED,72,50,57,11,57
+direction,supply,BLOCKED,72,50,57,11,57
+return,both,BLOCKED,72,50,57,11,57
+return,demand,BLOCKED,72,50,57,11,57
+return,supply,BLOCKED,72,50,57,11,57
+risk,both,BLOCKED,60,50,57,11,57
+risk,demand,BLOCKED,60,50,57,11,57
+risk,supply,BLOCKED,60,50,57,11,57
