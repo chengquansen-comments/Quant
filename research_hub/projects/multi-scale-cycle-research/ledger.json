@@ -134196,5 +134196,11 @@
     "skill": 0.03117336475706543,
     "metric": "EA_industrial_BTC_risk_MSE_vs_C",
     "path": "r1679/results.json"
+  },
+  {
+    "id": "r1680-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1680/state.md"
   }
 ]

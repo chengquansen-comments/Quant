@@ -1,0 +1,28 @@
+{
+  "source": "a429029ee2e872f4ed4c91ef410ac9819eb070a1",
+  "first": 418,
+  "last": 1679,
+  "rounds": 1262,
+  "ledger_rows": 13396,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 1007,
+    "L1 REJECTED": 4876,
+    "L1 BLOCKED": 7379,
+    "L2 REJECTED": 68,
+    "L1 EXPLORATORY": 37,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 28
+  },
+  "incremental": {
+    "OBSERVATIONAL DESCRIPTIVE": 25,
+    "L1 BLOCKED": 413,
+    "L1 REJECTED": 166,
+    "L2 BLOCKED": 1,
+    "L2 REJECTED": 2
+  },
+  "previous": "r1651/summary.json",
+  "additional_block_tests": 70,
+  "resampling_tests": 1046,
+  "binomial": 19,
+  "rotations": 8
+}

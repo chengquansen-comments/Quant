@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-news-btc-risk",
+  "assets": [
+    "BTCUSDT"
+  ],
+  "claim": "工业公告后的 BTC 三十日风险增量在延迟一日后消失。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1679/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1679/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1679/results.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "当次欧洲日末后首个 UTC 日末收盘。"
+  ],
+  "counterexamples": [
+    "删两个最大贡献窗口后主时钟增量也变负。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2020-04..2025-10",
+  "dependency": []
+}

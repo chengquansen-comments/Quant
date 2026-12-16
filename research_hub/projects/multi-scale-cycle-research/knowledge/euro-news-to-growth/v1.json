@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-news-to-growth",
+  "assets": [
+    "EA_IP",
+    "HICP"
+  ],
+  "claim": "快报对工业下一月虽改善两个模型的均方误差，复杂扩展仍比零变化高 15.54%。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/correction1672.md",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1672/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1672/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1672/results.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "独立计算发现漏接一份快报，全部修正复算。"
+  ],
+  "counterexamples": [
+    "对四季度后银行标准只剩 13 个分离窗口。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}

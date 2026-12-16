@@ -574,3 +574,16 @@ store("hicp-conditional-confirmation",macro1650,"三月同比变化的快报判�
 store("hicp-fixing-risk",macro1650,"通胀快报后五日欧元风险扩展未在两个误差指标上胜过 21 日波动延续。",["EURUSD","HICP"],
     "2007..2026",["r1647/common.csv","r1650/pairs.json","r1650/results.json"],
     ["按两种时钟和两种入窗日期复核。"],["快报至正式月报前的窗口也未通过。"],"falsified_hypothesis",True)
+macro1679="a429029ee2e872f4ed4c91ef410ac9819eb070a1"
+store("euro-cycles-clock",macro1679,"同一批原点 90 天内，工业到通胀有 12 次等到确认，通胀到工业有 13 次，均未早于经济变化月份。",["EA_IP","HICP","DFR","ECB_BLS"],
+    "2007..2026",["r1656/leads.csv","r1658/support.csv"],
+    ["先前经济期不得跳过。"],["按银行回顾季确定的起点只作代理。"])
+store("euro-reversal-buffer",macro1679,"物价快报增加的三次半年窗口真实提前均只剩一天，等下一笔报价后全部消失。",["EA_IP","HICP"],
+    "2007..2026",["r1659/changes.csv","r1661/late.csv","r1664/summary.csv"],
+    ["统一以快报日后 180 天截止。"],["三月变化符号还会受工业首报精度影响。"])
+store("euro-news-to-growth",macro1679,"快报对工业下一月虽改善两个模型的均方误差，复杂扩展仍比零变化高 15.54%。",["EA_IP","HICP"],
+    "2007..2026",["correction1672.md","r1672/pairs.json","r1672/controls.csv","r1672/results.json"],
+    ["独立计算发现漏接一份快报，全部修正复算。"],["对四季度后银行标准只剩 13 个分离窗口。"],"falsified_hypothesis",True)
+store("euro-news-btc-risk",macro1679,"工业公告后的 BTC 三十日风险增量在延迟一日后消失。",["BTCUSDT"],
+    "2020-04..2025-10",["r1679/pairs.json","r1679/controls.csv","r1679/results.json"],
+    ["当次欧洲日末后首个 UTC 日末收盘。"],["删两个最大贡献窗口后主时钟增量也变负。"],"falsified_hypothesis",True)

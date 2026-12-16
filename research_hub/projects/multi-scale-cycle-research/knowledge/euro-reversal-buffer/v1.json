@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-reversal-buffer",
+  "assets": [
+    "EA_IP",
+    "HICP"
+  ],
+  "claim": "物价快报增加的三次半年窗口真实提前均只剩一天，等下一笔报价后全部消失。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1659/changes.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1661/late.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1664/summary.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "统一以快报日后 180 天截止。"
+  ],
+  "counterexamples": [
+    "三月变化符号还会受工业首报精度影响。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}

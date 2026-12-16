@@ -1,0 +1,28 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "euro-cycles-clock",
+  "assets": [
+    "EA_IP",
+    "HICP",
+    "DFR",
+    "ECB_BLS"
+  ],
+  "claim": "同一批原点 90 天内，工业到通胀有 12 次等到确认，通胀到工业有 13 次，均未早于经济变化月份。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1656/leads.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/a429029ee2e872f4ed4c91ef410ac9819eb070a1/research_hub/projects/multi-scale-cycle-research/r1658/support.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "先前经济期不得跳过。"
+  ],
+  "counterexamples": [
+    "按银行回顾季确定的起点只作代理。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2007..2026",
+  "dependency": []
+}
