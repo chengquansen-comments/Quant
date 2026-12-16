@@ -124256,5 +124256,15 @@
     "outcome": "BLOCKED",
     "path": "r1510/scores.csv",
     "metric": "ECB_FX_vol_MSE"
+  },
+  {
+    "id": "ECB-BLS-EURUSD-RISK-5",
+    "asset": "EURUSD",
+    "stage": "L2",
+    "n": 49,
+    "outcome": "BLOCKED",
+    "skill": -0.0411453395094,
+    "metric": "ECB_known_EURUSD_log_risk_MSE",
+    "path": "r1511/results.json"
   }
 ]

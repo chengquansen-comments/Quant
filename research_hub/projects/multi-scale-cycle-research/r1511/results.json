@@ -1,0 +1,25 @@
+{
+  "paths": 234,
+  "tests": 24,
+  "n": 49,
+  "skill": -0.0411453395094,
+  "status": "BLOCKED",
+  "clocks": [
+    {
+      "clock": "conservative",
+      "n": 68,
+      "C_gain": 0.0385352373323,
+      "simple": 0.0558976927528,
+      "passed": 0,
+      "initial": "EXPLORATORY"
+    },
+    {
+      "clock": "known",
+      "n": 49,
+      "C_gain": -0.0411453395094,
+      "simple": -0.0538343833876,
+      "passed": 0,
+      "initial": "BLOCKED"
+    }
+  ]
+}

@@ -224,6 +224,10 @@ def extend(ledger):
             g=read("r1197/results.json")
             ledger.append(dict(id="CREDIT-TO-POLICY-6",asset="FEDFUNDS",stage="L2",n=g["n"],outcome=g["status"],
                        skill=g["skill"],metric="credit_policy_MSE",path="r1197/results.json"))
+        elif n==1511:
+            q=read("r1511/results.json")
+            ledger.append(dict(id="ECB-BLS-EURUSD-RISK-5",asset="EURUSD",stage="L2",n=q["n"],outcome=q["status"],
+                skill=q["skill"],metric="ECB_known_EURUSD_log_risk_MSE",path="r1511/results.json"))
         elif n in [1497,1498]:
             q=read(folder+"/results.json")
             ledger.append(dict(id="ECB-DEMAND-"+str(n),asset="ECB_BLS_demand",stage="L2",n=q["n"],skill=q["skill"],
