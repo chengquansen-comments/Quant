@@ -1,0 +1,7 @@
+scope,family,n,nonpositive,overshoot,improves,trim,both_halves,half,equal
+nested,loans,48,23,11,14,11,6,21,1
+nested,macro,45,22,8,15,11,10,19,1
+nested,money,60,31,13,16,10,7,25,0
+zero,loans,16,5,9,2,2,0,8,0
+zero,macro,45,7,27,11,5,2,23,0
+zero,money,60,4,51,5,2,0,24,0
