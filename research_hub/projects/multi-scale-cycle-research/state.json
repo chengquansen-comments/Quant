@@ -1629,6 +1629,14 @@
       "summary": "r1289/state.md",
       "dependency": "R367 R846 R1091 R1098",
       "replay": "first1286 price1290"
+    },
+    {
+      "id": "R1291",
+      "protocol": "freeze1291.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "r1291/state.md",
+      "dependency": "R1289",
+      "replay": "review1291 validate1291"
     }
   ]
 }

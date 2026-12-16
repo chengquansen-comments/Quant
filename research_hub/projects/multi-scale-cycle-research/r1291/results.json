@@ -1,0 +1,78 @@
+{
+  "n": 1140,
+  "tests": 96,
+  "groups": [
+    {
+      "axis": "K",
+      "stage": "eve",
+      "n": 69,
+      "C_gain": 0.313372785638,
+      "significant": 4,
+      "sensitivity": false,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "K",
+      "stage": "month",
+      "n": 69,
+      "C_gain": 0.313372785638,
+      "significant": 4,
+      "sensitivity": false,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "K",
+      "stage": "release",
+      "n": 68,
+      "C_gain": 0.329054088297,
+      "significant": 4,
+      "sensitivity": false,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "K",
+      "stage": "week",
+      "n": 69,
+      "C_gain": 0.313372785638,
+      "significant": 4,
+      "sensitivity": false,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "P",
+      "stage": "eve",
+      "n": 74,
+      "C_gain": 0.467337496995,
+      "significant": 4,
+      "sensitivity": true,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "P",
+      "stage": "month",
+      "n": 74,
+      "C_gain": 0.480663552324,
+      "significant": 4,
+      "sensitivity": true,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "P",
+      "stage": "release",
+      "n": 73,
+      "C_gain": 0.426208451577,
+      "significant": 4,
+      "sensitivity": false,
+      "status": "REJECTED"
+    },
+    {
+      "axis": "P",
+      "stage": "week",
+      "n": 74,
+      "C_gain": 0.446557953373,
+      "significant": 4,
+      "sensitivity": true,
+      "status": "REJECTED"
+    }
+  ]
+}
