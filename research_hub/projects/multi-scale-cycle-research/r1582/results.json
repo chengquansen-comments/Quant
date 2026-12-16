@@ -1,0 +1,33 @@
+{
+  "n": 206,
+  "tests": 48,
+  "groups": [
+    {
+      "measure": "avg",
+      "n": 69,
+      "passed": 0,
+      "independent": 18,
+      "skill": 0.07828311017384515,
+      "role": "quarter",
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "end",
+      "n": 69,
+      "passed": 0,
+      "independent": 18,
+      "skill": 0.10185664396604925,
+      "role": "quarter",
+      "status": "BLOCKED"
+    },
+    {
+      "measure": "fixed",
+      "n": 68,
+      "passed": 0,
+      "independent": 16,
+      "skill": 0.09719762586492167,
+      "role": "diagnostic",
+      "status": "BLOCKED"
+    }
+  ]
+}

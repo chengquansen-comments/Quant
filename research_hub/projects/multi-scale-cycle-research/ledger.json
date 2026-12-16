@@ -125552,5 +125552,25 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1581/state.md"
+  },
+  {
+    "id": "ECB-FX-Q3-avg",
+    "asset": "EURUSD",
+    "stage": "L2",
+    "n": 69,
+    "outcome": "BLOCKED",
+    "skill": 0.07828311017384515,
+    "metric": "ECB_FX_Q3_MSE_vs_hold",
+    "path": "r1582/results.json"
+  },
+  {
+    "id": "ECB-FX-Q3-end",
+    "asset": "EURUSD",
+    "stage": "L2",
+    "n": 69,
+    "outcome": "BLOCKED",
+    "skill": 0.10185664396604925,
+    "metric": "ECB_FX_Q3_MSE_vs_hold",
+    "path": "r1582/results.json"
   }
 ]
