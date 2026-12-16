@@ -1,0 +1,6 @@
+{
+  "sha256": "78d57dbee431ece410b33312b85854152107f072e2ccf743a3a12abe3112eb06",
+  "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+  "first": "1990-01-02",
+  "last": "2026-12-11"
+}
