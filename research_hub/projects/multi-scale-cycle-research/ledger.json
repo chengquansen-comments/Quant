@@ -124362,5 +124362,95 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1527/state.md"
+  },
+  {
+    "id": "r1528-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1528/state.md"
+  },
+  {
+    "id": "r1529-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1529/state.md"
+  },
+  {
+    "id": "r1530-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1530/state.md"
+  },
+  {
+    "id": "r1531-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1531/state.md"
+  },
+  {
+    "id": "r1532-ECB-FIXED-HICP-1",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": -0.00725719894072,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1532/scores.csv",
+    "metric": "ECB_fixed_annual_revision_MSE"
+  },
+  {
+    "id": "r1532-ECB-FIXED-HICP-2",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.021609063197,
+    "n": 65,
+    "outcome": "REJECTED",
+    "path": "r1532/scores.csv",
+    "metric": "ECB_fixed_annual_revision_MSE"
+  },
+  {
+    "id": "r1532-ECB-FIXED-HICP-4",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.00805693368378,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1532/scores.csv",
+    "metric": "ECB_fixed_annual_revision_MSE"
+  },
+  {
+    "id": "r1532-ECB-FIXED-RGDP-1",
+    "asset": "RGDP",
+    "stage": "L1",
+    "skill": 0.0319589246756,
+    "n": 67,
+    "outcome": "REJECTED",
+    "path": "r1532/scores.csv",
+    "metric": "ECB_fixed_annual_revision_MSE"
+  },
+  {
+    "id": "r1532-ECB-FIXED-RGDP-2",
+    "asset": "RGDP",
+    "stage": "L1",
+    "skill": 0.139091935614,
+    "n": 65,
+    "outcome": "REJECTED",
+    "path": "r1532/scores.csv",
+    "metric": "ECB_fixed_annual_revision_MSE"
+  },
+  {
+    "id": "r1532-ECB-FIXED-RGDP-4",
+    "asset": "RGDP",
+    "stage": "L1",
+    "skill": 0.0537302597152,
+    "n": 61,
+    "outcome": "BLOCKED",
+    "path": "r1532/scores.csv",
+    "metric": "ECB_fixed_annual_revision_MSE"
+  },
+  {
+    "id": "r1533-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1533/state.md"
   }
 ]

@@ -1,0 +1,9 @@
+# ECB-SAME-TARGET-LEAD 1.1 · 专业增长预期修正两期独立核查
+
+R1532 里一项在两个回归基线上改善均方误差但对手存在明显反证，冻结已见历史两轮后的同年 RGDP 预期调整。保持原失败，不按核验结果再修改对手。独立程序只读 r1522/sources.json 与 .local/spf1522 的 ECB 原始 ZIP（不解压其绝对路径），r1497/independent_inputs.csv、r1516/dates.csv、r1217/map.csv，不许读 R1522–33 的计算表或主程序。用隔离 Python。
+
+用按变量的 SPF_microdata_by_variable.zip，读取相对路径 0_Round_dates.csv、1_HICP.csv、3_RGDP.csv。table_name=Point、forecaster_id 为纯数字、target_period_type 为 A_YEAR_0_AHEAD、A_YEAR_1_AHEAD 或 A_YEAR_2_AHEAD。按 ref_round、target_period 目标年与数字 ID 唯一，仅作内部关联，不发布个体记录。原点在当季银行日期 resolved 与 SPF publication_date 的较晚日结束。同一个公布季 q 选取 Y=日历年加一。较早输入为 q−1 对同一 Y 的点估计。分别对 RGDP 及 HICP，level 是当期全体均值，fixed 是该均值减上次对同一 Y 的均值，within 是两次交集参与者各自预测之差的平均。下一次信贷报告是在下一日历季度，信贷列只用 q 原件和上季。两日期均需明确且原点不晚于 2026-09-10。按 R1217 的 decision 合并同日利率净动作（同日最后一个生效水平为 level），忽略净值为零的日期。取原点结束已知的最后存款便利利率和过去 93 自然日变动（排除 93 日前当天）。目标为 q+2 的同一 Y 预期减 q 对 Y 预期，分别 method=all 和 within 两个口径。q+2 的问卷开始日必须晚于原点，公布日为 mature。
+
+S 是 RGDP 当期 level、fixed、8−调查季度序号、当次实际标准 supplyB3、当次实际需求 demandB3。C 依次追加 HICP level、HICP fixed、RGDP within、HICP within、最新利率和近 93 日变化、上一季 supplyF3、上一季 demandF3。两组各仅加本次 supplyF3 和 demandF3。四季以自然季度序号 1 至 4。标准化岭 4，截距不罚，训练内总体标准差小于 1e−12 用一。两组输入和结果完整才评价；训练按原点排序、严格 mature<origin、至少 24 份。U 为训练 y 均值，seasonal 是训练中与本次季度序号相同的 y 均值，hold 为当前上期同年修正，按 method 对应 fixed 或 within，zero 为 0。
+
+输出 r1534/independent.csv：period,year,origin,mature,last,n_train,method,y,U,zero,hold,seasonal,S,C,Sx,Cx。period=YYYYQn，year 为固定目标 4 位年份，其他日期 YYYY-MM-DD。仅对 within 主组的 Sx:S、Cx:C 及 Sx 和 Cx 各自对 U、zero、hold、seasonal 共 10 对的平方误差差（基准减加项）作目标年份聚类循环块重抽。各年组保留年内全部原点，按升序记录差值和及个数，连续 1 或 2 个年份为块。分别重置 numpy default_rng(20261216)，99999 行，每行 ceil(年份数/块长) 个 [0,年份数) 起点，拼接截尾至年份数。每次抽取的总误差差除以对应原点总数。p=(1+重抽均值至少原均值两倍次数)/100000。输出 r1534/independent_tests.csv，列 model,ref,block,n,p，其中 n 为预测原点数。校正 6×2×10×2=240，每项须不大于 0.05，全部原筛选条件保持。主程序复核删除指标。
