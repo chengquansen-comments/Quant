@@ -135178,5 +135178,63 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1725/state.md"
+  },
+  {
+    "id": "r1726-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1726/state.md"
+  },
+  {
+    "id": "r1727-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1727/state.md"
+  },
+  {
+    "id": "r1728-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1728/state.md"
+  },
+  {
+    "id": "r1729-HICP-PRE-FLASH-0",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0740290415183,
+    "n": 133,
+    "outcome": "REJECTED",
+    "path": "r1729/scores.csv",
+    "metric": "HICP_pre_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1729-HICP-PRE-FLASH-8",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": -0.0661346198362,
+    "n": 134,
+    "outcome": "REJECTED",
+    "path": "r1729/scores.csv",
+    "metric": "HICP_pre_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1729-HICP-PRE-FLASH-15",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.208026170372,
+    "n": 134,
+    "outcome": "REJECTED",
+    "path": "r1729/scores.csv",
+    "metric": "HICP_pre_flash_MSE_vs_C"
+  },
+  {
+    "id": "r1729-HICP-PRE-FLASH-25",
+    "asset": "HICP",
+    "stage": "L1",
+    "skill": 0.0716162036835,
+    "n": 134,
+    "outcome": "EXPLORATORY",
+    "path": "r1729/scores.csv",
+    "metric": "HICP_pre_flash_MSE_vs_C"
   }
 ]
