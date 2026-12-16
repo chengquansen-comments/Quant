@@ -139760,5 +139760,25 @@
     "outcome": "BLOCKED",
     "path": "r1816/scores.csv",
     "metric": "Beige_IP_growth_MSE_vs_C"
+  },
+  {
+    "id": "US-BEIGE-IP-ending",
+    "asset": "INDPRO",
+    "stage": "L2",
+    "n": 125,
+    "outcome": "BLOCKED",
+    "skill": 0.08059185963376668,
+    "metric": "US_Beige_IP_MSE_vs_C",
+    "path": "r1817/results.json"
+  },
+  {
+    "id": "US-BEIGE-IP-future",
+    "asset": "INDPRO",
+    "stage": "L2",
+    "n": 125,
+    "outcome": "BLOCKED",
+    "skill": -0.016833984414934774,
+    "metric": "US_Beige_IP_MSE_vs_C",
+    "path": "r1817/results.json"
   }
 ]

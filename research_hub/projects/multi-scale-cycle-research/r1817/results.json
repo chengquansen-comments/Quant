@@ -1,0 +1,20 @@
+{
+  "n": 504,
+  "tests": 48,
+  "groups": [
+    {
+      "kind": "ending",
+      "n": 125,
+      "skill": 0.08059185963376668,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "kind": "future",
+      "n": 125,
+      "skill": -0.016833984414934774,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}
