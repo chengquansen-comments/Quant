@@ -139690,5 +139690,75 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1810/state.md"
+  },
+  {
+    "id": "r1811-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1811/state.md"
+  },
+  {
+    "id": "r1812-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1812/state.md"
+  },
+  {
+    "id": "r1813-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1813/state.md"
+  },
+  {
+    "id": "r1814-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1814/state.md"
+  },
+  {
+    "id": "r1815-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1815/state.md"
+  },
+  {
+    "id": "r1816-BEIGE-IP-1",
+    "asset": "INDPRO",
+    "stage": "L1",
+    "skill": -0.0168339844152,
+    "n": 125,
+    "outcome": "BLOCKED",
+    "path": "r1816/scores.csv",
+    "metric": "Beige_IP_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1816-BEIGE-IP-3",
+    "asset": "INDPRO",
+    "stage": "L1",
+    "skill": 0.0116044068867,
+    "n": 122,
+    "outcome": "BLOCKED",
+    "path": "r1816/scores.csv",
+    "metric": "Beige_IP_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1816-BEIGE-IP-6",
+    "asset": "INDPRO",
+    "stage": "L1",
+    "skill": -0.00176717656251,
+    "n": 118,
+    "outcome": "BLOCKED",
+    "path": "r1816/scores.csv",
+    "metric": "Beige_IP_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1816-BEIGE-IP-12",
+    "asset": "INDPRO",
+    "stage": "L1",
+    "skill": -0.0232417193789,
+    "n": 110,
+    "outcome": "BLOCKED",
+    "path": "r1816/scores.csv",
+    "metric": "Beige_IP_growth_MSE_vs_C"
   }
 ]
