@@ -1,0 +1,24 @@
+{
+  "n": 130,
+  "tests": 36,
+  "groups": [
+    {
+      "h": 1,
+      "n": 69,
+      "independent": 14,
+      "years": 18,
+      "skill": 0.6686731351069101,
+      "passed": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "h": 2,
+      "n": 61,
+      "independent": 7,
+      "years": 16,
+      "skill": 0.21887296851866625,
+      "passed": 0,
+      "status": "BLOCKED"
+    }
+  ]
+}

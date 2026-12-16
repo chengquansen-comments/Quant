@@ -1,0 +1,5 @@
+axis,h,n,years,shortest,median,longest,end,next_date,publication
+HICP,1,104,27,233,295.5,325,325,340,364
+HICP,2,100,26,598,660,690,690,705,728
+RGDP,1,105,27,80,144,173,234,340,364
+RGDP,2,101,26,445,509,539,599,705,728

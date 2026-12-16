@@ -124822,5 +124822,55 @@
     "outcome": "BLOCKED",
     "path": "r1540/scores.csv",
     "metric": "SPF_FX_vol_MSE"
+  },
+  {
+    "id": "r1541-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1541/state.md"
+  },
+  {
+    "id": "r1542-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1542/state.md"
+  },
+  {
+    "id": "r1543-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1543/state.md"
+  },
+  {
+    "id": "r1544-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1544/state.md"
+  },
+  {
+    "id": "r1545-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1545/state.md"
+  },
+  {
+    "id": "ECB-RGDP-REFERENCE-1",
+    "asset": "RGDP",
+    "stage": "L2",
+    "n": 69,
+    "outcome": "BLOCKED",
+    "skill": 0.6686731351069101,
+    "metric": "ECB_reference_MSE_vs_S",
+    "path": "r1546/results.json"
+  },
+  {
+    "id": "ECB-RGDP-REFERENCE-2",
+    "asset": "RGDP",
+    "stage": "L2",
+    "n": 61,
+    "outcome": "BLOCKED",
+    "skill": 0.21887296851866625,
+    "metric": "ECB_reference_MSE_vs_S",
+    "path": "r1546/results.json"
   }
 ]
