@@ -1,0 +1,9 @@
+# EURO-HICP-FX 1.1 · 快报后的欧元兑美元波动
+
+R1649 未通过全部要求，但快报后五日波动的首口径在简单、复杂模型中出现增量。立即冻结五日和从快报至完整前的区间。保留 R1649 的历史拒绝。独立仅用 r1642/independent.csv（上次已核实的 Eurostat 公告值和日期）、r1517/calendar.csv 的 decision、r1499/information.csv 的 supplyB3 和 demandB3、r1500/policy.csv、r1541/targets.csv、R1215 官方参考价 ZIP 和 r1215/inputs.json。不得读取本次主程序或 R1643–49 成果。独立 review1650.py，r1650/independent.csv 与 r1650/independent_tests.csv。已见历史。
+
+宏观原点为上述 r1642/independent.csv 的 flash_day。需要上一个月的正式同比（所以首行 2007-06 不参加）。剔除目标月 2011-01、2026-01、2026-02，原来的历史正式值不删除。截止于 2026-09-10。当天及以前最新一次 decision 非空的银行指标、当时已公布最后利率水平 rate 与 (t−93日,t] 的 net 之和。增长取 r1541/targets.csv 里 axis=RGDP 且 h=1 的最新 origin≤t 的 value，含尚无后来结果者。加入信息为本月快报同比减上月正式同比，保留三位小数。上期的三月变化是上月正式同比减上上上上个月正式同比。r1642 缺少 2007-06 以前的正式值，独立用 r1637/earlier.csv 补前史，并按日期核对重合的快报和完整同比。
+
+第一笔严格晚于快报当地日期的 USD 参考定盘 i。delay=0 取 i 为 origin，delay=1 取 i+1。h=5 取 origin 后第 5 次定盘为 end；h=0 取严格早于 full_day 的最后一笔为 end。少于 5 次完整日变动不计算风险、不训练该记录。mature 为 end 加三自然日，h=0 时与 full_day 后一日取较晚。目标 truth 为 log(sqrt(mean((100×日对数变化)^2)))，从 origin 后第一次变动到 end。价格特征时钟 age=0 取 i，age=3 取严格早于 i 所在日期减三日的最后定盘（两种 delay 都不另更新），标记为 control。所有日期均无时分。S 为截至 control 的 21 日累计对数比乘 100、21 日日变化风险（同目标公式）、上月正式同比。C 追加 5、63 日的累计与风险、上月三月变化、warning、prior、rate、net93、supplyB3、demandB3、GDP 预期。Sx、Cx 各加入快报同比变化。以同 h、delay、age 过去至少 48 个严格 mature<origin 的样本训练，各列训练集总体标准差标准化，岭 4，截距不罚。U 为训练目标均值，hold 为 21 日风险。r1650/independent.csv 列 period,h,delay,age,origin,end,mature,last,n_train,truth,U,hold,S,C,Sx,Cx。last 为训练标签的最大成熟日，日期 ISO。
+
+对每个 h,delay,age 做 Sx 对 S、Cx 对 C、Cx 对 hold、Cx 对 U 四对平方误差差额（对手减新增），按 origin 年聚类。每对每块长重置 numpy default_rng(20261216)，99999 行 ceil(年数/块长) 列均匀起点，区间 [0,年数)，按块长度 1、2 循环扩张逐行截到年数，按重抽差额年度合计除以重抽总条数。p=(1+重抽均值至少原均值两倍的次数)/100000。r1650/independent_tests.csv 列 h,delay,age,model,ref,block,n,p。72 个问题×四时钟×4 对×2 块长=2304 倍。R1646 支持和稳定要求继续有效。

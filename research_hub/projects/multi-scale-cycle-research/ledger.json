@@ -127450,5 +127450,761 @@
     "skill": 1.0,
     "metric": "conditional_Brier_vs_always_confirm",
     "path": "r1642/results.json"
+  },
+  {
+    "id": "r1643-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1643/state.md"
+  },
+  {
+    "id": "r1644-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1644/state.md"
+  },
+  {
+    "id": "r1645-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1645/state.md"
+  },
+  {
+    "id": "r1646-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1646/state.md"
+  },
+  {
+    "id": "r1647-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1647/state.md"
+  },
+  {
+    "id": "r1648-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1648/state.md"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-0",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.015685094494,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-1",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00615845931145,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0106133363841,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0537881421457,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.021400008639,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.000428618346499,
+    "n": 171,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-change-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0324727047153,
+    "n": 161,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-risk-0",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00995578626846,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-risk-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0109792272708,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-risk-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0297448294605,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-risk-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0339254646963,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-risk-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0342273796749,
+    "n": 171,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-flash-risk-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0818917566701,
+    "n": 161,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-change-1",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00502681775105,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-change-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00679283616531,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-change-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.00491556340939,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-change-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00622152064894,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-change-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.0031053030603,
+    "n": 171,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-change-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.0127108036707,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-risk-5",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.0105464593386,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-risk-21",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.000857122093119,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-risk-63",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00465247135846,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-risk-126",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": -0.00802410823195,
+    "n": 171,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURGBP-full-risk-252",
+    "asset": "EURGBP",
+    "stage": "L1",
+    "skill": 0.0152500132034,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-0",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0117783985704,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-1",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00731552675655,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0142288739162,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00373331683557,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00429300499556,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0229744328766,
+    "n": 171,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-change-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.089106874608,
+    "n": 161,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-risk-0",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.0211087000755,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-risk-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.026681698383,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-risk-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00572505162826,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-risk-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00829622753782,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-risk-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00877077334362,
+    "n": 171,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-flash-risk-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.000206319638051,
+    "n": 161,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-change-1",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0110844620677,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-change-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0125905721535,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-change-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0609568031565,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-change-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.038622175555,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-change-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00906841968786,
+    "n": 171,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-change-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.0148259557555,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-risk-5",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00664817946214,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-risk-21",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00905176600401,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-risk-63",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.0165185878037,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-risk-126",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": -0.00443031754694,
+    "n": 171,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-EURUSD-full-risk-252",
+    "asset": "EURUSD",
+    "stage": "L1",
+    "skill": 0.00919789610051,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-0",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00998690027786,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-1",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0145074247998,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0165521937568,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.0136222979845,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00240955752921,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00350947828891,
+    "n": 171,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-change-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.048125570362,
+    "n": 161,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-risk-0",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0071825513338,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-risk-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.011550682234,
+    "n": 179,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-risk-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.00592832399039,
+    "n": 178,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-risk-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00668396367885,
+    "n": 177,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-risk-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0218003731801,
+    "n": 171,
+    "outcome": "REJECTED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-flash-risk-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0912978702622,
+    "n": 161,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-change-1",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.0120566393552,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-change-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00960174059165,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-change-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0169872808684,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-change-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00665896553471,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-change-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.00378598595992,
+    "n": 171,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-change-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.0263122224931,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-risk-5",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.00242369704031,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-risk-21",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.0139034157247,
+    "n": 177,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-risk-63",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0281468173591,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-risk-126",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": -0.0104083186325,
+    "n": 171,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "r1649-EA-HICP-GBPUSD-full-risk-252",
+    "asset": "GBPUSD",
+    "stage": "L1",
+    "skill": 0.003363995012,
+    "n": 160,
+    "outcome": "BLOCKED",
+    "path": "r1649/scores.csv",
+    "metric": "HICP_EA_FX_MSE_vs_C"
   }
 ]
