@@ -234,6 +234,10 @@ def extend(ledger):
             g=read("r1197/results.json")
             ledger.append(dict(id="CREDIT-TO-POLICY-6",asset="FEDFUNDS",stage="L2",n=g["n"],outcome=g["status"],
                        skill=g["skill"],metric="credit_policy_MSE",path="r1197/results.json"))
+        elif n==1642:
+            b=read("r1642/results.json")
+            ledger.append(dict(id="HICP-EA-RELEASE",asset="HICP",stage="L2",n=b["n"],outcome=b["status"],
+                     skill=b["skill"],metric="conditional_Brier_vs_always_confirm",path="r1642/results.json"))
         elif n==1609:
             for b in read("r1609/results.json")["groups"]:
                 if b["delay"] or b["measure"]=="fixed":continue

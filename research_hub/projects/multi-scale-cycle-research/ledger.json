@@ -127440,5 +127440,15 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1641/state.md"
+  },
+  {
+    "id": "HICP-EA-RELEASE",
+    "asset": "HICP",
+    "stage": "L2",
+    "n": 36,
+    "outcome": "BLOCKED",
+    "skill": 1.0,
+    "metric": "conditional_Brier_vs_always_confirm",
+    "path": "r1642/results.json"
   }
 ]

@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–1641 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–1642 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -253,6 +253,7 @@ JOBS={
     "1630-1635":"hicp1630 cal1631 changes1635",
     "1636-1636":"review1636 validate1636",
     "1637-1641":"early1641",
+    "1642-1642":"review1642 validate1642",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
 }
 SYSTEM=set("review1497 review1498 tables1487 early783 mbos776 review389 test_score375 review382 test_score313 review320 settle320 audit320 test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())

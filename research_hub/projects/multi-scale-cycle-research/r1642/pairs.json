@@ -1,0 +1,17 @@
+{
+  "n": 233,
+  "maxdiff": {
+    "flash": 0.0,
+    "full": 0.0,
+    "prior": 0.0,
+    "phase": 0.0,
+    "real": 0.0,
+    "quick": 0.0,
+    "pure": 0.0,
+    "pure_side": 0.0,
+    "warning": 0.0,
+    "days": 0.0,
+    "minus": 0.0,
+    "plus": 0.0
+  }
+}

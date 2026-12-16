@@ -1,0 +1,12 @@
+{
+  "n": 36,
+  "months": 233,
+  "events": 30,
+  "negatives": 6,
+  "different": 6,
+  "wins": 6,
+  "nominal": 0.015625,
+  "adjusted": 0.3125,
+  "skill": 1.0,
+  "status": "BLOCKED"
+}
