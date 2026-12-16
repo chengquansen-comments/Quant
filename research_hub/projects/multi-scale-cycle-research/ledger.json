@@ -134870,5 +134870,191 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1700/state.md"
+  },
+  {
+    "id": "r1701-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1701/state.md"
+  },
+  {
+    "id": "r1702-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1702/state.md"
+  },
+  {
+    "id": "r1703-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1703/state.md"
+  },
+  {
+    "id": "r1704-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1704/state.md"
+  },
+  {
+    "id": "r1705-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1705/state.md"
+  },
+  {
+    "id": "r1706-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1706/state.md"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-C-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0428134074091,
+    "n": 184,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-C-2",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0418605835184,
+    "n": 181,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-C-4",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.00321588248938,
+    "n": 175,
+    "outcome": "BLOCKED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-I-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.000723988223302,
+    "n": 189,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-I-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0187054813691,
+    "n": 187,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-I-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0397737708194,
+    "n": 184,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-I-12",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00252626156939,
+    "n": 178,
+    "outcome": "BLOCKED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-M-30",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0342818915788,
+    "n": 189,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-M-90",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.050412659755,
+    "n": 185,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-M-180",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0420762225143,
+    "n": 180,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-M-365",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0437952630615,
+    "n": 167,
+    "outcome": "BLOCKED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-P-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0266408697018,
+    "n": 190,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-P-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0086290171571,
+    "n": 187,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-P-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0279616679647,
+    "n": 183,
+    "outcome": "REJECTED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1707-EA-MONEY-TO-P-12",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0145869647091,
+    "n": 176,
+    "outcome": "BLOCKED",
+    "path": "r1707/scores.csv",
+    "metric": "EA_money_growth_MSE_vs_C"
   }
 ]

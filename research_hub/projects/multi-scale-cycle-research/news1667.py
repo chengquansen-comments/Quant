@@ -5,7 +5,7 @@ from reprice1293 import store
 from functools import lru_cache
 day=pd.Timedelta(days=1)
 features=dict(I=["im","iq"],P=["py","pq","pending","provisional"],M=["rate","net"],C=["bank","demand"])
-def releases(*,corrected):
+def releases(*,corrected,save=True):
     i=pd.read_csv("r1652/production.csv",parse_dates=["day"]).set_index("period")
     c=pd.read_csv("r1517/calendar.csv",parse_dates=["decision"])
     c=c.merge(pd.read_csv("r1499/information.csv")[["period","supplyB3","demandB3"]],on="period",validate="one_to_one")
@@ -44,10 +44,9 @@ def releases(*,corrected):
                 flows.append(dict(source=key,origin=t,news=v))
     d=pd.DataFrame(flows).sort_values(["source","origin"])
     assert not d.duplicated(["source","origin"]).any()
-    out(d,"r1672/announcements.csv" if corrected else "r1665/announcements.csv")
+    if save:out(d,"r1672/announcements.csv" if corrected else "r1665/announcements.csv")
     return i,p,m,c,d,decision[-1]
-def panel(*,corrected):
-    i,p,m,c,d,cap=releases(corrected=corrected)
+def build_panel(i,p,m,c,d,cap):
     bank=c.dropna(subset=["day"])
     @lru_cache(None)
     def past(t):
@@ -107,6 +106,11 @@ def panel(*,corrected):
                     samples.append(dict(**info,start=start,mature=when,truth=truth,carry=carry))
     x=pd.DataFrame(samples)
     assert x.groupby(["source","target","h","origin"]).truth.nunique().eq(1).all()
+    return x,pd.DataFrame(data)
+def panel(*,corrected):
+    args=releases(corrected=corrected)
+    d=args[4]
+    x,data=build_panel(*args)
     out(x[x.delay==0].groupby(["source","target","h"]).agg(n=("origin","size"),labels=("mature","nunique"),
         first=("origin","min"),last=("origin","max"),last_mature=("mature","max")).reset_index(),"r1672/support.csv" if corrected else "r1666/support.csv")
     out(pd.DataFrame(data),"r1672/information.csv" if corrected else "r1667/information.csv")
