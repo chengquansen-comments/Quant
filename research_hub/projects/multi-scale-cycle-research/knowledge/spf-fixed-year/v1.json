@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "spf-fixed-year",
+  "assets": [
+    "RGDP",
+    "HICP"
+  ],
+  "claim": "跨年沿用下一年栏，与同一目标年修正相比，增长方向在 26 次中反转 17 次，通胀反转 13 次。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1522/sources.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1525/effects.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1540/scores.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "只使用有真实日期的公告构造资产窗口。"
+  ],
+  "counterexamples": [
+    "同年修正也未改善三个汇率交叉盘的累计预测。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999Q1..2026Q4",
+  "dependency": []
+}

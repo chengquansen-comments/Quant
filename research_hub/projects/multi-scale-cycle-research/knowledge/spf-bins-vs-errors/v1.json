@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "spf-bins-vs-errors",
+  "assets": [
+    "HICP",
+    "RGDP"
+  ],
+  "claim": "调查概率没有击败先前已成熟预测误差构建的经验分布。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1554/controls.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1554/results.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1554/pairs.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "每种风险各 76 次，使用分档保守边界。"
+  ],
+  "counterexamples": [
+    "分离窗口各只有 16 个。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999..2026",
+  "dependency": []
+}

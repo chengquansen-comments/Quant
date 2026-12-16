@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "spf-quarter-clusters",
+  "assets": [
+    "RGDP"
+  ],
+  "claim": "16 个同比负增长季度只来自三段连续下行，起点均未得到半数概率提示。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1555/episodes.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1556/removals.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1560/starts.csv"
+  ],
+  "category": "historical_description",
+  "evidence_grade": "已见历史，自审",
+  "conditions": [
+    "仅统计有前一季的首次转负。"
+  ],
+  "counterexamples": [
+    "删除贡献最大两段后一年期平均误差变号。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999..2026",
+  "dependency": []
+}

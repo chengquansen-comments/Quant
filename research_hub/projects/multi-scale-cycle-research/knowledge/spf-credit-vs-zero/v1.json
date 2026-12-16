@@ -1,0 +1,26 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "spf-credit-vs-zero",
+  "assets": [
+    "ECB_BLS",
+    "RGDP"
+  ],
+  "claim": "银行预期对增长预期修正的复杂模型有增量，但误差仍高于零修正。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1534/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1534/results.json"
+  ],
+  "category": "falsified_hypothesis",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "固定同一个目标年与预测者。"
+  ],
+  "counterexamples": [
+    "65 个原点只覆盖 17 个目标年。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "2003..2026",
+  "dependency": []
+}

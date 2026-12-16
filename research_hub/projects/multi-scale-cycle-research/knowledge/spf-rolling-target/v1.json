@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0.0",
+  "project_id": "multi-scale-cycle-research",
+  "knowledge_version": "v1",
+  "knowledge_id": "spf-rolling-target",
+  "assets": [
+    "HICP",
+    "RGDP"
+  ],
+  "claim": "一年期增长与通胀预期到目标期初中位分别为 144 和 295.5 天。",
+  "sources": [
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1542/lead.csv",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1546/pairs.json",
+    "https://github.com/chengquansen-comments/Quant/blob/e5fadf3983ff1a53c51be97a4036ae052bbc792e/research_hub/projects/multi-scale-cycle-research/r1546/results.json"
+  ],
+  "category": "insufficient_evidence",
+  "evidence_grade": "已见历史，独立 Agent 复核",
+  "conditions": [
+    "核验使用后来调查报告中的参考值。"
+  ],
+  "counterexamples": [
+    "增长方向优势未通过多重调整。"
+  ],
+  "experiment_version": "v1.0.0",
+  "data_window": "1999..2026",
+  "dependency": []
+}

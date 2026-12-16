@@ -520,3 +520,19 @@ store("bank-demand-reference",macro1520,"银行需求预期的两种回归都没
 store("euro-release-vs-quarter",macro1520,"欧元调查季末波动判断的局部改善不能复制在报告日后的首个五日定盘区间。",["EURUSD"],
     "2003Q2..2026Q3",["r1511/results.json","r1511/pairs.json","r1515/updates.csv","r1520/attribution.csv"],
     ["初版日期独立复核。补齐 19 日历原点的敏感性另行自审。"],["季末较晚，可以观察额外数十个交易日。"],"insufficient_evidence",True)
+macro1560="e5fadf3983ff1a53c51be97a4036ae052bbc792e"
+store("spf-fixed-year",macro1560,"跨年沿用下一年栏，与同一目标年修正相比，增长方向在 26 次中反转 17 次，通胀反转 13 次。",["RGDP","HICP"],
+    "1999Q1..2026Q4",["r1522/sources.json","r1525/effects.csv","r1540/scores.csv"],
+    ["只使用有真实日期的公告构造资产窗口。"],["同年修正也未改善三个汇率交叉盘的累计预测。"])
+store("spf-credit-vs-zero",macro1560,"银行预期对增长预期修正的复杂模型有增量，但误差仍高于零修正。",["ECB_BLS","RGDP"],
+    "2003..2026",["r1534/pairs.json","r1534/results.json"],
+    ["固定同一个目标年与预测者。"],["65 个原点只覆盖 17 个目标年。"],"falsified_hypothesis",True)
+store("spf-rolling-target",macro1560,"一年期增长与通胀预期到目标期初中位分别为 144 和 295.5 天。",["HICP","RGDP"],
+    "1999..2026",["r1542/lead.csv","r1546/pairs.json","r1546/results.json"],
+    ["核验使用后来调查报告中的参考值。"],["增长方向优势未通过多重调整。"],"insufficient_evidence",True)
+store("spf-bins-vs-errors",macro1560,"调查概率没有击败先前已成熟预测误差构建的经验分布。",["HICP","RGDP"],
+    "1999..2026",["r1554/controls.csv","r1554/results.json","r1554/pairs.json"],
+    ["每种风险各 76 次，使用分档保守边界。"],["分离窗口各只有 16 个。"],"insufficient_evidence",True)
+store("spf-quarter-clusters",macro1560,"16 个同比负增长季度只来自三段连续下行，起点均未得到半数概率提示。",["RGDP"],
+    "1999..2026",["r1555/episodes.csv","r1556/removals.csv","r1560/starts.csv"],
+    ["仅统计有前一季的首次转负。"],["删除贡献最大两段后一年期平均误差变号。"])
