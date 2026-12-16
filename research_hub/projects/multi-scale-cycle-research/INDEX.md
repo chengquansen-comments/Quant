@@ -14,7 +14,7 @@
 |L2|HISTORICAL_TRANSFER_ONLY|2|
 |L2|HISTORICAL_UPDATE_ONLY|2|
 |L2|REJECTED|86|
-|OBSERVATIONAL|DESCRIPTIVE|1037|
+|OBSERVATIONAL|DESCRIPTIVE|1042|
 
 ## 宏观研究与公布后的预测
 
@@ -1418,6 +1418,11 @@
 |[R1372 无法评分的组合](r1372/state.md)|[coverage.csv](r1372/coverage.csv) · [missing.csv](r1372/missing.csv)|
 |[R1373 信用条件下的资产结果](r1373/state.md)|[episodes.csv](r1373/episodes.csv) · [scores.csv](r1373/scores.csv)|
 |[R1374 CPI 与信用资产增量独立核验](r1374/state.md)|[freeze1374.md](freeze1374.md) · [independent.csv](r1374/independent.csv) · [independent_tests.csv](r1374/independent_tests.csv) · [main.csv](r1374/main.csv) · [pairs.json](r1374/pairs.json) · [results.json](r1374/results.json) · [tests.csv](r1374/tests.csv)|
+|[R1375 同一批首次反向](r1375/state.md)|[design1375.md](design1375.md) · [warnings.csv](r1375/warnings.csv)|
+|[R1376 等待下一份报告](r1376/state.md)|[outcomes.csv](r1376/outcomes.csv)|
+|[R1377 误警与漏报代价](r1377/state.md)|[scores_by_rule.csv](r1377/scores_by_rule.csv)|
+|[R1378 固定首次目标](r1378/state.md)|[matched.csv](r1378/matched.csv)|
+|[R1379 等待后的提前覆盖](r1379/state.md)|[leads.csv](r1379/leads.csv)|
 
 ## 知识与反证
 
@@ -1865,11 +1870,11 @@
 
 [vintages362.py](vintages362.py) · [vintages732.py](vintages732.py) · [volume236.py](volume236.py) · [volume237.py](volume237.py) · [wait916.py](wait916.py)
 
-[week273.py](week273.py) · [weekly1333.py](weekly1333.py) · [weekly1334.py](weekly1334.py) · [weekly1336.py](weekly1336.py) · [weekly541.py](weekly541.py)
+[waiting1379.py](waiting1379.py) · [week273.py](week273.py) · [weekly1333.py](weekly1333.py) · [weekly1334.py](weekly1334.py) · [weekly1336.py](weekly1336.py)
 
-[weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py) · [windows254.py](windows254.py) · [windows953.py](windows953.py)
+[weekly541.py](weekly541.py) · [weeks78.py](weeks78.py) · [weight79.py](weight79.py) · [weights132.py](weights132.py) · [windows254.py](windows254.py)
 
-[yoy490.py](yoy490.py)
+[windows953.py](windows953.py) · [yoy490.py](yoy490.py)
 
 
 ## 基础协议与输入指纹

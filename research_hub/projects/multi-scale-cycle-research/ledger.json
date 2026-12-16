@@ -118384,5 +118384,35 @@
     "skill": 0.156464525393,
     "metric": "conditional_return_MSE",
     "path": "r1374/results.json"
+  },
+  {
+    "id": "r1375-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1375/state.md"
+  },
+  {
+    "id": "r1376-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1376/state.md"
+  },
+  {
+    "id": "r1377-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1377/state.md"
+  },
+  {
+    "id": "r1378-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1378/state.md"
+  },
+  {
+    "id": "r1379-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1379/state.md"
   }
 ]
