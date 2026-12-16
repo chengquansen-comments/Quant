@@ -1645,6 +1645,14 @@
       "summary": "r1297/state.md",
       "dependency": "R824 R846 R949 R953",
       "replay": "reprice1293 reprice1297"
+    },
+    {
+      "id": "R1298–R1303",
+      "protocol": "design1298.md",
+      "status": "MATERIALS_READY_PENDING_SEQUENTIAL_LEDGER",
+      "summary": "DISTINCT-LEADS.md",
+      "dependency": "R437 R1190–1196",
+      "replay": "distinct1299 distinct1302 distinct1303"
     }
   ]
 }
