@@ -1,0 +1,11 @@
+axis,era,size,sum
+activity,early,6,3
+activity,late,6,4
+jobs,early,6,1
+jobs,late,6,5
+loans,early,6,4
+loans,late,6,4
+prices,early,6,3
+prices,late,6,3
+standards,early,6,4
+standards,late,6,4
