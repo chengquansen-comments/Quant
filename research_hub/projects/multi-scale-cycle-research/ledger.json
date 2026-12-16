@@ -109678,5 +109678,41 @@
     "skill": 0.3078896473710806,
     "metric": "vs_raw_VIX_log_market_RMS_MSE",
     "path": "r1260/results.json"
+  },
+  {
+    "id": "r1261-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1261/state.md"
+  },
+  {
+    "id": "r1262-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1262/state.md"
+  },
+  {
+    "id": "r1263-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1263/state.md"
+  },
+  {
+    "id": "r1264-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1264/state.md"
+  },
+  {
+    "id": "r1265-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1265/state.md"
+  },
+  {
+    "id": "r1266-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1266/state.md"
   }
 ]
