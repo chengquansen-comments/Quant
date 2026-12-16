@@ -134244,5 +134244,515 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1687/state.md"
+  },
+  {
+    "id": "r1688-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1688/state.md"
+  },
+  {
+    "id": "r1689-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1689/state.md"
+  },
+  {
+    "id": "r1690-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1690/state.md"
+  },
+  {
+    "id": "r1691-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1691/state.md"
+  },
+  {
+    "id": "r1692-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1692/state.md"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M1-1",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.130699562027,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M1-3",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.0830650417608,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M1-6",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.0205955658918,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M1-12",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.283659238539,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M3-1",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.323365746319,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M3-3",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.248688536951,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M3-6",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": 0.00962214849043,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-M3-12",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.0250447857969,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-NFC-1",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": 0.0864654321131,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-NFC-3",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": 0.221336292579,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-NFC-6",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": 0.418995891748,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-HH-NFC-12",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": 0.426284246251,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-HH-1",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": 0.143130792331,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-HH-3",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": 0.0580929136119,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-HH-6",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.0172941844658,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-HH-12",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": 0.101767733841,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-M3-1",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.15629163275,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-M3-3",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.126722415728,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-M3-6",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": 0.0222205709378,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-M3-12",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.0563563792916,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-NFC-1",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -0.110538360557,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-NFC-3",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -0.105345596517,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-NFC-6",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -0.219434868736,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M1-NFC-12",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": 0.0618461334312,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-HH-1",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": 0.0977815581328,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-HH-3",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.0252426783831,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-HH-6",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.226275553318,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-HH-12",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.358758179518,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-M1-1",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": 0.0878923495589,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-M1-3",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": 0.0509487728397,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-M1-6",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.165046167859,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-M1-12",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.170438013156,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-NFC-1",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -0.0185552066853,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-NFC-3",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -0.0396587119324,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-NFC-6",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -0.401679520526,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-M3-NFC-12",
+    "asset": "NFC",
+    "stage": "L1",
+    "skill": -1.66718694186,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-HH-1",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.170581459718,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-HH-3",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.0742282993194,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-HH-6",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": 0.0629035300699,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-HH-12",
+    "asset": "HH",
+    "stage": "L1",
+    "skill": -0.0822869066008,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M1-1",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.240075129412,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M1-3",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.179066772513,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M1-6",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.0847121128497,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M1-12",
+    "asset": "M1",
+    "stage": "L1",
+    "skill": -0.232501965073,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M3-1",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.414681536882,
+    "n": 97,
+    "outcome": "REJECTED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M3-3",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.293696785849,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M3-6",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.121727303284,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
+  },
+  {
+    "id": "r1693-EA-QUANTITY-NFC-M3-12",
+    "asset": "M3",
+    "stage": "L1",
+    "skill": -0.288990955917,
+    "n": 75,
+    "outcome": "BLOCKED",
+    "path": "r1693/scores.csv",
+    "metric": "EA_M3_loan_growth_MSE_vs_C"
   }
 ]
