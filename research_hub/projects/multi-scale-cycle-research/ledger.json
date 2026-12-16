@@ -92792,5 +92792,23 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1099/state.md"
+  },
+  {
+    "id": "r1100-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1100/state.md"
+  },
+  {
+    "id": "r1101-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1101/state.md"
+  },
+  {
+    "id": "r1102-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1102/state.md"
   }
 ]

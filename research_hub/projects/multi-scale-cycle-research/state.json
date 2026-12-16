@@ -1104,7 +1104,10 @@
     "R1096 边界记录",
     "R1097 实际日期资料",
     "R1098 门槛修订",
-    "R1099 最新四周期"
+    "R1099 最新四周期",
+    "R1100 精确公布日",
+    "R1101 取整误差",
+    "R1102 确认与时序核对"
   ],
   "findings": [
     "SOXX 收盘代理漏掉 162/532 个 SOXS 五日盘中损失窗口",
@@ -1245,17 +1248,17 @@
   ],
   "next": [
     {
-      "id": "R1100",
-      "hypothesis": "工业精度",
-      "action": "按 design1097.md 核对历次实际公告"
+      "id": "R1103",
+      "hypothesis": "下期临界值",
+      "action": "按 design1103.md 记录首个可核门槛"
     },
     {
-      "id": "R1103",
-      "hypothesis": "价格门槛",
-      "action": "核查不同精度下的提前判断"
+      "id": "R1104",
+      "hypothesis": "旧值变动",
+      "action": "按已知信息更新并回测"
     }
   ],
-  "resume": "按 design1097.md 用历史精确工业资料对账。",
+  "resume": "按 design1103.md 冻结新一期工业阈值研究记录。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1363,5 +1366,44 @@
     "tests": 192,
     "carry_max": 0.0864
   },
-  "market_and_macro_guide": "FIELD-GUIDE.md"
+  "market_and_macro_guide": "FIELD-GUIDE.md",
+  "audit_as_of_r1099": {
+    "first": 418,
+    "last": 1099,
+    "source": "e829fa26bd6565ab738a7ce08722dc679ce3ffa3",
+    "rounds": 682,
+    "ledger_rows": 9054,
+    "counts": {
+      "OBSERVATIONAL DESCRIPTIVE": 503,
+      "L1 REJECTED": 3521,
+      "L1 BLOCKED": 4964,
+      "L2 REJECTED": 39,
+      "L1 EXPLORATORY": 21,
+      "L2 HISTORICAL_LIMITED": 1,
+      "L2 BLOCKED": 5
+    },
+    "extra": {
+      "OBSERVATIONAL DESCRIPTIVE": 169,
+      "L1 BLOCKED": 4764,
+      "L1 REJECTED": 2995,
+      "L2 REJECTED": 5,
+      "L1 EXPLORATORY": 8,
+      "L2 BLOCKED": 2
+    },
+    "previous": "audit901.json",
+    "paired_records": {
+      "post_close": 1107,
+      "annual_risk": 792,
+      "turn_dates": 145,
+      "employment_nowcast": 659,
+      "price_origins": 312,
+      "price_predictions_included": 243
+    },
+    "tests": 276,
+    "additions": 84,
+    "minimum_additional_adjusted": 0.6151679999999999,
+    "carry_max": 0.12419999999999999
+  },
+  "release_guide": "POST-RELEASE.md",
+  "current_snapshot": "ASOF-20261216.md"
 }

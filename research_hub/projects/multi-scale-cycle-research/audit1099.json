@@ -1,0 +1,37 @@
+{
+  "first": 418,
+  "last": 1099,
+  "source": "e829fa26bd6565ab738a7ce08722dc679ce3ffa3",
+  "rounds": 682,
+  "ledger_rows": 9054,
+  "counts": {
+    "OBSERVATIONAL DESCRIPTIVE": 503,
+    "L1 REJECTED": 3521,
+    "L1 BLOCKED": 4964,
+    "L2 REJECTED": 39,
+    "L1 EXPLORATORY": 21,
+    "L2 HISTORICAL_LIMITED": 1,
+    "L2 BLOCKED": 5
+  },
+  "extra": {
+    "OBSERVATIONAL DESCRIPTIVE": 169,
+    "L1 BLOCKED": 4764,
+    "L1 REJECTED": 2995,
+    "L2 REJECTED": 5,
+    "L1 EXPLORATORY": 8,
+    "L2 BLOCKED": 2
+  },
+  "previous": "audit901.json",
+  "paired_records": {
+    "post_close": 1107,
+    "annual_risk": 792,
+    "turn_dates": 145,
+    "employment_nowcast": 659,
+    "price_origins": 312,
+    "price_predictions_included": 243
+  },
+  "tests": 276,
+  "additions": 84,
+  "minimum_additional_adjusted": 0.6151679999999999,
+  "carry_max": 0.12419999999999999
+}
