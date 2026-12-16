@@ -1,0 +1,13 @@
+file,url,sha256,status
+historical-data.html,https://www.chicagofed.org/research/data/cfnai/historical-data,5abbeafa9d6b022e87c1e760d41363cf7f34edddd1a0f817411630f7d625a19a,ok
+current-data.html,https://www.chicagofed.org/research/data/cfnai/current-data,054f6c4363c4c3485d8653c819c63288ad2399e82125630657d4878a9d6f743a,ok
+past-releases.html,https://www.chicagofed.org/research/data/cfnai/past-releases,9ef23d2b36c4b68d2909e0d56223853c8b1c4b5f7fda8ba90688df77e90d1459,ok
+data.json,https://data.chicagofed.org/cfed-drm-chicago/CFNAI,3d1f16f788c813dfc56aaf4c816e42f41b18e090a21514cfe286173e615326fc,ok
+panel1.xlsx,https://api.data.chicagofed.org/CFNAI/cfnai-realtime-1-xlsx.xlsx,7d28b325ea0820e8d88f78886f7f0619c482e76ece8f99a84ca7e8d5c4662ffc,ok
+panel2.xlsx,https://api.data.chicagofed.org/CFNAI/cfnai-realtime-2-xlsx.xlsx,909f5ad8b96a0b2f6d2d0749299d3cd9935df7e4c6d4b5837cfe61a66cb48deb,ok
+panel3.xlsx,https://api.data.chicagofed.org/CFNAI/cfnai-realtime-3-xlsx.xlsx,40d87dd0ba438c314257fd3a25cb7ec047ea8bbcc0dfa2b3da0307bbaf99471c,ok
+note.html,https://api.data.chicagofed.org/CFNAI/cfnai_realtime_revisions.html,1fd63f8c2155136535146b0a3c84e6affb72428f42c6617a0b9ec237d0c82588,ok
+series.csv,https://api.data.chicagofed.org/CFNAI/cfnai-data-series-csv.csv,d625fbaedbd9e85501cf8c52f2df8c0a260bd315c329986a16a2ecddc7673f87,ok
+story.html,https://api.data.chicagofed.org/CFNAI/cfnai-headline-blurb.html,4b62d9f0c51aedc082fa8ac57423407c559eb329235f270e43e057405812ed5a,ok
+definitions.pdf,https://api.data.chicagofed.org/CFNAI/cfnai-indicators-list-pdf.pdf,4e5bd4db7cc5e0abd4c101b976eb26da9569b12bb8abf0751dd1a4440f8aff6d,ok
+method.pdf,https://api.data.chicagofed.org/CFNAI/cfnai-technical-report-pdf.pdf,6141dad11e484c10182bd77f65b416488565dc2d1fb7159b40137ae94e4989c2,ok
