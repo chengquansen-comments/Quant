@@ -123826,5 +123826,75 @@
     "metric": "ECB_demand_blend_vs_Cx",
     "outcome": "REJECTED",
     "path": "r1498/results.json"
+  },
+  {
+    "id": "r1499-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1499/state.md"
+  },
+  {
+    "id": "r1500-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1500/state.md"
+  },
+  {
+    "id": "r1501-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1501/state.md"
+  },
+  {
+    "id": "r1502-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1502/state.md"
+  },
+  {
+    "id": "r1503-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1503/state.md"
+  },
+  {
+    "id": "r1504-ECB-SURVEY-POLICY-1",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": -0.0456147230571,
+    "n": 68,
+    "outcome": "BLOCKED",
+    "path": "r1504/scores.csv",
+    "metric": "ECB_deposit_rate_net_MSE"
+  },
+  {
+    "id": "r1504-ECB-SURVEY-POLICY-3",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": -0.045932233503,
+    "n": 66,
+    "outcome": "BLOCKED",
+    "path": "r1504/scores.csv",
+    "metric": "ECB_deposit_rate_net_MSE"
+  },
+  {
+    "id": "r1504-ECB-SURVEY-POLICY-6",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": -0.0812100882805,
+    "n": 64,
+    "outcome": "BLOCKED",
+    "path": "r1504/scores.csv",
+    "metric": "ECB_deposit_rate_net_MSE"
+  },
+  {
+    "id": "r1504-ECB-SURVEY-POLICY-12",
+    "asset": "DFR",
+    "stage": "L1",
+    "skill": -0.0601238612286,
+    "n": 60,
+    "outcome": "BLOCKED",
+    "path": "r1504/scores.csv",
+    "metric": "ECB_deposit_rate_net_MSE"
   }
 ]
