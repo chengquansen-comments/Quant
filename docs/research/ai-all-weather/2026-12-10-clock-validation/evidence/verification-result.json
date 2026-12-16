@@ -1,0 +1,38 @@
+{
+  "version": "ai-clock-validation@0.1.0",
+  "analysis_end": "2026-11-30",
+  "etf_count": 30,
+  "a_episodes": 0,
+  "local_b_slots": {
+    "应用繁荣": 1,
+    "基建繁荣": 1,
+    "回报挤压": 0,
+    "产能出清": 0,
+    "混合": 2
+  },
+  "joint_a_cells": 0,
+  "counterexamples": 3,
+  "price_lead_passes": 0,
+  "industry_lead_passes": 0,
+  "portfolio_gate": "closed: A cycle identification and repeated asset mapping unavailable",
+  "result_hashes": {
+    "accepted-economy.csv": "9d20f3a6ad799493426722e185ce4b8c733345176b2c30b31b383f71c6befd6a",
+    "counterexamples.csv": "d0bbcfc731b3fab17626ee60139a22dadfd2eb97bd2bbc7ef94351251f68a701",
+    "economic-labelling-ledger.csv": "79f3a6067ed7dfce1ad9ee0666490428c9d61f8172593d44bf808479ff3ef92d",
+    "event-ledger.csv": "d69cdb03ffcd760a3628dca607ec5e6461c5f3a1655ae3f26fedbbcb2ab8be67",
+    "event-metrics.csv": "de2b1842f0a1c2d71212f5d5edad2f517846bf89d0fdfec6721bb7f8d58c6ca4",
+    "joint-4x4.csv": "a2947b9c43b14960182c718b2c218ae4a3d58b5de044a3162180bf9cb0269af8",
+    "lead-forecasts.csv": "914b0224bcea4f80df083284c60aba581c82727483c5e3975f6674651b37e15f",
+    "lead-lag.csv": "15bae0445a46da058a58eaf87914d61ddbf3ed388293ab49f523fc0400bed90f",
+    "macro-event-observations.csv": "ed2a40bf46f58c73a1b3732a1786ee6099382aa349a3478bd882bd7dcd568ba7",
+    "macro-month-end.csv": "91f53ad7092d48ec79c2a9d4761b51cbe29233e35dd7b2374c3cb69e0747dbf3",
+    "mapping-difference.csv": "2126eabb96a8212fe95cb987e1e7f478b3b57013e703dac8db5fdd0a09a28e79",
+    "matrix-beta-adjusted.csv": "7e2bf8134d0d47da4de60dcdb5374c9d74aab7fce1a982bd872b2df37dd26630",
+    "matrix-equal-vol.csv": "b10d8f81e2cccea562921b506de58be245aa12ff7e16b507def495ff232e2b03",
+    "matrix-qqq.csv": "c506d000923f8ad899c9856119c1d5e4e29d8ee8743a1f14d08f2b14f15b26c6",
+    "matrix-raw.csv": "094470a61e2f38cb97e4efa57c22041eae3de26d53bfcbf612d3833b76e5f348",
+    "matrix-spy.csv": "22bb9aae7f486e6b6a9d9aab103f2f4a76cbd2e45d38ace11b34ae1266f9612d",
+    "matrix-tail.csv": "8578c573b1033edc1fe441e7d91b11f3117a46a99e9aa6718d32da9b0a4716f8",
+    "paired-tests.csv": "a7bd288ce1ec6115163dd60638e00a45b1cbd9dde9c099cbdc97ed47d4f8ad76"
+  }
+}

@@ -1,0 +1,4 @@
+mechanism,state,theory,assets,a_events,b_local_events,event_ids,b_local_mean_raw,b_local_mean_excess_spy,b_local_beta_adjusted,observed_counterexample,verdict,reason
+应用,应用繁荣,+,"IGV,SKYY",0,1,B25-APP,0.11148413218683927,0.0149859867244236,-0.024443623872772862,True,证据不足,未有分离且可重复的 A 类环境。B 类均为局部事件。
+治理,应用繁荣,+,CIBR,0,1,B25-APP,0.06711867489369402,-0.029379470568721644,-0.04165925761772986,True,证据不足,未有分离且可重复的 A 类环境。B 类均为局部事件。
+治理,基建繁荣,+,CIBR,0,1,B25-INF,-0.12991865903729108,-0.1438580251284542,-0.11557444691960603,True,证据不足,未有分离且可重复的 A 类环境。B 类均为局部事件。
