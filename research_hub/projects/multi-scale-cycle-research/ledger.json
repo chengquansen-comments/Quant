@@ -128206,5 +128206,25 @@
     "outcome": "BLOCKED",
     "path": "r1649/scores.csv",
     "metric": "HICP_EA_FX_MSE_vs_C"
+  },
+  {
+    "id": "EA-HICP-EURUSD-RISK-0",
+    "asset": "EURUSD",
+    "stage": "L2",
+    "n": 179,
+    "outcome": "REJECTED",
+    "skill": 0.021108700075498386,
+    "metric": "Eurostat_flash_risk_MSE_vs_C",
+    "path": "r1650/results.json"
+  },
+  {
+    "id": "EA-HICP-EURUSD-RISK-5",
+    "asset": "EURUSD",
+    "stage": "L2",
+    "n": 179,
+    "outcome": "REJECTED",
+    "skill": 0.026681698383046244,
+    "metric": "Eurostat_flash_risk_MSE_vs_C",
+    "path": "r1650/results.json"
   }
 ]
