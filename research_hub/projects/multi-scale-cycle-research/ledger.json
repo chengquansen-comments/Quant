@@ -105078,5 +105078,515 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1140/state.md"
+  },
+  {
+    "id": "r1141-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1141/state.md"
+  },
+  {
+    "id": "r1142-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1142/state.md"
+  },
+  {
+    "id": "r1143-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1143/state.md"
+  },
+  {
+    "id": "r1144-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1144/state.md"
+  },
+  {
+    "id": "r1145-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1145/state.md"
+  },
+  {
+    "id": "r1146-FIN-TO-C-equity-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0312418516064,
+    "n": 184,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-equity-3",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0951894918082,
+    "n": 508,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-equity-6",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0816634515635,
+    "n": 516,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-equity-12",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.112799242258,
+    "n": 481,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-joint-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0652231015343,
+    "n": 184,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-joint-3",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0732668664085,
+    "n": 508,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-joint-6",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0984707410475,
+    "n": 516,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-joint-12",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.171271034999,
+    "n": 481,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-term-1",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0503304754447,
+    "n": 184,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-term-3",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.00937250884434,
+    "n": 508,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-term-6",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0143239078951,
+    "n": 516,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-C-term-12",
+    "asset": "C",
+    "stage": "L1",
+    "skill": -0.0832606423963,
+    "n": 481,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-equity-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.00765927867022,
+    "n": 423,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-equity-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0225713415294,
+    "n": 542,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-equity-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0601497762073,
+    "n": 527,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-equity-12",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0687878496448,
+    "n": 496,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-joint-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0283303267625,
+    "n": 423,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-joint-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0425929863527,
+    "n": 542,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-joint-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0455456175722,
+    "n": 527,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-joint-12",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.077281305086,
+    "n": 496,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-term-1",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0140140347272,
+    "n": 423,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-term-3",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0220043702795,
+    "n": 542,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-term-6",
+    "asset": "I",
+    "stage": "L1",
+    "skill": 0.0375937454816,
+    "n": 527,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-I-term-12",
+    "asset": "I",
+    "stage": "L1",
+    "skill": -0.0308973005206,
+    "n": 496,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-equity-1",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0141039798759,
+    "n": 132,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-equity-3",
+    "asset": "M",
+    "stage": "L1",
+    "skill": 0.00153421059701,
+    "n": 338,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-equity-6",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.017045519849,
+    "n": 557,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-equity-12",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0461106297359,
+    "n": 539,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-joint-1",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0279483074656,
+    "n": 132,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-joint-3",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0139714231151,
+    "n": 338,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-joint-6",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0666837855849,
+    "n": 557,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-joint-12",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.101932600517,
+    "n": 539,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-term-1",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0177831453201,
+    "n": 132,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-term-3",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0374006553499,
+    "n": 338,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-term-6",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0308841424037,
+    "n": 557,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-M-term-12",
+    "asset": "M",
+    "stage": "L1",
+    "skill": -0.0333321820459,
+    "n": 539,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-equity-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0462271741211,
+    "n": 557,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-equity-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.029154531397,
+    "n": 546,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-equity-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.044385929001,
+    "n": 530,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-equity-12",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0802989906519,
+    "n": 499,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-joint-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0668374042788,
+    "n": 557,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-joint-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0546390301338,
+    "n": 546,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-joint-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0717161802747,
+    "n": 530,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-joint-12",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.135688420515,
+    "n": 499,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-term-1",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0176043102888,
+    "n": 557,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-term-3",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.025189139347,
+    "n": 546,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-term-6",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0172163790196,
+    "n": 530,
+    "outcome": "REJECTED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
+  },
+  {
+    "id": "r1146-FIN-TO-P-term-12",
+    "asset": "P",
+    "stage": "L1",
+    "skill": -0.0467647038607,
+    "n": 499,
+    "outcome": "BLOCKED",
+    "path": "r1146/scores.csv",
+    "metric": "market_to_turn_Brier"
   }
 ]
