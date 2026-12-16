@@ -1,0 +1,4 @@
+period,day,file,href,days,weekend,review,sha256
+2001-12,2001-12-29,2001-12.pdf,https://www.ecb.europa.eu/press/pdf/md/md0112.pdf,-2,True,True,faa9df741231601debd607125cf5b6ab7c5dfb8d8354cb39493097b1e9247ae5
+2002-09,2002-10-27,2002-09.pdf,https://www.ecb.europa.eu/press/pdf/md/md0209.pdf,27,True,True,6496811b05b3a336e71a34c15ec9f2eff84f745798010f2809d4fd7a46111072
+2002-10,2002-10-28,2002-10.pdf,https://www.ecb.europa.eu/press/pdf/md/md0210.pdf,-3,False,True,0cfdbff6faf8ebdcd999fc89bfec24c4da870b17c1484ca9d4aa3155227f599d
