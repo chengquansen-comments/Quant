@@ -124,6 +124,7 @@ def append_screens(ledger,folder):
             if folder in special:ledger[-1]["metric"]=special[folder]
             if folder=="r1297":
                 ledger[-1]["metric"]="CPI_repricing_"+row["measure"]+("_Brier" if row["measure"]=="direction" else "_MSE")
+            if folder in ["r1330"]:ledger[-1]["metric"]={"r1330":"monthly_financial_windows_Brier"}[folder]
             if folder=="r413":
                 ledger[-1]["metric"]="first_real_GDP_growth_MSE_vs_C"
             if folder in ("r328","r329"):

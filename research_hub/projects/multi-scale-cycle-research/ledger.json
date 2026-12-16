@@ -114576,5 +114576,135 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1324/state.md"
+  },
+  {
+    "id": "r1325-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1325/state.md"
+  },
+  {
+    "id": "r1326-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1326/state.md"
+  },
+  {
+    "id": "r1327-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1327/state.md"
+  },
+  {
+    "id": "r1328-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1328/state.md"
+  },
+  {
+    "id": "r1329-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1329/state.md"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-credit-4-1",
+    "asset": "credit",
+    "stage": "L1",
+    "skill": 0.0172381028987,
+    "n": 121,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-credit-4-4",
+    "asset": "credit",
+    "stage": "L1",
+    "skill": 0.0369397560251,
+    "n": 122,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-credit-4-13",
+    "asset": "credit",
+    "stage": "L1",
+    "skill": -0.0414207035207,
+    "n": 118,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-credit-13-4",
+    "asset": "credit",
+    "stage": "L1",
+    "skill": -0.0135811946603,
+    "n": 120,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-credit-13-13",
+    "asset": "credit",
+    "stage": "L1",
+    "skill": -0.000477945975175,
+    "n": 109,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-risk-4-1",
+    "asset": "risk",
+    "stage": "L1",
+    "skill": -0.00509744682711,
+    "n": 121,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-risk-4-4",
+    "asset": "risk",
+    "stage": "L1",
+    "skill": -0.0498642564952,
+    "n": 122,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-risk-4-13",
+    "asset": "risk",
+    "stage": "L1",
+    "skill": -0.00663628933152,
+    "n": 118,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-risk-13-4",
+    "asset": "risk",
+    "stage": "L1",
+    "skill": -0.0543050543301,
+    "n": 120,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
+  },
+  {
+    "id": "r1330-FIN-WINDOW-risk-13-13",
+    "asset": "risk",
+    "stage": "L1",
+    "skill": -0.0233946728202,
+    "n": 109,
+    "outcome": "BLOCKED",
+    "path": "r1330/scores.csv",
+    "metric": "monthly_financial_windows_Brier"
   }
 ]
