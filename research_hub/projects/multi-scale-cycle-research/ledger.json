@@ -118414,5 +118414,55 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1379/state.md"
+  },
+  {
+    "id": "r1380-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1380/state.md"
+  },
+  {
+    "id": "r1381-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1381/state.md"
+  },
+  {
+    "id": "r1382-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1382/state.md"
+  },
+  {
+    "id": "r1383-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1383/state.md"
+  },
+  {
+    "id": "r1384-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1384/state.md"
+  },
+  {
+    "id": "r1385-CREDIT-SIGN-4",
+    "asset": "NFCICREDIT",
+    "stage": "L1",
+    "skill": 0.193695670592,
+    "n": 594,
+    "outcome": "BLOCKED",
+    "path": "r1385/scores.csv",
+    "metric": "credit_sign_survival_Brier"
+  },
+  {
+    "id": "r1385-CREDIT-SIGN-13",
+    "asset": "NFCICREDIT",
+    "stage": "L1",
+    "skill": 0.341185566929,
+    "n": 594,
+    "outcome": "BLOCKED",
+    "path": "r1385/scores.csv",
+    "metric": "credit_sign_survival_Brier"
   }
 ]
