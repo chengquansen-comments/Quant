@@ -1428,7 +1428,7 @@
       "action": "按真实可用性测下一期"
     }
   ],
-  "resume": "按 design1273.md 复核五种金融数据月末版本，拉取未完可重用 archive1273.py 的已核缓存。",
+  "resume": "R1273 的 895 份月末资料按 archive1273.py 续取，原件不覆盖，完成后用 retry1273.py 核对缺失再运行 financial1275.py、financial1278.py。并行研究仅用旧固定档，见 design1279.md。",
   "forward": {
     "version": "WEEK-DIRECT 1.0",
     "committed": "63f6a74649f7a49d82e0ee7188e80407ea7be880",
@@ -1612,5 +1612,13 @@
   },
   "conditional_horizons": "CYCLE-HORIZONS.md",
   "pending_before_release": "r1103/preview.json",
-  "release_timing_overview": "FOUR-CYCLES.md"
+  "release_timing_overview": "FOUR-CYCLES.md",
+  "pending_independent_work": [
+    {
+      "id": "R1279–R1284",
+      "protocol": "design1279.md",
+      "status": "FROZEN",
+      "dependency": "R437 and R485 local versions"
+    }
+  ]
 }
