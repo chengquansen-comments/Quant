@@ -1,0 +1,5 @@
+asset,day,clock,delay,h,status
+DGS2,2012-05-03,fast,0,5,zero_vol
+DGS2,2012-05-03,slow,0,5,zero_vol
+DGS2,2021-05-06,fast,1,5,zero_vol
+DGS2,2021-05-06,slow,1,5,zero_vol
