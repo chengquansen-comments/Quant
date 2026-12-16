@@ -1,0 +1,30 @@
+{
+  "catalog.xml": {
+    "url": "https://www.minneapolisfed.org/sitemap.xml",
+    "sha256": "70d0d755c30c9be3930d13a885f45a29e8a94c458e644de669bb72cc33db5b80"
+  },
+  "minneapolis": {
+    "url": "https://www.minneapolisfed.org/region-and-community/regional-economic-indicators/beige-book-archive",
+    "sha256": "a796e624a11611a337f99951d20f4bd9aeca7aac9cc7cbae781da4a46e57dca0"
+  },
+  "2025-09-su.html": {
+    "url": "https://www.minneapolisfed.org/beige-book-reports/2025/2025-09-su",
+    "sha256": "984243079e032121912b6ed9e82360e8b0f5f02ad4f3fae7bd79033b18fcaaaa"
+  },
+  "archive": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/beige-book-archive.htm",
+    "initial_http": 403
+  },
+  "now": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
+    "initial_http": 403
+  },
+  "faq": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/beige-book-faqs.htm",
+    "initial_http": 403
+  },
+  "paper": {
+    "url": "https://www.federalreserve.gov/econres/feds/files/2026004pap.pdf",
+    "initial_http": 403
+  }
+}
