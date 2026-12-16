@@ -104448,5 +104448,635 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1134/state.md"
+  },
+  {
+    "id": "r1135-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1135/state.md"
+  },
+  {
+    "id": "r1136-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1136/state.md"
+  },
+  {
+    "id": "r1137-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1137/state.md"
+  },
+  {
+    "id": "r1138-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1138/state.md"
+  },
+  {
+    "id": "r1139-REFRESH-BTCUSDT-30-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0830498993193,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-BTCUSDT-90-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0664340231168,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-BTCUSDT-90-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.0645294633118,
+    "n": 120,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-BTCUSDT-180-7",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.066890679206,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-BTCUSDT-180-30",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.209058068339,
+    "n": 109,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-BTCUSDT-180-90",
+    "asset": "BTCUSDT",
+    "stage": "L1",
+    "skill": -0.610192043694,
+    "n": 104,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Banks_rel-21-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.079487273363,
+    "n": 307,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Banks_rel-63-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0618876844705,
+    "n": 303,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Banks_rel-63-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.142392449013,
+    "n": 554,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Banks_rel-126-5",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.00407375265836,
+    "n": 300,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Banks_rel-126-21",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": -0.0345362330943,
+    "n": 547,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Banks_rel-126-63",
+    "asset": "Banks_rel",
+    "stage": "L1",
+    "skill": 0.145775346094,
+    "n": 544,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Chips_rel-21-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.133239794827,
+    "n": 307,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Chips_rel-63-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0702773596125,
+    "n": 303,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Chips_rel-63-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00750471026321,
+    "n": 554,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Chips_rel-126-5",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.0351896411069,
+    "n": 300,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Chips_rel-126-21",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": -0.00710039391199,
+    "n": 547,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Chips_rel-126-63",
+    "asset": "Chips_rel",
+    "stage": "L1",
+    "skill": 0.0064942979326,
+    "n": 544,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS10-21-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0244238346119,
+    "n": 310,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS10-63-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.104788434511,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS10-63-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0879840272482,
+    "n": 555,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS10-126-5",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0557128341948,
+    "n": 302,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS10-126-21",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.0810377104506,
+    "n": 548,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS10-126-63",
+    "asset": "DGS10",
+    "stage": "L1",
+    "skill": -0.336124452301,
+    "n": 544,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS2-21-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0421754074694,
+    "n": 310,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS2-63-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0723603138104,
+    "n": 305,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS2-63-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.238467900473,
+    "n": 555,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS2-126-5",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0103598680203,
+    "n": 302,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS2-126-21",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.0587443762509,
+    "n": 548,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-DGS2-126-63",
+    "asset": "DGS2",
+    "stage": "L1",
+    "skill": -0.338888192865,
+    "n": 544,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-ETHUSDT-30-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0771726313563,
+    "n": 76,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-ETHUSDT-90-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.127976082321,
+    "n": 72,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-ETHUSDT-90-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.09681312089,
+    "n": 120,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-ETHUSDT-180-7",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.0831201329476,
+    "n": 65,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-ETHUSDT-180-30",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.384056086153,
+    "n": 109,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-ETHUSDT-180-90",
+    "asset": "ETHUSDT",
+    "stage": "L1",
+    "skill": -0.56533899395,
+    "n": 104,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-GLD-21-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0152927308032,
+    "n": 96,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-GLD-63-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0990461455046,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-GLD-63-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.10529100735,
+    "n": 155,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-GLD-126-5",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.0889709849805,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-GLD-126-21",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.069825735781,
+    "n": 145,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-GLD-126-63",
+    "asset": "GLD",
+    "stage": "L1",
+    "skill": -0.179674610954,
+    "n": 140,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Market-21-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0417290271113,
+    "n": 307,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Market-63-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.014035637707,
+    "n": 303,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Market-63-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.0380105455513,
+    "n": 554,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Market-126-5",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": 0.0345719776549,
+    "n": 300,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Market-126-21",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.00534440733069,
+    "n": 547,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-Market-126-63",
+    "asset": "Market",
+    "stage": "L1",
+    "skill": -0.280495165422,
+    "n": 544,
+    "outcome": "REJECTED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-SOXX_SPY-21-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0138099164217,
+    "n": 97,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-SOXX_SPY-63-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.04661024377,
+    "n": 94,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-SOXX_SPY-63-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": 0.0587910055722,
+    "n": 156,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-SOXX_SPY-126-5",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0439554739958,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-SOXX_SPY-126-21",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.00512073422424,
+    "n": 145,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-SOXX_SPY-126-63",
+    "asset": "SOXX_SPY",
+    "stage": "L1",
+    "skill": -0.0134155619899,
+    "n": 140,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-TLT-21-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.0704096025614,
+    "n": 96,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-TLT-63-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.00206677891329,
+    "n": 93,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-TLT-63-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.02282531369,
+    "n": 155,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-TLT-126-5",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": 0.0204303889293,
+    "n": 87,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-TLT-126-21",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.128311624435,
+    "n": 145,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1139-REFRESH-TLT-126-63",
+    "asset": "TLT",
+    "stage": "L1",
+    "skill": -0.244259455663,
+    "n": 140,
+    "outcome": "BLOCKED",
+    "path": "r1139/scores.csv",
+    "metric": "fixed_end_remaining_return_MSE"
+  },
+  {
+    "id": "r1140-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1140/state.md"
   }
 ]
