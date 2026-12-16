@@ -1,4 +1,4 @@
-"""One manual, finite replay of the R18–1824 archive from cached materials. No scheduler."""
+"""One manual, finite replay of the R18–1831 archive from cached materials. No scheduler."""
 import argparse,hashlib,os,runpy,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -303,9 +303,10 @@ JOBS={
     "1817-1817":"review1817 validate1817",
     "1818-1819":"vintages1819 matrix1819",
     "1820-1824":"reconcile1824 timing1824",
+    "1825-1831":"days1826 support1827 cover1830 anchor1831 observe1829",
     "verify":"reconcile knowledge_v2 catalog index_outputs verify test_score76"
 }
-SYSTEM=set("review1768 mortgage1763 history1755 pdf1695 review1694 pdf1688 front1681 review1497 review1498 tables1487 early783 mbos776 review389 test_score375 review382 test_score313 review320 settle320 audit320 test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())
+SYSTEM=set("cover1830 review1768 mortgage1763 history1755 pdf1695 review1694 pdf1688 front1681 review1497 review1498 tables1487 early783 mbos776 review389 test_score375 review382 test_score313 review320 settle320 audit320 test_score274 review23 review70 review74 review86 review102 review119 review126 review131 review180 review235 review240 review250 verify test_score76 knowledge_v2 catalog index_outputs".split())
 def tracked():
     data=subprocess.check_output(["git","ls-files","-z","--","."],cwd=HERE).decode().split("\0")
     return [f for f in data if f and not f.startswith(".local/")]

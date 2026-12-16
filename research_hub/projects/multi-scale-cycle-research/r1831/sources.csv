@@ -1,0 +1,17 @@
+file,url,status,sha256
+bulletin/fred11.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2011,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred12.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2012,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred13.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2013,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred14.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2014,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred15.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2015,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred16.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2016,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred17.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2017,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred18.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2018,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred19.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2019,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred20.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2020,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred21.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2021,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred22.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2022,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred23.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2023,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred24.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2024,ok,2e2c5145920bb0344b136321269b450304b6e10e54c94df96b863794b86e3643
+bulletin/fred25.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2025,ok,0726e750ede8ea59103e101405bdf58f5a0fb62f8f922472e9930bd2560b6331
+bulletin/fred26.html,https://fred.stlouisfed.org/releases/calendar?rid=219&y=2026,ok,8947ef562d42f31d8b1aeacddf96baf074a826fad336452483d3b4470b19c01a
