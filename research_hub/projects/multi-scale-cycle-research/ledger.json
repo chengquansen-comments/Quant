@@ -123806,5 +123806,25 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1496/state.md"
+  },
+  {
+    "id": "ECB-DEMAND-1497",
+    "asset": "ECB_BLS_demand",
+    "stage": "L2",
+    "n": 65,
+    "skill": 0.220998929828,
+    "metric": "ECB_demand_Cx_vs_C",
+    "outcome": "REJECTED",
+    "path": "r1497/results.json"
+  },
+  {
+    "id": "ECB-DEMAND-1498",
+    "asset": "ECB_BLS_demand",
+    "stage": "L2",
+    "n": 65,
+    "skill": 0.1385665102563955,
+    "metric": "ECB_demand_blend_vs_Cx",
+    "outcome": "REJECTED",
+    "path": "r1498/results.json"
   }
 ]
