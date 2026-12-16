@@ -1,0 +1,13 @@
+h,task,n,actions,runs,eventual,unique_reverse
+1,extend,64,64,8,0,0
+1,pause,252,0,0,0,0
+1,reverse,7,7,7,7,7
+3,extend,116,64,8,0,0
+3,pause,184,0,0,0,0
+3,reverse,21,7,7,21,7
+6,extend,136,64,8,0,0
+6,pause,140,0,0,0,0
+6,reverse,42,7,7,42,7
+12,extend,148,62,8,9,2
+12,pause,89,0,0,0,0
+12,reverse,75,7,7,75,7

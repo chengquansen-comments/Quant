@@ -1,0 +1,9 @@
+regime,h,n,independent,years,pause,pause_actions,extend,extend_actions,reverse,reverse_actions,supported
+fast,1,220,220,20,185,0,31,31,4,4,False
+fast,3,252,85,22,154,0,83,45,15,5,False
+fast,6,247,42,21,123,0,94,43,30,5,False
+fast,12,215,18,19,86,0,86,30,43,4,False
+slow,1,220,220,20,185,0,31,31,4,4,False
+slow,3,252,85,22,154,0,83,45,15,5,False
+slow,6,247,42,21,123,0,94,43,30,5,False
+slow,12,215,18,19,86,0,86,30,43,4,False

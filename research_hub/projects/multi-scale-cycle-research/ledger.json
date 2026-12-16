@@ -107928,5 +107928,75 @@
     "stage": "OBSERVATIONAL",
     "outcome": "DESCRIPTIVE",
     "path": "r1203/state.md"
+  },
+  {
+    "id": "r1204-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1204/state.md"
+  },
+  {
+    "id": "r1205-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1205/state.md"
+  },
+  {
+    "id": "r1206-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1206/state.md"
+  },
+  {
+    "id": "r1207-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1207/state.md"
+  },
+  {
+    "id": "r1208-audit",
+    "stage": "OBSERVATIONAL",
+    "outcome": "DESCRIPTIVE",
+    "path": "r1208/state.md"
+  },
+  {
+    "id": "r1209-POLICY-DIRECTION-1",
+    "asset": "policy",
+    "stage": "L1",
+    "skill": -0.0068815432123,
+    "n": 220,
+    "outcome": "BLOCKED",
+    "path": "r1209/scores.csv",
+    "metric": "first_policy_reversal_Brier"
+  },
+  {
+    "id": "r1209-POLICY-DIRECTION-3",
+    "asset": "policy",
+    "stage": "L1",
+    "skill": -0.00995549353368,
+    "n": 252,
+    "outcome": "BLOCKED",
+    "path": "r1209/scores.csv",
+    "metric": "first_policy_reversal_Brier"
+  },
+  {
+    "id": "r1209-POLICY-DIRECTION-6",
+    "asset": "policy",
+    "stage": "L1",
+    "skill": -0.00240907492921,
+    "n": 247,
+    "outcome": "BLOCKED",
+    "path": "r1209/scores.csv",
+    "metric": "first_policy_reversal_Brier"
+  },
+  {
+    "id": "r1209-POLICY-DIRECTION-12",
+    "asset": "policy",
+    "stage": "L1",
+    "skill": -0.0299997181717,
+    "n": 215,
+    "outcome": "BLOCKED",
+    "path": "r1209/scores.csv",
+    "metric": "first_policy_reversal_Brier"
   }
 ]
