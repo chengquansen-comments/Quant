@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-competition_20261219",
+  "title": "Z3.01–06 八腿分配 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "3614d760766adfa4de156494c39ad479cdeee06d32f99567f7cb496e3cd14199",
+  "method_sources": {
+    "协议 · protocol.json": "8186c12ab9bd09d0e3760503c5e691baa56ca440e918250f16d74027d4bef62a",
+    "结果内记录 · results.json": "133a44cb3f329da4534825536251f64c79bb1afdba0471b19414122841fda7de"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8186c12ab9bd09d0e3760503c5e691baa56ca440e918250f16d74027d4bef62a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8186c12ab9bd09d0e3760503c5e691baa56ca440e918250f16d74027d4bef62a",
+    "report.md": "2162e6192ad445d49c0934060320614341dcf64459854db93f7550bbe0a5ebec",
+    "results.json": "3a17146e3bbf52b9724d535e626200efc7fee50d5c8aaa91d35cdb90c3b0be72"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 19
+}
