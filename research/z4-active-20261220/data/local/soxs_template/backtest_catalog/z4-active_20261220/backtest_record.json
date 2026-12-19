@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-active_20261220",
+  "title": "Z4-N · 活跃度、持仓风险与空仓预算再分配",
+  "status": "有结构化结果",
+  "methodology_sha256": "6a3b07ced93034a8682a02fad34f32495688c9c3940a4ed09d50abf34d51b429",
+  "method_sources": {
+    "协议 · protocol.json": "49c1dcfba69e832eb761dd1bffeeb4f4fa4a61f410b96014076711cd2c8b5abf",
+    "结果内记录 · results.json": "43c449b8dc9a82302acd4ef4453825d9325cf623b8a662fa09c5e5136379a4cf"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "49c1dcfba69e832eb761dd1bffeeb4f4fa4a61f410b96014076711cd2c8b5abf"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "49c1dcfba69e832eb761dd1bffeeb4f4fa4a61f410b96014076711cd2c8b5abf",
+    "report.md": "76e1f5c715cd6001958636df8215a12b23a7d83c3ba1228653237164484ba508",
+    "results.json": "19b9c3063f9a2231f0a50db5d5e2d37c72f346f3e8b3fb86863fa22aa185d011",
+    "summary.json": "d0729bc8f379bf4314ee84c0b40a5d2cbe74dea9efd7eae4f54c32a476b616b7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
