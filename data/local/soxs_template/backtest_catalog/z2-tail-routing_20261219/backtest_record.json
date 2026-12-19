@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-tail-routing_20261219",
+  "title": "Z2 同跌保护分仓对照 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "60766916e7b095e824ce085382033ad6223f243f76d94a3c3aaca2c80e81aeab",
+  "method_sources": {
+    "协议 · protocol.json": "48e3d6b1a9180bbda8ad74e44fb988c3bc266bcf28e3070dbabee5ceeea17879",
+    "结果内记录 · results.json": "0064dbae7347a08f23c535cfbf67bfd795b766ed3503ab8d3ae1710a43d5b8ab"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "48e3d6b1a9180bbda8ad74e44fb988c3bc266bcf28e3070dbabee5ceeea17879"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "48e3d6b1a9180bbda8ad74e44fb988c3bc266bcf28e3070dbabee5ceeea17879",
+    "report.md": "9bb698af82ce47dd4ee1bfd1b3b6c9f5b41dcb940522fa3014fa19df539e84cc",
+    "results.json": "0bce076345f1ea139eaa0f2b83b2b845255c21387af929e5c1a03ec1f4fb00ed"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 17
+}

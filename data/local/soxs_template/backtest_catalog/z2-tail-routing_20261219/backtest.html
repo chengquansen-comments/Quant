@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z2 同跌保护分仓对照 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z2 同跌保护分仓对照 v0.1.0</h1><div>z2-tail-routing_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>60766916e7b095e824ce085382033ad6223f243f76d94a3c3aaca2c80e81aeab</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>48e3d6b1a9180bbda8ad74e44fb988c3bc266bcf28e3070dbabee5ceeea17879</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;hashes&quot;: {
+      &quot;hype_extension.json&quot;: &quot;9d4632554bff497b86e541ce4f2ad96a0e65a9c8f30b718a2eb7de52eaf906d8&quot;,
+      &quot;ledger.json&quot;: &quot;28f7877b7f5d87219a129cf48a70c39bc1c1dfd62115a279dd912c65c29ea18f&quot;,
+      &quot;protocol.json&quot;: &quot;c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d&quot;,
+      &quot;report.md&quot;: &quot;e7376ee449a539b903fba05922783ee4f26a221385033baca44a66f1e34d7cd4&quot;,
+      &quot;v7_extension.json&quot;: &quot;a92231b28993002c78e3f39ba8cc75c94eac9f5fd2a26a34f722d97da0daab08&quot;
+    },
+    &quot;inputs&quot;: {
+      &quot;data\\local\\soxs_template\\research\\z1-independent-falsification_20261129T131809_284244Z\\v7_input_export.json&quot;: &quot;8bbe514cfec1f69e28e3340e92624e2acd44a9ed55c7c0359acd1f2da9d84317&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-joint-order-replay_20261211\\v7_order_inputs.json&quot;: &quot;6da8f14a22d5efd9bd5b9ed2341d3ecb6c934fbb4ad62274f99b3ea37f875378&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-preemptive-concentration_20261205\\anchor_marks.json&quot;: &quot;ca37b613e3a47b1a15dcc5d7eb2ae8768888ce4579e2e283e384ac6a108908ad&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-risk-budget-baseline_20261206\\ledger.json&quot;: &quot;537ef3bbebac4032567d573529680eaa586111a7f573fe63cbd235cfd647b0c6&quot;,
+      &quot;tools\\soxs_template\\z2_asymmetric_budget.py&quot;: &quot;6e5e99abdba9855319b35ecb99163ced55063cb6961c91fa6f9374f6fdee8261&quot;,
+      &quot;tools\\soxs_template\\z2_bottom_entry_through_latest.py&quot;: &quot;bb5e11f0432286255b1071e982865c2abe3af8530565112b0423daf68bd1d3d4&quot;,
+      &quot;tools\\soxs_template\\z2_tail_attribution.py&quot;: &quot;e62bce31fe8dd5a322f4cab2fb28ae6d27b4d474d6fea8552e40313c08818fd6&quot;
+    },
+    &quot;source&quot;: &quot;z2-v7-bottom-extension_20261211&quot;
+  },
+  &quot;execution&quot;: &quot;同一两仓同跌信号，纽约共同收盘确认，下一共同收盘生效，连续确认加一档，解除每日恢复一档。两仓各减、单仓减、两仓按正方差贡献分摊同一缩减系数。风险份额锁定在首次信号收盘。母组合分账及其调拨费用冻结，现金无息，另扣换手。&quot;,
+  &quot;parameters&quot;: {
+    &quot;history&quot;: 252,
+    &quot;lags&quot;: [
+      1,
+      2
+    ],
+    &quot;lookback&quot;: 60,
+    &quot;steps&quot;: [
+      0.1,
+      0.2
+    ],
+    &quot;thresholds&quot;: [
+      75,
+      80,
+      85,
+      90
+    ]
+  },
+  &quot;parent_sha256&quot;: &quot;496846af84bc9d9e75e84831ab0a1cadd88a3e269fd242d26f4c4e12d3984f39&quot;,
+  &quot;scoring&quot;: &quot;每仓平均名义分别匹配，延迟、逐段删除、原生段及最大回撤次数。历史归因含代理。&quot;,
+  &quot;script&quot;: &quot;b0604f17003d774d87adba4a20edad76f2640af6a24125ffc7fa2a3df86d630b&quot;,
+  &quot;strategy_id&quot;: &quot;z2-tail-routing&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;z2-tail-route-both-p75@0.1.0&quot;: [
+      &quot;both&quot;,
+      75
+    ],
+    &quot;z2-tail-route-both-p80@0.1.0&quot;: [
+      &quot;both&quot;,
+      80
+    ],
+    &quot;z2-tail-route-both-p85@0.1.0&quot;: [
+      &quot;both&quot;,
+      85
+    ],
+    &quot;z2-tail-route-both-p90@0.1.0&quot;: [
+      &quot;both&quot;,
+      90
+    ],
+    &quot;z2-tail-route-contribution-p75@0.1.0&quot;: [
+      &quot;contribution&quot;,
+      75
+    ],
+    &quot;z2-tail-route-contribution-p80@0.1.0&quot;: [
+      &quot;contribution&quot;,
+      80
+    ],
+    &quot;z2-tail-route-contribution-p85@0.1.0&quot;: [
+      &quot;contribution&quot;,
+      85
+    ],
+    &quot;z2-tail-route-contribution-p90@0.1.0&quot;: [
+      &quot;contribution&quot;,
+      90
+    ],
+    &quot;z2-tail-route-crypto-p75@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      75
+    ],
+    &quot;z2-tail-route-crypto-p80@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      80
+    ],
+    &quot;z2-tail-route-crypto-p85@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      85
+    ],
+    &quot;z2-tail-route-crypto-p90@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      90
+    ],
+    &quot;z2-tail-route-v7-p75@0.1.0&quot;: [
+      &quot;v7&quot;,
+      75
+    ],
+    &quot;z2-tail-route-v7-p80@0.1.0&quot;: [
+      &quot;v7&quot;,
+      80
+    ],
+    &quot;z2-tail-route-v7-p85@0.1.0&quot;: [
+      &quot;v7&quot;,
+      85
+    ],
+    &quot;z2-tail-route-v7-p90@0.1.0&quot;: [
+      &quot;v7&quot;,
+      90
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2023-12-29&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>0064dbae7347a08f23c535cfbf67bfd795b766ed3503ab8d3ae1710a43d5b8ab</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z2-tail-routing&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 194 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p75@0.1.0 / full</td><td>2.1527178</td><td>0.22906905</td><td>9.3976809</td><td>2.3791343</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p75@0.1.0 / native</td><td>0.35337659</td><td>0.22532229</td><td>1.5683161</td><td>0.96061003</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p75@0.1.0 / delayed</td><td>2.1661561</td><td>0.22906905</td><td>9.4563458</td><td>2.3731264</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p75@0.1.0 / early</td><td>1.4988187</td><td>0.22906905</td><td>6.5430868</td><td>2.0874219</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p75@0.1.0 / late</td><td>2.758233</td><td>0.22532229</td><td>12.241279</td><td>2.5799754</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p75@0.1.0 / matched</td><td>2.1862042</td><td>0.24146404</td><td>9.0539533</td><td>2.3932637</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p80@0.1.0 / full</td><td>2.2203594</td><td>0.23359369</td><td>9.50522</td><td>2.3790106</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p80@0.1.0 / native</td><td>0.31435071</td><td>0.23359369</td><td>1.3457158</td><td>0.88173027</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p80@0.1.0 / delayed</td><td>2.2077782</td><td>0.23188947</td><td>9.5208214</td><td>2.3662214</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p80@0.1.0 / early</td><td>1.5825921</td><td>0.22906905</td><td>6.9087992</td><td>2.1297144</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p80@0.1.0 / late</td><td>2.8049326</td><td>0.23359369</td><td>12.007741</td><td>2.5519326</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p80@0.1.0 / matched</td><td>2.2268939</td><td>0.24411389</td><td>9.1223563</td><td>2.3932962</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p85@0.1.0 / full</td><td>2.2504876</td><td>0.24841083</td><td>9.0595387</td><td>2.3657531</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p85@0.1.0 / native</td><td>0.24595178</td><td>0.24841083</td><td>0.99010087</td><td>0.74031336</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p85@0.1.0 / delayed</td><td>2.2686815</td><td>0.24501608</td><td>9.2593171</td><td>2.37803</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p85@0.1.0 / early</td><td>1.5715039</td><td>0.22906905</td><td>6.8603937</td><td>2.1124386</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p85@0.1.0 / late</td><td>2.880253</td><td>0.24841083</td><td>11.594716</td><td>2.5411524</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p85@0.1.0 / matched</td><td>2.2650459</td><td>0.24672182</td><td>9.1805655</td><td>2.3932816</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p90@0.1.0 / full</td><td>2.2899036</td><td>0.25041433</td><td>9.1444593</td><td>2.3723976</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p90@0.1.0 / native</td><td>0.26853267</td><td>0.25041433</td><td>1.0723534</td><td>0.77122362</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p90@0.1.0 / delayed</td><td>2.2863152</td><td>0.25303694</td><td>9.0354998</td><td>2.375971</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p90@0.1.0 / early</td><td>1.5850492</td><td>0.22906905</td><td>6.919526</td><td>2.1076015</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p90@0.1.0 / late</td><td>2.9475407</td><td>0.25041433</td><td>11.770655</td><td>2.5551776</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-both-p90@0.1.0 / matched</td><td>2.3090311</td><td>0.24999054</td><td>9.2364738</td><td>2.3931709</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p75@0.1.0 / full</td><td>2.2902907</td><td>0.2352911</td><td>9.7338607</td><td>2.4013084</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p75@0.1.0 / native</td><td>0.35563897</td><td>0.2352911</td><td>1.511485</td><td>0.9412222</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p75@0.1.0 / delayed</td><td>2.3060142</td><td>0.23614843</td><td>9.765105</td><td>2.4000589</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p75@0.1.0 / early</td><td>1.5859303</td><td>0.22906905</td><td>6.9233722</td><td>2.1065042</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p75@0.1.0 / late</td><td>2.9473395</td><td>0.2352911</td><td>12.526354</td><td>2.604337</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p75@0.1.0 / matched</td><td>2.2894705</td><td>0.24829389</td><td>9.2208088</td><td>2.3932965</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p80@0.1.0 / full</td><td>2.3350859</td><td>0.23932298</td><td>9.7570482</td><td>2.4017154</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p80@0.1.0 / native</td><td>0.33624513</td><td>0.23932298</td><td>1.4049847</td><td>0.90371825</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p80@0.1.0 / delayed</td><td>2.3226424</td><td>0.23921973</td><td>9.7092428</td><td>2.3910285</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p80@0.1.0 / early</td><td>1.6498996</td><td>0.22906905</td><td>7.2026298</td><td>2.1392178</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p80@0.1.0 / late</td><td>2.9682117</td><td>0.23932298</td><td>12.402535</td><td>2.5834237</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p80@0.1.0 / matched</td><td>2.3157258</td><td>0.25014569</td><td>9.2575081</td><td>2.3932609</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p85@0.1.0 / full</td><td>2.3348948</td><td>0.25071448</td><td>9.3129634</td><td>2.3852098</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p85@0.1.0 / native</td><td>0.28215781</td><td>0.25071448</td><td>1.1254149</td><td>0.7981899</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p85@0.1.0 / delayed</td><td>2.3352241</td><td>0.24885981</td><td>9.3836932</td><td>2.3880762</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p85@0.1.0 / early</td><td>1.6373178</td><td>0.22906905</td><td>7.1477042</td><td>2.127134</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p85@0.1.0 / late</td><td>2.9821108</td><td>0.25071448</td><td>11.89445</td><td>2.5638081</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p85@0.1.0 / matched</td><td>2.3343471</td><td>0.25163545</td><td>9.2767021</td><td>2.393176</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p90@0.1.0 / full</td><td>2.36206</td><td>0.25352898</td><td>9.3167256</td><td>2.3894317</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p90@0.1.0 / native</td><td>0.27426555</td><td>0.25352898</td><td>1.0817917</td><td>0.77535689</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p90@0.1.0 / delayed</td><td>2.3491409</td><td>0.25543317</td><td>9.1966949</td><td>2.387159</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p90@0.1.0 / early</td><td>1.6513146</td><td>0.22906905</td><td>7.2088071</td><td>2.126432</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p90@0.1.0 / late</td><td>3.0231123</td><td>0.25352898</td><td>11.924129</td><td>2.5712554</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-contribution-p90@0.1.0 / matched</td><td>2.362913</td><td>0.25374966</td><td>9.3119849</td><td>2.3930896</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p75@0.1.0 / full</td><td>2.3013447</td><td>0.23108872</td><td>9.9587064</td><td>2.3974224</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p75@0.1.0 / native</td><td>0.3750528</td><td>0.23108872</td><td>1.6229819</td><td>0.9800928</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p75@0.1.0 / delayed</td><td>2.3012449</td><td>0.23272719</td><td>9.888165</td><td>2.3886182</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p75@0.1.0 / early</td><td>1.6372471</td><td>0.22906905</td><td>7.1473954</td><td>2.1111204</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p75@0.1.0 / late</td><td>2.9121181</td><td>0.23108872</td><td>12.601732</td><td>2.5961102</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p75@0.1.0 / matched</td><td>2.3049837</td><td>0.2445561</td><td>9.4251735</td><td>2.3936075</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p80@0.1.0 / full</td><td>2.2994874</td><td>0.23508934</td><td>9.7813345</td><td>2.3784393</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p80@0.1.0 / native</td><td>0.35563929</td><td>0.23508934</td><td>1.5127836</td><td>0.94248731</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p80@0.1.0 / delayed</td><td>2.3122882</td><td>0.23631168</td><td>9.7849087</td><td>2.3811217</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p80@0.1.0 / early</td><td>1.6438538</td><td>0.22906905</td><td>7.176237</td><td>2.1120215</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p80@0.1.0 / late</td><td>2.9008709</td><td>0.23508934</td><td>12.339441</td><td>2.5631632</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p80@0.1.0 / matched</td><td>2.3240944</td><td>0.2466205</td><td>9.423768</td><td>2.3937147</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p85@0.1.0 / full</td><td>2.3206971</td><td>0.24665485</td><td>9.408682</td><td>2.3734551</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p85@0.1.0 / native</td><td>0.30023539</td><td>0.24665485</td><td>1.2172288</td><td>0.83454186</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p85@0.1.0 / delayed</td><td>2.32813</td><td>0.24616098</td><td>9.4577541</td><td>2.3801046</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p85@0.1.0 / early</td><td>1.6315045</td><td>0.22906905</td><td>7.1223263</td><td>2.1017022</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p85@0.1.0 / late</td><td>2.9589897</td><td>0.24665485</td><td>11.996479</td><td>2.5612241</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p85@0.1.0 / matched</td><td>2.3437421</td><td>0.24873247</td><td>9.4227429</td><td>2.3937541</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p90@0.1.0 / full</td><td>2.3350104</td><td>0.2509424</td><td>9.3049656</td><td>2.3736751</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p90@0.1.0 / native</td><td>0.28419275</td><td>0.2509424</td><td>1.1325019</td><td>0.79491359</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p90@0.1.0 / delayed</td><td>2.3279402</td><td>0.25446864</td><td>9.14824</td><td>2.3742589</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p90@0.1.0 / early</td><td>1.6255172</td><td>0.22906905</td><td>7.0961887</td><td>2.095318</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p90@0.1.0 / late</td><td>2.995874</td><td>0.2509424</td><td>11.938492</td><td>2.5656308</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-crypto-p90@0.1.0 / matched</td><td>2.3698948</td><td>0.25152746</td><td>9.4220121</td><td>2.3937003</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p75@0.1.0 / full</td><td>2.2832045</td><td>0.25448644</td><td>8.9718118</td><td>2.3747778</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p75@0.1.0 / native</td><td>0.28861113</td><td>0.25448644</td><td>1.1340924</td><td>0.79763578</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p75@0.1.0 / delayed</td><td>2.2971408</td><td>0.25463096</td><td>9.0214513</td><td>2.377931</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p75@0.1.0 / early</td><td>1.5458453</td><td>0.22906905</td><td>6.7483814</td><td>2.0909266</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p75@0.1.0 / late</td><td>2.9791326</td><td>0.25448644</td><td>11.706449</td><td>2.5696706</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p75@0.1.0 / matched</td><td>2.3135581</td><td>0.25596268</td><td>9.0386541</td><td>2.3901647</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p80@0.1.0 / full</td><td>2.3551108</td><td>0.2586107</td><td>9.1067801</td><td>2.3939275</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p80@0.1.0 / native</td><td>0.26927263</td><td>0.2586107</td><td>1.0412277</td><td>0.76125416</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p80@0.1.0 / delayed</td><td>2.329003</td><td>0.25577066</td><td>9.1058255</td><td>2.3788092</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p80@0.1.0 / early</td><td>1.6245962</td><td>0.22906905</td><td>7.092168</td><td>2.1320873</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p80@0.1.0 / late</td><td>3.0393271</td><td>0.2586107</td><td>11.752519</td><td>2.5749744</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p80@0.1.0 / matched</td><td>2.336495</td><td>0.25643558</td><td>9.1114307</td><td>2.39089</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p85@0.1.0 / full</td><td>2.3646269</td><td>0.26181114</td><td>9.031804</td><td>2.3861481</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p85@0.1.0 / native</td><td>0.25439325</td><td>0.26181114</td><td>0.97166702</td><td>0.73264181</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p85@0.1.0 / delayed</td><td>2.3758754</td><td>0.25896081</td><td>9.1746523</td><td>2.3914085</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p85@0.1.0 / early</td><td>1.6255382</td><td>0.22906905</td><td>7.0962806</td><td>2.1256693</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p85@0.1.0 / late</td><td>3.0583635</td><td>0.26181114</td><td>11.681564</td><td>2.5662984</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p85@0.1.0 / matched</td><td>2.3560401</td><td>0.25683727</td><td>9.1732795</td><td>2.3914367</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p90@0.1.0 / full</td><td>2.3906719</td><td>0.25808172</td><td>9.2632362</td><td>2.3923533</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p90@0.1.0 / native</td><td>0.29280521</td><td>0.25808172</td><td>1.1345446</td><td>0.79839541</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p90@0.1.0 / delayed</td><td>2.3942008</td><td>0.25717413</td><td>9.3096487</td><td>2.395251</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p90@0.1.0 / early</td><td>1.6453183</td><td>0.22906905</td><td>7.1826301</td><td>2.1274028</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p90@0.1.0 / late</td><td>3.0904141</td><td>0.25808172</td><td>11.974556</td><td>2.5753642</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2-tail-route-v7-p90@0.1.0 / matched</td><td>2.3747967</td><td>0.25722167</td><td>9.2324908</td><td>2.3919021</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / main / results / z2@1.3.0 / full</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / stress / results / z2-tail-route-both-p75@0.1.0 / full</td><td>1.9076915</td><td>0.23835519</td><td>8.003566</td><td>2.2340973</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / stress / results / z2-tail-route-both-p75@0.1.0 / native</td><td>0.26103244</td><td>0.23835519</td><td>1.0951406</td><td>0.77939903</td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td>results / stress / results / z2-tail-route-both-p75@0.1.0 / delayed</td><td>1.9262818</td><td>0.23779412</td><td>8.100628</td><td>2.2361405</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z2 同跌保护分仓对照 v0.1.0
+
+正式基准 z2@1.3.0，2021-10-06 至 2026-12-10，含代理预热。
+
+|方案|成本|年化|最大回撤|≥10%次数|Calmar|分仓同敞口Calmar|上行捕获|晚一日Calmar|撤销单段最低Calmar|原生段收益|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|243.68%|25.86%|24|9.423|9.423|100.00%|9.423|9.423|10.37%|
+|z2@1.3.0|stress|216.97%|26.83%|23|8.087|8.087|100.00%|8.087|8.087|7.98%|
+|z2-tail-route-both-p75@0.1.0|main|215.27%|22.91%|22|9.398|9.054|93.53%|9.456|9.049|11.74%|
+|z2-tail-route-both-p75@0.1.0|stress|190.77%|23.84%|21|8.004|7.804|93.46%|8.101|7.599|8.88%|
+|z2-tail-route-both-p80@0.1.0|main|222.04%|23.36%|23|9.505|9.122|94.92%|9.521|9.026|10.55%|
+|z2-tail-route-both-p80@0.1.0|stress|198.85%|24.47%|21|8.126|7.854|94.76%|7.954|7.729|7.97%|
+|z2-tail-route-both-p85@0.1.0|main|225.05%|24.84%|23|9.060|9.181|95.97%|9.259|8.882|8.40%|
+|z2-tail-route-both-p85@0.1.0|stress|198.87%|26.39%|22|7.535|7.902|95.89%|7.727|7.396|5.54%|
+|z2-tail-route-both-p90@0.1.0|main|228.99%|25.04%|23|9.144|9.236|96.92%|9.035|8.777|9.12%|
+|z2-tail-route-both-p90@0.1.0|stress|203.67%|26.06%|22|7.816|7.944|96.91%|7.748|7.517|6.64%|
+|z2-tail-route-crypto-p75@0.1.0|main|230.13%|23.11%|23|9.959|9.425|96.89%|9.888|9.527|12.39%|
+|z2-tail-route-crypto-p75@0.1.0|stress|204.56%|24.24%|23|8.438|8.152|96.91%|8.443|8.067|9.69%|
+|z2-tail-route-crypto-p80@0.1.0|main|229.95%|23.51%|23|9.781|9.424|97.34%|9.785|9.366|11.81%|
+|z2-tail-route-crypto-p80@0.1.0|stress|206.30%|24.43%|23|8.445|8.142|97.35%|8.341|8.077|9.42%|
+|z2-tail-route-crypto-p85@0.1.0|main|232.07%|24.67%|23|9.409|9.423|97.88%|9.458|9.190|10.11%|
+|z2-tail-route-crypto-p85@0.1.0|stress|206.39%|26.12%|22|7.902|8.130|97.94%|7.971|7.727|7.31%|
+|z2-tail-route-crypto-p90@0.1.0|main|233.50%|25.09%|23|9.305|9.422|98.35%|9.148|8.969|9.61%|
+|z2-tail-route-crypto-p90@0.1.0|stress|208.07%|26.11%|23|7.970|8.117|98.40%|7.857|7.697|7.14%|
+|z2-tail-route-v7-p75@0.1.0|main|228.32%|25.45%|24|8.972|9.039|96.65%|9.021|8.846|9.75%|
+|z2-tail-route-v7-p75@0.1.0|stress|202.72%|26.54%|23|7.637|7.744|96.56%|7.741|7.469|7.21%|
+|z2-tail-route-v7-p80@0.1.0|main|235.51%|25.86%|24|9.107|9.111|97.58%|9.106|9.026|9.14%|
+|z2-tail-route-v7-p80@0.1.0|stress|209.34%|26.98%|23|7.759|7.803|97.42%|7.684|7.695|6.58%|
+|z2-tail-route-v7-p85@0.1.0|main|236.46%|26.18%|24|9.032|9.173|98.09%|9.175|8.988|8.67%|
+|z2-tail-route-v7-p85@0.1.0|stress|209.23%|27.23%|23|7.685|7.861|97.95%|7.846|7.644|6.21%|
+|z2-tail-route-v7-p90@0.1.0|main|239.07%|25.81%|24|9.263|9.232|98.58%|9.310|9.215|9.88%|
+|z2-tail-route-v7-p90@0.1.0|stress|212.47%|26.78%|23|7.933|7.915|98.51%|7.978|7.889|7.49%|
+|z2-tail-route-contribution-p75@0.1.0|main|229.03%|23.53%|23|9.734|9.221|96.21%|9.765|9.337|11.81%|
+|z2-tail-route-contribution-p75@0.1.0|stress|203.95%|24.64%|23|8.276|7.933|96.20%|8.339|7.933|9.14%|
+|z2-tail-route-contribution-p80@0.1.0|main|233.51%|23.93%|23|9.757|9.258|97.09%|9.709|9.368|11.22%|
+|z2-tail-route-contribution-p80@0.1.0|stress|208.89%|24.88%|23|8.397|7.957|97.03%|8.268|8.053|8.80%|
+|z2-tail-route-contribution-p85@0.1.0|main|233.49%|25.07%|23|9.313|9.277|97.60%|9.384|9.184|9.55%|
+|z2-tail-route-contribution-p85@0.1.0|stress|207.27%|26.41%|23|7.849|7.970|97.57%|7.919|7.746|6.91%|
+|z2-tail-route-contribution-p90@0.1.0|main|236.21%|25.35%|23|9.317|9.312|98.23%|9.197|9.088|9.30%|
+|z2-tail-route-contribution-p90@0.1.0|stress|210.45%|26.35%|23|7.985|7.995|98.20%|7.906|7.799|6.85%|
+</pre><p><a href="../../research/z2-tail-routing_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z2-tail-routing_20261219/protocol.json">protocol.json</a></td><td><code>48e3d6b1a9180bbda8ad74e44fb988c3bc266bcf28e3070dbabee5ceeea17879</code></td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/report.md">report.md</a></td><td><code>9bb698af82ce47dd4ee1bfd1b3b6c9f5b41dcb940522fa3014fa19df539e84cc</code></td></tr><tr><td><a href="../../research/z2-tail-routing_20261219/results.json">results.json</a></td><td><code>0bce076345f1ea139eaa0f2b83b2b845255c21387af929e5c1a03ec1f4fb00ed</code></td></tr></tbody></table></div></section></main></body></html>
