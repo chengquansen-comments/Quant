@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.09 两级保险 v0.3.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.09 两级保险 v0.3.0</h1><div>z3-insurance-verified_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>d082105c2da62328cc89586311dc02b788f6f3784241eacf35d25f0424df47cc</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>054e503272552b0e65490705b980a60a93c54d2970f443e4549fc27433f9ec2f</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.07-t30@0.1.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;controls&quot;: [
+    &quot;Z3.09-add-85@0.2.1&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;hashes&quot;: {
+      &quot;z3-pretrade_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;9170263b24eea341806a65091bf349945cbdef732f388059ec3d801336528b63&quot;,
+        &quot;protocol.json&quot;: &quot;54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1&quot;,
+        &quot;report.md&quot;: &quot;d181625db56c68ec91d7b9ae3ed78a03040213e068ce8de1777b043db6fb694b&quot;,
+        &quot;results.json&quot;: &quot;2f36a1ddce0ecb1ea453340e1521d50b571f7a771ff0c291e592dc8144b8dd58&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      },
+      &quot;z3-tier-guard-state_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;619962a08f3a6e813ce63057621d924bac3a7ae497c8bc52b60868fe0cfd780a&quot;,
+        &quot;protocol.json&quot;: &quot;cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d&quot;,
+        &quot;report.md&quot;: &quot;97ddf593ee70b1d6d931dceb3489e3a727c87ce170bff915379c9971226ca3d8&quot;,
+        &quot;results.json&quot;: &quot;74b5bb4c2ba422e20c89e12c8a45bac04a42ea17c7f355fb5aeeba068358a741&quot;
+      }
+    },
+    &quot;scripts&quot;: {
+      &quot;z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;z3_insurance.py&quot;: &quot;29da61d1500b8618f8e05acfb11a503d7e089c10dddbe3cd33b3db08a78f207b&quot;,
+      &quot;z3_tier_guard.py&quot;: &quot;843b9adedb6e7dd841b7aecfd13fb4212869258fa3c144da0fe4b97b3f5c786c&quot;
+    },
+    &quot;tiers&quot;: &quot;1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb&quot;
+  },
+  &quot;execution&quot;: &quot;纽约共同日收盘合并已知目标，下一共同收盘执行。拟仓严重压力85至90点线性降低新增放行比例，90点起拒绝新增；同向保留存量超过95点才同比压至90点。恢复只限制此前扣留名义。延迟测试再晚一日。&quot;,
+  &quot;parameters&quot;: {
+    &quot;limits&quot;: [
+      0.85,
+      0.9,
+      0.95
+    ],
+    &quot;primary&quot;: &quot;Z3.09-dual-s+0-r5@0.3.0&quot;,
+    &quot;shocks&quot;: {
+      &quot;crypto&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;joint&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;semi&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;severe&quot;: [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        0.45,
+        -0.45,
+        -0.15
+      ],
+      &quot;severe105&quot;: [
+        -0.42000000000000004,
+        -0.42000000000000004,
+        -0.42000000000000004,
+        -0.42000000000000004,
+        0.47250000000000003,
+        -0.47250000000000003,
+        -0.1575
+      ],
+      &quot;severe110&quot;: [
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        0.49500000000000005,
+        -0.49500000000000005,
+        -0.165
+      ],
+      &quot;severe115&quot;: [
+        -0.45999999999999996,
+        -0.45999999999999996,
+        -0.45999999999999996,
+        -0.45999999999999996,
+        0.5175,
+        -0.5175,
+        -0.1725
+      ]
+    },
+    &quot;sizes&quot;: [
+      70000,
+      100000,
+      1000000
+    ],
+    &quot;support&quot;: &quot;主压拟仓85%以上26/18日，90%以上15/10日，95%以上8/3日，仅2025。阈值平移2.5点，恢复2.5/5/10点。&quot;,
+    &quot;uniMMR&quot;: 1.05
+  },
+  &quot;robustness&quot;: {
+    &quot;blocks&quot;: [
+      6,
+      8
+    ],
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;主档10万。严重和加强冲击实施后触线日期须为85版子集，天数、连续段数、最差缺口均不恶化，同时双成本终值提高。原版双成本较低Calmar排序，轴向邻档。合并相隔五空日内保险段并重新递推撤销。60日预热后504训练，每126重选。全窗平均名义匹配，独立前瞻不足。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-insurance&quot;,
+  &quot;strategy_version&quot;: &quot;0.3.0&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.09-dual-s+0-r10@0.3.0&quot;: [
+      0.0,
+      0.1
+    ],
+    &quot;Z3.09-dual-s+0-r2.5@0.3.0&quot;: [
+      0.0,
+      0.025
+    ],
+    &quot;Z3.09-dual-s+0-r5@0.3.0&quot;: [
+      0.0,
+      0.05
+    ],
+    &quot;Z3.09-dual-s+2.5-r10@0.3.0&quot;: [
+      0.025,
+      0.1
+    ],
+    &quot;Z3.09-dual-s+2.5-r2.5@0.3.0&quot;: [
+      0.025,
+      0.025
+    ],
+    &quot;Z3.09-dual-s+2.5-r5@0.3.0&quot;: [
+      0.025,
+      0.05
+    ],
+    &quot;Z3.09-dual-s-2.5-r10@0.3.0&quot;: [
+      -0.025,
+      0.1
+    ],
+    &quot;Z3.09-dual-s-2.5-r2.5@0.3.0&quot;: [
+      -0.025,
+      0.025
+    ],
+    &quot;Z3.09-dual-s-2.5-r5@0.3.0&quot;: [
+      -0.025,
+      0.05
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>5fcf4c17853340f4d009e6efd14e22c112030d222e94b2699030c6b6af32a25b</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-insurance&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 86 / 86 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / full</td><td>2.6339102</td><td>0.26316574</td><td>10.00856</td><td>2.3954063</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-85@0.2.1 / full</td><td>2.592571</td><td>0.26316574</td><td>9.8514764</td><td>2.389701</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-85@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r10@0.3.0 / full</td><td>2.6268418</td><td>0.26316574</td><td>9.9817014</td><td>2.4356841</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r10@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r10@0.3.0 / delay</td><td>2.5733941</td><td>0.26855245</td><td>9.582464</td><td>2.4033192</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r10@0.3.0 / matched</td><td>2.5201516</td><td>0.25643168</td><td>9.8277701</td><td>2.3951497</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r2.5@0.3.0 / full</td><td>2.6383562</td><td>0.26316574</td><td>10.025455</td><td>2.4444554</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r2.5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r2.5@0.3.0 / delay</td><td>2.5648407</td><td>0.26855245</td><td>9.5506137</td><td>2.4000467</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r2.5@0.3.0 / matched</td><td>2.4970921</td><td>0.25504216</td><td>9.7908991</td><td>2.395097</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / full</td><td>2.6450885</td><td>0.26316574</td><td>10.051037</td><td>2.4456719</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / delay</td><td>2.5686</td><td>0.26855245</td><td>9.5646123</td><td>2.4014204</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / matched</td><td>2.5073913</td><td>0.25566381</td><td>9.8073764</td><td>2.3951205</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r10@0.3.0 / full</td><td>2.5918462</td><td>0.26316574</td><td>9.8487219</td><td>2.4146179</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r10@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r10@0.3.0 / delay</td><td>2.5800352</td><td>0.26855245</td><td>9.6071931</td><td>2.4033551</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r10@0.3.0 / matched</td><td>2.5543547</td><td>0.25847727</td><td>9.8823187</td><td>2.3952275</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r2.5@0.3.0 / full</td><td>2.5970402</td><td>0.26316574</td><td>9.8684586</td><td>2.4188895</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r2.5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r2.5@0.3.0 / delay</td><td>2.5764405</td><td>0.26855245</td><td>9.5938075</td><td>2.4018926</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r2.5@0.3.0 / matched</td><td>2.5416402</td><td>0.25771899</td><td>9.8620605</td><td>2.3951986</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r5@0.3.0 / full</td><td>2.6077605</td><td>0.26316574</td><td>9.9091947</td><td>2.422547</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r5@0.3.0 / delay</td><td>2.5776336</td><td>0.26855245</td><td>9.5982504</td><td>2.4023845</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+2.5-r5@0.3.0 / matched</td><td>2.5478971</td><td>0.25809245</td><td>9.8720325</td><td>2.3952128</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r10@0.3.0 / full</td><td>2.6507711</td><td>0.26316574</td><td>10.07263</td><td>2.4522912</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r10@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r10@0.3.0 / delay</td><td>2.5346559</td><td>0.26855245</td><td>9.4382156</td><td>2.3885785</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r10@0.3.0 / matched</td><td>2.4784408</td><td>0.25391206</td><td>9.7610207</td><td>2.3950541</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r2.5@0.3.0 / full</td><td>2.6604098</td><td>0.26316574</td><td>10.109256</td><td>2.4607284</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r2.5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r2.5@0.3.0 / delay</td><td>2.5201777</td><td>0.26855245</td><td>9.3843035</td><td>2.382818</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r2.5@0.3.0 / matched</td><td>2.4559421</td><td>0.25254134</td><td>9.7249112</td><td>2.3950022</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r5@0.3.0 / full</td><td>2.6703136</td><td>0.26316574</td><td>10.146889</td><td>2.4629995</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r5@0.3.0 / delay</td><td>2.5241739</td><td>0.26855245</td><td>9.3991842</td><td>2.3842883</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s-2.5-r5@0.3.0 / matched</td><td>2.4660504</td><td>0.2531582</td><td>9.7411437</td><td>2.3950255</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / full</td><td>2.3209395</td><td>0.27495266</td><td>8.441233</td><td>2.2556237</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-85@0.2.1 / full</td><td>2.2891989</td><td>0.27495266</td><td>8.3257927</td><td>2.2486354</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-85@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r10@0.3.0 / full</td><td>2.3037273</td><td>0.27495266</td><td>8.3786323</td><td>2.2797838</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r10@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r10@0.3.0 / delay</td><td>2.275511</td><td>0.28006384</td><td>8.1249728</td><td>2.2611128</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r10@0.3.0 / matched</td><td>2.2519097</td><td>0.27002597</td><td>8.3396039</td><td>2.2550742</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r2.5@0.3.0 / full</td><td>2.3083448</td><td>0.27495266</td><td>8.3954262</td><td>2.2840873</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r2.5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r2.5@0.3.0 / delay</td><td>2.2695153</td><td>0.28006384</td><td>8.1035645</td><td>2.2584117</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r2.5@0.3.0 / matched</td><td>2.2404866</td><td>0.26920119</td><td>8.3227217</td><td>2.2549824</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / full</td><td>2.3174519</td><td>0.27495266</td><td>8.4285488</td><td>2.2874769</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / delay</td><td>2.2714472</td><td>0.28006384</td><td>8.1104624</td><td>2.2592733</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / matched</td><td>2.245777</td><td>0.26958351</td><td>8.3305426</td><td>2.2550249</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r10@0.3.0 / full</td><td>2.2960687</td><td>0.27495266</td><td>8.3507781</td><td>2.2733435</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r10@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r10@0.3.0 / delay</td><td>2.2744543</td><td>0.28006384</td><td>8.1211994</td><td>2.2576248</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r10@0.3.0 / matched</td><td>2.2648837</td><td>0.27095942</td><td>8.358756</td><td>2.2551781</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r2.5@0.3.0 / full</td><td>2.3003223</td><td>0.27495266</td><td>8.3662486</td><td>2.2775672</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r2.5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r2.5@0.3.0 / delay</td><td>2.2680729</td><td>0.28006384</td><td>8.0984139</td><td>2.2547178</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r2.5@0.3.0 / matched</td><td>2.2539286</td><td>0.27017146</td><td>8.3425859</td><td>2.2550903</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r5@0.3.0 / full</td><td>2.309402</td><td>0.27495266</td><td>8.3992712</td><td>2.2809203</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r5@0.3.0 / delay</td><td>2.270137</td><td>0.28006384</td><td>8.1057841</td><td>2.2556639</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+2.5-r5@0.3.0 / matched</td><td>2.2591463</td><td>0.27054706</td><td>8.3502895</td><td>2.2551321</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r10@0.3.0 / full</td><td>2.3164944</td><td>0.27495266</td><td>8.4250664</td><td>2.2883704</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r10@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r10@0.3.0 / delay</td><td>2.2679773</td><td>0.28006384</td><td>8.0980726</td><td>2.2592189</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r10@0.3.0 / matched</td><td>2.2380193</td><td>0.26902268</td><td>8.3190727</td><td>2.2549626</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r2.5@0.3.0 / full</td><td>2.3208067</td><td>0.27495266</td><td>8.44075</td><td>2.2946839</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r2.5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r2.5@0.3.0 / delay</td><td>2.2588341</td><td>0.28006384</td><td>8.0654259</td><td>2.255145</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r2.5@0.3.0 / matched</td><td>2.2223752</td><td>0.26788785</td><td>8.2959164</td><td>2.2548365</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r5@0.3.0 / full</td><td>2.3291722</td><td>0.27495266</td><td>8.4711751</td><td>2.296606</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r5@0.3.0 / delay</td><td>2.261805</td><td>0.28006384</td><td>8.0760338</td><td>2.2564411</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s-2.5-r5@0.3.0 / matched</td><td>2.2299176</td><td>0.26843563</td><td>8.307085</td><td>2.2548974</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>walk / main / Z3.07-t30@0.1.0</td><td>3.505788</td><td>0.26316574</td><td>13.321597</td><td>2.614263</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>walk / main / Z3.09-add-85@0.2.1</td><td>3.4156801</td><td>0.26316574</td><td>12.979198</td><td>2.6053714</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>walk / main / selected</td><td>3.5572176</td><td>0.26316574</td><td>13.517024</td><td>2.725326</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>walk / stress / Z3.07-t30@0.1.0</td><td>3.032889</td><td>0.27495266</td><td>11.030586</td><td>2.4652697</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>walk / stress / Z3.09-add-85@0.2.1</td><td>2.9650812</td><td>0.27495266</td><td>10.78397</td><td>2.4541441</td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td>walk / stress / selected</td><td>3.0287592</td><td>0.27495266</td><td>11.015566</td><td>2.5321895</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.09 两级保险 v0.3.0
+
+2021-10-06 至 2026-12-10，10万 USDT 分档估值。s 为分界整体平移百分点，r 为每日恢复百分点。
+
+|版本|成本|年化|回撤|Calmar|相对07终值|相对85版终值|严重触线日|加强触线日|加强最低缓冲|主动削减日|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Z3.07-t30@0.1.0|main|263.39%|26.32%|10.009|+0.00%|+6.10%|1|7|-13.69%|0|
+|Z3.07-t30@0.1.0|stress|232.09%|27.50%|8.441|+0.00%|+5.10%|0|6|-9.52%|0|
+|Z3.09-add-85@0.2.1|main|259.26%|26.32%|9.851|-5.75%|+0.00%|0|1|-0.24%|0|
+|Z3.09-add-85@0.2.1|stress|228.92%|27.50%|8.326|-4.85%|+0.00%|0|1|-0.19%|0|
+|Z3.09-dual-s+0-r5@0.3.0|main|264.51%|26.32%|10.051|+1.60%|+7.80%|0|1|-0.24%|0|
+|Z3.09-dual-s+0-r5@0.3.0|stress|231.75%|27.50%|8.429|-0.54%|+4.53%|0|1|-0.19%|0|
+|Z3.09-dual-s-2.5-r2.5@0.3.0|main|266.04%|26.32%|10.109|+3.83%|+10.17%|0|1|-0.24%|0|
+|Z3.09-dual-s-2.5-r2.5@0.3.0|stress|232.08%|27.50%|8.441|-0.02%|+5.08%|0|1|-0.19%|0|
+|Z3.09-dual-s-2.5-r5@0.3.0|main|267.03%|26.32%|10.147|+5.30%|+11.72%|0|1|-0.24%|0|
+|Z3.09-dual-s-2.5-r5@0.3.0|stress|232.92%|27.50%|8.471|+1.29%|+6.45%|0|1|-0.19%|0|
+|Z3.09-dual-s-2.5-r10@0.3.0|main|265.08%|26.32%|10.073|+2.43%|+8.68%|0|1|-0.24%|0|
+|Z3.09-dual-s-2.5-r10@0.3.0|stress|231.65%|27.50%|8.425|-0.69%|+4.37%|0|1|-0.19%|0|
+|Z3.09-dual-s+0-r2.5@0.3.0|main|263.84%|26.32%|10.025|+0.64%|+6.78%|0|1|-0.24%|0|
+|Z3.09-dual-s+0-r2.5@0.3.0|stress|230.83%|27.50%|8.395|-1.95%|+3.05%|0|1|-0.19%|0|
+|Z3.09-dual-s+0-r10@0.3.0|main|262.68%|26.32%|9.982|-1.00%|+5.04%|0|1|-0.24%|0|
+|Z3.09-dual-s+0-r10@0.3.0|stress|230.37%|27.50%|8.379|-2.65%|+2.31%|0|1|-0.19%|0|
+|Z3.09-dual-s+2.5-r2.5@0.3.0|main|259.70%|26.32%|9.868|-5.14%|+0.65%|0|1|-0.24%|0|
+|Z3.09-dual-s+2.5-r2.5@0.3.0|stress|230.03%|27.50%|8.366|-3.17%|+1.76%|0|1|-0.19%|0|
+|Z3.09-dual-s+2.5-r5@0.3.0|main|260.78%|26.32%|9.909|-3.67%|+2.21%|0|1|-0.24%|0|
+|Z3.09-dual-s+2.5-r5@0.3.0|stress|230.94%|27.50%|8.399|-1.79%|+3.22%|0|1|-0.19%|0|
+|Z3.09-dual-s+2.5-r10@0.3.0|main|259.18%|26.32%|9.849|-5.85%|-0.10%|0|1|-0.24%|0|
+|Z3.09-dual-s+2.5-r10@0.3.0|stress|229.61%|27.50%|8.351|-3.82%|+1.09%|0|1|-0.19%|0|
+</pre><p><a href="../../research/z3-insurance-verified_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-insurance-verified_20261219/protocol.json">protocol.json</a></td><td><code>054e503272552b0e65490705b980a60a93c54d2970f443e4549fc27433f9ec2f</code></td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/report.md">report.md</a></td><td><code>aad25cb8ac000de05386f5ae6ea7e564d8c18954cb77f52282e51a48a6f6bb10</code></td></tr><tr><td><a href="../../research/z3-insurance-verified_20261219/results.json">results.json</a></td><td><code>4ba561ecc77a2344d3adc8d7e3ec1c6c87151d531a31416662ed6842f6ccdeec</code></td></tr></tbody></table></div></section></main></body></html>

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-insurance-verified_20261219",
+  "title": "Z3.09 两级保险 v0.3.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "d082105c2da62328cc89586311dc02b788f6f3784241eacf35d25f0424df47cc",
+  "method_sources": {
+    "协议 · protocol.json": "054e503272552b0e65490705b980a60a93c54d2970f443e4549fc27433f9ec2f",
+    "结果内记录 · results.json": "5fcf4c17853340f4d009e6efd14e22c112030d222e94b2699030c6b6af32a25b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "054e503272552b0e65490705b980a60a93c54d2970f443e4549fc27433f9ec2f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "054e503272552b0e65490705b980a60a93c54d2970f443e4549fc27433f9ec2f",
+    "report.md": "aad25cb8ac000de05386f5ae6ea7e564d8c18954cb77f52282e51a48a6f6bb10",
+    "results.json": "4ba561ecc77a2344d3adc8d7e3ec1c6c87151d531a31416662ed6842f6ccdeec"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 11
+}

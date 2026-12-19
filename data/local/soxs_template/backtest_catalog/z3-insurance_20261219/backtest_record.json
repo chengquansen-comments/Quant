@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-insurance_20261219",
+  "title": "z3-insurance_20261219",
+  "status": "原档记录失败",
+  "methodology_sha256": "7f25aa7b17ee9e0aa28b4ba9a796da2538d07b4ae57b40aeceefe35aa1ca20b8",
+  "method_sources": {
+    "协议 · protocol.json": "60c609eea8e8f0e0fe1557f81eef4ec1928cd88fd44316fdf5cb44368a41d20a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "60c609eea8e8f0e0fe1557f81eef4ec1928cd88fd44316fdf5cb44368a41d20a"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "07421367a034bc7114f2be644ea720466705f4dcfabe730968c8ffc2930ba938",
+    "protocol.json": "60c609eea8e8f0e0fe1557f81eef4ec1928cd88fd44316fdf5cb44368a41d20a"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
