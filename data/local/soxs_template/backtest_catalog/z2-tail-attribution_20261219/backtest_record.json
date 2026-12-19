@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-tail-attribution_20261219",
+  "title": "Z2 尾部亏损归因与分步防守 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "895b081ff256499dbf99209b58f88dcd885f9ae460817a0c0447d04d328af6ad",
+  "method_sources": {
+    "协议 · protocol.json": "03d0eb39d7e0b05a8cd7f1d989f31195636c0660a86880d9ee4d5b8194db0054",
+    "结果内记录 · results.json": "14d7abd0aec037934068f8a59556089a92a8dab624f0930557a80ccdaa490d10"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "03d0eb39d7e0b05a8cd7f1d989f31195636c0660a86880d9ee4d5b8194db0054"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "03d0eb39d7e0b05a8cd7f1d989f31195636c0660a86880d9ee4d5b8194db0054",
+    "report.md": "10001f1c8d37be612b3c5fbd6034638a8ad516c30b747a411446a9d0dc1b91a8",
+    "results.json": "496846af84bc9d9e75e84831ab0a1cadd88a3e269fd242d26f4c4e12d3984f39"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 10
+}

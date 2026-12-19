@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-tail-episode-check_20261219",
+  "title": "Z2 同跌风险邻档与逐段撤销 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "3d08ca36d7bd43ab8cf29cfe0578842cf7685710751ba591639d8b158f5ddad6",
+  "method_sources": {
+    "协议 · protocol.json": "74310e29929a39b7d519dade9c1271d9042aafea3d20e7321f84710731b2f1a8",
+    "结果内记录 · results.json": "93c532f56c917ddfb67fbdbf51bff7bfbf0230373e8a3324ba2469f252e05613"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "74310e29929a39b7d519dade9c1271d9042aafea3d20e7321f84710731b2f1a8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "74310e29929a39b7d519dade9c1271d9042aafea3d20e7321f84710731b2f1a8",
+    "report.md": "96e4b1e3a15b20f44e6b15305fad1e2ad6a0cf503a45bd2a61ad76138a48e229",
+    "results.json": "d41fc197b0075d2466f49915c1753bc88d8f359feeed5d120e22e34a90b4cee2"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 4
+}
