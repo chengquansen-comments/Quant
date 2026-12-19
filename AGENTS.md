@@ -10,6 +10,14 @@ Use only the three design documents in `docs/` as implementation truth:
 
 Anything not defined there stays out of scope.
 
+## Temporary Git Worktrees
+
+- Use the main checkout by default. Create a temporary worktree only when a task needs isolation or parallel development.
+- Place every new temporary worktree under `F:\Quant-Worktrees\<task-name>`, including agent-created worktrees. Do not create project copies at the root of H:. If F: is unavailable, pause worktree creation and report the issue.
+- Before creating a worktree, run `git worktree list`, check for an existing suitable checkout and confirm available space. Record the task, branch and path.
+- At task completion, preserve research evidence, commits and unpublished files. Check staged, unstaged, untracked and ignored files, active users and detached commits. Keep any worktree with unresolved work or uncertain ownership.
+- Remove only confirmed idle, clean worktrees with `git worktree remove` after verifying that all results and history remain accessible. Never force removal or delete branches as part of routine cleanup. Verify with `git worktree list`.
+
 ## Workflow Rules
 
 1. Strategy and backtest work starts by reading the relevant docs.
