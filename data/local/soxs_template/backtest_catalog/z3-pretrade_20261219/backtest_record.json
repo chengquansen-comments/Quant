@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-pretrade_20261219",
+  "title": "Z3.07–09 目标仓位压力约束 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "bc2e28dd9bd383a6eabb1eb26a082e43bde7ec7d2b018263458e19280950e724",
+  "method_sources": {
+    "协议 · protocol.json": "54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1",
+    "结果内记录 · results.json": "47de8429cbecaba115d8b815e9f25fb82a097f8853aea20d033fc12b696603e4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1",
+    "report.md": "d181625db56c68ec91d7b9ae3ed78a03040213e068ce8de1777b043db6fb694b",
+    "results.json": "2f36a1ddce0ecb1ea453340e1521d50b571f7a771ff0c291e592dc8144b8dd58"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 38
+}

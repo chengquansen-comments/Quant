@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.07–09 目标仓位压力约束 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.07–09 目标仓位压力约束 v0.1.0</h1><div>z3-pretrade_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>bc2e28dd9bd383a6eabb1eb26a082e43bde7ec7d2b018263458e19280950e724</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;controls&quot;: [
+    &quot;z2-scale-105@0.1.0&quot;,
+    &quot;matched&quot;,
+    &quot;trend_matched&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;hashes&quot;: {
+      &quot;z3-dynamic-cap_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;4b97d96748a331611b4551b5019df168a86fc55ea75ad3d2b41b8ce6c09a4095&quot;,
+        &quot;protocol.json&quot;: &quot;cae88d8a72b4af5e496441432d77509bcb21e9315294af289b8f4c2dcc27c68f&quot;,
+        &quot;report.md&quot;: &quot;71f27c49faa3f0a781669e53aae56ba68a02d06700f55943a11e3abc7986cac2&quot;,
+        &quot;results.json&quot;: &quot;3f54b4bee4c9ab87d3f7da0f2e9367b19ebda7c4169b054605bd030d69743e56&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      },
+      &quot;z3-trend-leverage_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;da7076129e51302a11caa9415b54c7e5ec54557f8c7cf9b6110a8d746f9cd034&quot;,
+        &quot;protocol.json&quot;: &quot;7a2af38da078c3b0f8970e0fd25f8691685333a7957e70829895aa861b37f422&quot;,
+        &quot;report.md&quot;: &quot;3147811a167b01e80d82267689e94dbddc8e4ccc12c621d998f3ae472f3620f2&quot;,
+        &quot;results.json&quot;: &quot;06173e474b26347fb3bf12c65f0ec358aae1a29451e56fad8d0bc4aead192fc9&quot;
+      }
+    },
+    &quot;inputs&quot;: {
+      &quot;data\\local\\soxs_template\\research\\z1-independent-falsification_20261129T131809_284244Z\\v7_input_export.json&quot;: &quot;8bbe514cfec1f69e28e3340e92624e2acd44a9ed55c7c0359acd1f2da9d84317&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-joint-order-replay_20261211\\v7_order_inputs.json&quot;: &quot;6da8f14a22d5efd9bd5b9ed2341d3ecb6c934fbb4ad62274f99b3ea37f875378&quot;,
+      &quot;data\\local\\soxs_template\\research\\z3-pretrade-inputs_20261219\\main.json&quot;: &quot;d136a7078ca442fbde22232069d435d40b904b8790a263791ecb58dbdcd790e6&quot;,
+      &quot;data\\local\\soxs_template\\research\\z3-pretrade-inputs_20261219\\stress.json&quot;: &quot;d136a7078ca442fbde22232069d435d40b904b8790a263791ecb58dbdcd790e6&quot;,
+      &quot;tools\\soxs_template\\z3_dynamic_cap.py&quot;: &quot;246b4bbaa2e95f0d33d5cad54799ba7f53821569dfa744d6ddc9727244825e05&quot;,
+      &quot;tools\\soxs_template\\z3_pretrade.py&quot;: &quot;90b3155764a42e008c2cb058d0117502e1fd9f19b361363296d8850617fffff7&quot;,
+      &quot;tools\\soxs_template\\z3_trend_leverage.py&quot;: &quot;41840f910a38682501de5ca6595c4e2c09dfa180562cdc7cf0b72948c6507e53&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;纽约共同收盘决策，下一共同收盘生效。07加密趋势与恒定倍数，08以现有仓位压力约束倍数，09取当前及拟执行压力较高者。拟执行用已完成UTC20加密目标、当期资金份额、已有V7与可核验pre首段净意图。保留V7未决条件及早期代理限制。上限为预算除以压力，立即限制，恢复每天最多5点。&quot;,
+  &quot;parameters&quot;: {
+    &quot;base&quot;: 1.05,
+    &quot;blocks&quot;: [
+      5,
+      20,
+      60,
+      126
+    ],
+    &quot;margin&quot;: 0.1,
+    &quot;primary&quot;: &quot;Z3.09-p70@0.1.0&quot;,
+    &quot;restore&quot;: 0.05,
+    &quot;samples&quot;: 10000,
+    &quot;shocks&quot;: {
+      &quot;crypto&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;joint&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;semi&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;severe&quot;: [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        0.45,
+        -0.45,
+        -0.15
+      ]
+    },
+    &quot;support&quot;: &quot;此前主成本60/70/80点压力以上54/30/6日，10/10/4段，80点仅2025年。连续压缩不按单点清仓。&quot;
+  },
+  &quot;robustness&quot;: {
+    &quot;blocks&quot;: [
+      6,
+      8
+    ],
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;双成本较低Calmar，组内另两档，126收益块撤销，保护段隔五日合并。预热60后504训练，每126重选；配对等名义对照。历史和重排均为已见诊断。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-pretrade&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.07-t10@0.1.0&quot;: [
+      7,
+      10,
+      0
+    ],
+    &quot;Z3.07-t20@0.1.0&quot;: [
+      7,
+      20,
+      0
+    ],
+    &quot;Z3.07-t30@0.1.0&quot;: [
+      7,
+      30,
+      0
+    ],
+    &quot;Z3.08-p60@0.1.0&quot;: [
+      8,
+      0,
+      60
+    ],
+    &quot;Z3.08-p70@0.1.0&quot;: [
+      8,
+      0,
+      70
+    ],
+    &quot;Z3.08-p80@0.1.0&quot;: [
+      8,
+      0,
+      80
+    ],
+    &quot;Z3.09-p60@0.1.0&quot;: [
+      9,
+      30,
+      60
+    ],
+    &quot;Z3.09-p70@0.1.0&quot;: [
+      9,
+      30,
+      70
+    ],
+    &quot;Z3.09-p80@0.1.0&quot;: [
+      9,
+      30,
+      80
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>47de8429cbecaba115d8b815e9f25fb82a097f8853aea20d033fc12b696603e4</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-pretrade&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 308 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / full</td><td>2.6265612</td><td>0.26774953</td><td>9.8097697</td><td>2.393743</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / native</td><td>0.32955738</td><td>0.26774953</td><td>1.230842</td><td>0.83601827</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / delay / full</td><td>2.6170083</td><td>0.26953875</td><td>9.70921</td><td>2.391071</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / delay / native</td><td>0.32005696</td><td>0.26953875</td><td>1.1874247</td><td>0.82067161</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / delay / financing / 10</td><td>2.5989684</td><td>0.27032828</td><td>9.6141196</td><td>2.382986</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / delay / financing / 5</td><td>2.6079771</td><td>0.26993362</td><td>9.6615496</td><td>2.3870286</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / financing / 10</td><td>2.6084737</td><td>0.26854099</td><td>9.7135027</td><td>2.3856653</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / financing / 5</td><td>2.6175061</td><td>0.26814537</td><td>9.7615191</td><td>2.3897042</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / matched / full</td><td>2.6218342</td><td>0.2700347</td><td>9.7092493</td><td>2.3926253</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / matched / native</td><td>0.31944938</td><td>0.2700347</td><td>1.1829938</td><td>0.81989735</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / matched / financing / 10</td><td>2.6038558</td><td>0.2707651</td><td>9.6166597</td><td>2.3845816</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / matched / financing / 5</td><td>2.6128338</td><td>0.27037255</td><td>9.663828</td><td>2.3886035</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / trend_matched / full</td><td>2.6265612</td><td>0.26774953</td><td>9.8097697</td><td>2.393743</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / trend_matched / native</td><td>0.32955738</td><td>0.26774953</td><td>1.230842</td><td>0.83601827</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / trend_matched / financing / 10</td><td>2.6084737</td><td>0.26854099</td><td>9.7135027</td><td>2.3856653</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t10@0.1.0 / trend_matched / financing / 5</td><td>2.6175061</td><td>0.26814537</td><td>9.7615191</td><td>2.3897042</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / full</td><td>2.6302872</td><td>0.26545999</td><td>9.9084128</td><td>2.3946707</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / native</td><td>0.339672</td><td>0.26545999</td><td>1.27956</td><td>0.85206688</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / delay / full</td><td>2.6111453</td><td>0.26904478</td><td>9.7052444</td><td>2.3892277</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / delay / native</td><td>0.32059673</td><td>0.26904478</td><td>1.191611</td><td>0.82139582</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / delay / financing / 10</td><td>2.5931347</td><td>0.26983484</td><td>9.6100808</td><td>2.3811389</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / delay / financing / 5</td><td>2.6021287</td><td>0.26943992</td><td>9.6575472</td><td>2.3851834</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / financing / 10</td><td>2.612181</td><td>0.26625393</td><td>9.8108637</td><td>2.3865961</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / financing / 5</td><td>2.6212228</td><td>0.26585707</td><td>9.8595189</td><td>2.3906335</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / matched / full</td><td>2.6209349</td><td>0.26998041</td><td>9.7078709</td><td>2.3926273</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / matched / native</td><td>0.31939864</td><td>0.26998041</td><td>1.1830438</td><td>0.81989932</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / matched / financing / 10</td><td>2.6030466</td><td>0.27070684</td><td>9.6157398</td><td>2.3846202</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / matched / financing / 5</td><td>2.6119797</td><td>0.27031614</td><td>9.6626849</td><td>2.3886238</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / trend_matched / full</td><td>2.6302872</td><td>0.26545999</td><td>9.9084128</td><td>2.3946707</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / trend_matched / native</td><td>0.339672</td><td>0.26545999</td><td>1.27956</td><td>0.85206688</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / trend_matched / financing / 10</td><td>2.612181</td><td>0.26625393</td><td>9.8108637</td><td>2.3865961</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t20@0.1.0 / trend_matched / financing / 5</td><td>2.6212228</td><td>0.26585707</td><td>9.8595189</td><td>2.3906335</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / full</td><td>2.6339102</td><td>0.26316574</td><td>10.00856</td><td>2.3954063</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / delay / full</td><td>2.6051436</td><td>0.26855245</td><td>9.7006884</td><td>2.3870929</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / delay / native</td><td>0.32111939</td><td>0.26855245</td><td>1.1957418</td><td>0.82206797</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / delay / financing / 10</td><td>2.5871629</td><td>0.26934304</td><td>9.6054564</td><td>2.3790013</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / delay / financing / 5</td><td>2.596142</td><td>0.26894785</td><td>9.6529568</td><td>2.3830472</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / financing / 10</td><td>2.615786</td><td>0.26396216</td><td>9.9097007</td><td>2.3873355</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / financing / 5</td><td>2.6248367</td><td>0.26356406</td><td>9.9590088</td><td>2.391371</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / matched / full</td><td>2.6200358</td><td>0.26992611</td><td>9.7064925</td><td>2.3926294</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / matched / native</td><td>0.31934788</td><td>0.26992611</td><td>1.1830937</td><td>0.81990129</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / matched / financing / 10</td><td>2.6022374</td><td>0.27064859</td><td>9.6148199</td><td>2.3846588</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / matched / financing / 5</td><td>2.6111257</td><td>0.27025973</td><td>9.6615418</td><td>2.3886442</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / trend_matched / full</td><td>2.6339102</td><td>0.26316574</td><td>10.00856</td><td>2.3954063</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / trend_matched / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / trend_matched / financing / 10</td><td>2.615786</td><td>0.26396216</td><td>9.9097007</td><td>2.3873355</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / trend_matched / financing / 5</td><td>2.6248367</td><td>0.26356406</td><td>9.9590088</td><td>2.391371</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / full</td><td>2.5642438</td><td>0.27008898</td><td>9.4940703</td><td>2.4169262</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / delay / full</td><td>2.589529</td><td>0.27008898</td><td>9.5876884</td><td>2.4178857</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / delay / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / delay / financing / 10</td><td>2.5728139</td><td>0.27082335</td><td>9.4999708</td><td>2.4101703</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / delay / financing / 5</td><td>2.5811617</td><td>0.27042896</td><td>9.5446942</td><td>2.4140281</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / financing / 10</td><td>2.5476727</td><td>0.27082335</td><td>9.4071386</td><td>2.4091806</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / financing / 5</td><td>2.5559486</td><td>0.27042896</td><td>9.4514606</td><td>2.4130535</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / matched / full</td><td>2.5159192</td><td>0.26355411</td><td>9.5461201</td><td>2.3928681</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / matched / native</td><td>0.31332522</td><td>0.26355411</td><td>1.1888459</td><td>0.82013184</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / matched / financing / 10</td><td>2.5083675</td><td>0.26384019</td><td>9.5071472</td><td>2.3892966</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / matched / financing / 5</td><td>2.5121413</td><td>0.26369717</td><td>9.5266149</td><td>2.3910824</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / trend_matched / full</td><td>2.5159192</td><td>0.26355411</td><td>9.5461201</td><td>2.3928681</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / trend_matched / native</td><td>0.31332522</td><td>0.26355411</td><td>1.1888459</td><td>0.82013184</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / trend_matched / financing / 10</td><td>2.5083675</td><td>0.26384019</td><td>9.5071472</td><td>2.3892966</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p60@0.1.0 / trend_matched / financing / 5</td><td>2.5121413</td><td>0.26369717</td><td>9.5266149</td><td>2.3910824</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / full</td><td>2.6036562</td><td>0.27008898</td><td>9.639994</td><td>2.4055992</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / delay / full</td><td>2.6187643</td><td>0.27008898</td><td>9.6959314</td><td>2.4050758</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / delay / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / delay / financing / 10</td><td>2.6013754</td><td>0.27082335</td><td>9.6054327</td><td>2.3972256</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / delay / financing / 5</td><td>2.6100594</td><td>0.27042896</td><td>9.6515529</td><td>2.4011508</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / financing / 10</td><td>2.5863635</td><td>0.27082335</td><td>9.5500019</td><td>2.3977252</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / financing / 5</td><td>2.5949994</td><td>0.27042896</td><td>9.5958638</td><td>2.4016623</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / matched / full</td><td>2.5811024</td><td>0.26756322</td><td>9.6467009</td><td>2.3927181</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / matched / native</td><td>0.31712973</td><td>0.26756322</td><td>1.1852516</td><td>0.81998695</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / matched / financing / 10</td><td>2.5671765</td><td>0.268113</td><td>9.5749796</td><td>2.3863547</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / matched / financing / 5</td><td>2.5741326</td><td>0.26782102</td><td>9.6113915</td><td>2.3895364</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / trend_matched / full</td><td>2.5811024</td><td>0.26756322</td><td>9.6467009</td><td>2.3927181</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / trend_matched / native</td><td>0.31712973</td><td>0.26756322</td><td>1.1852516</td><td>0.81998695</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / trend_matched / financing / 10</td><td>2.5671765</td><td>0.268113</td><td>9.5749796</td><td>2.3863547</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p70@0.1.0 / trend_matched / financing / 5</td><td>2.5741326</td><td>0.26782102</td><td>9.6113915</td><td>2.3895364</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / full</td><td>2.6233108</td><td>0.27008898</td><td>9.7127651</td><td>2.398253</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / delay / full</td><td>2.6256075</td><td>0.27008898</td><td>9.7212685</td><td>2.3949359</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / delay / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / delay / financing / 10</td><td>2.60769</td><td>0.27082335</td><td>9.6287488</td><td>2.3869281</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / delay / financing / 5</td><td>2.6166377</td><td>0.27042896</td><td>9.6758783</td><td>2.3909321</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / financing / 10</td><td>2.6054361</td><td>0.27082335</td><td>9.6204265</td><td>2.3902312</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / financing / 5</td><td>2.6143624</td><td>0.27042896</td><td>9.6674648</td><td>2.3942421</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / matched / full</td><td>2.6148691</td><td>0.26961389</td><td>9.69857</td><td>2.3926411</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / matched / native</td><td>0.31905582</td><td>0.26961389</td><td>1.1833805</td><td>0.81991262</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / matched / financing / 10</td><td>2.5975875</td><td>0.27031357</td><td>9.6095341</td><td>2.3848813</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / matched / financing / 5</td><td>2.606218</td><td>0.26993531</td><td>9.6549723</td><td>2.3887613</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / trend_matched / full</td><td>2.6148691</td><td>0.26961389</td><td>9.69857</td><td>2.3926411</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / trend_matched / native</td><td>0.31905582</td><td>0.26961389</td><td>1.1833805</td><td>0.81991262</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / trend_matched / financing / 10</td><td>2.5975875</td><td>0.27031357</td><td>9.6095341</td><td>2.3848813</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.08-p80@0.1.0 / trend_matched / financing / 5</td><td>2.606218</td><td>0.26993531</td><td>9.6549723</td><td>2.3887613</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.09-p60@0.1.0 / full</td><td>2.5319075</td><td>0.26316574</td><td>9.6209616</td><td>2.412134</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.09-p60@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.09-p60@0.1.0 / delay / full</td><td>2.5174921</td><td>0.26855245</td><td>9.3743034</td><td>2.407771</td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td>results / main / Z3.09-p60@0.1.0 / delay / native</td><td>0.32111939</td><td>0.26855245</td><td>1.1957418</td><td>0.82206797</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.07–09 目标仓位压力约束 v0.1.0
+
+2021-10-06 至 2026-12-10。历史含代理，压力按七腿收盘库存计算。
+
+|版本|成本|年化|最大回撤|≥10%次数|Calmar|平均名义|最差日|联合冲击|严重冲击|严重缓冲不足日|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|243.68%|25.86%|24|9.423|69.14%|14.41%|72.50%|97.53%|7|
+|z2@1.3.0|stress|216.97%|26.83%|23|8.087|68.86%|14.47%|69.69%|93.90%|5|
+|z2-scale-105@0.1.0|main|262.27%|27.01%|25|9.711|72.59%|15.13%|76.12%|102.40%|12|
+|z2-scale-105@0.1.0|stress|232.60%|28.02%|24|8.301|72.30%|15.19%|73.17%|98.60%|9|
+|Z3.07-t10@0.1.0|main|262.66%|26.77%|25|9.810|72.58%|15.13%|76.12%|102.40%|12|
+|Z3.07-t10@0.1.0|stress|232.44%|27.85%|24|8.347|72.29%|15.18%|73.17%|98.60%|9|
+|Z3.07-t20@0.1.0|main|263.03%|26.55%|25|9.908|72.56%|15.12%|76.12%|102.40%|12|
+|Z3.07-t20@0.1.0|stress|232.27%|27.67%|24|8.394|72.27%|15.17%|73.17%|98.60%|8|
+|Z3.07-t30@0.1.0|main|263.39%|26.32%|25|10.009|72.54%|15.11%|76.12%|102.40%|12|
+|Z3.07-t30@0.1.0|stress|232.09%|27.50%|24|8.441|72.25%|15.17%|73.17%|98.60%|8|
+|Z3.08-p60@0.1.0|main|256.42%|27.01%|24|9.494|70.62%|15.13%|65.03%|89.70%|1|
+|Z3.08-p60@0.1.0|stress|227.89%|28.02%|24|8.133|70.57%|15.19%|64.99%|89.65%|1|
+|Z3.08-p70@0.1.0|main|260.37%|27.01%|25|9.640|71.83%|15.13%|70.09%|94.28%|4|
+|Z3.08-p70@0.1.0|stress|231.21%|28.02%|24|8.251|71.70%|15.19%|69.42%|93.55%|4|
+|Z3.08-p80@0.1.0|main|262.33%|27.01%|25|9.713|72.45%|15.13%|76.12%|102.40%|10|
+|Z3.08-p80@0.1.0|stress|232.68%|28.02%|24|8.304|72.22%|15.19%|73.17%|98.60%|8|
+|Z3.09-p60@0.1.0|main|253.19%|26.32%|24|9.621|70.04%|15.11%|65.02%|89.69%|1|
+|Z3.09-p60@0.1.0|stress|223.67%|27.50%|24|8.135|70.02%|15.17%|64.98%|89.63%|1|
+|Z3.09-p70@0.1.0|main|257.96%|26.32%|25|9.802|71.42%|15.11%|65.02%|89.69%|1|
+|Z3.09-p70@0.1.0|stress|227.69%|27.50%|24|8.281|71.33%|15.17%|64.98%|89.63%|1|
+|Z3.09-p80@0.1.0|main|261.44%|26.32%|25|9.934|72.26%|15.11%|66.70%|89.72%|6|
+|Z3.09-p80@0.1.0|stress|230.86%|27.50%|24|8.396|72.08%|15.17%|66.68%|89.85%|4|
+|matched|main|255.89%|26.62%|25|9.612|71.42%|14.89%|74.89%|100.75%|10|
+|matched|stress|228.12%|27.68%|24|8.240|71.33%|14.99%|72.18%|97.27%|8|
+|trend_matched|main|257.23%|25.95%|25|9.913|71.42%|14.87%|74.94%|100.82%|9|
+|trend_matched|stress|227.86%|27.18%|24|8.383|71.33%|14.97%|72.23%|97.33%|7|
+</pre><p><a href="../../research/z3-pretrade_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-pretrade_20261219/protocol.json">protocol.json</a></td><td><code>54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1</code></td></tr><tr><td><a href="../../research/z3-pretrade_20261219/report.md">report.md</a></td><td><code>d181625db56c68ec91d7b9ae3ed78a03040213e068ce8de1777b043db6fb694b</code></td></tr><tr><td><a href="../../research/z3-pretrade_20261219/results.json">results.json</a></td><td><code>2f36a1ddce0ecb1ea453340e1521d50b571f7a771ff0c291e592dc8144b8dd58</code></td></tr></tbody></table></div></section></main></body></html>
