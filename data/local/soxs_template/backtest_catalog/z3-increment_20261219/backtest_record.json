@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-increment_20261219",
+  "title": "Z3.14 至 Z3.17 新增额度 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "37713da839efbb44ed19cb4b22a40f63682dd2e6cdd52d2334ff8c97e81f784b",
+  "method_sources": {
+    "协议 · protocol.json": "3b33cc8a6904012f51427ca64b4cbbdc909398067dc8f825fbfd86bf2d7d26bb",
+    "结果内记录 · results.json": "3dd79cbb436060ed528d3124fd9a9dd666d48f25996d67542cce602322b685c3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3b33cc8a6904012f51427ca64b4cbbdc909398067dc8f825fbfd86bf2d7d26bb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3b33cc8a6904012f51427ca64b4cbbdc909398067dc8f825fbfd86bf2d7d26bb",
+    "report.md": "7adad0a86cd0d8c0fab9a4bf6cb8a5d6a6044e970ec546893ca00509e82c7702",
+    "results.json": "667ded50dcfc5729e4257a27f3e58c9e4d8530ce8b8f34ce5eb5be3fe7bd7953"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 15
+}

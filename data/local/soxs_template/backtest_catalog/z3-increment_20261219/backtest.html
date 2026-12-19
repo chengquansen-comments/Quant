@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.14 至 Z3.17 新增额度 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.14 至 Z3.17 新增额度 v0.1.0</h1><div>z3-increment_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>37713da839efbb44ed19cb4b22a40f63682dd2e6cdd52d2334ff8c97e81f784b</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>3b33cc8a6904012f51427ca64b4cbbdc909398067dc8f825fbfd86bf2d7d26bb</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.07-t30@0.1.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;controls&quot;: [
+    &quot;Z3.13-x0.5@0.1.0&quot;,
+    &quot;Z3.09-dual-s+0-r5@0.3.0&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;hashes&quot;: {
+      &quot;z3-insurance-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;726225742d29e1206cf65210183e367485de697ca429b43ef5faa9db96a1c71b&quot;,
+        &quot;protocol.json&quot;: &quot;054e503272552b0e65490705b980a60a93c54d2970f443e4549fc27433f9ec2f&quot;,
+        &quot;report.md&quot;: &quot;aad25cb8ac000de05386f5ae6ea7e564d8c18954cb77f52282e51a48a6f6bb10&quot;,
+        &quot;results.json&quot;: &quot;4ba561ecc77a2344d3adc8d7e3ec1c6c87151d531a31416662ed6842f6ccdeec&quot;
+      },
+      &quot;z3-pretrade_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;9170263b24eea341806a65091bf349945cbdef732f388059ec3d801336528b63&quot;,
+        &quot;protocol.json&quot;: &quot;54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1&quot;,
+        &quot;report.md&quot;: &quot;d181625db56c68ec91d7b9ae3ed78a03040213e068ce8de1777b043db6fb694b&quot;,
+        &quot;results.json&quot;: &quot;2f36a1ddce0ecb1ea453340e1521d50b571f7a771ff0c291e592dc8144b8dd58&quot;
+      },
+      &quot;z3-reserve_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;f681d8f39db30a62881ce4dd4dd0747829e5fa1aee8d7bab8973164b9a3b5d75&quot;,
+        &quot;protocol.json&quot;: &quot;3a201c50081ea98245d55f88300272290a3dfe21c2e101a1dfb3589e6ecdf68c&quot;,
+        &quot;report.md&quot;: &quot;4e4f4dd6c14e86eff5522f99e5f95b06ff8414ee7e94b0456e9d833e19c01025&quot;,
+        &quot;results.json&quot;: &quot;7242e4d6d3ac33df402dcfe78726e05f9f737c2e66f96d7fd93bf6da81a4bf71&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      },
+      &quot;z3-tier-guard-state_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;619962a08f3a6e813ce63057621d924bac3a7ae497c8bc52b60868fe0cfd780a&quot;,
+        &quot;protocol.json&quot;: &quot;cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d&quot;,
+        &quot;report.md&quot;: &quot;97ddf593ee70b1d6d931dceb3489e3a727c87ce170bff915379c9971226ca3d8&quot;,
+        &quot;results.json&quot;: &quot;74b5bb4c2ba422e20c89e12c8a45bac04a42ea17c7f355fb5aeeba068358a741&quot;
+      }
+    },
+    &quot;scripts&quot;: {
+      &quot;z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;z3_increment.py&quot;: &quot;4907ea6d58328e599499554c641acc40b4238b8ce39bc9dd7b7c0661a108679a&quot;,
+      &quot;z3_insurance.py&quot;: &quot;29da61d1500b8618f8e05acfb11a503d7e089c10dddbe3cd33b3db08a78f207b&quot;,
+      &quot;z3_reserve.py&quot;: &quot;059dc3be9be72306125767e109a2d584d8a232f51556b43dd682a187e6bef351&quot;,
+      &quot;z3_tier_guard.py&quot;: &quot;843b9adedb6e7dd841b7aecfd13fb4212869258fa3c144da0fe4b97b3f5c786c&quot;
+    },
+    &quot;tiers&quot;: &quot;1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb&quot;
+  },
+  &quot;execution&quot;: &quot;纽约共同收盘决策，下一共同收盘执行，联动延迟趋势和保险一天，另测仅保险延迟。16/17预先锁定新增扣减比例，生效日按底层获准目标与前一日实际模拟权重的同向重叠区分存量，额外限制不卖存量，基础保险仍有效。拟仓压力为额外增量限制前。日级权重代理，不模拟数量漂移。&quot;,
+  &quot;parameters&quot;: {
+    &quot;limits&quot;: [
+      0.85,
+      0.9,
+      0.95
+    ],
+    &quot;model&quot;: &quot;q拟仓压力，H现仓与拟仓较大值。14只将新增保险压力改成q+x(H-q)。15全腿上限按x(q-85%)超额。16只限新增，预警H+x乘20日q正增量均方根。17同16，改用20日拟仓相对同向保留腿的新增压力均方根，换仓不净额抵消。&quot;,
+    &quot;primary&quot;: &quot;Z3.17-x1@0.1.0&quot;,
+    &quot;shocks&quot;: {
+      &quot;crypto&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;joint&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;semi&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;severe&quot;: [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        0.45,
+        -0.45,
+        -0.15
+      ],
+      &quot;severe105&quot;: [
+        -0.42000000000000004,
+        -0.42000000000000004,
+        -0.42000000000000004,
+        -0.42000000000000004,
+        0.47250000000000003,
+        -0.47250000000000003,
+        -0.1575
+      ],
+      &quot;severe110&quot;: [
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        0.49500000000000005,
+        -0.49500000000000005,
+        -0.165
+      ],
+      &quot;severe115&quot;: [
+        -0.45999999999999996,
+        -0.45999999999999996,
+        -0.45999999999999996,
+        -0.45999999999999996,
+        0.5175,
+        -0.5175,
+        -0.1725
+      ]
+    },
+    &quot;sizes&quot;: [
+      70000,
+      100000,
+      1000000
+    ],
+    &quot;support&quot;: &quot;前轮预查主压延迟拟仓与现仓较大值加预计新增压力，80%上74/66天，85%上59/56天各6段，90%上48/41天。沿用固定5点版的基础保险。额外限制首日10点累计20点每日恢复5点。相邻倍数0.5、1、1.5，四组中心1。&quot;,
+    &quot;uniMMR&quot;: 1.05
+  },
+  &quot;robustness&quot;: {
+    &quot;blocks&quot;: [
+      6,
+      8
+    ],
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;主档10万，双成本正常终值严格高于13半倍，正常与联合延迟严重和110%触线日期子集且天数、连续段和最低缓冲不恶化，另列115%及异规模。以双成本较低Calmar排序，合并五空日内保险段撤销重跑，另减对照路径最佳差异段。60预热后504训练每126重选，平均名义匹配，独立前瞻不足。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-increment&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.14-x0.5@0.1.0&quot;: [
+      14,
+      0.5
+    ],
+    &quot;Z3.14-x1.5@0.1.0&quot;: [
+      14,
+      1.5
+    ],
+    &quot;Z3.14-x1@0.1.0&quot;: [
+      14,
+      1.0
+    ],
+    &quot;Z3.15-x0.5@0.1.0&quot;: [
+      15,
+      0.5
+    ],
+    &quot;Z3.15-x1.5@0.1.0&quot;: [
+      15,
+      1.5
+    ],
+    &quot;Z3.15-x1@0.1.0&quot;: [
+      15,
+      1.0
+    ],
+    &quot;Z3.16-x0.5@0.1.0&quot;: [
+      16,
+      0.5
+    ],
+    &quot;Z3.16-x1.5@0.1.0&quot;: [
+      16,
+      1.5
+    ],
+    &quot;Z3.16-x1@0.1.0&quot;: [
+      16,
+      1.0
+    ],
+    &quot;Z3.17-x0.5@0.1.0&quot;: [
+      17,
+      0.5
+    ],
+    &quot;Z3.17-x1.5@0.1.0&quot;: [
+      17,
+      1.5
+    ],
+    &quot;Z3.17-x1@0.1.0&quot;: [
+      17,
+      1.0
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>3dd79cbb436060ed528d3124fd9a9dd666d48f25996d67542cce602322b685c3</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-increment&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 152 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / full</td><td>2.6339102</td><td>0.26316574</td><td>10.00856</td><td>2.3954063</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / delay</td><td>2.6051436</td><td>0.26855245</td><td>9.7006884</td><td>2.3870929</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / only</td><td>2.6339102</td><td>0.26316574</td><td>10.00856</td><td>2.3954063</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / full</td><td>2.6450885</td><td>0.26316574</td><td>10.051037</td><td>2.4456719</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / delay</td><td>2.5686</td><td>0.26855245</td><td>9.5646123</td><td>2.4014204</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.09-dual-s+0-r5@0.3.0 / only</td><td>2.5893789</td><td>0.26316574</td><td>9.8393467</td><td>2.4078771</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.13-x0.5@0.1.0 / full</td><td>2.6113894</td><td>0.26316574</td><td>9.9229841</td><td>2.4440465</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.13-x0.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.13-x0.5@0.1.0 / delay</td><td>2.5673717</td><td>0.26855245</td><td>9.5600385</td><td>2.417562</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.13-x0.5@0.1.0 / only</td><td>2.5928039</td><td>0.26316574</td><td>9.852361</td><td>2.4256819</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x0.5@0.1.0 / full</td><td>2.6445631</td><td>0.26316574</td><td>10.04904</td><td>2.4457276</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x0.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x0.5@0.1.0 / delay</td><td>2.568566</td><td>0.26855245</td><td>9.5644857</td><td>2.4013864</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x0.5@0.1.0 / matched</td><td>2.5035292</td><td>0.2554309</td><td>9.8011994</td><td>2.3951117</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x0.5@0.1.0 / only</td><td>2.5893497</td><td>0.26316574</td><td>9.8392355</td><td>2.4078449</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1.5@0.1.0 / full</td><td>2.6471956</td><td>0.26316574</td><td>10.059044</td><td>2.4474428</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1.5@0.1.0 / delay</td><td>2.5701623</td><td>0.26855245</td><td>9.5704297</td><td>2.4021832</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1.5@0.1.0 / matched</td><td>2.49872</td><td>0.25514053</td><td>9.7935047</td><td>2.3951007</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1.5@0.1.0 / only</td><td>2.5909611</td><td>0.26316574</td><td>9.8453589</td><td>2.4086422</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1@0.1.0 / full</td><td>2.6503175</td><td>0.26316574</td><td>10.070906</td><td>2.4487719</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1@0.1.0 / delay</td><td>2.5701774</td><td>0.26855245</td><td>9.5704859</td><td>2.4021886</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1@0.1.0 / matched</td><td>2.4993679</td><td>0.25517967</td><td>9.7945415</td><td>2.3951022</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.14-x1@0.1.0 / only</td><td>2.5909714</td><td>0.26316574</td><td>9.845398</td><td>2.408646</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x0.5@0.1.0 / full</td><td>2.6351473</td><td>0.26316574</td><td>10.013261</td><td>2.4426631</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x0.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x0.5@0.1.0 / delay</td><td>2.5651469</td><td>0.26855245</td><td>9.551754</td><td>2.4014673</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x0.5@0.1.0 / matched</td><td>2.5044359</td><td>0.2554856</td><td>9.8026498</td><td>2.3951138</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x0.5@0.1.0 / only</td><td>2.5880391</td><td>0.26316574</td><td>9.8342556</td><td>2.4089347</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1.5@0.1.0 / full</td><td>2.6186172</td><td>0.26316574</td><td>9.9504489</td><td>2.4402577</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1.5@0.1.0 / delay</td><td>2.5605972</td><td>0.26855245</td><td>9.5348124</td><td>2.4053678</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1.5@0.1.0 / matched</td><td>2.4981826</td><td>0.25510806</td><td>9.7926445</td><td>2.3950995</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1.5@0.1.0 / only</td><td>2.586739</td><td>0.26316574</td><td>9.8293151</td><td>2.4137158</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1@0.1.0 / full</td><td>2.6249729</td><td>0.26316574</td><td>9.9745998</td><td>2.4406847</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1@0.1.0 / delay</td><td>2.5618071</td><td>0.26855245</td><td>9.5393177</td><td>2.402492</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1@0.1.0 / matched</td><td>2.5010845</td><td>0.25528334</td><td>9.7972883</td><td>2.3951061</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.15-x1@0.1.0 / only</td><td>2.5856081</td><td>0.26316574</td><td>9.825018</td><td>2.4102352</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x0.5@0.1.0 / full</td><td>2.6458974</td><td>0.26316574</td><td>10.05411</td><td>2.4471063</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x0.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x0.5@0.1.0 / delay</td><td>2.5793567</td><td>0.26855245</td><td>9.6046667</td><td>2.408948</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x0.5@0.1.0 / matched</td><td>2.5002904</td><td>0.25523539</td><td>9.7960176</td><td>2.3951043</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x0.5@0.1.0 / only</td><td>2.6023654</td><td>0.26316574</td><td>9.8886937</td><td>2.4159546</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1.5@0.1.0 / full</td><td>2.6440114</td><td>0.26316574</td><td>10.046944</td><td>2.4491551</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1.5@0.1.0 / delay</td><td>2.5887565</td><td>0.26855245</td><td>9.6396684</td><td>2.4161653</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1.5@0.1.0 / matched</td><td>2.4892566</td><td>0.25456808</td><td>9.7783532</td><td>2.395079</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1.5@0.1.0 / only</td><td>2.6125179</td><td>0.26316574</td><td>9.9272723</td><td>2.4233742</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1@0.1.0 / full</td><td>2.6431331</td><td>0.26316574</td><td>10.043606</td><td>2.4470803</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1@0.1.0 / delay</td><td>2.5868904</td><td>0.26855245</td><td>9.6327196</td><td>2.4138799</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1@0.1.0 / matched</td><td>2.4952076</td><td>0.25492823</td><td>9.7878827</td><td>2.3950926</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.16-x1@0.1.0 / only</td><td>2.6102962</td><td>0.26316574</td><td>9.9188301</td><td>2.4209474</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x0.5@0.1.0 / full</td><td>2.6495119</td><td>0.26316574</td><td>10.067845</td><td>2.4491501</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x0.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x0.5@0.1.0 / delay</td><td>2.5870469</td><td>0.26855245</td><td>9.6333022</td><td>2.4128259</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x0.5@0.1.0 / matched</td><td>2.4970873</td><td>0.25504187</td><td>9.7908915</td><td>2.3950969</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x0.5@0.1.0 / only</td><td>2.6099904</td><td>0.26316574</td><td>9.917668</td><td>2.4197922</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1.5@0.1.0 / full</td><td>2.6485703</td><td>0.26316574</td><td>10.064267</td><td>2.4511468</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1.5@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1.5@0.1.0 / delay</td><td>2.6004712</td><td>0.26855245</td><td>9.6832901</td><td>2.4219942</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1.5@0.1.0 / matched</td><td>2.4845453</td><td>0.25428255</td><td>9.7708053</td><td>2.3950681</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1.5@0.1.0 / only</td><td>2.623814</td><td>0.26316574</td><td>9.970196</td><td>2.4290207</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1@0.1.0 / full</td><td>2.6504505</td><td>0.26316574</td><td>10.071412</td><td>2.4508539</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1@0.1.0 / delay</td><td>2.5892515</td><td>0.26855245</td><td>9.6415117</td><td>2.4156227</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1@0.1.0 / matched</td><td>2.4895089</td><td>0.25458336</td><td>9.7787574</td><td>2.3950796</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / main / Z3.17-x1@0.1.0 / only</td><td>2.6126568</td><td>0.26316574</td><td>9.9277999</td><td>2.4226948</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / full</td><td>2.3209395</td><td>0.27495266</td><td>8.441233</td><td>2.2556237</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / delay</td><td>2.2973174</td><td>0.28006384</td><td>8.202835</td><td>2.2476177</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / only</td><td>2.3209395</td><td>0.27495266</td><td>8.441233</td><td>2.2556237</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / full</td><td>2.3174519</td><td>0.27495266</td><td>8.4285488</td><td>2.2874769</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / delay</td><td>2.2714472</td><td>0.28006384</td><td>8.1104624</td><td>2.2592733</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-dual-s+0-r5@0.3.0 / only</td><td>2.288198</td><td>0.27495266</td><td>8.3221527</td><td>2.2653056</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.13-x0.5@0.1.0 / full</td><td>2.2947895</td><td>0.27495266</td><td>8.3461256</td><td>2.2887015</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.13-x0.5@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.13-x0.5@0.1.0 / delay</td><td>2.2633113</td><td>0.28006384</td><td>8.0814123</td><td>2.2682923</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.13-x0.5@0.1.0 / only</td><td>2.2841077</td><td>0.27495266</td><td>8.3072761</td><td>2.276016</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x0.5@0.1.0 / full</td><td>2.3234434</td><td>0.27495266</td><td>8.4503396</td><td>2.2905932</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x0.5@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x0.5@0.1.0 / delay</td><td>2.2713377</td><td>0.28006384</td><td>8.1100713</td><td>2.2590466</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x0.5@0.1.0 / matched</td><td>2.2377509</td><td>0.26900326</td><td>8.3186758</td><td>2.2549604</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x0.5@0.1.0 / only</td><td>2.2880887</td><td>0.27495266</td><td>8.321755</td><td>2.2650806</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1.5@0.1.0 / full</td><td>2.3233801</td><td>0.27495266</td><td>8.4501095</td><td>2.2912087</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1.5@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1.5@0.1.0 / delay</td><td>2.2722072</td><td>0.28006384</td><td>8.1131761</td><td>2.2595244</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1.5@0.1.0 / matched</td><td>2.2333942</td><td>0.26868772</td><td>8.3122303</td><td>2.2549254</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1.5@0.1.0 / only</td><td>2.2889739</td><td>0.27495266</td><td>8.3249745</td><td>2.2655637</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1@0.1.0 / full</td><td>2.3260834</td><td>0.27495266</td><td>8.4599414</td><td>2.2924652</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1@0.1.0 / delay</td><td>2.2722177</td><td>0.28006384</td><td>8.1132134</td><td>2.2595284</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1@0.1.0 / matched</td><td>2.2339575</td><td>0.26872854</td><td>8.3130638</td><td>2.2549299</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.14-x1@0.1.0 / only</td><td>2.288985</td><td>0.27495266</td><td>8.3250148</td><td>2.2655683</td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td>results / stress / Z3.15-x0.5@0.1.0 / full</td><td>2.3110156</td><td>0.27495266</td><td>8.4051398</td><td>2.2853174</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.14 至 Z3.17 新增额度 v0.1.0
+
+2021-10-06 至 2026-12-10，10万 USDT 分档估值。x 为各机制的强度倍数，主动削减日仅计原95%保险。
+
+|版本|成本|年化|回撤|Calmar|相对07终值|相对13半倍终值|严重触线日|加强触线日|加强最低缓冲|主动削减日|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Z3.07-t30@0.1.0|main|263.39%|26.32%|10.009|+0.00%|+3.27%|1|7|-13.69%|0|
+|Z3.07-t30@0.1.0|stress|232.09%|27.50%|8.441|+0.00%|+4.18%|0|6|-9.52%|0|
+|Z3.13-x0.5@0.1.0|main|261.14%|26.32%|9.923|-3.17%|+0.00%|0|1|-0.24%|0|
+|Z3.13-x0.5@0.1.0|stress|229.48%|27.50%|8.346|-4.01%|+0.00%|0|1|-0.19%|0|
+|Z3.09-dual-s+0-r5@0.3.0|main|264.51%|26.32%|10.051|+1.60%|+4.93%|0|1|-0.24%|0|
+|Z3.09-dual-s+0-r5@0.3.0|stress|231.75%|27.50%|8.429|-0.54%|+3.61%|0|1|-0.19%|0|
+|Z3.17-x1@0.1.0|main|265.05%|26.32%|10.071|+2.38%|+5.73%|0|1|-0.24%|0|
+|Z3.17-x1@0.1.0|stress|232.07%|27.50%|8.440|-0.03%|+4.14%|0|1|-0.19%|0|
+|Z3.14-x0.5@0.1.0|main|264.46%|26.32%|10.049|+1.53%|+4.85%|0|1|-0.24%|0|
+|Z3.14-x0.5@0.1.0|stress|232.34%|27.50%|8.450|+0.39%|+4.59%|0|1|-0.19%|0|
+|Z3.14-x1@0.1.0|main|265.03%|26.32%|10.071|+2.36%|+5.71%|0|1|-0.24%|0|
+|Z3.14-x1@0.1.0|stress|232.61%|27.50%|8.460|+0.80%|+5.02%|0|1|-0.19%|0|
+|Z3.14-x1.5@0.1.0|main|264.72%|26.32%|10.059|+1.91%|+5.24%|0|1|-0.24%|0|
+|Z3.14-x1.5@0.1.0|stress|232.34%|27.50%|8.450|+0.38%|+4.57%|0|1|-0.19%|0|
+|Z3.15-x0.5@0.1.0|main|263.51%|26.32%|10.013|+0.18%|+3.45%|0|1|-0.24%|0|
+|Z3.15-x0.5@0.1.0|stress|231.10%|27.50%|8.405|-1.54%|+2.58%|0|1|-0.19%|0|
+|Z3.15-x1@0.1.0|main|262.50%|26.32%|9.975|-1.27%|+1.96%|0|1|-0.24%|0|
+|Z3.15-x1@0.1.0|stress|230.41%|27.50%|8.380|-2.60%|+1.47%|0|1|-0.19%|0|
+|Z3.15-x1.5@0.1.0|main|261.86%|26.32%|9.950|-2.16%|+1.04%|0|1|-0.24%|0|
+|Z3.15-x1.5@0.1.0|stress|229.59%|27.50%|8.350|-3.85%|+0.17%|0|1|-0.19%|0|
+|Z3.16-x0.5@0.1.0|main|264.59%|26.32%|10.054|+1.72%|+5.05%|0|1|-0.24%|0|
+|Z3.16-x0.5@0.1.0|stress|231.86%|27.50%|8.433|-0.36%|+3.80%|0|1|-0.19%|0|
+|Z3.16-x1@0.1.0|main|264.31%|26.32%|10.044|+1.32%|+4.64%|0|1|-0.24%|0|
+|Z3.16-x1@0.1.0|stress|231.69%|27.50%|8.427|-0.63%|+3.52%|0|1|-0.19%|0|
+|Z3.16-x1.5@0.1.0|main|264.40%|26.32%|10.047|+1.45%|+4.77%|0|1|-0.24%|0|
+|Z3.16-x1.5@0.1.0|stress|231.52%|27.50%|8.420|-0.89%|+3.25%|0|1|-0.19%|0|
+|Z3.17-x0.5@0.1.0|main|264.95%|26.32%|10.068|+2.24%|+5.59%|0|1|-0.24%|0|
+|Z3.17-x0.5@0.1.0|stress|232.09%|27.50%|8.441|-0.01%|+4.17%|0|1|-0.19%|0|
+|Z3.17-x1.5@0.1.0|main|264.86%|26.32%|10.064|+2.11%|+5.45%|0|1|-0.24%|0|
+|Z3.17-x1.5@0.1.0|stress|231.99%|27.50%|8.438|-0.16%|+4.01%|0|1|-0.19%|0|
+
+|版本|成本|延迟年化|延迟回撤|延迟加强触线日|延迟加强最低缓冲|正常115%触线日|126胜窗|252胜窗|去最佳事件Calmar|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Z3.07-t30@0.1.0|main|260.51%|26.86%|7|-13.69%|10|—|—|—|
+|Z3.07-t30@0.1.0|stress|229.73%|28.01%|6|-9.52%|8|—|—|—|
+|Z3.13-x0.5@0.1.0|main|256.74%|26.86%|1|-0.20%|1|—|—|—|
+|Z3.13-x0.5@0.1.0|stress|226.33%|28.01%|1|-0.13%|1|—|—|—|
+|Z3.09-dual-s+0-r5@0.3.0|main|256.86%|26.86%|3|-13.69%|1|—|—|—|
+|Z3.09-dual-s+0-r5@0.3.0|stress|227.14%|28.01%|3|-9.52%|1|—|—|—|
+|Z3.14-x0.5@0.1.0|main|256.86%|26.86%|3|-13.69%|1|2/9|1/4|9.921|
+|Z3.14-x0.5@0.1.0|stress|227.13%|28.01%|3|-9.52%|1|2/9|1/4|8.334|
+|Z3.14-x1@0.1.0|main|257.02%|26.86%|3|-13.61%|1|2/9|1/4|9.934|
+|Z3.14-x1@0.1.0|stress|227.22%|28.01%|3|-9.52%|1|2/9|1/4|8.334|
+|Z3.14-x1.5@0.1.0|main|257.02%|26.86%|3|-13.61%|1|2/9|1/4|9.931|
+|Z3.14-x1.5@0.1.0|stress|227.22%|28.01%|3|-9.52%|1|2/9|1/4|8.335|
+|Z3.15-x0.5@0.1.0|main|256.51%|26.86%|3|-13.69%|1|2/9|1/4|9.885|
+|Z3.15-x0.5@0.1.0|stress|226.90%|28.01%|3|-9.52%|1|2/9|1/4|8.3|
+|Z3.15-x1@0.1.0|main|256.18%|26.86%|3|-9.24%|1|2/9|1/4|9.848|
+|Z3.15-x1@0.1.0|stress|226.62%|28.01%|3|-6.89%|1|2/9|1/4|8.276|
+|Z3.15-x1.5@0.1.0|main|256.06%|26.86%|2|-4.27%|1|2/9|1/4|9.843|
+|Z3.15-x1.5@0.1.0|stress|226.31%|28.01%|2|-3.77%|1|2/9|1/4|8.262|
+|Z3.16-x0.5@0.1.0|main|257.94%|26.86%|1|-0.20%|1|3/9|1/4|9.926|
+|Z3.16-x0.5@0.1.0|stress|227.72%|28.01%|1|-0.13%|1|3/9|1/4|8.327|
+|Z3.16-x1@0.1.0|main|258.69%|26.86%|1|-0.20%|1|3/9|1/4|9.918|
+|Z3.16-x1@0.1.0|stress|227.98%|28.01%|1|-0.13%|1|3/9|1/4|8.323|
+|Z3.16-x1.5@0.1.0|main|258.88%|26.86%|1|-0.20%|1|2/9|1/4|9.924|
+|Z3.16-x1.5@0.1.0|stress|227.99%|28.01%|1|-0.13%|1|3/9|1/4|8.32|
+|Z3.17-x0.5@0.1.0|main|258.70%|26.86%|1|-0.20%|1|2/9|1/4|9.938|
+|Z3.17-x0.5@0.1.0|stress|228.17%|28.01%|1|-0.13%|1|2/9|1/4|8.334|
+|Z3.17-x1@0.1.0|main|258.93%|26.86%|1|-0.20%|1|3/9|1/4|9.942|
+|Z3.17-x1@0.1.0|stress|228.02%|28.01%|1|-0.13%|1|2/9|1/4|8.333|
+|Z3.17-x1.5@0.1.0|main|260.05%|26.86%|1|-0.20%|1|3/9|1/4|9.935|
+|Z3.17-x1.5@0.1.0|stress|228.71%|28.01%|1|-0.13%|1|3/9|1/4|8.331|
+</pre><p><a href="../../research/z3-increment_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-increment_20261219/protocol.json">protocol.json</a></td><td><code>3b33cc8a6904012f51427ca64b4cbbdc909398067dc8f825fbfd86bf2d7d26bb</code></td></tr><tr><td><a href="../../research/z3-increment_20261219/report.md">report.md</a></td><td><code>7adad0a86cd0d8c0fab9a4bf6cb8a5d6a6044e970ec546893ca00509e82c7702</code></td></tr><tr><td><a href="../../research/z3-increment_20261219/results.json">results.json</a></td><td><code>667ded50dcfc5729e4257a27f3e58c9e4d8530ce8b8f34ce5eb5be3fe7bd7953</code></td></tr></tbody></table></div></section></main></body></html>
