@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-robustness-v1_20261219",
+  "title": "Z2 抗过拟合审计 v1.0.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "5f654392e87a581f25cca7e2c45042c9a28ae504648dbaad28cd0338f9644dcf",
+  "method_sources": {
+    "协议 · protocol.json": "0f1d157474f8d5cec889dd1fe2b1acc8ae86db42d15d8e8c1ae732ddbb5b89f3",
+    "结果内记录 · results.json": "6de232d806e65569c6fb3d80af4ddc26c3ecc02da3931b2bdac6c3c776e8ae10"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0f1d157474f8d5cec889dd1fe2b1acc8ae86db42d15d8e8c1ae732ddbb5b89f3"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0f1d157474f8d5cec889dd1fe2b1acc8ae86db42d15d8e8c1ae732ddbb5b89f3",
+    "report.md": "a2022f1b94ac51d950817de7f83abab15aba505dec59b89aff447cc0e2b4a7f8",
+    "results.json": "a0614ce29d4a2e51db90f4256a8fad1b25d60240a2b037c0c2ed612070224b9e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
