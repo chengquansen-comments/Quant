@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-baseline-protection-audit_20261219",
+  "title": "Z2 v1.3.0 加密三层保护审计 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "f930d09b41afc3c0c4b98f924f727faa2012af546d91c78744b3c2c31d24bddc",
+  "method_sources": {
+    "协议 · protocol.json": "254d53edf8a1d4c80785ccd2584ccd042f79c2b078095a581f3b6f8c8f2c7dad",
+    "结果内记录 · results.json": "b9e7b3e65385089e68d84039478b62b153e1378dc6637ccce6a670d14131cd9a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "254d53edf8a1d4c80785ccd2584ccd042f79c2b078095a581f3b6f8c8f2c7dad"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "254d53edf8a1d4c80785ccd2584ccd042f79c2b078095a581f3b6f8c8f2c7dad",
+    "report.md": "f30d64402ac96782212baaa13c5e64951f5a14c2251c7b48d186e58dbc6375fb",
+    "results.json": "c69bdd44b1dbc8c5513016362f13d78430b4149b65aac7c3c750f96c43a890b3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 8
+}

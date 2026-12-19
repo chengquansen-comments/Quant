@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-baseline-transfer-audit_20261219",
+  "title": "Z2 v1.3.0 外层调拨依赖审计 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "74b4faa7291ebe3de1c1a6eff1fd6b2eba2bf6779732e7dba12d3a724a1255ad",
+  "method_sources": {
+    "协议 · protocol.json": "ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5",
+    "结果内记录 · results.json": "4e0ee780a35bdcc08245e4ccd810f6aeadeefc6a63bd654cdd0d4720f5454c3d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5",
+    "report.md": "237224a7545e2a27719d0dfa98a8164511dbdf9b67af894e70d6883f3cab8489",
+    "results.json": "7d40eef0d7deff0952861d4d3d2a9fcb50a9c15f7a4b2bb7c3fb4fdbd84f7e17"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 18
+}
