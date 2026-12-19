@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-sharing-oneway_20261219",
+  "title": "Z2 单向共享加密增强 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "51503bac84fc74be3b33cae1c3acf176da6a8d65209dbcca18e1a54d7b0d34d6",
+  "method_sources": {
+    "协议 · protocol.json": "57881f7ee2d90b5317a6570249ed9e18a1cbffc877d45d1cb87fe4f6328089a5",
+    "结果内记录 · results.json": "27b8c18842f27fa7004bf545c6a69869d64566c12efbd17a17f97965d0f24473"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "57881f7ee2d90b5317a6570249ed9e18a1cbffc877d45d1cb87fe4f6328089a5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "57881f7ee2d90b5317a6570249ed9e18a1cbffc877d45d1cb87fe4f6328089a5",
+    "report.md": "641421c4e7920da7043eece78c5ab395930515ae41b93922b7913a37897f51ec",
+    "results.json": "f16481bd878d38063cba1b6eee62a1eb6ebe45253e06de969649e60643eb2778"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 15
+}
