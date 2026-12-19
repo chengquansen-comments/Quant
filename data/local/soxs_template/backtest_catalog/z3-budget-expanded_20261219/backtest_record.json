@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-budget-expanded_20261219",
+  "title": "Z3.55 至 Z3.57 统一成交回测 expanded v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "c9dd088dabc7b2403a356afaa450c671ff6bf07d3bd690d3f9fd0f49e5837e1e",
+  "method_sources": {
+    "协议 · protocol.json": "a5f6e59384ad5037a52c78987b1c7c45f232c87adb90c09ecf16a4138d811054",
+    "结果内记录 · results.json": "1b767ab905f8abf43ce7bef72a156b02fa386ec3169b4e6fd1e5f57d113be811"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a5f6e59384ad5037a52c78987b1c7c45f232c87adb90c09ecf16a4138d811054"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a5f6e59384ad5037a52c78987b1c7c45f232c87adb90c09ecf16a4138d811054",
+    "report.md": "870f195a20ffb195cd229280335c3143bbf99f6fbe6ee87f2dcdc703fddc7c2d",
+    "results.json": "81105016b289de9889a684b1a3f78f2c3e629f75ecfe6e3f676ea9f36a60130b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

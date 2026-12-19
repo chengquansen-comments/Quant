@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-aligned_20261219",
+  "title": "Z3.58 目标时序复核 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "e478b66e9135824e0a5353842be23c641263a643141dc4735b9ed6b33c80031d",
+  "method_sources": {
+    "协议 · protocol.json": "6d0a99d423ed05194c946f16b21edd6cffbbe874676a0651c01f0f688f97254a",
+    "结果内记录 · results.json": "acde1aed4673160e5b8685b8ad80854b2ee4fab4f33d2fa776074e552da6b829"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6d0a99d423ed05194c946f16b21edd6cffbbe874676a0651c01f0f688f97254a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6d0a99d423ed05194c946f16b21edd6cffbbe874676a0651c01f0f688f97254a",
+    "report.md": "24b0bb6c0199aead2e95afc3d09c3efb25e13ce805b0e687a3a8cd764d8e44b1",
+    "results.json": "fa33d7bd3be2e85f9d36357f0e6c4a9b34643575640bdda71715f5d3e7ad2a54"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

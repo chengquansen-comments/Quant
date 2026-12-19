@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-budget-targets_20261219",
+  "title": "Z3.55 至 Z3.57 目标输入 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "420adbfb500af2057167d3bf9f3b05b8df2ccf8bff5e1030f2271d09d55bc066",
+  "method_sources": {
+    "协议 · protocol.json": "35538c15b502699cfe8126040f68cea550127fbf3b779cf967a42b0551b22b7b",
+    "结果内记录 · results.json": "80352347d1a28f81c825dd3463f258b536267b59048143e1c1baa0860905e200"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "35538c15b502699cfe8126040f68cea550127fbf3b779cf967a42b0551b22b7b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "35538c15b502699cfe8126040f68cea550127fbf3b779cf967a42b0551b22b7b",
+    "report.md": "e98150e17847cc798a6bfa7b35e0151a529a3aba3cdd244eb630c69f003d1604",
+    "results.json": "358d6cc541d143537f3157febda18cb6a15e76a16ef025ff090b8db8ee249e13"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-budget-native_20261219",
+  "title": "Z3.55 至 Z3.57 统一成交回测 native v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "946d3d4f1728fbfddfffb5ca4250a4ab1ee0397150874f5a0adca696e7806a56",
+  "method_sources": {
+    "协议 · protocol.json": "635cdc01f2fcd67a97797d62a019343e96949856ec9b3cf291457728de812d20",
+    "结果内记录 · results.json": "3a1801253a2baf5f8426050ed8faaace74966a9ae79c886b7f4103a71afb1aea"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "635cdc01f2fcd67a97797d62a019343e96949856ec9b3cf291457728de812d20"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "635cdc01f2fcd67a97797d62a019343e96949856ec9b3cf291457728de812d20",
+    "report.md": "4c8d0f4db0d8cf074228c3c9ee6dd915c44e2e705b26a8e14ccad56a34e4bb58",
+    "results.json": "1bd231988fca47425febb8e55414b828cea0eeeacea82a45047634821f2cd6ba"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

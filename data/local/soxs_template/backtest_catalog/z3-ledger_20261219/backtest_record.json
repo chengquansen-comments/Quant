@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-ledger_20261219",
+  "title": "Z3.58 同一资本账本 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "ddc4e1d6e4122740c16ab93051f0ce6987c0059d29d00d9559b22b9f8f76c79b",
+  "method_sources": {
+    "协议 · protocol.json": "93fb64ca733050cf2be9800825ea63d724335b541a7b2e964c41bfffd178825d",
+    "结果内记录 · results.json": "c870737badb85f5e6d828c2e4e84930f2cd01c9f5493385c97962c88bbbd6b0d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "93fb64ca733050cf2be9800825ea63d724335b541a7b2e964c41bfffd178825d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "93fb64ca733050cf2be9800825ea63d724335b541a7b2e964c41bfffd178825d",
+    "report.md": "a52b92c7efef3e23a986e463cb89091ac5f9c03dd780af691b4354bd5f519d16",
+    "results.json": "332c653312af1423f416c651ec9e96a8b60038abe99f2bc09dc737e2f1065f45"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
