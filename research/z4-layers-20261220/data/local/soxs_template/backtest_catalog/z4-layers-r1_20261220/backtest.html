@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z4-L 逐层放开配置约束</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z4-L 逐层放开配置约束</h1><div>z4-layers-r1_20261220 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>be8dc956cbff95fe2478f55eb6bbb2dd9dcc820f3e0c6c91390da60bd54cfd96</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>e001e86e54f25c28e1738ed9625a3467171ec0c947afde19058b2c308d805d38</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.73-20@0.1.0&quot;,
+  &quot;capital&quot;: 100000.0,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;files&quot;: {
+      &quot;data\\local\\soxs_template\\research\\z3-ledger-signals_20261219\\signal.json&quot;: &quot;090f331527b97180459c226cca47e52097570c6fc3f4aafe497aa2057b944620&quot;,
+      &quot;data\\local\\soxs_template\\research\\z3-pm-tiers_20261219\\tiers.json&quot;: &quot;1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb&quot;,
+      &quot;tools\\soxs_template\\z1_audit_engine.py&quot;: &quot;f642f4b20ded0f6cfe3f72db93886efbdbd7126165108628e0c7af0fdb0eb5ca&quot;,
+      &quot;tools\\soxs_template\\z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;tools\\soxs_template\\z3_factorial77.py&quot;: &quot;51dc8e04b678b35a6c0eb22e16b39ba37f60729a57155a12a117e35d10afadd7&quot;,
+      &quot;tools\\soxs_template\\z3_official.py&quot;: &quot;ca065ee7f56c7932c272095f3f5b91576945a6e2ad45b43f35d171b43e6df64c&quot;,
+      &quot;tools\\soxs_template\\z3_pretrade.py&quot;: &quot;90b3155764a42e008c2cb058d0117502e1fd9f19b361363296d8850617fffff7&quot;,
+      &quot;tools\\soxs_template\\z3_short_lots.py&quot;: &quot;ba9f74978fd435174314e57beb0d38b5c6c664fe25d7fbb8cac2f22d949a61c4&quot;,
+      &quot;tools\\soxs_template\\z4_layers\\checks.py&quot;: &quot;64d99f7d1c52f52c16177345f8f6dede163f078643e7533534744591a7142f42&quot;,
+      &quot;tools\\soxs_template\\z4_layers\\layers.py&quot;: &quot;7831e2a6a2da6cb19b6bdd29c6d25b204ef1ce0a8c1f1f7c42e653dacd88b529&quot;,
+      &quot;tools\\soxs_template\\z4_layers\\simulate.py&quot;: &quot;c321e63a84e30b19bcd4770e129bbc4ea88085fe3f91af8f023685245b76a6a8&quot;
+    },
+    &quot;history&quot;: {
+      &quot;z2-baseline-transfer-audit_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;3dc56096174bd7ea100336348c909eda6a5f0371287793adf8201a441f19be07&quot;,
+        &quot;protocol.json&quot;: &quot;ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5&quot;,
+        &quot;report.md&quot;: &quot;237224a7545e2a27719d0dfa98a8164511dbdf9b67af894e70d6883f3cab8489&quot;,
+        &quot;results.json&quot;: &quot;7d40eef0d7deff0952861d4d3d2a9fcb50a9c15f7a4b2bb7c3fb4fdbd84f7e17&quot;
+      },
+      &quot;z3-budget-79_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;6dccb1bbb377b660d7741de93f5e0891a9c43adb019c4543af047e178b7a2a41&quot;,
+        &quot;protocol.json&quot;: &quot;55484fe653d7bfeb9cb9ace0126fada42c745c3b67199ab5abc94a7eca6a3077&quot;,
+        &quot;report.md&quot;: &quot;94ce0b6165486f3e182d73f00d9ba0c181bf0d8ac1cc83d69893e30408697369&quot;,
+        &quot;results.json&quot;: &quot;7e07b4a590e2a1e45920958c14ee9d2f2ad536c28e92d15c5f89f346e8a97859&quot;
+      },
+      &quot;z3-factorial-77_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;492672f0381b00b88234be4dd80494af42df99b764076eaaa5cc3c6d53565abb&quot;,
+        &quot;protocol.json&quot;: &quot;7dd6010a47235d42070844cc195e3000ab6509c95b9b17dc1758ab0dd0a6e556&quot;,
+        &quot;report.md&quot;: &quot;67939af36f094314205b13d0b96eace9b1a954b0de60cb0f69331e6898191afa&quot;,
+        &quot;results.json&quot;: &quot;497920331ca65dac51fb3fb6ad01e169a83b08538033c4bd070bd30573a11342&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      },
+      &quot;z4-bridge_20261220&quot;: {
+        &quot;main.json.gz&quot;: &quot;6045690c7db9a0d91db9dfa52764a8e7ac571c141e6f16a497c993e94d83a5ab&quot;,
+        &quot;protocol.json&quot;: &quot;e1cb96f535b5311099273d4f39657c7ec9cca7d902b6290d9467a7f9f1e64618&quot;,
+        &quot;report.md&quot;: &quot;7b8a51ff86e41ed1d622d8de4ae1555966c1c1432d2b7eaa6f400d5d8b17778e&quot;,
+        &quot;results.json&quot;: &quot;55338fdd23abf4c736c80a954a7084f2a4a0fb3cfc0564884f2d7833475aa7bc&quot;,
+        &quot;stress.json.gz&quot;: &quot;9781659323f7965fced993c7c6028450d2640e1260cd3da9589c9752a6f1551a&quot;,
+        &quot;summary.json&quot;: &quot;d0653b95e3cacfa955a2e24617866b33de77ba95a6af9404050908ecf40e842b&quot;
+      },
+      &quot;z4-panel_20261220&quot;: {
+        &quot;clock.json.gz&quot;: &quot;e7f8bfef4355834f3e19b33a7d03f7b0d051b50d7cb31483c5715ad7d0383d9b&quot;,
+        &quot;main.json.gz&quot;: &quot;180f34ae51c492b40e6921bf4edee170121879443b864ec9b54f2fb14aba4bf1&quot;,
+        &quot;protocol.json&quot;: &quot;0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e&quot;,
+        &quot;report.md&quot;: &quot;6bcbb702a83637b92c960b2eaea95ec6b862e2e317a7e0ecf7a8c7c363fc9128&quot;,
+        &quot;results.json&quot;: &quot;c007d2fdd454ecf56ffbb260072cee079e650dbd75c8d257a49c4182514f91dc&quot;,
+        &quot;stress.json.gz&quot;: &quot;36b58016a542c7f58748c3153b8f069cec5ab512267e686065cd6580615be553&quot;,
+        &quot;summary.json&quot;: &quot;b0b60b2d7ada8feb3a55de6d21c4e7712352b4aa0a1391c0cc08117d956f9661&quot;
+      },
+      &quot;z4-pool_20261220&quot;: {
+        &quot;attribution.json&quot;: &quot;d619daa69ee8630d99b01b5b3da81e903242e6f2bca2677f959ef65ff3d8d324&quot;,
+        &quot;comparisons.json.gz&quot;: &quot;6695c86f2371925c93281b0639f18febcce311583ec024eb52141278609ed502&quot;,
+        &quot;family.json&quot;: &quot;f08a67588110aa5f77bdc84b7d63e14af52a4dce2231cad1ad547be91b39fcad&quot;,
+        &quot;gates.json&quot;: &quot;0b0bc0ce096779f31898ddea6917f108387913e9c62d6e77a11c78fb4e6efcb7&quot;,
+        &quot;main-A0-no.json.gz&quot;: &quot;fa8c2576b9803074b8e9fecc48ed6890255cd361464405d0d73ff85297b5fad2&quot;,
+        &quot;main-A0-observe.json.gz&quot;: &quot;359839f54f1a93a756bf1eeb96d04da7c7db1da138492d5de56147b8d317fc21&quot;,
+        &quot;main-A0-trade.json.gz&quot;: &quot;2ce48e85115e0d45663f2df2a16aaa027580de95907f5811ea64616563ffdc1a&quot;,
+        &quot;main-A0.json.gz&quot;: &quot;afa682490609f3f2742504a4e4246c84119cfbecc01d707b3e3d44b94cf7b05e&quot;,
+        &quot;main-A1-copy10.json.gz&quot;: &quot;35297eed5d9c80628aeddbc6345aa8ba3028a3caf0d429a0234f5c1bc6824755&quot;,
+        &quot;main-A1-copy2.json.gz&quot;: &quot;38e39c6546d13405b154426d4a897c2fd032565e03afacab5225a9c89e2f193e&quot;,
+        &quot;main-A1-copy5.json.gz&quot;: &quot;a1e125ac5912dd3242f1bd6fbc1ee88965f3552ee209aa092326d8a12483360c&quot;,
+        &quot;main-A1-hi.json.gz&quot;: &quot;e53c03141c8c290bd35f375a56b25a47a07e1fedb376c670f1bba25ca88ef860&quot;,
+        &quot;main-A1-lo.json.gz&quot;: &quot;d10aa2f281a24098bf5cb6a1f26e372f12481d5b2d3647bcc4a4b8e8d35894af&quot;,
+        &quot;main-A1-near10.json.gz&quot;: &quot;99558ba97a7c6e64abdb3a00acd46470c7e7b5f30e5dcdd3943b422eb908e1a1&quot;,
+        &quot;main-A1-near2.json.gz&quot;: &quot;9b4a7542fa330649feec80540a0e546b44cf59e917572db72ed6f07e604b1725&quot;,
+        &quot;main-A1-near5.json.gz&quot;: &quot;3230a3bb48f825e101bedf5d392d700391f68c6752ea92535239596c655de021&quot;,
+        &quot;main-A1.json.gz&quot;: &quot;237f4da81d5c7495432f2dc5ae7bcf360aa5d19f89250f616618283b7174c73d&quot;,
+        &quot;main-A2-copy10.json.gz&quot;: &quot;8abae31124e0926d4315c769e0bb111d0df75b844c4e374214f3b40a4265a123&quot;,
+        &quot;main-A2-copy2.json.gz&quot;: &quot;f4b97d83c72ca01597665105d10c7f0eac87b1c498c0d97165f3e39ab3d79f05&quot;,
+        &quot;main-A2-copy5.json.gz&quot;: &quot;2502d91529477772b73bf6b30c477fff8756343c74c98dcee9bbc10d15192220&quot;,
+        &quot;main-A2-hi.json.gz&quot;: &quot;0c139e329ea577737207273078bda75c2d1dde144ce02dc3d54c93e6ffed9ea6&quot;,
+        &quot;main-A2-lo.json.gz&quot;: &quot;78208de6f985e75c5c6f625a6b7da48c9efffa8a7e5b4b29c10df5ea8a598df9&quot;,
+        &quot;main-A2-near10.json.gz&quot;: &quot;6b5925181be4b0a410aabe0eacf3c4af1c571290797ffa14d64ec8031808e926&quot;,
+        &quot;main-A2-near2.json.gz&quot;: &quot;041c3c096af5d3bca63958cb5bd4b0f1f8f7ee78cec200a1d1170be504dc0ead&quot;,
+        &quot;main-A2-near5.json.gz&quot;: &quot;e9e91df9b215fd6c844d06fccd0435931f7c0b523a8d57f7975a4f6fe515f667&quot;,
+        &quot;main-A2.json.gz&quot;: &quot;ae036d50e10cdb682f480def758bbf55e9d059e44d518eda61fd91c50ee69baa&quot;,
+        &quot;main-A3-copy10.json.gz&quot;: &quot;35eef5b163103256e65825303a04c900f4b07bc4e8d1cedab0e5fe557ae2e026&quot;,
+        &quot;main-A3-copy2.json.gz&quot;: &quot;27f9f908e6fc76536ea527bbd8762d406ba8a9d3299f2d7b49bbedd18dd142dd&quot;,
+        &quot;main-A3-copy5.json.gz&quot;: &quot;e4d2c5bea806548ceb3ee5334656f8ec5d53bc227563a7cfcd72c5e64098294e&quot;,
+        &quot;main-A3-hi.json.gz&quot;: &quot;6721edeaf060a8a174e4b03c01dc1725287e6bd7718aa570211bffb46ad718aa&quot;,
+        &quot;main-A3-lo.json.gz&quot;: &quot;9db83bd3b06cc548747d0f9e6c954fcca22c1f603f32847be7e0341b2e650027&quot;,
+        &quot;main-A3-near10.json.gz&quot;: &quot;3076bdb1255505aa2a27b240c4cfb0bda3bda60372a16a7608b418545ecc5b2f&quot;,
+        &quot;main-A3-near2.json.gz&quot;: &quot;e1867d5cd1cb150daad06689748a84f37ae6cb4e6ec4a2a1366ac497add13ce3&quot;,
+        &quot;main-A3-near5.json.gz&quot;: &quot;d48059ed555dc1c01a68c43d3721c37254c5755ec1287d307fb0a0c2d998c355&quot;,
+        &quot;main-A3.json.gz&quot;: &quot;61bba4f720068168d810813750605babdae198cbd1c26ca6ff945ced55a97561&quot;,
+        &quot;main-A4-copy10.json.gz&quot;: &quot;825fbd15ed58bb03903884e6bbd3380928c4b5d92cfc777fd689963e80fec857&quot;,
+        &quot;main-A4-copy2.json.gz&quot;: &quot;9020d6463dfee8fc1c08bb8bdce4f1b93f9a52ed34ef23389054807dfdbbaa68&quot;,
+        &quot;main-A4-copy5.json.gz&quot;: &quot;017ddde884cb67ab205f5a1ad4818b37fcc8a15e9c047d7df720f22368aebf07&quot;,
+        &quot;main-A4-hi.json.gz&quot;: &quot;d03a3a9bc325d614b29ffdae3589f86c69859b11e7eb25ea9858a1bdc3d53209&quot;,
+        &quot;main-A4-lo.json.gz&quot;: &quot;266493f5e8643782ca4cffdff33ef2b3ee8903ef7f589d3b300447e5f9810e17&quot;,
+        &quot;main-A4-near10.json.gz&quot;: &quot;c16adea2ee62eaec802d8bfe4a13bb736c154daf6077286bb68522a50394909e&quot;,
+        &quot;main-A4-near2.json.gz&quot;: &quot;d31eb130205ed9595fc603911bb2cf9cc85d1e75556cec511bf4fae4338a0810&quot;,
+        &quot;main-A4-near5.json.gz&quot;: &quot;62d94db568cc2bf53278de3f6e3e41ea06b94a6790a62de93502750e3e915f2f&quot;,
+        &quot;main-A4.json.gz&quot;: &quot;b3f189854046a29c55eacc9cdb4ddb705a2553dbc3083374846ddd8d0a62cc99&quot;,
+        &quot;main-A5-copy10.json.gz&quot;: &quot;9b8179d7e49e4a5428e662217de7d43623286487ad011a9825d4c8c25a9fe246&quot;,
+        &quot;main-A5-copy2.json.gz&quot;: &quot;9b8179d7e49e4a5428e662217de7d43623286487ad011a9825d4c8c25a9fe246&quot;,
+        &quot;main-A5-copy5.json.gz&quot;: &quot;9b8179d7e49e4a5428e662217de7d43623286487ad011a9825d4c8c25a9fe246&quot;,
+        &quot;main-A5-hi.json.gz&quot;: &quot;e84d94f7781fa268af76addf1d4d4cdf86e8be8c0efff1e2b7c9317660718244&quot;,
+        &quot;main-A5-lo.json.gz&quot;: &quot;75d273d46ba20c275370c301a17b9c0b81127c8aba7128bd393176a78a0a5574&quot;,
+        &quot;main-A5-near10.json.gz&quot;: &quot;96cf512549f11bd4ed445ae09755f9b835da27efeff0bf221dbb863baaef2aed&quot;,
+        &quot;main-A5-near2.json.gz&quot;: &quot;8cfc5ee55c2cdc07a6c8ef6257a2a071ea62a21175d76636097edd5c19c9a5cd&quot;,
+        &quot;main-A5-near5.json.gz&quot;: &quot;3cc0ae966e9ef9412640835eef95252f90c0c0f702a8dbbe014a375e46a1617e&quot;,
+        &quot;main-A5.json.gz&quot;: &quot;9b8179d7e49e4a5428e662217de7d43623286487ad011a9825d4c8c25a9fe246&quot;,
+        &quot;main-A6-copy10.json.gz&quot;: &quot;17160175ee7f2acd7a9dc0465e7bf2b78f6684474c10fb8ac5466e759279e0a8&quot;,
+        &quot;main-A6-copy2.json.gz&quot;: &quot;17160175ee7f2acd7a9dc0465e7bf2b78f6684474c10fb8ac5466e759279e0a8&quot;,
+        &quot;main-A6-copy5.json.gz&quot;: &quot;17160175ee7f2acd7a9dc0465e7bf2b78f6684474c10fb8ac5466e759279e0a8&quot;,
+        &quot;main-A6-hi.json.gz&quot;: &quot;40e360e01e875b9dd33aff67471c1d88779ea5e325f5a831460cf08679b4b3d3&quot;,
+        &quot;main-A6-lo.json.gz&quot;: &quot;17931bfb728d0e097559c04067088f4dc3a8a3107d8ffb4c6833cf68e69c4434&quot;,
+        &quot;main-A6-near10.json.gz&quot;: &quot;621d9f7fb96220d95bf4317118b75e404bc7ccf0b7552501702ade45f81f9420&quot;,
+        &quot;main-A6-near2.json.gz&quot;: &quot;7775331dadea6cc746e74d2627da79bedb0b8e474f0e2c310647cb3a7fba4d7f&quot;,
+        &quot;main-A6-near5.json.gz&quot;: &quot;c820185963b75528a14a40534a37941986cb1e283d8c847bc34fcbd0a03b7bc4&quot;,
+        &quot;main-A6.json.gz&quot;: &quot;17160175ee7f2acd7a9dc0465e7bf2b78f6684474c10fb8ac5466e759279e0a8&quot;,
+        &quot;main-A7-copy10.json.gz&quot;: &quot;4259baf73e32fe1036cefe50d4a9332f0c5133cbfd778ed9dc79ee0d0687ab2a&quot;,
+        &quot;main-A7-copy2.json.gz&quot;: &quot;4259baf73e32fe1036cefe50d4a9332f0c5133cbfd778ed9dc79ee0d0687ab2a&quot;,
+        &quot;main-A7-copy5.json.gz&quot;: &quot;4259baf73e32fe1036cefe50d4a9332f0c5133cbfd778ed9dc79ee0d0687ab2a&quot;,
+        &quot;main-A7-hi.json.gz&quot;: &quot;9dea63f1da7b5c3cceed274378ac4910b58a77770da6e1c685c379183ea282de&quot;,
+        &quot;main-A7-lo.json.gz&quot;: &quot;92aa378941913c9a8d523f1a308c9f5deb07cb92b4a946d394aba4561525bc5f&quot;,
+        &quot;main-A7-near10.json.gz&quot;: &quot;315da29d73daddd648267fb177ba05ce4f6f2ee0b66e34163dc5b41d4bd29c41&quot;,
+        &quot;main-A7-near2.json.gz&quot;: &quot;80d644348404aac5f5b9cedf3e1c91ea6e2fa586a3c296738feffb012fdc5b79&quot;,
+        &quot;main-A7-near5.json.gz&quot;: &quot;7ac018ad11bd56a6b6945e6a8247349622ed8550a4e09851a4d5568faff9e205&quot;,
+        &quot;main-A7-no.json.gz&quot;: &quot;402faed7696ce02b1fbcca9d00f518db6b4597410c4151d00e3b06972428c56c&quot;,
+        &quot;main-A7-observe.json.gz&quot;: &quot;d435cbdc2c0a58573564d16ed6d626d9c9d8145bb570f0a6129d47c4e7782cfe&quot;,
+        &quot;main-A7-trade.json.gz&quot;: &quot;e0ae255f1263ba19fde6bd8d547ebd83056b27f385e58829efe2b2d4913c0f2d&quot;,
+        &quot;main-A7.json.gz&quot;: &quot;4259baf73e32fe1036cefe50d4a9332f0c5133cbfd778ed9dc79ee0d0687ab2a&quot;,
+        &quot;main-Dfactor.json.gz&quot;: &quot;17b9b9c43bf4ebca9a5a6bf4785229765620fa5685d930590fa7230d0bf576cf&quot;,
+        &quot;main-Dhedge.json.gz&quot;: &quot;2f764b4534033cb2130c7fb1fec7c0108765b06ca96557a99d6c9a55e42406f7&quot;,
+        &quot;main-Dmrc.json.gz&quot;: &quot;b30d30e7f2e6f52612cff8cd180f9c95ccd7c4ba9a8ff78dfee1501b234ba2e5&quot;,
+        &quot;main-Dother.json.gz&quot;: &quot;ca69d4164cf365bd7231ee7a72326437115b7b0d7a8b0515484575361d4eeb49&quot;,
+        &quot;main-Dup.json.gz&quot;: &quot;390789a4ecb411f50dde0715eaf9355ca9258dd6decd32771b9f8a3d3c41abbf&quot;,
+        &quot;main-Rcapital.json.gz&quot;: &quot;1ac2774b61859a9460422571ac646d487df51a734404660bfb1f83db635ccea8&quot;,
+        &quot;main-Rzero.json.gz&quot;: &quot;c6926b310a98015b2bbf4d6c8f5d15b8e5f98ef2fafc69f4263704dcd6ce941e&quot;,
+        &quot;main-Tcov.json.gz&quot;: &quot;d9cdd77f71e487e3895101d17d0e2bb234384043510b6cfeae4784408b00ca1e&quot;,
+        &quot;main-Tdown.json.gz&quot;: &quot;9da4d9033ddf89fc2ae42155c8d8be720d7e5fcbd6b0d95963190c8cfc85a51f&quot;,
+        &quot;main-Tes.json.gz&quot;: &quot;4bcc85928514d3ad594d44c2b34af17ba6d1a06fb03c4bee7cdab3141aca1e57&quot;,
+        &quot;main-Tjoint.json.gz&quot;: &quot;84a16d7a71c4ab629b24500fefb083a10ffbda4a20ddf42f0f55852e1446c0a2&quot;,
+        &quot;main-allocation.json.gz&quot;: &quot;2cd83cbbceccdf873fb1b4754d9aa17459803049900e397df6b3ef0c3d84dd29&quot;,
+        &quot;main-drop0.json.gz&quot;: &quot;067a76bed40d8b066c13be01fb6feb0517a3edf4263be8f66420c46f6ca7c3e3&quot;,
+        &quot;main-drop1.json.gz&quot;: &quot;15509059dc758d5b1f08cf834431159a9965420dd3ca241eecd8c0683b40855f&quot;,
+        &quot;main-drop2.json.gz&quot;: &quot;71bc3f523035e37a65c44fcc59b90775d3d16f7baed2e9a69168588cc83b90b9&quot;,
+        &quot;main-drop3.json.gz&quot;: &quot;7202e769b6eb1bff2e31bdaba0fdb4569e68a822c17f169927d8f63ec4772293&quot;,
+        &quot;main-drop4.json.gz&quot;: &quot;e850a8aa417b3f730c75f04b31d489ee8bee94136dbfad4786f39860c31bdf0a&quot;,
+        &quot;main-drop5.json.gz&quot;: &quot;abf0d320064df44d761fdb2ba663831360025e4bb5fb104273d0cc7ec5058731&quot;,
+        &quot;main-drop6.json.gz&quot;: &quot;8f4f5744057f2242acf95ece7eb478f1b39ece1d4c0f8ee68eecf0e794980925&quot;,
+        &quot;main-drop7.json.gz&quot;: &quot;fe874e945b818674e635ae07fee7eb2fca166df69500966c6b39d88548b51ee3&quot;,
+        &quot;main-noLong.json.gz&quot;: &quot;63761525209dc46cc30718e8c54247bf5dcb3f3b82342330c7893a1e97ad40c2&quot;,
+        &quot;main-noShort.json.gz&quot;: &quot;583e4742e332ee47e6a129839522ef0db87510848e405c6074965c16d23ce6a1&quot;,
+        &quot;main-plans.json.gz&quot;: &quot;e68a9f60d6ff70c5e6f3ee149d43845a09ce6b3dfe5c2cfa29df0d53a9c1f759&quot;,
+        &quot;main-risk-panel.json.gz&quot;: &quot;1e7d4c9868a5b63d4b4a6a118cd101c0f28a3d4a1c7a2313ed41bcd57da76176&quot;,
+        &quot;protocol.json&quot;: &quot;9442af22c95bd6441dbcf83097bcd040c89e062e4f5651b7e229b4ac98ae2492&quot;,
+        &quot;replays.json.gz&quot;: &quot;caed437844f7f878556c064dadbed824cb719cc20e0b7c0e2e4e159b8c844a76&quot;,
+        &quot;report.md&quot;: &quot;cfa45d4c52c6b3125fa6d75e42d9028913c9c380f569eee562f900d2d9ce4c18&quot;,
+        &quot;results.json&quot;: &quot;50ae4e68bad1191d4e900f120916ce7f3706ab1052d46489fe41190c11e3d6e3&quot;,
+        &quot;returns-cumulative.json.gz&quot;: &quot;40309062324becaf7bdf146c69aef6686895ea4b54f766a442cbadd28526c457&quot;,
+        &quot;returns-local.json.gz&quot;: &quot;ae38dbd6047efbe5cec667458d174fb37f4c7c39524a04a6c122a9d0d558d1e0&quot;,
+        &quot;stress-A0-no.json.gz&quot;: &quot;91bce7ea27cebbc16c5bfd23f51b84b254598c6f5d8ed85b74bff4f0039b16c6&quot;,
+        &quot;stress-A0-observe.json.gz&quot;: &quot;e2b3a9ec70f5218f468c59e570490949aba4a7f8037817ef93a6f53ed19bb21c&quot;,
+        &quot;stress-A0-trade.json.gz&quot;: &quot;1753a4c3b2827ee74fcce3f2ac010cc03626f6333b4c7a542b87818223bdc1cc&quot;,
+        &quot;stress-A0.json.gz&quot;: &quot;3f730f644b2524af742a75b9eea9ac5e53f37a1feee198203670b1dd09758c0e&quot;,
+        &quot;stress-A1-copy10.json.gz&quot;: &quot;7875757cf1260de0b5c6e89ea74f062bedaa662f9428884896fb55587f5445a7&quot;,
+        &quot;stress-A1-copy2.json.gz&quot;: &quot;189b925902991254839b0e45503778ab1d64a68e49423fbc2db7ccd363a1ed78&quot;,
+        &quot;stress-A1-copy5.json.gz&quot;: &quot;6e9447d862cb70f89e17d890033041cb6799b2c42a61e185b378714a70ee3bfa&quot;,
+        &quot;stress-A1-hi.json.gz&quot;: &quot;c94eb2442bd3359a7bdb28e366a0ca4565ab88f7a04dcf90b506d372a6d3fe79&quot;,
+        &quot;stress-A1-lo.json.gz&quot;: &quot;79daddc2ec29f5100c8f8a3d909e438a358a2973871790da5012e57ef7d7aa3b&quot;,
+        &quot;stress-A1-near10.json.gz&quot;: &quot;2c574e5f8e2f520daec69503a96002612ac0f24ae1757f7b70e16738bb0398da&quot;,
+        &quot;stress-A1-near2.json.gz&quot;: &quot;94745eba57b5e0c8b8524083baf7fa2fd21f0892171113c2379088cc187c0589&quot;,
+        &quot;stress-A1-near5.json.gz&quot;: &quot;2ac0767abd092e1f1314f672d42d7e91a08e56d05550e421083be294888a3eed&quot;,
+        &quot;stress-A1.json.gz&quot;: &quot;65ef57fb9ffed579333a4edbdb5e7c69641900ac8543f0214fae5c058d268e6d&quot;,
+        &quot;stress-A2-copy10.json.gz&quot;: &quot;ed299c6ea8975ddae7a33be97d6cf773a0255ce21c848fc8668b0dae81f0fbf2&quot;,
+        &quot;stress-A2-copy2.json.gz&quot;: &quot;2946aaa30339fa69132aac0821b66a23e334b186e2dacf87a7be5788155fdac8&quot;,
+        &quot;stress-A2-copy5.json.gz&quot;: &quot;2327f5607626e93f882d69098401d7ea5928f6fb0f038adbc92473c2131e60b5&quot;,
+        &quot;stress-A2-hi.json.gz&quot;: &quot;0466c5fe80593fdb8b8f5dd403dd94e18011dd9fa2e1a746ca2ea9f79dfe1d90&quot;,
+        &quot;stress-A2-lo.json.gz&quot;: &quot;1f472b3a1cc3cd7dad12ad795d0468080375fc3b5f81a479afe4688fa2547d1d&quot;,
+        &quot;stress-A2-near10.json.gz&quot;: &quot;dd610d6ed4e98bfc33957544daf21a5edfee463791cec227ee9870df3ca6f4f2&quot;,
+        &quot;stress-A2-near2.json.gz&quot;: &quot;83130712c01d0811f3de6ec75091e00edbb2e9e9b9556fb6ff108b0ef401617b&quot;,
+        &quot;stress-A2-near5.json.gz&quot;: &quot;55caf2e2535df88043935567efbdecd5d495091afce009aae3e28c3601d1f6ca&quot;,
+        &quot;stress-A2.json.gz&quot;: &quot;801207b299d308c0b9d5d0acbddcb9cc98fb2b1fb75ce82ccce23d7b59ebce6f&quot;,
+        &quot;stress-A3-copy10.json.gz&quot;: &quot;577661fda48dbca0d2057bc3f403a542ad45b498d10268252b38d6d48a4b1629&quot;,
+        &quot;stress-A3-copy2.json.gz&quot;: &quot;a7fd91e1f9ef40e2bf6ec2c59a5b726bd3516f999f0d7a0ccf488e56c4a76811&quot;,
+        &quot;stress-A3-copy5.json.gz&quot;: &quot;39772de39233a3db51ed3ad84e3aa7abdda64ec723e5c8e51cd21e2b98449d93&quot;,
+        &quot;stress-A3-hi.json.gz&quot;: &quot;b50a6dbfc0b3c998e1af0eab376b90f594f4757c6f9be2cfa44270e6612062c7&quot;,
+        &quot;stress-A3-lo.json.gz&quot;: &quot;2c5a2f78b08168e495e55a4e82eae6cfbf4d8423f5f29a1cf9156cbe4c37b13e&quot;,
+        &quot;stress-A3-near10.json.gz&quot;: &quot;445269a4606995e0542ded80b96bed7fb84f8ce063355c40d5bf6fa37e6ef5d0&quot;,
+        &quot;stress-A3-near2.json.gz&quot;: &quot;976f48c04d9389c4aab8a5f9fddf7e13ca13d0560b4e74f82137fe30d78cd7d0&quot;,
+        &quot;stress-A3-near5.json.gz&quot;: &quot;7b8edc11299505709c7c57925402c2736edd7f0b3ab99f12881898ad540e8c97&quot;,
+        &quot;stress-A3.json.gz&quot;: &quot;f90b9796402829198e9bb0ac4af16c62d15089b17089cab60e79f336e8451978&quot;,
+        &quot;stress-A4-copy10.json.gz&quot;: &quot;29503529bf07f5081ecd13252cc992acd3e675e8e016fcb2e059da1b2a5ccde8&quot;,
+        &quot;stress-A4-copy2.json.gz&quot;: &quot;1c6e28e9d2031b7eea5f3dbda31626daf9e7b65198dcdd52e752d6e61bc974fb&quot;,
+        &quot;stress-A4-copy5.json.gz&quot;: &quot;98600026c5f7ddccba0d76d38ccc1914922c0fa534a6ccbcff1a433283b6edee&quot;,
+        &quot;stress-A4-hi.json.gz&quot;: &quot;aa716ada25e349182d10f0651b929c641ee6881940a6a3e1d1446ad37e0407bf&quot;,
+        &quot;stress-A4-lo.json.gz&quot;: &quot;395d1930402c00c779aa383d74b8e9cc5175f2ade70f20a790fd6c3b428916fa&quot;,
+        &quot;stress-A4-near10.json.gz&quot;: &quot;b6bbc351647e202ca87a1c6ced63b6376aded200126813fde1057b23195ae5aa&quot;,
+        &quot;stress-A4-near2.json.gz&quot;: &quot;84e33cb001286bafd1931f2734b8b0539137dcb548e885e908b3201774c0bd35&quot;,
+        &quot;stress-A4-near5.json.gz&quot;: &quot;de22d63a8fa42adb4295bdea38c5a3b33338f3b98333f63b7b6ac4e9391347d3&quot;,
+        &quot;stress-A4.json.gz&quot;: &quot;fc48103932a5d6d5d42cc43529676b8b801162a4f5eee40da330d0fd77280f42&quot;,
+        &quot;stress-A5-copy10.json.gz&quot;: &quot;e792e1921fbc9c39e99c9d21ff58be2b3d09909f643ce8e22f0faf4d6556b056&quot;,
+        &quot;stress-A5-copy2.json.gz&quot;: &quot;e792e1921fbc9c39e99c9d21ff58be2b3d09909f643ce8e22f0faf4d6556b056&quot;,
+        &quot;stress-A5-copy5.json.gz&quot;: &quot;e792e1921fbc9c39e99c9d21ff58be2b3d09909f643ce8e22f0faf4d6556b056&quot;,
+        &quot;stress-A5-hi.json.gz&quot;: &quot;aaf5763ebc92ae7f8768161d7f36c8b231eb8017154fd8919c792a38166e0c01&quot;,
+        &quot;stress-A5-lo.json.gz&quot;: &quot;d324aa0538a44bd258a1505234463c365bc2ea81f21265b60d9726eb4d8c0198&quot;,
+        &quot;stress-A5-near10.json.gz&quot;: &quot;48d658bfdea06a161359c1ed3217b88ea14e5e9e469ec58e1466a7def1d4bb0f&quot;,
+        &quot;stress-A5-near2.json.gz&quot;: &quot;05c194ca41223a2ed262132d11b449333e4e22b80522ad4d63aa5dfced3c980d&quot;,
+        &quot;stress-A5-near5.json.gz&quot;: &quot;07b0112ae2d667f0378d97ea2ba2e63e701f2238faa8d7d9781df78e46fa7d69&quot;,
+        &quot;stress-A5.json.gz&quot;: &quot;e792e1921fbc9c39e99c9d21ff58be2b3d09909f643ce8e22f0faf4d6556b056&quot;,
+        &quot;stress-A6-copy10.json.gz&quot;: &quot;c6e1322b7316de611769a7eb3533d927888196df82be3f173fe75f1a716f426e&quot;,
+        &quot;stress-A6-copy2.json.gz&quot;: &quot;c6e1322b7316de611769a7eb3533d927888196df82be3f173fe75f1a716f426e&quot;,
+        &quot;stress-A6-copy5.json.gz&quot;: &quot;c6e1322b7316de611769a7eb3533d927888196df82be3f173fe75f1a716f426e&quot;,
+        &quot;stress-A6-hi.json.gz&quot;: &quot;7502deb6a798e97400aa8f336978b65bfb47ed40ca8ef2ee525b285263e1de18&quot;,
+        &quot;stress-A6-lo.json.gz&quot;: &quot;31dfc2d2dae8cd965c2726c5620e3e6fdc1ac986a0a238d9b538bbe6c2951c1c&quot;,
+        &quot;stress-A6-near10.json.gz&quot;: &quot;baf45f483e2700e5ee5ee4eae7069167f908fe670a3b8e5ac8a49cfe5eb18dcf&quot;,
+        &quot;stress-A6-near2.json.gz&quot;: &quot;2f305368887f163c9ccd182beef8fe8555cc4aa6405ffff4cc8a1e1079f8abc1&quot;,
+        &quot;stress-A6-near5.json.gz&quot;: &quot;d89daa98d88dd94b618b015e0efc59cf37dda7d53f5c23b3daca12b2f9d11580&quot;,
+        &quot;stress-A6.json.gz&quot;: &quot;c6e1322b7316de611769a7eb3533d927888196df82be3f173fe75f1a716f426e&quot;,
+        &quot;stress-A7-copy10.json.gz&quot;: &quot;c1a8d3fd387f2561cc36bca2d27c191aa9d7620c2668e492e2a17dc908442364&quot;,
+        &quot;stress-A7-copy2.json.gz&quot;: &quot;c1a8d3fd387f2561cc36bca2d27c191aa9d7620c2668e492e2a17dc908442364&quot;,
+        &quot;stress-A7-copy5.json.gz&quot;: &quot;c1a8d3fd387f2561cc36bca2d27c191aa9d7620c2668e492e2a17dc908442364&quot;,
+        &quot;stress-A7-hi.json.gz&quot;: &quot;03e98f98eda5e823eaa612a83ba04afc73d4aee5807646b84f0950584976f851&quot;,
+        &quot;stress-A7-lo.json.gz&quot;: &quot;63af4a42b41c33897202ee1b9fce1d28ff41f1998a8402876b3032cd9f7ded98&quot;,
+        &quot;stress-A7-near10.json.gz&quot;: &quot;d4a95e9a3f82d4d038bd2df5dca3e0363260850615bf6dcb4816a3b085cc4cc3&quot;,
+        &quot;stress-A7-near2.json.gz&quot;: &quot;8cecce1c76140d557df7def31a8616a55f0a920092d2cb0683149a3da3713197&quot;,
+        &quot;stress-A7-near5.json.gz&quot;: &quot;fbbb02e8ab9ed18ae337d27037fc296316505f28c2e4dba6001041186c8d3124&quot;,
+        &quot;stress-A7-no.json.gz&quot;: &quot;149f307012cd0bd856ba9417b8fea404b0b65ce063b262e7d5ac10fb40ad64ff&quot;,
+        &quot;stress-A7-observe.json.gz&quot;: &quot;49377a3407a521c81d347795b603225132ada1b6bcb11649452d9681155c0585&quot;,
+        &quot;stress-A7-trade.json.gz&quot;: &quot;75311712b7ad7cf50b5c838abe9124ff947c3249f70c81bd65c32bd57180e654&quot;,
+        &quot;stress-A7.json.gz&quot;: &quot;c1a8d3fd387f2561cc36bca2d27c191aa9d7620c2668e492e2a17dc908442364&quot;,
+        &quot;stress-Dfactor.json.gz&quot;: &quot;0c4f09f596aa8a3f3e7a33722afef1dc1a773088c61cfb50d101242357498ee1&quot;,
+        &quot;stress-Dhedge.json.gz&quot;: &quot;0d3c1edd70b70dec39a80222de4909599cd16c4583f957070f53a43368e25f28&quot;,
+        &quot;stress-Dmrc.json.gz&quot;: &quot;eb1113c4cae7750d7d31f8e9dc1b7b672890d9c911657b73e6267f9bfab6d57d&quot;,
+        &quot;stress-Dother.json.gz&quot;: &quot;6cebab8b3b4d0ae5e68e89811d00153ffbaa0110f351d1826c46463ae7d9d2a5&quot;,
+        &quot;stress-Dup.json.gz&quot;: &quot;9778de2ede77518b68b69eff2fe74aad6903169ce32c41f57c06ba90adcc5e06&quot;,
+        &quot;stress-Rcapital.json.gz&quot;: &quot;869e781dc51a03acfac5503b0fcb4615eb7d1e74b6801b26b4efc5bd1c4058cd&quot;,
+        &quot;stress-Rzero.json.gz&quot;: &quot;fb5345bc35d604936c59eae65fbdd4dec28958927e8a9a130906c12b43ebd41c&quot;,
+        &quot;stress-Tcov.json.gz&quot;: &quot;e60adc7fa82c27d72c808d585b9d8b58d4b581e481d0339554b6ae05f0025376&quot;,
+        &quot;stress-Tdown.json.gz&quot;: &quot;8556825a0b1914f46b2113055f032d5a957d79f76ad975072ea477528f0aca20&quot;,
+        &quot;stress-Tes.json.gz&quot;: &quot;9ef56aee8573f58561fbbd084fc13fcb95b7f1f0fcc6ac6f136de0553c4ec1f8&quot;,
+        &quot;stress-Tjoint.json.gz&quot;: &quot;e1777c520369a596595908fe79f7c88817b34609478580e1955a7c93a189a3d4&quot;,
+        &quot;stress-allocation.json.gz&quot;: &quot;e77b6c2eb3e4774634e5694fb52d08bad168ddb3c416a8a946cb5af00e98d939&quot;,
+        &quot;stress-drop0.json.gz&quot;: &quot;a5aa2fa44d3f471485581b63b6b4ab7391ba94c5df22c0db7760f33cfe66ffe2&quot;,
+        &quot;stress-drop1.json.gz&quot;: &quot;4720a3236e4cc7bb88472aa56328506a745fbae69c16706b636a142966b3814b&quot;,
+        &quot;stress-drop2.json.gz&quot;: &quot;aadc1333a95f350a62920a760d0fa166204657bc0331779aa27dd8cf6963ff3e&quot;,
+        &quot;stress-drop3.json.gz&quot;: &quot;9b50919120475321344fff249968bce4a4ff872b8a2d952d73689ab7881f614e&quot;,
+        &quot;stress-drop4.json.gz&quot;: &quot;f2fb88e26e32769049d83d2f3b2793e977d12be0e1711b74fa6b7d16671bd57d&quot;,
+        &quot;stress-drop5.json.gz&quot;: &quot;72579b7d6c45640eb5407245728e8180a3c3f95d0c8695d0db1a1f5e09a7e82e&quot;,
+        &quot;stress-drop6.json.gz&quot;: &quot;c922c645c348c749c7268702efa971d2fd977956324561852048830d71e35692&quot;,
+        &quot;stress-drop7.json.gz&quot;: &quot;53f8efa790c4a69d3e8b6d54c7b41351283672c32cfd1677faeeb9914a3deb77&quot;,
+        &quot;stress-noLong.json.gz&quot;: &quot;bb1f13c6bf370c7cc54362f8b9b0776d701d7b6c30add300c4563af30892b629&quot;,
+        &quot;stress-noShort.json.gz&quot;: &quot;db41c92d2c814d950b03fc0648549b7f66a1d86eef13d7a3108d223a0bf1a525&quot;,
+        &quot;stress-plans.json.gz&quot;: &quot;34f8b63809fecaf69948b5d9a7c22dc3305999ed6365b13559f567c193d002bd&quot;,
+        &quot;stress-risk-panel.json.gz&quot;: &quot;67712972fcf6089530e40592807399ebbfb17ee4851c0319f57038db53b842a2&quot;,
+        &quot;summary.json&quot;: &quot;fe00f2a159d1609499d91a3aef4c400e6fc32afa942e70be262bb41b3d5da7ba&quot;
+      }
+    }
+  },
+  &quot;execution&quot;: &quot;252期预热，纽约共同收盘定点、北京08被动、分钟只估成交和风险。入篮日已知成员，倒波配置收盘决策下一轮生效。延迟为加密订单和V7外层系数各迟一轮。原生独立七合约。压力冲击各合约逆向severe×1.1。&quot;,
+  &quot;parameters&quot;: {
+    &quot;control&quot;: &quot;Z3.73-20@0.1.0&quot;,
+    &quot;diagnostic&quot;: &quot;O及I各六个顺序的对数终值Shapley和边际范围，另逐日按log(1+r)/r分摊到币种毛利、资金费、手续费和V7净额，四个点比较原Z4另加因子组。保留历史对照，旧A1至A5差包含所有非配置变化，不再开关保护。&quot;,
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;ids&quot;: {
+      &quot;E&quot;: &quot;Z4-L-E@0.1.0&quot;,
+      &quot;E-90&quot;: &quot;Z4-L-E-90@0.1.0&quot;,
+      &quot;E-95&quot;: &quot;Z4-L-E-95@0.1.0&quot;,
+      &quot;F&quot;: &quot;Z4-L-F@0.1.0&quot;,
+      &quot;F-90&quot;: &quot;Z4-L-F-90@0.1.0&quot;,
+      &quot;F-95&quot;: &quot;Z4-L-F-95@0.1.0&quot;,
+      &quot;FAC&quot;: &quot;Z4-L-FAC@0.1.0&quot;,
+      &quot;FAC-90&quot;: &quot;Z4-L-FAC-90@0.1.0&quot;,
+      &quot;FAC-95&quot;: &quot;Z4-L-FAC-95@0.1.0&quot;,
+      &quot;H&quot;: &quot;Z4-L-H@0.1.0&quot;,
+      &quot;H-90&quot;: &quot;Z4-L-H-90@0.1.0&quot;,
+      &quot;H-95&quot;: &quot;Z4-L-H-95@0.1.0&quot;,
+      &quot;HRP&quot;: &quot;Z4-L-HRP@0.1.0&quot;,
+      &quot;HRP-90&quot;: &quot;Z4-L-HRP-90@0.1.0&quot;,
+      &quot;HRP-95&quot;: &quot;Z4-L-HRP-95@0.1.0&quot;,
+      &quot;I1&quot;: &quot;Z4-L-I1@0.1.0&quot;,
+      &quot;I1-90&quot;: &quot;Z4-L-I1-90@0.1.0&quot;,
+      &quot;I1-95&quot;: &quot;Z4-L-I1-95@0.1.0&quot;,
+      &quot;I2&quot;: &quot;Z4-L-I2@0.1.0&quot;,
+      &quot;I3&quot;: &quot;Z4-L-I3@0.1.0&quot;,
+      &quot;I3-90&quot;: &quot;Z4-L-I3-90@0.1.0&quot;,
+      &quot;I3-95&quot;: &quot;Z4-L-I3-95@0.1.0&quot;,
+      &quot;I4&quot;: &quot;Z4-L-I4@0.1.0&quot;,
+      &quot;I5&quot;: &quot;Z4-L-I5@0.1.0&quot;,
+      &quot;I6&quot;: &quot;Z4-L-I6@0.1.0&quot;,
+      &quot;I7&quot;: &quot;Z4-L-I7@0.1.0&quot;,
+      &quot;I7-90&quot;: &quot;Z4-L-I7-90@0.1.0&quot;,
+      &quot;I7-95&quot;: &quot;Z4-L-I7-95@0.1.0&quot;,
+      &quot;O0&quot;: &quot;Z4-L-O0@0.1.0&quot;,
+      &quot;O1&quot;: &quot;Z4-L-O1@0.1.0&quot;,
+      &quot;O1-90&quot;: &quot;Z4-L-O1-90@0.1.0&quot;,
+      &quot;O1-95&quot;: &quot;Z4-L-O1-95@0.1.0&quot;,
+      &quot;O2&quot;: &quot;Z4-L-O2@0.1.0&quot;,
+      &quot;O3&quot;: &quot;Z4-L-O3@0.1.0&quot;,
+      &quot;O3-90&quot;: &quot;Z4-L-O3-90@0.1.0&quot;,
+      &quot;O3-95&quot;: &quot;Z4-L-O3-95@0.1.0&quot;,
+      &quot;O4&quot;: &quot;Z4-L-O4@0.1.0&quot;,
+      &quot;O5&quot;: &quot;Z4-L-O5@0.1.0&quot;,
+      &quot;O6&quot;: &quot;Z4-L-O6@0.1.0&quot;,
+      &quot;O7&quot;: &quot;Z4-L-O7@0.1.0&quot;,
+      &quot;O7-90&quot;: &quot;Z4-L-O7-90@0.1.0&quot;,
+      &quot;O7-95&quot;: &quot;Z4-L-O7-95@0.1.0&quot;,
+      &quot;RP&quot;: &quot;Z4-L-RP@0.1.0&quot;,
+      &quot;RP-90&quot;: &quot;Z4-L-RP-90@0.1.0&quot;,
+      &quot;RP-95&quot;: &quot;Z4-L-RP-95@0.1.0&quot;
+    },
+    &quot;inner&quot;: &quot;从E起三开关全组合，位1加密内部改为原A2倒波比例，位2半导体内部同理，位4释放两组总额为八腿倒波权重之和。其余RP、HRP、FAC从E单独换配置至原A3至A5，原始权重已因果滞后。90/95为从指定前序走90/95%的配置差额。各自重新计算保护。&quot;,
+    &quot;neighbors&quot;: {
+      &quot;E&quot;: [
+        &quot;E-90&quot;,
+        &quot;E-95&quot;
+      ],
+      &quot;F&quot;: [
+        &quot;F-90&quot;,
+        &quot;F-95&quot;
+      ],
+      &quot;FAC&quot;: [
+        &quot;FAC-90&quot;,
+        &quot;FAC-95&quot;
+      ],
+      &quot;H&quot;: [
+        &quot;H-90&quot;,
+        &quot;H-95&quot;
+      ],
+      &quot;HRP&quot;: [
+        &quot;HRP-90&quot;,
+        &quot;HRP-95&quot;
+      ],
+      &quot;I1&quot;: [
+        &quot;I1-90&quot;,
+        &quot;I1-95&quot;
+      ],
+      &quot;I3&quot;: [
+        &quot;I3-90&quot;,
+        &quot;I3-95&quot;
+      ],
+      &quot;I7&quot;: [
+        &quot;I7-90&quot;,
+        &quot;I7-95&quot;
+      ],
+      &quot;O1&quot;: [
+        &quot;O1-90&quot;,
+        &quot;O1-95&quot;
+      ],
+      &quot;O3&quot;: [
+        &quot;O3-90&quot;,
+        &quot;O3-95&quot;
+      ],
+      &quot;O7&quot;: [
+        &quot;O7-90&quot;,
+        &quot;O7-95&quot;
+      ],
+      &quot;RP&quot;: [
+        &quot;RP-90&quot;,
+        &quot;RP-95&quot;
+      ]
+    },
+    &quot;outer&quot;: &quot;O0至O7为完整三开关，位1去35/65目标夹限，位2去25百分点偏离带，位4由双月改为每日共同收盘审查含执行日。原始起点按前一期初始化。F仅将日倒波动改为50/50，H按已入篮腿数分配两类，E统一按四份原分量定义每腿。&quot;,
+    &quot;prior&quot;: [
+      &quot;Z3.73-0@0.1.0&quot;,
+      &quot;Z3.73-10@0.1.0&quot;,
+      &quot;Z3.73-20@0.1.0&quot;,
+      &quot;Z3.73-30@0.1.0&quot;,
+      &quot;Z3.73-40@0.1.0&quot;,
+      &quot;Z3.73-50@0.1.0&quot;,
+      &quot;Z3.74-42@0.1.0&quot;,
+      &quot;Z3.74-63@0.1.0&quot;,
+      &quot;Z3.74-84@0.1.0&quot;,
+      &quot;Z3.75-42@0.1.0&quot;,
+      &quot;Z3.75-63@0.1.0&quot;,
+      &quot;Z3.75-84@0.1.0&quot;,
+      &quot;Z3.76-42@0.1.0&quot;,
+      &quot;Z3.76-63@0.1.0&quot;,
+      &quot;Z3.76-84@0.1.0&quot;,
+      &quot;Z3.69-25@0.1.0&quot;,
+      &quot;Z3.69-50@0.1.0&quot;,
+      &quot;Z3.69-75@0.1.0&quot;,
+      &quot;Z3.70-5@0.1.0&quot;,
+      &quot;Z3.70-10@0.1.0&quot;,
+      &quot;Z3.70-15@0.1.0&quot;,
+      &quot;Z3.71-25@0.1.0&quot;,
+      &quot;Z3.71-50@0.1.0&quot;,
+      &quot;Z3.71-75@0.1.0&quot;,
+      &quot;Z3.72-42@0.1.0&quot;,
+      &quot;Z3.72-63@0.1.0&quot;,
+      &quot;Z3.72-84@0.1.0&quot;,
+      &quot;Z3.71-66-50@0.1.0&quot;,
+      &quot;Z3.66-14@0.1.0&quot;,
+      &quot;Z3.66-21@0.1.0&quot;,
+      &quot;Z3.66-28@0.1.0&quot;,
+      &quot;Z3.67-10@0.1.0&quot;,
+      &quot;Z3.67-15@0.1.0&quot;,
+      &quot;Z3.67-20@0.1.0&quot;,
+      &quot;Z3.68-42@0.1.0&quot;,
+      &quot;Z3.68-63@0.1.0&quot;,
+      &quot;Z3.68-84@0.1.0&quot;,
+      &quot;Z3.51-no-short-b50@0.1.0&quot;,
+      &quot;Z3.51-no-short@0.1.0&quot;,
+      &quot;Z3.51-no-short-b70@0.1.0&quot;,
+      &quot;Z3.51-b60@0.1.0&quot;,
+      &quot;Z3.51-b40@0.1.0&quot;,
+      &quot;Z3.51-b50@0.1.0&quot;,
+      &quot;Z3.51-b70@0.1.0&quot;,
+      &quot;Z3.55-x1@0.1.0&quot;,
+      &quot;Z3.51-free-short@0.1.0&quot;,
+      &quot;Z3.66-n21@0.1.0&quot;,
+      &quot;Z3.66-n42@0.1.0&quot;,
+      &quot;Z3.66-n63@0.1.0&quot;,
+      &quot;Z3.67-n21@0.1.0&quot;,
+      &quot;Z3.67-n42@0.1.0&quot;,
+      &quot;Z3.67-n63@0.1.0&quot;,
+      &quot;Z3.68-n21@0.1.0&quot;,
+      &quot;Z3.68-n42@0.1.0&quot;,
+      &quot;Z3.68-n63@0.1.0&quot;,
+      &quot;Z3.69-x1.5@0.1.0&quot;,
+      &quot;Z3.69-x2@0.1.0&quot;,
+      &quot;Z3.69-x2.5@0.1.0&quot;,
+      &quot;Z3.70-x1.5@0.1.0&quot;,
+      &quot;Z3.70-x2@0.1.0&quot;,
+      &quot;Z3.70-x2.5@0.1.0&quot;,
+      &quot;Z3.71-x5@0.1.0&quot;,
+      &quot;Z3.71-x10@0.1.0&quot;,
+      &quot;Z3.71-x20@0.1.0&quot;,
+      &quot;Z3.77-000-0@0.1.0&quot;,
+      &quot;Z3.77-000-20@0.1.0&quot;,
+      &quot;Z3.77-001-flat@0.1.0&quot;,
+      &quot;Z3.77-001-0@0.1.0&quot;,
+      &quot;Z3.77-001-20@0.1.0&quot;,
+      &quot;Z3.77-010-flat@0.1.0&quot;,
+      &quot;Z3.77-010-0@0.1.0&quot;,
+      &quot;Z3.77-010-20@0.1.0&quot;,
+      &quot;Z3.77-011-flat@0.1.0&quot;,
+      &quot;Z3.77-011-0@0.1.0&quot;,
+      &quot;Z3.77-011-20@0.1.0&quot;,
+      &quot;Z3.77-100-flat@0.1.0&quot;,
+      &quot;Z3.77-100-0@0.1.0&quot;,
+      &quot;Z3.77-100-20@0.1.0&quot;,
+      &quot;Z3.77-101-flat@0.1.0&quot;,
+      &quot;Z3.77-101-0@0.1.0&quot;,
+      &quot;Z3.77-101-20@0.1.0&quot;,
+      &quot;Z3.77-110-flat@0.1.0&quot;,
+      &quot;Z3.77-110-0@0.1.0&quot;,
+      &quot;Z3.77-110-20@0.1.0&quot;,
+      &quot;Z3.20-p85@0.1.0&quot;,
+      &quot;Z3.77-011-10@0.1.0&quot;,
+      &quot;Z3.77-011-30@0.1.0&quot;,
+      &quot;Z3.77-101-10@0.1.0&quot;,
+      &quot;Z3.77-101-30@0.1.0&quot;,
+      &quot;Z3.77-001-10@0.1.0&quot;,
+      &quot;Z3.77-001-30@0.1.0&quot;,
+      &quot;Z3.77-110-10@0.1.0&quot;,
+      &quot;Z3.77-110-30@0.1.0&quot;,
+      &quot;Z3.73-5@0.1.0&quot;,
+      &quot;Z3.73-15@0.1.0&quot;,
+      &quot;Z3.78-three@0.1.0&quot;,
+      &quot;Z3.79-three-0@0.1.0&quot;,
+      &quot;Z3.79-three-5@0.1.0&quot;,
+      &quot;Z3.79-three-10@0.1.0&quot;,
+      &quot;Z3.79-three-15@0.1.0&quot;,
+      &quot;Z3.79-three-20@0.1.0&quot;,
+      &quot;Z3.79-three-30@0.1.0&quot;,
+      &quot;Z3.79-three-40@0.1.0&quot;,
+      &quot;Z3.79-three-50@0.1.0&quot;,
+      &quot;Z3.79-three-60@0.1.0&quot;,
+      &quot;A1&quot;,
+      &quot;A1-lo&quot;,
+      &quot;A1-hi&quot;,
+      &quot;A2&quot;,
+      &quot;A2-lo&quot;,
+      &quot;A2-hi&quot;,
+      &quot;A3&quot;,
+      &quot;A3-lo&quot;,
+      &quot;A3-hi&quot;,
+      &quot;A4&quot;,
+      &quot;A4-lo&quot;,
+      &quot;A4-hi&quot;,
+      &quot;A5&quot;,
+      &quot;A5-lo&quot;,
+      &quot;A5-hi&quot;,
+      &quot;A6&quot;,
+      &quot;A6-lo&quot;,
+      &quot;A6-hi&quot;,
+      &quot;A7&quot;,
+      &quot;A7-lo&quot;,
+      &quot;A7-hi&quot;,
+      &quot;Dfactor&quot;,
+      &quot;Dmrc&quot;,
+      &quot;Dup&quot;,
+      &quot;Dother&quot;,
+      &quot;Dhedge&quot;,
+      &quot;Tcov&quot;,
+      &quot;Tdown&quot;,
+      &quot;Tes&quot;,
+      &quot;Tjoint&quot;,
+      &quot;Rcapital&quot;,
+      &quot;Rzero&quot;,
+      &quot;Z4-B@0.1.0&quot;
+    ],
+    &quot;safeguards&quot;: &quot;底层八腿与日历、1.05、加密30%原趋势公式按新暴露重算，21/252期动态预算5点步长、上限1.20、原预测递推保证金及成交保护全部开启。长窗沿用Z3的V7净代理，分量调整额外费用另算敏感性。无新信号，历史诊断，无自动晋升。&quot;,
+    &quot;sequence&quot;: [
+      &quot;O0&quot;,
+      &quot;O1&quot;,
+      &quot;O3&quot;,
+      &quot;O7&quot;,
+      &quot;F&quot;,
+      &quot;H&quot;,
+      &quot;E&quot;,
+      &quot;I1&quot;,
+      &quot;I3&quot;,
+      &quot;I7&quot;
+    ],
+    &quot;support&quot;: {
+      &quot;main&quot;: {
+        &quot;check&quot;: {
+          &quot;0.3&quot;: {
+            &quot;0.2&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.25&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.3&quot;: [
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;above&quot;: [],
+            &quot;below&quot;: [
+              &quot;2021-11-01&quot;,
+              &quot;2022-01-03&quot;,
+              &quot;2022-03-01&quot;,
+              &quot;2022-07-01&quot;,
+              &quot;2022-09-01&quot;,
+              &quot;2025-09-02&quot;
+            ],
+            &quot;inside&quot;: [
+              &quot;2022-05-02&quot;,
+              &quot;2022-11-01&quot;,
+              &quot;2023-01-03&quot;,
+              &quot;2023-03-01&quot;,
+              &quot;2023-05-01&quot;,
+              &quot;2023-07-03&quot;,
+              &quot;2023-09-01&quot;,
+              &quot;2023-11-01&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2024-03-01&quot;,
+              &quot;2024-05-01&quot;,
+              &quot;2024-07-01&quot;,
+              &quot;2024-09-03&quot;,
+              &quot;2024-11-01&quot;,
+              &quot;2025-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-11-03&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-03-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;,
+              &quot;2026-09-01&quot;,
+              &quot;2026-11-02&quot;
+            ]
+          },
+          &quot;0.35&quot;: {
+            &quot;0.2&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.25&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.3&quot;: [
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;above&quot;: [
+              &quot;2026-09-01&quot;,
+              &quot;2026-11-02&quot;
+            ],
+            &quot;below&quot;: [
+              &quot;2021-11-01&quot;,
+              &quot;2022-01-03&quot;,
+              &quot;2022-03-01&quot;,
+              &quot;2022-05-02&quot;,
+              &quot;2022-07-01&quot;,
+              &quot;2022-09-01&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2025-11-03&quot;
+            ],
+            &quot;inside&quot;: [
+              &quot;2022-11-01&quot;,
+              &quot;2023-01-03&quot;,
+              &quot;2023-03-01&quot;,
+              &quot;2023-05-01&quot;,
+              &quot;2023-07-03&quot;,
+              &quot;2023-09-01&quot;,
+              &quot;2023-11-01&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2024-03-01&quot;,
+              &quot;2024-05-01&quot;,
+              &quot;2024-07-01&quot;,
+              &quot;2024-09-03&quot;,
+              &quot;2024-11-01&quot;,
+              &quot;2025-01-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-03-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ]
+          },
+          &quot;0.4&quot;: {
+            &quot;0.2&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2025-11-03&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.25&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.3&quot;: [
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;above&quot;: [
+              &quot;2026-09-01&quot;,
+              &quot;2026-11-02&quot;
+            ],
+            &quot;below&quot;: [
+              &quot;2021-11-01&quot;,
+              &quot;2022-01-03&quot;,
+              &quot;2022-03-01&quot;,
+              &quot;2022-05-02&quot;,
+              &quot;2022-07-01&quot;,
+              &quot;2022-09-01&quot;,
+              &quot;2022-11-01&quot;,
+              &quot;2025-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2025-11-03&quot;
+            ],
+            &quot;inside&quot;: [
+              &quot;2023-01-03&quot;,
+              &quot;2023-03-01&quot;,
+              &quot;2023-05-01&quot;,
+              &quot;2023-07-03&quot;,
+              &quot;2023-09-01&quot;,
+              &quot;2023-11-01&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2024-03-01&quot;,
+              &quot;2024-05-01&quot;,
+              &quot;2024-07-01&quot;,
+              &quot;2024-09-03&quot;,
+              &quot;2024-11-01&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-03-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ]
+          }
+        },
+        &quot;dates&quot;: [
+          &quot;2021-11-01&quot;,
+          &quot;2022-01-03&quot;,
+          &quot;2022-03-01&quot;,
+          &quot;2022-05-02&quot;,
+          &quot;2022-07-01&quot;,
+          &quot;2022-09-01&quot;,
+          &quot;2022-11-01&quot;,
+          &quot;2023-01-03&quot;,
+          &quot;2023-03-01&quot;,
+          &quot;2023-05-01&quot;,
+          &quot;2023-07-03&quot;,
+          &quot;2023-09-01&quot;,
+          &quot;2023-11-01&quot;,
+          &quot;2024-01-02&quot;,
+          &quot;2024-03-01&quot;,
+          &quot;2024-05-01&quot;,
+          &quot;2024-07-01&quot;,
+          &quot;2024-09-03&quot;,
+          &quot;2024-11-01&quot;,
+          &quot;2025-01-02&quot;,
+          &quot;2025-03-03&quot;,
+          &quot;2025-05-01&quot;,
+          &quot;2025-07-01&quot;,
+          &quot;2025-09-02&quot;,
+          &quot;2025-11-03&quot;,
+          &quot;2026-01-02&quot;,
+          &quot;2026-03-02&quot;,
+          &quot;2026-05-01&quot;,
+          &quot;2026-07-01&quot;,
+          &quot;2026-09-01&quot;,
+          &quot;2026-11-02&quot;
+        ],
+        &quot;init&quot;: 0.19556502242241527
+      },
+      &quot;stress&quot;: {
+        &quot;check&quot;: {
+          &quot;0.3&quot;: {
+            &quot;0.2&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.25&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.3&quot;: [
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;above&quot;: [],
+            &quot;below&quot;: [
+              &quot;2021-11-01&quot;,
+              &quot;2022-01-03&quot;,
+              &quot;2022-03-01&quot;,
+              &quot;2022-07-01&quot;,
+              &quot;2022-09-01&quot;,
+              &quot;2025-09-02&quot;
+            ],
+            &quot;inside&quot;: [
+              &quot;2022-05-02&quot;,
+              &quot;2022-11-01&quot;,
+              &quot;2023-01-03&quot;,
+              &quot;2023-03-01&quot;,
+              &quot;2023-05-01&quot;,
+              &quot;2023-07-03&quot;,
+              &quot;2023-09-01&quot;,
+              &quot;2023-11-01&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2024-03-01&quot;,
+              &quot;2024-05-01&quot;,
+              &quot;2024-07-01&quot;,
+              &quot;2024-09-03&quot;,
+              &quot;2024-11-01&quot;,
+              &quot;2025-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-11-03&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-03-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;,
+              &quot;2026-09-01&quot;,
+              &quot;2026-11-02&quot;
+            ]
+          },
+          &quot;0.35&quot;: {
+            &quot;0.2&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.25&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.3&quot;: [
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;above&quot;: [
+              &quot;2026-09-01&quot;,
+              &quot;2026-11-02&quot;
+            ],
+            &quot;below&quot;: [
+              &quot;2021-11-01&quot;,
+              &quot;2022-01-03&quot;,
+              &quot;2022-03-01&quot;,
+              &quot;2022-05-02&quot;,
+              &quot;2022-07-01&quot;,
+              &quot;2022-09-01&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;
+            ],
+            &quot;inside&quot;: [
+              &quot;2022-11-01&quot;,
+              &quot;2023-01-03&quot;,
+              &quot;2023-03-01&quot;,
+              &quot;2023-05-01&quot;,
+              &quot;2023-07-03&quot;,
+              &quot;2023-09-01&quot;,
+              &quot;2023-11-01&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2024-03-01&quot;,
+              &quot;2024-05-01&quot;,
+              &quot;2024-07-01&quot;,
+              &quot;2024-09-03&quot;,
+              &quot;2024-11-01&quot;,
+              &quot;2025-01-02&quot;,
+              &quot;2025-11-03&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-03-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ]
+          },
+          &quot;0.4&quot;: {
+            &quot;0.2&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2025-11-03&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.25&quot;: [
+              &quot;2023-07-03&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;0.3&quot;: [
+              &quot;2025-09-02&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-07-01&quot;
+            ],
+            &quot;above&quot;: [
+              &quot;2026-09-01&quot;,
+              &quot;2026-11-02&quot;
+            ],
+            &quot;below&quot;: [
+              &quot;2021-11-01&quot;,
+              &quot;2022-01-03&quot;,
+              &quot;2022-03-01&quot;,
+              &quot;2022-05-02&quot;,
+              &quot;2022-07-01&quot;,
+              &quot;2022-09-01&quot;,
+              &quot;2022-11-01&quot;,
+              &quot;2025-01-02&quot;,
+              &quot;2025-03-03&quot;,
+              &quot;2025-05-01&quot;,
+              &quot;2025-07-01&quot;,
+              &quot;2025-09-02&quot;,
+              &quot;2025-11-03&quot;
+            ],
+            &quot;inside&quot;: [
+              &quot;2023-01-03&quot;,
+              &quot;2023-03-01&quot;,
+              &quot;2023-05-01&quot;,
+              &quot;2023-07-03&quot;,
+              &quot;2023-09-01&quot;,
+              &quot;2023-11-01&quot;,
+              &quot;2024-01-02&quot;,
+              &quot;2024-03-01&quot;,
+              &quot;2024-05-01&quot;,
+              &quot;2024-07-01&quot;,
+              &quot;2024-09-03&quot;,
+              &quot;2024-11-01&quot;,
+              &quot;2026-01-02&quot;,
+              &quot;2026-03-02&quot;,
+              &quot;2026-05-01&quot;,
+              &quot;2026-07-01&quot;
+            ]
+          }
+        },
+        &quot;dates&quot;: [
+          &quot;2021-11-01&quot;,
+          &quot;2022-01-03&quot;,
+          &quot;2022-03-01&quot;,
+          &quot;2022-05-02&quot;,
+          &quot;2022-07-01&quot;,
+          &quot;2022-09-01&quot;,
+          &quot;2022-11-01&quot;,
+          &quot;2023-01-03&quot;,
+          &quot;2023-03-01&quot;,
+          &quot;2023-05-01&quot;,
+          &quot;2023-07-03&quot;,
+          &quot;2023-09-01&quot;,
+          &quot;2023-11-01&quot;,
+          &quot;2024-01-02&quot;,
+          &quot;2024-03-01&quot;,
+          &quot;2024-05-01&quot;,
+          &quot;2024-07-01&quot;,
+          &quot;2024-09-03&quot;,
+          &quot;2024-11-01&quot;,
+          &quot;2025-01-02&quot;,
+          &quot;2025-03-03&quot;,
+          &quot;2025-05-01&quot;,
+          &quot;2025-07-01&quot;,
+          &quot;2025-09-02&quot;,
+          &quot;2025-11-03&quot;,
+          &quot;2026-01-02&quot;,
+          &quot;2026-03-02&quot;,
+          &quot;2026-05-01&quot;,
+          &quot;2026-07-01&quot;,
+          &quot;2026-09-01&quot;,
+          &quot;2026-11-02&quot;
+        ],
+        &quot;init&quot;: 0.19718084217428414
+      }
+    }
+  },
+  &quot;scoring&quot;: &quot;归因优先，不选冠军。按z2-robustness@1.0.0审计，双成本较低Calmar，去126预热，126/252首尾、历史累计与本轮6/8块、DSR、原13段交叉最佳撤销，平均名义/等波动事后归因，504扩训隔一轮126一折，全族及中心邻域。独立前瞻缺失。&quot;,
+  &quot;strategy_id&quot;: &quot;Z4-L&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-12-10&quot;,
+    [
+      &quot;2026-07-29&quot;,
+      &quot;2026-12-10&quot;
+    ]
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>e287bdbd8e930573683254317c3c7ad399fdf0ec642d7b34d6a491618162f2f6</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z4-L&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 40 / 40 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / E</td><td>1.8742317</td><td>0.26339486</td><td>7.1156731</td><td>2.0592628</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / F</td><td>1.7342112</td><td>0.24580591</td><td>7.0552054</td><td>2.0941056</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / H</td><td>1.7455173</td><td>0.24060006</td><td>7.2548496</td><td>2.1107418</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / I1</td><td>1.4470177</td><td>0.25387109</td><td>5.6998131</td><td>1.9847814</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / I3</td><td>1.3667825</td><td>0.24257502</td><td>5.6344734</td><td>1.9754325</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / I7</td><td>1.2843247</td><td>0.23485961</td><td>5.4684783</td><td>1.9255204</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / O0</td><td>2.0941832</td><td>0.26132561</td><td>8.013693</td><td>2.1867807</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / O1</td><td>2.1523637</td><td>0.28249585</td><td>7.6190983</td><td>2.1779541</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / O3</td><td>1.9207638</td><td>0.26944965</td><td>7.1284703</td><td>2.1469756</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / main / O7</td><td>1.8051664</td><td>0.26417137</td><td>6.8333159</td><td>2.1734973</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / E</td><td>1.6188248</td><td>0.33117913</td><td>4.8880643</td><td>1.9081143</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / F</td><td>1.5139729</td><td>0.26224813</td><td>5.7730551</td><td>1.9417119</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / H</td><td>1.5325242</td><td>0.24527127</td><td>6.2482827</td><td>1.9609683</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / I1</td><td>1.2697753</td><td>0.26762376</td><td>4.7446284</td><td>1.8384778</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / I3</td><td>1.2005325</td><td>0.27353095</td><td>4.3890187</td><td>1.8275694</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / I7</td><td>1.1173533</td><td>0.2642659</td><td>4.2281403</td><td>1.7705497</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / O0</td><td>1.8659269</td><td>0.27993458</td><td>6.6655821</td><td>2.0567185</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / O1</td><td>1.7507774</td><td>0.30376994</td><td>5.7634977</td><td>1.9807937</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / O3</td><td>1.6976361</td><td>0.30116286</td><td>5.636937</td><td>2.0064837</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td>results / results / stress / O7</td><td>1.5951718</td><td>0.2705768</td><td>5.8954494</td><td>2.0276419</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / E</td><td>1.8742317</td><td>0.26339486</td><td>7.1156731</td><td>2.0592628</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / F</td><td>1.7342112</td><td>0.24580591</td><td>7.0552054</td><td>2.0941056</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / H</td><td>1.7455173</td><td>0.24060006</td><td>7.2548496</td><td>2.1107418</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / I1</td><td>1.4470177</td><td>0.25387109</td><td>5.6998131</td><td>1.9847814</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / I3</td><td>1.3667825</td><td>0.24257502</td><td>5.6344734</td><td>1.9754325</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / I7</td><td>1.2843247</td><td>0.23485961</td><td>5.4684783</td><td>1.9255204</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / O0</td><td>2.0941832</td><td>0.26132561</td><td>8.013693</td><td>2.1867807</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / O1</td><td>2.1523637</td><td>0.28249585</td><td>7.6190983</td><td>2.1779541</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / O3</td><td>1.9207638</td><td>0.26944965</td><td>7.1284703</td><td>2.1469756</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / main / O7</td><td>1.8051664</td><td>0.26417137</td><td>6.8333159</td><td>2.1734973</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / E</td><td>1.6188248</td><td>0.33117913</td><td>4.8880643</td><td>1.9081143</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / F</td><td>1.5139729</td><td>0.26224813</td><td>5.7730551</td><td>1.9417119</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / H</td><td>1.5325242</td><td>0.24527127</td><td>6.2482827</td><td>1.9609683</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / I1</td><td>1.2697753</td><td>0.26762376</td><td>4.7446284</td><td>1.8384778</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / I3</td><td>1.2005325</td><td>0.27353095</td><td>4.3890187</td><td>1.8275694</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / I7</td><td>1.1173533</td><td>0.2642659</td><td>4.2281403</td><td>1.7705497</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / O0</td><td>1.8659269</td><td>0.27993458</td><td>6.6655821</td><td>2.0567185</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / O1</td><td>1.7507774</td><td>0.30376994</td><td>5.7634977</td><td>1.9807937</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / O3</td><td>1.6976361</td><td>0.30116286</td><td>5.636937</td><td>2.0064837</td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td>results / stress / O7</td><td>1.5951718</td><td>0.2705768</td><td>5.8954494</td><td>2.0276419</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z4-L 逐层放开配置约束
+
+**主要损失来自加密内部配置和再平衡时点。** 等资金转成八腿倒波动，分别改变加密内部、V7 内部和两者总额，按全部六种顺序平均，加密内部解释对数财富损失的 70.4% / 70.4% 左右。直接去掉目标边界的影响较小且双成本方向相反。
+
+从正式 Z3.73-20@0.1.0 出发，保留 JM8、V7 信号，1.05 倍、加密 30% 趋势、21/252 期下行动态预算、每日 5 点步进、上行 1.20 上限、预测与成交保证金保护。全程同一 10 万 USDT 初始权益。下文斜线前后分别为 10 / 30 bp，后者也将成交参与上限从 1% 降至 0.5%。共同收盘 Calmar 与自然日最大回撤分别计算。
+
+## 每行只改变上一行中的一个条件
+
+2021-10-06 至 2026-12-10，1,300 期。先去掉约束，再更换分配规则。固定各半和按腿数分摊是识别中间步骤，不能都理解为放宽上限。
+
+|版本|与上一行的差别|净年化|年化变化（百分点）|最大回撤|Calmar|
+|---|---:|---:|---:|---:|---:|
+|O0|Z3.73-20 正式基线|209.42% / 186.59%|—|26.75% / 27.99%|8.01 / 6.67|
+|O1|取消 35%～65% 目标边界|215.24% / 175.08%|+5.82 / -11.51|28.25% / 30.38%|7.62 / 5.76|
+|O3|取消 25 个百分点偏离带|192.08% / 169.76%|-23.16 / -5.31|26.94% / 30.12%|7.13 / 5.64|
+|O7|双月检查改为每天|180.52% / 159.52%|-11.56 / -10.25|26.89% / 27.72%|6.83 / 5.90|
+|F|252 期倒波动改为固定各半|173.42% / 151.40%|-7.10 / -8.12|24.58% / 26.22%|7.06 / 5.77|
+|H|按可用腿数分摊两类本金|174.55% / 153.25%|+1.13 / +1.86|24.06% / 24.53%|7.25 / 6.25|
+|E|统一每腿的资金单位|187.42% / 161.88%|+12.87 / +8.63|27.16% / 33.12%|7.12 / 4.89|
+|I1|只改加密内部为倒波动|144.70% / 126.98%|-42.72 / -34.90|25.41% / 28.42%|5.70 / 4.74|
+|I3|再改 V7 内部为倒波动|136.68% / 120.05%|-8.02 / -6.92|25.98% / 29.00%|5.63 / 4.39|
+|I7|再让八腿共同决定两类总额|128.43% / 111.74%|-8.25 / -8.32|25.23% / 28.10%|5.47 / 4.23|
+
+F 到 H 仅在 HYPE 入篮前把两类系数从各 1/2 改成 3/7 与 4/7。H 到 E 将加密单位按四份原分量定义，入篮前每条币种系数从 3/7 改成 4/7，使其与四条 V7 分量一致。入篮后 F、H、E 系数相同，但之前复利、成交和库存的差异延续。I1、I3 沿用 E 的类间总额，I7 才完全放开。
+
+## 为何倒波动少赚
+
+倒波动使用保护后的单腿净收益。空仓时收益接近零，拉低估计波动，下一次分配就可能得到较高权重。BTC 在入篮前 982 期只有 25 期非零目标，ETH、SOL 分别为 613、654 期。无指令时，分到 BTC 的份额不会自动流回有指令的币。主成本入篮前的结果如下。
+
+|配置|币内 BTC / ETH / SOL 预算|无目标腿的预算占比|实际 BTC / ETH / SOL 占组合权益|
+|---|---:|---:|---:|
+|E|33.33% / 33.33% / 33.33%|56.14%|1.30% / 18.98% / 22.74%|
+|I1|60.39% / 24.26% / 15.34%|73.09%|2.10% / 15.40% / 11.59%|
+|I7|60.39% / 24.26% / 15.34%|73.09%|1.47% / 12.83% / 9.71%|
+
+实际为每个收益区间末模拟库存的平均名义占比。预算是配置系数的相对比例，不能视作真实现金或保证金占用。BTC 全期只有 50 次非零目标。由 E 到 I1，SOL 在主成本全期的对数财富贡献少了约 0.788，ETH 少了 0.146。BTC 多贡献约 0.007，手续费与资金费合计反而节约约 0.044。
+
+### 是风险缩小，还是组合效率下降
+
+把 E 按 I1 的实际波动、总名义或下行风险事后缩放，逐日补收调仓费。缩放不是可执行的新策略，未重新模拟缩放后的成交容量。
+
+|比较|主 / 压年化|主 / 压 Calmar|
+|---|---:|---:|
+|E|187.42% / 161.88%|7.116 / 4.888|
+|I1|144.70% / 126.98%|5.700 / 4.745|
+|E 等波动|154.25% / 134.94%|6.676 / 4.683|
+|E 等名义|151.58% / 131.98%|6.640 / 4.660|
+|E 等下行|159.32% / 138.83%|6.745 / 4.713|
+
+E 到 I1 的年化落差约四分之三可由降低组合实现波动解释。剩余落差与相对配置、时序和执行路径共同有关。I1 自然日回撤和尾损也降低，不能只看少赚的金额。
+
+### BTC 挤占与其他币种相对比例
+
+读取首轮主成本后追加双向对照，固定两类总额及 V7 内部比例。只改 BTC 时，剩余币种按等额相对比例分配；只改其余时，BTC 份额保持原值。两者联合结果与逐项之和可能不同。
+
+|试验|改变的部分|年化|最大回撤|Calmar|
+|---|---:|---:|---:|---:|
+|E|等额|187.42% / 161.88%|27.16% / 33.12%|7.12 / 4.89|
+|VB|倒波动只改 BTC|161.54% / 142.11%|24.70% / 26.77%|6.54 / 5.59|
+|VR|倒波动只改其余币种|164.43% / 142.96%|29.09% / 32.66%|5.76 / 4.38|
+|I1|倒波动两者都改|144.70% / 126.98%|25.41% / 28.42%|5.70 / 4.74|
+|QB|HRP 只改 BTC|138.81% / 123.98%|29.02% / 29.61%|4.78 / 4.19|
+|QR|HRP 只改其余币种|148.77% / 129.52%|31.20% / 36.39%|4.77 / 3.56|
+|QC|HRP 两者都改|122.49% / 108.36%|29.47% / 32.35%|4.16 / 3.52|
+|QS|HRP 只改 V7 内部|172.21% / 149.47%|27.83% / 32.68%|6.19 / 4.57|
+|QCS|HRP 改两类内部|108.59% / 96.46%|30.31% / 33.30%|3.79 / 3.04|
+|QALL|HRP 也改类间总额|79.99% / 68.45%|28.49% / 31.40%|2.98 / 2.20|
+
+按两种次序平均，BTC 份额变化解释币内倒波动损失的 53.4% / 51.2%，HRP 为 58.0% / 55.4%。其余主要是非 BTC 内部把 SOL 配得更少。两个效应作用于同一笔预算，不能再和 SOL 的损益账面贡献相加。
+
+## 低频再平衡保留了哪些收益
+
+正式策略只在每两个月首个共同收盘检查，偏离目标超过 25 个百分点才在下一轮调拨。主成本 31 次检查只调拨 5 次。35%～65% 限制目标，实际加密份额可漂移至 12.89%～80.19%。O1 开始的未截断初始加密份额约为 19.56%，与 O0 起始 35% 不同。
+
+2026-04-08 至 07-09 这段，主成本 O0 的 V7 平均系数为 74.37%，O3 为 61.39%，O7 为 45.42%。频繁重置会提前削弱当时走强的 V7。O1 到 O3 全期主成本 V7 净贡献减少约 0.408，对应组合对数差 −0.395。加密成交换手从 O0 的 118.70 降到 O7 的 105.30 倍，手续费下降。长窗 V7 按原日代理计，另加调整费的敏感性见下表。
+
+O1 主成本受益来自 V7 增量超过 ETH、SOL 损失。压力成本下这项优势消失。两档同时改变成交容量和费用，不能将差异全归于佣金。
+
+## 交换放开顺序
+
+两个三因素实验各覆盖全部 8 种组合和 6 种顺序。表中数值为对数终值变化，负数表示少赚，区间为主成本在不同顺序下的最小值到最大值。
+
+|分解|操作|双成本平均影响|主成本范围|
+|---|---:|---:|---:|
+|O0 → O7|去上下限|-0.058 / -0.104|-0.473 至 +0.096|
+|O0 → O7|去偏离带|-0.188 / -0.125|-0.395 至 +0.084|
+|O0 → O7|每日检查|-0.262 / -0.285|-0.688 至 -0.118|
+|E → I7|加密内倒波动|-0.837 / -0.775|-0.848 至 -0.826|
+|E → I7|V7 内倒波动|-0.150 / -0.139|-0.173 至 -0.114|
+|E → I7|两类总额放开|-0.202 / -0.187|-0.227 至 -0.170|
+
+每日检查在两档成本的所有顺序下均拖累收益。目标边界和偏离带的作用受顺序影响更大。加密内部是第二组最稳定、最大的负项。合计差按逐期 log(1+r)/r 分配给各腿毛收益、资金费、手续费和 V7 代理净收益，可逐期对账。
+
+## 哪些结论依赖个别行情
+
+入篮前后以 2025-09-05 切分，只描述时期差异。剔除最差段是对原路径逐段扣除对数差。针对验收所需的最佳正贡献段另以 O0 替换该段目标，重放完整账本。
+
+|变化|总对数差|入篮前|入篮后|去最差段|主成本最差段起点|
+|---|---:|---:|---:|---:|---:|
+|O0 → O1|+0.096 / -0.212|+0.047 / -0.303|+0.050 / +0.090|+0.138 / -0.075|2021-10-06|
+|O1 → O3|-0.395 / -0.101|-0.113 / +0.226|-0.282 / -0.327|-0.174 / +0.143|2026-04-08|
+|O3 → O7|-0.209 / -0.200|-0.005 / +0.012|-0.204 / -0.212|-0.039 / -0.019|2026-04-08|
+|O0 → E|-0.382 / -0.467|+0.235 / +0.139|-0.617 / -0.606|-0.039 / -0.104|2026-04-08|
+|E → I1|-0.833 / -0.741|-0.965 / -0.846|+0.132 / +0.106|-0.506 / -0.416|2023-10-23|
+|I1 → I3|-0.173 / -0.160|-0.066 / -0.053|-0.107 / -0.107|-0.128 / -0.116|2023-10-23|
+|I3 → I7|-0.184 / -0.199|+0.065 / +0.080|-0.249 / -0.280|+0.129 / +0.137|2026-04-08|
+|O0 → I7|-1.571 / -1.567|-0.731 / -0.680|-0.840 / -0.887|-0.947 / -0.901|2026-04-08|
+
+加密内倒波动在 2023 年损失最大，去掉最差事件仍为负，但入篮后已转正。等额相对正式策略的落后则集中在入篮后。不能将这些差额直接归因于 HYPE。最后一次放开两类总额的损失在去掉最差事件后翻正，证据较弱。
+
+## 和上一轮结果对账
+
+用上一轮冻结的原始配置乘数，重算本轮保护，再与上轮已存结果比较。配置份额 = ln(保留保护终值 / Z3 终值) ÷ ln(上轮终值 / Z3 终值)。它是沿这条路径分解的差额比例。剩余项包括原趋势、预算、保护机制、V7 调仓成本口径和交互，不能分别解释为任何一项的独立效果。
+
+|上轮|原始年化|本轮同配置|保留保护年化|总对数损失中配置占比|
+|---|---:|---:|---:|---:|
+|A1|175.72% / 152.56%|E|187.42% / 161.88%|64.0% / 71.3%|
+|A2|116.45% / 101.74%|I7|128.43% / 111.74%|84.9% / 86.2%|
+|A3|97.66% / 83.94%|RP|108.86% / 94.01%|87.7% / 88.0%|
+|A4|75.64% / 64.40%|QALL|79.99% / 68.45%|95.7% / 95.6%|
+|A5|113.71% / 98.96%|FALL|125.33% / 108.80%|85.7% / 86.8%|
+
+上轮 A6、A7 另外使用独立动态预算，不满足保持原预算不变的对照条件。此次不把它们混入配置归因。首轮 HRP 与 FAC 代码因名称首字母匹配沿用了原趋势居中权重，追加 QALL、FALL 用新敞口重新居中。结论使用后两者，原值完整保留。
+
+## 风险、成本和时序验证
+
+分钟数据只模拟成交和压力。纽约共同收盘定点、北京 08 时被动报价。代理主路径沿用 Z3 的 V7 记账，额外成本列另扣 V7 系数变化费用。延迟只改变加密委托和 V7 外层系数。原生为 2026-07-29 至 12-10 七合约独立模拟，94 期，不能和长窗拼接。
+
+|编号|ES99|补计费用年化|延迟 Calmar|原生累计|压力不足日|时序 Calmar|
+|---|---:|---:|---:|---:|---:|---:|
+|O0|10.06% / 10.08%|208.96% / 185.41%|5.31 / 4.20|22.45% / 20.13%|1 / 1|8.18 / 6.67|
+|O1|9.77% / 10.01%|214.82% / 173.95%|5.20 / 3.52|22.45% / 20.13%|0 / 0|7.62 / 6.60|
+|O3|9.38% / 9.43%|191.62% / 168.54%|4.70 / 3.71|21.79% / 19.35%|0 / 0|6.62 / 5.09|
+|O7|8.61% / 8.66%|180.45% / 159.35%|4.98 / 3.87|24.70% / 22.24%|0 / 0|5.94 / 4.96|
+|F|9.24% / 9.27%|173.42% / 151.40%|4.44 / 3.53|19.64% / 17.63%|1 / 1|6.16 / 5.03|
+|H|8.98% / 9.04%|174.55% / 153.25%|5.01 / 3.87|19.64% / 17.63%|0 / 0|6.28 / 5.27|
+|E|9.84% / 9.83%|187.42% / 161.88%|4.27 / 3.17|19.64% / 17.63%|0 / 1|5.52 / 3.62|
+|I1|8.59% / 8.62%|144.70% / 126.97%|4.51 / 3.43|23.09% / 21.10%|0 / 0|5.70 / 4.72|
+|I3|8.32% / 8.35%|136.64% / 119.93%|4.32 / 3.08|19.53% / 17.71%|0 / 0|5.47 / 4.50|
+|I7|8.28% / 8.31%|128.36% / 111.53%|4.26 / 3.02|28.18% / 26.10%|0 / 0|5.37 / 4.02|
+
+45 条主试验路径含 O0，另有 9 条追加诊断。首轮 44 个非基准试验八块 PBO 52.86%，加入可追溯 138 个既往试验及追加诊断共 191 条，6 / 8 块为 65% / 70%。历史更早搜索不全。延用 13 个事件段、首尾 126/252 窗、90%/95% 相邻配置变化，126 期后扩展训练 504 期，隔一轮、每 126 期更新。全族时序重选 Calmar 5.98 / 5.04，同窗 O0 为 8.18 / 6.67。12 个中心均未通过。追加诊断不作为候选，未取得独立前瞻。
+
+结论限于本次样本。下次可把策略是否触发与触发后承担多少风险分开估计，先检验空仓期对风险估计的影响。当前保留 Z3.73-20 正式只读，不更改实盘。
+
+## 完整版本账本
+
+O 数字按位叠加 1 去上下限、2 去偏离带、4 每日检查。I 的 1、2、4 分别为加密内部、V7 内部、两类总额。90 和 95 为走完该步配置差额的对应百分比。原始对照 Z3.73-20@0.1.0，上轮 Z4-A1 至 Z4-A5 均为 @0.1.0。
+
+|版本|净年化|回撤|Calmar|Sharpe|Sortino|
+|---|---:|---:|---:|---:|---:|
+|Z4-L-O0@0.1.0|209.42% / 186.59%|26.75% / 27.99%|8.014 / 6.666|2.19 / 2.06|3.84 / 3.59|
+|Z4-L-O1@0.1.0|215.24% / 175.08%|28.25% / 30.38%|7.619 / 5.763|2.18 / 1.98|3.88 / 3.43|
+|Z4-L-O2@0.1.0|193.98% / 170.70%|26.66% / 30.15%|7.276 / 5.663|2.15 / 2.01|3.77 / 3.49|
+|Z4-L-O3@0.1.0|192.08% / 169.76%|26.94% / 30.12%|7.128 / 5.637|2.15 / 2.01|3.78 / 3.51|
+|Z4-L-O4@0.1.0|202.42% / 166.39%|26.81% / 27.95%|7.735 / 5.953|2.18 / 1.98|3.83 / 3.46|
+|Z4-L-O5@0.1.0|176.00% / 157.77%|29.60% / 32.79%|5.946 / 4.812|2.07 / 1.94|3.59 / 3.36|
+|Z4-L-O6@0.1.0|181.43% / 159.78%|26.63% / 27.32%|6.933 / 5.988|2.17 / 2.02|3.82 / 3.53|
+|Z4-L-O7@0.1.0|180.52% / 159.52%|26.89% / 27.72%|6.833 / 5.895|2.17 / 2.03|3.86 / 3.57|
+|Z4-L-F@0.1.0|173.42% / 151.40%|24.58% / 26.22%|7.055 / 5.773|2.09 / 1.94|3.62 / 3.33|
+|Z4-L-H@0.1.0|174.55% / 153.25%|24.06% / 24.53%|7.255 / 6.248|2.11 / 1.96|3.68 / 3.39|
+|Z4-L-E@0.1.0|187.42% / 161.88%|27.16% / 33.12%|7.116 / 4.888|2.06 / 1.91|3.57 / 3.28|
+|Z4-L-I1@0.1.0|144.70% / 126.98%|25.41% / 28.42%|5.700 / 4.745|1.98 / 1.84|3.36 / 3.09|
+|Z4-L-I2@0.1.0|178.06% / 154.05%|27.41% / 32.53%|6.609 / 4.735|2.05 / 1.89|3.56 / 3.26|
+|Z4-L-I3@0.1.0|136.68% / 120.05%|25.98% / 29.00%|5.634 / 4.389|1.98 / 1.83|3.35 / 3.08|
+|Z4-L-I4@0.1.0|175.08% / 153.01%|25.33% / 28.22%|6.913 / 5.421|2.03 / 1.89|3.54 / 3.27|
+|Z4-L-I5@0.1.0|134.50% / 116.90%|24.93% / 27.46%|5.396 / 4.496|1.93 / 1.77|3.28 / 2.99|
+|Z4-L-I6@0.1.0|169.07% / 147.74%|25.77% / 27.58%|6.560 / 5.357|2.03 / 1.89|3.56 / 3.28|
+|Z4-L-I7@0.1.0|128.43% / 111.74%|25.23% / 28.10%|5.468 / 4.228|1.93 / 1.77|3.29 / 2.99|
+|Z4-L-RP@0.1.0|108.86% / 94.01%|25.85% / 28.83%|4.211 / 3.261|1.82 / 1.66|3.05 / 2.76|
+|Z4-L-HRP@0.1.0|79.43% / 67.94%|28.49% / 31.40%|2.945 / 2.164|1.57 / 1.42|2.57 / 2.30|
+|Z4-L-FAC@0.1.0|125.33% / 108.80%|25.22% / 28.13%|5.339 / 4.111|1.91 / 1.75|3.25 / 2.96|
+|Z4-L-O1-90@0.1.0|216.26% / 177.74%|27.95% / 30.02%|7.738 / 5.921|2.19 / 2.00|3.90 / 3.47|
+|Z4-L-O1-95@0.1.0|215.41% / 176.69%|28.10% / 30.20%|7.666 / 5.851|2.18 / 1.99|3.88 / 3.46|
+|Z4-L-O3-90@0.1.0|194.53% / 170.04%|27.00% / 30.17%|7.206 / 5.637|2.15 / 2.00|3.80 / 3.50|
+|Z4-L-O3-95@0.1.0|193.32% / 169.95%|26.97% / 30.14%|7.168 / 5.638|2.15 / 2.01|3.79 / 3.50|
+|Z4-L-O7-90@0.1.0|181.69% / 160.56%|26.88% / 27.74%|6.884 / 5.934|2.17 / 2.03|3.85 / 3.56|
+|Z4-L-O7-95@0.1.0|181.08% / 160.02%|26.88% / 27.73%|6.857 / 5.914|2.17 / 2.03|3.86 / 3.57|
+|Z4-L-F-90@0.1.0|173.89% / 151.96%|24.32% / 25.22%|7.151 / 6.026|2.10 / 1.95|3.64 / 3.35|
+|Z4-L-F-95@0.1.0|173.90% / 151.92%|24.19% / 25.57%|7.189 / 5.941|2.10 / 1.95|3.63 / 3.34|
+|Z4-L-H-90@0.1.0|174.13% / 152.75%|24.06% / 24.54%|7.237 / 6.226|2.11 / 1.96|3.67 / 3.38|
+|Z4-L-H-95@0.1.0|174.27% / 152.95%|24.06% / 24.53%|7.243 / 6.235|2.11 / 1.96|3.67 / 3.38|
+|Z4-L-E-90@0.1.0|184.32% / 159.95%|26.48% / 31.92%|7.124 / 5.010|2.05 / 1.90|3.55 / 3.27|
+|Z4-L-E-95@0.1.0|186.01% / 161.05%|26.82% / 32.52%|7.124 / 4.952|2.06 / 1.91|3.56 / 3.28|
+|Z4-L-I1-90@0.1.0|150.74% / 132.60%|25.23% / 27.79%|5.974 / 5.013|2.01 / 1.86|3.42 / 3.15|
+|Z4-L-I1-95@0.1.0|147.58% / 130.00%|25.27% / 28.11%|5.840 / 4.911|2.00 / 1.85|3.39 / 3.12|
+|Z4-L-I3-90@0.1.0|137.49% / 120.42%|25.92% / 28.94%|5.683 / 4.412|1.98 / 1.83|3.35 / 3.07|
+|Z4-L-I3-95@0.1.0|137.09% / 120.05%|25.95% / 28.97%|5.659 / 4.394|1.98 / 1.83|3.35 / 3.07|
+|Z4-L-I7-90@0.1.0|129.43% / 112.69%|25.29% / 28.18%|5.495 / 4.251|1.93 / 1.78|3.30 / 3.01|
+|Z4-L-I7-95@0.1.0|128.93% / 112.21%|25.26% / 28.14%|5.482 / 4.240|1.93 / 1.78|3.29 / 3.00|
+|Z4-L-RP-90@0.1.0|118.82% / 102.38%|25.65% / 28.27%|4.632 / 3.621|1.89 / 1.72|3.20 / 2.89|
+|Z4-L-RP-95@0.1.0|113.64% / 97.84%|25.75% / 28.44%|4.413 / 3.440|1.85 / 1.69|3.12 / 2.82|
+|Z4-L-HRP-90@0.1.0|92.94% / 80.42%|27.53% / 30.46%|3.597 / 2.788|1.71 / 1.56|2.83 / 2.56|
+|Z4-L-HRP-95@0.1.0|86.00% / 74.12%|28.01% / 30.93%|3.266 / 2.461|1.64 / 1.49|2.70 / 2.43|
+|Z4-L-FAC-90@0.1.0|132.75% / 115.29%|24.58% / 27.52%|5.751 / 4.392|1.95 / 1.79|3.32 / 3.03|
+|Z4-L-FAC-95@0.1.0|129.12% / 112.06%|24.90% / 27.83%|5.578 / 4.263|1.93 / 1.77|3.29 / 2.99|
+
+
+|版本|年化|回撤|Calmar|Sharpe|Sortino|
+|---|---:|---:|---:|---:|---:|
+|Z4-M-VB@0.1.0|161.54% / 142.11%|24.70% / 26.77%|6.539 / 5.586|2.10 / 1.95|3.60 / 3.31|
+|Z4-M-VR@0.1.0|164.43% / 142.96%|29.09% / 32.66%|5.757 / 4.377|1.95 / 1.81|3.32 / 3.05|
+|Z4-M-QB@0.1.0|138.81% / 123.98%|29.02% / 29.61%|4.783 / 4.187|2.02 / 1.89|3.40 / 3.15|
+|Z4-M-QR@0.1.0|148.77% / 129.52%|31.20% / 36.39%|4.768 / 3.560|1.85 / 1.72|3.11 / 2.87|
+|Z4-M-QC@0.1.0|122.49% / 108.36%|29.47% / 32.35%|4.157 / 3.520|1.88 / 1.74|3.12 / 2.87|
+|Z4-M-QS@0.1.0|172.21% / 149.47%|27.83% / 32.68%|6.188 / 4.573|2.04 / 1.89|3.56 / 3.26|
+|Z4-M-QCS@0.1.0|108.59% / 96.46%|30.31% / 33.30%|3.786 / 3.038|1.84 / 1.71|3.06 / 2.82|
+|Z4-M-QALL@0.1.0|79.99% / 68.45%|28.49% / 31.40%|2.982 / 2.198|1.58 / 1.43|2.59 / 2.32|
+|Z4-M-FALL@0.1.0|125.33% / 108.80%|25.22% / 28.13%|5.339 / 4.111|1.91 / 1.75|3.25 / 2.96|
+
+</pre><p><a href="../../research/z4-layers-r1_20261220/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z4-layers-r1_20261220/protocol.json">protocol.json</a></td><td><code>e001e86e54f25c28e1738ed9625a3467171ec0c947afde19058b2c308d805d38</code></td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/report.md">report.md</a></td><td><code>ba4a898c55be6da7559ad3bc884e210f98804f8c6bc55ad59faa9ae623b8ea73</code></td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/results.json">results.json</a></td><td><code>54c86c6d8fba8838fdbb150b0799d537483c71ad2a64b143cff42d18cea77233</code></td></tr><tr><td><a href="../../research/z4-layers-r1_20261220/summary.json">summary.json</a></td><td><code>99abd4a43684b908286c9665f542b0a492d1678e874317c71365cadefb27c765</code></td></tr></tbody></table></div></section></main></body></html>

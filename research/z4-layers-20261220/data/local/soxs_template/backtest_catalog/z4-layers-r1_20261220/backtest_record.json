@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-layers-r1_20261220",
+  "title": "Z4-L 逐层放开配置约束",
+  "status": "有结构化结果",
+  "methodology_sha256": "be8dc956cbff95fe2478f55eb6bbb2dd9dcc820f3e0c6c91390da60bd54cfd96",
+  "method_sources": {
+    "协议 · protocol.json": "e001e86e54f25c28e1738ed9625a3467171ec0c947afde19058b2c308d805d38",
+    "结果内记录 · results.json": "e287bdbd8e930573683254317c3c7ad399fdf0ec642d7b34d6a491618162f2f6"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e001e86e54f25c28e1738ed9625a3467171ec0c947afde19058b2c308d805d38"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e001e86e54f25c28e1738ed9625a3467171ec0c947afde19058b2c308d805d38",
+    "report.md": "ba4a898c55be6da7559ad3bc884e210f98804f8c6bc55ad59faa9ae623b8ea73",
+    "results.json": "54c86c6d8fba8838fdbb150b0799d537483c71ad2a64b143cff42d18cea77233",
+    "summary.json": "99abd4a43684b908286c9665f542b0a492d1678e874317c71365cadefb27c765"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

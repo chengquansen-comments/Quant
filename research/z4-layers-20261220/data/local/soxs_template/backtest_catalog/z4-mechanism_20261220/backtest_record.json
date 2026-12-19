@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-mechanism_20261220",
+  "title": "Z4-M@0.1.0 · BTC 份额与其余比例",
+  "status": "有结构化结果",
+  "methodology_sha256": "3616ad0665b37a11664fe5f65309e9c3f13d6b307da6a4946a67be349f8ba235",
+  "method_sources": {
+    "协议 · protocol.json": "1b0100025dd30f1b1d44a5b5d8b2acb208de271d151ac4bcc8d24ecc35ba2a78",
+    "结果内记录 · results.json": "91570677f98ceb020646598bf7aeac6b649d4932ad1f523500e4d9ab5fcce3dc"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1b0100025dd30f1b1d44a5b5d8b2acb208de271d151ac4bcc8d24ecc35ba2a78"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1b0100025dd30f1b1d44a5b5d8b2acb208de271d151ac4bcc8d24ecc35ba2a78",
+    "report.md": "fb4e19a9242f44ea61f0f1927986b8666f8ef5d20d0044cc199832fb194a5e56",
+    "results.json": "434ec6187e3139f0820e19fa2fb50a2d965b492b9176b06755353d6487ce2288",
+    "summary.json": "3bdd79446a764dd13ecd5955f859e377db148dcb95ae8e20fb9c3e664d65013e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

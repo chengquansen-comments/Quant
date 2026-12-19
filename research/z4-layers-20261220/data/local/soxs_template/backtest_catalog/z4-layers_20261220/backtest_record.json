@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-layers_20261220",
+  "title": "z4-layers_20261220",
+  "status": "原档记录失败",
+  "methodology_sha256": "f705a6c28c2f727d03cd822357df1ab0baaae8bef9a80c6904f64bb5828cc7c4",
+  "method_sources": {
+    "协议 · protocol.json": "a5519ffa0279e391a234249f1ce0a8c75376531bf48265816f7badd6d3f50ae1"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a5519ffa0279e391a234249f1ce0a8c75376531bf48265816f7badd6d3f50ae1"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "73302bf78d489d8ab30df16a5ef3e0a35e489446a93e4df1a3223fc6672ccfbf",
+    "protocol.json": "a5519ffa0279e391a234249f1ce0a8c75376531bf48265816f7badd6d3f50ae1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
