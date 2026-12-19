@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-increment-budget_20261219",
+  "title": "Z2 加密新增目标分步执行 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "041109a9f628dfe2656d12c6c681d3c71dbfdf7286e7368a5adabb70c75117dc",
+  "method_sources": {
+    "协议 · protocol.json": "7dbe5eda42776404cc84192ed48468dfc58f635ad6e2455b5ad7fb6a648cb29c",
+    "结果内记录 · results.json": "91b9fe6dc149a75d6316dec700c90d02f12e1313176670799f0d392d706cd173"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7dbe5eda42776404cc84192ed48468dfc58f635ad6e2455b5ad7fb6a648cb29c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7dbe5eda42776404cc84192ed48468dfc58f635ad6e2455b5ad7fb6a648cb29c",
+    "report.md": "7c3264fc44cf22263cc7b279335171353610525012d302e9b7535635e555814e",
+    "results.json": "0f17b995a8e0e5795a219c49846b4c0faf27c8428ca04cae23408db7178da20b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 9
+}
