@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-exit-quotes-verified_20261219",
+  "title": "z3-exit-quotes-verified_20261219",
+  "status": "原档记录失败",
+  "methodology_sha256": "63377ec0eb52b4dc733b2a06de7e2b1a1d7a02fdd273d184100252e7be9e0e87",
+  "method_sources": {
+    "协议 · protocol.json": "3e03864d4ab6fe0db3b22ae23ffe8adf9f1e2825f3369ccb15dec80935c7dde6"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3e03864d4ab6fe0db3b22ae23ffe8adf9f1e2825f3369ccb15dec80935c7dde6"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "258e35b8637072ff500a65dea5cea4619470c2b333e1c972b45a7543836b1dea",
+    "protocol.json": "3e03864d4ab6fe0db3b22ae23ffe8adf9f1e2825f3369ccb15dec80935c7dde6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

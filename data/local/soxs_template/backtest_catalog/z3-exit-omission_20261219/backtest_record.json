@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-exit-omission_20261219",
+  "title": "Z3.26 至 Z3.29 尾段撤销检查 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "808b5e346e12b1852e389403255c8b3cbbd3f70307aac034df4e0b3884b54293",
+  "method_sources": {
+    "协议 · protocol.json": "3d14f1697747f1ad9d6cddd7319e6f022d0413f398abce5717046ba03aea6817",
+    "结果内记录 · results.json": "3d2f9ff32ba80c0c536eeec155d8dba8413fb1e85babaae9fb52c53f193158be"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3d14f1697747f1ad9d6cddd7319e6f022d0413f398abce5717046ba03aea6817"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3d14f1697747f1ad9d6cddd7319e6f022d0413f398abce5717046ba03aea6817",
+    "report.md": "0657f80c35e11978400be66206c82597e8e2c8c10d2c2ee661247ded2cdedbc9",
+    "results.json": "db7cef169263ffabdcb50e84074a12c3d119d24b2437eb078ca9dcb377f146a2"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

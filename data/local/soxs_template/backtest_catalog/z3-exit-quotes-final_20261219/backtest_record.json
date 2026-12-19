@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-exit-quotes-final_20261219",
+  "title": "Z3.26 至 Z3.29 减仓报价 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "92288094bdc42741dc9240a60d01295d3aeccec79fc9bcfeb340ed25b2d075fc",
+  "method_sources": {
+    "协议 · protocol.json": "c75fbad4281948e800a30eb485a81100bb3c0756f788733b13faf9447a19edb3",
+    "结果内记录 · results.json": "419eeb68df2920c0a4f39802d54323e30744822ad4638e15518fca06d168b7a3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c75fbad4281948e800a30eb485a81100bb3c0756f788733b13faf9447a19edb3"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c75fbad4281948e800a30eb485a81100bb3c0756f788733b13faf9447a19edb3",
+    "report.md": "5623f7df8257370ed90d1e2a4dd01baf177196fd3ae2b3c01f0062b7d3aafcdf",
+    "results.json": "a52e14d1026172ea994b711400551b0b3bccae4c822b05c70c50d3ed8dca31a4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
