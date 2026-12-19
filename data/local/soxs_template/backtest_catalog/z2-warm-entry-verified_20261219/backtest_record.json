@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-warm-entry-verified_20261219",
+  "title": "Z2 252 日预热与同日起算 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "631f49898a7d174c7aec046abd1f377f5e92850a975095e0dcc2b0fe59b9c3d2",
+  "method_sources": {
+    "协议 · protocol.json": "ab036f4e2d29b8cc6cf54cdbfb23052839bae4b7eb9a718dbac0aff8b03e171c",
+    "结果内记录 · results.json": "bf215e69644b516ebcc0918bcb67aea8e975b4b7f936f7698fcf85e0535f165a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ab036f4e2d29b8cc6cf54cdbfb23052839bae4b7eb9a718dbac0aff8b03e171c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ab036f4e2d29b8cc6cf54cdbfb23052839bae4b7eb9a718dbac0aff8b03e171c",
+    "report.md": "b48abe24be4273ca933fdc6002dea22b81245ba8f95fa56e2c7dd44d78f52b28",
+    "results.json": "3ea9bc42b4884870d5b786dcaeb9e9f1fa83af314760f2dfd745491fba2beceb"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

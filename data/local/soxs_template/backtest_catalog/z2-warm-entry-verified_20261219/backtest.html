@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z2 252 日预热与同日起算 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z2 252 日预热与同日起算 v0.1.0</h1><div>z2-warm-entry-verified_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>631f49898a7d174c7aec046abd1f377f5e92850a975095e0dcc2b0fe59b9c3d2</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>ab036f4e2d29b8cc6cf54cdbfb23052839bae4b7eb9a718dbac0aff8b03e171c</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;code&quot;: &quot;69baed855f4ac84f0f117111d04817cd87f314f9f8d59e0a6634412f08a603ae&quot;,
+    &quot;dependencies&quot;: {
+      &quot;z2_capital_restarts.py&quot;: &quot;bb40737edee30d563d976cae1f4815b05fef063a39a8487a7c1be4a4d3c8e5f1&quot;,
+      &quot;z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;z2_transfer_ramp.py&quot;: &quot;a6c7badd17e009dddf831b32e96957d790f4c0cbdd2aaa3409462ee5c9338506&quot;
+    },
+    &quot;source&quot;: {
+      &quot;z2-baseline-transfer-audit_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;3dc56096174bd7ea100336348c909eda6a5f0371287793adf8201a441f19be07&quot;,
+        &quot;protocol.json&quot;: &quot;ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5&quot;,
+        &quot;report.md&quot;: &quot;237224a7545e2a27719d0dfa98a8164511dbdf9b67af894e70d6883f3cab8489&quot;,
+        &quot;results.json&quot;: &quot;7d40eef0d7deff0952861d4d3d2a9fcb50a9c15f7a4b2bb7c3fb4fdbd84f7e17&quot;
+      },
+      &quot;z2-capital-restarts_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;8c034901405e3480feea131e728a12a7227cfdf1491a84ea496567d4671d5e17&quot;,
+        &quot;protocol.json&quot;: &quot;275093a8ebb7b6bb204526f7b1a3f85ceb343cabfede23ea28b940da230bbe0b&quot;,
+        &quot;report.md&quot;: &quot;c1ae84dc4b5003699eae3d20b23548871051a6ea7cba77124a847d5afaa85c57&quot;,
+        &quot;results.json&quot;: &quot;cd66091c5ebe43033a4eae4f507bffdb9a3230863bc4b3e4e4a3d80ca83df101&quot;
+      }
+    }
+  },
+  &quot;execution&quot;: &quot;A 前收倒波动，B 最早合格历史账前收资金占比，C 全部较早按A建立的月初账和首账前收占比中位数。开账无旧待办，此后统一按奇数月首个纽约共同收盘检查，超25点次收盘归位。两仓保护后净值连续，初始建账无额外成本。&quot;,
+  &quot;parameters&quot;: {
+    &quot;bounds&quot;: [
+      0.35,
+      0.65
+    ],
+    &quot;clock&quot;: &quot;first monthly common close&quot;,
+    &quot;horizons&quot;: [
+      252,
+      504
+    ],
+    &quot;warmup&quot;: 252
+  },
+  &quot;robustness&quot;: {
+    &quot;complete_family&quot;: false,
+    &quot;events&quot;: &quot;重叠开账仅诊断&quot;,
+    &quot;forward&quot;: false,
+    &quot;native_eligible&quot;: false,
+    &quot;native_returns&quot;: 94,
+    &quot;neighbors&quot;: &quot;固定入口无调参&quot;,
+    &quot;selection&quot;: &quot;固定三种入口描述性比较，不选优&quot;,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;同日起止逐对比较，累计收益和最大回撤，按开账月汇总。共享历史，禁止把重叠起点当独立样本。单列原生行情后段及2026年11月开账。&quot;,
+  &quot;strategy_id&quot;: &quot;z2-warm-entry&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;A&quot;: &quot;z2@1.3.0&quot;,
+    &quot;B&quot;: &quot;z2-prior-book@0.1.0&quot;,
+    &quot;C&quot;: &quot;z2-prior-median@0.1.0&quot;
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>bf215e69644b516ebcc0918bcb67aea8e975b4b7f936f7698fcf85e0535f165a</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z2-warm-entry&quot;
+}</pre></details></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z2 252 日预热与同日起算 v0.1.0
+
+正式全原生预热不足，以下为已见历史含代理诊断。资金比例指加密，V7 为余数。各列分别取中位数，胜数按同一开账月配对。
+
+|版本|成本|持有收益数|开账月数|加密初始|距A绝对差|累计收益|最大回撤|相对A终值|收益胜|回撤胜|双赢|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|252|50|40.27%|0.00%|286.57%|20.43%|+0.00%|0|0|0|
+|z2-prior-book@0.1.0|main|252|50|47.17%|7.95%|277.05%|20.78%|+0.63%|28|20|8|
+|z2-prior-median@0.1.0|main|252|50|44.72%|7.30%|280.81%|20.88%|+0.53%|28|16|6|
+|z2@1.3.0|main|504|38|46.41%|0.00%|1325.46%|23.80%|+0.00%|0|0|0|
+|z2-prior-book@0.1.0|main|504|38|46.58%|6.47%|1263.26%|21.46%|-1.71%|13|24|7|
+|z2-prior-median@0.1.0|main|504|38|42.21%|5.18%|1305.95%|22.77%|-0.42%|17|20|6|
+|z2@1.3.0|stress|252|50|40.39%|0.00%|237.33%|21.99%|+0.00%|0|0|0|
+|z2-prior-book@0.1.0|stress|252|50|45.73%|7.47%|263.81%|22.38%|+0.59%|29|24|9|
+|z2-prior-median@0.1.0|stress|252|50|43.71%|7.32%|266.61%|22.43%|+0.28%|29|20|7|
+|z2@1.3.0|stress|504|38|46.49%|0.00%|1115.96%|24.96%|+0.00%|0|0|0|
+|z2-prior-book@0.1.0|stress|504|38|45.30%|5.65%|1089.14%|22.66%|-0.87%|16|26|8|
+|z2-prior-median@0.1.0|stress|504|38|41.59%|5.30%|1117.99%|23.30%|+0.06%|20|22|8|
+
+## 2026-07-29 至 2026-12-10
+
+|版本|成本|初始加密|期末加密|累计收益|最大回撤|
+|---|---|---:|---:|---:|---:|
+|z2@1.3.0|main|64.56%|66.25%|10.86%|26.93%|
+|z2-prior-book@0.1.0|main|58.80%|60.59%|10.39%|25.89%|
+|z2-prior-median@0.1.0|main|58.80%|60.59%|10.39%|25.89%|
+|z2@1.3.0|stress|64.86%|65.93%|8.29%|27.99%|
+|z2-prior-book@0.1.0|stress|59.00%|60.13%|8.00%|26.87%|
+|z2-prior-median@0.1.0|stress|59.00%|60.13%|8.00%|26.87%|
+
+## 2026-11-02 至 2026-12-10
+
+|版本|成本|初始加密|期末加密|累计收益|最大回撤|
+|---|---|---:|---:|---:|---:|
+|z2@1.3.0|main|65.00%|61.08%|-15.29%|17.24%|
+|z2-prior-book@0.1.0|main|64.13%|60.18%|-15.16%|17.08%|
+|z2-prior-median@0.1.0|main|64.13%|60.18%|-15.16%|17.08%|
+|z2@1.3.0|stress|65.00%|60.82%|-16.03%|17.95%|
+|z2-prior-book@0.1.0|stress|63.98%|59.75%|-15.87%|17.77%|
+|z2-prior-median@0.1.0|stress|63.98%|59.75%|-15.87%|17.77%|
+</pre><p><a href="../../research/z2-warm-entry-verified_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z2-warm-entry-verified_20261219/protocol.json">protocol.json</a></td><td><code>ab036f4e2d29b8cc6cf54cdbfb23052839bae4b7eb9a718dbac0aff8b03e171c</code></td></tr><tr><td><a href="../../research/z2-warm-entry-verified_20261219/report.md">report.md</a></td><td><code>b48abe24be4273ca933fdc6002dea22b81245ba8f95fa56e2c7dd44d78f52b28</code></td></tr><tr><td><a href="../../research/z2-warm-entry-verified_20261219/results.json">results.json</a></td><td><code>3ea9bc42b4884870d5b786dcaeb9e9f1fa83af314760f2dfd745491fba2beceb</code></td></tr></tbody></table></div></section></main></body></html>
