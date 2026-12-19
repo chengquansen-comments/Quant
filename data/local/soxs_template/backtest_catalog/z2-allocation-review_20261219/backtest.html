@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z2 外层配额与调拨门槛 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z2 外层配额与调拨门槛 v0.1.0</h1><div>z2-allocation-review_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>0bb55a816cc5255efef85cb31d70767d0748b15979206085888332c34239a680</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>83df1f74c940afdc17f0d914956e7b683080cc582c51fee371e1334a03f8c59e</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;code&quot;: &quot;1176f54ab396f54aeaa08eaa5c5c3e7c6caf6d461550b0e7cfe6932a8cb9f8cb&quot;,
+    &quot;hashes&quot;: {
+      &quot;hype_extension.json&quot;: &quot;9d4632554bff497b86e541ce4f2ad96a0e65a9c8f30b718a2eb7de52eaf906d8&quot;,
+      &quot;ledger.json&quot;: &quot;28f7877b7f5d87219a129cf48a70c39bc1c1dfd62115a279dd912c65c29ea18f&quot;,
+      &quot;protocol.json&quot;: &quot;c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d&quot;,
+      &quot;report.md&quot;: &quot;e7376ee449a539b903fba05922783ee4f26a221385033baca44a66f1e34d7cd4&quot;,
+      &quot;v7_extension.json&quot;: &quot;a92231b28993002c78e3f39ba8cc75c94eac9f5fd2a26a34f722d97da0daab08&quot;
+    },
+    &quot;inputs&quot;: {
+      &quot;data\\local\\soxs_template\\research\\z2-preemptive-concentration_20261205\\anchor_marks.json&quot;: &quot;ca37b613e3a47b1a15dcc5d7eb2ae8768888ce4579e2e283e384ac6a108908ad&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-risk-budget-baseline_20261206\\ledger.json&quot;: &quot;537ef3bbebac4032567d573529680eaa586111a7f573fe63cbd235cfd647b0c6&quot;,
+      &quot;tools\\soxs_template\\z1_audit_engine.py&quot;: &quot;f642f4b20ded0f6cfe3f72db93886efbdbd7126165108628e0c7af0fdb0eb5ca&quot;
+    },
+    &quot;source&quot;: &quot;z2-v7-bottom-extension_20261211&quot;
+  },
+  &quot;execution&quot;: &quot;冻结正式两仓保护后净值，奇数月首个纽约共同收盘检查，严格超带后下一共同收盘复利调拨。首笔按前收目标。&quot;,
+  &quot;parameters&quot;: {
+    &quot;band_unit&quot;: &quot;percentage points&quot;,
+    &quot;blend&quot;: &quot;mean of 20/60/252 standard deviations&quot;,
+    &quot;bounds&quot;: [
+      0.35,
+      0.65
+    ],
+    &quot;clock&quot;: &quot;2month&quot;,
+    &quot;delay&quot;: [
+      1,
+      2
+    ],
+    &quot;down&quot;: &quot;zero-target downside RMS&quot;,
+    &quot;maxvol&quot;: &quot;max of 60/252&quot;
+  },
+  &quot;scoring&quot;: &quot;全窗、前后段、原生段、额外延迟和逐笔撤销；按平均总敞口近邻对比。已见历史。&quot;,
+  &quot;strategy_id&quot;: &quot;z2-allocation-review&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;z2-alloc-blend-b10@0.1.0&quot;: [
+      &quot;blend&quot;,
+      10
+    ],
+    &quot;z2-alloc-blend-b15@0.1.0&quot;: [
+      &quot;blend&quot;,
+      15
+    ],
+    &quot;z2-alloc-blend-b25@0.1.0&quot;: [
+      &quot;blend&quot;,
+      25
+    ],
+    &quot;z2-alloc-down252-b10@0.1.0&quot;: [
+      &quot;down252&quot;,
+      10
+    ],
+    &quot;z2-alloc-down252-b15@0.1.0&quot;: [
+      &quot;down252&quot;,
+      15
+    ],
+    &quot;z2-alloc-down252-b25@0.1.0&quot;: [
+      &quot;down252&quot;,
+      25
+    ],
+    &quot;z2-alloc-down60-b10@0.1.0&quot;: [
+      &quot;down60&quot;,
+      10
+    ],
+    &quot;z2-alloc-down60-b15@0.1.0&quot;: [
+      &quot;down60&quot;,
+      15
+    ],
+    &quot;z2-alloc-down60-b25@0.1.0&quot;: [
+      &quot;down60&quot;,
+      25
+    ],
+    &quot;z2-alloc-fixed35-b10@0.1.0&quot;: [
+      &quot;fixed35&quot;,
+      10
+    ],
+    &quot;z2-alloc-fixed35-b15@0.1.0&quot;: [
+      &quot;fixed35&quot;,
+      15
+    ],
+    &quot;z2-alloc-fixed35-b25@0.1.0&quot;: [
+      &quot;fixed35&quot;,
+      25
+    ],
+    &quot;z2-alloc-fixed40-b10@0.1.0&quot;: [
+      &quot;fixed40&quot;,
+      10
+    ],
+    &quot;z2-alloc-fixed40-b15@0.1.0&quot;: [
+      &quot;fixed40&quot;,
+      15
+    ],
+    &quot;z2-alloc-fixed40-b25@0.1.0&quot;: [
+      &quot;fixed40&quot;,
+      25
+    ],
+    &quot;z2-alloc-fixed50-b10@0.1.0&quot;: [
+      &quot;fixed50&quot;,
+      10
+    ],
+    &quot;z2-alloc-fixed50-b15@0.1.0&quot;: [
+      &quot;fixed50&quot;,
+      15
+    ],
+    &quot;z2-alloc-fixed50-b25@0.1.0&quot;: [
+      &quot;fixed50&quot;,
+      25
+    ],
+    &quot;z2-alloc-fixed60-b10@0.1.0&quot;: [
+      &quot;fixed60&quot;,
+      10
+    ],
+    &quot;z2-alloc-fixed60-b15@0.1.0&quot;: [
+      &quot;fixed60&quot;,
+      15
+    ],
+    &quot;z2-alloc-fixed60-b25@0.1.0&quot;: [
+      &quot;fixed60&quot;,
+      25
+    ],
+    &quot;z2-alloc-fixed65-b10@0.1.0&quot;: [
+      &quot;fixed65&quot;,
+      10
+    ],
+    &quot;z2-alloc-fixed65-b15@0.1.0&quot;: [
+      &quot;fixed65&quot;,
+      15
+    ],
+    &quot;z2-alloc-fixed65-b25@0.1.0&quot;: [
+      &quot;fixed65&quot;,
+      25
+    ],
+    &quot;z2-alloc-maxvol-b10@0.1.0&quot;: [
+      &quot;maxvol&quot;,
+      10
+    ],
+    &quot;z2-alloc-maxvol-b15@0.1.0&quot;: [
+      &quot;maxvol&quot;,
+      15
+    ],
+    &quot;z2-alloc-maxvol-b25@0.1.0&quot;: [
+      &quot;maxvol&quot;,
+      25
+    ],
+    &quot;z2-alloc-vol120-b10@0.1.0&quot;: [
+      &quot;vol120&quot;,
+      10
+    ],
+    &quot;z2-alloc-vol120-b15@0.1.0&quot;: [
+      &quot;vol120&quot;,
+      15
+    ],
+    &quot;z2-alloc-vol120-b25@0.1.0&quot;: [
+      &quot;vol120&quot;,
+      25
+    ],
+    &quot;z2-alloc-vol20-b10@0.1.0&quot;: [
+      &quot;vol20&quot;,
+      10
+    ],
+    &quot;z2-alloc-vol20-b15@0.1.0&quot;: [
+      &quot;vol20&quot;,
+      15
+    ],
+    &quot;z2-alloc-vol20-b25@0.1.0&quot;: [
+      &quot;vol20&quot;,
+      25
+    ],
+    &quot;z2-alloc-vol252-b10@0.1.0&quot;: [
+      &quot;vol252&quot;,
+      10
+    ],
+    &quot;z2-alloc-vol252-b15@0.1.0&quot;: [
+      &quot;vol252&quot;,
+      15
+    ],
+    &quot;z2-alloc-vol60-b10@0.1.0&quot;: [
+      &quot;vol60&quot;,
+      10
+    ],
+    &quot;z2-alloc-vol60-b15@0.1.0&quot;: [
+      &quot;vol60&quot;,
+      15
+    ],
+    &quot;z2-alloc-vol60-b25@0.1.0&quot;: [
+      &quot;vol60&quot;,
+      25
+    ],
+    &quot;z2@1.3.0&quot;: [
+      &quot;vol252&quot;,
+      25
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2023-12-29&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>7e6fa665334b40c4d772f87e03057048ba97ca9fd29dc1f30b0faf62543fd8b4</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z2-allocation-review&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 390 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b10@0.1.0 / full</td><td>1.993807</td><td>0.23767517</td><td>8.3887895</td><td>2.3079145</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b10@0.1.0 / delay2</td><td>1.969986</td><td>0.23981925</td><td>8.2144616</td><td>2.3116672</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b10@0.1.0 / windows / native</td><td>0.55575468</td><td>0.23767517</td><td>2.3382951</td><td>1.2093581</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b10@0.1.0 / windows / early</td><td>1.5602673</td><td>0.22906905</td><td>6.8113405</td><td>2.1190865</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b10@0.1.0 / windows / late</td><td>2.3695501</td><td>0.23767517</td><td>9.9696998</td><td>2.4410115</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b15@0.1.0 / full</td><td>1.9871418</td><td>0.24433513</td><td>8.1328533</td><td>2.3004508</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b15@0.1.0 / delay2</td><td>1.968849</td><td>0.22916347</td><td>8.591461</td><td>2.3057394</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b15@0.1.0 / windows / native</td><td>0.6419822</td><td>0.22243823</td><td>2.8861145</td><td>1.3388156</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b15@0.1.0 / windows / early</td><td>1.5596254</td><td>0.22916347</td><td>6.805733</td><td>2.0979239</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b15@0.1.0 / windows / late</td><td>2.3570258</td><td>0.24433513</td><td>9.6466922</td><td>2.4434698</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b25@0.1.0 / full</td><td>2.0040515</td><td>0.24433513</td><td>8.2020605</td><td>2.2963448</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b25@0.1.0 / delay2</td><td>1.9712521</td><td>0.24617424</td><td>8.007548</td><td>2.2698448</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b25@0.1.0 / windows / native</td><td>0.6419822</td><td>0.22243823</td><td>2.8861145</td><td>1.3388156</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b25@0.1.0 / windows / early</td><td>1.6807914</td><td>0.22916347</td><td>7.3344649</td><td>2.1478517</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-blend-b25@0.1.0 / windows / late</td><td>2.2739917</td><td>0.24433513</td><td>9.3068554</td><td>2.4025542</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b10@0.1.0 / full</td><td>2.1131068</td><td>0.26707367</td><td>7.9120747</td><td>2.3107842</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b10@0.1.0 / delay2</td><td>2.0891587</td><td>0.26471827</td><td>7.892008</td><td>2.2984048</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b10@0.1.0 / windows / native</td><td>0.32109661</td><td>0.26707367</td><td>1.2022773</td><td>0.82951779</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b10@0.1.0 / windows / early</td><td>1.6334216</td><td>0.25067623</td><td>6.5160611</td><td>2.0906792</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b10@0.1.0 / windows / late</td><td>2.5328157</td><td>0.26707367</td><td>9.4835844</td><td>2.466146</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b15@0.1.0 / full</td><td>2.1582951</td><td>0.26707367</td><td>8.0812725</td><td>2.3291758</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b15@0.1.0 / delay2</td><td>2.1146777</td><td>0.26471827</td><td>7.9884084</td><td>2.3143554</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b15@0.1.0 / windows / native</td><td>0.32109661</td><td>0.26707367</td><td>1.2022773</td><td>0.82951779</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b15@0.1.0 / windows / early</td><td>1.680126</td><td>0.22916347</td><td>7.331561</td><td>2.1110045</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b15@0.1.0 / windows / late</td><td>2.5755231</td><td>0.26707367</td><td>9.6434929</td><td>2.483617</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b25@0.1.0 / full</td><td>2.2226046</td><td>0.26022127</td><td>8.54121</td><td>2.2934483</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b25@0.1.0 / delay2</td><td>2.2625023</td><td>0.26471827</td><td>8.5468307</td><td>2.2831207</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b25@0.1.0 / windows / native</td><td>0.26145353</td><td>0.22984579</td><td>1.1375172</td><td>0.77361505</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b25@0.1.0 / windows / early</td><td>1.680126</td><td>0.22916347</td><td>7.331561</td><td>2.1110045</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down252-b25@0.1.0 / windows / late</td><td>2.7043364</td><td>0.26022127</td><td>10.392449</td><td>2.4222679</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b10@0.1.0 / full</td><td>1.9310882</td><td>0.24240336</td><td>7.9664254</td><td>2.2851623</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b10@0.1.0 / delay2</td><td>1.9592013</td><td>0.24286791</td><td>8.0669418</td><td>2.3000817</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b10@0.1.0 / windows / native</td><td>0.63606645</td><td>0.22714379</td><td>2.800281</td><td>1.3241338</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b10@0.1.0 / windows / early</td><td>1.5880886</td><td>0.24240336</td><td>6.5514298</td><td>2.1054263</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b10@0.1.0 / windows / late</td><td>2.2201779</td><td>0.22714379</td><td>9.7743279</td><td>2.4138462</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b15@0.1.0 / full</td><td>1.8580787</td><td>0.24240336</td><td>7.6652352</td><td>2.2396072</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b15@0.1.0 / delay2</td><td>1.8928625</td><td>0.24286791</td><td>7.7937941</td><td>2.2638598</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b15@0.1.0 / windows / native</td><td>0.73522866</td><td>0.21027771</td><td>3.496465</td><td>1.4636874</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b15@0.1.0 / windows / early</td><td>1.5049895</td><td>0.24240336</td><td>6.2086165</td><td>2.0362551</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b15@0.1.0 / windows / late</td><td>2.1576045</td><td>0.22605998</td><td>9.5443898</td><td>2.385777</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b25@0.1.0 / full</td><td>2.1279079</td><td>0.24250014</td><td>8.7748731</td><td>2.3376719</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b25@0.1.0 / delay2</td><td>2.0930958</td><td>0.24700244</td><td>8.4739885</td><td>2.3254479</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b25@0.1.0 / windows / native</td><td>0.28145407</td><td>0.24250014</td><td>1.1606347</td><td>0.79637163</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b25@0.1.0 / windows / early</td><td>1.6958084</td><td>0.22916347</td><td>7.3999943</td><td>2.1193533</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-down60-b25@0.1.0 / windows / late</td><td>2.4998735</td><td>0.24250014</td><td>10.308751</td><td>2.4942708</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b10@0.1.0 / full</td><td>2.1381372</td><td>0.25067623</td><td>8.5294774</td><td>2.2988934</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b10@0.1.0 / delay2</td><td>2.0946329</td><td>0.25093902</td><td>8.3471789</td><td>2.2733911</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b10@0.1.0 / windows / native</td><td>0.24744736</td><td>0.22055818</td><td>1.1219142</td><td>0.75422698</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b10@0.1.0 / windows / early</td><td>1.4748541</td><td>0.25067623</td><td>5.8835021</td><td>1.9268069</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b10@0.1.0 / windows / late</td><td>2.7550187</td><td>0.22055818</td><td>12.49112</td><td>2.5648268</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b15@0.1.0 / full</td><td>2.1241541</td><td>0.22916347</td><td>9.2691651</td><td>2.3081131</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b15@0.1.0 / delay2</td><td>2.1157548</td><td>0.22916347</td><td>9.2325133</td><td>2.2975653</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b15@0.1.0 / windows / native</td><td>0.21237404</td><td>0.20087902</td><td>1.0572236</td><td>0.690464</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b15@0.1.0 / windows / early</td><td>1.337315</td><td>0.22916347</td><td>5.8356376</td><td>1.8980929</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b15@0.1.0 / windows / late</td><td>2.8902287</td><td>0.20087902</td><td>14.387907</td><td>2.5878594</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b25@0.1.0 / full</td><td>2.0288105</td><td>0.24423097</td><td>8.3069342</td><td>2.220448</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b25@0.1.0 / delay2</td><td>2.0232097</td><td>0.24254439</td><td>8.3416056</td><td>2.2170966</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b25@0.1.0 / windows / native</td><td>0.24744736</td><td>0.22055818</td><td>1.1219142</td><td>0.75422698</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b25@0.1.0 / windows / early</td><td>1.3734996</td><td>0.22916347</td><td>5.9935363</td><td>1.9144349</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed35-b25@0.1.0 / windows / late</td><td>2.6416548</td><td>0.24423097</td><td>10.816216</td><td>2.4297044</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b10@0.1.0 / full</td><td>2.1436963</td><td>0.24581777</td><td>8.7206728</td><td>2.3100102</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b10@0.1.0 / delay2</td><td>2.0987307</td><td>0.24581777</td><td>8.5377499</td><td>2.282523</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b10@0.1.0 / windows / native</td><td>0.26031426</td><td>0.22910383</td><td>1.1362283</td><td>0.77215353</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b10@0.1.0 / windows / early</td><td>1.5319044</td><td>0.24581777</td><td>6.2318699</td><td>1.982306</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b10@0.1.0 / windows / late</td><td>2.7023802</td><td>0.22910383</td><td>11.795439</td><td>2.5430312</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b15@0.1.0 / full</td><td>2.1310885</td><td>0.24581777</td><td>8.6693833</td><td>2.3111576</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b15@0.1.0 / delay2</td><td>2.11522</td><td>0.24581777</td><td>8.6048296</td><td>2.2971911</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b15@0.1.0 / windows / native</td><td>0.26031426</td><td>0.22910383</td><td>1.1362283</td><td>0.77215353</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b15@0.1.0 / windows / early</td><td>1.3848311</td><td>0.24581777</td><td>5.6335679</td><td>1.9441667</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b15@0.1.0 / windows / late</td><td>2.8464472</td><td>0.22910383</td><td>12.424267</td><td>2.561477</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b25@0.1.0 / full</td><td>2.031241</td><td>0.24679272</td><td>8.2305547</td><td>2.2146796</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b25@0.1.0 / delay2</td><td>2.0248228</td><td>0.24581777</td><td>8.2370887</td><td>2.2110691</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b25@0.1.0 / windows / native</td><td>0.26031426</td><td>0.22910383</td><td>1.1362283</td><td>0.77215353</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b25@0.1.0 / windows / early</td><td>1.4220715</td><td>0.24581777</td><td>5.7850639</td><td>1.9572101</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed40-b25@0.1.0 / windows / late</td><td>2.5913771</td><td>0.24679272</td><td>10.500217</td><td>2.3919103</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b10@0.1.0 / full</td><td>2.1006943</td><td>0.27611679</td><td>7.6079919</td><td>2.2826681</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b10@0.1.0 / delay2</td><td>2.0889528</td><td>0.27611679</td><td>7.5654681</td><td>2.2655646</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b10@0.1.0 / windows / native</td><td>0.28628402</td><td>0.24545452</td><td>1.1663424</td><td>0.80114082</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b10@0.1.0 / windows / early</td><td>1.6364058</td><td>0.27611679</td><td>5.9264987</td><td>2.0605726</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b10@0.1.0 / windows / late</td><td>2.5051192</td><td>0.24545452</td><td>10.206042</td><td>2.4404318</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b15@0.1.0 / full</td><td>2.1125971</td><td>0.27611679</td><td>7.6510998</td><td>2.2768353</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b15@0.1.0 / delay2</td><td>2.0976376</td><td>0.27611679</td><td>7.5969214</td><td>2.2582939</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b15@0.1.0 / windows / native</td><td>0.28628402</td><td>0.24545452</td><td>1.1663424</td><td>0.80114082</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b15@0.1.0 / windows / early</td><td>1.4787713</td><td>0.27611679</td><td>5.3556009</td><td>2.0000729</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b15@0.1.0 / windows / late</td><td>2.6971035</td><td>0.24545452</td><td>10.9882</td><td>2.4675439</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b25@0.1.0 / full</td><td>2.0221347</td><td>0.27611679</td><td>7.3234758</td><td>2.1702748</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b25@0.1.0 / delay2</td><td>2.0085177</td><td>0.27611679</td><td>7.2741601</td><td>2.1634833</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b25@0.1.0 / windows / native</td><td>0.28628402</td><td>0.24545452</td><td>1.1663424</td><td>0.80114082</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b25@0.1.0 / windows / early</td><td>1.5157864</td><td>0.27611679</td><td>5.4896567</td><td>2.0066052</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed50-b25@0.1.0 / windows / late</td><td>2.4714108</td><td>0.25779012</td><td>9.5869104</td><td>2.287105</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b10@0.1.0 / full</td><td>2.0621779</td><td>0.30719058</td><td>6.7130245</td><td>2.2165097</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b10@0.1.0 / delay2</td><td>2.0550382</td><td>0.30719058</td><td>6.6897825</td><td>2.2053949</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b10@0.1.0 / windows / native</td><td>0.31256928</td><td>0.2612705</td><td>1.1963436</td><td>0.82336423</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b10@0.1.0 / windows / early</td><td>1.727394</td><td>0.30719058</td><td>5.6231999</td><td>2.0930722</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b10@0.1.0 / windows / late</td><td>2.3422129</td><td>0.2612705</td><td>8.964705</td><td>2.3047188</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b15@0.1.0 / full</td><td>2.0698382</td><td>0.30719058</td><td>6.737961</td><td>2.2022396</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b15@0.1.0 / delay2</td><td>2.0556043</td><td>0.30719058</td><td>6.6916253</td><td>2.1833935</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b15@0.1.0 / windows / native</td><td>0.31256928</td><td>0.2612705</td><td>1.1963436</td><td>0.82336423</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b15@0.1.0 / windows / early</td><td>1.5713875</td><td>0.30719058</td><td>5.1153506</td><td>2.0141093</td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td>results / main / z2-alloc-fixed60-b15@0.1.0 / windows / late</td><td>2.5097242</td><td>0.2612705</td><td>9.605846</td><td>2.334307</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z2 外层配额与调拨门槛 v0.1.0
+
+2021-10-06 至 2026-12-10。双月检查，b 为偏离百分点。历史含代理预热。
+
+|方案|成本|年化|最大回撤|Calmar|平均总敞口|调拨|前段Calmar|后段Calmar|原生段累计|多延迟一日Calmar|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|243.68%|25.86%|9.423|69.14%|5|7.359|12.143|10.37%|7.772|
+|z2@1.3.0|stress|216.97%|26.83%|8.087|68.86%|5|6.340|10.258|7.98%|7.692|
+|z2-alloc-blend-b10@0.1.0|main|199.38%|23.77%|8.389|65.63%|19|6.811|9.970|17.60%|8.214|
+|z2-alloc-blend-b10@0.1.0|stress|174.80%|24.59%|7.108|65.59%|21|5.910|8.291|15.03%|7.072|
+|z2-alloc-blend-b15@0.1.0|main|198.71%|24.43%|8.133|66.16%|12|6.806|9.647|19.95%|8.591|
+|z2-alloc-blend-b15@0.1.0|stress|176.78%|25.69%|6.880|65.81%|12|5.808|8.080|17.53%|6.716|
+|z2-alloc-blend-b25@0.1.0|main|200.41%|24.43%|8.202|65.89%|6|7.334|9.307|19.95%|8.008|
+|z2-alloc-blend-b25@0.1.0|stress|195.71%|24.45%|8.004|67.48%|5|6.312|9.522|7.29%|6.844|
+|z2-alloc-down252-b10@0.1.0|main|211.31%|26.71%|7.912|67.44%|11|6.516|9.484|10.76%|7.892|
+|z2-alloc-down252-b10@0.1.0|stress|187.45%|27.64%|6.782|67.26%|11|5.627|8.050|8.20%|6.761|
+|z2-alloc-down252-b15@0.1.0|main|215.83%|26.71%|8.081|68.25%|8|7.332|9.643|10.76%|7.988|
+|z2-alloc-down252-b15@0.1.0|stress|192.31%|27.64%|6.958|68.07%|8|6.309|8.184|8.20%|6.873|
+|z2-alloc-down252-b25@0.1.0|main|222.26%|26.02%|8.541|68.65%|5|7.332|10.392|8.89%|8.547|
+|z2-alloc-down252-b25@0.1.0|stress|197.58%|28.34%|6.972|69.93%|6|6.309|8.349|8.20%|6.804|
+|z2-alloc-down60-b10@0.1.0|main|193.11%|24.24%|7.966|65.09%|20|6.551|9.774|19.79%|8.067|
+|z2-alloc-down60-b10@0.1.0|stress|171.87%|25.31%|6.791|65.08%|20|5.631|8.380|17.39%|6.878|
+|z2-alloc-down60-b15@0.1.0|main|185.81%|24.24%|7.665|64.83%|14|6.209|9.544|22.41%|7.794|
+|z2-alloc-down60-b15@0.1.0|stress|177.18%|25.31%|7.000|65.09%|12|5.319|9.723|20.22%|7.049|
+|z2-alloc-down60-b25@0.1.0|main|212.79%|24.25%|8.775|67.24%|5|7.400|10.309|9.52%|8.474|
+|z2-alloc-down60-b25@0.1.0|stress|180.60%|24.22%|7.456|66.34%|5|6.367|9.115|20.22%|7.387|
+|z2-alloc-fixed35-b10@0.1.0|main|213.81%|25.07%|8.529|65.91%|8|5.884|12.491|8.45%|8.347|
+|z2-alloc-fixed35-b10@0.1.0|stress|196.81%|26.10%|7.541|66.26%|7|5.074|11.342|6.78%|7.201|
+|z2-alloc-fixed35-b15@0.1.0|main|212.42%|22.92%|9.269|65.63%|4|5.836|14.388|7.32%|9.233|
+|z2-alloc-fixed35-b15@0.1.0|stress|189.18%|24.22%|7.810|66.29%|5|4.904|11.342|6.78%|7.762|
+|z2-alloc-fixed35-b25@0.1.0|main|202.88%|24.42%|8.307|66.86%|2|5.994|10.816|8.45%|8.342|
+|z2-alloc-fixed35-b25@0.1.0|stress|206.42%|24.22%|8.522|68.12%|2|5.027|12.078|6.04%|8.434|
+|z2-alloc-fixed40-b10@0.1.0|main|214.37%|24.58%|8.721|66.83%|8|6.232|11.795|8.86%|8.538|
+|z2-alloc-fixed40-b10@0.1.0|stress|196.20%|25.74%|7.623|67.18%|7|5.337|10.613|7.03%|7.282|
+|z2-alloc-fixed40-b15@0.1.0|main|213.11%|24.58%|8.669|67.50%|5|5.634|12.424|8.86%|8.605|
+|z2-alloc-fixed40-b15@0.1.0|stress|188.24%|25.74%|7.314|67.21%|5|4.772|10.613|7.03%|7.266|
+|z2-alloc-fixed40-b25@0.1.0|main|203.12%|24.68%|8.231|67.74%|2|5.785|10.500|8.86%|8.237|
+|z2-alloc-fixed40-b25@0.1.0|stress|203.86%|25.74%|7.921|69.74%|3|4.892|11.888|7.03%|7.927|
+|z2-alloc-fixed50-b10@0.1.0|main|210.07%|27.61%|7.608|68.37%|9|5.926|10.206|9.68%|7.565|
+|z2-alloc-fixed50-b10@0.1.0|stress|189.87%|29.43%|6.451|68.69%|8|4.972|9.003|7.54%|6.270|
+|z2-alloc-fixed50-b15@0.1.0|main|211.26%|27.61%|7.651|69.13%|5|5.356|10.988|9.68%|7.597|
+|z2-alloc-fixed50-b15@0.1.0|stress|184.82%|29.43%|6.280|68.85%|5|4.444|9.243|7.54%|6.234|
+|z2-alloc-fixed50-b25@0.1.0|main|202.21%|27.61%|7.323|69.44%|2|5.490|9.587|9.68%|7.274|
+|z2-alloc-fixed50-b25@0.1.0|stress|200.35%|29.43%|6.807|70.70%|3|4.549|10.275|7.54%|6.679|
+|z2-alloc-fixed60-b10@0.1.0|main|206.22%|30.72%|6.713|69.92%|9|5.623|8.965|10.49%|6.690|
+|z2-alloc-fixed60-b10@0.1.0|stress|176.36%|32.70%|5.393|70.13%|6|4.242|7.711|8.05%|5.447|
+|z2-alloc-fixed60-b15@0.1.0|main|206.98%|30.72%|6.738|70.51%|5|5.115|9.606|10.49%|6.692|
+|z2-alloc-fixed60-b15@0.1.0|stress|178.36%|32.70%|5.454|69.47%|5|4.329|7.753|8.05%|5.404|
+|z2-alloc-fixed60-b25@0.1.0|main|215.02%|30.72%|7.000|71.01%|3|5.226|9.532|9.09%|7.161|
+|z2-alloc-fixed60-b25@0.1.0|stress|185.56%|32.70%|5.675|70.59%|3|4.329|8.087|7.12%|5.823|
+|z2-alloc-fixed65-b10@0.1.0|main|207.84%|32.16%|6.463|71.02%|8|5.496|8.646|10.90%|6.309|
+|z2-alloc-fixed65-b10@0.1.0|stress|176.01%|34.20%|5.147|70.89%|5|4.171|7.291|8.30%|5.111|
+|z2-alloc-fixed65-b15@0.1.0|main|202.69%|32.16%|6.303|70.43%|5|5.127|8.689|10.90%|6.247|
+|z2-alloc-fixed65-b15@0.1.0|stress|175.08%|34.20%|5.120|70.16%|5|4.248|7.138|8.30%|5.075|
+|z2-alloc-fixed65-b25@0.1.0|main|210.88%|32.16%|6.557|71.48%|3|5.127|8.816|9.52%|6.719|
+|z2-alloc-fixed65-b25@0.1.0|stress|181.32%|34.20%|5.302|71.10%|3|4.248|7.286|7.38%|5.450|
+|z2-alloc-maxvol-b10@0.1.0|main|211.84%|25.07%|8.451|65.73%|15|6.735|9.979|14.08%|8.264|
+|z2-alloc-maxvol-b10@0.1.0|stress|188.59%|26.10%|7.226|65.59%|15|5.812|8.524|11.65%|7.063|
+|z2-alloc-maxvol-b15@0.1.0|main|209.09%|26.78%|7.808|66.26%|13|7.280|9.164|10.79%|7.568|
+|z2-alloc-maxvol-b15@0.1.0|stress|185.63%|27.85%|6.666|66.95%|9|5.499|8.364|8.26%|6.943|
+|z2-alloc-maxvol-b25@0.1.0|main|230.53%|26.78%|8.609|68.52%|6|7.581|10.499|10.79%|8.472|
+|z2-alloc-maxvol-b25@0.1.0|stress|204.51%|27.85%|7.344|68.22%|6|6.536|8.791|8.26%|7.225|
+|z2-alloc-vol120-b10@0.1.0|main|203.65%|25.45%|8.002|66.97%|14|6.657|9.225|13.29%|8.022|
+|z2-alloc-vol120-b10@0.1.0|stress|181.38%|26.51%|6.843|67.14%|15|5.841|7.751|10.57%|6.875|
+|z2-alloc-vol120-b15@0.1.0|main|209.09%|27.02%|7.737|67.38%|9|7.411|8.974|10.90%|7.609|
+|z2-alloc-vol120-b15@0.1.0|stress|184.79%|28.01%|6.596|67.43%|8|6.381|7.495|8.30%|6.484|
+|z2-alloc-vol120-b25@0.1.0|main|222.97%|24.25%|9.195|67.24%|5|7.605|10.945|9.52%|8.868|
+|z2-alloc-vol120-b25@0.1.0|stress|197.78%|24.77%|7.984|66.83%|5|6.557|9.327|7.38%|7.693|
+|z2-alloc-vol20-b10@0.1.0|main|191.92%|22.56%|8.506|65.36%|21|7.579|9.887|20.18%|8.476|
+|z2-alloc-vol20-b10@0.1.0|stress|173.17%|23.43%|7.391|65.44%|20|6.157|8.603|17.77%|7.286|
+|z2-alloc-vol20-b15@0.1.0|main|190.10%|22.34%|8.510|65.65%|13|7.327|10.224|23.06%|8.309|
+|z2-alloc-vol20-b15@0.1.0|stress|168.39%|24.72%|6.812|65.56%|13|5.917|8.108|20.82%|7.134|
+|z2-alloc-vol20-b25@0.1.0|main|195.50%|24.25%|8.062|65.50%|7|7.327|9.864|9.52%|9.545|
+|z2-alloc-vol20-b25@0.1.0|stress|171.53%|24.77%|6.924|65.06%|7|5.917|8.340|7.38%|6.686|
+|z2-alloc-vol252-b10@0.1.0|main|215.24%|25.86%|8.323|67.13%|11|6.485|10.130|10.37%|8.354|
+|z2-alloc-vol252-b10@0.1.0|stress|193.56%|26.83%|7.215|67.74%|12|5.603|8.770|7.98%|7.177|
+|z2-alloc-vol252-b15@0.1.0|main|217.46%|25.86%|8.409|68.33%|8|7.186|10.217|10.37%|8.121|
+|z2-alloc-vol252-b15@0.1.0|stress|193.82%|26.83%|7.224|68.18%|8|6.184|8.653|7.98%|7.029|
+|z2-alloc-vol60-b10@0.1.0|main|202.03%|24.24%|8.334|65.60%|22|6.608|10.727|20.05%|8.297|
+|z2-alloc-vol60-b10@0.1.0|stress|179.61%|25.31%|7.096|65.61%|22|5.673|8.976|17.67%|7.064|
+|z2-alloc-vol60-b15@0.1.0|main|209.04%|25.07%|8.339|66.25%|16|6.988|10.054|20.05%|7.930|
+|z2-alloc-vol60-b15@0.1.0|stress|180.13%|26.10%|6.902|65.84%|15|5.591|8.418|17.67%|6.751|
+|z2-alloc-vol60-b25@0.1.0|main|207.53%|24.25%|8.558|66.99%|7|6.003|10.911|9.52%|8.393|
+|z2-alloc-vol60-b25@0.1.0|stress|181.85%|25.31%|7.185|66.58%|7|5.126|9.242|7.38%|7.206|
+</pre><p><a href="../../research/z2-allocation-review_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z2-allocation-review_20261219/protocol.json">protocol.json</a></td><td><code>83df1f74c940afdc17f0d914956e7b683080cc582c51fee371e1334a03f8c59e</code></td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/report.md">report.md</a></td><td><code>5c68349a628e5d79a578ea6b8191238d1aab9b407c9463c7f4a30525d3ae86a7</code></td></tr><tr><td><a href="../../research/z2-allocation-review_20261219/results.json">results.json</a></td><td><code>faa7c569274b988dd2c35ab72c1a0e2cc5b560fa5d64cdd57651ef1055eaa7a7</code></td></tr></tbody></table></div></section></main></body></html>

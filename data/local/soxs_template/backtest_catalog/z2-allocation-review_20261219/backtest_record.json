@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-allocation-review_20261219",
+  "title": "Z2 外层配额与调拨门槛 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "0bb55a816cc5255efef85cb31d70767d0748b15979206085888332c34239a680",
+  "method_sources": {
+    "协议 · protocol.json": "83df1f74c940afdc17f0d914956e7b683080cc582c51fee371e1334a03f8c59e",
+    "结果内记录 · results.json": "7e6fa665334b40c4d772f87e03057048ba97ca9fd29dc1f30b0faf62543fd8b4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "83df1f74c940afdc17f0d914956e7b683080cc582c51fee371e1334a03f8c59e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "83df1f74c940afdc17f0d914956e7b683080cc582c51fee371e1334a03f8c59e",
+    "report.md": "5c68349a628e5d79a578ea6b8191238d1aab9b407c9463c7f4a30525d3ae86a7",
+    "results.json": "faa7c569274b988dd2c35ab72c1a0e2cc5b560fa5d64cdd57651ef1055eaa7a7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 39
+}
