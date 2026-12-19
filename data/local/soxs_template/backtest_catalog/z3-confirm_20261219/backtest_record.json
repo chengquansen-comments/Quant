@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-confirm_20261219",
+  "title": "Z3.22 至 Z3.25 成交确认 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "163d24f55b8f296e5399f84632c1ddc5295269496171dcecc6ef9f8507e76345",
+  "method_sources": {
+    "协议 · protocol.json": "13e206f7e8be9146d8992e43b61efdc42de597dda85224220bca9b351c58f606",
+    "结果内记录 · results.json": "78d15872249e6ebef2f32754ce067ba6b4f61fb42d8fa7980f3746d5681c0328"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "13e206f7e8be9146d8992e43b61efdc42de597dda85224220bca9b351c58f606"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "13e206f7e8be9146d8992e43b61efdc42de597dda85224220bca9b351c58f606",
+    "report.md": "9218d34bfff5011a4afb7be370370567f32bb167543bbfede25f90073561f358",
+    "results.json": "dab042981a5282fd6e29d7a4f0432ae655af4da4a7ff058e5deb8bea40a91abf"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 135
+}
