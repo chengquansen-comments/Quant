@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.30、Z3.33 完整高压段剔除 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.30、Z3.33 完整高压段剔除 v0.1.0</h1><div>z3-urgency-groups_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>757054d6edcbc4a184d28ba10ff83ca075608fe451a9e0e68a92c4ad83273bbb</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>7be887b39055fa010682a5e1ddb886490a075935a83126854659edd7404629fd</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.20-p85@0.1.0&quot;,
+  &quot;capital&quot;: 100000.0,
+  &quot;controls&quot;: {
+    &quot;Z3.20-p85@0.1.0&quot;: [
+      0,
+      0
+    ],
+    &quot;Z3.26-r50@0.1.0&quot;: [
+      26,
+      0.5
+    ],
+    &quot;Z3.28-r25@0.1.0&quot;: [
+      28,
+      0.25
+    ]
+  },
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;parent&quot;: {
+      &quot;ledger.json&quot;: &quot;0290e80836fad0c2c5f8a3c567a5f1dc231f690c97ce23c0b44af09d63916fa5&quot;,
+      &quot;protocol.json&quot;: &quot;8879ec8a673c006ecff0199e12d4a7062e020f149813e93240f7aaf693ac2b24&quot;,
+      &quot;report.md&quot;: &quot;71cbde3fe3dff1ae59c9a6f8ab890dabbb9779a4413b13168d7003b81d0ef43a&quot;,
+      &quot;results.json&quot;: &quot;e3e07298fa9b534726a53641635ef33f3ded7bc87b2e0d6718f2933475bc053f&quot;
+    },
+    &quot;script&quot;: &quot;4cc43d649f41fd6ee536d4d57225827504f2229f1e803bc7790515caa9f020f0&quot;
+  },
+  &quot;execution&quot;: &quot;原纽约共同收盘决策，北京08首挂和开盘加密改单同系数。原生七合约按原规。扩展仅模拟加密历史分钟，V7按冻结日收益与当日权重，1.05倍，不模拟V7委托，延迟只作用加密，成交后价格代标记。按当期名义分档压力，主压参与率1%/0.5%。退半每笔限半，锁5为十轮前五轮，卡单仅同轮增减时禁退。&quot;,
+  &quot;parameters&quot;: {
+    &quot;pressure&quot;: 0.85,
+    &quot;primary&quot;: [
+      &quot;Z3.30-r50@0.1.0&quot;,
+      &quot;Z3.33-r50@0.1.0&quot;
+    ],
+    &quot;rules&quot;: &quot;30仅当20闸门限制或新旧重叠压力达到85%时减仓缩减r；31按保险、无轮换退出、轮换退出、普通调减代理分别缩减r乘1/.75/.5/.25；32按压力和未完轮数联合加快；33首次不变，连续同向未完每次偏离再乘(1-r)，至少保留原偏离12.5%。&quot;,
+    &quot;step&quot;: 63,
+    &quot;support&quot;: &quot;原生94个间隔85%以上0天，长窗原参考重叠80/85/90点以上主成本21/10/5天分5/5/3段，压成本24/11/6天。沿用25/50/75%，同族相邻。&quot;,
+    &quot;train&quot;: 126
+  },
+  &quot;robustness&quot;: &quot;z2-robustness@1.0.0&quot;,
+  &quot;scenarios&quot;: {
+    &quot;delay&quot;: [
+      2,
+      1,
+      0
+    ],
+    &quot;half&quot;: [
+      1,
+      0.5,
+      0
+    ],
+    &quot;late_lock5&quot;: [
+      2,
+      1,
+      5
+    ],
+    &quot;lock5&quot;: [
+      1,
+      1,
+      5
+    ],
+    &quot;normal&quot;: [
+      1,
+      1,
+      0
+    ],
+    &quot;stuck&quot;: [
+      1,
+      0,
+      0
+    ]
+  },
+  &quot;scoring&quot;: &quot;补充反证。各成本原20压力预警日间隔五空日以内合成事件，逐段关闭偏离调整重跑，对照原20。额外将各段末尾延长五轮以捕获余量。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-urgency-groups&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.30-r50@0.1.0&quot;: [
+      30,
+      0.5
+    ],
+    &quot;Z3.33-r50@0.1.0&quot;: [
+      33,
+      0.5
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2024-02-06&quot;,
+    &quot;2025-09-30&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>d446de2c7534c0bfa5d4e97d29012a3bde82f63a1e768b6abbf7ba8aa7e02508</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-urgency-groups&quot;
+}</pre></details></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.30、Z3.33 完整高压段剔除 v0.1.0
+
+|版本|成本|取消起日|预警末日|后延轮数|相对20终值|减仓覆盖|
+|---|---|---|---|---:|---:|---:|
+|Z3.30-r50@0.1.0|main|2024-02-29|2024-02-29|0|+0.538%|71.38%|
+|Z3.30-r50@0.1.0|main|2024-02-29|2024-02-29|5|+0.538%|71.38%|
+|Z3.33-r50@0.1.0|main|2024-02-29|2024-02-29|0|-1.252%|70.41%|
+|Z3.33-r50@0.1.0|main|2024-02-29|2024-02-29|5|-1.252%|70.41%|
+|Z3.30-r50@0.1.0|main|2024-05-30|2024-06-03|0|+0.711%|71.38%|
+|Z3.30-r50@0.1.0|main|2024-05-30|2024-06-03|5|+0.711%|71.38%|
+|Z3.33-r50@0.1.0|main|2024-05-30|2024-06-03|0|-1.252%|70.41%|
+|Z3.33-r50@0.1.0|main|2024-05-30|2024-06-03|5|-1.252%|70.41%|
+|Z3.30-r50@0.1.0|main|2025-05-14|2025-05-19|0|-0.126%|70.88%|
+|Z3.30-r50@0.1.0|main|2025-05-14|2025-05-19|5|-0.126%|70.88%|
+|Z3.33-r50@0.1.0|main|2025-05-14|2025-05-19|0|-0.986%|70.40%|
+|Z3.33-r50@0.1.0|main|2025-05-14|2025-05-19|5|-0.986%|70.40%|
+|Z3.30-r50@0.1.0|main|2025-08-13|2025-08-18|0|+0.481%|70.83%|
+|Z3.30-r50@0.1.0|main|2025-08-13|2025-08-18|5|+0.481%|70.83%|
+|Z3.33-r50@0.1.0|main|2025-08-13|2025-08-18|0|-1.252%|70.41%|
+|Z3.33-r50@0.1.0|main|2025-08-13|2025-08-18|5|-1.229%|70.41%|
+|Z3.30-r50@0.1.0|stress|2024-02-29|2024-02-29|0|+1.364%|67.94%|
+|Z3.30-r50@0.1.0|stress|2024-02-29|2024-02-29|5|+1.364%|67.94%|
+|Z3.33-r50@0.1.0|stress|2024-02-29|2024-02-29|0|-1.168%|66.54%|
+|Z3.33-r50@0.1.0|stress|2024-02-29|2024-02-29|5|-1.168%|66.54%|
+|Z3.30-r50@0.1.0|stress|2024-05-30|2024-06-03|0|+1.521%|67.94%|
+|Z3.30-r50@0.1.0|stress|2024-05-30|2024-06-03|5|+1.521%|67.94%|
+|Z3.33-r50@0.1.0|stress|2024-05-30|2024-06-03|0|-1.168%|66.54%|
+|Z3.33-r50@0.1.0|stress|2024-05-30|2024-06-03|5|-1.168%|66.54%|
+|Z3.30-r50@0.1.0|stress|2025-05-14|2025-05-19|0|+0.673%|67.47%|
+|Z3.30-r50@0.1.0|stress|2025-05-14|2025-05-19|5|+0.673%|67.47%|
+|Z3.33-r50@0.1.0|stress|2025-05-14|2025-05-19|0|-0.913%|66.53%|
+|Z3.33-r50@0.1.0|stress|2025-05-14|2025-05-19|5|-0.913%|66.53%|
+|Z3.30-r50@0.1.0|stress|2025-07-22|2025-07-22|0|+1.364%|67.94%|
+|Z3.30-r50@0.1.0|stress|2025-07-22|2025-07-22|5|+1.364%|67.94%|
+|Z3.33-r50@0.1.0|stress|2025-07-22|2025-07-22|0|-1.168%|66.54%|
+|Z3.33-r50@0.1.0|stress|2025-07-22|2025-07-22|5|-1.168%|66.54%|
+|Z3.30-r50@0.1.0|stress|2025-08-13|2025-08-18|0|+0.522%|66.79%|
+|Z3.30-r50@0.1.0|stress|2025-08-13|2025-08-18|5|+0.522%|66.79%|
+|Z3.33-r50@0.1.0|stress|2025-08-13|2025-08-18|0|-1.168%|66.54%|
+|Z3.33-r50@0.1.0|stress|2025-08-13|2025-08-18|5|-1.104%|66.54%|
+</pre><p><a href="../../research/z3-urgency-groups_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-urgency-groups_20261219/protocol.json">protocol.json</a></td><td><code>7be887b39055fa010682a5e1ddb886490a075935a83126854659edd7404629fd</code></td></tr><tr><td><a href="../../research/z3-urgency-groups_20261219/report.md">report.md</a></td><td><code>30a87cfccf2363b3b0e4507aec382c228106be4992778f38d6ef4cf6558bd919</code></td></tr><tr><td><a href="../../research/z3-urgency-groups_20261219/results.json">results.json</a></td><td><code>ff5c9b2e3f5bc9174d06c1032e3ae4f041d6c9adfeff5f0a68c6efd20f249f97</code></td></tr></tbody></table></div></section></main></body></html>

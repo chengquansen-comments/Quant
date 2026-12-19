@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-urgency-groups_20261219",
+  "title": "Z3.30、Z3.33 完整高压段剔除 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "757054d6edcbc4a184d28ba10ff83ca075608fe451a9e0e68a92c4ad83273bbb",
+  "method_sources": {
+    "协议 · protocol.json": "7be887b39055fa010682a5e1ddb886490a075935a83126854659edd7404629fd",
+    "结果内记录 · results.json": "d446de2c7534c0bfa5d4e97d29012a3bde82f63a1e768b6abbf7ba8aa7e02508"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7be887b39055fa010682a5e1ddb886490a075935a83126854659edd7404629fd"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7be887b39055fa010682a5e1ddb886490a075935a83126854659edd7404629fd",
+    "report.md": "30a87cfccf2363b3b0e4507aec382c228106be4992778f38d6ef4cf6558bd919",
+    "results.json": "ff5c9b2e3f5bc9174d06c1032e3ae4f041d6c9adfeff5f0a68c6efd20f249f97"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-urgency-native_20261219",
+  "title": "Z3.30 至 Z3.33 减仓报价 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "e34f29d1b7bb6b8f72662431db26a1eada1e2a66ab11fcb1067807b13b522217",
+  "method_sources": {
+    "协议 · protocol.json": "d08e0e865e69ec5bf4c14472deef0657575bd36941e408af3266b855d6734a0d",
+    "结果内记录 · results.json": "8c1551a5385a109436fa57e397fb4cf6837635eb89e3d06348852d8cbe640f02"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d08e0e865e69ec5bf4c14472deef0657575bd36941e408af3266b855d6734a0d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d08e0e865e69ec5bf4c14472deef0657575bd36941e408af3266b855d6734a0d",
+    "report.md": "efd7a14c4074819f0cdc575788a6328c353575429d0364def917d7b544b1f2ce",
+    "results.json": "955e5667347974578a0b1f560db0df85264eac20406d9dcf1a70576743c1842c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
