@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-transfer-ramp-clock-checked_20261219",
+  "title": "Z2 渐进调拨与执行时点审计 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "fc5526000f45fd4d967b9a92deda9f51bea593818bd32c49a5b63efd7732d80b",
+  "method_sources": {
+    "协议 · protocol.json": "a1bb1a6588d45da4f905db6c30562015c0589631d910d8350247827ba79dceb4",
+    "结果内记录 · results.json": "7d039ce03d4e69f2e4e3c699ffc981357d4d65bee9f2de19ea37702844ad484c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a1bb1a6588d45da4f905db6c30562015c0589631d910d8350247827ba79dceb4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a1bb1a6588d45da4f905db6c30562015c0589631d910d8350247827ba79dceb4",
+    "report.md": "333995859acd2be9d2058f39fb3f1e4c93366790945b8a4d6a9d7e1c7b9beb38",
+    "results.json": "c57ca7ec4871fac30e8ef906e61b26b04b46988909afacc90d34d7ef141a3824"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 9
+}
