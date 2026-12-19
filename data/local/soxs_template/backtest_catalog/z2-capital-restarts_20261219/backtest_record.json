@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-capital-restarts_20261219",
+  "title": "Z2 分账重启与调拨步数 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "3436f8e704dcbca682e7664cebf4d400a2ae0b5c3f79fc07c032044df5566a7f",
+  "method_sources": {
+    "协议 · protocol.json": "275093a8ebb7b6bb204526f7b1a3f85ceb343cabfede23ea28b940da230bbe0b",
+    "结果内记录 · results.json": "a33375cd058b1d3e3aabba2cfdff3d81b09842b0c214ab99a99263b00fa583c7"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "275093a8ebb7b6bb204526f7b1a3f85ceb343cabfede23ea28b940da230bbe0b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "275093a8ebb7b6bb204526f7b1a3f85ceb343cabfede23ea28b940da230bbe0b",
+    "report.md": "c1ae84dc4b5003699eae3d20b23548871051a6ea7cba77124a847d5afaa85c57",
+    "results.json": "cd66091c5ebe43033a4eae4f507bffdb9a3230863bc4b3e4e4a3d80ca83df101"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 12
+}
