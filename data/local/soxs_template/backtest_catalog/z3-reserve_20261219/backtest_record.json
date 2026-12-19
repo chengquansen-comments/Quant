@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-reserve_20261219",
+  "title": "Z3.10 至 Z3.13 延迟预警 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "ec45f2ac74b8d361b75c32b9d257a21f4caf81039d656f875f53f901214701f0",
+  "method_sources": {
+    "协议 · protocol.json": "3a201c50081ea98245d55f88300272290a3dfe21c2e101a1dfb3589e6ecdf68c",
+    "结果内记录 · results.json": "856c50f724ae44aad8a2b1a2725f8b8ffcb746c01d308ed3750f0876d3cf2067"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3a201c50081ea98245d55f88300272290a3dfe21c2e101a1dfb3589e6ecdf68c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3a201c50081ea98245d55f88300272290a3dfe21c2e101a1dfb3589e6ecdf68c",
+    "report.md": "4e4f4dd6c14e86eff5522f99e5f95b06ff8414ee7e94b0456e9d833e19c01025",
+    "results.json": "7242e4d6d3ac33df402dcfe78726e05f9f737c2e66f96d7fd93bf6da81a4bf71"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 15
+}
