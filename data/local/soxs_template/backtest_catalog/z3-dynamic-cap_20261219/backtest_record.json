@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-dynamic-cap_20261219",
+  "title": "Z3 加密趋势与动态杠杆 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "a99b494818925d90f65af1faad4d9abe7c554f9c26f373e5642c91734a9404ca",
+  "method_sources": {
+    "协议 · protocol.json": "cae88d8a72b4af5e496441432d77509bcb21e9315294af289b8f4c2dcc27c68f",
+    "结果内记录 · results.json": "e766e4a51398a528f37c2875cd97a2bb1a0c02fe0b53a0e23ce47f7482406f3d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "cae88d8a72b4af5e496441432d77509bcb21e9315294af289b8f4c2dcc27c68f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "cae88d8a72b4af5e496441432d77509bcb21e9315294af289b8f4c2dcc27c68f",
+    "report.md": "71f27c49faa3f0a781669e53aae56ba68a02d06700f55943a11e3abc7986cac2",
+    "results.json": "3f54b4bee4c9ab87d3f7da0f2e9367b19ebda7c4169b054605bd030d69743e56"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 52
+}
