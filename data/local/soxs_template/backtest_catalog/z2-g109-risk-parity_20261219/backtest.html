@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z2 与 G1.09 三仓风险平价 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z2 与 G1.09 三仓风险平价 v0.1.0</h1><div>z2-g109-risk-parity_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>31079019213f62aae9d41610db3af23ce0d11e6085281bbe27e664f155196e3e</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>def5f52f35e56f0b64ec5fe7d9d82fcde1efb57018cfd73e119c56e8fb95b7aa</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;code&quot;: &quot;d48cb54276aee793ab7c4b9cbf2c6db206ee09d02f09c489718f7a7be6c754cc&quot;,
+    &quot;g1&quot;: {
+      &quot;full_main_G1.09.json&quot;: &quot;5f764971cc7cc5b2c0d257347095f04ce6f7541e3b7cd67d9f6e4e2e5963381d&quot;,
+      &quot;full_stress_G1.09.json&quot;: &quot;38f368384edcbdeee2ef74d86388808a25e1a3a063502d23aca48ed83fd05d5b&quot;,
+      &quot;protocol.json&quot;: &quot;6c44efc8f298a3f4c8b8d6bec6856be2b04586bf8e87de717179f48a361e964b&quot;,
+      &quot;report.md&quot;: &quot;b846342ad6172ae851ee4f654d39fda2853db584163ba59aec3efe14e0db7311&quot;,
+      &quot;review_main_G1.09.json&quot;: &quot;6a8705df01a3c28cf3d4878d749ce4944dea20d17cb06136d105922e9c23f7cc&quot;,
+      &quot;review_stress_G1.09.json&quot;: &quot;f8d22e661d0dd98d46b7150ae9edc762b2d8108abc06e33f003253536dd82386&quot;,
+      &quot;selection_main_G1.09.json&quot;: &quot;35dc0728185858da8de6cdbec2134f92f9352fadff3feb1f645a65271df8ff54&quot;,
+      &quot;selection_stress_G1.09.json&quot;: &quot;8c311012291ea7e3bfe27dfb2323cf5465efd8dc7840dc2b807cb2930140edff&quot;,
+      &quot;signals.json&quot;: &quot;7b3a1f5324df60082997450bebde7729bd9ea3ce6d8b5775ede81376fe5e8409&quot;
+    },
+    &quot;solver&quot;: &quot;1e41d4e4441e26a7a3c95e9688be20f9e1d31ed6b05f40b5e9e7c3aa7580a459&quot;,
+    &quot;z2&quot;: {
+      &quot;ledger.json&quot;: &quot;3dc56096174bd7ea100336348c909eda6a5f0371287793adf8201a441f19be07&quot;,
+      &quot;protocol.json&quot;: &quot;ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5&quot;,
+      &quot;report.md&quot;: &quot;237224a7545e2a27719d0dfa98a8164511dbdf9b67af894e70d6883f3cab8489&quot;,
+      &quot;results.json&quot;: &quot;7d40eef0d7deff0952861d4d3d2a9fcb50a9c15f7a4b2bb7c3fb4fdbd84f7e17&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;冻结三仓净值，前一共同收盘预热。奇数月首个纽约共同收盘按简单收益协方差计算风险预算，任一仓偏差严格超带后下一共同收盘按扣费权益归位，另测延迟。原子仓净值包含内部成本，初始本金分账无额外建仓费用。&quot;,
+  &quot;parameters&quot;: {
+    &quot;bounds&quot;: &quot;unconstrained positive ERC&quot;,
+    &quot;budget&quot;: &quot;G1.09 equal / 10% / 20%, remaining split equally&quot;,
+    &quot;primary&quot;: &quot;z2-g109-equal-252-25@0.1.0&quot;,
+    &quot;support&quot;: &quot;正式两仓31次历史检查，主压成本各5次超过25点。继承阈值，15和20点仅作敏感性。&quot;
+  },
+  &quot;robustness&quot;: {
+    &quot;blocks&quot;: [
+      6,
+      8
+    ],
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;主方案等风险252日25点。双成本较低Calmar排序，轴向相邻，按126收益块归因。504训练后每126收益锁定新参数，按原账本连跑。主方案逐次撤销。等平均名义恒定缩放及原两仓同权重换现金对照。&quot;,
+  &quot;strategy_id&quot;: &quot;z2-g109-risk-parity&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;z2-g109-10-180-15@0.1.0&quot;: [
+      &quot;10&quot;,
+      180,
+      15
+    ],
+    &quot;z2-g109-10-180-20@0.1.0&quot;: [
+      &quot;10&quot;,
+      180,
+      20
+    ],
+    &quot;z2-g109-10-180-25@0.1.0&quot;: [
+      &quot;10&quot;,
+      180,
+      25
+    ],
+    &quot;z2-g109-10-210-15@0.1.0&quot;: [
+      &quot;10&quot;,
+      210,
+      15
+    ],
+    &quot;z2-g109-10-210-20@0.1.0&quot;: [
+      &quot;10&quot;,
+      210,
+      20
+    ],
+    &quot;z2-g109-10-210-25@0.1.0&quot;: [
+      &quot;10&quot;,
+      210,
+      25
+    ],
+    &quot;z2-g109-10-252-15@0.1.0&quot;: [
+      &quot;10&quot;,
+      252,
+      15
+    ],
+    &quot;z2-g109-10-252-20@0.1.0&quot;: [
+      &quot;10&quot;,
+      252,
+      20
+    ],
+    &quot;z2-g109-10-252-25@0.1.0&quot;: [
+      &quot;10&quot;,
+      252,
+      25
+    ],
+    &quot;z2-g109-20-180-15@0.1.0&quot;: [
+      &quot;20&quot;,
+      180,
+      15
+    ],
+    &quot;z2-g109-20-180-20@0.1.0&quot;: [
+      &quot;20&quot;,
+      180,
+      20
+    ],
+    &quot;z2-g109-20-180-25@0.1.0&quot;: [
+      &quot;20&quot;,
+      180,
+      25
+    ],
+    &quot;z2-g109-20-210-15@0.1.0&quot;: [
+      &quot;20&quot;,
+      210,
+      15
+    ],
+    &quot;z2-g109-20-210-20@0.1.0&quot;: [
+      &quot;20&quot;,
+      210,
+      20
+    ],
+    &quot;z2-g109-20-210-25@0.1.0&quot;: [
+      &quot;20&quot;,
+      210,
+      25
+    ],
+    &quot;z2-g109-20-252-15@0.1.0&quot;: [
+      &quot;20&quot;,
+      252,
+      15
+    ],
+    &quot;z2-g109-20-252-20@0.1.0&quot;: [
+      &quot;20&quot;,
+      252,
+      20
+    ],
+    &quot;z2-g109-20-252-25@0.1.0&quot;: [
+      &quot;20&quot;,
+      252,
+      25
+    ],
+    &quot;z2-g109-equal-180-15@0.1.0&quot;: [
+      &quot;equal&quot;,
+      180,
+      15
+    ],
+    &quot;z2-g109-equal-180-20@0.1.0&quot;: [
+      &quot;equal&quot;,
+      180,
+      20
+    ],
+    &quot;z2-g109-equal-180-25@0.1.0&quot;: [
+      &quot;equal&quot;,
+      180,
+      25
+    ],
+    &quot;z2-g109-equal-210-15@0.1.0&quot;: [
+      &quot;equal&quot;,
+      210,
+      15
+    ],
+    &quot;z2-g109-equal-210-20@0.1.0&quot;: [
+      &quot;equal&quot;,
+      210,
+      20
+    ],
+    &quot;z2-g109-equal-210-25@0.1.0&quot;: [
+      &quot;equal&quot;,
+      210,
+      25
+    ],
+    &quot;z2-g109-equal-252-15@0.1.0&quot;: [
+      &quot;equal&quot;,
+      252,
+      15
+    ],
+    &quot;z2-g109-equal-252-20@0.1.0&quot;: [
+      &quot;equal&quot;,
+      252,
+      20
+    ],
+    &quot;z2-g109-equal-252-25@0.1.0&quot;: [
+      &quot;equal&quot;,
+      252,
+      25
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-11-25&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>0083ef733338ea96c288b9ca989d60b4bb1a7cf04e938fcedc41606a9b2bcdff</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z2-g109-risk-parity&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 236 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-15@0.1.0 / full</td><td>1.0614523</td><td>0.21318361</td><td>4.9790521</td><td>2.370469</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-15@0.1.0 / native</td><td>0.52235297</td><td>0.21318361</td><td>2.4502492</td><td>1.2300741</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-15@0.1.0 / delay</td><td>1.0524835</td><td>0.21066432</td><td>4.9960215</td><td>2.3695323</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-15@0.1.0 / matched</td><td>2.9189545</td><td>0.26515391</td><td>11.008529</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-20@0.1.0 / full</td><td>1.019278</td><td>0.21547226</td><td>4.7304373</td><td>2.2620882</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-20@0.1.0 / native</td><td>0.54455751</td><td>0.21547226</td><td>2.5272743</td><td>1.2314237</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-20@0.1.0 / delay</td><td>1.033287</td><td>0.20977809</td><td>4.925619</td><td>2.2935144</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-20@0.1.0 / matched</td><td>2.9321797</td><td>0.26583882</td><td>11.029915</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-25@0.1.0 / full</td><td>1.1443103</td><td>0.21547226</td><td>5.310708</td><td>2.3213971</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-25@0.1.0 / native</td><td>0.54455751</td><td>0.21547226</td><td>2.5272743</td><td>1.2314237</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-25@0.1.0 / delay</td><td>1.1140914</td><td>0.20438082</td><td>5.4510566</td><td>2.3125107</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-180-25@0.1.0 / matched</td><td>2.9542682</td><td>0.2669781</td><td>11.065582</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-15@0.1.0 / full</td><td>1.0895493</td><td>0.22588753</td><td>4.8234153</td><td>2.3814074</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-15@0.1.0 / native</td><td>0.32180986</td><td>0.22588753</td><td>1.4246465</td><td>0.89719696</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-15@0.1.0 / delay</td><td>1.0254818</td><td>0.22349458</td><td>4.5883967</td><td>2.2773943</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-15@0.1.0 / matched</td><td>2.9390043</td><td>0.26619144</td><td>11.040942</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-20@0.1.0 / full</td><td>1.0698502</td><td>0.22588753</td><td>4.7362077</td><td>2.290695</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-20@0.1.0 / native</td><td>0.32180986</td><td>0.22588753</td><td>1.4246465</td><td>0.89719696</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-20@0.1.0 / delay</td><td>1.0757411</td><td>0.22349458</td><td>4.8132759</td><td>2.3103775</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-20@0.1.0 / matched</td><td>2.9131041</td><td>0.26485025</td><td>10.999061</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-25@0.1.0 / full</td><td>1.2009155</td><td>0.22588753</td><td>5.3164311</td><td>2.3274873</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-25@0.1.0 / native</td><td>0.32180986</td><td>0.22588753</td><td>1.4246465</td><td>0.89719696</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-25@0.1.0 / delay</td><td>1.1817609</td><td>0.22349458</td><td>5.2876491</td><td>2.3243321</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-210-25@0.1.0 / matched</td><td>2.9667236</td><td>0.26761798</td><td>11.085666</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-15@0.1.0 / full</td><td>1.0814443</td><td>0.20059573</td><td>5.3911628</td><td>2.3565012</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-15@0.1.0 / native</td><td>0.21711617</td><td>0.20059573</td><td>1.0823569</td><td>0.73734721</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-15@0.1.0 / delay</td><td>1.1062208</td><td>0.19809934</td><td>5.5841721</td><td>2.3799435</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-15@0.1.0 / matched</td><td>2.9200524</td><td>0.26521084</td><td>11.010305</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-20@0.1.0 / full</td><td>1.2239427</td><td>0.20059573</td><td>6.1015391</td><td>2.3934506</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-20@0.1.0 / native</td><td>0.21711617</td><td>0.20059573</td><td>1.0823569</td><td>0.73734721</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-20@0.1.0 / delay</td><td>1.192676</td><td>0.18516426</td><td>6.4411781</td><td>2.377372</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-20@0.1.0 / matched</td><td>2.9929462</td><td>0.26895919</td><td>11.127882</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-25@0.1.0 / full</td><td>1.2810804</td><td>0.20059573</td><td>6.3863793</td><td>2.4005402</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-25@0.1.0 / native</td><td>0.21711617</td><td>0.20059573</td><td>1.0823569</td><td>0.73734721</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-25@0.1.0 / delay</td><td>1.2367154</td><td>0.19809934</td><td>6.2429055</td><td>2.3686256</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-10-252-25@0.1.0 / matched</td><td>2.9783471</td><td>0.26821348</td><td>11.10439</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-15@0.1.0 / full</td><td>0.84378436</td><td>0.19580476</td><td>4.3093148</td><td>2.3062287</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-15@0.1.0 / native</td><td>0.40926745</td><td>0.19580476</td><td>2.0901813</td><td>1.1149506</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-15@0.1.0 / delay</td><td>0.85147253</td><td>0.19335388</td><td>4.4037003</td><td>2.3313822</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-15@0.1.0 / matched</td><td>3.0379458</td><td>0.27124229</td><td>11.200118</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-20@0.1.0 / full</td><td>0.93899325</td><td>0.1967579</td><td>4.7723281</td><td>2.3554191</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-20@0.1.0 / native</td><td>0.46387186</td><td>0.1967579</td><td>2.3575768</td><td>1.174757</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-20@0.1.0 / delay</td><td>0.924626</td><td>0.19198747</td><td>4.8160748</td><td>2.3438397</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-20@0.1.0 / matched</td><td>3.0668781</td><td>0.27269805</td><td>11.246425</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-25@0.1.0 / full</td><td>1.0626118</td><td>0.1967579</td><td>5.4006056</td><td>2.4056895</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-25@0.1.0 / native</td><td>0.46387186</td><td>0.1967579</td><td>2.3575768</td><td>1.174757</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-25@0.1.0 / delay</td><td>1.0243972</td><td>0.19198747</td><td>5.3357506</td><td>2.37086</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-180-25@0.1.0 / matched</td><td>3.1236496</td><td>0.27552753</td><td>11.336978</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-15@0.1.0 / full</td><td>0.86259074</td><td>0.21048055</td><td>4.0981969</td><td>2.2804574</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-15@0.1.0 / native</td><td>0.23144166</td><td>0.21048055</td><td>1.0995869</td><td>0.75444836</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-15@0.1.0 / delay</td><td>0.86699971</td><td>0.20794911</td><td>4.169288</td><td>2.2993226</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-15@0.1.0 / matched</td><td>3.0339875</td><td>0.27104239</td><td>11.193775</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-20@0.1.0 / full</td><td>0.91820237</td><td>0.21048055</td><td>4.3624096</td><td>2.3019635</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-20@0.1.0 / native</td><td>0.23144166</td><td>0.21048055</td><td>1.0995869</td><td>0.75444836</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-20@0.1.0 / delay</td><td>0.91175144</td><td>0.20794911</td><td>4.3844931</td><td>2.3105504</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-20@0.1.0 / matched</td><td>3.0853101</td><td>0.2736206</td><td>11.275869</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-25@0.1.0 / full</td><td>1.079616</td><td>0.21048055</td><td>5.129291</td><td>2.3764642</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-25@0.1.0 / native</td><td>0.23144166</td><td>0.21048055</td><td>1.0995869</td><td>0.75444836</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-25@0.1.0 / delay</td><td>1.0397606</td><td>0.20794911</td><td>5.0000726</td><td>2.3402009</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-210-25@0.1.0 / matched</td><td>3.0938954</td><td>0.27404902</td><td>11.28957</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-15@0.1.0 / full</td><td>0.84794637</td><td>0.18384765</td><td>4.612223</td><td>2.2946923</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-15@0.1.0 / native</td><td>0.12865081</td><td>0.18384765</td><td>0.69976857</td><td>0.54324765</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-15@0.1.0 / delay</td><td>0.90951125</td><td>0.18141399</td><td>5.013457</td><td>2.3464247</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-15@0.1.0 / matched</td><td>3.0609489</td><td>0.27240048</td><td>11.236944</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-20@0.1.0 / full</td><td>1.0258441</td><td>0.18384765</td><td>5.5798594</td><td>2.3845123</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-20@0.1.0 / native</td><td>0.12865081</td><td>0.18384765</td><td>0.69976857</td><td>0.54324765</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-20@0.1.0 / delay</td><td>0.99182993</td><td>0.18141399</td><td>5.4672184</td><td>2.3537747</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-20@0.1.0 / matched</td><td>3.0886014</td><td>0.27378493</td><td>11.281123</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-25@0.1.0 / full</td><td>1.0258441</td><td>0.18384765</td><td>5.5798594</td><td>2.3845123</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-25@0.1.0 / native</td><td>0.12865081</td><td>0.18384765</td><td>0.69976857</td><td>0.54324765</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-25@0.1.0 / delay</td><td>0.99182993</td><td>0.18141399</td><td>5.4672184</td><td>2.3537747</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-20-252-25@0.1.0 / matched</td><td>3.0886014</td><td>0.27378493</td><td>11.281123</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-15@0.1.0 / full</td><td>0.69974066</td><td>0.17889743</td><td>3.9114069</td><td>2.2701649</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-15@0.1.0 / native</td><td>0.30700254</td><td>0.17889743</td><td>1.7160813</td><td>0.97462146</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-15@0.1.0 / delay</td><td>0.70768251</td><td>0.17661084</td><td>4.0070162</td><td>2.2947304</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-15@0.1.0 / matched</td><td>3.1304725</td><td>0.2758652</td><td>11.347834</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-20@0.1.0 / full</td><td>0.87350338</td><td>0.18183639</td><td>4.8037876</td><td>2.3783996</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-20@0.1.0 / native</td><td>0.37910229</td><td>0.18183639</td><td>2.0848538</td><td>1.0870173</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-20@0.1.0 / delay</td><td>0.84305803</td><td>0.17763492</td><td>4.7460151</td><td>2.3436659</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-20@0.1.0 / matched</td><td>3.1996982</td><td>0.27926306</td><td>11.457649</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-25@0.1.0 / full</td><td>0.87234014</td><td>0.18535139</td><td>4.7064126</td><td>2.3723039</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-25@0.1.0 / native</td><td>0.14585159</td><td>0.18267691</td><td>0.79841283</td><td>0.58875794</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-25@0.1.0 / delay</td><td>0.86327521</td><td>0.18375214</td><td>4.6980416</td><td>2.3595294</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-180-25@0.1.0 / matched</td><td>3.1728155</td><td>0.27794961</td><td>11.415075</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-15@0.1.0 / full</td><td>0.65963698</td><td>0.19553876</td><td>3.3734334</td><td>2.1598181</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-15@0.1.0 / native</td><td>0.15405285</td><td>0.19553876</td><td>0.7878379</td><td>0.59803824</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-15@0.1.0 / delay</td><td>0.74811038</td><td>0.19297818</td><td>3.8766579</td><td>2.2720023</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-15@0.1.0 / matched</td><td>3.1229388</td><td>0.27549232</td><td>11.335847</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-20@0.1.0 / full</td><td>0.88243591</td><td>0.19553876</td><td>4.5128439</td><td>2.3488404</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-20@0.1.0 / native</td><td>0.15405285</td><td>0.19553876</td><td>0.7878379</td><td>0.59803824</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-20@0.1.0 / delay</td><td>0.85119423</td><td>0.19297818</td><td>4.4108315</td><td>2.3133524</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-20@0.1.0 / matched</td><td>3.1743746</td><td>0.27802599</td><td>11.417546</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-25@0.1.0 / full</td><td>0.90222738</td><td>0.18922746</td><td>4.7679517</td><td>2.3684084</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-25@0.1.0 / native</td><td>0.096458805</td><td>0.16918697</td><td>0.57013139</td><td>0.45908761</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-25@0.1.0 / delay</td><td>0.89048932</td><td>0.18779547</td><td>4.7418041</td><td>2.3533986</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-210-25@0.1.0 / matched</td><td>3.1408497</td><td>0.27637782</td><td>11.364334</td><td>2.4166945</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-252-15@0.1.0 / full</td><td>0.79171844</td><td>0.16925047</td><td>4.6777917</td><td>2.3452509</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-252-15@0.1.0 / native</td><td>0.058182662</td><td>0.16925047</td><td>0.34376662</td><td>0.33822198</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-252-15@0.1.0 / delay</td><td>0.77407436</td><td>0.16721702</td><td>4.6291601</td><td>2.3269616</td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td>results / main / z2-g109-equal-252-15@0.1.0 / matched</td><td>3.1812024</td><td>0.2783602</td><td>11.428367</td><td>2.4166945</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z2 与 G1.09 三仓风险平价 v0.1.0
+
+2021-10-06 至 2026-11-25。版本依次标识金银风险预算、估计周期及调拨门槛。
+
+|版本|成本|平均金银本金|年化|最大回撤|≥10%次数|Calmar|同敞口Calmar|夏普|上行捕获|原生段累计|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|0.00%|249.33%|24.20%|24|10.302|10.302|2.417|100.00%|14.08%|
+|z2@1.3.0|stress|0.00%|222.20%|24.91%|23|8.920|8.920|2.285|100.00%|12.03%|
+|z2-g109-equal-252-25@0.1.0|main|65.69%|87.21%|18.97%|4|4.598|11.438|2.414|41.87%|2.38%|
+|z2-g109-equal-252-25@0.1.0|stress|66.50%|79.18%|19.66%|4|4.027|9.820|2.301|40.94%|1.44%|
+|z2-g109-equal-180-15@0.1.0|main|65.42%|69.97%|17.89%|3|3.911|11.348|2.270|37.60%|9.11%|
+|z2-g109-equal-180-15@0.1.0|stress|66.09%|64.12%|18.34%|3|3.497|9.763|2.149|37.09%|7.63%|
+|z2-g109-equal-180-20@0.1.0|main|63.94%|87.35%|18.18%|5|4.804|11.458|2.378|42.93%|11.04%|
+|z2-g109-equal-180-20@0.1.0|stress|64.87%|79.29%|18.75%|4|4.229|9.839|2.266|41.95%|9.42%|
+|z2-g109-equal-180-25@0.1.0|main|62.88%|87.23%|18.54%|4|4.706|11.415|2.372|43.67%|4.54%|
+|z2-g109-equal-180-25@0.1.0|stress|63.82%|78.77%|19.21%|3|4.099|9.802|2.258|42.62%|3.29%|
+|z2-g109-equal-210-15@0.1.0|main|64.90%|65.96%|19.55%|3|3.373|11.336|2.160|37.79%|4.78%|
+|z2-g109-equal-210-15@0.1.0|stress|65.77%|67.65%|20.00%|5|3.383|9.800|2.146|38.61%|3.40%|
+|z2-g109-equal-210-20@0.1.0|main|63.10%|88.24%|19.55%|6|4.513|11.418|2.349|43.86%|4.78%|
+|z2-g109-equal-210-20@0.1.0|stress|64.02%|80.01%|20.00%|7|4.001|9.807|2.239|42.89%|3.40%|
+|z2-g109-equal-210-25@0.1.0|main|62.20%|90.22%|18.92%|6|4.768|11.364|2.368|44.84%|3.05%|
+|z2-g109-equal-210-25@0.1.0|stress|63.12%|81.58%|19.61%|7|4.160|9.762|2.258|43.82%|2.01%|
+|z2-g109-equal-252-15@0.1.0|main|66.12%|79.17%|16.93%|3|4.678|11.428|2.345|40.25%|1.86%|
+|z2-g109-equal-252-15@0.1.0|stress|67.00%|71.57%|17.31%|4|4.136|9.815|2.233|39.29%|0.83%|
+|z2-g109-equal-252-20@0.1.0|main|65.55%|83.61%|16.93%|4|4.940|11.410|2.350|41.47%|1.86%|
+|z2-g109-equal-252-20@0.1.0|stress|66.45%|75.98%|17.31%|5|4.390|9.801|2.242|40.53%|0.83%|
+|z2-g109-10-180-15@0.1.0|main|46.63%|106.15%|21.32%|9|4.979|11.009|2.370|54.38%|14.67%|
+|z2-g109-10-180-15@0.1.0|stress|47.16%|96.44%|21.94%|11|4.396|9.488|2.242|53.89%|12.69%|
+|z2-g109-10-180-20@0.1.0|main|45.12%|101.93%|21.55%|10|4.730|11.030|2.262|55.38%|15.22%|
+|z2-g109-10-180-20@0.1.0|stress|45.83%|92.85%|22.23%|11|4.178|9.510|2.142|54.83%|13.13%|
+|z2-g109-10-180-25@0.1.0|main|43.92%|114.43%|21.55%|12|5.311|11.066|2.321|58.65%|15.22%|
+|z2-g109-10-180-25@0.1.0|stress|44.53%|103.53%|24.99%|14|4.142|9.550|2.187|58.20%|9.83%|
+|z2-g109-10-210-15@0.1.0|main|47.44%|108.95%|22.59%|7|4.823|11.041|2.381|54.50%|9.52%|
+|z2-g109-10-210-15@0.1.0|stress|47.87%|99.71%|23.18%|9|4.301|9.517|2.256|54.20%|7.69%|
+|z2-g109-10-210-20@0.1.0|main|44.78%|106.99%|22.59%|10|4.736|10.999|2.291|56.35%|9.52%|
+|z2-g109-10-210-20@0.1.0|stress|45.55%|97.12%|23.18%|11|4.190|9.491|2.167|55.80%|7.69%|
+|z2-g109-10-210-25@0.1.0|main|44.69%|120.09%|22.59%|14|5.316|11.086|2.327|59.17%|9.52%|
+|z2-g109-10-210-25@0.1.0|stress|45.66%|107.66%|23.18%|15|4.644|9.549|2.206|58.19%|7.69%|
+|z2-g109-10-252-15@0.1.0|main|47.21%|108.14%|20.06%|9|5.391|11.010|2.357|55.16%|6.61%|
+|z2-g109-10-252-15@0.1.0|stress|47.87%|98.74%|20.54%|12|4.806|9.498|2.236|54.71%|5.17%|
+|z2-g109-10-252-20@0.1.0|main|46.27%|122.39%|20.06%|11|6.102|11.128|2.393|59.11%|6.61%|
+|z2-g109-10-252-20@0.1.0|stress|47.22%|109.90%|20.54%|14|5.350|9.581|2.275|58.12%|5.17%|
+|z2-g109-10-252-25@0.1.0|main|45.78%|128.11%|20.06%|15|6.386|11.104|2.401|60.31%|6.61%|
+|z2-g109-10-252-25@0.1.0|stress|46.74%|115.55%|20.54%|16|5.625|9.563|2.285|59.36%|5.17%|
+|z2-g109-20-180-15@0.1.0|main|56.80%|84.38%|19.58%|7|4.309|11.200|2.306|45.31%|11.83%|
+|z2-g109-20-180-15@0.1.0|stress|57.46%|76.97%|20.11%|6|3.827|9.643|2.183|44.76%|10.10%|
+|z2-g109-20-180-20@0.1.0|main|55.16%|93.90%|19.68%|7|4.772|11.246|2.355|48.41%|13.22%|
+|z2-g109-20-180-20@0.1.0|stress|55.36%|85.60%|20.30%|7|4.217|9.686|2.205|48.46%|11.37%|
+|z2-g109-20-180-25@0.1.0|main|55.45%|106.26%|19.68%|10|5.401|11.337|2.406|51.18%|13.22%|
+|z2-g109-20-180-25@0.1.0|stress|56.45%|96.11%|20.30%|9|4.734|9.746|2.291|50.16%|11.37%|
+|z2-g109-20-210-15@0.1.0|main|56.02%|86.26%|21.05%|6|4.098|11.194|2.280|46.38%|7.02%|
+|z2-g109-20-210-15@0.1.0|stress|56.77%|78.69%|21.56%|6|3.650|9.643|2.160|45.84%|5.43%|
+|z2-g109-20-210-20@0.1.0|main|56.11%|91.82%|21.05%|7|4.362|11.276|2.302|47.66%|7.02%|
+|z2-g109-20-210-20@0.1.0|stress|57.06%|82.08%|21.56%|7|3.807|9.697|2.179|46.61%|5.43%|
+|z2-g109-20-210-25@0.1.0|main|54.35%|107.96%|21.05%|10|5.129|11.290|2.376|52.38%|7.02%|
+|z2-g109-20-210-25@0.1.0|stress|55.33%|97.56%|21.56%|10|4.525|9.708|2.264|51.38%|5.43%|
+|z2-g109-20-252-15@0.1.0|main|58.00%|84.79%|18.38%|6|4.612|11.237|2.295|45.56%|4.02%|
+|z2-g109-20-252-15@0.1.0|stress|58.09%|82.11%|18.78%|8|4.371|9.706|2.199|46.60%|2.80%|
+|z2-g109-20-252-20@0.1.0|main|56.83%|102.58%|18.38%|10|5.580|11.281|2.385|49.90%|4.02%|
+|z2-g109-20-252-20@0.1.0|stress|57.79%|92.86%|18.78%|10|4.943|9.701|2.273|48.92%|2.80%|
+|z2-g109-20-252-25@0.1.0|main|56.83%|102.58%|18.38%|10|5.580|11.281|2.385|49.90%|4.02%|
+|z2-g109-20-252-25@0.1.0|stress|57.79%|92.86%|18.78%|10|4.943|9.701|2.273|48.92%|2.80%|
+</pre><p><a href="../../research/z2-g109-risk-parity_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z2-g109-risk-parity_20261219/protocol.json">protocol.json</a></td><td><code>def5f52f35e56f0b64ec5fe7d9d82fcde1efb57018cfd73e119c56e8fb95b7aa</code></td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/report.md">report.md</a></td><td><code>8a252ee491e5dcb42637ab8832baf5c6d244282073f4d4df4e4cf0b07f90ec6c</code></td></tr><tr><td><a href="../../research/z2-g109-risk-parity_20261219/results.json">results.json</a></td><td><code>eed3bc58be66e3902b19db4c21fa218a9ce766cefb350b0a22adc7a9bf7726c6</code></td></tr></tbody></table></div></section></main></body></html>

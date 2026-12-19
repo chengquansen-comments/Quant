@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-g109-risk-parity_20261219",
+  "title": "Z2 与 G1.09 三仓风险平价 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "31079019213f62aae9d41610db3af23ce0d11e6085281bbe27e664f155196e3e",
+  "method_sources": {
+    "协议 · protocol.json": "def5f52f35e56f0b64ec5fe7d9d82fcde1efb57018cfd73e119c56e8fb95b7aa",
+    "结果内记录 · results.json": "0083ef733338ea96c288b9ca989d60b4bb1a7cf04e938fcedc41606a9b2bcdff"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "def5f52f35e56f0b64ec5fe7d9d82fcde1efb57018cfd73e119c56e8fb95b7aa"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "def5f52f35e56f0b64ec5fe7d9d82fcde1efb57018cfd73e119c56e8fb95b7aa",
+    "report.md": "8a252ee491e5dcb42637ab8832baf5c6d244282073f4d4df4e4cf0b07f90ec6c",
+    "results.json": "eed3bc58be66e3902b19db4c21fa218a9ce766cefb350b0a22adc7a9bf7726c6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 28
+}
