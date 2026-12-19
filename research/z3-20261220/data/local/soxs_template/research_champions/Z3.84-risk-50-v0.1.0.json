@@ -1,0 +1,86 @@
+{
+  "auto_promote": false,
+  "entry_point": "tools.soxs_template.z3_shadow84",
+  "evidence": {
+    "data/local/soxs_template/research/z3-causes-87-results_20261220/ledger.json": "d5e995d883cda589eb465210b7c0c147369b4985a4b822b04d78893d50bb32a1",
+    "data/local/soxs_template/research/z3-causes-87-results_20261220/protocol.json": "d3452b4bdb17a79b3f9a05a953bf301cc987fb2727a42513fcea5efd44ef4bfd",
+    "data/local/soxs_template/research/z3-causes-87-results_20261220/results.json": "89b00409b083b90863fa659253b78e69ca512ecb1eea4b7b15ed3bcb70660cbb",
+    "data/local/soxs_template/research/z3-execution-calibration-93_20261220/ledger.json": "e3d34b91a4f31b1c3e590f78b883d8ecd32c2d83b1765827505fcca458c39ae3",
+    "data/local/soxs_template/research/z3-execution-calibration-93_20261220/protocol.json": "3b4014391e5344135f85550501874137dc7b870c532c4ce030b5826b1d1874ff",
+    "data/local/soxs_template/research/z3-execution-calibration-93_20261220/results.json": "e06ae769a662090e596650da49d24570025f6da87608d494996e49ef12b626d7",
+    "data/local/soxs_template/research/z3-insurance-91_20261220/ledger.json": "72fb41be5e16b9df045f74b0269d5833de2a7b558c4d99e7a4415021c391cdd0",
+    "data/local/soxs_template/research/z3-insurance-91_20261220/protocol.json": "2801e64c1703f7f55cb763d9fa99c023ebf75e541bbc825a844144928b4c3065",
+    "data/local/soxs_template/research/z3-insurance-91_20261220/results.json": "7450255fdb51581b5d0548e12f08f66ede61fec24e6ecabede39ef46a90109f7",
+    "data/local/soxs_template/research/z3-retry-85_20261220/ledger.json": "d706aa11d6b99157fd6fe3d99b8ff5eaaa2926bc61d0031bc17970282b7a1517",
+    "data/local/soxs_template/research/z3-retry-85_20261220/protocol.json": "d380897acfa133729a85ae5427696c6ce7430fa7b6123d6838f29f14823b18ee",
+    "data/local/soxs_template/research/z3-retry-85_20261220/results.json": "e5f7cecead2928a2a066aa67897c12ae82a4ccd12bf4fef48f7a3f1534932920",
+    "data/local/soxs_template/research/z3-size-80_20261220/plans.json": "b8838fa7c4742631788bb59f390aa290d8cde37ea208b29672ba68df79b21745",
+    "data/local/soxs_template/research_champions/Z3.73-20-v0.1.0.json": "75b0d07e24edf1ae90c544984a23bc6c95b4bc9f3f09ac42256059dc92ea2097",
+    "data/local/soxs_template/research_champions/active_z2_review_execution.json": "1fbf6571b541cd0ae323b24b541a6b59503e7b54b3448b70f6a01bfb861858e2",
+    "data/local/soxs_template/research_champions/active_z3.json": "95d15a5dfcc677326a0ed7eb93912e3024ce522abe674bd0e2ea11cf32e93e54",
+    "tools/soxs_template/z3_calibration93.py": "b1c58aad1210ad3e011a1a96e88205e1bc45d65084cb88d0f6239aceb8b422a4",
+    "tools/soxs_template/z3_retry85.py": "11419407464431821fb675e440d3e8dc1293a42a600217c2e7840d77b7af601a",
+    "tools/soxs_template/z3_shadow84.py": "20e9d90638a11ef16d0ac0b07b452eb9c4020feba4d8159ab72163bd896acbf1",
+    "tools/soxs_template/z3_shadow84_watch.py": "736fd37666861b6cced05d225dac3fa455e014d897c7a2a94b0b38e4a7ac0f2b"
+  },
+  "execution_reference": "z2-crypto-short-vol-open-reprice-half@0.1.0",
+  "id": "z3-execution-shadow",
+  "name": "Z3.84 分级减仓正式影子候选",
+  "orders_enabled": false,
+  "parameters": {
+    "class_rule": "按相邻纽约共同收盘的单币最终目标权重判断。清仓含单币归零，普通漂移不调整。",
+    "crypto_flat": ".50",
+    "crypto_reduction": ".25",
+    "historical": "开盘成交价外一跳为代理，独立记录实盘与影子差异。",
+    "live": "卖价向同一时点卖一靠近，向上取整。无新鲜盘口时只保留原参考及待核标记。",
+    "unchanged": [
+      "BUY",
+      "NO_TARGET_DROP",
+      "V7"
+    ]
+  },
+  "parent": "Z3.73-20@0.1.0",
+  "read_only": true,
+  "selected_at": "2026-12-20T04:58:57.063935+08:00",
+  "status": "USER_DESIGNATED_OFFICIAL_SHADOW",
+  "strategy": "Z3.84-risk-50@0.1.0",
+  "validation": {
+    "calibration": "Z3.93@0.1.0",
+    "forward": "PENDING",
+    "insurance": {
+      "adverse": 0.05,
+      "checks": [
+        0.03,
+        0.05,
+        0.07
+      ],
+      "max_premium": 0.005,
+      "merge": 21,
+      "min_independent": 5,
+      "min_share": 0.6,
+      "min_tail_improvement": 0.1,
+      "span": 2,
+      "tail": 0.2
+    },
+    "qualified": false,
+    "regular": {
+      "gates": {
+        "126": "通过",
+        "252": "通过",
+        "concentration": "未通过",
+        "delay": "通过",
+        "dsr": "证据不足",
+        "forward": "证据不足",
+        "full": "通过",
+        "matched": "通过",
+        "neighbors": "未通过",
+        "omit_best": "通过",
+        "original_limits": "通过",
+        "pbo": "证据不足",
+        "walk_forward": "通过"
+      },
+      "status": "未通过"
+    }
+  },
+  "version": "0.1.0"
+}
