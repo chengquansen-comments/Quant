@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Benjamin Cowen · 研究手册</title>
+<style>
+:root{font:16px/1.7 "Segoe UI","Microsoft Yahei",sans-serif;background:#f8f8f3;color:#202f31;--teal:#116257;--rule:#d4dcd5;--muted:#596b69}
+*{box-sizing:border-box}
+body{margin:0}main{width:min(1120px,92%);margin:0 auto;padding:40px 0 85px}
+h1,h2,h3,p{margin:0}h1{font-family:Georgia,"Microsoft Yahei",serif;font-size:clamp(30px,4vw,52px);line-height:1.24;letter-spacing:-1.4px;margin:14px 0}
+h2{font-size:1.37rem;line-height:1.45}h3{font-size:1.04rem}a,button{color:var(--teal);cursor:pointer}a{text-underline-offset:4px}
+button,input,select{font:inherit;border:1px solid var(--rule);border-radius:5px;background:#fff;padding:7px 13px}button:hover{background:#edf4ef}
+button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+:focus-visible{outline:3px solid #ab6a17;outline-offset:3px}
+small,.meta{font-size:14px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:13px}
+.tag{font:600 13px/1.5 Consolas,monospace;letter-spacing:1.2px;color:var(--teal)}
+.tabs,.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+#query{flex:1;min-width:min(300px,100%);color:inherit}
+#layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:34px;align-items:start;margin-top:26px}
+aside{position:sticky;top:20px}aside button{border:0;display:flex;justify-content:space-between;background:none;text-align:left;width:100%;padding:8px 9px;font-size:15px;margin-bottom:2px;align-items:center;gap:5px}
+aside button span{font:13px Consolas,monospace;opacity:.82}
+article{border-top:1px solid var(--rule);padding:22px 0 28px}article p{margin:8px 0 0}
+#status{margin-bottom:12px}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:7px}
+.limit{background:#edf1ea;padding:12px 16px;border-left:3px solid #75978e;font-size:15px}
+.ref{display:grid;grid-template-columns:108px 1fr;gap:12px;margin:16px 0;padding-left:14px;border-left:2px solid #d7a055}
+.ref a{font-size:14px}.ref p{margin:0}.link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:0;font-size:14px}
+details{margin-top:16px}summary{color:var(--teal);cursor:pointer}#info{max-width:830px;margin:10px 0 15px}
+#libraryControls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:10px;font-size:14px}
+[hidden]{display:none!important}dialog{border:1px solid var(--rule);padding:0;width:min(880px,96vw);height:90vh;border-radius:9px;background:#fcfcf9;color:inherit}
+dialog::backdrop{background:#14272799}
+dialog header{position:sticky;top:0;background:#fcfcf9;z-index:2;padding:16px 22px;border-bottom:1px solid var(--rule)}
+#close{float:right;margin-left:12px}#body{padding:12px 24px 28px}#body p{margin:0 0 16px;font:18px/1.7 Georgia,serif;scroll-margin-top:185px}
+#body p.target{background:#f7ecd2}#body a{font:14px Consolas,monospace;margin-right:12px}#body button{margin:4px 6px 4px 0;display:block}
+mark{background:#ffe49b;color:inherit}#more{margin:10px auto}#results{overflow-wrap:anywhere}.dim{color:var(--muted);font-size:14px}
+@media(max-width:740px){main{padding-top:20px}#layout{display:block;margin-top:18px}aside{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-bottom:18px}aside button{font-size:13px;width:auto;border:1px solid var(--rule);padding:4px 8px}aside button span{display:none}.ref{grid-template-columns:1fr;gap:2px}h2{font-size:19px}#body p{scroll-margin-top:235px}#body{padding:12px}dialog header{padding:10px}button,select{padding:6px 9px}#query{width:100%}}
+@media(max-width:740px){
+  .top .tag{font-size:11px;letter-spacing:.5px}
+  #reset{white-space:nowrap;font-size:14px}
+  h1{font-size:clamp(23px,7vw,32px);text-wrap:balance}
+  #metrics{font-size:13px;text-wrap:balance}
+  #query{min-width:0;width:0}
+  .filters{display:grid;grid-template-columns:1fr auto}
+  .filters #query{width:100%;font-size:15px}
+}
+</style>
+<main>
+<div class="top"><span class="tag">COWEN RESEARCH LIBRARY　/　v1.0</span><button id="reset">重置筛选</button></div>
+<h1>Benjamin Cowen 研究手册</h1>
+<p id="metrics" class="meta"></p>
+<details id="guide"><summary>怎么读这份手册？</summary><div id="info"></div></details>
+<nav class="tabs" id="tabs"></nav>
+<form class="filters" id="filters">
+<input type="search" id="query" aria-label="搜索" placeholder="搜中文概念或英文术语，如「观望区」「净流动性」">
+<button type="submit" class="active">搜索</button>
+</form>
+<div id="libraryControls" hidden>
+<select id="kind" aria-label="视频类型"><option value="">全部类型</option><option>常规视频</option><option>直播回放</option><option>Shorts</option></select>
+<label>截至 <input id="cutoff" type="date"></label>
+<label><input type="checkbox" id="solo">隐藏发言人待核节目</label>
+<label><input type="checkbox" id="review">包含质量待核节目</label>
+</div>
+<div id="layout"><aside id="topics"></aside><section><p id="status" role="status" class="meta"></p><div id="results"></div><button id="more" hidden>显示更多</button></section></div>
+</main>
+<dialog id="reader"><header><button id="close">关闭</button><h2 id="title"></h2><div id="source" class="meta"></div></header><div id="body"></div></dialog>
+<script id="dataset" type="application/json">{"stats":{"videos":3135,"hours":1132,"passages":112024,"words":11965770,"review":11,"promo":6349,"speakers":407,"untitled":161,"dates":["20190920","20261210"]},"themes":{"K1":{"name":"市场周期","count":1199,"primary":549},"K2":{"name":"长期估值","count":658,"primary":318},"K3":{"name":"趋势与技术分析","count":1480,"primary":854},"K4":{"name":"宏观经济","count":700,"primary":412},"K5":{"name":"流动性与美元","count":253,"primary":74},"K6":{"name":"相对强弱与轮动","count":951,"primary":477},"K7":{"name":"风险指标","count":424,"primary":226},"K8":{"name":"投资决策与仓位","count":211,"primary":64}},"cards":[{"key":"K1","title":"周期会越来越长吗？","english":"Lengthening cycles","aliases":"周期延长 四年周期 周期长度 减半","summary":"先固定起点，再讨论周期是否延长。把市场最低点换成减半日，得到的是另一个命题。","context":"2020 年他倾向于周期延长，同时承认外推有不确定性。2022 年他明确收回了原先按周期底部计时的判断。","limit":"复核时分别记录底部至顶部、减半至顶部的天数。在当时尚未确认的顶部和底部只能作事后标签。","status":"观点已修正","refs":[{"id":"6AwnlWBOTlQ","date":"20200329","title":"Bitcoin: The evidence for lengthening cycles","sec":45,"label":"提出","note":"展示支持周期延长的图表，对固定四年周期存疑，也保留不确定性。","seq":2},{"id":"E4DYlUd2EfM","date":"20210719","title":"Bitcoin Lengthening Cycles And Diminishing Returns","sec":29,"label":"澄清","note":"把周期时长与底部到顶部的收益幅度拆成两个问题。","seq":1},{"id":"D10xWiu157A","date":"20220507","title":"Bitcoin: Market Cycle Theory (No Lengthening Cycles)","sec":1200,"label":"修正","note":"按原先周期底部起算的版本难以成立。从减半日起算也只略有延长。","seq":35}]},{"key":"K1","title":"周期变短，收益仍可能递减吗？","english":"Diminishing returns","aliases":"收益递减 牛市顶部 周期回报","summary":"把持续天数与涨幅分开观察。即使时间假设被推翻，也要单独检验收益假设。","context":"他比较历轮从低点到高点的涨幅。处于进行中的周期时，当下的累计涨幅还可能变化。","limit":"可比较同一起点定义下的峰值价 ÷ 谷底价 − 1。完整周期很少，不能把每日重复观察视为独立样本。","status":"可计算","refs":[{"id":"E4DYlUd2EfM","date":"20210719","title":"Bitcoin Lengthening Cycles And Diminishing Returns","sec":43,"label":"定义","note":"预期峰谷收益降低，同时强调这是独立于时间长度的判断。","seq":1},{"id":"972Lwizj9os","date":"20250822","title":"Bitcoin - Diminishing Returns","sec":12,"label":"沿用","note":"2025 年仍从周期低点出发讨论收益递减。","seq":0}]},{"key":"K2","title":"对数回归带在解释什么？","english":"Logarithmic regression","aliases":"对数回归 回归带 估值模型","summary":"用长期价格轨迹建立参照，观察熊市低点和泡沫高点在带内的位置。","context":"早期节目讨论如何包住价格历史，以及历轮高点在不同轨道上的位置。拟合样本和参数改变时，历史位置也会改变。","limit":"复现需明确时间原点、拟合窗口、异常值处理和带宽。可检验的代理是仅用当时历史拟合的对数残差，不能标作原模型。","status":"公式未完整披露","refs":[{"id":"MpxxioVagcs","date":"20191114","title":"Bitcoin price prediction based on logarithmic regression","sec":32,"label":"构造","note":"介绍覆盖历史价格的回归带和熊市时的相对位置。","seq":1},{"id":"MpxxioVagcs","date":"20191114","title":"Bitcoin price prediction based on logarithmic regression","sec":278,"label":"比较","note":"观察每轮峰值相对回归轨道的高度。","seq":7}]},{"key":"K2","title":"价格离公允价值有多远？","english":"Fair value extension","aliases":"公允价值 偏离度 高估 低估 回归延伸","summary":"把价格相对估值中枢的距离转成百分比，让不同价格量级的周期可以比较。","context":"他提出随着周期推进，极端偏离可能减小，同时强调每轮市场与中枢的互动不同。","limit":"给定正的基准 F，百分比偏离可写成 P ÷ F − 1。基准线的估计误差会传递到偏离值，回归带本身仍需单独复核。","status":"部分可计算","refs":[{"id":"KthtymSX68I","date":"20210718","title":"Bitcoin Logarithmic Regression Extension","sec":45,"label":"观察","note":"比较不同周期相对公允价值的延伸。","seq":1},{"id":"KthtymSX68I","date":"20210718","title":"Bitcoin Logarithmic Regression Extension","sec":61,"label":"口径","note":"讨论日频价格与公允价值的百分比差。","seq":1}]},{"key":"K3","title":"如何判断牛市支撑带是否守住？","english":"Bull market support band","aliases":"牛市支撑带 牛市支持带 20周 21周 均线","summary":"把 20 周简单移动平均与 21 周指数移动平均之间的区域当作趋势参照。价格在带上、带内、带下可形成三种观察状态。","context":"2020 年他解释了两条均线的来源。2023 年结合 2019 年走势，讨论失守后再度走弱的可能。2022 年还强调反弹遇阻的含义。","limit":"两条均线的上下界取两者的最大值和最小值。周线时区、收盘确认次数、跌破后如何恢复均须另行规定。","status":"带宽可计算","refs":[{"id":"ZaARl46LdO0","date":"20201116","title":"Bitcoin: Bull market support band pushes higher!","sec":32,"label":"定义","note":"说明 20 周 SMA 和 21 周 EMA 的组合。","seq":1},{"id":"D10xWiu157A","date":"20220507","title":"Bitcoin: Market Cycle Theory (No Lengthening Cycles)","sec":145,"label":"失效","note":"反弹被支撑带压回，成为其判断熊市的依据之一。","seq":4},{"id":"oGnd0jIjcU8","date":"20230605","title":"Bitcoin: Bull Market Support Band","sec":45,"label":"情景","note":"若未能守住，讨论类似 2019 年后段走弱的可能。","seq":1}]},{"key":"K3","title":"死叉出现后为什么还能反弹？","english":"Death cross rally","aliases":"死叉 金叉 滞后 反弹","summary":"均线交叉记录的是已经发生的相对价格变化。出现死叉后，价格仍可能反弹。","context":"他把交叉当成滞后信息，并讨论反弹至均线附近又走弱的路径。","limit":"检验时把交叉前的跌幅和交叉后的收益分开，按此前跌幅相近的窗口做对照。均线周期必须与具体节目一致。","status":"条件观察","refs":[{"id":"YHaoOIzHAp4","date":"20230912","title":"Bitcoin: Death Cross Rally","sec":61,"label":"解释","note":"死叉出现时价格已经下跌，短期方向仍有多种可能。","seq":1},{"id":"YHaoOIzHAp4","date":"20230912","title":"Bitcoin: Death Cross Rally","sec":921,"label":"情景","note":"举例反弹至 50 日均线附近后再度走弱的路径。","seq":24}]},{"key":"K4","title":"失业率很低，为什么仍讨论衰退？","english":"Unemployment and recession","aliases":"衰退 失业率 失业拐点 收益率曲线","summary":"同时看失业率的绝对水平、变化方向和经济衰退被正式确认的时点。","context":"2022 年节目把收益率曲线、股市、失业率并列观察，指出在若干历史案例中，失业率开始上升早于衰退被正式确认。","limit":"数据必须按当时的公布日和初值保存。事后修订值和官方衰退日期只适合做复盘标签。","status":"数据时点敏感","refs":[{"id":"uqOaVW3YRNA","date":"20220830","title":"Macroeconomics: Yield Curve, Inflation, Unemployment, Stocks, and Recessions","sec":372,"label":"背景","note":"解释正常收益率曲线的期限结构。","seq":11},{"id":"uqOaVW3YRNA","date":"20220830","title":"Macroeconomics: Yield Curve, Inflation, Unemployment, Stocks, and Recessions","sec":844,"label":"观察","note":"比较失业率上升与衰退正式确认的先后。","seq":29}]},{"key":"K4","title":"萨姆规则如何量化失业率变化？","english":"Sahm rule","aliases":"萨姆规则 萨姆法则 失业率 衰退信号","summary":"用失业率三个月均值与过去一年同口径低点比较。他介绍的警戒差值是 0.5 个百分点。","context":"2023 年介绍定义，2024 年讨论信号已经出现。两期可用来区分事前规则和事后解释。这项规则来自 Claudia Sahm。","limit":"月度序列需固定低点窗口和数据修订版本。信号触发、衰退确认与资产收益是三个独立的检验问题。","status":"公开规则","refs":[{"id":"219_Oq8mL34","date":"20231105","title":"Sahm Rule Recession Indicator","sec":134,"label":"事前定义","note":"介绍三个月均值及 0.5 个百分点门槛。","seq":3},{"id":"R53p7rxuojg","date":"20240803","title":"The Sahm Rule Recession Indicator has Signaled","sec":279,"label":"触发后解释","note":"说明规则来源，并结合 2024 年 7 月数据讨论。","seq":9}]},{"key":"K5","title":"为什么缩表时净流动性未必同步下降？","english":"Net liquidity","aliases":"净流动性 缩表 美联储 逆回购 货币政策 TGA RRP","summary":"美国口径的近似值为美联储总资产减去财政部一般账户余额，再减去逆回购余额。逆回购减少可以抵消一部分缩表影响。","context":"他还讨论过把多国央行资产换算成美元的全球版本，以及以相对估值来观察流动性的用途。","limit":"三项要统一单位、频率和公布时点。美国口径与全球口径分别维护，后者还会受汇率变化影响。","status":"美国口径可计算","refs":[{"id":"Kmj-X99YenQ","date":"20230630","title":"Net Liquidity","sec":258,"label":"定义","note":"给出美国净流动性近似式。","seq":7},{"id":"Kmj-X99YenQ","date":"20230630","title":"Net Liquidity","sec":480,"label":"扩展","note":"将多个央行的本币数据换算到美元。","seq":12},{"id":"O2j6NKP_p2c","date":"20240208","title":"Bitcoin: Net Liquidity","sec":123,"label":"机制","note":"解释逆回购余额回落如何部分抵消缩表。","seq":2}]},{"key":"K5","title":"美元走强是否一定压制 BTC？","english":"Dollar divergence","aliases":"美元 美元指数 DXY 背离 看错 复盘","summary":"美元与 BTC 的关系会变。历史上相似的美元双底，可能对应完全不同的 BTC 路径。","context":"在 2026 年的复盘中，他承认低估了 BTC 突破五月高点的可能。当次美元和 BTC 一同走强，破坏了他依据前例推演的路径。","limit":"这是一条本人事后纠错记录。原预测的发布时间尚需回溯，不能从复盘日期反推预测时点。","status":"明确纠错","refs":[{"id":"iWBLplyqhl4","date":"20260923","title":"Bitcoin: Where I Went Wrong","sec":37,"label":"承认错误","note":"原先以为 BTC 无法突破五月高点，后来突破。","seq":1},{"id":"iWBLplyqhl4","date":"20260923","title":"Bitcoin: Where I Went Wrong","sec":284,"label":"解释","note":"先前美元双底对应 BTC 局部高点，这次两者同涨。","seq":7}]},{"key":"K6","title":"BTC 市占率上升意味着什么？","english":"Bitcoin dominance","aliases":"比特币市占率 比特币主导率 BTC.D 山寨币 资金轮动 稳定币","summary":"先区分美元价格与相对份额。BTC 价格下跌时，若其他资产跌得更快，BTC 的市场份额仍可能上升。","context":"他还指出稳定币扩张会影响市占率拐点。讨论资金从小币种转向大币种时，要核对分母包含哪些资产。","limit":"基准为 BTC 市值 ÷ 总市值。敏感性检查可将稳定币从分母中扣除。两版都依赖一致的币种覆盖范围。","status":"口径敏感","refs":[{"id":"oGnd0jIjcU8","date":"20230605","title":"Bitcoin: Bull Market Support Band","sec":196,"label":"反例","note":"回顾 BTC 美元价格下跌时市占率仍上行的例子。","seq":4},{"id":"MW4DHOltFJ8","date":"20240725","title":"Bitcoin Dominance","sec":67,"label":"范围","note":"整体轮动允许个别山寨币跑赢 BTC。","seq":1},{"id":"MW4DHOltFJ8","date":"20240725","title":"Bitcoin Dominance","sec":218,"label":"分母","note":"解释稳定币市值为何会改变观察到的底部时间。","seq":4}]},{"key":"K6","title":"ETH/BTC 能否代表山寨市场？","english":"ETH/BTC","aliases":"以太坊 相对强弱 山寨季 山寨币 轮动","summary":"ETH/BTC 直接描述以 BTC 计价的 ETH 强弱。他把这个比值当作观察更广泛山寨资产的窗口。","context":"2023 年他承认比值曾出现超预期反弹。2024 年强调观察整体而非挑几种赢家。","limit":"比值使用同一时间点两种资产的美元价格相除。要检验代表性，还需和当时可交易资产中跑赢 BTC 的比例比较。","status":"可计算，代表性待验","refs":[{"id":"pGFSZ7D6AJk","date":"20230528","title":"ETH/BTC Outlook","sec":124,"label":"路径偏差","note":"他原先预期继续下跌，实际出现反弹。","seq":3},{"id":"HSoU4_72nZQ","date":"20240808","title":"ETH/BTC Outlook","sec":58,"label":"用途","note":"将 ETH/BTC 与山寨市场整体表现联系起来。","seq":1}]},{"key":"K7","title":"屏幕上的 Risk Metric 指哪一种风险？","english":"Risk metric","aliases":"风险指标 风险值 价格风险 综合风险 估值","summary":"必须先辨认图表。早期风险指标提到价格、时间、波动率和收益递减。后来还有整合价格、链上与社交信息的综合风险。","context":"0 到 1 是风险刻度。节目中的 0.6 不应直接解释成 60% 的下跌概率；同一刻度上的不同模型也可能给出不同读数。","limit":"已知输入和方向，尚缺精确变换、权重与历史版本。研究代理须独立命名，无法由示例阈值反推出原始曲线。","status":"公式未完整披露","refs":[{"id":"uNP-25pnOCk","date":"20210603","title":"Bitcoin Risk Metric","sec":27,"label":"早期输入","note":"列出价格、时间、波动率和收益递减。","seq":0},{"id":"eNfPSaRxpG0","date":"20240606","title":"Bitcoin Risk Metric","sec":68,"label":"模型并存","note":"明确提到另有包含链上和社交信息的风险模型。","seq":1},{"id":"hKE3L08xeMo","date":"20250326","title":"Bitcoin Social Risk","sec":41,"label":"综合风险","note":"明确说出价格、链上、社交三部分。","seq":1}]},{"key":"K7","title":"多项链上指标如何合成风险？","english":"On-chain risk","aliases":"链上风险 链上估值 MVRV 归一化","summary":"将多个不同量纲的链上指标映射到 0 到 1 的共同刻度，再组合成链上风险。","context":"节目提及 MVRV Z-score、交易费、市场市值与热资本等变量。自动字幕对个别指标的拼写有误，需要对照图表。","limit":"归一化使用的历史边界、权重和缺失值处理均需复核。任何回顾性归一化都要防止使用未来极值。","status":"合成方法待核","refs":[{"id":"RnHjL8bt8fU","date":"20230427","title":"Bitcoin On-Chain Risk","sec":74,"label":"构造","note":"先对不同链上指标归一化，再组合。","seq":2},{"id":"RnHjL8bt8fU","date":"20230427","title":"Bitcoin On-Chain Risk","sec":94,"label":"构成","note":"口头列举链上分项。","seq":2},{"id":"RnHjL8bt8fU","date":"20230427","title":"Bitcoin On-Chain Risk","sec":188,"label":"用途","note":"将风险水平与分批进出联系起来。","seq":4}]},{"key":"K7","title":"社交风险的输入发生过什么变化？","english":"Social risk","aliases":"社交风险 散户热度 社交情绪 谷歌趋势","summary":"社交风险试图描述散户对加密市场的关注度。指标版本决定了两张历史图能否直接比较。","context":"2025 年他列出 YouTube 订阅、观看和三类 X 关注数据。2026 年新版本增加 Coinbase 应用相对排名和 Google Trends 的 Bitcoin 搜索热度。","limit":"分别记录五类输入版与扩展版。新增来源会改变历史序列，不能把今天重算的分值当作当时可见的数据。","status":"指标已改版","refs":[{"id":"hKE3L08xeMo","date":"20250326","title":"Bitcoin Social Risk","sec":510,"label":"五类输入","note":"YouTube 两项，加上 X 上的分析师、交易所和公链关注数据。","seq":12},{"id":"WwzQ6gjktHs","date":"20260331","title":"Bitcoin: An Improved Social Risk Metric","sec":100,"label":"更新背景","note":"数据积累后改进指标，并在图中比较新旧曲线。","seq":3},{"id":"WwzQ6gjktHs","date":"20260331","title":"Bitcoin: An Improved Social Risk Metric","sec":168,"label":"新增两项","note":"说明应用排名和 Google 搜索趋势的加入。","seq":4}]},{"key":"K8","title":"动态定投为何设置观望区？","english":"Dynamic DCA","aliases":"动态定投 分批买卖 仓位 灰区 风险分档","summary":"风险低时分档增加买入，风险高时分批卖出。设置观望区可以减少在阈值附近反复买卖。","context":"2020 年同一期里就出现过以 0.5 为界和以 0.4 至 0.6 为观望区的不同方案。2026 年他回看旧视频，再次解释这一设计。","limit":"示例属于不同偏好或方案。需分别核实风险指标版本、资金档位、执行频率和费用，不能直接用示例替代完整策略。","status":"规则示例","refs":[{"id":"gzURqQtFfw4","date":"20200907","title":"Bitcoin Risk Analysis: Dynamic DCA","sec":321,"label":"方案一","note":"以 0.5 为分界，并列举其他风险偏好。","seq":11},{"id":"gzURqQtFfw4","date":"20200907","title":"Bitcoin Risk Analysis: Dynamic DCA","sec":370,"label":"方案二","note":"展示买入与卖出之间留出观望区的做法。","seq":13},{"id":"wts_fE_rfDU","date":"20261207","title":"Bitcoin Dynamic DCA","sec":188,"label":"回看","note":"解释阈值附近频繁来回交易的问题。","seq":6},{"id":"wts_fE_rfDU","date":"20261207","title":"Bitcoin Dynamic DCA","sec":218,"label":"举例","note":"再次展示低于 0.4 买入、0.4 至 0.6 观望、高于 0.6 卖出的示例。","seq":7}]},{"key":"K8","title":"动态定投在什么条件下才可执行？","english":"Cash reserve and DCA","aliases":"现金管理 现金储备 固定定投 定投对照 机会成本","summary":"要在风险进一步下降时增加投入，前面就需要保留可用现金。执行者能否持续持有现金，是选择方法的约束。","context":"他用固定金额的周度定投作比较，也指出若无法保留现金，常规定投可能更适合执行者。","limit":"可检验问题是同一初始资金和外部入金安排下，保留现金的机会成本能否被低风险区的额外投入补偿。比较时需计入闲置现金。","status":"研究问题","refs":[{"id":"5eFP14IA5f0","date":"20230925","title":"Bitcoin DCA Simulation","sec":197,"label":"对照","note":"以某年年初开始每周固定金额投入为例。","seq":5},{"id":"hx_neha7BVQ","date":"20260614","title":"Bitcoin Dynamic DCA: How I Navigate Crypto","sec":1179,"label":"约束","note":"讨论能否持有现金对执行方式的影响。","seq":34},{"id":"wts_fE_rfDU","date":"20261207","title":"Bitcoin Dynamic DCA","sec":166,"label":"资金安排","note":"较高风险档只投入一部分，为进一步下降留出现金。","seq":5}]}],"year_counts":{"2026":404,"2025":356,"2024":342,"2023":324,"2022":369,"2021":803,"2020":481,"2019":56},"phrases":{"lengthening cycles":{"2021":86,"2020":145,"2022":19,"2026":1},"diminishing returns":{"2021":124,"2020":90,"2022":53,"2023":13,"2024":31,"2025":29,"2026":11,"2019":3},"bull market support band":{"2021":258,"2026":78,"2024":136,"2025":124,"2023":95,"2022":94,"2020":30},"net liquidity":{"2024":31,"2023":32,"2026":11,"2025":5},"bitcoin dominance":{"2024":222,"2021":84,"2022":76,"2026":78,"2025":191,"2023":152,"2020":37,"2019":1},"risk metric":{"2020":129,"2025":22,"2024":35,"2022":14,"2021":44,"2026":31,"2023":25},"social risk":{"2024":65,"2022":7,"2023":42,"2025":32,"2026":22},"dynamic dca":{"2020":70,"2024":7,"2025":4,"2023":10,"2022":1,"2021":7,"2026":4}},"library":[]}</script>
+<script>
+"use strict";
+const {cards,library,stats,themes}=JSON.parse(document.getElementById("dataset").textContent);
+const $=id=>document.getElementById(id);
+const entries=new Map(library.map(m=>[m.id,m]));
+const local=library.length>0;
+const modes=["知识卡","观点时间线"];
+if(local)modes.push("逐期文稿");
+const refs=cards.flatMap(c=>c.refs.map(r=>({...r,card:c}))).sort((a,b)=>a.date.localeCompare(b.date)||a.sec-b.sec);
+const date=s=>s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6);
+const stamp=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const url=(vid,t)=>"https://www.youtube.com/watch?v="+vid+"&t="+t+"s";
+const fmt=n=>n.toLocaleString("en-US");
+const allTopics=Object.keys(themes);
+let mode=0,topic="",q="",limit=15,serial=0;
+const CRL_DATA=window.CRL_DATA={};
+const loading={};
+function add(parent,tag,value="",cls=""){
+  const el=document.createElement(tag);
+  el.textContent=value;
+  if(cls)el.className=cls;
+  parent.append(el);
+  return el;
+}
+function link(parent,text,href){
+  const a=add(parent,"a",text);
+  a.href=href;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  return a;
+}
+function button(parent,label,action,cls=""){
+  const el=add(parent,"button",label,cls);
+  el.type="button";
+  el.onclick=action;
+  return el;
+}
+function mark(parent,text,term){
+  const start=term?text.toLowerCase().indexOf(term):-1;
+  if(start<0){parent.append(text);return}
+  parent.append(text.slice(0,start));
+  add(parent,"mark",text.slice(start,start+term.length));
+  parent.append(text.slice(start+term.length));
+}
+function group(n){
+  if(CRL_DATA[n])return Promise.resolve(CRL_DATA[n]);
+  if(!loading[n])loading[n]=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="data/"+n+".js";
+    script.onload=()=>resolve(CRL_DATA[n]);
+    script.onerror=()=>{delete loading[n];reject(new Error("无法读取 data/"+n+".js，请将入口文件与 data 目录放在一起。"))};
+    document.head.append(script);
+  });
+  return loading[n];
+}
+function eligible(m){
+  return (!$("cutoff").value||date(m.date)<=$("cutoff").value) &&
+    (!$("kind").value||m.kind===$("kind").value) &&
+    ($("review").checked||!m.review) && (!$("solo").checked||!m.flags.includes("发言人待核"));
+}
+let opened=0;
+async function read(vid,seq,term=""){
+  const key=++opened;
+  const m=entries.get(vid);
+  if(!$("reader").open)$("reader").showModal();
+  $("title").textContent=m.title;
+  $("source").replaceChildren();
+  $("source").append([date(m.date),m.kind,m.track==="manual"?"人工字幕":"自动字幕",...m.flags,m.source_lang].filter(Boolean).join(" · ")+"　");
+  link($("source"),"无时间戳 TXT","text/"+m.id+".txt");
+  $("body").textContent="读取正文中…";
+  try{
+    const spans=(await group(m.group))[vid];
+    if(key!==opened)return;
+    $("body").replaceChildren();
+    spans.forEach(([a,b,t,promo],i)=>{
+      const el=add($("body"),"p","",i===seq?"target":"");
+      const t0=Math.floor(a/1000);
+      const aLink=link(el,stamp(t0),url(vid,t0));
+      aLink.title="原视频 "+stamp(t0)+" – "+stamp(b/1000);
+      if(promo)add(el,"small","含推广提示　","dim");
+      mark(el,t,term);
+    });
+    const related=m.related.map(id=>entries.get(id)).filter(eligible);
+    if(related.length){
+      add($("body"),"h3","相关节目 · 按英文关键词相似度");
+      for(const other of related)button($("body"),date(other.date)+"　"+other.title,()=>read(other.id,0));
+    }
+    $("reader").scrollTop=0;
+    if(seq>0)$("body").children[seq].scrollIntoView({block:"start"});
+  }catch(e){$("body").textContent=e.message}
+}
+function reference(root,r){
+  const el=add(root,"div","","ref");
+  add(el,"span",date(r.date),"meta");
+  const right=add(el,"div");
+  add(right,"p",r.label+" · "+r.note);
+  link(right,r.title+"　"+stamp(r.sec)+" ↗",url(r.id,r.sec));
+  if(local){
+    right.append("　");
+    button(right,"读上下文",()=>read(r.id,r.seq),"link");
+  }
+}
+function cardEntry(c){
+  const a=add($("results"),"article");
+  const top=add(a,"div","","cardhead");
+  add(top,"span",themes[c.key].name+"　/　"+c.english,"tag");
+  add(top,"span",c.status,"meta");
+  add(a,"h2",c.title);
+  add(a,"p",c.summary);
+  add(a,"p",c.context);
+  add(a,"p","研究口径与限制　"+c.limit,"limit");
+  for(const ref of c.refs)reference(a,ref);
+}
+function matches(c){
+  return (!topic||c.key===topic) && (!q||[themes[c.key].name,c.title,c.english,c.aliases,c.summary,c.context,c.limit,c.status,
+        ...c.refs.map(r=>r.title+" "+date(r.date)+" "+r.note)].join(" ").toLowerCase().includes(q));
+}
+function toolbar(){
+  $("tabs").replaceChildren();
+  modes.forEach((label,i)=>button($("tabs"),label,()=>{
+    mode=i; q="";$("query").value="";if(topic==="other")topic="";render();
+  },mode===i?"active":""));
+  $("topics").replaceChildren();
+  const topics=["",...allTopics];
+  if(mode===2)topics.push("other");
+  for(const k of topics){
+    const label=k==="other"?"主题待复核":k?themes[k].name:"全部主题";
+    const b=button($("topics"),label,()=>{topic=k;render()},topic===k?"active":"");
+    const count=mode===2?library.filter(m=>eligible(m)&&inTopic(m,k)).length:
+      mode===1?refs.filter(r=>!k||r.card.key===k).length:cards.filter(c=>!k||c.key===k).length;
+    add(b,"span",fmt(count));
+  }
+  $("libraryControls").hidden=mode!==2;
+  $("query").placeholder=mode===2?"搜英文标题或正文，如 risk level":"搜概念，如「观望区」「净流动性」";
+}
+function inTopic(m,k){
+  return k==="other"?!m.topics.length:!k||m.topics.includes(k);
+}
+function episode(m,seq,excerpt){
+  const a=add($("results"),"article");
+  add(a,"div",[date(m.date),m.kind,...m.topics.map(k=>themes[k].name),...m.flags].join(" · "),"meta");
+  add(a,"h3",m.title);
+  const [start,,body]=excerpt;
+  const text=add(a,"p");
+  const position=q?body.toLowerCase().indexOf(q):-1;
+  const offset=Math.max(0,position-110);
+  const end=offset+Math.max(310,q.length+180);
+  mark(text,(offset?"…":"")+body.slice(offset,end)+(end<body.length?"…":""),q);
+  const actions=add(a,"p");
+  button(actions,"读上下文",()=>read(m.id,seq,q),"link");
+  actions.append("　");
+  button(actions,"从头读",()=>read(m.id,0,q),"link");
+  actions.append("　");
+  link(actions,stamp(start/1000)+" 原视频 ↗",url(m.id,Math.floor(start/1000)));
+}
+async function findEpisodes(ticket){
+  const selected=library.filter(m=>eligible(m)&&inTopic(m,topic));
+  const found=[];
+  $("status").textContent="正在查找相关文稿…";
+  if(q){
+    const groups=[...new Set(selected.map(m=>m.group))];
+    for(let n=0;n<groups.length;n+=5){
+      if(ticket!==serial)return;
+      await Promise.all(groups.slice(n,n+5).map(group));
+    }
+  }
+  for(const m of selected){
+    if(ticket!==serial)return;
+    let seq=m.highlight;
+    if(q){
+      const pos=CRL_DATA[m.group][m.id].findIndex(a=>a[2].toLowerCase().includes(q));
+      if(pos<0&&!m.title.toLowerCase().includes(q))continue;
+      if(pos>=0)seq=pos;
+    }
+    found.push([m,seq]);
+  }
+  for(const [m,seq] of found.slice(0,limit)){
+    const data=await group(m.group);
+    if(ticket!==serial)return;
+    episode(m,seq,data[m.id][seq]);
+  }
+  if(ticket!==serial)return;
+  $("status").textContent=fmt(found.length)+" 期 · "+(q?"每期显示首处命中，标题单独命中时显示选段":"按日期倒序，每期显示自动选段")+" · 多人节目请核对发言人";
+  $("more").hidden=found.length<=limit;
+}
+async function render(reset=true){
+  const ticket=++serial;
+  if(reset)limit=15;
+  $("results").replaceChildren();
+  $("more").hidden=true;
+  toolbar();
+  if(mode===0){
+    const list=cards.filter(matches);
+    $("status").textContent=list.length+" 张知识卡 · 点击时间回到原视频";
+    list.forEach(cardEntry);
+  }else if(mode===1){
+    const list=refs.filter(r=>(!topic||r.card.key===topic)&&(!q||[r.card.title,r.card.english,r.card.aliases,r.title,date(r.date),r.note,r.label].join(" ").toLowerCase().includes(q)));
+    $("status").textContent=list.length+" 个证据点 · 按上传日期排列，回顾日期可能晚于原始判断";
+    for(const r of list){
+      const a=add($("results"),"article");
+      add(a,"h3",r.card.title);
+      reference(a,r);
+    }
+  }else{
+    try{await findEpisodes(ticket)}catch(e){if(ticket===serial)$("status").textContent=e.message}
+  }
+  if(ticket===serial&&!$("results").children.length&&!$("status").textContent.includes("无法读取"))
+    add($("results"),"p",mode===2?"没有匹配的节目。试试更短的英文短语或放宽筛选。":"没有匹配的内容。试试中文主题或英文术语。");
+}
+$("metrics").textContent=date(stats.dates[0])+" — "+date(stats.dates[1])+"　·　"+fmt(stats.videos)+" 期　·　"+cards.length+" 张知识卡　·　"+refs.length+" 个证据点";
+$("info").textContent="八个主题是整理者的分类。知识卡依据 27 期节目中的重点段落撰写，研究口径与限制由整理者补充。自动字幕中的数字、图表和语气请回看原片。"+
+ (local?"正文移除了滚动重叠，每段保留对应时间。主题与推广提示来自规则匹配。检索按英文短语逐段匹配，跨段短语可缩短后搜索。默认隐藏 "+stats.review+" 期语种、语音或尾段存疑的文稿。日期筛选只用于逐期文稿，按上传日期截取。":"此研读版提供知识卡、时间线和原片链接。");
+$("filters").onsubmit=e=>{e.preventDefault();q=$("query").value.trim().toLowerCase();render()};
+$("query").oninput=()=>{if(!$("query").value&&q){q="";render()}};
+$("reset").onclick=()=>{
+  q="";topic="";$("query").value="";$("cutoff").value="";$("kind").value="";
+  $("solo").checked=false;$("review").checked=false;render();
+};
+for(const id of ["cutoff","kind","solo","review"])$(id).onchange=()=>render();
+$("close").onclick=()=>$("reader").close();
+$("more").onclick=()=>{limit+=25;render(false)};
+render();
+</script>
+</html>
