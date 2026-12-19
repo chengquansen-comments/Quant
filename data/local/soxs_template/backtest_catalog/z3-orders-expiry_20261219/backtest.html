@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z3-orders-expiry_20261219</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>z3-orders-expiry_20261219</h1><div>z3-orders-expiry_20261219 · 原档记录失败</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>1265825951896b04ab5f167d8d1a44d1e5a35c72aa738128b3ea882892d2c6b0</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>c2c1c158d67e9ecdbf5af04a2922c5b73aea989286a636e5ee26e0e5dc6d71de</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.07-t30@0.1.0&quot;,
+  &quot;capital&quot;: 100000.0,
+  &quot;controls&quot;: [
+    &quot;Z3.07-t30@0.1.0&quot;,
+    &quot;Z3.17-x1@0.1.0&quot;,
+    &quot;Z3.17-x1.5@0.1.0&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;files&quot;: {
+      &quot;data/local/soxs_template/reports/v7_20261127_close_inputs/binance_completed_session.json&quot;: &quot;3dd96b67e39446a6faa6d77504ceda784d7c20e17b1eeceea89765c0dad38b3d&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261130_close_inputs/binance_completed_session.json&quot;: &quot;039b706bdea0e33d4518240321dd78d516f92804b020da6a5f74cdda65bc950a&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261201_close_inputs/binance_completed_session.json&quot;: &quot;562d5b74db9755c92165456b1bc1cec19c2ad1a82f39322c104203d75aa808cd&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261202_close_inputs/binance_completed_session.json&quot;: &quot;9eb8aff14b86bb667104ba5c1fe99adf7f247ab99266fa15bd09953d21d41a58&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261203_close_inputs/binance_completed_session.json&quot;: &quot;12efdc55a55eb21d97722df14b38e8e581ce682c7d44e1c40fd9528bab0aa2c5&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261204_close_inputs/binance_completed_session.json&quot;: &quot;70cf3effc17b8cb34a4020fc93fb387d7450cccba41656bd42da35f7baeff2e4&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261207_close_inputs/binance_completed_session.json&quot;: &quot;fc118f2a2b161fb50b5dd83a13a0b0fa9b65293f57d6a665a15cb408a9f14959&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261208_close_inputs/binance_completed_session.json&quot;: &quot;affc2c9c97535c99469ab164328896422e95a55ef5a0d907387c27c776837994&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261209_close_inputs/binance_completed_session.json&quot;: &quot;69c0b3809d922904cd059a4b22f4a8ffa798efe6af22053b52e71b0a050444e9&quot;,
+      &quot;data/local/soxs_template/reports/v7_20261210_close_inputs/binance_completed_session.json&quot;: &quot;8e78ab2e4dfbd80ff54c0764752162c4dd9eb1ca60c626e84a9144dbcefd9f7a&quot;,
+      &quot;data/local/soxs_template/research/z2-joint-order-long_20261211/market_manifest_native.json&quot;: &quot;3925e33a877fa211eaa9b6e73826dd08cc885aedc4c21e92b32ee33ed96abf50&quot;,
+      &quot;data/local/soxs_template/research/z2-joint-order-long_20261211/minute_tape.npz&quot;: &quot;a6cc0ecb8f9b9d38636ee945074f83862bcd6c70a391af2f3db2e9a866e56c66&quot;,
+      &quot;data/local/soxs_template/research/z2-short-vol-offset_20261211/warmup.json&quot;: &quot;2f0001ddbfe82679ac5357314ae54c4ff085b475c1748b8c971357f905541268&quot;,
+      &quot;data/local/soxs_template/research/z3-pm-tiers_20261219/tiers.json&quot;: &quot;1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb&quot;,
+      &quot;data/local/soxs_template/research/z3-quantity-inputs_20261219/marks.json&quot;: &quot;6f7787b554bef1fadbc20219c79437e5f65f490f6bcd5e2fc8bba331e112f00f&quot;,
+      &quot;data/local/soxs_template/research_champions/active_z2_review_execution.json&quot;: &quot;1fbf6571b541cd0ae323b24b541a6b59503e7b54b3448b70f6a01bfb861858e2&quot;,
+      &quot;tools/soxs_template/z3_increment.py&quot;: &quot;4907ea6d58328e599499554c641acc40b4238b8ce39bc9dd7b7c0661a108679a&quot;,
+      &quot;tools/soxs_template/z3_inventory_inputs.py&quot;: &quot;da54f320194fb6dc7ec93b029cf7dba82fbaeaf6e9de5a918218947fd0d86560&quot;,
+      &quot;tools/soxs_template/z3_orders.py&quot;: &quot;a66ed882fdc6ac5ca03527049655b5912485074059a93b407c34bbfe9a3988a6&quot;
+    },
+    &quot;parent&quot;: {
+      &quot;ledger.json&quot;: &quot;7e10c9101c6bbac9db4d5d4e2c21284a6ad41fdeab82f3916f804cc530b89084&quot;,
+      &quot;protocol.json&quot;: &quot;9e6112c0b3c9043414fdb70c05958af0abe48104a077c8580535acac4230de2f&quot;,
+      &quot;report.md&quot;: &quot;ccd9352defed4669fc4cc71a23438b5043d3055a35ca04d1e2a27b97b11e8dc7&quot;,
+      &quot;results.json&quot;: &quot;a9e043e193fc463c1f9153e17b3e0dee77066b423fc20a46296f7af30ac7b5da&quot;
+    },
+    &quot;prior&quot;: {
+      &quot;ledger.json&quot;: &quot;609f8991aaad007385cbccf6955ab1beeede4c980467a065109224386ee02709&quot;,
+      &quot;protocol.json&quot;: &quot;3b33cc8a6904012f51427ca64b4cbbdc909398067dc8f825fbfd86bf2d7d26bb&quot;,
+      &quot;report.md&quot;: &quot;7adad0a86cd0d8c0fab9a4bf6cb8a5d6a6044e970ec546893ca00509e82c7702&quot;,
+      &quot;results.json&quot;: &quot;667ded50dcfc5729e4257a27f3e58c9e4d8530ce8b8f34ce5eb5be3fe7bd7953&quot;
+    },
+    &quot;script&quot;: &quot;5c1e89f695601f90fb507b5fafe02e8f3875bdd0fbf60d5bd3a06423b82820ef&quot;
+  },
+  &quot;execution&quot;: &quot;补充原生独立短窗。加密订单到次日北京08，保留纽约收盘后余量，样本尾截断。其余同首轮。无周末新信号。&quot;,
+  &quot;parameters&quot;: {
+    &quot;modes&quot;: &quot;18按旧仓全平后核算，19假设一半已退，20按全未退四档向下取整，21全未退连续反求。未成交次日重核，不自动放行。仅新增数量受约束。&quot;,
+    &quot;parent&quot;: &quot;Z3.17-x1@0.1.0&quot;,
+    &quot;shocks&quot;: {
+      &quot;severe&quot;: [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        0.45,
+        -0.45,
+        -0.15
+      ],
+      &quot;severe105&quot;: [
+        -0.42000000000000004,
+        -0.42000000000000004,
+        -0.42000000000000004,
+        -0.42000000000000004,
+        0.47250000000000003,
+        -0.47250000000000003,
+        -0.1575
+      ],
+      &quot;severe110&quot;: [
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        0.49500000000000005,
+        -0.49500000000000005,
+        -0.165
+      ],
+      &quot;severe115&quot;: [
+        -0.45999999999999996,
+        -0.45999999999999996,
+        -0.45999999999999996,
+        -0.45999999999999996,
+        0.5175,
+        -0.5175,
+        -0.1725
+      ]
+    },
+    &quot;support&quot;: &quot;预查80/85/90点重叠压力以上主成本21/10/5天分5/5/3段，压成本24/11/6天分6/6/4段。原生无80点事件。三档均列，中心85。&quot;
+  },
+  &quot;robustness&quot;: &quot;z2-robustness@1.0.0&quot;,
+  &quot;scoring&quot;: &quot;只对照截断差异，不选参，长窗验收不变。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-orders-expiry&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.1&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.18-p80@0.1.0&quot;: [
+      18,
+      0.8
+    ],
+    &quot;Z3.18-p85@0.1.0&quot;: [
+      18,
+      0.85
+    ],
+    &quot;Z3.18-p90@0.1.0&quot;: [
+      18,
+      0.9
+    ],
+    &quot;Z3.19-p80@0.1.0&quot;: [
+      19,
+      0.8
+    ],
+    &quot;Z3.19-p85@0.1.0&quot;: [
+      19,
+      0.85
+    ],
+    &quot;Z3.19-p90@0.1.0&quot;: [
+      19,
+      0.9
+    ],
+    &quot;Z3.20-p80@0.1.0&quot;: [
+      20,
+      0.8
+    ],
+    &quot;Z3.20-p85@0.1.0&quot;: [
+      20,
+      0.85
+    ],
+    &quot;Z3.20-p90@0.1.0&quot;: [
+      20,
+      0.9
+    ],
+    &quot;Z3.21-p80@0.1.0&quot;: [
+      21,
+      0.8
+    ],
+    &quot;Z3.21-p85@0.1.0&quot;: [
+      21,
+      0.85
+    ],
+    &quot;Z3.21-p90@0.1.0&quot;: [
+      21,
+      0.9
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-orders-expiry_20261219/failed_run.json">failed_run.json</a></td><td><code>2cf246d328a8607605043ef85675a934d3571b1e1383766b655402d148a6d232</code></td></tr><tr><td><a href="../../research/z3-orders-expiry_20261219/protocol.json">protocol.json</a></td><td><code>c2c1c158d67e9ecdbf5af04a2922c5b73aea989286a636e5ee26e0e5dc6d71de</code></td></tr></tbody></table></div></section></main></body></html>

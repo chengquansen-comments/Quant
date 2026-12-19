@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-orders-expiry-verified_20261219",
+  "title": "z3-orders-expiry-verified_20261219",
+  "status": "原档记录失败",
+  "methodology_sha256": "7236650de4a101595aac5f777e018aa69cd536930096dea65077110acffcb789",
+  "method_sources": {
+    "协议 · protocol.json": "7f737d2db9f45c97229f5451b0a1d62af9e8d6eb597e22ee3be0dccc0179f383"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7f737d2db9f45c97229f5451b0a1d62af9e8d6eb597e22ee3be0dccc0179f383"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "65d95799fd7226fff7795c69d96eb9eab95c795cd9ec3f77bc9688091390171c",
+    "protocol.json": "7f737d2db9f45c97229f5451b0a1d62af9e8d6eb597e22ee3be0dccc0179f383"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

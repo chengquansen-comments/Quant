@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-orders_20261219",
+  "title": "Z3.18 至 Z3.21 数量与挂单 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "124f2b4de0bd0428bf000153cb9b5278bc371b05d589ba7feed1c391e41355a8",
+  "method_sources": {
+    "协议 · protocol.json": "9e6112c0b3c9043414fdb70c05958af0abe48104a077c8580535acac4230de2f",
+    "结果内记录 · results.json": "2a73c6073dce5894dfd84a583872f154b2a0a7ebc225f509642a065c87085e15"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9e6112c0b3c9043414fdb70c05958af0abe48104a077c8580535acac4230de2f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9e6112c0b3c9043414fdb70c05958af0abe48104a077c8580535acac4230de2f",
+    "report.md": "ccd9352defed4669fc4cc71a23438b5043d3055a35ca04d1e2a27b97b11e8dc7",
+    "results.json": "a9e043e193fc463c1f9153e17b3e0dee77066b423fc20a46296f7af30ac7b5da"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 75
+}

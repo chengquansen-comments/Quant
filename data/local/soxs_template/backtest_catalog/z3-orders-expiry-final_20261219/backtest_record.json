@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-orders-expiry-final_20261219",
+  "title": "Z3.18 至 Z3.21 加密完整挂期补验 v0.1.1",
+  "status": "有结构化结果",
+  "methodology_sha256": "8660eb2d6b32f48b287c6d87ccddad74278773dc34d3cf60ff14f05d17090dae",
+  "method_sources": {
+    "协议 · protocol.json": "c46a2beefe57b5a4c50b5068b4aa26f01f60a236fea7b1ce38b61fcc9e91fdfb",
+    "结果内记录 · results.json": "45fe21e3af16535ab617a123ec6ad523397a8698a214ff2bf672bdbadf18e193"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c46a2beefe57b5a4c50b5068b4aa26f01f60a236fea7b1ce38b61fcc9e91fdfb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c46a2beefe57b5a4c50b5068b4aa26f01f60a236fea7b1ce38b61fcc9e91fdfb",
+    "report.md": "cce8e8bb2fdc29b34b7b9fe928a4d1178f77940ed5bf854aa97b6a514d4a8d33",
+    "results.json": "abc347922b74c3b52c98476211f27a32635242335682a7d23182d80069edf638"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
