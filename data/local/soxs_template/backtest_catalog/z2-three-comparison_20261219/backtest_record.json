@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-three-comparison_20261219",
+  "title": "Z2 与三项执行候选同窗复核 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "b2305892e483aa7883f86a7a34bdab190a0b6a848b8e086c88de3137223d8bb0",
+  "method_sources": {
+    "协议 · protocol.json": "fd3b5fdbf26db26334bc1976964794d3a3b7c330414d395b3a1353d12206dad0",
+    "结果内记录 · results.json": "82bac090de0deae79a51a83697a85f852b5b32a82c9ebfe57f1941837ee61f08"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "fd3b5fdbf26db26334bc1976964794d3a3b7c330414d395b3a1353d12206dad0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "fd3b5fdbf26db26334bc1976964794d3a3b7c330414d395b3a1353d12206dad0",
+    "report.md": "29c7985f4b55a196ae5ba4e758f5d9a5632a4f1ef1d778b1454c161fca750651",
+    "results.json": "3903ca2cae2c221dd98f6b0df1bda713a9827f53c01f1ef09539e753889ba32c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 36
+}
