@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-asymmetric-budget_20261219",
+  "title": "Z2 非对称波动配额和独立风险预算 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "14eeb190ac6818ce1e8f5d8b2ca76f0a84d992c482b9a4747758c8883030113e",
+  "method_sources": {
+    "协议 · protocol.json": "c9e14a99248143d76e436945c594d6445fa7b5c1e4343ae39e5dfc1dd4f8cbcd",
+    "结果内记录 · results.json": "89e5a855f829caa6c5782f312a2a9b564b8f3d5623bb28b46a9969a3a2e8037c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c9e14a99248143d76e436945c594d6445fa7b5c1e4343ae39e5dfc1dd4f8cbcd"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c9e14a99248143d76e436945c594d6445fa7b5c1e4343ae39e5dfc1dd4f8cbcd",
+    "report.md": "2e3ff72a8e77f61f8782e1c013645242e8ac3dce30e51350207be01447227d3e",
+    "results.json": "d01c2a7f98f13e4b3d2bb10cfc9d3307b90ea583a63a50f3e7521e6b99814fe5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 30
+}
