@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-holiday-signals_20261219",
+  "title": "z3-holiday-signals_20261219",
+  "status": "原档记录失败",
+  "methodology_sha256": "f7ca9c12d58dc36c5c3c46b6ae253e3dd9d5b1607b9a6f1f9a0621ff73694a3c",
+  "method_sources": {
+    "协议 · protocol.json": "81981286e6fad0374f528eb8ddb738535790dbb0aae11285305739c6138cc137"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "81981286e6fad0374f528eb8ddb738535790dbb0aae11285305739c6138cc137"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "e5750f79cdb269b9ef36bed4a6b844c2f865e43c0d9ff114a92f7b07d74d4cfa",
+    "protocol.json": "81981286e6fad0374f528eb8ddb738535790dbb0aae11285305739c6138cc137"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

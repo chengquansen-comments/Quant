@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-holiday-continuous-verified_20261219",
+  "title": "z3-holiday-continuous-verified_20261219",
+  "status": "原档记录失败",
+  "methodology_sha256": "8f692caac57131a0b93fcb54387cfc7d7f72cb7b1e6db5bf926cb3823fd3864d",
+  "method_sources": {
+    "协议 · protocol.json": "c9cdb3a04e47bafbf729d74a6fb7391a2f1185b453e3aabf144616a861881b09"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c9cdb3a04e47bafbf729d74a6fb7391a2f1185b453e3aabf144616a861881b09"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "bbda317a8391d0f2eca61726bc1b58bc4a1d552621c59a41c64fe3f73c0aa7de",
+    "protocol.json": "c9cdb3a04e47bafbf729d74a6fb7391a2f1185b453e3aabf144616a861881b09"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

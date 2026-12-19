@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-holiday-check_20261219",
+  "title": "75% 休市机制的路径归因 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "6cf1b213fdc835ce220925d14b38f4af5389a87336e64e6c65fb830e8ba3641c",
+  "method_sources": {
+    "协议 · protocol.json": "5d9c8cf91c371e5e7f6b72ecf5f405a7195e6a2197210b058e9245ce062ba18a",
+    "结果内记录 · results.json": "c5cf6a3fbbe71470e1f87d95d9089442387843ecf4e7cb110cce9981914ad37b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5d9c8cf91c371e5e7f6b72ecf5f405a7195e6a2197210b058e9245ce062ba18a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5d9c8cf91c371e5e7f6b72ecf5f405a7195e6a2197210b058e9245ce062ba18a",
+    "report.md": "d98d73526b166222a19a0af64710ca2cc309fad9408a91930e91b2b9293f498b",
+    "results.json": "4d48303bf8023e87cf262c4ed7626b820b915d1d2b1bd7794821e609dbd6b4d2"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

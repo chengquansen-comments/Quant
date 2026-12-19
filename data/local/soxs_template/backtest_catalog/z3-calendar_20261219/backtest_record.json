@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-calendar_20261219",
+  "title": "Z3.62 自然日统一权益账本 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "444061e0032cdfbdccb69c25a1c614412fbe8c792119f860345b637671edb117",
+  "method_sources": {
+    "协议 · protocol.json": "16628de18d02902282600c6c8a243fc9ed69628ef472c99cd729ef37a1335116",
+    "结果内记录 · results.json": "8258463c3d14ef811e3329a8aa329fa08844a547987f37ad76cd293a62b0b097"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "16628de18d02902282600c6c8a243fc9ed69628ef472c99cd729ef37a1335116"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "16628de18d02902282600c6c8a243fc9ed69628ef472c99cd729ef37a1335116",
+    "report.md": "8efdcacc5f3af9a18093f0706947b1c5aecfad5ffe253d4f73106984481d0e09",
+    "results.json": "563b9f1be02faac9f419962145b51086139f4b7ab27a57e3e32a210bfe938c8f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

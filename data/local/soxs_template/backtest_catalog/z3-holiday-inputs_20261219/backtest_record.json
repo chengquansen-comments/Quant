@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-holiday-inputs_20261219",
+  "title": "Z3.62 休市日授权输入 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "55cb54aa9034a13242daba8060297235e03216badffc514e7677fdaa23f39f31",
+  "method_sources": {
+    "协议 · protocol.json": "2bc8917e89da273e6e9d34a16b2fa69f80e53c1c95a5a61ec393659cf3bafdf2",
+    "结果内记录 · results.json": "269e8c545a3677aa776c9515b1bf79c3f290244f9ceeebe66f801a8161f22fbd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2bc8917e89da273e6e9d34a16b2fa69f80e53c1c95a5a61ec393659cf3bafdf2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2bc8917e89da273e6e9d34a16b2fa69f80e53c1c95a5a61ec393659cf3bafdf2",
+    "report.md": "6af3a4e07bd738c0aec8452cd60eb2fb9b33bbd1881fc21f671a374a1e827a21",
+    "results.json": "1a1a159c1b4ceeafd65789c62bb0b1b9b0f3d5a7d44cc3a4a0554093227e437e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
