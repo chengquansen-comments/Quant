@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z2 三币风险平价 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z2 三币风险平价 v0.1.0</h1><div>z2-inner-erc_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>83db33d2e7589050928e3142f74a4e6d3cce857b549ddf2ace921e374185d835</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>99abed2adfd523aa416fd3f63a1820430b287222c29c2910347bb5be9c67d35f</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;funding&quot;: &quot;原路径实际资金费&quot;,
+    &quot;outer&quot;: {
+      &quot;main&quot;: 0.001,
+      &quot;stress&quot;: 0.003
+    },
+    &quot;underlying_fee&quot;: 0.0005,
+    &quot;underlying_slippage&quot;: {
+      &quot;main&quot;: 0.0005,
+      &quot;stress&quot;: 0.0025
+    }
+  },
+  &quot;data_visibility&quot;: {
+    &quot;code&quot;: &quot;a1c027ad57d0c93ee918ba542498b3e91b639788d67fc1fa226db8af94afcb80&quot;,
+    &quot;hashes&quot;: {
+      &quot;hype_extension.json&quot;: &quot;9d4632554bff497b86e541ce4f2ad96a0e65a9c8f30b718a2eb7de52eaf906d8&quot;,
+      &quot;ledger.json&quot;: &quot;28f7877b7f5d87219a129cf48a70c39bc1c1dfd62115a279dd912c65c29ea18f&quot;,
+      &quot;protocol.json&quot;: &quot;c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d&quot;,
+      &quot;report.md&quot;: &quot;e7376ee449a539b903fba05922783ee4f26a221385033baca44a66f1e34d7cd4&quot;,
+      &quot;v7_extension.json&quot;: &quot;a92231b28993002c78e3f39ba8cc75c94eac9f5fd2a26a34f722d97da0daab08&quot;
+    },
+    &quot;inputs&quot;: {
+      &quot;data\\local\\soxs_template\\research\\z2-preemptive-concentration_20261205\\anchor_marks.json&quot;: &quot;ca37b613e3a47b1a15dcc5d7eb2ae8768888ce4579e2e283e384ac6a108908ad&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-risk-budget-baseline_20261206\\ledger.json&quot;: &quot;537ef3bbebac4032567d573529680eaa586111a7f573fe63cbd235cfd647b0c6&quot;,
+      &quot;tools\\market\\all_weather_v30\\core.py&quot;: &quot;1e41d4e4441e26a7a3c95e9688be20f9e1d31ed6b05f40b5e9e7c3aa7580a459&quot;,
+      &quot;tools\\soxs_template\\z2_bottom_entry_through_latest.py&quot;: &quot;bb5e11f0432286255b1071e982865c2abe3af8530565112b0423daf68bd1d3d4&quot;,
+      &quot;tools\\soxs_template\\z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;UTC20完成日线，月初更新协方差。保留原日线成交时钟、BTC、保护后三腿总名义、临时和周保护日历、V7。HYPE上限作用于原优先减仓前。额外延迟一日的协方差信息仅作敏感性。外层复利调拨重算。&quot;,
+  &quot;parameters&quot;: {
+    &quot;bounds&quot;: [
+      0.25,
+      0.38
+    ],
+    &quot;down&quot;: &quot;uncentered lower partial second moments&quot;,
+    &quot;hype_cap&quot;: 0.3333333333333333,
+    &quot;lookback&quot;: [
+      45,
+      60,
+      90
+    ],
+    &quot;shrink&quot;: 0.5,
+    &quot;signal&quot;: &quot;positive relative signals as budgets, no coefficient bounds&quot;
+  },
+  &quot;robustness&quot;: {
+    &quot;blocks&quot;: [
+      6,
+      8
+    ],
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;HYPE接管后双成本较低组合Calmar，45和90日为60日邻档，按月归因。原生短窗另列。完整历史同前缀。已见历史。&quot;,
+  &quot;strategy_id&quot;: &quot;z2-inner-erc&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;z2-inner-down-45@0.1.0&quot;: [
+      &quot;down&quot;,
+      45
+    ],
+    &quot;z2-inner-down-60@0.1.0&quot;: [
+      &quot;down&quot;,
+      60
+    ],
+    &quot;z2-inner-down-90@0.1.0&quot;: [
+      &quot;down&quot;,
+      90
+    ],
+    &quot;z2-inner-erc-45@0.1.0&quot;: [
+      &quot;erc&quot;,
+      45
+    ],
+    &quot;z2-inner-erc-60@0.1.0&quot;: [
+      &quot;erc&quot;,
+      60
+    ],
+    &quot;z2-inner-erc-90@0.1.0&quot;: [
+      &quot;erc&quot;,
+      90
+    ],
+    &quot;z2-inner-shrink-45@0.1.0&quot;: [
+      &quot;shrink&quot;,
+      45
+    ],
+    &quot;z2-inner-shrink-60@0.1.0&quot;: [
+      &quot;shrink&quot;,
+      60
+    ],
+    &quot;z2-inner-shrink-90@0.1.0&quot;: [
+      &quot;shrink&quot;,
+      90
+    ],
+    &quot;z2-inner-signal-45@0.1.0&quot;: [
+      &quot;signal&quot;,
+      45
+    ],
+    &quot;z2-inner-signal-60@0.1.0&quot;: [
+      &quot;signal&quot;,
+      60
+    ],
+    &quot;z2-inner-signal-90@0.1.0&quot;: [
+      &quot;signal&quot;,
+      90
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>23b8fbab36c1788714402bcfb2b538ad4a92e98a0df45d7fb182f750f40c5e42</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z2-inner-erc&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 190 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / crypto / full</td><td>1.6590506</td><td>0.41626532</td><td>3.9855605</td><td>1.7036214</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / crypto / native</td><td>0.44651268</td><td>0.32128064</td><td>1.3897902</td><td>0.91691044</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / crypto / active</td><td>0.15162554</td><td>0.41626532</td><td>0.36425215</td><td>0.53656586</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / matched</td><td>4.1523305</td><td>0.25862437</td><td>16.055449</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / portfolio / full</td><td>2.4357615</td><td>0.25825434</td><td>9.4316383</td><td>2.3925385</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / portfolio / native</td><td>0.30956388</td><td>0.25825434</td><td>1.1986783</td><td>0.82169946</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-45@0.1.0 / portfolio / active</td><td>4.1450318</td><td>0.25825434</td><td>16.050192</td><td>2.8829959</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / crypto / full</td><td>1.6602819</td><td>0.41677213</td><td>3.9836682</td><td>1.7042008</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / crypto / native</td><td>0.45857831</td><td>0.31950931</td><td>1.4352581</td><td>0.93059663</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / crypto / active</td><td>0.15381446</td><td>0.41677213</td><td>0.36906131</td><td>0.54066537</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / matched</td><td>4.153958</td><td>0.25867522</td><td>16.058585</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / portfolio / full</td><td>2.4371842</td><td>0.25796015</td><td>9.4479096</td><td>2.3931419</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / portfolio / native</td><td>0.31627389</td><td>0.25796015</td><td>1.2260572</td><td>0.83290094</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / portfolio / active</td><td>4.1537766</td><td>0.25796015</td><td>16.102396</td><td>2.8852313</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-60@0.1.0 / stale_cov</td><td>4.1550299</td><td>0.25799187</td><td>16.105275</td><td>2.8856426</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / crypto / full</td><td>1.6577748</td><td>0.41508805</td><td>3.9937906</td><td>1.7030872</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / crypto / native</td><td>0.44117211</td><td>0.32254485</td><td>1.3677853</td><td>0.91072124</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / crypto / active</td><td>0.1493606</td><td>0.41508805</td><td>0.35982871</td><td>0.5323273</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / matched</td><td>4.1526388</td><td>0.25863401</td><td>16.056043</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / portfolio / full</td><td>2.4349919</td><td>0.25941235</td><td>9.3865687</td><td>2.3922098</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / portfolio / native</td><td>0.30666261</td><td>0.25941235</td><td>1.1821434</td><td>0.81712023</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-down-90@0.1.0 / portfolio / active</td><td>4.1403059</td><td>0.25941235</td><td>15.960327</td><td>2.8817772</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / crypto / full</td><td>1.6655068</td><td>0.41708664</td><td>3.9931913</td><td>1.707045</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / crypto / native</td><td>0.44696846</td><td>0.32128137</td><td>1.3912057</td><td>0.91900052</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / crypto / active</td><td>0.1631384</td><td>0.41708664</td><td>0.39113791</td><td>0.55857324</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / matched</td><td>4.1505387</td><td>0.25856837</td><td>16.051997</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / portfolio / full</td><td>2.4373612</td><td>0.25836093</td><td>9.4339386</td><td>2.3935246</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / portfolio / native</td><td>0.30938225</td><td>0.25836093</td><td>1.1974808</td><td>0.82261707</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-45@0.1.0 / portfolio / active</td><td>4.1548653</td><td>0.25836093</td><td>16.081631</td><td>2.886836</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / crypto / full</td><td>1.6659222</td><td>0.4187985</td><td>3.9778609</td><td>1.7070347</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / crypto / native</td><td>0.45081659</td><td>0.32059331</td><td>1.4061946</td><td>0.92270171</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / crypto / active</td><td>0.16388213</td><td>0.4187985</td><td>0.39131498</td><td>0.55972088</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / matched</td><td>4.1518147</td><td>0.25860825</td><td>16.054455</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / portfolio / full</td><td>2.4377541</td><td>0.25804558</td><td>9.4469906</td><td>2.3936244</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / portfolio / native</td><td>0.31147131</td><td>0.25804558</td><td>1.2070399</td><td>0.82567227</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / portfolio / active</td><td>4.157283</td><td>0.25804558</td><td>16.110654</td><td>2.8871655</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-60@0.1.0 / stale_cov</td><td>4.1588542</td><td>0.25804489</td><td>16.116786</td><td>2.8876231</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / crypto / full</td><td>1.6608031</td><td>0.41844042</td><td>3.9690312</td><td>1.7044195</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / crypto / native</td><td>0.44531783</td><td>0.32148437</td><td>1.3851928</td><td>0.91575476</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / crypto / active</td><td>0.15474204</td><td>0.41844042</td><td>0.36980662</td><td>0.5424282</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / matched</td><td>4.1524445</td><td>0.25862794</td><td>16.055669</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / portfolio / full</td><td>2.4363535</td><td>0.25839678</td><td>9.4287302</td><td>2.3928472</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / portfolio / native</td><td>0.30889149</td><td>0.25839678</td><td>1.1954154</td><td>0.82087876</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-erc-90@0.1.0 / portfolio / active</td><td>4.1486694</td><td>0.25839678</td><td>16.055422</td><td>2.8841749</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / crypto / full</td><td>1.6642629</td><td>0.41756448</td><td>3.985643</td><td>1.7063619</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / crypto / native</td><td>0.44629401</td><td>0.32130921</td><td>1.388986</td><td>0.91808103</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / crypto / active</td><td>0.16091363</td><td>0.41756448</td><td>0.38536236</td><td>0.55434107</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / matched</td><td>4.1516956</td><td>0.25860453</td><td>16.054226</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / portfolio / full</td><td>2.4369959</td><td>0.25837681</td><td>9.4319451</td><td>2.3932828</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / portfolio / native</td><td>0.30886664</td><td>0.25837681</td><td>1.1954116</td><td>0.82168782</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-45@0.1.0 / portfolio / active</td><td>4.1526185</td><td>0.25837681</td><td>16.071947</td><td>2.8858865</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / crypto / full</td><td>1.6645213</td><td>0.41842518</td><td>3.9780621</td><td>1.7063393</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / crypto / native</td><td>0.44994575</td><td>0.32074222</td><td>1.4028267</td><td>0.92147795</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / crypto / active</td><td>0.16137552</td><td>0.41842518</td><td>0.38567354</td><td>0.55501253</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / matched</td><td>4.1517524</td><td>0.25860631</td><td>16.054335</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / portfolio / full</td><td>2.4373607</td><td>0.25814189</td><td>9.441942</td><td>2.3933792</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / portfolio / native</td><td>0.31089825</td><td>0.25814189</td><td>1.2043696</td><td>0.82453652</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / portfolio / active</td><td>4.1548624</td><td>0.25814189</td><td>16.095266</td><td>2.8862088</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-60@0.1.0 / stale_cov</td><td>4.157484</td><td>0.25814906</td><td>16.104975</td><td>2.8870799</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / crypto / full</td><td>1.6613313</td><td>0.41806918</td><td>3.973819</td><td>1.7046963</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / crypto / native</td><td>0.44265667</td><td>0.3219494</td><td>1.3749262</td><td>0.91233908</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / crypto / active</td><td>0.15568258</td><td>0.41806918</td><td>0.37238473</td><td>0.54420856</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / matched</td><td>4.1522458</td><td>0.25862173</td><td>16.055286</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / portfolio / full</td><td>2.4362342</td><td>0.25872978</td><td>9.4161336</td><td>2.3927893</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / portfolio / native</td><td>0.30733472</td><td>0.25872978</td><td>1.1878599</td><td>0.81801772</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-shrink-90@0.1.0 / portfolio / active</td><td>4.1479359</td><td>0.25872978</td><td>16.031923</td><td>2.8839561</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / crypto / full</td><td>1.6630662</td><td>0.4183067</td><td>3.9757101</td><td>1.7059238</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / crypto / native</td><td>0.447477</td><td>0.32133234</td><td>1.3925676</td><td>0.92130053</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / crypto / active</td><td>0.15877602</td><td>0.4183067</td><td>0.37956844</td><td>0.5504972</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / matched</td><td>4.1546507</td><td>0.25869686</td><td>16.059919</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / portfolio / full</td><td>2.4381537</td><td>0.25857338</td><td>9.4292526</td><td>2.3940083</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / portfolio / native</td><td>0.30984537</td><td>0.25857338</td><td>1.198288</td><td>0.82472655</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-45@0.1.0 / portfolio / active</td><td>4.1597422</td><td>0.25857338</td><td>16.087279</td><td>2.8887193</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / crypto / full</td><td>1.6662879</td><td>0.41934971</td><td>3.9735042</td><td>1.7073806</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / crypto / native</td><td>0.45120994</td><td>0.32118999</td><td>1.404807</td><td>0.92453538</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / crypto / active</td><td>0.16453717</td><td>0.41934971</td><td>0.39236265</td><td>0.56115721</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / matched</td><td>4.1560284</td><td>0.25873989</td><td>16.062573</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / portfolio / full</td><td>2.4397385</td><td>0.25857293</td><td>9.4353978</td><td>2.3946143</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / portfolio / native</td><td>0.31203789</td><td>0.25857293</td><td>1.2067693</td><td>0.82740819</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / portfolio / active</td><td>4.1695051</td><td>0.25857293</td><td>16.125064</td><td>2.8909241</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-60@0.1.0 / stale_cov</td><td>4.1724589</td><td>0.25836516</td><td>16.149464</td><td>2.8919432</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / crypto / full</td><td>1.6606806</td><td>0.41890208</td><td>3.9643647</td><td>1.7046119</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / crypto / native</td><td>0.44034947</td><td>0.32225704</td><td>1.3664541</td><td>0.91182066</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / crypto / active</td><td>0.15452407</td><td>0.41890208</td><td>0.36887874</td><td>0.54227439</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / matched</td><td>4.1542312</td><td>0.25868376</td><td>16.059111</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / portfolio / full</td><td>2.4367156</td><td>0.25903391</td><td>9.4069367</td><td>2.3932384</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / portfolio / native</td><td>0.30621845</td><td>0.25903391</td><td>1.1821558</td><td>0.81792739</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2-inner-signal-90@0.1.0 / portfolio / active</td><td>4.1508953</td><td>0.25903391</td><td>16.024524</td><td>2.8857706</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / crypto / full</td><td>1.6635132</td><td>0.41792358</td><td>3.9804244</td><td>1.705842</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / crypto / native</td><td>0.44590346</td><td>0.32144266</td><td>1.3871944</td><td>0.91642013</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / crypto / active</td><td>0.15957417</td><td>0.41792358</td><td>0.38182619</td><td>0.55161747</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / matched</td><td>4.151397</td><td>0.2585952</td><td>16.053651</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / portfolio / full</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / portfolio / native</td><td>0.30854971</td><td>0.2585952</td><td>1.1931765</td><td>0.82031025</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / portfolio / active</td><td>4.151397</td><td>0.2585952</td><td>16.053651</td><td>2.8849467</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / stress / z2-inner-down-45@0.1.0 / crypto / full</td><td>1.3777757</td><td>0.43056148</td><td>3.1999512</td><td>1.5507398</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / stress / z2-inner-down-45@0.1.0 / crypto / native</td><td>0.32364991</td><td>0.33467348</td><td>0.96706172</td><td>0.76524675</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / stress / z2-inner-down-45@0.1.0 / crypto / active</td><td>0.05913875</td><td>0.42549151</td><td>0.13898926</td><td>0.35207601</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / stress / z2-inner-down-45@0.1.0 / matched</td><td>3.9355054</td><td>0.26832507</td><td>14.666931</td><td>2.8025565</td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td>results / stress / z2-inner-down-45@0.1.0 / portfolio / full</td><td>2.1687645</td><td>0.26809293</td><td>8.0895998</td><td>2.2607904</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z2 三币风险平价 v0.1.0
+
+2025-09-05 至 2026-12-10。三币按月重估，四腿合约累计成交名义按各自复利路径计。
+
+|版本|成本|加密收益|加密回撤|组合收益|组合回撤|组合Calmar|相对组合终值|四腿成交笔数|四腿名义|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|20.55%|41.79%|691.69%|25.86%|16.054|+0.00%|463|3378142|
+|z2@1.3.0|stress|8.47%|42.71%|649.86%|26.83%|14.665|+0.00%|463|3074730|
+|z2-inner-erc-45@0.1.0|main|21.01%|41.71%|692.36%|25.84%|16.082|+0.08%|458|3405326|
+|z2-inner-erc-45@0.1.0|stress|8.84%|42.63%|650.27%|26.81%|14.681|+0.06%|458|3098469|
+|z2-inner-erc-60@0.1.0|main|21.11%|41.88%|692.83%|25.80%|16.111|+0.14%|470|3392918|
+|z2-inner-erc-60@0.1.0|stress|8.95%|42.80%|650.85%|26.77%|14.719|+0.13%|470|3087640|
+|z2-inner-erc-90@0.1.0|main|19.91%|41.84%|691.16%|25.84%|16.055|-0.07%|469|3358758|
+|z2-inner-erc-90@0.1.0|stress|7.91%|42.76%|649.42%|26.82%|14.661|-0.06%|469|3057417|
+|z2-inner-down-45@0.1.0|main|19.50%|41.63%|690.46%|25.83%|16.050|-0.16%|467|3360707|
+|z2-inner-down-45@0.1.0|stress|7.52%|42.55%|648.73%|26.81%|14.654|-0.15%|467|3059074|
+|z2-inner-down-60@0.1.0|main|19.79%|41.68%|692.15%|25.80%|16.102|+0.06%|466|3363503|
+|z2-inner-down-60@0.1.0|stress|7.76%|42.61%|650.33%|26.70%|14.746|+0.06%|466|3061257|
+|z2-inner-down-90@0.1.0|main|19.21%|41.51%|689.54%|25.94%|15.960|-0.27%|471|3371304|
+|z2-inner-down-90@0.1.0|stress|7.21%|42.44%|647.77%|26.89%|14.590|-0.28%|471|3068089|
+|z2-inner-shrink-45@0.1.0|main|20.72%|41.76%|691.93%|25.84%|16.072|+0.03%|474|3403076|
+|z2-inner-shrink-45@0.1.0|stress|8.56%|42.68%|649.84%|26.82%|14.672|-0.00%|474|3096347|
+|z2-inner-shrink-60@0.1.0|main|20.78%|41.84%|692.36%|25.81%|16.095|+0.08%|466|3382271|
+|z2-inner-shrink-60@0.1.0|stress|8.67%|42.76%|650.45%|26.78%|14.704|+0.08%|466|3078276|
+|z2-inner-shrink-90@0.1.0|main|20.04%|41.81%|691.02%|25.87%|16.032|-0.08%|472|3363681|
+|z2-inner-shrink-90@0.1.0|stress|8.01%|42.73%|649.29%|26.85%|14.641|-0.08%|472|3061750|
+|z2-inner-signal-45@0.1.0|main|20.44%|41.83%|693.31%|25.86%|16.087|+0.20%|472|3354051|
+|z2-inner-signal-45@0.1.0|stress|8.43%|42.73%|651.47%|26.84%|14.692|+0.22%|472|3053881|
+|z2-inner-signal-60@0.1.0|main|21.20%|41.93%|695.20%|25.86%|16.125|+0.44%|474|3361791|
+|z2-inner-signal-60@0.1.0|stress|9.12%|42.83%|653.26%|26.84%|14.725|+0.45%|474|3060682|
+|z2-inner-signal-90@0.1.0|main|19.88%|41.89%|691.59%|25.90%|16.025|-0.01%|474|3327634|
+|z2-inner-signal-90@0.1.0|stress|7.97%|42.78%|650.07%|26.88%|14.640|+0.03%|474|3030463|
+</pre><p><a href="../../research/z2-inner-erc_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z2-inner-erc_20261219/protocol.json">protocol.json</a></td><td><code>99abed2adfd523aa416fd3f63a1820430b287222c29c2910347bb5be9c67d35f</code></td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/report.md">report.md</a></td><td><code>db75519c5ca08e1a1a7ea86d781f77ca99d6e532b07128d41d19cf795c44b5c8</code></td></tr><tr><td><a href="../../research/z2-inner-erc_20261219/results.json">results.json</a></td><td><code>64b1f4d9926c3d736e4b2949b754ef353addb55fe3028489b08b8d15f69e922b</code></td></tr></tbody></table></div></section></main></body></html>

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-inner-erc_20261219",
+  "title": "Z2 三币风险平价 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "83db33d2e7589050928e3142f74a4e6d3cce857b549ddf2ace921e374185d835",
+  "method_sources": {
+    "协议 · protocol.json": "99abed2adfd523aa416fd3f63a1820430b287222c29c2910347bb5be9c67d35f",
+    "结果内记录 · results.json": "23b8fbab36c1788714402bcfb2b538ad4a92e98a0df45d7fb182f750f40c5e42"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "99abed2adfd523aa416fd3f63a1820430b287222c29c2910347bb5be9c67d35f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "99abed2adfd523aa416fd3f63a1820430b287222c29c2910347bb5be9c67d35f",
+    "report.md": "db75519c5ca08e1a1a7ea86d781f77ca99d6e532b07128d41d19cf795c44b5c8",
+    "results.json": "64b1f4d9926c3d736e4b2949b754ef353addb55fe3028489b08b8d15f69e922b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 26
+}
