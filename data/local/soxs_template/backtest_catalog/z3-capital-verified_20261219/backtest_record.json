@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-capital-verified_20261219",
+  "title": "Z3.38 至 Z3.42 双仓风险预算 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "0737bff28d59cf27add4bdca2979a1e5fd6c9420d1a50e6d8a27cfdff6b870a0",
+  "method_sources": {
+    "协议 · protocol.json": "6d50a2eca440be294e0f0659f1b0990f055b0c7ce2e2a57c89230f260f42c4e4",
+    "结果内记录 · results.json": "c3f976a03b6ae8b8ef4767f08f983bd9535cfc6337b85719b86fd0e83fe01f47"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6d50a2eca440be294e0f0659f1b0990f055b0c7ce2e2a57c89230f260f42c4e4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6d50a2eca440be294e0f0659f1b0990f055b0c7ce2e2a57c89230f260f42c4e4",
+    "report.md": "e30e336ddb5d1c72d3d2b7742781cf4da2ab90a33245f127abc862b8856f6ae2",
+    "results.json": "5a37f26f8ec76c2847b9a80693de5f2b1161340dcbcd4ac7708c1e97f80884f1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 66
+}

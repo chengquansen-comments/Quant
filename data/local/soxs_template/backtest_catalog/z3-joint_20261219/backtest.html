@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.47 至 Z3.50 下行预算和熊市独立仓 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.47 至 Z3.50 下行预算和熊市独立仓 v0.1.0</h1><div>z3-joint_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>983f881d1a8b78c55122a1c65491534d9afd90b11fad3bc4a72506e5a4677d74</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>4aa2e75c3d4c961953bcdeb46a5bb430d03e83761b05144a590883485e2bb231</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;controls&quot;: [
+    &quot;Z3.20-p85@0.1.0&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;files&quot;: {
+      &quot;btc-eth-sol-funding.json&quot;: &quot;e809042b15600d713077789c294072c16fa287f13db3916b06ce120857f88f1d&quot;,
+      &quot;marks.json&quot;: &quot;6f7787b554bef1fadbc20219c79437e5f65f490f6bcd5e2fc8bba331e112f00f&quot;,
+      &quot;z3_bear.py&quot;: &quot;47c46000d75ce12d676aa5166644bf3a391f5f9d22cfb3f0464f86b88914c374&quot;,
+      &quot;z3_capital.py&quot;: &quot;5aabe08f87322a5d02c552135989517a77542dec1265cdf965482a9c8ee2cf28&quot;,
+      &quot;z3_joint.py&quot;: &quot;493710d225761e9ba5ba4893cc477c28959ecc0d936ed262ddcc3c9c9c4d6f76&quot;
+    },
+    &quot;hashes&quot;: {
+      &quot;z3-bear_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;7bd692ab79431e136e10df2c739c478eed7244b12920bd7ee914908ffc6a6efb&quot;,
+        &quot;protocol.json&quot;: &quot;f5d53651346310e72a675cb626a8777a5876f8c617c9b4c41b96560162fcdc02&quot;,
+        &quot;report.md&quot;: &quot;bf825f2b361c34ee9f9bc65f2bb64f4bf480e1fe3a80b678f0b11c40be24a334&quot;,
+        &quot;results.json&quot;: &quot;e5a4f5c86c818edea4cdfa007d4e360f7fdb089cfe4e4d55505cbefd2d378ea8&quot;
+      },
+      &quot;z3-capital-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;175c6759de458c6cdfa948888ff1d4a15bda922b3c8953bba1b0d5216f028cae&quot;,
+        &quot;protocol.json&quot;: &quot;6d50a2eca440be294e0f0659f1b0990f055b0c7ce2e2a57c89230f260f42c4e4&quot;,
+        &quot;report.md&quot;: &quot;e30e336ddb5d1c72d3d2b7742781cf4da2ab90a33245f127abc862b8856f6ae2&quot;,
+        &quot;results.json&quot;: &quot;5a37f26f8ec76c2847b9a80693de5f2b1161340dcbcd4ac7708c1e97f80884f1&quot;
+      },
+      &quot;z3-confirm_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;1a46b45e567197921745b5534f27090551f1ed546e29a81ef57246f57e49a1c3&quot;,
+        &quot;protocol.json&quot;: &quot;13e206f7e8be9146d8992e43b61efdc42de597dda85224220bca9b351c58f606&quot;,
+        &quot;report.md&quot;: &quot;9218d34bfff5011a4afb7be370370567f32bb167543bbfede25f90073561f358&quot;,
+        &quot;results.json&quot;: &quot;dab042981a5282fd6e29d7a4f0432ae655af4da4a7ff058e5deb8bea40a91abf&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      }
+    }
+  },
+  &quot;execution&quot;: &quot;两部件均按纽约共同收盘日级决策，下一共同收盘生效，联合延迟再晚一天，按原资金费和换手核算，额外空头只为可成交情景，未模拟排队。&quot;,
+  &quot;parameters&quot;: {
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;rules&quot;: &quot;47为40加43，48为40加44，49为42加43，50为42加44。两个部件共用同一档强度，无额外交叉挑选。各腿按既有步长上限，独立仓仍需通过剩余风险限制。&quot;,
+    &quot;screens&quot;: {
+      &quot;cagr_delta&quot;: 0.2,
+      &quot;calmar_multiple&quot;: 1.2,
+      &quot;dd_drop&quot;: 0.05,
+      &quot;max_dd_increase&quot;: 0.01
+    },
+    &quot;step&quot;: 0.05,
+    &quot;support&quot;: &quot;63日负收益主币616/648/659日，转负25/27/29次；126日484/608/671日，9/26/17次。使用连续标准化动量，未选最佳阈值。&quot;
+  },
+  &quot;robustness&quot;: &quot;z2-robustness@1.0.0&quot;,
+  &quot;scoring&quot;: &quot;事后组合检验。双成本较低Calmar，504训练每126重选。合并39组PBO及DSR，另列新增族。继承分段，同期撤销两个机制，等平均名义。无独立前瞻。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-joint&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.47-b20@0.1.0&quot;: [
+      47,
+      0.2
+    ],
+    &quot;Z3.47-b40@0.1.0&quot;: [
+      47,
+      0.4
+    ],
+    &quot;Z3.47-b60@0.1.0&quot;: [
+      47,
+      0.6
+    ],
+    &quot;Z3.48-b20@0.1.0&quot;: [
+      48,
+      0.2
+    ],
+    &quot;Z3.48-b40@0.1.0&quot;: [
+      48,
+      0.4
+    ],
+    &quot;Z3.48-b60@0.1.0&quot;: [
+      48,
+      0.6
+    ],
+    &quot;Z3.49-b20@0.1.0&quot;: [
+      49,
+      0.2
+    ],
+    &quot;Z3.49-b40@0.1.0&quot;: [
+      49,
+      0.4
+    ],
+    &quot;Z3.49-b60@0.1.0&quot;: [
+      49,
+      0.6
+    ],
+    &quot;Z3.50-b20@0.1.0&quot;: [
+      50,
+      0.2
+    ],
+    &quot;Z3.50-b40@0.1.0&quot;: [
+      50,
+      0.4
+    ],
+    &quot;Z3.50-b60@0.1.0&quot;: [
+      50,
+      0.6
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>7faf31909093929840dffaa3e7ff67976e5e4f0e3c9c275c1b9f04d3f0b91ac4</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-joint&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 246 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.20-p85@0.1.0 / full</td><td>2.7023181</td><td>0.26316574</td><td>10.268503</td><td>2.4769549</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.20-p85@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.20-p85@0.1.0 / periods / early</td><td>2.2490166</td><td>0.24049566</td><td>9.351589</td><td>2.3288322</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.20-p85@0.1.0 / periods / late</td><td>4.5516497</td><td>0.26316574</td><td>17.295753</td><td>2.8901824</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / full</td><td>2.7384766</td><td>0.24024968</td><td>11.398461</td><td>2.5451776</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / native</td><td>0.60224345</td><td>0.23642157</td><td>2.5473287</td><td>1.2399086</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>2.9176131</td><td>0.27504693</td><td>10.607692</td><td>2.4765224</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / delay</td><td>2.6613858</td><td>0.24277618</td><td>10.962302</td><td>2.4905014</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / omit / 2021-10-06</td><td>2.6755061</td><td>0.24049566</td><td>11.124966</td><td>2.5128361</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / omit / 2025-05-08</td><td>2.6945022</td><td>0.24024968</td><td>11.215424</td><td>2.529227</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / periods / early</td><td>2.2953107</td><td>0.24024968</td><td>9.5538551</td><td>2.379095</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / periods / late</td><td>4.5293792</td><td>0.23642157</td><td>19.158062</td><td>3.0159247</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b20@0.1.0 / z2@1.3.0 / matched</td><td>2.6575088</td><td>0.27217854</td><td>9.7638438</td><td>2.3925446</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / full</td><td>2.9014782</td><td>0.24038054</td><td>12.070354</td><td>2.6377835</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / native</td><td>0.88972357</td><td>0.22895267</td><td>3.8860589</td><td>1.5599265</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.1823247</td><td>0.28886209</td><td>11.016761</td><td>2.4760133</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / delay</td><td>2.8367971</td><td>0.24313426</td><td>11.667615</td><td>2.587268</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / omit / 2021-10-06</td><td>2.7560887</td><td>0.24049566</td><td>11.460035</td><td>2.570513</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / periods / early</td><td>2.5085356</td><td>0.24038054</td><td>10.435685</td><td>2.4804493</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / periods / late</td><td>4.4229977</td><td>0.22895267</td><td>19.318393</td><td>3.0986917</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b40@0.1.0 / z2@1.3.0 / matched</td><td>2.8909161</td><td>0.28578107</td><td>10.115842</td><td>2.3920295</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / full</td><td>3.0250836</td><td>0.24227375</td><td>12.486221</td><td>2.6762092</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / native</td><td>1.2722292</td><td>0.22324439</td><td>5.6988185</td><td>1.8420567</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.4946955</td><td>0.30417509</td><td>11.489092</td><td>2.4754408</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / delay</td><td>2.9525898</td><td>0.24679503</td><td>11.963733</td><td>2.6209712</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / omit / 2021-10-06</td><td>2.786413</td><td>0.24049566</td><td>11.586126</td><td>2.5781695</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / periods / early</td><td>2.6794917</td><td>0.24227375</td><td>11.059769</td><td>2.5313511</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / periods / late</td><td>4.3175426</td><td>0.22324439</td><td>19.339983</td><td>3.1122913</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.47-b60@0.1.0 / z2@1.3.0 / matched</td><td>3.1651918</td><td>0.30090572</td><td>10.518882</td><td>2.3914504</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / full</td><td>2.7482435</td><td>0.24897689</td><td>11.038147</td><td>2.537517</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / native</td><td>0.55371527</td><td>0.24897689</td><td>2.2239625</td><td>1.1523984</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>2.8441391</td><td>0.27106102</td><td>10.492616</td><td>2.476668</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / delay</td><td>2.6615336</td><td>0.25120296</td><td>10.595152</td><td>2.4788822</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / omit / 2021-10-06</td><td>2.6841182</td><td>0.24897689</td><td>10.780592</td><td>2.5106944</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / omit / 2025-05-08</td><td>2.7041542</td><td>0.24897689</td><td>10.861065</td><td>2.5216144</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / periods / early</td><td>2.3090697</td><td>0.24024968</td><td>9.6111249</td><td>2.375964</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / periods / late</td><td>4.5171054</td><td>0.24897689</td><td>18.142669</td><td>2.9951919</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b20@0.1.0 / z2@1.3.0 / matched</td><td>2.592557</td><td>0.26826084</td><td>9.6643142</td><td>2.3926919</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / full</td><td>2.9173261</td><td>0.24038054</td><td>12.136282</td><td>2.6221538</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / native</td><td>0.84399538</td><td>0.23217878</td><td>3.6351098</td><td>1.4611794</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.0282187</td><td>0.28092004</td><td>10.779646</td><td>2.4763068</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / delay</td><td>2.8465174</td><td>0.24313426</td><td>11.707595</td><td>2.5698473</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / omit / 2021-10-06</td><td>2.782351</td><td>0.24049566</td><td>11.569236</td><td>2.5704806</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / periods / early</td><td>2.522393</td><td>0.24038054</td><td>10.493332</td><td>2.4676119</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / periods / late</td><td>4.4469176</td><td>0.23217878</td><td>19.152989</td><td>3.0740261</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b40@0.1.0 / z2@1.3.0 / matched</td><td>2.7551472</td><td>0.27794999</td><td>9.9123847</td><td>2.3923265</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / full</td><td>3.0831933</td><td>0.24227375</td><td>12.726072</td><td>2.6722116</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / native</td><td>1.2768361</td><td>0.22433763</td><td>5.6915826</td><td>1.7845923</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.2447438</td><td>0.29200324</td><td>11.112013</td><td>2.4758966</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / delay</td><td>2.9946779</td><td>0.24679503</td><td>12.134271</td><td>2.6110967</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / omit / 2021-10-06</td><td>2.8418317</td><td>0.24049566</td><td>11.816561</td><td>2.5868915</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / periods / early</td><td>2.7357536</td><td>0.24227375</td><td>11.291993</td><td>2.5312982</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / periods / late</td><td>4.3802526</td><td>0.22433763</td><td>19.525269</td><td>3.0959615</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.48-b60@0.1.0 / z2@1.3.0 / matched</td><td>2.9458206</td><td>0.2888837</td><td>10.197254</td><td>2.3919115</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / full</td><td>2.8483469</td><td>0.25122895</td><td>11.337654</td><td>2.5557013</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / native</td><td>0.61487971</td><td>0.23830473</td><td>2.5802246</td><td>1.2485337</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>2.9659406</td><td>0.27763151</td><td>10.683011</td><td>2.4764277</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / delay</td><td>2.7440128</td><td>0.25168001</td><td>10.902784</td><td>2.4935062</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / omit / 2021-10-06</td><td>2.7697445</td><td>0.24049566</td><td>11.516817</td><td>2.5227551</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / omit / 2023-10-23</td><td>2.7900312</td><td>0.25122895</td><td>11.105532</td><td>2.5443949</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / periods / early</td><td>2.3937856</td><td>0.25122895</td><td>9.5283032</td><td>2.392771</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / periods / late</td><td>4.6834131</td><td>0.23830473</td><td>19.653043</td><td>3.0185169</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b20@0.1.0 / z2@1.3.0 / matched</td><td>2.7001907</td><td>0.27471856</td><td>9.8289344</td><td>2.3924487</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / full</td><td>3.0388615</td><td>0.26171203</td><td>11.611471</td><td>2.6194846</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / native</td><td>0.88719053</td><td>0.23351619</td><td>3.7992678</td><td>1.5471951</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.2920025</td><td>0.29435363</td><td>11.183835</td><td>2.475809</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / delay</td><td>2.9420022</td><td>0.26235973</td><td>11.213619</td><td>2.5571366</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / omit / 2021-10-06</td><td>2.8596968</td><td>0.24049566</td><td>11.890846</td><td>2.5544506</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / periods / early</td><td>2.6212572</td><td>0.26171203</td><td>10.015807</td><td>2.4621932</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / periods / late</td><td>4.6661781</td><td>0.23351619</td><td>19.982247</td><td>3.0808521</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b40@0.1.0 / z2@1.3.0 / matched</td><td>2.9873569</td><td>0.29120523</td><td>10.258596</td><td>2.3918229</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / full</td><td>3.2747866</td><td>0.27387824</td><td>11.957089</td><td>2.6733696</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / native</td><td>1.1983549</td><td>0.2304597</td><td>5.1998457</td><td>1.7864136</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.6508558</td><td>0.31147182</td><td>11.721303</td><td>2.475165</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / delay</td><td>3.1558908</td><td>0.27955428</td><td>11.289009</td><td>2.6029262</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / omit / 2021-10-06</td><td>2.9813903</td><td>0.25419599</td><td>11.728707</td><td>2.5750386</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / periods / early</td><td>2.8950125</td><td>0.27387824</td><td>10.570437</td><td>2.5242616</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / periods / late</td><td>4.7049338</td><td>0.2304597</td><td>20.41543</td><td>3.1272823</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.49-b60@0.1.0 / z2@1.3.0 / matched</td><td>3.3018614</td><td>0.30811223</td><td>10.716425</td><td>2.3911713</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / full</td><td>2.8576113</td><td>0.25267387</td><td>11.309485</td><td>2.5480042</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / native</td><td>0.55995512</td><td>0.25267387</td><td>2.2161181</td><td>1.1528738</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>2.8917186</td><td>0.27365004</td><td>10.567214</td><td>2.4765735</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / delay</td><td>2.7432027</td><td>0.25689427</td><td>10.678333</td><td>2.4819021</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / omit / 2021-10-06</td><td>2.7780595</td><td>0.25267387</td><td>10.994645</td><td>2.5207053</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / omit / 2023-10-23</td><td>2.7991553</td><td>0.25267387</td><td>11.078135</td><td>2.5365994</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / periods / early</td><td>2.4077664</td><td>0.25122895</td><td>9.5839529</td><td>2.38973</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / periods / late</td><td>4.6670158</td><td>0.25267387</td><td>18.470512</td><td>2.9973586</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b20@0.1.0 / z2@1.3.0 / matched</td><td>2.6346263</td><td>0.27080564</td><td>9.7288457</td><td>2.3925963</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / full</td><td>3.0520249</td><td>0.26171203</td><td>11.661768</td><td>2.6040519</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / native</td><td>0.81200715</td><td>0.2405176</td><td>3.3760821</td><td>1.4125098</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.1340979</td><td>0.28640576</td><td>10.942859</td><td>2.4761043</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / delay</td><td>2.9459171</td><td>0.26235973</td><td>11.228541</td><td>2.5389859</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / omit / 2021-10-06</td><td>2.8837158</td><td>0.2405176</td><td>11.989625</td><td>2.5542479</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / periods / early</td><td>2.6364302</td><td>0.26171203</td><td>10.073783</td><td>2.4515499</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / periods / late</td><td>4.6683163</td><td>0.2405176</td><td>19.409458</td><td>3.0502141</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b40@0.1.0 / z2@1.3.0 / matched</td><td>2.8484611</td><td>0.28335483</td><td>10.05263</td><td>2.3921216</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b60@0.1.0 / full</td><td>3.3289284</td><td>0.27387824</td><td>12.154775</td><td>2.6665245</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b60@0.1.0 / native</td><td>1.1292875</td><td>0.2306486</td><td>4.8961385</td><td>1.6523801</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b60@0.1.0 / Z3.20-p85@0.1.0 / matched</td><td>3.3907648</td><td>0.29919053</td><td>11.333129</td><td>2.4756281</td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td>results / main / Z3.50-b60@0.1.0 / delay</td><td>3.1869634</td><td>0.27955428</td><td>11.40016</td><td>2.5886418</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.47 至 Z3.50 下行预算和熊市独立仓 v0.1.0
+
+|版本|成本|年化|最大回撤|Calmar|Sharpe|平均名义|相对20终值|等名义20年化|逐腿不利重叠110%触线日|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|243.68%|25.86%|9.423|2.393|69.14%|-31.97%|—|12|
+|z2@1.3.0|stress|216.97%|26.83%|8.087|2.261|68.86%|-27.93%|—|9|
+|Z3.20-p85@0.1.0|main|270.23%|26.32%|10.269|2.477|69.71%|+0.00%|—|0|
+|Z3.20-p85@0.1.0|stress|237.67%|27.50%|8.644|2.322|70.17%|+0.00%|—|0|
+|Z3.47-b20@0.1.0|main|273.85%|24.02%|11.398|2.545|73.23%|+5.16%|291.76%|1|
+|Z3.47-b20@0.1.0|stress|238.07%|24.99%|9.527|2.379|73.28%|+0.60%|253.25%|1|
+|Z3.47-b40@0.1.0|main|290.15%|24.04%|12.070|2.638|77.37%|+31.16%|318.23%|0|
+|Z3.47-b40@0.1.0|stress|249.55%|25.08%|9.951|2.458|77.29%|+19.60%|274.00%|0|
+|Z3.47-b60@0.1.0|main|302.51%|24.23%|12.486|2.676|82.03%|+54.15%|349.47%|0|
+|Z3.47-b60@0.1.0|stress|259.42%|26.19%|9.907|2.495|81.86%|+38.14%|298.48%|0|
+|Z3.48-b20@0.1.0|main|274.82%|24.90%|11.038|2.538|72.04%|+6.59%|284.41%|1|
+|Z3.48-b20@0.1.0|stress|238.79%|26.00%|9.183|2.372|72.12%|+1.73%|247.41%|1|
+|Z3.48-b40@0.1.0|main|291.73%|24.04%|12.136|2.622|74.98%|+33.94%|302.82%|0|
+|Z3.48-b40@0.1.0|stress|250.95%|25.08%|10.007|2.445|74.96%|+22.11%|261.87%|0|
+|Z3.48-b60@0.1.0|main|308.32%|24.23%|12.726|2.672|78.32%|+66.02%|324.47%|0|
+|Z3.48-b60@0.1.0|stress|264.58%|26.19%|10.104|2.495|78.25%|+48.72%|279.02%|0|
+|Z3.49-b20@0.1.0|main|284.83%|25.12%|11.338|2.556|74.00%|+22.17%|296.59%|0|
+|Z3.49-b20@0.1.0|stress|247.95%|26.08%|9.507|2.392|73.99%|+16.79%|256.87%|0|
+|Z3.49-b40@0.1.0|main|303.89%|26.17%|11.611|2.619|79.03%|+56.90%|329.20%|0|
+|Z3.49-b40@0.1.0|stress|261.39%|27.19%|9.613|2.445|78.95%|+42.10%|282.79%|0|
+|Z3.49-b60@0.1.0|main|327.48%|27.39%|11.957|2.673|84.27%|+110.51%|365.09%|0|
+|Z3.49-b60@0.1.0|stress|280.09%|28.47%|9.839|2.494|84.14%|+84.53%|311.05%|0|
+|Z3.50-b20@0.1.0|main|285.76%|25.27%|11.309|2.548|72.81%|+23.70%|289.17%|0|
+|Z3.50-b20@0.1.0|stress|248.64%|26.52%|9.375|2.385|72.83%|+17.99%|250.97%|0|
+|Z3.50-b40@0.1.0|main|305.20%|26.17%|11.662|2.604|76.63%|+59.57%|313.41%|0|
+|Z3.50-b40@0.1.0|stress|262.47%|27.19%|9.653|2.431|76.60%|+44.33%|270.37%|0|
+|Z3.50-b60@0.1.0|main|332.89%|27.39%|12.155|2.667|80.50%|+124.68%|339.08%|0|
+|Z3.50-b60@0.1.0|stress|284.88%|28.47%|10.007|2.491|80.45%|+96.88%|290.80%|0|
+</pre><p><a href="../../research/z3-joint_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-joint_20261219/protocol.json">protocol.json</a></td><td><code>4aa2e75c3d4c961953bcdeb46a5bb430d03e83761b05144a590883485e2bb231</code></td></tr><tr><td><a href="../../research/z3-joint_20261219/report.md">report.md</a></td><td><code>516a7b9e78243d3141f10d140f366bd2973e65f09c54f0dfe7d6fc4abc6aae8e</code></td></tr><tr><td><a href="../../research/z3-joint_20261219/results.json">results.json</a></td><td><code>5635b7a442678e8fd877abb0f955d4f1253a6eb67605e61883937e22efe475c2</code></td></tr></tbody></table></div></section></main></body></html>

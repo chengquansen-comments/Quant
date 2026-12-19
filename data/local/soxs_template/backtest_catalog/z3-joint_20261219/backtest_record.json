@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-joint_20261219",
+  "title": "Z3.47 至 Z3.50 下行预算和熊市独立仓 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "983f881d1a8b78c55122a1c65491534d9afd90b11fad3bc4a72506e5a4677d74",
+  "method_sources": {
+    "协议 · protocol.json": "4aa2e75c3d4c961953bcdeb46a5bb430d03e83761b05144a590883485e2bb231",
+    "结果内记录 · results.json": "7faf31909093929840dffaa3e7ff67976e5e4f0e3c9c275c1b9f04d3f0b91ac4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4aa2e75c3d4c961953bcdeb46a5bb430d03e83761b05144a590883485e2bb231"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4aa2e75c3d4c961953bcdeb46a5bb430d03e83761b05144a590883485e2bb231",
+    "report.md": "516a7b9e78243d3141f10d140f366bd2973e65f09c54f0dfe7d6fc4abc6aae8e",
+    "results.json": "5635b7a442678e8fd877abb0f955d4f1253a6eb67605e61883937e22efe475c2"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 14
+}

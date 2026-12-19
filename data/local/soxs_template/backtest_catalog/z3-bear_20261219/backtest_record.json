@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-bear_20261219",
+  "title": "Z3.43 至 Z3.46 独立趋势仓 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "52866ca530f32796c9cd3b25394d7b48975c872d505667d0ecf569a1faa4d195",
+  "method_sources": {
+    "协议 · protocol.json": "f5d53651346310e72a675cb626a8777a5876f8c617c9b4c41b96560162fcdc02",
+    "结果内记录 · results.json": "f5a1fed7c63a55bb6c61141a46ba0cebe92c50f8121d417a70339b9f279771be"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f5d53651346310e72a675cb626a8777a5876f8c617c9b4c41b96560162fcdc02"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f5d53651346310e72a675cb626a8777a5876f8c617c9b4c41b96560162fcdc02",
+    "report.md": "bf825f2b361c34ee9f9bc65f2bb64f4bf480e1fe3a80b678f0b11c40be24a334",
+    "results.json": "e5a4f5c86c818edea4cdfa007d4e360f7fdb089cfe4e4d55505cbefd2d378ea8"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 14
+}

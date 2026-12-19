@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-joint-execution_20261219",
+  "title": "Z3.47 至 Z3.50 成交复核 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "f34058ad787bf258c738125492ef7614fa33ec930fc6dc67c23841ce45cfe75b",
+  "method_sources": {
+    "协议 · protocol.json": "017baa30052c23e3e1f5af75be916f4375febf720e42182889503214f1e61365",
+    "结果内记录 · results.json": "0f704c8620c67e372f4c6863aeb06ca6f11ebc8bab4e2f2ad75210b31ededff0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "017baa30052c23e3e1f5af75be916f4375febf720e42182889503214f1e61365"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "017baa30052c23e3e1f5af75be916f4375febf720e42182889503214f1e61365",
+    "report.md": "ef733b9bb4bf6c9fc7f9d9df25064c6309c731560c1a171dc04bea1e83b66c8a",
+    "results.json": "c9cd9dbabbfe9688a543cd0a898adec328cb6d68e2b9de22a9092019f4f517ec"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

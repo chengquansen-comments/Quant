@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-capital_20261219",
+  "title": "z3-capital_20261219",
+  "status": "原档记录失败",
+  "methodology_sha256": "80ebbbf739e8b7743a2e16c064b185f51c2b0a25b92b8fc2e3eed3cab0a4c335",
+  "method_sources": {
+    "协议 · protocol.json": "abe153caf9e92b22e476affc6e0a72216512583309409c8ba11a163192b9dd52"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "abe153caf9e92b22e476affc6e0a72216512583309409c8ba11a163192b9dd52"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "9ada6e34c6dbd3b413fecc5c6415fd55d5c7a49ace1984f06c0113c10b15c303",
+    "protocol.json": "abe153caf9e92b22e476affc6e0a72216512583309409c8ba11a163192b9dd52"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
