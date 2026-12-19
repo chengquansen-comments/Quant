@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-recovery_20261219",
+  "title": "Z3.09 两级保险恢复机制 v0.4.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "9f1eae9649f83d879c8b608cface9ef1fdd5238458ea14b10af386998dfeff18",
+  "method_sources": {
+    "协议 · protocol.json": "c8d532b7b17319c4ee08a5f9eb86e1b8d49888a2b2eb80da63aed4229ae5e87f",
+    "结果内记录 · results.json": "f24d14d3f7f13983988966b57ac64e55997c93241f144651c2e6f20406682c7a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c8d532b7b17319c4ee08a5f9eb86e1b8d49888a2b2eb80da63aed4229ae5e87f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c8d532b7b17319c4ee08a5f9eb86e1b8d49888a2b2eb80da63aed4229ae5e87f",
+    "report.md": "48f9fe0a0efd74e2cac050c320e3ee16405727e4011851b57c9da3196c5233ef",
+    "results.json": "98eb0f48b80e91959f190f502a80e43cb1001d4d1bc4c1d2e266940fc0895005"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 9
+}

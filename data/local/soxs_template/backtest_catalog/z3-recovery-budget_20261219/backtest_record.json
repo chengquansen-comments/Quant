@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-recovery-budget_20261219",
+  "title": "Z3.09 两级保险恢复机制 v0.4.1",
+  "status": "有结构化结果",
+  "methodology_sha256": "6cf89229b4f4676dce84d4ed43c550fc4a801a25c774268c1cf58cdf07202569",
+  "method_sources": {
+    "协议 · protocol.json": "f8cb3fe0477caaa8662cf251f30f1b9d357a65c8202edf95bb36b132b2bc30a1",
+    "结果内记录 · results.json": "039ed33deaa993aedfe73a32fab842d03681846fdf76fdd69e67cd4023ba09cf"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f8cb3fe0477caaa8662cf251f30f1b9d357a65c8202edf95bb36b132b2bc30a1"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f8cb3fe0477caaa8662cf251f30f1b9d357a65c8202edf95bb36b132b2bc30a1",
+    "report.md": "f88974524d252aa1054d5cecf04802f88f6eb5039bbda2debf2e90e3c31589d4",
+    "results.json": "cea0e34520edc376b56dfd10fc37d0e49e38befcfe2e6c18618d54196eca3f62"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 12
+}
