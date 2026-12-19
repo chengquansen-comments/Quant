@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-split_20261219",
+  "title": "Z3.48 组件拆分与约束 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "950da618765f4e7aadd4048738310369283acadfa1654aa2a605d7c81b3f3986",
+  "method_sources": {
+    "协议 · protocol.json": "0ee8ec8328e95960a0ca81bccce70be07e6c34f4fba4e27e6225880f7a83dc40",
+    "结果内记录 · results.json": "6db20f8b15a95e9815347ff4ff74d81f9c57c0ea701774deac4be563cf73cdce"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0ee8ec8328e95960a0ca81bccce70be07e6c34f4fba4e27e6225880f7a83dc40"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0ee8ec8328e95960a0ca81bccce70be07e6c34f4fba4e27e6225880f7a83dc40",
+    "report.md": "e21beeb4c59ba0f8399d22fc16eae32540cdf2ffab676f163246ffb414ea9787",
+    "results.json": "bc012d1f1d53e11363915d6fbbf3e54d61904d89d84639a5606e5cc83d2abd50"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 17
+}

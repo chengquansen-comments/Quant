@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-split-early_20261219",
+  "title": "Z3.48 成交拆分 early v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "3d23f615232c83dcfc8dc5781a6066552c8209450e021bd932b78f53dedb10e5",
+  "method_sources": {
+    "协议 · protocol.json": "3bfe8513ee60e6998397b662e81784f40830ca478922b06bb7afab763b2f2451",
+    "结果内记录 · results.json": "b7e3c8882bd69ece396a7e890056baf11e9a018b954e18cfdbcd2b8791c1fcd4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3bfe8513ee60e6998397b662e81784f40830ca478922b06bb7afab763b2f2451"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3bfe8513ee60e6998397b662e81784f40830ca478922b06bb7afab763b2f2451",
+    "report.md": "3f966500f97ac7d0028f710d1fafe0a2680d528665818e039d210fc7e7a47f93",
+    "results.json": "54928ccc95d82805fa45abf484deee7060998b66478e52ffa588c7b43dbd58b7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

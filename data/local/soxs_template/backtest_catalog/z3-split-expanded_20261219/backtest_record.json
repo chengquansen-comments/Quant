@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-split-expanded_20261219",
+  "title": "Z3.48 成交拆分 expanded v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "1cdfedb37ff8708901b1606ba4f66c5e6c7df0788e671451677f72f83ddf12a5",
+  "method_sources": {
+    "协议 · protocol.json": "a6df89283a1b65427d55acc29edbffc5487d8ab930c400f617ad13468c07511a",
+    "结果内记录 · results.json": "bf9554b62d1a01b958e07f74e90a7154868772f07b2f6216b5800b17af869bac"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a6df89283a1b65427d55acc29edbffc5487d8ab930c400f617ad13468c07511a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a6df89283a1b65427d55acc29edbffc5487d8ab930c400f617ad13468c07511a",
+    "report.md": "b289647b2ae8338f18fbbb2232d5f604d544aace3720c4b36b17b47a6ff07550",
+    "results.json": "9a1f6f8015b21ef2cc166f2b815878ef196abf8c197474a94c6d611849eb1958"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 17
+}

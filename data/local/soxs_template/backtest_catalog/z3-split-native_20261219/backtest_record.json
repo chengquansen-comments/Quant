@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-split-native_20261219",
+  "title": "Z3.48 成交拆分 native v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "b7042e0ad80924abb54ed7b276f4c0d8393c986f8a32bd04976f373d7c3a9d47",
+  "method_sources": {
+    "协议 · protocol.json": "4c8dbe5e8225518c44ea10e53e34e9e25423407ca61df5ef1808a95627e6908b",
+    "结果内记录 · results.json": "53e07c0a8206b805b618d5bc145e062b64ead8a18daca89a5658d255a65eb6fa"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4c8dbe5e8225518c44ea10e53e34e9e25423407ca61df5ef1808a95627e6908b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4c8dbe5e8225518c44ea10e53e34e9e25423407ca61df5ef1808a95627e6908b",
+    "report.md": "9f6791d6f5d2ce456daf5a68e54e57eef3f851a580746ecf73ad7162923eff90",
+    "results.json": "214f307a7241f1e04ac4be413bd4eb3d1374a7ec3bb2db6cadd8bcc0b7407d72"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
