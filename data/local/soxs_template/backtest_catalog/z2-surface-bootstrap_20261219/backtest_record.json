@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-surface-bootstrap_20261219",
+  "title": "Z2 联合参数和分块模拟 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "9416e2225902b4fc1ed472228c7478b5ea3faabf43fb347173bf060ca229dd8e",
+  "method_sources": {
+    "协议 · protocol.json": "b6074baf8f856f78bb36e9281154f95a628e3c78c59df766cf2248b323cd1af5",
+    "结果内记录 · results.json": "2a20c47c2712337433ff26e2700fe50fff0fa92fa9bda6dfbbcc80c5fdaf5b13"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b6074baf8f856f78bb36e9281154f95a628e3c78c59df766cf2248b323cd1af5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b6074baf8f856f78bb36e9281154f95a628e3c78c59df766cf2248b323cd1af5",
+    "report.md": "8fd34f9f99b34b2c9f0d8e4ace3814fc2b18f014bcedfaf8f411d3dddad1324f",
+    "results.json": "d0ccfc3cca72145e016c873ae479759be05c1ec3a2e532ffd128213a698f5725"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 29
+}
