@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-idle-g109_20261219",
+  "title": "Z2 闲置风险额度配置 G1.09 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "97959ba10e7e3fa4409f13de955441ee1c7c0af7d8fbc01e003186055affea91",
+  "method_sources": {
+    "协议 · protocol.json": "7a6b1222a87917b8a446d82e9af79a75e3e52cd5497cfc9e3716760d0dbab13f",
+    "结果内记录 · results.json": "3d93df2e96bb568569e492a4a6047e0df3f7eb9dfa07130d4ec65a3673791518"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7a6b1222a87917b8a446d82e9af79a75e3e52cd5497cfc9e3716760d0dbab13f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7a6b1222a87917b8a446d82e9af79a75e3e52cd5497cfc9e3716760d0dbab13f",
+    "report.md": "508927fed50c471cbb8c4574105e4e20dafbd243226af1b830fd37130053e527",
+    "results.json": "8363555233a4ecc2ffaf9218d249bda1f194d15bd602c7976e102536557f51aa"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 10
+}
