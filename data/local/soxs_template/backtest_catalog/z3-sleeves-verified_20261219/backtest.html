@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z3-sleeves-verified_20261219</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>z3-sleeves-verified_20261219</h1><div>z3-sleeves-verified_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>69dcfbefa96fe02428bd478519bb821ac37b7076da78663926bac14f4ad1ae94</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;hashes&quot;: {
+      &quot;z2-baseline-transfer-audit_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;3dc56096174bd7ea100336348c909eda6a5f0371287793adf8201a441f19be07&quot;,
+        &quot;protocol.json&quot;: &quot;ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5&quot;,
+        &quot;report.md&quot;: &quot;237224a7545e2a27719d0dfa98a8164511dbdf9b67af894e70d6883f3cab8489&quot;,
+        &quot;results.json&quot;: &quot;7d40eef0d7deff0952861d4d3d2a9fcb50a9c15f7a4b2bb7c3fb4fdbd84f7e17&quot;
+      },
+      &quot;z2-v7-bottom-extension_20261211&quot;: {
+        &quot;hype_extension.json&quot;: &quot;9d4632554bff497b86e541ce4f2ad96a0e65a9c8f30b718a2eb7de52eaf906d8&quot;,
+        &quot;ledger.json&quot;: &quot;28f7877b7f5d87219a129cf48a70c39bc1c1dfd62115a279dd912c65c29ea18f&quot;,
+        &quot;protocol.json&quot;: &quot;c571812fb345ad4934072cdfc52c11e116631610c97bf69bc8c209904d0fa18d&quot;,
+        &quot;report.md&quot;: &quot;e7376ee449a539b903fba05922783ee4f26a221385033baca44a66f1e34d7cd4&quot;,
+        &quot;results.json&quot;: &quot;a9bbf71501754ad75aef1c344da5449dd34f9ac44666f99cee2f99e255b2b91c&quot;,
+        &quot;v7_extension.json&quot;: &quot;a92231b28993002c78e3f39ba8cc75c94eac9f5fd2a26a34f722d97da0daab08&quot;
+      }
+    },
+    &quot;sources&quot;: {
+      &quot;data\\local\\soxs_template\\research\\z1-independent-falsification_20261129T131809_284244Z\\v7_input_export.json&quot;: &quot;8bbe514cfec1f69e28e3340e92624e2acd44a9ed55c7c0359acd1f2da9d84317&quot;,
+      &quot;data\\local\\soxs_template\\research\\z2-joint-order-replay_20261211\\v7_order_inputs.json&quot;: &quot;6da8f14a22d5efd9bd5b9ed2341d3ecb6c934fbb4ad62274f99b3ea37f875378&quot;,
+      &quot;tools\\soxs_template\\z2_bottom_entry_through_latest.py&quot;: &quot;bb5e11f0432286255b1071e982865c2abe3af8530565112b0423daf68bd1d3d4&quot;,
+      &quot;tools\\soxs_template\\z2_sharing.py&quot;: &quot;19f39490e773fdbc9fbbe02990e743f1a85876d8dd404a58eb69225208744efe&quot;,
+      &quot;tools\\soxs_template\\z3_sleeves.py&quot;: &quot;761bb75878ab45c013b0562a20e867720b9949d338c0ed12c728809e8e806d3a&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;沿用原日线授权，按纽约共同收盘记录，切换日旧仓估值、新仓起算。小时数据只用于估值与资金费。&quot;,
+  &quot;parameters&quot;: {
+    &quot;assets&quot;: [
+      &quot;BTCUSDT&quot;,
+      &quot;ETHUSDT&quot;,
+      &quot;SOLUSDT&quot;,
+      &quot;HYPEUSDT&quot;,
+      &quot;SOXS&quot;,
+      &quot;SOXL&quot;,
+      &quot;SPY&quot;
+    ],
+    &quot;legs&quot;: [
+      &quot;BTCUSDT&quot;,
+      &quot;ETHUSDT&quot;,
+      &quot;SOLUSDT&quot;,
+      &quot;HYPEUSDT&quot;,
+      &quot;short-SOXX&quot;,
+      &quot;short-SMH&quot;,
+      &quot;long-SOXX&quot;,
+      &quot;long-SMH&quot;
+    ]
+  },
+  &quot;scoring&quot;: &quot;逐日核对原净值、两仓总名义及V7合约净量。剩余损益保留在各自子仓。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-sleeves&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-04&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>ea7dc3ef10c6c1d44e1dc3d6c0eeb7f663b04b279c0f6ee0a4c71116d8ed8a29</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-sleeves&quot;
+}</pre></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-sleeves-verified_20261219/protocol.json">protocol.json</a></td><td><code>6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84</code></td></tr><tr><td><a href="../../research/z3-sleeves-verified_20261219/results.json">results.json</a></td><td><code>e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd</code></td></tr></tbody></table></div></section></main></body></html>

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-pool_20261219",
+  "title": "Z3 统一资金池研究 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "722159d66c5330adffde9c8c98df61891bd1c9e6615586479963c7caf0e1fae2",
+  "method_sources": {
+    "协议 · protocol.json": "f707fcfdd638a7c58bf3a764bd3746fffee8d6ef350df35a0f22f675a1432eef",
+    "结果内记录 · results.json": "5f6f1612df77cb05d86562b669d47be5dbc7caacd7258551b205f4ce4f5d6719"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f707fcfdd638a7c58bf3a764bd3746fffee8d6ef350df35a0f22f675a1432eef"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f707fcfdd638a7c58bf3a764bd3746fffee8d6ef350df35a0f22f675a1432eef",
+    "report.md": "01c69b9c3cce8d16e15b7120964a9891a84bf3a1ea3eb1e50bd3a00a14525108",
+    "results.json": "c316810d03857b25c41acedcfc7749a4db5d354408f2835bbb9ba51b7442558a"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 14
+}

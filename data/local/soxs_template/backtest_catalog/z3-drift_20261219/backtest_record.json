@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-drift_20261219",
+  "title": "Z3 保留原资金路径的分腿对照 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "eace483bee23c8c7b67cf09b899d4486451a8fe2f001066e9403befed9152dc8",
+  "method_sources": {
+    "协议 · protocol.json": "12255188d4f6dd3b99db6d4ae91a20e62415dacacf441bcb3f1fbf7da8c21e00",
+    "结果内记录 · results.json": "bfeb7e38ea6d182d8fa2e31c77d8075897503f7550df1178948efa4492f69883"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "12255188d4f6dd3b99db6d4ae91a20e62415dacacf441bcb3f1fbf7da8c21e00"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "12255188d4f6dd3b99db6d4ae91a20e62415dacacf441bcb3f1fbf7da8c21e00",
+    "report.md": "1bfb4488bc8eb31c580cc38142805f0bffd11a6438c3edf97551e989c209d8aa",
+    "results.json": "01efae01df0702010352ff121bbd285a0d0cdfd35dc11d08949dbfb2f85928c1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 10
+}

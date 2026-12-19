@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-sleeves-verified_20261219",
+  "title": "z3-sleeves-verified_20261219",
+  "status": "有结构化结果",
+  "methodology_sha256": "69dcfbefa96fe02428bd478519bb821ac37b7076da78663926bac14f4ad1ae94",
+  "method_sources": {
+    "协议 · protocol.json": "6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84",
+    "结果内记录 · results.json": "ea7dc3ef10c6c1d44e1dc3d6c0eeb7f663b04b279c0f6ee0a4c71116d8ed8a29"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84",
+    "results.json": "e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
