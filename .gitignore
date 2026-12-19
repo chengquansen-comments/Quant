@@ -4,7 +4,23 @@ bin/
 *.env
 .env
 .env.*
-config.agent.yaml
+config.agent*.yaml*
+config.agent*.yml*
+!config.agent.example.yaml
+!config.agent.binance.example.yaml
+.codex/tmp/
+
+# Local credentials and database files
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
 
 # Local dependency/build output
 node_modules/
