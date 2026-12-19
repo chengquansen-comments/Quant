@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-holiday-full_20261219",
+  "title": "Z3.59 至 Z3.61 休市授权 continuous v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "fbc95d8967094dd9b29661b7112b4aee30663d45b932d9ba03bf29ef01d8a71b",
+  "method_sources": {
+    "协议 · protocol.json": "16166a7802699694ac9b4181404b0c389945647531aa39ce36e59380a8b7a4e5",
+    "结果内记录 · results.json": "341ca966e75348da657b742a0c1d4e3665e78f093a3294f5409b964963489d54"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "16166a7802699694ac9b4181404b0c389945647531aa39ce36e59380a8b7a4e5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "16166a7802699694ac9b4181404b0c389945647531aa39ce36e59380a8b7a4e5",
+    "report.md": "8606e7ddb51d9dfae911712b35429ec96a57ea20f5873674483b861dcddb76fa",
+    "results.json": "45829465752ae602327aba7927c55ac6a7d70583274f37c7fd2706e54856ff97"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

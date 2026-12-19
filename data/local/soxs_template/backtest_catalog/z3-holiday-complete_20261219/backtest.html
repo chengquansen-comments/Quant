@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z3-holiday-complete_20261219</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>z3-holiday-complete_20261219</h1><div>z3-holiday-complete_20261219 · 原档记录失败</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>bf334c10c5273132bc1580d05b97540f717f44bd4bd067b6b3a3e680c7a181a4</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>052185b5212d1dd6ac966e3cd235d17244e62d9159da0ef35aafd41480e8a754</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.51-b60@0.1.0&quot;,
+  &quot;capital&quot;: 100000.0,
+  &quot;controls&quot;: [
+    &quot;z2@1.3.0&quot;,
+    &quot;Z3.20-p85@0.1.0&quot;,
+    &quot;Z3.51-b60@0.1.0&quot;,
+    &quot;Z3.55-x1@0.1.0&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;files_extra&quot;: {
+      &quot;funds.json&quot;: &quot;8d4d9667a1ce069714431d0c518ea06a890f51635d274f4e7363ff91d0e06123&quot;,
+      &quot;receipts.json&quot;: &quot;836a81f1cd1f555cb0fb9572fbb8155984ec562b09530f567669dd38cbeb2fa8&quot;,
+      &quot;supplement.json&quot;: &quot;bcb2582f2e39db7806bfd9b0b323f2585be7548fec4d5e11801a8f0a46c12777&quot;,
+      &quot;z3_calendar_tape.py&quot;: &quot;45d080ff6b865b5b1c60d8525b272b011e583e24fe711785c2013f422e4a3e8c&quot;,
+      &quot;z3_capacity_calendar.py&quot;: &quot;dc4b7414607eb32d8eac14260a3405d258cf9b89085f60c9e12dc5bfc38caa8e&quot;,
+      &quot;z3_holiday.py&quot;: &quot;615a0de102a5cb58f869c3e2943edafdad4395c61d0a12f1202b637bb7715595&quot;,
+      &quot;z3_holiday_continuous.py&quot;: &quot;4743960ead7a67e730434270e7cf774a8cbd9f6b2e3418ab24dfaefbd77aba95&quot;
+    },
+    &quot;hashes&quot;: {
+      &quot;z2-three-comparison_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;a2f8bb8cd919f6c2089c358d6cb3344693e3273e5a408c8a4eb7ea114e93a5a2&quot;,
+        &quot;protocol.json&quot;: &quot;fd3b5fdbf26db26334bc1976964794d3a3b7c330414d395b3a1353d12206dad0&quot;,
+        &quot;report.md&quot;: &quot;29c7985f4b55a196ae5ba4e758f5d9a5632a4f1ef1d778b1454c161fca750651&quot;,
+        &quot;results.json&quot;: &quot;3903ca2cae2c221dd98f6b0df1bda713a9827f53c01f1ef09539e753889ba32c&quot;
+      },
+      &quot;z3-bear_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;7bd692ab79431e136e10df2c739c478eed7244b12920bd7ee914908ffc6a6efb&quot;,
+        &quot;protocol.json&quot;: &quot;f5d53651346310e72a675cb626a8777a5876f8c617c9b4c41b96560162fcdc02&quot;,
+        &quot;report.md&quot;: &quot;bf825f2b361c34ee9f9bc65f2bb64f4bf480e1fe3a80b678f0b11c40be24a334&quot;,
+        &quot;results.json&quot;: &quot;e5a4f5c86c818edea4cdfa007d4e360f7fdb089cfe4e4d55505cbefd2d378ea8&quot;
+      },
+      &quot;z3-capital-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;175c6759de458c6cdfa948888ff1d4a15bda922b3c8953bba1b0d5216f028cae&quot;,
+        &quot;protocol.json&quot;: &quot;6d50a2eca440be294e0f0659f1b0990f055b0c7ce2e2a57c89230f260f42c4e4&quot;,
+        &quot;report.md&quot;: &quot;e30e336ddb5d1c72d3d2b7742781cf4da2ab90a33245f127abc862b8856f6ae2&quot;,
+        &quot;results.json&quot;: &quot;5a37f26f8ec76c2847b9a80693de5f2b1161340dcbcd4ac7708c1e97f80884f1&quot;
+      },
+      &quot;z3-confirm_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;1a46b45e567197921745b5534f27090551f1ed546e29a81ef57246f57e49a1c3&quot;,
+        &quot;protocol.json&quot;: &quot;13e206f7e8be9146d8992e43b61efdc42de597dda85224220bca9b351c58f606&quot;,
+        &quot;report.md&quot;: &quot;9218d34bfff5011a4afb7be370370567f32bb167543bbfede25f90073561f358&quot;,
+        &quot;results.json&quot;: &quot;dab042981a5282fd6e29d7a4f0432ae655af4da4a7ff058e5deb8bea40a91abf&quot;
+      },
+      &quot;z3-joint-execution_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;c21b38b71b79c62bdf86a6cf45324fe2e67ab9a59ec12dabee2e9ad74db0d0a1&quot;,
+        &quot;protocol.json&quot;: &quot;017baa30052c23e3e1f5af75be916f4375febf720e42182889503214f1e61365&quot;,
+        &quot;report.md&quot;: &quot;ef733b9bb4bf6c9fc7f9d9df25064c6309c731560c1a171dc04bea1e83b66c8a&quot;,
+        &quot;results.json&quot;: &quot;c9cd9dbabbfe9688a543cd0a898adec328cb6d68e2b9de22a9092019f4f517ec&quot;
+      },
+      &quot;z3-joint_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;1c59f974eced9b5eb69e70dacdc42a8746cdf0430356c7c16acfa42a33b59e69&quot;,
+        &quot;protocol.json&quot;: &quot;4aa2e75c3d4c961953bcdeb46a5bb430d03e83761b05144a590883485e2bb231&quot;,
+        &quot;report.md&quot;: &quot;516a7b9e78243d3141f10d140f366bd2973e65f09c54f0dfe7d6fc4abc6aae8e&quot;,
+        &quot;results.json&quot;: &quot;5635b7a442678e8fd877abb0f955d4f1253a6eb67605e61883937e22efe475c2&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      }
+    },
+    &quot;inputs&quot;: {
+      &quot;ledger.json&quot;: &quot;d04040a2548be5d6e3fd8c4fe628630c50e8d6e369b19a652ec3a82e317cb050&quot;,
+      &quot;protocol.json&quot;: &quot;2bc8917e89da273e6e9d34a16b2fa69f80e53c1c95a5a61ec393659cf3bafdf2&quot;,
+      &quot;report.md&quot;: &quot;6af3a4e07bd738c0aec8452cd60eb2fb9b33bbd1881fc21f671a374a1e827a21&quot;,
+      &quot;results.json&quot;: &quot;1a1a159c1b4ceeafd65789c62bb0b1b9b0f3d5a7d44cc3a4a0554093227e437e&quot;
+    },
+    &quot;scripts&quot;: {
+      &quot;btc-eth-sol-funding.json&quot;: &quot;e809042b15600d713077789c294072c16fa287f13db3916b06ce120857f88f1d&quot;,
+      &quot;z3_bear.py&quot;: &quot;47c46000d75ce12d676aa5166644bf3a391f5f9d22cfb3f0464f86b88914c374&quot;,
+      &quot;z3_capital.py&quot;: &quot;5aabe08f87322a5d02c552135989517a77542dec1265cdf965482a9c8ee2cf28&quot;,
+      &quot;z3_joint_execution.py&quot;: &quot;8cfac0685696e4d8fe88062981c3e4dd76b82ac94a49b99dfa6e327d77bdad29&quot;,
+      &quot;z3_split.py&quot;: &quot;a4ead8bdd4f6339b4f0e95ea449fb26cdc6c8c087efbec60009afbdd79029869&quot;
+    },
+    &quot;scripts4&quot;: {
+      &quot;signal.json&quot;: &quot;090f331527b97180459c226cca47e52097570c6fc3f4aafe497aa2057b944620&quot;,
+      &quot;z3_calendar.py&quot;: &quot;1a8c03e65b038ab06eb1aaddcabd01b07ce125f9b639cc4e151dce042471cf9c&quot;,
+      &quot;z3_holiday.py&quot;: &quot;615a0de102a5cb58f869c3e2943edafdad4395c61d0a12f1202b637bb7715595&quot;
+    },
+    &quot;source&quot;: {
+      &quot;ledger.json&quot;: &quot;3679992341962e26286da013ffc25a22342296f60e668826d3c5fd0d7d43bf9d&quot;,
+      &quot;protocol.json&quot;: &quot;16628de18d02902282600c6c8a243fc9ed69628ef472c99cd729ef37a1335116&quot;,
+      &quot;report.md&quot;: &quot;8efdcacc5f3af9a18093f0706947b1c5aecfad5ffe253d4f73106984481d0e09&quot;,
+      &quot;results.json&quot;: &quot;563b9f1be02faac9f419962145b51086139f4b7ab27a57e3e32a210bfe938c8f&quot;
+    },
+    &quot;targets&quot;: {
+      &quot;ledger.json&quot;: &quot;d9d94160a58dcb5ef73edd24f9bda26616d3adcf6f97b0ba57aa8206fd43b583&quot;,
+      &quot;protocol.json&quot;: &quot;35538c15b502699cfe8126040f68cea550127fbf3b779cf967a42b0551b22b7b&quot;,
+      &quot;report.md&quot;: &quot;e98150e17847cc798a6bfa7b35e0151a529a3aba3cdd244eb630c69f003d1604&quot;,
+      &quot;results.json&quot;: &quot;358d6cc541d143537f3157febda18cb6a15e76a16ef025ff090b8db8ee249e13&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;共同日原时钟，休市日UTC20收盘，次日北京08被动挂单24小时。仅交易加密，原有V7委托仍可成交，未确认退出不释放额度。迟一日时休市用昨日信号及已延迟共同因子。分钟只结算。半退、每十个共同间隔前五个禁退、同时增减禁退。历史V7冻结收益只在下一共同收盘计入，原生七腿逐笔。 全窗统一使用加密真实分钟，V7历史日级代理，10万起独立复利不重置。模拟总委托按汇总量消耗分钟流动性，不代表可单笔提交。Z3.62.1超出已验证名义分档拒绝该新增档并尝试下一档，压力超过最高档列为未定价；另测1万起。&quot;,
+  &quot;parameters&quot;: {
+    &quot;base&quot;: &quot;Z3.51-b60@0.1.0&quot;,
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;rules&quot;: &quot;共同日沿用51高档。59休市日滚动保护目标，按最新统一权益折算，沿用共同日系数。60另以实际休市账户日盈亏对上次已知252日组合波动归一，按日最多5点收放预算，预留V7。61冻结共同日名义及各币方向上限，允许减后恢复，不新开。独立BTC空头不在休市日加码。&quot;,
+    &quot;special&quot;: [
+      &quot;2024-08-02&quot;,
+      &quot;2025-01-17&quot;
+    ],
+    &quot;step&quot;: 126,
+    &quot;support&quot;: &quot;扩展189个休市日，周末172、工作日17。目标变化大于10点19天、16周。早期6天、原生20天。不开硬分界。同族调整差额50/75/100%，正常减仓也分步，清零目标全退。100为完整授权。&quot;,
+    &quot;tags&quot;: [
+      &quot;normal&quot;,
+      &quot;delay&quot;,
+      &quot;half&quot;,
+      &quot;lock5&quot;,
+      &quot;stuck&quot;
+    ],
+    &quot;train&quot;: 504
+  },
+  &quot;robustness&quot;: &quot;z2-robustness@1.0.0&quot;,
+  &quot;scoring&quot;: &quot;三段已见样本后的连续复核。504训练126重选，沿用原长窗双基准回撤合段。其余同主窗。周末、工作日休市、仅重挂、逐段取消及独立关键周末取消。双成本胜51高档终值与自然日回撤，延迟不损失、110%触线不增；较低共同Calmar选择。前后126/252、6/8块、邻档、等名义。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-holiday-complete&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.1&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.59-p100@0.1.0&quot;: [
+      59,
+      1.0
+    ],
+    &quot;Z3.59-p50@0.1.0&quot;: [
+      59,
+      0.5
+    ],
+    &quot;Z3.59-p75@0.1.0&quot;: [
+      59,
+      0.75
+    ],
+    &quot;Z3.60-p100@0.1.0&quot;: [
+      60,
+      1.0
+    ],
+    &quot;Z3.60-p50@0.1.0&quot;: [
+      60,
+      0.5
+    ],
+    &quot;Z3.60-p75@0.1.0&quot;: [
+      60,
+      0.75
+    ],
+    &quot;Z3.61-p100@0.1.0&quot;: [
+      61,
+      1.0
+    ],
+    &quot;Z3.61-p50@0.1.0&quot;: [
+      61,
+      0.5
+    ],
+    &quot;Z3.61-p75@0.1.0&quot;: [
+      61,
+      0.75
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-holiday-complete_20261219/failed_run.json">failed_run.json</a></td><td><code>750383b4fa358a007a8900da292c15b11801dcbeae467bac0a4fed5ecae08f2d</code></td></tr><tr><td><a href="../../research/z3-holiday-complete_20261219/protocol.json">protocol.json</a></td><td><code>052185b5212d1dd6ac966e3cd235d17244e62d9159da0ef35aafd41480e8a754</code></td></tr></tbody></table></div></section></main></body></html>
