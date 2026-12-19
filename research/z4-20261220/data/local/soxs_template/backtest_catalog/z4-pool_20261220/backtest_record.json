@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-pool_20261220",
+  "title": "Z4 统一资金池研究 · 2026-12-20",
+  "status": "有结构化结果",
+  "methodology_sha256": "11d3c59ed0f1603a39e3053ffa907763f581810dc235bd463ee2c6692c0647b7",
+  "method_sources": {
+    "协议 · protocol.json": "9442af22c95bd6441dbcf83097bcd040c89e062e4f5651b7e229b4ac98ae2492",
+    "结果内记录 · results.json": "88c21fcdfa353ceb566efbe80461e5b28f709908533c77e2705fac72d9ffd16e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9442af22c95bd6441dbcf83097bcd040c89e062e4f5651b7e229b4ac98ae2492"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9442af22c95bd6441dbcf83097bcd040c89e062e4f5651b7e229b4ac98ae2492",
+    "report.md": "cfa45d4c52c6b3125fa6d75e42d9028913c9c380f569eee562f900d2d9ce4c18",
+    "results.json": "50ae4e68bad1191d4e900f120916ce7f3706ab1052d46489fe41190c11e3d6e3",
+    "summary.json": "fe00f2a159d1609499d91a3aef4c400e6fc32afa942e70be262bb41b3d5da7ba"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z4-B@0.1.0 与 Z4-A1@0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z4-B@0.1.0 与 Z4-A1@0.1.0</h1><div>z4-bridge_20261220 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>df15186b79d02964b8c5ce7cec07c5aaf958a4ad4cbd19b3ed11f6c4c1ce2ea2</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>e1cb96f535b5311099273d4f39657c7ec9cca7d902b6290d9467a7f9f1e64618</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z4-A1@0.1.0&quot;,
+  &quot;capital&quot;: 100000.0,
+  &quot;controls&quot;: [
+    &quot;z2@1.3.0&quot;,
+    &quot;A0&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;a1&quot;: {
+      &quot;main&quot;: &quot;237f4da81d5c7495432f2dc5ae7bcf360aa5d19f89250f616618283b7174c73d&quot;,
+      &quot;stress&quot;: &quot;65ef57fb9ffed579333a4edbdb5e7c69641900ac8543f0214fae5c058d268e6d&quot;
+    },
+    &quot;code&quot;: &quot;bea1a76a2b57b872a97f364113fc452b76674b0d90f082b8c4652f8d42518b7e&quot;,
+    &quot;hashes&quot;: {
+      &quot;allocation.py&quot;: &quot;7332a6095c8c282da6014a819aae456c6129c8ce73c8dc940050e780ff725fab&quot;,
+      &quot;study.py&quot;: &quot;cedae3fb5e9e15d39b50c15ed3db404232e30e3400bbf8767878e4d1b0123cbe&quot;,
+      &quot;z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;z3_budget79.py&quot;: &quot;cde39f2b253a4de1e160407ab5298c25509931e94eeb2a5a2b63f4a869e98b24&quot;,
+      &quot;z3_short_lots.py&quot;: &quot;ba9f74978fd435174314e57beb0d38b5c6c664fe25d7fbb8cac2f22d949a61c4&quot;
+    },
+    &quot;parent&quot;: {
+      &quot;clock.json.gz&quot;: &quot;e7f8bfef4355834f3e19b33a7d03f7b0d051b50d7cb31483c5715ad7d0383d9b&quot;,
+      &quot;main.json.gz&quot;: &quot;180f34ae51c492b40e6921bf4edee170121879443b864ec9b54f2fb14aba4bf1&quot;,
+      &quot;protocol.json&quot;: &quot;0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e&quot;,
+      &quot;report.md&quot;: &quot;6bcbb702a83637b92c960b2eaea95ec6b862e2e317a7e0ecf7a8c7c363fc9128&quot;,
+      &quot;results.json&quot;: &quot;c007d2fdd454ecf56ffbb260072cee079e650dbd75c8d257a49c4182514f91dc&quot;,
+      &quot;stress.json.gz&quot;: &quot;36b58016a542c7f58748c3153b8f069cec5ab512267e686065cd6580615be553&quot;,
+      &quot;summary.json&quot;: &quot;b0b60b2d7ada8feb3a55de6d21c4e7712352b4aa0a1391c0cc08117d956f9661&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;纽约共同收盘，权重下轮生效，入篮日仅用截至该日已见收益及前一轮预算。北京08被动，分钟只模拟成交及风险。V7日代理额外扣分量系数变化成本；延迟保持原V7底层并迟配额一轮。原生七合约另跑。原生与长窗均用Z3.62.2，冲击为severe乘1.1、半量减仓压力。无实盘。&quot;,
+  &quot;parameters&quot;: {
+    &quot;budget&quot;: &quot;A6在A5上21/252下行连续减仓至0.4，A7另加同口径组合约束。首日2.5点，BTC/HYPE减半，第二天等待，连续三天起双步恢复或减仓。Tcov/Tdown/Tes/Tjoint替换组合风险量，Dfactor/Dmrc/Dup/Dother/Dhedge替换局部预算或释放用途。A5起按策略来源合并复制；近似腿额外3% long-SOXX。复制和删除只作扰动，不参与选择。&quot;,
+    &quot;centers&quot;: [
+      &quot;A1&quot;,
+      &quot;A2&quot;,
+      &quot;A3&quot;,
+      &quot;A4&quot;,
+      &quot;A5&quot;,
+      &quot;A6&quot;,
+      &quot;A7&quot;
+    ],
+    &quot;diagnostics&quot;: [
+      &quot;drop0&quot;,
+      &quot;drop1&quot;,
+      &quot;drop2&quot;,
+      &quot;drop3&quot;,
+      &quot;drop4&quot;,
+      &quot;drop5&quot;,
+      &quot;drop6&quot;,
+      &quot;drop7&quot;,
+      &quot;noShort&quot;,
+      &quot;noLong&quot;,
+      &quot;A0-no&quot;,
+      &quot;A0-trade&quot;,
+      &quot;A0-observe&quot;,
+      &quot;A7-no&quot;,
+      &quot;A7-trade&quot;,
+      &quot;A7-observe&quot;,
+      &quot;A1-copy2&quot;,
+      &quot;A1-copy5&quot;,
+      &quot;A1-copy10&quot;,
+      &quot;A1-near2&quot;,
+      &quot;A1-near5&quot;,
+      &quot;A1-near10&quot;,
+      &quot;A2-copy2&quot;,
+      &quot;A2-copy5&quot;,
+      &quot;A2-copy10&quot;,
+      &quot;A2-near2&quot;,
+      &quot;A2-near5&quot;,
+      &quot;A2-near10&quot;,
+      &quot;A3-copy2&quot;,
+      &quot;A3-copy5&quot;,
+      &quot;A3-copy10&quot;,
+      &quot;A3-near2&quot;,
+      &quot;A3-near5&quot;,
+      &quot;A3-near10&quot;,
+      &quot;A4-copy2&quot;,
+      &quot;A4-copy5&quot;,
+      &quot;A4-copy10&quot;,
+      &quot;A4-near2&quot;,
+      &quot;A4-near5&quot;,
+      &quot;A4-near10&quot;,
+      &quot;A5-copy2&quot;,
+      &quot;A5-copy5&quot;,
+      &quot;A5-copy10&quot;,
+      &quot;A5-near2&quot;,
+      &quot;A5-near5&quot;,
+      &quot;A5-near10&quot;,
+      &quot;A6-copy2&quot;,
+      &quot;A6-copy5&quot;,
+      &quot;A6-copy10&quot;,
+      &quot;A6-near2&quot;,
+      &quot;A6-near5&quot;,
+      &quot;A6-near10&quot;,
+      &quot;A7-copy2&quot;,
+      &quot;A7-copy5&quot;,
+      &quot;A7-copy10&quot;,
+      &quot;A7-near2&quot;,
+      &quot;A7-near5&quot;,
+      &quot;A7-near10&quot;
+    ],
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;factors&quot;: [
+      &quot;BTC ETH SOL equal + HYPE when eligible&quot;,
+      &quot;SOXX close&quot;
+    ],
+    &quot;family&quot;: [
+      &quot;Z3.73-0@0.1.0&quot;,
+      &quot;Z3.73-10@0.1.0&quot;,
+      &quot;Z3.73-20@0.1.0&quot;,
+      &quot;Z3.73-30@0.1.0&quot;,
+      &quot;Z3.73-40@0.1.0&quot;,
+      &quot;Z3.73-50@0.1.0&quot;,
+      &quot;Z3.74-42@0.1.0&quot;,
+      &quot;Z3.74-63@0.1.0&quot;,
+      &quot;Z3.74-84@0.1.0&quot;,
+      &quot;Z3.75-42@0.1.0&quot;,
+      &quot;Z3.75-63@0.1.0&quot;,
+      &quot;Z3.75-84@0.1.0&quot;,
+      &quot;Z3.76-42@0.1.0&quot;,
+      &quot;Z3.76-63@0.1.0&quot;,
+      &quot;Z3.76-84@0.1.0&quot;,
+      &quot;Z3.69-25@0.1.0&quot;,
+      &quot;Z3.69-50@0.1.0&quot;,
+      &quot;Z3.69-75@0.1.0&quot;,
+      &quot;Z3.70-5@0.1.0&quot;,
+      &quot;Z3.70-10@0.1.0&quot;,
+      &quot;Z3.70-15@0.1.0&quot;,
+      &quot;Z3.71-25@0.1.0&quot;,
+      &quot;Z3.71-50@0.1.0&quot;,
+      &quot;Z3.71-75@0.1.0&quot;,
+      &quot;Z3.72-42@0.1.0&quot;,
+      &quot;Z3.72-63@0.1.0&quot;,
+      &quot;Z3.72-84@0.1.0&quot;,
+      &quot;Z3.71-66-50@0.1.0&quot;,
+      &quot;Z3.66-14@0.1.0&quot;,
+      &quot;Z3.66-21@0.1.0&quot;,
+      &quot;Z3.66-28@0.1.0&quot;,
+      &quot;Z3.67-10@0.1.0&quot;,
+      &quot;Z3.67-15@0.1.0&quot;,
+      &quot;Z3.67-20@0.1.0&quot;,
+      &quot;Z3.68-42@0.1.0&quot;,
+      &quot;Z3.68-63@0.1.0&quot;,
+      &quot;Z3.68-84@0.1.0&quot;,
+      &quot;Z3.51-no-short-b50@0.1.0&quot;,
+      &quot;Z3.51-no-short@0.1.0&quot;,
+      &quot;Z3.51-no-short-b70@0.1.0&quot;,
+      &quot;Z3.51-b60@0.1.0&quot;,
+      &quot;Z3.51-b40@0.1.0&quot;,
+      &quot;Z3.51-b50@0.1.0&quot;,
+      &quot;Z3.51-b70@0.1.0&quot;,
+      &quot;Z3.55-x1@0.1.0&quot;,
+      &quot;Z3.51-free-short@0.1.0&quot;,
+      &quot;Z3.66-n21@0.1.0&quot;,
+      &quot;Z3.66-n42@0.1.0&quot;,
+      &quot;Z3.66-n63@0.1.0&quot;,
+      &quot;Z3.67-n21@0.1.0&quot;,
+      &quot;Z3.67-n42@0.1.0&quot;,
+      &quot;Z3.67-n63@0.1.0&quot;,
+      &quot;Z3.68-n21@0.1.0&quot;,
+      &quot;Z3.68-n42@0.1.0&quot;,
+      &quot;Z3.68-n63@0.1.0&quot;,
+      &quot;Z3.69-x1.5@0.1.0&quot;,
+      &quot;Z3.69-x2@0.1.0&quot;,
+      &quot;Z3.69-x2.5@0.1.0&quot;,
+      &quot;Z3.70-x1.5@0.1.0&quot;,
+      &quot;Z3.70-x2@0.1.0&quot;,
+      &quot;Z3.70-x2.5@0.1.0&quot;,
+      &quot;Z3.71-x5@0.1.0&quot;,
+      &quot;Z3.71-x10@0.1.0&quot;,
+      &quot;Z3.71-x20@0.1.0&quot;,
+      &quot;Z3.77-000-0@0.1.0&quot;,
+      &quot;Z3.77-000-20@0.1.0&quot;,
+      &quot;Z3.77-001-flat@0.1.0&quot;,
+      &quot;Z3.77-001-0@0.1.0&quot;,
+      &quot;Z3.77-001-20@0.1.0&quot;,
+      &quot;Z3.77-010-flat@0.1.0&quot;,
+      &quot;Z3.77-010-0@0.1.0&quot;,
+      &quot;Z3.77-010-20@0.1.0&quot;,
+      &quot;Z3.77-011-flat@0.1.0&quot;,
+      &quot;Z3.77-011-0@0.1.0&quot;,
+      &quot;Z3.77-011-20@0.1.0&quot;,
+      &quot;Z3.77-100-flat@0.1.0&quot;,
+      &quot;Z3.77-100-0@0.1.0&quot;,
+      &quot;Z3.77-100-20@0.1.0&quot;,
+      &quot;Z3.77-101-flat@0.1.0&quot;,
+      &quot;Z3.77-101-0@0.1.0&quot;,
+      &quot;Z3.77-101-20@0.1.0&quot;,
+      &quot;Z3.77-110-flat@0.1.0&quot;,
+      &quot;Z3.77-110-0@0.1.0&quot;,
+      &quot;Z3.77-110-20@0.1.0&quot;,
+      &quot;Z3.20-p85@0.1.0&quot;,
+      &quot;Z3.77-011-10@0.1.0&quot;,
+      &quot;Z3.77-011-30@0.1.0&quot;,
+      &quot;Z3.77-101-10@0.1.0&quot;,
+      &quot;Z3.77-101-30@0.1.0&quot;,
+      &quot;Z3.77-001-10@0.1.0&quot;,
+      &quot;Z3.77-001-30@0.1.0&quot;,
+      &quot;Z3.77-110-10@0.1.0&quot;,
+      &quot;Z3.77-110-30@0.1.0&quot;,
+      &quot;Z3.73-5@0.1.0&quot;,
+      &quot;Z3.73-15@0.1.0&quot;,
+      &quot;Z3.78-three@0.1.0&quot;,
+      &quot;Z3.79-three-0@0.1.0&quot;,
+      &quot;Z3.79-three-5@0.1.0&quot;,
+      &quot;Z3.79-three-10@0.1.0&quot;,
+      &quot;Z3.79-three-15@0.1.0&quot;,
+      &quot;Z3.79-three-20@0.1.0&quot;,
+      &quot;Z3.79-three-30@0.1.0&quot;,
+      &quot;Z3.79-three-40@0.1.0&quot;,
+      &quot;Z3.79-three-50@0.1.0&quot;,
+      &quot;Z3.79-three-60@0.1.0&quot;,
+      &quot;A1&quot;,
+      &quot;A1-lo&quot;,
+      &quot;A1-hi&quot;,
+      &quot;A2&quot;,
+      &quot;A2-lo&quot;,
+      &quot;A2-hi&quot;,
+      &quot;A3&quot;,
+      &quot;A3-lo&quot;,
+      &quot;A3-hi&quot;,
+      &quot;A4&quot;,
+      &quot;A4-lo&quot;,
+      &quot;A4-hi&quot;,
+      &quot;A5&quot;,
+      &quot;A5-lo&quot;,
+      &quot;A5-hi&quot;,
+      &quot;A6&quot;,
+      &quot;A6-lo&quot;,
+      &quot;A6-hi&quot;,
+      &quot;A7&quot;,
+      &quot;A7-lo&quot;,
+      &quot;A7-hi&quot;,
+      &quot;Dfactor&quot;,
+      &quot;Dmrc&quot;,
+      &quot;Dup&quot;,
+      &quot;Dother&quot;,
+      &quot;Dhedge&quot;,
+      &quot;Tcov&quot;,
+      &quot;Tdown&quot;,
+      &quot;Tes&quot;,
+      &quot;Tjoint&quot;,
+      &quot;Rcapital&quot;,
+      &quot;Rzero&quot;
+    ],
+    &quot;hype&quot;: &quot;A0 风险端决定共同预算、倾斜和大类份额，交易端提供原底层信号，混合重算保证金；A7交易独享1/8中性槽，观察独享1/8虚拟风险槽。跨市场不添加收盘后数据。&quot;,
+    &quot;limits&quot;: {
+      &quot;dsr&quot;: 0.95,
+      &quot;events&quot;: 5,
+      &quot;neighbors&quot;: 0.7,
+      &quot;pbo&quot;: 0.2,
+      &quot;top1&quot;: 0.3,
+      &quot;top3&quot;: 0.6,
+      &quot;win&quot;: 0.6,
+      &quot;windows&quot;: 4
+    },
+    &quot;neighbors&quot;: {
+      &quot;A1&quot;: [
+        &quot;A1-lo&quot;,
+        &quot;A1-hi&quot;
+      ],
+      &quot;A2&quot;: [
+        &quot;A2-lo&quot;,
+        &quot;A2-hi&quot;
+      ],
+      &quot;A3&quot;: [
+        &quot;A3-lo&quot;,
+        &quot;A3-hi&quot;
+      ],
+      &quot;A4&quot;: [
+        &quot;A4-lo&quot;,
+        &quot;A4-hi&quot;
+      ],
+      &quot;A5&quot;: [
+        &quot;A5-lo&quot;,
+        &quot;A5-hi&quot;
+      ],
+      &quot;A6&quot;: [
+        &quot;A6-lo&quot;,
+        &quot;A6-hi&quot;
+      ],
+      &quot;A7&quot;: [
+        &quot;A7-lo&quot;,
+        &quot;A7-hi&quot;
+      ]
+    },
+    &quot;support&quot;: {
+      &quot;0.9&quot;: [
+        [
+          {
+            &quot;days&quot;: 148,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 1,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 86,
+            &quot;separated21&quot;: {
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 1
+            }
+          },
+          1004
+        ],
+        [
+          {
+            &quot;days&quot;: 451,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 639,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 1
+            }
+          },
+          148
+        ],
+        [
+          {
+            &quot;days&quot;: 406,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 685,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 4,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 2
+            }
+          },
+          147
+        ],
+        [
+          {
+            &quot;days&quot;: 123,
+            &quot;separated21&quot;: {
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 121,
+            &quot;separated21&quot;: {
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          994
+        ],
+        [
+          {
+            &quot;days&quot;: 605,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 633,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 1,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 4
+            }
+          },
+          0
+        ],
+        [
+          {
+            &quot;days&quot;: 639,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 599,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 1,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 3,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 4
+            }
+          },
+          0
+        ],
+        [
+          {
+            &quot;days&quot;: 693,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2024&quot;: 3,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 539,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 3,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 3
+            }
+          },
+          6
+        ],
+        [
+          {
+            &quot;days&quot;: 681,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 1,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 551,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 3,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 4
+            }
+          },
+          6
+        ]
+      ],
+      &quot;1&quot;: [
+        [
+          {
+            &quot;days&quot;: 148,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 1,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 86,
+            &quot;separated21&quot;: {
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 1
+            }
+          },
+          1004
+        ],
+        [
+          {
+            &quot;days&quot;: 366,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 724,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2024&quot;: 3,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 1
+            }
+          },
+          148
+        ],
+        [
+          {
+            &quot;days&quot;: 349,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 742,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 5,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 3
+            }
+          },
+          147
+        ],
+        [
+          {
+            &quot;days&quot;: 111,
+            &quot;separated21&quot;: {
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 133,
+            &quot;separated21&quot;: {
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          994
+        ],
+        [
+          {
+            &quot;days&quot;: 541,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 697,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 4
+            }
+          },
+          0
+        ],
+        [
+          {
+            &quot;days&quot;: 547,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2024&quot;: 3,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 691,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 4
+            }
+          },
+          0
+        ],
+        [
+          {
+            &quot;days&quot;: 587,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 645,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 3,
+              &quot;2023&quot;: 4,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 4,
+              &quot;2026&quot;: 3
+            }
+          },
+          6
+        ],
+        [
+          {
+            &quot;days&quot;: 623,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 1,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 609,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 3,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 4
+            }
+          },
+          6
+        ]
+      ],
+      &quot;1.1&quot;: [
+        [
+          {
+            &quot;days&quot;: 142,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 1,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 92,
+            &quot;separated21&quot;: {
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 1
+            }
+          },
+          1004
+        ],
+        [
+          {
+            &quot;days&quot;: 306,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 784,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          148
+        ],
+        [
+          {
+            &quot;days&quot;: 304,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 1,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 787,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 4,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          147
+        ],
+        [
+          {
+            &quot;days&quot;: 99,
+            &quot;separated21&quot;: {
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 145,
+            &quot;separated21&quot;: {
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 2
+            }
+          },
+          994
+        ],
+        [
+          {
+            &quot;days&quot;: 488,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2024&quot;: 3,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 750,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 1,
+              &quot;2026&quot;: 3
+            }
+          },
+          0
+        ],
+        [
+          {
+            &quot;days&quot;: 456,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2024&quot;: 3,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 782,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 3,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          0
+        ],
+        [
+          {
+            &quot;days&quot;: 512,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 1
+            }
+          },
+          {
+            &quot;days&quot;: 720,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2023&quot;: 2,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 3
+            }
+          },
+          6
+        ],
+        [
+          {
+            &quot;days&quot;: 575,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 2,
+              &quot;2023&quot;: 1,
+              &quot;2024&quot;: 1,
+              &quot;2025&quot;: 2,
+              &quot;2026&quot;: 2
+            }
+          },
+          {
+            &quot;days&quot;: 657,
+            &quot;separated21&quot;: {
+              &quot;2022&quot;: 4,
+              &quot;2023&quot;: 2,
+              &quot;2024&quot;: 2,
+              &quot;2025&quot;: 3,
+              &quot;2026&quot;: 4
+            }
+          },
+          6
+        ]
+      ]
+    },
+    &quot;units&quot;: &quot;每条腿4份原保护后分量，统一预算和1，1.05乘数。A1邻域3.8/4.2，其余105/126/147。63期前等额，月初及入篮重算，协方差对角收缩20%及半中位波动下限。V7残差主按期初净资本，Rzero剔除，Rcapital改等分。&quot;,
+    &quot;variants&quot;: {
+      &quot;A0&quot;: &quot;Z4-A0@0.1.0&quot;,
+      &quot;A0-no&quot;: &quot;Z4-A0-no@0.1.0&quot;,
+      &quot;A0-observe&quot;: &quot;Z4-A0-observe@0.1.0&quot;,
+      &quot;A0-trade&quot;: &quot;Z4-A0-trade@0.1.0&quot;,
+      &quot;A1&quot;: &quot;Z4-A1@0.1.0&quot;,
+      &quot;A1-copy10&quot;: &quot;Z4-A1-copy10@0.1.0&quot;,
+      &quot;A1-copy2&quot;: &quot;Z4-A1-copy2@0.1.0&quot;,
+      &quot;A1-copy5&quot;: &quot;Z4-A1-copy5@0.1.0&quot;,
+      &quot;A1-hi&quot;: &quot;Z4-A1-hi@0.1.0&quot;,
+      &quot;A1-lo&quot;: &quot;Z4-A1-lo@0.1.0&quot;,
+      &quot;A1-near10&quot;: &quot;Z4-A1-near10@0.1.0&quot;,
+      &quot;A1-near2&quot;: &quot;Z4-A1-near2@0.1.0&quot;,
+      &quot;A1-near5&quot;: &quot;Z4-A1-near5@0.1.0&quot;,
+      &quot;A2&quot;: &quot;Z4-A2@0.1.0&quot;,
+      &quot;A2-copy10&quot;: &quot;Z4-A2-copy10@0.1.0&quot;,
+      &quot;A2-copy2&quot;: &quot;Z4-A2-copy2@0.1.0&quot;,
+      &quot;A2-copy5&quot;: &quot;Z4-A2-copy5@0.1.0&quot;,
+      &quot;A2-hi&quot;: &quot;Z4-A2-hi@0.1.0&quot;,
+      &quot;A2-lo&quot;: &quot;Z4-A2-lo@0.1.0&quot;,
+      &quot;A2-near10&quot;: &quot;Z4-A2-near10@0.1.0&quot;,
+      &quot;A2-near2&quot;: &quot;Z4-A2-near2@0.1.0&quot;,
+      &quot;A2-near5&quot;: &quot;Z4-A2-near5@0.1.0&quot;,
+      &quot;A3&quot;: &quot;Z4-A3@0.1.0&quot;,
+      &quot;A3-copy10&quot;: &quot;Z4-A3-copy10@0.1.0&quot;,
+      &quot;A3-copy2&quot;: &quot;Z4-A3-copy2@0.1.0&quot;,
+      &quot;A3-copy5&quot;: &quot;Z4-A3-copy5@0.1.0&quot;,
+      &quot;A3-hi&quot;: &quot;Z4-A3-hi@0.1.0&quot;,
+      &quot;A3-lo&quot;: &quot;Z4-A3-lo@0.1.0&quot;,
+      &quot;A3-near10&quot;: &quot;Z4-A3-near10@0.1.0&quot;,
+      &quot;A3-near2&quot;: &quot;Z4-A3-near2@0.1.0&quot;,
+      &quot;A3-near5&quot;: &quot;Z4-A3-near5@0.1.0&quot;,
+      &quot;A4&quot;: &quot;Z4-A4@0.1.0&quot;,
+      &quot;A4-copy10&quot;: &quot;Z4-A4-copy10@0.1.0&quot;,
+      &quot;A4-copy2&quot;: &quot;Z4-A4-copy2@0.1.0&quot;,
+      &quot;A4-copy5&quot;: &quot;Z4-A4-copy5@0.1.0&quot;,
+      &quot;A4-hi&quot;: &quot;Z4-A4-hi@0.1.0&quot;,
+      &quot;A4-lo&quot;: &quot;Z4-A4-lo@0.1.0&quot;,
+      &quot;A4-near10&quot;: &quot;Z4-A4-near10@0.1.0&quot;,
+      &quot;A4-near2&quot;: &quot;Z4-A4-near2@0.1.0&quot;,
+      &quot;A4-near5&quot;: &quot;Z4-A4-near5@0.1.0&quot;,
+      &quot;A5&quot;: &quot;Z4-A5@0.1.0&quot;,
+      &quot;A5-copy10&quot;: &quot;Z4-A5-copy10@0.1.0&quot;,
+      &quot;A5-copy2&quot;: &quot;Z4-A5-copy2@0.1.0&quot;,
+      &quot;A5-copy5&quot;: &quot;Z4-A5-copy5@0.1.0&quot;,
+      &quot;A5-hi&quot;: &quot;Z4-A5-hi@0.1.0&quot;,
+      &quot;A5-lo&quot;: &quot;Z4-A5-lo@0.1.0&quot;,
+      &quot;A5-near10&quot;: &quot;Z4-A5-near10@0.1.0&quot;,
+      &quot;A5-near2&quot;: &quot;Z4-A5-near2@0.1.0&quot;,
+      &quot;A5-near5&quot;: &quot;Z4-A5-near5@0.1.0&quot;,
+      &quot;A6&quot;: &quot;Z4-A6@0.1.0&quot;,
+      &quot;A6-copy10&quot;: &quot;Z4-A6-copy10@0.1.0&quot;,
+      &quot;A6-copy2&quot;: &quot;Z4-A6-copy2@0.1.0&quot;,
+      &quot;A6-copy5&quot;: &quot;Z4-A6-copy5@0.1.0&quot;,
+      &quot;A6-hi&quot;: &quot;Z4-A6-hi@0.1.0&quot;,
+      &quot;A6-lo&quot;: &quot;Z4-A6-lo@0.1.0&quot;,
+      &quot;A6-near10&quot;: &quot;Z4-A6-near10@0.1.0&quot;,
+      &quot;A6-near2&quot;: &quot;Z4-A6-near2@0.1.0&quot;,
+      &quot;A6-near5&quot;: &quot;Z4-A6-near5@0.1.0&quot;,
+      &quot;A7&quot;: &quot;Z4-A7@0.1.0&quot;,
+      &quot;A7-copy10&quot;: &quot;Z4-A7-copy10@0.1.0&quot;,
+      &quot;A7-copy2&quot;: &quot;Z4-A7-copy2@0.1.0&quot;,
+      &quot;A7-copy5&quot;: &quot;Z4-A7-copy5@0.1.0&quot;,
+      &quot;A7-hi&quot;: &quot;Z4-A7-hi@0.1.0&quot;,
+      &quot;A7-lo&quot;: &quot;Z4-A7-lo@0.1.0&quot;,
+      &quot;A7-near10&quot;: &quot;Z4-A7-near10@0.1.0&quot;,
+      &quot;A7-near2&quot;: &quot;Z4-A7-near2@0.1.0&quot;,
+      &quot;A7-near5&quot;: &quot;Z4-A7-near5@0.1.0&quot;,
+      &quot;A7-no&quot;: &quot;Z4-A7-no@0.1.0&quot;,
+      &quot;A7-observe&quot;: &quot;Z4-A7-observe@0.1.0&quot;,
+      &quot;A7-trade&quot;: &quot;Z4-A7-trade@0.1.0&quot;,
+      &quot;Dfactor&quot;: &quot;Z4-Dfactor@0.1.0&quot;,
+      &quot;Dhedge&quot;: &quot;Z4-Dhedge@0.1.0&quot;,
+      &quot;Dmrc&quot;: &quot;Z4-Dmrc@0.1.0&quot;,
+      &quot;Dother&quot;: &quot;Z4-Dother@0.1.0&quot;,
+      &quot;Dup&quot;: &quot;Z4-Dup@0.1.0&quot;,
+      &quot;Rcapital&quot;: &quot;Z4-Rcapital@0.1.0&quot;,
+      &quot;Rzero&quot;: &quot;Z4-Rzero@0.1.0&quot;,
+      &quot;Tcov&quot;: &quot;Z4-Tcov@0.1.0&quot;,
+      &quot;Tdown&quot;: &quot;Z4-Tdown@0.1.0&quot;,
+      &quot;Tes&quot;: &quot;Z4-Tes@0.1.0&quot;,
+      &quot;Tjoint&quot;: &quot;Z4-Tjoint@0.1.0&quot;,
+      &quot;drop0&quot;: &quot;Z4-drop0@0.1.0&quot;,
+      &quot;drop1&quot;: &quot;Z4-drop1@0.1.0&quot;,
+      &quot;drop2&quot;: &quot;Z4-drop2@0.1.0&quot;,
+      &quot;drop3&quot;: &quot;Z4-drop3@0.1.0&quot;,
+      &quot;drop4&quot;: &quot;Z4-drop4@0.1.0&quot;,
+      &quot;drop5&quot;: &quot;Z4-drop5@0.1.0&quot;,
+      &quot;drop6&quot;: &quot;Z4-drop6@0.1.0&quot;,
+      &quot;drop7&quot;: &quot;Z4-drop7@0.1.0&quot;,
+      &quot;noLong&quot;: &quot;Z4-noLong@0.1.0&quot;,
+      &quot;noShort&quot;: &quot;Z4-noShort@0.1.0&quot;
+    },
+    &quot;walk&quot;: &quot;126后504扩训，隔一轮，每126重选全族Z4；对中心另按邻域；拼接目标后连续重放。等平均名义、等波动和等下行均为事后缩放另扣调仓费；同初始资本同限额。撤销以A0替换双成本最大段并全量重放。&quot;
+  },
+  &quot;scoring&quot;: &quot;观察A1结果后追加的机制核验，不选参。固定同一单位、保护、V7分量调仓费和执行。仅将七/八腿等额替换为原大类比例再类内等分。比较双成本Calmar、自然日回撤、资金占比和原生表现。附把B计入搜索族的敏感性。&quot;,
+  &quot;strategy_id&quot;: &quot;Z4-B&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-12-10&quot;,
+    [
+      &quot;2026-07-29&quot;,
+      &quot;2026-12-10&quot;
+    ]
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>6cb0045cff450701bd8b2545eb6bc2339a48d8dce5bd933e5e8a7387bb79c334</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z4-B&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 12 / 12 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td>results / main / native</td><td>0.3618031</td><td>0.26847042</td><td>1.347646</td><td>0.89160981</td></tr><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td>results / main / a1</td><td>1.7572315</td><td>0.28870968</td><td>6.0865</td><td>1.979497</td></tr><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td>results / main / metrics</td><td>2.0755511</td><td>0.35011324</td><td>5.9282279</td><td>2.0103746</td></tr><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td>results / stress / native</td><td>0.29180381</td><td>0.27282994</td><td>1.0695447</td><td>0.7773099</td></tr><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td>results / stress / a1</td><td>1.5256433</td><td>0.32129195</td><td>4.7484641</td><td>1.8322272</td></tr><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td>results / stress / metrics</td><td>1.8134071</td><td>0.40864566</td><td>4.4376027</td><td>1.8802423</td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td>main / native</td><td>0.3618031</td><td>0.26847042</td><td>1.347646</td><td>0.89160981</td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td>main / a1</td><td>1.7572315</td><td>0.28870968</td><td>6.0865</td><td>1.979497</td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td>main / metrics</td><td>2.0755511</td><td>0.35011324</td><td>5.9282279</td><td>2.0103746</td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td>stress / native</td><td>0.29180381</td><td>0.27282994</td><td>1.0695447</td><td>0.7773099</td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td>stress / a1</td><td>1.5256433</td><td>0.32129195</td><td>4.7484641</td><td>1.8322272</td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td>stress / metrics</td><td>1.8134071</td><td>0.40864566</td><td>4.4376027</td><td>1.8802423</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z4-B@0.1.0 与 Z4-A1@0.1.0
+仅作结构归因。
+main 原大类比例 Calmar 5.928，统一等额 6.087。
+stress 原大类比例 Calmar 4.438，统一等额 4.748。
+</pre><p><a href="../../research/z4-bridge_20261220/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z4-bridge_20261220/protocol.json">protocol.json</a></td><td><code>e1cb96f535b5311099273d4f39657c7ec9cca7d902b6290d9467a7f9f1e64618</code></td></tr><tr><td><a href="../../research/z4-bridge_20261220/report.md">report.md</a></td><td><code>7b8a51ff86e41ed1d622d8de4ae1555966c1c1432d2b7eaa6f400d5d8b17778e</code></td></tr><tr><td><a href="../../research/z4-bridge_20261220/results.json">results.json</a></td><td><code>55338fdd23abf4c736c80a954a7084f2a4a0fb3cfc0564884f2d7833475aa7bc</code></td></tr><tr><td><a href="../../research/z4-bridge_20261220/summary.json">summary.json</a></td><td><code>d0653b95e3cacfa955a2e24617866b33de77ba95a6af9404050908ecf40e842b</code></td></tr></tbody></table></div></section></main></body></html>

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-bridge_20261220",
+  "title": "Z4-B@0.1.0 与 Z4-A1@0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "df15186b79d02964b8c5ce7cec07c5aaf958a4ad4cbd19b3ed11f6c4c1ce2ea2",
+  "method_sources": {
+    "协议 · protocol.json": "e1cb96f535b5311099273d4f39657c7ec9cca7d902b6290d9467a7f9f1e64618",
+    "结果内记录 · results.json": "6cb0045cff450701bd8b2545eb6bc2339a48d8dce5bd933e5e8a7387bb79c334"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e1cb96f535b5311099273d4f39657c7ec9cca7d902b6290d9467a7f9f1e64618"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e1cb96f535b5311099273d4f39657c7ec9cca7d902b6290d9467a7f9f1e64618",
+    "report.md": "7b8a51ff86e41ed1d622d8de4ae1555966c1c1432d2b7eaa6f400d5d8b17778e",
+    "results.json": "55338fdd23abf4c736c80a954a7084f2a4a0fb3cfc0564884f2d7833475aa7bc",
+    "summary.json": "d0653b95e3cacfa955a2e24617866b33de77ba95a6af9404050908ecf40e842b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
