@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.02 分仓与 Z2 恒定放大 v0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.02 分仓与 Z2 恒定放大 v0.1.0</h1><div>z3-trend-leverage_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>258a49313f196184953be21416adb5a2097e1811c5ff4ddf7c4d6a176a74734e</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>7a2af38da078c3b0f8970e0fd25f8691685333a7957e70829895aa861b37f422</code></p><pre>{
+  &quot;baseline&quot;: &quot;z2@1.3.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;inputs&quot;: {
+      &quot;z3-competition_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;66cf418f6d5cae08c6be9cf42e9a61ab008c4aa2efed1e778c0978080c4d9bb5&quot;,
+        &quot;protocol.json&quot;: &quot;8186c12ab9bd09d0e3760503c5e691baa56ca440e918250f16d74027d4bef62a&quot;,
+        &quot;report.md&quot;: &quot;2162e6192ad445d49c0934060320614341dcf64459854db93f7550bbe0a5ebec&quot;,
+        &quot;results.json&quot;: &quot;3a17146e3bbf52b9724d535e626200efc7fee50d5c8aaa91d35cdb90c3b0be72&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      }
+    },
+    &quot;scripts&quot;: {
+      &quot;z2_robustness.py&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;z3_competition.py&quot;: &quot;48f8fe2c37dd172ebdf5e452ee95b322cb96b5da2c344d4ac677d8dc2dbb8260&quot;,
+      &quot;z3_drift.py&quot;: &quot;738d8789357c8228cb2f6d9d29376876a7bb7828b69434ff6d52b09e5720b789&quot;,
+      &quot;z3_trend_leverage.py&quot;: &quot;41840f910a38682501de5ca6595c4e2c09dfa180562cdc7cf0b72948c6507e53&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;原Z2保护及调拨。趋势按已完成纽约共同收盘确认，下一收盘执行，另晚一天。恒定倍数从建账即用，净收益等比例放大并扣除增量名义调节费。另以超额权益收年化融资。按前收七合约净名义施加瞬间价格冲击。&quot;,
+  &quot;parameters&quot;: {
+    &quot;bootstrap&quot;: {
+      &quot;length&quot;: [
+        5,
+        20,
+        60,
+        126
+      ],
+      &quot;n&quot;: 10000,
+      &quot;seed&quot;: 20261219
+    },
+    &quot;financing&quot;: [
+      0.05,
+      0.1
+    ],
+    &quot;margin&quot;: 0.1,
+    &quot;order&quot;: [
+      &quot;BTCUSDT&quot;,
+      &quot;ETHUSDT&quot;,
+      &quot;SOLUSDT&quot;,
+      &quot;HYPEUSDT&quot;,
+      &quot;SOXS&quot;,
+      &quot;SOXL&quot;,
+      &quot;SPY&quot;
+    ],
+    &quot;shocks&quot;: {
+      &quot;crypto&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;joint&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;semi&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;severe&quot;: [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        0.45,
+        -0.45,
+        -0.15
+      ]
+    },
+    &quot;support&quot;: &quot;加密891日、V7 1301日有仓。连续系数沿用原Z3.02，额外倍数由用户指定。&quot;
+  },
+  &quot;robustness&quot;: {
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;双成本较小Calmar，分族及合并PBO。趋势邻域同侧另两档，放大最近两档。预热60日后首尾对齐。非重叠126收益块按段取消，504训练后每126重选。分块抽取已实现净收益，不重跑底层信号。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-trend-leverage&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.02-10@0.1.0&quot;: [
+      &quot;both&quot;,
+      0.1
+    ],
+    &quot;Z3.02-20@0.1.0&quot;: [
+      &quot;both&quot;,
+      0.2
+    ],
+    &quot;Z3.02-30@0.1.0&quot;: [
+      &quot;both&quot;,
+      0.3
+    ],
+    &quot;Z3.02-crypto-10@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      0.1
+    ],
+    &quot;Z3.02-crypto-20@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      0.2
+    ],
+    &quot;Z3.02-crypto-30@0.1.0&quot;: [
+      &quot;crypto&quot;,
+      0.3
+    ],
+    &quot;Z3.02-v7-10@0.1.0&quot;: [
+      &quot;v7&quot;,
+      0.1
+    ],
+    &quot;Z3.02-v7-20@0.1.0&quot;: [
+      &quot;v7&quot;,
+      0.2
+    ],
+    &quot;Z3.02-v7-30@0.1.0&quot;: [
+      &quot;v7&quot;,
+      0.3
+    ],
+    &quot;z2-scale-102@0.1.0&quot;: [
+      &quot;scale&quot;,
+      1.02
+    ],
+    &quot;z2-scale-105@0.1.0&quot;: [
+      &quot;scale&quot;,
+      1.05
+    ],
+    &quot;z2-scale-110@0.1.0&quot;: [
+      &quot;scale&quot;,
+      1.1
+    ],
+    &quot;z2-scale-115@0.1.0&quot;: [
+      &quot;scale&quot;,
+      1.15
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>d3256035e9d431d4c6c9df3e77b236c2eff3406c52e061e2f8aaf1da38bc87ed</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-trend-leverage&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 100 / 194 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / full</td><td>2.4360854</td><td>0.25611649</td><td>9.5116307</td><td>2.3922596</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / native</td><td>0.31847761</td><td>0.25611649</td><td>1.2434874</td><td>0.83707324</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / delay</td><td>2.4253505</td><td>0.25803676</td><td>9.3992444</td><td>2.3885129</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / financing / 0.05</td><td>2.4360854</td><td>0.25611649</td><td>9.5116307</td><td>2.3922596</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / financing / 0.1</td><td>2.4360854</td><td>0.25611649</td><td>9.5116307</td><td>2.3922596</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / matched</td><td>2.4359446</td><td>0.25854187</td><td>9.4218571</td><td>2.3930509</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-10@0.1.0 / residual</td><td>2.435997</td><td>0.25611622</td><td>9.5112951</td><td>2.3922142</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / full</td><td>2.4352733</td><td>0.25374313</td><td>9.5973959</td><td>2.3912562</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / native</td><td>0.32846174</td><td>0.25374313</td><td>1.2944655</td><td>0.85374868</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / delay</td><td>2.4138053</td><td>0.25759038</td><td>9.3707122</td><td>2.3836593</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / financing / 0.05</td><td>2.4352733</td><td>0.25374313</td><td>9.5973959</td><td>2.3912562</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / financing / 0.1</td><td>2.4352733</td><td>0.25374313</td><td>9.5973959</td><td>2.3912562</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / matched</td><td>2.4350921</td><td>0.25848855</td><td>9.4205029</td><td>2.3930489</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-20@0.1.0 / residual</td><td>2.4350963</td><td>0.2537426</td><td>9.5967185</td><td>2.3911655</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / full</td><td>2.4343605</td><td>0.25136479</td><td>9.6845724</td><td>2.3900435</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / native</td><td>0.33850223</td><td>0.25136479</td><td>1.3466573</td><td>0.87033327</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / delay</td><td>2.402162</td><td>0.25714574</td><td>9.3416364</td><td>2.3784929</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / financing / 0.05</td><td>2.4343605</td><td>0.25136479</td><td>9.6845724</td><td>2.3900435</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / financing / 0.1</td><td>2.4343605</td><td>0.25136479</td><td>9.6845724</td><td>2.3900435</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / matched</td><td>2.4342398</td><td>0.25843521</td><td>9.4191489</td><td>2.393047</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-30@0.1.0 / residual</td><td>2.434095</td><td>0.25136399</td><td>9.683547</td><td>2.3899073</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / full</td><td>2.4402744</td><td>0.25627392</td><td>9.522133</td><td>2.3941724</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / native</td><td>0.31805351</td><td>0.25627392</td><td>1.2410686</td><td>0.83643262</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / delay</td><td>2.4316004</td><td>0.25800531</td><td>9.424614</td><td>2.3915008</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / financing / 0.05</td><td>2.4402744</td><td>0.25627392</td><td>9.522133</td><td>2.3941724</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / financing / 0.1</td><td>2.4402744</td><td>0.25627392</td><td>9.522133</td><td>2.3941724</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / matched</td><td>2.435963</td><td>0.25854303</td><td>9.4218864</td><td>2.393051</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-10@0.1.0 / residual</td><td>2.4402752</td><td>0.25627373</td><td>9.5221437</td><td>2.3941722</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / full</td><td>2.4436641</td><td>0.25405863</td><td>9.6185045</td><td>2.3950999</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / native</td><td>0.32760898</td><td>0.25405863</td><td>1.2895015</td><td>0.85248067</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / delay</td><td>2.4262847</td><td>0.25752726</td><td>9.4214674</td><td>2.3896576</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / financing / 0.05</td><td>2.4436641</td><td>0.25405863</td><td>9.6185045</td><td>2.3950999</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / financing / 0.1</td><td>2.4436641</td><td>0.25405863</td><td>9.6185045</td><td>2.3950999</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / matched</td><td>2.4351289</td><td>0.25849085</td><td>9.4205614</td><td>2.393049</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-20@0.1.0 / residual</td><td>2.4436658</td><td>0.25405824</td><td>9.6185261</td><td>2.3950994</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / full</td><td>2.4469658</td><td>0.25183898</td><td>9.7163899</td><td>2.3958357</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / native</td><td>0.33721625</td><td>0.25183898</td><td>1.3390153</td><td>0.86845142</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / delay</td><td>2.4208496</td><td>0.25705072</td><td>9.4177896</td><td>2.3875231</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / financing / 0.05</td><td>2.4469658</td><td>0.25183898</td><td>9.7163899</td><td>2.3958357</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / financing / 0.1</td><td>2.4469658</td><td>0.25183898</td><td>9.7163899</td><td>2.3958357</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / matched</td><td>2.434295</td><td>0.25843867</td><td>9.4192367</td><td>2.3930471</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-crypto-30@0.1.0 / residual</td><td>2.4469684</td><td>0.2518384</td><td>9.7164229</td><td>2.3958348</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / full</td><td>2.4326131</td><td>0.25844522</td><td>9.4124902</td><td>2.3911406</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / native</td><td>0.30897138</td><td>0.25844522</td><td>1.1955005</td><td>0.82095653</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / delay</td><td>2.4305381</td><td>0.25862958</td><td>9.3977579</td><td>2.3900669</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / financing / 0.05</td><td>2.4326131</td><td>0.25844522</td><td>9.4124902</td><td>2.3911406</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / financing / 0.1</td><td>2.4326131</td><td>0.25844522</td><td>9.4124902</td><td>2.3911406</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / matched</td><td>2.4367788</td><td>0.25859405</td><td>9.4231822</td><td>2.3930529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-10@0.1.0 / residual</td><td>2.4325239</td><td>0.25844515</td><td>9.4121474</td><td>2.3910955</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / full</td><td>2.4284255</td><td>0.2582953</td><td>9.4017412</td><td>2.3892111</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / native</td><td>0.30939275</td><td>0.2582953</td><td>1.1978257</td><td>0.8216011</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / delay</td><td>2.4242807</td><td>0.25866402</td><td>9.3723149</td><td>2.3870614</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / financing / 0.05</td><td>2.4284255</td><td>0.2582953</td><td>9.4017412</td><td>2.3892111</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / financing / 0.1</td><td>2.4284255</td><td>0.2582953</td><td>9.4017412</td><td>2.3892111</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / matched</td><td>2.4367604</td><td>0.25859289</td><td>9.4231529</td><td>2.3930528</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-20@0.1.0 / residual</td><td>2.4282472</td><td>0.25829516</td><td>9.4010558</td><td>2.3891209</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / full</td><td>2.4242344</td><td>0.25814541</td><td>9.3909645</td><td>2.3872646</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / native</td><td>0.3098138</td><td>0.25814541</td><td>1.2001522</td><td>0.82224396</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / delay</td><td>2.4180249</td><td>0.25869854</td><td>9.3468828</td><td>2.3840364</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / financing / 0.05</td><td>2.4242344</td><td>0.25814541</td><td>9.3909645</td><td>2.3872646</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / financing / 0.1</td><td>2.4242344</td><td>0.25814541</td><td>9.3909645</td><td>2.3872646</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / matched</td><td>2.436742</td><td>0.25859174</td><td>9.4231236</td><td>2.3930528</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / Z3.02-v7-30@0.1.0 / residual</td><td>2.4239671</td><td>0.2581452</td><td>9.3899367</td><td>2.3871291</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-102@0.1.0 / full</td><td>2.5103523</td><td>0.26320857</td><td>9.537502</td><td>2.392881</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-102@0.1.0 / native</td><td>0.31299493</td><td>0.26320857</td><td>1.1891518</td><td>0.8201443</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-102@0.1.0 / delay</td><td>2.5103772</td><td>0.26320857</td><td>9.5375967</td><td>2.3928933</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-102@0.1.0 / financing / 0.05</td><td>2.5068437</td><td>0.26334169</td><td>9.5193572</td><td>2.3912176</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-102@0.1.0 / financing / 0.1</td><td>2.5033386</td><td>0.26347479</td><td>9.501245</td><td>2.3895541</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-102@0.1.0 / matched</td><td>2.5103523</td><td>0.26320857</td><td>9.537502</td><td>2.392881</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-105@0.1.0 / full</td><td>2.6227336</td><td>0.27008898</td><td>9.7106279</td><td>2.3926232</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-105@0.1.0 / native</td><td>0.31950011</td><td>0.27008898</td><td>1.1829439</td><td>0.81989538</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-105@0.1.0 / delay</td><td>2.622798</td><td>0.27008898</td><td>9.7108661</td><td>2.3926529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-105@0.1.0 / financing / 0.05</td><td>2.6136881</td><td>0.27042896</td><td>9.6649713</td><td>2.3885832</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-105@0.1.0 / financing / 0.1</td><td>2.6046652</td><td>0.27082335</td><td>9.6175799</td><td>2.384543</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-105@0.1.0 / matched</td><td>2.6227336</td><td>0.27008898</td><td>9.7106279</td><td>2.3926232</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-110@0.1.0 / full</td><td>2.8155269</td><td>0.28145601</td><td>10.003435</td><td>2.3921935</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-110@0.1.0 / native</td><td>0.32990077</td><td>0.28145601</td><td>1.1721219</td><td>0.81948049</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-110@0.1.0 / delay</td><td>2.8156624</td><td>0.28145601</td><td>10.003916</td><td>2.3922501</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-110@0.1.0 / financing / 0.05</td><td>2.7964968</td><td>0.28223266</td><td>9.9084805</td><td>2.38448</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-110@0.1.0 / financing / 0.1</td><td>2.7775617</td><td>0.28300847</td><td>9.8144119</td><td>2.376766</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-110@0.1.0 / matched</td><td>2.8155269</td><td>0.28145601</td><td>10.003435</td><td>2.3921935</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-115@0.1.0 / full</td><td>3.0152193</td><td>0.29275036</td><td>10.299626</td><td>2.3917638</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-115@0.1.0 / native</td><td>0.33973797</td><td>0.29275036</td><td>1.160504</td><td>0.8190656</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-115@0.1.0 / delay</td><td>3.0154333</td><td>0.29275036</td><td>10.300357</td><td>2.391845</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-115@0.1.0 / financing / 0.05</td><td>2.9852178</td><td>0.29389671</td><td>10.15737</td><td>2.3806957</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-115@0.1.0 / financing / 0.1</td><td>2.9554405</td><td>0.29504121</td><td>10.017043</td><td>2.3696265</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2-scale-115@0.1.0 / matched</td><td>3.0152193</td><td>0.29275036</td><td>10.299626</td><td>2.3917638</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / full</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / native</td><td>0.30854971</td><td>0.2585952</td><td>1.1931765</td><td>0.82031025</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / delay</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / financing / 0.05</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / financing / 0.1</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / main / z2@1.3.0 / matched</td><td>2.4367972</td><td>0.2585952</td><td>9.4232114</td><td>2.3930529</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / full</td><td>2.1627846</td><td>0.26642563</td><td>8.1177798</td><td>2.257211</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / native</td><td>0.23833341</td><td>0.26642563</td><td>0.89455886</td><td>0.69590314</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / delay</td><td>2.1535201</td><td>0.26826551</td><td>8.0275697</td><td>2.2534667</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / financing / 0.05</td><td>2.1627846</td><td>0.26642563</td><td>8.1177798</td><td>2.257211</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / financing / 0.1</td><td>2.1627846</td><td>0.26642563</td><td>8.1177798</td><td>2.257211</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / matched</td><td>2.16892</td><td>0.26823358</td><td>8.0859378</td><td>2.2612871</td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td>results / stress / Z3.02-10@0.1.0 / residual</td><td>2.1627268</td><td>0.26642483</td><td>8.1175872</td><td>2.2571776</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.02 分仓与 Z2 恒定放大 v0.1.0
+
+2021-10-06 至 2026-12-10。历史含代理。联合冲击与重采样为条件模拟。
+
+|版本|成本|年化|最大回撤|≥10%次数|Calmar|夏普|最差日|最差5日|最差5%均损|联合冲击最差|60日块回撤P95|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|z2@1.3.0|main|243.68%|25.86%|24|9.423|2.393|14.41%|17.58%|6.68%|72.50%|37.46%|
+|z2@1.3.0|stress|216.97%|26.83%|23|8.087|2.261|14.47%|17.75%|6.72%|69.69%|39.78%|
+|Z3.02-crypto-10@0.1.0|main|244.03%|25.63%|24|9.522|2.394|14.40%|17.59%|6.69%|72.50%|37.36%|
+|Z3.02-crypto-10@0.1.0|stress|216.82%|26.66%|23|8.133|2.260|14.46%|17.76%|6.72%|69.69%|39.74%|
+|Z3.02-crypto-20@0.1.0|main|244.37%|25.41%|24|9.619|2.395|14.40%|17.60%|6.70%|72.50%|37.25%|
+|Z3.02-crypto-20@0.1.0|stress|216.67%|26.49%|23|8.179|2.259|14.45%|17.78%|6.73%|69.69%|39.71%|
+|Z3.02-crypto-30@0.1.0|main|244.70%|25.18%|24|9.716|2.396|14.39%|17.61%|6.70%|72.50%|37.22%|
+|Z3.02-crypto-30@0.1.0|stress|216.51%|26.32%|23|8.226|2.257|14.44%|17.79%|6.73%|69.69%|39.69%|
+|Z3.02-v7-10@0.1.0|main|243.26%|25.84%|24|9.412|2.391|14.41%|17.58%|6.68%|72.50%|37.52%|
+|Z3.02-v7-10@0.1.0|stress|216.42%|26.81%|23|8.072|2.258|14.47%|17.75%|6.71%|69.69%|39.88%|
+|Z3.02-v7-20@0.1.0|main|242.84%|25.83%|24|9.402|2.389|14.41%|17.58%|6.68%|72.50%|37.60%|
+|Z3.02-v7-20@0.1.0|stress|215.87%|26.80%|23|8.057|2.256|14.47%|17.75%|6.71%|69.69%|39.94%|
+|Z3.02-v7-30@0.1.0|main|242.42%|25.81%|24|9.391|2.387|14.41%|17.58%|6.68%|72.50%|37.68%|
+|Z3.02-v7-30@0.1.0|stress|215.33%|26.78%|23|8.041|2.253|14.47%|17.75%|6.71%|69.69%|40.01%|
+|Z3.02-10@0.1.0|main|243.61%|25.61%|24|9.512|2.392|14.40%|17.59%|6.69%|72.50%|37.41%|
+|Z3.02-10@0.1.0|stress|216.28%|26.64%|23|8.118|2.257|14.46%|17.76%|6.72%|69.69%|39.78%|
+|Z3.02-20@0.1.0|main|243.53%|25.37%|24|9.597|2.391|14.40%|17.60%|6.69%|72.50%|37.47%|
+|Z3.02-20@0.1.0|stress|215.58%|26.46%|23|8.149|2.253|14.45%|17.78%|6.72%|69.69%|39.84%|
+|Z3.02-30@0.1.0|main|243.44%|25.14%|24|9.685|2.390|14.39%|17.61%|6.69%|72.50%|37.52%|
+|Z3.02-30@0.1.0|stress|214.88%|26.27%|23|8.180|2.248|14.44%|17.79%|6.73%|69.69%|39.93%|
+|z2-scale-102@0.1.0|main|251.04%|26.32%|25|9.538|2.393|14.70%|17.92%|6.82%|73.95%|38.12%|
+|z2-scale-102@0.1.0|stress|223.17%|27.31%|24|8.172|2.261|14.76%|18.10%|6.85%|71.08%|40.46%|
+|z2-scale-105@0.1.0|main|262.27%|27.01%|25|9.711|2.393|15.13%|18.43%|7.02%|76.12%|39.09%|
+|z2-scale-105@0.1.0|stress|232.60%|28.02%|24|8.301|2.260|15.19%|18.61%|7.05%|73.17%|41.48%|
+|z2-scale-110@0.1.0|main|281.55%|28.15%|27|10.003|2.392|15.86%|19.28%|7.35%|79.75%|40.66%|
+|z2-scale-110@0.1.0|stress|248.69%|29.20%|27|8.517|2.259|15.92%|19.47%|7.39%|76.66%|43.14%|
+|z2-scale-115@0.1.0|main|301.52%|29.28%|29|10.300|2.392|16.58%|20.12%|7.69%|83.37%|42.23%|
+|z2-scale-115@0.1.0|stress|265.24%|30.36%|29|8.736|2.257|16.64%|20.33%|7.73%|80.14%|44.79%|
+</pre><p><a href="../../research/z3-trend-leverage_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-trend-leverage_20261219/protocol.json">protocol.json</a></td><td><code>7a2af38da078c3b0f8970e0fd25f8691685333a7957e70829895aa861b37f422</code></td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/report.md">report.md</a></td><td><code>3147811a167b01e80d82267689e94dbddc8e4ccc12c621d998f3ae472f3620f2</code></td></tr><tr><td><a href="../../research/z3-trend-leverage_20261219/results.json">results.json</a></td><td><code>06173e474b26347fb3bf12c65f0ec358aae1a29451e56fad8d0bc4aead192fc9</code></td></tr></tbody></table></div></section></main></body></html>

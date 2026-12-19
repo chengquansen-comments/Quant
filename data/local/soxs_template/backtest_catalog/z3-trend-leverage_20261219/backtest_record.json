@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-trend-leverage_20261219",
+  "title": "Z3.02 分仓与 Z2 恒定放大 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "258a49313f196184953be21416adb5a2097e1811c5ff4ddf7c4d6a176a74734e",
+  "method_sources": {
+    "协议 · protocol.json": "7a2af38da078c3b0f8970e0fd25f8691685333a7957e70829895aa861b37f422",
+    "结果内记录 · results.json": "d3256035e9d431d4c6c9df3e77b236c2eff3406c52e061e2f8aaf1da38bc87ed"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7a2af38da078c3b0f8970e0fd25f8691685333a7957e70829895aa861b37f422"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7a2af38da078c3b0f8970e0fd25f8691685333a7957e70829895aa861b37f422",
+    "report.md": "3147811a167b01e80d82267689e94dbddc8e4ccc12c621d998f3ae472f3620f2",
+    "results.json": "06173e474b26347fb3bf12c65f0ec358aae1a29451e56fad8d0bc4aead192fc9"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 14
+}

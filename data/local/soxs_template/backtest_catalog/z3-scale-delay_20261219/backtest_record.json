@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-scale-delay_20261219",
+  "title": "Z2 恒定放大金额延迟复核 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "59715b6d420968927a41b01ec698ad6bed63b4bbdcaa9b5bda5ce0b79816dc56",
+  "method_sources": {
+    "协议 · protocol.json": "b8a67c3182186f82974365f559f582e764fe82833878e5266a315cddf69c67a0",
+    "结果内记录 · results.json": "d96c4150f064bcf94a5630908fe41d45b40524278c9ed422c9365e917dee0aaa"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b8a67c3182186f82974365f559f582e764fe82833878e5266a315cddf69c67a0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b8a67c3182186f82974365f559f582e764fe82833878e5266a315cddf69c67a0",
+    "report.md": "07a73f2d4734d07f3262e92e6f3bb543bf5effdd20f44b1a44ce17e71bff37e6",
+    "results.json": "3a7bed9f712f8af5ece6651b98f43f19d02598c3adbe2f7d1a47bc93f9094237"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
