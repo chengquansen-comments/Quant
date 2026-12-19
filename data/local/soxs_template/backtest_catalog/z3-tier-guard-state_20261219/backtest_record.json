@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z3-tier-guard-state_20261219",
+  "title": "Z3.09 分档保证金 v0.2.1",
+  "status": "有结构化结果",
+  "methodology_sha256": "d14385042190f56d58f03deaf04572e77359d12cb2a4ae23f89ef9f32e803fc9",
+  "method_sources": {
+    "协议 · protocol.json": "cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d",
+    "结果内记录 · results.json": "d6427fdf0248db4a192fa7ada4d885d8c4ebac31549113593da6398351744119"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d",
+    "report.md": "97ddf593ee70b1d6d931dceb3489e3a727c87ce170bff915379c9971226ca3d8",
+    "results.json": "74b5bb4c2ba422e20c89e12c8a45bac04a42ea17c7f355fb5aeeba068358a741"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 7
+}

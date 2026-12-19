@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3.09 分档保证金 v0.2.1</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z3.09 分档保证金 v0.2.1</h1><div>z3-tier-guard-state_20261219 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>d14385042190f56d58f03deaf04572e77359d12cb2a4ae23f89ef9f32e803fc9</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.07-t30@0.1.0&quot;,
+  &quot;capital&quot;: 100000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;script&quot;: &quot;843b9adedb6e7dd841b7aecfd13fb4212869258fa3c144da0fe4b97b3f5c786c&quot;,
+    &quot;source&quot;: {
+      &quot;z3-pretrade_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;9170263b24eea341806a65091bf349945cbdef732f388059ec3d801336528b63&quot;,
+        &quot;protocol.json&quot;: &quot;54b084c566ab0794d58d251d32106660afd7808ff9632dd740dcdb4179bfe1f1&quot;,
+        &quot;report.md&quot;: &quot;d181625db56c68ec91d7b9ae3ed78a03040213e068ce8de1777b043db6fb694b&quot;,
+        &quot;results.json&quot;: &quot;2f36a1ddce0ecb1ea453340e1521d50b571f7a771ff0c291e592dc8144b8dd58&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      }
+    },
+    &quot;tiers&quot;: &quot;1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb&quot;
+  },
+  &quot;execution&quot;: &quot;按冻结07路径和上一轮可见目标，纽约共同日收盘在拟委托上限额，下一共同收盘实施。add以前次限制后当日持仓作存量，保留同向存量并同比压缩增加量；both按压力上限同比压缩全部拟仓。每日重新核定。按执行后合约净额映射回策略腿并扣额外调节费。每日固定账户规模重估档位，净值复利。&quot;,
+  &quot;parameters&quot;: {
+    &quot;precheck&quot;: &quot;拟执行严重冲击损失70/80/90点主成本以上58/36/10天，12/11/4段。&quot;,
+    &quot;primary&quot;: 0.85,
+    &quot;shocks&quot;: {
+      &quot;crypto&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;joint&quot;: [
+        -0.3,
+        -0.3,
+        -0.3,
+        -0.3,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;semi&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3,
+        -0.3,
+        -0.1
+      ],
+      &quot;severe&quot;: [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        0.45,
+        -0.45,
+        -0.15
+      ],
+      &quot;severe110&quot;: [
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        -0.44000000000000006,
+        0.49500000000000005,
+        -0.49500000000000005,
+        -0.165
+      ]
+    },
+    &quot;sizes&quot;: [
+      70000,
+      100000,
+      1000000
+    ],
+    &quot;symbols&quot;: [
+      &quot;BTCUSDT&quot;,
+      &quot;ETHUSDT&quot;,
+      &quot;SOLUSDT&quot;,
+      &quot;HYPEUSDT&quot;,
+      &quot;SOXSUSDT&quot;,
+      &quot;SOXLUSDT&quot;,
+      &quot;SPYUSDT&quot;
+    ],
+    &quot;threshold&quot;: 1.05
+  },
+  &quot;robustness&quot;: {
+    &quot;blocks&quot;: [
+      6,
+      8
+    ],
+    &quot;complete_search&quot;: false,
+    &quot;forward&quot;: false,
+    &quot;standard&quot;: &quot;z2-robustness@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;双成本较小Calmar；同组两邻档，延迟一收盘，等名义，间隔五空日内合并、逐段撤销。60日后504收益训练每126重选，拼接预先运行的净收益。假定USDT单一抵押、无其他持仓及负债。仅压力代理。另加严重冲击幅度乘1.10。&quot;,
+  &quot;strategy_id&quot;: &quot;z3-tier-guard&quot;,
+  &quot;strategy_version&quot;: &quot;0.2.1&quot;,
+  &quot;variants&quot;: {
+    &quot;Z3.09-add-80@0.2.1&quot;: [
+      &quot;add&quot;,
+      0.8
+    ],
+    &quot;Z3.09-add-85@0.2.1&quot;: [
+      &quot;add&quot;,
+      0.85
+    ],
+    &quot;Z3.09-add-90@0.2.1&quot;: [
+      &quot;add&quot;,
+      0.9
+    ],
+    &quot;Z3.09-both-80@0.2.1&quot;: [
+      &quot;both&quot;,
+      0.8
+    ],
+    &quot;Z3.09-both-85@0.2.1&quot;: [
+      &quot;both&quot;,
+      0.85
+    ],
+    &quot;Z3.09-both-90@0.2.1&quot;: [
+      &quot;both&quot;,
+      0.9
+    ]
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2026-07-29&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>d6427fdf0248db4a192fa7ada4d885d8c4ebac31549113593da6398351744119</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;z3-tier-guard&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 56 / 56 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">drawdown</th><th scope="col">calmar</th><th scope="col">sharpe</th></tr></thead><tbody><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / full</td><td>2.6339102</td><td>0.26316574</td><td>10.00856</td><td>2.3954063</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.07-t30@0.1.0 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-80@0.2.1 / full</td><td>2.5788086</td><td>0.26316574</td><td>9.7991807</td><td>2.3906087</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-80@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-80@0.2.1 / delay</td><td>2.5645656</td><td>0.26855245</td><td>9.5495893</td><td>2.3898746</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-80@0.2.1 / matched</td><td>2.6026656</td><td>0.2613358</td><td>9.9590853</td><td>2.3953364</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-85@0.2.1 / full</td><td>2.592571</td><td>0.26316574</td><td>9.8514764</td><td>2.389701</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-85@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-85@0.2.1 / delay</td><td>2.5821623</td><td>0.26855245</td><td>9.6151136</td><td>2.3896532</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-85@0.2.1 / matched</td><td>2.6171822</td><td>0.26218783</td><td>9.9820889</td><td>2.395369</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-90@0.2.1 / full</td><td>2.6085321</td><td>0.26316574</td><td>9.9121266</td><td>2.3914466</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-90@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-90@0.2.1 / delay</td><td>2.5936927</td><td>0.26855245</td><td>9.6580491</td><td>2.3887458</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-add-90@0.2.1 / matched</td><td>2.6262806</td><td>0.26272023</td><td>9.9964915</td><td>2.3953893</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-80@0.2.1 / full</td><td>2.5720446</td><td>0.26316574</td><td>9.7734783</td><td>2.3871183</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-80@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-80@0.2.1 / delay</td><td>2.5765595</td><td>0.26855245</td><td>9.5942509</td><td>2.394533</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-80@0.2.1 / matched</td><td>2.6009608</td><td>0.26123554</td><td>9.956382</td><td>2.3953326</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-85@0.2.1 / full</td><td>2.589982</td><td>0.26316574</td><td>9.8416381</td><td>2.3878337</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-85@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-85@0.2.1 / delay</td><td>2.5890305</td><td>0.26855245</td><td>9.6406884</td><td>2.3916132</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-85@0.2.1 / matched</td><td>2.617023</td><td>0.26217851</td><td>9.9818368</td><td>2.3953686</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-90@0.2.1 / full</td><td>2.6102588</td><td>0.26316574</td><td>9.9186876</td><td>2.3914625</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-90@0.2.1 / native</td><td>0.34984413</td><td>0.26316574</td><td>1.3293681</td><td>0.86803821</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-90@0.2.1 / delay</td><td>2.5948151</td><td>0.26855245</td><td>9.6622286</td><td>2.3881014</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / main / Z3.09-both-90@0.2.1 / matched</td><td>2.6263092</td><td>0.2627219</td><td>9.9965368</td><td>2.3953894</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / full</td><td>2.3209395</td><td>0.27495266</td><td>8.441233</td><td>2.2556237</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.07-t30@0.1.0 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-80@0.2.1 / full</td><td>2.2762593</td><td>0.27495266</td><td>8.2787317</td><td>2.248349</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-80@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-80@0.2.1 / delay</td><td>2.2648766</td><td>0.28006384</td><td>8.0870013</td><td>2.2473757</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-80@0.2.1 / matched</td><td>2.3006748</td><td>0.27351646</td><td>8.4114673</td><td>2.2554632</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-85@0.2.1 / full</td><td>2.2891989</td><td>0.27495266</td><td>8.3257927</td><td>2.2486354</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-85@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-85@0.2.1 / delay</td><td>2.2814854</td><td>0.28006384</td><td>8.1463049</td><td>2.2484924</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-85@0.2.1 / matched</td><td>2.3113473</td><td>0.27427388</td><td>8.4271507</td><td>2.2555478</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-90@0.2.1 / full</td><td>2.3068824</td><td>0.27495266</td><td>8.3901075</td><td>2.2527656</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-90@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-90@0.2.1 / delay</td><td>2.2926993</td><td>0.28006384</td><td>8.1863453</td><td>2.2487878</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-add-90@0.2.1 / matched</td><td>2.3171163</td><td>0.27468234</td><td>8.4356217</td><td>2.2555934</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-80@0.2.1 / full</td><td>2.2702258</td><td>0.27495266</td><td>8.2567877</td><td>2.245143</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-80@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-80@0.2.1 / delay</td><td>2.2751947</td><td>0.28006384</td><td>8.1238432</td><td>2.2518045</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-80@0.2.1 / matched</td><td>2.2992929</td><td>0.27341822</td><td>8.4094355</td><td>2.2554522</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-85@0.2.1 / full</td><td>2.2878759</td><td>0.27495266</td><td>8.320981</td><td>2.2474914</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-85@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-85@0.2.1 / delay</td><td>2.2865055</td><td>0.28006384</td><td>8.1642299</td><td>2.2500883</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-85@0.2.1 / matched</td><td>2.3111466</td><td>0.27425966</td><td>8.4268559</td><td>2.2555462</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-90@0.2.1 / full</td><td>2.3085624</td><td>0.27495266</td><td>8.3962175</td><td>2.2529926</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-90@0.2.1 / native</td><td>0.25470652</td><td>0.27495266</td><td>0.92636497</td><td>0.71160888</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-90@0.2.1 / delay</td><td>2.2926899</td><td>0.28006384</td><td>8.1863119</td><td>2.248045</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>results / stress / Z3.09-both-90@0.2.1 / matched</td><td>2.3171644</td><td>0.27468574</td><td>8.4356922</td><td>2.2555938</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>walk / main / base</td><td>3.5490263</td><td>0.26316574</td><td>13.485898</td><td>2.6292167</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>walk / main / selected</td><td>3.4719552</td><td>0.26316574</td><td>13.193037</td><td>2.6237373</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>walk / stress / base</td><td>3.0715392</td><td>0.27495266</td><td>11.171157</td><td>2.4803467</td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td>walk / stress / selected</td><td>3.0180052</td><td>0.27495266</td><td>10.976454</td><td>2.4732732</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z3.09 分档保证金 v0.2.1
+
+10 万 USDT 同规模压力代理。触线为严重冲击后权益不高于 1.05 倍维持保证金。
+
+|方案|成本|年化|回撤|Calmar|期末差|拟仓触线日|实施后触线日|实施后最低缓冲|受限日|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Z3.07-t30@0.1.0|main|263.39%|26.32%|10.009|+0.00%|1|1|-3.49%|0|
+|Z3.07-t30@0.1.0|stress|232.09%|27.50%|8.441|+0.00%|0|0|0.30%|0|
+|Z3.09-add-80@0.2.1|main|257.88%|26.32%|9.799|-7.61%|0|0|8.71%|41|
+|Z3.09-add-80@0.2.1|stress|227.63%|27.50%|8.279|-6.77%|0|0|8.77%|38|
+|Z3.09-add-85@0.2.1|main|259.26%|26.32%|9.851|-5.75%|0|0|8.71%|26|
+|Z3.09-add-85@0.2.1|stress|228.92%|27.50%|8.326|-4.85%|0|0|8.77%|18|
+|Z3.09-add-90@0.2.1|main|260.85%|26.32%|9.912|-3.56%|0|0|6.58%|15|
+|Z3.09-add-90@0.2.1|stress|230.69%|27.50%|8.390|-2.17%|0|0|6.46%|10|
+|Z3.09-both-80@0.2.1|main|257.20%|26.32%|9.773|-8.51%|0|0|8.71%|41|
+|Z3.09-both-80@0.2.1|stress|227.02%|27.50%|8.257|-7.66%|0|0|8.77%|39|
+|Z3.09-both-85@0.2.1|main|259.00%|26.32%|9.842|-6.10%|0|0|8.71%|26|
+|Z3.09-both-85@0.2.1|stress|228.79%|27.50%|8.321|-5.05%|0|0|8.77%|18|
+|Z3.09-both-90@0.2.1|main|261.03%|26.32%|9.919|-3.32%|0|0|6.66%|15|
+|Z3.09-both-90@0.2.1|stress|230.86%|27.50%|8.396|-1.91%|0|0|6.53%|10|
+</pre><p><a href="../../research/z3-tier-guard-state_20261219/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z3-tier-guard-state_20261219/protocol.json">protocol.json</a></td><td><code>cd22b34f1133ed2c14ed2be8ab166839ed26c57ef452826d3fd2e37d5f59385d</code></td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/report.md">report.md</a></td><td><code>97ddf593ee70b1d6d931dceb3489e3a727c87ce170bff915379c9971226ca3d8</code></td></tr><tr><td><a href="../../research/z3-tier-guard-state_20261219/results.json">results.json</a></td><td><code>74b5bb4c2ba422e20c89e12c8a45bac04a42ea17c7f355fb5aeeba068358a741</code></td></tr></tbody></table></div></section></main></body></html>
