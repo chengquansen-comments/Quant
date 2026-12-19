@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z2-sharing_20261219",
+  "title": "Z2 两仓共享额度 v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "23a6cc522045c236f4faafd7adf563e5ba63e1585387e1da57e59da6036ded5e",
+  "method_sources": {
+    "协议 · protocol.json": "22074a52be4540793a8b284099ff789a54b2d6cf5ba11b7002560e3c2b77b9da",
+    "结果内记录 · results.json": "ee7c642759acd040ff9342dd2cdc5751b7f5b7bb97289a1f29cf29ae621969c0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "22074a52be4540793a8b284099ff789a54b2d6cf5ba11b7002560e3c2b77b9da"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "22074a52be4540793a8b284099ff789a54b2d6cf5ba11b7002560e3c2b77b9da",
+    "report.md": "fdb581ebd8325d19216a673028ded7508fd70517b561e0e39193747f2508d9cc",
+    "results.json": "08f6dab34cf34c370e307b796202765c088c887da4218e9d7f5908af1b565184"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 19
+}
