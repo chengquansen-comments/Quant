@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z4-panel_20261220",
+  "title": "Z4-P@0.1.0 · Z3.73-20@0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "386f5b98fab801f304a78f3a6e87fee42ee1333050f8088e8176901d7ca3a573",
+  "method_sources": {
+    "协议 · protocol.json": "0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e",
+    "结果内记录 · results.json": "e6284b1eaa175084eab2086d77ff23c2c26f29eea712b64f96cdc71125a7f075"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e",
+    "report.md": "6bcbb702a83637b92c960b2eaea95ec6b862e2e317a7e0ecf7a8c7c363fc9128",
+    "results.json": "c007d2fdd454ecf56ffbb260072cee079e650dbd75c8d257a49c4182514f91dc",
+    "summary.json": "b0b60b2d7ada8feb3a55de6d21c4e7712352b4aa0a1391c0cc08117d956f9661"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

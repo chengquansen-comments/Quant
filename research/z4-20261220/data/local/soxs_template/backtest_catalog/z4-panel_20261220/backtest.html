@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z4-P@0.1.0 · Z3.73-20@0.1.0</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>Z4-P@0.1.0 · Z3.73-20@0.1.0</h1><div>z4-panel_20261220 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>386f5b98fab801f304a78f3a6e87fee42ee1333050f8088e8176901d7ca3a573</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z3.73-20@0.1.0&quot;,
+  &quot;capital&quot;: 100000.0,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;files&quot;: {
+      &quot;SOXX.json.gz3&quot;: &quot;e39865676c3ce398a1b170bf9e0a521b842a19d47ebe8fef4703d837b6b3febc&quot;,
+      &quot;main.json11&quot;: &quot;a2d2e922cb9b555633b548d9ceb8e0537442d9cc16cafac18f03d2116f3e4ca8&quot;,
+      &quot;marks.json4&quot;: &quot;6f7787b554bef1fadbc20219c79437e5f65f490f6bcd5e2fc8bba331e112f00f&quot;,
+      &quot;panel.py0&quot;: &quot;36e73cc7c8e0b1285bfd3c6fe35c716af80dcc3c7f6b0438366be259a779d177&quot;,
+      &quot;plans.json7&quot;: &quot;898f6066c5be332179d9fe4b7b5fd56dfa691d137a72ae661988211c7fdfe77a&quot;,
+      &quot;signal.json5&quot;: &quot;090f331527b97180459c226cca47e52097570c6fc3f4aafe497aa2057b944620&quot;,
+      &quot;stress.json12&quot;: &quot;12dcb762ac55ce3809aa0fe30f8b221b49e9ed229b6ae268f34be9e75903a851&quot;,
+      &quot;tiers.json6&quot;: &quot;1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb&quot;,
+      &quot;v7_input_export.json1&quot;: &quot;8bbe514cfec1f69e28e3340e92624e2acd44a9ed55c7c0359acd1f2da9d84317&quot;,
+      &quot;v7_order_inputs.json2&quot;: &quot;6da8f14a22d5efd9bd5b9ed2341d3ecb6c934fbb4ad62274f99b3ea37f875378&quot;,
+      &quot;z2_robustness.py10&quot;: &quot;4eb4ca331c301cf4e83ce9387b858bb96952f3189be3dfba5b1e7e0c91153c30&quot;,
+      &quot;z3_factorial77.py9&quot;: &quot;51dc8e04b678b35a6c0eb22e16b39ba37f60729a57155a12a117e35d10afadd7&quot;,
+      &quot;z3_short_lots.py8&quot;: &quot;ba9f74978fd435174314e57beb0d38b5c6c664fe25d7fbb8cac2f22d949a61c4&quot;
+    },
+    &quot;sources&quot;: {
+      &quot;z3-b60-qualification-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;397ee5b975708576846546b8d937d2ae10d9fb7467be6813647519a2bf314767&quot;,
+        &quot;protocol.json&quot;: &quot;6791231a674edf7e233e6190ffb2b546d79c37b709d23fee78ad0817240f2a90&quot;,
+        &quot;report.md&quot;: &quot;314d4faed621ebbb260ee706ee73221fbd24be61bf9a42f1c6ec920eedc26416&quot;,
+        &quot;results.json&quot;: &quot;048cfec5d39db9fdbaed6111a1b48b952d760af0f30c4f0912cb37e2a83a6884&quot;
+      },
+      &quot;z3-btc-short-final_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;5846a65d0936e3b86b851f19c1a4244a5f1e8ded55c2061f61f10131d75eb894&quot;,
+        &quot;protocol.json&quot;: &quot;5b1cda475f040383b35a2d1f2c0fde44a9a2cadbe02107755ef7e90f2dda230a&quot;,
+        &quot;report.md&quot;: &quot;a0cb4edfceb7114f4c3e0e5fbe2c868d2c6d3ea769a0b5bbc30a16905e53c411&quot;,
+        &quot;results.json&quot;: &quot;7ec92352ccbed83e6d48e994d658344a44a03c24560961c3fffc95b3ce3f6c64&quot;
+      },
+      &quot;z3-budget-79-audit_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;ecb4240b5905882fda9c9f5c858b8f6c8bd57e1e2598a271c61cc7c341789162&quot;,
+        &quot;protocol.json&quot;: &quot;0c69c9acfe6e625dd0607057e017ae7e0bc7c0e7af93d9985cc1e32deb7b71be&quot;,
+        &quot;report.md&quot;: &quot;a73bc8e35c200ca1d001fce8f40080bb3b3bd2984a89cd0ae818441f2e074849&quot;,
+        &quot;results.json&quot;: &quot;b866395147314072d71cf198e54051dc067ae5b2d84c9901c8a55a94911d2114&quot;
+      },
+      &quot;z3-budget-79_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;6dccb1bbb377b660d7741de93f5e0891a9c43adb019c4543af047e178b7a2a41&quot;,
+        &quot;protocol.json&quot;: &quot;55484fe653d7bfeb9cb9ace0126fada42c745c3b67199ab5abc94a7eca6a3077&quot;,
+        &quot;report.md&quot;: &quot;94ce0b6165486f3e182d73f00d9ba0c181bf0d8ac1cc83d69893e30408697369&quot;,
+        &quot;results.json&quot;: &quot;7e07b4a590e2a1e45920958c14ee9d2f2ad536c28e92d15c5f89f346e8a97859&quot;
+      },
+      &quot;z3-budget-overlap_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;a4461991be0fda03c05a27cb5246ff5e59cb9e925ea9d531566941b6b1881de7&quot;,
+        &quot;protocol.json&quot;: &quot;1bf4c3ed2dd3c88dfb76a0e6c5465046d5a8e2d136bb395d6b3537ab8c2add49&quot;,
+        &quot;report.md&quot;: &quot;eeaf5c38f180e11b8b2740e5bfae606e81c40a81cf4229aee79f208f0a4d6a5a&quot;,
+        &quot;results.json&quot;: &quot;274c1d24052ea7afae70d3f3d4d58251943cf72d8eaa062d735e47bd6dc2e370&quot;
+      },
+      &quot;z3-budget-shocks_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;ec9e189d628fb8dcd74368d0c68a422e892129520204237bdedfa8f8f595abe3&quot;,
+        &quot;protocol.json&quot;: &quot;8fcb12839938ad24184941053eff9de5bb559b846b99d3e53fdb06764d22721c&quot;,
+        &quot;report.md&quot;: &quot;5e135741c9739f9f8eb7b460d440b8f016f5fe271624cefc6c4b5b93b9b0bb8f&quot;,
+        &quot;results.json&quot;: &quot;1e94789821928aa5e3d4bd7b658c8b8185d5e01b5024a0be141175a3df09ea6a&quot;
+      },
+      &quot;z3-factorial-77-audit_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;9f38aefea8c738666714f6053a0e6e52b0fa47238a29761eb1b3f5f9ad25eb99&quot;,
+        &quot;protocol.json&quot;: &quot;b4aad0e4f43b77a898f8d5e1e0d31910e7e054551e2a48a65469c309b6748a3f&quot;,
+        &quot;report.md&quot;: &quot;9cb20c620319484d74a947e60b917f5dd7b8a658218ff9247bac7a965ae4ec5c&quot;,
+        &quot;results.json&quot;: &quot;68f3324865f38778c7e49d63799d19da596bc9d4b65496a112e2a6bd4580046e&quot;
+      },
+      &quot;z3-factorial-77_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;492672f0381b00b88234be4dd80494af42df99b764076eaaa5cc3c6d53565abb&quot;,
+        &quot;protocol.json&quot;: &quot;7dd6010a47235d42070844cc195e3000ab6509c95b9b17dc1758ab0dd0a6e556&quot;,
+        &quot;report.md&quot;: &quot;67939af36f094314205b13d0b96eace9b1a954b0de60cb0f69331e6898191afa&quot;,
+        &quot;results.json&quot;: &quot;497920331ca65dac51fb3fb6ad01e169a83b08538033c4bd070bd30573a11342&quot;
+      },
+      &quot;z3-marginal-budget_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;cbf766d4c7d8ca471be2c507152b3e4b095a38260a9b6ace703a1701b2290943&quot;,
+        &quot;protocol.json&quot;: &quot;7142a96bf3ee8aa1eb8a4250f52ee1181163b6458b8c94b557098870ffda6dc7&quot;,
+        &quot;report.md&quot;: &quot;bac01b9493b815d8dac79a9832e52107b2499616d40583d902ce245c236fd474&quot;,
+        &quot;results.json&quot;: &quot;9dd300bc1ed772b981afc02dec045e0d0046b009d41cdaf89f58db1f7bbd47ba&quot;
+      },
+      &quot;z3-no-short-gate_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;8a7fcbc477087f93c6ea4251d260a87f56a1928c12a97a0dbb9f593e2f8a4421&quot;,
+        &quot;protocol.json&quot;: &quot;08a88f27363f972f676911e3155259ae2e338c64d85a4077e64e1bbbd87d875b&quot;,
+        &quot;report.md&quot;: &quot;f0ee9463254e1deabee7f839d6ae39caa118282bd6b2dd09d5f596160436871b&quot;,
+        &quot;results.json&quot;: &quot;1b18ddf4d931a8b02896fb251797b288c27bac1d3118f6d6c30e29f64063a1d7&quot;
+      },
+      &quot;z3-short-exits_20261220&quot;: {
+        &quot;ledger.json&quot;: &quot;4544405367a8c8319e294e94fed6914ad96c8629d7a252b9a73dd3d260958791&quot;,
+        &quot;protocol.json&quot;: &quot;a14307853ee18f4d1e5c18b5dfdd12c917b9882a76a9a357a15227751a9e9d6e&quot;,
+        &quot;report.md&quot;: &quot;5cd7be5022eb08d67839d0bafd2ecbcf93a9f69c4be1a6067727f1cf20c60351&quot;,
+        &quot;results.json&quot;: &quot;9fb1cd496faf199c463ce5c714018c03361ae6394458fe2c93fd1fa988db4159&quot;
+      },
+      &quot;z3-sleeves-verified_20261219&quot;: {
+        &quot;ledger.json&quot;: &quot;addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac&quot;,
+        &quot;protocol.json&quot;: &quot;6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84&quot;,
+        &quot;results.json&quot;: &quot;e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd&quot;
+      }
+    }
+  },
+  &quot;execution&quot;: &quot;纽约共同收盘、北京08被动；复用Z3.62.2，历史V7日代理，原生合约另列。&quot;,
+  &quot;parameters&quot;: {
+    &quot;common&quot;: &quot;V7共享残差按期初资本分摊，独立加密以保护后原分量单独执行，成交按分钟归集。&quot;,
+    &quot;legs&quot;: [
+      &quot;BTCUSDT&quot;,
+      &quot;ETHUSDT&quot;,
+      &quot;SOLUSDT&quot;,
+      &quot;HYPEUSDT&quot;,
+      &quot;short-SOXX&quot;,
+      &quot;short-SMH&quot;,
+      &quot;long-SOXX&quot;,
+      &quot;long-SMH&quot;
+    ],
+    &quot;tools&quot;: [
+      &quot;BTCUSDT&quot;,
+      &quot;ETHUSDT&quot;,
+      &quot;SOLUSDT&quot;,
+      &quot;HYPEUSDT&quot;,
+      &quot;SOXS&quot;,
+      &quot;SOXL&quot;,
+      &quot;SPY&quot;
+    ],
+    &quot;variants&quot;: [
+      &quot;Z4-P-BTCUSDT@0.1.0&quot;,
+      &quot;Z4-P-ETHUSDT@0.1.0&quot;,
+      &quot;Z4-P-SOLUSDT@0.1.0&quot;,
+      &quot;Z4-P-HYPEUSDT@0.1.0&quot;,
+      &quot;Z4-P-short-SOXX@0.1.0&quot;,
+      &quot;Z4-P-short-SMH@0.1.0&quot;,
+      &quot;Z4-P-long-SOXX@0.1.0&quot;,
+      &quot;Z4-P-long-SMH@0.1.0&quot;
+    ]
+  },
+  &quot;scoring&quot;: &quot;目标及原净值逐日复现，仓位数量及费用复算，先验支持度。&quot;,
+  &quot;strategy_id&quot;: &quot;Z4-P&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>e6284b1eaa175084eab2086d77ff23c2c26f29eea712b64f96cdc71125a7f075</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z4-P&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 4 / 4 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th></tr></thead><tbody><tr><td><a href="../../research/z4-panel_20261220/results.json">results.json</a></td><td>results / main</td><td>2.0941832</td></tr><tr><td><a href="../../research/z4-panel_20261220/results.json">results.json</a></td><td>results / stress</td><td>1.8659269</td></tr><tr><td><a href="../../research/z4-panel_20261220/summary.json">summary.json</a></td><td>main</td><td>2.0941832</td></tr><tr><td><a href="../../research/z4-panel_20261220/summary.json">summary.json</a></td><td>stress</td><td>1.8659269</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># Z4-P@0.1.0 · Z3.73-20@0.1.0
+
+|成本|最大逐期差 USDT|终值|
+|---|---:|---:|
+|main|9.69e-08|34649110.21|
+|stress|8.49e-08|23301699.20|
+</pre><p><a href="../../research/z4-panel_20261220/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z4-panel_20261220/protocol.json">protocol.json</a></td><td><code>0be32948fffe9a1236302230403fa01476a6a6656a7bf2c6a6014838d9354c7e</code></td></tr><tr><td><a href="../../research/z4-panel_20261220/report.md">report.md</a></td><td><code>6bcbb702a83637b92c960b2eaea95ec6b862e2e317a7e0ecf7a8c7c363fc9128</code></td></tr><tr><td><a href="../../research/z4-panel_20261220/results.json">results.json</a></td><td><code>c007d2fdd454ecf56ffbb260072cee079e650dbd75c8d257a49c4182514f91dc</code></td></tr><tr><td><a href="../../research/z4-panel_20261220/summary.json">summary.json</a></td><td><code>b0b60b2d7ada8feb3a55de6d21c4e7712352b4aa0a1391c0cc08117d956f9661</code></td></tr></tbody></table></div></section></main></body></html>
