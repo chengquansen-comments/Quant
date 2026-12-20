@@ -123,7 +123,7 @@
  "data/local/soxs_template/research_champions/active_z3.json": "95d15a5dfcc677326a0ed7eb93912e3024ce522abe674bd0e2ea11cf32e93e54",
  "data/local/soxs_template/research_champions/Z2-v1.3.0.json": "54e2731af2a8c5e406025e95af1f45c19db93ce558d067694017b1411b774ac7",
  "data/local/soxs_template/research_champions/Z3.73-20-v0.1.0.json": "75b0d07e24edf1ae90c544984a23bc6c95b4bc9f3f09ac42256059dc92ea2097",
- "README.md": "119cf78eb77c6cbfc1f87d46fa1faa5574ac186f047edd561a18449f35bde48c",
+ "README.md": "2f411e59a47d3df3111584d7f172ef7337ad38f0cd6ede05595d6cc576db60f7",
  "tools/data_center/alpaca.py": "4ffe161fa44906542fc7600f081f64f88ffc38a9e3581e719b20a6e2f5d30064",
  "tools/data_center/controls.py": "62cc1c2c2e118336cd80e9b3d7306c60937d63ad6bb9f3be6faddc841a7a596f",
  "tools/data_center/macro.py": "844a0c36403f8adaf11c1a24e59658b5b7e02e9a199fde23804f0ee433719e96",
@@ -698,5 +698,15 @@
  "data/local/soxs_template/research/z3-execution-calibration-93_20261220/report.md": "6d2482a8a6bc18de303218ff7247075653d828d936a62edcca5515cedae1d96a",
  "data/local/soxs_template/research/z3-execution-calibration-93_20261220/results.json": "e06ae769a662090e596650da49d24570025f6da87608d494996e49ef12b626d7",
  "Z3-84-shadow.md": "453d43d313bc5bd1ca84130895aa64b624aabdd4d9812e763947bf908a71ea0b",
- "verify_shadow84.py": "43db9174dce6f4bb61c18e46f2344f471fc4e71803cf39904a3968e50dcb10c1"
+ "verify_shadow84.py": "43db9174dce6f4bb61c18e46f2344f471fc4e71803cf39904a3968e50dcb10c1",
+ "data/local/soxs_template/backtest_catalog/z3-market-94.html": "56caa0aae2eb1f0438dd418cdd370aa45e06a69b66a04830d445b68ce0af0246",
+ "data/local/soxs_template/backtest_catalog/z3-market-94.binding.json": "1bdd00920a9619d4a878ba2944cb0eab5a4fdb8da39fa1f55fed19cf73e0d659",
+ "tools/soxs_template/z3_market94.py": "f0d1710c3e9660b890b5344e6d45901b06eea56ff5d027fa79a5395928ad5fb0",
+ "data/local/soxs_template/research/z3-market-94-retry_20261220/ledger.json": "f0be8b281c66a6b6d7e2a8587a6db097e9bcfc51b090d1dc1d8687b7df2e0245",
+ "data/local/soxs_template/research/z3-market-94-retry_20261220/protocol.json": "b14101bbb6d606a857d522940075704f36e3740aabc7be476a6a0d66b5bb61e1",
+ "data/local/soxs_template/research/z3-market-94-retry_20261220/results.json": "8a68e50cf5107a0c07d405e596a2fb0ad2203f4473a0b32ed29e03ca613b444b",
+ "data/local/soxs_template/research/z3-market-94-retry_20261220/report.md": "0cf9d4585403b5a2ddf0effdcb207d2bb7122f6ee6ea689beea5bc53eda9e591",
+ "data/local/soxs_template/research/z3-market-94_20261220/failed_run.json": "5ee304ec102c15bbc2fd29ff82bdb4791845a1e6f8de7bc0134de76e147fe86c",
+ "data/local/soxs_template/research/z3-market-94_20261220/protocol.json": "51bdd88c1062d8a3da6943f6d2d58bfd662d7ca7fd2c8e09bae3760e0265408d",
+ "Z3-94.md": "26e47686a3425d96bbe34e00d8995a6d144fc06828511338f38348a308c855c8"
 }
