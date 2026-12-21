@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>投机实验室 · 交易方法研究手册</title>
+<style>
+:root{--ink:#18282f;--muted:#52656c;--warm:#a4371b;--paper:#f7f6f1;--line:#cdd5d2;--teal:#11625a;--cream:#f7e9da}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1180px,92%);margin:0 auto 80px}
+header{border-top:5px solid var(--ink);padding:22px 0 14px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4.7vw,55px);line-height:1.24;letter-spacing:-.045em;font-family:"Songti SC","SimSun",serif}
+h1 span{display:block;font:600 13px/1.7 Consolas,monospace;letter-spacing:1px;color:var(--warm);margin-bottom:9px}
+h2{font-size:clamp(20px,2.1vw,26px);line-height:1.42;letter-spacing:-.018em}
+h3{font-size:17px;line-height:1.6}
+button,input,select{font:inherit;border:1px solid #c5cecb;border-radius:5px;min-height:40px;padding:6px 13px;background:#fff;color:var(--ink);max-width:100%}
+a{color:var(--teal);text-underline-offset:4px}
+button{cursor:pointer}button:hover,select:hover{background:#eef1eb;border-color:#63867f}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db812a;outline-offset:2px}
+button.active,.primary{color:#fff;background:var(--ink);border-color:var(--ink)}
+.primary:hover{background:var(--teal)}
+.muted,small{font-size:14px;color:var(--muted)}#reset{flex:none}
+#summary{margin:5px 0 10px}.guide{font-size:14px;margin-bottom:18px;color:var(--muted);max-width:920px}
+summary{cursor:pointer;color:var(--teal)}.guide p{margin-top:6px}
+nav{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow:auto}
+nav button{border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap;padding:10px 0;border-radius:0}
+nav button.active{background:transparent;color:var(--warm);border-bottom-color:var(--warm);font-weight:700}
+form{display:flex;gap:9px;flex-wrap:wrap;padding:20px 0 14px}#search{flex:1;min-width:120px;width:100%;padding-inline:16px}
+#filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}#filter select,#filter input{font-size:14px}
+#layout{display:grid;grid-template-columns:202px minmax(0,1fr);gap:35px;margin-top:15px;align-items:start}
+aside{position:sticky;top:18px;display:flex;flex-direction:column;gap:3px}
+aside button{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:5px 9px;background:none;border-color:transparent}
+aside span{font-size:13px;font-variant-numeric:tabular-nums;opacity:.85}
+#status{margin-bottom:10px}#results{display:grid;gap:18px;overflow-wrap:anywhere;min-width:0}
+article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,30px)}
+article .top{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.overline{color:var(--warm);font-weight:650}
+.lead{font-size:17px;margin:12px 0 18px}
+dl{display:grid;grid-template-columns:100px 1fr;gap:12px 14px;margin:16px 0 20px}
+dt{color:var(--teal);font-size:15px;font-weight:650}dd{margin:0}
+.evidence{border-top:1px solid var(--line);padding-top:11px}
+.evidence summary{font-size:15px}
+.ref{border-left:2px solid #d79765;padding-left:14px;margin:14px 0 4px}
+.ref p{font-size:15px}.ref a,.plain{font-size:14px}
+.plain{color:var(--teal);border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:0 3px;min-height:0}
+.dates{font:14px/1.7 Consolas,monospace;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:14px}
+#more{margin-top:20px}mark{background:#ffe39f;color:inherit}
+#pair{margin:18px 0}#pair select{width:100%}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.compare article{padding:20px;min-width:0;overflow-wrap:anywhere}.compare dl{display:block}.compare dd{margin-bottom:12px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.quick button{font-size:14px}
+dialog{width:min(920px,96vw);max-height:90dvh;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:0}
+dialog::backdrop{background:#0a1e28aa}dialog header{position:sticky;top:0;background:#fff;border-top:4px solid var(--teal);border-bottom:1px solid var(--line);padding:16px 20px;z-index:1}
+dialog h3{font-size:16px}#close{flex:none}#transcript{padding:4px 20px 24px}
+#transcript p{margin:12px 0;padding:10px;scroll-margin-top:175px;line-height:2}
+#transcript p.focus{background:#f8eddc}#transcript a{font:14px Consolas,monospace;margin-right:12px}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ #layout{display:block}aside{position:static;display:flex;flex-direction:row;flex-wrap:wrap;margin:0 0 14px;gap:5px}aside button{font-size:13px;min-height:33px;padding:3px 7px;border:1px solid var(--line)}aside span{display:none}
+ body{font-size:15px}nav{gap:18px}.compare{grid-template-columns:1fr}dl{display:block}dd{margin-bottom:8px}
+ header{align-items:start}h1{font-size:clamp(24px,5.5vw,34px)}h1 span{font-size:11px;margin-bottom:4px;letter-spacing:.45px}#reset{font-size:13px;padding:4px 8px;min-height:35px}
+ #summary{font-size:13px}.lead{font-size:16px}#transcript{padding:0 7px 16px}#transcript p{scroll-margin-top:230px}dialog header{padding:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1><span>SPECULATION LAB　/　研究手册 1.0</span>投机实验室</h1><button id="reset">重置筛选</button></header>
+<p id="summary" class="muted"></p>
+<details class="guide"><summary>来源与阅读说明</summary><p id="info"></p></details>
+<nav id="modes" aria-label="视图"></nav>
+<form id="form">
+<input type="search" aria-label="搜索" id="search" placeholder="搜交易员、方法或问题，例如 外包线、Fabio、止损">
+<button class="primary" type="submit">搜索</button>
+<div id="filter" hidden>
+<select id="kind" aria-label="视频类型"><option value="">全部类型</option><option>常规视频</option><option>Shorts</option><option>直播回放</option></select>
+<select id="access" aria-label="资料状态"><option value="saved">有中文文稿</option><option value="">全部目录</option><option value="related">可对照长片</option><option value="unread">缺文稿</option><option value="members">会员条目</option></select>
+<label>截至 <input type="date" id="cut"></label>
+</div>
+</form>
+<section id="pair" hidden></section>
+<div id="layout"><aside id="topics" aria-label="主题"></aside>
+<section><p id="status" role="status" class="muted"></p><div id="results"></div><button id="more" hidden>加载更多</button></section></div>
+</main>
+<dialog id="modal"><header><div><h3 id="dialogtitle"></h3><div id="meta" class="muted"></div></div><button id="close">关闭</button></header><div id="transcript"></div></dialog>
+<script type="application/json" id="payload">__LAB_DATA__</script>
+<script>
+"use strict";
+const {cards,themes,stats,videos,reading,status:labels}=JSON.parse(document.getElementById("payload").textContent);
+const $=id=>document.getElementById(id);
+const local=videos.length>0;
+const byId=new Map(videos.map(v=>[v.id,v]));
+const times=cards.flatMap(c=>c.refs.map(r=>({...r,c}))).sort((a,b)=>a.date.localeCompare(b.date)||a.sec-b.sec);
+const views=["知识卡","方法对照","跨期索引"];
+views.push(local?"逐期文稿":"逐期导读");
+const fmt=n=>n.toLocaleString("zh-CN");
+const stamp=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+const watch=(id,t=0)=>"https://www.youtube.com/watch?v="+id+"&t="+t+"s";
+const norm=s=>s.toLowerCase().replace(/\s/g,"");
+let mode=0,key="",term="",take=14;
+function add(node,tag,text="",cls=""){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ if(cls)el.className=cls;
+ node.append(el);
+ return el;
+}
+function btn(node,text,callback,cls=""){
+ const b=add(node,"button",text,cls);
+ b.type="button";b.onclick=callback;
+ return b;
+}
+function link(node,text,href){
+ const a=add(node,"a",text);
+ a.href=href;a.rel="noopener noreferrer";a.target="_blank";
+ return a;
+}
+function highlight(el,text,query){
+ const parts=query.split("").map(c=>c.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&"));
+ const hit=query?new RegExp(parts.join("\\s*"),"i").exec(text):null;
+ if(!hit){el.append(text);return}
+ el.append(text.slice(0,hit.index));
+ add(el,"mark",hit[0]);
+ el.append(text.slice(hit.index+hit[0].length));
+}
+function read(id,seq,q=""){
+ const v=byId.get(id);
+ $("dialogtitle").textContent=v.title;
+ $("meta").replaceChildren();
+ $("meta").append([v.date,v.kind,v.language,...v.flags].filter(Boolean).join(" · ")+"　");
+ link($("meta"),"纯文本 TXT","text/"+id+".txt");
+ const root=$("transcript");root.replaceChildren();
+ v.spans.forEach(([a,b,body],i)=>{
+    const p=add(root,"p","",seq===i?"focus":"");
+    const at=Math.floor(a/1000);
+    link(p,stamp(at),watch(id,at)).title="回看原视频至 "+stamp(b/1000);
+    highlight(p,body,q);
+ });
+ $("modal").showModal();
+ $("modal").scrollTop=0;
+ if(seq>0)root.children[seq].scrollIntoView({block:"start"});
+}
+function reference(root,r){
+ const el=add(root,"div","","ref");
+ add(el,"strong",r.label,"overline");
+ add(el,"p",r.point);
+ link(el,r.date+"　"+stamp(r.sec)+" ↗",watch(r.id,r.sec));
+ if(local){el.append("　");btn(el,"读上下文",()=>read(r.id,r.seq),"plain")}
+}
+function card(root,c,expanded=false,compact=false){
+ const el=add(root,"article");
+ const top=add(el,"div","","top");
+ add(top,"span",themes[c.key].name,"overline");
+ add(top,"span",c.scope);
+ add(top,"span",c.source);
+ add(el,"h2",c.title);
+ add(el,"p",c.idea,"lead");
+ const table=add(el,"dl");
+ for(const [title,field] of [["节目规则","rule"],["失效与例外","risk"],["复核方法","audit"]]){
+    add(table,"dt",title);add(table,"dd",c[field]);
+ }
+ const sources=add(el,"details","","evidence");
+ sources.open=expanded;
+ add(sources,"summary","回看 "+c.refs.length+" 处讲解");
+ c.refs.forEach(r=>reference(sources,r));
+ if(!compact){
+    const actions=add(el,"div","","actions");
+    btn(actions,"与其他方法对照",()=>{left=cards.indexOf(c);if(right===left)right=(left+1)%cards.length;switchMode(1)},"plain");
+ }
+}
+function include(v){
+ if($("kind").value&&$("kind").value!==v.kind)return false;
+ if($("cut").value&&(!v.date||v.date>$("cut").value))return false;
+ const access=$("access").value;
+ if(access==="related")return !!v.related;
+ if(access==="unread")return v.status!=="saved";
+ return !access||v.status===access;
+}
+function inKey(v,k){
+ return !k||(k==="none"?!v.topics.length:v.topics.includes(k));
+}
+function episode(v,i){
+ const el=add($("results"),"article");
+ const top=add(el,"div","","top");
+ add(top,"span",v.date||"日期未核","dates");
+ add(top,"span",v.kind);
+ add(top,"span",labels[v.status],"overline");
+ if(v.topics.length)add(top,"span",v.topics.map(k=>themes[k].name).join(" · "));
+  add(el,"h3",v.guide||v.title);
+  if(v.guide){
+    const original=add(el,"details","","muted");
+    add(original,"summary","原片标题");
+    add(original,"p",v.title);
+  }
+ if(v.spans.length){
+   const [a,b,body]=v.spans[i];
+   highlight(add(el,"p","","lead"),body,term);
+   const actions=add(el,"div","","actions");
+   btn(actions,"读上下文",()=>read(v.id,i,term),"plain");
+   btn(actions,"从头读",()=>read(v.id,0,term),"plain");
+   link(actions,"原视频 "+stamp(a/1000)+" ↗",watch(v.id,Math.floor(a/1000)));
+   link(actions,"TXT","text/"+v.id+".txt");
+   add(actions,"small",[v.paragraphs+" 段",...v.flags].join(" · "));
+ }else{
+   if(v.intro)highlight(add(el,"p","", "lead"),"节目简介节选　"+v.intro,term);
+   add(el,"small","缺少可用文稿，主题按标题初筛。　");
+   link(el,"原视频 ↗",watch(v.id));
+ }
+ if(v.related){
+    const related=byId.get(v.related);
+    if(!$("cut").value||related.date<=$("cut").value){
+      const row=add(el,"div","","actions");
+      add(row,"small","简介开头相同");
+      btn(row,"阅读相关长片 · "+(related.guide||related.title),()=>read(related.id,0,term),"plain");
+    }
+ }
+}
+const pairs=[
+ ["同名三背离","两个‘三背离’","David 为什么"],
+ ["突破与回踩","开盘创高","同一种 VCP"],
+ ["事件与技术","EP 跳空","VCP 为什么"],
+ ["顺势与逆向","BNF 的","跌破布林"],
+ ["交易成本","外包线的","为什么 15"],
+ ["杠杆与分仓","没有加仓","一笔亏 10%"],
+ ["指标重测","枢轴点从推荐","历史图上的信号"],
+ ["信号与止损","信号画在","ATR 止损"]
+];
+const findCard=prefix=>cards.findIndex(c=>c.title.startsWith(prefix));
+let left=findCard(pairs[0][1]),right=findCard(pairs[0][2]);
+function compare(){
+ const el=$("pair");el.replaceChildren();
+ add(el,"p","选择一个对读主题，或分别切换两张卡。","muted");
+ const presets=add(el,"div","","quick");
+ for(const [name,a,b] of pairs)btn(presets,name,()=>{left=findCard(a);right=findCard(b);compare()},left===findCard(a)&&right===findCard(b)?"active":"");
+ const cols=add(el,"div","","compare");
+ [left,right].forEach((idx,col)=>{
+   const parent=add(cols,"div");
+   const select=add(parent,"select");
+   select.style.marginBottom="12px";
+   select.setAttribute("aria-label",col?"右侧方法":"左侧方法");
+   cards.forEach((c,i)=>{
+     const op=add(select,"option",c.title);op.value=String(i);op.selected=i===idx;
+   });
+   select.onchange=()=>{if(col)right=Number(select.value);else left=Number(select.value);compare()};
+   card(parent,cards[idx],true,true);
+ });
+}
+function switchMode(next){
+ mode=next;key="";term="";$("search").value="";render();
+}
+function render(reset=true){
+ if(reset)take=14;
+ $("modes").replaceChildren();
+ views.forEach((v,i)=>btn($("modes"),v,()=>switchMode(i),i===mode?"active":""));
+ $("pair").hidden=mode!==1;
+ $("form").hidden=$("layout").hidden=mode===1;
+ if(mode===1){compare();return}
+ $("filter").hidden=mode!==3||!local;
+ $("search").placeholder=mode===3?(local?"搜标题、交易员或中文正文":"搜交易员或导读"):"搜交易员或方法，如 外包线、Fabio";
+ $("topics").replaceChildren();
+ $("results").replaceChildren();
+ const list=mode===0?cards:mode===2?times:local?videos.filter(include):reading;
+ const category=(x,k)=>mode===3?(local?inKey(x,k):!k||x.topic===k):!k||(mode===2?x.c.key:x.key)===k;
+ for(const k of ["",...Object.keys(themes),...(mode===3&&local?["none"]:[])]){
+   const b=btn($("topics"),k==="none"?"主题待核":k?themes[k].name:"全部主题",()=>{key=k;render()},key===k?"active":"");
+   add(b,"span",list.filter(x=>category(x,k)).length);
+ }
+ const hits=[];
+ for(const x of list){
+   if(!category(x,key))continue;
+   if(mode===3){
+     if(!local){
+       if(!term||norm(x.name+x.date+themes[x.topic].name).includes(term))hits.push(x);
+       continue;
+     }
+     const idx=term?x.spans.findIndex(s=>norm(s[2]).includes(term)):-1;
+     if(term&&idx<0&&!norm([x.title,x.guide,x.id,x.spans.length?"":x.intro,...x.people,...x.topics.map(k=>themes[k].name)].join(" ")).includes(term))continue;
+     hits.push([x,idx>=0?idx:x.first]);
+   }else{
+     const c=mode===2?x.c:x;
+     const data=mode===2?[x.date,x.point,x.label,c.title,c.scope,themes[c.key].name]:[c.title,c.scope,c.source,c.idea,c.rule,c.risk,c.audit,themes[c.key].name,...c.refs.map(r=>r.point)];
+     if(!term||norm(data.join(" ")).includes(term))hits.push(x);
+   }
+ }
+ $("status").textContent=hits.length+(mode===0?" 张卡 · 规则按节目转述，复核方法为整理者分析":mode===2?" 处讲解 · 按上传日期排列":local?" 期 · 缺文稿条目单独标明来源":" 期 · 按主题重新概括的常规视频");
+ for(const x of hits.slice(0,take)){
+   if(mode===0)card($("results"),x,take===14&&x===hits[0]);
+   else if(mode===2){
+      const el=add($("results"),"article");add(el,"h3",x.c.title);reference(el,x);
+   }else if(local)episode(...x);
+   else{
+     const a=add($("results"),"article");
+     add(a,"div",x.date+"　·　"+themes[x.topic].name,"muted");
+     link(a,x.name+" ↗",watch(x.id));
+   }
+ }
+ if(!hits.length)add($("results"),"p","没有匹配结果。请缩短关键词或重置筛选。");
+ $("more").hidden=hits.length<=take;
+}
+$("summary").textContent=stats.first+" 至 "+stats.last+"　·　"+stats.saved+" 份中文文稿　·　"+stats.cards+" 张知识卡　·　"+stats.refs+" 处讲解";
+$("info").textContent="目录共 "+stats.total+" 期。手册从 "+stats.sources+" 期重点节目的字幕整理，业绩、身份和交易细节按节目转述，未独立复算。多期节目可能重复同一交易。"+
+ (local?"文稿按段落检索，忽略空格。时间点可跳回原片。选择全部目录可查看缺失项和节目简介。若短片简介前 48 个中英文字符或数字与唯一一部有文稿的长片相同，提供相关长片入口。截止日期筛选会排除未知日期。":"此版含中文研究卡、方法对照、逐期导读和原视频时间链接。");
+$("form").onsubmit=e=>{e.preventDefault();term=norm($("search").value).slice(0,100);render()};
+$("search").oninput=()=>{if(!$("search").value&&term){term="";render()}};
+$("reset").onclick=()=>{$("form").reset();key=term="";left=findCard(pairs[0][1]);right=findCard(pairs[0][2]);render()};
+$("close").onclick=()=>$("modal").close();
+$("more").onclick=()=>{take+=20;render(false)};
+for(const k of ["kind","access","cut"])$(k).onchange=()=>render();
+render();
+</script>
+</body>
+</html>

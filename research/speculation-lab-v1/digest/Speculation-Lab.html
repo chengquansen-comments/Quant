@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>投机实验室 · 交易方法研究手册</title>
+<style>
+:root{--ink:#18282f;--muted:#52656c;--warm:#a4371b;--paper:#f7f6f1;--line:#cdd5d2;--teal:#11625a;--cream:#f7e9da}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1180px,92%);margin:0 auto 80px}
+header{border-top:5px solid var(--ink);padding:22px 0 14px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4.7vw,55px);line-height:1.24;letter-spacing:-.045em;font-family:"Songti SC","SimSun",serif}
+h1 span{display:block;font:600 13px/1.7 Consolas,monospace;letter-spacing:1px;color:var(--warm);margin-bottom:9px}
+h2{font-size:clamp(20px,2.1vw,26px);line-height:1.42;letter-spacing:-.018em}
+h3{font-size:17px;line-height:1.6}
+button,input,select{font:inherit;border:1px solid #c5cecb;border-radius:5px;min-height:40px;padding:6px 13px;background:#fff;color:var(--ink);max-width:100%}
+a{color:var(--teal);text-underline-offset:4px}
+button{cursor:pointer}button:hover,select:hover{background:#eef1eb;border-color:#63867f}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db812a;outline-offset:2px}
+button.active,.primary{color:#fff;background:var(--ink);border-color:var(--ink)}
+.primary:hover{background:var(--teal)}
+.muted,small{font-size:14px;color:var(--muted)}#reset{flex:none}
+#summary{margin:5px 0 10px}.guide{font-size:14px;margin-bottom:18px;color:var(--muted);max-width:920px}
+summary{cursor:pointer;color:var(--teal)}.guide p{margin-top:6px}
+nav{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow:auto}
+nav button{border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap;padding:10px 0;border-radius:0}
+nav button.active{background:transparent;color:var(--warm);border-bottom-color:var(--warm);font-weight:700}
+form{display:flex;gap:9px;flex-wrap:wrap;padding:20px 0 14px}#search{flex:1;min-width:120px;width:100%;padding-inline:16px}
+#filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}#filter select,#filter input{font-size:14px}
+#layout{display:grid;grid-template-columns:202px minmax(0,1fr);gap:35px;margin-top:15px;align-items:start}
+aside{position:sticky;top:18px;display:flex;flex-direction:column;gap:3px}
+aside button{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:5px 9px;background:none;border-color:transparent}
+aside span{font-size:13px;font-variant-numeric:tabular-nums;opacity:.85}
+#status{margin-bottom:10px}#results{display:grid;gap:18px;overflow-wrap:anywhere;min-width:0}
+article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,30px)}
+article .top{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.overline{color:var(--warm);font-weight:650}
+.lead{font-size:17px;margin:12px 0 18px}
+dl{display:grid;grid-template-columns:100px 1fr;gap:12px 14px;margin:16px 0 20px}
+dt{color:var(--teal);font-size:15px;font-weight:650}dd{margin:0}
+.evidence{border-top:1px solid var(--line);padding-top:11px}
+.evidence summary{font-size:15px}
+.ref{border-left:2px solid #d79765;padding-left:14px;margin:14px 0 4px}
+.ref p{font-size:15px}.ref a,.plain{font-size:14px}
+.plain{color:var(--teal);border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:0 3px;min-height:0}
+.dates{font:14px/1.7 Consolas,monospace;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:14px}
+#more{margin-top:20px}mark{background:#ffe39f;color:inherit}
+#pair{margin:18px 0}#pair select{width:100%}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.compare article{padding:20px;min-width:0;overflow-wrap:anywhere}.compare dl{display:block}.compare dd{margin-bottom:12px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.quick button{font-size:14px}
+dialog{width:min(920px,96vw);max-height:90dvh;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:0}
+dialog::backdrop{background:#0a1e28aa}dialog header{position:sticky;top:0;background:#fff;border-top:4px solid var(--teal);border-bottom:1px solid var(--line);padding:16px 20px;z-index:1}
+dialog h3{font-size:16px}#close{flex:none}#transcript{padding:4px 20px 24px}
+#transcript p{margin:12px 0;padding:10px;scroll-margin-top:175px;line-height:2}
+#transcript p.focus{background:#f8eddc}#transcript a{font:14px Consolas,monospace;margin-right:12px}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ #layout{display:block}aside{position:static;display:flex;flex-direction:row;flex-wrap:wrap;margin:0 0 14px;gap:5px}aside button{font-size:13px;min-height:33px;padding:3px 7px;border:1px solid var(--line)}aside span{display:none}
+ body{font-size:15px}nav{gap:18px}.compare{grid-template-columns:1fr}dl{display:block}dd{margin-bottom:8px}
+ header{align-items:start}h1{font-size:clamp(24px,5.5vw,34px)}h1 span{font-size:11px;margin-bottom:4px;letter-spacing:.45px}#reset{font-size:13px;padding:4px 8px;min-height:35px}
+ #summary{font-size:13px}.lead{font-size:16px}#transcript{padding:0 7px 16px}#transcript p{scroll-margin-top:230px}dialog header{padding:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1><span>SPECULATION LAB　/　研究手册 1.0</span>投机实验室</h1><button id="reset">重置筛选</button></header>
+<p id="summary" class="muted"></p>
+<details class="guide"><summary>来源与阅读说明</summary><p id="info"></p></details>
+<nav id="modes" aria-label="视图"></nav>
+<form id="form">
+<input type="search" aria-label="搜索" id="search" placeholder="搜交易员、方法或问题，例如 外包线、Fabio、止损">
+<button class="primary" type="submit">搜索</button>
+<div id="filter" hidden>
+<select id="kind" aria-label="视频类型"><option value="">全部类型</option><option>常规视频</option><option>Shorts</option><option>直播回放</option></select>
+<select id="access" aria-label="资料状态"><option value="saved">有中文文稿</option><option value="">全部目录</option><option value="related">可对照长片</option><option value="unread">缺文稿</option><option value="members">会员条目</option></select>
+<label>截至 <input type="date" id="cut"></label>
+</div>
+</form>
+<section id="pair" hidden></section>
+<div id="layout"><aside id="topics" aria-label="主题"></aside>
+<section><p id="status" role="status" class="muted"></p><div id="results"></div><button id="more" hidden>加载更多</button></section></div>
+</main>
+<dialog id="modal"><header><div><h3 id="dialogtitle"></h3><div id="meta" class="muted"></div></div><button id="close">关闭</button></header><div id="transcript"></div></dialog>
+<script type="application/json" id="payload">{"stats":{"total":307,"saved":128,"counts":{"no_zh":146,"saved":128,"members":33},"kinds":{"常规视频":{"total":173,"saved":124,"members":33,"other":16},"Shorts":{"total":131,"saved":4,"members":0,"other":127},"直播回放":{"total":3,"saved":0,"members":0,"other":3}},"paragraphs":2944,"characters":375435,"cards":40,"refs":130,"sources":45,"related":78,"intros":139,"hours":18.4,"first":"2022-04-03","last":"2026-12-19"},"reading":[{"id":"n6wpT4nRlP0","date":"2026-12-19","name":"韩奉镐｜事前名单、急涨回落和秒级退出","topic":"flow"},{"id":"CLJvQWakYYk","date":"2026-12-15","name":"藤本茂｜日内持仓转为全款持有的资金代价","topic":"risk"},{"id":"3Fxp9ZWWD3A","date":"2026-12-12","name":"Larry Williams｜外包线重测与首次盈利退出","topic":"test"},{"id":"XGprSA41GNA","date":"2026-12-08","name":"十项指标重测｜交易摩擦与信号重复","topic":"test"},{"id":"Tn9dtSbkcNY","date":"2026-12-06","name":"Choruko｜恐慌分层与布林下轨回收","topic":"reversal"},{"id":"eXvgLNTB8V0","date":"2026-12-03","name":"半神 MACD｜脚本信号核对与交割单复盘","topic":"test"},{"id":"sm1J69_ZGy8","date":"2026-11-28","name":"老恶魔访谈｜分仓、提现与实际杠杆","topic":"risk"},{"id":"PdK0L0h8Dek","date":"2026-11-26","name":"Mr. T｜关键位的新鲜度与假突破","topic":"structure"},{"id":"Od2CVuXwxyc","date":"2026-11-24","name":"数字资产盗窃案例｜账户安全与事件时间线","topic":"other"},{"id":"ZGjR6tzCJa8","date":"2026-11-21","name":"Bruni｜波动分位、条件期望与风险分档","topic":"risk"},{"id":"NeHq9a51py8","date":"2026-11-19","name":"Barkawi｜小账户的期权期限和事件风险","topic":"other"},{"id":"yilaSfOuvuQ","date":"2026-11-17","name":"滚仓案例｜价格回落时的杠杆漂移","topic":"risk"},{"id":"onVKGGkvt6k","date":"2026-11-14","name":"金亨俊｜新高筛选与新增股份供应","topic":"trend"},{"id":"lEraW1ntbag","date":"2026-11-12","name":"J Law｜VCP 量缩、突破和回踩","topic":"trend"},{"id":"G-szvExXIHs","date":"2026-11-10","name":"JJ Simon｜吞没实体与数据时段过滤","topic":"structure"},{"id":"cwe96ueGmh0","date":"2026-11-08","name":"Kimchi｜代币叙事与利益冲突","topic":"other"},{"id":"3CIXqdKrEaE","date":"2026-11-07","name":"Umar Ashraf｜预设方向与早盘反转","topic":"reversal"},{"id":"yk5BM95J5YY","date":"2026-11-05","name":"Brando｜关键水平与确认条件","topic":"structure"},{"id":"b9tO9Cl7i4M","date":"2026-11-03","name":"Domer｜事件合约估计与结算条件","topic":"other"},{"id":"3wZP5Bnyxxs","date":"2026-10-31","name":"交易所安全事件｜时间线与异常成交","topic":"other"},{"id":"day10LMTapg","date":"2026-10-29","name":"梅木｜日本早盘个股盘口差异","topic":"flow"},{"id":"CvtNk8qb30c","date":"2026-10-27","name":"Théo｜民调偏差与预测市场定价","topic":"other"},{"id":"80Opy64nU8E","date":"2026-10-25","name":"David Trullás｜三类背离与两组回撤位","topic":"indicator"},{"id":"SNSNzsFt9Ec","date":"2026-10-24","name":"AOA｜杠杆变化与交易心理","topic":"risk"},{"id":"fEY0CAEl01o","date":"2026-10-22","name":"链上人物案例｜公开钱包与归因局限","topic":"other"},{"id":"EucLjn0Wdnw","date":"2026-10-20","name":"Fabio｜开盘区间、趋势节点与失败突破","topic":"flow"},{"id":"8xEw0IlH5O8","date":"2026-10-18","name":"Qullamaggie｜整理突破、事件跳空和抛物线","topic":"trend"},{"id":"lRWeCXedxEM","date":"2026-10-17","name":"PEAD｜预期差与财报后延续","topic":"event"},{"id":"Y7Xb8LjXacI","date":"2026-10-15","name":"Martin｜快速回升与突破前一根高点","topic":"trend"},{"id":"LdxTmGDplm4","date":"2026-10-13","name":"Candace Lau｜扫流动性与反转缺口","topic":"structure"},{"id":"0HmddXBIZU0","date":"2026-10-11","name":"Bit 浪浪｜市场阶段、龙头与五分钟拐点","topic":"structure"},{"id":"Fx7FZgLYCsQ","date":"2026-10-07","name":"链上追踪案例｜涉诈资金与证据来源","topic":"other"},{"id":"tgHiOjIXQOI","date":"2026-10-06","name":"Patrick Nill｜区间边界和突破失败","topic":"structure"},{"id":"qRDbbM0GWUo","date":"2026-10-04","name":"资金链案例｜异常资金往来与调查证据","topic":"other"},{"id":"KcHYKRX-PKU","date":"2026-10-02","name":"人物故事｜非法经营与财产风险","topic":"other"},{"id":"fklnLclljFQ","date":"2026-10-01","name":"Chris Creamer｜大单吸收与价格反应","topic":"flow"},{"id":"UD4XwSs_0r8","date":"2026-09-27","name":"Cameron｜回踩、止损距离与时段可比性","topic":"trend"},{"id":"HBUevtyEdxI","date":"2026-09-23","name":"Kimchi｜链上记录与社交传播","topic":"other"},{"id":"1r8XvNDqisA","date":"2026-09-18","name":"加密资产诈骗案例｜社会工程与受害者风险","topic":"other"},{"id":"nZZ8gtJR1q8","date":"2026-09-13","name":"赵长鹏与交易所｜人物及合规事件回顾","topic":"other"},{"id":"elzNEF98fAc","date":"2026-09-09","name":"Livermore｜集中头寸与盈利后的加仓","topic":"risk"},{"id":"HaII6-a5jhM","date":"2026-09-03","name":"BNF｜负乖离的行业差异与亏损复盘","topic":"reversal"},{"id":"xUFMBzOzU7U","date":"2026-08-05","name":"交易员合集｜不同市场条件下的策略选择","topic":"process"},{"id":"MugrDVIOdnE","date":"2026-07-26","name":"段永平｜现金担保卖出看跌期权的义务","topic":"other"},{"id":"1MRxJa3wuDs","date":"2026-07-22","name":"TradingView 与 Claude｜指标规则表达与人工检查","topic":"test"},{"id":"wSHI7DEE6vg","date":"2026-05-21","name":"预测市场｜信息、报价和成交记录","topic":"other"},{"id":"T1CawPmNG-0","date":"2026-05-08","name":"十种交易方法对照｜不同持有期限与决策依据","topic":"process"},{"id":"IC-ysmoTeYM","date":"2026-05-01","name":"Flight｜逆向反弹、仓位和量价背离","topic":"reversal"},{"id":"4-brwHHZ2zc","date":"2026-04-17","name":"Ross Cameron｜小流通盘与 MACD 动量回踩","topic":"trend"},{"id":"S-bwMdT3b1c","date":"2026-04-11","name":"Jasonleo｜大额头寸、利润保护与外部现金流","topic":"risk"},{"id":"_sMLV6bSS6s","date":"2026-04-09","name":"Tony｜假突破成本与仓位适配","topic":"risk"},{"id":"CGTLJBNtIsE","date":"2026-04-07","name":"Umberto｜产品验证与个人创业","topic":"other"},{"id":"Pi7nKrHlMCg","date":"2026-04-01","name":"Lance Breitstein｜极端失衡与回归目标","topic":"reversal"},{"id":"SWcQBRq9EEg","date":"2026-03-07","name":"Kyle｜买盘高潮与失效位置","topic":"reversal"},{"id":"cUUIyhTKUsg","date":"2026-03-01","name":"Martin｜锚定 VWAP 与交易起点","topic":"flow"},{"id":"b8VNLyf1nmI","date":"2026-02-22","name":"极端行情｜首次回到 Vegas 通道与止损余量","topic":"reversal"},{"id":"fmInSU3lZvM","date":"2025-10-21","name":"Steven Dux｜高波动标的与阻力区量能","topic":"reversal"},{"id":"h4XTEKaqp_s","date":"2025-10-17","name":"Fabio｜趋势跟踪与区间回归的适用时段","topic":"flow"},{"id":"dupK4CXT7tU","date":"2025-10-04","name":"外包线早期脚本｜实体过滤和止盈模式","topic":"test"},{"id":"jWvGKH3gQ0U","date":"2025-09-27","name":"Brando｜关键价格、事件催化与交易日程","topic":"event"},{"id":"Zn4M5oPyy-U","date":"2025-09-14","name":"Alex Temiz｜首阴日与前收盘价","topic":"reversal"},{"id":"0365xQuG4ms","date":"2025-09-06","name":"Marco｜流动性陷阱与结构保护","topic":"structure"},{"id":"1WT2BJgjU54","date":"2025-08-31","name":"SpeculationONE｜FVG、订单块与期货休市跳空","topic":"structure"},{"id":"Q0eEv_M5--w","date":"2025-08-29","name":"Umar｜交易训练、反馈和阶梯式风险","topic":"process"},{"id":"SQGyDzL0r98","date":"2025-08-23","name":"JadeCap｜ICT 结构与交易时段","topic":"structure"},{"id":"HQv_AZTG5_I","date":"2025-08-14","name":"Victoria｜趋势线更新与移动止损","topic":"trend"},{"id":"U-DzjsMDFWk","date":"2025-08-10","name":"Tyler｜日线方向与三十分钟触发","topic":"indicator"},{"id":"pjuSHz0boCE","date":"2025-08-05","name":"PO3｜大周期目标、扫高低点与背离","topic":"structure"},{"id":"73GyzKU4M2s","date":"2025-07-30","name":"BNF 与 CIS｜逆向筛选和顺势退出","topic":"reversal"},{"id":"4BasIIbW8PI","date":"2025-07-19","name":"超级趋势与 MAK｜过滤信号及参数","topic":"indicator"},{"id":"N_XKcoWZ65k","date":"2025-07-13","name":"熬鹰｜新闻事件、标的规模与仓位","topic":"event"},{"id":"BnwF-ggV-aY","date":"2025-07-05","name":"半神 MACD｜双背离、三背离与确认延迟","topic":"indicator"},{"id":"Wx6QxX3sWrM","date":"2025-06-28","name":"交易比赛案例｜仓位集中与分阶段执行","topic":"risk"},{"id":"FTKmrAvoi3g","date":"2025-06-07","name":"Fabio｜CVD、关键位置与大额成交","topic":"flow"},{"id":"TWpJQhsB8xo","date":"2025-05-01","name":"川沐｜聚焦交易范围与具体化买卖条件","topic":"process"},{"id":"f9zfJ-cgCso","date":"2025-03-08","name":"高杠杆交易案例｜盈利转出与风险隔离","topic":"risk"},{"id":"2wVuCJvb3zY","date":"2025-02-22","name":"Pradeep Bonde｜动量筛选与沉寂后的启动","topic":"trend"},{"id":"vu550yKeNTc","date":"2024-12-28","name":"Qullamaggie｜整理突破与意外消息驱动","topic":"trend"},{"id":"GDrlcK7pIGU","date":"2024-12-14","name":"Timothy Sykes｜动量阶段与市场热度","topic":"trend"},{"id":"Yd2Kndbi3Ec","date":"2024-11-03","name":"高成交量柱｜信号组合与 ATR 保护","topic":"indicator"},{"id":"fpMV4c14heY","date":"2024-10-26","name":"成交量工具｜价格分布、活跃区和风险位置","topic":"flow"},{"id":"SFxjP896f50","date":"2024-10-20","name":"威科夫｜周期、量价与买入检验","topic":"structure"},{"id":"TQTBv-4fN-k","date":"2024-10-06","name":"Hong Inki｜强势股名单与短线动量","topic":"trend"},{"id":"2MiQ1gjztX4","date":"2024-09-15","name":"价格形态｜比例测量与谐波结构","topic":"structure"},{"id":"yM9uz4IVdh4","date":"2024-09-07","name":"比特皇｜试探、加仓和资金规模变化","topic":"risk"},{"id":"OWkQMkqeoZc","date":"2024-08-31","name":"Bit 浪浪｜分歧阶段与行情温度","topic":"structure"},{"id":"B-8oXIaosek","date":"2024-08-30","name":"洛伦兹分类｜多品种脚本筛选与参数","topic":"test"},{"id":"vRRU8vR27Wo","date":"2024-08-18","name":"AHR999｜估值参照、定投与网格","topic":"other"},{"id":"0QSpgMLwFHs","date":"2024-08-11","name":"川沐｜涨幅排名与合约持仓量","topic":"trend"},{"id":"NSqzhFSbl2A","date":"2024-07-06","name":"Pine Script｜从图表规则到自动化测试","topic":"test"},{"id":"KgN97lPYFy8","date":"2024-06-23","name":"供需区｜订单块与区间过滤","topic":"structure"},{"id":"GeftqSIZnqQ","date":"2024-05-31","name":"Cameron｜新闻刺激与动量选股","topic":"trend"},{"id":"xejRgFRra94","date":"2024-05-11","name":"Stamatoudis｜横盘收缩与抛物线反转","topic":"trend"},{"id":"L_gfAnlyZTQ","date":"2024-05-04","name":"接针｜剧烈波动与快速回收","topic":"reversal"},{"id":"gAFoVdFegd8","date":"2024-04-21","name":"GCR｜市场共识、反身性与拐点","topic":"reversal"},{"id":"N6LEOJi-BPQ","date":"2024-04-07","name":"比特币减半｜资金来源与卖压情景","topic":"event"},{"id":"3uu1p3ZX66Q","date":"2024-03-30","name":"半木夏｜周期、流动性与价格行为","topic":"structure"},{"id":"SLc6B5tGa2k","date":"2024-03-16","name":"浮云滚仓｜分段增仓与降低杠杆","topic":"risk"},{"id":"n3iTLucNdbQ","date":"2024-02-24","name":"欧阳拽白｜单边趋势与拥挤风险","topic":"trend"},{"id":"uq_a0L31R80","date":"2024-02-22","name":"Flight｜按时间和按价位观察成交量","topic":"flow"},{"id":"N8VGXQgPu0w","date":"2024-02-17","name":"Flight｜高杠杆尝试的资金约束","topic":"risk"},{"id":"dCxxgGWdUFU","date":"2024-02-14","name":"神鱼｜市场阶段与新资产机会","topic":"other"},{"id":"bUS5OIo53Dw","date":"2024-02-03","name":"Kristjan｜前段涨幅、均线与整理区","topic":"trend"},{"id":"01U8RvnORio","date":"2024-01-27","name":"徐翔｜题材和资金体量的变化","topic":"trend"},{"id":"8cOkijqSyE4","date":"2024-01-13","name":"Minervini｜趋势模板与 VCP","topic":"trend"},{"id":"SLsG2OlwFF8","date":"2024-01-07","name":"Darek｜价格行为和 MACD 柱","topic":"indicator"},{"id":"N82QxwgIwH4","date":"2023-12-17","name":"Alex Temiz｜仓位调整与风险控制","topic":"risk"},{"id":"gsWM_QVndZM","date":"2023-11-04","name":"ICT｜时段、缺口与多周期判断","topic":"structure"},{"id":"Z7BRl3W_DHc","date":"2023-07-09","name":"Umar｜交易准备、作息与风险位置","topic":"process"},{"id":"EN5mYzwnH3Y","date":"2023-06-30","name":"短线案例｜前日量价和次日预期差","topic":"trend"},{"id":"h8fgAF5fHEQ","date":"2023-05-13","name":"BNF 早期专题｜过度反应与均线偏离","topic":"reversal"},{"id":"B0x1pJlECdQ","date":"2023-03-30","name":"资金费率｜借贷成本与两腿成交风险","topic":"other"},{"id":"oLKBlbaAXVM","date":"2023-03-04","name":"西蒙斯人物专题｜数据收集与模型研究","topic":"process"},{"id":"FseZ57hxtPI","date":"2022-12-03","name":"聪明钱与枢轴点｜日内方向和回踩","topic":"structure"},{"id":"ei9USkMnb6c","date":"2022-11-12","name":"马丁格尔｜全序列资金占用","topic":"risk"},{"id":"CpMcrFNyymA","date":"2022-08-28","name":"价格行为｜方向、位置与小周期反应","topic":"structure"},{"id":"wImxox0QYm8","date":"2022-08-13","name":"成交量分布｜固定区间和控制点","topic":"flow"},{"id":"gfEqy4uGe8c","date":"2022-07-01","name":"ADX｜强度过滤与随机 RSI","topic":"indicator"},{"id":"--zG77QC4K0","date":"2022-06-12","name":"ATR｜入场柱振幅与止损分档","topic":"risk"},{"id":"HGOEzcRO29k","date":"2022-06-05","name":"Rob Hoffman｜回撤信号与重复参与限制","topic":"indicator"},{"id":"dOoDBhX9sx8","date":"2022-05-31","name":"交易系统清单｜准备、执行、复盘","topic":"process"},{"id":"fT4jb-I5zYc","date":"2022-05-07","name":"标准化 MACD｜动量与均线组合","topic":"indicator"},{"id":"FxnBlJMD7Qw","date":"2022-04-24","name":"Vegas｜均线通道与跌破处理","topic":"indicator"},{"id":"Ic8V1Pue-2I","date":"2022-04-03","name":"半神 MACD 早期版｜波峰、波谷与 ATR","topic":"indicator"}],"themes":{"process":{"name":"交易系统与复盘","count":22},"trend":{"name":"选股与趋势突破","count":40},"event":{"name":"财报与事件驱动","count":6},"reversal":{"name":"反转与均值回归","count":28},"flow":{"name":"盘口与成交量","count":17},"structure":{"name":"价格结构与供需","count":26},"indicator":{"name":"指标与信号","count":32},"risk":{"name":"仓位与风险","count":32},"test":{"name":"回测与验证","count":12},"other":{"name":"套利与其他专题","count":20}},"cards":[{"key":"process","title":"一个信号离完整交易系统还有多远？","scope":"交易计划 · 适用于各市场","source":"博主方法","idea":"频道早期的清单把交易分成准备、执行和复盘。把一个指标放进这个流程，就能看见它到底解决了哪一步。","rule":"事前记录品种、周期、入场条件、计划损失与退出情形。事中比较价格和预期，事后把真实成交与原计划逐笔对照。","risk":"只有入场箭头，无法回答信号过期、资金不足、连续亏损时怎么办。","audit":"复盘表同时保留计划和实际执行。按计划产生的亏损与临时加仓产生的盈利应分别归因。","refs":[{"id":"dOoDBhX9sx8","sec":11,"date":"2022-05-31","seq":0,"label":"早期框架","point":"区分针对特定情境的策略和跨情境的交易系统。"},{"id":"dOoDBhX9sx8","sec":272,"date":"2022-05-31","seq":12,"label":"如何复盘","point":"把计划外结果写入复盘，再检查是否应修改假设。"},{"id":"eXvgLNTB8V0","sec":410,"date":"2026-12-03","seq":20,"label":"后期示例","point":"用事前规则逐条检查交割单，找出未挂止损或超出风险预算的交易。"}]},{"key":"process","title":"交易计划中的禁做条件，怎样检查？","scope":"日内交易 · 纪律审计","source":"博主示例与人物转述","idea":"一套方法可能符合图形条件，同时违反当天的停手机制。检查顺序决定了复盘会漏掉什么。","rule":"先核对当日累计损失、连续止损、重大消息时段和事前观察名单，再看入场图形。保留被规则排除的候选。","risk":"复盘只挑成交单，就看不见临时增加的机会、错过的信号或本应停止后的交易。","audit":"节目中连续亏损两笔、三笔和单日亏损比例来自不同案例。放在同一张表里时要记录各自的起算时点与适用人群。","refs":[{"id":"eXvgLNTB8V0","sec":410,"date":"2026-12-03","seq":20,"label":"示范账户","point":"示例设定了连亏停手和数据发布前禁开仓。"},{"id":"EucLjn0Wdnw","sec":406,"date":"2026-10-20","seq":18,"label":"Fabio","point":"按当天止损次数限制继续交易。"},{"id":"n6wpT4nRlP0","sec":266,"date":"2026-12-19","seq":12,"label":"韩奉镐","point":"节目区分熟练交易者的日亏损线与新手练习条件。"}]},{"key":"trend","title":"VCP 为什么要先筛趋势，再看收缩？","scope":"Minervini · 美股波段","source":"人物方法转述","idea":"VCP 是强势股上涨过程中的收缩形态。趋势筛选决定观察哪些股票，收缩和突破决定观察哪个时间段。","rule":"节目先比较价格与 50、150、200 日均线的位置、200 日线方向和 52 周价格区间，再观察成交量与回撤幅度是否逐步收缩。","risk":"横盘也可能出现在持续下跌后。若缺少前段上升、收缩先后关系和量价确认，同样的窄幅区间含义不同。","audit":"复核时给每一段低点标明何时可确认，并记录突破失败后重新形成底部的案例。图上事后可见的转折点会提前泄露信息。","refs":[{"id":"8cOkijqSyE4","sec":137,"date":"2024-01-13","seq":5,"label":"候选池","point":"趋势模板先约束长期均线和高低点距离。"},{"id":"8cOkijqSyE4","sec":215,"date":"2024-01-13","seq":8,"label":"形态","point":"解释量能和价格波幅收缩。"},{"id":"8cOkijqSyE4","sec":253,"date":"2024-01-13","seq":10,"label":"失败路径","point":"一次突破失败后可能重新筑底。"}]},{"key":"trend","title":"开盘创高，为什么仍可能缺少突破信号？","scope":"Qullamaggie · 强势股突破","source":"人物方法转述","idea":"这套规则涉及两道价格边界。第一道来自日线整理区，第二道来自突破当天的开盘区间。","rule":"先按多窗口收益排名、日均振幅 ADR 和成交额筛选，观察上涨后低点抬高、振幅收窄，再要求价格同时越过整理上沿和选定的开盘区间高点。","risk":"如果只越过开盘区间高点，价格仍在整理区内，节目明确排除。距财报太近、入场至当日低点超过典型日振幅也可能令信号作废。","audit":"首根 1 分钟、5 分钟或 60 分钟线是不同版本。需固定其一，止损参考只能使用当时已形成的日内低点。","refs":[{"id":"8xEw0IlH5O8","sec":116,"date":"2026-10-18","seq":5,"label":"筛选","point":"按多个涨幅窗口、ADR 和成交额缩小范围。"},{"id":"8xEw0IlH5O8","sec":165,"date":"2026-10-18","seq":7,"label":"触发","point":"日线整理区与开盘区间都要核对。"},{"id":"8xEw0IlH5O8","sec":199,"date":"2026-10-18","seq":9,"label":"退出","point":"用止损距离筛选，随后分批减仓、按均线跟踪。"}]},{"key":"event","title":"EP 跳空与 PEAD 漂移差在哪一天？","scope":"美股 · 财报后价格反应","source":"两期对读","idea":"EP 寻找新信息引发的当日重估，PEAD 等待市场消化消息后的再突破。两个例子中的 10% 使用了不同的起止价格。","rule":"EP 示例看开盘跳空、早盘异常成交和业绩惊喜。PEAD 示例先在收盘后筛当日涨幅与相对成交量，再等至少一周的收缩。","risk":"财报日收盘涨幅不能填回当日开盘。PEAD 候选若收盘跌破事件日最低价，按节目示例退出观察名单。","audit":"分开记录公告时间、开盘价、收盘价和相对成交量。比较时报告直接上涨没有回踩的遗漏，也报告候选被撤销的比例。","refs":[{"id":"8xEw0IlH5O8","sec":304,"date":"2026-10-18","seq":15,"label":"EP","point":"事件驱动，重点观察高开和开盘初期的成交。"},{"id":"lRWeCXedxEM","sec":348,"date":"2026-10-17","seq":16,"label":"PEAD","point":"比较第一天参与与等待整理的代价。"},{"id":"lRWeCXedxEM","sec":364,"date":"2026-10-17","seq":17,"label":"剔除","point":"收盘后选股，示例中也展示了被移出名单的股票。"},{"id":"lRWeCXedxEM","sec":406,"date":"2026-10-17","seq":18,"label":"再突破","point":"给出整理长度、回撤、量能和突破要求。"}]},{"key":"event","title":"业绩上涨，为什么仍可能被市场下调估值？","scope":"财报 · 预期差","source":"博主讲解","idea":"先对齐市场事前预期与实际披露的口径。去年同期、分析师预估和下一季指引回答不同的问题。","rule":"核对营收、每股收益及公司指引。节目用云业务增长和资本开支说明，核心业务的意外变化可能盖过总利润的增长。","risk":"拿调整后每股收益和另一口径的预期比较，或用公告后才更新的估计值，都会扭曲预期差。","audit":"需要带历史版本时间的预期数据。复核事件窗口时，盘前与盘后发布要分别对齐到可交易时点。","refs":[{"id":"lRWeCXedxEM","sec":116,"date":"2026-10-17","seq":5,"label":"比较基准","point":"关注相对原有预期的变化。"},{"id":"lRWeCXedxEM","sec":175,"date":"2026-10-17","seq":7,"label":"案例","point":"云业务的增长和指引影响市场解释。"},{"id":"lRWeCXedxEM","sec":232,"date":"2026-10-17","seq":11,"label":"口径","point":"对齐财报调整项。"}]},{"key":"reversal","title":"BNF 的负乖离和 CIS 的顺势如何并存？","scope":"日本股票 · 市场状态","source":"人物对读","idea":"节目把 BNF 早期的逆向交易放在弱市中讨论，又描述市场转强后的顺势做法。CIS 的例子提醒读者，跌幅本身无法判断何时反弹。","rule":"BNF 案例按价格相对 25 日均线的偏离挑候选。节目举例价格 80、均线 100，乖离为 −20%。随后还要区分公司规模和行业。","risk":"把举例的 −20% 当成所有行业的共同门槛，会忽略个股的正常波动。顺势前提破坏后继续补仓，也改变了原交易的风险。","audit":"先记录市场阶段与行业，再比较相对自身历史的偏离。案例中的市场回暖判断缺少机械切换标准。","refs":[{"id":"h8fgAF5fHEQ","sec":211,"date":"2023-05-13","seq":7,"label":"早期解释","point":"从市场过度反应引出 BNF 的 25 日均线偏离。"},{"id":"73GyzKU4M2s","sec":100,"date":"2025-07-30","seq":3,"label":"逆向筛选","point":"用 25 日乖离率比较个股，并区分板块。"},{"id":"73GyzKU4M2s","sec":175,"date":"2025-07-30","seq":5,"label":"环境变化","point":"复盘由逆向到顺势的变化。"},{"id":"73GyzKU4M2s","sec":466,"date":"2025-07-30","seq":16,"label":"相反约束","point":"CIS 对亏损加仓的看法。"},{"id":"HaII6-a5jhM","sec":160,"date":"2026-09-03","seq":6,"label":"进一步限定","point":"另一期 BNF 专题回看亏损单，指出不同行业的乖离范围差别很大。"}]},{"key":"reversal","title":"跌破布林下轨，何时才算回到区间？","scope":"Choruko · 日股权重股","source":"人物方法转述","idea":"这期将市场恐慌程度用于区分仓位，把个股重新收回下轨用作反弹确认。两个判断发生在不同层次。","rule":"节目描述美国情绪与日经波动率共同示警的罕见状态，个股则观察 25 期布林带及分钟买盘。25 日均线是案例中第一处观察目标。","risk":"价格可以沿下轨持续下行。节目还提到坏消息、原有理由失效和账户年度利润被回吐时的不同退出条件。","audit":"恐慌门槛曾调整，同时触发的历史事件很少。应逐次列出事件，避免把新门槛套回所有历史。","refs":[{"id":"Tn9dtSbkcNY","sec":135,"date":"2026-12-06","seq":7,"label":"市场状态","point":"解释两个恐慌指标，并承认日经波动率阈值曾调整。"},{"id":"Tn9dtSbkcNY","sec":208,"date":"2026-12-06","seq":10,"label":"个股确认","point":"区分跌破下轨与重新站回下轨。"},{"id":"Tn9dtSbkcNY","sec":296,"date":"2026-12-06","seq":14,"label":"退出层次","point":"个股止损、理由失效、账户止损分别处理。"}]},{"key":"reversal","title":"抛物线做空为何要等待走弱？","scope":"Qullamaggie · 极端涨幅后的反转","source":"人物方法转述","idea":"极端涨幅只能产生观察名单。转弱后，节目列举了开盘区间破位、首次阴线和反弹受阻三种路径。","rule":"反弹路径关注价格能否重新站回成交量加权均价 VWAP，其他路径以当日高点为风险参照，目标参考日线均线。","risk":"强势股可能继续加速。融券难度、借券成本和价格跳跃，会让图上可见的机会无法成交。","audit":"三种触发条件要分开记录，另建当时可借券的可交易池。仅凭股票日线无法验证盘中入场顺序。","refs":[{"id":"8xEw0IlH5O8","sec":408,"date":"2026-10-18","seq":20,"label":"前置条件","point":"区分涨幅和末段加速。"},{"id":"8xEw0IlH5O8","sec":420,"date":"2026-10-18","seq":20,"label":"触发与撤销","point":"按不同转弱路径设置退出参照。"},{"id":"8xEw0IlH5O8","sec":522,"date":"2026-10-18","seq":24,"label":"可交易性","point":"讨论借券成本与券源。"}]},{"key":"flow","title":"Fabio 的开盘区间突破如何识别吸收？","scope":"IVB · 纳指期货","source":"人物方法转述","idea":"先画出纽约开盘半小时的高低点与成交量分布。POC 是成交最集中的价位，价值区是节目中覆盖约七成成交量的区间。","rule":"向上突破的例子要求五分钟收盘越过半小时高点。回踩价值区上沿与 POC 之间后，观察主动卖出却难以压低价格的现象。","risk":"若价格收回价值区下沿之下，原有多头假设作废。突破、回踩和订单流确认是三个可分开记录的事件。","audit":"视频给出的单笔大单阈值与品种和时段有关。用一分钟价格行为代替逐笔订单流时，应把它单列为代理版本。","refs":[{"id":"EucLjn0Wdnw","sec":43,"date":"2026-10-20","seq":1,"label":"时段","point":"按纽约当地开盘时间定义前半小时。"},{"id":"EucLjn0Wdnw","sec":61,"date":"2026-10-20","seq":2,"label":"位置与确认","point":"解释 POC、价值区、回踩和吸收。"},{"id":"EucLjn0Wdnw","sec":91,"date":"2026-10-20","seq":3,"label":"替代观察","point":"介绍只看价格的简化判断和失效位置。"}]},{"key":"flow","title":"同一个低成交量节点，为什么交易方向相反？","scope":"Fabio · 趋势延续与区间回归","source":"同一期对读","idea":"先判断价格在价值区外得到接受，还是冲出后返回。低成交量节点只提供位置，方向由这两条路径决定。","rule":"在趋势例子里，价格先收在区外，回踩节点时等待同向大单。在回归例子里，突破失败回区间，再观察指向区间中部的大单。","risk":"趋势例子未回踩就没有成交。回归例子首次触边不构成信号，目标放在 POC，而非直接假设会走到对侧。","audit":"两者的时段与成交量分布起止点不同，不能共用一张事后绘制的分布图。","refs":[{"id":"h4XTEKaqp_s","sec":210,"date":"2025-10-17","seq":8,"label":"早期框架","point":"盘整环境中先识别突破失败，再寻找回归的主动订单。"},{"id":"EucLjn0Wdnw","sec":163,"date":"2026-10-20","seq":7,"label":"趋势","point":"前一段平衡被打破，再等回踩。"},{"id":"EucLjn0Wdnw","sec":244,"date":"2026-10-20","seq":10,"label":"未成交","point":"第一波回调没有碰到节点。"},{"id":"EucLjn0Wdnw","sec":332,"date":"2026-10-20","seq":14,"label":"回归","point":"另一个时段中，先确认突破失败再找向内的大单。"}]},{"key":"flow","title":"‘马上赚’的判断能从分钟线还原吗？","scope":"韩奉镐 · 韩国股票超短线","source":"人物方法转述","idea":"节目把前一天的跟踪名单和次日一两秒内的买单延续放在一起。名单限制选股范围，盘口决定继续持有多久。","rule":"观察急涨过程中的短暂停顿及回落，成交后根据后继买单是否持续决定退出。首次看到的突发行情被排除。","risk":"一分钟 K 线会把买入、退出、再次参与压进同一根柱子。盘口变整齐也可能引发追高。","audit":"需要逐笔报价、成交、交易暂停与订单延迟记录。没有这些数据时，只能保存为行为案例。","refs":[{"id":"n6wpT4nRlP0","sec":138,"date":"2026-12-19","seq":6,"label":"名单","point":"跟踪过的股票与盘中临时发现的股票处理不同。"},{"id":"n6wpT4nRlP0","sec":169,"date":"2026-12-19","seq":7,"label":"信号","point":"解释观察盘口与回落的理由。"},{"id":"n6wpT4nRlP0","sec":234,"date":"2026-12-19","seq":10,"label":"退出","point":"以后续买单和秒级反馈判断。"}]},{"key":"structure","title":"放量却走不远，威科夫框架在看什么？","scope":"量价关系 · 阶段判断","source":"博主讲解","idea":"把成交量视为投入的努力，把价格实际推进的距离视为结果。相同成交量出现在不同位置，可以对应不同的买卖力量。","rule":"先观察价格处在吸筹、推进、派发还是下跌的哪一段，再看放量推动、缩量回调和关键位是否被守住。对下跌放量却难创新低的情况，节目提出吸收假设。","risk":"上涨后仍可能继续吸筹。单根长下影或放量无法证明参与者的身份，也无法单独确认吸筹完毕。","audit":"可将成交量相对过去的分位与同期方向性位移配对。对照组要包含同样放量却继续下跌的样本，并固定观察窗口。","refs":[{"id":"SFxjP896f50","sec":71,"date":"2024-10-20","seq":2,"label":"市场阶段","point":"上涨之后还可能再吸筹。"},{"id":"SFxjP896f50","sec":277,"date":"2024-10-20","seq":10,"label":"努力与结果","point":"用量和价的反应识别不协调。"},{"id":"SFxjP896f50","sec":552,"date":"2024-10-20","seq":22,"label":"后续检验","point":"结合突破量、回调量和突破位是否失守来判断。"}]},{"key":"structure","title":"支撑阻力的第一次回访怎样定义？","scope":"Mr. T · 黄金 SnR","source":"人物方法转述","idea":"案例先看收盘价在哪里转向，再观察价格离开关键位后是否留下距离。这里所谓的新鲜位置有明确的时间顺序。","rule":"价格离开后，第一次反弹若没有触及原位，之后再返回时才重点观察。节目演示的确认是短暂穿越后收回。","risk":"离开后下一根就碰回来的位置不符合这套示例。多个价位并存时的优先级尚缺完整说明。","audit":"位置选择、回访、反转确认分别打时间戳。新闻期间实际成交价可能偏离计划止损，复核需保留这一差额。","refs":[{"id":"PdK0L0h8Dek","sec":82,"date":"2026-11-26","seq":3,"label":"画位","point":"以收盘转折为主要依据。"},{"id":"PdK0L0h8Dek","sec":175,"date":"2026-11-26","seq":8,"label":"新鲜度","point":"对比首次反弹未触及和立即回碰。"},{"id":"PdK0L0h8Dek","sec":208,"date":"2026-11-26","seq":9,"label":"确认","point":"展示假突破回收。"},{"id":"PdK0L0h8Dek","sec":328,"date":"2026-11-26","seq":14,"label":"例外","point":"新闻时段止损成交出现偏差。"}]},{"key":"structure","title":"FVG、反转缺口和 CME 跳空能否共用一个标签？","scope":"ICT · 缺口分类","source":"跨期对读","idea":"这三者的形成机制和时间顺序不同。FVG 描述价格运动留下的区间，IFVG 需要已有区间被反向穿越，CME 跳空案例还依赖当时的交易日历。","rule":"节目中的 Candace 案例先标大周期位置与流动性池，扫过一侧后再观察小周期实体能否收穿原缺口。普通 FVG 示例则关注结构突破后留下的区域。","risk":"盘中穿刺和实体收穿是不同条件。若缺口紧贴更大周期的反向阻力，频道的另一套示例也会放弃。","audit":"记录缺口生成时间、首次回访、反转确认及失效。研究历史期货跳空要使用对应年份和合约的开闭市日历。","refs":[{"id":"BnwF-ggV-aY","sec":638,"date":"2025-07-05","seq":25,"label":"位置过滤","point":"举例说明大周期阻力与小周期缺口的冲突。"},{"id":"1WT2BJgjU54","sec":475,"date":"2025-08-31","seq":20,"label":"概念","point":"对照 FVG 与节目当时讨论的 CME 休市跳空。"},{"id":"LdxTmGDplm4","sec":161,"date":"2026-10-13","seq":7,"label":"反转","point":"先扫流动性，再看缺口能否被反向收穿。"}]},{"key":"indicator","title":"两个‘三背离’究竟在数什么？","scope":"半神 MACD 与 David Trullás","source":"同名概念辨析","idea":"半神版数的是同一指标的连续波峰或波谷。David 案例数的是同一段行情中有几类证据发生背离。","rule":"以底部为例，半神版要求价格低点下移、零轴下的 MACD 柱谷逐次变浅。David 版先找大周期位置，以 MACD 背离为必要条件，再看 RSI 和成交量是否同向背离。","risk":"三个柱谷不能直接替代三类指标。David 案例还要对比同一时段的成交量，盘前与开盘后的量级不同。","audit":"复核时分别保存波谷数、背离证据数与触发时间。两种方法共用一个布尔标签，会把不同信号错误合并。","refs":[{"id":"BnwF-ggV-aY","sec":128,"date":"2025-07-05","seq":5,"label":"三个波谷","point":"展示价格与 MACD 柱谷的反向变化。"},{"id":"80Opy64nU8E","sec":82,"date":"2026-10-25","seq":3,"label":"三类证据","point":"MACD 为前提，RSI 和成交量影响案例中的规模。"},{"id":"80Opy64nU8E","sec":143,"date":"2026-10-25","seq":7,"label":"触发差异","point":"David 案例另用局部回撤水平决定触发及重画。"},{"id":"XGprSA41GNA","sec":25,"date":"2026-12-08","seq":1,"label":"再说明","point":"频道以柱谷数量区分双背离和三背离。"}]},{"key":"indicator","title":"信号画在第一根，什么时候才可用？","scope":"半神 MACD · 信号时点","source":"博主说明与重测","idea":"画面标记的时间可能早于程序最终确认的时间。这个差异能让回测提前整整一根 K 线。","rule":"早期示例先描述第一根缩短柱，随后又解释指标要等第二根收完才确定。后期重测写明第二根确认、下一根开盘进入。","risk":"如果历史数据只保留最终画出的标记，照图上的第一根收盘反推交易，会用到当时还未知的第二根信息。","audit":"要保存提示、确认、可成交三个时间。早期分批止盈与后期 1.1 倍初始风险全平也应作为两个版本比较。","refs":[{"id":"Ic8V1Pue-2I","sec":105,"date":"2022-04-03","seq":4,"label":"更早的版本","point":"2022 年用首根变化柱举例，讲到 ATR 止损与 1 比 2 的目标。"},{"id":"BnwF-ggV-aY","sec":149,"date":"2025-07-05","seq":5,"label":"早期示例","point":"从第一根柱讲到下一根开盘。"},{"id":"BnwF-ggV-aY","sec":392,"date":"2025-07-05","seq":14,"label":"确认延迟","point":"同一节目说明第二根收盘才确认有效。"},{"id":"XGprSA41GNA","sec":43,"date":"2026-12-08","seq":2,"label":"重测口径","point":"明确第二根收完后再看下一根开盘。"}]},{"key":"indicator","title":"Vegas、ADX 和 ATR 分别能回答什么？","scope":"趋势方向 · 趋势强度 · 波动尺度","source":"博主指标组合","idea":"Vegas 用均线排列区分方向和回踩位置，ADX 描述趋势强度，ATR 用于衡量波动尺度。先问希望指标解决哪个问题。","rule":"节目中的 Vegas 示例观察 12、144、169、576、676 这组 EMA。ADX 示例另用较大周期均线定方向，再看较短周期回调。ATR 用来讨论止损距离和允许的数量。","risk":"高 ADX 可以伴随急跌。节目还提醒其社区版和平台默认实现读数有差异。两个都依赖收盘价的指标可能反复计入同一信息。","audit":"先固定指标实现与时间聚合规则，再逐项移除，比较每一项究竟过滤了哪些独立信号。","refs":[{"id":"gfEqy4uGe8c","sec":36,"date":"2022-07-01","seq":1,"label":"早期组合","point":"四小时 EMA200 定方向，ADX 判断强度。"},{"id":"1WT2BJgjU54","sec":415,"date":"2025-08-31","seq":18,"label":"方向","point":"说明 Vegas 的五条默认均线。"},{"id":"XGprSA41GNA","sec":135,"date":"2026-12-08","seq":6,"label":"尺度","point":"解释止损变宽时如何保持同一损失预算。"},{"id":"XGprSA41GNA","sec":306,"date":"2026-12-08","seq":14,"label":"强度","point":"ADX 不给方向，且节目注明了版本差异。"},{"id":"XGprSA41GNA","sec":745,"date":"2026-12-08","seq":34,"label":"重复信息","point":"提醒使用相近输入可能重复计数。"}]},{"key":"risk","title":"低胜率为什么仍可能有正期望？","scope":"Gianluca Bruni · 条件期望","source":"人物方法转述","idea":"用一笔计划亏损作为 1R。若平均赢 2R、平均亏 1R，胜率为 p，平均每笔毛结果是 3p−1 个 R。若 p 为 34%，只余 0.02R 可支付成本。","rule":"节目按近期 ATR 的历史百分位区分波动状态，另看状态持续时间和上一信号的结果。即使跳过一笔，也要用同一止损、目标记录模拟结果，供下次判断。","risk":"若只记录成交单，跳过一笔后就无法判断上一信号的结果。若前一信号尚未结算，下一次判断也不能提前引用其胜负。","audit":"算例是理想化的二元结果。实际核算需要平均净盈利、平均净亏损、成本和未触及目标的退出记录。节目中的分组胜率未独立验证。","refs":[{"id":"ZGjR6tzCJa8","sec":23,"date":"2026-11-21","seq":0,"label":"风险单位","point":"用单位风险表达期望。"},{"id":"ZGjR6tzCJa8","sec":41,"date":"2026-11-21","seq":1,"label":"波动分层","point":"介绍 ATR 在过去两百根中的分位。"},{"id":"ZGjR6tzCJa8","sec":222,"date":"2026-11-21","seq":10,"label":"状态更新","point":"解释上一信号与被跳过交易的记录。"},{"id":"ZGjR6tzCJa8","sec":280,"date":"2026-11-21","seq":13,"label":"比赛仓位","point":"特别区分比赛账户与个人账户。"}]},{"key":"risk","title":"风险预算与持仓金额为什么会给出两个上限？","scope":"美股 · 单笔风险与集中度","source":"人物案例与算例","idea":"按计划损失倒推股数，再检查总持仓是否超过单一标的上限。两项限制各自独立。","rule":"节目示例中，账户 10 万美元、计划风险 1,000 美元、每股风险 1 美元，计算得到 1,000 股。若每股 20 美元，名义持仓为 2 万美元。","risk":"若把每股止损距离缩至 0.5 美元，同一风险预算可算出 2,000 股；若名义上限仍是 2 万美元，最多仍是 1,000 股。后半段为整理者推演。","audit":"计划损失不能覆盖全部跳空和滑点。多个高度相关标的还可能同时触及各自上限。","refs":[{"id":"8xEw0IlH5O8","sec":65,"date":"2026-10-18","seq":3,"label":"约束","point":"区分每笔承担的损失和单一股票的金额。"},{"id":"lEraW1ntbag","sec":241,"date":"2026-11-12","seq":10,"label":"交叉参照","point":"另一位交易员也按买入与止损之间的价差倒推股数。"},{"id":"PdK0L0h8Dek","sec":328,"date":"2026-11-26","seq":14,"label":"成交偏差","point":"新闻行情中的计划亏损和实际亏损可能不同。"}]},{"key":"risk","title":"没有加仓，实际杠杆为什么还能升高？","scope":"滚仓复盘 · 账户净值","source":"博主复盘与访谈","idea":"实际杠杆取决于持仓名义价值和账户净值。价格回落时，净值可能比持仓名义价值降得更快。","rule":"按节目中的简化多头例子，10 万净值对应 50 万仓位。标的跌 10%，名义价值变成 45 万，净值只剩 5 万，实际杠杆从 5 倍变为 9 倍。","risk":"这只是忽略费用的算术例子。真实清算还受维持保证金、合约计价、其他持仓和资金划转影响。","audit":"把已提现资金、账户净值和未实现盈亏分开记录。比较两次同等标的回撤时，先看回撤开始时的实际杠杆。","refs":[{"id":"yilaSfOuvuQ","sec":160,"date":"2026-11-17","seq":6,"label":"计算","point":"演示同一仓位在回撤中的杠杆变化。"},{"id":"yilaSfOuvuQ","sec":315,"date":"2026-11-17","seq":13,"label":"路径","point":"比较多次相似回调时的不同仓位后果。"},{"id":"sm1J69_ZGy8","sec":259,"date":"2026-11-28","seq":10,"label":"受访者解释","point":"访谈里用仓位价值除以账户资金定义实际杠杆。"}]},{"key":"risk","title":"一笔亏 10%，分母是哪一笔钱？","scope":"Bit 浪浪 · 分仓与本金划转","source":"人物方法转述","idea":"节目将资金分成多份，每次只用其中一份。按单份计算的亏损比例和按全部资产计算的比例相差数倍。","rule":"示例中三份等额资金，单份损失 10% 对应原始总资金约 3.33%。盈利转出、亏损补足，随后按资金台阶调整每份金额。","risk":"如果只看交易所内一份的净值变化，补入资金会被误判成收益，转出利润会被误判成回撤。","audit":"需要完整的出入金台账、统一权益分母与各次开仓前的真实风险敞口。该案例只能用来研究资金记账和风险约束。","refs":[{"id":"0HmddXBIZU0","sec":367,"date":"2026-10-11","seq":19,"label":"分仓","point":"展示固定单份金额与资金转入转出。"},{"id":"0HmddXBIZU0","sec":410,"date":"2026-10-11","seq":21,"label":"分母","point":"单笔亏损按参与交易的那份资金表达。"},{"id":"sm1J69_ZGy8","sec":180,"date":"2026-11-28","seq":6,"label":"对照","point":"访谈中的分份与亏损追加保证金限制。"}]},{"key":"test","title":"外包线的高胜率有多少来自出场规则？","scope":"Larry Williams · 博主复刻","source":"博主重测与纠错","idea":"节目保留止损和退出方式，替换掉外包线入场。按其自述，对照组也出现接近八成的胜率。这个对照削弱了仅凭胜率支持入场条件的说法。","rule":"外包线按高低点覆盖前一根定义。博主明确说实体倍数条件和空头方向是自己添加的，又把首次盈利开盘退出改成适应连续交易的收盘判断。","risk":"节目还指出旧实现入场当日未挂上止损。复现旧成绩与估计修正后风险是两个实验。若赚时只赚小额、亏时损失很大，高胜率也可能伴随显著回撤。","audit":"先固定成交、费用、方向和持仓规则，再比较相同退出下不同入场的净期望。对照组的持仓占比和重叠交易也要对齐。","refs":[{"id":"dupK4CXT7tU","sec":146,"date":"2025-10-04","seq":5,"label":"原先归因","point":"早期节目把实体过滤的依据归于 Larry，在代码中指定两倍。"},{"id":"dupK4CXT7tU","sec":418,"date":"2025-10-04","seq":18,"label":"早期提示","point":"已提示宽止损和小止盈可能推高胜率。"},{"id":"3Fxp9ZWWD3A","sec":49,"date":"2026-12-12","seq":1,"label":"来源","point":"此前胜率来自脚本统计。"},{"id":"3Fxp9ZWWD3A","sec":83,"date":"2026-12-12","seq":3,"label":"改动","point":"区分节目转述的书中做法与比特币改版。"},{"id":"3Fxp9ZWWD3A","sec":243,"date":"2026-12-12","seq":11,"label":"实现问题","point":"入场日漏挂止损，出现远大于计划的亏损。"},{"id":"3Fxp9ZWWD3A","sec":284,"date":"2026-12-12","seq":12,"label":"对照","point":"保留出场规则并更换入场方式。"},{"id":"3Fxp9ZWWD3A","sec":374,"date":"2026-12-12","seq":16,"label":"敏感性","point":"止损缓冲改变后，胜率和收益未同步改善。"}]},{"key":"test","title":"为什么 15 分钟 MACD 的两次报告结论不同？","scope":"比特币 · 周期与交易成本","source":"跨期复核","idea":"较早一期明确先不计手续费，后一期讨论扣除手续费与滑点后的结果。节目口径下，短周期的优势在加入成本后消失。","rule":"先核对信号与原图的一致性，再检查确认时间、下一根开盘、ATR 止损和全平目标。相同账户风险下，止损更窄意味着更大的名义金额。","risk":"早期节目还提示日线及四小时的三背离合计仅六次。全部盈利的说法不能外推成稳定胜率。两个节目提到的结束日期未必相同。","audit":"可用单笔往返总成本率除以相对止损距离，估算一笔交易的成本占多少 R。这里只复核节目说法，尚未重跑两组交易。","refs":[{"id":"eXvgLNTB8V0","sec":706,"date":"2026-12-03","seq":34,"label":"成本口径","point":"讲解测试规则并注明先不计手续费。"},{"id":"eXvgLNTB8V0","sec":738,"date":"2026-12-03","seq":35,"label":"样本约束","point":"逐周期报告信号对齐、交易次数与有限样本。"},{"id":"XGprSA41GNA","sec":63,"date":"2026-12-08","seq":3,"label":"加入摩擦","point":"节目称计入成本后低周期表现反转，强调止损距离的重要性。"}]},{"key":"test","title":"历史图上的信号，下一次打开还一样吗？","scope":"洛伦兹分类 · 信号存档","source":"博主重测","idea":"节目提醒一个容易忽略的问题，指标只计算有限长度的历史时，滚动窗口更新后，读者回看旧位置可能看到不同结果。","rule":"节目重测对比两个标的，讨论收盘确认和可见历史长度，随后把模型定位为方向筛选。","risk":"结束日期、可见历史、指标版本或标的任意一项变化，都会影响结果可比性。盘中信号变动与事后重算也要分开记录。","audit":"保存实时生成的带时间戳信号和当时输入，再用后续版本重放同一时点。比较差异前不能把历史图标直接当作成交记录。","refs":[{"id":"B-8oXIaosek","sec":132,"date":"2024-08-30","seq":5,"label":"早期测试","point":"介绍 2022 年 8 月至 2024 年 8 月的测试、脚本过滤及按品种筛选。"},{"id":"XGprSA41GNA","sec":472,"date":"2026-12-08","seq":21,"label":"入场口径","point":"回顾信号、收盘确认和原止损设置。"},{"id":"XGprSA41GNA","sec":489,"date":"2026-12-08","seq":22,"label":"历史变化","point":"讲到不同标的、有限样本及回看信号变化。"}]},{"key":"other","title":"AHR999 的两个比值分别在比较什么？","scope":"BTC · 估值与定投","source":"博主讲解","idea":"第一个比值把价格与 200 日定投成本比较，第二个比值把价格与指数增长估值比较。节目用二者乘积描述当前位置。","rule":"节目列举 0.45 和 1.2 两个历史分界。复核时要先还原两条基准线，再判断当时所处区间。","risk":"两个比值的分子都含当前价格，不能当成两次独立确认。乘积低于 1 也不能推出两项都小于 1。","audit":"应明确等额定投成本、指数估值的时间原点和历史拟合版本。不同风险量表的数值不能直接互换。","refs":[{"id":"vRRU8vR27Wo","sec":205,"date":"2024-08-18","seq":7,"label":"两个参照","point":"先分别比较价格、定投成本和增长估值。"},{"id":"vRRU8vR27Wo","sec":247,"date":"2024-08-18","seq":8,"label":"合成","point":"解释乘积及节目中的历史分档。"}]},{"key":"other","title":"预测市场里的分歧来自估计，还是结算定义？","scope":"Domer 与 Théo · 事件合约","source":"案例对读","idea":"一个案例从合约条款和报价入手，另一个案例从调查方法与样本偏差入手。两者分别对应事件怎样结算、对事件概率怎样判断。","rule":"Domer 案例先看结算条件和成交容量，消息出现后更新自己的估计。Théo 案例比较不同问法和过去民调偏差。","risk":"方向正确仍可能严重高估幅度。名义上相似的事件可能使用不同的数据来源、截止时点和争议解决方式。","audit":"先把合约条款与事件定义绑定，保存当时的预测和价格，再做多事件校准。人物个案无法推断预测能力的长期稳定性。","refs":[{"id":"b9tO9Cl7i4M","sec":48,"date":"2026-11-03","seq":2,"label":"定价","point":"介绍合约到期结果与市场报价之间的关系。"},{"id":"b9tO9Cl7i4M","sec":80,"date":"2026-11-03","seq":3,"label":"容量","point":"说明成交量与研究投入的关系。"},{"id":"CvtNk8qb30c","sec":138,"date":"2026-10-27","seq":6,"label":"反例","point":"历史偏差修正有时能给出方向，却会高估幅度。"}]},{"key":"trend","title":"同一种 VCP，追突破还是等回踩？","scope":"J Law · 突破与首次回踩","source":"人物方法转述","idea":"J Law 案例在上升趋势内寻找越来越浅的回调。他先标出最紧整理段的上沿，再区分突破当天与回踩后的两种机会。","rule":"节目描述早期更看重放量突破，后来更多等待首次缩量回踩，并看十日或二十日均线是否与突破点接近。","risk":"回踩版本会错过不回头的股票。若只复盘发生回踩的股票，就看不到这笔代价。","audit":"两个版本应从同一份事前候选池出发，分别报告成交率、未成交后的价格路径、止损位置和净结果。","refs":[{"id":"8cOkijqSyE4","sec":215,"date":"2024-01-13","seq":8,"label":"基础形态","point":"量能和波动一起收缩。"},{"id":"lEraW1ntbag","sec":152,"date":"2026-11-12","seq":6,"label":"测量","point":"从各次回调前高到低点逐段量长度。"},{"id":"lEraW1ntbag","sec":179,"date":"2026-11-12","seq":7,"label":"两种买点","point":"对照直接突破与缩量回踩。"},{"id":"lEraW1ntbag","sec":221,"date":"2026-11-12","seq":9,"label":"风险位置","point":"两种买点的止损参照随之改变。"}]},{"key":"trend","title":"小流通盘的动量交易，MACD 在哪一步出现？","scope":"Ross Cameron · 日内动量","source":"人物方法转述","idea":"先有可交易的股票，再谈动能和回踩。案例中的流通盘与成交量回答能否迅速形成波动，MACD 用来判断动能方向。","rule":"节目描述柱体与快慢线位于零轴上方，再观察浅回调、牛旗或 ABCD 等结构。可识别的低点让单股风险可以事前估算。","risk":"如果跌破了原本支撑回踩假设的位置，原交易理由随之改变。极薄的盘口还会拉高成交成本。","audit":"流通股数据须按交易当日还原。事后看到的全天成交量不能用于盘中选股。","refs":[{"id":"4-brwHHZ2zc","sec":105,"date":"2026-04-17","seq":4,"label":"选股","point":"用流通规模解释成交量的意义。"},{"id":"4-brwHHZ2zc","sec":125,"date":"2026-04-17","seq":5,"label":"动量与结构","point":"先看 MACD 位置，再找回踩结构。"},{"id":"4-brwHHZ2zc","sec":186,"date":"2026-04-17","seq":7,"label":"风险位置","point":"估算风险和潜在空间。"}]},{"key":"reversal","title":"首阴日里的‘站稳’是谁定义的？","scope":"Alex Temiz · 前收盘价","source":"人物转述与博主补充","idea":"连续急涨之后，节目用前一日收盘价区分初步转弱和进一步确认。原始转述中的‘站稳’留有裁量空间。","rule":"高开冲高后跌回当日开盘价下方，被讲作小仓试探。突破前收盘价向下才是节目所述的主要触发。重新收回且站稳则原判断失效。","risk":"视频明确说交易员没有给出站稳的精确定义。随后给出的收盘价或盘中小周期判法，是博主提出的解释。","audit":"同一信号若使用不同的确认窗口，退出顺序会不同。保留原说法与模拟判法两列，可避免把补充条件误归给原交易员。","refs":[{"id":"Zn4M5oPyy-U","sec":85,"date":"2025-09-14","seq":3,"label":"前提","point":"关注连续急涨和加速。"},{"id":"Zn4M5oPyy-U","sec":113,"date":"2025-09-14","seq":4,"label":"试探与主仓","point":"区分当天开盘价与前收盘价。"},{"id":"Zn4M5oPyy-U","sec":142,"date":"2025-09-14","seq":5,"label":"来源边界","point":"指出原说法缺少量化定义，随后给出补充。"}]},{"key":"flow","title":"同样看价值区，选哪个时段来画？","scope":"Bruni 与 Fabio · 成交量分布","source":"两套方法对读","idea":"价值区取决于选用的交易时段。用今天尚在形成的分布判断趋势，与用开盘半小时的固定分布寻找回踩，时间含义完全不同。","rule":"Bruni 案例对比当前与上一交易日价值区的上下沿，并把夜盘算进去。Fabio 的开盘区间版本在纽约开盘半小时结束后固定测量范围。","risk":"盘中使用当日最终的成交量分布会提前看到后续成交。把半小时的 POC 和整日的 POC 混用，也会改变回踩区域。","audit":"记录交易所时区、夏令时、夜盘归属、价位分箱及价值区扩展算法。只有日线数据时，无法重建盘中的分布。","refs":[{"id":"ZGjR6tzCJa8","sec":84,"date":"2026-11-21","seq":4,"label":"动态计算","point":"明确夜盘和当天尚在形成的区间。"},{"id":"EucLjn0Wdnw","sec":43,"date":"2026-10-20","seq":1,"label":"固定窗口","point":"等待前半小时完成后再画分布。"}]},{"key":"other","title":"把卖出看跌期权比作挂限价单，哪里会失真？","scope":"现金担保卖 Put · 建仓义务","source":"节目类比与边界","idea":"视频用现金担保卖出看跌期权来解释愿意接货的价格。这个类比有助于理解权利金，却容易掩盖合约义务。","rule":"节目例子中执行价 160、权利金 15，若被指派，忽略费用的每股净支出是 145。要同时记录占用的担保资金和期限。","risk":"挂单可以撤销，卖方的合约义务需要平仓或到期才消失。价格大跌时仍可能被指派，权利金无法覆盖全部损失。","audit":"复核时逐项核对是否足额担保、能否承受接货、持有期限和组合占比。人物实际持仓与动机只按节目转述记录。","refs":[{"id":"MugrDVIOdnE","sec":214,"date":"2026-07-26","seq":10,"label":"定价例子","point":"展示执行价、权利金和现金担保的关系。"},{"id":"MugrDVIOdnE","sec":814,"date":"2026-07-26","seq":38,"label":"义务","point":"节目解释提前行权和现金不足的风险。"}]},{"key":"test","title":"枢轴点从推荐到停用，改变了什么？","scope":"比特币 15 分钟 · 跨期复盘","source":"博主修正","idea":"2022 年的讲解把日枢轴点作为日内方向与支撑的参照。2026 年频道回看其中的回踩做法，称在新测试窗口内合计亏损，并明确建议停用这条规则。","rule":"早期多头案例要求 P 与第一支撑 S1 相对上一期 P 抬升，随后观察价格回到 P。后期口述简化为线组逐日抬高、回到中线时参与。","risk":"后期提及的是从 2025 年起的 BTC 十五分钟图、约 90 笔。两期自然语言的精细程度不同，无法确认成交和费用参数完全一致。","audit":"应冻结上一日数据使用的收盘时区、枢轴公式、回踩与止损判断。保留旧代码和重测版，查清差异后才能归因于市场环境。","refs":[{"id":"FseZ57hxtPI","sec":307,"date":"2022-12-03","seq":12,"label":"原先用法","point":"介绍 P、S1、R1 在日内趋势与回踩中的作用。"},{"id":"XGprSA41GNA","sec":573,"date":"2026-12-08","seq":26,"label":"后期结论","point":"报告重新测试后的负结果，收回这条回踩用法。"}]},{"key":"indicator","title":"Vegas 的放量退出条件是否一直一样？","scope":"Vegas · 2022 与 2026","source":"版本对照","idea":"两期都把中短期隧道和长周期均线结合起来，用短均线过滤方向。差异集中在跌破隧道后，如何判断成交放大。","rule":"早期用 Volume Osc 的指定读数，后期讲到成交量达到此前均量的三倍。两期还讨论了给弱量跌破留出观察时间，以及更远的硬性退出线。","risk":"振荡指标阈值与成交量倍数依赖各自的均值窗口。数值不同，只有拿同一段数据逐根比较才能知道信号是否等价。","audit":"做规则对照时列出成交量序列、短长均线及观察期限。不能只凭五条 EMA 一致就判断成同一实现。","refs":[{"id":"FxnBlJMD7Qw","sec":18,"date":"2022-04-24","seq":0,"label":"早期参数","point":"给出五条均线，并引入成交量振荡指标。"},{"id":"FxnBlJMD7Qw","sec":99,"date":"2022-04-24","seq":3,"label":"早期退出","point":"跌破后观察量能读数和后续 24 小时。"},{"id":"XGprSA41GNA","sec":206,"date":"2026-12-08","seq":10,"label":"后期口径","point":"以三倍量、收回隧道和长期均线举例。"}]},{"key":"risk","title":"ATR 止损放宽后，仓位应该怎样读？","scope":"振幅分档 · 风险预算","source":"跨期对读","idea":"节目在同一个指标名下讨论过固定一倍缓冲和按信号柱波幅分档两种做法。止损缓冲只是总风险距离的一部分。","rule":"早期把入场柱的高低差与 ATR 相比，按区间选择一、二或三倍缓冲。后期重测半神 MACD 时，又明确区分了自带止损线和这套分档算法。","risk":"止损从信号柱最低价向下量，仓位计算则从实际入场价量到止损。两者起点不同，缓冲翻倍并不一定让总风险距离翻倍。","audit":"对照时固定账户风险预算，用入场与止损之差重新算数量，再计滑点与跳空。节目没有给所有边界值的统一处理方法。","refs":[{"id":"--zG77QC4K0","sec":188,"date":"2022-06-12","seq":7,"label":"原始示例","point":"比较入场柱波幅与 ATR 后再分档。"},{"id":"XGprSA41GNA","sec":145,"date":"2026-12-08","seq":7,"label":"后期说明","point":"区分止损线版本，并展示放宽止损时相应减少数量。"}]},{"key":"flow","title":"POC、CVD 与大单分别提供哪种信息？","scope":"成交位置 · 成交方向 · 瞬时反应","source":"跨期对读","idea":"POC 标出选定窗口中成交最集中的价格。CVD 汇总主动买卖量之差。大单与价格反应描述某一时刻大量成交能否推动价格。","rule":"频道先用分布图找候选位置，后来在订单流案例中加入方向和吸收观察。价格返回成交密集区时，仍需看后续反应。","risk":"相同的总成交量可能来自完全不同的主动买卖组合。只凭一根 K 线的成交量，无法确认谁主动成交，也无法证明挂单者身份。","audit":"数据层面分清按时间汇总、按价位汇总和有方向的逐笔成交。用低频近似代替逐笔时，应注明误差来源。","refs":[{"id":"wImxox0QYm8","sec":82,"date":"2022-08-13","seq":4,"label":"早期定义","point":"区分按时间统计和按价格统计的成交量。"},{"id":"uq_a0L31R80","sec":212,"date":"2024-02-22","seq":7,"label":"位置","point":"解释成交密集区与控制点。"},{"id":"FTKmrAvoi3g","sec":105,"date":"2025-06-07","seq":4,"label":"方向","point":"解释 CVD 与价格背离。"},{"id":"EucLjn0Wdnw","sec":75,"date":"2026-10-20","seq":3,"label":"反应","point":"观察主动卖单出现时价格能否继续下跌。"}]},{"key":"structure","title":"大周期的关键区和小周期的拐点，谁先出现？","scope":"价格行为与 Bit 浪浪 · 多周期","source":"跨期对读","idea":"早期节目先用高低点结构判断大周期方向，再到候选价格区域，最后下钻观察小周期反应。后来的交易员专题给了更具体的拐点例子。","rule":"Bit 浪浪案例以 BTC 状态决定是否积极寻找龙头。局部例子要求低点形成后连续三根五分钟线不再跌破，再等阳线收盘高于前一根高点。","risk":"观察期间若低点被刷新，就要重新计数。把低点发生时刻直接标成可交易时刻，会提前使用后续几根的结果。","audit":"分别记录市场过滤、候选区出现、局部拐点确认和实际成交时间。该案例的五分钟触发不能直接用于只允许日线决策的框架。","refs":[{"id":"CpMcrFNyymA","sec":100,"date":"2022-08-28","seq":4,"label":"方向","point":"用大周期抬高的高低点识别趋势。"},{"id":"CpMcrFNyymA","sec":161,"date":"2022-08-28","seq":7,"label":"确认","point":"观察小周期反转结构。"},{"id":"OWkQMkqeoZc","sec":419,"date":"2024-08-31","seq":14,"label":"市场状态","point":"用行情阶段调整交易频率与资金使用。"},{"id":"0HmddXBIZU0","sec":260,"date":"2026-10-11","seq":14,"label":"拐点","point":"用具体根数和收盘要求讲解确认与重计。"}]},{"key":"reversal","title":"David 为什么画两组斐波那契线？","scope":"局部反转 · 日内目标","source":"人物方法转述","idea":"局部价格段用于确定触发和否定位置，更大一级的完整走势用于估计反弹或回落目标。两组线服务于不同问题。","rule":"空头例子从两个高点中间的局部低点量到新高，用局部回撤触发；目标则从整段起点量到峰值，先看较近的回撤水平。","risk":"尚未触发就再次创新高时，先前挂单假设失效，图形要重画。使用最终最高点重建此前所有订单，会漏掉撤单和失败交易。","audit":"需要区分先前极值、重画时点、最小跳动单位和止损是否先触发。扩大周期后的远端目标只能算情景之一。","refs":[{"id":"80Opy64nU8E","sec":143,"date":"2026-10-25","seq":7,"label":"局部区间","point":"小范围回撤用于入场、止损和撤单。"},{"id":"80Opy64nU8E","sec":190,"date":"2026-10-25","seq":9,"label":"整段走势","point":"大范围回撤用于确定不同目标。"}]},{"key":"risk","title":"马丁格尔的第一笔为什么会低估资金占用？","scope":"现货分档 · 最坏资金路径","source":"节目算例","idea":"第一笔很小，整个序列的总投入却可能很大。节目举例首笔 10、随后四笔为 20、40、80、160，全部成交需要 310 个资金单位。","rule":"加仓间隔的放大倍数决定各档触发距离，加仓金额的放大倍数决定每档占用。两种倍数应分开计算。","risk":"价格持续向下时，后续资金可能已用尽，反弹又迟迟未到。若止损早于最后一档，纸面计划不可能完整执行。","audit":"逐档列出触发价、累积资金、剩余现金和退出价，并与不加仓的对照比较。标题中的胜率不能量化资金耗尽风险。","refs":[{"id":"ei9USkMnb6c","sec":102,"date":"2022-11-12","seq":4,"label":"参数","point":"演示初始投入、追加金额、次数和总预算。"},{"id":"ei9USkMnb6c","sec":413,"date":"2022-11-12","seq":20,"label":"约束","point":"检查完整周期可能占用的全部资金。"}]},{"key":"other","title":"两条腿对冲后还剩哪些风险？","scope":"资金费率 · 现货与永续合约","source":"博主讲解","idea":"节目用相反方向的现货和永续仓位说明如何降低价格方向敞口。剩余收益取决于实际结算的资金费和两边的成交成本。","rule":"加入借贷后，节目将资金费收入、借款利息及交易手续费分项核算。结算时点是否仍持仓也会改变结果。","risk":"费率可能变号，市场深度可能不足，两条腿也可能先后成交。方向敞口暂时不平衡，以及基差扩大，都可能吞噬原先估计的收益。","audit":"历史复核要使用当时的合约规则与实际结算记录，按成交时间计算短暂单边敞口。节目中的平台界面和结算频率仅代表当时的例子。","refs":[{"id":"B0x1pJlECdQ","sec":132,"date":"2023-03-30","seq":4,"label":"核算","point":"把借贷利息和开平仓成本纳入。"},{"id":"B0x1pJlECdQ","sec":219,"date":"2023-03-30","seq":9,"label":"方向变化","point":"讨论小币种费率和深度。"},{"id":"B0x1pJlECdQ","sec":281,"date":"2023-03-30","seq":12,"label":"执行","point":"说明两边成交不同步和结算时点限制。"}]}],"status":{"members":"会员条目","saved":"中文文稿","no_zh":"未取得中文轨","network_error":"请求出错","metadata_error":"来源待核","rate_limited":"请求限流","unavailable":"无法访问","empty_vtt":"字幕无有效内容","pending":"等待采集"},"videos":[]}</script>
+<script>
+"use strict";
+const {cards,themes,stats,videos,reading,status:labels}=JSON.parse(document.getElementById("payload").textContent);
+const $=id=>document.getElementById(id);
+const local=videos.length>0;
+const byId=new Map(videos.map(v=>[v.id,v]));
+const times=cards.flatMap(c=>c.refs.map(r=>({...r,c}))).sort((a,b)=>a.date.localeCompare(b.date)||a.sec-b.sec);
+const views=["知识卡","方法对照","跨期索引"];
+views.push(local?"逐期文稿":"逐期导读");
+const fmt=n=>n.toLocaleString("zh-CN");
+const stamp=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+const watch=(id,t=0)=>"https://www.youtube.com/watch?v="+id+"&t="+t+"s";
+const norm=s=>s.toLowerCase().replace(/\s/g,"");
+let mode=0,key="",term="",take=14;
+function add(node,tag,text="",cls=""){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ if(cls)el.className=cls;
+ node.append(el);
+ return el;
+}
+function btn(node,text,callback,cls=""){
+ const b=add(node,"button",text,cls);
+ b.type="button";b.onclick=callback;
+ return b;
+}
+function link(node,text,href){
+ const a=add(node,"a",text);
+ a.href=href;a.rel="noopener noreferrer";a.target="_blank";
+ return a;
+}
+function highlight(el,text,query){
+ const parts=query.split("").map(c=>c.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&"));
+ const hit=query?new RegExp(parts.join("\\s*"),"i").exec(text):null;
+ if(!hit){el.append(text);return}
+ el.append(text.slice(0,hit.index));
+ add(el,"mark",hit[0]);
+ el.append(text.slice(hit.index+hit[0].length));
+}
+function read(id,seq,q=""){
+ const v=byId.get(id);
+ $("dialogtitle").textContent=v.title;
+ $("meta").replaceChildren();
+ $("meta").append([v.date,v.kind,v.language,...v.flags].filter(Boolean).join(" · ")+"　");
+ link($("meta"),"纯文本 TXT","text/"+id+".txt");
+ const root=$("transcript");root.replaceChildren();
+ v.spans.forEach(([a,b,body],i)=>{
+    const p=add(root,"p","",seq===i?"focus":"");
+    const at=Math.floor(a/1000);
+    link(p,stamp(at),watch(id,at)).title="回看原视频至 "+stamp(b/1000);
+    highlight(p,body,q);
+ });
+ $("modal").showModal();
+ $("modal").scrollTop=0;
+ if(seq>0)root.children[seq].scrollIntoView({block:"start"});
+}
+function reference(root,r){
+ const el=add(root,"div","","ref");
+ add(el,"strong",r.label,"overline");
+ add(el,"p",r.point);
+ link(el,r.date+"　"+stamp(r.sec)+" ↗",watch(r.id,r.sec));
+ if(local){el.append("　");btn(el,"读上下文",()=>read(r.id,r.seq),"plain")}
+}
+function card(root,c,expanded=false,compact=false){
+ const el=add(root,"article");
+ const top=add(el,"div","","top");
+ add(top,"span",themes[c.key].name,"overline");
+ add(top,"span",c.scope);
+ add(top,"span",c.source);
+ add(el,"h2",c.title);
+ add(el,"p",c.idea,"lead");
+ const table=add(el,"dl");
+ for(const [title,field] of [["节目规则","rule"],["失效与例外","risk"],["复核方法","audit"]]){
+    add(table,"dt",title);add(table,"dd",c[field]);
+ }
+ const sources=add(el,"details","","evidence");
+ sources.open=expanded;
+ add(sources,"summary","回看 "+c.refs.length+" 处讲解");
+ c.refs.forEach(r=>reference(sources,r));
+ if(!compact){
+    const actions=add(el,"div","","actions");
+    btn(actions,"与其他方法对照",()=>{left=cards.indexOf(c);if(right===left)right=(left+1)%cards.length;switchMode(1)},"plain");
+ }
+}
+function include(v){
+ if($("kind").value&&$("kind").value!==v.kind)return false;
+ if($("cut").value&&(!v.date||v.date>$("cut").value))return false;
+ const access=$("access").value;
+ if(access==="related")return !!v.related;
+ if(access==="unread")return v.status!=="saved";
+ return !access||v.status===access;
+}
+function inKey(v,k){
+ return !k||(k==="none"?!v.topics.length:v.topics.includes(k));
+}
+function episode(v,i){
+ const el=add($("results"),"article");
+ const top=add(el,"div","","top");
+ add(top,"span",v.date||"日期未核","dates");
+ add(top,"span",v.kind);
+ add(top,"span",labels[v.status],"overline");
+ if(v.topics.length)add(top,"span",v.topics.map(k=>themes[k].name).join(" · "));
+  add(el,"h3",v.guide||v.title);
+  if(v.guide){
+    const original=add(el,"details","","muted");
+    add(original,"summary","原片标题");
+    add(original,"p",v.title);
+  }
+ if(v.spans.length){
+   const [a,b,body]=v.spans[i];
+   highlight(add(el,"p","","lead"),body,term);
+   const actions=add(el,"div","","actions");
+   btn(actions,"读上下文",()=>read(v.id,i,term),"plain");
+   btn(actions,"从头读",()=>read(v.id,0,term),"plain");
+   link(actions,"原视频 "+stamp(a/1000)+" ↗",watch(v.id,Math.floor(a/1000)));
+   link(actions,"TXT","text/"+v.id+".txt");
+   add(actions,"small",[v.paragraphs+" 段",...v.flags].join(" · "));
+ }else{
+   if(v.intro)highlight(add(el,"p","", "lead"),"节目简介节选　"+v.intro,term);
+   add(el,"small","缺少可用文稿，主题按标题初筛。　");
+   link(el,"原视频 ↗",watch(v.id));
+ }
+ if(v.related){
+    const related=byId.get(v.related);
+    if(!$("cut").value||related.date<=$("cut").value){
+      const row=add(el,"div","","actions");
+      add(row,"small","简介开头相同");
+      btn(row,"阅读相关长片 · "+(related.guide||related.title),()=>read(related.id,0,term),"plain");
+    }
+ }
+}
+const pairs=[
+ ["同名三背离","两个‘三背离’","David 为什么"],
+ ["突破与回踩","开盘创高","同一种 VCP"],
+ ["事件与技术","EP 跳空","VCP 为什么"],
+ ["顺势与逆向","BNF 的","跌破布林"],
+ ["交易成本","外包线的","为什么 15"],
+ ["杠杆与分仓","没有加仓","一笔亏 10%"],
+ ["指标重测","枢轴点从推荐","历史图上的信号"],
+ ["信号与止损","信号画在","ATR 止损"]
+];
+const findCard=prefix=>cards.findIndex(c=>c.title.startsWith(prefix));
+let left=findCard(pairs[0][1]),right=findCard(pairs[0][2]);
+function compare(){
+ const el=$("pair");el.replaceChildren();
+ add(el,"p","选择一个对读主题，或分别切换两张卡。","muted");
+ const presets=add(el,"div","","quick");
+ for(const [name,a,b] of pairs)btn(presets,name,()=>{left=findCard(a);right=findCard(b);compare()},left===findCard(a)&&right===findCard(b)?"active":"");
+ const cols=add(el,"div","","compare");
+ [left,right].forEach((idx,col)=>{
+   const parent=add(cols,"div");
+   const select=add(parent,"select");
+   select.style.marginBottom="12px";
+   select.setAttribute("aria-label",col?"右侧方法":"左侧方法");
+   cards.forEach((c,i)=>{
+     const op=add(select,"option",c.title);op.value=String(i);op.selected=i===idx;
+   });
+   select.onchange=()=>{if(col)right=Number(select.value);else left=Number(select.value);compare()};
+   card(parent,cards[idx],true,true);
+ });
+}
+function switchMode(next){
+ mode=next;key="";term="";$("search").value="";render();
+}
+function render(reset=true){
+ if(reset)take=14;
+ $("modes").replaceChildren();
+ views.forEach((v,i)=>btn($("modes"),v,()=>switchMode(i),i===mode?"active":""));
+ $("pair").hidden=mode!==1;
+ $("form").hidden=$("layout").hidden=mode===1;
+ if(mode===1){compare();return}
+ $("filter").hidden=mode!==3||!local;
+ $("search").placeholder=mode===3?(local?"搜标题、交易员或中文正文":"搜交易员或导读"):"搜交易员或方法，如 外包线、Fabio";
+ $("topics").replaceChildren();
+ $("results").replaceChildren();
+ const list=mode===0?cards:mode===2?times:local?videos.filter(include):reading;
+ const category=(x,k)=>mode===3?(local?inKey(x,k):!k||x.topic===k):!k||(mode===2?x.c.key:x.key)===k;
+ for(const k of ["",...Object.keys(themes),...(mode===3&&local?["none"]:[])]){
+   const b=btn($("topics"),k==="none"?"主题待核":k?themes[k].name:"全部主题",()=>{key=k;render()},key===k?"active":"");
+   add(b,"span",list.filter(x=>category(x,k)).length);
+ }
+ const hits=[];
+ for(const x of list){
+   if(!category(x,key))continue;
+   if(mode===3){
+     if(!local){
+       if(!term||norm(x.name+x.date+themes[x.topic].name).includes(term))hits.push(x);
+       continue;
+     }
+     const idx=term?x.spans.findIndex(s=>norm(s[2]).includes(term)):-1;
+     if(term&&idx<0&&!norm([x.title,x.guide,x.id,x.spans.length?"":x.intro,...x.people,...x.topics.map(k=>themes[k].name)].join(" ")).includes(term))continue;
+     hits.push([x,idx>=0?idx:x.first]);
+   }else{
+     const c=mode===2?x.c:x;
+     const data=mode===2?[x.date,x.point,x.label,c.title,c.scope,themes[c.key].name]:[c.title,c.scope,c.source,c.idea,c.rule,c.risk,c.audit,themes[c.key].name,...c.refs.map(r=>r.point)];
+     if(!term||norm(data.join(" ")).includes(term))hits.push(x);
+   }
+ }
+ $("status").textContent=hits.length+(mode===0?" 张卡 · 规则按节目转述，复核方法为整理者分析":mode===2?" 处讲解 · 按上传日期排列":local?" 期 · 缺文稿条目单独标明来源":" 期 · 按主题重新概括的常规视频");
+ for(const x of hits.slice(0,take)){
+   if(mode===0)card($("results"),x,take===14&&x===hits[0]);
+   else if(mode===2){
+      const el=add($("results"),"article");add(el,"h3",x.c.title);reference(el,x);
+   }else if(local)episode(...x);
+   else{
+     const a=add($("results"),"article");
+     add(a,"div",x.date+"　·　"+themes[x.topic].name,"muted");
+     link(a,x.name+" ↗",watch(x.id));
+   }
+ }
+ if(!hits.length)add($("results"),"p","没有匹配结果。请缩短关键词或重置筛选。");
+ $("more").hidden=hits.length<=take;
+}
+$("summary").textContent=stats.first+" 至 "+stats.last+"　·　"+stats.saved+" 份中文文稿　·　"+stats.cards+" 张知识卡　·　"+stats.refs+" 处讲解";
+$("info").textContent="目录共 "+stats.total+" 期。手册从 "+stats.sources+" 期重点节目的字幕整理，业绩、身份和交易细节按节目转述，未独立复算。多期节目可能重复同一交易。"+
+ (local?"文稿按段落检索，忽略空格。时间点可跳回原片。选择全部目录可查看缺失项和节目简介。若短片简介前 48 个中英文字符或数字与唯一一部有文稿的长片相同，提供相关长片入口。截止日期筛选会排除未知日期。":"此版含中文研究卡、方法对照、逐期导读和原视频时间链接。");
+$("form").onsubmit=e=>{e.preventDefault();term=norm($("search").value).slice(0,100);render()};
+$("search").oninput=()=>{if(!$("search").value&&term){term="";render()}};
+$("reset").onclick=()=>{$("form").reset();key=term="";left=findCard(pairs[0][1]);right=findCard(pairs[0][2]);render()};
+$("close").onclick=()=>$("modal").close();
+$("more").onclick=()=>{take+=20;render(false)};
+for(const k of ["kind","access","cut"])$(k).onchange=()=>render();
+render();
+</script>
+</body>
+</html>
