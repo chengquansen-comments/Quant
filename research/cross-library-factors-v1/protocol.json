@@ -1,0 +1,47 @@
+{
+  "id": "cowen-speculation-factor-map@1.0.0",
+  "scope": "归档日线的计算、分布、事件支持和冗余检查。只用历史及当期输入，不生成仓位、订单或收益路径。",
+  "evidence": "archive",
+  "source": "data/local/soxs_template/research/z2-risk-budget-baseline_20261206",
+  "baseline": "z2@1.3.0",
+  "protocol_sha256": "c288660adb33644dd319e4fbb8c6d24e8ae28868dac6cbe67dd7e674ae8baee8",
+  "ledger_sha256": "537ef3bbebac4032567d573529680eaa586111a7f573fe63cbd235cfd647b0c6",
+  "prior_reports": {
+    "z2-factor-strength-verified_20261207": "c1f745951965c1e7863cd6f7b52bd2075f45a889f94c09bbdb7a0ebd303b1dbd",
+    "z2-phase3-downside-correlation_release_20261206": "b40aef4f1fb19663beaaf32543292480a623e0eabc0567555c03ab67efef4404"
+  },
+  "library_hashes": ["9e0bb509d6abc1996f9ad05d699ac9da8ede4c213f12350400c34cdd77ba9a00", "355343e0c0436f0f7178a34c9b464e059249b0ca5e5c77fb2fc9df3c49e612a2"],
+  "assets": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "inputs": "冻结账本 baskets 的 BTC 现货、ETH 和 SOL 永续标记收盘价。基准 BTC，方差贡献采用固定等权诊断篮子。",
+  "clock": "UTC 20:00 完成日线；若将来进行策略实验，最早于下一合法日线执行。无小时信号。",
+  "warmup_start": "2020-09-15",
+  "design": ["2021-01-01","2022-12-31"],
+  "review": ["2023-01-01","2026-11-25"],
+  "prefix_cut": ["2022-12-31","2024-12-31","2026-10-11"],
+  "representative": "ETHUSDT",
+  "events": "每条序列独立计算。相对各边界，进入高侧或低侧时记录一次，同侧起点间至少 10 个完整日，跨年不重置。等值单列，分段第一日已在区内则视作左截断。分段独立计数。相同危机可能重复，不能用作策略独立正贡献事件数。",
+  "gap_days": 10,
+  "comparisons": "只比较六组各自两个指标。以全篮子或 ETH 为统一查看列，分设计期和复核期计算同期 Spearman，平值中秩。无预测目标、收益排名或事后调参。",
+  "version": "1.0.0",
+  "families": [
+    {"name":"市场状态","question":"行情是否广泛参与？篮子里的资产是否同步变化？","specs":[
+      ["market.advance",{"window":3},[0.25,0.5,0.75]],
+      ["market.correlation_cluster",{"window":21},[0.65,0.7,0.75]]]},
+    {"name":"相对强度","question":"相对 BTC 的领先，是否也伴随自身的正动量？","specs":[
+      ["relation.strength",{"window":15},[-0.02,0,0.02]],
+      ["momentum.risk_adjusted",{"window":21},[-0.25,0,0.25]]]},
+    {"name":"趋势突破","question":"突破前高时，前段路径是否有明确方向？","specs":[
+      ["trend.breakout_distance",{"window":55,"side":1},[-0.01,0,0.01]],
+      ["trend.efficiency",{"window":21},["q40","q50","q60"]]]},
+    {"name":"波动收缩","question":"短期波动低于长期时，近期是否已经在重新放大？","specs":[
+      ["risk.vol_term",{"window":21,"long":63},[-0.1,0,0.1]],
+      ["risk.vol_change",{"window":21,"lag":5},[-0.1,0,0.1]]]},
+    {"name":"均值回归","question":"偏离均值源于持续弱势还是单日冲击？","specs":[
+      ["trend.ma_distance",{"window":25},[-0.02,0,0.02]],
+      ["drawdown.shock",{"window":63},[1.5,2,2.5]]]},
+    {"name":"风险预算","question":"资产自身波动与其占组合方差的份额是否同步？","specs":[
+      ["risk.realized_vol",{"window":21},["q40","q50","q60"]],
+      ["portfolio.risk_contribution",{"window":63},[0.2833333333333333,0.3333333333333333,0.3833333333333333]]]}
+  ],
+  "support_note": "中档为统计参照，两侧仅作邻近敏感性。分位数由每个序列设计期线性插值确定。所有边界均为样本审计探针，不用于产生交易。"
+}

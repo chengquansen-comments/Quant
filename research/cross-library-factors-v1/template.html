@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨库因子研究目录 · Cowen × 投机实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#182c30;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;padding:34px 0 75px;width:min(1120px,92%)}h1,h2,h3,p{margin:0}h1{font:700 clamp(30px,4vw,48px)/1.35 Georgia,serif;margin:12px 0}
+h2{font-size:22px}h3{font-size:18px}p{margin:8px 0}small,.note{font-size:14px;color:#506667}
+header{border-top:5px solid #183a3c;padding-top:14px}header small{letter-spacing:1px;font-weight:600;color:#136755}
+button,select,input{font:inherit;color:inherit;border:1px solid #bacac7;border-radius:5px;background:white;padding:7px 12px;max-width:100%}button{cursor:pointer}button.active{background:#164e4a;color:white;border-color:#164e4a}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bc651b;outline-offset:2px}a{color:#146258;text-underline-offset:3px}
+nav,.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}nav{border-bottom:1px solid #bccbc8;padding-bottom:15px}
+article{background:white;border:1px solid #d3dbd6;border-radius:8px;padding:clamp(14px,3vw,25px);margin:15px 0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid article{margin:0;min-width:0}
+.tag{font-size:13px;color:#9c3d21;font-weight:600;letter-spacing:.4px}
+.formula{background:#eef4ef;padding:10px;border-left:3px solid #318072}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:7px;border-bottom:1px solid #dde3df}th:first-child,td:first-child{text-align:left}
+summary{color:#146258;cursor:pointer}details{margin-top:14px}details a{display:block;margin:8px 0}
+input{min-width:165px;flex:1}.bar{height:22px;display:flex;border-radius:3px;overflow:hidden;margin:5px 0 12px}.bar span{display:block}
+.totals{font-size:clamp(23px,3vw,34px);font-weight:650}.wrap{overflow:auto}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px}label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding-top:18px}button,select,input{padding:6px 8px;font-size:14px}th,td{padding:4px;font-size:13px}.controls{gap:8px}h2{font-size:19px}}
+</style>
+<main>
+<header><small>BENJAMIN COWEN　×　投机实验室　 /　v1.0</small>
+<h1>跨库因子研究目录</h1>
+<p>从两库的交易假设出发，核对哪些量能在同一根日线上计算，哪些条件有足够的历史案例可供比较。</p>
+<p class="note">BTC 现货、ETH 与 SOL 永续标记价 · UTC 20:00 日收盘 · 已见历史 · 仅检查样本与计算</p></header>
+<nav id="tabs"></nav>
+<div id="controls" class="controls"></div><div id="main"></div>
+</main>
+<script type="application/json" id="data">__RESEARCH_DATA__</script>
+<script>
+const {catalog,audit}=JSON.parse(document.getElementById("data").textContent);
+const byId=id=>document.getElementById(id);
+const root=byId("main"),controls=byId("controls");
+const groups=audit.pairs.map(p=>p.group);
+const periods={review:"2023-01-01 至 2026-11-25",design:"2021-01-01 至 2022-12-31"};
+const state={view:0,period:"review",asset:"all",channel:0,vol:0,group:"全部",q:"",probe:1};
+function el(parent,tag,text="",cls=""){const item=document.createElement(tag);item.textContent=text;item.className=cls;parent.append(item);return item}
+function select(label,key,options){
+ const s=el(el(controls,"label",label),"select");
+ for(const [value,title] of options){
+   const op=el(s,"option",title);op.value=value;op.selected=String(state[key])===op.value;
+ }
+ s.onchange=()=>{state[key]=typeof state[key]==="number"?Number(s.value):s.value;show()};
+}
+function ref(node,r){
+ const a=el(node,"a",r.source+" · "+r.topic+"　"+Math.floor(r.seconds/60)+":"+String(r.seconds%60).padStart(2,"0")+" ↗");
+ a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";
+ el(node,"p",r.note,"note");
+}
+function table(parent,headers,rows){
+ const t=el(el(parent,"div","","wrap"),"table");
+ const h=el(el(t,"thead"),"tr");
+ headers.forEach(x=>el(h,"th",x));const body=el(t,"tbody");
+ for(const row of rows){const tr=el(body,"tr");row.forEach(v=>el(tr,"td",v))}
+}
+const counts=c=>[c.compressed||0,c.control||0,c.mixed||0];
+function joint(){
+ const j=audit.joint.find(v=>v.level===state.channel&&v.state===state.vol).periods[state.period][state.asset];
+ const a=el(root,"article");
+ el(a,"h2","突破前一天，波动是否收缩？");
+ el(a,"p","当日首次上穿参照线，按前一日的 21 日与 63 日波动率之比分组。可调整两条边界，查看案例数对口径的敏感性。");
+ el(a,"p",j.raw+" 次上穿 → "+j.groups+" 个事件组","totals");
+ const colors=["#16776c","#bd692c","#adb8b6"], labels=["低于波动边界","等于或高于","同日混合"];
+ const legend=el(a,"div","","legend");
+ counts(j.counts).forEach((n,i)=>{const span=el(legend,"span");el(span,"i").style.background=colors[i];span.append(labels[i]+" "+n+" 组")});
+ const bar=el(a,"div","","bar");
+ counts(j.counts).forEach((n,i)=>{const v=el(bar,"span");v.style.width=(n/(j.groups||1)*100)+"%";v.style.background=colors[i]});
+ table(a,["年份","低于","等于或高于","混合","合计"],Object.entries(j.years).map(([y,c])=>[y,...counts(c),counts(c).reduce((s,v)=>s+v,0)]));
+ el(a,"p","同一组从首次上穿起计 10 个自然日。三币合并时，首日同时落在两侧的币种记为一组混合。图中为案例数量，未检验后续收益。","note");
+ const z=el(root,"article");
+ el(z,"h2","九种预设口径");
+ el(z,"p","单元格依次为低于、等于或高于、混合组数。零边界对应收盘突破前 55 日最高收盘价，且以前一天短期波动是否低于长期波动区分。","note");
+ table(z,["通道对数距离","波动比 < 0.9","波动比 < 1","波动比 < 1.1"],[-.01,0,.01].map(d=>[d,...audit.joint.filter(v=>v.level===d).map(v=>counts(v.periods[state.period][state.asset].counts).join(" / "))]));
+ el(z,"p","波动比为两段日对数收益样本标准差之比。负的通道边界表示接近前高，正值要求超出前高。这个日线近似没有使用量缩、盘中成交或开盘区间。");
+}
+function factors(){
+ const list=catalog.factors.filter(f=>(state.group==="全部"||f.group===state.group)&&JSON.stringify(f).toLowerCase().includes(state.q));
+ el(root,"p",list.length+" 个因子 · 展开各项查看事件分布与两库出处。分位参照仅由设计期确定。","note");
+ const grid=el(root,"div","","grid");
+ for(const f of list){
+  const a=el(grid,"article");
+  el(a,"div",f.group+"　/　"+f.role,"tag");
+  el(a,"h2",f.name);el(a,"small",f.id+"@"+f.version);
+  el(a,"p",f.formula,"formula");el(a,"p",f.idea);
+  const series=Object.entries(audit.series).filter(([k])=>k.startsWith(f.id+"/")).map(([k,v])=>v);
+  const rows=series.map(s=>{const p=s[state.period].probes[state.probe];return [s.asset.replace("USDT",""),Number(s.levels[state.probe].toFixed(4)),p.events.below,p.events.above]});
+  table(a,["对象","边界","下侧起点","上侧起点"],rows);
+  el(a,"p",f.limits,"note");
+  const detail=el(a,"details");el(detail,"summary","逐年分布与原片证据");
+  for(const s of series){
+    const p=s[state.period].probes[state.probe];
+    const years=state.period==="review"?[2023,2024,2025,2026]:[2021,2022];
+    el(detail,"p",s.asset+" · 下侧 "+(p.days.below||0)+" 天 / 等值 "+(p.days.equal||0)+" 天 / 上侧 "+(p.days.above||0)+" 天","note");
+    table(detail,["年份","下侧起点","上侧起点"],years.map(y=>[y,p.years.below[y]||0,p.years.above[y]||0]));
+  }
+  f.refs.forEach(r=>ref(detail,r));
+ }
+ el(root,"p","进入对应一侧时计一次，同侧起点至少间隔 10 天，分段首日不计。上下两侧单独计数，不能相加当作独立盈利事件。r 为日对数收益，σ 为其样本标准差。","note");
+}
+function pairs(){
+ const elmt=el(root,"article");
+ el(elmt,"h2","同类因子是否重复？");
+ el(elmt,"p","同期 Spearman 秩相关，市场状态用固定三币篮子，其余按 ETH 比较。相关性反映排序同步程度，不能证明预测能力。");
+ table(elmt,["组别","设计期","复核期"],audit.pairs.map(p=>[p.group,p.design.toFixed(3),p.review.toFixed(3)]));
+ for(const p of audit.pairs){
+  const a=el(root,"article");
+  el(a,"h3",p.group+" · "+p.keys.map(k=>catalog.factors.find(f=>f.id===k.split("/")[0]).name).join(" 与 "));
+  el(a,"p",p.group==="风险预算"?"从设计期到复核期的变化较大。固定等权下，BTC 和 SOL 的方差贡献在复核期始终分处三分之一的两侧。":p.group==="相对强度"?"强弱转配旧研究中，15 日和 21 日版本的组合终值均落后于原基准。":p.group==="市场状态"?"低广度与高相关重叠时的旧保护方案，去掉最大贡献段后未通过原对照。":"判断是否值得组合，还要在同一前置状态下分别比较两项和单项的增量。");
+ }
+}
+function gaps(){
+ el(root,"p","以下六项保留原始研究问题，未纳入本次日线实算。");
+ const grid=el(root,"div","","grid");
+ for(const f of catalog.gaps){const a=el(grid,"article");el(a,"div",f.group,"tag");el(a,"h2",f.name);el(a,"p",f.reason);ref(a,f.ref)}
+}
+function show(){root.replaceChildren();[joint,factors,pairs,gaps][state.view]()}
+function render(){
+ byId("tabs").replaceChildren();controls.replaceChildren();
+ ["收缩与突破","因子目录","组内相关","待补证据"].forEach((title,index)=>{
+    const b=el(byId("tabs"),"button",title,index===state.view?"active":"");
+    b.onclick=()=>{state.view=index;render()};
+ });
+ if(state.view<2)select("窗口","period",Object.entries(periods));
+ if(!state.view){
+   select("范围","asset",[["all","三币合并"],...["BTC","ETH","SOL"].map(x=>[x+"USDT",x])]);
+   select("通道边界","channel",[[-.01,"−0.01"],[0,"0"],[.01,"+0.01"]]);
+   select("波动比边界","vol",[[-.1,"0.9"],[0,"1"],[.1,"1.1"]]);
+ }
+ if(state.view===1){
+   select("主题","group",["全部",...groups].map(t=>[t,t]));
+   select("参照","probe",[[0,"低档"],[1,"中档"],[2,"高档"]]);
+   const input=el(controls,"input");input.type="search";input.placeholder="搜索名称、ID 或原片主题";input.value=state.q;
+   input.setAttribute("aria-label","搜索因子");
+   input.oninput=()=>{state.q=input.value.trim().toLowerCase();show()};
+ }
+ show();
+}
+render();
+</script>
+</html>
