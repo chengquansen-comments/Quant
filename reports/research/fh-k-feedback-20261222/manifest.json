@@ -1,0 +1,51 @@
+{
+  "version": "FH-K-20261222@1.0.0",
+  "evidence": "historical_exploration",
+  "coverage": "5 ETFs plus SOXS short orientation and BTC, fixed local sources; 5 frozen protocols",
+  "runs": {
+    "marginal": {
+      "results": "3cd161e87ec4a41fc55e8e277fb079257ba6f5058e1fc15f33abdb138dc47a21",
+      "protocol": "934ca5df22126fce669193fac83d371fb626cdba1a2e4c6d2d44d09789757ae1",
+      "code": "96a3f673517fc17b39f22a3cd31c692a18aaddb6fc7cb3fe7641b22aa6b8ee83"
+    },
+    "identification": {
+      "results": "84385c111eb3d4fbcdb48c3d04d244e23d9744db41fef0dcbbf8ecd13109a6ab",
+      "protocol": "7db099965024c72b681c2c64c9da4727c1ef63dc1a697f3c042fdb96437f75db",
+      "code": "1ae4689c5d0fdc5fce7a0795e8598e236da1495e83c8a1576ac7dbe23334d847"
+    },
+    "regimes": {
+      "results": "906bbedb53539acbd25d77e898e36a60c5189afe56abe3198b5c0514829bc2b8",
+      "protocol": "c4971680fcc865a972dd67feac0aca82cd18755095e18f7024cebeca322f74db",
+      "code": "e28500c5da33db0dd3b9fe3f1319f8ea9c4ca4652baedc4b4db232748a2c781d"
+    },
+    "regime-audit": {
+      "results": "49afd8fb4dcb4435e45d51e4dab5d687e60ccf4627ab44a64f999636760c0acf",
+      "protocol": "fa98ebe3995ac091e357b3f149ae37a61d6b6ac5154118d4d5b8b671a99252b6",
+      "code": "9063614536fdb4936521c8eeeef84ebc47d7911c8f6a22ba6c7a54eac6d29a78"
+    },
+    "state-bounds": {
+      "results": "d119f1ef9c4691d4154073102b69c29aee2e5db25593ec96dc9a58f413f978fe",
+      "protocol": "9614a3c51e805d796d579257925b8143e591e119d986c8f94b86bbb02c6e0540",
+      "code": "411fca5397e60a0f11611fee0a67cfd0e38237b64ad97d6fff5b13eb1bc2177b"
+    }
+  },
+  "files": {
+    "evidence.zip": "6ee5ebece17c9a0f27271bd836105297a717cda0ee3ad704c31a3f5d5e3dc3b2",
+    "indicators.csv": "0d43f8c6d99cfda9b55fac1b947e09a9559a5723f06556aa9368e9b18854e079",
+    "k-volatility.html": "0a1ea7aa2ed4b76482da1f2be159d2506808fce9f363d629f16cb217f315fca5",
+    "README.md": "24c980b1b2f840937b5880f62a2a3b03e43d9a3d6a9af58d6efbe4e3bcb28e48",
+    "states.csv": "ee0bdf87290fae9298846c036fccb433302707f6f2af79ef29256e048b0a1d2a",
+    "verify.py": "21ebcd1afc65a7fdb831972963045a9c577aba314bf09c555d1fbd4d6e4276d9",
+    "code/fh_k_identification.py": "1ae4689c5d0fdc5fce7a0795e8598e236da1495e83c8a1576ac7dbe23334d847",
+    "code/fh_k_marginal.py": "96a3f673517fc17b39f22a3cd31c692a18aaddb6fc7cb3fe7641b22aa6b8ee83",
+    "code/fh_k_regimes.py": "e28500c5da33db0dd3b9fe3f1319f8ea9c4ca4652baedc4b4db232748a2c781d",
+    "code/fh_k_regime_audit.py": "9063614536fdb4936521c8eeeef84ebc47d7911c8f6a22ba6c7a54eac6d29a78",
+    "code/fh_k_state_bounds.py": "411fca5397e60a0f11611fee0a67cfd0e38237b64ad97d6fff5b13eb1bc2177b"
+  },
+  "checks": {
+    "go_list_packages": 201,
+    "go_test_passed_packages": 80,
+    "formula_and_shifted_window_identity": true,
+    "interactive_matrix": "Chrome local interaction rendered 96 combinations plus four numeric checks"
+  }
+}
