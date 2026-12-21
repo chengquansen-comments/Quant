@@ -1,0 +1,11 @@
+{
+  "generator": "09045931847e39f293623c22695ff26fbc77a6d38e6f4aca554a2157888b320a",
+  "report": "ace844e31ee3a9912c350288a7ca013f5d6df258cce1980f56a0f86abec83d1e",
+  "status": "research_only",
+  "files": {
+    "protocol.json": "05bde8fc62bdc91c95d468f83df0a4e991e4fb56ab8e74ce575abf0529b8cca6",
+    "report.md": "e4d3a83b765658def72150c9fd06eb80343797c68286919e8205be5583068cc6",
+    "ledger.json": "71cea508c71f4bce1e47a95d3e189cbacd5ee584d6d75465d0398e0929ecb3e1",
+    "results.json": "b644dcf2a779c702ab45cf26107bfe98de891cbacf50b260ac82a291ba2e739d"
+  }
+}

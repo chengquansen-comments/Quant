@@ -1,0 +1,302 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z3 短线研究</title><style>body{max-width:1120px;margin:auto;padding:32px;color:#142e3c;font:16px/1.7 system-ui;background:#f5f8fb}h1{line-height:1.35}h2{margin-top:2em;color:#126759}table{display:block;overflow:auto;background:white;font-size:14px;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 12px;text-align:right;border-bottom:1px solid #dae3ec}td:first-child{text-align:left}th{background:#123e50;color:white}tr:nth-child(even){background:#eaf2f6}</style><h1>Z3-ST-Bounded@0.1.0 · 限期对照</h1>
+<p><strong>两个中心方案均未通过，保留原版。</strong> 以 Z3.73-20@0.1.0 为基准，10 万 USDT 独立起算。长窗 2021-10-06 至 2026-12-10，沿用原版加密模拟成交和 V7 冻结日收益。相同历史反复研究，不能认作独立前瞻。</p>
+<h2>规则与结果</h2>
+<p>已见首轮结果后的探索。沿用首轮入场两档和第3次收盘双弱撤一档的目标规则。新开锚为0，锚后第4次收盘最多保留一档缺口，第5次起完全服从当日母目标，不再撤第二档。只限制目标，不假设成交。
+共同日收盘可见目标与截至该时点收盘标记，次日北京时间08时继承原限价与部分成交，另延迟整套目标一个共同决策。保持原V7和Z3预算轨迹，百分比按本次正目标连续期最低权重。非实盘。</p>
+<p>两组均只动 ETH、SOL。入场组暂缓 5%／10%／15%，减仓组最大调整 2.5%／5%／7.5%，每档一半。分母为从零转正至当时的最低正目标权重。相对强弱按同一起点的两币累计价格比比较。原版目标归零即注销，不改预算生成器。触发依据为目标与共同收盘，未用未来成交、未来持有天数或日内行情择时。</p>
+<p>主、压成本分别为 10、30 基点。Calmar 使用共同收盘回撤。日历回撤含非共同日。星号标出事先冻结的中心。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>成本</th>
+<th style="text-align: right;">年化</th>
+<th style="text-align: right;">共同回撤</th>
+<th style="text-align: right;">日历回撤</th>
+<th style="text-align: right;">Calmar</th>
+<th style="text-align: right;">变更日</th>
+<th style="text-align: right;">累计换手倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z3.73-20@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">209.418%</td>
+<td style="text-align: right;">26.133%</td>
+<td style="text-align: right;">26.745%</td>
+<td style="text-align: right;">8.01369</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">118.71</td>
+</tr>
+<tr>
+<td>Z3.73-20@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.593%</td>
+<td style="text-align: right;">27.993%</td>
+<td style="text-align: right;">27.993%</td>
+<td style="text-align: right;">6.66558</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">114.52</td>
+</tr>
+<tr>
+<td>★ Z3-ST-Bounded-Entry-1000bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">208.539%</td>
+<td style="text-align: right;">25.999%</td>
+<td style="text-align: right;">26.581%</td>
+<td style="text-align: right;">8.02095</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">116.32</td>
+</tr>
+<tr>
+<td>★ Z3-ST-Bounded-Entry-1000bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.527%</td>
+<td style="text-align: right;">28.315%</td>
+<td style="text-align: right;">28.315%</td>
+<td style="text-align: right;">6.58745</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">113.34</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-1500bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">208.615%</td>
+<td style="text-align: right;">25.966%</td>
+<td style="text-align: right;">26.547%</td>
+<td style="text-align: right;">8.03424</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">116.37</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-1500bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.195%</td>
+<td style="text-align: right;">28.518%</td>
+<td style="text-align: right;">28.518%</td>
+<td style="text-align: right;">6.52907</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">112.19</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-500bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">208.986%</td>
+<td style="text-align: right;">26.066%</td>
+<td style="text-align: right;">26.663%</td>
+<td style="text-align: right;">8.01748</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">117.45</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-500bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.353%</td>
+<td style="text-align: right;">28.147%</td>
+<td style="text-align: right;">28.147%</td>
+<td style="text-align: right;">6.62073</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">113.26</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-250bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">209.398%</td>
+<td style="text-align: right;">26.121%</td>
+<td style="text-align: right;">26.726%</td>
+<td style="text-align: right;">8.01649</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">118.71</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-250bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.575%</td>
+<td style="text-align: right;">27.995%</td>
+<td style="text-align: right;">27.995%</td>
+<td style="text-align: right;">6.66452</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">114.52</td>
+</tr>
+<tr>
+<td>★ Z3-ST-Bounded-Exit-500bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">209.381%</td>
+<td style="text-align: right;">26.109%</td>
+<td style="text-align: right;">26.706%</td>
+<td style="text-align: right;">8.01940</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">118.73</td>
+</tr>
+<tr>
+<td>★ Z3-ST-Bounded-Exit-500bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.554%</td>
+<td style="text-align: right;">27.997%</td>
+<td style="text-align: right;">27.997%</td>
+<td style="text-align: right;">6.66343</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">114.54</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-750bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">209.356%</td>
+<td style="text-align: right;">26.098%</td>
+<td style="text-align: right;">26.686%</td>
+<td style="text-align: right;">8.02204</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">118.76</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-750bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">186.534%</td>
+<td style="text-align: right;">27.998%</td>
+<td style="text-align: right;">27.998%</td>
+<td style="text-align: right;">6.66230</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">114.56</td>
+</tr>
+</tbody>
+</table>
+<h2>对照与分段</h2>
+<p>以下均为 Calmar。等目标对照用每币恒定系数匹配全窗平均目标，不代表逐笔成交敞口已匹配。延迟列对双方都延后一轮。原生七合约 2026-07-29 至 2026-12-10 独立起算，仅 95 个收盘。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>成本</th>
+<th style="text-align: right;">延迟</th>
+<th style="text-align: right;">等目标</th>
+<th style="text-align: right;">原生</th>
+<th>126 首／尾</th>
+<th>252 首／尾</th>
+<th style="text-align: right;">撤最佳组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z3.73-20@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">5.26719</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3.12377</td>
+<td>—</td>
+<td>—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Z3.73-20@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">4.17490</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2.70094</td>
+<td>—</td>
+<td>—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-1000bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">5.28670</td>
+<td style="text-align: right;">8.02912</td>
+<td style="text-align: right;">3.17629</td>
+<td>1/9、4/9</td>
+<td>1/4、1/4</td>
+<td style="text-align: right;">8.01634</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-1000bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">4.20593</td>
+<td style="text-align: right;">6.75889</td>
+<td style="text-align: right;">2.75157</td>
+<td>4/9、5/9</td>
+<td>1/4、2/4</td>
+<td style="text-align: right;">6.57442</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-500bp@0.1.0</td>
+<td>主</td>
+<td style="text-align: right;">5.26111</td>
+<td style="text-align: right;">8.01398</td>
+<td style="text-align: right;">3.13039</td>
+<td>5/9、6/9</td>
+<td>2/4、2/4</td>
+<td style="text-align: right;">8.01852</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-500bp@0.1.0</td>
+<td>压</td>
+<td style="text-align: right;">4.17260</td>
+<td style="text-align: right;">6.66865</td>
+<td style="text-align: right;">2.70694</td>
+<td>6/9、5/9</td>
+<td>2/4、2/4</td>
+<td style="text-align: right;">6.65472</td>
+</tr>
+</tbody>
+</table>
+<h2>事件集中度</h2>
+<p>按两币重叠持仓加五个共同收盘恢复期合并，共 19 组。按相对原版的净对数财富增量归因。正贡献份额与负贡献分列，未能证明各组危机独立。撤最佳组以该组目标还原为基线后重放。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>成本</th>
+<th>最佳组</th>
+<th style="text-align: right;">最大份额</th>
+<th style="text-align: right;">前三份额</th>
+<th style="text-align: right;">有效正组</th>
+<th style="text-align: right;">负贡献和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z3-ST-Bounded-Entry-1000bp@0.1.0</td>
+<td>主</td>
+<td>2021-10-25 至 2021-12-13</td>
+<td style="text-align: right;">31.437%</td>
+<td style="text-align: right;">65.593%</td>
+<td style="text-align: right;">5.30</td>
+<td style="text-align: right;">-0.024125</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Entry-1000bp@0.1.0</td>
+<td>压</td>
+<td>2025-05-28 至 2025-10-23</td>
+<td style="text-align: right;">42.690%</td>
+<td style="text-align: right;">73.767%</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">-0.018932</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-500bp@0.1.0</td>
+<td>主</td>
+<td>2025-02-10 至 2025-03-04</td>
+<td style="text-align: right;">40.200%</td>
+<td style="text-align: right;">94.430%</td>
+<td style="text-align: right;">3.18</td>
+<td style="text-align: right;">-0.001828</td>
+</tr>
+<tr>
+<td>Z3-ST-Bounded-Exit-500bp@0.1.0</td>
+<td>压</td>
+<td>2025-02-10 至 2025-03-04</td>
+<td style="text-align: right;">39.229%</td>
+<td style="text-align: right;">95.226%</td>
+<td style="text-align: right;">3.09</td>
+<td style="text-align: right;">-0.001877</td>
+</tr>
+</tbody>
+</table>
+<h2>验收</h2>
+<ul>
+<li><strong>Z3-ST-Bounded-Entry-1000bp@0.1.0</strong>　未通过。126 与 252 窗口、贡献集中度和撤销最佳组均未通过。</li>
+<li><strong>Z3-ST-Bounded-Exit-500bp@0.1.0</strong>　未通过。126 与 252 窗口、贡献集中度和撤销最佳组均未通过。</li>
+</ul>
+<p>本轮计入累计 12 个变体。八块 PBO 为 54.286%，六块为 70.000%，均高于 20% 门槛。更早的母版试验族不完整，PBO 和 DSR 仅作诊断。第 631 个收益起固定规则后段及 126 步分段仅作时序检查，严格滚动训练、独立前瞻及全部原始风险限制证据不足。未批准升级。</p>
+<p>结果文件保留全部邻档、两成本、收益和尾损、费用、资金费、上涨捕获、按日期分窗、双成本交叉撤销和各门槛。原生和混合路径不相加。</p></html>
