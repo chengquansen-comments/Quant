@@ -1,0 +1,12 @@
+{
+  "generator": "e9ef37275c5b0a6a65d17d4608a33d1709f4e85a6797c47d603ac37dee782431",
+  "report": "27b10f655d3c8452a6b4e60beae53abc31dcdec86717544e0c3be7c8caa8a6d1",
+  "status": "research_only",
+  "inputs": {
+    "report.md": "f1c8661fc01cedf222963fd3a96587379e9e4b26c4744a044d85ee578dbd1b92",
+    "results.json": "6b259e9bb2a2a92ae29f1870dcc0d37d45ec1aba7a45982dfe4b7fd6f109d338",
+    "protocol.json": "dfc4f32e53c09ce934d116a20a1517e7d399e9e7779d3c49207ea53d99a495fe",
+    "ledger.json": "af429bd3b4122ad73f5049e02968978c78af98b7c7878185b7c239660a32708c",
+    "trades.csv": "55c8386c7e1e66737551c0fde7d89509732b6d4b2c8a19933fd4905bbf424009"
+  }
+}
