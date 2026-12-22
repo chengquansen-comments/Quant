@@ -1,0 +1,19 @@
+{
+  "version": "FH-K-CONTINUITY@1.0.0",
+  "sha256": {
+    "code/fh_k_continuity.py": "830968a64aae5cf504730af2966e6043f6786ec5ab7ee2d9f39a5936ce91a8cc",
+    "ledger.csv": "bad7921b9a1331687455bccd97fad0d2c17160a97d2604d1e9c57b4a917b9eed",
+    "local_K.csv": "81ad331eddd34d8d864d298165dd082b3182895f14d3c41b45b3eb7f74242c4b",
+    "metrics.csv": "cfd2ea34a107d6cd463ac755fb086b82eda20f320325d840bfd357c83348c9e3",
+    "old_pulses.csv": "6e7fa07a9df963e24c676daad93723b216a4be1d002f304b9f5918a893b57a21",
+    "paths.zip": "a9ad7811bb2f12d173f93177b3408a8e99fac6f4de460b40affaf21db90fc8fd",
+    "protocol.json": "b89bf1ab21c91ea0fbe46c993c6dd50aaf35ef607251518bc4759a4630dd648a",
+    "README.md": "b671c1554e6dae57a3ba38cf75b39f081240dbce80992bea51a17e2cad77c0d9",
+    "report.html": "783edff1d132ec20b0b38ddf786fefb838c831a588d4a706de8ffc5736de57f7",
+    "results.json": "822c363cac75cde45679f2e32d29a6d5e94f3ec8886aed77f5c59ec18dd0f0e6",
+    "same_state.csv": "6040f549289d13195c0322ab96d703bd2916893ecbc1d869a374b74cadc2a570",
+    "single_K.csv": "9125fd0263d50c1dfd972061370c9e9b6931ceff3c9951a6958dd91b8bc76d41",
+    "verify.py": "8b3f514f359c12556cac784c71fc28887bc903fbb08bd5c35f2090a65ea8af0c",
+    "versions.md": "07c7128bd3c8d9d88173cceca6f5c7ee480a6918e6d375cf82e11e01f7a8f5b1"
+  }
+}
