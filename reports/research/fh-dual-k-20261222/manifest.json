@@ -1,0 +1,62 @@
+{
+  "research_id": "FH-DUAL-K@1.0.1",
+  "run_count": 484,
+  "baseline_window": [
+    "2021-10-06",
+    "2026-12-10"
+  ],
+  "evidence": "historical_exploration",
+  "local_checks": {
+    "go_list": 201,
+    "go_test_passed_packages": 80,
+    "chrome_interaction_combinations": 60,
+    "independent_roots": 504,
+    "cash_ledgers": 24,
+    "prefix_checks": 12
+  },
+  "runs": {
+    "fh-dual-k-r1_20261222": {
+      "protocol": "bf9855c63620bbf004e4bbd94ec8ca525f0a632454d06cab29939b065f6ba9b4",
+      "results": "423b4c2cb99ddd5ca3517e383a4bca8c3e7e45ada55e86e7f7f475d6e14532ed",
+      "version": "1.0.1"
+    },
+    "fh-dual-k-audit-r1_20261222": {
+      "protocol": "df1517b3164c4bdc82de40ca4ddfe6a175d026d1eb8293236db28dc0a666a4c6",
+      "results": "ab87522d39ea42e3879aeea42d470ced9d1231b5f672b3ab8ffa9545ced33b3b",
+      "version": "1.0.1"
+    },
+    "fh-dual-k-checks-r1_20261222": {
+      "protocol": "948a37aa8ee776fb2bb5a08bc0a3d19299b7d37327da116bd6dd81ad5c0db79b",
+      "results": "1d620b64868ce019f7ca1205f84bcb1560ad0875e142d983d5e01d1e0984863c",
+      "version": "1.0.1"
+    },
+    "fh-dual-k_20261222": {
+      "protocol": "4eeb8932f093176b216f21fe5b046cb4cfed09285dd53ada258ac287ba5f9d6d",
+      "results": "072ca03532a20af55b40c3213f4f9d640766899b829c9b7753957ce997d77426",
+      "version": "1.0.0"
+    },
+    "fh-dual-k-audit_20261222": {
+      "protocol": "5bc36afe595313942f650d78882d910eebd477750d06325e00fcc2dc666921aa",
+      "results": "2042ace7469448f668b9339170f0fae56bc08682ebb49ef49599b014c486b9d5",
+      "version": "1.0.0"
+    }
+  },
+  "sha256": {
+    "all-versions.md": "0c5b4005bbece45f8112e3ec5d0ff9875c3867223264c8aadc0a8bbdbaa7a0ac",
+    "code/fh_dual_k_audit.py": "f84ea6340a861b9ae8c1dae7008b360cec830dace3c52a71c1cf7b620c51513c",
+    "code/fh_dual_k_checks.py": "a7715685912ef3169149aea6988059965dfc9cae471b6c762249819d7d82eb00",
+    "code/fh_dual_k_model.py": "f7239e39f28cb99195da2060a40bee5d2e9be7802a2b299471beaf9958c75615",
+    "code/fh_dual_k_run.py": "060eeae8dde61a3bfab9221807e6a13d72219e4425153982dbb5b58e8390a643",
+    "evidence.zip": "260fd91af2ecd493ebf984bbccd685c05ac3a6a293160356ddb8bd9704786613",
+    "K.csv": "c15a0bd1162c69b18ef966eb49ee2a8208b36a954a8982eaa5236c4e3adae349",
+    "metrics.csv": "c22a5626e09ea81957032b7a4b098a726cac832b1067cad501bbdc3870213681",
+    "prior-v1.0.0/fh_dual_k_audit.py": "e618a962ba0407454bace6daca7ed764ae735e3680ffe45a2b2f3ccf831cc6a0",
+    "prior-v1.0.0/fh_dual_k_checks_failed.py": "3d37808d9f9a91a3a83c99660b5421802068e5646b5afd3380cee35aa4eecf03",
+    "prior-v1.0.0/fh_dual_k_model.py": "9f1cdb86167a2429d979b615768a80602cbe0fa2ed139b0060104a1ca33982ef",
+    "prior-v1.0.0/fh_dual_k_run.py": "9018ab906dff7302b60cd79f0aeff4ee3536a3354dd285b620c567f1363e56c2",
+    "README.md": "4c31bd26d09822c3af992dc3c0536084b8ed16ac64e7b1b293b89b7098c6afd7",
+    "report.html": "726c9514d19b30d9027d85d85ba223871fe6e2b01a86b3980b17a0b9c558c942",
+    "summary.json": "bb3d18aafe135deb570eb89f2730ab2d6e42099e4880b614c913eee529f11ee3",
+    "verify.py": "c25ec3d7d8c6dfefee86837ce89c5892fc92183552bf599ca2db63c0998b837f"
+  }
+}
