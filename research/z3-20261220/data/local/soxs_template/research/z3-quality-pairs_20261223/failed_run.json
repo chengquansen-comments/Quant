@@ -1,0 +1,1 @@
+{"code":"4a893ba6075f2eef98f2c4c569e7d25d6a6fe478066afd1dac22355f4f412a78","protocol_sha256":"27fdeb2d77a4594671b47591e692e332154aba383934f977b463de1211644ea0","reason":"全期从第0期起，空前缀形状不一致，配对重放中止。r2略去零长度替换，所有参数和分组不变。","strategy_id":"z3-quality-pairs"}
