@@ -1,3 +1,5 @@
+# [V08 到 V21 首次建仓与主动加仓](Z3-priority.md)
+
 # [短期波动率挂单及跨日归因](Z3-shortvol.md)
 
 # [同窗双币和三币](Z3-two-coin.md)
