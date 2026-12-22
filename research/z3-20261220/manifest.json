@@ -123,7 +123,7 @@
  "data/local/soxs_template/research_champions/active_z3.json": "95d15a5dfcc677326a0ed7eb93912e3024ce522abe674bd0e2ea11cf32e93e54",
  "data/local/soxs_template/research_champions/Z2-v1.3.0.json": "54e2731af2a8c5e406025e95af1f45c19db93ce558d067694017b1411b774ac7",
  "data/local/soxs_template/research_champions/Z3.73-20-v0.1.0.json": "75b0d07e24edf1ae90c544984a23bc6c95b4bc9f3f09ac42256059dc92ea2097",
- "README.md": "bf4438df0feddbb1341a14fc8449ebc542048e61e223bc9ff5a4159bd3b8ac34",
+ "README.md": "9e74f1bb5cfbdec4350c433561cc288a9a1b5410f9da9ed97b80b30ac7fabbcd",
  "tools/data_center/alpaca.py": "4ffe161fa44906542fc7600f081f64f88ffc38a9e3581e719b20a6e2f5d30064",
  "tools/data_center/controls.py": "62cc1c2c2e118336cd80e9b3d7306c60937d63ad6bb9f3be6faddc841a7a596f",
  "tools/data_center/macro.py": "844a0c36403f8adaf11c1a24e59658b5b7e02e9a199fde23804f0ee433719e96",
@@ -825,5 +825,14 @@
  "data/local/soxs_template/research/z3-expansion_20261223/target.json": "1d6ecdbe869e0fed3168fd50cf83e11bdf1c18de5ffe9c8e3dc1eb61af089686",
  "data/local/soxs_template/research/z3-expansion_20261223/weights.json": "bca32240bbbbcaa95cd8e2ba87ad5ede97576d4013ee9ccd1ceb2059a734b2bd",
  "Z3-H24.md": "18f9bf0eeafd30b7470da3ea8b9f4e3c37c6380a149294f56710d317215673e9",
- "verify_h24.py": "7cd5f9a3b1f70f2ac04fc3df754a31d5b3d0c9c1f15f9e50159faa164871ba89"
+ "verify_h24.py": "7cd5f9a3b1f70f2ac04fc3df754a31d5b3d0c9c1f15f9e50159faa164871ba89",
+ "tools/soxs_template/z3_quality_segments.py": "675c6552d2bdaf7f54144fb6873e61f36ce04710fdc79dd466a4a108056028d8",
+ "tools/soxs_template/z3_quality_segments_report.py": "aef546e4996ba0c86346ba9884a4af41870837c741a2cbd3dba9f87c58ef7b9c",
+ "data/local/soxs_template/backtest_catalog/z3-quality-segments_20261223.binding.json": "5dc276973d893c214c975b65af2ee0028bc1f56f2846bb52e434ea9fa76d46ff",
+ "data/local/soxs_template/backtest_catalog/z3-quality-segments_20261223.html": "66189d03ea1a902efea45eac712ba9507952053e48a95d17a367d8ff3fe381f6",
+ "data/local/soxs_template/research/z3-quality-segments_20261223/protocol.json": "e7328398a816128021dc1d9815589968c764ea0da4ffe1b9f6221a14faa1daa7",
+ "data/local/soxs_template/research/z3-quality-segments_20261223/results.json": "24b155d6ce91c2fa2164a9029b8ee6d4cabe1a6909dc1ee34dc468a6e0b8bea5",
+ "data/local/soxs_template/research/z3-quality-segments_20261223/ledger.json": "d11e9042764492c4d76b7dee1f9f676cd51e035fff94d87cf29374326260baf2",
+ "data/local/soxs_template/research/z3-quality-segments_20261223/report.md": "30b297119db712c2f64c26336b4f340b1d36f8a6b0141ea244785cf48e13b2e7",
+ "Z3-baskets.md": "888473b24c516610be5bc48c5376890c10a59a179036b2240d10a443a62afb39"
 }
