@@ -1,0 +1,24 @@
+{
+  "version": "FH-K-PATH@1.0.0",
+  "sha256": {
+    "bridge.csv": "4b275c6d256b8d007e8ded8e40677dc89db5a36a5a4bd34ecf9368d4de9a9e7f",
+    "code/fh_k_path.py": "cf18678a815aaba6d74629c16f51e884c757d774d5ce48e34264ff3668e8128b",
+    "code/fh_k_path_probe.py": "001d97b615b03af4da7b359b54343353cd3a80f8a5aa5246f5a3e3613c7b9f40",
+    "coefficients.csv": "100ce3214f9dde3fe71f14b974fc7d8b8e45439806d7764f6d29251025288e4a",
+    "ledger.csv": "51fb351ed02696ce7ca00517653dbaa1321099fcd2dd62fd349426c97b3a7573",
+    "metrics.csv": "634e960e33a23280327654ec7544f70dd24e067e28f0f749fccae2f4db7dcc1d",
+    "pairs.csv": "6896f527b7229dbd3a2add06853439e6f225d7cba66239dcdcc4f226734d7298",
+    "paths.zip": "b480ea24550ca1253f374e4628999d6d35fbf6f408d644f287521308017b37b3",
+    "probe/blocks.csv": "9b25680d79537a4f8b898278e418c0f9ff649081deb9e1eea5771338c149e363",
+    "probe/matched_check.csv": "e20222edc63e2c333bdbed867b34d326ef48e9530e3c01361c7a556085ce9efd",
+    "probe/protocol.json": "89bb4e425b082044bce4de6e112815ccf75c3729814609b1191e444b80c484b1",
+    "probe/pulse.csv": "8644af10a7b6a735675a9ed07d706b79a028d64cf005ae148ef89a06c32804e1",
+    "probe/results.json": "ad427f870ba1a298971b17ad13e3989a26c477d4e4964eb3ff3204014e414860",
+    "protocol.json": "f579f78541675b5db0c68b34ab3cd9b040d6037e0e9e16e1d0bc9ab95508d3a0",
+    "README.md": "0ac4a12bb56beaccb8f6d88e972369a63cf18be4a8b5008db1f14d559cdb7e40",
+    "report.html": "26228cacc55e12bf95d5d7280295a76a45d60d7d8d8ec00936eff62a0bf429df",
+    "results.json": "e849e874b9b9f4d899e1ecc049e36b1ec40a3ae43d7d2ec4fe17d506743298ea",
+    "verify.py": "ea2d1127c4621003a35d0ce0c1a03e3306f23b0a1f403f4b59d852a9f53e778f",
+    "versions.md": "f73836bac00323d6ce7a7b0ad43dcb1ecc7e4ce521d2ef67cfc191606d777377"
+  }
+}
