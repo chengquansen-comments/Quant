@@ -1,0 +1,21 @@
+{
+  "version": "FH-K-INVENTORY@1.0.0",
+  "sha256": {
+    "code/fh_k_inventory.py": "39702c047c9fa2ba42078f6b04ebf34a5cc65786d4ea5b041ef0faf6c56e2cc7",
+    "code/fh_k_inventory_falsify.py": "03b51de0f29d7d556807f9e89b8bfba070c08c871df9e055ccc573078caf94e3",
+    "code/fh_k_inventory_read.py": "01db0cbfdf53afeb3c5a241ba2ddc3ebdda91751921855754ef2a7bb5170e81e",
+    "conditional.csv": "0ac8719db7eda04f3b0a87aa6ba44347489eb7fb002245f0cf890309d6394d39",
+    "diagnosis.json": "e1fae85b4231b3e96ec2f6d5b0bfdb1d3373af2d058d4a55d50c76643bde9ba9",
+    "evidence.zip": "6094b01c96d590cfde6d6c5f96aa8ddc84bf35ec8c099ba8a58dc623585b76aa",
+    "metrics.csv": "93a80778d03b26946042d1282423fee1aec5b9b66f42d2e9459371195467b4af",
+    "placebo.csv": "8f818821d7d26cc78b7aa0f4b1a922a677d63c31b706a786d84eb687dd99e103",
+    "placebo.json": "a0650eb81aebb5e6e4b9f07c44b03014fbc6f96345d1aef471b0234a6a390ef0",
+    "protocol.json": "480da4aadf88ded659c6287aacaabfe905017f525e63116cdbf1d6b04b2b6e08",
+    "README.md": "369254ffd472f2afde3b95159314fae49109ce397803ea7aa1e0acc8b304361c",
+    "reconciliation.csv": "42c0ee3b2549e1a06561b1eee224d148438a2a6ecb18d30684df8f4f5dcbf402",
+    "report.html": "ed40ac8fdd16caa381e70c19d8efa2d99127dd1280922172af770c30af21c47f",
+    "results.json": "45635bbc7ea9b2d3330207a5e8ef962a21d59bab6e69d9180595efc532e31b7c",
+    "verify.py": "2e72eac599d4d9b3a7ca5b39c63d408b9898ba97225622270b85701433bd518c",
+    "versions.md": "1f77aca54d0f3103704038563d685f64c052e716215c222e84e90b138058899e"
+  }
+}
