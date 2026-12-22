@@ -1,0 +1,19 @@
+{
+  "version": "FH-K-EXECUTABLE@1.0.0",
+  "sha256": {
+    "audit/protocol.json": "79f14ad0602bee1d4513176aa9652d24c5298a33d151fd6c180965787d0bcda6",
+    "audit/results.json": "8a4fe74ae854d080b4247abb8e259c9dfb764298b6f1f654b301f99c85beead6",
+    "audit/withdrawals.csv": "ee24a7d3a1eebc2d5732e40f245dbdbc03df2f50342b9ce733f711b8c6d80203",
+    "code/fh_k_executable.py": "913e9184acea5ab5afe40786a7e419d0c79a2b859498fbb6d55a701dcb4bdc25",
+    "code/fh_k_executable_audit.py": "49d0eb950d386fefbfab55621b5a044f05f3f1b8d87e31b524f600be1839798a",
+    "guard.csv": "0df2bbd42f0af756fc21ee0e337ea449f4ba7f8206dd76920ef71ca7bc864adc",
+    "metrics.csv": "c52b6388c8a80e64b0d35a7f56666693d12036d04b498a4cffbf373550a34e18",
+    "paths.zip": "d7ba360aaadb41b8c82be464541c94140f69842d18901f90ca655d2a408b95de",
+    "protocol.json": "912233e139c25bbf05ad23305e661689e2959cef55f070e24793824487405d9d",
+    "README.md": "60ba9b8d64132270b697efa1fd6d66bf10784b4d51124d255a48f418bd4f6441",
+    "report.html": "650ef4259f6ea664764ff99563ea81d5964ce0618512fe7280d64b13108416aa",
+    "results.json": "10de13b827b85b425bdf18615d0dd81d42bf83424473f8bdaca967c4d2c1fffd",
+    "verify.py": "6de29d42ea3b6c0edd9c0a86c773d0c4bfb1202475dabc455bb4975a5c4cea7c",
+    "versions.md": "db8c58aaf0de6ec0d90d13fc588d3ae0d26babd328cad4564c5e0286d2af5007"
+  }
+}
