@@ -123,7 +123,7 @@
  "data/local/soxs_template/research_champions/active_z3.json": "95d15a5dfcc677326a0ed7eb93912e3024ce522abe674bd0e2ea11cf32e93e54",
  "data/local/soxs_template/research_champions/Z2-v1.3.0.json": "54e2731af2a8c5e406025e95af1f45c19db93ce558d067694017b1411b774ac7",
  "data/local/soxs_template/research_champions/Z3.73-20-v0.1.0.json": "75b0d07e24edf1ae90c544984a23bc6c95b4bc9f3f09ac42256059dc92ea2097",
- "README.md": "89dbe17481d91967713581bab2f57834f29ff2afbd4c691874d0fd6d523489c6",
+ "README.md": "5e9d97e541264ebc09e5021daf05b4d51ac0a8958296bfc2e755a4f844a6d2f9",
  "tools/data_center/alpaca.py": "4ffe161fa44906542fc7600f081f64f88ffc38a9e3581e719b20a6e2f5d30064",
  "tools/data_center/controls.py": "62cc1c2c2e118336cd80e9b3d7306c60937d63ad6bb9f3be6faddc841a7a596f",
  "tools/data_center/macro.py": "844a0c36403f8adaf11c1a24e59658b5b7e02e9a199fde23804f0ee433719e96",
@@ -684,7 +684,7 @@
  "tools/soxs_template/test_z3_shadow84.py": "5c536a5d6021ceaf327da95d08b7596c96944dd4ea5d4d822f18ddcd5c6a1f75",
  "tools/soxs_template/z3_insurance91.py": "af7e36adef286a38dae7f0273777bbfeb6f25fcbca72322958d9e1fd4980c78e",
  "tools/soxs_template/z3_calibration93.py": "b1c58aad1210ad3e011a1a96e88205e1bc45d65084cb88d0f6239aceb8b422a4",
- "runbooks/z3-shadow84.md": "31dbcef491d724366547ad10c353c155491ea3a4dbf54dc906c64931f1ea0be8",
+ "runbooks/z3-shadow84.md": "dbb6e47845b87e1c0c1eb4d2633caa21a21813d677211dc2db58f4d1650846f2",
  "data/local/soxs_template/backtest_catalog/z3-shadow84_20261220.binding.json": "f9e48382731cf685c9b428fca8b823b2b677fc59b586878ad1900b2606672a0f",
  "data/local/soxs_template/backtest_catalog/z3-shadow84_20261220.html": "0e5ad7ed31263613a83841783ed8f57a80f2a90bf3214a3eaec3323b52646946",
  "data/local/soxs_template/research_champions/active_z3_shadow.json": "ce958b115d8de9755ac199ff2325171b48b3eea0677ca3d41451c3bbcece70c8",
@@ -967,5 +967,13 @@
  "data/local/soxs_template/research/z3-v29-expiry-events_20261223/report.md": "bff13b6ea0b35ad5b491203ad232afc3da3582240c1d6f96e484370552530ccd",
  "data/local/soxs_template/research/z3-v29-expiry-events_20261223/results.json": "56012dbeee4535fce71d60dd371aab63e726e976dde43a64dfa2372a7975d09d",
  "Z3-V29.md": "f5b80057dbc0a2204660b5cee30e01b7ec992424c5bbc4f9f011a59017bebeb3",
- "verify_v29.py": "350c6cbdb05d5493d3ede135394c56e2bab50e26e0070df4923de0f36b87fb73"
+ "verify_v29.py": "350c6cbdb05d5493d3ede135394c56e2bab50e26e0070df4923de0f36b87fb73",
+ "tools/soxs_template/z3_execution_v18.py": "aebfd82ed08a7d90d57a71f4eede3fb428252b10ff0eace4c19c32887150b882",
+ "tools/soxs_template/test_z3_execution_v18.py": "c36ce2c14fa7cc79bcdc1734fec021530f9122f4f554d3dba8bed9ab3594da37",
+ "data/local/soxs_template/research_champions/active_z3_review_execution.json": "7ac4b17cff7aedd327d61a6ed8a822175b42632960165057b6e28c48f47b39fa",
+ "data/local/soxs_template/research_champions/Z3.V18-u50-v0.1.0.json": "00013c53332a35b32ecf05151854d5dd7c851115fb20fedbeaf17f7c72cad083",
+ "runbooks/z3-execution-v18.md": "42116246038c70abcbd3d1d34b5c12c155e543f9a1f90044d3a44b2a3dc937ac",
+ "V18-rules.md": "530657812c95dd9d96b07f648d83e6d96bfdcae36847319638bce660926c61d1",
+ "Z3-official-V18.md": "f80c8b760178a35365d60ed3de6add415f72549b0f59ed0a58ce42db40e67ca0",
+ "verify_v18_registration.py": "301d3fe6c5de7877136a51d01992577d272b7b73fdd9a8878050d15aeea8e4c1"
 }
