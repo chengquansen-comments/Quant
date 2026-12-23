@@ -1,0 +1,1 @@
+{"protocol_sha256":"ae9ee6b9296199dec0673dd712dc8e704ab8295304e1ccc62d7cfe99770dd653","reason":"读取前三段索引时误用汇总结果而非原 ablation.json，上游试验未改变。"}
