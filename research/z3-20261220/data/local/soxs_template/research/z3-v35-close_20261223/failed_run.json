@@ -1,0 +1,1 @@
+{"error":"历史路径交叉核验失败。前三个24小时未按旧回放设sigma=0，最大相对偏差2.34e-6。不采信原路径，保留原协议。第二次改用原版预热。","protocol_sha256":"b34b297bdc63a3177f81d9ddaa899e4e932cdbe1d6a24a3da2ad6661559d3c90","strategy_id":"z3-v35-close"}
