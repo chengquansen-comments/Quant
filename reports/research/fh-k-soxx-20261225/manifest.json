@@ -1,0 +1,26 @@
+{
+  "version": "FH-K-SOXX@1.0.0",
+  "sha256": {
+    "actions.csv": "bf083176d768c8a346ce9a0b70d8997bad968cbd2eab5ab326a3ff9427931d67",
+    "code/fh_k_soxx.py": "bd512e26a5cc8dead0568465070c2ec4a699978673772d068d928b9b608e1780",
+    "code/fh_k_soxx_r1.py": "18aa30a8b012a45e49f4c492bbad8e2476235c1af5a518645bd90680e1df467c",
+    "code/fh_k_soxx_r2.py": "d517d269bc528bebf7bf9860c5d3f136be74a7b1f163dc324eb909b3f74fefbf",
+    "factor_comparison.csv": "e46eb52d221ecb12d7cae03d56b5669d4bf6eaa5141ee5fb672ca278a62ba15b",
+    "factors.csv": "8e920e2f9eebe97b0aee8a076a3a6f58c328b443b1670724d1b3ec3364f95655",
+    "first/failed_run.json": "396fc10fd3894213e0365c1e8528e57edb0f9170d781202f70abc5165f0a6f9e",
+    "first/protocol.json": "3c6ab75e32b56f872ed4c6c1ef796f5da952eae7cd1ed07eb197119b6ab4298c",
+    "metrics.csv": "34d9d76fb0013804b7204d9b1f2506c928c08e353c93234656c288cc8fd488fc",
+    "opportunities.csv": "ac225b6aad6696e04803a9e3933229c866d9a727b222e0c12a0d1dd96ae21a87",
+    "paths.zip": "f97727ad7cab4612ef742d31f9c3d44affdc16e2c550c547aceeaf163a2d8a42",
+    "protocol.json": "f2af42c2923b4e6678a4deb6b8c87e399a824c4d327d36801a4857a1cb2d1409",
+    "README.md": "3c5ffb14aa8b066f0a370ecdecae0e646a7b9074fe8c8e44953a6a900f69eb0b",
+    "report.html": "f1a57f0902b3c2fe0f4088a3b2bf4136695ae8322025053cda0fb63f4d353cf9",
+    "results.json": "4cdc21a059aec5a1ca06fc80807542e216c8da95ff27f21d8645149bdb7b88bd",
+    "second/failed_run.json": "2651a85318798cdcb424760db989ce6cf324b8ea7f5cfbcef8a30f60eca0ca16",
+    "second/protocol.json": "8375466f0a957dbd98cdf04fd47c00d37c308e58f0735d80c627366b420cb978",
+    "surface.csv": "1c51759e2c0fc6e556154add0f4aa52697ddb1c0bb50cdfb6e0e82d280ae1878",
+    "verify.py": "a8c80f2d5bbd4e28ef50ff04d679456990e1bb3c139b41cf1ca1578f913e3b75",
+    "versions.md": "bd3d713f858726944652878b3ccaad0fc762b21358dccd3db99e55eb6b525c4f",
+    "veto.csv": "5afeb6038d4b425c1d4c73a58d32955da0198cff9705482d8842815271f6eaa6"
+  }
+}
