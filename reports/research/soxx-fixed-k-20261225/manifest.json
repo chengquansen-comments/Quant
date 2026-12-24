@@ -1,0 +1,27 @@
+{
+  "version": "SOXX-FIXED-K@1.0.0",
+  "sha256": {
+    "audit/checks.csv": "6a4e7aad1c0074b783bb9d468fa38e3959986a92663a3a9338377b80b484c4d5",
+    "audit/metrics.csv": "8fad793f6762fa9382f05f2ec94a0185e3184b42ce53a14c2e71b1ee64ed0844",
+    "audit/protocol.json": "25ff2dc18d6228cffe62704b89da6250008e64ce13eed7d63a4f71da6f5ad45a",
+    "audit/results.json": "784e70311762856ce6d79d69911841e58f370045fe807875cfcc831b922e5913",
+    "boundary/annual.csv": "c31f0b1360ad3afbfa7e32123eaaead98bc169b45c9bb85de4b25b93443969be",
+    "boundary/metrics.csv": "142dd014f99042688d20fc6c0852ef378ea410efafdfc370a7dc18f32a16bf0e",
+    "boundary/protocol.json": "99f1477d29d2982fafe85d181683a335a6d70d5453fee664082f5cc632017562",
+    "boundary/results.json": "3b28891c8865aeb2e36bfca3cc03510c2ec580184c19bc845fe5c4fb83d3fcc4",
+    "code/soxx_fixed_k.py": "28ab652859b7d666ee8b6715b578c46f709f2a71f28327f4d6e1f9329d16b128",
+    "code/soxx_fixed_k_audit.py": "914d3d7c72b5ea37b1dd8ea9bdc2239c7e20c4e5f849351044f10efe640662b8",
+    "code/soxx_fixed_k_boundary.py": "96ab43f3404ec82cd8ad2239dbbadef97ffaf1d4490f2929cb92fd3b8d6d36fb",
+    "evidence.npz": "45ebd97a85c892d520d9a26f0b1ef53d161f626a7553e838e241d60e51da068c",
+    "indicators.csv": "189074308ebabf274ce879ffb5fcdeb654c5346b4ec4150de4865dae79dea914",
+    "metrics.csv": "78195213759715c9b7a8e497b14ca22e4b1fec6975418e1614b100f4872342bc",
+    "neighbors.csv": "ae4653915be56b7d061a4fbf75cd9390915c4378a8d44b89cf4265ec4bc58c78",
+    "periods.md": "0cf97c0c42a1395eae33e55159011105cacaf3a3a92541dffe6b99d0e858019b",
+    "protocol.json": "abb692a8be3ad65f7df9b3da622746d823c5002d67aa2017d9b4352807c633a3",
+    "ratios.csv": "3a7de92cba9bb3aa6eeabd994d402a8e0a6584a84849fa5b1adfa88721c853aa",
+    "README.md": "5163109362bbc16322b55402b8c507a1cb9c73c9698c781fa199ef2b78e424f8",
+    "results.json": "f68fb9edbfaf7a6fca6fe55ddb5596cd26d863fa14959051f0c5bc587feeee87",
+    "summary.csv": "9b15ef82c90fe1b219bc05ac463fc090134f552a9593cfdade02e02ba02addbd",
+    "verify.py": "ad426e48947d32a2f148b9674b1343197c5795c1ef12a71a817673955c3c6db1"
+  }
+}
