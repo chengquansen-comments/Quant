@@ -1,0 +1,30 @@
+{
+  "version": "SOXX-M3-ZERO@1.0.0",
+  "sha256": {
+    "cap/metrics.csv": "7149bc225f5a89e4d88a0cffb088471e94566831a0c6ddd6222c07e9ad824263",
+    "cap/protocol.json": "304a257c8e39102659dd2ba9e0587124e50c7f7fc7426212e7a94b10aca12015",
+    "cap/results.json": "a2ce0b80340adb4d1f6fe4039cab5aef684d410ab3d61ccb2cc9f4f47e4b284d",
+    "cap/sensitivity.csv": "45f595753b92b903af2d0d8792f612d718daaefd6d58aea8f409537211905540",
+    "code/soxx_cap_check/main.go": "8ce1c181f0bb13cbb4d182e2ae23a62f13ef4422782dab6648b2908e34be6b9d",
+    "code/soxx_margin_eval/main.go": "2d2e4ea5587b907b31a06160fd9cb0be5b2b37bc778c5dabebffe26c5a4ef535",
+    "code/soxx_margin_k.py": "a1cde169fd65422b0c647b803007b6d64969270bb85f2043e3612908585a98a5",
+    "code/soxx_margin_k_cap.py": "4866ec648c6fae1beb1ff38cc506dfc74cb33a5015d87cb773df47abfb9f0bd6",
+    "code/soxx_margin_k_match.py": "0331bf5f3f626006868c3655ed475a64984ba9719ecb8f755c8b4ec918c18976",
+    "code/soxx_margin_k_replay.py": "09b7930b1325b8ebeacb26a192ef9fc9d0be1da90a99e713e56a97a7a6d49a91",
+    "evidence.npz": "1c95a490f19bde6ac72a4598d7a0acaea9d870172925a19ec5f46f4f3218f096",
+    "grid/protocol.json": "1c3e78511698022b7b2aea9864dd7fdfee131d6c89087c483819505ab3141659",
+    "grid/results.json": "b9a1895dd24bee80db5f99afe2ad2eb3ad7802c26dc32f2991c1a2297c63846f",
+    "match/matched.csv": "90672aaadbc3d5d3b5409f0fc981774a8639ec43912c35272afa67aa58628165",
+    "match/protocol.json": "af1e1c73b68bc279e2153cc12043774025a5638785d2c6727070d5285df37479",
+    "match/results.json": "113282ef489863768bc20b356bc5669e2bbaada0ca20baf93cd6abd5f0e8de1f",
+    "periods.md": "cd0c6d099dc7a077144a489a23725e3d8295b851962c9d57f964b9d89a4e9c82",
+    "README.md": "a2b2b207088564230ca22f0e3797398d62fd2a3ed829f8e1d3ac156de9f88074",
+    "replay/annual.csv": "4eedf29b2eaeb302c6021dc382c6240a0c29510b091190813a761c2c57c9aa50",
+    "replay/metrics.csv": "8f3fe7a1ce7c2506794a808cf923a1ae51c46daef5737b936d73af84bb8fbb44",
+    "replay/neighbors.csv": "a10d911c1b5f3630d7f4fe21cf16cde6215e8c574b729e17bfd32a7c465594bc",
+    "replay/protocol.json": "9ca72f44acb201c8a61e8ce85bea637d92c41e6a0790131fe0bcd904830958ab",
+    "replay/results.json": "6d0d12ce467ac00433d8bcc85314067deeea55e7301934234a6a3287d9b6da1d",
+    "summary.csv": "a60504da267f17d1940d87bde1d9d9714f77a9b152b97e32e914a9eeae5db550",
+    "verify.py": "644c5c94f28803766f969345e64e4e3484b61301802eb80ddfb09bbe58968570"
+  }
+}
