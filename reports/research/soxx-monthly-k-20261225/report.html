@@ -1,0 +1,3253 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Soxx Monthly Continuity</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Soxx Monthly Continuity" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Soxx Monthly Continuity&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role=&quot;tooltip&quot;], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot&#x27;s outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend &gt; g &gt; [data-plot-highlight=&quot;guide&quot;] + circle[data-plot-highlight=&quot;point&quot;]:last-child,
+.viz-scatter-trend:not(:focus-visible) &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout &gt; strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout &gt; span:has(&gt; b),
+:root .tooltip.viz-readout &gt; span:has(&gt; b) &gt; b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading=&quot;single&quot;] &gt; span &gt; .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout &gt; span &gt; i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$=&quot;%&quot;])) {
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  // The preview shell owns image writes. Match the Page host&#x27;s one trusted
+  // menu click, then pass only that PNG over a single-use reply port. Capture
+  // the browser methods before the authored fragment can replace them.
+  if (initialGlobals.copyCapability) {
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const path = Event.prototype.composedPath;
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const matches = Element.prototype.matches;
+    const label = getPrototypeGetter(Node.prototype, &quot;textContent&quot;);
+    const phase = getPrototypeGetter(Event.prototype, &quot;eventPhase&quot;);
+    const now = performance.now.bind(performance);
+    const send = parentWindow.postMessage.bind(parentWindow);
+    const Channel = MessageChannel;
+    let click;
+    globalThis.addEventListener(
+      &quot;click&quot;,
+      (event) =&gt; {
+        if (!event.isTrusted) return;
+        click = undefined;
+        const nodes = apply(path, event, []);
+        for (let i = 0; i &lt; nodes.length; i++) {
+          const node = nodes[i];
+          if (
+            node instanceof Element &amp;&amp;
+            apply(matches, node, [
+              &#x27;[role=&quot;menu&quot;]:popover-open &gt; button[role=&quot;menuitem&quot;][data-dashboard-action=&quot;copyImage&quot;]:enabled:not([aria-disabled=&quot;true&quot;])&#x27;,
+            ]) &amp;&amp;
+            apply(label, node, []) === &quot;Copy as image&quot;
+          ) {
+            click = { event, used: false, expires: now() + 5000 };
+            return;
+          }
+        }
+      },
+      true,
+    );
+    globalThis.addEventListener(
+      &quot;visualization-copy-image&quot;,
+      (event) =&gt; {
+        const current = click;
+        if (
+          !current ||
+          current.used ||
+          !current.event.isTrusted ||
+          !apply(phase, current.event, [])
+        )
+          return;
+        current.used = true;
+        const { port1, port2 } = new Channel();
+        const receipt = new Promise((resolve, reject) =&gt; {
+          const timer = globalThis.setTimeout(() =&gt; {
+            port1.close();
+            resolve(false);
+          }, 5500);
+          port1.onmessage = ({ data }) =&gt; {
+            globalThis.clearTimeout(timer);
+            port1.close();
+            if (data !== true &amp;&amp; current !== click)
+              reject(new Error(&quot;Copy superseded&quot;));
+            else resolve(data === true ? undefined : false);
+          };
+        });
+        // In WebKit only a window message sent during the click, before PNG
+        // encoding or a MessagePort hop, carries the browser&#x27;s user gesture.
+        send(
+          {
+            type: &quot;dashboard-copy-image&quot;,
+            capability: initialGlobals.copyCapability,
+          },
+          &quot;*&quot;,
+          [port2],
+        );
+        event.detail.respondWith(receipt);
+        Promise.resolve(event.detail.png).then(
+          (png) =&gt;
+            port1.postMessage(
+              current === click &amp;&amp; now() &lt;= current.expires ? png : null,
+            ),
+          () =&gt; port1.postMessage(null),
+        );
+      },
+      true,
+    );
+  }
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
+  const connectorGlobals = {};
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+    connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current value once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;smk-returns&quot;&gt;
+  &lt;style&gt;
+    #smk-returns{display:grid;gap:12px}
+    #smk-returns .smk-key{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    #smk-returns .smk-tag{display:inline-block;width:10px;height:10px;background:var(--viz-series-1);border-radius:50%}
+    #smk-returns .smk-dn{background:var(--viz-series-2);border-radius:1px}
+    #smk-returns .smk-val{display:grid;gap:4px;line-height:1.6}
+    #smk-returns svg{width:100%;display:block;overflow:visible}
+  &lt;/style&gt;
+  &lt;header&gt;&lt;h3&gt;SOXX 月度最优 K 轨迹&lt;/h3&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;月初满仓 · 杠杆最高 3 倍 · 完整自然月&lt;/div&gt;&lt;/header&gt;
+  &lt;div class=&quot;viz-controls&quot;&gt;
+    &lt;label class=&quot;form-label&quot;&gt;窗口
+      &lt;select class=&quot;form-select&quot; id=&quot;smk-part&quot;&gt;
+        &lt;option value=&quot;recent&quot;&gt;2016-12 至 2026-11&lt;/option&gt;
+        &lt;option value=&quot;calendar&quot;&gt;2016-01 至 2025-12&lt;/option&gt;
+        &lt;option value=&quot;earlier&quot;&gt;2002-01 至 2015-12&lt;/option&gt;
+        &lt;option value=&quot;complete&quot;&gt;2002-01 至 2026-11&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;form-label&quot;&gt;求解口径
+      &lt;select class=&quot;form-select&quot; id=&quot;smk-kind&quot;&gt;
+        &lt;option value=&quot;0&quot;&gt;统一候选 · 事后复核&lt;/option&gt;
+        &lt;option value=&quot;1&quot;&gt;按月独立搜索&lt;/option&gt;
+        &lt;option value=&quot;2&quot;&gt;不允许完全卖光&lt;/option&gt;
+        &lt;option value=&quot;3&quot;&gt;K 限于 ±10&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;smk-stat&quot; class=&quot;smk-key tabular-nums&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;smk-frame&quot;&gt;&lt;svg id=&quot;smk-plot&quot; role=&quot;img&quot; aria-label=&quot;两侧 K 每月变化，纵轴用带符号的对数尺度&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;label class=&quot;form-label&quot;&gt;&lt;span id=&quot;smk-at&quot; class=&quot;tabular-nums&quot;&gt;&lt;/span&gt;
+    &lt;input class=&quot;form-range&quot; id=&quot;smk-index&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;119&quot; step=&quot;1&quot; value=&quot;119&quot; aria-label=&quot;选择自然月&quot;&gt;
+  &lt;/label&gt;
+  &lt;div class=&quot;smk-val tabular-nums&quot; id=&quot;smk-detail&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;text-small text-muted&quot;&gt;纵轴压缩极端值，刻度为原 K。月内收益均为事后最优；次月移用只使用原独立搜索参数。&lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; id=&quot;smk-data&quot;&gt;{&quot;months&quot;:[[&quot;2002-01&quot;,[[14.05,123.35,0.297092,0.024897,0.643849,&quot;&quot;],[14.0,81.96,0.2617,0.03822,0.658328,&quot;&quot;],[14.0,81.96,0.2617,0.03822,0.658328,&quot;&quot;],[3.82,10.0,0.114064,0.186294,1.433887,&quot;&quot;]],0.042706,null],[&quot;2002-02&quot;,[[18.98,14.83,-0.007374,0.116281,0.944816,&quot;&quot;],[18.98,14.83,-0.007374,0.116281,0.944816,&quot;&quot;],[18.98,14.83,-0.007374,0.116281,0.944816,&quot;&quot;],[10.0,-10.0,-0.043611,0.057712,0.34065,&quot;&quot;]],-0.110181,[-0.229357,&quot;2002-02-05&quot;]],[&quot;2002-03&quot;,[[-8.59,-486.24,0.326874,0.003129,0.450742,&quot;2002-03-07&quot;],[-8.59,-486.24,0.326874,0.003129,0.450742,&quot;2002-03-07&quot;],[5.25,20.76,0.195908,0.067825,1.069314,&quot;&quot;],[1.45,9.99,0.187852,0.111476,1.445322,&quot;&quot;]],0.154457,[0.1091,&quot;&quot;]],[&quot;2002-04&quot;,[[41.24,344.16,0.160388,0.02419,0.36264,&quot;2002-04-17&quot;],[40.14,81.34,0.145164,0.045175,0.505231,&quot;2002-04-17&quot;],[19.31,20.72,0.120868,0.111434,0.891405,&quot;&quot;],[10.0,-0.17,-0.014051,0.072297,0.513614,&quot;&quot;]],-0.094482,[-0.014113,&quot;&quot;]],[&quot;2002-05&quot;,[[236.04,51.02,0.220939,0.071738,0.406198,&quot;2002-05-09&quot;],[206.5,36.99,0.21239,0.089919,0.443737,&quot;2002-05-09&quot;],[8.97,11.8,0.129715,0.157067,0.649482,&quot;&quot;],[8.78,10.0,0.104235,0.147015,0.609878,&quot;&quot;]],-0.072868,[0.110613,&quot;2002-05-03&quot;]],[&quot;2002-06&quot;,[[46.93,38.5,0.042207,0.048495,0.241504,&quot;2002-06-05&quot;],[46.93,38.5,0.042207,0.048495,0.241504,&quot;2002-06-05&quot;],[20.79,12.5,-0.034509,0.132912,0.808919,&quot;&quot;],[10.0,-10.0,-0.071082,0.072732,0.200844,&quot;&quot;]],-0.198829,[0.039792,&quot;&quot;]],[&quot;2002-07&quot;,[[12.25,23.51,0.282751,0.118094,0.834967,&quot;&quot;],[12.25,23.51,0.282751,0.118094,0.834967,&quot;&quot;],[12.25,23.51,0.282751,0.118094,0.834967,&quot;&quot;],[10.0,10.0,0.113218,0.089145,0.640328,&quot;&quot;]],-0.13588,[0.110467,&quot;2002-07-03&quot;]],[&quot;2002-08&quot;,[[7.32,7.86,0.087699,0.211239,0.977232,&quot;&quot;],[7.32,7.86,0.087699,0.211239,0.977232,&quot;&quot;],[7.32,7.86,0.087699,0.211239,0.977232,&quot;&quot;],[7.32,7.86,0.087699,0.211239,0.977232,&quot;&quot;]],-0.082126,[0.046013,&quot;2002-08-05&quot;]],[&quot;2002-09&quot;,[[16.38,15.98,-0.041521,0.229959,1.021262,&quot;2002-09-26&quot;],[16.38,15.98,-0.041521,0.229959,1.021262,&quot;2002-09-26&quot;],[11.56,-11.56,-0.049501,0.065458,0.158533,&quot;&quot;],[10.0,-10.0,-0.050031,0.068035,0.181068,&quot;&quot;]],-0.222895,[-0.328902,&quot;2002-09-20&quot;]],[&quot;2002-10&quot;,[[1.79,6.7,0.849428,0.239005,1.966653,&quot;&quot;],[1.79,6.7,0.849428,0.239005,1.966653,&quot;&quot;],[1.79,6.7,0.849428,0.239005,1.966653,&quot;&quot;],[1.79,6.7,0.849428,0.239005,1.966653,&quot;&quot;]],0.236031,[0.133316,&quot;&quot;]],[&quot;2002-11&quot;,[[0.86,8.2,0.697411,0.192665,1.977045,&quot;&quot;],[0.86,8.2,0.697411,0.192665,1.977045,&quot;&quot;],[0.86,8.2,0.697411,0.192665,1.977045,&quot;&quot;],[0.86,8.2,0.697411,0.192665,1.977045,&quot;&quot;]],0.238356,[0.44761,&quot;&quot;]],[&quot;2002-12&quot;,[[76.39,0.0,-0.016472,0.029356,0.095238,&quot;2002-12-03&quot;],[76.39,0.0,-0.016472,0.029356,0.095238,&quot;2002-12-03&quot;],[22.55,-14.74,-0.077386,0.089885,0.135378,&quot;&quot;],[10.0,-10.0,-0.096364,0.109077,0.17956,&quot;&quot;]],-0.232743,[-0.448457,&quot;2002-12-10&quot;]],[&quot;2003-01&quot;,[[16.05,84.0,0.136448,0.026927,0.269183,&quot;&quot;],[-7.19,-25.71,0.124101,0.087694,0.429323,&quot;2003-01-09&quot;],[1.47,-16.27,0.103214,0.033043,0.321501,&quot;&quot;],[5.59,-10.0,0.091469,0.017074,0.258332,&quot;&quot;]],-0.048443,[0.06439,&quot;&quot;]],[&quot;2003-02&quot;,[[10.01,30.17,0.295786,0.06779,1.639269,&quot;&quot;],[10.01,30.17,0.295786,0.06779,1.639269,&quot;&quot;],[10.01,30.17,0.295786,0.06779,1.639269,&quot;&quot;],[0.29,9.97,0.20852,0.101335,1.591519,&quot;&quot;]],0.086363,[1.6e-05,&quot;&quot;]],[&quot;2003-03&quot;,[[10.8,14.6,0.128804,0.113117,1.025167,&quot;&quot;],[10.8,14.6,0.128804,0.113117,1.025167,&quot;&quot;],[10.8,14.6,0.128804,0.113117,1.025167,&quot;&quot;],[9.25,10.0,0.079785,0.100163,0.896505,&quot;&quot;]],-0.025384,[0.049007,&quot;2003-03-05&quot;]],[&quot;2003-04&quot;,[[4.07,19.4,0.315197,0.112473,1.701807,&quot;&quot;],[4.07,19.4,0.315197,0.112473,1.701807,&quot;&quot;],[4.07,19.4,0.315197,0.112473,1.701807,&quot;&quot;],[-0.86,10.0,0.273927,0.145997,2.018597,&quot;&quot;]],0.127647,[0.096835,&quot;&quot;]],[&quot;2003-05&quot;,[[-2.3,6.64,0.37118,0.127073,1.917548,&quot;&quot;],[-2.3,6.64,0.37118,0.127073,1.917548,&quot;&quot;],[-2.3,6.64,0.37118,0.127073,1.917548,&quot;&quot;],[-2.3,6.64,0.37118,0.127073,1.917548,&quot;&quot;]],0.152284,[0.314072,&quot;2003-05-20&quot;]],[&quot;2003-06&quot;,[[27.95,94.36,0.101471,0.05185,0.791054,&quot;&quot;],[27.95,94.36,0.101471,0.05185,0.791054,&quot;&quot;],[27.95,94.36,0.101471,0.05185,0.791054,&quot;&quot;],[10.0,10.0,-0.003522,0.060293,0.948888,&quot;&quot;]],-0.039647,[-0.093979,&quot;2003-06-23&quot;]],[&quot;2003-07&quot;,[[4.46,16.94,0.142847,0.065054,1.286965,&quot;&quot;],[4.46,16.94,0.142847,0.065054,1.286965,&quot;&quot;],[4.46,16.94,0.142847,0.065054,1.286965,&quot;&quot;],[1.4,10.0,0.139504,0.07997,1.493735,&quot;&quot;]],0.107798,[0.036403,&quot;&quot;]],[&quot;2003-08&quot;,[[0.71,16.66,0.569749,0.107355,2.149159,&quot;&quot;],[0.71,16.66,0.569749,0.107355,2.149159,&quot;&quot;],[0.71,16.66,0.569749,0.107355,2.149159,&quot;&quot;],[-1.6,10.0,0.481046,0.095454,1.962837,&quot;&quot;]],0.163561,[0.350593,&quot;&quot;]],[&quot;2003-09&quot;,[[27.04,106.3,0.161019,0.026149,0.777505,&quot;2003-09-17&quot;],[27.04,106.3,0.161019,0.026149,0.777505,&quot;2003-09-17&quot;],[26.86,103.76,0.158595,0.026622,0.779109,&quot;&quot;],[10.0,-4.8,0.001313,0.030922,0.385534,&quot;&quot;]],-0.067549,[-0.177487,&quot;2003-09-11&quot;]],[&quot;2003-10&quot;,[[-0.02,15.74,0.352104,0.062255,1.516876,&quot;&quot;],[-0.02,15.74,0.352104,0.062255,1.516876,&quot;&quot;],[-0.02,15.74,0.352104,0.062255,1.516876,&quot;&quot;],[-1.92,9.99,0.344932,0.076897,1.663854,&quot;&quot;]],0.188931,[0.048245,&quot;&quot;]],[&quot;2003-11&quot;,[[28.25,372.0,0.137141,0.012614,0.513518,&quot;&quot;],[7.09,18.27,0.133938,0.090059,1.410139,&quot;&quot;],[7.09,18.27,0.133938,0.090059,1.410139,&quot;&quot;],[0.64,9.94,0.131403,0.113936,1.687957,&quot;&quot;]],0.052809,[0.119101,&quot;2003-11-18&quot;]],[&quot;2003-12&quot;,[[101.51,85.15,0.029231,0.037669,0.336559,&quot;2003-12-12&quot;],[-203.19,-129.02,0.01682,0.017958,0.22702,&quot;2003-12-03&quot;],[0.83,7.66,0.009928,0.158926,2.118448,&quot;&quot;],[0.83,7.66,0.009928,0.158926,2.118448,&quot;&quot;]],-0.043299,[-0.044518,&quot;2003-12-09&quot;]],[&quot;2004-01&quot;,[[-11.32,-37.86,0.111666,0.067008,0.834028,&quot;2004-01-28&quot;],[-11.32,-37.86,0.111666,0.067008,0.834028,&quot;2004-01-28&quot;],[-11.32,-32.27,0.109056,0.069136,0.94831,&quot;&quot;],[2.95,-10.0,0.074526,0.026632,0.593322,&quot;&quot;]],0.035856,[0.210849,&quot;2004-01-06&quot;]],[&quot;2004-02&quot;,[[17.56,33.76,0.091177,0.064079,1.406253,&quot;&quot;],[17.56,33.76,0.091177,0.064079,1.406253,&quot;&quot;],[17.56,33.76,0.091177,0.064079,1.406253,&quot;&quot;],[10.0,10.0,0.019168,0.044219,0.922972,&quot;&quot;]],-0.008769,[-0.022402,&quot;&quot;]],[&quot;2004-03&quot;,[[58.56,0.0,0.026444,0.0,0.086957,&quot;2004-03-02&quot;],[58.56,0.0,0.026444,0.0,0.086957,&quot;2004-03-02&quot;],[20.32,21.31,0.019033,0.116436,1.429055,&quot;&quot;],[7.68,10.0,-0.000688,0.153606,1.662115,&quot;&quot;]],-0.042992,[-0.054638,&quot;2004-03-10&quot;]],[&quot;2004-04&quot;,[[30.96,-27.4,0.054061,0.0,0.113805,&quot;2004-04-05&quot;],[30.96,-27.4,0.054061,0.0,0.113805,&quot;2004-04-05&quot;],[30.95,-27.98,0.054061,1e-06,0.113818,&quot;&quot;],[10.0,-10.0,0.023617,0.033813,0.322219,&quot;&quot;]],-0.103146,[0.053114,&quot;&quot;]],[&quot;2004-05&quot;,[[-0.37,19.08,0.262218,0.059536,1.849596,&quot;&quot;],[-0.37,19.08,0.262218,0.059536,1.849596,&quot;&quot;],[-0.37,19.08,0.262218,0.059536,1.849596,&quot;&quot;],[-4.08,9.99,0.23631,0.065184,1.789364,&quot;&quot;]],0.103436,[0.022483,&quot;&quot;]],[&quot;2004-06&quot;,[[22.26,26.41,0.048109,0.107277,1.252722,&quot;&quot;],[22.26,26.41,0.048109,0.107277,1.252722,&quot;&quot;],[22.26,26.41,0.048109,0.107277,1.252722,&quot;&quot;],[5.79,9.99,0.016013,0.15882,1.789605,&quot;&quot;]],-0.029007,[-0.045854,&quot;2004-06-10&quot;]],[&quot;2004-07&quot;,[[0.0,-26.06,-0.045681,0.045681,0.095238,&quot;2004-07-02&quot;],[0.0,-26.06,-0.045681,0.045681,0.095238,&quot;2004-07-02&quot;],[35.77,-21.65,-0.05167,0.052408,0.108311,&quot;&quot;],[10.0,-10.0,-0.077822,0.078223,0.22106,&quot;&quot;]],-0.144472,[-0.273379,&quot;2004-07-06&quot;]],[&quot;2004-08&quot;,[[1078.47,203.0,0.035082,0.015167,0.237832,&quot;2004-08-05&quot;],[1078.47,203.0,0.035082,0.015167,0.237832,&quot;2004-08-05&quot;],[26.98,-20.54,-0.043887,0.044452,0.165153,&quot;&quot;],[10.0,-10.0,-0.064877,0.069768,0.284189,&quot;&quot;]],-0.097653,[-0.041397,&quot;&quot;]],[&quot;2004-09&quot;,[[11.47,32.05,0.18491,0.081803,1.230397,&quot;&quot;],[11.47,32.05,0.18491,0.081803,1.230397,&quot;&quot;],[11.47,32.05,0.18491,0.081803,1.230397,&quot;&quot;],[2.11,10.0,0.102557,0.127199,1.561343,&quot;&quot;]],0.049847,[0.006426,&quot;&quot;]],[&quot;2004-10&quot;,[[20.2,84.49,0.221183,0.050183,1.201912,&quot;&quot;],[19.84,79.29,0.217419,0.0516,1.215199,&quot;&quot;],[19.84,79.29,0.217419,0.0516,1.215199,&quot;&quot;],[0.42,9.98,0.142483,0.086435,1.771145,&quot;&quot;]],0.05935,[0.183468,&quot;&quot;]],[&quot;2004-11&quot;,[[48.52,146.34,0.093599,0.031918,0.65125,&quot;2004-11-18&quot;],[47.11,139.62,0.092587,0.031102,0.65616,&quot;2004-11-18&quot;],[37.02,100.94,0.087395,0.026343,0.705616,&quot;&quot;],[7.82,10.0,0.037886,0.02851,0.856005,&quot;&quot;]],0.032042,[0.042278,&quot;2004-11-11&quot;]],[&quot;2004-12&quot;,[[-44.45,-118.0,0.116411,0.010509,0.217894,&quot;2004-12-03&quot;],[-44.45,-118.0,0.116411,0.010509,0.217894,&quot;2004-12-03&quot;],[23.48,78.77,0.084388,0.03383,1.043677,&quot;&quot;],[-0.37,10.0,0.04185,0.09902,1.988157,&quot;&quot;]],0.024762,[0.0323,&quot;&quot;]],[&quot;2005-01&quot;,[[0.0,-58.8,-0.017712,0.017712,0.1,&quot;2005-01-04&quot;],[0.0,-58.8,-0.017712,0.017712,0.1,&quot;2005-01-04&quot;],[39.03,-32.06,-0.035184,0.035184,0.122364,&quot;&quot;],[10.0,-10.0,-0.060889,0.065469,0.357335,&quot;&quot;]],-0.073606,[-0.017712,&quot;&quot;]],[&quot;2005-02&quot;,[[24.0,222.68,0.158569,0.014404,0.821644,&quot;&quot;],[24.0,222.68,0.158569,0.014404,0.821644,&quot;&quot;],[24.0,222.68,0.158569,0.014404,0.821644,&quot;&quot;],[-3.05,10.0,0.117022,0.064078,1.80797,&quot;&quot;]],0.078651,[0.016601,&quot;&quot;]],[&quot;2005-03&quot;,[[46.12,149.38,0.058722,0.014753,0.473652,&quot;2005-03-31&quot;],[40.49,58.9,0.035447,0.043077,0.955446,&quot;2005-03-31&quot;],[40.46,58.82,0.035405,0.043236,0.958229,&quot;&quot;],[10.0,-10.0,-0.008304,0.031641,0.368898,&quot;&quot;]],-0.051897,[-0.110042,&quot;2005-03-04&quot;]],[&quot;2005-04&quot;,[[58.0,69.0,0.094127,0.032009,0.847629,&quot;2005-04-20&quot;],[51.57,41.27,0.061553,0.055173,0.824067,&quot;2005-04-20&quot;],[28.58,20.17,0.017415,0.095506,1.009422,&quot;&quot;],[10.0,-10.0,-0.036982,0.045057,0.476526,&quot;&quot;]],-0.057681,[-0.047254,&quot;2005-04-14&quot;]],[&quot;2005-05&quot;,[[10.35,150.64,0.184097,0.020494,1.458446,&quot;&quot;],[10.35,150.64,0.184097,0.020494,1.458446,&quot;&quot;],[10.35,150.64,0.184097,0.020494,1.458446,&quot;&quot;],[-8.75,1.65,0.181132,0.021493,1.707175,&quot;&quot;]],0.113887,[0.023686,&quot;&quot;]],[&quot;2005-06&quot;,[[53.79,230.1,0.020288,0.017749,0.40378,&quot;2005-06-10&quot;],[53.79,230.1,0.020288,0.017749,0.40378,&quot;2005-06-10&quot;],[53.75,217.3,0.019175,0.01603,0.388073,&quot;&quot;],[10.0,-10.0,0.006817,0.017022,0.481895,&quot;&quot;]],-0.014579,[-0.054258,&quot;2005-06-07&quot;]],[&quot;2005-07&quot;,[[-13.14,-37.45,0.205381,0.046931,1.754219,&quot;&quot;],[-13.14,-37.45,0.205381,0.046931,1.754219,&quot;&quot;],[-13.14,-37.45,0.205381,0.046931,1.754219,&quot;&quot;],[-10.0,-7.38,0.186117,0.044879,1.988408,&quot;&quot;]],0.116085,[0.017027,&quot;&quot;]],[&quot;2005-08&quot;,[[43.3,109.34,0.066896,0.029343,1.266123,&quot;&quot;],[39.99,88.4,0.063079,0.030419,1.389607,&quot;&quot;],[39.99,88.4,0.063079,0.030419,1.389607,&quot;&quot;],[0.48,10.0,0.035915,0.066604,1.874104,&quot;&quot;]],0.001869,[-0.014913,&quot;&quot;]],[&quot;2005-09&quot;,[[54.0,112.14,0.084999,0.01989,1.051584,&quot;&quot;],[39.88,65.78,0.073303,0.032802,1.198327,&quot;&quot;],[39.88,65.78,0.073303,0.032802,1.198327,&quot;&quot;],[-4.25,10.0,0.023335,0.095401,1.724475,&quot;&quot;]],0.005761,[0.050375,&quot;2005-09-22&quot;]],[&quot;2005-10&quot;,[[106.77,248.26,0.028348,0.005261,0.211717,&quot;2005-10-14&quot;],[100.75,84.85,0.023571,0.037338,0.461661,&quot;2005-10-14&quot;],[58.9,-32.08,-0.00403,0.0134,0.138626,&quot;&quot;],[10.0,-10.0,-0.039746,0.053013,0.398896,&quot;&quot;]],-0.058386,[-0.073724,&quot;2005-10-07&quot;]],[&quot;2005-11&quot;,[[22.0,188.66,0.187316,0.017911,0.73805,&quot;&quot;],[22.53,199.08,0.184961,0.017449,0.70931,&quot;&quot;],[22.53,199.08,0.184961,0.017449,0.70931,&quot;&quot;],[-5.68,9.73,0.168468,0.045383,1.788557,&quot;&quot;]],0.108422,[0.0787,&quot;&quot;]],[&quot;2005-12&quot;,[[30.46,0.0,0.033565,0.000375,0.095238,&quot;2005-12-02&quot;],[30.46,0.0,0.033565,0.000375,0.095238,&quot;2005-12-02&quot;],[30.45,-44.45,0.033565,0.000376,0.095247,&quot;&quot;],[10.0,-10.0,0.016729,0.016659,0.397245,&quot;&quot;]],-0.014228,[-0.076118,&quot;2005-12-08&quot;]],[&quot;2006-01&quot;,[[8.78,40.02,0.136585,0.046711,1.252734,&quot;&quot;],[8.5,39.0,0.136545,0.04725,1.263796,&quot;&quot;],[8.5,39.0,0.136545,0.04725,1.263796,&quot;&quot;],[-2.11,9.99,0.118882,0.080962,1.77904,&quot;&quot;]],0.089552,[0.043241,&quot;&quot;]],[&quot;2006-02&quot;,[[53.45,119.6,0.038971,0.018437,0.711917,&quot;&quot;],[53.45,119.6,0.038971,0.018437,0.711917,&quot;&quot;],[53.45,119.6,0.038971,0.018437,0.711917,&quot;&quot;],[10.0,-10.0,-0.005449,0.022052,0.485502,&quot;&quot;]],-0.022128,[-0.04746,&quot;2006-02-14&quot;]],[&quot;2006-03&quot;,[[26.42,117.02,0.231568,0.031941,1.442887,&quot;&quot;],[26.42,117.02,0.231568,0.031941,1.442887,&quot;&quot;],[26.42,117.02,0.231568,0.031941,1.442887,&quot;&quot;],[0.33,10.0,0.044126,0.092243,1.937629,&quot;&quot;]],0.00354,[0.033756,&quot;&quot;]],[&quot;2006-04&quot;,[[24.18,105.46,0.114972,0.037842,1.450881,&quot;&quot;],[24.18,105.46,0.114972,0.037842,1.450881,&quot;&quot;],[24.18,105.46,0.114972,0.037842,1.450881,&quot;&quot;],[6.12,10.0,0.035406,0.034029,0.986023,&quot;&quot;]],0.02347,[0.112666,&quot;&quot;]],[&quot;2006-05&quot;,[[95.33,211.34,0.005561,0.009292,0.254993,&quot;2006-05-05&quot;],[51.63,-21.4,0.003803,0.009292,0.174559,&quot;&quot;],[51.63,-21.4,0.003803,0.009292,0.174559,&quot;&quot;],[10.0,-10.0,-0.02566,0.046193,0.424968,&quot;&quot;]],-0.094724,[-0.261194,&quot;2006-05-11&quot;]],[&quot;2006-06&quot;,[[43.35,87.0,0.072642,0.054983,0.448361,&quot;2006-06-16&quot;],[38.75,44.45,0.051404,0.079247,0.561519,&quot;2006-06-16&quot;],[12.05,15.53,0.03102,0.137991,1.671799,&quot;&quot;],[5.16,10.0,0.001051,0.131724,1.802563,&quot;&quot;]],-0.039947,[0.032906,&quot;&quot;]],[&quot;2006-07&quot;,[[118.68,165.98,0.045859,0.031312,0.286194,&quot;2006-07-12&quot;],[-0.69,5.7,0.02555,0.196921,1.900225,&quot;&quot;],[-0.69,5.7,0.02555,0.196921,1.900225,&quot;&quot;],[-0.69,5.7,0.02555,0.196921,1.900225,&quot;&quot;]],-0.042968,[-0.041407,&quot;&quot;]],[&quot;2006-08&quot;,[[4.93,23.38,0.275476,0.050675,2.009588,&quot;&quot;],[4.93,23.38,0.275476,0.050675,2.009588,&quot;&quot;],[4.93,23.38,0.275476,0.050675,2.009588,&quot;&quot;],[-1.94,9.99,0.23381,0.059591,1.981753,&quot;&quot;]],0.089975,[0.151506,&quot;&quot;]],[&quot;2006-09&quot;,[[16.5,41.5,0.119418,0.048265,1.551486,&quot;&quot;],[16.5,41.5,0.119418,0.048265,1.551486,&quot;&quot;],[16.5,41.5,0.119418,0.048265,1.551486,&quot;&quot;],[-1.35,10.0,0.045064,0.08105,1.832233,&quot;&quot;]],0.017863,[0.072106,&quot;2006-09-22&quot;]],[&quot;2006-10&quot;,[[41.2,90.97,0.115261,0.030319,0.886665,&quot;&quot;],[41.2,90.97,0.115261,0.030319,0.886665,&quot;&quot;],[41.2,90.97,0.115261,0.030319,0.886665,&quot;&quot;],[10.0,10.0,0.011147,0.058274,0.939877,&quot;&quot;]],-0.009759,[0.024296,&quot;2006-10-19&quot;]],[&quot;2006-11&quot;,[[18.6,55.36,0.126478,0.03597,1.594329,&quot;&quot;],[19.47,59.84,0.126276,0.034493,1.593782,&quot;&quot;],[19.47,59.84,0.126276,0.034493,1.593782,&quot;&quot;],[-1.78,10.0,0.055985,0.069652,1.676193,&quot;&quot;]],0.032851,[0.043379,&quot;2006-11-03&quot;]],[&quot;2006-12&quot;,[[53.68,137.5,0.039995,0.023508,0.797065,&quot;&quot;],[53.06,125.93,0.036989,0.026168,0.852073,&quot;&quot;],[53.06,125.93,0.036989,0.026168,0.852073,&quot;&quot;],[10.0,-10.0,-0.013261,0.021767,0.505936,&quot;&quot;]],-0.029582,[-0.054936,&quot;2006-12-13&quot;]],[&quot;2007-01&quot;,[[46.36,141.78,0.060101,0.033207,0.886233,&quot;&quot;],[49.4,189.63,0.059658,0.035944,0.80567,&quot;&quot;],[49.4,189.63,0.059658,0.035944,0.80567,&quot;&quot;],[0.0,10.0,0.007731,0.075606,1.585491,&quot;&quot;]],-0.003278,[-0.00182,&quot;&quot;]],[&quot;2007-02&quot;,[[27.76,87.0,0.062512,0.029699,1.017016,&quot;&quot;],[32.73,100.0,0.061588,0.026984,0.890767,&quot;&quot;],[32.73,100.0,0.061588,0.026984,0.890767,&quot;&quot;],[10.0,10.0,0.025484,0.025058,0.796862,&quot;&quot;]],0.017596,[0.04726,&quot;2007-02-13&quot;]],[&quot;2007-03&quot;,[[31.45,35.66,-0.004006,0.047066,0.794316,&quot;&quot;],[31.45,35.66,-0.004006,0.047066,0.794316,&quot;&quot;],[31.45,35.66,-0.004006,0.047066,0.794316,&quot;&quot;],[10.0,0.1,-0.015682,0.037517,0.649441,&quot;&quot;]],-0.024508,[-0.034404,&quot;2007-03-05&quot;]],[&quot;2007-04&quot;,[[36.16,332.73,0.114824,0.015526,1.214787,&quot;&quot;],[36.16,332.73,0.114824,0.015526,1.214787,&quot;&quot;],[36.16,332.73,0.114824,0.015526,1.214787,&quot;&quot;],[-2.03,10.0,0.063861,0.048897,1.238452,&quot;&quot;]],0.060863,[0.029455,&quot;&quot;]],[&quot;2007-05&quot;,[[56.54,4672.17,0.055673,0.025214,0.436748,&quot;2007-05-10&quot;],[56.54,4672.17,0.055673,0.025214,0.436748,&quot;2007-05-10&quot;],[53.37,193.91,0.033127,0.019309,0.561685,&quot;&quot;],[10.0,-10.0,0.016814,0.018777,0.53144,&quot;&quot;]],0.008442,[-0.015606,&quot;2007-05-11&quot;]],[&quot;2007-06&quot;,[[14.93,38.97,0.095925,0.053342,1.6717,&quot;&quot;],[14.93,38.97,0.095925,0.053342,1.6717,&quot;&quot;],[14.93,38.97,0.095925,0.053342,1.6717,&quot;&quot;],[3.92,10.0,0.036443,0.041884,1.229424,&quot;&quot;]],0.021879,[-0.035733,&quot;2007-06-05&quot;]],[&quot;2007-07&quot;,[[39.8,1094.3,0.096558,0.003105,0.38084,&quot;2007-07-13&quot;],[39.8,1094.3,0.096558,0.003105,0.38084,&quot;2007-07-13&quot;],[-21.85,-44.45,0.069372,0.036442,1.113066,&quot;&quot;],[10.0,-10.0,0.034517,0.018275,0.504237,&quot;&quot;]],0.000456,[-0.023699,&quot;2007-07-30&quot;]],[&quot;2007-08&quot;,[[11.17,20.81,0.096337,0.082697,1.657639,&quot;&quot;],[11.17,20.81,0.096337,0.082697,1.657639,&quot;&quot;],[11.17,20.81,0.096337,0.082697,1.657639,&quot;&quot;],[1.24,10.0,0.088296,0.082179,1.726762,&quot;&quot;]],0.013665,[-0.026403,&quot;2007-08-06&quot;]],[&quot;2007-09&quot;,[[56.38,198.56,0.093486,0.015325,0.481498,&quot;2007-09-19&quot;],[42.03,86.31,0.076732,0.036341,0.724238,&quot;2007-09-19&quot;],[34.27,64.66,0.069289,0.044485,0.825197,&quot;&quot;],[-5.26,10.0,0.025284,0.066299,1.99408,&quot;&quot;]],0.011992,[0.034011,&quot;&quot;]],[&quot;2007-10&quot;,[[45.98,75.0,0.021949,0.005148,0.167644,&quot;&quot;],[44.45,43.75,0.02164,0.002236,0.144056,&quot;&quot;],[44.45,43.75,0.02164,0.002236,0.144056,&quot;&quot;],[10.0,-10.0,-0.002533,0.026393,0.397921,&quot;&quot;]],-0.041938,[0.018496,&quot;&quot;]],[&quot;2007-11&quot;,[[68.0,90.0,0.008562,0.050897,0.585149,&quot;2007-11-14&quot;],[62.52,58.82,0.002869,0.061373,0.572539,&quot;2007-11-14&quot;],[24.5,-36.34,-0.015687,0.016551,0.150127,&quot;&quot;],[10.0,-10.0,-0.041642,0.044224,0.364374,&quot;&quot;]],-0.085228,[-0.029403,&quot;2007-11-13&quot;]],[&quot;2007-12&quot;,[[-44.48,-49.61,0.070532,0.062616,0.608152,&quot;2007-12-18&quot;],[-44.48,-49.61,0.070532,0.062616,0.608152,&quot;2007-12-18&quot;],[-41.62,-44.14,0.054975,0.062276,0.674755,&quot;&quot;],[10.0,-10.0,0.021896,0.015325,0.441171,&quot;&quot;]],0.005793,[0.021141,&quot;&quot;]],[&quot;2008-01&quot;,[[0.0,-36.37,-0.024205,0.026763,0.095238,&quot;2008-01-03&quot;],[0.0,-36.37,-0.024205,0.026763,0.095238,&quot;2008-01-03&quot;],[33.94,-19.77,-0.047253,0.048451,0.132715,&quot;&quot;],[10.0,-10.0,-0.079684,0.080351,0.225386,&quot;&quot;]],-0.138024,[-0.024205,&quot;&quot;]],[&quot;2008-02&quot;,[[17.37,54.37,0.110698,0.082064,1.285952,&quot;&quot;],[17.37,54.37,0.110698,0.082064,1.285952,&quot;&quot;],[17.37,54.37,0.110698,0.082064,1.285952,&quot;&quot;],[10.0,10.0,0.039652,0.053299,0.681559,&quot;&quot;]],-0.019918,[0.005343,&quot;&quot;]],[&quot;2008-03&quot;,[[15.21,35.34,0.197795,0.090366,1.642175,&quot;&quot;],[15.21,35.34,0.197795,0.090366,1.642175,&quot;&quot;],[15.21,35.34,0.197795,0.090366,1.642175,&quot;&quot;],[7.61,10.0,0.037479,0.04939,1.061804,&quot;&quot;]],-0.012552,[0.245039,&quot;2008-03-11&quot;]],[&quot;2008-04&quot;,[[8.22,30.71,0.18603,0.058478,1.558372,&quot;&quot;],[8.22,30.71,0.18603,0.058478,1.558372,&quot;&quot;],[8.22,30.71,0.18603,0.058478,1.558372,&quot;&quot;],[0.14,9.99,0.135722,0.074645,1.75879,&quot;&quot;]],0.07728,[0.09504,&quot;&quot;]],[&quot;2008-05&quot;,[[11.53,48.81,0.149095,0.040041,1.16741,&quot;&quot;],[11.53,48.81,0.149095,0.040041,1.16741,&quot;&quot;],[11.53,48.81,0.149095,0.040041,1.16741,&quot;&quot;],[-3.1,10.0,0.132128,0.088973,1.752011,&quot;&quot;]],0.084847,[0.123317,&quot;&quot;]],[&quot;2008-06&quot;,[[55.58,58.9,0.046059,0.048108,0.660578,&quot;2008-06-16&quot;],[55.58,58.9,0.046059,0.048108,0.660578,&quot;2008-06-16&quot;],[39.28,31.59,0.002278,0.078199,0.695149,&quot;&quot;],[10.0,-10.0,-0.033696,0.036542,0.337428,&quot;&quot;]],-0.113731,[-0.265384,&quot;2008-06-09&quot;]],[&quot;2008-07&quot;,[[0.0,-283.53,-0.002171,0.003515,0.090909,&quot;2008-07-02&quot;],[0.0,-283.53,-0.002171,0.003515,0.090909,&quot;2008-07-02&quot;],[19.02,15.82,-0.029173,0.123079,1.409773,&quot;&quot;],[10.0,-10.0,-0.05315,0.057611,0.30589,&quot;&quot;]],-0.082227,[-0.120061,&quot;2008-07-03&quot;]],[&quot;2008-08&quot;,[[35.82,216.18,0.079068,0.035578,0.723937,&quot;&quot;],[35.82,216.18,0.079068,0.035578,0.723937,&quot;&quot;],[35.82,216.18,0.079068,0.035578,0.723937,&quot;&quot;],[1.24,-10.0,0.051891,0.033222,0.725557,&quot;&quot;]],0.044052,[-0.005252,&quot;&quot;]],[&quot;2008-09&quot;,[[42.68,17.7,0.06223,0.190418,1.210948,&quot;2008-09-19&quot;],[40.0,15.6,0.061407,0.192825,1.226488,&quot;2008-09-19&quot;],[20.85,9.15,0.053164,0.222637,1.229715,&quot;&quot;],[10.0,6.71,-0.0709,0.22951,1.583976,&quot;&quot;]],-0.173664,[-0.10934,&quot;2008-09-03&quot;]],[&quot;2008-10&quot;,[[11.92,4.82,-0.002622,0.262652,0.762956,&quot;2008-10-14&quot;],[11.92,4.82,-0.002622,0.262652,0.762956,&quot;2008-10-14&quot;],[11.91,4.82,-0.002703,0.262652,0.763221,&quot;&quot;],[10.0,4.82,-0.04446,0.262652,0.95414,&quot;&quot;]],-0.176369,[-0.142721,&quot;2008-10-06&quot;]],[&quot;2008-11&quot;,[[27.83,102.82,0.075005,0.067813,0.331397,&quot;2008-11-14&quot;],[27.8,88.4,0.07381,0.069387,0.340989,&quot;2008-11-14&quot;],[15.83,-12.15,-0.011744,0.045518,0.184797,&quot;&quot;],[10.0,-10.0,-0.032211,0.064473,0.210652,&quot;&quot;]],-0.189278,[-0.107259,&quot;&quot;]],[&quot;2008-12&quot;,[[7.74,17.81,0.336597,0.112729,1.588829,&quot;&quot;],[7.74,17.81,0.336597,0.112729,1.588829,&quot;&quot;],[7.74,17.81,0.336597,0.112729,1.588829,&quot;&quot;],[4.22,10.0,0.250885,0.152833,1.686002,&quot;&quot;]],0.057075,[-0.070292,&quot;2008-12-02&quot;]],[&quot;2009-01&quot;,[[18.5,69.22,0.202917,0.050744,0.703757,&quot;&quot;],[18.5,69.22,0.202917,0.050744,0.703757,&quot;&quot;],[18.5,69.22,0.202917,0.050744,0.703757,&quot;&quot;],[6.15,10.0,0.053315,0.136088,1.280315,&quot;&quot;]],-0.026084,[0.057115,&quot;2009-01-15&quot;]],[&quot;2009-02&quot;,[[-11.33,-193.19,0.156061,0.035326,0.574744,&quot;2009-02-10&quot;],[-11.33,-193.19,0.156061,0.035326,0.574744,&quot;2009-02-10&quot;],[18.98,40.69,0.124066,0.054251,0.56891,&quot;&quot;],[10.0,-10.0,0.057011,0.020572,0.298159,&quot;&quot;]],-0.016287,[0.013866,&quot;&quot;]],[&quot;2009-03&quot;,[[5.86,18.93,0.339964,0.105314,1.451856,&quot;&quot;],[5.86,18.93,0.339964,0.105314,1.451856,&quot;&quot;],[5.86,18.93,0.339964,0.105314,1.451856,&quot;&quot;],[2.68,9.99,0.265657,0.120091,1.511977,&quot;&quot;]],0.145696,[-0.03702,&quot;&quot;]],[&quot;2009-04&quot;,[[13.15,48.66,0.310511,0.035619,1.032998,&quot;&quot;],[10.98,37.99,0.309202,0.039817,1.148573,&quot;&quot;],[10.98,37.99,0.309202,0.039817,1.148573,&quot;&quot;],[1.41,10.0,0.252696,0.073258,1.65518,&quot;&quot;]],0.124278,[0.262312,&quot;&quot;]],[&quot;2009-05&quot;,[[22.27,213.8,0.249309,0.023562,0.794856,&quot;&quot;],[22.27,213.8,0.249309,0.023562,0.794856,&quot;&quot;],[22.27,213.8,0.249309,0.023562,0.794856,&quot;&quot;],[1.8,8.55,0.212772,0.183805,2.002343,&quot;&quot;]],0.040274,[0.0814,&quot;2009-05-11&quot;]],[&quot;2009-06&quot;,[[19.85,126.0,0.101497,0.029086,0.512639,&quot;&quot;],[18.17,51.04,0.100477,0.056722,0.740683,&quot;&quot;],[18.17,51.04,0.100477,0.056722,0.740683,&quot;&quot;],[10.0,10.0,0.051055,0.044861,0.599149,&quot;&quot;]],0.010061,[0.050294,&quot;&quot;]],[&quot;2009-07&quot;,[[0.61,20.62,0.470764,0.093683,2.19073,&quot;&quot;],[0.61,20.62,0.470764,0.093683,2.19073,&quot;&quot;],[0.61,20.62,0.470764,0.093683,2.19073,&quot;&quot;],[-2.43,9.97,0.383736,0.076955,2.004513,&quot;&quot;]],0.154665,[0.065758,&quot;2009-07-08&quot;]],[&quot;2009-08&quot;,[[1.12,13.19,0.12037,0.084911,1.988696,&quot;&quot;],[1.12,13.19,0.12037,0.084911,1.988696,&quot;&quot;],[1.12,13.19,0.12037,0.084911,1.988696,&quot;&quot;],[-1.26,10.0,0.109289,0.083572,1.936736,&quot;&quot;]],0.026222,[0.104825,&quot;2009-08-17&quot;]],[&quot;2009-09&quot;,[[20.94,61.38,0.147489,0.02571,1.227636,&quot;&quot;],[20.94,61.38,0.147489,0.02571,1.227636,&quot;&quot;],[20.94,61.38,0.147489,0.02571,1.227636,&quot;&quot;],[2.64,10.0,0.052898,0.046801,1.293463,&quot;&quot;]],0.031077,[0.060532,&quot;2009-09-30&quot;]],[&quot;2009-10&quot;,[[27.7,25.3,0.042712,0.063197,0.515122,&quot;&quot;],[27.7,25.3,0.042712,0.063197,0.515122,&quot;&quot;],[27.7,25.3,0.042712,0.063197,0.515122,&quot;&quot;],[10.0,0.0,-0.027261,0.059165,0.495525,&quot;&quot;]],-0.093548,[-0.11658,&quot;2009-10-02&quot;]],[&quot;2009-11&quot;,[[7.11,35.64,0.082466,0.036035,1.180898,&quot;&quot;],[7.11,35.64,0.082466,0.036035,1.180898,&quot;&quot;],[7.11,35.64,0.082466,0.036035,1.180898,&quot;&quot;],[-0.25,10.0,0.074789,0.059178,1.288927,&quot;&quot;]],0.067981,[0.032278,&quot;&quot;]],[&quot;2009-12&quot;,[[-1.5,21.2,0.218631,0.029387,1.732381,&quot;&quot;],[-1.5,21.2,0.218631,0.029387,1.732381,&quot;&quot;],[-1.5,21.2,0.218631,0.029387,1.732381,&quot;&quot;],[-4.01,9.97,0.2157,0.030417,1.795862,&quot;&quot;]],0.140701,[0.135172,&quot;&quot;]],[&quot;2010-01&quot;,[[81.0,1126.4,0.066714,0.002702,0.278894,&quot;2010-01-11&quot;],[81.0,1126.4,0.066714,0.002702,0.278894,&quot;2010-01-11&quot;],[67.44,18.6,0.014422,0.002192,0.148361,&quot;&quot;],[10.0,-10.0,-0.026914,0.039308,0.467339,&quot;&quot;]],-0.126955,[-0.338743,&quot;2010-01-20&quot;]],[&quot;2010-02&quot;,[[8.05,50.0,0.160206,0.03362,1.460339,&quot;&quot;],[6.01,39.73,0.159407,0.037909,1.523598,&quot;&quot;],[6.01,39.73,0.159407,0.037909,1.523598,&quot;&quot;],[-2.69,9.99,0.140408,0.058438,1.772479,&quot;&quot;]],0.079804,[0.033865,&quot;&quot;]],[&quot;2010-03&quot;,[[33.43,232.96,0.14381,0.029421,0.913661,&quot;&quot;],[33.4,232.37,0.143763,0.029562,0.915791,&quot;&quot;],[33.4,232.37,0.143763,0.029562,0.915791,&quot;&quot;],[-1.67,10.0,0.07367,0.062608,1.547959,&quot;&quot;]],0.064857,[0.111136,&quot;2010-03-22&quot;]],[&quot;2010-04&quot;,[[25.64,236.77,0.142749,0.013469,0.607391,&quot;2010-04-15&quot;],[25.64,236.77,0.142749,0.013469,0.607391,&quot;2010-04-15&quot;],[25.62,236.22,0.142312,0.013471,0.60937,&quot;&quot;],[10.0,2.42,0.043806,0.014846,0.519177,&quot;&quot;]],0.020235,[0.045616,&quot;&quot;]],[&quot;2010-05&quot;,[[13.45,18.06,0.067898,0.110937,1.696139,&quot;&quot;],[13.45,18.06,0.067898,0.110937,1.696139,&quot;&quot;],[13.45,18.06,0.067898,0.110937,1.696139,&quot;&quot;],[7.1,10.0,-0.00121,0.132798,1.756382,&quot;&quot;]],-0.06545,[-1.0,&quot;2010-05-05&quot;]],[&quot;2010-06&quot;,[[31.99,90.66,0.066988,0.021223,0.219234,&quot;2010-06-03&quot;],[31.96,90.64,0.066976,0.021223,0.219216,&quot;2010-06-03&quot;],[21.05,30.84,0.039458,0.087833,0.680376,&quot;&quot;],[10.0,-1.63,-0.014834,0.052302,0.381264,&quot;&quot;]],-0.068243,[-0.018193,&quot;&quot;]],[&quot;2010-07&quot;,[[19.74,135.42,0.157359,0.027778,0.388901,&quot;2010-07-08&quot;],[19.74,135.42,0.157359,0.027778,0.388901,&quot;2010-07-08&quot;],[19.73,135.42,0.157258,0.027778,0.390393,&quot;&quot;],[10.0,10.0,0.066779,0.015716,0.531434,&quot;&quot;]],0.051933,[0.114939,&quot;&quot;]],[&quot;2010-08&quot;,[[64.0,134.0,0.081288,0.015708,0.692877,&quot;2010-08-30&quot;],[60.49,93.08,0.064948,0.020212,0.708287,&quot;2010-08-30&quot;],[46.3,49.46,0.04121,0.035454,0.991218,&quot;&quot;],[10.0,-10.0,-0.034228,0.049612,0.399723,&quot;&quot;]],-0.104611,[-0.22821,&quot;2010-08-11&quot;]],[&quot;2010-09&quot;,[[0.77,25.09,0.334441,0.04993,1.923176,&quot;&quot;],[0.77,25.09,0.334441,0.04993,1.923176,&quot;&quot;],[0.77,25.09,0.334441,0.04993,1.923176,&quot;&quot;],[-3.06,9.98,0.289792,0.052483,1.876801,&quot;&quot;]],0.149138,[0.028361,&quot;&quot;]],[&quot;2010-10&quot;,[[1.55,24.05,0.20971,0.039527,1.996563,&quot;&quot;],[1.55,24.05,0.20971,0.039527,1.996563,&quot;&quot;],[1.55,24.05,0.20971,0.039527,1.996563,&quot;&quot;],[-4.41,10.0,0.173309,0.036374,1.786495,&quot;&quot;]],0.069118,[0.21093,&quot;2010-10-20&quot;]],[&quot;2010-11&quot;,[[33.0,462.81,0.149836,0.025485,0.925572,&quot;&quot;],[33.0,462.81,0.149836,0.025485,0.925572,&quot;&quot;],[33.0,462.81,0.149836,0.025485,0.925572,&quot;&quot;],[-4.15,10.0,0.070106,0.066546,1.683868,&quot;&quot;]],0.048834,[0.095582,&quot;2010-11-29&quot;]],[&quot;2010-12&quot;,[[-26.23,-1869.32,0.104601,0.003249,0.423116,&quot;2010-12-07&quot;],[-26.23,-1869.32,0.104601,0.003249,0.423116,&quot;2010-12-07&quot;],[-15.35,-91.94,0.060488,0.023226,0.816254,&quot;&quot;],[0.0,0.0,0.049953,0.02386,1.0,&quot;&quot;]],0.049953,[0.035583,&quot;2010-12-21&quot;]],[&quot;2011-01&quot;,[[-13.86,-358.17,0.11424,0.0358,0.951704,&quot;2011-01-19&quot;],[-13.86,-358.17,0.11424,0.0358,0.951704,&quot;2011-01-19&quot;],[8.81,40.29,0.080604,0.036364,0.988277,&quot;&quot;],[0.0,10.0,0.072337,0.049311,1.179799,&quot;&quot;]],0.068044,[0.164114,&quot;2011-01-13&quot;]],[&quot;2011-02&quot;,[[32.56,147.12,0.113595,0.020809,0.477478,&quot;&quot;],[34.01,164.88,0.113584,0.018765,0.452561,&quot;&quot;],[34.01,164.88,0.113584,0.018765,0.452561,&quot;&quot;],[0.16,10.0,0.056946,0.083994,1.22224,&quot;&quot;]],0.043537,[0.052993,&quot;&quot;]],[&quot;2011-03&quot;,[[52.72,149.82,0.085793,0.024447,0.551668,&quot;2011-03-25&quot;],[52.72,149.82,0.085793,0.024447,0.551668,&quot;2011-03-25&quot;],[41.38,37.25,0.029999,0.064057,0.833228,&quot;&quot;],[6.68,10.0,-0.010426,0.15927,1.841618,&quot;&quot;]],-0.046731,[-0.079715,&quot;2011-03-08&quot;]],[&quot;2011-04&quot;,[[37.46,72.56,0.149911,0.042118,1.026658,&quot;2011-04-21&quot;],[34.97,63.56,0.142,0.046491,1.050213,&quot;2011-04-21&quot;],[24.48,40.15,0.118011,0.060967,1.141357,&quot;&quot;],[-3.65,10.0,0.090116,0.084878,1.970345,&quot;&quot;]],0.0286,[0.044874,&quot;2011-04-05&quot;]],[&quot;2011-05&quot;,[[43.3,48.66,0.02569,0.058021,1.610068,&quot;&quot;],[43.76,50.2,0.025609,0.057344,1.623332,&quot;&quot;],[43.76,50.2,0.025609,0.057344,1.623332,&quot;&quot;],[0.19,9.82,0.008584,0.112136,1.72364,&quot;&quot;]],-0.020401,[-0.026796,&quot;2011-05-17&quot;]],[&quot;2011-06&quot;,[[-604.61,-33.26,0.030554,0.033682,0.192529,&quot;&quot;],[-604.61,-33.26,0.030554,0.033682,0.192529,&quot;&quot;],[-604.61,-33.26,0.030554,0.033682,0.192529,&quot;&quot;],[-10.0,2.01,-0.029401,0.142611,1.606039,&quot;&quot;]],-0.065994,[-0.186962,&quot;2011-06-06&quot;]],[&quot;2011-07&quot;,[[47.6,254.47,0.077399,0.025841,0.400828,&quot;2011-07-20&quot;],[42.77,73.3,0.057342,0.04912,0.544819,&quot;2011-07-20&quot;],[32.95,41.27,0.033904,0.075695,0.707927,&quot;&quot;],[10.0,-10.0,-0.008806,0.034904,0.366609,&quot;&quot;]],-0.054594,[-0.168817,&quot;2011-07-05&quot;]],[&quot;2011-08&quot;,[[6.11,7.26,-0.001188,0.202772,1.795989,&quot;&quot;],[6.11,7.26,-0.001188,0.202772,1.795989,&quot;&quot;],[6.11,7.26,-0.001188,0.202772,1.795989,&quot;&quot;],[6.11,7.26,-0.001188,0.202772,1.795989,&quot;&quot;]],-0.078712,[-0.265306,&quot;2011-08-03&quot;]],[&quot;2011-09&quot;,[[20.75,34.82,0.095844,0.044228,0.64076,&quot;&quot;],[20.75,34.82,0.095844,0.044228,0.64076,&quot;&quot;],[20.75,34.82,0.095844,0.044228,0.64076,&quot;&quot;],[10.0,9.17,0.014953,0.052908,0.734987,&quot;&quot;]],-0.047604,[-0.014922,&quot;&quot;]],[&quot;2011-10&quot;,[[10.07,51.75,0.415569,0.047038,1.435711,&quot;&quot;],[10.07,51.75,0.415569,0.047038,1.435711,&quot;&quot;],[10.07,51.75,0.415569,0.047038,1.435711,&quot;&quot;],[-0.29,10.0,0.284533,0.071925,1.761182,&quot;&quot;]],0.141115,[0.093371,&quot;&quot;]],[&quot;2011-11&quot;,[[28.4,56.7,0.085575,0.042281,0.80103,&quot;&quot;],[27.97,52.22,0.083229,0.047382,0.811033,&quot;&quot;],[27.97,52.22,0.083229,0.047382,0.811033,&quot;&quot;],[7.61,10.0,0.025239,0.177276,1.390782,&quot;&quot;]],-0.035687,[-0.070897,&quot;2011-11-10&quot;]],[&quot;2011-12&quot;,[[75.0,336.82,0.064536,0.016043,0.398255,&quot;2011-12-21&quot;],[75.0,336.82,0.064536,0.016043,0.398255,&quot;2011-12-21&quot;],[10.88,14.8,0.01387,0.14051,1.384531,&quot;&quot;],[2.36,10.0,0.009047,0.159453,1.847057,&quot;&quot;]],-0.020453,[-0.03209,&quot;2011-12-14&quot;]],[&quot;2012-01&quot;,[[20.7,755.76,0.188598,0.024319,0.55422,&quot;2012-01-19&quot;],[20.7,755.76,0.188598,0.024319,0.55422,&quot;2012-01-19&quot;],[20.69,753.84,0.187891,0.02429,0.554877,&quot;&quot;],[-7.62,-0.09,0.166812,0.050506,1.869033,&quot;&quot;]],0.123684,[0.008341,&quot;&quot;]],[&quot;2012-02&quot;,[[40.49,562.68,0.098209,0.012294,0.767372,&quot;&quot;],[39.27,380.25,0.08565,0.013653,0.758792,&quot;&quot;],[39.27,380.25,0.08565,0.013653,0.758792,&quot;&quot;],[8.41,10.0,0.043306,0.016845,0.748601,&quot;&quot;]],0.039092,[0.072205,&quot;2012-02-07&quot;]],[&quot;2012-03&quot;,[[8.11,30.27,0.159368,0.049601,2.053908,&quot;&quot;],[8.11,30.27,0.159368,0.049601,2.053908,&quot;&quot;],[8.11,30.27,0.159368,0.049601,2.053908,&quot;&quot;],[-3.13,10.0,0.090171,0.046186,1.901363,&quot;&quot;]],0.032518,[0.036113,&quot;2012-03-05&quot;]],[&quot;2012-04&quot;,[[1194.01,110.0,-0.005369,0.006205,0.1,&quot;2012-04-03&quot;],[1546.35,0.0,-0.005369,0.006205,0.1,&quot;2012-04-03&quot;],[44.33,-42.26,-0.032877,0.033767,0.164898,&quot;&quot;],[6.41,10.0,-0.046458,0.147042,1.766318,&quot;&quot;]],-0.056181,[-0.101111,&quot;2012-04-10&quot;]],[&quot;2012-05&quot;,[[209.4,-39.11,-0.001671,0.004687,0.107762,&quot;2012-05-04&quot;],[209.4,-39.11,-0.001671,0.004687,0.107762,&quot;2012-05-04&quot;],[40.94,-39.09,-0.015528,0.021528,0.162709,&quot;&quot;],[10.0,-10.0,-0.056663,0.066559,0.432382,&quot;&quot;]],-0.104973,[-0.005985,&quot;&quot;]],[&quot;2012-06&quot;,[[16.76,40.0,0.240206,0.054604,1.556706,&quot;&quot;],[16.76,40.0,0.240206,0.054604,1.556706,&quot;&quot;],[16.76,40.0,0.240206,0.054604,1.556706,&quot;&quot;],[1.82,10.0,0.148127,0.104472,1.726773,&quot;&quot;]],0.0442,[-0.042177,&quot;&quot;]],[&quot;2012-07&quot;,[[4.01,10.91,0.108259,0.147954,2.040944,&quot;&quot;],[4.01,10.91,0.108259,0.147954,2.040944,&quot;&quot;],[4.01,10.91,0.108259,0.147954,2.040944,&quot;&quot;],[2.52,10.0,0.106486,0.144785,2.036158,&quot;&quot;]],-0.002485,[0.003797,&quot;2012-07-10&quot;]],[&quot;2012-08&quot;,[[-43.73,-105.88,0.054388,0.024957,0.607999,&quot;2012-08-31&quot;],[-43.73,-105.88,0.054388,0.024957,0.607999,&quot;2012-08-31&quot;],[-28.85,-64.2,0.045999,0.028021,0.854774,&quot;&quot;],[1.76,-10.0,0.036258,0.023413,0.73229,&quot;&quot;]],0.033723,[0.031115,&quot;&quot;]],[&quot;2012-09&quot;,[[33.69,110.4,0.067731,0.026856,0.652087,&quot;&quot;],[33.69,110.4,0.067731,0.026856,0.652087,&quot;&quot;],[33.69,110.4,0.067731,0.026856,0.652087,&quot;&quot;],[10.0,-10.0,-0.003628,0.020205,0.480081,&quot;&quot;]],-0.034091,[-0.009697,&quot;&quot;]],[&quot;2012-10&quot;,[[191.87,497.48,0.01287,0.024444,0.546413,&quot;2012-10-16&quot;],[191.87,497.48,0.01287,0.024444,0.546413,&quot;2012-10-16&quot;],[44.45,-32.33,-0.008291,0.012166,0.274616,&quot;&quot;],[10.0,-10.0,-0.0235,0.030374,0.550064,&quot;&quot;]],-0.038358,[-0.081456,&quot;2012-10-09&quot;]],[&quot;2012-11&quot;,[[32.73,241.2,0.099665,0.022428,0.763897,&quot;&quot;],[32.5,162.14,0.087775,0.028602,0.768617,&quot;&quot;],[32.5,162.14,0.087775,0.028602,0.768617,&quot;&quot;],[-1.31,10.0,0.053327,0.126095,2.084712,&quot;&quot;]],0.020847,[0.030438,&quot;&quot;]],[&quot;2012-12&quot;,[[52.68,343.3,0.095592,0.00553,0.60224,&quot;&quot;],[50.33,232.55,0.088113,0.010035,0.595304,&quot;&quot;],[50.33,232.55,0.088113,0.010035,0.595304,&quot;&quot;],[7.25,10.0,0.030128,0.029073,0.899683,&quot;&quot;]],0.025428,[0.052987,&quot;2012-12-26&quot;]],[&quot;2013-01&quot;,[[2.05,28.66,0.109743,0.025426,1.724126,&quot;&quot;],[2.05,28.66,0.109743,0.025426,1.724126,&quot;&quot;],[2.05,28.66,0.109743,0.025426,1.724126,&quot;&quot;],[-4.98,10.0,0.106458,0.029274,1.858253,&quot;&quot;]],0.07648,[0.041617,&quot;&quot;]],[&quot;2013-02&quot;,[[33.96,123.35,0.091123,0.020448,0.913377,&quot;&quot;],[35.43,133.44,0.090014,0.019133,0.873344,&quot;&quot;],[35.43,133.44,0.090014,0.019133,0.873344,&quot;&quot;],[-2.64,10.0,0.057218,0.071082,1.610648,&quot;&quot;]],0.036415,[0.059908,&quot;2013-02-22&quot;]],[&quot;2013-03&quot;,[[51.52,409.4,0.075635,0.01137,0.837302,&quot;&quot;],[1.29,23.25,0.055291,0.051281,1.644553,&quot;&quot;],[1.29,23.25,0.055291,0.051281,1.644553,&quot;&quot;],[-7.81,10.0,0.04557,0.059982,1.673553,&quot;&quot;]],0.023288,[0.056972,&quot;2013-03-20&quot;]],[&quot;2013-04&quot;,[[-0.47,8.21,0.10839,0.110969,1.973579,&quot;&quot;],[-0.47,8.21,0.10839,0.110969,1.973579,&quot;&quot;],[-0.47,8.21,0.10839,0.110969,1.973579,&quot;&quot;],[-0.47,8.21,0.10839,0.110969,1.973579,&quot;&quot;]],0.017565,[0.108715,&quot;2013-04-08&quot;]],[&quot;2013-05&quot;,[[40.16,246.0,0.130302,0.013702,1.13102,&quot;&quot;],[35.88,204.54,0.127798,0.015693,1.177827,&quot;&quot;],[35.88,204.54,0.127798,0.015693,1.177827,&quot;&quot;],[-6.61,10.0,0.080629,0.039393,1.774669,&quot;&quot;]],0.056929,[0.066596,&quot;&quot;]],[&quot;2013-06&quot;,[[34.9,68.4,0.095593,0.04594,1.113584,&quot;&quot;],[34.58,67.36,0.094882,0.046634,1.118233,&quot;&quot;],[34.58,67.36,0.094882,0.046634,1.118233,&quot;&quot;],[0.54,10.0,0.017125,0.117067,1.664316,&quot;&quot;]],-0.00043,[0.048973,&quot;2013-06-06&quot;]],[&quot;2013-07&quot;,[[45.98,300.0,0.082942,0.022801,0.893916,&quot;&quot;],[44.45,203.0,0.070865,0.01548,0.734226,&quot;&quot;],[44.45,203.0,0.070865,0.01548,0.734226,&quot;&quot;],[7.53,10.0,0.028612,0.035366,0.883443,&quot;&quot;]],0.022827,[0.037662,&quot;&quot;]],[&quot;2013-08&quot;,[[58.0,150.0,0.039498,0.015466,0.560241,&quot;&quot;],[54.49,94.72,0.029414,0.023733,0.823344,&quot;&quot;],[54.49,94.72,0.029414,0.023733,0.823344,&quot;&quot;],[10.0,-10.0,-0.017193,0.036482,0.496764,&quot;&quot;]],-0.039403,[-0.054902,&quot;2013-08-08&quot;]],[&quot;2013-09&quot;,[[-22.06,-48.73,0.084999,0.035098,1.883483,&quot;&quot;],[-22.06,-48.73,0.084999,0.035098,1.883483,&quot;&quot;],[-22.06,-48.73,0.084999,0.035098,1.883483,&quot;&quot;],[-10.0,3.17,0.083397,0.039929,2.007473,&quot;&quot;]],0.072759,[0.025886,&quot;&quot;]],[&quot;2013-10&quot;,[[1.62,18.99,0.084997,0.06145,1.727549,&quot;&quot;],[1.62,18.99,0.084997,0.06145,1.727549,&quot;&quot;],[1.62,18.99,0.084997,0.06145,1.727549,&quot;&quot;],[-3.82,9.98,0.073871,0.065853,1.700556,&quot;&quot;]],0.033308,[-0.003733,&quot;&quot;]],[&quot;2013-11&quot;,[[-0.02,21.62,0.047173,0.055397,1.880583,&quot;&quot;],[-0.02,21.62,0.047173,0.055397,1.880583,&quot;&quot;],[-0.02,21.62,0.047173,0.055397,1.880583,&quot;&quot;],[-9.58,10.0,0.036059,0.051021,1.728332,&quot;&quot;]],0.008712,[0.036928,&quot;&quot;]],[&quot;2013-12&quot;,[[-1.76,39.5,0.146866,0.041359,2.146092,&quot;&quot;],[-1.76,39.5,0.146866,0.041359,2.146092,&quot;&quot;],[-1.76,39.5,0.146866,0.041359,2.146092,&quot;&quot;],[-10.0,10.0,0.104004,0.030552,1.676425,&quot;&quot;]],0.050021,[0.09266,&quot;&quot;]],[&quot;2014-01&quot;,[[41.66,64.2,0.045796,0.031644,0.907945,&quot;&quot;],[41.66,64.2,0.045796,0.031644,0.907945,&quot;&quot;],[41.66,64.2,0.045796,0.031644,0.907945,&quot;&quot;],[10.0,7.35,-0.002227,0.029341,0.900142,&quot;&quot;]],-0.010866,[-0.021218,&quot;2014-01-16&quot;]],[&quot;2014-02&quot;,[[6.17,80.2,0.168672,0.024816,2.036173,&quot;&quot;],[6.17,80.2,0.168672,0.024816,2.036173,&quot;&quot;],[6.17,80.2,0.168672,0.024816,2.036173,&quot;&quot;],[-8.78,9.96,0.126128,0.022386,1.930417,&quot;&quot;]],0.067158,[0.033735,&quot;&quot;]],[&quot;2014-03&quot;,[[32.91,99.06,0.115659,0.022349,1.178557,&quot;&quot;],[34.13,106.25,0.115574,0.022639,1.16161,&quot;&quot;],[34.13,106.25,0.115574,0.022639,1.16161,&quot;&quot;],[-4.93,10.0,0.071509,0.06061,1.679839,&quot;&quot;]],0.041061,[0.100741,&quot;2014-03-14&quot;]],[&quot;2014-04&quot;,[[56.14,140.8,0.068178,0.011755,0.613385,&quot;2014-04-21&quot;],[40.52,66.04,0.063286,0.02679,0.895227,&quot;&quot;],[40.52,66.04,0.063286,0.02679,0.895227,&quot;&quot;],[10.0,10.0,0.002315,0.050699,1.026654,&quot;&quot;]],-0.018572,[0.065238,&quot;2014-04-08&quot;]],[&quot;2014-05&quot;,[[-1.52,25.98,0.121561,0.047395,1.939623,&quot;&quot;],[-1.52,25.98,0.121561,0.047395,1.939623,&quot;&quot;],[-1.52,25.98,0.121561,0.047395,1.939623,&quot;&quot;],[-8.92,9.99,0.096842,0.044121,1.724725,&quot;&quot;]],0.04424,[0.033757,&quot;&quot;]],[&quot;2014-06&quot;,[[-30.82,-159.01,0.092636,0.012622,1.387576,&quot;2014-06-25&quot;],[-30.82,-159.01,0.092636,0.012622,1.387576,&quot;2014-06-25&quot;],[-19.01,-8.8,0.092177,0.039493,2.100805,&quot;&quot;],[-10.0,10.0,0.082344,0.026681,1.623413,&quot;&quot;]],0.060891,[0.071003,&quot;&quot;]],[&quot;2014-07&quot;,[[55.09,-149.04,0.016139,0.001323,0.119292,&quot;2014-07-08&quot;],[55.09,-149.04,0.016139,0.001323,0.119292,&quot;2014-07-08&quot;],[72.82,-37.69,0.015883,0.000116,0.093832,&quot;&quot;],[10.0,-10.0,-0.000691,0.021894,0.532901,&quot;&quot;]],-0.043519,[0.007301,&quot;&quot;]],[&quot;2014-08&quot;,[[2.22,61.69,0.197154,0.024979,2.283404,&quot;&quot;],[2.22,61.69,0.197154,0.024979,2.283404,&quot;&quot;],[2.22,61.69,0.197154,0.024979,2.283404,&quot;&quot;],[-10.0,10.0,0.132707,0.023833,1.839787,&quot;&quot;]],0.064134,[-0.003319,&quot;&quot;]],[&quot;2014-09&quot;,[[118.68,405.98,0.055128,0.010906,0.559684,&quot;2014-09-17&quot;],[47.52,72.92,0.035842,0.034259,0.789182,&quot;&quot;],[47.52,72.92,0.035842,0.034259,0.789182,&quot;&quot;],[10.0,4.49,-0.001451,0.028157,0.834349,&quot;&quot;]],-0.009669,[-0.029393,&quot;2014-09-15&quot;]],[&quot;2014-10&quot;,[[-0.9,5.77,0.198837,0.212267,2.193095,&quot;&quot;],[-0.9,5.77,0.198837,0.212267,2.193095,&quot;&quot;],[-0.9,5.77,0.198837,0.212267,2.193095,&quot;&quot;],[-0.9,5.77,0.198837,0.212267,2.193095,&quot;&quot;]],0.003454,[-0.042963,&quot;2014-10-03&quot;]],[&quot;2014-11&quot;,[[-2.09,29.87,0.203906,0.022698,1.998006,&quot;&quot;],[-2.09,29.87,0.203906,0.022698,1.998006,&quot;&quot;],[-2.09,29.87,0.203906,0.022698,1.998006,&quot;&quot;],[-8.34,10.0,0.156833,0.021318,1.656456,&quot;&quot;]],0.072175,[0.091258,&quot;&quot;]],[&quot;2014-12&quot;,[[47.56,143.3,0.143493,0.02024,0.558946,&quot;2014-12-18&quot;],[39.48,68.36,0.104276,0.041397,0.678819,&quot;&quot;],[39.48,68.36,0.104276,0.041397,0.678819,&quot;&quot;],[8.92,10.0,0.020673,0.059547,0.985982,&quot;&quot;]],0.002164,[0.005872,&quot;2014-12-11&quot;]],[&quot;2015-01&quot;,[[34.68,32.69,0.03136,0.057782,0.47739,&quot;2015-01-09&quot;],[34.68,32.69,0.03136,0.057782,0.47739,&quot;2015-01-09&quot;],[34.67,32.69,0.031358,0.057782,0.477607,&quot;&quot;],[10.0,-10.0,-0.024816,0.037148,0.410598,&quot;&quot;]],-0.04866,[0.014279,&quot;2015-01-07&quot;]],[&quot;2015-02&quot;,[[-0.58,40.3,0.155203,0.018583,1.666267,&quot;&quot;],[-0.58,40.3,0.155203,0.018583,1.666267,&quot;&quot;],[-0.58,40.3,0.155203,0.018583,1.666267,&quot;&quot;],[-7.26,9.97,0.15102,0.021124,1.794438,&quot;&quot;]],0.096073,[0.027829,&quot;&quot;]],[&quot;2015-03&quot;,[[36.75,104.7,0.120898,0.012211,0.385729,&quot;2015-03-30&quot;],[36.75,104.67,0.120761,0.012203,0.385433,&quot;2015-03-30&quot;],[36.09,89.12,0.118853,0.014397,0.445164,&quot;&quot;],[10.0,10.0,0.006726,0.061724,0.956356,&quot;&quot;]],-0.026731,[-0.091658,&quot;2015-03-11&quot;]],[&quot;2015-04&quot;,[[61.05,168.93,0.022161,0.016745,0.693277,&quot;&quot;],[61.05,168.93,0.022161,0.016745,0.693277,&quot;&quot;],[61.05,168.93,0.022161,0.016745,0.693277,&quot;&quot;],[10.0,-10.0,0.003105,0.011595,0.581939,&quot;&quot;]],-0.01287,[-0.025519,&quot;2015-04-27&quot;]],[&quot;2015-05&quot;,[[16.25,90.0,0.22363,0.022708,1.696895,&quot;&quot;],[13.21,75.12,0.223486,0.024272,1.763547,&quot;&quot;],[13.21,75.12,0.223486,0.024272,1.763547,&quot;&quot;],[-6.21,10.0,0.179504,0.031549,1.828311,&quot;&quot;]],0.088999,[0.02914,&quot;&quot;]],[&quot;2015-06&quot;,[[1697.97,0.0,-0.003471,0.004062,0.090909,&quot;2015-06-02&quot;],[1697.97,0.0,-0.003471,0.004062,0.090909,&quot;2015-06-02&quot;],[71.74,-34.62,-0.02192,0.023904,0.219181,&quot;&quot;],[10.0,-10.0,-0.045024,0.046534,0.564845,&quot;&quot;]],-0.086476,[-0.226309,&quot;2015-06-05&quot;]],[&quot;2015-07&quot;,[[211.34,256.7,0.024924,0.027077,0.284806,&quot;2015-07-13&quot;],[200.0,156.16,0.01803,0.037455,0.309086,&quot;2015-07-13&quot;],[44.45,-36.02,-0.010408,0.021778,0.191875,&quot;&quot;],[10.0,-10.0,-0.026675,0.040567,0.446814,&quot;&quot;]],-0.049408,[0.003339,&quot;&quot;]],[&quot;2015-08&quot;,[[41.18,66.3,0.118678,0.067994,0.734494,&quot;2015-08-27&quot;],[39.87,42.9,0.108062,0.079887,0.733501,&quot;2015-08-27&quot;],[21.05,14.82,0.030697,0.14783,1.011899,&quot;&quot;],[9.99,9.16,0.010222,0.19141,1.313616,&quot;&quot;]],-0.051634,[0.010663,&quot;2015-08-05&quot;]],[&quot;2015-09&quot;,[[22.31,52.75,0.157147,0.048354,0.91382,&quot;&quot;],[22.31,52.75,0.157147,0.048354,0.91382,&quot;&quot;],[22.31,52.75,0.157147,0.048354,0.91382,&quot;&quot;],[10.0,10.0,0.020382,0.066,0.899267,&quot;&quot;]],-0.013274,[0.019659,&quot;&quot;]],[&quot;2015-10&quot;,[[22.8,165.2,0.266124,0.019816,0.823251,&quot;&quot;],[22.8,165.2,0.266124,0.019816,0.823251,&quot;&quot;],[22.8,165.2,0.266124,0.019816,0.823251,&quot;&quot;],[-1.89,9.99,0.130958,0.074834,1.49358,&quot;&quot;]],0.09919,[0.087224,&quot;&quot;]],[&quot;2015-11&quot;,[[38.59,235.71,0.132194,0.02284,0.964824,&quot;&quot;],[38.5,214.26,0.128907,0.023871,0.97855,&quot;&quot;],[38.5,214.26,0.128907,0.023871,0.97855,&quot;&quot;],[-3.73,10.0,0.073928,0.08134,1.942145,&quot;&quot;]],0.023118,[0.065108,&quot;2015-11-06&quot;]],[&quot;2015-12&quot;,[[57.06,192.14,0.087323,0.01621,0.587778,&quot;&quot;],[53.06,129.7,0.076261,0.023207,0.670162,&quot;&quot;],[53.06,129.7,0.076261,0.023207,0.670162,&quot;&quot;],[10.0,-10.0,-0.001557,0.026297,0.432677,&quot;&quot;]],-0.017238,[-0.003971,&quot;2015-12-09&quot;]],[&quot;2016-01&quot;,[[-150.32,-18.26,-0.008654,0.100928,0.715591,&quot;&quot;],[-150.32,-18.26,-0.008654,0.100928,0.715591,&quot;&quot;],[-150.32,-18.26,-0.008654,0.100928,0.715591,&quot;&quot;],[-9.99,1.44,-0.023815,0.157232,1.662029,&quot;&quot;]],-0.075801,[-0.304849,&quot;2016-01-06&quot;]],[&quot;2016-02&quot;,[[0.91,10.31,0.169251,0.135066,2.13139,&quot;&quot;],[0.91,10.31,0.169251,0.135066,2.13139,&quot;&quot;],[0.91,10.31,0.169251,0.135066,2.13139,&quot;&quot;],[0.66,10.0,0.166125,0.134182,2.118015,&quot;&quot;]],0.017343,[-0.042731,&quot;2016-02-05&quot;]],[&quot;2016-03&quot;,[[1.95,40.1,0.160245,0.024356,1.711142,&quot;&quot;],[1.95,40.1,0.160245,0.024356,1.711142,&quot;&quot;],[1.95,40.1,0.160245,0.024356,1.711142,&quot;&quot;],[-5.97,9.99,0.145391,0.033722,1.863303,&quot;&quot;]],0.08792,[0.102311,&quot;&quot;]],[&quot;2016-04&quot;,[[81.54,221.02,0.017653,0.035033,0.787627,&quot;2016-04-14&quot;],[81.54,221.02,0.017653,0.035033,0.787627,&quot;2016-04-14&quot;],[45.64,80.5,0.009593,0.024823,0.67596,&quot;&quot;],[10.0,-10.0,-0.012227,0.018972,0.530728,&quot;&quot;]],-0.046278,[-0.133104,&quot;2016-04-15&quot;]],[&quot;2016-05&quot;,[[-1.49,20.59,0.292349,0.038567,2.09381,&quot;&quot;],[-1.49,20.59,0.292349,0.038567,2.09381,&quot;&quot;],[-1.49,20.59,0.292349,0.038567,2.09381,&quot;&quot;],[-5.26,10.0,0.232403,0.0353,1.793509,&quot;&quot;]],0.086862,[0.002609,&quot;2016-05-05&quot;]],[&quot;2016-06&quot;,[[-0.02,9.24,0.045116,0.143688,1.360623,&quot;&quot;],[-0.02,9.24,0.045116,0.143688,1.360623,&quot;&quot;],[-0.02,9.24,0.045116,0.143688,1.360623,&quot;&quot;],[-0.02,9.24,0.045116,0.143688,1.360623,&quot;&quot;]],-0.01088,[0.005874,&quot;2016-06-27&quot;]],[&quot;2016-07&quot;,[[3.55,54.16,0.361795,0.03147,2.164463,&quot;&quot;],[3.55,54.16,0.361795,0.03147,2.164463,&quot;&quot;],[3.55,54.16,0.361795,0.03147,2.164463,&quot;&quot;],[-5.32,10.0,0.208622,0.033432,1.79034,&quot;&quot;]],0.110637,[0.151377,&quot;&quot;]],[&quot;2016-08&quot;,[[22.15,126.0,0.161286,0.015159,2.118958,&quot;&quot;],[17.92,105.88,0.15324,0.016142,2.135148,&quot;&quot;],[17.92,105.88,0.15324,0.016142,2.135148,&quot;&quot;],[-8.68,10.0,0.085578,0.020455,1.841609,&quot;&quot;]],0.047116,[0.129968,&quot;2016-08-31&quot;]],[&quot;2016-09&quot;,[[11.53,32.57,0.200545,0.058544,1.835443,&quot;&quot;],[11.53,32.57,0.200545,0.058544,1.835443,&quot;&quot;],[11.53,32.57,0.200545,0.058544,1.835443,&quot;&quot;],[-3.96,10.0,0.151149,0.054361,1.827273,&quot;&quot;]],0.041913,[0.127141,&quot;2016-09-12&quot;]],[&quot;2016-10&quot;,[[0.0,-147.76,-0.003564,0.006726,0.095238,&quot;2016-10-04&quot;],[0.0,-147.76,-0.003564,0.006726,0.095238,&quot;2016-10-04&quot;],[55.5,-44.45,-0.006828,0.007568,0.208258,&quot;&quot;],[-6.52,10.0,-0.010964,0.057657,1.789765,&quot;&quot;]],-0.014426,[-0.012211,&quot;2016-10-14&quot;]],[&quot;2016-11&quot;,[[1.62,25.59,0.220991,0.04916,2.110277,&quot;&quot;],[1.62,25.59,0.220991,0.04916,2.110277,&quot;&quot;],[1.62,25.59,0.220991,0.04916,2.110277,&quot;&quot;],[-4.75,10.0,0.164522,0.039235,1.953836,&quot;&quot;]],0.072019,[-0.009254,&quot;&quot;]],[&quot;2016-12&quot;,[[8.35,38.44,0.148618,0.070385,1.971154,&quot;&quot;],[8.33,38.37,0.148457,0.070413,1.971068,&quot;&quot;],[8.33,38.37,0.148457,0.070413,1.971068,&quot;&quot;],[-1.01,10.0,0.068361,0.073612,1.722993,&quot;&quot;]],0.030376,[0.135675,&quot;2016-12-19&quot;]],[&quot;2017-01&quot;,[[24.25,90.66,0.12322,0.025272,1.487533,&quot;&quot;],[27.53,100.0,0.121398,0.01972,1.396804,&quot;&quot;],[27.53,100.0,0.121398,0.01972,1.396804,&quot;&quot;],[-5.55,10.0,0.059561,0.050191,1.609785,&quot;&quot;]],0.041884,[0.085855,&quot;&quot;]],[&quot;2017-02&quot;,[[48.11,462.81,0.067355,0.019574,0.87218,&quot;&quot;],[48.11,462.81,0.067355,0.019574,0.87218,&quot;&quot;],[48.11,462.81,0.067355,0.019574,0.87218,&quot;&quot;],[2.87,10.0,0.030174,0.017158,0.989601,&quot;&quot;]],0.028156,[0.035236,&quot;&quot;]],[&quot;2017-03&quot;,[[12.3,72.0,0.086092,0.025355,1.678275,&quot;&quot;],[13.09,74.88,0.085892,0.024734,1.665794,&quot;&quot;],[13.09,74.88,0.085892,0.024734,1.665794,&quot;&quot;],[-8.61,10.0,0.070423,0.043761,1.780404,&quot;&quot;]],0.04403,[0.073264,&quot;2017-03-22&quot;]],[&quot;2017-04&quot;,[[2.46,20.41,0.038191,0.079729,2.083944,&quot;&quot;],[2.46,20.41,0.038191,0.079729,2.083944,&quot;&quot;],[2.46,20.41,0.038191,0.079729,2.083944,&quot;&quot;],[-5.47,10.0,0.012916,0.065484,1.684741,&quot;&quot;]],-0.005698,[-0.026122,&quot;2017-04-06&quot;]],[&quot;2017-05&quot;,[[24.11,153.53,0.235479,0.019116,1.383231,&quot;&quot;],[24.11,153.53,0.235479,0.019116,1.383231,&quot;&quot;],[24.11,153.53,0.235479,0.019116,1.383231,&quot;&quot;],[-4.29,10.0,0.17993,0.068295,1.77718,&quot;&quot;]],0.087282,[0.158238,&quot;&quot;]],[&quot;2017-06&quot;,[[54.95,339.12,0.059836,0.008062,0.401455,&quot;2017-06-20&quot;],[52.55,203.0,0.045832,0.016643,0.491723,&quot;&quot;],[52.55,203.0,0.045832,0.016643,0.491723,&quot;&quot;],[10.0,-10.0,-0.000532,0.036626,0.45127,&quot;&quot;]],-0.050303,[-0.075881,&quot;2017-06-13&quot;]],[&quot;2017-07&quot;,[[14.2,54.0,0.053781,0.034153,1.006381,&quot;&quot;],[13.6,51.87,0.053776,0.034605,1.01879,&quot;&quot;],[13.6,51.87,0.053776,0.034605,1.01879,&quot;&quot;],[1.79,10.0,0.050751,0.033966,1.10509,&quot;&quot;]],0.048359,[0.007136,&quot;&quot;]],[&quot;2017-08&quot;,[[55.42,202.08,0.12787,0.012736,0.679105,&quot;2017-08-15&quot;],[22.53,51.46,0.1185,0.045515,1.594492,&quot;&quot;],[22.53,51.46,0.1185,0.045515,1.594492,&quot;&quot;],[-3.78,10.0,0.094619,0.064468,1.879993,&quot;&quot;]],0.029052,[0.119535,&quot;2017-08-11&quot;]],[&quot;2017-09&quot;,[[-0.23,18.78,0.119469,0.071595,1.703146,&quot;&quot;],[-0.23,18.78,0.119469,0.071595,1.703146,&quot;&quot;],[-0.23,18.78,0.119469,0.071595,1.703146,&quot;&quot;],[-5.09,10.0,0.108215,0.072123,1.672204,&quot;&quot;]],0.051825,[0.073373,&quot;&quot;]],[&quot;2017-10&quot;,[[-3.81,51.34,0.168706,0.022809,1.507785,&quot;&quot;],[-3.81,51.34,0.168706,0.022809,1.507785,&quot;&quot;],[-3.81,51.34,0.168706,0.022809,1.507785,&quot;&quot;],[-10.0,10.0,0.158362,0.026041,1.571698,&quot;&quot;]],0.089235,[0.10568,&quot;&quot;]],[&quot;2017-11&quot;,[[57.54,531.34,0.063836,0.003647,0.332951,&quot;2017-11-06&quot;],[57.54,531.34,0.063836,0.003647,0.332951,&quot;2017-11-06&quot;],[57.48,504.14,0.059576,0.003647,0.328351,&quot;&quot;],[10.0,-10.0,0.021546,0.012759,0.520581,&quot;&quot;]],-0.000926,[-0.054968,&quot;2017-11-13&quot;]],[&quot;2017-12&quot;,[[25.19,40.7,0.04795,0.050883,1.774664,&quot;&quot;],[25.19,40.7,0.04795,0.050883,1.774664,&quot;&quot;],[25.19,40.7,0.04795,0.050883,1.774664,&quot;&quot;],[10.0,10.0,-0.002095,0.038598,1.111011,&quot;&quot;]],-0.014134,[-0.005405,&quot;2017-12-04&quot;]],[&quot;2018-01&quot;,[[35.34,1323.35,0.135769,0.009279,0.62057,&quot;2018-01-29&quot;],[35.03,1020.86,0.125846,0.014137,0.554383,&quot;2018-01-29&quot;],[32.28,446.09,0.100863,0.014182,0.453783,&quot;&quot;],[-7.39,0.0,0.094012,0.091207,1.82834,&quot;&quot;]],0.086332,[0.046384,&quot;&quot;]],[&quot;2018-02&quot;,[[-0.36,7.7,0.144459,0.141134,2.262828,&quot;&quot;],[-0.36,7.7,0.144459,0.141134,2.262828,&quot;&quot;],[-0.36,7.7,0.144459,0.141134,2.262828,&quot;&quot;],[-0.36,7.7,0.144459,0.141134,2.262828,&quot;&quot;]],0.002222,[-0.130133,&quot;2018-02-02&quot;]],[&quot;2018-03&quot;,[[41.12,123.25,0.125343,0.022347,0.524631,&quot;2018-03-27&quot;],[41.12,123.25,0.125343,0.022347,0.524631,&quot;2018-03-27&quot;],[21.79,41.62,0.087327,0.061467,0.778354,&quot;&quot;],[10.0,0.0,0.011588,0.035922,0.559613,&quot;&quot;]],-0.02421,[-0.067626,&quot;2018-03-28&quot;]],[&quot;2018-04&quot;,[[27.85,43.3,-0.009027,0.076707,0.952917,&quot;&quot;],[26.97,41.9,-0.009299,0.075451,1.022404,&quot;&quot;],[26.97,41.9,-0.009299,0.075451,1.022404,&quot;&quot;],[10.0,-6.47,-0.02697,0.03836,0.33726,&quot;&quot;]],-0.062927,[-0.02846,&quot;2018-04-03&quot;]],[&quot;2018-05&quot;,[[-14.12,-18.04,0.184075,0.04628,2.116901,&quot;&quot;],[-14.12,-18.04,0.184075,0.04628,2.116901,&quot;&quot;],[-14.12,-18.04,0.184075,0.04628,2.116901,&quot;&quot;],[-10.0,-6.96,0.169601,0.041757,1.996353,&quot;&quot;]],0.110894,[0.041303,&quot;&quot;]],[&quot;2018-06&quot;,[[44.64,123.35,0.038445,0.021052,0.311078,&quot;&quot;],[29.02,-99.44,0.025532,0.004118,0.147161,&quot;2018-06-20&quot;],[35.73,-32.99,0.02496,0.002392,0.137982,&quot;&quot;],[10.0,-10.0,0.003721,0.033756,0.500021,&quot;&quot;]],-0.04576,[-0.039002,&quot;&quot;]],[&quot;2018-07&quot;,[[31.79,140.2,0.106804,0.016355,0.937799,&quot;&quot;],[31.79,140.2,0.106804,0.016355,0.937799,&quot;&quot;],[31.79,140.2,0.106804,0.016355,0.937799,&quot;&quot;],[-3.17,10.0,0.063824,0.038667,1.803778,&quot;&quot;]],0.040732,[-0.001752,&quot;&quot;]],[&quot;2018-08&quot;,[[-1.38,18.4,0.099859,0.093579,2.015794,&quot;&quot;],[-1.38,18.4,0.099859,0.093579,2.015794,&quot;&quot;],[-1.38,18.4,0.099859,0.093579,2.015794,&quot;&quot;],[-6.27,10.0,0.075156,0.08743,1.831517,&quot;&quot;]],0.025984,[0.015111,&quot;2018-08-13&quot;]],[&quot;2018-09&quot;,[[69.0,87.0,0.009745,0.030671,0.788336,&quot;&quot;],[31.26,40.03,0.00817,0.048312,1.472991,&quot;&quot;],[31.26,40.03,0.00817,0.048312,1.472991,&quot;&quot;],[10.0,10.0,-0.015959,0.046316,1.130752,&quot;&quot;]],-0.023399,[-0.025273,&quot;2018-09-19&quot;]],[&quot;2018-10&quot;,[[290.67,0.0,-0.00019,0.003636,0.086957,&quot;2018-10-02&quot;],[290.67,0.0,-0.00019,0.003636,0.086957,&quot;2018-10-02&quot;],[25.06,-14.24,-0.04938,0.055854,0.298788,&quot;&quot;],[10.0,-10.0,-0.064298,0.069395,0.382457,&quot;&quot;]],-0.119373,[-0.136371,&quot;2018-10-08&quot;]],[&quot;2018-11&quot;,[[22.27,193.19,0.225853,0.024294,0.846291,&quot;&quot;],[22.01,119.49,0.212397,0.041839,0.949198,&quot;&quot;],[22.01,119.49,0.212397,0.041839,0.949198,&quot;&quot;],[1.88,10.0,0.126007,0.099082,1.812852,&quot;&quot;]],0.032462,[0.0413,&quot;&quot;]],[&quot;2018-12&quot;,[[38.99,92.69,0.074881,0.04379,0.32722,&quot;2018-12-27&quot;],[38.44,62.0,0.069095,0.044242,0.405159,&quot;2018-12-27&quot;],[17.66,-19.9,-0.020274,0.045353,0.133597,&quot;&quot;],[10.0,9.49,-0.029571,0.187418,1.372171,&quot;&quot;]],-0.065422,[-0.118228,&quot;2018-12-07&quot;]],[&quot;2019-01&quot;,[[10.2,35.15,0.307344,0.062911,1.52465,&quot;&quot;],[10.2,35.15,0.307344,0.062911,1.52465,&quot;&quot;],[10.2,35.15,0.307344,0.062911,1.52465,&quot;&quot;],[1.03,9.99,0.242764,0.079331,1.744281,&quot;&quot;]],0.100567,[0.047803,&quot;2019-01-04&quot;]],[&quot;2019-02&quot;,[[7.2,49.88,0.092429,0.029579,1.236609,&quot;&quot;],[7.2,49.88,0.092429,0.029579,1.236609,&quot;&quot;],[7.2,49.88,0.092429,0.029579,1.236609,&quot;&quot;],[-5.79,10.0,0.081808,0.045375,1.709375,&quot;&quot;]],0.063988,[0.071946,&quot;&quot;]],[&quot;2019-03&quot;,[[17.61,50.93,0.153046,0.049917,1.472038,&quot;&quot;],[17.61,50.93,0.153046,0.049917,1.472038,&quot;&quot;],[17.61,50.93,0.153046,0.049917,1.472038,&quot;&quot;],[0.0,10.0,0.056586,0.08357,1.475337,&quot;&quot;]],0.034374,[0.166307,&quot;2019-03-08&quot;]],[&quot;2019-04&quot;,[[32.22,2657.3,0.229514,0.01224,0.617097,&quot;&quot;],[32.22,2657.3,0.229514,0.01224,0.617097,&quot;&quot;],[32.22,2657.3,0.229514,0.01224,0.617097,&quot;&quot;],[-4.84,9.97,0.161772,0.058437,1.68661,&quot;&quot;]],0.116175,[0.068608,&quot;&quot;]],[&quot;2019-05&quot;,[[105.09,245.36,0.034324,0.007988,0.223778,&quot;2019-05-03&quot;],[105.09,245.36,0.034324,0.007988,0.223778,&quot;2019-05-03&quot;],[44.37,-20.38,-0.017794,0.023606,0.18823,&quot;&quot;],[10.0,-10.0,-0.055162,0.062321,0.34976,&quot;&quot;]],-0.165627,[-0.377002,&quot;2019-05-02&quot;]],[&quot;2019-06&quot;,[[12.5,64.0,0.263328,0.04408,1.198156,&quot;&quot;],[12.2,62.09,0.262839,0.044719,1.210271,&quot;&quot;],[12.2,62.09,0.262839,0.044719,1.210271,&quot;&quot;],[-2.11,9.99,0.231898,0.079818,1.784508,&quot;&quot;]],0.128627,[0.045623,&quot;&quot;]],[&quot;2019-07&quot;,[[40.67,1202.64,0.194873,0.011215,0.8247,&quot;2019-07-25&quot;],[20.25,74.88,0.149095,0.029842,1.263671,&quot;&quot;],[20.25,74.88,0.149095,0.029842,1.263671,&quot;&quot;],[2.72,10.0,0.066441,0.056554,1.123814,&quot;&quot;]],0.056298,[0.13773,&quot;2019-07-09&quot;]],[&quot;2019-08&quot;,[[9.95,16.18,0.072001,0.096043,2.137061,&quot;&quot;],[9.95,16.18,0.072001,0.096043,2.137061,&quot;&quot;],[9.95,16.18,0.072001,0.096043,2.137061,&quot;&quot;],[4.53,10.0,0.046511,0.088087,2.006168,&quot;&quot;]],-0.023141,[0.059387,&quot;2019-08-05&quot;]],[&quot;2019-09&quot;,[[27.55,123.35,0.127896,0.017597,0.553462,&quot;&quot;],[29.14,149.04,0.126402,0.016461,0.500145,&quot;&quot;],[29.14,149.04,0.126402,0.016461,0.500145,&quot;&quot;],[9.59,10.0,0.049569,0.017679,0.639202,&quot;&quot;]],0.037254,[0.054442,&quot;&quot;]],[&quot;2019-10&quot;,[[13.8,34.84,0.188097,0.047872,1.586576,&quot;&quot;],[13.8,34.84,0.188097,0.047872,1.586576,&quot;&quot;],[13.8,34.84,0.188097,0.047872,1.586576,&quot;&quot;],[0.06,9.98,0.146777,0.064945,1.846437,&quot;&quot;]],0.061208,[0.153071,&quot;2019-10-03&quot;]],[&quot;2019-11&quot;,[[44.44,767.28,0.083196,0.015064,0.411073,&quot;2019-11-26&quot;],[38.71,235.71,0.077518,0.019678,0.52386,&quot;&quot;],[38.71,235.71,0.077518,0.019678,0.52386,&quot;&quot;],[9.47,10.0,0.042386,0.019283,0.679066,&quot;&quot;]],0.040651,[0.045892,&quot;&quot;]],[&quot;2019-12&quot;,[[4.3,43.05,0.247972,0.027299,2.166221,&quot;&quot;],[4.3,43.05,0.247972,0.027299,2.166221,&quot;&quot;],[4.3,43.05,0.247972,0.027299,2.166221,&quot;&quot;],[-5.77,10.0,0.163416,0.029852,1.973157,&quot;&quot;]],0.079318,[0.077673,&quot;2019-12-03&quot;]],[&quot;2020-01&quot;,[[43.89,203.0,0.052787,0.017296,0.564256,&quot;&quot;],[43.89,203.0,0.052787,0.017296,0.564256,&quot;&quot;],[43.89,203.0,0.052787,0.017296,0.564256,&quot;&quot;],[10.0,-7.97,0.006666,0.026719,0.436353,&quot;&quot;]],-0.032019,[-0.093462,&quot;2020-01-16&quot;]],[&quot;2020-02&quot;,[[33.0,319.54,0.212852,0.011359,0.160102,&quot;&quot;],[33.0,319.54,0.212852,0.011359,0.160102,&quot;&quot;],[33.0,319.54,0.212852,0.011359,0.160102,&quot;&quot;],[10.0,-10.0,0.053587,0.012974,0.349371,&quot;&quot;]],-0.046367,[0.049699,&quot;&quot;]],[&quot;2020-03&quot;,[[29.05,12929.46,0.04137,0.071424,0.216828,&quot;2020-03-05&quot;],[29.05,12929.46,0.04137,0.071424,0.216828,&quot;2020-03-05&quot;],[10.24,-5.56,0.005734,0.038,0.179256,&quot;&quot;],[10.0,-10.0,0.012845,0.029014,0.16106,&quot;2020-03-13&quot;]],-0.111623,[0.038996,&quot;&quot;]],[&quot;2020-04&quot;,[[8.58,34.19,0.637722,0.059516,1.282222,&quot;&quot;],[8.58,34.19,0.637722,0.059516,1.282222,&quot;&quot;],[8.58,34.19,0.637722,0.059516,1.282222,&quot;&quot;],[2.2,10.0,0.393993,0.121112,1.761502,&quot;&quot;]],0.145363,[0.334054,&quot;2020-04-02&quot;]],[&quot;2020-05&quot;,[[7.07,23.0,0.303823,0.075976,1.886263,&quot;&quot;],[7.07,23.0,0.303823,0.075976,1.886263,&quot;&quot;],[7.07,23.0,0.303823,0.075976,1.886263,&quot;&quot;],[1.46,9.99,0.226412,0.070573,1.799773,&quot;&quot;]],0.071562,[0.315693,&quot;2020-05-14&quot;]],[&quot;2020-06&quot;,[[33.55,349.94,0.184368,0.007162,0.463323,&quot;&quot;],[33.55,349.94,0.184368,0.007162,0.463323,&quot;&quot;],[33.55,349.94,0.184368,0.007162,0.463323,&quot;&quot;],[-0.17,10.0,0.137429,0.069748,1.592981,&quot;&quot;]],0.077822,[0.13092,&quot;&quot;]],[&quot;2020-07&quot;,[[14.95,43.3,0.179263,0.041505,1.369774,&quot;&quot;],[14.05,40.69,0.178052,0.0417,1.385929,&quot;&quot;],[14.05,40.69,0.178052,0.0417,1.385929,&quot;&quot;],[-0.79,10.0,0.149769,0.058772,1.685495,&quot;&quot;]],0.072064,[0.200623,&quot;2020-07-02&quot;]],[&quot;2020-08&quot;,[[30.03,169.64,0.183189,0.01757,1.091315,&quot;&quot;],[29.93,167.11,0.181983,0.01748,1.093113,&quot;&quot;],[29.93,167.11,0.181983,0.01748,1.093113,&quot;&quot;],[-4.18,10.0,0.096198,0.038846,1.727379,&quot;&quot;]],0.057957,[0.095467,&quot;&quot;]],[&quot;2020-09&quot;,[[33.32,126.0,0.215712,0.018556,0.848917,&quot;&quot;],[33.63,133.16,0.214897,0.017118,0.826698,&quot;&quot;],[33.63,133.16,0.214897,0.017118,0.826698,&quot;&quot;],[3.85,10.0,0.086997,0.117038,1.930377,&quot;&quot;]],-0.00491,[0.241556,&quot;2020-09-09&quot;]],[&quot;2020-10&quot;,[[32.98,235.53,0.073152,0.032397,0.366684,&quot;&quot;],[33.0,275.1,0.07048,0.027794,0.311152,&quot;&quot;],[33.0,275.1,0.07048,0.027794,0.311152,&quot;&quot;],[10.0,1.35,0.022505,0.029323,0.454189,&quot;&quot;]],0.002856,[0.027262,&quot;&quot;]],[&quot;2020-11&quot;,[[0.28,18.15,0.32641,0.044435,1.891823,&quot;&quot;],[0.28,18.15,0.32641,0.044435,1.891823,&quot;&quot;],[0.28,18.15,0.32641,0.044435,1.891823,&quot;&quot;],[-1.96,9.99,0.317443,0.055374,1.923072,&quot;&quot;]],0.184398,[0.054794,&quot;&quot;]],[&quot;2020-12&quot;,[[17.75,68.0,0.108198,0.024377,1.281787,&quot;&quot;],[15.6,60.16,0.108092,0.026284,1.344246,&quot;&quot;],[15.6,60.16,0.108092,0.026284,1.344246,&quot;&quot;],[-4.97,10.0,0.07665,0.051975,1.837441,&quot;&quot;]],0.050142,[0.086325,&quot;&quot;]],[&quot;2021-01&quot;,[[27.51,419.15,0.154996,0.021664,0.455836,&quot;2021-01-08&quot;],[27.51,419.15,0.154996,0.021664,0.455836,&quot;2021-01-08&quot;],[27.5,419.15,0.15345,0.02166,0.469598,&quot;&quot;],[3.89,-10.0,0.062912,0.026465,0.617642,&quot;&quot;]],0.03228,[0.018574,&quot;2021-01-28&quot;]],[&quot;2021-02&quot;,[[18.05,70.0,0.113627,0.040897,0.489386,&quot;&quot;],[18.77,75.86,0.113578,0.039169,0.467125,&quot;&quot;],[18.77,75.86,0.113578,0.039169,0.467125,&quot;&quot;],[4.76,10.0,0.082415,0.05403,0.844334,&quot;&quot;]],0.065122,[0.055788,&quot;&quot;]],[&quot;2021-03&quot;,[[4.9,9.83,0.171633,0.174199,1.937303,&quot;&quot;],[4.9,9.83,0.171633,0.174199,1.937303,&quot;&quot;],[4.9,9.83,0.171633,0.174199,1.937303,&quot;&quot;],[4.9,9.83,0.171633,0.174199,1.937303,&quot;&quot;]],0.018899,[0.001224,&quot;2021-03-04&quot;]],[&quot;2021-04&quot;,[[27.14,61.05,0.053239,0.005064,0.164885,&quot;&quot;],[27.14,61.05,0.053239,0.005064,0.164885,&quot;&quot;],[27.14,61.05,0.053239,0.005064,0.164885,&quot;&quot;],[10.0,-10.0,0.04037,0.016832,0.338206,&quot;&quot;]],-0.004622,[-0.006847,&quot;&quot;]],[&quot;2021-05&quot;,[[-1.52,7.93,0.187307,0.109605,2.080001,&quot;&quot;],[-1.52,7.93,0.187307,0.109605,2.080001,&quot;&quot;],[-1.52,7.93,0.187307,0.109605,2.080001,&quot;&quot;],[-1.52,7.93,0.187307,0.109605,2.080001,&quot;&quot;]],0.025235,[0.012742,&quot;2021-05-05&quot;]],[&quot;2021-06&quot;,[[-1.23,13.16,0.150865,0.061059,1.960173,&quot;&quot;],[-1.23,13.16,0.150865,0.061059,1.960173,&quot;&quot;],[-1.23,13.16,0.150865,0.061059,1.960173,&quot;&quot;],[-2.97,10.0,0.139587,0.059369,1.872338,&quot;&quot;]],0.051037,[0.106088,&quot;&quot;]],[&quot;2021-07&quot;,[[4.7,13.57,0.095655,0.096609,1.914979,&quot;&quot;],[4.7,13.57,0.095655,0.096609,1.914979,&quot;&quot;],[4.7,13.57,0.095655,0.096609,1.914979,&quot;&quot;],[0.6,10.0,0.092099,0.091667,1.868691,&quot;&quot;]],0.005922,[0.081736,&quot;2021-07-19&quot;]],[&quot;2021-08&quot;,[[-1.79,14.9,0.104646,0.102118,1.904965,&quot;&quot;],[-1.79,14.9,0.104646,0.102118,1.904965,&quot;&quot;],[-1.79,14.9,0.104646,0.102118,1.904965,&quot;&quot;],[-4.68,10.0,0.081806,0.095756,1.774102,&quot;&quot;]],0.024688,[0.064695,&quot;&quot;]],[&quot;2021-09&quot;,[[70.0,150.0,0.085089,0.019475,0.920127,&quot;2021-09-23&quot;],[64.15,130.95,0.08425,0.022068,0.939883,&quot;2021-09-23&quot;],[49.16,88.24,0.072774,0.026577,0.940677,&quot;&quot;],[10.0,-10.0,-0.011044,0.021166,0.563996,&quot;&quot;]],-0.045345,[-0.113769,&quot;2021-09-29&quot;]],[&quot;2021-10&quot;,[[4.62,26.59,0.197017,0.055221,2.026822,&quot;&quot;],[4.62,26.59,0.197017,0.055221,2.026822,&quot;&quot;],[4.62,26.59,0.197017,0.055221,2.026822,&quot;&quot;],[-3.42,9.99,0.161074,0.045379,1.84491,&quot;&quot;]],0.064503,[-0.017357,&quot;2021-10-05&quot;]],[&quot;2021-11&quot;,[[-5.56,-0.04,0.131221,0.081931,1.764851,&quot;&quot;],[-5.56,-0.04,0.131221,0.081931,1.764851,&quot;&quot;],[-5.56,-0.04,0.131221,0.081931,1.764851,&quot;&quot;],[-5.56,-0.04,0.131221,0.081931,1.764851,&quot;&quot;]],0.115058,[0.11606,&quot;&quot;]],[&quot;2021-12&quot;,[[20.75,142.0,0.213638,0.020571,0.948204,&quot;&quot;],[20.62,113.49,0.211256,0.020913,0.969153,&quot;&quot;],[20.62,113.49,0.211256,0.020913,0.969153,&quot;&quot;],[1.13,10.0,0.097998,0.094963,1.815238,&quot;&quot;]],0.026666,[0.021181,&quot;&quot;]],[&quot;2022-01&quot;,[[50.76,409.2,0.140286,0.01802,0.463527,&quot;2022-01-18&quot;],[49.73,260.35,0.135138,0.016307,0.486538,&quot;2022-01-18&quot;],[40.65,55.88,0.07627,0.073875,0.773765,&quot;&quot;],[10.0,-10.0,-0.02524,0.044612,0.312669,&quot;&quot;]],-0.115891,[-0.256091,&quot;2022-01-06&quot;]],[&quot;2022-02&quot;,[[30.83,342.57,0.25336,0.034442,0.900749,&quot;2022-02-16&quot;],[30.83,342.57,0.25336,0.034442,0.900749,&quot;2022-02-16&quot;],[16.76,41.38,0.228609,0.087728,1.164735,&quot;&quot;],[4.83,10.0,0.059762,0.134354,1.454083,&quot;&quot;]],-0.011075,[0.015348,&quot;&quot;]],[&quot;2022-03&quot;,[[2.1,6.28,0.117879,0.172757,1.854674,&quot;&quot;],[2.1,6.28,0.117879,0.172757,1.854674,&quot;&quot;],[2.1,6.28,0.117879,0.172757,1.854674,&quot;&quot;],[2.1,6.28,0.117879,0.172757,1.854674,&quot;&quot;]],3e-05,[0.003692,&quot;2022-03-02&quot;]],[&quot;2022-04&quot;,[[62.12,87.28,0.009222,0.0785,0.56821,&quot;2022-04-14&quot;],[62.12,87.28,0.009222,0.0785,0.56821,&quot;2022-04-14&quot;],[19.14,-20.72,-0.038769,0.038769,0.149799,&quot;&quot;],[10.0,-10.0,-0.063573,0.063848,0.261758,&quot;&quot;]],-0.153186,[-0.244881,&quot;2022-04-25&quot;]],[&quot;2022-05&quot;,[[11.95,26.61,0.25954,0.103943,1.450356,&quot;&quot;],[11.95,26.61,0.25954,0.103943,1.450356,&quot;&quot;],[11.95,26.61,0.25954,0.103943,1.450356,&quot;&quot;],[4.32,9.99,0.212676,0.132934,1.67909,&quot;&quot;]],0.063276,[0.029609,&quot;&quot;]],[&quot;2022-06&quot;,[[29.7,114.7,0.12019,0.085603,0.769992,&quot;2022-06-27&quot;],[29.7,114.7,0.12019,0.085603,0.769992,&quot;2022-06-27&quot;],[23.57,-15.59,-0.012258,0.020846,0.152347,&quot;&quot;],[10.0,-10.0,-0.037205,0.04907,0.249194,&quot;&quot;]],-0.178348,[-0.375584,&quot;2022-06-10&quot;]],[&quot;2022-07&quot;,[[10.6,52.22,0.494747,0.041429,1.660209,&quot;&quot;],[10.6,52.22,0.494747,0.041429,1.660209,&quot;&quot;],[10.6,52.22,0.494747,0.041429,1.660209,&quot;&quot;],[-0.87,9.99,0.39604,0.095256,1.763361,&quot;&quot;]],0.165098,[0.106802,&quot;2022-07-05&quot;]],[&quot;2022-08&quot;,[[36.98,935.33,0.111143,0.009186,0.330683,&quot;2022-08-11&quot;],[36.49,273.15,0.093988,0.01043,0.315634,&quot;2022-08-11&quot;],[25.09,60.76,0.076449,0.033794,0.369195,&quot;&quot;],[10.0,-7.08,0.006702,0.041525,0.351275,&quot;&quot;]],-0.092407,[-0.153809,&quot;2022-08-10&quot;]],[&quot;2022-09&quot;,[[0.0,-52.9,-0.004432,0.018556,0.095238,&quot;2022-09-02&quot;],[0.0,-52.9,-0.004432,0.018556,0.095238,&quot;2022-09-02&quot;],[23.76,-15.1,-0.015882,0.029013,0.210492,&quot;&quot;],[10.0,-10.0,-0.025186,0.032792,0.308763,&quot;&quot;]],-0.133165,[-0.263033,&quot;2022-09-02&quot;]],[&quot;2022-10&quot;,[[21.48,84.12,0.245934,0.020441,0.735777,&quot;&quot;],[21.48,84.12,0.245934,0.020441,0.735777,&quot;&quot;],[21.48,84.12,0.245934,0.020441,0.735777,&quot;&quot;],[3.73,10.0,0.1407,0.146866,1.792678,&quot;&quot;]],0.024315,[0.025141,&quot;&quot;]],[&quot;2022-11&quot;,[[8.63,36.38,0.549215,0.054588,1.224955,&quot;&quot;],[8.63,36.38,0.549215,0.054588,1.224955,&quot;&quot;],[8.63,36.38,0.549215,0.054588,1.224955,&quot;&quot;],[1.82,10.0,0.392804,0.088869,1.564589,&quot;&quot;]],0.188526,[0.159049,&quot;2022-11-03&quot;]],[&quot;2022-12&quot;,[[32.49,22.6,-0.001923,0.071776,0.699024,&quot;2022-12-30&quot;],[32.49,22.6,-0.001923,0.071776,0.699024,&quot;2022-12-30&quot;],[32.33,22.6,-0.001933,0.071776,0.706598,&quot;&quot;],[10.0,-10.0,-0.04216,0.048042,0.365714,&quot;&quot;]],-0.100708,[-0.201877,&quot;2022-12-07&quot;]],[&quot;2023-01&quot;,[[13.01,81.42,0.363281,0.02752,1.019777,&quot;&quot;],[13.01,81.42,0.363281,0.02752,1.019777,&quot;&quot;],[13.01,81.42,0.363281,0.02752,1.019777,&quot;&quot;],[-1.02,9.88,0.276526,0.071379,1.562312,&quot;&quot;]],0.160067,[0.02106,&quot;&quot;]],[&quot;2023-02&quot;,[[20.18,0.0,0.061858,0.0,0.105263,&quot;2023-02-02&quot;],[20.18,0.0,0.061858,0.0,0.105263,&quot;2023-02-02&quot;],[20.17,0.0,0.061854,1.1e-05,0.105341,&quot;&quot;],[10.0,-10.0,0.053424,0.016618,0.236662,&quot;&quot;]],0.015235,[-0.072162,&quot;2023-02-13&quot;]],[&quot;2023-03&quot;,[[14.5,39.84,0.25927,0.057725,1.491523,&quot;&quot;],[14.5,39.84,0.25927,0.057725,1.491523,&quot;&quot;],[14.5,39.84,0.25927,0.057725,1.491523,&quot;&quot;],[0.38,10.0,0.211779,0.085772,1.738402,&quot;&quot;]],0.087745,[0.021482,&quot;&quot;]],[&quot;2023-04&quot;,[[57.62,24.78,-0.000462,0.063191,0.551924,&quot;2023-04-11&quot;],[57.62,24.78,-0.000462,0.063191,0.551924,&quot;2023-04-11&quot;],[57.58,24.78,-0.000552,0.063191,0.553243,&quot;&quot;],[10.0,-10.0,-0.051325,0.055831,0.462281,&quot;&quot;]],-0.073155,[-0.146612,&quot;2023-04-06&quot;]],[&quot;2023-05&quot;,[[5.94,26.64,0.43451,0.047123,1.660139,&quot;&quot;],[5.94,26.64,0.43451,0.047123,1.660139,&quot;&quot;],[5.94,26.64,0.43451,0.047123,1.660139,&quot;&quot;],[-1.73,10.0,0.352021,0.081993,1.697377,&quot;&quot;]],0.156646,[0.012459,&quot;&quot;]],[&quot;2023-06&quot;,[[31.67,211.34,0.20683,0.043502,0.957579,&quot;2023-06-28&quot;],[31.67,211.34,0.20683,0.043502,0.957579,&quot;2023-06-28&quot;],[8.61,28.47,0.134001,0.069837,1.374274,&quot;&quot;],[-1.49,10.0,0.119302,0.104285,1.654974,&quot;&quot;]],0.065546,[0.132399,&quot;2023-06-26&quot;]],[&quot;2023-07&quot;,[[18.74,51.52,0.189907,0.038779,1.674608,&quot;&quot;],[18.74,51.52,0.189907,0.038779,1.674608,&quot;&quot;],[18.74,51.52,0.189907,0.038779,1.674608,&quot;&quot;],[-1.04,9.88,0.143582,0.082876,1.79532,&quot;&quot;]],0.055277,[0.159231,&quot;2023-07-06&quot;]],[&quot;2023-08&quot;,[[5.24,8.78,0.021688,0.158228,1.97625,&quot;&quot;],[5.24,8.78,0.021688,0.158228,1.97625,&quot;&quot;],[5.24,8.78,0.021688,0.158228,1.97625,&quot;&quot;],[5.24,8.78,0.021688,0.158228,1.97625,&quot;&quot;]],-0.046011,[-0.016606,&quot;2023-08-03&quot;]],[&quot;2023-09&quot;,[[372.0,188.66,0.014753,0.021567,0.352199,&quot;2023-09-14&quot;],[307.94,91.65,0.00546,0.035642,0.499545,&quot;2023-09-14&quot;],[54.96,-33.64,-0.02742,0.029946,0.243166,&quot;&quot;],[10.0,-10.0,-0.053061,0.060015,0.533298,&quot;&quot;]],-0.06919,[-0.074823,&quot;&quot;]],[&quot;2023-10&quot;,[[47.56,135.7,0.02615,0.020756,0.387985,&quot;2023-10-09&quot;],[48.4,137.36,0.025954,0.020322,0.385284,&quot;2023-10-09&quot;],[47.52,124.6,0.022451,0.021054,0.385251,&quot;&quot;],[10.0,-10.0,-0.008229,0.021288,0.394599,&quot;&quot;]],-0.065998,[-0.005303,&quot;&quot;]],[&quot;2023-11&quot;,[[-16.13,-57.84,0.286042,0.049971,1.557319,&quot;2023-11-22&quot;],[-16.13,-57.84,0.286042,0.049971,1.557319,&quot;2023-11-22&quot;],[-14.59,-51.29,0.278681,0.050225,1.536635,&quot;&quot;],[-8.03,-9.93,0.243313,0.058226,1.994479,&quot;&quot;]],0.161079,[0.042809,&quot;&quot;]],[&quot;2023-12&quot;,[[7.45,56.7,0.26103,0.035497,1.665475,&quot;&quot;],[6.52,51.87,0.257146,0.034322,1.677426,&quot;&quot;],[6.52,51.87,0.257146,0.034322,1.677426,&quot;&quot;],[-3.61,10.0,0.209738,0.056461,1.762173,&quot;&quot;]],0.123792,[0.021012,&quot;&quot;]],[&quot;2024-01&quot;,[[5.7,20.24,0.154628,0.083107,2.038904,&quot;&quot;],[5.7,20.24,0.154628,0.083107,2.038904,&quot;&quot;],[5.7,20.24,0.154628,0.083107,2.038904,&quot;&quot;],[2.34,10.0,0.074783,0.075265,1.561088,&quot;&quot;]],0.017271,[0.137748,&quot;2024-01-04&quot;]],[&quot;2024-02&quot;,[[13.06,62.09,0.264683,0.025866,1.245476,&quot;&quot;],[13.06,62.09,0.264683,0.025866,1.245476,&quot;&quot;],[13.06,62.09,0.264683,0.025866,1.245476,&quot;&quot;],[-2.22,10.0,0.194587,0.044086,1.652775,&quot;&quot;]],0.112686,[0.153677,&quot;&quot;]],[&quot;2024-03&quot;,[[24.19,148.0,0.150333,0.023776,0.753166,&quot;&quot;],[24.19,148.0,0.150333,0.023776,0.753166,&quot;&quot;],[24.19,148.0,0.150333,0.023776,0.753166,&quot;&quot;],[1.34,10.0,0.067899,0.133605,1.903119,&quot;&quot;]],0.040428,[0.063519,&quot;2024-03-14&quot;]],[&quot;2024-04&quot;,[[44.64,69.0,0.028639,0.053016,0.727964,&quot;&quot;],[40.69,43.92,0.019308,0.072798,0.742595,&quot;&quot;],[40.69,43.92,0.019308,0.072798,0.742595,&quot;&quot;],[10.0,9.9,-0.022972,0.181445,1.373443,&quot;&quot;]],-0.052806,[-0.175306,&quot;2024-04-05&quot;]],[&quot;2024-05&quot;,[[11.67,54.02,0.188044,0.06395,1.487422,&quot;&quot;],[11.67,54.02,0.188044,0.06395,1.487422,&quot;&quot;],[11.67,54.02,0.188044,0.06395,1.487422,&quot;&quot;],[-1.15,9.99,0.140992,0.082779,1.683295,&quot;&quot;]],0.093556,[0.047489,&quot;&quot;]],[&quot;2024-06&quot;,[[23.82,250.62,0.095811,0.008642,0.461299,&quot;&quot;],[23.82,250.62,0.095811,0.008642,0.461299,&quot;&quot;],[23.82,250.62,0.095811,0.008642,0.461299,&quot;&quot;],[4.27,10.0,0.061707,0.053443,0.95661,&quot;&quot;]],0.055273,[0.07874,&quot;2024-06-25&quot;]],[&quot;2024-07&quot;,[[-28.03,-2164.95,0.085602,0.00697,0.495541,&quot;2024-07-10&quot;],[-28.03,-2164.95,0.085602,0.00697,0.495541,&quot;2024-07-10&quot;],[24.28,60.58,0.08312,0.069854,0.655968,&quot;&quot;],[10.0,-10.0,0.033902,0.025616,0.369433,&quot;&quot;]],-0.045615,[0.012655,&quot;2024-07-18&quot;]],[&quot;2024-08&quot;,[[2.34,7.31,0.194342,0.166192,2.096081,&quot;&quot;],[2.34,7.31,0.194342,0.166192,2.096081,&quot;&quot;],[2.34,7.31,0.194342,0.166192,2.096081,&quot;&quot;],[2.34,7.31,0.194342,0.166192,2.096081,&quot;&quot;]],-0.018013,[-0.112707,&quot;&quot;]],[&quot;2024-09&quot;,[[2.18,10.43,0.167274,0.148567,2.338682,&quot;&quot;],[2.18,10.43,0.167274,0.148567,2.338682,&quot;&quot;],[2.18,10.43,0.167274,0.148567,2.338682,&quot;&quot;],[1.85,10.0,0.163537,0.147287,2.322524,&quot;&quot;]],4.9e-05,[0.095081,&quot;&quot;]],[&quot;2024-10&quot;,[[37.58,67.92,0.021055,0.028015,0.638229,&quot;&quot;],[37.58,67.92,0.021055,0.028015,0.638229,&quot;&quot;],[37.58,67.92,0.021055,0.028015,0.638229,&quot;&quot;],[10.0,-7.05,-0.009839,0.028015,0.404653,&quot;&quot;]],-0.053471,[-0.119326,&quot;&quot;]],[&quot;2024-11&quot;,[[35.96,656.7,0.138779,0.005071,0.359558,&quot;2024-11-07&quot;],[35.96,656.7,0.138779,0.005071,0.359558,&quot;2024-11-07&quot;],[35.25,201.38,0.089413,0.010139,0.428379,&quot;&quot;],[10.0,-10.0,0.025224,0.029214,0.377897,&quot;&quot;]],-0.013104,[0.043479,&quot;&quot;]],[&quot;2024-12&quot;,[[32.3,123.35,0.12107,0.027927,0.726385,&quot;&quot;],[31.34,111.06,0.116671,0.030272,0.741122,&quot;&quot;],[31.34,111.06,0.116671,0.030272,0.741122,&quot;&quot;],[10.0,10.0,0.023406,0.042102,0.726929,&quot;&quot;]],0.001995,[0.04131,&quot;2024-12-10&quot;]],[&quot;2025-01&quot;,[[29.66,150.64,0.195213,0.014036,0.835983,&quot;&quot;],[29.66,150.64,0.195213,0.014036,0.835983,&quot;&quot;],[29.66,150.64,0.195213,0.014036,0.835983,&quot;&quot;],[10.0,10.0,0.065451,0.036663,0.639368,&quot;&quot;]],0.012251,[0.079266,&quot;&quot;]],[&quot;2025-02&quot;,[[40.79,108.09,0.063284,0.02224,0.690035,&quot;&quot;],[40.79,108.09,0.063284,0.02224,0.690035,&quot;&quot;],[40.79,108.09,0.063284,0.02224,0.690035,&quot;&quot;],[10.0,-10.0,0.000423,0.018017,0.453194,&quot;&quot;]],-0.044056,[-0.012802,&quot;2025-02-04&quot;]],[&quot;2025-03&quot;,[[180.66,51.2,0.009685,0.035344,0.230594,&quot;2025-03-05&quot;],[180.66,51.2,0.009685,0.035344,0.230594,&quot;2025-03-05&quot;],[26.72,42.34,-0.03336,0.116081,1.024028,&quot;&quot;],[10.0,-10.0,-0.044833,0.047575,0.22593,&quot;&quot;]],-0.096439,[-0.047938,&quot;2025-03-04&quot;]],[&quot;2025-04&quot;,[[2.71,6.21,0.341954,0.209285,1.938585,&quot;&quot;],[2.71,6.21,0.341954,0.209285,1.938585,&quot;&quot;],[2.71,6.21,0.341954,0.209285,1.938585,&quot;&quot;],[2.71,6.21,0.341954,0.209285,1.938585,&quot;&quot;]],-0.023011,[-0.042829,&quot;&quot;]],[&quot;2025-05&quot;,[[15.75,149.68,0.274922,0.012011,0.615857,&quot;2025-05-13&quot;],[15.75,149.68,0.274922,0.012011,0.615857,&quot;2025-05-13&quot;],[14.85,130.95,0.250187,0.012284,0.639885,&quot;&quot;],[2.0,10.0,0.120897,0.056577,1.05316,&quot;&quot;]],0.114774,[0.117075,&quot;&quot;]],[&quot;2025-06&quot;,[[-1.82,19.4,0.302632,0.038334,1.829597,&quot;&quot;],[-1.82,19.4,0.302632,0.038334,1.829597,&quot;&quot;],[-1.82,19.4,0.302632,0.038334,1.829597,&quot;&quot;],[-3.75,10.0,0.288085,0.044239,1.835616,&quot;&quot;]],0.167283,[0.23371,&quot;2025-06-23&quot;]],[&quot;2025-07&quot;,[[51.34,404.4,0.133888,0.007949,0.673345,&quot;&quot;],[51.34,404.4,0.133888,0.007949,0.673345,&quot;&quot;],[51.34,404.4,0.133888,0.007949,0.673345,&quot;&quot;],[10.0,0.36,0.016822,0.014896,0.610323,&quot;&quot;]],0.005572,[-0.028591,&quot;2025-07-24&quot;]],[&quot;2025-08&quot;,[[23.5,72.0,0.125955,0.032871,1.324421,&quot;&quot;],[25.53,74.88,0.115248,0.0234,1.12014,&quot;&quot;],[25.53,74.88,0.115248,0.0234,1.12014,&quot;&quot;],[8.45,10.0,0.036026,0.032343,0.853234,&quot;&quot;]],0.022039,[0.080758,&quot;2025-08-04&quot;]],[&quot;2025-09&quot;,[[6.25,90.0,0.260155,0.021584,1.959664,&quot;&quot;],[5.01,80.84,0.252169,0.020897,1.947305,&quot;&quot;],[5.01,80.84,0.252169,0.020897,1.947305,&quot;&quot;],[-7.79,9.98,0.191617,0.017579,1.87195,&quot;&quot;]],0.107493,[0.091142,&quot;&quot;]],[&quot;2025-10&quot;,[[-0.37,7.35,0.283043,0.087327,1.918971,&quot;&quot;],[-0.37,7.35,0.283043,0.087327,1.918971,&quot;&quot;],[-0.37,7.35,0.283043,0.087327,1.918971,&quot;&quot;],[-0.37,7.35,0.283043,0.087327,1.918971,&quot;&quot;]],0.13068,[0.238567,&quot;2025-10-08&quot;]],[&quot;2025-11&quot;,[[32.42,66.0,0.126171,0.036944,0.745663,&quot;2025-11-25&quot;],[32.32,64.08,0.123566,0.036952,0.750106,&quot;2025-11-25&quot;],[-1.6,3.63,0.041977,0.214476,1.78739,&quot;&quot;],[-1.6,3.63,0.041977,0.214476,1.78739,&quot;&quot;]],-0.032001,[-0.000304,&quot;2025-11-18&quot;]],[&quot;2025-12&quot;,[[-34.54,-99.62,0.054747,0.024379,0.349093,&quot;2025-12-05&quot;],[-34.54,-99.62,0.054747,0.024379,0.349093,&quot;2025-12-05&quot;],[16.9,32.15,0.043497,0.083545,0.874118,&quot;&quot;],[10.0,10.0,0.02948,0.069183,0.721824,&quot;&quot;]],0.016348,[0.027961,&quot;&quot;]],[&quot;2026-01&quot;,[[10.46,78.26,0.226701,0.062884,1.203469,&quot;&quot;],[10.46,78.26,0.226701,0.062884,1.203469,&quot;&quot;],[10.46,78.26,0.226701,0.062884,1.203469,&quot;&quot;],[-2.23,10.0,0.186877,0.112423,1.773591,&quot;&quot;]],0.149925,[0.09049,&quot;2026-01-06&quot;]],[&quot;2026-02&quot;,[[54.0,354.0,0.169119,0.028123,0.388298,&quot;2026-02-09&quot;],[51.57,190.83,0.164478,0.02894,0.405598,&quot;2026-02-09&quot;],[8.57,26.8,0.145276,0.068071,1.651356,&quot;&quot;],[3.19,10.0,0.061677,0.065748,1.368041,&quot;&quot;]],0.017297,[0.1008,&quot;2026-02-05&quot;]],[&quot;2026-03&quot;,[[14.46,17.15,0.064539,0.124009,1.247405,&quot;&quot;],[14.46,17.15,0.064539,0.124009,1.247405,&quot;&quot;],[14.46,17.15,0.064539,0.124009,1.247405,&quot;&quot;],[8.02,10.0,0.004074,0.160861,1.396934,&quot;&quot;]],-0.066501,[-0.048413,&quot;2026-03-04&quot;]],[&quot;2026-04&quot;,[[-3.77,-0.49,0.734889,0.133503,1.801987,&quot;&quot;],[-3.77,-0.49,0.734889,0.133503,1.801987,&quot;&quot;],[-3.77,-0.49,0.734889,0.133503,1.801987,&quot;&quot;],[-3.77,-0.49,0.734889,0.133503,1.801987,&quot;&quot;]],0.404004,[0.061168,&quot;&quot;]],[&quot;2026-05&quot;,[[-1.31,5.7,0.461128,0.141837,1.868666,&quot;&quot;],[-1.31,5.7,0.461128,0.141837,1.868666,&quot;&quot;],[-1.31,5.7,0.461128,0.141837,1.868666,&quot;&quot;],[-1.31,5.7,0.461128,0.141837,1.868666,&quot;&quot;]],0.23327,[0.365045,&quot;&quot;]],[&quot;2026-06&quot;,[[6.71,17.7,0.486119,0.103372,1.336971,&quot;&quot;],[6.71,17.7,0.486119,0.103372,1.336971,&quot;&quot;],[6.71,17.7,0.486119,0.103372,1.336971,&quot;&quot;],[4.1,10.0,0.397253,0.134029,1.42574,&quot;&quot;]],0.126492,[0.386215,&quot;2026-06-11&quot;]],[&quot;2026-07&quot;,[[0.0,-14.61,-0.062615,0.06408,0.090909,&quot;2026-07-02&quot;],[0.0,-14.61,-0.062615,0.06408,0.090909,&quot;2026-07-02&quot;],[12.76,-14.6,-0.062628,0.06408,0.09093,&quot;&quot;],[10.0,-10.0,-0.077286,0.079504,0.12183,&quot;&quot;]],-0.212045,[-0.396732,&quot;2026-07-06&quot;]],[&quot;2026-08&quot;,[[13.67,-3.59,0.060498,0.011988,0.179005,&quot;&quot;],[13.67,-3.59,0.060498,0.011988,0.179005,&quot;&quot;],[13.67,-3.59,0.060498,0.011988,0.179005,&quot;&quot;],[10.0,-9.62,0.059565,0.014569,0.235781,&quot;&quot;]],0.012181,[0.049296,&quot;&quot;]],[&quot;2026-09&quot;,[[1.35,13.5,0.320383,0.105002,1.908761,&quot;&quot;],[1.35,13.5,0.320383,0.105002,1.908761,&quot;&quot;],[1.35,13.5,0.320383,0.105002,1.908761,&quot;&quot;],[-0.06,9.99,0.295176,0.098717,1.85986,&quot;&quot;]],0.113439,[0.021979,&quot;&quot;]],[&quot;2026-10&quot;,[[75.0,0.0,0.038124,0.0,0.090909,&quot;2026-10-02&quot;],[75.0,0.0,0.038124,0.0,0.090909,&quot;2026-10-02&quot;],[26.57,-13.72,0.014529,0.0215,0.185732,&quot;&quot;],[10.0,-10.0,-0.027763,0.062049,0.327308,&quot;&quot;]],-0.170811,[-0.369127,&quot;2026-10-15&quot;]],[&quot;2026-11&quot;,[[0.0,-25.41,-0.012653,0.037878,0.1,&quot;2026-11-03&quot;],[0.0,-25.41,-0.012653,0.037878,0.1,&quot;2026-11-03&quot;],[8.33,-7.23,-0.069195,0.090082,0.184065,&quot;&quot;],[10.0,-10.0,-0.057715,0.072541,0.166882,&quot;2026-11-06&quot;]],-0.122542,[-0.029031,&quot;&quot;]]],&quot;windows&quot;:{&quot;recent&quot;:[&quot;2016-12&quot;,&quot;2026-11&quot;,[[-0.098509,0.025353],[-0.072501,0.071775],[0.015283,0.081698],[0.067347,0.07827]]],&quot;calendar&quot;:[&quot;2016-01&quot;,&quot;2025-12&quot;,[[-0.062645,-0.055781],[-0.033646,-0.008231],[-0.002717,0.013088],[0.109971,0.065026]]],&quot;earlier&quot;:[&quot;2002-01&quot;,&quot;2015-12&quot;,[[-0.002293,0.102929],[0.040545,0.179777],[0.052864,0.187846],[-0.073424,-0.027339]]],&quot;complete&quot;:[&quot;2002-01&quot;,&quot;2026-11&quot;,[[-0.020133,0.074187],[0.011666,0.138077],[0.035437,0.148079],[0.00632,0.026758]]]}}&lt;/script&gt;
+  &lt;script&gt;
+  (function(){
+    const root=document.getElementById(&#x27;smk-returns&#x27;)
+    const el=k=&gt;root.querySelector(&#x27;#smk-&#x27;+k)
+    const raw=JSON.parse(el(&#x27;data&#x27;).textContent)
+    const part=el(&#x27;part&#x27;),kind=el(&#x27;kind&#x27;),slider=el(&#x27;index&#x27;)
+    let rows=[],stats=[]
+    const fmt=v=&gt;Number(v).toFixed(2)
+    const pct=v=&gt;fmt(v*100)+&#x27;%&#x27;
+    function draw(){
+      const idx=Number(slider.value),v=rows[idx],which=Number(kind.value),q=v[1][which]
+      const w=Math.max(260,el(&#x27;frame&#x27;).clientWidth||620),h=238,side=w&lt;460?46:55
+      const as=v=&gt;Math.sign(v)*Math.log10(1+Math.abs(v))
+      const all=rows.flatMap(x=&gt;[x[1][which][0],x[1][which][1]])
+      const lo=Math.floor(Math.min(-1,as(Math.min(...all)))),hi=Math.ceil(Math.max(1,as(Math.max(...all))))
+      const X=j=&gt;side+(w-side-10)*j/(rows.length-1),Y=v=&gt;10+(hi-as(v))*(h-39)/(hi-lo)
+      let svg=&#x27;&#x27;
+      for(let a=lo;a&lt;=hi;a++){
+        const t=a===0?0:Math.sign(a)*(10**Math.abs(a)-1), y=Y(t)
+        svg+=&#x27;&lt;path d=&quot;M&#x27;+side+&#x27; &#x27;+y+&#x27;H&#x27;+(w-10)+&#x27;&quot; stroke=&quot;var(--foreground)&quot; opacity=&quot;&#x27;+(a===0?.38:.12)+&#x27;&quot;/&gt;&lt;text font-size=&quot;11&quot; text-anchor=&quot;end&quot; fill=&quot;var(--foreground)&quot; x=&quot;&#x27;+(side-6)+&#x27;&quot; y=&quot;&#x27;+(y+4)+&#x27;&quot;&gt;&#x27;+t+&#x27;&lt;/text&gt;&#x27;
+      }
+      const labels=Math.max(2,Math.floor((w-side)/99))
+      for(let j=0;j&lt;labels;j++){
+        const p=Math.round(j*(rows.length-1)/(labels-1))
+        svg+=&#x27;&lt;text font-size=&quot;11&quot; fill=&quot;var(--foreground)&quot; x=&quot;&#x27;+X(p)+&#x27;&quot; y=&quot;&#x27;+(h-6)+&#x27;&quot; text-anchor=&quot;&#x27;+(j===0?&#x27;start&#x27;:j===labels-1?&#x27;end&#x27;:&#x27;middle&#x27;)+&#x27;&quot;&gt;&#x27;+rows[p][0]+&#x27;&lt;/text&gt;&#x27;
+      }
+      svg+=&#x27;&lt;path d=&quot;M&#x27;+X(idx)+&#x27; 6V&#x27;+(h-27)+&#x27;&quot; stroke=&quot;var(--foreground)&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&#x27;
+      for(let k=0;k&lt;2;k++){
+        const color=&#x27;var(--viz-series-&#x27;+(k+1)+&#x27;)&#x27;
+        const points=rows.map((x,j)=&gt;X(j).toFixed(2)+&#x27;,&#x27;+Y(x[1][which][k]).toFixed(2)).join(&#x27; &#x27;)
+        svg+=&#x27;&lt;polyline points=&quot;&#x27;+points+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+color+&#x27;&quot; stroke-width=&quot;1.55&quot; opacity=&quot;.88&quot;/&gt;&#x27;
+        svg+=k===0?&#x27;&lt;circle fill=&quot;&#x27;+color+&#x27;&quot; cx=&quot;&#x27;+X(idx)+&#x27;&quot; cy=&quot;&#x27;+Y(q[k])+&#x27;&quot; r=&quot;5&quot;/&gt;&#x27;:&#x27;&lt;rect fill=&quot;&#x27;+color+&#x27;&quot; x=&quot;&#x27;+(X(idx)-4)+&#x27;&quot; y=&quot;&#x27;+(Y(q[k])-4)+&#x27;&quot; width=&quot;8&quot; height=&quot;8&quot;/&gt;&#x27;
+      }
+      el(&#x27;plot&#x27;).setAttribute(&#x27;viewBox&#x27;,&#x27;0 0 &#x27;+w+&#x27; &#x27;+h)
+      el(&#x27;plot&#x27;).style.height=h+&#x27;px&#x27;
+      el(&#x27;plot&#x27;).innerHTML=svg
+      el(&#x27;at&#x27;).textContent=v[0]+&#x27;　上涨 K &#x27;+fmt(q[0])+&#x27;　下跌 K &#x27;+fmt(q[1])
+      const transfer=v[3]
+      const info=[&#x27;当月净收益 &#x27;+pct(q[2])+&#x27;　持有 &#x27;+pct(v[2])+&#x27;　最大回撤 &#x27;+pct(q[3]),
+        &#x27;平均仓位 &#x27;+fmt(q[4])+&#x27; 倍　&#x27;+(q[5]?&#x27;卖光 &#x27;+q[5]:&#x27;持仓未归零&#x27;)]
+      if(idx&gt;0 &amp;&amp; transfer)info.push(&#x27;上月参数移入本月　&#x27;+(transfer[1]?&#x27;超限 &#x27;+transfer[1]:&#x27;净收益 &#x27;+pct(transfer[0])+&#x27;　相对持有 &#x27;+fmt(100*(transfer[0]-v[2]))+&#x27; 个百分点&#x27;))
+      el(&#x27;detail&#x27;).innerHTML=info.map(item=&gt;&#x27;&lt;div&gt;&#x27;+item+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)
+    }
+    function reset(position){
+      const w=raw.windows[part.value],i=Number(kind.value)
+      rows=raw.months.filter(v=&gt;v[0]&gt;=w[0]&amp;&amp;v[0]&lt;=w[1])
+      stats=w[2][i]
+      el(&#x27;stat&#x27;).innerHTML=&#x27;&lt;span&gt;相邻月秩相关&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;smk-tag&quot;&gt;&lt;/i&gt; 上涨 K &#x27;+stats[0].toFixed(3)+&#x27;&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;smk-tag smk-dn&quot;&gt;&lt;/i&gt; 下跌 K &#x27;+stats[1].toFixed(3)+&#x27;&lt;/span&gt;&#x27;
+      slider.max=rows.length-1
+      slider.value=Number.isInteger(position)&amp;&amp;position&gt;=0&amp;&amp;position&lt;rows.length?position:rows.length-1
+      draw()
+    }
+    function save(){
+      if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{window:part.value,kind:kind.value,position:Number(slider.value)},privateContent:null}).catch(()=&gt;{})
+    }
+    function restore(saved){
+      const s=saved?.modelContent||{}
+      part.value=Object.hasOwn(raw.windows,s.window)?s.window:&#x27;recent&#x27;
+      kind.value=[&#x27;0&#x27;,&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;].includes(s.kind)?s.kind:&#x27;0&#x27;
+      reset(s.position)
+    }
+    part.addEventListener(&#x27;change&#x27;,()=&gt;{reset();save()})
+    kind.addEventListener(&#x27;change&#x27;,()=&gt;{reset(Number(slider.value));save()})
+    slider.addEventListener(&#x27;input&#x27;,draw)
+    slider.addEventListener(&#x27;change&#x27;,save)
+    window.addEventListener(&#x27;openai:set_globals&#x27;,e=&gt;{if(e.detail?.globals&amp;&amp;&#x27;widgetState&#x27; in e.detail.globals)restore(e.detail.globals.widgetState)})
+    restore(window.openai?.widgetState)
+    if(typeof ResizeObserver!==&#x27;undefined&#x27;)new ResizeObserver(draw).observe(el(&#x27;frame&#x27;))
+  })()
+  &lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  let activeTrigger = null;
+  let tooltip = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const closeTooltip = () =&gt; {
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip();
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip();
+    });
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    openTooltip(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip();
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      openTooltip(trigger);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) =&gt; {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches(&#x27;g[aria-label=&quot;dot&quot;]&#x27;) ||
+      group.getAttribute(&quot;transform&quot;) !== dots.getAttribute(&quot;transform&quot;) ||
+      getComputedStyle(group).textAnchor !== &quot;middle&quot;
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll(&quot;circle&quot;)) {
+      const center = `translate(${dot.getAttribute(&quot;cx&quot;)},${dot.getAttribute(&quot;cy&quot;)})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
+    }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll(&#x27;text[y=&quot;0.32em&quot;]:not([dy])&#x27;)) {
+      const r = radii.get(label.getAttribute(&quot;transform&quot;));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) &lt;= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y &gt;= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute(&quot;dy&quot;, offset);
+      label.classList.add(&quot;viz-point-label&quot;);
+    }
+  };
+  const discover = (element) =&gt; {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute(&quot;data-plot-auto-ink&quot;)) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches(&#x27;g[aria-label=&quot;line&quot;] &gt; path:only-child&#x27;)) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;) &amp;&amp;
+        plot.querySelectorAll(&#x27;:scope &gt; g:is([aria-label=&quot;line&quot;], [aria-label=&quot;area&quot;])&#x27;)
+          .length === 1
+      ) plot.classList.add(&quot;viz-scatter-trend&quot;);
+    }
+    if (element.matches(&#x27;.viz-scatter-trend &gt; g &gt; line[data-plot-highlight=&quot;guide&quot;]&#x27;)) {
+      // Paint the guide behind the dots so it doesn&#x27;t bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;);
+      if (dots?.compareDocumentPosition(group) &amp; Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady &amp;&amp; element.hasAttribute(&quot;data-tooltip&quot;)) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() =&gt; {});
+    }
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) discover(element);
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === &quot;attributes&quot; &amp;&amp; target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip();
+    });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: [&quot;data-tooltip&quot;] });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip();
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (!event.persisted) destroy();
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (event.persisted) return;
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        if (event.persisted) return;
+        document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+        document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+        document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+        window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+        window.removeEventListener(&quot;resize&quot;, sizePicker);
+      });
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  // The frame bootstrap removes this capability before running the fragment.
+  // A navigated frame or an ordinary message cannot authorize clipboard access.
+  const copyCapability = frame.hasAttribute("data-dashboard-copy")
+    ? globalThis.crypto?.randomUUID?.()
+    : undefined;
+  if (copyCapability) {
+    globalThis.addEventListener("message", async (event) => {
+      if (
+        event.source !== frame.contentWindow ||
+        event.origin !== "null" ||
+        event.data?.type !== "dashboard-copy-image" ||
+        event.data.capability !== copyCapability ||
+        event.ports.length !== 1
+      )
+        return;
+      const [reply] = event.ports;
+      const active = () =>
+        document.hasFocus() &&
+        document.activeElement === frame &&
+        globalThis.navigator.userActivation?.isActive;
+      let timeout;
+      let copied = false;
+      try {
+        if (!active()) throw new Error("Copy requires a click");
+        // Give write() the promise during the gesture. Bound the bytes just
+        // like the Page host. The browser decodes and sanitizes image/png.
+        const png = new Promise((resolve, reject) => {
+          timeout = globalThis.setTimeout(
+            () => reject(new Error("Copy expired")),
+            5000,
+          );
+          reply.onmessage = ({ data }) => {
+            if (
+              active() &&
+              data instanceof Blob &&
+              data.type === "image/png" &&
+              data.size > 0 &&
+              data.size <= 16 * 1024 * 1024
+            )
+              resolve(data);
+            else reject(new Error("Image unavailable"));
+          };
+        });
+        // Denied writes may never read the promise.
+        void png.catch(() => {});
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": png }),
+        ]);
+        copied = true;
+      } catch {
+        return;
+      } finally {
+        globalThis.clearTimeout(timeout);
+        reply.postMessage(copied);
+        reply.close();
+      }
+      // The guest supplies the picture. Report the write in trusted host UI.
+      const status = document.createElement("div");
+      status.setAttribute("role", "status");
+      status.style.cssText =
+        "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:12px;background:CanvasText;color:Canvas;font:14px system-ui";
+      document.body.append(status);
+      status.textContent = "Chart image copied";
+      globalThis.setTimeout(() => status.remove(), 2400);
+    });
+  }
+  const initialGlobals = {
+    copyCapability,
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
