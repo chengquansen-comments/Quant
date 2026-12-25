@@ -43,7 +43,7 @@
  "data/local/soxs_template/research/z8-jmix195_20261225/results.json": "3853b6c557d102dc2c430b86c5a7cb66c4a82051e5bb782fdc1aba7ade6289c7",
  "data/local/soxs_template/research/z8-jmix195_20261225/stress_targets.npz": "007b13fe433339fa278c1a1b0f6c1b1edd32141bca31d8a385eead6197f6e742",
  "data/local/soxs_template/backtest_catalog/z8-jmix195_20261225/backtest_record.json": "58e880f5264457f3979b3dcf79d162fdf8f83ab702f06fe55d70699a3bbce124",
- "README.md": "a2492430599c5d9e71d3b4de2c9b451bb48d61a4c272e94b6335b822b40f2235",
+ "README.md": "4469770241d589406be3361966a37825bf0d1f7fd4d3553bd604532a7104e683",
  "verify_j01.py": "b418f7d907031002a71773f8a85461b8e36a77a089d3d91871a4fc1519d30a3b",
  "tools/soxs_template/z8_jrob_audit.py": "1fa234071cef8126bfcbc100279e29797c4435647d35cd5c36c490b001051c40",
  "tools/soxs_template/z8_jrob_cap_checks.py": "a94ab4422e43fe8ca17f45dfb7e6f740f4b55f4b86d6de07f96bd1a58c763ba3",
@@ -739,5 +739,13 @@
  "data/local/soxs_template/research/z8-j31-state_20261225/switch.npz": "24a939ea5b8b64e9f8ce62f71a65066e53b37414a22e78ab8f0a399b1d266757",
  "data/local/soxs_template/backtest_catalog/z8-j31-state_20261225/backtest_record.json": "925be497eaf9f05db53ca9e675194ad74ea2844a7039ea216e7fd9f3875af7e6",
  "Z8-J31.md": "8c1af95c87f49a411e43dae5f99fdf62ebbd0d7b16175eae6812d47aa7cfcbca",
- "verify_j31.py": "faa5364752c2a5e29b5704245f889da62f59b2674c374a34c53d3e86c29e34b4"
+ "verify_j31.py": "faa5364752c2a5e29b5704245f889da62f59b2674c374a34c53d3e86c29e34b4",
+ "data/local/soxs_template/research_champions/J01-portfolio-review-v0.1.0.json": "5e425fd3b5dae6010ba44747ed0376abc05235212e05fad7f7b29a4c47b9f565",
+ "data/local/soxs_template/research_champions/active_portfolio_review.json": "507e3aed03256d5abc0f3dce1ee5dd69c2fa5fde116418342b389e26c69ea49e",
+ "tools/soxs_template/z8_j01_official.py": "44946e3ec011adac27b20896647bd798c468fcb3afb040394529d336723b7b8e",
+ "tools/soxs_template/z8_j01_snapshot.py": "fa3f1b4c77d54b0371090f5281db847a403d2d7915f530b48bd680a276553303",
+ "tools/soxs_template/test_z8_j01_official.py": "28dac422aa43313cf1a13d785aa5713a1b191913e1a40d95f312144c1c7003db",
+ "runbooks/j01-official-review.md": "6af967ef10bca2ea10c3d88915032786a043f1fdf317f7309279df00cda93af6",
+ "rules.md": "fa66fae3c7951d4a1596407122bc79e9f92095614cea5d7e3902d2014d177039",
+ "J01-official.md": "acfcf3e022936ff776180b5a81c8f5b416d7bcacd8a68c25d17d788d05bfbf55"
 }
