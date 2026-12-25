@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j37-repair_20261225",
+  "title": "z8-j37-repair_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "816e550cdb9157eb33f4414379372c3013f403091f49c2c743eb70ec18fd9e08",
+  "method_sources": {
+    "协议 · protocol.json": "a759be61f6dd947437983cccc01d65bde67f1df136c7445ccd1a5cfa26979742",
+    "结果内记录 · results.json": "c1979748489436ea353be2abf9c18f55888c6af746c91706db6113c77da531da"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a759be61f6dd947437983cccc01d65bde67f1df136c7445ccd1a5cfa26979742"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a759be61f6dd947437983cccc01d65bde67f1df136c7445ccd1a5cfa26979742",
+    "results.json": "4d632050e5327e402c71d7949ef902bff70e5a59c4ca7414853f5c8fb5312ded"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

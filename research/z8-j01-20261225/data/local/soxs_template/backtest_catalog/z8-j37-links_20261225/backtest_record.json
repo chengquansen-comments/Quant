@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j37-links_20261225",
+  "title": "J37 · J01 的五行相生相克",
+  "status": "有结构化结果",
+  "methodology_sha256": "999ebf7509204af17e5371514295f6703f67ca5ee88426f9401e27b961c78897",
+  "method_sources": {
+    "协议 · protocol.json": "8549f7c85610a30c1d00a99aa7b4eaf9e61f4070f1e46730476c9983ae0bf6a6",
+    "结果内记录 · results.json": "e6b530812d41539379130c3384ad26d8877ee05d940850b97ab7f42ebac6bfc3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8549f7c85610a30c1d00a99aa7b4eaf9e61f4070f1e46730476c9983ae0bf6a6"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8549f7c85610a30c1d00a99aa7b4eaf9e61f4070f1e46730476c9983ae0bf6a6",
+    "report.md": "20cf4f020c85cc793e1e0834b0bb700636caf509b8be6ee070dc0b33854dddf6",
+    "results.json": "11c2d4f5691e022b51a8204d2c779bc845c613ca088812aec130237386626bb0",
+    "state.json": "216195462d82ed0141e154d0e2c1bfc94bd2a5a9cb84adc0d0b27c11a82e2869"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
