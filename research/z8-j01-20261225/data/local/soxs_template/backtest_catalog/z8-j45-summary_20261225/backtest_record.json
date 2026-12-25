@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j45-summary_20261225",
+  "title": "J38–J47 · 五行、周期与 J01 风险预算",
+  "status": "有结构化结果",
+  "methodology_sha256": "e17be743952b236d2e8fd4a62c4bf29c9225d27bff9e7cd4ed23b06ec6b863f5",
+  "method_sources": {
+    "协议 · protocol.json": "03a47a8f9225a07cb7fb85e7e5844ce1cbcf8ea4cbf2843d2888224a546aecb0",
+    "结果内记录 · results.json": "cfde7dc1523272081c714d0164535fd5cc80276eb69e1df3db7a7f4e92f8d29c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "03a47a8f9225a07cb7fb85e7e5844ce1cbcf8ea4cbf2843d2888224a546aecb0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "03a47a8f9225a07cb7fb85e7e5844ce1cbcf8ea4cbf2843d2888224a546aecb0",
+    "report.md": "42a32f966c884f43cda593ed2f1b31cf0adebb1116416cf56ae7d9575c52fa52",
+    "results.json": "24973c083cd9e5985bd5e7700a79e76d790d183fa252055254d87857575cd04c",
+    "state.json": "3aae5c8fcfa157af2e6b73b3c74fa954f6a0eb42e5e5ddb5228537c1f8129f94"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

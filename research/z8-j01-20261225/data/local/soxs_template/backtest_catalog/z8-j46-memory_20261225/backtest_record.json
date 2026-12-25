@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j46-memory_20261225",
+  "title": "z8-j46-memory_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "0ff5c2060353636c5bbce1797bc5ea95896a47d08ec269906f6e27895624b465",
+  "method_sources": {
+    "协议 · protocol.json": "d98ba1d7d3dea43f3bd30acf7e02e765df775e9ca13e67f17c4b0279f2088e66",
+    "结果内记录 · results.json": "844ddcf2db3365ae5e2d829e7e6b8d1bdc4ed54a9dd1fa839f520e41302eac6d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d98ba1d7d3dea43f3bd30acf7e02e765df775e9ca13e67f17c4b0279f2088e66"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d98ba1d7d3dea43f3bd30acf7e02e765df775e9ca13e67f17c4b0279f2088e66",
+    "results.json": "f9dab9c01573feca131436a303ac0b883ad3a886b884bbfac6733aaea83bde14"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

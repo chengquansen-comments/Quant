@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j45-robust_20261225",
+  "title": "z8-j45-robust_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "209c1e2ff70795e4636dc7154f0c8462bbb5a414f56f7b52ae0184c782286fed",
+  "method_sources": {
+    "协议 · protocol.json": "e1481dee4ba66f6dee99703bc1fcf3335314fa0b423d06c89630f2cdcb5705b9",
+    "结果内记录 · results.json": "9e5d15cb0b09bbdd434763a22c00fa3e51306329ceac7a48dd99cf837a78c6bd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e1481dee4ba66f6dee99703bc1fcf3335314fa0b423d06c89630f2cdcb5705b9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e1481dee4ba66f6dee99703bc1fcf3335314fa0b423d06c89630f2cdcb5705b9",
+    "results.json": "57534e4f28a6891c02ae94bfca520df9316500c64450d5c0669f5683fd33f3e7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
