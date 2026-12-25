@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"matched.csv":"56d4c083cab7eb7e35962fe59f283a8e326617dc61f8088e15e202ff6f812090","switch.npz":"24a939ea5b8b64e9f8ce62f71a65066e53b37414a22e78ab8f0a399b1d266757"},"audit_code":null,"protocol_sha256":"6de7c46eb0c7845d26edfb2782172b59bb3c3379a2747100a3ef431354b4df91","results":{"forward":0,"paths":18},"strategy_id":"Z8.J31-switch","strategy_version":"0.1.0"}

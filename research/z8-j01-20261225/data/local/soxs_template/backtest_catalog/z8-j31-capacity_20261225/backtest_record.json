@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j31-capacity_20261225",
+  "title": "z8-j31-capacity_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "70b1c06e1411708f40433fc8df570cb69112d4f3fd4dfc152b79a927b9eb0dc5",
+  "method_sources": {
+    "协议 · protocol.json": "6a9e7e3cc83611beec78fa0b2c572e2c13da3d412574f9c234840a0a5079d134",
+    "结果内记录 · results.json": "f337f7080f60e34e1b5db7d0fed1a59a6f7bed18d1dec8b949a614fdb12b31ae"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6a9e7e3cc83611beec78fa0b2c572e2c13da3d412574f9c234840a0a5079d134"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6a9e7e3cc83611beec78fa0b2c572e2c13da3d412574f9c234840a0a5079d134",
+    "results.json": "6086ccc86a724ce8eb1553d172d2b5fce37cf112a8050e7fbb1c808bc178b49e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

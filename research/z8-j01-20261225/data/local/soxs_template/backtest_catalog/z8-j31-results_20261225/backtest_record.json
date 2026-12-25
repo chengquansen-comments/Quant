@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j31-results_20261225",
+  "title": "J30—J31 · 固定执行规模与成交归因",
+  "status": "有结构化结果",
+  "methodology_sha256": "409a73f9a1e490b849600be5642a429a89b89f23c11ab82bd9b2e51eee45a7b0",
+  "method_sources": {
+    "协议 · protocol.json": "633f804aaabc67586d19628fff77e3b6a9c09a3ccbbad5d5084997df822a39c1",
+    "结果内记录 · results.json": "f076ed7141fa8b739095d8c06bf07488a89ea3d99ca81b88074b696cb0ae5f7f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "633f804aaabc67586d19628fff77e3b6a9c09a3ccbbad5d5084997df822a39c1"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "633f804aaabc67586d19628fff77e3b6a9c09a3ccbbad5d5084997df822a39c1",
+    "report.md": "8ae9ae8399a11cbff605f7d470f286d35689c2683839b97dd87c3219be9ed7f1",
+    "results.json": "158fea963be30af36ad90b409d141bea15883f561c9e05a88579122d8d94bbb2",
+    "state.json": "97a1f3257ec13c65b3acaed0851694f88c7aa01ddd26b0937fa31f773d6643f6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
