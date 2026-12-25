@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jrob07-11-check_20261225",
+  "title": "z8-jrob07-11-check_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "1d8d586b33bf53ea637cca3727982fbeafc2c718816ec1fe71c80ea8a7fcd415",
+  "method_sources": {
+    "协议 · protocol.json": "9bf108f74ef22fe259510b5eb95f1600de481bb1b8b8396b8b410b717bb24c43",
+    "结果内记录 · results.json": "121cd1f29211c0b2d9eec648010b94f69f6d3ecdf31525eea4384eaf13a5480f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9bf108f74ef22fe259510b5eb95f1600de481bb1b8b8396b8b410b717bb24c43"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9bf108f74ef22fe259510b5eb95f1600de481bb1b8b8396b8b410b717bb24c43",
+    "results.json": "c66e87efaef88a0064c0eedbcf11ed5e7d9b97e8b6df87aa590c46b09d3480e5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

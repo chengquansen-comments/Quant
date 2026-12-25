@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jrob07-14-offsets_20261225",
+  "title": "J01 抗过拟合复核 · J07 至 J14",
+  "status": "有结构化结果",
+  "methodology_sha256": "310e9e3268ee9d6d058b1ebf55f49b78ff58ac710e1d13b488e08ca32e54ca4c",
+  "method_sources": {
+    "协议 · protocol.json": "2eca44fe347cddf2ec50f01806bee06b55490e5f080baadc5fed53063a6da7b3",
+    "结果内记录 · results.json": "5e290022a6b54ccca358d8c098df50f5b0132090401d25893d89fbc1cfa161ef"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2eca44fe347cddf2ec50f01806bee06b55490e5f080baadc5fed53063a6da7b3"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2eca44fe347cddf2ec50f01806bee06b55490e5f080baadc5fed53063a6da7b3",
+    "report.md": "e97cb5b78eed4fc4b0a5eddcbde862209f647169826f34699b72ffd387512dae",
+    "results.json": "3556732c66ef27be6d8d4a192085e052953065182fd525516f5c71ab049ba573",
+    "state.json": "60c474d14aac0b70b09fc81ca774e2e5ff7f8d73ace8a094ce2093e9bfbd0aff"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

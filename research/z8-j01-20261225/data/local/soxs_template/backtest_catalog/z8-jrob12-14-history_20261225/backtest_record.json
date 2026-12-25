@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jrob12-14-history_20261225",
+  "title": "z8-jrob12-14-history_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "8357fd4b8629a1fd534aceb57fb348eba4fe3062f8a6e43ecbc478ec9ea95619",
+  "method_sources": {
+    "协议 · protocol.json": "8205f1aba48d05af2ea1d4cb432e4a1bb881f86f6a6278e518c01141f29e2174",
+    "结果内记录 · results.json": "59c5deed4ffce1e991ae3abb9bba033bc6d74bfd02c6a49680d12cda5004a81f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8205f1aba48d05af2ea1d4cb432e4a1bb881f86f6a6278e518c01141f29e2174"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8205f1aba48d05af2ea1d4cb432e4a1bb881f86f6a6278e518c01141f29e2174",
+    "results.json": "b889f838d094400a90bd84ea5812050b9a5835e6cfbc3fd5ec2d5a8275364883"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

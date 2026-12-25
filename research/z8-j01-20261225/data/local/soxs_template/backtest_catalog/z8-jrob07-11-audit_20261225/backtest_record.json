@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jrob07-11-audit_20261225",
+  "title": "z8-jrob07-11-audit_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "8c13999f3cee52283a067d8821fc1dbcce02d8c33237491a0cd0818f58cf47a1",
+  "method_sources": {
+    "协议 · protocol.json": "762ff234badab5b18dd187df9360c7eefb26535589361a19a34e662d220ad40d",
+    "结果内记录 · results.json": "958ba6b16a3ddc1f6a49420a7e4042855ffff68fe40adc32771e0e8d02bf8230"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "762ff234badab5b18dd187df9360c7eefb26535589361a19a34e662d220ad40d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "762ff234badab5b18dd187df9360c7eefb26535589361a19a34e662d220ad40d",
+    "results.json": "b0bbddf0dd5d29d0a15011d8c86600d3a7df81659764ca1e46c92f5e7b4ecb72"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jrob12-14-native_20261225",
+  "title": "z8-jrob12-14-native_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "3a121e08c8132243f24efac3580c50bfdf4872d3030ae958c497d0cc55df8b0c",
+  "method_sources": {
+    "协议 · protocol.json": "21d6927247365d8767a0709739a8cc433f872a3ef5eaa0c133017f498e00c0d8",
+    "结果内记录 · results.json": "6968890cdc9ffb1e2eb73babbd3485bf4c13b1cefa79ad7de9108e966d4ec0db"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "21d6927247365d8767a0709739a8cc433f872a3ef5eaa0c133017f498e00c0d8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "21d6927247365d8767a0709739a8cc433f872a3ef5eaa0c133017f498e00c0d8",
+    "results.json": "8359b1bb67bb8af5e6da7f5698d4a0816d9677376bf93aadd97fd1a5d8866b86"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

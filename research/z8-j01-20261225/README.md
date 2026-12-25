@@ -1,3 +1,5 @@
+# [J01 抗过拟合复核与 J07 至 J14 比较](Z8-robust.md)
+
 # Z8.J01 · 195＋第三仓 351＋加密 355
 
 [交互报告 · 下载后打开](data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/J01.html) · [组合配置](data/local/soxs_template/research/z8-jmix195-audit_20261225/J01.json) · [版本与指标表](data/local/soxs_template/research/z8-jmix195-audit_20261225/report.md) · [稳健性](data/local/soxs_template/research/z8-jmix195-audit_20261225/summary.csv) · [原生合约](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/native.csv)
