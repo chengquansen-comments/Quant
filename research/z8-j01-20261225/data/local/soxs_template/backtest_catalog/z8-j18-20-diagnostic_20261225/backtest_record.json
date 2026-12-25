@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j18-20-diagnostic_20261225",
+  "title": "J18 至 J20 下行风险预算检验",
+  "status": "有结构化结果",
+  "methodology_sha256": "5e6272c3d465b7b2e6eadce51967b35e351b1821e7eba3106afef5088b42fdf0",
+  "method_sources": {
+    "协议 · protocol.json": "e83a7b7bf9636adf718995a42ba4332141580cc6c0cce26e12b720b78afd3ab9",
+    "结果内记录 · results.json": "9a7f99d6c8ca96cbe95f71732358be57230682ba56e3973d78d98f461e206e17"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e83a7b7bf9636adf718995a42ba4332141580cc6c0cce26e12b720b78afd3ab9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e83a7b7bf9636adf718995a42ba4332141580cc6c0cce26e12b720b78afd3ab9",
+    "report.md": "0fac87f2b7fc5d9e03bc62f094294bdab44010de8da48b69b2bac9930a750e38",
+    "results.json": "b75e02033108430770e32ed53f4d58ed3e02f316249b5fa293d25b572ac2a428",
+    "state.json": "dee853ecf53e8786679ae788383d55456ba2d3ffbd6530b3d82c8ad062fb190e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
