@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j28-29r2_20261225",
+  "title": "z8-j28-29r2_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "47329e48d79b978ea11e82496f35c9bddcd1dd9aacdae975f066054cee398720",
+  "method_sources": {
+    "协议 · protocol.json": "6c13a522cdb74f5708c684503a4752be88bbf2d4e93ccf464ec06d86fa60d13b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6c13a522cdb74f5708c684503a4752be88bbf2d4e93ccf464ec06d86fa60d13b"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "dd24574871413bbb0b085cd34986c7e28d96ee58a1ff1c70fa7cbdfa23460845",
+    "protocol.json": "6c13a522cdb74f5708c684503a4752be88bbf2d4e93ccf464ec06d86fa60d13b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

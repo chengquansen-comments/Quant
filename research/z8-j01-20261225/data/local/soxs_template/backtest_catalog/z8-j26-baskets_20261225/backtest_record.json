@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j26-baskets_20261225",
+  "title": "z8-j26-baskets_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "4cdebe1e41acef12c0eeebb010dffb99549e0c6f10c382c749517c6569028659",
+  "method_sources": {
+    "协议 · protocol.json": "e36b73e6b839100c6b2972470a658953fc1793d29c438d8fd4156ad8df575674",
+    "结果内记录 · results.json": "a8e3e80facd7aecb080594f20e364711ffcba73d4fcf21e8f4190ab43c8b0dd0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e36b73e6b839100c6b2972470a658953fc1793d29c438d8fd4156ad8df575674"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e36b73e6b839100c6b2972470a658953fc1793d29c438d8fd4156ad8df575674",
+    "results.json": "5daf5b839e885220f067fa8bf87663fe942ace6fd07a0748c736665d2ebf0c83"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"metrics.csv":"b9f9dd715a82e5795c63858dfd06f1f8620afaf3527232a9499cfecb4be3e688","paths.npz":"f940b0f58530de2c133f37a38ea6d6318098da241c9d51446263b67278771faf"},"audit_code":null,"protocol_sha256":"8d28c694bda7681be157a7c6629cb46ee9ade307bb6337f657fcfac550b9539e","results":{"forward":0,"paths":24},"strategy_id":"Z8.J28-J29-two","strategy_version":"0.1.0"}

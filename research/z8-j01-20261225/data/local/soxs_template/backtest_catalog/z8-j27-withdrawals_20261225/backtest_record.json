@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j27-withdrawals_20261225",
+  "title": "z8-j27-withdrawals_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "963eceb00f3e1e6164144692b3ca3df5563eae2cb79226f927dee8c2fc423b70",
+  "method_sources": {
+    "协议 · protocol.json": "be032b0983db2cca8a2e10ef7a0c4d0dd3526e264e7365932234093e1f10e053",
+    "结果内记录 · results.json": "748c666cbc0fd2201def093660fe4c352f390ca14f42d58a7cc552ec3661e776"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "be032b0983db2cca8a2e10ef7a0c4d0dd3526e264e7365932234093e1f10e053"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "be032b0983db2cca8a2e10ef7a0c4d0dd3526e264e7365932234093e1f10e053",
+    "results.json": "cf95074e866e5f15c371241f801395d4204937f3c77e4483e58d2c169cda4bde"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

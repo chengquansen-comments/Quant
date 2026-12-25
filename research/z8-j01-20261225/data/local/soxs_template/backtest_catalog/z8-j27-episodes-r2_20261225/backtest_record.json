@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j27-episodes-r2_20261225",
+  "title": "z8-j27-episodes-r2_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "71efa0b61b2ece7853011b4575be2e2db888ecfe80a253277432ca79b3a34468",
+  "method_sources": {
+    "协议 · protocol.json": "dacde158ea77471811a558bf80b97912060f31d292c101017e9a64189ecec3ab",
+    "结果内记录 · results.json": "6a46f36124e8b0196fd2b925c97bafcfc7b0d014a962ea2405a4fc95f7b15b09"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "dacde158ea77471811a558bf80b97912060f31d292c101017e9a64189ecec3ab"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "dacde158ea77471811a558bf80b97912060f31d292c101017e9a64189ecec3ab",
+    "results.json": "4a1d3de9dafc6cd503add7d82e8040e20942d97d51d35a5eeff6682c102b9136"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

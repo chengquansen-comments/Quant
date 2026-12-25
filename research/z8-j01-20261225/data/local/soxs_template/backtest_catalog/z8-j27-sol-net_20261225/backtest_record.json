@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j27-sol-net_20261225",
+  "title": "z8-j27-sol-net_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "ade7286f1deb4e3b976373ec87a9bedb358b0e1153f4095f59868fe92c6246d0",
+  "method_sources": {
+    "协议 · protocol.json": "a829ba8229e230400aa12f1344af9811c14fc74e7e8884f0a28b3067c5b176dd",
+    "结果内记录 · results.json": "9ba5888593415518e3d83c1c054d9b8ecf3b790dad711842e8ef3c71b513d5a9"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a829ba8229e230400aa12f1344af9811c14fc74e7e8884f0a28b3067c5b176dd"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a829ba8229e230400aa12f1344af9811c14fc74e7e8884f0a28b3067c5b176dd",
+    "results.json": "0778bd191304d3a5044abcd72844b98551b9bddaa2454920280d2edd0c8c5813"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

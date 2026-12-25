@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j29-paired_20261225",
+  "title": "J26—J29 · SOL 减仓的收益来源",
+  "status": "有结构化结果",
+  "methodology_sha256": "ea4bf6a27b7439cdf5cb5afb3e017a4993cbc3d18efb06766fa98c8fcfda71a6",
+  "method_sources": {
+    "协议 · protocol.json": "c74356439fbdfb4da9d57a6e2c9b5ff382cad7b07838d7cc6e9d2c00c61bab06",
+    "结果内记录 · results.json": "9b96eccc61b63945677f236ff54447766ab1d3bfcf71cce3761833db58edf247"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c74356439fbdfb4da9d57a6e2c9b5ff382cad7b07838d7cc6e9d2c00c61bab06"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c74356439fbdfb4da9d57a6e2c9b5ff382cad7b07838d7cc6e9d2c00c61bab06",
+    "report.md": "ed6843f51a1c99882810ff7964de23c7de40fd48f61c9fb474e1bb6e6da6d05f",
+    "results.json": "2248e497ddaa685dc7700da4bb3194b14e1342322e20e3bed7b8456bd973e941",
+    "state.json": "bfe1f57bb88beeb3339fd308a4fd9c00257e705bbfda10397614825a56bea8d6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
