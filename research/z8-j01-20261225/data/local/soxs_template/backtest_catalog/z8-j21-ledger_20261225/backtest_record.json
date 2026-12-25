@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j21-ledger_20261225",
+  "title": "z8-j21-ledger_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "115bebd983247f99dc8973fee414d96a0339516c76b1fb02c77d535fd012cadd",
+  "method_sources": {
+    "协议 · protocol.json": "d3accb79a484ed1e62cefaea84b0f9ef39128649a3064123f6352d981b482e04",
+    "结果内记录 · results.json": "17585fde18965a2c06dd8cfea8be298017a328faf008de584afc098ba9e0055e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d3accb79a484ed1e62cefaea84b0f9ef39128649a3064123f6352d981b482e04"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d3accb79a484ed1e62cefaea84b0f9ef39128649a3064123f6352d981b482e04",
+    "results.json": "603b04f5a4d7e67e0ced3da45608c8a1731bfbc7aabe6b9dc9c67744b13808f5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

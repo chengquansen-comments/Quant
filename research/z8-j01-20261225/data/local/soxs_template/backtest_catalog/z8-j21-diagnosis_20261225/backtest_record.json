@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j21-diagnosis_20261225",
+  "title": "J21 · J01 回撤与恢复归因",
+  "status": "有结构化结果",
+  "methodology_sha256": "3859fd7f500ce4a4595b89093743703cd7dc54f812ab5788f9ab75eeb2b719b9",
+  "method_sources": {
+    "协议 · protocol.json": "01862f565969631fc74020e20e8ddf36c8dd46ec11f8b9df57af3235845ba9d9",
+    "结果内记录 · results.json": "2a9548d780f4fac090ecbcd3d225026060d61d2f0fefbfa1aa516111e8d14a3d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "01862f565969631fc74020e20e8ddf36c8dd46ec11f8b9df57af3235845ba9d9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "01862f565969631fc74020e20e8ddf36c8dd46ec11f8b9df57af3235845ba9d9",
+    "report.md": "6f11e922b97c464c39ab693f4c9919c8368d17f1b64dd3bef1ce208003b900f8",
+    "results.json": "2f8629452eee552a67a080a0d8101b0c5e8ccd55c90fc18ee7b07a5e0264b497",
+    "state.json": "970a56cc31203a94c9e959e18a9157c91cb44338c393cb57d387e5fc617348d6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

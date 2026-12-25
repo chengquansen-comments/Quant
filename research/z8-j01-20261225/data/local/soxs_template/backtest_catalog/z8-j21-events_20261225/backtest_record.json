@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j21-events_20261225",
+  "title": "z8-j21-events_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "a8033afdcb5fb487edfa7149787c720bd9e82e7ff094bdc8497e030b94a84fcb",
+  "method_sources": {
+    "协议 · protocol.json": "b0abc16e48b11bc7599eab8bc65fb0c40906a6cd9a51676179461f338f671444",
+    "结果内记录 · results.json": "8446620d9791ef9a7e49694d442041d33574f3f5e57212955e711d4132ad22dc"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b0abc16e48b11bc7599eab8bc65fb0c40906a6cd9a51676179461f338f671444"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b0abc16e48b11bc7599eab8bc65fb0c40906a6cd9a51676179461f338f671444",
+    "results.json": "ee7a2832880624143ab5d8272ca99dee0ba1d03ac7b60574decedb46077fc048"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
