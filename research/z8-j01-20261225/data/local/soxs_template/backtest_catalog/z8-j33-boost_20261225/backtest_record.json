@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j33-boost_20261225",
+  "title": "z8-j33-boost_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "7395edd4d24149ec7829bc11c7eaddc399ff18b4fa792bb80ccaae726349c97e",
+  "method_sources": {
+    "协议 · protocol.json": "c0e387464b18728a9151f2616f01ef4fe5417e1f01fd3846e5cb1525562f9365",
+    "结果内记录 · results.json": "996c56f9ef8cb336d9695de8944bed25a80cf7672345ff8b01e9f1637e8c0a17"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c0e387464b18728a9151f2616f01ef4fe5417e1f01fd3846e5cb1525562f9365"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c0e387464b18728a9151f2616f01ef4fe5417e1f01fd3846e5cb1525562f9365",
+    "results.json": "00ce58b7dec94050e6f91183606f2518e810cb1737b73b3d4e62173f7d488040"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j34-36-audit-r2_20261225",
+  "title": "J32 至 J36 · 趋势、压力与现金管理",
+  "status": "有结构化结果",
+  "methodology_sha256": "aa254ab69df04863e089c42d3a72ca31988eba4d4fef515645dbe7ec1049bd23",
+  "method_sources": {
+    "协议 · protocol.json": "2d84cef5090c923806da7108ceaba5d61613b353d66edbf40a74b50ae30d2613",
+    "结果内记录 · results.json": "fb2a0aab92ed3f3a5f364b8c57e301ef3fb7983c8457a56573dee8e74b4e5741"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2d84cef5090c923806da7108ceaba5d61613b353d66edbf40a74b50ae30d2613"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2d84cef5090c923806da7108ceaba5d61613b353d66edbf40a74b50ae30d2613",
+    "report.md": "f0e04b78ba5e2994fa0f8042c6d14e8266f04810171980289a12578239b2e5d2",
+    "results.json": "d49845eb1ec488c9110cd43a54bdcc51e63dae75db0d7dd1f9cfd671cb71a4cb",
+    "state.json": "c23f65bc42b4ab6f53f4328dcfb49939d9aa908901f029c65dd757bb905fa014"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j34-36-native_20261225",
+  "title": "z8-j34-36-native_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "e884a95d0bc9b0d44bb5d455c8596b59e31918ffbc81f54d9c0e224680046354",
+  "method_sources": {
+    "协议 · protocol.json": "2a7b092c5fdcb71ade4caa4ccb3e14f865462c611c6f183a94daa59af805cb72"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2a7b092c5fdcb71ade4caa4ccb3e14f865462c611c6f183a94daa59af805cb72"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "41d3f1c7d14c6b93a5915a2f2f71260a30ddcc1f7ae038e256dff509c605954e",
+    "protocol.json": "2a7b092c5fdcb71ade4caa4ccb3e14f865462c611c6f183a94daa59af805cb72"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

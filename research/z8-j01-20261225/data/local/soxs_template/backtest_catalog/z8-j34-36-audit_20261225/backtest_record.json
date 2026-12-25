@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j34-36-audit_20261225",
+  "title": "z8-j34-36-audit_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "825dedf1ad26322547631f187cf2a811b6ee7647c889fa84fa10b9e9082ec5d2",
+  "method_sources": {
+    "协议 · protocol.json": "e2455c8b56aed43d2bcf48628b23a24e7d33017bc66d247a54e757df0a3b67cb"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e2455c8b56aed43d2bcf48628b23a24e7d33017bc66d247a54e757df0a3b67cb"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "dbc10f77f8ba5e2e4bcdb46d9354fdea38c77fcc8a3801076188e076ee16004c",
+    "protocol.json": "e2455c8b56aed43d2bcf48628b23a24e7d33017bc66d247a54e757df0a3b67cb"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
