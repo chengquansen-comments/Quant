@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j15-17-segments_20261225",
+  "title": "z8-j15-17-segments_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "adbf9917cec3f0391cab873d89f78f7c836c9a3753cbe7d7096f4f4caf59090d",
+  "method_sources": {
+    "协议 · protocol.json": "75e7b617181ebd0aaaab6e0323b4017fc17d04e5792aeb06b4ba0e6057f23942"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "75e7b617181ebd0aaaab6e0323b4017fc17d04e5792aeb06b4ba0e6057f23942"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "9b47932f9ad63bcde78409ea1aa319d4f56b41a7e255ff77df1b7b27029e0d02",
+    "protocol.json": "75e7b617181ebd0aaaab6e0323b4017fc17d04e5792aeb06b4ba0e6057f23942"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

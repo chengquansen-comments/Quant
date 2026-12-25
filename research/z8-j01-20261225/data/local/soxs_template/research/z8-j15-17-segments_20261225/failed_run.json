@@ -1,0 +1,1 @@
+{"error":"分段输出 peak 字段重名，未形成分段结果。将最大币种敞口字段改称 peak_coin，保留净值峰值日期。无策略或行情变更。","protocol_sha256":"75e7b617181ebd0aaaab6e0323b4017fc17d04e5792aeb06b4ba0e6057f23942","strategy_id":"Z8.J15-J17-segments"}

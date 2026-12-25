@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j15-17-evidence_20261225",
+  "title": "J15 至 J17 与 J01 的集中度及回撤检验",
+  "status": "有结构化结果",
+  "methodology_sha256": "a027b550d78b5de62aaaa4da508cce04b20e285f44c29c5b359d730364e925bc",
+  "method_sources": {
+    "协议 · protocol.json": "18bf5e3c6600159b6f69fb6ff645fd85d483e0ada75199f7cc483ee850ed8aaf",
+    "结果内记录 · results.json": "7e681383ed6ffdb7dc43bcd792b6d06a8ef125565885d1c314c8cf65c7fd40b4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "18bf5e3c6600159b6f69fb6ff645fd85d483e0ada75199f7cc483ee850ed8aaf"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "18bf5e3c6600159b6f69fb6ff645fd85d483e0ada75199f7cc483ee850ed8aaf",
+    "report.md": "6a72c984eb0e5a08a3bc75b0d502e910581d42884c41c07e1c3208a77aea9824",
+    "results.json": "aca9f03c1366dc409de94cfffa51edbf62460acf45b4cceaf716662e2ad78bde",
+    "state.json": "2087d2b6c4a8edc2b91191c5434dce06625c16fd24dd2e6765e3dbc0819e64bc"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
