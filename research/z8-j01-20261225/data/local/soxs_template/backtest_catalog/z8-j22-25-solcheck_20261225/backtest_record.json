@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j22-25-solcheck_20261225",
+  "title": "z8-j22-25-solcheck_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "eaa43e9aadbaafba96c4d01f6fd4596a56b0ec013b22a22a0b1199bc93ff492e",
+  "method_sources": {
+    "协议 · protocol.json": "6a8c2e5046230a0381bd272880f0ad784c5dbe9858acb9bb64da00de51cd02b3",
+    "结果内记录 · results.json": "834d423605c235667e1a7490498b6163c47020d923cf515df251c56969c0004b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6a8c2e5046230a0381bd272880f0ad784c5dbe9858acb9bb64da00de51cd02b3"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6a8c2e5046230a0381bd272880f0ad784c5dbe9858acb9bb64da00de51cd02b3",
+    "results.json": "b998acf2dcd5fbe8934e6aae919c90ebe96386b8f5e50cc39b3a5b9ffe0d5acd"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

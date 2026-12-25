@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j22-25-events_20261225",
+  "title": "J22 至 J25 · V7 同向敞口、恢复与 SOL 存量检验",
+  "status": "有结构化结果",
+  "methodology_sha256": "12db2018392839a007ff4a1972126ef695232ef502fe9cf029fbdf3eeb69d02a",
+  "method_sources": {
+    "协议 · protocol.json": "e30b7929ea7c72bbea2b48f684518be6e2550944642328250bfa4330d4494c81",
+    "结果内记录 · results.json": "b4761d3584e24dbfd13bb22c11922671b14d7ff1c15f71cc1da524028f09d055"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e30b7929ea7c72bbea2b48f684518be6e2550944642328250bfa4330d4494c81"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e30b7929ea7c72bbea2b48f684518be6e2550944642328250bfa4330d4494c81",
+    "report.md": "598ac699b214a2503f7a16bf3d2130882935ecbb81fa32244385f684715a6a4b",
+    "results.json": "525a8a31f0dba0987d5c0874d4e183d5a9f557f11168dd43840e9cb3ae51d7bc",
+    "state.json": "839323dba7d25f76a773fd401cc700b8fefb84515a86962c95a7c78659e7a792"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

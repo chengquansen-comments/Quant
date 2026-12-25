@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"matched.csv":"faa1ad638d88ab4d2adf8869bd082cf56750c6a941a6448acaec3db97175848e","nav.npz":"0c7a84da468491800cc1d9a882c3436aade0aed697544efdb69c2c45650a91e6"},"audit_code":null,"protocol_sha256":"6a8c2e5046230a0381bd272880f0ad784c5dbe9858acb9bb64da00de51cd02b3","results":{"forward":0,"paths":4},"strategy_id":"Z8.J25-period-matched","strategy_version":"0.1.0"}

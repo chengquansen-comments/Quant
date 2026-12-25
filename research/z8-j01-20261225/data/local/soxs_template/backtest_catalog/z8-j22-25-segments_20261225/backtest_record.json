@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j22-25-segments_20261225",
+  "title": "z8-j22-25-segments_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "7d6b09898ca001e51c652fbdd5c2122d841e68deb230b12e8c57b3df46c67226",
+  "method_sources": {
+    "协议 · protocol.json": "4a7c999943cb92937fb90486a3bb8b737bc3d609d83847613a5c0131bc6ec3f6",
+    "结果内记录 · results.json": "58f0f6e74ac30a238a7bd5d4a1812b7d700ab5150f393fa6c6a4ae217ef8ba9a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4a7c999943cb92937fb90486a3bb8b737bc3d609d83847613a5c0131bc6ec3f6"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4a7c999943cb92937fb90486a3bb8b737bc3d609d83847613a5c0131bc6ec3f6",
+    "results.json": "cc968bbc1bb7f63c5a1c56c07642cd298f98076aa4724d207f4484dfd50605cd"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

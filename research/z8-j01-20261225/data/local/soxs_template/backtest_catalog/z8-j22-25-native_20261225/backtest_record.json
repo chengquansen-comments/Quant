@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j22-25-native_20261225",
+  "title": "z8-j22-25-native_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "bcb2090bae31a70c6e0cdc14923a6da9057fdc72d0e0ca7e28564996d105bf24",
+  "method_sources": {
+    "协议 · protocol.json": "f66a15f7770dd7d3b837696a87e83ef5c41df93a4868f6ea3d12d7133a42fc4d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f66a15f7770dd7d3b837696a87e83ef5c41df93a4868f6ea3d12d7133a42fc4d"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "30f60ac5b8b0e476154ebe754243351bd90f73db67a8743804ad4b1f0ac4843b",
+    "protocol.json": "f66a15f7770dd7d3b837696a87e83ef5c41df93a4868f6ea3d12d7133a42fc4d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
