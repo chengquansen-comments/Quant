@@ -1,0 +1,67 @@
+# Z8.J01 · 195＋第三仓 351＋加密 355
+
+[交互报告 · 下载后打开](data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/J01.html) · [组合配置](data/local/soxs_template/research/z8-jmix195-audit_20261225/J01.json) · [版本与指标表](data/local/soxs_template/research/z8-jmix195-audit_20261225/report.md) · [稳健性](data/local/soxs_template/research/z8-jmix195-audit_20261225/summary.csv) · [原生合约](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/native.csv)
+
+主方案 Z8.J01-vote-style25@0.1.0。底仓是无 BRK、空余保留现金的 195，报价对照使用 Z8.259-V18。第三仓沿用 Z8.351-vote，仅在第三仓无库存、无新增空间时按 63/126/252 日投票给两核心分配增强。加密用 Z8.355-style-fast-center25 的 314 许可、332 转配和 345 首挂。旧的同号加密 351-mean 仅为早期歧义时跑过的独立对照，J01 不加载它的交易目标。J02/J03 不是本次建议，不进入 J01 的择时验证，搜索历史仍保留。
+
+采用来源一致的 2021-10-06 至 2026-12-10 历史，10 万 U 单一账户持续复利。长期 V7 日收益代理及第三仓次开价成交，原生合约 2026-07-29 至 12-10 重新开账。复用冻结时钟，不回填 12 月 24 日的新时钟。主压单边 10/30 基点。
+
+|组合|年化主 / 压|逐日回撤主 / 压|
+|---|---|---|
+|195|242.83% / 212.97%|22.29% / 25.28%|
+|195＋第三仓351|256.89% / 225.62%|22.30% / 25.74%|
+|195＋加密355|260.35% / 228.37%|22.48% / 23.91%|
+|联合|276.22% / 243.65%|22.38% / 23.55%|
+
+相比 195＋加密 355，平均敞口配平的期末优势为 8.51% / 9.31%，实际撤回前三组仍有 8.75% / 9.02%。但主成本 126 期正排只赢五成，前三正贡献合计超过六成。延迟或换仓受阻时回撤恶化，原生短窗主成本 10 万 U 累计 48.41%，最大回撤 14.08%。研究观察，无独立前瞻，未改登记和委托。
+
+## 复现与范围
+
+[离线校验工具](verify_j01.py) 仅需 Python 和 NumPy，执行 `python verify_j01.py` 复核 [文件清单](manifest.json)、净值、逐腿损益、资金守恒与原生重开账。完整重新撮合依赖原项目中各前序实验、冻结行情、分钟缓存和本地版本。以 `python -B -m tools.soxs_template.模块名` 依次执行 z8_jmix_run、z8_jmix_check_r2、z8_jmix_history、z8_jmix_audit、z8_jmix_report。首版现金对照因与冻结预留不符而中止，失败记录和代码仅为审计留档。第二版在相同预留和倍率下重算核心成交。未上传私有账户数据或大体积原始行情。
+
+## 文件索引
+
+- [data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/J01.binding.json](data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/J01.binding.json)
+- [data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/J01.html](data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/J01.html)
+- [data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-jmix195-audit_20261225/backtest_record.json)
+- [data/local/soxs_template/backtest_catalog/z8-jmix195-check-r2_20261225/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-jmix195-check-r2_20261225/backtest_record.json)
+- [data/local/soxs_template/backtest_catalog/z8-jmix195-check_20261225/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-jmix195-check_20261225/backtest_record.json)
+- [data/local/soxs_template/backtest_catalog/z8-jmix195-history_20261225/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-jmix195-history_20261225/backtest_record.json)
+- [data/local/soxs_template/backtest_catalog/z8-jmix195_20261225/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-jmix195_20261225/backtest_record.json)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/J01.json](data/local/soxs_template/research/z8-jmix195-audit_20261225/J01.json)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/credit.csv](data/local/soxs_template/research/z8-jmix195-audit_20261225/credit.csv)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/protocol.json](data/local/soxs_template/research/z8-jmix195-audit_20261225/protocol.json)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/replacements.csv](data/local/soxs_template/research/z8-jmix195-audit_20261225/replacements.csv)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/report.md](data/local/soxs_template/research/z8-jmix195-audit_20261225/report.md)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/results.json](data/local/soxs_template/research/z8-jmix195-audit_20261225/results.json)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/summary.csv](data/local/soxs_template/research/z8-jmix195-audit_20261225/summary.csv)
+- [data/local/soxs_template/research/z8-jmix195-audit_20261225/year.csv](data/local/soxs_template/research/z8-jmix195-audit_20261225/year.csv)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/contrast.csv](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/contrast.csv)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/contrast.npz](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/contrast.npz)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/events.csv](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/events.csv)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/native.csv](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/native.csv)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/native.npz](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/native.npz)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/plans.json](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/plans.json)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/protocol.json](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/protocol.json)
+- [data/local/soxs_template/research/z8-jmix195-check-r2_20261225/results.json](data/local/soxs_template/research/z8-jmix195-check-r2_20261225/results.json)
+- [data/local/soxs_template/research/z8-jmix195-check_20261225/events.csv](data/local/soxs_template/research/z8-jmix195-check_20261225/events.csv)
+- [data/local/soxs_template/research/z8-jmix195-check_20261225/failed_run.json](data/local/soxs_template/research/z8-jmix195-check_20261225/failed_run.json)
+- [data/local/soxs_template/research/z8-jmix195-check_20261225/plans.json](data/local/soxs_template/research/z8-jmix195-check_20261225/plans.json)
+- [data/local/soxs_template/research/z8-jmix195-check_20261225/protocol.json](data/local/soxs_template/research/z8-jmix195-check_20261225/protocol.json)
+- [data/local/soxs_template/research/z8-jmix195-history_20261225/history.csv](data/local/soxs_template/research/z8-jmix195-history_20261225/history.csv)
+- [data/local/soxs_template/research/z8-jmix195-history_20261225/protocol.json](data/local/soxs_template/research/z8-jmix195-history_20261225/protocol.json)
+- [data/local/soxs_template/research/z8-jmix195-history_20261225/results.json](data/local/soxs_template/research/z8-jmix195-history_20261225/results.json)
+- [data/local/soxs_template/research/z8-jmix195_20261225/ledger.csv](data/local/soxs_template/research/z8-jmix195_20261225/ledger.csv)
+- [data/local/soxs_template/research/z8-jmix195_20261225/main_targets.npz](data/local/soxs_template/research/z8-jmix195_20261225/main_targets.npz)
+- [data/local/soxs_template/research/z8-jmix195_20261225/metrics.csv](data/local/soxs_template/research/z8-jmix195_20261225/metrics.csv)
+- [data/local/soxs_template/research/z8-jmix195_20261225/paths.npz](data/local/soxs_template/research/z8-jmix195_20261225/paths.npz)
+- [data/local/soxs_template/research/z8-jmix195_20261225/protocol.json](data/local/soxs_template/research/z8-jmix195_20261225/protocol.json)
+- [data/local/soxs_template/research/z8-jmix195_20261225/results.json](data/local/soxs_template/research/z8-jmix195_20261225/results.json)
+- [data/local/soxs_template/research/z8-jmix195_20261225/stress_targets.npz](data/local/soxs_template/research/z8-jmix195_20261225/stress_targets.npz)
+- [tools/soxs_template/z8_jmix.py](tools/soxs_template/z8_jmix.py)
+- [tools/soxs_template/z8_jmix_audit.py](tools/soxs_template/z8_jmix_audit.py)
+- [tools/soxs_template/z8_jmix_check.py](tools/soxs_template/z8_jmix_check.py)
+- [tools/soxs_template/z8_jmix_check_r2.py](tools/soxs_template/z8_jmix_check_r2.py)
+- [tools/soxs_template/z8_jmix_history.py](tools/soxs_template/z8_jmix_history.py)
+- [tools/soxs_template/z8_jmix_report.py](tools/soxs_template/z8_jmix_report.py)
+- [tools/soxs_template/z8_jmix_run.py](tools/soxs_template/z8_jmix_run.py)

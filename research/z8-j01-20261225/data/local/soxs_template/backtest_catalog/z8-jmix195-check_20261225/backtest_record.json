@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jmix195-check_20261225",
+  "title": "z8-jmix195-check_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "7bc0e9f0f3067034a04b2330c2c8d8b0c66e9bdbc1ee0c23260932f5a7390fa3",
+  "method_sources": {
+    "协议 · protocol.json": "2fb5265cdf3b78ae72e3d73903d03058cf69b8d3a0d3e39658c3f90e82cc2451"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2fb5265cdf3b78ae72e3d73903d03058cf69b8d3a0d3e39658c3f90e82cc2451"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "df0caed1bb15e652596de5bf1f6d45c71199b73d8993225f932f8b5485d2d24a",
+    "protocol.json": "2fb5265cdf3b78ae72e3d73903d03058cf69b8d3a0d3e39658c3f90e82cc2451"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jmix195-audit_20261225",
+  "title": "J01｜195＋第三仓 351＋加密 355",
+  "status": "有结构化结果",
+  "methodology_sha256": "5c698a34d27988a682ce673f8de20435feb3947fa5570977944c90d884b1c146",
+  "method_sources": {
+    "协议 · protocol.json": "ac02cbac54a4b063347961e52639a20b6b083e57ad77a7b15149a09e0216a21c",
+    "结果内记录 · results.json": "122daed94ac754832620d380d76d74ea98f0929d4796d80c1205af48dc28d01b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ac02cbac54a4b063347961e52639a20b6b083e57ad77a7b15149a09e0216a21c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ac02cbac54a4b063347961e52639a20b6b083e57ad77a7b15149a09e0216a21c",
+    "report.md": "7116b716038d1b75de683ef7065c64209a2a99285e2a58994870dd1b3e0b6009",
+    "results.json": "d96244da99a31f8103ed3e523906b920e79d45ee19340fbe397db7355a78b809"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
