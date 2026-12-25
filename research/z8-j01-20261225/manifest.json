@@ -43,7 +43,7 @@
  "data/local/soxs_template/research/z8-jmix195_20261225/results.json": "3853b6c557d102dc2c430b86c5a7cb66c4a82051e5bb782fdc1aba7ade6289c7",
  "data/local/soxs_template/research/z8-jmix195_20261225/stress_targets.npz": "007b13fe433339fa278c1a1b0f6c1b1edd32141bca31d8a385eead6197f6e742",
  "data/local/soxs_template/backtest_catalog/z8-jmix195_20261225/backtest_record.json": "58e880f5264457f3979b3dcf79d162fdf8f83ab702f06fe55d70699a3bbce124",
- "README.md": "4469770241d589406be3361966a37825bf0d1f7fd4d3553bd604532a7104e683",
+ "README.md": "2215d0d1e643be281aab24b62efdf58a959d5be6e21516808f546dd9ab5741d6",
  "verify_j01.py": "b418f7d907031002a71773f8a85461b8e36a77a089d3d91871a4fc1519d30a3b",
  "tools/soxs_template/z8_jrob_audit.py": "1fa234071cef8126bfcbc100279e29797c4435647d35cd5c36c490b001051c40",
  "tools/soxs_template/z8_jrob_cap_checks.py": "a94ab4422e43fe8ca17f45dfb7e6f740f4b55f4b86d6de07f96bd1a58c763ba3",
@@ -747,5 +747,6 @@
  "tools/soxs_template/test_z8_j01_official.py": "28dac422aa43313cf1a13d785aa5713a1b191913e1a40d95f312144c1c7003db",
  "runbooks/j01-official-review.md": "6af967ef10bca2ea10c3d88915032786a043f1fdf317f7309279df00cda93af6",
  "rules.md": "fa66fae3c7951d4a1596407122bc79e9f92095614cea5d7e3902d2014d177039",
- "J01-official.md": "acfcf3e022936ff776180b5a81c8f5b416d7bcacd8a68c25d17d788d05bfbf55"
+ "J01-official.md": "acfcf3e022936ff776180b5a81c8f5b416d7bcacd8a68c25d17d788d05bfbf55",
+ "J01-guide.md": "5279a184d73e7463baeb15534a65afcae8fc9f65cab24beeb3b6d94bcc43f26a"
 }
