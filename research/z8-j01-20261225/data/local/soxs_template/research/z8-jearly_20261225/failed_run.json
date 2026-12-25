@@ -1,0 +1,1 @@
+{"error":"初次对照把50%新目标上限误当作旧仓市值上限，价格漂移后触发断言。改为分别核对目标与尚未平仓的预留。","protocol_sha256":"f6e7dbb09121549186cba645d31a84dfb773e31dcb4f1186a4cbb4c8989e2464","strategy_id":"Z8.JX-early"}

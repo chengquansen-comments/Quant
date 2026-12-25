@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jholdout_20261225",
+  "title": "J01 能否跨资产保留收益优势",
+  "status": "有结构化结果",
+  "methodology_sha256": "7e25d6409adb357fe6227007925af2068ebbe9f26939b9db7e34b2026928de4f",
+  "method_sources": {
+    "协议 · protocol.json": "bfd7f545bc48f9c0084c6ad31cbbc26dd409f7acd59e603b83979c131b76a822",
+    "结果内记录 · results.json": "169feb4dee6247537c0692c9d941fe47596a2c5577cde326c0b437f8e2e4d4ef"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "bfd7f545bc48f9c0084c6ad31cbbc26dd409f7acd59e603b83979c131b76a822"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "bfd7f545bc48f9c0084c6ad31cbbc26dd409f7acd59e603b83979c131b76a822",
+    "report.md": "98aad140cbd5a2b778b581f115293543ee43fb8ab4895a1e7c6323633c5092e5",
+    "results.json": "10f5450b7341f42ad573005199f85d8d59a48fdea05ec11ee48f3302f850fcb5",
+    "state.json": "d9fea1d305a03d0c4de4b85a4f348b54098789597e10d40cd9a5eacd1546573f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

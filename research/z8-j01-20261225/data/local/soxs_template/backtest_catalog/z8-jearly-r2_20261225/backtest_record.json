@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jearly-r2_20261225",
+  "title": "z8-jearly-r2_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "1b40ce0b74a1fb2c2d416f880cf4ac70611b04b27cd19dc8832f744c6bb560b2",
+  "method_sources": {
+    "协议 · protocol.json": "15d27d9682275e57d9521e2d18ade399d2765925c0378608d1aad0b9e0787ec0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "15d27d9682275e57d9521e2d18ade399d2765925c0378608d1aad0b9e0787ec0"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "2dab0442421fe5cbfcc694c4b408d986e28d8931c2827e36df74af5649f5dd78",
+    "protocol.json": "15d27d9682275e57d9521e2d18ade399d2765925c0378608d1aad0b9e0787ec0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

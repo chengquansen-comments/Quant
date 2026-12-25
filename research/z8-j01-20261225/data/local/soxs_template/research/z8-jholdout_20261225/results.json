@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"metrics.csv":"fd08b1f4c2288fd8cef8e162529d9569eadf2ad9f568407909696966fe6594ad","paths.npz":"5b0055d7124d73acdb7a754e4a157ee8903a01dd26439133d760fee11ccd0a8a"},"audit_code":null,"protocol_sha256":"bfd7f545bc48f9c0084c6ad31cbbc26dd409f7acd59e603b83979c131b76a822","results":{"forward":0,"total":48},"strategy_id":"Z8.JX-portfolios","strategy_version":"0.1.0"}

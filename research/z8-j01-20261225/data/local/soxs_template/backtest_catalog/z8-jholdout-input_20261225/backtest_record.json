@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jholdout-input_20261225",
+  "title": "z8-jholdout-input_20261225",
+  "status": "原档记录失败",
+  "methodology_sha256": "f0b57a65437aeb896bd940f48e768ea4fc2edc1835e01a8a3567acfa7e755834",
+  "method_sources": {
+    "协议 · protocol.json": "9ba791781ac4de574a24b6b70d6b7d8a0da87e553ea497e249a0d7f5d73700a6"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9ba791781ac4de574a24b6b70d6b7d8a0da87e553ea497e249a0d7f5d73700a6"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "50bd16886924bf895d44bc9dd6dbb8c85fc45524a1b59ea8f6b0050fc13fff37",
+    "protocol.json": "9ba791781ac4de574a24b6b70d6b7d8a0da87e553ea497e249a0d7f5d73700a6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

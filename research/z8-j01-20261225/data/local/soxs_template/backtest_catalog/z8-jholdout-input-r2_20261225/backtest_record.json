@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jholdout-input-r2_20261225",
+  "title": "z8-jholdout-input-r2_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "6b8bbebbf89a6b53bd7b388dd890f806eaae016fe9e4b5f2bbe8cfa28bbcc1eb",
+  "method_sources": {
+    "协议 · protocol.json": "2b47c314d46d2aa663dc42237a1f3696026709dd45fb673904b42d6bcd08d347",
+    "结果内记录 · results.json": "020b0d7ae3531b927909f8359f3531b207a7379acf42e887ad9f323b5867a0e2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2b47c314d46d2aa663dc42237a1f3696026709dd45fb673904b42d6bcd08d347"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2b47c314d46d2aa663dc42237a1f3696026709dd45fb673904b42d6bcd08d347",
+    "results.json": "9e172b486cb232a323e1433320dd7e407d5fc913394502c22f27a6528684366c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
