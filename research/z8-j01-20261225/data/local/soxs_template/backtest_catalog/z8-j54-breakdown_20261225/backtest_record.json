@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-j54-breakdown_20261225",
+  "title": "z8-j54-breakdown_20261225",
+  "status": "有结构化结果",
+  "methodology_sha256": "e4d2bf0381ea2d9360f6c8d557b380fbe34b30c1a2429b94a7983171c3330be0",
+  "method_sources": {
+    "协议 · protocol.json": "148bd6420896626cfc2cef5c70fcf4e86352a7ac03299d436662a229e47ad139",
+    "结果内记录 · results.json": "afeb972e57a84ba7ce290d5e07f8ec2f6c8f48c2da0bc185fbcdf3163bdf964b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "148bd6420896626cfc2cef5c70fcf4e86352a7ac03299d436662a229e47ad139"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "148bd6420896626cfc2cef5c70fcf4e86352a7ac03299d436662a229e47ad139",
+    "results.json": "13be674861f02a13f1ce3b3d51d2908b074a6c5b36f1e3d8c49ee9886cdc4b0e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
