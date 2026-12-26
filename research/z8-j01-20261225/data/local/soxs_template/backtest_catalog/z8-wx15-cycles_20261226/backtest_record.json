@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx15-cycles_20261226",
+  "title": "z8-wx15-cycles_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "3c19bc7f545633b50369ac4ef03a37937d17b965275ff7d84565d74fa529804a",
+  "method_sources": {
+    "协议 · protocol.json": "92a11e6eef90b1b610ad10330086c66ea40a0d526309b9825e4a711bb11aae32",
+    "结果内记录 · results.json": "27a0bcceb4e35b34a33a570f17f8d64c40287f65cdf65439ce8a3bef36eaf3f3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "92a11e6eef90b1b610ad10330086c66ea40a0d526309b9825e4a711bb11aae32"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "92a11e6eef90b1b610ad10330086c66ea40a0d526309b9825e4a711bb11aae32",
+    "results.json": "75ae92d3cd8c36be3c675d8de5b89543f458ae3d6878655820cf93960c186384"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

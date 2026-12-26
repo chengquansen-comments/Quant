@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx17-order_20261226",
+  "title": "WX15—WX17　五行流转、周期与势能",
+  "status": "有结构化结果",
+  "methodology_sha256": "5b6efae3976d37290a0edc8da63193e8969bd11271290c9aebc938a9954d7cbe",
+  "method_sources": {
+    "协议 · protocol.json": "80f4270c26a36f8cd47612f1e1aa8b4058a1688f45619c2e644acbbca857c00f",
+    "结果内记录 · results.json": "2f92d9d1d4ed6df5ac9ea0b4a5f72ba67c1d51d647bd6a4cf87574ad02303848"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "80f4270c26a36f8cd47612f1e1aa8b4058a1688f45619c2e644acbbca857c00f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "80f4270c26a36f8cd47612f1e1aa8b4058a1688f45619c2e644acbbca857c00f",
+    "report.md": "a1c8cad1b2b136743b53e30fa0b03749585dbe38755e63d2796ce59003a10004",
+    "results.json": "85f4182909a17a7f14a64ae563bf76a2789943e74238fbb11eab072d0dcef6a9",
+    "state.json": "49bea1ed12618bdeedc41f9ccbbbe0a072d7640982d7b7d9fd085975f77c8fc9"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

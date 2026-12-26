@@ -1,0 +1,1 @@
+{"error":"行情峰值日期与组合盈利峰值使用同一字段名，首次汇总中止。拆为peak和book_peak，其他定义与判据不变。","protocol_sha256":"ff78b8e465ef3150fad6393fad46f074224d9db78b7d7f57e66adae0395351bd"}
