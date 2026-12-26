@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-sw03-fix_20261226",
+  "title": "z8-sw03-fix_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "d679463bee77f0028c979d024ca57c0072ccb8a65494db2580853e31ba3c0fbd",
+  "method_sources": {
+    "协议 · protocol.json": "31147126d5f1e422add77a11c6c7f779df817c7c2d17e6d2a1e7451bfa33d7b2",
+    "结果内记录 · results.json": "e98aa6e8c775aaaf04e73c0548ae62ffaba630f03ae28c5dba817331d9456e60"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "31147126d5f1e422add77a11c6c7f779df817c7c2d17e6d2a1e7451bfa33d7b2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "31147126d5f1e422add77a11c6c7f779df817c7c2d17e6d2a1e7451bfa33d7b2",
+    "results.json": "ee0d687bed20375609dc4ac591705b8ba003a53124234cbe93bccb408dffb0f6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

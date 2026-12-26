@@ -1,0 +1,9 @@
+﻿cost,width,side,wins,count,fraction,joint,remainder,status
+main,126,head,3,10,0.3,4,40,未通过
+main,126,tail,4,10,0.4,3,40,未通过
+main,252,head,3,5,0.6,3,40,通过
+main,252,tail,3,5,0.6,2,40,通过
+stress,126,head,2,10,0.2,2,40,未通过
+stress,126,tail,3,10,0.3,1,40,未通过
+stress,252,head,2,5,0.4,1,40,未通过
+stress,252,tail,3,5,0.6,1,40,通过
