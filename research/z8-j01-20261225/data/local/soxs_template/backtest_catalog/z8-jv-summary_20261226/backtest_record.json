@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jv-summary_20261226",
+  "title": "JV01–04 · 双核心与三币倒波动率对照",
+  "status": "有结构化结果",
+  "methodology_sha256": "b6f218837864f010a02d6e895803180f8cb8f6ebea0fd5b2294c03080cf51e44",
+  "method_sources": {
+    "协议 · protocol.json": "080d5e532d876eb408e2c8a2bf75ea7a9ba17a7ace96d73aa52385ad692d1fbe",
+    "结果内记录 · results.json": "0cd69fdae419a2eaf5643b212b6e5e000ac843700743e264954b07e306c9bbc9"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "080d5e532d876eb408e2c8a2bf75ea7a9ba17a7ace96d73aa52385ad692d1fbe"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "080d5e532d876eb408e2c8a2bf75ea7a9ba17a7ace96d73aa52385ad692d1fbe",
+    "report.md": "c7a5f92bd958327dfb886a40841f39776488d59728f1ae5c346742e4db7c00bb",
+    "results.json": "0cb5397cc3c30a15c97aa74995c2014f4c1e367cde05a04af6ae8768919ca652",
+    "state.json": "ad68d619750ee04eb87f826b5d02651047659d7e3754d14f0e34c67d4c8a16d1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

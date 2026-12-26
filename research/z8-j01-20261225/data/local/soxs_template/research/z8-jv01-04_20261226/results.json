@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"metrics.csv":"72f94f7fda27ad7252339bcaf9b7a30a8e23d41c67c723d2a5bafe5352087e4a","paths.npz":"308c00fb43b338edbe938d19c12f99a5e61a21dddbadfa7866b5bf8f8f6cfb37"},"audit_code":null,"protocol_sha256":"409b2d1d9fa81e4776c47ef357dcb61bc7d824c041d9d0bffd27bd3b7ed721a0","results":{"count":158,"forward":0},"strategy_id":"Z8.JV01-04-replay","strategy_version":"0.1.0"}

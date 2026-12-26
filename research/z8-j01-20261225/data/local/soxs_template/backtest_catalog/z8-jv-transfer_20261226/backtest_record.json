@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jv-transfer_20261226",
+  "title": "z8-jv-transfer_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "3d51651532678e6f412984bed412c203dc5d4672106d70a91819d415f5e0ba8f",
+  "method_sources": {
+    "协议 · protocol.json": "2a32e8800c7f097520dec2565d2e1821d088b3750e4b8a859513f081c638715d",
+    "结果内记录 · results.json": "5366fa60c5bdcacb397420e539608ee2931bb8a614b98ca359e0cfac0f0b27e0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2a32e8800c7f097520dec2565d2e1821d088b3750e4b8a859513f081c638715d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2a32e8800c7f097520dec2565d2e1821d088b3750e4b8a859513f081c638715d",
+    "results.json": "0e95a9a16f2d23823c7275e9aea2250f83348c76a4d182aee3e689585ca2952c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

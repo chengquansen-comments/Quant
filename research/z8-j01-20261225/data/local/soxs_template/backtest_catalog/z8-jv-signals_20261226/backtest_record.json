@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jv-signals_20261226",
+  "title": "z8-jv-signals_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "1b4c73b0b7e9738385d40c44a481397f43414deb6f9e00b237473eb766b62317",
+  "method_sources": {
+    "协议 · protocol.json": "49e30392579eb350ec9cf3e02a2039ce50ccd5fc9c3492855126c2a1383fa546",
+    "结果内记录 · results.json": "b735ecafeb787237a6a9ce8a7c37e50e6f52036f7e894fb280649c33df436d78"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "49e30392579eb350ec9cf3e02a2039ce50ccd5fc9c3492855126c2a1383fa546"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "49e30392579eb350ec9cf3e02a2039ce50ccd5fc9c3492855126c2a1383fa546",
+    "results.json": "17621769dd1f7d3e51d8f1571cc70be60d7e040d10d446f56e902f9f821b8aa1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

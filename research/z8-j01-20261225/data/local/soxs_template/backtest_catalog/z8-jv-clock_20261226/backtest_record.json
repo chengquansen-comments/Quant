@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jv-clock_20261226",
+  "title": "z8-jv-clock_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "8e9c732bf498009038a75034032a7d56ac20c86b75cef84676e956750bc0ae98",
+  "method_sources": {
+    "协议 · protocol.json": "dea9b2aa11dff1a52b841fa630a19d8ebfe0aa1f449bd49eb6f35fea3c880422",
+    "结果内记录 · results.json": "da57b1077cb2cbb0ef95201633db55058cb7dec57fa9bef6a33bfbf811384572"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "dea9b2aa11dff1a52b841fa630a19d8ebfe0aa1f449bd49eb6f35fea3c880422"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "dea9b2aa11dff1a52b841fa630a19d8ebfe0aa1f449bd49eb6f35fea3c880422",
+    "results.json": "d2a56be554db35b9684d837f510292412b2c4ff74a2e20ed846d144e89c7bcca"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
