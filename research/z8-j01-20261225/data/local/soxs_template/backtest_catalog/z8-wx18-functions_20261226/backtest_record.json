@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx18-functions_20261226",
+  "title": "z8-wx18-functions_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "38bd14445e4e9ec4e4d195dc2e3c38637e0acff0d9f88f2009dd2bac2ac7f449",
+  "method_sources": {
+    "协议 · protocol.json": "bb8297f2656484e651496500b14ed8e8ad5a7d76697c68748e9a9a64c21b8c70",
+    "结果内记录 · results.json": "5d7eea3698bfb67f57edd2e3f3d81fe68e0eee524b64c4dfb909e82783ac257f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "bb8297f2656484e651496500b14ed8e8ad5a7d76697c68748e9a9a64c21b8c70"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "bb8297f2656484e651496500b14ed8e8ad5a7d76697c68748e9a9a64c21b8c70",
+    "results.json": "8a3f15ddaaa9abc9ae5341f54dd3d725c84f78643047df940b424a84e001af7c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

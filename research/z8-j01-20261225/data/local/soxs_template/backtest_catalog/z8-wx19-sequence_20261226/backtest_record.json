@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx19-sequence_20261226",
+  "title": "z8-wx19-sequence_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "01d6fdbf38f658579bfca257887dc8f0c7c1416173aeb717be5096430b19c873",
+  "method_sources": {
+    "协议 · protocol.json": "5526a37fe0f3b63a0e15e40d20e54029987a7c70a456e6c75d59759085ebb261",
+    "结果内记录 · results.json": "5e7c70c15d31f8e41b2b35683d7e2f61b07af7855ed622666fe0bf60efe03e16"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5526a37fe0f3b63a0e15e40d20e54029987a7c70a456e6c75d59759085ebb261"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5526a37fe0f3b63a0e15e40d20e54029987a7c70a456e6c75d59759085ebb261",
+    "results.json": "a633040600e71054a93d233fd14108da23a7e31e7d0f60080d78c33971969879"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

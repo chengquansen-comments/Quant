@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx19-power_20261226",
+  "title": "z8-wx19-power_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "2c3f969822752657db255410b1d6571299e354eb0e23e9925cef774576d9f01e",
+  "method_sources": {
+    "协议 · protocol.json": "2effb7f2ef8d47c60b5e64ccd78d5c11afd45bb375f1aa13d3af7b00097dd797",
+    "结果内记录 · results.json": "8c024b02dc442ad01396e3d73c1850cfdfc6796d607b64069f6b494765ad95af"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2effb7f2ef8d47c60b5e64ccd78d5c11afd45bb375f1aa13d3af7b00097dd797"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2effb7f2ef8d47c60b5e64ccd78d5c11afd45bb375f1aa13d3af7b00097dd797",
+    "results.json": "17838c876d4f1eb36b50b89faa694c8ceaf6b53296c61240178684a06071e021"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

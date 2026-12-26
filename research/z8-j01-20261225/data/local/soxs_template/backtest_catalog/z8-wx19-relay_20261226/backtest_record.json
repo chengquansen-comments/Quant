@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx19-relay_20261226",
+  "title": "z8-wx19-relay_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "27af18553c00d3b8e433f95662a39dbd39e85f467c893b0973a546824a5959db",
+  "method_sources": {
+    "协议 · protocol.json": "574e3d9d618977e06358a674802f9e55ed4253eff2c9d64ef8f424e49989a303",
+    "结果内记录 · results.json": "81b3c368b00c383335d4771d3450a756de8ef03eccfef9a84d6a1174f17bb1b7"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "574e3d9d618977e06358a674802f9e55ed4253eff2c9d64ef8f424e49989a303"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "574e3d9d618977e06358a674802f9e55ed4253eff2c9d64ef8f424e49989a303",
+    "results.json": "e9d1515efb41068dc08489fb8f1f2b3854b9b5136a3c5704f6dcbf289044e005"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx19-context_20261226",
+  "title": "WX18 和 WX19　资金、风险与盈利是否在三仓之间接续",
+  "status": "有结构化结果",
+  "methodology_sha256": "d1fa0df500ab89ef6177abc996aba98785e48488e99bd45fabbe74693ae2744c",
+  "method_sources": {
+    "协议 · protocol.json": "d12afcf294294559d7ed33271d5b9397f67182f85fce3117e76aa2edb2cc5b7a",
+    "结果内记录 · results.json": "a87b69bafdd1887aa9bcf1a1e4b2736b2150e3f06eb6014163875094ccdf4a72"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d12afcf294294559d7ed33271d5b9397f67182f85fce3117e76aa2edb2cc5b7a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d12afcf294294559d7ed33271d5b9397f67182f85fce3117e76aa2edb2cc5b7a",
+    "report.md": "c924c6dfb628ab9991c5fad4ee6e63729dfe376bcc1ec531f29cedf38119a56a",
+    "results.json": "1ec81e945b6609cce203316fa5b61aed3e9aa7abb3bb72571ba423f16e47b7d1",
+    "state.json": "c0e21093441a893b87989760106e8721edc6654013221d21a7005f0cd5ccdb82"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

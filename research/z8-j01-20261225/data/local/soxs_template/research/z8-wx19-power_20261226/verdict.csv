@@ -1,0 +1,7 @@
+﻿source,receiver,passed,growth,earn,space,block
+crypto,v7,0,0,0,0,0
+crypto,third,0,0,0,0,0
+v7,crypto,0,0,0,0,0
+v7,third,0,0,0,0,0
+third,crypto,0,0,0,0,0
+third,v7,0,0,0,0,0

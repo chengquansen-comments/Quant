@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx18-sleeves_20261226",
+  "title": "z8-wx18-sleeves_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "6314d9bea8ac6f02bbd741445cfa0725f75483920a749520592e817d19b15c5a",
+  "method_sources": {
+    "协议 · protocol.json": "456c33d2543b929ebd37728855cc5660adb06503314fa9f2d8b37404f0945ff0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "456c33d2543b929ebd37728855cc5660adb06503314fa9f2d8b37404f0945ff0"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "44f7e495903127604e618a04a346680699d0ebca53f07cbbe8607988c2b8858f",
+    "protocol.json": "456c33d2543b929ebd37728855cc5660adb06503314fa9f2d8b37404f0945ff0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

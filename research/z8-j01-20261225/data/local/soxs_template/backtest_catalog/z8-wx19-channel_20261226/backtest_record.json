@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx19-channel_20261226",
+  "title": "z8-wx19-channel_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "ea7c7058e323b7fc11a2edeecd4237fcfff2f439711d7a232c5223a201930cf6",
+  "method_sources": {
+    "协议 · protocol.json": "c40c3e40eb4d17fca9d0e8ed60a7036b28ee8ba5c052e939771dc1f0eb838d5f",
+    "结果内记录 · results.json": "93d2d034e3407f6c8078e1d52b94010c765842ac9dde50541ea90b298a35c74c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c40c3e40eb4d17fca9d0e8ed60a7036b28ee8ba5c052e939771dc1f0eb838d5f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c40c3e40eb4d17fca9d0e8ed60a7036b28ee8ba5c052e939771dc1f0eb838d5f",
+    "results.json": "ced642618417329e1902a0267a8bace2103ae8b490260fbe66e12f93c2817d58"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
