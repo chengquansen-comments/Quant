@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "soxx-open-leaders-v010_20261226",
+  "title": "soxx-open-leaders-v010_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "6c9307e9c77fb8d55a62bbbc93db9f44f3f3854a19cf0cb33827071411a5eaa8",
+  "method_sources": {
+    "协议 · protocol.json": "f364a256a0edaa039d09d64d1ac05668070ae0aa185423b0766ecb45d8226ab4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f364a256a0edaa039d09d64d1ac05668070ae0aa185423b0766ecb45d8226ab4"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "39e3adefdd84556c3d2f63e50ca49ff2c94cf5dc06eb9aa4a398d1578bf1fb9c",
+    "protocol.json": "f364a256a0edaa039d09d64d1ac05668070ae0aa185423b0766ecb45d8226ab4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
