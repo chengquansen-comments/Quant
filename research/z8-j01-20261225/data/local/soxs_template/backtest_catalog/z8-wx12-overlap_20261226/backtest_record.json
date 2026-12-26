@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx12-overlap_20261226",
+  "title": "z8-wx12-overlap_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "16f2447aaff04cf9f50c7a6468aa4ccca6c0b6d456369eed1337769bbfe82b3d",
+  "method_sources": {
+    "协议 · protocol.json": "1804b75b1938384251c94befc59454fae92aafcadd391a81835a0d0a15265261",
+    "结果内记录 · results.json": "dc1fc8d8fddf6a7764cfc9dc395779e0f796aeeba3fd239f14d7013a0176d1bc"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1804b75b1938384251c94befc59454fae92aafcadd391a81835a0d0a15265261"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1804b75b1938384251c94befc59454fae92aafcadd391a81835a0d0a15265261",
+    "results.json": "7333ac1933df90aa472f823b86c6b753454db2d0a97113b018eca1783a57dc98"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

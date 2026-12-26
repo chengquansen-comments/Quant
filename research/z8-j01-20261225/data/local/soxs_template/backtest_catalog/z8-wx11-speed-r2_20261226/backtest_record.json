@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx11-speed-r2_20261226",
+  "title": "z8-wx11-speed-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "41ec0610ce5b48baacaa16379316f132e8e949a0a9c6c68fcf3fcfe47f08d5dd",
+  "method_sources": {
+    "协议 · protocol.json": "64d284427512d9815e2c63009483b52254ba2b71abb4825a797e250d661bb190",
+    "结果内记录 · results.json": "c6150e8da6c0246017b776aa9d139f8dd1f1da20a1a5c245ed6bb8e284dad732"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "64d284427512d9815e2c63009483b52254ba2b71abb4825a797e250d661bb190"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "64d284427512d9815e2c63009483b52254ba2b71abb4825a797e250d661bb190",
+    "results.json": "74afff703e2d6dcbc4ead151d72c3ee1a063a8168f10eb47648fbd9528a4f7e6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

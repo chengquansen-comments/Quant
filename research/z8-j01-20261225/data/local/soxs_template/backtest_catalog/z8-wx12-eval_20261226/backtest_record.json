@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx12-eval_20261226",
+  "title": "WX11 与 WX12　从减仓信号到卖完，会经历多少损失",
+  "status": "有结构化结果",
+  "methodology_sha256": "11c5dbe59c4a02d4549c904187e5bda19dc5ad0d5b80cb32dcc559513263f9b9",
+  "method_sources": {
+    "协议 · protocol.json": "de7cefba5c07559881aefb8236cc8fd2d3c4b38e4f4632b1c016dab302d53b54",
+    "结果内记录 · results.json": "13c0731dc3d3c479aaf33cbf73b88c300f1ddf8664e4ca779a1a0584cbaed654"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "de7cefba5c07559881aefb8236cc8fd2d3c4b38e4f4632b1c016dab302d53b54"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "de7cefba5c07559881aefb8236cc8fd2d3c4b38e4f4632b1c016dab302d53b54",
+    "report.md": "130b792f45f28963718eee83aaaa3e94b88fa376acb569aa164fe5b8fdaa7794",
+    "results.json": "8bd4361a36179729434d1c46d33c1995a0053feaa44172eed0be34bf6d05343d",
+    "state.json": "7b6099379bda559a33ab59fd082209803369ce408dc8128dd331a3a7d0da75f3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

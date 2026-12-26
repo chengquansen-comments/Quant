@@ -1,0 +1,9 @@
+﻿cost,key,anchor,path
+main,K95,J01,calendar0.npz
+main,K95,B50,calendar1.npz
+main,T95,J01,calendar2.npz
+main,T95,B50,calendar3.npz
+stress,K95,J01,calendar4.npz
+stress,K95,B50,calendar5.npz
+stress,T95,J01,calendar6.npz
+stress,T95,B50,calendar7.npz

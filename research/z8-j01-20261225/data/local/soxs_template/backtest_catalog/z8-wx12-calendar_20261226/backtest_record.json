@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx12-calendar_20261226",
+  "title": "z8-wx12-calendar_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "dbd920ca7d4c720479e46319a9eb932a366fcef18c092403decb5fd1932d0562",
+  "method_sources": {
+    "协议 · protocol.json": "7912ff121cb822888d6d6970a980dee66cea1fbc1f22241b5b0f882dd3e0cd35",
+    "结果内记录 · results.json": "244ce883afffd2e0e792c3943eef98120de74aa282cbcb45accc3535b78cd8af"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7912ff121cb822888d6d6970a980dee66cea1fbc1f22241b5b0f882dd3e0cd35"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7912ff121cb822888d6d6970a980dee66cea1fbc1f22241b5b0f882dd3e0cd35",
+    "results.json": "0648796df3249d71fa9942c9a52dd5fe27ce66d2a20a5ef73e0728fdf7360cb4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

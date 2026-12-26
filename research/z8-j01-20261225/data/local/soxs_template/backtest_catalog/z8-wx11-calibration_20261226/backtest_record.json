@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx11-calibration_20261226",
+  "title": "z8-wx11-calibration_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "94f0a1d648d596ec82580f70a3218a7888c02e88a0e6214f5c13be4b367e1a07",
+  "method_sources": {
+    "协议 · protocol.json": "d7dacc5f5de4cf7c79ecf53ff76a853b64617cda880436833e580d8aedf2da0e",
+    "结果内记录 · results.json": "488cd47ddce31c7caf8103f7209640fc805f6da76cba31c55043c6f8f9a8af2d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d7dacc5f5de4cf7c79ecf53ff76a853b64617cda880436833e580d8aedf2da0e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d7dacc5f5de4cf7c79ecf53ff76a853b64617cda880436833e580d8aedf2da0e",
+    "results.json": "73e4badc22ca0d388795d96c4540d75e61ef5b7aaca430921842b4a7f8968b63"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

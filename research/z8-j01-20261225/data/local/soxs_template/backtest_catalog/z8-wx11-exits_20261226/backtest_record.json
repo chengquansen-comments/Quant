@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx11-exits_20261226",
+  "title": "z8-wx11-exits_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "c00846f30e660435e932bbc3d6ff8ae645d5d185eba19096d6bfdfd30054b3c4",
+  "method_sources": {
+    "协议 · protocol.json": "96d8f0117b297dd9a5621f45775b48ff6c87a0597564913cc77c794260ec5254",
+    "结果内记录 · results.json": "44a67b4a15516ac0915852da2c101014cedf2d62a4dc3e4eec28037bc83a4f33"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "96d8f0117b297dd9a5621f45775b48ff6c87a0597564913cc77c794260ec5254"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "96d8f0117b297dd9a5621f45775b48ff6c87a0597564913cc77c794260ec5254",
+    "results.json": "a6869535366e6151f6fab5920981acf7c732edfa8bbf77b769944154c79d2f1d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
