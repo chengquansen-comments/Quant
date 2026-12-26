@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf21-efficiency_20261226",
+  "title": "z8-jf21-efficiency_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "0cd51e6ff7e46a4c364d9e4f4d02428e296eeecbf43a7fb6b0a94ebbde71f3b9",
+  "method_sources": {
+    "协议 · protocol.json": "93b2e79e095fc57227ac7c13402542aa9543f6411d8652e7a6ce420394701c39",
+    "结果内记录 · results.json": "55a58426157043898a929fca7107389c7ec1a457c0e6d972d771395333072bb7"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "93b2e79e095fc57227ac7c13402542aa9543f6411d8652e7a6ce420394701c39"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "93b2e79e095fc57227ac7c13402542aa9543f6411d8652e7a6ce420394701c39",
+    "results.json": "d27020a6135596bb7753df8620fa141d816775c3b9261147237621069d567933"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

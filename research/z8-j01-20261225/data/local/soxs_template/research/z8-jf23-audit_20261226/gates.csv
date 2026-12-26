@@ -1,0 +1,15 @@
+﻿test,gate,count,wins,min,passed
+fire,mean_median,2,2,0.007654305090089938,True
+fire,phases,2,2,0.004828791374747905,True
+fire,neighbors,4,2,-0.024411094370116897,False
+fire,asset,4,3,-0.0005417790050278729,False
+fire,year,6,6,0.001573781230251147,True
+fire,lower95,2,0,-0.014264082241908832,False
+fire,incremental,4,3,-0.0515882225885953,False
+metal,mean_median,2,0,-0.018219171189350215,False
+metal,phases,2,0,-0.02341568182634676,False
+metal,neighbors,4,3,-0.010172108388595679,False
+metal,asset,4,0,-0.0234644937423607,False
+metal,year,6,0,-0.02406637898145366,False
+metal,lower95,2,0,-0.03509099258651841,False
+metal,incremental,4,2,-0.11225394528931232,False

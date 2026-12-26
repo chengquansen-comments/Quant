@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf23-mechanism_20261226",
+  "title": "z8-jf23-mechanism_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "1fa9d4b8a0b718bf9434cb245a57c34ad3600ff10de895d65c06c301ec012c4d",
+  "method_sources": {
+    "协议 · protocol.json": "9b1e5507bb8036d90a17f38f7631b907676ddc6694ea8c4530bdfe126340cfce",
+    "结果内记录 · results.json": "1ac6094f1466580c40d4cb6f2acb47ff317108f16ab1ec9f9069b2413570af0f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9b1e5507bb8036d90a17f38f7631b907676ddc6694ea8c4530bdfe126340cfce"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9b1e5507bb8036d90a17f38f7631b907676ddc6694ea8c4530bdfe126340cfce",
+    "results.json": "1e76e1f82b8362ce7930e86ad16acc548cde0cfd83b81945501034b41f783500"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

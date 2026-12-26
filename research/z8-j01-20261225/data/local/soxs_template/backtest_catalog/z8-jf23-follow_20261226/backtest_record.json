@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf23-follow_20261226",
+  "title": "JF21–JF23 · 五行状态与价格推进效率",
+  "status": "有结构化结果",
+  "methodology_sha256": "cb76b62703d7c96493452fe5e0e920385fb90cd98d8cdb184e51e3adff608636",
+  "method_sources": {
+    "协议 · protocol.json": "adc93c46d898dd535a4f9b291851391d0f90c976e88145271a2fb9cac930a794",
+    "结果内记录 · results.json": "8b33f1a23e0dded90f8c8495ed7ab21f850c97efc1acb959ccdcb8a549d16bc3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "adc93c46d898dd535a4f9b291851391d0f90c976e88145271a2fb9cac930a794"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "adc93c46d898dd535a4f9b291851391d0f90c976e88145271a2fb9cac930a794",
+    "report.md": "dd7368a93ce200dd0342d933698137a748246df91e0e67d5920213856841d02d",
+    "results.json": "cf03248dd6d6bffd27f5b63341e8946d78eefcd9c20dea0491eddd05072ea199",
+    "state.json": "587ac3641dfeddbb1cf41ee86cafdb5aec18d1d98c1fc56b208c259d9c38921d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
