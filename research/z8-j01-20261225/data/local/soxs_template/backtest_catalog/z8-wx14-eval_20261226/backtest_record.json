@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx14-eval_20261226",
+  "title": "WX13、WX14　多币同步下跌与联合退出预算",
+  "status": "有结构化结果",
+  "methodology_sha256": "d2b3afec692852e8e8f627f2af8de69aafddc00b2971e138da2106e40088de82",
+  "method_sources": {
+    "协议 · protocol.json": "8a4480ce04bc255045cad40f0cb74b1a0953e87dd25f4abc8ecb2276606a1414",
+    "结果内记录 · results.json": "b932c3f58ca8698965ae20a72881f99c9c331ea8f3cbb8f2b6a6705a011b323b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8a4480ce04bc255045cad40f0cb74b1a0953e87dd25f4abc8ecb2276606a1414"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8a4480ce04bc255045cad40f0cb74b1a0953e87dd25f4abc8ecb2276606a1414",
+    "report.md": "e71917fd9667b3e8d206aed5f759833402b86f4649d718b673c94f45d059fbc5",
+    "results.json": "54bfc4435a3fd77df13845b7ea38700ba6e78a14f3a981f5ee4c6ca1320a2dd3",
+    "state.json": "fdf11eca7c239064a3151186acb9c3211c3b691491845043b24393d326310104"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

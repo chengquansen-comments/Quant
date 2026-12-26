@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx14-add-r2_20261226",
+  "title": "z8-wx14-add-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "bdea65e7e78b33089a6127f419ef24489a3e25bd03937cbfb900ef3f52aa3beb",
+  "method_sources": {
+    "协议 · protocol.json": "67f795c23c15062089c61a4fbfc6a2601f22bcf189eda06bec107251b0d3738f",
+    "结果内记录 · results.json": "1114281c262a0576ef8866cf0ed173c7948e9e59bc7bd446f35e5a287bb35bd9"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "67f795c23c15062089c61a4fbfc6a2601f22bcf189eda06bec107251b0d3738f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "67f795c23c15062089c61a4fbfc6a2601f22bcf189eda06bec107251b0d3738f",
+    "results.json": "2123c233277b852e51e248da09c8cb24bd6541a5560ed372a764f688db35158a"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

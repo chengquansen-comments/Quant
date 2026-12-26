@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"paths.npz":"ef9f25d27921df43d4d12e323173d11cd0d30bb795457b8387865ee97e28b741","reversal.csv":"350c7960e22883b5f41b3bdecbbfde9aeac6d9295077eb64d8f0ed3305920307"},"audit_code":null,"protocol_sha256":"f49d7e4cf226242f8fa379272ef8a81108d6dbf68477ba49af433aa63a365b41","results":{"forward":0,"paths":20},"strategy_id":"Z8.WX14-reversal","strategy_version":"0.1.0"}

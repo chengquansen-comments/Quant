@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx13-market_20261226",
+  "title": "z8-wx13-market_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "546cccbf403be23b54c7af8c2eec9a3d1a53ba96979fba268889938f15759759",
+  "method_sources": {
+    "协议 · protocol.json": "5167ea4803f2ee364acf50716973cdc506eee0d8643f6f8143c2f547d6921b5b",
+    "结果内记录 · results.json": "64f9cff6d10bd44bbc46b03bff6bd71a7a30285112fd1099a51d82774da0dbeb"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5167ea4803f2ee364acf50716973cdc506eee0d8643f6f8143c2f547d6921b5b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5167ea4803f2ee364acf50716973cdc506eee0d8643f6f8143c2f547d6921b5b",
+    "results.json": "7dfff545bc4909622cec58c63a6dbfdd86e572daf91f4b2fb4d91d6a6e1db69f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

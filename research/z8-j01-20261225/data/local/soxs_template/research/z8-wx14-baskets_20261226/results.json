@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"compare.csv":"7fd7c6d3e6446ba01a4b9b4191eae8d8780db7cedde3c871aa04e0e9ec39cde5","paths.npz":"c6fc97de6fb0ff9553704152b5f57a037995ca79c4730ff64c87fbb7853b0920"},"audit_code":null,"protocol_sha256":"66eb93dc73be08a8c0ff2776dea9197f9fe872a790aa4f7810c736e1f3e3db51","results":{"forward":0,"paths":192},"strategy_id":"Z8.WX14-baskets","strategy_version":"0.1.0"}

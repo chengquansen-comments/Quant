@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx14-reversal_20261226",
+  "title": "z8-wx14-reversal_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "b9abed037ec01e48522959ca9cc6bc1cb9d15b6b27bfbfb1ba7f1bafdd4756f1",
+  "method_sources": {
+    "协议 · protocol.json": "f49d7e4cf226242f8fa379272ef8a81108d6dbf68477ba49af433aa63a365b41",
+    "结果内记录 · results.json": "b91b50d0001959525b9ddd69b46d135771600de872055c56608b505e7ab81ce0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f49d7e4cf226242f8fa379272ef8a81108d6dbf68477ba49af433aa63a365b41"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f49d7e4cf226242f8fa379272ef8a81108d6dbf68477ba49af433aa63a365b41",
+    "results.json": "3895610c49bf058c457ed2668ce8b15dcb722cf2a5998635f67c10f0876d4e22"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

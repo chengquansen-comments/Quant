@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx14-lead_20261226",
+  "title": "z8-wx14-lead_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "b3c7a215905bfbfecf02054bc392988e8e58c52cdcdd08731604bf411e933f3b",
+  "method_sources": {
+    "协议 · protocol.json": "25835113cbb269e98c54709b70ce3cde3e518fc9c7217c08741b348701783d3b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "25835113cbb269e98c54709b70ce3cde3e518fc9c7217c08741b348701783d3b"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "590124ab9b59e6687dffe7b58c8ce51030ef6ee64b315d17f36fdb9bb02002ed",
+    "protocol.json": "25835113cbb269e98c54709b70ce3cde3e518fc9c7217c08741b348701783d3b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

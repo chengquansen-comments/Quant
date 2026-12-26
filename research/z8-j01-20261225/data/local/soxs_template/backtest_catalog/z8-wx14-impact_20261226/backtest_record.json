@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx14-impact_20261226",
+  "title": "z8-wx14-impact_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "c9dd905ee02ec7a952709b0ca2dda4e88c9c39697db19604422749a03b498d58",
+  "method_sources": {
+    "协议 · protocol.json": "efed234ca536b97ea24fed10f39af32c431615e5d5cc4cc610e06f476e84d378",
+    "结果内记录 · results.json": "a9f4f6c9850e63ef303d761fb31ec9a40cf0c65a63cd2ca030dbf3204c30aa90"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "efed234ca536b97ea24fed10f39af32c431615e5d5cc4cc610e06f476e84d378"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "efed234ca536b97ea24fed10f39af32c431615e5d5cc4cc610e06f476e84d378",
+    "results.json": "a36197b26c6036806a721988ff6f0d229b804003424f11f3bf07e8a07aaed534"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
