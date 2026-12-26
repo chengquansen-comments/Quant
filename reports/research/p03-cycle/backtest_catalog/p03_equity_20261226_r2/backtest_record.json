@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "p03_equity_20261226_r2",
+  "title": "p03_equity_20261226_r2",
+  "status": "有结构化结果",
+  "methodology_sha256": "118c1ccc3155f7ef784fe63f9d2406c3a91834b772648912cd4aa08423761e40",
+  "method_sources": {
+    "协议 · protocol.json": "346a0f0d11b874793e8fc5ce0844b87f0e276149fd77d7e0ca13e37fd3f1de63"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "346a0f0d11b874793e8fc5ce0844b87f0e276149fd77d7e0ca13e37fd3f1de63"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "346a0f0d11b874793e8fc5ce0844b87f0e276149fd77d7e0ca13e37fd3f1de63",
+    "results.json": "e4f993ffeecd8c92d33f0f1e2798c7b227bb68e45275e4816f88742fd8a11cd0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

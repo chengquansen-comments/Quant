@@ -1,0 +1,4 @@
+*.csv text eol=lf
+*.json -text
+*.html -text
+*.gz binary

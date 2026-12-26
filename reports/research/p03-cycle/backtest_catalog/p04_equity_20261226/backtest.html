@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p04_equity_20261226</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>p04_equity_20261226</h1><div>p04_equity_20261226 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>d0663f2ffbb49f9475e5ecce7db55e6b132a7ba0e0d99d8b12dc2971f071d438</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>c9e7bdd317cbf04977152985a3db9092f7665421fd0405061bec5db264b9b7df</code></p><pre>{
+  &quot;baseline&quot;: [
+    &quot;P03 anchor&quot;,
+    &quot;P03 leader&quot;,
+    &quot;P03 raw&quot;,
+    &quot;P04 leader&quot;,
+    &quot;P04 long&quot;,
+    &quot;P04 short&quot;,
+    &quot;P04 two&quot;
+  ],
+  &quot;code_sha256&quot;: {
+    &quot;internal/saas/p03lab/replay.go&quot;: &quot;faa34316d682b23291e12bf80fda05331ea8994337d5934665a4224869672e22&quot;,
+    &quot;internal/saas/p03lab/step.go&quot;: &quot;f10c439eaaab0bf93c4baccb33bee181f101cd7df6e751e2067b1176391bbf9d&quot;,
+    &quot;internal/saas/p04lab/cycle.go&quot;: &quot;f2a1cbb707ba319571bdee36f747e13d782ef71c36fd2735819be7ce5d76a91b&quot;,
+    &quot;tools/return_distribution/p03/cmd/main.go&quot;: &quot;bbdaf978eafbba0ec48f01f37f6838ee9a97b31998d34d031ba5f4d0a9ce9154&quot;,
+    &quot;tools/return_distribution/p03/design.json&quot;: &quot;6c808ad42ae2cd54a8f5ff99d9d955ea15e50a537475dca4e236fcbd56f5bffa&quot;,
+    &quot;tools/return_distribution/p03/predict.py&quot;: &quot;faa1df55a3d014d7df1a98a0dc9f3c9184288fdc9184b485621451c78acafd76&quot;,
+    &quot;tools/return_distribution/p03/prepare.py&quot;: &quot;6deb2d770a9dcc4d8280e6c99c0ed4197544d95efd428ba8169e6456b5205612&quot;,
+    &quot;tools/return_distribution/p03/run.py&quot;: &quot;9c07f5e0bf7e7ea66bcd47b4aa6581f70070a2bac8834c8d268fc3638e2879b6&quot;,
+    &quot;tools/return_distribution/p04/cmd/main.go&quot;: &quot;0954908cd1059462529e6c7f9e7507187fb955fbfb7ce4ab50d5130d4d743856&quot;,
+    &quot;tools/return_distribution/p04/run.py&quot;: &quot;af035e397c67a3a04c5e3074534ffd349457853cef6168d0c603387b9b8f933c&quot;
+  },
+  &quot;controls_extra&quot;: [
+    &quot;match-P04-equity-filter-V15-L1@0.1.0&quot;,
+    &quot;match-P04-equity-filter-V30-L1@0.1.0&quot;,
+    &quot;match-P04-equity-filter-V50-L1@0.1.0&quot;
+  ],
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;evidence_class&quot;: &quot;post_P03_consumed_history&quot;,
+  &quot;execution&quot;: &quot;Next 01 UTC after UTC 00:15 information cutoff, or next US regular open. Transaction price proxy only. Close old asset before opening new, cap leverage from marked equity, include opening basis, adverse intraday extremes, signed funding before next observation. Exit at final open. No orders.&quot;,
+  &quot;from_date&quot;: &quot;2022-01-01&quot;,
+  &quot;initial_equity&quot;: 100000,
+  &quot;market&quot;: &quot;equity&quot;,
+  &quot;orders_enabled&quot;: false,
+  &quot;parameters&quot;: {
+    &quot;attribution&quot;: &quot;Match filter gross exposure to unfiltered 20-session relative leader&quot;,
+    &quot;fast&quot;: 20,
+    &quot;filter&quot;: &quot;P03 unit-side expected log growth above zero with trend alignment&quot;,
+    &quot;first_fraction&quot;: 0.5,
+    &quot;hypothesis&quot;: &quot;Replacing equity-distance feedback with trailing volatility may restore capacity after losses. Test cost, crash and rebound fragility; high return with excessive intraperiod drawdown fails.&quot;,
+    &quot;risk&quot;: &quot;Scale / trailing daily sd; cap at Cap&quot;,
+    &quot;slow&quot;: 60
+  },
+  &quot;parent_sha256&quot;: &quot;e4f993ffeecd8c92d33f0f1e2798c7b227bb68e45275e4816f88742fd8a11cd0&quot;,
+  &quot;risk_budgets&quot;: [
+    0.2,
+    0.35,
+    0.5
+  ],
+  &quot;selection&quot;: &quot;For each budget, main and stress must pass intraday drawdown. Rank by lower CAGR then lower turnover. Report partial, delay and removal independently. No independent evidence. No more variants after this family.&quot;,
+  &quot;strategy_id&quot;: &quot;P04-cycle&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;target_net_cagr&quot;: 10,
+  &quot;through_date&quot;: &quot;2025-12-31&quot;,
+  &quot;variants&quot;: [
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-leader-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-long-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-filter-V15-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.015,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-leader-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-long-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-filter-V30-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.03,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-leader-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-leader-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;leader&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-long-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-long-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;long&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.001,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;main&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;stress&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 1,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 1,
+      &quot;ID&quot;: &quot;P04-equity-filter-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;delay&quot;
+    },
+    {
+      &quot;Budget&quot;: 0,
+      &quot;Cap&quot;: 1,
+      &quot;Delay&quot;: 0,
+      &quot;Fee&quot;: 0.003,
+      &quot;Fraction&quot;: 0.5,
+      &quot;ID&quot;: &quot;P04-equity-filter-V50-L1@0.1.0&quot;,
+      &quot;Mode&quot;: &quot;filter&quot;,
+      &quot;Perp&quot;: false,
+      &quot;Scale&quot;: 0.05,
+      &quot;Scenario&quot;: &quot;partial&quot;
+    }
+  ]
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 42 / 42 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">max_drawdown</th><th scope="col">calmar</th><th scope="col">final_equity</th></tr></thead><tbody><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V15-L1@0.1.0</td><td>0.054975785</td><td>0.21045726</td><td>0.26122066</td><td>123816.65</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V15-L1@0.1.0</td><td>-0.061129417</td><td>0.30120068</td><td>-0.20295246</td><td>77740.608</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V15-L1@0.1.0</td><td>-0.02162856</td><td>0.30908114</td><td>-0.069976964</td><td>91641.685</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V15-L1@0.1.0</td><td>0.014826757</td><td>0.21827418</td><td>0.067927218</td><td>106051.09</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V15-L1@0.1.0</td><td>0.041374648</td><td>0.26541349</td><td>0.15588751</td><td>117566.45</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V15-L1@0.1.0</td><td>-0.060935234</td><td>0.34355425</td><td>-0.17736714</td><td>77804.811</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V15-L1@0.1.0</td><td>-0.0064881095</td><td>0.29167392</td><td>-0.022244394</td><td>97435.114</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V15-L1@0.1.0</td><td>0.018001642</td><td>0.26619156</td><td>0.067626645</td><td>107381.7</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V15-L1@0.1.0</td><td>-0.032811515</td><td>0.26256811</td><td>-0.12496383</td><td>87531.319</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / match-P04-equity-filter-V15-L1@0.1.0</td><td>-0.027912272</td><td>0.29007362</td><td>-0.096224788</td><td>89314.675</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V15-L1@0.1.0</td><td>-0.16243302</td><td>0.53599594</td><td>-0.30304898</td><td>49284.513</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / match-P04-equity-filter-V15-L1@0.1.0</td><td>-0.14326954</td><td>0.49900117</td><td>-0.28711264</td><td>53942.17</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V15-L1@0.1.0</td><td>-0.1180113</td><td>0.45875442</td><td>-0.25724286</td><td>60575.921</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V15-L1@0.1.0</td><td>-0.042242045</td><td>0.25446248</td><td>-0.166005</td><td>84173.818</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V30-L1@0.1.0</td><td>0.053257738</td><td>0.2517758</td><td>0.21152842</td><td>123013.72</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V30-L1@0.1.0</td><td>-0.075581517</td><td>0.37048842</td><td>-0.20400507</td><td>73072.644</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V30-L1@0.1.0</td><td>-0.031308483</td><td>0.34182561</td><td>-0.091591976</td><td>88075.568</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V30-L1@0.1.0</td><td>0.0093913284</td><td>0.23507079</td><td>0.039951065</td><td>103801.81</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V30-L1@0.1.0</td><td>0.032775175</td><td>0.2937304</td><td>0.11158251</td><td>113738.66</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V30-L1@0.1.0</td><td>-0.077167224</td><td>0.37330952</td><td>-0.20671111</td><td>72573.573</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V30-L1@0.1.0</td><td>-0.012556771</td><td>0.30893748</td><td>-0.040645024</td><td>95080.973</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V30-L1@0.1.0</td><td>0.011642452</td><td>0.28829254</td><td>0.040384159</td><td>104728.98</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V30-L1@0.1.0</td><td>-0.03904448</td><td>0.30162146</td><td>-0.12944861</td><td>85301.214</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / match-P04-equity-filter-V30-L1@0.1.0</td><td>-0.034433297</td><td>0.31067628</td><td>-0.11083336</td><td>86946.903</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V30-L1@0.1.0</td><td>-0.17882868</td><td>0.5806489</td><td>-0.30798075</td><td>45544.704</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / match-P04-equity-filter-V30-L1@0.1.0</td><td>-0.15909899</td><td>0.54620555</td><td>-0.29128043</td><td>50072.309</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V30-L1@0.1.0</td><td>-0.12924534</td><td>0.49829755</td><td>-0.25937383</td><td>57554.183</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V30-L1@0.1.0</td><td>-0.046898554</td><td>0.28551775</td><td>-0.16425793</td><td>82552.049</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V50-L1@0.1.0</td><td>0.058733617</td><td>0.25393687</td><td>0.2312922</td><td>125586.58</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V50-L1@0.1.0</td><td>-0.0714578</td><td>0.36950285</td><td>-0.19338904</td><td>74382.547</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V50-L1@0.1.0</td><td>-0.024900732</td><td>0.34171465</td><td>-0.072869958</td><td>90424.324</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-leader-V50-L1@0.1.0</td><td>0.013675301</td><td>0.23618028</td><td>0.05790196</td><td>105571.58</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V50-L1@0.1.0</td><td>0.031394393</td><td>0.29483259</td><td>0.1064821</td><td>113132.87</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V50-L1@0.1.0</td><td>-0.078496239</td><td>0.37449741</td><td>-0.20960422</td><td>72157.263</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V50-L1@0.1.0</td><td>-0.012451534</td><td>0.3088098</td><td>-0.040321046</td><td>95121.43</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-long-V50-L1@0.1.0</td><td>0.010942996</td><td>0.28884262</td><td>0.03788567</td><td>104440.24</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V50-L1@0.1.0</td><td>-0.040329242</td><td>0.30534117</td><td>-0.13207928</td><td>84846.882</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / match-P04-equity-filter-V50-L1@0.1.0</td><td>-0.035724224</td><td>0.31175203</td><td>-0.11459179</td><td>86483.805</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V50-L1@0.1.0</td><td>-0.18001129</td><td>0.58305446</td><td>-0.30873838</td><td>45283.442</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / match-P04-equity-filter-V50-L1@0.1.0</td><td>-0.16031001</td><td>0.54880869</td><td>-0.29210545</td><td>49785.075</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V50-L1@0.1.0</td><td>-0.12915254</td><td>0.49808408</td><td>-0.25929867</td><td>57578.672</td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td>results / P04-equity-filter-V50-L1@0.1.0</td><td>-0.047557534</td><td>0.28748764</td><td>-0.16542462</td><td>82324.445</td></tr></tbody></table></div></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/p04_equity_20261226/protocol.json">protocol.json</a></td><td><code>c9e7bdd317cbf04977152985a3db9092f7665421fd0405061bec5db264b9b7df</code></td></tr><tr><td><a href="../../research/p04_equity_20261226/results.json">results.json</a></td><td><code>85b1b62b7d72443bc67b5ff145d9d9d77950495e87f9b2ed979491d1089afc4f</code></td></tr></tbody></table></div></section></main></body></html>
