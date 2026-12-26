@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jd05-effects_20261226",
+  "title": "z8-jd05-effects_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "b7c98788248261703e50c05e41e374b35044b687e8550d713f2a4faa8fbebe0f",
+  "method_sources": {
+    "协议 · protocol.json": "6db7d9827b1d82b5816af68340a907dd2c678d3ae29ceb47b9de959e412ba25b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6db7d9827b1d82b5816af68340a907dd2c678d3ae29ceb47b9de959e412ba25b"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "46ddc15626762543fb843d421e6f0ccf05dd87f9a47e396cffcd484bc65e0287",
+    "protocol.json": "6db7d9827b1d82b5816af68340a907dd2c678d3ae29ceb47b9de959e412ba25b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

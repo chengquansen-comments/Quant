@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jd05-hype_20261226",
+  "title": "z8-jd05-hype_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "61d132c51effa68e6cac2c6294a5a8032d8eea7a7637a11a4f74224774387a36",
+  "method_sources": {
+    "协议 · protocol.json": "492d4d32d73c2291c0d08005f8fc62149d2b2217bf99cba7a33e2fb7b8115c6e",
+    "结果内记录 · results.json": "3cdbcfe3286fd75a121b16eeacf60eb98b6047972631bbbda32d92d7080a0183"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "492d4d32d73c2291c0d08005f8fc62149d2b2217bf99cba7a33e2fb7b8115c6e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "492d4d32d73c2291c0d08005f8fc62149d2b2217bf99cba7a33e2fb7b8115c6e",
+    "results.json": "889ea5b1bc13e936a40e0e3e69fd9362b7a01398077583298dda0639969c591a"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

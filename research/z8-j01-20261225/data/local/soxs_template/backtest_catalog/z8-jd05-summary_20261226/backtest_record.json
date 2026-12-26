@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jd05-summary_20261226",
+  "title": "JD01–05 / JH01–05 · 双均线背离与 HYPE 波动",
+  "status": "有结构化结果",
+  "methodology_sha256": "f53f107993d2351319440b82f4d9e4793b8381a19fd78a59c3a0a84b7d927ee8",
+  "method_sources": {
+    "协议 · protocol.json": "2265a65dd00beabae577c57290cf10b75a0bbddd9f680809970ae034aa8a4e53",
+    "结果内记录 · results.json": "725f5a5e6891738ac3d6a8fa9c23819fb7c74d5e87b1a24666f50e22f5e1befe"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2265a65dd00beabae577c57290cf10b75a0bbddd9f680809970ae034aa8a4e53"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2265a65dd00beabae577c57290cf10b75a0bbddd9f680809970ae034aa8a4e53",
+    "report.md": "685a3c82374905593b5d0aced29a2fff1b91b0b7be35a51356ec2f92cf8c5b6a",
+    "results.json": "c8a3d8df140898a49354a0da602f28544cc30becb1558bbb84b90a7ac3fe5c4b",
+    "state.json": "b249b861985365249b0ec1474493e7b3af110c431da1d4a7ca3d01c3f87280ec"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
