@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx21-drivers_20261226",
+  "title": "z8-wx21-drivers_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "5faca083f73b28836d2c4be0400f80de8684d361dd8e85c924bf2da207b8f0d5",
+  "method_sources": {
+    "协议 · protocol.json": "a01f75bb2fd1a2ff4563b3f93283994a5c1ed6605ca9f9dfd9a119e3739eee30",
+    "结果内记录 · results.json": "45c4a82d181a7f88e558174dd7de7d1b6a426a18cc1bbc08aea8c0c72f11fd0f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a01f75bb2fd1a2ff4563b3f93283994a5c1ed6605ca9f9dfd9a119e3739eee30"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a01f75bb2fd1a2ff4563b3f93283994a5c1ed6605ca9f9dfd9a119e3739eee30",
+    "results.json": "eb8732f8b613be05d041f87b6ebb515d4152d950169498373e7e7d9a2ec7fdbd"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

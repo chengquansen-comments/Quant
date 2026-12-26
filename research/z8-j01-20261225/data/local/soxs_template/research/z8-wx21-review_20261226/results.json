@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"bridge.csv":"438b06ee4ab7b5133f8fede4f56ab585f799d35f3e1e515ed1a3a5ee72a35a58"},"audit_code":null,"protocol_sha256":"8265a7d181120765fe03a39a05de4c7b1b6187c02f2d42fc5ac7e2824d28d77e","results":{"asof":"2026-12-24","bridge":10,"forward":0,"independent":0,"next":"2026-12-28","orders":false},"strategy_id":"Z8.WX21G-observation","strategy_version":"1.0.0"}

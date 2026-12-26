@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx21-attribution_20261226",
+  "title": "z8-wx21-attribution_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "3e2215833f392e394e3ee57b2207f8e44a15bfab8076a5165ba8daa6f3bdb31b",
+  "method_sources": {
+    "协议 · protocol.json": "290461a1aa5f55db8a486c2721484169a28edfe13d95ddab35c547bdc98433b7",
+    "结果内记录 · results.json": "dfba023214e2168bd44d300cf061fc6879cdcf7451c5c3ecd84ac252656514f4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "290461a1aa5f55db8a486c2721484169a28edfe13d95ddab35c547bdc98433b7"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "290461a1aa5f55db8a486c2721484169a28edfe13d95ddab35c547bdc98433b7",
+    "results.json": "18264cd18b71eda95b9f3cea74a09351eb970b0017f1eee2744c0a7bca920e96"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

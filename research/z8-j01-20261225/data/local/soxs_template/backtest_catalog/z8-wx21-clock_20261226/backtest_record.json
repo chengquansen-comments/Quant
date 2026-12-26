@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx21-clock_20261226",
+  "title": "z8-wx21-clock_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "f1fbab181673822488ba4d857c62bba3978758efaf30d93427eaef92ef96cec3",
+  "method_sources": {
+    "协议 · protocol.json": "9026ceb59d5fbf188d577710603196b1a955394d38b00aeefe062b31a1dffca3",
+    "结果内记录 · results.json": "cc5582a91850e6bd1f547b0ab588bf07d4503528c30b100b4994aece3a716d2e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9026ceb59d5fbf188d577710603196b1a955394d38b00aeefe062b31a1dffca3"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9026ceb59d5fbf188d577710603196b1a955394d38b00aeefe062b31a1dffca3",
+    "results.json": "6092bdb7185946197501154157dadbfe8a49cf4a9f2ac04de9febfb05961b3d3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

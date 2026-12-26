@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx21-race_20261226",
+  "title": "z8-wx21-race_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "16fd42566c917e583db0c1944124a07e9fa9ffd4f82cee54c9dceb159e3c3192",
+  "method_sources": {
+    "协议 · protocol.json": "9a28a240ba8f0b7a24088bc445ac0e06c21c9193f97e3d856467f31e94485b56",
+    "结果内记录 · results.json": "08458757bb4911a35421fd0de1354b5ed526acacaaea05a2efaa5baf3529606e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9a28a240ba8f0b7a24088bc445ac0e06c21c9193f97e3d856467f31e94485b56"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9a28a240ba8f0b7a24088bc445ac0e06c21c9193f97e3d856467f31e94485b56",
+    "results.json": "a8ae650072ea78fba2aaf0772782a91cea9925060a286e5cbcf84f81b5c41708"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

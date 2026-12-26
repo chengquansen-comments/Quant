@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx21-coverage-r2_20261226",
+  "title": "z8-wx21-coverage-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "6851ecbd97fe6ed38826dd2be3caafc38458b3c34c4cdd5ae6c5347b191f365e",
+  "method_sources": {
+    "协议 · protocol.json": "77d9bd6b756d87abe830b543f1ff2e352732a5f5ed456c75154398934896cab6",
+    "结果内记录 · results.json": "03f03824eb7979106ba2789d8654770dad18bd11c3224f4ef9638ebd95599a74"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "77d9bd6b756d87abe830b543f1ff2e352732a5f5ed456c75154398934896cab6"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "77d9bd6b756d87abe830b543f1ff2e352732a5f5ed456c75154398934896cab6",
+    "results.json": "544a2423564af0e3e2ee94c6e4719dce6380ef69b025f382d3d78aaf6dd1ea24"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

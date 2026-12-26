@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx21-review_20261226",
+  "title": "WX21　日线转弱后，风险何时会扩散到组合",
+  "status": "有结构化结果",
+  "methodology_sha256": "4ecd32af51d666384de367e10c2e481f374192e963513cd2b25679c37b778c3e",
+  "method_sources": {
+    "协议 · protocol.json": "8265a7d181120765fe03a39a05de4c7b1b6187c02f2d42fc5ac7e2824d28d77e",
+    "结果内记录 · results.json": "ee0e19dedfe5d9aa482aa4bddcebbefe5220b39388261fae5c024a1612baca7f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8265a7d181120765fe03a39a05de4c7b1b6187c02f2d42fc5ac7e2824d28d77e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8265a7d181120765fe03a39a05de4c7b1b6187c02f2d42fc5ac7e2824d28d77e",
+    "report.md": "448369d1174b5886992685371b6beb6f00441da86468ac130338842791a79151",
+    "results.json": "3dca02f8e08273a0eba3a65c873dc34e4a89cf0699b71c60e0f815d202f28200",
+    "state.json": "6d1f9fe566d4aa8591cd1ffbd330e8c3b1e4b19ed3575c7f668fbc4f2eff282d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
