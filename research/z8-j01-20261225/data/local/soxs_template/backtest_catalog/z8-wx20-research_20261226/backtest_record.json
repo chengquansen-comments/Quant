@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx20-research_20261226",
+  "title": "WX20　周月趋势仍强，日线转弱之后还有多少势能",
+  "status": "有结构化结果",
+  "methodology_sha256": "e0d95188f6710bb6dbed3cc7e38a9f6a980b004e60a9a883acd5004b18b3fd2a",
+  "method_sources": {
+    "协议 · protocol.json": "0fe2e89256d562f3f250a7c20360181c6f9fee240314b7a8f903d204d27a6442",
+    "结果内记录 · results.json": "05af822928ec694e9559e2287809a1ef051bc11465a0c940fd9c30ae6b40dbda"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0fe2e89256d562f3f250a7c20360181c6f9fee240314b7a8f903d204d27a6442"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0fe2e89256d562f3f250a7c20360181c6f9fee240314b7a8f903d204d27a6442",
+    "report.md": "f247a32a6725c108c7ddff8414666743f3a17dcf98fa2e7d1e79bf1d20eeaede",
+    "results.json": "1335f555685bcdef912ca12d550f8382d7ed81ebe7a7a424afddc34b014a8966",
+    "state.json": "4cf6ae31492ae0c77a2cf9bc769e33417ad87d7d2d9e83cdce9916ba9d39877f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx20-phases_20261226",
+  "title": "z8-wx20-phases_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "f7b7d37f34840f61da4e82764fc91e323bb2e6194d1445a5dab85c312b70dfb2",
+  "method_sources": {
+    "协议 · protocol.json": "07b7ac6e5d0b80dc100075413bef299e838ee24d645f6ee9347f75410df4e925",
+    "结果内记录 · results.json": "5b7438f25262d617667c6b32d5545df0ece58eb0eb888fad8fa0b40c34171978"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "07b7ac6e5d0b80dc100075413bef299e838ee24d645f6ee9347f75410df4e925"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "07b7ac6e5d0b80dc100075413bef299e838ee24d645f6ee9347f75410df4e925",
+    "results.json": "edc1fa750fd6e7bd250ef0b49710fa6031519b670a1a95d65246095406976779"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

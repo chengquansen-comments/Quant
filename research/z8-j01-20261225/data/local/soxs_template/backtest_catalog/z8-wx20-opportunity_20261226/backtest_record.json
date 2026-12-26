@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx20-opportunity_20261226",
+  "title": "z8-wx20-opportunity_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "921bf03d5d4dde3448bd38fbb487b4abf7cac3869b0318fc42b7ee5aec4a32dc",
+  "method_sources": {
+    "协议 · protocol.json": "70e787399c89ca14e6b73423dc2b45b4640af41534fe4ccd3bea3dd0f2de2e13",
+    "结果内记录 · results.json": "2ef0bd9b5cb4f11862de484dd5e792c1462124e5ef9269da0682d2ffecfa70c5"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "70e787399c89ca14e6b73423dc2b45b4640af41534fe4ccd3bea3dd0f2de2e13"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "70e787399c89ca14e6b73423dc2b45b4640af41534fe4ccd3bea3dd0f2de2e13",
+    "results.json": "b0cd5323747c2fc5c748acf425ef8f6b7d9e223d1340566da154a678baba155d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

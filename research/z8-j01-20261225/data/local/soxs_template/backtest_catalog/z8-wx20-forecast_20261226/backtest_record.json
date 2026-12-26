@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx20-forecast_20261226",
+  "title": "z8-wx20-forecast_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "7e78fc04b03c941cf32852b2fbb0f94b86db278a6447c7d51a21263eb3cd4a52",
+  "method_sources": {
+    "协议 · protocol.json": "6f100a6ae24a8e18d2877d2d44f970cdb120c87032ad48a5e46c7ed4422a595d",
+    "结果内记录 · results.json": "9e5bfcb7fd081e89cc5ebccac7de23035db3c50440a6b15e71d872304cf9431c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6f100a6ae24a8e18d2877d2d44f970cdb120c87032ad48a5e46c7ed4422a595d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6f100a6ae24a8e18d2877d2d44f970cdb120c87032ad48a5e46c7ed4422a595d",
+    "results.json": "16e1c92a94658b84fd25a42c8a84485a162b9e465ef0e392594fff613adc6b6d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

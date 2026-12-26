@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx20-breaks_20261226",
+  "title": "z8-wx20-breaks_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "2f20234518ec8541d60c4018c2e3e1aeb3209dd67f0e72f535bfc41eb638b3ab",
+  "method_sources": {
+    "协议 · protocol.json": "50252c6ea75e31106d60e596160ba87556f6db920c85ab8a90933a3ce41afbbc",
+    "结果内记录 · results.json": "698c6a62ad3e5806bd3eb1188dd935df8dd9c1f36d3e6572147931a4a5926fa4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "50252c6ea75e31106d60e596160ba87556f6db920c85ab8a90933a3ce41afbbc"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "50252c6ea75e31106d60e596160ba87556f6db920c85ab8a90933a3ce41afbbc",
+    "results.json": "f356256394c5046648d147d4cf24ba8790b727b612f42b455f7c38a712cbde49"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
