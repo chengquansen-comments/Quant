@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf29-forces-r2_20261226",
+  "title": "z8-jf29-forces-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "fae37424cb2c241b00ee945fb4c72d762ce2c73e21369dea317bdee26f1fc01b",
+  "method_sources": {
+    "协议 · protocol.json": "0b44492433490985f5b1a600f39b77d0dabfbe4f9eda76dd98e5bde93cf5cc26",
+    "结果内记录 · results.json": "8a269ccb4ff0d3c81789c370bb01b3896c4729278aa44165666f497ce93f7738"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0b44492433490985f5b1a600f39b77d0dabfbe4f9eda76dd98e5bde93cf5cc26"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0b44492433490985f5b1a600f39b77d0dabfbe4f9eda76dd98e5bde93cf5cc26",
+    "results.json": "57aea9889ad33d1d0cc5c04b2ef5e69b2a5b3f56b526fd9c736b08b7ecadfd07"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

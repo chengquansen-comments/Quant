@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf32-diagnostics_20261226",
+  "title": "z8-jf32-diagnostics_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "b38aaff2141def98604fcfb4b7289adbee1838c1b8a4b0dae60a283895446e76",
+  "method_sources": {
+    "协议 · protocol.json": "56bad476937335aedf4418c381cb55b60d6f29644ce65be9dc822a15f3fdb753"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "56bad476937335aedf4418c381cb55b60d6f29644ce65be9dc822a15f3fdb753"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "b9ab1038faa845e2a3e70224eb9f4285194646192bdcbe2f90168556afa9768f",
+    "protocol.json": "56bad476937335aedf4418c381cb55b60d6f29644ce65be9dc822a15f3fdb753"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

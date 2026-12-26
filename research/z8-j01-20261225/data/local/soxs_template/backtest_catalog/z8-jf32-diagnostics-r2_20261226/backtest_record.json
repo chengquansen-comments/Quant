@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf32-diagnostics-r2_20261226",
+  "title": "z8-jf32-diagnostics-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "fd997bb562b112e025bdafe870ff89da67a95e695955f5dee961f6ff22e41855",
+  "method_sources": {
+    "协议 · protocol.json": "2c1e9472a12d6de54456c16856ed9c3a8f514cb0caf1b3e50df41160d04877b5",
+    "结果内记录 · results.json": "b43eca5f168ca4b1f0d8dc8e53bb1b98ed02f11ecd2ee30fc950f022e1055964"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2c1e9472a12d6de54456c16856ed9c3a8f514cb0caf1b3e50df41160d04877b5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2c1e9472a12d6de54456c16856ed9c3a8f514cb0caf1b3e50df41160d04877b5",
+    "results.json": "1f173c729bd98051a6ec310381f377f8f235c66d5397caeed3db6c5b4140b9af"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

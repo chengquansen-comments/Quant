@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf29-forces_20261226",
+  "title": "z8-jf29-forces_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "b1dd3edb7c741db19d12909ff8a33463d5b4375922644a551b49a6289ff2f340",
+  "method_sources": {
+    "协议 · protocol.json": "e9cfe27b15ce7956336f630f1ae7df2e0775db60e5b713a4bf68a62ce35c5b33"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e9cfe27b15ce7956336f630f1ae7df2e0775db60e5b713a4bf68a62ce35c5b33"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "0cb30fc4b38b224344a5c52ffc6618ff17491734144cdd0886aa432e6944c49c",
+    "protocol.json": "e9cfe27b15ce7956336f630f1ae7df2e0775db60e5b713a4bf68a62ce35c5b33"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

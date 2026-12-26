@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf32-cohorts_20261226",
+  "title": "z8-jf32-cohorts_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "e13422cef8c09f7bf0fa0282163c152c534cdd3be27ed6bb6736ed6dc184f938",
+  "method_sources": {
+    "协议 · protocol.json": "f38e03b4d5b938596fbaf04c7498261901fbfc0fd409b2d06aa9d01987ae0e1a",
+    "结果内记录 · results.json": "e681a625c0dfa19b9fc97e6b75bc349f8705a522eca6bb9ca48457fc7dc7a3c3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f38e03b4d5b938596fbaf04c7498261901fbfc0fd409b2d06aa9d01987ae0e1a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f38e03b4d5b938596fbaf04c7498261901fbfc0fd409b2d06aa9d01987ae0e1a",
+    "results.json": "483ce56e77622d251e8dba85c2c2ab401436be8484a961725ec0976559301257"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

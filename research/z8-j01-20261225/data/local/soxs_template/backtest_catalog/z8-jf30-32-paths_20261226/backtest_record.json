@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf30-32-paths_20261226",
+  "title": "z8-jf30-32-paths_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "822a1b30a6696a643bd8654139585ee4045908d67d7a19f4d2d75bcb0c7bb711",
+  "method_sources": {
+    "协议 · protocol.json": "54fb9159dbc093eb4c719de56fa69aaedb516c93592a20c49eb8a09ab2aff69a",
+    "结果内记录 · results.json": "cecfd393c54a8c4743c8d39dbe33dc0a710eb0274aef43af107422640d92b40a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "54fb9159dbc093eb4c719de56fa69aaedb516c93592a20c49eb8a09ab2aff69a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "54fb9159dbc093eb4c719de56fa69aaedb516c93592a20c49eb8a09ab2aff69a",
+    "results.json": "641cc88db4b8dabb6ed853f5aa4a8acd5ef62ee2c44f3d866206042f486c1f25"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

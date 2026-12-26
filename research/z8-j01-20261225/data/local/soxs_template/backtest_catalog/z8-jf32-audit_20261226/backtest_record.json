@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf32-audit_20261226",
+  "title": "JF29–32 · 新增力量、成交量与趋势辨识",
+  "status": "有结构化结果",
+  "methodology_sha256": "da360789f15b018ddf6102a20582fe56c7863c85873754064e259ae331f3cc1b",
+  "method_sources": {
+    "协议 · protocol.json": "6f53be84ed285f81b50d636243a76a4fd8990a695ffd406d94544da2f8bc4341",
+    "结果内记录 · results.json": "dd8dc616853eefb56b5bf89fe2d1894a0e98d882cacb34b50326ee423fee415a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6f53be84ed285f81b50d636243a76a4fd8990a695ffd406d94544da2f8bc4341"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6f53be84ed285f81b50d636243a76a4fd8990a695ffd406d94544da2f8bc4341",
+    "report.md": "30337711c05254a401de6c3ea2f35c44fddb2b31b8d143c9b3980d5892b8bdf5",
+    "results.json": "81dad5b83c777fcd9d2a2330d00f996f8321480a4ebb7f0cc4e8056873ab61bd",
+    "state.json": "020a0da38ec3ed45f2253663968aa88dcc4371e3339daec822773c6635870f09"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
