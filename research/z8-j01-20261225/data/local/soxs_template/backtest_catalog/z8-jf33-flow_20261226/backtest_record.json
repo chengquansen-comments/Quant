@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf33-flow_20261226",
+  "title": "z8-jf33-flow_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "4df3420552672e99787bf8392d63d46216caebe96fd66389ef8ffdb18292a135",
+  "method_sources": {
+    "协议 · protocol.json": "916f4b38d4bb362a6a0af84e3202425ce0ac15129e3bd60ec4ba701771f27759",
+    "结果内记录 · results.json": "96f9627a19e939775bc27d300a3dcf242b476dbfd0dd7ccd4789606acc28b514"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "916f4b38d4bb362a6a0af84e3202425ce0ac15129e3bd60ec4ba701771f27759"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "916f4b38d4bb362a6a0af84e3202425ce0ac15129e3bd60ec4ba701771f27759",
+    "results.json": "393beea23bd56f8af55a33912839a835b532808e0216c212a14218fa1b1e5212"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

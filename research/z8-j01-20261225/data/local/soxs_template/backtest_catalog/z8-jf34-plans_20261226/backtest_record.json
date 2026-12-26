@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf34-plans_20261226",
+  "title": "z8-jf34-plans_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "3571de9f8a81ad7ec98566d11c53cc97ad319243a30e6bf1db4888be64bc12fa",
+  "method_sources": {
+    "协议 · protocol.json": "3057d7ed8ea9139056094f72dce09b4c5e4c2b2cf792f1c2082efafbbc1c6eb4",
+    "结果内记录 · results.json": "307c1f965426c85b771ced3ea64f4fb0b4902ff85293e782902ff67f59be82d3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3057d7ed8ea9139056094f72dce09b4c5e4c2b2cf792f1c2082efafbbc1c6eb4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3057d7ed8ea9139056094f72dce09b4c5e4c2b2cf792f1c2082efafbbc1c6eb4",
+    "results.json": "eb2239f9b57f32ddfdbec08861cfb1eb1daedbebe9b519d6239de9aa708f998c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

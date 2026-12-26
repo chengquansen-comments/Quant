@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf34p-native_20261226",
+  "title": "z8-jf34p-native_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "8846abe87c169097519195301f4ec5a6dc5b3f42ed8526800a3cd5b9021e5c9d",
+  "method_sources": {
+    "协议 · protocol.json": "aae00871195e712af853728d6441bd8c31e139e67a870ea4cef0c4b8a3c3c1ad",
+    "结果内记录 · results.json": "d36b54b64c6610566c247f31b725944d09f5b20a7470a52b2ea03d57c242740e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "aae00871195e712af853728d6441bd8c31e139e67a870ea4cef0c4b8a3c3c1ad"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "aae00871195e712af853728d6441bd8c31e139e67a870ea4cef0c4b8a3c3c1ad",
+    "results.json": "c2657af31b249ee78eeed953bd428c4d9dbfc1d85dfec4f16dc91bafd96b0069"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

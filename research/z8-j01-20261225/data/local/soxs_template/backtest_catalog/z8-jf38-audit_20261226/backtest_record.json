@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf38-audit_20261226",
+  "title": "z8-jf38-audit_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "bd5ff013dc574c19840b1cc60839e44aa5b4986b45c8bea7fc727a2b940bb9a4",
+  "method_sources": {
+    "协议 · protocol.json": "3995d5ce665452ba68644be316876f2fef7ec2e6f7dbefc2c7002fb4cdedfb7a",
+    "结果内记录 · results.json": "84ee19bfe37243c39cea1f35947eebcdc7808422073ccbca248d7deaa70c63bd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3995d5ce665452ba68644be316876f2fef7ec2e6f7dbefc2c7002fb4cdedfb7a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3995d5ce665452ba68644be316876f2fef7ec2e6f7dbefc2c7002fb4cdedfb7a",
+    "results.json": "4e30ddad774ef3a480ffb71955bb101dda23c4e0fc260b2f59e5f4a768baa424"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

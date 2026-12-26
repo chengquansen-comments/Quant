@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf38-effects_20261226",
+  "title": "z8-jf38-effects_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "9fad63be614e0c5e93fb77482e210e216c009c45bfc6a5421a3289e5e9e1ed08",
+  "method_sources": {
+    "协议 · protocol.json": "2ac3b7752bbe2623dcabc4133594276061bf8dff0765f844e048b42ce5ee1725",
+    "结果内记录 · results.json": "06bfb0e5c13eebf37720ccc2d6dbf6a23d5c536d192d9e3aec267ddfe5815998"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2ac3b7752bbe2623dcabc4133594276061bf8dff0765f844e048b42ce5ee1725"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2ac3b7752bbe2623dcabc4133594276061bf8dff0765f844e048b42ce5ee1725",
+    "results.json": "8c974bb2f296937bb651948095da00b30c013ec97662fe9e4bd5464c055096da"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

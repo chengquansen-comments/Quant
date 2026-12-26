@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf38-summary_20261226",
+  "title": "JF33–38 · 主动买卖差与价格响应",
+  "status": "有结构化结果",
+  "methodology_sha256": "5ca0854db9e0cc648c8b7f60ef33e2d55e9fde80b523dd2c4dc6f4dcb6a52da1",
+  "method_sources": {
+    "协议 · protocol.json": "2a1b149a979ae74c2e92c37d298e2dd36356501538c7e02a4fe40fdbac9d4465",
+    "结果内记录 · results.json": "fc5cfae307a618168c00c71fca39cb7328aadac8dab0f06e2df59bbdfa9b74dd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2a1b149a979ae74c2e92c37d298e2dd36356501538c7e02a4fe40fdbac9d4465"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2a1b149a979ae74c2e92c37d298e2dd36356501538c7e02a4fe40fdbac9d4465",
+    "report.md": "654113a6350f90c36684fcfcf810962ded2ac26021b08c9de969d5cc10013c61",
+    "results.json": "f674b07c90d9c3fa1024cb5f8fcfe7e30c52c1561e797056b03541ab196b1414",
+    "state.json": "fcf86c9bef40611f41bccb3e4123fb74ecaf8732948a95e104196036a97658c0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

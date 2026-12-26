@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf34p_20261226",
+  "title": "z8-jf34p_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "b1e78d336d72f9bf8ad4d1e4343e989331014294a185ada0f48382d5f5ead247",
+  "method_sources": {
+    "协议 · protocol.json": "acd0585fd24c5c03fdfeb318d29bde224913af300362b1e568da5fbf5ae45568",
+    "结果内记录 · results.json": "4157f791cb71cb262be9c5f9e0dc46160fc9a95af2c0b2fce39de2f4ffdcc805"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "acd0585fd24c5c03fdfeb318d29bde224913af300362b1e568da5fbf5ae45568"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "acd0585fd24c5c03fdfeb318d29bde224913af300362b1e568da5fbf5ae45568",
+    "results.json": "2c5cccf513e0481933b3c295c7d1fde145f6b05be667c0d10069382e0997aa47"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jf33-lift-r2_20261226",
+  "title": "z8-jf33-lift-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "350b86c2651f373b4d3d08685c528073dedba92a22b9b5de80dbb588b00ef949",
+  "method_sources": {
+    "协议 · protocol.json": "4b25f3904fb8c011be98706fa418d56c09d740f3cdbdbe21568f2db36352cb52",
+    "结果内记录 · results.json": "3d4599752ab768640b6c903ff4a35e30fa9cda75b005e81f0f71a7ddc2f454ae"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4b25f3904fb8c011be98706fa418d56c09d740f3cdbdbe21568f2db36352cb52"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4b25f3904fb8c011be98706fa418d56c09d740f3cdbdbe21568f2db36352cb52",
+    "results.json": "24d13bd460a6967b24c9f2bda244364164174b7b735682477644dc9cb9a3ccd3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
