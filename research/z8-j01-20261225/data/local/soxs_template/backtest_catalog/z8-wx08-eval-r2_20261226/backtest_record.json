@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx08-eval-r2_20261226",
+  "title": "WX07 与 WX08　先控库存，还是分步换仓",
+  "status": "有结构化结果",
+  "methodology_sha256": "ac77dffc0cf6c88c260ad149fc0270d88f97f008921f1b2d8fe00e1be1cdba48",
+  "method_sources": {
+    "协议 · protocol.json": "57a6357ddaddd888afd038b41e68d36aa809550d6b072a472c4d984ee12070ec",
+    "结果内记录 · results.json": "ab035c5af77cfb96c163732bc1f4543818163bc6420747af8affa7e996e9451d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "57a6357ddaddd888afd038b41e68d36aa809550d6b072a472c4d984ee12070ec"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "57a6357ddaddd888afd038b41e68d36aa809550d6b072a472c4d984ee12070ec",
+    "report.md": "fb4699e8950ceb2c82c83384a686279adaa105e2fa961019ae776e428432a6be",
+    "results.json": "73d1f02721e46010ef00a118b50fb91be36ef70ab41c82e8c6e2a5214498088d",
+    "state.json": "ec91c3f06d36420d436782f4deef6308c2866d9d5fa936ccdc6799575bbf863d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

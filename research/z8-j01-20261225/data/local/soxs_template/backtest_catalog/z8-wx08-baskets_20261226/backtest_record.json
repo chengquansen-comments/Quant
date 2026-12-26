@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx08-baskets_20261226",
+  "title": "z8-wx08-baskets_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "a8aaa822967db65f3af3bc49b19b5efb3a8b0b4fa53d57a4adbfb9e72a9009e3",
+  "method_sources": {
+    "协议 · protocol.json": "5b08db7e146beb186f8ee36c830074aa59396cae75c59352573b20597499666e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5b08db7e146beb186f8ee36c830074aa59396cae75c59352573b20597499666e"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "e2a2a6b71a78f01ebf8a3790307b71cb2cec8d4ba2227654e315b2a9b726c453",
+    "protocol.json": "5b08db7e146beb186f8ee36c830074aa59396cae75c59352573b20597499666e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

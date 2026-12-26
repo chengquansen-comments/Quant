@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx07-08_20261226",
+  "title": "z8-wx07-08_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "8da9798b4fba099eb209997ce9db5096313b0ea9427d8c5cffc4882f1d2582f7",
+  "method_sources": {
+    "协议 · protocol.json": "25031b664a00be71c4a237fe4f063f4bb547cf4d0dd4e82e8e55bb51692bf62f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "25031b664a00be71c4a237fe4f063f4bb547cf4d0dd4e82e8e55bb51692bf62f"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "62f0ad92dc831c78d295d0b6b8e90498bcd3fd1d4f42fde418493f2365d6a2bb",
+    "protocol.json": "25031b664a00be71c4a237fe4f063f4bb547cf4d0dd4e82e8e55bb51692bf62f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

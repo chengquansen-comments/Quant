@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx08-monotone-baskets_20261226",
+  "title": "z8-wx08-monotone-baskets_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "d61e31c8b01d8636fa239c895bd6d4d6b0df7f238387774f9a1cbb9df6a184ee",
+  "method_sources": {
+    "协议 · protocol.json": "9569c365457ffd1ff1adf64ea349f221361d707d82c6b29a11054919d0531e42",
+    "结果内记录 · results.json": "3ee68faa56e7cd8301abf25638f87f2e489563fc664c7dddd24444f17fd18cf8"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9569c365457ffd1ff1adf64ea349f221361d707d82c6b29a11054919d0531e42"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9569c365457ffd1ff1adf64ea349f221361d707d82c6b29a11054919d0531e42",
+    "results.json": "b425a41fe8240bf16fef5480f3f7dc79d77613b62699b53bc67f17393231bd42"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
