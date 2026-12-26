@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jv12-summary_20261226",
+  "title": "JV05–12 · 倒上行配额、下行敞口与分步调拨",
+  "status": "有结构化结果",
+  "methodology_sha256": "aa5ffd92fd54e5e8cf3e600eeb59a57eb129a5ed568f09fe3487f2a996942439",
+  "method_sources": {
+    "协议 · protocol.json": "f293056a171e1f73198d1eed9e2fcb1b1d085a3237060f878b4ad9664f897850",
+    "结果内记录 · results.json": "e9b4e78c20d0178551db7aadc5956779591ea8e835936975b80bb12293ae71d7"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f293056a171e1f73198d1eed9e2fcb1b1d085a3237060f878b4ad9664f897850"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f293056a171e1f73198d1eed9e2fcb1b1d085a3237060f878b4ad9664f897850",
+    "report.md": "a0e02a553f887368b861715a21c13e59b6aa84963fb55300779b54d82864ecfa",
+    "results.json": "bdb8ce0ce154574644cbbb73597c6b62cdda9b0dd52fd826ff63e1a9b980a3ee",
+    "state.json": "0d6147f9e2125c069ad78ee65f982a727e8a7ab610ec1a18b61d6d485e9850ae"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
