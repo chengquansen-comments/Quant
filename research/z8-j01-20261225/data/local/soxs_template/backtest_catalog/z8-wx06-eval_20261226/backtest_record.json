@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx06-eval_20261226",
+  "title": "WX06　J01 卖出成交、旧仓积压与第三仓资金回收",
+  "status": "有结构化结果",
+  "methodology_sha256": "73ebe04a095361323cac06c5374867da24b642e8a800f9976afaf6045460e6ff",
+  "method_sources": {
+    "协议 · protocol.json": "48373f69eb54623f0409fbf5812282a0884e230e56def356dd4b58929d524f19",
+    "结果内记录 · results.json": "ad9a48035b91103d5f7749f4895fcc7d2672100abdc2d8541495dd5f499de6e3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "48373f69eb54623f0409fbf5812282a0884e230e56def356dd4b58929d524f19"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "48373f69eb54623f0409fbf5812282a0884e230e56def356dd4b58929d524f19",
+    "report.md": "03a1785d40d7fe6fa35aafb91f97e02bfc6bbd774b51e63844a659dcc96296cf",
+    "results.json": "03b0003f55398ca241908262d7816e2a7db113b6a6b9991e6319cbd6cc6577be",
+    "state.json": "109303e7a6a1b9b34b49c5e39d5de54e3cf9f58f63302d1d44945c5d44a157a4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

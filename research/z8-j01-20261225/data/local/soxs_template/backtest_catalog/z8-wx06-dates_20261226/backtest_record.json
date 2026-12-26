@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx06-dates_20261226",
+  "title": "z8-wx06-dates_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "700cb6d8eec89de75abc426eff8ff17a18e0226f642294b3ab5bd5950642968f",
+  "method_sources": {
+    "协议 · protocol.json": "bf43968968cffb287d31a51172167e1bbdfbd84c7c46c2da91d5a9bec1074fa2",
+    "结果内记录 · results.json": "5c3238aa34f18e683c3ee173ce8ed1094cdd1e486a1949f97112ce6a59566840"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "bf43968968cffb287d31a51172167e1bbdfbd84c7c46c2da91d5a9bec1074fa2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "bf43968968cffb287d31a51172167e1bbdfbd84c7c46c2da91d5a9bec1074fa2",
+    "results.json": "7c7642a2725345497c5852b5c2304c91b443ad267e611b7653d040c4b60fd205"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

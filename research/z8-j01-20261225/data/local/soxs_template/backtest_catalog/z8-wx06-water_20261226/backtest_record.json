@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx06-water_20261226",
+  "title": "z8-wx06-water_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "839bbbbf13974686edd9a8ad8df1fa020e927b43ef4983e6f3257f66e22bc43b",
+  "method_sources": {
+    "协议 · protocol.json": "85113be693531d38081d7c239c5b471016c280be127793831fc1b1be77858a31",
+    "结果内记录 · results.json": "d5d6d65b49eb371ab6142b13a54118138cc35ea5da724459e2dbdc82e400353c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "85113be693531d38081d7c239c5b471016c280be127793831fc1b1be77858a31"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "85113be693531d38081d7c239c5b471016c280be127793831fc1b1be77858a31",
+    "results.json": "185f4ec122f86154fa2c1cae367d2cb8ecef4923d25ec32931e873ffcb1398a7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx06-isolation_20261226",
+  "title": "z8-wx06-isolation_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "10b419c3f2abd769a13e177a4d1591a09a542998370d3d663f5b4debde99c7c9",
+  "method_sources": {
+    "协议 · protocol.json": "5d9da2774c3f9ebd4c5b6d454d1cf8b6f4032a54250e3036e9077d429bdb6903",
+    "结果内记录 · results.json": "30b084b0b9fa53d9507a4018be40b3a5116ef7a9d16526b04e78508a37f99322"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5d9da2774c3f9ebd4c5b6d454d1cf8b6f4032a54250e3036e9077d429bdb6903"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5d9da2774c3f9ebd4c5b6d454d1cf8b6f4032a54250e3036e9077d429bdb6903",
+    "results.json": "98925d9344117657cb7d7744cd7e0f6011a69c3f415521efb6435b23c1a73d6d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

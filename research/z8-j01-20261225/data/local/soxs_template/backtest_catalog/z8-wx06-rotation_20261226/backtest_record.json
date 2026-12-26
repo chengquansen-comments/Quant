@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx06-rotation_20261226",
+  "title": "z8-wx06-rotation_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "07fdca6f5f6c76e0cf70d624428aa3f53549cb88b5630b97071e8ac27615febe",
+  "method_sources": {
+    "协议 · protocol.json": "ce981806076f948f794247f2406c0ca22412c4f8c3f2a94c0afbe021f47a6aee",
+    "结果内记录 · results.json": "8152dae2c089b04e4d85368cd9afd6a7e2e34da94529445058815d29aed1dfbf"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ce981806076f948f794247f2406c0ca22412c4f8c3f2a94c0afbe021f47a6aee"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ce981806076f948f794247f2406c0ca22412c4f8c3f2a94c0afbe021f47a6aee",
+    "results.json": "bff662ac72199d145b9c9ac32fb544afa65660ffadc4b2e4bbdb9c81a53a4dc0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
