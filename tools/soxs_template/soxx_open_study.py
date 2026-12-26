@@ -15,7 +15,7 @@ from .soxx_open_support import support
 
 FIRST, SPLIT, LAST = '2022-05-31', '2026-07-28', '2026-11-20'
 VERSION = '0.1.0'
-RUN = ROOT / 'soxx-open-leaders-v010_20261226'
+RUN = ROOT / 'soxx-open-leaders-v010-r2_20261226'
 COST = {'main': (.001, .03), 'stress': (.003, .08)}
 PRIMARY = Rule(63, 6, 1.5)
 NEAR = dict(h42=replace(PRIMARY,horizon=42), h84=replace(PRIMARY,horizon=84),
@@ -52,6 +52,7 @@ def inputs():
     protocol = dict(strategy_id=IDS['leaders'], strategy_version=VERSION, baseline=v7.VERSION,
         variants={k:dict(name=LABELS[k],id=IDS[k],**asdict(r)) for k,r in RULES.items()},
         family=FAMILY, neighbors=list(NEAR), portfolio=PORT, portfolio_method=combo.evidence(),
+        numerical_revision='保留初轮失败 soxx-open-leaders-v010_20261226。仅核销收盘市值小于前收净值一个浮点间距的碎股，零回款，记入损益。策略及选参不变。',
         diagnostics=dict(exclusion='SOXX-open-drop-{ticker}@0.1.0', reversion='SOXX-open-revert-{period}@0.1.0',
                          matched='SOXX-open-match-{comparator}@0.1.0'),
         hypothesis='行业上行时，领涨股趋势持续可能覆盖换股成本。若轮动反复、同步下跌或融资侵蚀，等仓位 SOXX 或原 V7 风险调整后占优，即不支持替换。',

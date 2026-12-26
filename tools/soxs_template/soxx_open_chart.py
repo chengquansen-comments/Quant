@@ -83,7 +83,8 @@ td,th{padding:6px 5px;font-size:12px}.scroll td:first-child,.scroll th:first-chi
 <body>
 <main>
 <header><small>半导体研究　/　纽约共同收盘</small><span class="warning">已见历史　·　未通过验收</span></header>
-<h1>SOXX 选强与杠杆</h1>
+<h1>SOXX 选强与杠杆 <small>v0.1.0</small></h1>
+<p>每周在当时已披露的成分里选出近 63 日上涨且跑赢 SOXX 的前六只。行业转强时逐周加至 1.5 倍，转弱时逐周减仓。取消勾选 V7 可单独比较选股效果。</p>
 <div class="controls">
 <div role="group" class="segment" aria-label="比较范围" data-group="group">
 <button data-v="semi">半导体仓</button><button data-v="portfolio">组合归因</button></div>
@@ -161,10 +162,10 @@ function draw(){
     x=i=>left+(right-left)*i/(last-first);
     const min=Math.min(...active.map(k=>Math.min(...series[k].nav)));
     const max=Math.max(...active.map(k=>Math.max(...series[k].nav)));
-    const pad=Math.max(.03,.04*(max-min));
-    const lower=Math.max(0,min-pad),upper=max+pad;
+    const pad=Math.max(.03,.04*Math.log(max/min));
+    const lower=Math.log(min)-pad,upper=Math.log(max)+pad;
     const floor=Math.max(.05,Math.ceil(-20*Math.min(...active.map(k=>Math.min(...series[k].dd))))/20);
-    yn=v=>navTop+(upper-v)/(upper-lower)*(navBottom-navTop);
+    yn=v=>navTop+(upper-Math.log(v))/(upper-lower)*(navBottom-navTop);
     yd=v=>ddTop-v/floor*(ddBottom-ddTop);
     plot.setAttribute("viewBox","0 0 "+width+" "+h);
     plot.setAttribute("height",h);
@@ -175,11 +176,11 @@ function draw(){
     function line(x0,y0,x1,y1,color,dash=""){
         parts.push('<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>');
     }
-    label(0,17,"净值（倍）","start","title");
+    label(0,17,"净值（倍，对数轴）","start","title");
     label(0,ddTop-12,"回撤","start","title");
     for(let i=0;i<=4;i++){
-        const value=lower+(upper-lower)*i/4,y=yn(value);
-        label(left-8,y+4,value.toFixed(upper>99?0:2),"end");
+        const value=Math.exp(lower+(upper-lower)*i/4),y=yn(value);
+        label(left-8,y+4,value.toFixed(value>99?0:value>9?1:2),"end");
         line(left,y,right,y,"#dfe8eb");
     }
     for(let i=0;i<=2;i++){

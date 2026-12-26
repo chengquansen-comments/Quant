@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "soxx-open-leaders-v010-r2_20261226",
+  "title": "SOXX 动态选强与杠杆 · v0.1.0",
+  "status": "有结构化结果",
+  "methodology_sha256": "db12d3c6a585e45a1c158ec98f57ab911737cbfbe5036b91a28e8d97d6bd1215",
+  "method_sources": {
+    "协议 · protocol.json": "cc660ad63b45c781bb3487d1bc4df076b985ce3ee0635a0ccd94ab031c6601df",
+    "结果内记录 · results.json": "6edb307c32071af7bae0836ff4c5e5cf26386c2f20760baa65ee4a3f5ae7e941"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "cc660ad63b45c781bb3487d1bc4df076b985ce3ee0635a0ccd94ab031c6601df"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "cc660ad63b45c781bb3487d1bc4df076b985ce3ee0635a0ccd94ab031c6601df",
+    "report.md": "13001206b2faa627dd1ab7de17cee47417dd662c0eb55e8403960e3b85c08fc0",
+    "results.json": "02761dd9a22c05022a192332e62d63fa7098cd02582767e35fc752ac08d040fe"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 26
+}

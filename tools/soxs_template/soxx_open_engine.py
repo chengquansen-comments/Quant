@@ -139,6 +139,12 @@ def replay(p, first, end, rule, cost, *, seed=100000., exclude=None, skip=None):
         if not np.isfinite(cl[q > 0]).all() or (cl[q > 0] <= 0).any():
             raise ValueError(f'Unpriced close on {day}')
         closing = np.where(q > 0, q*cl, 0.)
+        # Repeated 50% exits can leave an unrepresentable fraction of equity.
+        # Write off at the last valid close, with no proceeds or assumed fill.
+        dust = (closing > 0.) & (closing < np.spacing(nav[-1]))
+        writeoff = float(closing[dust].sum())
+        closing[dust] = 0.
+        q[dust] = 0.
         change = gap + closing-after
         pnl += change
         equity = cash + closing.sum()
@@ -155,7 +161,7 @@ def replay(p, first, end, rule, cost, *, seed=100000., exclude=None, skip=None):
             turn=np.abs(trades).sum()/nav[-1], fee=charge, interest=interest,
             clipped=clipped, pre_gross=opened.sum()/before,
             guard=min(cushion(previous), cushion(ratio), cushion(opened.sum()/before)),
-            pnl=change.sum(), error=err))
+            pnl=change.sum(), writeoff=writeoff, error=err))
         if reason:
             def sparse(v):
                 return {p.symbols[j]:float(v[j]) for j in np.flatnonzero(v)}

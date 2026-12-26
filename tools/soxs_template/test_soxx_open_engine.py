@@ -77,6 +77,18 @@ class TestSelection(unittest.TestCase):
 
 
 class TestExecution(unittest.TestCase):
+    def test_repeated_partial_sales_do_not_leave_phantom_inventory(self):
+        p = panel(25)
+        p.members[2:, 1:] = False
+        p.opens[-1, 2] = p.closes[-1, 2] = np.nan
+        book = replay(p, p.days[1], p.days[-1], Rule(1, 1, 1., fill='half'),
+                      (0., 0.), seed=3300.)
+        losses = [r for r in book['rows'] if r['writeoff']]
+        self.assertEqual(len(losses), 1)
+        self.assertLess(losses[0]['writeoff'], np.spacing(3300.))
+        self.assertEqual(book['gross'][-1], 0.)
+        self.assertAlmostEqual(book['nav'][-1], book['rows'][-1]['cash'])
+
     def test_preclose_sizing_gap_prefix_and_delay(self):
         p = panel(2)
         p.opens[2, 2], p.closes[2, 2] = 132., 198.
