@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx03-review-r2_20261226",
+  "title": "z8-wx03-review-r2_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "ded7bd6d7e19439042647a05bafa2e497882573488eb0be861d9074c4119f22e",
+  "method_sources": {
+    "协议 · protocol.json": "a689100dda1558ada44be9e52b92e21e8dec5f3a07f5af217949d55e74a83c8a",
+    "结果内记录 · results.json": "fdfd4ae162443260fd93ba559dbbe5f64e3da8ebf62d7b9887a47d8245e44b75"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a689100dda1558ada44be9e52b92e21e8dec5f3a07f5af217949d55e74a83c8a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a689100dda1558ada44be9e52b92e21e8dec5f3a07f5af217949d55e74a83c8a",
+    "results.json": "b55c635241368a89217180358e143043bee6ddc7b9007a7db3c49546fd9ded76"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

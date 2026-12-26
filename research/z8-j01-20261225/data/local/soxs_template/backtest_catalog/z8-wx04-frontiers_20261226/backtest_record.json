@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx04-frontiers_20261226",
+  "title": "五行、周期与势能 · J01 系列重评",
+  "status": "有结构化结果",
+  "methodology_sha256": "a15b6b7010eb5c5664d2eb91a48bf3cd2ee01c8af70959eb9151ec57a602b94a",
+  "method_sources": {
+    "协议 · protocol.json": "0f37b94f4a05cfab103a048e06e9414694e5e0001a25aae76436a3701a765e40",
+    "结果内记录 · results.json": "9a96ceb1c3378fd688b713ef351263ec011b97fcb501c9956774f5951dfcd849"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0f37b94f4a05cfab103a048e06e9414694e5e0001a25aae76436a3701a765e40"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0f37b94f4a05cfab103a048e06e9414694e5e0001a25aae76436a3701a765e40",
+    "report.md": "1b67902dcc1088a46258d545d0d44681b9d9a8ddd847e9303ffe3e6da2df1ecf",
+    "results.json": "6a0d2778ebe4cb9766a15e84bbe8c694e000079bd58a4a9bc514dbbdc5b728f5",
+    "state.json": "2d4bdab220585daad2e7dddbe80f35c4ffe951276acc18525969d8157f36d2ae"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

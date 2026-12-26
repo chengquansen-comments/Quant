@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx05-links_20261226",
+  "title": "z8-wx05-links_20261226",
+  "status": "原档记录失败",
+  "methodology_sha256": "7c50bde4346a66495bac8892976242d39511f42aec567843d4de107454f5d6ab",
+  "method_sources": {
+    "协议 · protocol.json": "a4ff79b97c21bea9138c7cb4e22bfe90f87ee1933ffbea1206bcdcf7179855d0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a4ff79b97c21bea9138c7cb4e22bfe90f87ee1933ffbea1206bcdcf7179855d0"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "046cfcfd17367d57203f56652416f2d7756b61085384bde6f554e7a3fd20ddf0",
+    "protocol.json": "a4ff79b97c21bea9138c7cb4e22bfe90f87ee1933ffbea1206bcdcf7179855d0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
