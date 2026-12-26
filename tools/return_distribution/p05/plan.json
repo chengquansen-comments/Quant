@@ -1,0 +1,21 @@
+{
+  "strategy":"P05-universe@0.1.0",
+  "parent":"c852c3f4d854e760e7e9b8181d1bd0c6404f1cd6",
+  "capital_usdt":100000,
+  "start":"2022-01-01",
+  "end":"2025-12-31",
+  "evidence":"consumed historical development only",
+  "hypothesis":"Does lagged spot turnover ranking add persistent relative trend returns after trading, funding, tail losses and holdings unavailable at exit? Require directional and exposure-controlled differences, year and best month removal.",
+  "pools":{"core":"BTC ETH SOL","four":"core plus BNB if eligible","ten":"prior rolling 30-day median spot turnover top ten frozen through D-2 for each calendar month, 90 complete spot days and 24 preceding perpetual trade hours each day, no backfill","scaled":"ten ranked by 20-day return over trailing volatility"},
+  "modes":["leader","long","short","two"],
+  "daily_sigma":[0.0075,0.015,0.03],
+  "cap":2,
+  "budgets":[0.20,0.35,0.50],
+  "target_net_cagr":10,
+  "clock":"UTC daily spot decision at close plus 15m, next 01 UTC perpetual proxy, 2021-12-31 extra row for delayed core. First step half size, max increment 1x. Exit last open.",
+  "costs":{"main":[0.001,0,1],"stress":[0.003,0,1],"delay":[0.003,1,1],"partial":[0.003,0,0.5]},
+  "risk":"3% maintenance proxy and conservative intraday adverse mark with cumulative funding. Require no unresolved held contract; no backfill after halt; invalidate exposure across 12 May 2022 LUNA delisting. Actual funding rates and hourly settlement mark proxy for additional names.",
+  "eligibility":"Reject data gaps, stress failures or budget excess independently. Among ten and scaled rank on lower of main and stress net annualized return, then main turnover. Delay and partial fill tested separately. No promotion or execution.",
+  "attribution":"Core control and BNB increment use the same rules. Matching fixes day, direction, and gross, picks strongest 20d return in that direction among core. Exclude failed pairs. No claims from matched legs without comparing the full policy.",
+  "orders_enabled":false
+}
