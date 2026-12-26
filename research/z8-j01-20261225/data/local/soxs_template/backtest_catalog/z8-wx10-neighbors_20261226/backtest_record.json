@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx10-neighbors_20261226",
+  "title": "z8-wx10-neighbors_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "38c046c10cc1bd7b6612978ef177e3dc5b46ae475126e07b10d18f5c546d69c3",
+  "method_sources": {
+    "协议 · protocol.json": "67dd8c36d12f39de04503f0036bb2f25ee770601edb8a869e7c6382460bd6035",
+    "结果内记录 · results.json": "bb40340ece796266ef4a89f26bff5cd69e9f261e2a75e7d20d77d3619859604e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "67dd8c36d12f39de04503f0036bb2f25ee770601edb8a869e7c6382460bd6035"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "67dd8c36d12f39de04503f0036bb2f25ee770601edb8a869e7c6382460bd6035",
+    "results.json": "2108fe056770ac41aa7ebb538ea9a07ad81843bd145e3d5312a5be9579b15981"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

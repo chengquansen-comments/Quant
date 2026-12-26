@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx10-eval_20261226",
+  "title": "WX09 和 WX10　跨日未平仓与连续风险额度",
+  "status": "有结构化结果",
+  "methodology_sha256": "aab33fec44aac64cb80da5e34eedae746986664f423fce607488c2ab3e1929bd",
+  "method_sources": {
+    "协议 · protocol.json": "111d6fbe9beb0f3bf0fa4e02c1c44e1ab8f26a3aaff7f45d482dcffac57228d9",
+    "结果内记录 · results.json": "303a072d82e72c14d5f66ffd586398e20142e4a39dacf3ed84708eee1fd091ff"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "111d6fbe9beb0f3bf0fa4e02c1c44e1ab8f26a3aaff7f45d482dcffac57228d9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "111d6fbe9beb0f3bf0fa4e02c1c44e1ab8f26a3aaff7f45d482dcffac57228d9",
+    "report.md": "1b796d7f8a69844347489924f9b57e63f4c9268b502319768c9669556b6cc1a7",
+    "results.json": "5213b3975748377eb6ed91393af4f0175817432789903b3fdbed9c20918515bc",
+    "state.json": "8f8d532407ba55de88ed9c149711e15cf1aa7b7776e6526633026fa8f7d6f598"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

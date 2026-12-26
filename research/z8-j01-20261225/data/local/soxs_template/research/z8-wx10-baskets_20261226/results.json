@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"compare.csv":"5e085fef55ae48559e7a8b03493ae6870773a370b9ada479fa1173a5e05c0a92","paths.npz":"b4e874b0230c82812d067c6aea3d26ebb4b323c75ee53d389332e4a53389f37b"},"audit_code":null,"protocol_sha256":"fa5a653c4f994bc5015798e36ee4629cba26776d9ddfbdb39da4277db0c38e43","results":{"forward":0,"paths":160},"strategy_id":"Z8.WX10-baskets","strategy_version":"0.1.0"}
