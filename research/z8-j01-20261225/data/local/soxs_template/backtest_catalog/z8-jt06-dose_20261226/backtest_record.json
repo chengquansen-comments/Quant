@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jt06-dose_20261226",
+  "title": "z8-jt06-dose_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "5f23f4a21cbd98eabb1c1f04c83875d57f537402c79feebbda8ab2b4bcdaf2c8",
+  "method_sources": {
+    "协议 · protocol.json": "4652f946f32a7721b205a8d1d58cc4f5555b02b7d79d811a141efa05f895b80f",
+    "结果内记录 · results.json": "77eb6fc27e202c8dde3c165aa64287f0fb4dc1a4086c39f1c95ff09bddefc9da"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4652f946f32a7721b205a8d1d58cc4f5555b02b7d79d811a141efa05f895b80f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4652f946f32a7721b205a8d1d58cc4f5555b02b7d79d811a141efa05f895b80f",
+    "results.json": "f8c866ee4cbd79adbfe362d5e1bcba41f1beedf56313308e5b97d0b38d074a23"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

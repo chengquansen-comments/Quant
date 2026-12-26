@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jt08-summary_20261226",
+  "title": "JT01–08 · 波动比、趋势增强与暂停调拨",
+  "status": "有结构化结果",
+  "methodology_sha256": "16976b2efe23ff61a6657f94ae94b1504448c5f9df6f7aa00fdb18c3eaf1b184",
+  "method_sources": {
+    "协议 · protocol.json": "679e92472422f05d6c2773fdd7505ea87d48c38d2df5d999fce3678b0222397d",
+    "结果内记录 · results.json": "e1875b7176da39f85ab507bff590f1b62f055ec646480c3b6229c9e3a6e25310"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "679e92472422f05d6c2773fdd7505ea87d48c38d2df5d999fce3678b0222397d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "679e92472422f05d6c2773fdd7505ea87d48c38d2df5d999fce3678b0222397d",
+    "report.md": "8814710d691c13cd779c10b935fda1410edc82c10b85204da74455b7c08e8808",
+    "results.json": "76efd76682b1d5628afc7b248879ca1754f20a7b146b180a0238d37266948c74",
+    "state.json": "ad1c1db0da4f7360102bd39cfce20453fe788a3f2ae06734667ac83cc32f604f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,1 @@
+{"code":"ceb6c6448380ff0d8a2c58e3335af30e574c99abb17052b403b0b6f4a244c1fa","error":"原始价格与分腿账本参数位置互换，缺 signed，输入生成阶段中止。另修复数组长度引用，无组合回测输出，信号与参数不变。","protocol_sha256":"3978c630c1d1de9727645b057d98dfe93024122ecab7baab1288479caaf3f935"}
