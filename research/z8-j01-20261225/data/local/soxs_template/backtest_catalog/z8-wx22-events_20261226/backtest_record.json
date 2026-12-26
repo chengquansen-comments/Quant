@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx22-events_20261226",
+  "title": "z8-wx22-events_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "6743641d9a6f0b207477021fa49ac078705eef69e08aab9484e1c42c1310bcdb",
+  "method_sources": {
+    "协议 · protocol.json": "e6fbf719723b0ef0dc02c58aff881d0dca4cc7201625dfe09d96966fa107ce4e",
+    "结果内记录 · results.json": "534fd08b31fcd1a5da5b535c80ab0bc5b76936a0d677952f5bea96ac92a8bf81"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "e6fbf719723b0ef0dc02c58aff881d0dca4cc7201625dfe09d96966fa107ce4e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "e6fbf719723b0ef0dc02c58aff881d0dca4cc7201625dfe09d96966fa107ce4e",
+    "results.json": "44ce33af3e6c5661faa9f84be1306e74e5277f46c9b741b23cafa148e4c6f2f5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

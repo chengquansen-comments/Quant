@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx22-daily_20261226",
+  "title": "z8-wx22-daily_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "3d51a8c4678b0badc057f33a500b9ca4c102e9aefe9d8a34489b592caf63ad6b",
+  "method_sources": {
+    "协议 · protocol.json": "ea3234e2be0001c101dcfebba71befd6462add92395944ca5a0a6cd3049fa634",
+    "结果内记录 · results.json": "d5773cf31c1429eba2610fe5cf420e3233b424e0a05815af7a3f4541d8be6907"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ea3234e2be0001c101dcfebba71befd6462add92395944ca5a0a6cd3049fa634"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ea3234e2be0001c101dcfebba71befd6462add92395944ca5a0a6cd3049fa634",
+    "results.json": "f274f69711bceeffbb8aed9076affd75ec6136d7daa6eafeca4a16d815f8baf7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

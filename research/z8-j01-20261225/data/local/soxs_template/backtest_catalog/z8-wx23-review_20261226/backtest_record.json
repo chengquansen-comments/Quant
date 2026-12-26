@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx23-review_20261226",
+  "title": "WX22 与 WX23　V7 的方向、杠杆与利润回吐",
+  "status": "有结构化结果",
+  "methodology_sha256": "72604a22d7e9387362b6d619b38cc78de3802fec6d1b924a88601d8316632068",
+  "method_sources": {
+    "协议 · protocol.json": "153c5239568b4d51ce7c4e1d97d56f92e3d9dda0cf4e9495c75935b08892e4cf",
+    "结果内记录 · results.json": "e54f8a00c6183b47884ffcd47c4487f005c7bcb6de97d5157c4e5d79b4644245"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "153c5239568b4d51ce7c4e1d97d56f92e3d9dda0cf4e9495c75935b08892e4cf"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "153c5239568b4d51ce7c4e1d97d56f92e3d9dda0cf4e9495c75935b08892e4cf",
+    "report.md": "0249d8a242a1c750bc0de2aa82048034351058dde9832ee238cab39d4d929421",
+    "results.json": "e8323b0039c15f4e57d28cb4a664c953dfc7131ec4c71428df8199055aca6c6f",
+    "state.json": "602813305432b3e9810812d64be996d0718b976c0c86e5bd91a386fdf1ddb35b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

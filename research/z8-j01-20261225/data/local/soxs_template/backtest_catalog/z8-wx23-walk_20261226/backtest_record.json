@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx23-walk_20261226",
+  "title": "z8-wx23-walk_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "8b57f1223ce2a9118be7f2f6aa5ff87185c51e1c4a32705781cdce44ab463bac",
+  "method_sources": {
+    "协议 · protocol.json": "c9b4e4e19145eaa80e3e32a13e61f71ea97f1517958afb3cf289c0a569520404",
+    "结果内记录 · results.json": "ca31afb17a7a76f8de2cb94b4224baaff10e764cf033368e594d31c2e63859c1"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c9b4e4e19145eaa80e3e32a13e61f71ea97f1517958afb3cf289c0a569520404"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c9b4e4e19145eaa80e3e32a13e61f71ea97f1517958afb3cf289c0a569520404",
+    "results.json": "4c69d8699f346500d607bf37e8a7bfed861f36e779171eaa8894ac69e32a694d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

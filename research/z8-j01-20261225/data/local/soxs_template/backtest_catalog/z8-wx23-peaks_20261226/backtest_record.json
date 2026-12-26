@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx23-peaks_20261226",
+  "title": "z8-wx23-peaks_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "7887932ab28688012ebe7213fe41c7522d8d782d0a49b5b1aeb289bbcb1fc970",
+  "method_sources": {
+    "协议 · protocol.json": "c1545178c28d65cb0f406cd1fbad491ed527849917edd5f406ccddf5b5c169a6",
+    "结果内记录 · results.json": "2bab62bc07918acd751d1259ba380fa21e5394843d213bc66383fa91188283c6"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c1545178c28d65cb0f406cd1fbad491ed527849917edd5f406ccddf5b5c169a6"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c1545178c28d65cb0f406cd1fbad491ed527849917edd5f406ccddf5b5c169a6",
+    "results.json": "7c63e4e5976e9b872004593e1929aa7846aa333a27a293a0cb4040d6f20d2832"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

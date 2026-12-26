@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx23-nearby_20261226",
+  "title": "z8-wx23-nearby_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "c4e3f9daa3fe4bdce81532116237f24b8cc11ba370c0259cd10ee10bce42e68f",
+  "method_sources": {
+    "协议 · protocol.json": "c7fcd73c85d45f37cdd26bf85f6410e5b3d3f5b08bbd9b0527123068da645d9e",
+    "结果内记录 · results.json": "ae6c667bfa76ef230713bade6a684745b34ba85d2a1f8189743c1f109e186771"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c7fcd73c85d45f37cdd26bf85f6410e5b3d3f5b08bbd9b0527123068da645d9e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c7fcd73c85d45f37cdd26bf85f6410e5b3d3f5b08bbd9b0527123068da645d9e",
+    "results.json": "dcc2cbe8b7a00eb787797ca37782497eb16361ab3905753d92a30c566b65e8f6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

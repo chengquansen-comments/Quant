@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx23-energy_20261226",
+  "title": "z8-wx23-energy_20261226",
+  "status": "有结构化结果",
+  "methodology_sha256": "9702f1bbe46e5bb174bec9b09318d58569856be5ef027098e2261effe8401976",
+  "method_sources": {
+    "协议 · protocol.json": "5865da4a0fea36b4465fc83c02b37d845b39dbbebfc6594e288907d11e53cac0",
+    "结果内记录 · results.json": "0add1c28765e737cf3142919c9fdf975afa8a8c428f3449caa5e6296f582cdf7"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5865da4a0fea36b4465fc83c02b37d845b39dbbebfc6594e288907d11e53cac0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5865da4a0fea36b4465fc83c02b37d845b39dbbebfc6594e288907d11e53cac0",
+    "results.json": "f97bec970e78f30d177331cee984f97024f7ba898271b771b5a6ff0296db992e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
