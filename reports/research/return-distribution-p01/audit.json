@@ -1,0 +1,419 @@
+{
+  "study": "P01-return-distribution@0.1.0",
+  "protocol_sha256": "eec6fb33b6725be9c0a88a35ee097d84c5e120cea39acc0cd548af0ad4ac8891",
+  "markets": [
+    {
+      "query": {
+        "dataset": "crypto_spot",
+        "decision_clock": "utc_close",
+        "mode": "reconstructed",
+        "assets": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "SOLUSDT"
+        ],
+        "start": "2020-09-01",
+        "end": "2026-12-25",
+        "as_of": 1798246800000,
+        "return_basis": "price"
+      },
+      "data_version": "a8a57b08fa7ebd65ef0b38004a77e04325b6e11d52b0c2e8168344cf735c7961",
+      "coverage": [
+        {
+          "asset": "BTCUSDT",
+          "present": 2242,
+          "expected": 2307,
+          "late_first_observed": 2236,
+          "first": "2020-09-01",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 65
+          }
+        },
+        {
+          "asset": "ETHUSDT",
+          "present": 2242,
+          "expected": 2307,
+          "late_first_observed": 2238,
+          "first": "2020-09-01",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 65
+          }
+        },
+        {
+          "asset": "SOLUSDT",
+          "present": 2242,
+          "expected": 2307,
+          "late_first_observed": 2242,
+          "first": "2020-09-01",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 65
+          }
+        }
+      ],
+      "policy": "factor-clock-visibility-v2",
+      "strict_version": "7992841b7ab3ffad452d99f902a7814703d539d834fc1a0f6acab09727bb43b6",
+      "strict_coverage": [
+        {
+          "asset": "BTCUSDT",
+          "present": 6,
+          "expected": 2307,
+          "late_first_observed": 0,
+          "first": "2026-10-15",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 2301
+          }
+        },
+        {
+          "asset": "ETHUSDT",
+          "present": 4,
+          "expected": 2307,
+          "late_first_observed": 0,
+          "first": "2026-10-15",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 2303
+          }
+        },
+        {
+          "asset": "SOLUSDT",
+          "present": 0,
+          "expected": 2307,
+          "late_first_observed": 0,
+          "first": "",
+          "last": "",
+          "reasons": {
+            "no_record_in_requested_information_window": 2307
+          }
+        }
+      ],
+      "input_with_volume_sha256": "1b25eb8bdf8b84e578b31d4d9e9eaae90fd44374e7cb8de898c6c26eaebc63ae",
+      "strict_with_volume_sha256": "cf70e3675689a551572d232c5460b7bda0b0c6e3aabe99da91c69da4d0720afc",
+      "prefix_sessions_verified": 1217
+    },
+    {
+      "query": {
+        "dataset": "us_equity",
+        "decision_clock": "xnys_close",
+        "mode": "archive",
+        "assets": [
+          "SPY",
+          "QQQ",
+          "SOXX",
+          "SMH"
+        ],
+        "start": "2017-01-01",
+        "end": "2026-12-25",
+        "as_of": 1798246800000,
+        "return_basis": "price"
+      },
+      "data_version": "d898e4552b5ff01cadec9aee9223e22f39975817a8e23291d14431c2854296b7",
+      "coverage": [
+        {
+          "asset": "SPY",
+          "present": 2464,
+          "expected": 2509,
+          "late_first_observed": 2464,
+          "first": "2017-01-03",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 45
+          }
+        },
+        {
+          "asset": "QQQ",
+          "present": 2464,
+          "expected": 2509,
+          "late_first_observed": 2464,
+          "first": "2017-01-03",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 45
+          }
+        },
+        {
+          "asset": "SOXX",
+          "present": 2464,
+          "expected": 2509,
+          "late_first_observed": 2464,
+          "first": "2017-01-03",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 45
+          }
+        },
+        {
+          "asset": "SMH",
+          "present": 2464,
+          "expected": 2509,
+          "late_first_observed": 2464,
+          "first": "2017-01-03",
+          "last": "2026-10-21",
+          "reasons": {
+            "no_record_in_requested_information_window": 45
+          }
+        }
+      ],
+      "policy": "factor-clock-visibility-v2",
+      "strict_version": "b678165e20fa72c2c0e94ea52adeb35a115a83daa9ceaff8dae41237be81cd10",
+      "strict_coverage": [
+        {
+          "asset": "SPY",
+          "present": 0,
+          "expected": 2509,
+          "late_first_observed": 0,
+          "first": "",
+          "last": "",
+          "reasons": {
+            "no_record_in_requested_information_window": 2509
+          }
+        },
+        {
+          "asset": "QQQ",
+          "present": 0,
+          "expected": 2509,
+          "late_first_observed": 0,
+          "first": "",
+          "last": "",
+          "reasons": {
+            "no_record_in_requested_information_window": 2509
+          }
+        },
+        {
+          "asset": "SOXX",
+          "present": 0,
+          "expected": 2509,
+          "late_first_observed": 0,
+          "first": "",
+          "last": "",
+          "reasons": {
+            "no_record_in_requested_information_window": 2509
+          }
+        },
+        {
+          "asset": "SMH",
+          "present": 0,
+          "expected": 2509,
+          "late_first_observed": 0,
+          "first": "",
+          "last": "",
+          "reasons": {
+            "no_record_in_requested_information_window": 2509
+          }
+        }
+      ],
+      "input_with_volume_sha256": "6414841af702e37c0f42bbd61167bf1ff20133c788ef97273a476e52fc94bf87",
+      "strict_with_volume_sha256": "4c15544ba44e3e554217418d55701ad6279ed6114b915f9cdb7bfd139c39a4a2",
+      "prefix_sessions_verified": 1760
+    }
+  ],
+  "assets": {
+    "BTCUSDT": {
+      "sessions": 2307,
+      "ready": 2182,
+      "first_ready": "2020-10-31",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 66,
+        "r5": 70,
+        "r20": 85,
+        "r60": 125,
+        "eff20": 85,
+        "prior_high20": 85,
+        "prior_low20": 85,
+        "dd60": 124,
+        "rv20": 85,
+        "down20": 85,
+        "term5_20": 85,
+        "shock20": 86,
+        "up20": 85,
+        "vol_ratio20": 85,
+        "from_high": 65,
+        "from_low": 65,
+        "gap": 66,
+        "body": 65
+      },
+      "late_windows": 2176
+    },
+    "ETHUSDT": {
+      "sessions": 2307,
+      "ready": 2182,
+      "first_ready": "2020-10-31",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 66,
+        "r5": 70,
+        "r20": 85,
+        "r60": 125,
+        "eff20": 85,
+        "prior_high20": 85,
+        "prior_low20": 85,
+        "dd60": 124,
+        "rv20": 85,
+        "down20": 85,
+        "term5_20": 85,
+        "shock20": 86,
+        "up20": 85,
+        "vol_ratio20": 85,
+        "from_high": 65,
+        "from_low": 65,
+        "gap": 66,
+        "body": 65
+      },
+      "late_windows": 2178
+    },
+    "SOLUSDT": {
+      "sessions": 2307,
+      "ready": 2182,
+      "first_ready": "2020-10-31",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 66,
+        "r5": 70,
+        "r20": 85,
+        "r60": 125,
+        "eff20": 85,
+        "prior_high20": 85,
+        "prior_low20": 85,
+        "dd60": 124,
+        "rv20": 85,
+        "down20": 85,
+        "term5_20": 85,
+        "shock20": 86,
+        "up20": 85,
+        "vol_ratio20": 85,
+        "from_high": 65,
+        "from_low": 65,
+        "gap": 66,
+        "body": 65
+      },
+      "late_windows": 2182
+    },
+    "SPY": {
+      "sessions": 2509,
+      "ready": 2404,
+      "first_ready": "2017-03-30",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 46,
+        "r5": 50,
+        "r20": 65,
+        "r60": 105,
+        "eff20": 65,
+        "prior_high20": 65,
+        "prior_low20": 65,
+        "dd60": 104,
+        "rv20": 65,
+        "down20": 65,
+        "term5_20": 65,
+        "shock20": 66,
+        "up20": 65,
+        "vol_ratio20": 65,
+        "from_high": 45,
+        "from_low": 45,
+        "gap": 46,
+        "body": 45
+      },
+      "late_windows": 2404
+    },
+    "QQQ": {
+      "sessions": 2509,
+      "ready": 2404,
+      "first_ready": "2017-03-30",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 46,
+        "r5": 50,
+        "r20": 65,
+        "r60": 105,
+        "eff20": 65,
+        "prior_high20": 65,
+        "prior_low20": 65,
+        "dd60": 104,
+        "rv20": 65,
+        "down20": 65,
+        "term5_20": 65,
+        "shock20": 66,
+        "up20": 65,
+        "vol_ratio20": 65,
+        "from_high": 45,
+        "from_low": 45,
+        "gap": 46,
+        "body": 45
+      },
+      "late_windows": 2404
+    },
+    "SOXX": {
+      "sessions": 2509,
+      "ready": 2404,
+      "first_ready": "2017-03-30",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 46,
+        "r5": 50,
+        "r20": 65,
+        "r60": 105,
+        "eff20": 65,
+        "prior_high20": 65,
+        "prior_low20": 65,
+        "dd60": 104,
+        "rv20": 65,
+        "down20": 65,
+        "term5_20": 65,
+        "shock20": 66,
+        "up20": 65,
+        "vol_ratio20": 65,
+        "from_high": 45,
+        "from_low": 45,
+        "gap": 46,
+        "body": 45
+      },
+      "late_windows": 2404
+    },
+    "SMH": {
+      "sessions": 2509,
+      "ready": 2404,
+      "first_ready": "2017-03-30",
+      "last_ready": "2026-10-21",
+      "strict_ready": 0,
+      "missing_by_feature": {
+        "r1": 46,
+        "r5": 50,
+        "r20": 65,
+        "r60": 105,
+        "eff20": 65,
+        "prior_high20": 65,
+        "prior_low20": 65,
+        "dd60": 104,
+        "rv20": 65,
+        "down20": 65,
+        "term5_20": 65,
+        "shock20": 66,
+        "up20": 65,
+        "vol_ratio20": 65,
+        "from_high": 45,
+        "from_low": 45,
+        "gap": 46,
+        "body": 45
+      },
+      "late_windows": 2404
+    }
+  },
+  "outputs": {
+    "baseline_dev.csv": "28d6bbb2b9263b03407f5a0bb69721c77bd3fd1e03621f3c1cd48ff25ca1d9e4",
+    "features.csv.gz": "074bb81a09a3ec02c23edfa81bebce2685c5544dc8d86ae6c62f77d2f4314ff3",
+    "labels_dev.csv.gz": "4b72d2ed499e5802b892201610f558986365af6439e876f11616316b6d8b1fe2",
+    "profile_dev.csv": "623ad8a7dd545739dbd543f73aeef42731d88aa00ec4fd2d0912964054cac555",
+    "protocol.json": "eec6fb33b6725be9c0a88a35ee097d84c5e120cea39acc0cd548af0ad4ac8891",
+    "support_dev.csv": "e080a4fd146d0c2a9e2bed62d9ff0c9fc02fc826708b485d9a3a31d222083fae"
+  }
+}

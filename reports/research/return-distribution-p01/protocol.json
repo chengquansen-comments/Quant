@@ -1,0 +1,61 @@
+{
+  "study": "P01-return-distribution@0.1.0",
+  "stage": "features_and_development_support_only",
+  "as_of": 1798246800000,
+  "end": "2026-12-25",
+  "dev_end": "2023-12-31",
+  "markets": [
+    {"dataset":"crypto_spot","decision_clock":"utc_close","mode":"reconstructed","assets":["BTCUSDT","ETHUSDT","SOLUSDT"],"start":"2020-09-01"},
+    {"dataset":"us_equity","decision_clock":"xnys_close","mode":"archive","assets":["SPY","QQQ","SOXX","SMH"],"start":"2017-01-01"}
+  ],
+  "return_basis": "price",
+  "clock": "native completed session + 900000 ms. No execution. Audit strict separately.",
+  "target": "P01-close@0.1.0",
+  "label": "direction of C[t+h]/C[t]-1 with ties separate, conditional gains and loss magnitudes, max close excursions from t. Full path only.",
+  "horizons": [1,5,10,20],
+  "nonoverlap": "greedy by asset and h, (t,t+h], shared endpoint allowed",
+  "feature_version": "P01-X@0.1.0",
+  "factor_version": "1.0.0",
+  "factors": {
+    "r1": ["return.log", {"window":1}],
+    "r5": ["return.log", {"window":5}],
+    "r20": ["return.log", {"window":20}],
+    "r60": ["return.log", {"window":60}],
+    "eff20": ["trend.efficiency", {"window":20}],
+    "prior_high20": ["trend.breakout_distance", {"window":20,"side":1}],
+    "prior_low20": ["trend.breakout_distance", {"window":20,"side":-1}],
+    "dd60": ["drawdown.rolling", {"window":60}],
+    "rv20": ["risk.realized_vol", {"window":20}],
+    "down20": ["risk.downside_vol", {"window":20}],
+    "term5_20": ["risk.vol_term", {"window":5,"long":20}],
+    "shock20": ["drawdown.shock", {"window":20}]
+  },
+  "derived": {
+    "up20": "sqrt(annual periods * mean(positive part of log return squared, 20))",
+    "vol_ratio20": "volume / median(previous 20 volumes), crypto quote USDT, equity split shares",
+    "from_high": "ln(H/C)",
+    "from_low": "ln(C/L)",
+    "gap": "ln(O/previous C)",
+    "body": "ln(C/O)"
+  },
+  "support_only": {
+    "volume_ratio_neighbors":[1.2,1.5,1.7],
+    "event":"volume ratio >= k vs below k. Also count high volume + negative body + r20>0. Collapse adjacent days, count 5-session spaced starts and years.",
+    "selection":"none",
+    "baseline":"non-overlapping development observations only. No conditional signal scores."
+  },
+  "hypotheses": [
+    "Persistent flow may extend efficient trends. Reversal is the competing hypothesis.",
+    "High activity near a reversal could signal redistribution or information arrival. Require improvement beyond prior volatility and trend, both sides tested.",
+    "Downward shocks may widen tails without improving direction. Evaluate distribution and probability separately."
+  ],
+  "next_stage_plan": {
+    "primary":["BTCUSDT/5","SPY/5"],
+    "comparison":"paired Brier(three outcomes) and CRPS against training-selected empirical and volatility-scaled benchmarks. No claim if simultaneous interval touches zero.",
+    "historical_review":["2024","2025"],
+    "historical_holdout":"2026 up to last complete path",
+    "embargo":"purge crossing labels then h extra sessions, sequential estimation/selection/calibration/test",
+    "independent_forward":"requires new strict captures after model freeze",
+    "no_strategy":true
+  }
+}
