@@ -1,0 +1,55 @@
+{
+  "id": "P02-bidirectional-loop@0.1.0",
+  "mode": "plan_only",
+  "input_commit": "4ea048fcdc3fe0b2ec57bfda1abc26fd56a4b4bb",
+  "input_audit_sha256": "38fbcc4265c03b6c034aed426b8aa05fe1174a59fa02aea86d597d0bf2a737c3",
+  "features": "P01-X@0.1.0",
+  "target": "P02-joint-path@0.1.0",
+  "daily_clocks": {"utc_close":["BTCUSDT","ETHUSDT","SOLUSDT"],"xnys_close":["SPY","QQQ","SOXX","SMH"]},
+  "horizons": [1,5,10,20],
+  "primary": [["BTCUSDT",5],["SPY",5]],
+  "outputs": [
+    "p_up","p_flat","p_down","gain_if_up","loss_if_down","gross_payoff","mean_return",
+    "expected_positive_part","expected_negative_part","terminal_q05_q50_q95",
+    "max_up_distribution","max_down_distribution","p_hit_up","p_hit_down","p_hit_both",
+    "p_finish_up_after_hit_down","p_finish_down_after_hit_up","uncertainty","abstain_reason"
+  ],
+  "support": {
+    "dev_end":"2023-12-31",
+    "nonoverlap":"P01 fixed origins, by asset and horizon",
+    "scale":"rv20(t) * sqrt(h / periods_per_year)",
+    "periods_per_year":{"utc_close":365.25,"xnys_close":252},
+    "diagnostic_multipliers":[0.75,1.0,1.25],
+    "selection_by_threshold":false
+  },
+  "baseline_ids":["P02-B0-expanding@0.1.0","P02-B1-recent252@0.1.0","P02-B2-volscaled@0.1.0"],
+  "candidate_features": {
+    "P02-C1-trend@0.1.0":["r20"],
+    "P02-C2-vol@0.1.0":["rv20"],
+    "P02-C3-context@0.1.0":["r20","rv20"],
+    "P02-C4-up@0.1.0":["r20","rv20","up20","from_low","vol_ratio20"],
+    "P02-C5-down@0.1.0":["r20","rv20","down20","from_high","vol_ratio20"],
+    "P02-C6-both@0.1.0":["r20","rv20","up20","from_low","down20","from_high","vol_ratio20"]
+  },
+  "candidate_rule":{"family":"joint cumulative log-return ridge with aligned residual paths","ridge_mean_loss_penalty":0.05,"intercept_penalty":0,"training_abs_correlation_limit":0.95,"fixed_order":true},
+  "gates":["direction_brier3","terminal_crps","positive_part_mse","negative_part_mse","max_up_crps","max_down_crps"],
+  "familywise_alpha":0.05,
+  "primary_comparisons":12,
+  "calendar":{"development_through":"2023-12-31","review_years":[2024,2025],"historical_holdout":["2026-01-01","2026-10-21"],"fractions":[0.6,0.2,0.2],"purge_crossing":true,"embargo_in_horizons":1},
+  "budget":{"development_cells":28,"baselines_per_cell":3,"candidate_pipelines_per_cell":6,"primary_review_procedures_per_cell":1,"holdout_openings":1,"additional_variants_after_outer_review":0},
+  "rounds":[
+    {"id":"L0","task":"label_support_and_integrity","status":"audit_only"},
+    {"id":"L1","task":"benchmark_all_sides","after":["L0"]},
+    {"id":"L2","task":"trend_volatility_and_joint_control","after":["L1"]},
+    {"id":"L3U","task":"up_continuation_or_recovery","after":["L2"]},
+    {"id":"L3D","task":"down_continuation_or_reversal","after":["L2"]},
+    {"id":"L4","task":"combine_ablate_and_freeze_selection_rule","after":["L3U","L3D"]},
+    {"id":"L5","task":"paired_annual_review_and_falsification","after":["L4"]},
+    {"id":"L6","task":"single_historical_holdout","after":["L5"]},
+    {"id":"L7","task":"strict_forward_only_after_new_receipts","after":["L6"],"status":"blocked_no_strict_window"}
+  ],
+  "forward":{"required_complete_inputs":61,"clock_buffer_minutes":15,"origins_after_freeze":252,"extra_sessions_to_mature":20,"extend_on_failure":false},
+  "training_started":false,
+  "allow_live_orders":false,
+  "auto_promote":false
+}
