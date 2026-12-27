@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy17-timing-r1_20261227",
+  "title": "z8-jy17-timing-r1_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "f149672c83bb0851d752ca50e7dd9f994de5c19d3a7fb583191f87e1cbbdf2e7",
+  "method_sources": {
+    "协议 · protocol.json": "414240a977e2832a449401fc608dc3965eef78afea105ce3ec9aba3417227aad",
+    "结果内记录 · results.json": "4f2c990a6d0f87ded3346d193f37a0b9656c46575eb62f4e3c6beb0d59c4c57f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "414240a977e2832a449401fc608dc3965eef78afea105ce3ec9aba3417227aad"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "414240a977e2832a449401fc608dc3965eef78afea105ce3ec9aba3417227aad",
+    "results.json": "0cdb86ab99ab3d1ada1b9ec8dbca528c643c30d8b2c885af0b277e936fb1dd29"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,1 @@
+{"error":"thirdLag price wrapper requires __wrapped__; discarded shifted V7 proxy returns as not a same-market counterfactual. Recompute all using archived V7 delayed intervention.","revision":"0.1.1"}

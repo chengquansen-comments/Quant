@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy17-review_20261227",
+  "title": "JY16、JY16D　长窗领先与原生短窗落后的原因",
+  "status": "有结构化结果",
+  "methodology_sha256": "029c46800fd88b5bfcc06dbce142403ed23f3a9de5aad8b682ca80254b14c00c",
+  "method_sources": {
+    "协议 · protocol.json": "f3b141d4fcd368614bf35dd3911151f3afa37a7921434e5f50781097f03cf69f",
+    "结果内记录 · results.json": "c0ab559e064d4b828a04af05594bb530f4bca70c3c0793ff9634ffde0c8f800b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f3b141d4fcd368614bf35dd3911151f3afa37a7921434e5f50781097f03cf69f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f3b141d4fcd368614bf35dd3911151f3afa37a7921434e5f50781097f03cf69f",
+    "report.md": "0a3e0a6524befff661a226088e14d9d515e274dce5f272837eb9df5761e4a891",
+    "results.json": "87896f77e118531c10de8dd8f94ef4575ca68651fa2952d0a1578d8bc3d12132",
+    "state.json": "a3a8bfaac3e99ebfe5efe22ef22cfda05620662a5eb5a43835c45de02079980f"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
