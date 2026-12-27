@@ -1,0 +1,37 @@
+cost,key,case,net,equal,first_x,x,exp,levels,flow,turn,rel,dd,drop_points,portfolio
+main,Z8.SV42-onlyMLRestore@0.1.0,normal,24,1,,0,0,0,0,0,0,0.351686551052,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,normal,22,1,,0,0,0,0,0,0,0.351686551052,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,delay,24,1,,0,0,0,0,0,0,0.365463614,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,delay,22,1,,0,0,0,0,0,0,0.365463614,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,partial,24,1,,0,0,0,0,0,0,0.340586464564,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,partial,22,1,,0,0,0,0,0,0,0.340586464564,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,stale,24,1,,0,0,0,0,0,0,0.34972059794,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,stale,22,1,,0,0,0,0,0,0,0.34972059794,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,half,24,1,,0,0,0,0,0,0,0.266025420489,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,half,22,1,,0,0,0,0,0,0,0.266025420489,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,feedLag,24,1,,0,0,0,0,0,0,0.351686551052,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,feedLag,22,1,,0,0,0,0,0,0,0.351686551052,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,SOXX,24,1,,0,0,0,0,0,0,0.350859442621,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,SOXX,22,1,,0,0,0,0,0,0,0.350859442621,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,SMH,24,1,,0,0,0,0,0,0,0.351686551052,0,identical inputs
+main,Z8.SV42-threeLess@0.1.0,SMH,22,1,,0,0,0,0,0,0,0.351686551052,0,identical inputs
+main,Z8.SV42-onlyMLRestore@0.1.0,early,24,1,,0,0,0,0,0,0,0.453708438191,0,no early account
+main,Z8.SV42-threeLess@0.1.0,early,22,1,,0,0,0,0,0,0,0.453708438191,0,no early account
+stress,Z8.SV42-onlyMLRestore@0.1.0,normal,24,1,,0,0,0,0,0,0,0.356998677766,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,normal,22,1,,0,0,0,0,0,0,0.356998677766,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,delay,24,1,,0,0,0,0,0,0,0.374116583434,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,delay,22,1,,0,0,0,0,0,0,0.374116583434,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,partial,24,1,,0,0,0,0,0,0,0.351175518773,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,partial,22,1,,0,0,0,0,0,0,0.351175518773,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,stale,24,1,,0,0,0,0,0,0,0.353307686353,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,stale,22,1,,0,0,0,0,0,0,0.353307686353,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,half,24,1,,0,0,0,0,0,0,0.269517812018,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,half,22,1,,0,0,0,0,0,0,0.269517812018,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,feedLag,24,1,,0,0,0,0,0,0,0.356998677766,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,feedLag,22,1,,0,0,0,0,0,0,0.356998677766,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,SOXX,24,1,,0,0,0,0,0,0,0.356277470781,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,SOXX,22,1,,0,0,0,0,0,0,0.356277470781,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,SMH,24,1,,0,0,0,0,0,0,0.356998677766,0,identical inputs
+stress,Z8.SV42-threeLess@0.1.0,SMH,22,1,,0,0,0,0,0,0,0.356998677766,0,identical inputs
+stress,Z8.SV42-onlyMLRestore@0.1.0,early,24,1,,0,0,0,0,0,0,0.457957615517,0,no early account
+stress,Z8.SV42-threeLess@0.1.0,early,22,1,,0,0,0,0,0,0,0.457957615517,0,no early account
