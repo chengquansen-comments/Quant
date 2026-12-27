@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy23-review_20261227",
+  "title": "JY23–27　第三仓归还的资金，哪一仓真正用出了收益",
+  "status": "有结构化结果",
+  "methodology_sha256": "8d937839ae29b89fd348e64c220ffc397464414f0f1a7f2d8f40b9a6ae039c2d",
+  "method_sources": {
+    "协议 · protocol.json": "ee22fc1446ed59f3843a53b0b6505b38049834a3fb7e5725c943394dc264bc23",
+    "结果内记录 · results.json": "8af5129ded33d68b87ef0de8e4405c66cc7bef90425dc317c44a1b1393239b04"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ee22fc1446ed59f3843a53b0b6505b38049834a3fb7e5725c943394dc264bc23"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ee22fc1446ed59f3843a53b0b6505b38049834a3fb7e5725c943394dc264bc23",
+    "report.md": "5f8bfb7db68ffb859388ecfa6de5bba2e57eef4c238376691374f7204d0fc5d9",
+    "results.json": "8eb6c1f810d3bedcfafb99353aec767db8819c9e45c02d2f3dc94c458b6c9525",
+    "state.json": "3b4e57d10d32f8553fe7b0e9192ab76864c320db9f5d1fe5d08cb3ffc49a90db"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,13 @@
+﻿cost,key,rule,file
+main,JY16,expanding,main-JY16-expanding.npz
+stress,JY16,expanding,stress-JY16-expanding.npz
+main,JY16,last,main-JY16-last.npz
+stress,JY16,last,stress-JY16-last.npz
+main,JY16,rank,main-JY16-rank.npz
+stress,JY16,rank,stress-JY16-rank.npz
+main,JY16D,expanding,main-JY16D-expanding.npz
+stress,JY16D,expanding,stress-JY16D-expanding.npz
+main,JY16D,last,main-JY16D-last.npz
+stress,JY16D,last,stress-JY16D-last.npz
+main,JY16D,rank,main-JY16D-rank.npz
+stress,JY16D,rank,stress-JY16D-rank.npz

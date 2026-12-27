@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy23-learn_20261227",
+  "title": "z8-jy23-learn_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "dfced4f2f6c218086972d893b6701ae4b467f78ee7673f96c6d63b78d9399616",
+  "method_sources": {
+    "协议 · protocol.json": "1bf46c6f1e820a8be47ee6f9881b1293c92a127a333d7580c4ebc523f4f9c958",
+    "结果内记录 · results.json": "1a722163eb2d09021805793f9dffc713ff55e60d1833336333cbee434940f584"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1bf46c6f1e820a8be47ee6f9881b1293c92a127a333d7580c4ebc523f4f9c958"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1bf46c6f1e820a8be47ee6f9881b1293c92a127a333d7580c4ebc523f4f9c958",
+    "results.json": "b307a44caf5ef705669e186f21156dfffef0510b0c6a1a46bc186dd768fb9715"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
