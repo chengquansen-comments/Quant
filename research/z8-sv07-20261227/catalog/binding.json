@@ -1,0 +1,16 @@
+{
+  "README.md": "60503c8aa1394d9c27b019e1c59f6c5c7255a99175654ab91246ca0ef5682463",
+  "combo/metrics.csv": "5c20608a9681c8492af1ae0226b132be139fcc7086272c34f98ca6a9311f3652",
+  "combo/protocol.json": "13887837edf7fb350ebc0ee28f372cca566219b7fd95e99a6864b83490ee6cc8",
+  "combo/results.json": "b436289cb178e1e610009c3b5432c6fdb6697efd9b680f271b10886f4e7adee4",
+  "combo/roles.csv": "d8a20c52783166aa8f7ea1f0771ecb87596f6a55b549286d9191b51ac2393f17",
+  "combo/sequence.csv": "1cf8fa54bd0bc038e225daafe55cad93a48f535fe7815db01c078390b83ae292",
+  "evidence.md": "7ec3570f1f85a9089b05b2820e34cc07d04fec89d53939043892aee4a858eb81",
+  "focus/metrics.csv": "315862bd1c2fae4bd182c1e67cae1f9020b4bc90b5d5093fc65f716fac81343f",
+  "focus/protocol.json": "3154568a34ab8483dc1677d8468ffdba5e3129753df7facd2fc94761ce533ffb",
+  "focus/results.json": "da97fc2a1842b06af619613991eca7818af0ab6ff4e14598aff65eccd25c0f88",
+  "interrupted/protocol.json": "1a3cf99432adb715c29b3b80d3db6632c4c6dd47287a3be06303ce3d7bb78f30",
+  "single/metrics.csv": "aa18397bc52813ff3337c33e5fafdfd0c532f07205ff5b8f1ffea16f83fee0af",
+  "single/protocol.json": "a5edbe40aa67dc6f473d1b54ac3f0acf70eac79f6655b4591e8948e1284a85f1",
+  "single/results.json": "62481adfe4b8467c25ea4796c7cd765c549cea87c08041c7a5af82d982938898"
+}
