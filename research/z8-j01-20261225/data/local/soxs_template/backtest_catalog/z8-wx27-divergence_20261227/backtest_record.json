@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx27-divergence_20261227",
+  "title": "WX27 与 WX28　等额成交下的价格推进",
+  "status": "有结构化结果",
+  "methodology_sha256": "bb34ed656c821716ddac0c924a33c7f3ab66f167ac161deb070bf528911b7579",
+  "method_sources": {
+    "协议 · protocol.json": "fdd27bebb535770a75cb025da458c002cea25e88239733352015bb0a123e2bc9",
+    "结果内记录 · results.json": "34437f7f50dfdb4b80fc47fee1a4c8dd3a9463d7d7e4fbe1ff8f4ef9d9c2ce03"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "fdd27bebb535770a75cb025da458c002cea25e88239733352015bb0a123e2bc9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "fdd27bebb535770a75cb025da458c002cea25e88239733352015bb0a123e2bc9",
+    "report.md": "3e8b4e19f2a1d9cdd6e303e8aa530c23e05b9c316e3ccb2d2065ae9fdc15295d",
+    "results.json": "f591d39d5cfdef92dd1007cd59a4c868e3880176db2cf05fbaab0abc2db232e2",
+    "state.json": "10e95f277d1e65b8c0fc8a561b3d4fdc229607992ab8855e4aa41ea4f2782621"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

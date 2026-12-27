@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx27-fire_20261227",
+  "title": "z8-wx27-fire_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "d833b4d1e6a61e376ba61c942aeb9d3c446dc6f9fac42b047bd49157d131e76a",
+  "method_sources": {
+    "协议 · protocol.json": "d0adf9bdb330c65e3ccf9a4b81e95f51c4b2b8a1ecb0b6271ca60503246ecd18",
+    "结果内记录 · results.json": "01aa1f53310fe6fad94af05af3e9947ea48a4e650c8b71089947d9aac6b8d05e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d0adf9bdb330c65e3ccf9a4b81e95f51c4b2b8a1ecb0b6271ca60503246ecd18"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d0adf9bdb330c65e3ccf9a4b81e95f51c4b2b8a1ecb0b6271ca60503246ecd18",
+    "results.json": "908e154ed2898f7fd4d388fb489c5888a53c8e077ce1c0905311c28bea7521ea"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

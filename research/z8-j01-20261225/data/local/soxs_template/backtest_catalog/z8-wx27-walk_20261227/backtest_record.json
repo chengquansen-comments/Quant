@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx27-walk_20261227",
+  "title": "z8-wx27-walk_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "5ecea372298744a9394906f45b23413e3176e10164c356346d043e0361c9ab3a",
+  "method_sources": {
+    "协议 · protocol.json": "8d4b19971177c062e104cfb7880da767efd57210c739454e48dd447c574b1e31",
+    "结果内记录 · results.json": "41894beac35c74420216af838e474b32feac33b63f088a4668f1b9fe69fde82e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8d4b19971177c062e104cfb7880da767efd57210c739454e48dd447c574b1e31"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8d4b19971177c062e104cfb7880da767efd57210c739454e48dd447c574b1e31",
+    "results.json": "9ab5af073b7cf47031ffabdcb9d07c485718206d50e473c6d59c86ae114b8334"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

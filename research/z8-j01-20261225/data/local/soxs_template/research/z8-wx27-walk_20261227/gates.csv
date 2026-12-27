@@ -1,0 +1,13 @@
+﻿mode,target,task,p63,p126,holm,pass_p
+money,price,fire,0.97314453125,0.984375,1.0,0
+money,price,stall,0.0263671875,0.015625,0.13916015625,0
+money,price,bottom,0.023193359375,0.015625,0.13916015625,0
+money,state,fire,0.53369140625,0.328125,1.0,0
+money,state,stall,0.5546875,0.546875,1.0,0
+money,state,bottom,0.291015625,0.234375,1.0,0
+stress,price,fire,0.775146484375,0.671875,1.0,0
+stress,price,stall,0.0400390625,0.03125,0.2001953125,0
+stress,price,bottom,0.0322265625,0.015625,0.193359375,0
+stress,state,fire,0.53369140625,0.328125,1.0,0
+stress,state,stall,0.5546875,0.546875,1.0,0
+stress,state,bottom,0.291015625,0.234375,1.0,0

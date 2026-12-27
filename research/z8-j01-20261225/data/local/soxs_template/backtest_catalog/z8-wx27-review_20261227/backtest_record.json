@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx27-review_20261227",
+  "title": "z8-wx27-review_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "71ab8b601287fb99734ddbfe6a8eec8c031e5bd24b719836429e8031af75c850",
+  "method_sources": {
+    "协议 · protocol.json": "392ea520666650630ddc3bee8c29713e33cc7178e0ddbecb22b116769991a2d4",
+    "结果内记录 · results.json": "a90514ea02a309d353f61efae35c40f56dada02b9bb42e451d740747c30cba1b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "392ea520666650630ddc3bee8c29713e33cc7178e0ddbecb22b116769991a2d4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "392ea520666650630ddc3bee8c29713e33cc7178e0ddbecb22b116769991a2d4",
+    "results.json": "ac215240ae3ac23ced3b79be9482737d4d9e901c8fe02c0e7d591a22d9fde6e3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
