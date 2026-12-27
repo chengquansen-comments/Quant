@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx39-expansion_20261227",
+  "title": "z8-wx39-expansion_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "7d407c19f25eab3167811c0baa3651136670732bc6f6a37c9906912263e3b8c0",
+  "method_sources": {
+    "协议 · protocol.json": "1a486319760ee3bb46d1a8563c0fb59a1ee8dd0abc0bfca95a2d6f5b07974926",
+    "结果内记录 · results.json": "751e89b7f322d15ae018d666d7c2f296f75925f63934e60574ef5e240d2af793"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1a486319760ee3bb46d1a8563c0fb59a1ee8dd0abc0bfca95a2d6f5b07974926"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1a486319760ee3bb46d1a8563c0fb59a1ee8dd0abc0bfca95a2d6f5b07974926",
+    "results.json": "b8c01a30d3ea77f065049c31394184d334551d2c05faf1e0176b66a24f4f979d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

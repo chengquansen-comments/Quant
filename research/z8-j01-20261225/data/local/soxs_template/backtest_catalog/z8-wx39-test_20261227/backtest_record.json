@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx39-test_20261227",
+  "title": "z8-wx39-test_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "8776939b51c1c31766f49501161fcdefb701a95d3381892c4853a3197742d3d8",
+  "method_sources": {
+    "协议 · protocol.json": "8cd581fd736a371c4fa72343e3d81f02ff8a8d68eebbc4c5618180ce3af90ba8",
+    "结果内记录 · results.json": "08249acfcf2db8ad9202d61cf1196e101d5aac4eb07899ee62f214841c123067"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8cd581fd736a371c4fa72343e3d81f02ff8a8d68eebbc4c5618180ce3af90ba8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8cd581fd736a371c4fa72343e3d81f02ff8a8d68eebbc4c5618180ce3af90ba8",
+    "results.json": "0d4cf70752f2102dc1973fc442a83e9c4c541910d6107b476e2577d1d7d84c95"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

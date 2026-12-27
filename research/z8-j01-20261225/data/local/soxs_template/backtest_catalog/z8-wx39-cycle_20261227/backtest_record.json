@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx39-cycle_20261227",
+  "title": "z8-wx39-cycle_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "caac50e85009c33202fd68db5680a2acd8d179662a6ea6d7eb24da63a00002e8",
+  "method_sources": {
+    "协议 · protocol.json": "cc9f67f41908d68dd22c562dc23d27e35b2779b481dd7afd1798443c79890af8",
+    "结果内记录 · results.json": "96b7926fdd802521de7981becadf134318e797403228218cc8897a8a41b6e28a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "cc9f67f41908d68dd22c562dc23d27e35b2779b481dd7afd1798443c79890af8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "cc9f67f41908d68dd22c562dc23d27e35b2779b481dd7afd1798443c79890af8",
+    "results.json": "b0b1808bed1d287c23b661c1b8654073d83e3cee29a8aed5c3a57c5bec0d06fe"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx39-review_20261227",
+  "title": "WX38 与 WX39　实际干预能否支持五行关系和周期决策",
+  "status": "有结构化结果",
+  "methodology_sha256": "1e617db475d54c03404bddb1262f2e4ed28dd8e5214e448f6e6e875f9ffd50c6",
+  "method_sources": {
+    "协议 · protocol.json": "2007f9445fab4fce0847e8707c79a27f0d534f9bfa29ebbdb1ddea44c05ea6a0",
+    "结果内记录 · results.json": "b29f956534ca6268a9558224267fa14787dbff6af2c2ddc824103fcd7c17fd91"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2007f9445fab4fce0847e8707c79a27f0d534f9bfa29ebbdb1ddea44c05ea6a0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2007f9445fab4fce0847e8707c79a27f0d534f9bfa29ebbdb1ddea44c05ea6a0",
+    "report.md": "19f97b62ac6d030c30650c40ce964f8d5bde27d36188ffe7fb1d296e7db03b90",
+    "results.json": "8a8a8db02588b9e04e6fe86b46a1510eda9467b1ff442188fb246237b3c78ee8",
+    "state.json": "88a1a5d48b4e645f4d50581c00cdb53fb8826f4af408b549e0f22789d040660d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

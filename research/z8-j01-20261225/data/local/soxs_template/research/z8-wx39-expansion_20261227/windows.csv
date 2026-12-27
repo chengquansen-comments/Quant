@@ -1,0 +1,9 @@
+﻿cost,width,end,n,wins,status
+main,126,False,10,6,通过
+main,126,True,10,4,未通过
+main,252,False,5,5,通过
+main,252,True,5,2,未通过
+stress,126,False,10,6,通过
+stress,126,True,10,4,未通过
+stress,252,False,5,3,通过
+stress,252,True,5,2,未通过
