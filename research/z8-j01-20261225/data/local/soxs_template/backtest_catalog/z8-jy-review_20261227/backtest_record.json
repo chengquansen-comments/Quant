@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy-review_20261227",
+  "title": "JY01–05　第三仓释放的额度为谁创造了收益",
+  "status": "有结构化结果",
+  "methodology_sha256": "271aec7096511911e6f99984d2a9e3a5b73316bf43f5eabef66c64d7015222a7",
+  "method_sources": {
+    "协议 · protocol.json": "86e808d7ce41f6e488d2ae9588f44147766702d899be8bd25bbe65f0572764d2",
+    "结果内记录 · results.json": "7236585f306153e9f4f32fd2a7936cf230f61020051c3d7f7fee8319f337b770"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "86e808d7ce41f6e488d2ae9588f44147766702d899be8bd25bbe65f0572764d2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "86e808d7ce41f6e488d2ae9588f44147766702d899be8bd25bbe65f0572764d2",
+    "report.md": "527ca36e180fb9c276b56a0a5fa8eabe1a5e02df66e8b9d396fde08e46264c29",
+    "results.json": "f720ad4a6269b5acb9783eea9b1973a0377201a302b6c0a47b1fd688d0284961",
+    "state.json": "d0cd28d96898a99b553b6876caf0223e9cfcb05e4b8c39754601d143376fe16d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,33 @@
+﻿key,cost,case,file,removed
+JY02,main,w34,w34-main-JY02.npz,[]
+JY02,stress,w34,w34-stress-JY02.npz,[]
+JY02,main,w50,w50-main-JY02.npz,[]
+JY02,stress,w50,w50-stress-JY02.npz,[]
+JY02,main,r25,r25-main-JY02.npz,[]
+JY02,stress,r25,r25-stress-JY02.npz,[]
+JY02,main,r75,r75-main-JY02.npz,[]
+JY02,stress,r75,r75-stress-JY02.npz,[]
+JY02,main,drop1,drop1-main-JY02.npz,"[[658, 779]]"
+JY02,stress,drop1,drop1-stress-JY02.npz,"[[658, 779]]"
+JY02,main,drop3,drop3-main-JY02.npz,"[[658, 779], [1129, 1192], [900, 966]]"
+JY02,stress,drop3,drop3-stress-JY02.npz,"[[658, 779], [1129, 1192], [900, 966]]"
+JY02,main,common,common-main-JY02.npz,"[[658, 779]]"
+JY02,stress,common,common-stress-JY02.npz,"[[658, 779]]"
+JY02,main,walk,walk-main-JY02.npz,[]
+JY02,stress,walk,walk-stress-JY02.npz,[]
+JY03,main,w34,w34-main-JY03.npz,[]
+JY03,stress,w34,w34-stress-JY03.npz,[]
+JY03,main,w50,w50-main-JY03.npz,[]
+JY03,stress,w50,w50-stress-JY03.npz,[]
+JY03,main,r25,r25-main-JY03.npz,[]
+JY03,stress,r25,r25-stress-JY03.npz,[]
+JY03,main,r75,r75-main-JY03.npz,[]
+JY03,stress,r75,r75-stress-JY03.npz,[]
+JY03,main,drop1,drop1-main-JY03.npz,"[[658, 779]]"
+JY03,stress,drop1,drop1-stress-JY03.npz,"[[658, 779]]"
+JY03,main,drop3,drop3-main-JY03.npz,"[[658, 779], [1129, 1192], [900, 966]]"
+JY03,stress,drop3,drop3-stress-JY03.npz,"[[658, 779], [1129, 1192], [900, 966]]"
+JY03,main,common,common-main-JY03.npz,"[[658, 779]]"
+JY03,stress,common,common-stress-JY03.npz,"[[658, 779]]"
+JY03,main,walk,walk-main-JY03.npz,[]
+JY03,stress,walk,walk-stress-JY03.npz,[]

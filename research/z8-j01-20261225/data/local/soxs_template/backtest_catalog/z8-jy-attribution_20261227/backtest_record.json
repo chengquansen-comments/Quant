@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy-attribution_20261227",
+  "title": "z8-jy-attribution_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "15f1008fc44fc1640931119e9f1ebd0270ee47ff80798f1cbe82af4c04176ab9",
+  "method_sources": {
+    "协议 · protocol.json": "d8445dcdacdc38a61cc10aacfd308e727a59bb36202375ec1c62e552fcfdc82c",
+    "结果内记录 · results.json": "5f27f679ce874ea429e9fe8dd260e845a6d20e491c0bf2f83f38be577634d010"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d8445dcdacdc38a61cc10aacfd308e727a59bb36202375ec1c62e552fcfdc82c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d8445dcdacdc38a61cc10aacfd308e727a59bb36202375ec1c62e552fcfdc82c",
+    "results.json": "844d77a3c37d686d69824f1ed12015160c587c11f14b021a76f66b8122d23850"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
