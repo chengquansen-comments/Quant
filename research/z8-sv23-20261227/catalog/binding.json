@@ -1,0 +1,17 @@
+{
+  "README.md": "ec44f7ee7bcdb5188d2672610d5af356accd9bed3a631ff1173d67bea8848fee",
+  "accounting.csv": "c78501a2ad05fb5e29f4fa13dba085d0c27e768b939fa0241a6f88c6d51d3bff",
+  "inside/metrics.csv": "ecf6443c583d0bbd7c36d996c9e7210fefd45dd9a187d360ff7520375cefde15",
+  "inside/protocol.json": "987b83484ec2c0754f02b0f1112e0eecd91495848d9ddd8a21f5c7c3dea3d33a",
+  "inside/rb_gates.csv": "79478a1f8f95026c646509ef8cc71a81da449234fbe99129f508bc797b0b361f",
+  "inside/results.json": "1c516761b1633ae17d121205aaf13c98eb9cead3777b70332de00af2849871fe",
+  "methods.md": "247d5058e8cbfcd537cf643dd69337a6fd3c0f4e892d18b8d5a9c0d1b9b750db",
+  "portfolio/dependency.csv": "c6f010d6c07d6b48e431ea160228aab31e59455859835b7da3ab4f3d9aa5fb41",
+  "portfolio/metrics.csv": "ef8f27a5c3107155e8717df9c99cd9206637cbea9af9f4a9dfbad1510d920d47",
+  "portfolio/protocol.json": "325f573a4a64c9453a52ac64f9cf3f250e5eef4c9d8335677c501aeef767035c",
+  "portfolio/rb_gates.csv": "5608f9306bc52484a5f14aeeeaf593b92f937d50b322fca4b78c7c5d2a288efe",
+  "portfolio/results.json": "ef6c6df87e30e400e1b47a8e45f7fe5d2814eab4d68f2626ad53e84d39d2d366",
+  "reinstated.csv": "c43ebf183f1a3f9c53020676839a94d8d732bc1c37b98e24474bb1e01bdbde19",
+  "restoration.csv": "4300bf7397dc84373e9d5fb3c2bdca96366393d50cdf0a977f2b25fba5fc9dc7",
+  "timing.csv": "992124976cbe55b69f7425c78addfa70fb173fc6e80812496e034476529c8118"
+}
