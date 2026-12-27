@@ -1,0 +1,11 @@
+cost,case,x,exp,balances,flow,levels
+main,normal,0,0,0,0,0
+main,delay,0,0,0,0,0
+main,half,0,0,0,0,0
+main,partial,0,0,0,0,0
+main,stale,0,0,0,0,0
+stress,normal,0,0,0,0,0
+stress,delay,0,0,0,0,0
+stress,half,0,0,0,0,0
+stress,partial,0,0,0,0,0
+stress,stale,0,0,0,0,0
