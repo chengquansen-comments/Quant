@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx26-comparison_20261227",
+  "title": "z8-wx26-comparison_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "fec7cf73b090bc8f2848200bca04a781b679d31b2b87a731eab79f38ca82261c",
+  "method_sources": {
+    "协议 · protocol.json": "33612ed52a4951ad8577c0205b00d3bd1a20574c2591271d731afe0754dfef13",
+    "结果内记录 · results.json": "d6bf1b3cfd20bb3aa4f8643b782cbbfdba0377a8438b700ad32b1ff3200df92d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "33612ed52a4951ad8577c0205b00d3bd1a20574c2591271d731afe0754dfef13"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "33612ed52a4951ad8577c0205b00d3bd1a20574c2591271d731afe0754dfef13",
+    "results.json": "04b1ac4eb705cb1864f7e7afa1ca8e38234fa619c4179990f7774398a9a819aa"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

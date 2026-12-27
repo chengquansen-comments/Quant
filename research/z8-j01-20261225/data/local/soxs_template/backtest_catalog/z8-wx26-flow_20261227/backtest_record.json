@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx26-flow_20261227",
+  "title": "z8-wx26-flow_20261227",
+  "status": "原档记录失败",
+  "methodology_sha256": "9521f2690b2731822413a0e5e6c29a734e5f65e7bdbfeb683081b9b0ccc52c47",
+  "method_sources": {
+    "协议 · protocol.json": "5c79f77d9f53b144449606d40d174810b24c92d0a7b2f7f1d10bb59dc2536ba3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5c79f77d9f53b144449606d40d174810b24c92d0a7b2f7f1d10bb59dc2536ba3"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "ee22bac0d93b58c4489081f6ff2d190b389f6aa30d725875432e81dfc4c47fcc",
+    "protocol.json": "5c79f77d9f53b144449606d40d174810b24c92d0a7b2f7f1d10bb59dc2536ba3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

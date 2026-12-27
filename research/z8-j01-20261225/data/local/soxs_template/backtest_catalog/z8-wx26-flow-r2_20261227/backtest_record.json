@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx26-flow-r2_20261227",
+  "title": "WX26　波动率、RSI、MACD、Z-score 与成交量",
+  "status": "有结构化结果",
+  "methodology_sha256": "4c86f1df362c7fc0f9ebf2db95145cc9d120c7f4d4062c5e2dca8c930fb23304",
+  "method_sources": {
+    "协议 · protocol.json": "8b3d0182e9a6aa2ed760bf7153c7d5074693b804222f0b9ebe14927a3dc25519",
+    "结果内记录 · results.json": "85234ed453157ab107cfdb958c6de4873c3977427780e45bf22320aaadcf10b3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8b3d0182e9a6aa2ed760bf7153c7d5074693b804222f0b9ebe14927a3dc25519"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8b3d0182e9a6aa2ed760bf7153c7d5074693b804222f0b9ebe14927a3dc25519",
+    "report.md": "983db66927904f03a0e22c0bf8d07f9037eb67e0268d25cc81acc4ac13195e73",
+    "results.json": "b3d5ecb436bee0b0c478688e6b2bf37b55e2f10655d9410e889b83fd546232e0",
+    "state.json": "ac5a6579c28fea04cfe6446faef5a449efa02ea77f1e5e3fd31d0598fa581c89"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
