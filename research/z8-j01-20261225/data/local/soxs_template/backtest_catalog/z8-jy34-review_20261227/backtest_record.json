@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy34-review_20261227",
+  "title": "三仓风险共用与五行流转复核",
+  "status": "有结构化结果",
+  "methodology_sha256": "f19a7337e465d75c941dfcc1d0f46cf766e73ecdc31b7699fcdb3a31eb3ed03f",
+  "method_sources": {
+    "协议 · protocol.json": "fc35a4f132f2720dbef4ccb264d54f5655b528683ba9a4fca913b37295687080",
+    "结果内记录 · results.json": "b426db385d4113f4964b6bfeb4fbd6eb185b7d24fce159ffb69da2e84435101a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "fc35a4f132f2720dbef4ccb264d54f5655b528683ba9a4fca913b37295687080"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "fc35a4f132f2720dbef4ccb264d54f5655b528683ba9a4fca913b37295687080",
+    "report.md": "47d2e700925439e2cab17889ace09ba9b22796b3b872d09c94830a737b911230",
+    "results.json": "d31adfc9a3e65f6cc3d8394a90f42d24a4af077b57006c8d2d9ecad0a2b9b7a6",
+    "state.json": "9f197aba8ecb7910bdfc7d61c0f59ab2a097660b047c785fd21e1ddee5df5c51"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
