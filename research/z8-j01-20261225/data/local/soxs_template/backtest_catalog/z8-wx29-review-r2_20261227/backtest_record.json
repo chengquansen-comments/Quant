@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx29-review-r2_20261227",
+  "title": "WX29 至 WX32　成交额背离、周期确认与守低防守",
+  "status": "有结构化结果",
+  "methodology_sha256": "6722a8c64b8c629eb76e7fae9cfea27622beab8ee7e2deaa1de2fbf4de811cc1",
+  "method_sources": {
+    "协议 · protocol.json": "6194659fdfb16ea960da8abc33b85de99d10eb9e24e7e6327390461a9d784649",
+    "结果内记录 · results.json": "a7752757d96444495fc67463c1b597fbb18979f24f4f2aec24ac1e39fa96375b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6194659fdfb16ea960da8abc33b85de99d10eb9e24e7e6327390461a9d784649"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6194659fdfb16ea960da8abc33b85de99d10eb9e24e7e6327390461a9d784649",
+    "report.md": "69ec3f2406a5b5c158e999c9eb0ab678ae2c75e532e0b63b900c3f6afa522658",
+    "results.json": "129428ea2af1ec036261be6ec12b1a5ac69e8f21fd20bd5a2d40f284bf741e59",
+    "state.json": "c7c43d17c065623d552c99939d07dd64c60610646d829bcf02c50e61bf397d15"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

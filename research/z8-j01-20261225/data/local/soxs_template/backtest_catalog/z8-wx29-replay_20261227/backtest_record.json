@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx29-replay_20261227",
+  "title": "z8-wx29-replay_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "7a5984c5c426a4026c21ea0d5638e949eb58a48b691b3dd05aa0c6828bbae8b4",
+  "method_sources": {
+    "协议 · protocol.json": "fb21cb2dc7fcb59548ed29f6dac4d5de64d2ff24bf8e68acb752b64dd997c12b",
+    "结果内记录 · results.json": "4e6ae8db3939b2d05823340355533d9794fca6ea385234140c15d7b20e92ba36"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "fb21cb2dc7fcb59548ed29f6dac4d5de64d2ff24bf8e68acb752b64dd997c12b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "fb21cb2dc7fcb59548ed29f6dac4d5de64d2ff24bf8e68acb752b64dd997c12b",
+    "results.json": "56722b36725acd94675d7194712ce2272ba71e9465f1a4f9e5a4841bbf666ba1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

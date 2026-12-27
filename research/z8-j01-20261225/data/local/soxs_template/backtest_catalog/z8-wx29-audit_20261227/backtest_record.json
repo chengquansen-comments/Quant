@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx29-audit_20261227",
+  "title": "z8-wx29-audit_20261227",
+  "status": "原档记录失败",
+  "methodology_sha256": "44a4efbc15496ca5736549a3de999b81ad0a03b48242d7153bb9c6a9554d0c76",
+  "method_sources": {
+    "协议 · protocol.json": "91c2fbeaf0c22eb89df5e2d5cf599a21c4afd5f5f8bbe50dbcac13e61f0209d5"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "91c2fbeaf0c22eb89df5e2d5cf599a21c4afd5f5f8bbe50dbcac13e61f0209d5"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "b709f567bfe8f72570018bbffe6bf0e5d45a37c98a952174f1c0bbc0714be943",
+    "protocol.json": "91c2fbeaf0c22eb89df5e2d5cf599a21c4afd5f5f8bbe50dbcac13e61f0209d5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

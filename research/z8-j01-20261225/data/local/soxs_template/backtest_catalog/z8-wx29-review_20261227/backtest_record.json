@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx29-review_20261227",
+  "title": "z8-wx29-review_20261227",
+  "status": "原档记录失败",
+  "methodology_sha256": "9d7371c9ed82a9c2f6621d7665e15f2d5c72b469b73fcf2affd56f36242106e7",
+  "method_sources": {
+    "协议 · protocol.json": "457c46f2ef936c48bda37fc66ee5a491d8233527e676b3071136368cb7fb908e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "457c46f2ef936c48bda37fc66ee5a491d8233527e676b3071136368cb7fb908e"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "32c3dc619925b15ab83edb7afc5eaa4b5b8d396c6a08ab41c099e9e130bcfed7",
+    "protocol.json": "457c46f2ef936c48bda37fc66ee5a491d8233527e676b3071136368cb7fb908e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
