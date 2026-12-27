@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx46-audit_20261227",
+  "title": "z8-wx46-audit_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "59636901094e0629fc793d9911aa5cf4c01289a43a7221073ceb191f38ddd1e7",
+  "method_sources": {
+    "协议 · protocol.json": "b9ee329dbe9fb1bd08d3d9bd3007acda2f34d0b32cb36b2cce3653e81888b948",
+    "结果内记录 · results.json": "f05f270cbe080538d6b8435be20e19fa011479833205891e4d762660ea141f7f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b9ee329dbe9fb1bd08d3d9bd3007acda2f34d0b32cb36b2cce3653e81888b948"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b9ee329dbe9fb1bd08d3d9bd3007acda2f34d0b32cb36b2cce3653e81888b948",
+    "results.json": "0e91ecf760a7706bcd78ed9f94d5ff5924a2fa6733a495a934215b3cc61fee81"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

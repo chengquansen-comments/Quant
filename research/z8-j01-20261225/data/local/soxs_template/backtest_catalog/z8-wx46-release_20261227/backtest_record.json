@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx46-release_20261227",
+  "title": "WX45 与 WX46　尾部损失、回撤和趋势收益",
+  "status": "有结构化结果",
+  "methodology_sha256": "4c94625d84474c929d3bda48826b6e6a41dd741a91b57f25f5fb83bc556e7fea",
+  "method_sources": {
+    "协议 · protocol.json": "41d9378a3920f4b8d6859f05ce536df82cb036c682515165b4d7db1e17f08abd",
+    "结果内记录 · results.json": "d8a8f497c406550ecfec0928be1b95edc8e53ad70d19edce678d0d875cf098c2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "41d9378a3920f4b8d6859f05ce536df82cb036c682515165b4d7db1e17f08abd"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "41d9378a3920f4b8d6859f05ce536df82cb036c682515165b4d7db1e17f08abd",
+    "report.md": "6b55de839198bebbced4026c38c24a2fa2e75401deed338a606bd01d3f783013",
+    "results.json": "d36e5f9fe7bede8abd1bf74dd76b08342cfcb9ee765dc27fba74811706280699",
+    "state.json": "cf1bc4a39c83b4ea97de9c584910215ae359b3d5173f68e7f17daa4404394c26"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

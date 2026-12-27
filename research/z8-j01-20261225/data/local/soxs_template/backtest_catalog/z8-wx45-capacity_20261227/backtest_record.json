@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx45-capacity_20261227",
+  "title": "z8-wx45-capacity_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "b4de74eeecafb2f3f0305f658b4d52cfbeb6f37dba43d049092d5011a55f5c20",
+  "method_sources": {
+    "协议 · protocol.json": "b745096c9e87d08811462b94ff4f4c0432b2102abd398b8fefb1e0cf80f01157",
+    "结果内记录 · results.json": "a2ad7de713dafd7bae93c127c133346377a7acae28f4cba8a0cce5e3cad9e60f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b745096c9e87d08811462b94ff4f4c0432b2102abd398b8fefb1e0cf80f01157"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b745096c9e87d08811462b94ff4f4c0432b2102abd398b8fefb1e0cf80f01157",
+    "results.json": "fc4ce5b1bf083870a0ed01fa66fe100cde4484d0fa49e9521f19fc49eca44c01"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
