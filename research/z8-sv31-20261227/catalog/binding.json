@@ -1,0 +1,12 @@
+{
+  "README.md": "a5698d8dedafa6b5f4fbe82e48f6c1bf9a3ff19d67882d9cb4f15391a2e74c39",
+  "combined/checks.csv": "3f047c45be35716cd5786525962f9cbfef691f047b4b4ec9f5ea571e66014d4b",
+  "combined/protocol.json": "4c0446aef0b41d9de6be5e44de7d0be5b62389ec0f174f1b8a560da4c3ff3856",
+  "combined/results.json": "26ca0230808c536b1263cd70d123eba3f190d26985362ef82763a8b3e0da9e86",
+  "exact/checks.csv": "2c7e1c7b67b15ca525f34a48a97ff6fb64be9a9d352b2d65c339dd18b348ec44",
+  "exact/protocol.json": "8d0e56db43470cbf387d46d66720347f592587d45b39fa98d6b95a9947346b35",
+  "exact/results.json": "6becb17125975519554582cd5fce56952fa214407b254588bda8476cc3e332d9",
+  "methods.md": "8166fec5e98814107cd0bd8536a8047e879ef52165d24f9a1fd43a5f9043368e",
+  "summary.csv": "513a1e4093ccb5fec573fc7af511e316d6b994e6a15ba6a46d47783bfe783af1",
+  "truth_table.csv": "ce63d670cd02e968d9917429f0d0e5c54081f1127619a0f791d8cf80fd16e542"
+}
