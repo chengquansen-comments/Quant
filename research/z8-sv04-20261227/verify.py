@@ -2,9 +2,12 @@
 from pathlib import Path
 import hashlib,json,csv,tempfile
 import numpy as np
-import measure_sv as m,roles,portfolio,board
+import measure_sv as m,roles,portfolio
 H=Path(__file__).resolve().parent
-gap,single,combo=board.gap,board.single,board.combo
+if (H/'gap').is_dir():gap,single,combo=H/'gap',H/'single',H/'combo'
+else:
+    root=H.parents[1]/'data/local/soxs_template/research'
+    gap,single,combo=(root/('z8-sv'+n+'_20261227')for n in ('04','05','06-r2'))
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def close(x,y):np.testing.assert_allclose(x,y,rtol=3e-9,atol=2e-10)
 def validate(d,tables):
@@ -94,9 +97,6 @@ def main():
                     count+=score(y)>score(z)+1e-10
                 assert count==int(item['wins'])
     reconcile()
-    with tempfile.TemporaryDirectory() as d:
-        test=Path(d)/'page.html';board.build(test)
-        assert digest(test)==digest(board.cat/'SV04-06.html')
     print('SV04–06 OK')
 if __name__=='__main__':main()
 

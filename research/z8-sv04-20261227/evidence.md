@@ -1,6 +1,6 @@
 # SV04–06 证据和复现
 
-[研究结论](README.md) · [交互看板](catalog/SV04-06.html) · [看板绑定](catalog/SV04-06.binding.json) · [文件哈希](manifest.json) · [上一轮](../z8-sv01-20261227/README.md)
+[研究结论](README.md) · [文件哈希](manifest.json) · [上一轮](../z8-sv01-20261227/README.md)
 
 ## 版本与边界
 
@@ -44,9 +44,9 @@
 
 ## 如何复核
 
-以 Git 原始字节保留目录结构，Python 3.10+ 与 NumPy。运行 `python -B verify.py` 可从归档路径重算主要表格，验证给付打平、三仓净值、资金保护和目标映射、回撤和窗口、看板与哈希。运行 `python -B board.py` 可生成单文件 HTML。全部回放还需原工作区的底层盘口、冻结源码、上游登记和模型缓存，不能只用发布包逐笔重建。原根目录依次运行下列脚本，使用 `python -B research/z8-sv04-20261227/文件名.py`。初版中止协议单列，勿用初版覆盖后续结果。
+以 Git 原始字节保留目录结构，Python 3.10+ 与 NumPy。运行 `python -B verify.py` 可从归档路径重算主要表格，验证给付打平、三仓净值、资金保护和目标映射、回撤、窗口与哈希。全部回放还需原工作区的底层盘口、冻结源码、上游登记和模型缓存，不能只用发布包逐笔重建。原根目录依次运行下列脚本，使用 `python -B research/z8-sv04-20261227/文件名.py`。初版中止协议单列，勿用初版覆盖后续结果。
 
-[基准](baseline.py) · [维护规则](inner.py) · [独立仓计量](measure_sv.py) · [独立封存](seal5.py) · [首次组合适配](bridge.py) · [修正重放](bridge_r2.py) · [组合指标](portfolio.py) · [五行](roles.py) · [组合封存](seal6.py) · [看板](board.py) · [复核](verify.py)
+[基准](baseline.py) · [维护规则](inner.py) · [独立仓计量](measure_sv.py) · [独立封存](seal5.py) · [首次组合适配](bridge.py) · [修正重放](bridge_r2.py) · [组合指标](portfolio.py) · [五行](roles.py) · [组合封存](seal6.py) · [复核](verify.py)
 
 压缩包以每个 index.json 的 i 为编号，独立 x 依次为净值、开盘调资前权益、收盘名义比例、调资后开盘名义比例、内层开盘交易后名义比例、外层交易费、借款利息、外层单位和收盘倍率。exposure 为三合约收盘有符号名义比例，execution 含请求数、全成数、非零成交数、换手、成交费、成交笔数、长腿换手及长腿请求数。组合 nav、cal、legs、gross 为共同净值、日历净值、三仓贡献及各仓名义，target、held 为许可和期末实物模拟或长窗代理。没有发布任何真实账户对账记录。
 

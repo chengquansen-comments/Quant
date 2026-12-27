@@ -1,11 +1,8 @@
 {
-  "README.md": "a91a6be470f87ea70b41fef8e988a8473212d06f3890a2ed0f4dadfd0e9e983a",
+  "README.md": "82a34750f1e31ba68d275f040081c5e5bdefe5f79aa3f16f1b850f168b7b15a6",
   "baseline.py": "532a741cbf7f0c9772a2ded9e888b0156311c5719eec0cddae9bdd22ef8cf17d",
-  "board.py": "4f3a699d0d07bc1610288f5b938a2cce0cdfbaed4ac604d68887955fe23bad3f",
   "bridge.py": "3c3fb4430d4c3bb77f3fef29a3a4fcb5d63602d451d0f9fde2707bf213bcdbf9",
   "bridge_r2.py": "1aa2397d9b2eb8f71ee93055905d793099f65631e8ca73c6bbfed2952817c12d",
-  "catalog/SV04-06.binding.json": "febbde56ed5e72ccc8375afe8001dc327edc9d37e842acf326f6ea193c4c3a6a",
-  "catalog/SV04-06.html": "0d4b537e6c08c1ec6b7666173bbdf526fb9d0be6b936394c6812a992cb31490c",
   "catalog/combo.json": "5623b663489e0f1ee60bef1ef97e31ee035cd9b5e47c6594dda83c4d1ef7ab00",
   "catalog/gap.json": "187650123724012f9ca5deedda2ae070353dd3bdac62e2d8007f9f646b0661c1",
   "catalog/single.json": "0203d6f09edbfc010aea181c8c07748caa035a7f65bb6e17ecf300dadab3c9dc",
@@ -36,7 +33,7 @@
   "combo/roles.csv": "f58632fa2eadeeff3391da264e5cf4780f2adbc665e5f11a8a82ec551161544d",
   "combo/schedule.csv": "cc8beb5e7a4d55159cd64b18a56c91f40e501c4cfc51bd502aa305cf350f996e",
   "combo/wood.csv": "c5382ad4dfa1dcbb09c15cfc32a1ea2c2b3cc59abcdcec72cab4dd49e033dae1",
-  "evidence.md": "6658a9f8179e4238337a32c822f910bad7f14959ad2c7db1583fd63daed2e70c",
+  "evidence.md": "d6c8319ba8bc624653378d842f39c333ee89c9d35533ca3a224745c0079d31a5",
   "gap/daily.csv": "197bafce0ec5c9242b82ccf4357d8ce5f498b0309bd4926ef106a42675506f13",
   "gap/maintenance.csv": "f3193df6d93c1a9602eec331a3c7222315ab66a32d8cc7ae036103084e6838f8",
   "gap/payoff.csv": "a6a1b363410eb3236b2730b82f48dce5034f847fe021999f08fbef75c8456d5d",
@@ -72,5 +69,5 @@
   "single/rb_windows.csv": "89194d8409256ade8eb6181d930f8f19dfb8807792ce2d6ba979b28c4cb26d5a",
   "single/results.json": "34838f9c7011e913f5c9422a0debccc4b8ed9b012ded6208181014a8a2e60d5b",
   "single/sizes.csv": "137732934dfa5ab9a0edfb910b2818e2128b7e85912de417b9d3d5f44d5355cb",
-  "verify.py": "da160614ae224cc5417112c732f1710d158ca7390f53c753edf3ca003c9f9831"
+  "verify.py": "0c020d5457cf4085f0804c8edea67cd1c0387b0e7455e71bdf8659fb5c4d902b"
 }
