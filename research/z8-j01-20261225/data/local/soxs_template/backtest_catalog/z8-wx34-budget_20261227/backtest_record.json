@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx34-budget_20261227",
+  "title": "z8-wx34-budget_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "f22149d2b38e706654199077440ea2f54d59bb3664589d5f78966da8742b056d",
+  "method_sources": {
+    "协议 · protocol.json": "8a64c3e078c3de8b5402f4eb649ccfdbe681f2290fdf65590372fea9d3a81fb4",
+    "结果内记录 · results.json": "cf0533f0b84d1e0f0eb57361165c0eb849a3f0a2779fa55cb021bbe5995961fd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8a64c3e078c3de8b5402f4eb649ccfdbe681f2290fdf65590372fea9d3a81fb4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8a64c3e078c3de8b5402f4eb649ccfdbe681f2290fdf65590372fea9d3a81fb4",
+    "results.json": "45ac1a309b305337643f326f5eb0fc678155435039e521799ec3de2a6010da2d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

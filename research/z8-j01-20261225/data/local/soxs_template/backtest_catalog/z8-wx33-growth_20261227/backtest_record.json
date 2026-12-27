@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx33-growth_20261227",
+  "title": "z8-wx33-growth_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "750f91d5592eb19a62a102a4b679918f2f2a7adcce2350a384b214ff936cdd69",
+  "method_sources": {
+    "协议 · protocol.json": "02fd1710737d9cfc77658a09969f5d4178547489ab4943359490aeec607d2cce",
+    "结果内记录 · results.json": "30445fe9e9253dc696e42a8ccb53685083f349b6373756bfb391016d29959e50"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "02fd1710737d9cfc77658a09969f5d4178547489ab4943359490aeec607d2cce"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "02fd1710737d9cfc77658a09969f5d4178547489ab4943359490aeec607d2cce",
+    "results.json": "3da116d34c7c541b51e4451f13e8a7a33aabc2f0ad5bd13ef9b0fcc9a11e6f2c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

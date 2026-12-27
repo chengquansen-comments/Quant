@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx34-review_20261227",
+  "title": "WX33 与 WX34　盈利积累后要不要限制风险预算",
+  "status": "有结构化结果",
+  "methodology_sha256": "33c06aa6e9764a05322d5916506e5dd2a4a87db2ac27d221e90d7eeb665c64aa",
+  "method_sources": {
+    "协议 · protocol.json": "c19a5fe0776dbcdc3cce216c4bcaeea612dbe5ad130e12df85421888ddd8caa8",
+    "结果内记录 · results.json": "6b0bfd877ca8ad2ea36a9e59d60262c3229c4daf694c108d82052c3b1e5db306"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c19a5fe0776dbcdc3cce216c4bcaeea612dbe5ad130e12df85421888ddd8caa8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c19a5fe0776dbcdc3cce216c4bcaeea612dbe5ad130e12df85421888ddd8caa8",
+    "report.md": "1bc42eef8330ed4b50231ebde5ce54a95c92dab6cbaf18fdcac9a59c958449fa",
+    "results.json": "34f699b2ea9240ad1086127a5167705cb83348fe42c290d946cf0a25c44b4d5b",
+    "state.json": "533c3347a7f8bdd0cf2b75809de4bd40a525611b36be772934eef1aa5aa2d8b9"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

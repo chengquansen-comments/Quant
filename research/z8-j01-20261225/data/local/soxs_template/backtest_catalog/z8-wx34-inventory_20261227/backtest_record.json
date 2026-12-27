@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx34-inventory_20261227",
+  "title": "z8-wx34-inventory_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "f1d73a57ab60c35531c381e53338311d07cf32e7a56452970f2d9bd782d0ecee",
+  "method_sources": {
+    "协议 · protocol.json": "7a0f0054d4f565783e21359282f07b310257d66c4d84f6a832093ebe62518272",
+    "结果内记录 · results.json": "df4d41449e320db5a88b794c8249233408cbbe130cff5d66d4adf10cb0c90954"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7a0f0054d4f565783e21359282f07b310257d66c4d84f6a832093ebe62518272"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7a0f0054d4f565783e21359282f07b310257d66c4d84f6a832093ebe62518272",
+    "results.json": "aeed7981aa53a924d360c537f9ba4b0b41568e4feffe33461143876877146841"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
