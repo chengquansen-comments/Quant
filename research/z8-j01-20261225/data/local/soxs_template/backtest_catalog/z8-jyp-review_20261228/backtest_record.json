@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-review_20261228",
+  "title": "JYP01～04 三仓候选整合与晋升审查",
+  "status": "有结构化结果",
+  "methodology_sha256": "f7b5f984235174ba4e810c6c51334ea5c045a7542c4f48efb76465261665401a",
+  "method_sources": {
+    "协议 · protocol.json": "ee5a459de066a88055065d96748582ad6cc8ee90b6c3d8fd66430f4ee83e5026",
+    "结果内记录 · results.json": "df24ce63793eca3da3e749975d35d95ccc70733244b1de86ae0694c23a6770f9"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ee5a459de066a88055065d96748582ad6cc8ee90b6c3d8fd66430f4ee83e5026"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ee5a459de066a88055065d96748582ad6cc8ee90b6c3d8fd66430f4ee83e5026",
+    "report.md": "723abf884203cf187c030861e422aa071186848656d7135bcdbf6b1068204fce",
+    "results.json": "4ea0eced7c2dc59594b3007097ead1cd889dcf68dd34edc814269225d1e67dd3",
+    "state.json": "b2a3932d5201ff28ec8957ae5b49d222511dd57f238e6ffafd85abf81c7914a1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

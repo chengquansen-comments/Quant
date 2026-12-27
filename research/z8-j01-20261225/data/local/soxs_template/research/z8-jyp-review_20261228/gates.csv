@@ -1,0 +1,9 @@
+﻿key,ref,status,full,matched,delay,pbo,dsr,neighbors,walk_forward,forward,original_limits,126,252,concentration,omit_best,two_neighbors,no_close_or_approved_gap,local_family,cross_family_complete,orders,eligible
+JYP01,J01,未通过,通过,通过,通过,未通过,通过,通过,未通过,证据不足,未通过,通过,通过,未通过,通过,1.0,True,72,False,False,False
+JYP01,JY33L,未通过,未通过,未通过,未通过,未通过,通过,未通过,未通过,证据不足,未通过,通过,通过,未通过,未通过,0.5,True,72,False,False,False
+JYP02,J01,未通过,通过,通过,通过,未通过,通过,通过,通过,证据不足,未通过,通过,通过,未通过,通过,1.0,False,72,False,False,False
+JYP02,JY33L,未通过,通过,未通过,未通过,未通过,通过,未通过,通过,证据不足,未通过,未通过,通过,未通过,通过,0.0,False,72,False,False,False
+JYP03,J01,未通过,通过,通过,通过,未通过,通过,未通过,通过,证据不足,未通过,通过,未通过,未通过,通过,0.5,False,72,False,False,False
+JYP03,JY33L,未通过,未通过,未通过,未通过,未通过,通过,未通过,未通过,证据不足,未通过,未通过,未通过,未通过,未通过,0.5,False,72,False,False,False
+JYP04,J01,未通过,通过,通过,通过,未通过,通过,通过,通过,证据不足,未通过,通过,通过,未通过,通过,1.0,False,72,False,False,False
+JYP04,JY33L,未通过,通过,未通过,未通过,未通过,通过,未通过,通过,证据不足,未通过,未通过,通过,未通过,通过,0.0,False,72,False,False,False

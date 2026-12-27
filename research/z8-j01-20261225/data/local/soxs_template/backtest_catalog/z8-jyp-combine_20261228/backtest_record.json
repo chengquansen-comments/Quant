@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-combine_20261228",
+  "title": "z8-jyp-combine_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "eb1e02eee99e06b92a13ceb946c802f5abf7d792a694315579330a1adadea983",
+  "method_sources": {
+    "协议 · protocol.json": "aeaae74ad765117ab0cc1de0bcbce45b43af96bd7c4854dae31228e8520e9023",
+    "结果内记录 · results.json": "1afeb2e4df42e479dd238203d5225857b4682372a8b5ba35140df677b7ebe18b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "aeaae74ad765117ab0cc1de0bcbce45b43af96bd7c4854dae31228e8520e9023"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "aeaae74ad765117ab0cc1de0bcbce45b43af96bd7c4854dae31228e8520e9023",
+    "results.json": "a80bcaea8f51a6a7548e4f0bb8c9fb28d84f8ac9b7c93f264a5c3c56d3128bbb"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

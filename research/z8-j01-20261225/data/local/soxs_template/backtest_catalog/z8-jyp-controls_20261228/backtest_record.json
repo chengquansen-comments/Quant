@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-controls_20261228",
+  "title": "z8-jyp-controls_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "96f390a213cd4e062470e6612fa5b760cbe04c3e68e62a2c31fb0e705817f7e1",
+  "method_sources": {
+    "协议 · protocol.json": "b795bd2f79ec6421e6b6c3cb510fba210df749cc490edff92c94bc45191b6c69",
+    "结果内记录 · results.json": "137c676cd07ef13bbca5ac4e6ee9af3bfe97db616d937936fd2b2cebb080c198"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b795bd2f79ec6421e6b6c3cb510fba210df749cc490edff92c94bc45191b6c69"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b795bd2f79ec6421e6b6c3cb510fba210df749cc490edff92c94bc45191b6c69",
+    "results.json": "e5937e12400ff03bcee695b73743928bdf9b99f4388de681cd051811c68949fa"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
