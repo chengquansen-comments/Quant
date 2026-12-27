@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx44-action_20261227",
+  "title": "z8-wx44-action_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "2b90bb66ce7485b9bd0aec436b8b131945aaac5d10b0df55ce24907d16be89a6",
+  "method_sources": {
+    "协议 · protocol.json": "9b89d41c76bf3ba5b3577ffa38eafa09fdc66069a76b965afdd2944c7678dbb9",
+    "结果内记录 · results.json": "9874fdfd7d1084aaaebf805940d60b238f4edd4c46241e4f71a03a6e08b0d0a2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9b89d41c76bf3ba5b3577ffa38eafa09fdc66069a76b965afdd2944c7678dbb9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9b89d41c76bf3ba5b3577ffa38eafa09fdc66069a76b965afdd2944c7678dbb9",
+    "results.json": "afc36f765bb80e39e22684b7827154dff35371e9bf7f3e5d9b46364ffcb6c420"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

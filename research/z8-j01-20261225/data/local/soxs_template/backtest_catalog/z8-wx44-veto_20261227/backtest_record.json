@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx44-veto_20261227",
+  "title": "z8-wx44-veto_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "fff7cf29b4edfeb49b45fb8178f2a2345fc22eb59549007bf14ca542b5686355",
+  "method_sources": {
+    "协议 · protocol.json": "8cbe9767eee5e07e92c58e5ee29355dfc80de223568d19d6809cae423158dd14",
+    "结果内记录 · results.json": "ecbce2988b18a087f171a0f6100bbc89b4ef4c93265b0be66ae4f3eb6692bc45"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8cbe9767eee5e07e92c58e5ee29355dfc80de223568d19d6809cae423158dd14"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8cbe9767eee5e07e92c58e5ee29355dfc80de223568d19d6809cae423158dd14",
+    "results.json": "7e98f6d61502ee0f1e927b0754521fd75c43f21d6c61cfaeaa6648660b28354d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

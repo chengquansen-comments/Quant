@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx44-review_20261227",
+  "title": "WX42 至 WX44　预警能否指导减仓",
+  "status": "有结构化结果",
+  "methodology_sha256": "3308e65a5f71db5e817081de0ade71759c7e63c3d228cc4766fd5e374b1378db",
+  "method_sources": {
+    "协议 · protocol.json": "5ce34fa7a6f692396670b60ee77f6f2b666b624ee1638016b21ed3266ec529e7",
+    "结果内记录 · results.json": "b2e853c0638cdfae7280eb6ba29d126d67cdc0a3687c573bb517f51139d840c7"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5ce34fa7a6f692396670b60ee77f6f2b666b624ee1638016b21ed3266ec529e7"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5ce34fa7a6f692396670b60ee77f6f2b666b624ee1638016b21ed3266ec529e7",
+    "report.md": "7f0a9dd0d1c5da1124059f5e24d77c20b43e98434196bc1d88bf20491358990c",
+    "results.json": "cd44410f8a0007c8ab07dab17a91e60d7f554c887609974b96508582a38ab75a",
+    "state.json": "cca65444495ff231644ad98d92e45d2169f6717c6877a4d1299e6cda6dbb2bb1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
