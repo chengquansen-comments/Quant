@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx35-review_20261227",
+  "title": "WX35　五行标准能否指导决策",
+  "status": "有结构化结果",
+  "methodology_sha256": "e25c2ecf36eaebc055583b8a6d23f500f99b62f1c3c9423d0e5fe66063771b64",
+  "method_sources": {
+    "协议 · protocol.json": "8c099dc7193c65364fbb3833ccddb9e2743ee48d47f6b47cb8f12b1ded47546e",
+    "结果内记录 · results.json": "555c772c3dfcfa67cf30a84dfd7ae5c4d90c95e7ac89c8cd67959e940f3c09e2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8c099dc7193c65364fbb3833ccddb9e2743ee48d47f6b47cb8f12b1ded47546e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8c099dc7193c65364fbb3833ccddb9e2743ee48d47f6b47cb8f12b1ded47546e",
+    "report.md": "d7f144dd81832538b0814b41a02d5ea6a172f729b78acbbbbf3e8c7a43c22a7a",
+    "results.json": "709457b28a56cd9d8be3b8edeb00ba01423b559845f9d851347631a4809dc7f2",
+    "state.json": "c3bf9d917d56504283670cb3fef6e26f204b3da9668639ff99a501fd0c11e0b0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx35-decision_20261227",
+  "title": "z8-wx35-decision_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "9ae95f5437e94bc743d0d3c73fd599115e7fc109559573ef4a86a7c5dbf1e768",
+  "method_sources": {
+    "协议 · protocol.json": "94011d0c188a4e95d14ef6b6ba71dbf0edea52d267565880154bd5ca17908d34",
+    "结果内记录 · results.json": "2aa299bd59e742a62f42877b71c5521b82865c3ccde888043b38799c683807db"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "94011d0c188a4e95d14ef6b6ba71dbf0edea52d267565880154bd5ca17908d34"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "94011d0c188a4e95d14ef6b6ba71dbf0edea52d267565880154bd5ca17908d34",
+    "results.json": "96d4aaa1536ebd1a7eeb57ac1266470d352644ce034c1152b23eef2e7f5d7c3a"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

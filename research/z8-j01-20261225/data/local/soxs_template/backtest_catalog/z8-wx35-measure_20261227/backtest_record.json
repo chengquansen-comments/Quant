@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx35-measure_20261227",
+  "title": "z8-wx35-measure_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "858942a02bd6b64042909cc57f9f5574e237ef0b0f0e6bbc609d19846d694231",
+  "method_sources": {
+    "协议 · protocol.json": "f9f1cc594cc7e53d309bfe3ce860ad4d566b78a79ac546579be01f2344537b54",
+    "结果内记录 · results.json": "303c1b6838c577a21ea07b78f1a0b68a45dea915c29b275b57c7ce4019a233fe"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f9f1cc594cc7e53d309bfe3ce860ad4d566b78a79ac546579be01f2344537b54"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f9f1cc594cc7e53d309bfe3ce860ad4d566b78a79ac546579be01f2344537b54",
+    "results.json": "52de459e7601d746f15f3a1317d050c58c0c8613a8fbfb19aa58948acede0c18"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

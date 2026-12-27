@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx35-intervention_20261227",
+  "title": "z8-wx35-intervention_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "4771deeaa2ad4e46f516c840ec05a42c6ac7ea8abe41fc5f542b10b1f3a11f1b",
+  "method_sources": {
+    "协议 · protocol.json": "53d50923954b4da4551a75195c71721b42c93541f36894415b6cf3df98a0f176",
+    "结果内记录 · results.json": "d1550a40e16056ac8bfa0deae61a59a5211154a12cba7be5b4980320e8b8119c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "53d50923954b4da4551a75195c71721b42c93541f36894415b6cf3df98a0f176"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "53d50923954b4da4551a75195c71721b42c93541f36894415b6cf3df98a0f176",
+    "results.json": "3f7c64db2f4bb523e5bab4d7d0c45235f225f9b4265628346c76e6238e8d1908"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
