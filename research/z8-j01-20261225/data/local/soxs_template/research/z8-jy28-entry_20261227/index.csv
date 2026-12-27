@@ -1,0 +1,13 @@
+﻿cost,key,case,file
+main,JY33,normal,main-normal-JY33.npz
+main,JY33H,normal,main-normal-JY33H.npz
+main,JY33L,normal,main-normal-JY33L.npz
+stress,JY33,normal,stress-normal-JY33.npz
+stress,JY33H,normal,stress-normal-JY33H.npz
+stress,JY33L,normal,stress-normal-JY33L.npz
+main,JY33,single,main-single-JY33.npz
+stress,JY33,single,stress-single-JY33.npz
+main,JY33,half,main-half-JY33.npz
+stress,JY33,half,stress-half-JY33.npz
+main,JY33,stuck,main-stuck-JY33.npz
+stress,JY33,stuck,stress-stuck-JY33.npz

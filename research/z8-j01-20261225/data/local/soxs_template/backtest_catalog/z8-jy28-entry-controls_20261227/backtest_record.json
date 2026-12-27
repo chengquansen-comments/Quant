@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy28-entry-controls_20261227",
+  "title": "z8-jy28-entry-controls_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "b3baaff11f735938cf29c9e47bc52e74197d6b49b8fb1e074705987b7212bf15",
+  "method_sources": {
+    "协议 · protocol.json": "519084fbdf68319035882d74e35775116c34a7ae5940b2e47beebda27d9cdea8",
+    "结果内记录 · results.json": "c82148b76b2c9f1060e209634b1b5e14448e9fe838bb0fc71dc1df93e31c17a9"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "519084fbdf68319035882d74e35775116c34a7ae5940b2e47beebda27d9cdea8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "519084fbdf68319035882d74e35775116c34a7ae5940b2e47beebda27d9cdea8",
+    "results.json": "6409e417da12db25e605788aa524dfddb00c4b74903083a747414b298a1e78e4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

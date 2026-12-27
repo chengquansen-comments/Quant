@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy28-safety_20261227",
+  "title": "z8-jy28-safety_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "0c931429c4d0d8016691069517a7e15e5c51960ac3ccfbec69fba8fececf2758",
+  "method_sources": {
+    "协议 · protocol.json": "76df7dea6d4620ac83c00c08da51eede11bf3da2f99a963cfe1b73b18798478c",
+    "结果内记录 · results.json": "28bce0f6032e3a1235d10036464af769d21eea982a07cf7b1399dad74c240273"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "76df7dea6d4620ac83c00c08da51eede11bf3da2f99a963cfe1b73b18798478c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "76df7dea6d4620ac83c00c08da51eede11bf3da2f99a963cfe1b73b18798478c",
+    "results.json": "a54f5ace652a126941baf0236aaab1a38448ae992f0ca9a9722f3cf5054b0662"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

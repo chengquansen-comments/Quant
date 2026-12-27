@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy28-review_20261227",
+  "title": "三仓候选整合与五行复核",
+  "status": "有结构化结果",
+  "methodology_sha256": "0cab3a884237487e0ecd944d7575e5da99ee71296da75cfc5b9f79a5db9c9d83",
+  "method_sources": {
+    "协议 · protocol.json": "69a125120f5e00c967aaceed195b5508c4b7b2018076647530212ee27688f1bb",
+    "结果内记录 · results.json": "5d04ed9340e38d4ac2432a09b621a2eea87e190b4c2b05575f616f9c89257e12"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "69a125120f5e00c967aaceed195b5508c4b7b2018076647530212ee27688f1bb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "69a125120f5e00c967aaceed195b5508c4b7b2018076647530212ee27688f1bb",
+    "report.md": "b32800cc71ca18640e4faacface253e63e3f37a5e2de525f39d7336f39884c4b",
+    "results.json": "614fe641119e39b40910ddb2ee925ebed1a7f28a843a7c14ab77a8b6207ae814",
+    "state.json": "86ce9e22d1b633f222b0db8e9babc209f15d21f1a51c004db7d1f074c54d433d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

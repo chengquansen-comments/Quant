@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy28-disrupt_20261227",
+  "title": "z8-jy28-disrupt_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "f0157b0efb10db9499a97c06fd03cd1a183b2810227b93cb5815b5853fb0332e",
+  "method_sources": {
+    "协议 · protocol.json": "7796e0b87e0ced6083656fb18c69d5d8bbf1a5560e46294b792fbf28702eea48",
+    "结果内记录 · results.json": "3ff24237486fc523fb241fe3eb098f6ad65c90f0bc737303ef6a5b7c95666309"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7796e0b87e0ced6083656fb18c69d5d8bbf1a5560e46294b792fbf28702eea48"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7796e0b87e0ced6083656fb18c69d5d8bbf1a5560e46294b792fbf28702eea48",
+    "results.json": "bf2b59e7cd4393857ff5080c413cb69a25ea91d3ed668853611cc30f79ba1305"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

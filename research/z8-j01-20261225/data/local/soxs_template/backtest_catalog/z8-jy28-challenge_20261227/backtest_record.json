@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy28-challenge_20261227",
+  "title": "z8-jy28-challenge_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "c0876a2e66e87665cae50e1cd6beed2fe9e53110d5ebcb2ac271b7a5a73de0b8",
+  "method_sources": {
+    "协议 · protocol.json": "a32c47e5c2e8ba2e68d2c321449f31276529f3826890ce8d5e150feb3708a451",
+    "结果内记录 · results.json": "5bd67e6870da833df5e3b78851601bdbf687095f3803ee2419a449ba1b2b47d6"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a32c47e5c2e8ba2e68d2c321449f31276529f3826890ce8d5e150feb3708a451"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a32c47e5c2e8ba2e68d2c321449f31276529f3826890ce8d5e150feb3708a451",
+    "results.json": "b4221fc6591a2ec5373f5b963467b1e6f3b427cff503e931ba6c0f9313a45acc"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
