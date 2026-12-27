@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx24-factorial_20261227",
+  "title": "z8-wx24-factorial_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "b1afe99c431acd6c5bca19e4af4c601943c02bc551331536a50c9ca7f577f811",
+  "method_sources": {
+    "协议 · protocol.json": "109c754fc9e68007f42dd55b38b2f0b1ad890a2ba08b4c470b413ebf49212743",
+    "结果内记录 · results.json": "bc83ffbe6be6f2d0ae2c9645bfda32bdf05569123dea7fe058fdce7ba7906ed4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "109c754fc9e68007f42dd55b38b2f0b1ad890a2ba08b4c470b413ebf49212743"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "109c754fc9e68007f42dd55b38b2f0b1ad890a2ba08b4c470b413ebf49212743",
+    "results.json": "bd9978542b4e0e30291aea7b146352f327cab95012d9e7eb2b1a9d5a2fb79c73"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

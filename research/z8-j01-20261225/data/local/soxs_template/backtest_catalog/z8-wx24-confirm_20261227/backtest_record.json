@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx24-confirm_20261227",
+  "title": "WX24　JV04、JD03 和 V7 利润保护的联合回测",
+  "status": "有结构化结果",
+  "methodology_sha256": "ca3d8dc7eb620ca06df664d20aef25f3d12dcf992f6bf826fe3fbda4764b0d10",
+  "method_sources": {
+    "协议 · protocol.json": "6e03bc74d5e32d4e2414884b9e7b3ca71cb0d5cee03d7ff89e8eb6de4c15f78a",
+    "结果内记录 · results.json": "35bb639925d4b2bf297337c97e6cc1b17647ca8e833e1a29d552a6432af91c9c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "6e03bc74d5e32d4e2414884b9e7b3ca71cb0d5cee03d7ff89e8eb6de4c15f78a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "6e03bc74d5e32d4e2414884b9e7b3ca71cb0d5cee03d7ff89e8eb6de4c15f78a",
+    "report.md": "25e407694f480e5a76eb06fcabf483c279f3b3a7e89ef70819f1177345b5dcdf",
+    "results.json": "5707b9f1313838000c42c9510759094ab437bf0f83ad955f98e6cab9034b2cf6",
+    "state.json": "a0a9e184cb80fea0449b86cc5ef103b768d653615b23eff0e9390674f91a2886"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
