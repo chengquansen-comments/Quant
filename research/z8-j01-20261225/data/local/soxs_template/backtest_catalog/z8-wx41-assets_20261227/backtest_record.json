@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx41-assets_20261227",
+  "title": "z8-wx41-assets_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "cc89b57aecbaa05f0a5eb3e7645170f318a1c41f8e3c8bd78a799a9cecb4a084",
+  "method_sources": {
+    "协议 · protocol.json": "fc57c5f08942b2fb660cad5b3d8a33a5f39e45387222329c45485d2c748ddb58",
+    "结果内记录 · results.json": "8a305b8bddaf658226679fba0f123eb69144c89e9d7e6150d2f36a803926a608"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "fc57c5f08942b2fb660cad5b3d8a33a5f39e45387222329c45485d2c748ddb58"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "fc57c5f08942b2fb660cad5b3d8a33a5f39e45387222329c45485d2c748ddb58",
+    "results.json": "7a17960e66819e28512ec7fb0bb0d806e18356f6329fdebf937952d9294ce8a4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

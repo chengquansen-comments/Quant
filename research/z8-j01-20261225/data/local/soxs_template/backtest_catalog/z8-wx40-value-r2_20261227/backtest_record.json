@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx40-value-r2_20261227",
+  "title": "z8-wx40-value-r2_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "50e14b057b729375c5556b3a7b9b1d2b4f6c9d68e028da4df8a32d7e1d136ed0",
+  "method_sources": {
+    "协议 · protocol.json": "03012b6cbbe64e3d9e1f4979ea240f9a7d1c8e3a5d67eb444e96642bf19695b0",
+    "结果内记录 · results.json": "525a70bba1ff3645f025bf2dd84ea678a0bc48fa9a2458361d24786c5d21fdf2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "03012b6cbbe64e3d9e1f4979ea240f9a7d1c8e3a5d67eb444e96642bf19695b0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "03012b6cbbe64e3d9e1f4979ea240f9a7d1c8e3a5d67eb444e96642bf19695b0",
+    "results.json": "90fdf4e9b35a0e6d1f3a22d4a82bc7ca77308efcbc0fccdf92e07662167c3664"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

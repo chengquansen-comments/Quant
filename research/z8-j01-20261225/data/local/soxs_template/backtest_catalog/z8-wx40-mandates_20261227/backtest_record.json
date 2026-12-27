@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx40-mandates_20261227",
+  "title": "z8-wx40-mandates_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "8549857a9919b8425c7e316c3c76ca217bb6950012b777bb0ffc89f26cb5ac70",
+  "method_sources": {
+    "协议 · protocol.json": "1805fd7394b55451aebc2efd5144c9ed95b401e051991ac927516d3158e1a6c5",
+    "结果内记录 · results.json": "35c296125fea430925188deb65f22da0b46110987770f10ec7e452bbf936c367"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1805fd7394b55451aebc2efd5144c9ed95b401e051991ac927516d3158e1a6c5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1805fd7394b55451aebc2efd5144c9ed95b401e051991ac927516d3158e1a6c5",
+    "results.json": "7631a7947152439bf74427cb39400c2aa8666945ef54348e93b8decc82d29e38"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

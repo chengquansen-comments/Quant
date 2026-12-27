@@ -1,0 +1,1 @@
+{"failure":"IndexError on empty quantile in common block metrics for last 40 periods","remedy":"v1.0.1 omit ancillary metrics on partial fold only and keep 40 periods in all net returns"}

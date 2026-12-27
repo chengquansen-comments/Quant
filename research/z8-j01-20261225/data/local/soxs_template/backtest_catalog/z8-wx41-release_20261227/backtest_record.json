@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx41-release_20261227",
+  "title": "WX40 与 WX41　让价的代价与五行评价的用途",
+  "status": "有结构化结果",
+  "methodology_sha256": "a05d56d9637128364777dd58f29c279284ef441bc6bcde4aee02abb2080a38f6",
+  "method_sources": {
+    "协议 · protocol.json": "b6991d363461f41e97a519e370cd26f4675486d51062f0c72b00149d29f8efd8",
+    "结果内记录 · results.json": "b1fa7485403b86b655a452d432e3d08d75ebfd10daa3c5da7fb3ed2034d435cf"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b6991d363461f41e97a519e370cd26f4675486d51062f0c72b00149d29f8efd8"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b6991d363461f41e97a519e370cd26f4675486d51062f0c72b00149d29f8efd8",
+    "report.md": "c32538dbde0e64379b15a8e189ff5e62fb0e658eba3696610de294252066de11",
+    "results.json": "78fef8b4910b5e511d2f6a221ebe5d7bfb6ff97ce10cd41fffc49f007ceeef60",
+    "state.json": "f6dd275963c894ce6257b6acda62275eec758e319d13cc8336292841204fefbe"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
