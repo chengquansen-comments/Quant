@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy13-water_20261227",
+  "title": "z8-jy13-water_20261227",
+  "status": "原档记录失败",
+  "methodology_sha256": "5c102dfd1481614b4a8cf7cb9eb5abc1d38805abedf96b446509c1f8e9410073",
+  "method_sources": {
+    "协议 · protocol.json": "980daa5c24c9ed74709248ee36cbf35630f05c6f31fe7578edd4b3ad8c7d13bd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "980daa5c24c9ed74709248ee36cbf35630f05c6f31fe7578edd4b3ad8c7d13bd"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "94e59f13f1740f23a7f783ff6d7045a60971347909f9af609561032fe9fc1f54",
+    "protocol.json": "980daa5c24c9ed74709248ee36cbf35630f05c6f31fe7578edd4b3ad8c7d13bd"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy13-roles_20261227",
+  "title": "z8-jy13-roles_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "dffb57a28563c2532d140db2dccfc7530dab52a90ab771f3bec1e1b71b4e1b05",
+  "method_sources": {
+    "协议 · protocol.json": "85c3b169c439bf0f4f6902210d6f8bd5017dbf4a3bac9282c53e5c00ff45598e",
+    "结果内记录 · results.json": "a7a284a094d625e355324ad08f681ab8f853cf7914c5bad58966a80054a9ea2b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "85c3b169c439bf0f4f6902210d6f8bd5017dbf4a3bac9282c53e5c00ff45598e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "85c3b169c439bf0f4f6902210d6f8bd5017dbf4a3bac9282c53e5c00ff45598e",
+    "results.json": "39673aed86f6b42928ea360ea14943d4cef91b5a9a690220e659a6c1e2e01d71"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

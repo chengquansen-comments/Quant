@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy13-water-audit_20261227",
+  "title": "z8-jy13-water-audit_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "78b8d7b73a7cfbdee9ecdf51e02a68bce02b9c64f676160e75de4ed50b7f08e1",
+  "method_sources": {
+    "协议 · protocol.json": "b2a65328d50b79f701dccf7d2e76f98c425d1bf06b0e3272e27978b782411c24",
+    "结果内记录 · results.json": "03a5f84a0e7687bf5946e231f4acab6152c7e7cb15d605a3e3640435b5519450"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b2a65328d50b79f701dccf7d2e76f98c425d1bf06b0e3272e27978b782411c24"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b2a65328d50b79f701dccf7d2e76f98c425d1bf06b0e3272e27978b782411c24",
+    "results.json": "7f25459d3d7147323650141b34291476bc217b19417cdb0d652c42a2049b7192"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

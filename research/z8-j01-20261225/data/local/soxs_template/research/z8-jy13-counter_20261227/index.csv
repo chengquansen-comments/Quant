@@ -1,0 +1,103 @@
+﻿key,cost,case,file,mask
+JY15R,main,drop1,main-JY15R-drop1.npz,"[[1129, 1192]]"
+JY15R,stress,drop1,stress-JY15R-drop1.npz,"[[1129, 1192]]"
+JY15R,main,drop3,main-JY15R-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY15R,stress,drop3,stress-JY15R-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY15R,main,core3,main-JY15R-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+JY15R,stress,core3,stress-JY15R-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+JY15R,main,walk,main-JY15R-walk.npz,[]
+JY15R,stress,walk,stress-JY15R-walk.npz,[]
+JY15R,main,dates,main-JY15R-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY15R,stress,dates,stress-JY15R-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY15R,main,price25,main-JY15R-price25.npz,[]
+JY15R,stress,price25,stress-JY15R-price25.npz,[]
+JY15R,main,price75,main-JY15R-price75.npz,[]
+JY15R,stress,price75,stress-JY15R-price75.npz,[]
+JY15R,main,age3,main-JY15R-age3.npz,[]
+JY15R,stress,age3,stress-JY15R-age3.npz,[]
+JY15R,main,age10,main-JY15R-age10.npz,[]
+JY15R,stress,age10,stress-JY15R-age10.npz,[]
+JY15,main,drop1,main-JY15-drop1.npz,"[[1129, 1192]]"
+JY15,stress,drop1,stress-JY15-drop1.npz,"[[1129, 1192]]"
+JY15,main,drop3,main-JY15-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY15,stress,drop3,stress-JY15-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY15,main,core3,main-JY15-core3.npz,"[[577, 658], [0, 265], [1040, 1129]]"
+JY15,stress,core3,stress-JY15-core3.npz,"[[577, 658], [0, 265], [1040, 1129]]"
+JY15,main,walk,main-JY15-walk.npz,[]
+JY15,stress,walk,stress-JY15-walk.npz,[]
+JY15,main,dates,main-JY15-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY15,stress,dates,stress-JY15-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY15,main,price25,main-JY15-price25.npz,[]
+JY15,stress,price25,stress-JY15-price25.npz,[]
+JY15,main,price75,main-JY15-price75.npz,[]
+JY15,stress,price75,stress-JY15-price75.npz,[]
+JY15,main,age3,main-JY15-age3.npz,[]
+JY15,stress,age3,stress-JY15-age3.npz,[]
+JY15,main,age10,main-JY15-age10.npz,[]
+JY15,stress,age10,stress-JY15-age10.npz,[]
+JY15,main,entry25,main-JY15-entry25.npz,[]
+JY15,stress,entry25,stress-JY15-entry25.npz,[]
+JY15,main,entry100,main-JY15-entry100.npz,[]
+JY15,stress,entry100,stress-JY15-entry100.npz,[]
+JY13,main,drop1,main-JY13-drop1.npz,"[[1129, 1192]]"
+JY13,stress,drop1,stress-JY13-drop1.npz,"[[1129, 1192]]"
+JY13,main,drop3,main-JY13-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY13,stress,drop3,stress-JY13-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY13,main,core3,main-JY13-core3.npz,"[[577, 658], [0, 265], [412, 514]]"
+JY13,stress,core3,stress-JY13-core3.npz,"[[577, 658], [0, 265], [412, 514]]"
+JY13,main,walk,main-JY13-walk.npz,[]
+JY13,stress,walk,stress-JY13-walk.npz,[]
+JY13,main,dates,main-JY13-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY13,stress,dates,stress-JY13-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY13,main,price25,main-JY13-price25.npz,[]
+JY13,stress,price25,stress-JY13-price25.npz,[]
+JY13,main,price75,main-JY13-price75.npz,[]
+JY13,stress,price75,stress-JY13-price75.npz,[]
+JY13,main,age3,main-JY13-age3.npz,[]
+JY13,stress,age3,stress-JY13-age3.npz,[]
+JY13,main,age10,main-JY13-age10.npz,[]
+JY13,stress,age10,stress-JY13-age10.npz,[]
+JY13,main,entry25,main-JY13-entry25.npz,[]
+JY13,stress,entry25,stress-JY13-entry25.npz,[]
+JY13,main,entry100,main-JY13-entry100.npz,[]
+JY13,stress,entry100,stress-JY13-entry100.npz,[]
+X93+C+V,main,drop1,main-X93+C+V-drop1.npz,"[[1129, 1192]]"
+X93+C+V,stress,drop1,stress-X93+C+V-drop1.npz,"[[1129, 1192]]"
+X93+C+V,main,drop3,main-X93+C+V-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+X93+C+V,stress,drop3,stress-X93+C+V-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+X93+C+V,main,core3,main-X93+C+V-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+X93+C+V,stress,core3,stress-X93+C+V-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+X93+C+V,main,walk,main-X93+C+V-walk.npz,[]
+X93+C+V,stress,walk,stress-X93+C+V-walk.npz,[]
+X93+C+V,main,dates,main-X93+C+V-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+X93+C+V,stress,dates,stress-X93+C+V-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+X93+C+V,main,price25,main-X93+C+V-price25.npz,[]
+X93+C+V,stress,price25,stress-X93+C+V-price25.npz,[]
+X93+C+V,main,price75,main-X93+C+V-price75.npz,[]
+X93+C+V,stress,price75,stress-X93+C+V-price75.npz,[]
+X93+C+V,main,age3,main-X93+C+V-age3.npz,[]
+X93+C+V,stress,age3,stress-X93+C+V-age3.npz,[]
+X93+C+V,main,age10,main-X93+C+V-age10.npz,[]
+X93+C+V,stress,age10,stress-X93+C+V-age10.npz,[]
+JY14,main,drop1,main-JY14-drop1.npz,"[[1129, 1192]]"
+JY14,stress,drop1,stress-JY14-drop1.npz,"[[1129, 1192]]"
+JY14,main,drop3,main-JY14-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY14,stress,drop3,stress-JY14-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY14,main,core3,main-JY14-core3.npz,"[[577, 658], [0, 265], [412, 514]]"
+JY14,stress,core3,stress-JY14-core3.npz,"[[577, 658], [0, 265], [412, 514]]"
+JY14,main,walk,main-JY14-walk.npz,[]
+JY14,stress,walk,stress-JY14-walk.npz,[]
+JY14,main,dates,main-JY14-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY14,stress,dates,stress-JY14-dates.npz,"[(559, 560), (789, 790), (1227, 1228)]"
+JY14,main,price25,main-JY14-price25.npz,[]
+JY14,stress,price25,stress-JY14-price25.npz,[]
+JY14,main,price75,main-JY14-price75.npz,[]
+JY14,stress,price75,stress-JY14-price75.npz,[]
+JY14,main,age3,main-JY14-age3.npz,[]
+JY14,stress,age3,stress-JY14-age3.npz,[]
+JY14,main,age10,main-JY14-age10.npz,[]
+JY14,stress,age10,stress-JY14-age10.npz,[]
+JY14,main,entry25,main-JY14-entry25.npz,[]
+JY14,stress,entry25,stress-JY14-entry25.npz,[]
+JY14,main,entry100,main-JY14-entry100.npz,[]
+JY14,stress,entry100,stress-JY14-entry100.npz,[]

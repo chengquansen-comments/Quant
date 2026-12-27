@@ -1,0 +1,39 @@
+﻿key,alias,cost,case,file,mask
+JY16,JY15R,main,normal,main-JY16-normal.npz,[]
+JY16,JY15R,stress,normal,stress-JY16-normal.npz,[]
+JY16,JY15R,main,drop1,main-JY16-drop1.npz,"[[1129, 1192]]"
+JY16,JY15R,stress,drop1,stress-JY16-drop1.npz,"[[1129, 1192]]"
+JY16,JY15R,main,drop3,main-JY16-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY16,JY15R,stress,drop3,stress-JY16-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY16,JY15R,main,core3,main-JY16-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+JY16,JY15R,stress,core3,stress-JY16-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+JY16,JY15R,main,walk,main-JY16-walk.npz,[]
+JY16,JY15R,stress,walk,stress-JY16-walk.npz,[]
+JY16,JY15R,main,delay,main-JY16-delay.npz,[]
+JY16,JY15R,stress,delay,stress-JY16-delay.npz,[]
+JY16,JY15R,main,single,main-JY16-single.npz,[]
+JY16,JY15R,stress,single,stress-JY16-single.npz,[]
+JY16,JY15R,main,half,main-JY16-half.npz,[]
+JY16,JY15R,stress,half,stress-JY16-half.npz,[]
+JY16,JY15R,main,half3,main-JY16-half3.npz,[]
+JY16,JY15R,stress,half3,stress-JY16-half3.npz,[]
+JY16,JY15R,main,block3,main-JY16-block3.npz,[]
+JY16,JY15R,stress,block3,stress-JY16-block3.npz,[]
+JY16,JY15R,main,thin,main-JY16-thin.npz,[]
+JY16,JY15R,stress,thin,stress-JY16-thin.npz,[]
+JY16,JY15R,main,stuck,main-JY16-stuck.npz,[]
+JY16,JY15R,stress,stuck,stress-JY16-stuck.npz,[]
+JY16,JY15R,main,lagV,main-JY16-lagV.npz,[]
+JY16,JY15R,stress,lagV,stress-JY16-lagV.npz,[]
+JY16,JY15R,main,BNO,main-JY16-BNO.npz,BNO
+JY16,JY15R,stress,BNO,stress-JY16-BNO.npz,BNO
+JY16,JY15R,main,catch3,main-JY16-catch3.npz,"[(1123, 1124), (118, 119), (600, 601)]"
+JY16,JY15R,stress,catch3,stress-JY16-catch3.npz,"[(1123, 1124), (118, 119), (600, 601)]"
+JY16,JY15R,main,price25,main-JY16-price25.npz,[]
+JY16,JY15R,stress,price25,stress-JY16-price25.npz,[]
+JY16,JY15R,main,price75,main-JY16-price75.npz,[]
+JY16,JY15R,stress,price75,stress-JY16-price75.npz,[]
+JY16,JY15R,main,age3,main-JY16-age3.npz,[]
+JY16,JY15R,stress,age3,stress-JY16-age3.npz,[]
+JY16,JY15R,main,age10,main-JY16-age10.npz,[]
+JY16,JY15R,stress,age10,stress-JY16-age10.npz,[]

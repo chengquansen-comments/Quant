@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy13-integrate_20261227",
+  "title": "z8-jy13-integrate_20261227",
+  "status": "原档记录失败",
+  "methodology_sha256": "c78b546d82b48b62b0016536c1a8db87f27d97e131a3ccb302e6ca01a022a5d0",
+  "method_sources": {
+    "协议 · protocol.json": "af4ff9a7c4f87d7b5b60adc7a844a17618e81e3177c5877ec065562d2b960cb2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "af4ff9a7c4f87d7b5b60adc7a844a17618e81e3177c5877ec065562d2b960cb2"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "7007e2a6eb98855dad3f90073353ec9ddb35c9f09b7a3cd7750f92fce09d2195",
+    "protocol.json": "af4ff9a7c4f87d7b5b60adc7a844a17618e81e3177c5877ec065562d2b960cb2"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

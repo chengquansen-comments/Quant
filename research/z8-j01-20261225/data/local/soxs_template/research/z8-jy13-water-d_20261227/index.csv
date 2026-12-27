@@ -1,0 +1,43 @@
+﻿key,alias,cost,case,file,mask
+JY16D,JY15,main,normal,main-JY16D-normal.npz,[]
+JY16D,JY15,stress,normal,stress-JY16D-normal.npz,[]
+JY16D,JY15,main,drop1,main-JY16D-drop1.npz,"[[1129, 1192]]"
+JY16D,JY15,stress,drop1,stress-JY16D-drop1.npz,"[[1129, 1192]]"
+JY16D,JY15,main,drop3,main-JY16D-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY16D,JY15,stress,drop3,stress-JY16D-drop3.npz,"[[1129, 1192], [0, 265], [577, 658]]"
+JY16D,JY15,main,core3,main-JY16D-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+JY16D,JY15,stress,core3,stress-JY16D-core3.npz,"[[577, 658], [1040, 1129], [0, 265]]"
+JY16D,JY15,main,walk,main-JY16D-walk.npz,[]
+JY16D,JY15,stress,walk,stress-JY16D-walk.npz,[]
+JY16D,JY15,main,delay,main-JY16D-delay.npz,[]
+JY16D,JY15,stress,delay,stress-JY16D-delay.npz,[]
+JY16D,JY15,main,single,main-JY16D-single.npz,[]
+JY16D,JY15,stress,single,stress-JY16D-single.npz,[]
+JY16D,JY15,main,half,main-JY16D-half.npz,[]
+JY16D,JY15,stress,half,stress-JY16D-half.npz,[]
+JY16D,JY15,main,half3,main-JY16D-half3.npz,[]
+JY16D,JY15,stress,half3,stress-JY16D-half3.npz,[]
+JY16D,JY15,main,block3,main-JY16D-block3.npz,[]
+JY16D,JY15,stress,block3,stress-JY16D-block3.npz,[]
+JY16D,JY15,main,thin,main-JY16D-thin.npz,[]
+JY16D,JY15,stress,thin,stress-JY16D-thin.npz,[]
+JY16D,JY15,main,stuck,main-JY16D-stuck.npz,[]
+JY16D,JY15,stress,stuck,stress-JY16D-stuck.npz,[]
+JY16D,JY15,main,lagV,main-JY16D-lagV.npz,[]
+JY16D,JY15,stress,lagV,stress-JY16D-lagV.npz,[]
+JY16D,JY15,main,BNO,main-JY16D-BNO.npz,BNO
+JY16D,JY15,stress,BNO,stress-JY16D-BNO.npz,BNO
+JY16D,JY15,main,catch3,main-JY16D-catch3.npz,"[(1123, 1124), (118, 119), (600, 601)]"
+JY16D,JY15,stress,catch3,stress-JY16D-catch3.npz,"[(1123, 1124), (118, 119), (600, 601)]"
+JY16D,JY15,main,price25,main-JY16D-price25.npz,[]
+JY16D,JY15,stress,price25,stress-JY16D-price25.npz,[]
+JY16D,JY15,main,price75,main-JY16D-price75.npz,[]
+JY16D,JY15,stress,price75,stress-JY16D-price75.npz,[]
+JY16D,JY15,main,age3,main-JY16D-age3.npz,[]
+JY16D,JY15,stress,age3,stress-JY16D-age3.npz,[]
+JY16D,JY15,main,age10,main-JY16D-age10.npz,[]
+JY16D,JY15,stress,age10,stress-JY16D-age10.npz,[]
+JY16D,JY15,main,entry25,main-JY16D-entry25.npz,[]
+JY16D,JY15,stress,entry25,stress-JY16D-entry25.npz,[]
+JY16D,JY15,main,entry100,main-JY16D-entry100.npz,[]
+JY16D,JY15,stress,entry100,stress-JY16D-entry100.npz,[]

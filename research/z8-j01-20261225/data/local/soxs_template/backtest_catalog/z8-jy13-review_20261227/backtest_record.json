@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy13-review_20261227",
+  "title": "三仓整合　JY13 至 JY16D",
+  "status": "有结构化结果",
+  "methodology_sha256": "ead6b79709f8aa4d95b13d8a9dad606c34801bc14575078e1e51f071ab66b04b",
+  "method_sources": {
+    "协议 · protocol.json": "5476588fe2b13c4d6eceaaad67d3be1b917972f30b3a6aeaec5ae2e3b08f9eaf",
+    "结果内记录 · results.json": "6bf2124c30a0e3aef126de5dd6efa98dd845211954eeddc062e05e70c0609a11"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5476588fe2b13c4d6eceaaad67d3be1b917972f30b3a6aeaec5ae2e3b08f9eaf"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5476588fe2b13c4d6eceaaad67d3be1b917972f30b3a6aeaec5ae2e3b08f9eaf",
+    "report.md": "0921401feb4fa0601fd765e898890c986d373719a9543c1d96c1b8bb9819dd81",
+    "results.json": "7d677fd7409046f51d4ba399a0e82b7b5790623165e552de3204f57717a4902e",
+    "state.json": "6372769a8b47b6cf0d619a1cf529f8b3fda752327406acf5e15a58c7af7f8e1d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

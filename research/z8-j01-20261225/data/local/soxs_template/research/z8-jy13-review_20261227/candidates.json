@@ -1,0 +1,1 @@
+{"modules":{"JY16":["Z8.WXC15-catch@1.0.0","Z8.SV12-earthMetal-J01@0.1.0","Z8.JX93-firewater@0.1.0"],"JY16D":["Z8.WXC15-catch@1.0.0","Z8.SV12-earthMetal-J01@0.1.0","Z8.JX109-entryFlow-50@0.1.0"]},"orders_enabled":false,"read_only":true,"structural_rule":"V7同向库存缺口与许可正增量逐腿取小后相加，额外退被动预留，保留2.5点缓冲和盈利增强。","versions":{"JY16":"Z8.JY16@0.1.0","JY16D":"Z8.JY16D@0.1.0"}}

@@ -1,0 +1,13 @@
+﻿cost,key,file
+main,wood,main-wood.npz
+stress,wood,stress-wood.npz
+main,fire,main-fire.npz
+stress,fire,stress-fire.npz
+main,earth,main-earth.npz
+stress,earth,stress-earth.npz
+main,metal,main-metal.npz
+stress,metal,stress-metal.npz
+main,water,main-water.npz
+stress,water,stress-water.npz
+main,dates,main-dates.npz
+stress,dates,stress-dates.npz

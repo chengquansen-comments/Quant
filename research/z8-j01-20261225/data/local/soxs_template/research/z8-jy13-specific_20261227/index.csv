@@ -1,0 +1,9 @@
+﻿cost,key,case,file,excluded,dates
+main,JY15,catch3,main-JY15-catch3.npz,3,"2026-03-30,2022-03-25,2024-02-27"
+main,JY15,BNO,main-JY15-BNO.npz,248,BNO
+main,JY15R,catch3,main-JY15R-catch3.npz,3,"2026-03-30,2022-03-25,2024-02-27"
+main,JY15R,BNO,main-JY15R-BNO.npz,248,BNO
+stress,JY15,catch3,stress-JY15-catch3.npz,3,"2026-03-30,2022-03-25,2024-02-27"
+stress,JY15,BNO,stress-JY15-BNO.npz,248,BNO
+stress,JY15R,catch3,stress-JY15R-catch3.npz,3,"2026-03-30,2022-03-25,2024-02-27"
+stress,JY15R,BNO,stress-JY15R-BNO.npz,248,BNO
