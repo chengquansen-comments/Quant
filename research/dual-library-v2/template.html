@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cowen × 投机实验室 · 双库对读</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ef;color:#203338;font:15px/1.72 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1190px,94%);margin:auto;padding:27px 0 40px}header{border-top:5px solid #165957;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:19px 0}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(23px,3vw,36px);letter-spacing:-1px;line-height:1.35}h2{line-height:1.4;font-size:23px}h3{font-size:16px;margin-top:17px}a{color:#086462;text-decoration-thickness:1px;text-underline-offset:3px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #ced9d4;padding:7px 11px;border-radius:7px;max-width:100%}button,select,summary{cursor:pointer}button:hover,button.on{background:#e2f0eb;border-color:#157267;color:#114f47}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d58539}small,footer,.muted{font-size:13px;color:#566967}nav,.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{border-bottom:1px solid #d0d9d6;padding-bottom:14px;margin-bottom:17px}nav .on{background:#145956;color:white}nav button{font-weight:600}.space{flex:1}section,.paper{background:#fff;border:1px solid #dfe5df;border-radius:12px;padding:21px;min-width:0}article{overflow-wrap:anywhere}aside{min-width:0;max-height:75vh;overflow:auto}aside button,.item{display:block;text-align:left;width:100%;margin:0 0 7px;padding:12px 14px;background:#fbfbf8;line-height:1.5}aside button small,.item small{display:block;margin-bottom:4px}.two{display:grid;grid-template-columns:minmax(250px,31%) minmax(0,1fr);gap:18px;margin-top:15px}.eyebrow{font:600 12px/1.7 system-ui;letter-spacing:1.6px;color:#14625b;margin-bottom:5px}.box{background:#edf5f0;border-left:3px solid #2b7970;padding:12px 15px;margin:14px 0}.warn{background:#fbf3e7;border-color:#c9813e}label{font-size:14px}input[type=search]{flex:auto;min-width:160px}input[type=checkbox]{accent-color:#14625b}.chip{border-radius:20px;background:#e9f1ec;padding:2px 9px;font-size:13px;display:inline-block;color:#135650}.ref{border-top:1px solid #e4e7e4;padding:13px 0}.ref p{margin-bottom:4px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}td,th{padding:6px 10px;text-align:right;border-bottom:1px solid #e2ebe5}td:first-child,th:first-child{text-align:left;padding-left:2px}th{font-weight:500;color:#506762}.focus{background:#edf5f0}.pos{color:#00715e}.neg{color:#aa421f}.inline{font-size:13px;padding:3px 8px}footer{padding:18px 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}.cols{columns:2 360px;column-gap:20px}.cols section{break-inside:avoid;margin:0 0 14px}summary{color:#13605e}details{margin:10px 0}.trans{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.hit{background:#fff4df;padding:10px}#info{margin-top:8px}a,button{overflow-wrap:anywhere}
+@media(max-width:760px){main{padding-top:10px}.two,.pair{grid-template-columns:1fr;gap:12px}aside{max-height:235px}section,.paper{padding:14px}nav{gap:5px}nav button{font-size:14px;padding:7px 9px}h2{font-size:20px}.space{display:none}button{font-size:14px}header{padding:12px 0}}
+</style></head><body>
+<main><header><div><div class="eyebrow">双库对读　/　02　·　2026.12</div><h1>Cowen × 投机实验室</h1><div class="muted">从节目里的问题出发，核对适用条件、反例和预测证据。</div></div><div id="stat"></div></header>
+<nav id="nav"></nav>
+<div id="screen"></div>
+<footer>来源为两库已保存的字幕快照。时间链接指向相关段落，部分自动字幕可能转写错误。频道转述的人物经历和业绩未经独立核实。P0、P1 是整理者基于三币日线的历史预测实验，未验证实际交易收益。</footer></main>
+<script id="source" type="application/json">{{LIBRARY}}</script>
+<script>
+const D=JSON.parse(document.getElementById('source').textContent), shardInfo={{PRIVATE}}, $=id=>document.getElementById(id)
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const src=id=>id.startsWith('C')?'Cowen':'投机实验室',cards=new Map(D.cards.map(c=>[c.code,c])),routes=new Map(D.routes.map(r=>[r.code,r]))
+const norm=s=>s.toLowerCase().replace(/\s+/g,''),fmt=n=>(n>0?'+':'')+n.toFixed(2)+'%',clock=n=>Math.floor(n/60).toString().padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+const url=(id,s)=>'https://www.youtube.com/watch?v='+encodeURIComponent(id)+'&t='+s+'s',link=(u,t)=>'<a href="'+esc(u)+'" rel="noreferrer" target="_blank">'+esc(t)+' ↗</a>'
+const btn=(action,id,label,cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-id="'+esc(id)+'">'+label+'</button>'
+const menu=(id,title,items,value)=>'<select id="'+id+'" aria-label="'+title+'">'+items.map(([k,v])=>'<option value="'+esc(k)+'" '+(k==value?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
+const tabs={route:'主题对读',card:'全部知识卡',pair:'并排比较',gaps:'证据缺口',...(shardInfo?{full:'本地字幕'}:{})}
+const chan=()=>menu('ch','来源',[['','两个来源'],['C','Cowen'],['S','投机实验室']],filter.ch)
+const filter={ch:'',topic:'',fresh:false,q:''}
+let pair=['C18','S41'],serial=0,results=[],current='',page=0,lastText='波动',lastYear='',limitHigh=true,hidePromo=true,expand=true
+$('stat').innerHTML='<b>'+D.counts.cards+' 张知识卡　·　'+D.counts.videos+' 期原片　·　'+D.counts.points+' 个时间点</b><br><small>'+(shardInfo?'本机可查 3,263 份文稿，114,968 段字幕':'公开研读版　·　不含字幕全文')+'</small>'
+function queries(q,aliases=true){
+ const terms=q.trim().split(/\s+/).filter(Boolean)
+ const found=aliases&&D.terms.find(t=>t.some(v=>norm(v)==norm(q)))
+ if(found)return [found.map(norm)]
+ return terms.map(k=>(aliases&&D.terms.find(t=>t.some(v=>norm(v)==norm(k)))||[k]).map(norm))
+}
+const matches=(t,qs)=>qs.every(g=>g.some(k=>t.includes(k)))
+function setPage(name,id=''){let h='#'+name+(id?'/'+id:'');if(location.hash===h)render();else location.hash=h}
+function getCard(id){
+ const c=cards.get(id)
+ const related=D.routes.filter(r=>r.links.includes(id))
+ return '<div class="row"><div class="eyebrow">'+id+'　/　'+src(id)+'　/　'+c.topic+'</div><span class="chip">'+(c.new?'新增 · ':'')+esc(c.tag)+'</span></div><h2>'+esc(c.title)+'</h2><p>'+esc(c.idea)+'</p>'+
+ (c.detail?'<p>'+esc(c.detail)+'</p>':'')+'<div class="box warn"><b>适用边界</b><br>'+esc(c.limit)+'</div>'+
+ (c.audit?'<h3>整理者的复核问题</h3><p>'+esc(c.audit)+'</p>':'')+
+ (related.length?'<h3>关联对读</h3><div class="flex">'+related.map(r=>btn('route',r.code,esc(r.title),'inline')).join('')+'</div>':'')+
+ '<h3>原片定位　'+c.refs.length+'</h3>'+c.refs.map(r=>'<div class="ref"><div class="row"><small>'+r.date+' · '+r.kind+' · '+esc(r.label)+'</small>'+
+ (shardInfo?btn('context',id[0]+r.date.slice(0,4)+'|'+r.id+'|'+r.seq,'读上下文','inline'):'')+'</div><p>'+esc(r.note)+'</p><small>'+link(url(r.id,r.sec),clock(r.sec)+'　'+r.title)+'</small></div>').join('')
+}
+function cardTab(id){
+ const topics=[...new Set(D.cards.map(x=>x.topic))]
+ $('screen').innerHTML='<div class="flex"><input type="search" id="q" aria-label="搜知识卡" placeholder="搜标题、人物、术语、原片名，如 VCP" value="'+esc(filter.q)+'">'+chan()+menu('topic','主题',[['','全部主题'],...topics.map(t=>[t,t])],filter.topic)+'<label><input type="checkbox" id="fresh" '+(filter.fresh?'checked':'')+'>只看新增</label>'+btn('clear','','清空')+'</div><div class="two"><aside id="list"></aside><section id="paper"></section></div>'
+ function show(selected){
+  let qs=queries(filter.q),items=D.cards.filter(c=>c.code.startsWith(filter.ch)&&(!filter.topic||c.topic===filter.topic)&&(!filter.fresh||c.new)&&matches(norm(JSON.stringify(c)),qs)).sort((a,b)=>Number(b.new)-Number(a.new)||a.code.localeCompare(b.code))
+  const chosen=items.find(c=>c.code===selected)||items[0]
+  $('list').innerHTML='<small>匹配 '+items.length+' 张</small>'+items.map(c=>btn('card',c.code,'<small>'+c.code+' · '+src(c.code)+(c.new?' · 新增':'')+'</small>'+esc(c.title),c===chosen?'on':'')).join('')
+  $('paper').innerHTML=chosen?'<article>'+getCard(chosen.code)+'</article>'+btn('compare',chosen.code,'与另一张卡对读'):'未命中。可换一个关键词，或查看本机字幕。'
+  if(chosen)history.replaceState(null,'','#card/'+chosen.code)
+ }
+ $('q').oninput=e=>{filter.q=e.target.value;show()}
+ for(let k of ['ch','topic','fresh'])$(k).onchange=e=>{filter[k]=k==='fresh'?e.target.checked:e.target.value;show()}
+ show(id)
+}
+function routeTab(id){
+ const r=routes.get(id)||D.routes[0]
+ $('screen').innerHTML='<div class="two"><aside id="list">'+D.routes.map(v=>btn('route',v.code,'<small>'+v.code+' · '+(v.series?'原片与预测检验':'方法复核')+'</small>'+esc(v.title),v===r?'on':'')).join('')+'</aside><section><div class="eyebrow">对读　/　'+r.code+'</div><h2>'+esc(r.title)+'</h2><p>'+esc(r.reading)+'</p><div class="row"><h3>建议阅读顺序</h3>'+btn('duo',r.links.slice(0,2).join(','),'并排读前两张','inline')+'</div>'+
+ r.links.map(k=>btn('open',k,'<b>'+k+'</b>　'+src(k)+'　'+esc(cards.get(k).title),'item')).join('')+
+ '<h3>'+(r.series?'整理者实际检验了什么':'复核方法')+'</h3><p>'+esc(r.definition)+'</p>'+
+ (r.series?'<div class="row"><b>预测误差降幅</b>'+menu('h','期限',[[5,'5 日'],[10,'10 日'],[21,'21 日']],10)+'</div><div id="study"></div>':'')+
+ '<div class="box warn">'+esc(r.boundary)+'</div>'+(r.series?link(r.report,'查看冻结协议与完整研究报告'):'')+'</section></div>'
+ if(r.series){
+  function study(){
+   const v=r.series[$('h').value],names=['对数收益','最大不利变动','上涨概率','趋势延续',r.code==='P1B'?'跑赢 BTC':'三币同跌']
+   const cell=x=>'<td class="'+(x>0?'pos':'neg')+'">'+fmt(x)+'</td>'
+   $('study').innerHTML='<div class="table"><table><thead><tr><th>目标</th><th>2023–25</th><th>2026 留出</th><th>校正 p</th></tr></thead><tbody>'+v.gain.map((x,i)=>'<tr class="'+(i===r.target?'focus':'')+'"><td>'+names[i]+'</td>'+cell(x)+cell(v.hold.gain[i])+'<td>'+v.holm[i].toFixed(4)+'</td></tr>').join('')+'</tbody></table></div><small>触发 / 对照 / 混合　'+v.n.join(' / ')+'　·　留出 '+v.hold.n.join(' / ')+'<br>正值表示相对强基线误差降低。校正 p 对应 2023–25 年。底色标出阅读重点。2026 年截至 11 月 25 日。</small>'
+  }
+  $('h').onchange=study;study()
+ }
+}
+function compare(id){
+ const a=id.split(',');if(a.length===2&&a.every(k=>cards.has(k)))pair=a
+ $('screen').innerHTML='<div class="pair">'+pair.map((k,i)=>'<section>'+menu('side'+i,'对读卡 '+(i+1),D.cards.map(c=>[c.code,c.code+' '+c.title]),k)+'<hr style="border:0;border-top:1px solid #dce7e3"><article>'+getCard(k)+'</article></section>').join('')+'</div>'
+ for(let i=0;i<2;i++)$('side'+i).onchange=e=>{pair[i]=e.target.value;setPage('pair',pair.join(','))}
+}
+function gaps(){
+ $('screen').innerHTML='<section><h2>哪些原始问题还没有得到检验？</h2>已有的五组检验只用了三币收盘数据。以下六个问题保留原片和缺失条件。投机实验室 307 条目录中已有 128 份文稿，另有 146 条没有取得中文字幕、33 条为会员内容。Cowen 有 11 份质量待核，访谈和直播还需辨别说话人。</section><br><div class="cols">'+D.gaps.map(g=>'<section><div class="eyebrow">'+g.group+'</div><h2>'+esc(g.name)+'</h2><p>'+esc(g.reason)+'</p>'+link(g.ref.url,g.ref.source+' · '+clock(g.ref.seconds)+'　'+g.ref.topic)+'</section>').join('')+'</div>'
+}
+const memory={},pending={}
+function receive(key,rows){memory[key]=rows}
+function shard(key){
+ if(memory[key])return Promise.resolve(memory[key])
+ if(!pending[key])pending[key]=new Promise((resolve,reject)=>{
+  let el=document.createElement('script');el.src='pages/'+key+'.js'
+  el.onload=()=>memory[key]?resolve(memory[key]):reject(Error(key));el.onerror=()=>reject(Error(key));document.head.append(el)
+ })
+ return pending[key]
+}
+function context(record,j){
+ const [vid,day,title,flags,lines]=record
+ return '<h3>'+esc(title)+'</h3><small>'+day+'　'+esc(flags)+'</small>'+lines.slice(Math.max(0,j-1),j+2).map((row,i)=>'<p class="trans '+(Math.max(0,j-1)+i===j?'hit':'')+'">'+link(url(vid,row[0]),clock(row[0]))+' '+esc(row[2])+'</p>').join('')
+}
+function full(){
+ let ys=[...new Set(shardInfo.map(x=>x[0].slice(1)))].sort().reverse()
+ $('screen').innerHTML='<section><form id="find" class="flex"><input type="search" id="words" aria-label="字幕检索" value="'+esc(lastText)+'" placeholder="输入中文或英文，空格分隔多个条件" required>'+chan()+menu('year','年份',[['','所有年份'],...ys.map(y=>[y,y])],lastYear)+'<button type="submit" class="on">查字幕</button></form><div class="flex">'+[['expand','中英词表联查',expand],['quality','排除质量待核',limitHigh],['promos','排除推广提示段',hidePromo]].map(([n,l,v])=>'<label><input type="checkbox" id="'+n+'" '+(v?'checked':'')+'>'+l+'</label>').join('')+'</div><small>按段落匹配，多个词需出现在同一段。词表只拓展常见术语，自动转写可能有误。</small><details><summary>中英文联查词表</summary>'+D.terms.map(t=>btn('term',t[0],esc(t.join(' / ')),'inline')).join(' ')+'</details><div id="info" aria-live="polite"></div></section><div id="hits"></div>'
+ $('find').onsubmit=e=>{e.preventDefault();search()}
+}
+async function search(){
+ const run=++serial
+ lastText=$('words').value.trim();filter.ch=$('ch').value;lastYear=$('year').value;limitHigh=$('quality').checked;hidePromo=$('promos').checked;expand=$('expand').checked
+ if(!lastText)return
+ const qs=queries(lastText,expand),hits=[],ids=new Set()
+ $('hits').innerHTML='';$('info').textContent='正在读取本地字幕…'
+ try{
+ for(let [key] of shardInfo){
+  if(!key.startsWith(filter.ch)||!key.endsWith(lastYear))continue
+  const records=await shard(key)
+  if(serial!==run)return
+  $('info').textContent='检索中　'+src(key)+' '+key.slice(1)
+  for(const r of records){
+   if(limitHigh&&/原语种待核|语音稀疏|尾段待核|转译轨/.test(r[3]))continue
+   r[4].forEach(([s,p,b],j)=>{if((!hidePromo||!p)&&matches(norm(b),qs)){hits.push([r,j,key]);ids.add(r[0])}})
+  }
+  await new Promise(resolve=>setTimeout(resolve,0))
+ }
+ if(serial!==run)return
+ results=hits.sort(([a,i],[b,j])=>b[1].localeCompare(a[1])||a[0].localeCompare(b[0])||i-j)
+ $('info').textContent=ids.size+' 期 · '+hits.length+' 段　'+qs.map(t=>t.join(' / ')).join(' ＋ ');showHits(0)
+ }catch(e){if(serial===run)$('info').textContent='无法读取 '+e.message+'，请检查 pages 目录是否与本地入口同级。'}
+}
+function showHits(n){
+ page=n
+ $('hits').innerHTML=results.slice(n*15,n*15+15).map(([r,j,k],i)=>'<section style="margin-top:12px"><small>'+src(k)+' · '+r[1]+' '+esc(r[3])+'</small><div>'+link(url(r[0],r[4][j][0]),clock(r[4][j][0])+'　'+r[2])+'</div><p class="trans">'+esc(r[4][j][2])+'</p>'+btn('more',i+n*15,'展开上下文','inline')+'<div id="ctx'+(i+n*15)+'"></div></section>').join('')+
+ '<div class="flex" style="margin-top:12px">'+(n?btn('page',n-1,'上一页'):'')+(results.length?'第 '+(n+1)+' / '+Math.ceil(results.length/15)+' 页':'没有命中，请调整关键词或年份。')+((n+1)*15<results.length?btn('page',n+1,'下一页'):'')+'</div>'
+}
+function reset(){Object.assign(filter,{ch:'',topic:'',fresh:false,q:''})}
+function render(){
+ ++serial
+ let [name,id='']=location.hash.slice(1).split('/');if(!Object.hasOwn(tabs,name))name='route'
+ current=name
+ $('nav').innerHTML=Object.entries(tabs).map(([t,l])=>btn('tab',t,l,t===name?'on':'')).join('')+'<span class="space"></span>'+btn('new','','只看 16 张新卡')
+ ;({route:routeTab,card:cardTab,pair:compare,gaps,full})[name](id)
+ const chosen=document.querySelector('aside .on');if(chosen)$('list').scrollTop=chosen.offsetTop-$('list').offsetTop-8
+ window.scrollTo(0,0)
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-action]');if(!b)return
+ const {action:a,id}=b.dataset
+ if(a==='tab'){if(id==='card')reset();setPage(id)}
+ if(a==='clear'||a==='new'){reset();filter.fresh=a==='new';setPage('card')}
+ if(a==='open'){reset();setPage('card',id)}
+ if(a==='route'||a==='card')setPage(a,id)
+ if(a==='duo')setPage('pair',id)
+ if(a==='compare'){let related=D.routes.find(r=>r.links.includes(id)),other=related?.links.find(k=>k[0]!==id[0]);setPage('pair',id+','+(other||(id[0]==='C'?'S41':'C18')))}
+ if(a==='term'){$('words').value=id;search()}
+ if(a==='page'){showHits(+id);$('info').scrollIntoView()}
+ if(a==='more'){let box=$('ctx'+id);box.innerHTML=box.innerHTML?'':context(...results[+id]);b.textContent=box.innerHTML?'收起':'展开上下文'}
+ if(a==='context'){
+  const [key,vid,j]=id.split('|'),box=b.closest('.ref')
+  if(box.querySelector('details')){let d=box.querySelector('details');d.open=!d.open;return}
+  try{let record=(await shard(key)).find(x=>x[0]===vid);box.insertAdjacentHTML('beforeend','<details open><summary>字幕上下文</summary>'+context(record,+j)+'</details>')}catch(e){b.textContent='未找到本地原文'}
+ }
+})
+window.onhashchange=render;render()
+</script></body></html>
