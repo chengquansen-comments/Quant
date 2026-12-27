@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy06-cash_20261227",
+  "title": "z8-jy06-cash_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "32df4acadf55a9e70fdafb4358903d099dfcd1719beca91f446b574e58ac7a11",
+  "method_sources": {
+    "协议 · protocol.json": "b44189a06c285c59203d2688ebce5bf57ddbf282d191aca9739b01e49a079260",
+    "结果内记录 · results.json": "6a2d547ec603b1273700e2cc8530e1bb71a72ff3ffa87f8e4a012a467b831c1e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b44189a06c285c59203d2688ebce5bf57ddbf282d191aca9739b01e49a079260"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b44189a06c285c59203d2688ebce5bf57ddbf282d191aca9739b01e49a079260",
+    "results.json": "05b5855f4a0fc481128d9f054add73b6a7de11e6ce9d4a09e694454b1a8a6ad9"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

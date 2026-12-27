@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy06-stress_20261227",
+  "title": "z8-jy06-stress_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "1a678bc8eeb6c698203874a7f635df7a20bd8107c0b815138606f3d0625f858f",
+  "method_sources": {
+    "协议 · protocol.json": "1865b90445bd9d08aba4f40175c543c3213844bc94d0953686ddb7c4dab1bc97",
+    "结果内记录 · results.json": "c99a25c4c6f8dab9c23537ceee01b437e5c1e124726755dbf820dd7925433cee"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1865b90445bd9d08aba4f40175c543c3213844bc94d0953686ddb7c4dab1bc97"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1865b90445bd9d08aba4f40175c543c3213844bc94d0953686ddb7c4dab1bc97",
+    "results.json": "ad49489d03d8608100b58887fe19a62f018df7cd12b4be00f2a389155b9309f7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

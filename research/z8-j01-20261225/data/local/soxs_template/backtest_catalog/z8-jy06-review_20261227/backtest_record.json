@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jy06-review_20261227",
+  "title": "三仓资金如何流转　JY06–12",
+  "status": "有结构化结果",
+  "methodology_sha256": "ccba0aa712c9661c7403d59817f24f83b640204ad8eefe678181e17200c9b455",
+  "method_sources": {
+    "协议 · protocol.json": "3d66802c3005dc0a3ce968c51cce89ddba156328956bdfc46d2e07f3ddcb20fc",
+    "结果内记录 · results.json": "129fbedc278b38361efc0112185a491e7b0ddec80d31f54d21b1078cdaebb22e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3d66802c3005dc0a3ce968c51cce89ddba156328956bdfc46d2e07f3ddcb20fc"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3d66802c3005dc0a3ce968c51cce89ddba156328956bdfc46d2e07f3ddcb20fc",
+    "report.md": "bc8e36d19fec18b8da6784033918291a9e860c1f6b0b2e029f773034b603dfa9",
+    "results.json": "e668a924c72be2776e4a05cf40a5b9233e077b64a90c7318ab248b214a84609c",
+    "state.json": "038f3468f750df4694bc1b3e04b0f46bbe4de1255e80409354e68901e6bc7211"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
