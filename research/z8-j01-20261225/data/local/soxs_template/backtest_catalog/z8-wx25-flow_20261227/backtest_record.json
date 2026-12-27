@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx25-flow_20261227",
+  "title": "z8-wx25-flow_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "dd3cfc918279e9a59ba9bafc0f4590bd28a882baa47c14b14b799d2a936ecbe7",
+  "method_sources": {
+    "协议 · protocol.json": "626024523bde7ac030f0ccfee52e28c270e4be17e1e9b3113d5180f5007e72ac",
+    "结果内记录 · results.json": "b771a75b12d12ffe10ed0da8b7a36b399a4e2b15c62641b5abb79e65394596d1"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "626024523bde7ac030f0ccfee52e28c270e4be17e1e9b3113d5180f5007e72ac"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "626024523bde7ac030f0ccfee52e28c270e4be17e1e9b3113d5180f5007e72ac",
+    "results.json": "30e16978e1ee61ca693a76e73f8955f1ce0d44caad289b42f0d232c6450ee264"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx25-state_20261227",
+  "title": "z8-wx25-state_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "b31262bf9ba23cef1195c1972f4377b42188d2c0d8d286286989159fba3a0caa",
+  "method_sources": {
+    "协议 · protocol.json": "b3a885d00d5eb418398917b11eb5b7b4d589aa249b2a128e3609068632252f77",
+    "结果内记录 · results.json": "770ff1e5c22e0dc50be2fe6ec84205fed1bae34c593dd347e4889285ec699283"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "b3a885d00d5eb418398917b11eb5b7b4d589aa249b2a128e3609068632252f77"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "b3a885d00d5eb418398917b11eb5b7b4d589aa249b2a128e3609068632252f77",
+    "results.json": "fce7f0262ec0c3281ad1646cb5e98feb3190e0519346250ff32165ba6350d566"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

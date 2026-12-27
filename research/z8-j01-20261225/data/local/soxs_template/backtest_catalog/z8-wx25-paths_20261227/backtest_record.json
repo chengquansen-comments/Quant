@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx25-paths_20261227",
+  "title": "z8-wx25-paths_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "03d8ded24509c926ec00d9a3db08f4f3607ee587689619768e3b2dc4b2a4fb15",
+  "method_sources": {
+    "协议 · protocol.json": "ae635489bba24aaa2aaee144579c1e38309aae70799155f95d70e9cf9a66e3df",
+    "结果内记录 · results.json": "4e4068506dd2d89492051146d35e6bd498670b982ec392e56d05dc9c6ac03d08"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ae635489bba24aaa2aaee144579c1e38309aae70799155f95d70e9cf9a66e3df"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ae635489bba24aaa2aaee144579c1e38309aae70799155f95d70e9cf9a66e3df",
+    "results.json": "e6a4aef6150f9222a0c53fc217b35a9e1152850b60e58c5977aa924680abb1ec"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

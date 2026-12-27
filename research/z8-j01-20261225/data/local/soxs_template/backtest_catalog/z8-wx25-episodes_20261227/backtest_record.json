@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx25-episodes_20261227",
+  "title": "WX25　五行、周期、势能与波动率",
+  "status": "有结构化结果",
+  "methodology_sha256": "929d48af4a5a3ca5fc62086730087778744be388798c72f2bba14ce27a4f45bb",
+  "method_sources": {
+    "协议 · protocol.json": "57772f72e21b455502fbd5a6538f7b91397437cda3035d251a125ce98bc6b70d",
+    "结果内记录 · results.json": "d303aa8f7ba3b7fb04daefad20ce8f804bd51e1c117bb3e0d4897deb06bfd244"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "57772f72e21b455502fbd5a6538f7b91397437cda3035d251a125ce98bc6b70d"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "57772f72e21b455502fbd5a6538f7b91397437cda3035d251a125ce98bc6b70d",
+    "report.md": "ab559d916a0074aa2d978ddd8e24493dda4a0fefffaf1ffe16254e1bee3b3f4d",
+    "results.json": "a038fa96431b8d300c7147a008a8691fc744e86390f659a9e97fc7298718ceff",
+    "state.json": "9e99bfeead7b33897d2bab17dc769c73319cea8aaf3628ed6e05df168241f0de"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
