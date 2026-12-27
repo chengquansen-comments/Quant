@@ -1,0 +1,23 @@
+{
+  "README.md": "0d9281411c88a3438d790ae5bac0644500d652ca6bbbad1727aa054081d45fcf",
+  "account_archive_rb_compare.csv": "6a72ee95130c4fed5d0d3dbb4c84cb4c9a177691e6b2988a81693351d4c58a01",
+  "account_archive_rb_gates.csv": "e09df96d13a8a6bfe2cdf96c570cd5b0635a7f454b42f212bfab8691dce91930",
+  "account_compare.csv": "4826f109b3c1779a23151d76af1e80569bb4a59415c562cd95320886c5f0377d",
+  "account_metrics.csv": "8d2577ed125bf5fe52ef9b60a78d4d98973d6251b16e5d84236d4880e701e0cc",
+  "account_rb_compare.csv": "6a72ee95130c4fed5d0d3dbb4c84cb4c9a177691e6b2988a81693351d4c58a01",
+  "account_rb_gates.csv": "e09df96d13a8a6bfe2cdf96c570cd5b0635a7f454b42f212bfab8691dce91930",
+  "daily.csv": "dcbd3029817de534972fbf77f6d06e758cf426bfaf41cd79b2f380fd424474e7",
+  "display.csv": "c02ee63dca1e7bc2c934fed185ba00ffd9faf7fda0086d574e99dc54b57ff657",
+  "inside-r2/protocol.json": "459fc1df4bca41a9595827376955dd85b2c9dbc57bbfc8733133d6e5521908c1",
+  "inside-r2/results.json": "a83e3a4e586a38ee27dfbcc20c0f3ae94f0509dc0f74b8e16ca72f222e13939d",
+  "inside/protocol.json": "ccaa8a73efea85d6a6e84eb2689eadd3caaf7d0e5a456d30d5ac379cc9dceb12",
+  "methods.md": "9cbb31033366a6df2434b960d8a1add0938fb9bc325ec30bbde3e62ba43eccfe",
+  "portfolio/protocol.json": "0bf74eb861a91bbbc3fec98fad5ac9492fb63478d6431d1bbbec9dfa233fe6d4",
+  "portfolio/results.json": "e8ae6acdf659db5199c145fba5d2b08d0302beb5f7d81a62b67058a072a26dd4",
+  "semi_archive_rb_compare.csv": "f830415119a6307bc9539d7109b32073785b8e93dabe9ff24836daab68e6c51a",
+  "semi_archive_rb_gates.csv": "15e9b21575f1a5c4bc499a8d4862e8e4c181531e0edddd3b954f2e8c1277f6eb",
+  "semi_compare.csv": "87eb6034d4d78b0dd5a98ed3064adf2daa21fac83b6743bbd6d4ba02326d0921",
+  "semi_metrics.csv": "5af381bc9608c964f46966a813d4402d6c244c331611bbabacde979d25bdf9a5",
+  "semi_rb_compare.csv": "f830415119a6307bc9539d7109b32073785b8e93dabe9ff24836daab68e6c51a",
+  "semi_rb_gates.csv": "15e9b21575f1a5c4bc499a8d4862e8e4c181531e0edddd3b954f2e8c1277f6eb"
+}
