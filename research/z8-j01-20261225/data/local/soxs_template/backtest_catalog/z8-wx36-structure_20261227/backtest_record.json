@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx36-structure_20261227",
+  "title": "z8-wx36-structure_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "d3762ab1dee3b77a6535abbdd6203d378c1614577264088cc1c43a138bf748ef",
+  "method_sources": {
+    "协议 · protocol.json": "9c4a2c9910e855013c95045df038045e8070cbd28538e3ec5f5fe37a711502cc",
+    "结果内记录 · results.json": "0eab6bacb1ee52aaf04a2cde66458eeac0cde63d05668963ed831d10f9e125a1"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9c4a2c9910e855013c95045df038045e8070cbd28538e3ec5f5fe37a711502cc"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9c4a2c9910e855013c95045df038045e8070cbd28538e3ec5f5fe37a711502cc",
+    "results.json": "27287d1ce3ddd188632eeb06ec3ec7474ed6a2d001593afc2136fba3add00c0b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

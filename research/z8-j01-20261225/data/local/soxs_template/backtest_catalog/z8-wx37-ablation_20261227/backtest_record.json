@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx37-ablation_20261227",
+  "title": "z8-wx37-ablation_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "4eb0e78dd4fdad3ca84ead918cff52e75e647a3286c0b6fbeaee8cb71881be82",
+  "method_sources": {
+    "协议 · protocol.json": "443a2e42d3588fea23155a2aba83a719723a682826dacb8bfded4fddf923e2bd",
+    "结果内记录 · results.json": "fda990b909a55b0e36aa52b2b059d305aa9c4f785ea5d4242a7e533e6a790f81"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "443a2e42d3588fea23155a2aba83a719723a682826dacb8bfded4fddf923e2bd"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "443a2e42d3588fea23155a2aba83a719723a682826dacb8bfded4fddf923e2bd",
+    "results.json": "582193451ca3ba97db1e1c721fdbfb4a1d877e3070d4fea400c5c3c1e3942d9d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx37-transfer_20261227",
+  "title": "z8-wx37-transfer_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "564768a6126928ef41e9dce207fc09ae4e979c41b09571eb10364ee1437ab2c8",
+  "method_sources": {
+    "协议 · protocol.json": "4231f7d7af1147e706d5335ddbdb4a67074fb7ce05172d410a82c153f12adbd1",
+    "结果内记录 · results.json": "92eafbb26200793c918ceabb546e151594f5b05899fa7347d6a7668223eb5b90"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4231f7d7af1147e706d5335ddbdb4a67074fb7ce05172d410a82c153f12adbd1"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4231f7d7af1147e706d5335ddbdb4a67074fb7ce05172d410a82c153f12adbd1",
+    "results.json": "f8905cc5ba59cd28ca9fdae924fe813561d21d326aaae5f24f9c39944b4a35a5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

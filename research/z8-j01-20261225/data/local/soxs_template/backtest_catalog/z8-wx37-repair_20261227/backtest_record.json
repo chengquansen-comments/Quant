@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx37-repair_20261227",
+  "title": "z8-wx37-repair_20261227",
+  "status": "有结构化结果",
+  "methodology_sha256": "19a90ad8a1d8b810adbe7b3da4ab66d25edfffa2c5f2509214f956a69a8b0b47",
+  "method_sources": {
+    "协议 · protocol.json": "1540a7b4a5f5e84860734a792c41f137338f2d26fe010d09f61cc7e15d61963a",
+    "结果内记录 · results.json": "9fe58e78b7373e51dfdbe2d30653da130a24245c72cfba011435e6860c04ae03"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1540a7b4a5f5e84860734a792c41f137338f2d26fe010d09f61cc7e15d61963a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1540a7b4a5f5e84860734a792c41f137338f2d26fe010d09f61cc7e15d61963a",
+    "results.json": "a5a778756d90715a8cee660b3d8397f13ab3ab7ee49fa4c59a0b47d6ca30996d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

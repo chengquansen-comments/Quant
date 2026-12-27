@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-wx37-review_20261227",
+  "title": "WX36 与 WX37　五行指标提供了多少独立信息",
+  "status": "有结构化结果",
+  "methodology_sha256": "5360b6855b9aa68867a96b2c658de14da230ebcf28cd44856932e65d8dfb1ad1",
+  "method_sources": {
+    "协议 · protocol.json": "9414267973815ecae6ab7c6b804d6a2d4849cee3db0dc5b1f5ef7a06bee84262",
+    "结果内记录 · results.json": "d05b6f8bb7c698a92274e5816ce73321bf1616e80d5518b3fc836b2316b2266e"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9414267973815ecae6ab7c6b804d6a2d4849cee3db0dc5b1f5ef7a06bee84262"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9414267973815ecae6ab7c6b804d6a2d4849cee3db0dc5b1f5ef7a06bee84262",
+    "report.md": "90977a4f787a0bc809a1671b80eb710d34d49a016e1c102c5ae7f515b2e1d1ad",
+    "results.json": "321237a0df43ee368d949688c187c2f9e65ecd913728fd2e60deaa0f67d4df58",
+    "state.json": "639bbde6a0f487d6c8428f80222977f02f41b845e6278b973d710a4976c9fbc1"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
